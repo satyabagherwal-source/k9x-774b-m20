@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T06:14:21.771Z",
+  "updated_at": "2026-12-09T06:26:26.132Z",
   "stats": {
-    "total_discovered": 16178,
-    "approved_pending_harvest": 15375,
+    "total_discovered": 16179,
+    "approved_pending_harvest": 15376,
     "harvested_count": 0,
     "rejected_count": 803,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15386,
+      "COMMUNITY_AND_EXPERT": 15387,
       "OFFICIAL_DOCUMENTATION": 449,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -350325,6 +350325,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sceneview-sceneview-learnings.md",
         "fileName": "sceneview-sceneview-learnings.md"
+      }
+    },
+    "SRC-FA43C595F8F8": {
+      "id": "SRC-FA43C595F8F8",
+      "url": "https://claude.ai/code/session_01VVn4SeAXPsUajXT2rtHQfo",
+      "title": "https://claude.ai/code/session_01VVn4SeAXPsUajXT2rtHQfo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T06:26:26.132Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
       }
     }
   }

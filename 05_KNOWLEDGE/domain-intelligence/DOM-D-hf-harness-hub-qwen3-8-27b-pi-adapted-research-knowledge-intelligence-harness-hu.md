@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted",
   "source_version": "hf-harness-hub-qwen3.8-27b-pi-adapted",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T16:57:28.138Z",
+  "timestamp": "2026-12-09T06:26:05.561Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [harness-hub/Qwen3.8-27B-pi-adapted](https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted) (Revision: `hf-harness`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T16:57:28.138Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T06:26:05.561Z`  
 > **Learning ID**: `learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-pi-adapted-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted](https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T16:57:27.060Z  
+> **Harvest Timestamp**: 2026-12-09T06:26:04.076Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 5343 downloads | 866 likes
+- **Stars / Engagement**: 5684 downloads | 877 likes
 
 ---
 

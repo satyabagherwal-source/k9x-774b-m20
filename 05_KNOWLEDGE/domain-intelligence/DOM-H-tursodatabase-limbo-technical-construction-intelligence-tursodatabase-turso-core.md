@@ -4,24 +4,24 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/limbo",
-  "source_version": "b5910e5e",
+  "source_version": "8f29360f",
   "license": "MIT",
-  "timestamp": "2026-12-08T04:49:08.796Z",
+  "timestamp": "2026-12-09T06:26:22.043Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `b5910e5e`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T04:49:08.796Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `8f29360f`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T06:26:22.043Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase/turso:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T04:49:07.033Z  
+> **Harvest Timestamp**: 2026-12-09T06:26:19.754Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25478 stars
+- **Stars / Engagement**: 25501 stars
 
 ---
 
@@ -1446,11 +1446,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13339** (2026-12-08): **postgres: keep a dot in a name out of the split of a sequence name**
-  *Symptoms*: This is based on #13327, so the diff shows its commits until that one merges. The change itself is the last commit.  ### The bug  With the PostgreSQL frontend, a serial or identity column of a table in a schema failed on INSERT when the schema or the table name had a dot in it:  ```sql CREATE SCHEMA "x.y"; CREATE TABLE "x.y"."a.b" (id serial, v int); INSERT INTO "x.y"."a.b" (v) VALUES (1); -- ERROR: sequence "__turso_ns2_a.b_id_seq" does not exist ```  The CREATE TABLE worked. The stored text names the sequence by the mangled name of its table, `__turso_ns2_a.b_id_seq`, and the code that wrote the sequence into the text cut the name at its first dot, as if the part before the dot were a schema. PostgreSQL accepts the statements. main fails in the same way.  ### The fix  The name of a sequence is passed as its parts, `[name]` or `[schema, name]`, and each part is quoted by itself. A dot in a part stays in the part.  ### Testing  `quoted-identifiers.sqltest` has three new tests: a serial column and an identity column of a table in a schema with dots, and a serial column of a public table with dots. The first two fail without the change. The whole PG sqltest suite passes (6634 tests), and workspace clippy is clean.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #13420** (2026-12-09): **postgres: test the text of a json boolean through ->> and #>>**
+  *Symptoms*: ## Background  On the PostgreSQL frontend, `->>` and `#>>` extract a JSON value as text. The text of a JSON boolean is `true` or `false`. Row level security policies that block anonymous users compare the claim `is_anonymous` as text, or cast it to boolean, so both forms depend on this text.  ## Problem  Only `->>` had a test for a JSON boolean. Nothing tested `#>>`, nor plain `json` (as opposed to `jsonb`) with a boolean. Nothing tested the anonymous-claim check that policies use. A change to either operator, or to the JSON representation, could break those checks without a failing test.  ## Solution  This PR adds tests only. It does not change code.  - `jsonb-key-and-path-operators.sqltest`: `#>>` on a `jsonb` boolean gives `true`, and on a `json` boolean gives `false`. - `auth.sqltest`: with an anonymous claim, a text comparison and a boolean cast both fail. With a non-anonymous claim, both pass. - `sqlite/conformance/sqlite-sqltests/json/default.sqltest`: SQLite's `->>` on a JSON boolean still gives the integer `1`, so the PostgreSQL change does not reach SQLite.  ## Results  Tested: - The two new `auth.sqltest` tests and the `#>>` test pass on `tursopg`. - The expected values match PostgreSQL 18.6 and the SQLite reference binary in the repo (`1|integer`). - `cargo fmt --check` passes.  Not tested: - The full suites. CI runs them. - The SQLite test through the repo's SQLite runner. I checked its value with the reference binary. - These tests describe behavior that already
 
-- **Issue #13329** (2026-12-08): **agents: require an explicit Dialect method in each dialect**
-  *Symptoms*: ## Background AGENTS.md (and `CLAUDE.md`, which links to it) tells agents how to add a method to the `Dialect` trait in `core/dialect/`. The rule said that the default implementation of a new method matches SQLite, and that `PostgresDialect` overrides it. `DialectChecks` already has no defaults.  ## Problem An agent followed this rule and added a `Dialect` method with a SQLite default body. A default gives each dialect the SQLite behavior without a decision, and the compiler does not make anyone check each dialect. The maintainers prefer no default implementations on the trait.  ## Solution Change only the rule in AGENTS.md. Methods of `Dialect` and `DialectChecks` have no default implementations and no fallbacks. A new method is declared without a body and is implemented explicitly in every dialect. The defaults that `Dialect` still has are older, and agents must not copy them. This PR does not change code.  ## Results This PR changes documentation only. No code changes and no tests.  https://claude.ai/code/session_019cgs5YtmxqWQL88QYnZrnB  --- _Generated by [Claude Code](https://claude.ai/code)_
+- **Issue #13419** (2026-12-09): **core, postgres: add a strict typing mode that refuses untyped parts**
+  *Symptoms*: Stacked on #13389. Review that PR first. This PR has only the two commits after it. Numbers are from the stack after #13342 started to find `bigint`, `smallint` and `boolean` by their registered names.  ## Background  - tursopg types an expression with a typer that reads the PostgreSQL 18 catalog (#13342). The hand-written rules type each part that the typer can't type (#13389). - Core uses its own rules in three more places: a column of a UNION or of a VALUES list, and a value stored in a column. - The differential test compares the type of a result column in tursopg with the type in PostgreSQL, on generated expressions.  ## Problem  - When the typer refuses a part, its reason is dropped (`if let Ok(...)`, `.ok()`), and nothing records that the hand-written rules ran instead. - So the differential test can't say what the typer needs next. In a run of 3000 expressions, 1810 were gaps with no reason. - It also counts a refused expression as agreement when PostgreSQL fails too.  ## Solution  - **Strict typing mode.** `PostgresDialect` has a `TypingMode`. `Fallback`, the default, runs as before. `Strict` fails the statement with SQLSTATE 0A000 and names the part that the typer can't type. `turso_pg::open_database_with_typing` chooses the mode. - **One decision point.** `DialectTyping::untyped(part) -> Result<()>` is called by core at its three fallback places, before it uses its own rules. The PostgreSQL dialect returns an error in strict mode. - **Reasons.** The typer's `Node` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1467,107 +1467,841 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `067371d1` (2026-12-08)
-**Commit Message**: Merge 'agents: require an explicit Dialect method in each dialect' from Pedro Muniz
+### Incident Patch 1: `afa4016a` (2026-12-08)
+**Commit Message**: Merge 'postgres/catalog: say which built-in rows are pinned' from Pedro Muniz
 
 ## Background
-AGENTS.md (and `CLAUDE.md`, which links to it) tells agents how to add a
-method to the `Dialect` trait in `core/dialect/`. The rule said that the
-default implementation of a new method matches SQLite, and that
-`PostgresDialect` overrides it. `DialectChecks` already has no defaults.
+
+The PostgreSQL frontend serves a catalog such as `pg_description` from
+two sources. The built-in rows are in the binary: `turso_pg_catalog` has
+them as tables that a generator writes from the catalog files of
+PostgreSQL. The rows that statements wrote are in a stored table. A
+virtual table with the name of the catalog, its overlay, returns both. A
+statement cannot change or delete a built-in row.
+
+PostgreSQL refuses to drop an object that the system needs. It calls
+such an object pinned. It stores no mark for this. `IsPinnedObject` in
+`src/backend/catalog/catalog.c` decides from the catalog of the object
+and its oid: an object with an oid below `FirstUnpinnedObjectId` (12000)
+is pinned, except the schema `public`, a large object and a database.
 
 ## Problem
-An agent followed this rule and added a `Dialect` method with a SQLite
-default body. A default gives each dialect the SQLite behavior without a
-decision, and the compiler does not make anyone check each dialect. The
-maintainers prefer no default implementations on the trait.
 
-## Solution
-Change only the rule in AGENTS.md. Methods of `Dialect` and
-`DialectChecks` have no default implementations and no fallbacks. A new
-method is declared without a body and is implemented explicitly in every
-dialect. The defaults that `Dialect` still has are older, and agents
-must not copy them. This PR does not change code.
+Nothing in Turso said which built-in rows are pinned. The overlay
+therefore refuses every write to a built-in row, also for an object that
+PostgreSQL lets a user drop.
 
-## Results
-This PR changes documentation only. No code changes and no tests.
+[tursodatabase/turso#13189](https://github.com/tursodatabase/turso/pull/
+13189) showed the case. It makes `public` a built-in row of
+`pg_namespace`, and `DROP SCHEMA pub
 
-https://claude.ai/code/session_019cgs5YtmxqWQL88QYnZrnB
-
---- _Generated by [Claude Code](https://claude.ai/code)_
-
-
-**File**: `AGENTS.md` (modified, +7/-6)
+**File**: `postgres/catalog/generator/src/emit.rs` (modified, +72/-9)
 ```diff
-@@ -45,13 +45,14 @@ A release build takes several times longer than a debug build and doubles the si
- - `bindings/rust` and `serverless/rust` have the same public API. When you change the API
-   of one, make the same change to the other in the same commit.
- - When behavior differs between the SQLite frontend and the PostgreSQL frontend, add a
--  method to the `Dialect` trait in `core/dialect/`. The default implementation
--  matches SQLite. `PostgresDialect` overrides it. A method that accepts or refuses a
-+  method to the `Dialect` trait in `core/dialect/`. A method that accepts or refuses a
-   statement goes in the `DialectChecks` trait instead and returns `Result<()>`, not a
--  `bool`. `DialectChecks` has no defaults, so each dialect decides each check.
--  `scripts/lint/run.sh` refuses a default in `DialectChecks` and a `Dialect` default
--  that only returns `Ok(())`. It cannot see a check written as a `bool`. The role and
--  privilege methods of `Dialect` are older and still have defaults; do not copy them.
-+  `bool`. Methods of `Dialect` and `DialectChecks` have no default implementations and
-+  no fallbacks: declare a new method without a body, and implement it explicitly in
-+  every dialect, so that each dialect decides it. The defaults that `Dialect` still has
-+  are older; do not copy them. `scripts/lint/run.sh` refuses a default in
-+  `DialectChecks` and a `Dialect` default that only returns `Ok(())`. It cannot see a
-+  check written as a `bool`.
- - Put PostgreSQL code in `postgres/`.
- - If the PostgreSQL frontend cannot execute a statement exactly as PostgreSQL does,
-   return an error with SQLSTATE 0A000 (feature_not_supported).
+@@ -5,7 +5,7 @@ use proc_macro2::{Delimiter, Ident, Spacing, Span, TokenStream, TokenTree};
+ use quote::{format_ident, quote};
+ 
+ use crate::column::Field;
+-use crate::table::Table;
++use crate::table::{ObjectCatalog, Table};
+ use crate::version::version;
+ 
+ pub(crate) const HEADER: &str = "\
+@@ -16,6 +16,7 @@ pub(crate) const HEADER: &str = "\
+ 
+ use crate::builtin_rows::{put, Array, CatalogRow, CatalogRows, Vector};
+ use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog, RowSink};
++use crate::pinned::PinRule;
+ use crate::Oid;
+ ";
+ 
+@@ -187,6 +188,20 @@ fn emit_builtin_catalog(
+             table.lookup_key.len()
+         )
+     };
++    // The catalog and the oid of the object of a row, for the pin rule.
++    let object = match table.object {
++        None => "None".to_string(),
++        Some(object) => {
++            let catalog = match object.catalog {
++                ObjectCatalog::Own => format!("<{struct_name} as CatalogTable>::OID"),
++                ObjectCatalog::Named(name) => {
++                    format!("<{} as CatalogTable>::OID", self::struct_name(name))
++                }
++                ObjectCatalog::Column(column) => format!("row.{column}"),
++            };
++            format!("Some(|row| ({catalog}, row.{}))", object.oid_column)
++        }
++    };
+     let catalog_oid = table.catalog.oid;
+     // On one line, as the values, which the formatter would put one on a line.
+     let column_types: Vec<String> = table
+@@ -208,7 +223,7 @@ pub const {table_name}_CATALOG: BuiltinCatalog = BuiltinCatalog {{
+     oid: {catalog_oid},
+     create_sql: {struct_name}::CREATE_SQL,
+     index_sql: {struct_name}::INDEX_SQL,
+-    rows: &CatalogRows::new(&{table_name}, {oid}, &[{key_columns}], {key_value}, {version:#010x}),
++    rows: &CatalogRows::new(&{table_name}, {oid}, &[{key_columns}], {key_value}, {object}, {version:#010x}),
+ }};
+ 
+ impl CatalogTable for {struct_name} {{
+@@ -377,16 +392,63 @@ declare unique index pg_namespace_oid_index 2685 on pg_namespace using btree(oid
+ 
+     #[test]
+     fn a_catalog_whose_unique_index_is_on_text_keeps_the_order_of_the_file() {
+-        let bki = "create pg_ts_dict 3600\n (\n dictname = name ,\n dictowner = oid\n )\n\
+-                   open pg_ts_dict\ninsert ( b 1 )\ninsert ( a 2 )\nclose pg_ts_dict\n\
+-                   declare unique index pg_ts_dict_name_index 3604 on pg_ts_dict using btree(dictname name_ops)\n";
++        let bki = "create pg_ts_config_map 3603\n (\n mapcfg = oid ,\n mapname = name\n )\n\
++                   open pg_ts_config_map\ninsert ( 1 b )\ninsert ( 2 a )\nclose pg_ts_config_map\n\
++                   declare unique index pg_ts_config_map_index 3609 on pg_ts_config_map using btree(mapname name_ops)\n";
+         let catalogs = parse(bki).unwrap();
+         let mut code = String::new();
+         emit_catalog(&mut code, &catalogs[0]).unwrap();
+-        let first = code.find("dictname: \"b\"").unwrap();
+-        let second = code.find("dictname: \"a\"").unwrap();
++        let first = code.find("mapname: \"b\"").unwrap();
++        let second = code.find("mapname: \"a\"").unwrap();
+         assert!(first < second);
+-        assert!(code.contains("None, &[], None,"), "{code}");
++        // A row is not an object. It belongs to its configuration.
++        assert!(
++            code.contains(
++                "None, &[], None, Some(|row| (<PgTsConfig as CatalogTable>::OID, row.mapcfg)),"
++            ),
++            "{code}"
++        );
++    }
++
++    #[test]
++    fn a_row_with_an_oid_is_its_own_object_and_a_comment_names_its_object() {
++        let catalogs = parse(SMALL).unwrap();
++        let mut code = String::new();
++        emit_catalog(&mut code, &catalogs[0]).unwrap();
++        assert!(
++            code.contains("Some(|row| (<PgNamespace as CatalogTable>::OID, row.oid)),"),
++            "{code}"
++        );
++
++        let bki = "create pg_description 2609\n (\n objoid = oid ,\n classoid = oid ,\n \
++                   description = text FORCE NOT NULL\n )\n\
++                   open pg_description\ninsert ( 2200 2615 public )\nclose pg_description\n";
++        let catalogs = parse(bki).unwrap();
++        let mut code = String::new();
++        emit_catalog(&mut code, &catalogs[0]).unwrap();
++        assert!(
++            code.contains("Some(|row| (row.classoid, row.objoid)),"),
++            "{code}"
++        );
++    }
++
++    #[test]
++    fn built_in_rows_without_an_object_stop_the_generation() {
++        let bki = "create pg_ts_dict 3600\n (\n dictname = name ,\n dictowner = oid\n )\n\
++                   open pg_ts_dict\ninsert ( a 1 )\nclose pg_ts_dict\n";
++        let catalogs = parse(bki).unwrap();
++        let error = emit_catalog(&mut String::new(), &catalogs[0]).unwrap_err();
++        assert_eq!(
++            error,
++            "pg_ts_dict: the catalog has built-in rows and no object for a row: add it to \
++             ROW_OBJECTS"
++        );
++        // A catalog without rows needs none.
++        let bki = 
 ```
 
----
-
-### Incident Patch 2: `f04d7dc1` (2026-12-08)
-**Commit Message**: agents: require an explicit Dialect method in each dialect
-
-The rule said that a new Dialect method has a default implementation that
-matches SQLite, and that PostgresDialect overrides it. A default gives each
-dialect the SQLite behavior without a decision, and the compiler does not
-make anyone check each dialect. The rule now says that a new method has no
-default and no fallback, and that each dialect implements it explicitly.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_019cgs5YtmxqWQL88QYnZrnB
-
-**File**: `AGENTS.md` (modified, +7/-6)
+**File**: `postgres/catalog/generator/src/lib.rs` (modified, +64/-30)
 ```diff
-@@ -45,13 +45,14 @@ A release build takes several times longer than a debug build and doubles the si
- - `bindings/rust` and `serverless/rust` have the same public API. When you change the API
-   of one, make the same change to the other in the same commit.
- - When behavior differs between the SQLite frontend and the PostgreSQL frontend, add a
--  method to the `Dialect` trait in `core/dialect/`. The default implementation
--  matches SQLite. `PostgresDialect` overrides it. A method that accepts or refuses a
-+  method to the `Dialect` trait in `core/dialect/`. A method that accepts or refuses a
-   statement goes in the `DialectChecks` trait instead and returns `Result<()>`, not a
--  `bool`. `DialectChecks` has no defaults, so each dialect decides each check.
--  `scripts/lint/run.sh` refuses a default in `DialectChecks` and a `Dialect` default
--  that only returns `Ok(())`. It cannot see a check written as a `bool`. The role and
--  privilege methods of `Dialect` are older and still have defaults; do not copy them.
-+  `bool`. Methods of `Dialect` and `DialectChecks` have no default implementations and
-+  no fallbacks: declare a new method without a body, and implement it explicitly in
-+  every dialect, so that each dialect decides it. The defaults that `Dialect` still has
-+  are older; do not copy them. `scripts/lint/run.sh` refuses a default in
-+  `DialectChecks` and a `Dialect` default that only returns `Ok(())`. It cannot see a
-+  check written as a `bool`.
- - Put PostgreSQL code in `postgres/`.
- - If the PostgreSQL frontend cannot execute a statement exactly as PostgreSQL does,
-   return an error with SQLSTATE 0A000 (feature_not_supported).
+@@ -42,6 +42,8 @@
+ //!   catalog.
+ //! - `table` works out the columns, the key, the SQL and the order of the
+ //!   rows of a catalog once, for all that the generator writes.
++//! - `pin` reads the oids of the rule that says which objects are pinned,
++//!   and checks the rule against the rows of `pg_depend`.
+ //! - `version` computes the version of the built-in rows of a catalog.
+ //! - `emit` writes the struct, the table, the lookup, the SQL and the
+ //!   built-in catalog of a catalog.
+@@ -119,6 +121,9 @@ mod emit;
+ #[path = "../../src/float_out.rs"]
+ mod float_out;
+ mod grammar;
++mod pin;
++#[path = "../../src/pinned.rs"]
++mod pinned;
+ mod sql;
+ mod table;
+ #[path = "../../src/text_out.rs"]
+@@ -137,15 +142,31 @@ pub enum SqlValue {
+     Text(String),
+ }
+ 
+-/// The Rust source of a struct, a table and a built-in catalog for each
+-/// catalog of the file, from the text of `postgres.bki`, the argument
+-/// defaults of `system_functions.sql` and the rows of `initdb.bki`. Fails when the
+-/// file has something this generator does not know: a command, a column
+-/// type, a symbol or a quoting form. A new PostgreSQL release then stops
+-/// the generation instead of producing wrong rows.
+-pub fn generate(bki: &str, system_functions: &str, initdb: &str) -> Result<String, String> {
+-    let catalogs = catalogs(bki, system_functions, initdb)?;
++/// The text of each file of `postgres/catalog/upstream` that the generator
++/// reads.
++#[derive(Clone, Copy)]
++pub struct Upstream<'a> {
++    /// `postgres.bki`: the columns and the indexes of each catalog.
++    pub bki: &'a str,
++    /// `system_functions.sql`: the argument defaults of the functions.
++    pub system_functions: &'a str,
++    /// `initdb.bki`: the rows of each catalog.
++    pub initdb: &'a str,
++    /// `pin_oids.h`: the oid ranges and the oid of the schema `public`.
++    pub pin_oids: &'a str,
++}
++
++/// The Rust source of the pin rule and of a struct, a table and a built-in
++/// catalog for each catalog of `postgres.bki`. Fails when a file has
++/// something this generator does not know: a command, a column type, a
++/// symbol or a quoting form. A new PostgreSQL release then stops the
++/// generation instead of producing wrong rows.
++pub fn generate(upstream: &Upstream) -> Result<String, String> {
++    let catalogs = catalogs(upstream)?;
++    let oids = pin::PinOids::parse(upstream.pin_oids)?;
++    let rule = pin::rule(&catalogs, &oids)?;
+     let mut code = String::from(emit::HEADER);
++    pin::emit(&mut code, &oids, &rule);
+     let mut tables = Vec::with_capacity(catalogs.len());
+     for catalog in &catalogs {
+         let table = Table::of_catalog(catalog)?;
+@@ -156,12 +177,13 @@ pub fn generate(bki: &str, system_functions: &str, initdb: &str) -> Result<Strin
+     Ok(code)
+ }
+ 
+-/// The catalogs of `bki`, the text of `postgres.bki`, with their rows in
+-/// `initdb`, the text of `initdb.bki`, and the argument defaults of
+-/// `system_functions`.
+-fn catalogs(bki: &str, system_functions: &str, initdb: &str) -> Result<Vec<bki::Catalog>, String> {
+-    let mut catalogs = bki::parse(bki).map_err(|error| format!("postgres.bki: {error}"))?;
+-    bki::replace_rows(&mut catalogs, initdb).map_err(|error| format!("initdb.bki: {error}"))?;
++/// The catalogs of `postgres.bki`, with their rows in `initdb.bki` and the
++/// argument defaults of `system_functions.sql`.
++fn catalogs(upstream: &Upstream) -> Result<Vec<bki::Catalog>, String> {
++    let mut catalogs =
++        bki::parse(upstream.bki).map_err(|error| format!("postgres.bki: {error}"))?;
++    bki::replace_rows(&mut catalogs, upstream.initdb)
++        .map_err(|error| format!("initdb.bki: {error}"))?;
+     // `initdb.bki` has the rows of each catalog but those that the
+     // generated file leaves out. A catalog that is new in a release is
+     // then not empty without a reason.
+@@ -182,7 +204,7 @@ fn catalogs(bki: &str, system_functions: &str, initdb: &str) -> Result<Vec<bki::
+             _ => {}
+         }
+     }
+-    defaults::apply(&mut catalogs, system_functions)?;
++    defaults::apply(&mut catalogs, upstream.system_functions)?;
+     Ok(catalogs)
+ }
+ 
+@@ -192,12 +214,8 @@ pub type BuiltinValues = Vec<Vec<SqlValue>>;
+ /// The SQL values of the rows of each catalog of the file, under the name
+ /// of the catalog, in the order of its table: what its built-in rows
+ /// write. A test of `turso_pg_catalog` compares the built-in rows with them.
+-pub fn builtin_values(
+-    bki: &str,
+-    system_functions: &str,
+-    initdb: &str,
+-) -> Result<Vec<(String, BuiltinValues)>, String> {
+-    let catalogs = catalogs(bki, system_functions, initdb)?;
++pub fn builtin_values(upstream: &Upstream) -> Result<Vec<(String, BuiltinValues)>, String> {
++    let catalogs = catalogs(upstream)?;
+     let mut values = Vec::with_capacity(catalogs.len());
+     for catalog in &catalogs {
+         let table = Table::of_catalog(catalog)?;
+@@ -210,13 +228,16 @@ pub fn builtin_values(
+ mod tests {
+     use super::*;
+ 
+-    const BKI:
+```
+
+**File**: `postgres/catalog/generator/src/main.rs` (modified, +37/-52)
+```diff
+@@ -4,64 +4,49 @@
+ //!     cargo run -p turso_pg_catalog_gen
+ //!
+ //! The paths can be given as arguments: `postgres.bki`, the output,
+-//! `system_functions.sql` and `initdb.bki`.
++//! `system_functions.sql`, `initdb.bki` and `pin_oids.h`.
+ 
+-use std::path::PathBuf;
++use std::path::{Path, PathBuf};
+ use std::process::ExitCode;
+ 
+-fn main() -> ExitCode {
+-    let catalog_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
+-    let mut args = std::env::args_os().skip(1);
+-    let input = args
+-        .next()
+-        .map(PathBuf::from)
+-        .unwrap_or_else(|| catalog_dir.join("upstream/postgres.bki"));
+-    let output = args
+-        .next()
+-        .map(PathBuf::from)
+-        .unwrap_or_else(|| catalog_dir.join("src/generated.rs"));
++use turso_pg_catalog_gen::Upstream;
+ 
+-    let functions_input = args
+-        .next()
+-        .map(PathBuf::from)
+-        .unwrap_or_else(|| catalog_dir.join("upstream/system_functions.sql"));
+-
+-    let initdb_input = args
+-        .next()
+-        .map(PathBuf::from)
+-        .unwrap_or_else(|| catalog_dir.join("upstream/initdb.bki"));
+-
+-    let bki = match std::fs::read_to_string(&input) {
+-        Ok(bki) => bki,
+-        Err(error) => {
+-            eprintln!("error: cannot read {}: {error}", input.display());
+-            return ExitCode::FAILURE;
+-        }
+-    };
+-    let system_functions = match std::fs::read_to_string(&functions_input) {
+-        Ok(text) => text,
+-        Err(error) => {
+-            eprintln!("error: cannot read {}: {error}", functions_input.display());
+-            return ExitCode::FAILURE;
+-        }
+-    };
+-    let initdb = match std::fs::read_to_string(&initdb_input) {
+-        Ok(text) => text,
+-        Err(error) => {
+-            eprintln!("error: cannot read {}: {error}", initdb_input.display());
+-            return ExitCode::FAILURE;
+-        }
+-    };
+-    let code = match turso_pg_catalog_gen::generate(&bki, &system_functions, &initdb) {
+-        Ok(code) => code,
++fn main() -> ExitCode {
++    match run() {
++        Ok(()) => ExitCode::SUCCESS,
+         Err(error) => {
+             eprintln!("error: {error}");
+-            return ExitCode::FAILURE;
++            ExitCode::FAILURE
+         }
+-    };
+-    if let Err(error) = std::fs::write(&output, code) {
+-        eprintln!("error: cannot write {}: {error}", output.display());
+-        return ExitCode::FAILURE;
+     }
+-    ExitCode::SUCCESS
++}
++
++fn run() -> Result<(), String> {
++    let catalog_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..");
++    let mut args = std::env::args_os().skip(1);
++    // The next argument, or the file `default` of the catalog directory.
++    let mut path = |default: &str| {
++        args.next()
++            .map(PathBuf::from)
++            .unwrap_or_else(|| catalog_dir.join(default))
++    };
++    let bki = read(&path("upstream/postgres.bki"))?;
++    let output = path("src/generated.rs");
++    let system_functions = read(&path("upstream/system_functions.sql"))?;
++    let initdb = read(&path("upstream/initdb.bki"))?;
++    let pin_oids = read(&path("upstream/pin_oids.h"))?;
++
++    let code = turso_pg_catalog_gen::generate(&Upstream {
++        bki: &bki,
++        system_functions: &system_functions,
++        initdb: &initdb,
++        pin_oids: &pin_oids,
++    })?;
++    std::fs::write(&output, code)
++        .map_err(|error| format!("cannot write {}: {error}", output.display()))
++}
++
++fn read(path: &Path) -> Result<String, String> {
++    std::fs::read_to_string(path)
++        .map_err(|error| format!("cannot read {}: {error}", path.display()))
+ }
+```
+
+**File**: `postgres/catalog/generator/src/pin.rs` (added, +257/-0)
+```diff
+@@ -0,0 +1,257 @@
++//! The rule that says which objects are pinned, from the files of
++//! PostgreSQL.
++//!
++//! [`PinRule`] is the code of the rule, which `turso_pg_catalog` has too.
++//! This module reads the oids that the rule names: the oid ranges and the
++//! oid of `public` from `pin_oids.h`, and the oids of three catalogs from
++//! `postgres.bki`. It then checks the rule against the
++//! rows of `initdb.bki`, and writes the constants of the generated file.
++
++use crate::bki::Catalog;
++use crate::pinned::PinRule;
++
++/// The oids of `pin_oids.h`.
++pub(crate) struct PinOids {
++    /// `FirstGenbkiObjectId`: `genbki.pl` gives the oids from here on to
++    /// the rows that have no oid in the catalog data files.
++    pub(crate) first_genbki_object_id: u32,
++    /// `FirstUnpinnedObjectId`: see [`PinRule::first_unpinned_object_id`].
++    pub(crate) first_unpinned_object_id: u32,
++    /// `FirstNormalObjectId`: the first oid of an object that a statement
++    /// creates after `initdb`.
++    pub(crate) first_normal_object_id: u32,
++    /// `PG_PUBLIC_NAMESPACE`: the oid of the schema `public`.
++    pub(crate) public_namespace: u32,
++}
++
++impl PinOids {
++    /// Reads the oids from `defines`, the text of `pin_oids.h`: a
++    /// `#define` line of PostgreSQL for each oid.
++    pub(crate) fn parse(defines: &str) -> Result<Self, String> {
++        let define = |name: &str| {
++            defines
++                .lines()
++                .find_map(|line| {
++                    let mut words = line.split_whitespace();
++                    (words.next() == Some("#define") && words.next() == Some(name))
++                        .then(|| words.next())
++                        .flatten()
++                })
++                .and_then(|value| value.parse::<u32>().ok())
++                .ok_or_else(|| format!("pin_oids.h: no #define of {name} with a number"))
++        };
++        let oids = Self {
++            first_genbki_object_id: define("FirstGenbkiObjectId")?,
++            first_unpinned_object_id: define("FirstUnpinnedObjectId")?,
++            first_normal_object_id: define("FirstNormalObjectId")?,
++            public_namespace: define("PG_PUBLIC_NAMESPACE")?,
++        };
++        if !(oids.first_genbki_object_id <= oids.first_unpinned_object_id
++            && oids.first_unpinned_object_id <= oids.first_normal_object_id)
++        {
++            return Err("pin_oids.h: the oid ranges are not in order".to_string());
++        }
++        Ok(oids)
++    }
++}
++
++/// The rule for the catalogs of `postgres.bki`, with the oids of `oids`.
++pub(crate) fn rule(catalogs: &[Catalog], oids: &PinOids) -> Result<PinRule, String> {
++    let catalog_oid = |name: &str| {
++        catalogs
++            .iter()
++            .find(|catalog| catalog.name == name)
++            .map(|catalog| catalog.oid)
++            .ok_or_else(|| format!("postgres.bki has no catalog {name}"))
++    };
++    let rule = PinRule {
++        first_unpinned_object_id: oids.first_unpinned_object_id,
++        large_object_catalog: catalog_oid("pg_largeobject")?,
++        namespace_catalog: catalog_oid("pg_namespace")?,
++        public_namespace: oids.public_namespace,
++        database_catalog: catalog_oid("pg_database")?,
++    };
++    check_dependencies(catalogs, &rule)?;
++    Ok(rule)
++}
++
++/// Fails when a row of `pg_depend` or `pg_shdepend` names a pinned object
++/// as the object that another one depends on.
++///
++/// PostgreSQL records no dependency on a pinned object, and `initdb.bki`
++/// has the dependencies that PostgreSQL itself recorded. A release whose
++/// `IsPinnedObject` no longer pins an object that has such a row thus stops
++/// the generation here, until [`PinRule::is_pinned`] has the new rule. The
++/// check does not find another change: no row names `public` or a database,
++/// so a release that pins one of them passes.
++fn check_dependencies(catalogs: &[Catalog], rule: &PinRule) -> Result<(), String> {
++    for name in ["pg_depend", "pg_shdepend"] {
++        let Some(catalog) = catalogs.iter().find(|catalog| catalog.name == name) else {
++            continue;
++        };
++        let column = |column: &str| {
++            catalog
++                .columns
++                .iter()
++                .position(|candidate| candidate.name == column)
++                .ok_or_else(|| format!("{name} has no column {column}"))
++        };
++        let (class, object) = (column("refclassid")?, column("refobjid")?);
++        for row in &catalog.rows {
++            let oid = |position: usize| {
++                row[position]
++                    .text()
++                    .parse::<u32>()
++                    .map_err(|_| format!("{name}: {} is not an oid", row[position].text()))
++            };
++            let (class, object) = (oid(class)?, oid(object)?);
++            if rule.is_pinned(class, object) {
++                return Err(format!(
++                    "{name} has a dependency on the object {object} of the catalog {class}, \
++                
+```
+
+**File**: `postgres/catalog/generator/src/table.rs` (modified, +100/-0)
+```diff
+@@ -30,6 +30,55 @@ pub(crate) fn rows_are_left_out(name: &str) -> bool {
+     ROWS_LEFT_OUT.iter().any(|(left_out, _)| *left_out == name)
+ }
+ 
++/// The catalogs whose rows are not objects, each with the object that a row
++/// belongs to: the catalog of the object and the column with its oid.
++///
++/// A catalog whose rowid is its `oid` is not here: its row is an object of
++/// that catalog. Another catalog with built-in rows must be here, so that
++/// each built-in row has an object that the pin rule can decide on.
++const ROW_OBJECTS: [(&str, ObjectCatalog, &str); 9] = [
++    ("pg_aggregate", ObjectCatalog::Named("pg_proc"), "aggfnoid"),
++    ("pg_attribute", ObjectCatalog::Named("pg_class"), "attrelid"),
++    ("pg_depend", ObjectCatalog::Column("classid"), "objid"),
++    (
++        "pg_description",
++        ObjectCatalog::Column("classoid"),
++        "objoid",
++    ),
++    ("pg_index", ObjectCatalog::Named("pg_class"), "indexrelid"),
++    ("pg_init_privs", ObjectCatalog::Column("classoid"), "objoid"),
++    ("pg_range", ObjectCatalog::Named("pg_type"), "rngtypid"),
++    (
++        "pg_shdescription",
++        ObjectCatalog::Column("classoid"),
++        "objoid",
++    ),
++    (
++        "pg_ts_config_map",
++        ObjectCatalog::Named("pg_ts_config"),
++        "mapcfg",
++    ),
++];
++
++/// Where the catalog of the object of a row is.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub(crate) enum ObjectCatalog {
++    /// The catalog of the row: the row is the object.
++    Own,
++    /// The catalog with this name, for every row.
++    Named(&'static str),
++    /// The catalog whose oid is in this column of the row.
++    Column(&'static str),
++}
++
++/// The object that a row of a catalog belongs to.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub(crate) struct RowObject {
++    pub(crate) catalog: ObjectCatalog,
++    /// The column with the oid of the object.
++    pub(crate) oid_column: &'static str,
++}
++
+ pub(crate) struct Table<'a> {
+     pub(crate) catalog: &'a Catalog,
+     /// The columns of the catalog, in the order of the file. The struct,
+@@ -47,6 +96,9 @@ pub(crate) struct Table<'a> {
+     /// columns, so that a lookup by a prefix of them is a binary search.
+     pub(crate) lookup_key: Vec<usize>,
+     pub(crate) sql: TableSql,
++    /// The object that a row belongs to. None for a catalog without `oid`
++    /// that is not in `ROW_OBJECTS`, which has no built-in rows.
++    pub(crate) object: Option<RowObject>,
+     /// Why the rows of the catalog are left out, if they are.
+     pub(crate) left_out: Option<&'static str>,
+     /// The rows of the table, in the order of the key, or in the order of
+@@ -111,13 +163,21 @@ impl<'a> Table<'a> {
+             }
+             rows = keys.into_iter().map(|(_, row)| row).collect();
+         }
++        let object = row_object(catalog, &fields, oid_is_rowid).map_err(in_catalog)?;
++        if object.is_none() && !rows.is_empty() {
++            return Err(in_catalog(
++                "the catalog has built-in rows and no object for a row: add it to ROW_OBJECTS"
++                    .to_string(),
++            ));
++        }
+         Ok(Self {
+             catalog,
+             fields,
+             has_key,
+             oid_is_rowid,
+             lookup_key,
+             sql,
++            object,
+             left_out,
+             rows,
+         })
+@@ -148,6 +208,46 @@ impl<'a> Table<'a> {
+     }
+ }
+ 
++/// The object that a row of `catalog` belongs to: the row itself when its
++/// `oid` is the rowid, and else what `ROW_OBJECTS` says. Fails when a column
++/// of `ROW_OBJECTS` is not an oid that is never NULL.
++fn row_object(
++    catalog: &Catalog,
++    fields: &[Field],
++    oid_is_rowid: bool,
++) -> Result<Option<RowObject>, String> {
++    if oid_is_rowid {
++        return Ok(Some(RowObject {
++            catalog: ObjectCatalog::Own,
++            oid_column: "oid",
++        }));
++    }
++    let Some((_, object_catalog, oid_column)) = ROW_OBJECTS
++        .iter()
++        .find(|(name, _, _)| *name == catalog.name)
++    else {
++        return Ok(None);
++    };
++    let mut columns = vec![*oid_column];
++    if let ObjectCatalog::Column(column) = object_catalog {
++        columns.push(column);
++    }
++    for column in columns {
++        let is_oid = fields
++            .iter()
++            .any(|field| field.name == column && field.kind == ColumnKind::Oid && !field.nullable);
++        if !is_oid {
++            return Err(format!(
++                "ROW_OBJECTS names the column {column}, which is not an oid that is never NULL"
++            ));
++        }
++    }
++    Ok(Some(RowObject {
++        catalog: *object_catalog,
++        oid_column,
++    }))
++}
++
+ /// The positions of the columns of the first unique index of `catalog`
+ /// whose columns are all integers that are not NULL, or nothing.
+ fn integer_unique_index(catalog: &Catalog, fields: &[Field]) -> Vec<usize> {
+```
+
+**File**: `postgres/catalog/src/builtin_catalog.rs` (modified, +11/-0)
+```diff
+@@ -90,6 +90,17 @@ pub trait BuiltinRows: Send + Sync {
+     /// it, so that `WHERE oid = ...` does not scan.
+     fn find(&self, rowid: i64) -> Option<usize>;
+ 
++    /// Whether the row at `index` belongs to a pinned object, as
++    /// [`is_pinned_object`](crate::is_pinned_object) says. The object of a
++    /// row with an `oid` is the row. A row without one belongs to the
++    /// object that it describes: a comment to the object with the comment,
++    /// a column to its relation, a dependency to the object that depends.
++    ///
++    /// PostgreSQL refuses only to drop a pinned object. It lets a statement
++    /// change one: `COMMENT ON SCHEMA pg_catalog` works. A pinned row is
++    /// thus not a row that no statement can write.
++    fn is_pinned(&self, index: usize) -> bool;
++
+     /// Changes when the rows change.
+     fn version(&self) -> u32;
+ 
+```
+
+**File**: `postgres/catalog/src/builtin_rows.rs` (modified, +34/-1)
+```diff
+@@ -17,6 +17,10 @@ pub(crate) trait CatalogRow: Sync + 'static {
+     fn write_values(&self, out: &mut dyn RowSink);
+ }
+ 
++/// Gives the object that a row belongs to: the oid of the catalog of the
++/// object, and the oid of the object.
++pub(crate) type ObjectOf<R> = fn(&R) -> (Oid, Oid);
++
+ /// The built-in rows of a catalog, over its table.
+ pub(crate) struct CatalogRows<R: 'static> {
+     rows: &'static [R],
+@@ -28,6 +32,8 @@ pub(crate) struct CatalogRows<R: 'static> {
+     /// The value of the key column with this number, from 0, of a row.
+     /// None when the key has no columns.
+     key_value: Option<fn(&R, usize) -> i64>,
++    /// None for a catalog without rows whose row is not an object.
++    object: Option<ObjectOf<R>>,
+     version: u32,
+ }
+ 
+@@ -37,13 +43,15 @@ impl<R> CatalogRows<R> {
+         oid: Option<fn(&R) -> Oid>,
+         key_columns: &'static [usize],
+         key_value: Option<fn(&R, usize) -> i64>,
++        object: Option<ObjectOf<R>>,
+         version: u32,
+     ) -> Self {
+         Self {
+             rows,
+             oid,
+             key_columns,
+             key_value,
++            object,
+             version,
+         }
+     }
+@@ -87,6 +95,14 @@ impl<R: CatalogRow> BuiltinRows for CatalogRows<R> {
+         }
+     }
+ 
++    fn is_pinned(&self, index: usize) -> bool {
++        let object = self
++            .object
++            .expect("a catalog with built-in rows has the object of a row");
++        let (catalog, oid) = object(&self.rows[index]);
++        crate::is_pinned_object(catalog, oid)
++    }
++
+     fn version(&self) -> u32 {
+         self.version
+     }
+@@ -267,6 +283,7 @@ const ASCII_BYTES: [u8; 128] = {
+ mod tests {
+     use super::*;
+     use crate::cell::Cell;
++    use crate::{CatalogTable, PgType};
+ 
+     fn value(value: impl ToValue) -> Cell {
+         let mut out: Vec<Cell> = Vec::new();
+@@ -331,6 +348,7 @@ mod tests {
+             Some(|row: &Row| row.0),
+             &[0],
+             Some(|row: &Row, _| i64::from(row.0)),
++            Some(|row: &Row| (PgType::OID, row.0)),
+             7,
+         );
+         assert_eq!(by_oid.len(), 3);
+@@ -341,7 +359,7 @@ mod tests {
+         assert_eq!(by_oid.find(-20), None);
+         assert_eq!(by_oid.find(i64::from(u32::MAX) + 21), None);
+ 
+-        let by_position = CatalogRows::new(&ROWS, None, &[], None, 7);
++        let by_position = CatalogRows::new(&ROWS, None, &[], None, None, 7);
+         assert_eq!(by_position.find(1), Some(0));
+         assert_eq!(by_position.find(3), Some(2));
+         assert_eq!(by_position.find(0), None);
+@@ -358,4 +376,19 @@ mod tests {
+         by_oid.row(2, &mut out);
+         assert_eq!(out, [Cell::Integer(30)]);
+     }
++
++    #[test]
++    fn a_row_is_pinned_when_its_object_is() {
++        static OBJECTS: [Row; 2] = [Row(16), Row(crate::FIRST_UNPINNED_OBJECT_ID)];
++        let rows = CatalogRows::new(
++            &OBJECTS,
++            None,
++            &[],
++            None,
++            Some(|row: &Row| (PgType::OID, row.0)),
++            7,
++        );
++        assert!(rows.is_pinned(0));
++        assert!(!rows.is_pinned(1));
++    }
+ }
+```
+
+**File**: `postgres/catalog/src/generated.rs` (modified, +91/-64)
+```diff
+@@ -5,8 +5,35 @@
+ 
+ use crate::builtin_rows::{put, Array, CatalogRow, CatalogRows, Vector};
+ use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog, RowSink};
++use crate::pinned::PinRule;
+ use crate::Oid;
+ 
++/// PostgreSQL's `FirstGenbkiObjectId`: `genbki.pl` gives the oids from here
++/// on to the rows that have no oid in the catalog data files. A smaller oid
++/// is written by hand and is the same in each release.
++pub const FIRST_GENBKI_OBJECT_ID: Oid = 10000;
++
++/// PostgreSQL's `FirstUnpinnedObjectId`: `initdb` gives the oids from here
++/// on to the objects that it makes after the objects that the system needs.
++pub const FIRST_UNPINNED_OBJECT_ID: Oid = 12000;
++
++/// PostgreSQL's `FirstNormalObjectId`: the first oid of an object that a
++/// statement creates.
++pub const FIRST_NORMAL_OBJECT_ID: Oid = 16384;
++
++/// PostgreSQL's `PG_PUBLIC_NAMESPACE`: the oid of the schema `public`.
++pub const PG_PUBLIC_NAMESPACE: Oid = 2200;
++
++/// The rule that says which objects are pinned, with the oids of this
++/// release of PostgreSQL.
++pub const PIN_RULE: PinRule = PinRule {
++    first_unpinned_object_id: FIRST_UNPINNED_OBJECT_ID,
++    large_object_catalog: 2613,
++    namespace_catalog: 2615,
++    public_namespace: PG_PUBLIC_NAMESPACE,
++    database_catalog: 1262,
++};
++
+ /// A row of `pg_aggregate`.
+ #[derive(Debug, Clone, Copy, PartialEq)]
+ pub struct PgAggregate {
+@@ -227,7 +254,7 @@ pub const PG_AGGREGATE_CATALOG: BuiltinCatalog = BuiltinCatalog {
+     oid: 2600,
+     create_sql: PgAggregate::CREATE_SQL,
+     index_sql: PgAggregate::INDEX_SQL,
+-    rows: &CatalogRows::new(&PG_AGGREGATE, None, &[0], Some(|row, column| match column { 0 => i64::from(row.aggfnoid), _ => unreachable!("the key has 1 columns") }), 0x34fb32c2),
++    rows: &CatalogRows::new(&PG_AGGREGATE, None, &[0], Some(|row, column| match column { 0 => i64::from(row.aggfnoid), _ => unreachable!("the key has 1 columns") }), Some(|row| (<PgProc as CatalogTable>::OID, row.aggfnoid)), 0x34fb32c2),
+ };
+ 
+ impl CatalogTable for PgAggregate {
+@@ -285,7 +312,7 @@ pub const PG_AM_CATALOG: BuiltinCatalog = BuiltinCatalog {
+     oid: 2601,
+     create_sql: PgAm::CREATE_SQL,
+     index_sql: PgAm::INDEX_SQL,
+-    rows: &CatalogRows::new(&PG_AM, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), 0xc29f9c3b),
++    rows: &CatalogRows::new(&PG_AM, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), Some(|row| (<PgAm as CatalogTable>::OID, row.oid)), 0xc29f9c3b),
+ };
+ 
+ impl CatalogTable for PgAm {
+@@ -1287,7 +1314,7 @@ pub const PG_AMOP_CATALOG: BuiltinCatalog = BuiltinCatalog {
+     oid: 2602,
+     create_sql: PgAmop::CREATE_SQL,
+     index_sql: PgAmop::INDEX_SQL,
+-    rows: &CatalogRows::new(&PG_AMOP, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), 0xbc70c4ad),
++    rows: &CatalogRows::new(&PG_AMOP, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), Some(|row| (<PgAmop as CatalogTable>::OID, row.oid)), 0xbc70c4ad),
+ };
+ 
+ impl CatalogTable for PgAmop {
+@@ -2054,7 +2081,7 @@ pub const PG_AMPROC_CATALOG: BuiltinCatalog = BuiltinCatalog {
+     oid: 2603,
+     create_sql: PgAmproc::CREATE_SQL,
+     index_sql: PgAmproc::INDEX_SQL,
+-    rows: &CatalogRows::new(&PG_AMPROC, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), 0xf628c125),
++    rows: &CatalogRows::new(&PG_AMPROC, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), Some(|row| (<PgAmproc as CatalogTable>::OID, row.oid)), 0xf628c125),
+ };
+ 
+ impl CatalogTable for PgAmproc {
+@@ -2105,7 +2132,7 @@ pub const PG_ATTRDEF_CATALOG: BuiltinCatalog = BuiltinCatalog {
+     oid: 2604,
+     create_sql: PgAttrdef::CREATE_SQL,
+     index_sql: PgAttrdef::INDEX_SQL,
+-    rows: &CatalogRows::new(&PG_ATTRDEF, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), 0xa105d3c2),
++    rows: &CatalogRows::new(&PG_ATTRDEF, Some(|row| row.oid), &[0], Some(|row, column| match column { 0 => i64::from(row.oid), _ => unreachable!("the key has 1 columns") }), Some(|row| (<PgAttrdef as CatalogTable>::OID, row.oid)), 0xa105d3c2),
+ };
+ 
+ impl CatalogTable for PgAttrdef {
+@@ -5334,7 +5361,7 @@ pub const PG_ATTRIBUTE_CATALOG: BuiltinCatalog = BuiltinCatalog {
+     oid: 1249,
+     create_sql: PgAttribute::CREATE_SQL,
+     index_sql: PgAttribute::INDEX_SQL,
+-    rows: &CatalogRows::new(&PG_ATTRIBUTE, None, &[0, 4], Some(|row, column| match column { 0 => i64::from(row.attrelid), 1 => i64::from(row.attnum), _ => unreachable!("the key has 2 columns") }), 0x46724f0f),
++    ro
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13339** (2026-12-08): postgres: keep a dot in a name out of the split of a sequence name (@glommer)
-- **PR #13329** (2026-12-08): agents: require an explicit Dialect method in each dialect (@pedrocarlo)
-- **PR #13327** (2026-12-08): core, postgres: let the dialect choose how names compare (@glommer)
-- **PR #13321** (2026-12-08): core: move the storage of the namespaces to the catalog of the dialect (@pedrocarlo)
-- **PR #13318** (2026-12-07): sync: apply remote column type changes in a schema refresh (@sivukhin)
-- **PR #13315** (2026-12-07): core/translate/optimizer: plan the access method of a table from one struct (@LeMikaelF)
+- **PR #13420** (2026-12-09): postgres: test the text of a json boolean through ->> and #>> (@glommer)
+- **PR #13419** (2026-12-09): core, postgres: add a strict typing mode that refuses untyped parts (@jussisaurio)
+- **PR #13407** (2026-12-08): postgres/catalog: say which rows a statement can write (@pedrocarlo)
+- **PR #13404** (2026-12-08): core/json: check JSONB with methods of a JsonbValidator type (@LeMikaelF)
+- **PR #13389** (2026-12-09): postgres/frontend: type each typeable operator of an expression (@jussisaurio)
+- **PR #13388** (2026-12-09): postgres: refuse a cast to an unknown type with 42704 (@glommer)
 
 ---
 
@@ -1587,42 +2321,59 @@ Claude-Session: https://claude.ai/code/session_019cgs5YtmxqWQL88QYnZrnB
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'agents: require an explicit Dialect method in each dialect' from Pedro Mu
+## X. Merge 'postgres/catalog: say which built-in rows are pinned' from Pedro Muniz
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `postgres/catalog/generator/src/emit.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `067371d1`: Merge 'agents: require an explicit Dialect method in each dialect' from Pedro Muniz. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `afa4016a`: Merge 'postgres/catalog: say which built-in rows are pinned' from Pedro Muniz. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `postgres/catalog/generator/src/emit.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  method to the `Dialect` trait in `core/dialect/`. A method that accepts or refuses a
-  `bool`. Methods of `Dialect` and `DialectChecks` have no default implementations and
-  no fallbacks: declare a new method without a body, and implement it explicitly in
-  every dialect, so that each dialect decides it. The defaults that `Dialect` still has
-  are older; do not copy them. `scripts/lint/run.sh` refuses a default in
-  `DialectChecks` and a `Dialect` default that only returns `Ok(())`. It cannot see a
-  check written as a `bool`.
+use crate::table::{ObjectCatalog, Table};
+use crate::pinned::PinRule;
+    // The catalog and the oid of the object of a row, for the pin rule.
+    let object = match table.object {
+        None => "None".to_string(),
+        Some(object) => {
+            let catalog = match object.catalog {
+                ObjectCatalog::Own => format!("<{struct_name} as CatalogTable>::OID"),
+                ObjectCatalog::Named(name) => {
+                    format!("<{} as CatalogTable>::OID", self::struct_name(name))
+                }
+                ObjectCatalog::Column(column) => format!("row.{column}"),
+            };
+            format!("Some(|row| ({catalog}, row.{}))", object.oid_column)
+        }
+    };
+    rows: &CatalogRows::new(&{table_name}, {oid}, &[{key_columns}], {key_value}, {object}, {version:#010x}),
+        let bki = "create pg_ts_config_map 3603\n (\n mapcfg = oid ,\n mapname = name\n )\n\
+                   open pg_ts_config_map\ninsert ( 1 b )\ninsert ( 2 a )\nclose pg_ts_config_map\n\
+                   declare unique index pg_ts_config_map_index 3609 on pg_ts_config_map using btree(mapname name_ops)\n";
+        let first = code.find("mapname: \"b\"").unwrap();
+        let
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  method to the `Dialect` trait in `core/dialect/`. The default implementation
-  matches SQLite. `PostgresDialect` overrides it. A method that accepts or refuses a
-  `bool`. `DialectChecks` has no defaults, so each dialect decides each check.
-  `scripts/lint/run.sh` refuses a default in `DialectChecks` and a `Dialect` default
-  that only returns `Ok(())`. It cannot see a check written as a `bool`. The role and
-  privilege methods of `Dialect` are older and still have defaults; do not copy them.
+use crate::table::Table;
+    rows: &CatalogRows::new(&{table_name}, {oid}, &[{key_columns}], {key_value}, {version:#010x}),
+        let bki = "create pg_ts_dict 3600\n (\n dictname = name ,\n dictowner = oid\n )\n\
+                   open pg_ts_dict\ninsert ( b 1 )\ninsert ( a 2 )\nclose pg_ts_dict\n\
+                   declare unique index pg_ts_dict_name_index 3604 on pg_ts_dict using btree(dictname name_ops)\n";
+        let first = code.find("dictname: \"b\"").unwrap();
+        let second = code.find("dictname: \"a\"").unwrap();
+        assert!(code.contains("None, &[], None,"), "{code}");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `067371d1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `afa4016a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

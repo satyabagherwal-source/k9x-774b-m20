@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "dc4bae36",
+    "sourceVersion": "af7e2817",
     "license": "Apache-2.0",
-    "contentHash": "67af025aabddb634d357b72fe9e45cf94c2c57870870bec01d0fea77c76233d4",
-    "lastHarvestedAt": "2026-12-07T17:40:24.224Z",
+    "contentHash": "bd48405d3560537923bdfc910ee218e359ec648696c86cf3c1f720a7010a334d",
+    "lastHarvestedAt": "2026-12-09T06:26:08.014Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "3f13cf79",
+    "sourceVersion": "dbe00de7",
     "license": "BSD-3-Clause",
-    "contentHash": "5c9ccad71660a1b2b9a6e3dc51f5a6db294cf6005e49cba68cbf82c17579cdca",
-    "lastHarvestedAt": "2026-12-09T01:07:59.672Z",
+    "contentHash": "30535d932a426e250035ba4a5d208631c8a647d14bfe58a6a2758318a46a094f",
+    "lastHarvestedAt": "2026-12-09T06:26:17.870Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "b5910e5e",
+    "sourceVersion": "8f29360f",
     "license": "MIT",
-    "contentHash": "a93c23f3ed37998a840319806dfdf8383e672f4157b6c7eedfab9a07b99d948d",
-    "lastHarvestedAt": "2026-12-08T04:49:08.497Z",
+    "contentHash": "7547f8010f8fc6c29d7b8f71c1e66a44e1d4cde49318144620c2739a4d6a2228",
+    "lastHarvestedAt": "2026-12-09T06:26:21.607Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -12513,10 +12513,10 @@
     "repository": "lingyired/status-trio",
     "platform": "github",
     "sourceUrl": "https://github.com/lingyired/status-trio",
-    "sourceVersion": "cc99c129",
+    "sourceVersion": "36d0b1e0",
     "license": "Apache-2.0",
-    "contentHash": "c32c10e0c7edacd3a0988c403af6b119b1d869ae20290758503900e1bdd3b81b",
-    "lastHarvestedAt": "2026-12-06T05:01:20.618Z",
+    "contentHash": "74dafaa7b6f1f5fd9b0edb8757fafaa64b607f0a0e416d9e88a5cf2f61d75031",
+    "lastHarvestedAt": "2026-12-09T06:26:13.781Z",
     "learningId": "learn-github-lingyired-status-trio"
   },
   "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf": {
@@ -12825,8 +12825,8 @@
     "sourceUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted",
     "sourceVersion": "hf-harness-hub-qwen3.8-27b-pi-adapted",
     "license": "Open-Source",
-    "contentHash": "80aa2ca0762aa17efb3553e380acab6344a091ed0d65ca7c8f40bd4a94faf14c",
-    "lastHarvestedAt": "2026-12-04T16:57:27.873Z",
+    "contentHash": "1626c505ff1b71721cfab327c851fdf0ed5f29bf1192b9cf69f971f1f7273996",
+    "lastHarvestedAt": "2026-12-09T06:26:05.134Z",
     "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted"
   },
   "hf-apple-fastframes-l": {

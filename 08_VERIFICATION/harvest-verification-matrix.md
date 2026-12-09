@@ -17398,3 +17398,8 @@
 | `CYCLE-20261209-G6GS` | `2026-12-09T06:14:04.732Z` | `MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md` | Yes (`b3e0afb3...`) |
 | `CYCLE-20261209-GCNN` | `2026-12-09T06:14:12.755Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13065` | Yes (`69fd4750...`) |
 | `CYCLE-20261209-GFQ9` | `2026-12-09T06:14:16.737Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13066` | Yes (`a2ae92ff...`) |
+| `CYCLE-20261209-VMBS` | `2026-12-09T06:26:05.128Z` | `harness-hub/Qwen3.8-27B-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-pi-adapted-learnings.md` | Yes (`1626c505...`) |
+| `CYCLE-20261209-VOJS` | `2026-12-09T06:26:08.008Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13067` | Yes (`bd48405d...`) |
+| `CYCLE-20261209-VSZX` | `2026-12-09T06:26:13.773Z` | `lingyired/status-trio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13068` | Yes (`74dafaa7...`) |
+| `CYCLE-20261209-VW5K` | `2026-12-09T06:26:17.864Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13069` | Yes (`30535d93...`) |
+| `CYCLE-20261209-VZ1E` | `2026-12-09T06:26:21.602Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13070` | Yes (`7547f801...`) |

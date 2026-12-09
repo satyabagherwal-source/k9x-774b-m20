@@ -4,22 +4,22 @@
 {
   "source_repository": "lingyired/status-trio",
   "source_url": "https://github.com/lingyired/status-trio",
-  "source_version": "cc99c129",
+  "source_version": "36d0b1e0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-06T05:01:20.918Z",
+  "timestamp": "2026-12-09T06:26:14.255Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lingyired-status-trio",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lingyired/status-trio](https://github.com/lingyired/status-trio) (Revision: `cc99c129`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T05:01:20.918Z`  
+> **Provenance**: Harvested from [lingyired/status-trio](https://github.com/lingyired/status-trio) (Revision: `36d0b1e0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T06:26:14.255Z`  
 > **Learning ID**: `learn-github-lingyired-status-trio`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lingyired/status-trio` (Commit: `cc99c129`)
+- **Target Repository**: `lingyired/status-trio` (Commit: `36d0b1e0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lingyired-status-trio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lingyired/status-trio](https://github.com/lingyired/status-trio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:01:18.936Z  
+> **Harvest Timestamp**: 2026-12-09T06:26:11.883Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Status Trio — a native macOS app that combines Wi-Fi, battery, and volume into one compact, configurable status icon for the menu bar, the Dock, or both, inspired by the iPhone Duo combined status bar.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2280 stars
+- **Stars / Engagement**: 2316 stars
 
 ---
 
@@ -495,6 +495,7 @@ final class AppEnvironment {
     let dockChargingAnimationPresenter: (any DockChargingAnimationPresenting)?
     let dockVisibilityMonitor: (any DockVisibilityMonitoring)?
     let telemetryReporter: any TelemetryReporting
+    let legacyChargeLimit: LegacyChargeLimitController?
     let bluetoothAudioIconOverrideSynchronizer = BluetoothAudioIconOverrideSynchronizer()
     private let bluetoothProfilerCache: BluetoothProfilerReportCache
     private let bluetoothNearbyBatteryOptOutSynchronizer = BluetoothNearbyBatteryOptOutSynchronizer()
@@ -546,7 +547,8 @@ final class AppEnvironment {
         bluetoothProfilerCache: BluetoothProfilerReportCache = .shared,
         previewResourceLifecycle: PreviewResourceLifecycle? = nil,
         backgroundUITesting: BackgroundUITestingConfiguration = .disabled,
-        localIconPluginRuntime: LocalIconPluginRuntime = LocalIconPluginRuntime(directories: { [] })
+        localIconPluginRuntime: LocalIconPluginRuntime = LocalIconPluginRuntime(directories: { [] }),
+        legacyChargeLimit: LegacyChargeLimitController? = nil
     ) {
         self.store = store
         self.settings = settings
@@ -565,6 +567,7 @@ final class AppEnvironment {
         self.dockChargingAnimationPresenter = dockChargingAnimationPresenter
         self.dockVisibilityMonitor = dockVisibilityMonitor
         self.telemetryReporter = telemetryReporter
+        self.legacyChargeLimit = legacyChargeLimit
         self.memoryPressureMonitor = memoryPressureMonitor ?? MemoryPressureMonitor()
         self.bluetoothProfilerCache = bluetoothProfilerCache
         self.previewResourceLifecycle = previewResourceLifecycle ?? PreviewResourceLifecycle()
@@ -650,35 +653,27 @@ final class AppEnvironment {
         store.bindExternalVolumeSettings(settings)
         store.bindExternalBrightnessSettings(settings)
         store.start()
+        legacyChargeLimit?.onHelperDemandChanged = { required in
+            if required {
+                PrivilegedHelperManager.shared.ensureSharedHelperRegistered()
+            } else {
+                PrivilegedHelperManager.shared.releaseSharedHelperDemand()
+            }
+        }
+        // A legacy charge command can change the charging state without an IOPS
+        // notification; refresh the battery snapshot so the panel subtitle
+        // (charging vs "已连接电源") updates promptly.
+        legacyChargeLimit?.onCommandCompleted = { [weak self] in
+            self?.store.refreshBatteryBurst()
+        }
+        legacyChargeLimit?.start(
+            batteries: store.$snapshot.dropFirst().map { $0.battery }
+                .removeDuplicates().eraseToAnyPublisher()
+        )
         let menuBarRuntime = MenuBarInstancesRuntime(
             store: store,
             settings: settings,
-            statusBarController: statusBarController,
-            localization: localization,
-            openSettings: { [weak self] in
-                self?.settingsWindowController.show()
-            },
-            openMenuBarInstanceSettings: { [weak self] id in
-                self?.settingsWindowController.show(section: .menuBarInstances, menuBarInstanceID: id)
-            }
-        )
-        menuBarRuntime.start()
-        menuBarInstancesRuntime = menuBarRuntime
-        telemetryReporter.start()
-    }
-
-    func stop() {
-        menuBarInstancesRuntime?.stop()
-        settings.flushPendingPersists()
-        memoryPressureMonitor.stop()
-        memoryPressureMonitor.onPressure = nil
-        telemetryReporter.stop()
-        globalShortcutController?.stop()
-        chargingEffectClock.stop()
-        statusBarController.visibilityDidChange = nil
-        stopPreviewResourceLifecycle()
-        appIconController.dockChargingAnimationEligibilityDidChange = nil
-        appIconContr
+            statusBarController: 
 ```
 
 ### Core Architecture Module: `Sources/StatusTrioCore/App/AppIconController.swift`
@@ -1411,625 +1406,828 @@ final class CarbonHotKeyBackend: GlobalShortcutRegistering {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `db13cc70` (2026-12-03)
-**Commit Message**: fix(quick-actions): sync appearance switches and rename the tile to Dark Mode
+### Incident Patch 1: `64277fcc` (2026-12-08)
+**Commit Message**: fix(sensors): use iSMC M3 GPU pairs and M3 Base Tp/Te triplets
 
-- re-broadcast AppleInterfaceThemeChangedNotification after a write and
-  re-read once before reporting a failure, so a slow system settle no
-  longer rolls the tile back while the system has already moved
-- draw the appearance tile with a neutral contrast wash instead of indigo
-- rename the action to Dark Mode, with On / Off / Automatic in its
-  context menu, across all 12 languages
+M3 Pro/Max GPU was averaging Tf* Fabric blocks instead of GPU clusters.
+Switch to iSMC's 21 Tg* pairs (same GPU number = probe+max), take the
+maximum per pair and stop probing Tf*. M3 Base GPU keeps its six measured
+Tg pairs and now takes the max per pair instead of the mean.
 
-**File**: `Sources/StatusTrioCore/Monitoring/SystemAppearanceController.swift` (modified, +46/-8)
+M3 Base CPU was using Stats' 4 E probes + 12 Tf* fabric keys; on Mac15,12
+most Tf keys are absent. Replace them with iSMC's two E triplets and
+sixteen P triplets, maximum per group, and mark the plan candidate until
+a Mac15,12/13 load dump confirms it.
+
+Update the tests for the new group counts, pair maxima and M3 Air replay;
+the M3 Max live read still returns a GPU value from the Tg pairs. M2/M4
+per-SKU tables and the 40.0 C die fallback remain pending target dumps.
+
+**File**: `Sources/StatusTrioCore/Monitoring/SensorCapabilityCatalog.swift` (modified, +45/-29)
 ```diff
-@@ -13,6 +13,11 @@ enum SystemAppearanceMode: String, CaseIterable, Identifiable, Sendable {
-     case automatic
- 
-     var id: Self { self }
-+
-+    /// Right-click menu order: the on/off switch first, then the policy. The
-+    /// tile presents the action as "Dark Mode", so Dark reads as On and Light
-+    /// as Off; Automatic only changes what happens over time.
-+    static let menuOrder: [SystemAppearanceMode] = [.dark, .light, .automatic]
- }
- 
- struct SystemAppearanceSnapshot: Equatable, Sendable {
-@@ -94,13 +99,31 @@ final class SkyLightAppearanceAccess: SystemAppearanceAccessing {
-         // manual choice first pins the policy to manual.
-         setAutomaticFunction(false)
-         setDarkFunction(dark)
--        return read() == SystemAppearanceSnapshot(isDark: dark, isAutomatic: false)
-+        let applied = read() == SystemAppearanceSnapshot(isDark: dark, isAutomatic: false)
-+        Self.reannounceThemeChange()
-+        return applied
+@@ -424,20 +424,34 @@ struct SensorCapabilityCatalog: Equatable, Sendable {
+         ]
+         let gpuGroups = gpuPairs.map { id, keys in
+             group(id, .gpuCluster, keys: keys, evidence: .communityMapped,
+-                  reference: "Mac15,12 M3 Air owner dump: all 12 Tg* readable, second probe +4.40 °C; pair representative not load-verified")
++                  reference: "Mac15,12 M3 Air owner dump: all 12 Tg* readable, second probe +4.40 °C; pair = probe+max, take the max",
++                  aggregation: .maximum)
++        }
++        // iSMC's M3 Base layout: 16 P-core triplets for the four P cores, and
++        // two E clusters (Te04/05/06, Te0K/0L/0M). Stats' Tf* CPU table is a
++        // fabric block and most of it is absent on Mac15,12.
++        let performanceTriplets = [
++            ["Tp00", "Tp01", "Tp02"], ["Tp04", "Tp05", "Tp06"],
++            ["Tp08", "Tp09", "Tp0A"], ["Tp0C", "Tp0D", "Tp0E"],
++            ["Tp0G", "Tp0H", "Tp0I"], ["Tp0K", "Tp0L", "Tp0M"],
++            ["Tp0O", "Tp0P", "Tp0Q"], ["Tp0S", "Tp0T", "Tp0U"],
++            ["Tp0W", "Tp0X", "Tp0Y"], ["Tp0a", "Tp0b", "Tp0c"],
++            ["Tp0e", "Tp0f", "Tp0g"], ["Tp0i", "Tp0j", "Tp0k"],
++            ["Tp0m", "Tp0n", "Tp0o"], ["Tp0q", "Tp0r", "Tp0s"],
++            ["Tp0u", "Tp0v", "Tp0w"], ["Tp0y", "Tp0z", "Tp10"]
++        ]
++        let efficiencyTriplets = [["Te04", "Te05", "Te06"], ["Te0K", "Te0L", "Te0M"]]
++        let cpuGroups = (efficiencyTriplets + performanceTriplets).enumerated().map { index, keys in
++            group("m3-base-\(index)", .cpuCore, keys: keys, evidence: .candidate,
++                  reference: "iSMC M3 Base (Mac15,13 dump): E triplets + 16 P triplets; target SKU not loaded-tested here",
++                  aggregation: .maximum)
+         }
+-        let cpuKeys = ["Te05", "Te0L", "Te0P", "Te0S",
+-                       "Tf04", "Tf09", "Tf0A", "Tf0B", "Tf0D", "Tf0E",
+-                       "Tf44", "Tf49", "Tf4A", "Tf4B", "Tf4D", "Tf4E"]
+         return SensorCapabilityCatalog(
+             identity: identity,
+-            cpuPlan: plan(.cpuCore,
+-                          singleKeyGroups(.cpuCore, keys: cpuKeys, evidence: .candidate,
+-                                          reference: "Existing M3 CPU table; Te05 verified on Mac15,12"),
+-                          evidence: .candidate,
+-                          notes: "On Mac15,12 only Te05 has been confirmed; the Tf* CPU fabric keys may be absent. The M3 base Tp* P-core layout is documented by iSMC but not loaded-tested here."),
++            cpuPlan: plan(.cpuCore, cpuGroups, evidence: .candidate,
++                          notes: "iSMC M3 Base layout; every group is a probe A/B/max triplet and contributes its maximum. Tf* fabric keys are not CPU and are not probed. Still needs a Mac15,12/13 load dump before claiming verified."),
+             gpuPlan: plan(.gpuCluster, gpuGroups, evidence: .communityMapped,
+-                          notes: "Six Tg* probe pairs from the M3 Air dump; each pair is one GPU zone. Readability is measured, but which probe best represents the zone still needs a loaded comparison. Tf14/Tf18/Tf19/Tf1A/Tf24/Tf28/Tf29/Tf2A are KEY_INFO_FAILED on this SKU and are not probed."),
++                          notes: "Six Tg* probe pairs from the M3 Air dump; each pair is one GPU zone and contributes its max. Tf14/Tf18/Tf19/Tf1A/Tf24/Tf28/Tf29/Tf2A are KEY_INFO_FAILED on this SKU and are not probed."),
+             batteryTemperatureKeys: ["TB0T", "TB1T", "TB2T"]
+         )
+     }
+@@ -465,30 +479,32 @@ struct SensorCapabilityCatalog: Equatable, Sendable {
+                   reference: "iSMC M3 Pro/Max triplet (probe A/B/max); Mac15,9 idle+load measurement",
+                   aggregation: .maximum)
+         }
+-        let gpuKeys = ["Tf14", "Tf18", "Tf19", "Tf1A", "Tf24", "Tf28", "Tf29", "Tf2A"]
+-        // M3 Max Mac15,9 measured Tf04/Tf14 as flt and working. Keep Tf* as the
+-        // primary path; the iSMC Tg* pairs are a fallback for SKUs that do not
+-        // expose the fabric keys.
+-        let fallbackPairs = [
+-            group("gpu-fallback-0C-0D", .gpuCluster, keys: ["Tg0C", "Tg0D"],
+-                  evidence: .communityMapped, reference: "iSMC M3 GPU pairs"),
+-            group("gpu-fallback-0K-0L", .gpuCluster, keys: ["Tg0K", "Tg0L"],
+-                  evidence: .communityMapped, reference: "iSMC M3 GPU pairs"),
+-            group("gpu-fallback-0U-0V", .gpuCluster, keys: ["Tg0U", "Tg0V"],
+-                  evidence: .communityMapped, reference: "iSMC M3 Pro GPU pairs"),
+-            group("gpu-fallback-0u-0v", .gpuCluster, keys: ["Tg0u", "Tg0v"],
+-                  evidence: .communityMapped, reference: "iSMC M3 Pro GPU pairs")
++        // iSMC's M3 GPU clusters are Tg* pairs; Tf1*/Tf2* are Fabric blocks that
++        // also react to CPU load. Mac15,9 validated the Tg pairs as readable.
++        let gpuPairs: [(String, [String])] = [
++            ("gpu-04-05", ["Tg04", "Tg05"]), ("gpu-0C-0D", ["Tg0C", "
+```
+
+**File**: `Tests/StatusTrioCoreTests/HardwareReaderTests.swift` (modified, +10/-6)
+```diff
+@@ -97,7 +97,7 @@ final class HardwareReaderTests: XCTestCase {
+         var keys: [String] = []
+         let reading = SensorSMCReader.read(platform: .appleSilicon("Apple M3 Max"), includeTemperature: true, includeGPUTemperature: true, includeFans: true, at: start) { key in
+             keys.append(key)
+-            return ["Te05": 60, "Tp04": 80, "Tf14": 100, "FNum": 2,
++            return ["Te05": 60, "Tp04": 80, "Tg0C": 90, "Tg0D": 100, "FNum": 2,
+                     "F0Ac": 3_000, "F0Mn": 1_000, "F0Mx": 5_349,
+                     "F1Ac": 3_500, "F1Mn": 1_000, "F1Mx": 6_000][key]
+         }
+@@ -232,11 +232,11 @@ final class HardwareReaderTests: XCTestCase {
+         var keys: [String] = []
+         let reading = SensorSMCReader.read(platform: .appleSilicon("Apple M3 Max"), includeTemperature: false, includeGPUTemperature: true, includeFans: false, at: start) { key in
+             keys.append(key)
+-            return key == "Tf14" ? 55 : nil
++            return key == "Tg04" ? 55 : nil
+         }
+         XCTAssertNil(reading.cpuTemperature)
+         XCTAssertEqual(reading.gpuTemperature, 55)
+-        XCTAssertEqual(keys.count, 8)
++        XCTAssertEqual(keys.count, 42, "21 Tg* pairs are probed as 42 keys")
+         XCTAssertFalse(keys.contains("Te05"))
+         XCTAssertFalse(keys.contains("Tf04"))
+         XCTAssertFalse(keys.contains("FNum"))
+@@ -336,7 +336,11 @@ final class HardwareReaderTests: XCTestCase {
+             return tgValues[key]
+         }
+         XCTAssertEqual(reading.cpuTemperature ?? 0, 43.59, accuracy: 0.0001)
+-        let expectedGPU = tgValues.values.reduce(0, +) / Double(tgValues.count)
++        // Each Tg pair is one GPU zone and contributes its max (the second key).
++        let pairs = [("Tg0O", "Tg0P"), ("Tg0C", "Tg0D"), ("Tg0W", "Tg0X"),
++                     ("Tg0a", "Tg0b"), ("Tg0i", "Tg0j"), ("Tg0u", "Tg0v")]
++        let pairMaxima = pairs.map { max(tgValues[$0.0] ?? 0, tgValues[$0.1] ?? 0) }
++        let expectedGPU = pairMaxima.reduce(0, +) / Double(pairMaxima.count)
+         XCTAssertEqual(reading.gpuTemperature ?? 0, expectedGPU, accuracy: 0.0001)
+         XCTAssertNotNil(reading.gpuTemperature, "M3 Air GPU must not be empty")
+         XCTAssertTrue(keys.contains("Tg0O"))
+@@ -355,7 +359,7 @@ final class HardwareReaderTests: XCTestCase {
+             first.append(key)
+             if key == "Te05" { return 43.59 }
+             if tg.contains(key) { return 44.0 }
+-            return nil // every Tf* CPU/GPU key fails on Mac15,12
++            return nil // every unmatched CPU/GPU key fails on Mac15,12
+         }
+         var second: [String] = []
+         _ = SensorSMCReader.read(
+@@ -367,7 +371,7 @@ final class HardwareReaderTests: XCTestCase {
+             if tg.contains(key) { return 44.1 }
+             return nil
+         }
+-        XCTAssertEqual(first.count, 28, "first tick probes 16 CPU + 12 GPU candidates")
++        XCTAssertEqual(first.count, 66, "first tick probes 54 CPU + 12 GPU candidates")
+         XCTAssertEqual(second.count, 13, "later ticks read only Te05 + 12 readable Tg keys")
+         XCTAssertFalse(second.contains("Tf14"))
+     }
+```
+
+**File**: `Tests/StatusTrioCoreTests/SensorCapabilityCatalogTests.swift` (modified, +32/-7)
+```diff
+@@ -34,18 +34,42 @@ final class SensorCapabilityCatalogTests: XCTestCase {
+                                   "Tg0a", "Tg0b", "Tg0i", "Tg0j", "Tg0u", "Tg0v"]))
+         XCTAssertFalse(keys.contains("Tf14"))
+         // Each pair is one group; the average cannot count 12 probes as 12 cores.
+-        XCTAssertTrue(catalog.gpuPlan.groups.allSatisfy { $0.definitions.count == 2 })
++        XCTAssertTrue(catalog.gpuPlan.groups.allSatisfy {
++            $0.definitions.count == 2 && $0.aggregation == .maximum
++        }, "a pair is probe+max and contributes its maximum")
      }
  
-     func setAutomatic(_ automatic: Bool) -> Bool {
-         guard isAvailable, let setAutomaticFunction else { return false }
-         setAutomaticFunction(automatic)
--        return read()?.isAutomatic == automatic
-+        let applied = read()?.isAutomatic == automatic
-+        Self.reannounceThemeChange()
-+        return applied
+-    func testM3ProMaxDoesNotReuseM3BaseGPUPlan() {
++    func testM3ProMaxGPUsesISMCGpuPairsNotTfFabric() {
+         for name in ["Apple M3 Pro", "Apple M3 Max"] {
+             let catalog = SensorCapabilityCatalog.catalog(for: MachineIdentity(chipName: name))
+-            XCTAssertTrue(catalog.gpuPlan.keys.contains("Tf14"))
+-            XCTAssertFalse(catalog.gpuPlan.keys.contains("Tg0O"))
+-            XCTAssertFalse(catalog.gpuPlan.fallbackGroups.isEmpty, "Tg* is only a fallback on Pro/Max")
++            XCTAssertEqual(catalog.gpuPlan.groups.count, 21, "M3 Pro/Max has up to 21 GPU pairs")
++            XCTAssertTrue(catalog.gpuPlan.keys.contains("Tg04"))
++            XCTAssertTrue(catalog.gpuPlan.keys.contains("Tg3y"))
++            XCTAssertFalse(catalog.gpuPlan.keys.contains("Tf14"),
++                           "Tf1*/Tf2* are fabric, not GPU clusters")
++            XCTAssertFalse(catalog.gpuPlan.keys.contains("Tg0O"),
++                           "Tg0O/P belongs to the M3 Base plan")
++            XCTAssertTrue(catalog.gpuPlan.fallbackGroups.isEmpty)
++            XCTAssertTrue(catalog.gpuPlan.groups.allSatisfy {
++                $0.definitions.count == 2 && $0.aggregation == .maximum
++            })
+         }
+     }
+ 
++    func testM3BaseCPUsesISMCoreTripletsNotTfFabric() {
++        let catalog = SensorCapabilityCatalog.catalog(for: MachineIdentity(chipName: "Apple M3", modelIdentifier: "Mac15,12"))
++        XCTAssertEqual(catalog.cpuPlan.groups.count, 18, "16 P triplets + 2 E triplets")
++        XCTAssertTrue(catalog.cpuPlan.keys.contains("Tp0y"))
++        XCTAssertTrue(catalog.cpuPlan.keys.contains("Tp10"))
++        XCTAssertTrue(catalog.cpuPlan.keys.contains("Te04"))
++        XCTAssertTrue(catalog.cpuPlan.keys.contains("Te0K"))
++        XCTAssertFalse(catalog.cpuPlan.keys.contains("Tf04"),
++                       "Tf* is a fabric block, not a CPU core")
++        XCTAssertTrue(catalog.cpuPlan.groups.allSatisfy {
++            $0.definitions.count == 3 && $0.aggregation == .maximum
++        })
 +    }
 +
-+    /// Re-broadcasts the system's appearance-change notification after a write.
-+    ///
-+    /// SkyLight does post `AppleInterfaceThemeChangedNotification` itself, but a
-+    /// receiving app that reads `effectiveAppearance` while the bridge is still
-+    /// settling keeps painting the old theme until the *next* change. Posting
-+    /// once more makes those apps re-read the settled value, which is what the
-+    /// Appearance settings pane's own switch effectively does.
-+    private static func reannounceThemeChange() {
-+        DistributedNotificationCenter.default().post(
-+            name: Notification.Name("AppleInterfaceThemeChangedNotification"),
-+            object: nil
-+        )
-     }
- 
-     private static func resolve<T>(_ handle: UnsafeMutableRawPointer, _ name: String) -> T? {
-@@ -119,6 +142,8 @@ final class SystemAppearanceController: ObservableObject {
-     @Published private(set) var lastError: String?
- 
-     private let access: any SystemAppearanceAccessing
-+    /// A re-read that is still waiting for the system to settle after a write.
-+    private var pendingConfirmation: DispatchWorkItem?
- 
-     init(access: any SystemAppearanceAccessing = SkyLightAppearanceAccess()) {
-         self.access = access
-@@ -154,6 +179,8 @@ final class SystemAppearanceController: ObservableObject {
-             refresh()
-             return
+     func testM3ProMaxCPUUsesISMCGroupsNotFabricBlocks() {
+         let pro = SensorCapabilityCatalog.catalog(for: MachineIdentity(chipName: "Apple M3 Pro"))
+         let max = SensorCapabilityCatalog.catalog(for: MachineIdentity(chipName: "Apple M3 Max"))
+@@ -57,8 +81,9 @@ final class SensorCapabilityCatalogTests: XCTestCase {
+             XCTAssertTrue(catalog.cpuPlan.keys.contains("Te04"))
+             XCTAssertFalse(catalog.cpuPlan.keys.contains("Tf04"),
+                            "Tf* is a fabric block, not a CPU core")
+-            XCTAssertTrue(catalog.cpuPlan.groups.allSatisfy { $0.definitions.count == 3 },
+-                          "every group is one A/B/max triplet")
++            XCTAssertTrue(catalog.cpuPlan.groups.allSatisfy {
++                $0.definitions.count == 3 && $0.aggregation == .maximum
++            }, "every group is one A/B/max triplet and contributes its maximum")
          }
-+        pendingConfirmation?.cancel()
-+        pendingConfirmation = nil
-         isApplying = true
-         lastError = nil
-         let applied: Bool
-@@ -164,12 +191,23 @@ final class SystemAppearanceController: ObservableObject {
-             applied = access.setDark(mode == .dark)
-         }
-         snapshot = access.read()
--        if !applied || snapshot?.mode != mode {
--            // Never leave a fabricated switch state: re-read whichever theme the
--            // system actually settled on and surface the failure.
--            snapshot = access.read()
--            lastError = "The system appearance did not change."
-+        guard !applied || snapshot?.mode != mode else {
-+            isApplying = false
-+            return
-+        }
-+        // The system can apply the write a beat after the bridge reads it back.
-+        // Re-read once before reporting a failure, otherwise the tile rolls
-+        // back to the old theme while the system has already moved on.
-+        let work = DispatchWorkItem { [weak self] in
-+            guard let self else { return }
-+            self.pendingConfirmation = nil
-+            self.snapshot = self.access.read()
-+            if self.snapshot?.mode != mode {
-+                self.lastError = "The system appearance did not change."
-+            }
-+            self.isApplying = false
-         }
--        isApplying = false
-+        pendingConfirmation = work
-+        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(150), execute: work)
-     }
- }
+         XCTAssertTrue(pro.cpuPlan.keys.contains("Te0G"), "M3 Pro E triplet 2")
+         XCTAssertFalse(max.cpuPlan.keys.contains("Te0G"))
 ```
 
-**File**: `Sources/StatusTrioCore/Resources/ar.lproj/Localizable.strings` (modified, +6/-6)
+**File**: `docs/research/sensor-key-cross-check-stats-vs-ismc.md` (modified, +8/-5)
 ```diff
-@@ -1728,16 +1728,16 @@
- "settings.quickActions.list" = "قائمة الإجراءات السريعة";
- "settings.quickActions.listHint" = "حدّد إجراءً لإظهاره في لوحة الحالة. اسحب لإعادة الترتيب.";
- "quickActions.category.system" = "النظام";
--"quickActions.action.appearanceMode" = "المظهر";
--"quickActions.action.appearanceMode.short" = "المظهر";
--"quickActions.action.appearanceMode.description" = "يبدّل النظام بين الفاتح والداكن. انقر بالزر الأيمن لاختيار تلقائي.";
-+"quickActions.action.appearanceMode" = "الوضع الداكن";
-+"quickActions.action.appearanceMode.short" = "الوضع الداكن";
-+"quickActions.action.appearanceMode.description" = "يشغّل وضع النظام الداكن أو يوقفه. انقر بالزر الأيمن لاختيار تلقائي.";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "يقلّل الضوء الأزرق. يتحكم بمفتاح Night Shift في النظام.";
--"quickActions.appearance.light" = "فاتح";
--"quickActions.appearance.dark" = "داكن";
-+"quickActions.appearance.light" = "إيقاف";
-+"quickActions.appearance.dark" = "تشغيل";
- "quickActions.appearance.automatic" = "تلقائي";
--"quickActions.tile.helpAppearance" = "النقر الأيسر يبدّل الفاتح/الداكن · النقر الأيمن يختار تلقائي";
-+"quickActions.tile.helpAppearance" = "النقر الأيسر يبدّل الوضع الداكن · النقر الأيمن يختار تلقائي";
- "quickActions.tile.helpNightShift" = "النقر الأيسر يشغّل/يوقف Night Shift.";
- "quickActions.action.lockScreen" = "قفل الشاشة";
- "quickActions.action.lockScreen.short" = "قفل";
+@@ -111,15 +111,18 @@ iSMC 的注释里有逐型号的 dump 和负载对比，这也是这次能把 M3
+ 
+ - `SensorCapabilityCatalog.m3ProMax`：CPU 改为 iSMC 的 E 三元组 + 12 个 P 三元组，每组取 `.maximum`（等价于 iSMC 的 “max” Key），不再平均 `Tf*` Fabric Block。
+ - M3 Pro 用 3 个 E 三元组，M3 Max/Ultra 用 2 个。
+-- 新增/更新测试：M3 Pro/Max 计划结构、42 个 CPU Key 的探测、占位值过滤在每组三元组上仍生效。
+-- 本机 Mac15,9 空载/满载对照：`Tf*` +5–8 °C，`Tp*` +12–20 °C，确认新表跟随 P 核负载。
++- `m3ProMax` GPU：从 `Tf1*/Tf2*` Fabric 改为 iSMC 的 21 对 `Tg*`（同 GPU 编号成对），每组取 `.maximum`；`Tf*` 不再探测。
++- `m3Base` CPU：从 Stats 的 4 E 探针 + 12 `Tf*` 改为 iSMC 的 2 个 E 三元组 + 16 个 P 三元组，每组取 `.maximum`。
++- `m3Base` GPU：六对 `Tg*` 从 `.mean` 改为 `.maximum`（pair = probe+max）。
++- 新增/更新测试：M3 Pro/Max 计划结构、M3 Base CPU 结构、21 对 GPU 的 max 归约、M3 Air 回放/第二拍计数、占位值过滤在每组三元组上仍生效。
++- 本机 Mac15,9 空载/满载对照：`Tf*` +5–8 °C，`Tp*` +12–20 °C，确认新表跟随 P 核负载；M3 Max 上 21 对 `Tg*` 可读。
+ 
+ ## 7. 待改（需要真机 dump 或决策）
+ 
+ 1. **M2 Base / Pro / Max**：按 iSMC SKU 标签拆表；E 用 `Te04–06` 聚合，P 用各自三元组。
+-2. **M3 Base**：换 16 个 P 三元组 + 2 个 E 三元组；需要 Mac15,12/13 的负载 dump 确认 Key 可读性。
+-3. **M4 Base / Pro / Max**：按 iSMC 的三元组拆 base/Pro/Max；Pro 的 `Tp0` 与 `Tp1i` 两个 bank “never both”，需要用 fallback 组覆盖。
+-4. **GPU（M1–M4）**：按 iSMC 的 `Tg*` 成对列表重建；M3 Pro/Max 目前仍用 `Tf1*/Tf2*` Fabric。iSMC、smctemp、Fanny、mectrics 都把 GPU 归到 `Tg*`，方向已经清楚，仍缺 GPU 负载 dump 确认数值。
++2. **M3 Base**：已换 16 个 P 三元组 + 2 个 E 三元组；仍需要 Mac15,12/13 的负载 dump 确认 Key 可读性。
++3. **M4 Base / Pro / Max**：按 iSMC 的三元组拆 base/Pro/Max；Pro 的 `Tp0` 与 `Tp1i` 两个 bank “never both”，需要按 Key 存在性选 bank，不能用“primary 空才 fallback”。
++4. **GPU（M1/M2/M4）**：按 iSMC 的 `Tg*` 成对列表重建；M3 Pro/Max 已改 `Tg*`，仍缺 GPU 负载 dump 确认数值。DeepSeek 清单里 M4 Pro 的“相邻 Key 成对”是错的，iSMC 标的是不同 GPU 编号。
+ 5. **40 °C 哨兵与 die 回退**：Fanny 的做法是直接剔除 40.0，并在全核停核时回退 `TCMb/TCMz`。我们目前接受 40.0、全停核返回 nil；如果要做，需要先在 M3 Max/M4 Pro 上验证 die 传感器的可读性和数值。
+ 
+ 这些改动会改变用户看到的温度数值，建议各自单独验证/验收，不和 #422 的修复混在一起发布。逐型号的“现在 Key / 应改为 Key”完整清单见 [`sensor-key-fix-list.md`](sensor-key-fix-list.md)。
 ```
 
-**File**: `Sources/StatusTrioCore/Resources/de.lproj/Localizable.strings` (modified, +6/-6)
+**File**: `docs/research/sensor-key-fix-list.md` (modified, +8/-6)
 ```diff
-@@ -1728,16 +1728,16 @@
- "settings.quickActions.list" = "Liste der Schnellaktionen";
- "settings.quickActions.listHint" = "Häkchen setzen, um die Aktion im Statusfenster anzuzeigen. Zum Sortieren ziehen.";
- "quickActions.category.system" = "System";
--"quickActions.action.appearanceMode" = "Erscheinungsbild";
--"quickActions.action.appearanceMode.short" = "Erscheinungsbild";
--"quickActions.action.appearanceMode.description" = "Wechselt das System zwischen Hell und Dunkel. Rechtsklick wählt Automatisch.";
-+"quickActions.action.appearanceMode" = "Dunkelmodus";
-+"quickActions.action.appearanceMode.short" = "Dunkelmodus";
-+"quickActions.action.appearanceMode.description" = "Schaltet den Dunkelmodus des Systems ein oder aus. Rechtsklick wählt Automatisch.";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "Reduziert blaues Licht. Steuert den System-Schalter „Night Shift“.";
--"quickActions.appearance.light" = "Hell";
--"quickActions.appearance.dark" = "Dunkel";
-+"quickActions.appearance.light" = "Aus";
-+"quickActions.appearance.dark" = "Ein";
- "quickActions.appearance.automatic" = "Automatisch";
--"quickActions.tile.helpAppearance" = "Linksklick wechselt Hell/Dunkel · Rechtsklick wählt Automatisch";
-+"quickActions.tile.helpAppearance" = "Linksklick schaltet den Dunkelmodus · Rechtsklick wählt Automatisch";
- "quickActions.tile.helpNightShift" = "Linksklick schaltet Night Shift um.";
- "quickActions.action.lockScreen" = "Bildschirm sperren";
- "quickActions.action.lockScreen.short" = "Sperren";
+@@ -4,6 +4,8 @@
+ > 记号：`A/B/C` 是一个三元组（probe A、probe B、max），组内取 `max`；`A/B` 是一对（probe、max），组内取 `max`。
+ > 主要依据：iSMC `src/temp.txt`；旁证：smctemp、Fanny、mectrics、本机 Mac15,9 空载/满载。
+ > 置信度：**高** = 多项目一致或本机实测；**中** = iSMC 单家详细 dump；**待验证** = 需要对应真机。
++>
++> **状态（2026-12-08 实施）**：M3 Pro/Max/Ultra CPU 之前已修；本轮又修了 **M3 Base CPU**、**M3 Pro/Max/Ultra GPU**、**M3 Base GPU 的 pair 归约（max）**。其余条目仍待目标机型 dump 或产品决策。
+ 
+ ## 0. 总表
+ 
+@@ -12,8 +14,8 @@
+ | M1 / Pro / Max / Ultra | 可用（probe B），可选升级 | 单键，可升级成对 | 低 |
+ | M2 Base | **取错**（把第二 P bank 当 E 核） | **取错**（单键，且不是 base 的簇） | 高 |
+ | M2 Pro / Max / Ultra | **部分错**（E 核标签错，缺 E 聚合） | **取错**（单键） | 高 |
+-| M3 Base | **取错**（12 个 `Tf*` 是 Fabric） | 已对（保持） | 高 |
+-| M3 Pro / Max / Ultra | **已修**（iSMC 三元组） | **取错**（`Tf*` 是 Fabric，应换 `Tg*`） | 中 |
++| M3 Base | **已修**（iSMC Tp/Te；待真机复核） | 已对（pair 改 max） | — |
++| M3 Pro / Max / Ultra | **已修**（iSMC 三元组） | **已修**（`Tg*` 成对；待 GPU 负载复核） | — |
+ | M4 Base | **取错**（Stats 混用 SKU） | **取错**（12 个单键） | 中 |
+ | M4 Pro | **取错**（缺 P5–8、含 Fabric） | **取错**（混用 SKU） | 高 |
+ | M4 Max | **取错**（缺 P11–12） | **取错**（缺 Max 簇） | 中 |
+@@ -79,9 +81,9 @@ P: Tp00/01/02, Tp04/05/06, Tp08/09/0A, Tp0C/0D/0E,
+ 
+ Ultra 的 die-2 暂不纳入（和 M1 Ultra 的口径一致）。置信度：中。
+ 
+-### M3 Base
++### M3 Base（已修，待真机复核）
+ 
+-现在：
++原实现：
+ 
+ ```text
+ Te05, Te0L, Te0P, Te0S,
+@@ -216,9 +218,9 @@ Max 再加：Tg2W/2X（6）, Tg2e/2f（7）, Tg3Y/3Z（8）
+ 
+ 依据：iSMC M2；Pro 只有 GPU1–5。置信度：中。
+ 
+-### M3 Pro / Max / Ultra
++### M3 Pro / Max / Ultra（已修，待 GPU 负载复核）
+ 
+-现在（单键，Tf）：
++原实现（单键，Tf）：
+ 
+ ```text
+ Tf14, Tf18, Tf19, Tf1A, Tf24, Tf28, Tf29, Tf2A
 ```
 
-**File**: `Sources/StatusTrioCore/Resources/en.lproj/Localizable.strings` (modified, +6/-6)
+**File**: `docs/sensor-capability-matrix.md` (modified, +2/-2)
 ```diff
-@@ -1727,16 +1727,16 @@
- "settings.quickActions.list" = "Quick action list";
- "settings.quickActions.listHint" = "Tick an action to show it in the status panel. Drag to reorder.";
- "quickActions.category.system" = "System";
--"quickActions.action.appearanceMode" = "Appearance";
--"quickActions.action.appearanceMode.short" = "Appearance";
--"quickActions.action.appearanceMode.description" = "Switch the system between Light and Dark. Right-click to choose Automatic.";
-+"quickActions.action.appearanceMode" = "Dark Mode";
-+"quickActions.action.appearanceMode.short" = "Dark Mode";
-+"quickActions.action.appearanceMode.description" = "Turn the system dark mode on or off. Right-click to choose Automatic.";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "Reduce blue light. Controls the system Night Shift switch.";
--"quickActions.appearance.light" = "Light";
--"quickActions.appearance.dark" = "Dark";
-+"quickActions.appearance.light" = "Off";
-+"quickActions.appearance.dark" = "On";
- "quickActions.appearance.automatic" = "Automatic";
--"quickActions.tile.helpAppearance" = "Left-click toggles Light/Dark · Right-click chooses Automatic";
-+"quickActions.tile.helpAppearance" = "Left-click toggles Dark Mode · Right-click chooses Automatic";
- "quickActions.tile.helpNightShift" = "Left-click toggles Night Shift.";
- "quickActions.action.lockScreen" = "Lock Screen";
- "quickActions.action.lockScreen.short" = "Lock";
-```
-
-**File**: `Sources/StatusTrioCore/Resources/es.lproj/Localizable.strings` (modified, +6/-6)
-```diff
-@@ -1728,16 +1728,16 @@
- "settings.quickActions.list" = "Lista de acciones rápidas";
- "settings.quickActions.listHint" = "Marca una acción para mostrarla en el panel de estado. Arrastra para reordenar.";
- "quickActions.category.system" = "Sistema";
--"quickActions.action.appearanceMode" = "Apariencia";
--"quickActions.action.appearanceMode.short" = "Apariencia";
--"quickActions.action.appearanceMode.description" = "Cambia el sistema entre claro y oscuro. Clic derecho para elegir Automático.";
-+"quickActions.action.appearanceMode" = "Modo oscuro";
-+"quickActions.action.appearanceMode.short" = "Modo oscuro";
-+"quickActions.action.appearanceMode.description" = "Activa o desactiva el modo oscuro del sistema. Clic derecho para elegir Automático.";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "Reduce la luz azul. Controla el interruptor Night Shift del sistema.";
--"quickActions.appearance.light" = "Claro";
--"quickActions.appearance.dark" = "Oscuro";
-+"quickActions.appearance.light" = "Desactivado";
-+"quickActions.appearance.dark" = "Activado";
- "quickActions.appearance.automatic" = "Automático";
--"quickActions.tile.helpAppearance" = "Clic izquierdo alterna claro/oscuro · Clic derecho elige Automático";
-+"quickActions.tile.helpAppearance" = "Clic izquierdo alterna el modo oscuro · Clic derecho elige Automático";
- "quickActions.tile.helpNightShift" = "Clic izquierdo activa/desactiva Night Shift.";
- "quickActions.action.lockScreen" = "Bloquear pantalla";
- "quickActions.action.lockScreen.short" = "Bloquear";
-```
-
-**File**: `Sources/StatusTrioCore/Resources/fr.lproj/Localizable.strings` (modified, +6/-6)
-```diff
-@@ -1728,16 +1728,16 @@
- "settings.quickActions.list" = "Liste des actions rapides";
- "settings.quickActions.listHint" = "Cochez une action pour l’afficher dans le panneau d’état. Faites glisser pour réordonner.";
- "quickActions.category.system" = "Système";
--"quickActions.action.appearanceMode" = "Apparence";
--"quickActions.action.appearanceMode.short" = "Apparence";
--"quickActions.action.appearanceMode.description" = "Bascule le système entre clair et sombre. Clic droit pour choisir Automatique.";
-+"quickActions.action.appearanceMode" = "Mode sombre";
-+"quickActions.action.appearanceMode.short" = "Mode sombre";
-+"quickActions.action.appearanceMode.description" = "Active ou désactive le mode sombre du système. Clic droit pour choisir Automatique.";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "Réduit la lumière bleue. Contrôle l’interrupteur Night Shift du système.";
--"quickActions.appearance.light" = "Clair";
--"quickActions.appearance.dark" = "Sombre";
-+"quickActions.appearance.light" = "Désactivé";
-+"quickActions.appearance.dark" = "Activé";
- "quickActions.appearance.automatic" = "Automatique";
--"quickActions.tile.helpAppearance" = "Clic gauche bascule clair/sombre · Clic droit choisit Automatique";
-+"quickActions.tile.helpAppearance" = "Clic gauche bascule le mode sombre · Clic droit choisit Automatique";
- "quickActions.tile.helpNightShift" = "Clic gauche active/désactive Night Shift.";
- "quickActions.action.lockScreen" = "Verrouiller l’écran";
- "quickActions.action.lockScreen.short" = "Verrouiller";
-```
-
-**File**: `Sources/StatusTrioCore/Resources/it.lproj/Localizable.strings` (modified, +6/-6)
-```diff
-@@ -1728,16 +1728,16 @@
- "settings.quickActions.list" = "Elenco azioni rapide";
- "settings.quickActions.listHint" = "Seleziona un’azione per mostrarla nel pannello di stato. Trascina per riordinare.";
- "quickActions.category.system" = "Sistema";
--"quickActions.action.appearanceMode" = "Aspetto";
--"quickActions.action.appearanceMode.short" = "Aspetto";
--"quickActions.action.appearanceMode.description" = "Passa il sistema tra chiaro e scuro. Clic destro per scegliere Automatico.";
-+"quickActions.action.appearanceMode" = "Modalità scura";
-+"quickActions.action.appearanceMode.short" = "Modalità scura";
-+"quickActions.action.appearanceMode.description" = "Attiva o disattiva la modalità scura del sistema. Clic destro per scegliere Automatico.";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "Riduce la luce blu. Controlla l’interruttore Night Shift di sistema.";
--"quickActions.appearance.light" = "Chiaro";
--"quickActions.appearance.dark" = "Scuro";
-+"quickActions.appearance.light" = "Disattivata";
-+"quickActions.appearance.dark" = "Attivata";
- "quickActions.appearance.automatic" = "Automatico";
--"quickActions.tile.helpAppearance" = "Clic sinistro alterna chiaro/scuro · Clic destro sceglie Automatico";
-+"quickActions.tile.helpAppearance" = "Clic sinistro attiva la modalità scura · Clic destro sceglie Automatico";
- "quickActions.tile.helpNightShift" = "Clic sinistro attiva/disattiva Night Shift.";
- "quickActions.action.lockScreen" = "Blocca schermo";
- "quickActions.action.lockScreen.short" = "Blocca";
-```
-
-**File**: `Sources/StatusTrioCore/Resources/ja.lproj/Localizable.strings` (modified, +6/-6)
-```diff
-@@ -1728,16 +1728,16 @@
- "settings.quickActions.list" = "クイック操作一覧";
- "settings.quickActions.listHint" = "チェックした項目がステータスパネルに表示されます。ドラッグで並べ替えできます。";
- "quickActions.category.system" = "システム";
--"quickActions.action.appearanceMode" = "外観モード";
--"quickActions.action.appearanceMode.short" = "外観";
--"quickActions.action.appearanceMode.description" = "システムのライト/ダーク外観を切り替えます。右クリックで自動を選択。";
-+"quickActions.action.appearanceMode" = "ダークモード";
-+"quickActions.action.appearanceMode.short" = "ダークモード";
-+"quickActions.action.appearanceMode.description" = "システムのダークモードを切り替えます。右クリックで自動を選択。";
- "quickActions.action.nightShift" = "Night Shift";
- "quickActions.action.nightShift.short" = "Night Shift";
- "quickActions.action.nightShift.description" = "ブルーライトを抑えます。システムの Night Shift スイッチを操作します。";
--"quickActions.appearance.light" = "ライト";
--"quickActions.appearance.dark" = "ダーク";
-+"quickActions.appearance.light" = "オフ";
-+"quickActions.appearance.dark" = "オン";
- "quickActions.appearance.automatic" = "自動";
--"quickActions.tile.helpAppearance" = "左クリックでライト/ダーク切替 · 右クリックで自動を選択";
-+"quickActions.tile.helpAppearance" = "左クリックでダークモード切替 · 右クリックで自動を選択";
- "quickActions.tile.helpNightShift" = "左クリックで Night Shift を切替。";
- "quickActions.action.lockScreen" = "画面をロック";
- "quickActions.action.lockScreen.short" = "ロック";
+@@ -52,8 +52,8 @@ CPU/GPU 温度在进入平均前必须落在 **10–120 °C**。正数但落在
+ | M1 Base | `Tp09/Tp0T/Tp01/Tp05/Tp0D/Tp0H/Tp0L/Tp0P/Tp0X/Tp0b` | `Tg05/Tg0D/Tg0L/Tg0T` | `communityMapped` | Base M1 的 HID 回退保持只在确认 SMC 失败后启用 |
+ | M1 Pro/Max/Ultra | 同上 | 同上 | `communityMapped` | Ultra die-2 Key 未纳入，避免把另一 die 的探针混入平均 |
+ | M2 Base/Pro/Max/Ultra | 保留现有 12 个 `Tp*` | `Tg0f/Tg0j` | `candidate` | 现有生产表未改动，避免回归；base 与 Pro/Max 布局差异仍需负载 dump 才能定论 |
+-| M3 Base（Mac15,12/13） | 暂保留 Stats 表（待改）；`Tf*` 是 Fabric Block，Mac15,12 上大多不可读 | **12 个 `Tg*`，按六对分组**：`Tg0O/P`、`Tg0C/D`、`Tg0W/X`、`Tg0a/b`、`Tg0i/j`、`Tg0u/v` | `communityMapped`（GPU Key 可读性实测，pair 代表值未负载验证） / `candidate`（CPU） | 原 `Tf14/Tf18/Tf19/Tf1A/Tf24/Tf28/Tf29/Tf2A` 在 Mac15,12 全部 `KEY_INFO_FAILED`，已不再探测；六对中每个 pair 作为一个 GPU 区，避免 12 个探针被当成 12 个核心 |
+-| M3 Pro/Max/Ultra | iSMC 的 E 三元组 + 12 个 `Tp*` 三元组（每组取 `max`）；Pro 3 个 E 组，Max/Ultra 2 个 | 优先 `Tf14/Tf18/Tf19/Tf1A/Tf24/Tf28/Tf29/Tf2A`；无读数时回退 iSMC 的 `Tg*` 对 | `communityMapped`（iSMC + 本机 Mac15,9 空载/负载：`Tf*` +5–8 °C，`Tp*` +12–20 °C） | `4ee18c46` 时已知 `Tf0*/Tf4*` 是 Fabric、但无负载验证的替代而保留；本次按 iSMC 换成 P 三元组。GPU 待按 `Tg*` 重建（iSMC/smctemp/Fanny 一致，仍缺 GPU 负载验证），见交叉对照文档 |
++| M3 Base（Mac15,12/13） | iSMC 的 2 个 E 三元组 + 16 个 P 三元组（每组取 `max`）；`Tf*` 不再探测 | **6 对 `Tg*`**：`Tg0O/P`、`Tg0C/D`、`Tg0W/X`、`Tg0a/b`、`Tg0i/j`、`Tg0u/v`，每组取 `max` | `candidate`（CPU）/ `communityMapped`（GPU 可读性实测） | CPU 换成 iSMC M3 Base 布局，仍需 Mac15,12/13 负载 dump 复核 16 个 P 三元组；GPU pair 是 probe+max，改用 max；`Tf*` 在 Mac15,12 全部 `KEY_INFO_FAILED`，不再探测 |
++| M3 Pro/Max/Ultra | iSMC 的 E 三元组 + 12 个 `Tp*` 三元组（每组取 `max`）；Pro 3 个 E 组，Max/Ultra 2 个 | iSMC 的 21 对 `Tg*`（同 GPU 编号成对，每组取 `max`）；`Tf*` 不再探测 | `communityMapped`（iSMC + 本机 Mac15,9：`Tf*` +5–8 °C、`Tp*` +12–20 °C；`Tg*` 可读） | CPU 已修；GPU 从 `Tf*` Fabric 换成 `Tg*` 成对（iSMC/smctemp/Fanny 一致）。仍缺 GPU 负载验证；缺失的 pair 由 capability cache 跳过 |
+ | M4 Base/Pro/Max | 暂保留 Stats 的 12 个 Key（待按 SKU 重做） | 暂保留 Stats 的 12 个 Key | `candidate` | Stats 单表混用 base/Pro/Max 的三元组成员：Pro 实际缺 P5–8，`Tp0V` 是 base 组、`Tp0e` 是 Fabric；#3270 的 `Te09/Te0H` 不是“改名”，而是 Pro 只有 2 个 E 簇（`Te04–06`、`Te0R–T`）。详见交叉对照文档 |
+ | M5 Base | 4 个 Super 核 `Tp00/Tp04/Tp0C/Tp0G` + 4 个 E 核 `Te04/Te08/Te0C/Te0R` | `Tg04/Tg0G/Tg0K/Tg0m/Tg0p/Tg1A/Tg1g/Tg1s` | `communityMapped`（CPU）/ `candidate`（GPU） | iSMC 的 MacBook Air/Pro 负载显示 `Tp0O…Tp1E` 跟随 GPU 负载，不是 CPU 核心，已从 CPU 平均中移除 |
+ | M5 Pro/Max | 6 组 Super 三探针（`Tp00…Tp0y`）+ 2 个 P-cluster（`Tm*` 子集） | `Tg08/Tg0C/Tg0O/Tg0R/Tg0U/Tg0X/Tg0a/Tg0d` | `candidate` | `Tp1E…1g` 是 P-cluster 聚合值，不作为 Super 核心；`Tm*` 的 probe→core 关系未解，按 cluster 聚合 |
 ```
 
 ---
 
-### Incident Patch 2: `4f2bfb2b` (2026-12-04)
-**Commit Message**: fix(panel): 厂商耳机读取结束后不再保留空胶囊占位
+### Incident Patch 2: `5062ea8a` (2026-12-08)
+**Commit Message**: feat(quick-actions): show lyrics on the cleaning screen
 
-- 音量输出行的胶囊骨架只在厂商控制"还在读"时显示：HUAWEI / Redmi /
-  OPPO 的首次读取一旦结束（成功或失败），对应地址标记为已结束，
-  不再声称控制即将出现。
-- OPPO Enco Air4（新声版）读不到控制时，行下原本永久保留三颗空胶囊；
-  现在读取结束后直接收起。
-- 设备断开重连时清除该标记，重连后仍有一次占位，布局不跳。
+Chinese locales use an excerpt from 《郑成功》 by 后弦; other languages use
+an excerpt from 《Beat It》 by Michael Jackson. The block sits under the
+cleaning title in the overlay's dark palette.
 
-**File**: `Sources/StatusTrioCore/Audio/BluetoothListeningModeController.swift` (modified, +24/-3)
+**File**: `Sources/StatusTrioCore/Localization/LocalizationKey.swift` (modified, +2/-0)
 ```diff
-@@ -184,6 +184,16 @@ final class BluetoothListeningModeController: ObservableObject {
-     private var oppoRefreshTasks: [String: Task<Void, Never>] = [:]
-     private var oppoReadTokens: [String: DeviceOperationToken] = [:]
- 
-+    /// Vendor addresses (HUAWEI / Redmi / OPPO) whose discovery attempt has
-+    /// finished at least once since the device connected. The volume row draws a
-+    /// one-line capsule skeleton only while the first read can still produce a
-+    /// control; once a read settles without one (no profile, no answer, or a
-+    /// model we cannot drive), the row must stop claiming a control is coming.
-+    /// Without this a headset that never answers keeps three empty capsules
-+    /// forever. Cleared when the device leaves the eligible set, so a reconnect
-+    /// gets one fresh placeholder.
-+    private var settledVendorAddresses: Set<String> = []
-+
-     init(
-         hal: BluetoothListeningModeHAL = BluetoothListeningModeHAL(),
-         endpointProvider: any CoreAudioBluetoothEndpointProviding = CoreAudioBluetoothListeningModeEndpointProvider(),
-@@ -355,6 +365,7 @@ final class BluetoothListeningModeController: ObservableObject {
-             retireChangeToken(for: address)
-             presentations[address] = nil
-             resolvedEndpoints[address] = nil
-+            settledVendorAddresses.remove(address)
-         }
-         huaweiAddresses = addresses
- 
-@@ -377,6 +388,7 @@ final class BluetoothListeningModeController: ObservableObject {
-                     if self.huaweiReadTokens[address] == token {
-                         self.huaweiRefreshTasks[address] = nil
-                         self.huaweiReadTokens[address] = nil
-+                        self.settledVendorAddresses.insert(address)
-                     }
-                 }
-                 let delays = self.presentations[address] == nil
-@@ -438,6 +450,7 @@ final class BluetoothListeningModeController: ObservableObject {
-             retireChangeToken(for: address)
-             presentations[address] = nil
-             resolvedEndpoints[address] = nil
-+            settledVendorAddresses.remove(address)
-             // Drop the persistent RFCOMM session for a device that disconnected
-             // or left the eligible set.
-             redmiTransport.close(address: address)
-@@ -465,6 +478,7 @@ final class BluetoothListeningModeController: ObservableObject {
-                     if self.redmiReadTokens[address] == token {
-                         self.redmiRefreshTasks[address] = nil
-                         self.redmiReadTokens[address] = nil
-+                        self.settledVendorAddresses.insert(address)
-                     }
-                 }
-                 do {
-@@ -512,6 +526,7 @@ final class BluetoothListeningModeController: ObservableObject {
-             retireChangeToken(for: address)
-             presentations[address] = nil
-             resolvedEndpoints[address] = nil
-+            settledVendorAddresses.remove(address)
-             oppoTransport.close(address: address)
-         }
-         oppoAddresses = addresses
-@@ -532,6 +547,7 @@ final class BluetoothListeningModeController: ObservableObject {
-                     if self.oppoReadTokens[address] == token {
-                         self.oppoRefreshTasks[address] = nil
-                         self.oppoReadTokens[address] = nil
-+                        self.settledVendorAddresses.insert(address)
-                     }
-                 }
-                 do {
-@@ -817,10 +833,14 @@ final class BluetoothListeningModeController: ObservableObject {
- 
- 
-     /// Whether this endpoint belongs to a vendor headset (HUAWEI / Redmi / OPPO)
--    /// whose listening-mode control is still being read. The volume row holds a
--    /// one-line placeholder instead of growing a row when the read settles.
-+    /// whose listening-mode control is still being read for the first time. The
-+    /// volume row holds a one-line placeholder instead of growing a row when the
-+    /// read settles. A read that has already settled without a control (or with
-+    /// one we cannot drive) is not "still being read": the row must draw nothing
-+    /// instead of holding three empty capsules forever.
-     func expectsVendorControl(forEndpoint endpoint: AudioDeviceID) -> Bool {
--        guard let address = address(forEndpoint: endpoint) else { return false }
-+        guard let address = address(forEndpoint: endpoint),
-+              !settledVendorAddresses.contains(address) else { return false }
-         return huaweiAddresses.contains(address)
-             || redmiAddresses.contains(address)
-             || oppoAddresses.contains(address)
-@@ -946,6 +966,7 @@ final class BluetoothListeningModeController: ObservableObject {
-         redmiAddresses.removeAll()
-         oppoTransport.closeAll()
-         oppoAddresses.removeAll()
-+        settledVendorAddresses.removeAll()
-     }
- 
-     // MARK: - External `lstm` changes
+@@ -582,6 +582,8 @@ enum LocalizationKey: String, CaseIterable, Hashable, Sendable {
+     case personalExit = "quickActions.personal.exit"
+     case personalCleaningTitle = "quickActions.personal.cleaningTitle"
+     case personalCleaningExitHint = "quickActions.personal.cleaningExitHint"
++    case personalCleaningLyricsTitle = "quickActions.personal.cleaningLyricsTitle"
++    case personalCleaningLyricsBody = "quickActions.personal.cleaningLyricsBody"
+     case personalUnavailable = "quickActions.personal.unavailable"
+     case quickActionsAppearanceLight = "quickActions.appearance.light"
+     case quickActionsAppearanceDark = "quickActions.appearance.dark"
 ```
 
-**File**: `Tests/StatusTrioCoreTests/HuaweiListeningModeTests.swift` (modified, +58/-0)
+**File**: `Sources/StatusTrioCore/PersonalActions/CleaningScreen.swift` (modified, +10/-0)
 ```diff
-@@ -551,6 +551,64 @@ final class HuaweiListeningModeControllerTests: XCTestCase {
+@@ -97,6 +97,16 @@ struct CleaningScreenView: View {
+                 Text(localization.string(.personalCleaningTitle))
+                     .font(.system(size: 32, weight: .semibold))
+                     .accessibilityAddTraits(.isHeader)
++                VStack(spacing: 6) {
++                    Text(localization.string(.personalCleaningLyricsTitle))
++                        .font(.system(size: 12, weight: .medium))
++                        .foregroundStyle(Color(white: 0.58))
++                    Text(localization.string(.personalCleaningLyricsBody))
++                        .font(.system(size: 14))
++                        .foregroundStyle(Color(white: 0.42))
++                        .lineSpacing(5)
++                }
++                .accessibilityHidden(true)
+                 Text(localization.format(.personalCleaningExitHint, "⌘W"))
+                     .font(.system(size: 16))
+                     .foregroundStyle(.secondary)
+```
+
+**File**: `Sources/StatusTrioCore/Resources/ar.lproj/Localizable.strings` (modified, +2/-0)
+```diff
+@@ -1814,6 +1814,8 @@
+ "quickActions.personal.exit" = "إنهاء التنظيف";
+ "quickActions.personal.cleaningTitle" = "جارٍ تنظيف الشاشة";
+ "quickActions.personal.cleaningExitHint" = "اضغط على %@ للإنهاء";
++"quickActions.personal.cleaningLyricsTitle" = "《Beat It》 Michael Jackson";
++"quickActions.personal.cleaningLyricsBody" = "It doesn't matter who's wrong or right\nJust beat it";
+ "quickActions.personal.unavailable" = "تعذر بدء العملية.";
+ "quickActions.tile.helpMomentary" = "النقر الأيسر ينفّذ فورًا.";
+ "quickActions.tile.momentary" = "انقر للتنفيذ";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/de.lproj/Localizable.strings` (modified, +2/-0)
+```diff
+@@ -1814,6 +1814,8 @@
+ "quickActions.personal.exit" = "Reinigung beenden";
+ "quickActions.personal.cleaningTitle" = "Bildschirmreinigung aktiv";
+ "quickActions.personal.cleaningExitHint" = "Zum Beenden %@ drücken";
++"quickActions.personal.cleaningLyricsTitle" = "《Beat It》 Michael Jackson";
++"quickActions.personal.cleaningLyricsBody" = "It doesn't matter who's wrong or right\nJust beat it";
+ "quickActions.personal.unavailable" = "Aktion konnte nicht gestartet werden.";
+ "quickActions.tile.helpMomentary" = "Linksklick führt sofort aus.";
+ "quickActions.tile.momentary" = "Klicken zum Ausführen";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/en.lproj/Localizable.strings` (modified, +2/-0)
+```diff
+@@ -1813,6 +1813,8 @@
+ "quickActions.personal.exit" = "End Cleaning";
+ "quickActions.personal.cleaningTitle" = "Screen Cleaning";
+ "quickActions.personal.cleaningExitHint" = "Press %@ to exit";
++"quickActions.personal.cleaningLyricsTitle" = "《Beat It》 Michael Jackson";
++"quickActions.personal.cleaningLyricsBody" = "It doesn't matter who's wrong or right\nJust beat it";
+ "quickActions.personal.unavailable" = "This action could not start.";
+ "quickActions.tile.helpMomentary" = "Left-click runs immediately.";
+ "quickActions.tile.momentary" = "Click to run";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/es.lproj/Localizable.strings` (modified, +2/-0)
+```diff
+@@ -1814,6 +1814,8 @@
+ "quickActions.personal.exit" = "Terminar limpieza";
+ "quickActions.personal.cleaningTitle" = "Limpieza de pantalla activa";
+ "quickActions.personal.cleaningExitHint" = "Pulsa %@ para salir";
++"quickActions.personal.cleaningLyricsTitle" = "《Beat It》 Michael Jackson";
++"quickActions.personal.cleaningLyricsBody" = "It doesn't matter who's wrong or right\nJust beat it";
+ "quickActions.personal.unavailable" = "No se pudo iniciar la acción.";
+ "quickActions.tile.helpMomentary" = "El clic izquierdo ejecuta de inmediato.";
+ "quickActions.tile.momentary" = "Clic para ejecutar";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/fr.lproj/Localizable.strings` (modified, +2/-0)
+```diff
+@@ -1814,6 +1814,8 @@
+ "quickActions.personal.exit" = "Terminer le nettoyage";
+ "quickActions.personal.cleaningTitle" = "Nettoyage de l’écran en cours";
+ "quickActions.personal.cleaningExitHint" = "Appuyez sur %@ pour quitter";
++"quickActions.personal.cleaningLyricsTitle" = "《Beat It》 Michael Jackson";
++"quickActions.personal.cleaningLyricsBody" = "It doesn't matter who's wrong or right\nJust beat it";
+ "quickActions.personal.unavailable" = "Impossible de démarrer cette action.";
+ "quickActions.tile.helpMomentary" = "Clic gauche exécute immédiatement.";
+ "quickActions.tile.momentary" = "Cliquer pour exécuter";
+```
+
+**File**: `Sources/StatusTrioCore/Resources/it.lproj/Localizable.strings` (modified, +2/-0)
+```diff
+@@ -1814,6 +1814,8 @@
+ "quickActions.personal.exit" = "Termina pulizia";
+ "quickActions.personal.cleaningTitle" = "Pulizia dello schermo in corso";
+ "quickActions.personal.cleaningExitHint" = "Premi %@ per uscire";
++"quickActions.personal.cleaningLyricsTitle" = "《Beat It》 Michael Jackson";
++"quickActions.personal.cleaningLyricsBody" = "It doesn't matter who's wrong or right\nJust beat it";
+ "quickActions.personal.unavailable" = "Impossibile avviare l’azione.";
+ "quickActions.tile.helpMomentary" = "Il clic sinistro esegue subito.";
+ "quickActions.tile.momentary" = "Clic per eseguire";
+```
+
+---
+
+### Incident Patch 3: `b6cd5709` (2026-12-08)
+**Commit Message**: fix(sensors): keep the #358 verified M2/M4/M5/M6 tables
+
+Issue #358 / 1.10.3 already verified and shipped the M5 (18 CPU + 8 GPU),
+M6 (18 CPU + 12 GPU) and Intel tables, and the M2/M4 rows in the same
+baseline. Those tables are the authority for 'chip cannot read sensors'
+fixes; do not replace them with an unreleased open-source layout.
+
+Restore M5/M6 to the published single-key tables, keep M2/M4 as the
+verified baseline, and drop the M4 Pro bank merge and the M2/M4 Base/Max
+open-source plans. Keep the M3 changes that have local Mac15,9 load
+evidence and keep the group-scoped 40.0 filter, which does not alter the
+single-key M5/M6 tables. Tests return to the #358 M5/M6 expectations.
+
+**File**: `Sources/StatusTrioCore/Monitoring/SensorCapabilityCatalog.swift` (modified, +37/-140)
+```diff
+@@ -296,7 +296,7 @@ struct SensorCapabilityCatalog: Equatable, Sendable {
+         case .m4:
+             return m4(identity)
+         case .m5:
+-            return identity.chipVariant == .base ? m5Base(identity) : m5ProMax(identity)
++            return m5(identity)
+         case .m6:
+             return m6(identity)
+         case .a18Pro:
+@@ -512,11 +512,9 @@ struct SensorCapabilityCatalog: Equatable, Sendable {
+     // MARK: - M4
+ 
+     private static func m4(_ identity: MachineIdentity) -> SensorCapabilityCatalog {
+-        if identity.chipVariant == .pro {
+-            return m4Pro(identity)
+-        }
+         // Exact production set carried over from the pre-catalog reader. Changing
+         // it would risk a regression on working M4 Macs without a loaded dump.
++        // Kept as the authority from the #358 / 1.10.3 verified table.
+         let cpuKeys = ["Te05", "Te0S", "Te09", "Te0H",
+                        "Tp01", "Tp05", "Tp09", "Tp0D", "Tp0V", "Tp0Y", "Tp0b", "Tp0e"]
+         let gpuKeys = ["Tg0G", "Tg0H", "Tg0J", "Tg0K", "Tg0L", "Tg0T",
+@@ -527,7 +525,7 @@ struct SensorCapabilityCatalog: Equatable, Sendable {
+                           singleKeyGroups(.cpuCore, keys: cpuKeys, evidence: .candidate,
+                                           reference: "Existing M4 table; not re-verified on every SKU"),
+                           evidence: .candidate,
+-                          notes: "Kept unchanged. M4 Pro 14-core uses a different Tp00-scheme; this table is the existing production set."),
++                          notes: "Kept unchanged. M4 Pro 14-core uses a different Tp00-scheme; this table is the existing production set and the #358 verified baseline."),
+             gpuPlan: plan(.gpuCore,
+                           singleKeyGroups(.gpuCore, keys: gpuKeys, evidence: .candidate,
+                                           reference: "Existing M4 GPU table"),
+@@ -537,155 +535,54 @@ struct SensorCapabilityCatalog: Equatable, Sendable {
          )
      }
  
-+    /// A vendor read that settles without a control must stop claiming one is
-+    /// coming. The reported OPPO Enco Air4 (新声版) keeps three empty capsules
-+    /// forever because the placeholder was keyed on the address alone, not on
-+    /// the read still being in flight.
-+    func testVendorPlaceholderStopsAfterReadSettlesWithoutControl() async throws {
-+        let transport = FakeTransport()
-+        transport.failure = .timeout
-+        let controller = makeController(transport)
-+        defer { controller.stop() }
-+        controller.refresh(devices: [device()])
-+        XCTAssertTrue(controller.expectsVendorControl(forEndpoint: endpointID))
-+
-+        await waitUntil { transport.stateCallsFinished > 0 }
-+        await waitUntil { !controller.expectsVendorControl(forEndpoint: endpointID) }
-+        XCTAssertNil(controller.control(forEndpoint: endpointID))
-+
-+        let suiteName = "HuaweiListeningModeControllerTests.\(UUID().uuidString)"
-+        let defaults = UserDefaults(suiteName: suiteName)!
-+        addTeardownBlock { TestUserDefaults.removeSuite(named: suiteName) }
-+        let localization = Localization(defaults: defaults, preferredLanguages: ["en"])
-+        let output = AudioOutputDevice(
-+            id: endpointID, name: "HUAWEI FreeBuds 6i", uid: "A8-37-59-F1-77-3D:output",
-+            isCurrent: true, transport: .bluetooth
-+        )
-+        let status = VolumeStatus(
-+            scalar: 0.5, isMuted: false, deviceName: "HUAWEI FreeBuds 6i",
-+            currentDevice: output, outputDevices: [output], canSetVolume: true, canMute: true
-+        )
-+        let row = try XCTUnwrap(
-+            AudioPanelMapper.volume(
-+                status, controllerAvailable: true, listeningModes: controller,
-+                localization: localization
-+            ).rows.first
-+        )
-+        XCTAssertNil(row.listeningMode)
-+        XCTAssertFalse(row.expectsBluetoothListeningControl)
-+        XCTAssertEqual(
-+            VolumeDeviceRowMetrics.estimatedHeight(for: row),
-+            VolumeDeviceRowMetrics.singleLineHeight
-+        )
-+    }
-+
-+    /// A device that reconnects is discovered again, so it gets one fresh
-+    /// placeholder while the new read is in flight.
-+    func testVendorPlaceholderReturnsAfterReconnect() async throws {
-+        let transport = FakeTransport()
-+        transport.failure = .timeout
-+        let controller = makeController(transport)
-+        defer { controller.stop() }
-+        controller.refresh(devices: [device()])
-+        await waitUntil { transport.stateCallsFinished > 0 }
-+        await waitUntil { !controller.expectsVendorControl(forEndpoint: endpointID) }
-+
-+        controller.refresh(devices: [])
-+        controller.refresh(devices: [device()])
-+        XCTAssertTrue(controller.expectsVendorControl(forEndpoint: endpointID))
-+    }
-+
-     private func waitUntil(
-         timeout: Duration = .seconds(2),
-         _ condition: () -> Bool
+-    /// M4 Pro (Mac16,8) from iSMC report-m4-pro-4 + issue #28: the P cores are
+-    /// exposed through two alternating banks (Tp00–0c and Tp1i–2G). Only one
+-    /// bank is live at a time; the parked bank reads exactly 40.0. Merge both
+-    /// banks into one group per core so the group can drop the parked 40.0 and
+-    /// keep the live bank, instead of averaging the same core twice.
+-    private static func m4Pro(_ identity: MachineIdentity) -> SensorCapabilityCatalog {
+-        let efficiencyTriplets = [["Te04", "Te05", "Te06"], ["Te0R", "Te0S", "Te0T"]]
+-        let performancePairs: [(String, [String])] = [
+-            ("p-1", ["Tp00", "Tp01", "Tp02", "Tp1i", "Tp1j", "Tp1k"]),
+-            ("p-2", ["Tp04", "Tp05", "Tp06", "Tp1m", "Tp1n", "Tp1o"]),
+-            ("p-3", ["Tp08", "Tp09", "Tp0A", "Tp1q", "Tp1t", "Tp1u"]),
+-            ("p-4", ["Tp0C", "Tp0D", "Tp0E", "Tp1v", "Tp1w", "Tp1x"]),
+-            ("p-5", ["Tp0G", "Tp0H", "Tp0I", "Tp1y", "Tp1z", "Tp20"]),
+-            ("p-6", ["Tp0K", "Tp0L", "Tp0M", "Tp21", "Tp22", "Tp23"]),
+-            ("p-7", ["Tp0O", "Tp0P", "Tp0Q", "Tp24", "Tp25", "Tp26"]),
+-            ("p-8", ["Tp0S", "Tp0T", "Tp0U", "Tp27", "Tp28", "Tp29"]),
+-            ("p-9", ["Tp0W", "Tp0X", "Tp0Y", "Tp2A", "Tp2B", "Tp2C"]),
+-            ("p-10", ["Tp0a", "Tp0b", "Tp0c", "Tp2D", "Tp2E", "Tp2G"])
+-        ]
+-        let cpuGroups = (efficiencyTriplets.enumerated().map { index, keys in
+-            group("e-\(index)", .cpuCore, keys: keys, evidence: .communityMapped,
+-                  reference: "iSMC M4 Pro E-core triplet; max per group",
+-                  aggregation: .maximum)
+-        } + performancePairs.map { id, keys in
+-            group(id, .cpuCore, keys: keys, evidence: .communityMapped,
+-                  reference: "iSMC M4 Pro core: bank A + bank B triplet; 40.0 parked bank is dropped",
+-                  aggregation: .maximum)
+-        })
+-        // iSMC numbers these as separate GPU groups (GPU 3–8, 11–26), not as
+-        // probe+max pairs. Keep one group per key until a dump proves a pair.
+-        let gpuKeys = ["Tg04", "Tg05", "Tg0K", "Tg0L", "Tg0R", "Tg0S",
+-                       "Tg0X", "Tg0Y", "Tg0d", "Tg0e", "Tg0j", "Tg0k",
+-                       "Tg0y", "Tg0z", "Tg1E", "Tg1F", "Tg1U", "Tg1V",
+-                       "Tg1c", "Tg1d", "Tg1k", "Tg1l"]
+-        return SensorCapabilityCatalog(
+-            identity: identity,
+-            cpuPlan: plan(.cpuCore, cpuGroups, evidence: .communityMapped,
+-                          notes: "M4 Pro two-bank P cores merged per core; E cores are Te04–06 and Te0R–T. The parked bank's 40.0 is dropped per group. Still needs a Mac16,8 load dump for final acceptance."),
+-            gpuPlan: plan(.gpuCluster,
+-                          singleKeyGroups(.gpuCluster, keys: gpuKeys, evidence: .communityMapped,
+-                                          reference: "iSMC report-m4-pro-4 (Mac16,8) GPU groups"),
+-                          evidence: .communityMap
 ```
 
-**File**: `Tests/StatusTrioCoreTests/OppoListeningModeTests.swift` (modified, +17/-0)
+**File**: `Tests/StatusTrioCoreTests/HardwareReaderTests.swift` (modified, +30/-52)
 ```diff
-@@ -435,6 +435,23 @@ final class OppoControllerTests: XCTestCase {
-         XCTAssertTrue(controller.huaweiBluetoothRowPresentations.isEmpty)
+@@ -207,23 +207,6 @@ final class HardwareReaderTests: XCTestCase {
+         XCTAssertEqual(SensorSMCReader.dropGatedPlaceholder(from: [58]), [58])
      }
  
-+    /// The reported OPPO Enco Air4 (新声版) case: the vendor read settles with no
-+    /// drivable control, so the volume row must drop its capsule skeleton
-+    /// instead of holding three empty slots forever.
-+    func testOppoPlaceholderStopsAfterReadSettlesWithoutControl() async {
-+        let transport = FakeOppoTransport()
-+        transport.stateError = OppoListeningModeError.unsupportedModel
-+        let controller = makeController(transport, endpoint: 77)
-+        defer { controller.stop() }
-+        controller.refresh(devices: [device(name: "OPPO Enco Air4 (新声版)")])
-+        XCTAssertTrue(controller.expectsVendorControl(forEndpoint: 77))
-+
-+        await waitUntil { !transport.stateCalls.isEmpty }
-+        await waitUntil { !controller.expectsVendorControl(forEndpoint: 77) }
-+
-+        XCTAssertNil(controller.control(forEndpoint: 77))
-+    }
-+
-     func testOppoSetModeRoutesThroughTransportAndConfirms() async {
-         let transport = FakeOppoTransport()
-         transport.setModeResult = OppoNoiseState(listeningMode: .transparency)
-```
-
----
-
-### Incident Patch 3: `830de5c4` (2026-12-04)
-**Commit Message**: fix(settings): keep the menu-bar instance switch reachable at any width
-
-- Clamp an existing Settings window to the minimum content size on every
-  show, not only when it is created, so a frame restored or resized by any
-  path still shows the instance list.
-- Put the per-instance on/off checkbox in the compact chooser bar used when
-  the detail column is narrow; previously only the master list carried it.
-- Cover the size clamp with a headless unit test.
-
-**File**: `Sources/StatusTrioCore/UI/Settings/MenuBarInstancesSectionView.swift` (modified, +16/-0)
-```diff
-@@ -163,6 +163,22 @@ struct MenuBarInstancesSectionView: View {
-                     .font(.system(size: 11.5))
-                     .foregroundStyle(.secondary)
-             } else {
-+                // The master list is what normally carries the per-instance
-+                // on/off switch. Keep that control here too: a narrow window
-+                // must not make it impossible to put an instance in the menu
-+                // bar.
-+                if let selected = listModel.instances.first(where: { $0.id == selectedID }) {
-+                    Toggle("", isOn: Binding(
-+                        get: { selected.isEnabled },
-+                        set: { listModel.setEnabled($0, id: selected.id) }
-+                    ))
-+                    .toggleStyle(.checkbox)
-+                    .controlSize(.small)
-+                    .labelsHidden()
-+                    .help(L(.menuBarEditorShowInMenuBar))
-+                    .accessibilityLabel(L(.menuBarEditorShowInMenuBar))
-+                }
-+
-                 Picker("", selection: $selectedID) {
-                     ForEach(listModel.instances) { instance in
-                         Text(MenuBarInstanceNaming.displayName(
-```
-
-**File**: `Sources/StatusTrioCore/UI/Settings/SettingsWindowController.swift` (modified, +19/-4)
-```diff
-@@ -162,6 +162,13 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
-         dockActivationLogger.notice("Settings.show existing=\(self.window != nil)")
-         let window = window ?? makeWindow()
-         self.window = window
-+        // A window restored or resized by any path other than creation (state
-+        // restoration, a stale frame from a previous version, or an external
-+        // resize) must still respect the minimum that keeps the menu-bar
-+        // instance switches visible.
-+        if !backgroundUITesting.isEnabled {
-+            Self.enforceMinimumContentSize(on: window)
-+        }
-         // A freshly created window has not seen the subscription yet.
-         appAppearance?.applyCurrent()
-         statusStore.setSettingsVisible(true)
-@@ -262,10 +269,18 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
-     /// window's current size when it is already large enough.
-     static func enforceMinimumContentSize(on window: NSWindow) {
-         let current = window.contentRect(forFrameRect: window.frame).size
--        let width = max(current.width, SettingsView.minimumWidth)
--        let height = max(current.height, SettingsView.minimumHeight)
--        guard width != current.width || height != current.height else { return }
--        window.setContentSize(NSSize(width: width, height: height))
-+        let clamped = contentSizeClampedToMinimum(current)
-+        guard clamped != current else { return }
-+        window.setContentSize(clamped)
-+    }
-+
-+    /// Pure size policy behind `enforceMinimumContentSize`, so the clamp can be
-+    /// verified without creating a window.
-+    static func contentSizeClampedToMinimum(_ size: NSSize) -> NSSize {
-+        NSSize(
-+            width: max(size.width, SettingsView.minimumWidth),
-+            height: max(size.height, SettingsView.minimumHeight)
-+        )
+-    func testM4ProParkedBankDoesNotWinTheCoreGroup() {
+-        // Bank A is parked at 40.0; bank B is live. The merged core group must
+-        // keep bank B, not let the parked max win.
+-        let reading = SensorSMCReader.read(platform: .appleSilicon("Apple M4 Pro"),
+-                                           includeTemperature: true, includeFans: false,
+-                                           at: start) { key in
+-            switch key {
+-            case "Tp00", "Tp01", "Tp02": return 40.0
+-            case "Tp1i": return 60.0
+-            case "Tp1j": return 61.0
+-            case "Tp1k": return 62.0
+-            default: return nil
+-            }
+-        }
+-        XCTAssertEqual(reading.cpuTemperature, 62)
+-        XCTAssertEqual(reading.cpuTemperatureSource, .single)
+-    }
+ 
+     func testGPUParkedSentinelDoesNotDragTheAverage() {
+         // exelban/stats#3571: an M2 Air briefly showed a ~4.6 °C GPU average
+@@ -267,64 +250,43 @@ final class HardwareReaderTests: XCTestCase {
+         XCTAssertFalse(keys.contains("FNum"))
      }
  
-     private func makeWindow() -> NSWindow {
+-    func testUnknownChipDoesNotGuessTemperatureKeysAndFanlessIsExplicit() {
+-        var keys: [String] = []
+-        let reading = SensorSMCReader.read(platform: .appleSilicon("Apple M99"), includeTemperature: true, includeFans: true, at: start) { key in
+-            keys.append(key)
+-            return key == "FNum" ? 0 : 50
+-        }
+-        XCTAssertNil(reading.cpuTemperature)
+-        XCTAssertEqual(reading.fanCount, 0)
+-        XCTAssertTrue(reading.fans.isEmpty)
+-        XCTAssertEqual(keys, ["FNum"])
+-    }
+-
+-    func testM5BaseMappingUsesFourSuperAndFourEfficiencyGroups() {
++    func testM5TemperatureMappingReadsSuperAndPerformanceCoresAndGPU() {
+         var keys: [String] = []
+         let reading = SensorSMCReader.read(platform: .appleSilicon("Apple M5"), includeTemperature: true, includeGPUTemperature: true, includeFans: false, at: start) { key in
+             keys.append(key)
+-            return ["Tp00": 50, "Te04": 70, "Tg04": 80, "Tg1s": 90][key]
++            return ["Tp00": 50, "Tp0K": 70, "Tp0O": 60, "Tg0U": 80, "Tg1g": 90][key]
+         }
+-        // Four Super cores + four Efficiency cores; the former Tp0O-Tp1E probes
+-        // follow GPU load and must not be averaged as CPU cores.
+-        XCTAssertEqual(keys.count, 16, "8 CPU + 8 GPU M5 base keys are probed")
+-        XCTAssertTrue(keys.contains("Te04"), "M5 base has Efficiency keys")
+-        XCTAssertFalse(keys.contains("Tp0O"), "GPU-following probe must not be a CPU core")
+-        XCTAssertFalse(keys.contains("Tp1E"), "GPU-following probe must not be a CPU core")
+-        XCTAssertEqual(reading.cpuTemperature, 60, "mean of the two readable core groups")
+-        XCTAssertEqual(reading.cpuTemperatureSource, .average(2))
++        XCTAssertEqual(keys.count, 26, "18 CPU + 8 GPU M5 keys are probed")
++        XCTAssertEqual(reading.cpuTemperature, 60, "average of the three readable CPU core keys")
++        XCTAssertEqual(reading.cpuTemperatureSource, .average(3))
+         XCTAssertEqual(reading.gpuTemperature, 85)
+-        XCTAssertFalse(keys.contains("Tg0U"), "the base list is not the Pro/Max GPU slot list")
++        XCTAssertFalse(keys.contains("Te05"))
+         XCTAssertFalse(keys.contains("Tf04"))
++        XCTAssertFalse(keys.contains("Tg0G"))
+     }
+ 
+-    func testM5ProAndMaxUseSuperTripletsAndPerformanceClusters() {
++    func testM5ProAndMaxUseTheSameMapping() {
+         for chip in ["Apple M5 Pro", "Apple M5 Max"] {
+             var keys: [String] = []
+             let reading = SensorSMCReader.read(platform: .appleSilicon(chip), includeTemperature: true, includeFans: false, at: start) { key in
+                 keys.append(key)
+                 return key == "Tp00" ? 42 : nil
+             }
+-            // 6 Super-core triplets (18) + 2 P-cluster groups (8 probes).
+-            XCTAssertEqual(keys.count, 26, "\(chip) probes 18 Super probes + 8 P-cluster probes")
++            XCTAssertEqual(keys.count, 18, "\(chip) probes the 18 M5 CPU keys")
+             XCTAssertEqual(reading.cpuTemperature, 42)
+-            XCTAssertEqual(reading.cpuTemperatureSource, .single)
+-            XCTAssertFalse(keys.contains("Tp1E"), "Tp1E is a P-cluster aggregate, not a Super core")
+         }
+     }
+ 
+-    func testM6MappingGroupsProbePairsAndExcludesSoCDieProbes() {
++    func testM6TemperatureMappingReadsCPUAndGPUKeys() {
+         var keys: [String] = []
+         let reading = SensorSMCReader.read(platform: .appleSilicon("Apple M6"), includeTemperature: true, includeGPUTemperature: true, includeFans: false, at: start) { key in
+             keys.append(key)
+             return ["Tp0j": 50, "Tp0m": 70, "Te07": 60, "Tg1e": 80, "Tg1h": 90][key]
+         }
+-        // 2 Super pairs + 4 Performance pairs + one E-cluster group, plus 18 GPU slots.
+-   
 ```
 
-**File**: `Tests/StatusTrioCoreTests/SettingsWindowMinimumSizeTests.swift` (added, +26/-0)
+**File**: `Tests/StatusTrioCoreTests/SensorCapabilityCatalogTests.swift` (modified, +0/-33)
 ```diff
-@@ -0,0 +1,26 @@
-+import AppKit
-+import XCTest
-+@testable import StatusTrioCore
+@@ -90,41 +90,8 @@ final class SensorCapabilityCatalogTests: XCTestCase {
+     }
+ 
+ 
+-    func testM4ProMergesBothPBanksAndDropsBaseOnlyKeys() {
+-        let catalog = SensorCapabilityCatalog.catalog(for: MachineIdentity(chipName: "Apple M4 Pro"))
+-        XCTAssertEqual(catalog.cpuPlan.groups.count, 12, "2 E triplets + 10 merged P groups")
+-        XCTAssertEqual(catalog.cpuPlan.groups.filter { $0.id.hasPrefix("p-") }.count, 10)
+-        XCTAssertTrue(catalog.cpuPlan.keys.contains("Tp1i"))
+-        XCTAssertTrue(catalog.cpuPlan.keys.contains("Tp2G"))
+-        XCTAssertFalse(catalog.cpuPlan.keys.contains("Tp0V"),
+-                       "Tp0V is a base-M4 group, not a Pro core")
+-        XCTAssertFalse(catalog.cpuPlan.keys.contains("Tp0e"),
+-                       "Tp0e is fabric on the Pro")
+-        XCTAssertFalse(catalog.cpuPlan.keys.contains("Te09"))
+-        XCTAssertFalse(catalog.cpuPlan.keys.contains("Te0H"))
+-        XCTAssertTrue(catalog.cpuPlan.groups.allSatisfy { $0.aggregation == .maximum })
+-        XCTAssertEqual(catalog.gpuPlan.groups.count, 22)
+-        XCTAssertFalse(catalog.gpuPlan.keys.contains("Tf14"))
+-    }
+ 
+-    func testM5BaseAndProUseDisjointCPULayouts() {
+-        let base = SensorCapabilityCatalog.catalog(for: MachineIdentity(chipName: "Apple M5"))
+-        let pro = SensorCapabilityCatalog.catalog(for: MachineIdentity(chipName: "Apple M5 Pro"))
+-        XCTAssertEqual(base.cpuPlan.groups.count, 8, "4 Super + 4 Efficiency groups")
+-        XCTAssertTrue(base.cpuPlan.keys.contains("Te04"))
+-        XCTAssertFalse(base.cpuPlan.keys.contains("Tp0O"), "GPU-following probe is not a CPU core")
+-        XCTAssertEqual(pro.cpuPlan.groups.count, 8, "6 Super groups + 2 P clusters")
+-        XCTAssertTrue(pro.cpuPlan.keys.contains("Tm00"))
+-        XCTAssertFalse(pro.cpuPlan.keys.contains("Te04"), "M5 Pro/Max has no E-cores")
+-        XCTAssertNotEqual(Set(base.gpuPlan.keys), Set(pro.gpuPlan.keys))
+-    }
+ 
+-    func testM6ExcludesSoCDieProbesFromCPU() {
+-        let catalog = SensorCapabilityCatalog.catalog(for: MachineIdentity(chipName: "Apple M6"))
+-        XCTAssertEqual(catalog.cpuPlan.groups.count, 7, "2 Super + 4 Performance + 1 E-cluster")
+-        XCTAssertEqual(Set(catalog.cpuPlan.keys).intersection(["Te0c", "Te0h", "Te0i"]), [])
+-        XCTAssertEqual(catalog.gpuPlan.keys.count, 18)
+-    }
+ 
+     func testA18ProHasItsOwnPlan() {
+         let catalog = SensorCapabilityCatalog.catalog(for: MachineIdentity(chipName: "Apple A18 Pro"))
+```
+
+**File**: `docs/research/parked-40-and-complete-key-sources.md` (modified, +3/-7)
+```diff
+@@ -63,18 +63,14 @@
+    - 同一组里 40.0 + 真实值 → 丢掉 40.0；
+    - 整组都是 40.0 → 保留 40.0（不回到十几度）；
+    - 单 Key 组不变。
+-2. **M4 Pro 专用计划**（`SensorCapabilityCatalog.m4Pro`）：
+-   - E：`Te04/05/06`、`Te0R/S/T`；
+-   - P：10 个核心组，每组合并 bank A + bank B 两个三元组（如 P1 = `Tp00/01/02` + `Tp1i/1j/1k`），组内取 max，40.0 由组级规则丢弃；
+-   - GPU：iSMC `report-m4-pro-4` 的 22 个独立 `Tg*` 组（不是相邻 Key 成对）；
+-   - 依据：iSMC #28 + `report-m4-pro-4.txt`（Mac16,8）+ iSMC `temp.txt`。
+-3. **测试**：组级 40.0 规则、M4 Pro 双 bank 合并不让停核 bank 获胜、M4 Pro 计划结构、GPU 22 组。
++2. **M2 / M4 / M5 / M6 暂不按 open-source 表覆盖**：以 #358 / 1.10.3 已验证并发布的表为准；M4 Pro 的双 bank 合并只在研究记录里保留，不进入代码。
++3. **测试**：组级 40.0 规则（`dropGatedPlaceholder`）。
+ 
+ ## 5. 仍未解决
+ 
+ - **全组 40.0 的 die 回退**：`TCMb/TCMz` 还没验证；目前全停核会保留 40，不会显示十几度。
+ - **M4 Max / M4 Base / M2**：iSMC #41 自己说数据不足；不按“多找项目”硬凑。
+-- **M5 Pro/Max `Tm*`**：iSMC 说是 P-cluster，macos-smc 实测说是 memory；冲突未解。
++- **M5 Pro/Max `Tm*`**：iSMC 说是 P-cluster，macos-smc 实测说是 memory；当前 M5 表按 #358，不读 `Tm*`，冲突留作后续。
+ - **M3 Max/Pro 的 P 核标签**：iSMC #41 说只标了 9/10–12 个 P 核；我们的 12 组是“按三元组平均”，不是严格每核映射。
+ 
+ ## 6. 参考
+```
+
+**File**: `docs/research/sensor-key-cross-check-stats-vs-ismc.md` (modified, +5/-5)
+```diff
+@@ -115,17 +115,17 @@ iSMC 的注释里有逐型号的 dump 和负载对比，这也是这次能把 M3
+ - `m3Base` CPU：从 Stats 的 4 E 探针 + 12 `Tf*` 改为 iSMC 的 2 个 E 三元组 + 16 个 P 三元组，每组取 `.maximum`。
+ - `m3Base` GPU：六对 `Tg*` 从 `.mean` 改为 `.maximum`（pair = probe+max）。
+ - 组级 40.0 处理（所有 SKU）：同组有真实值时丢 40.0，整组都是 40.0 时保留（iSMC `keepReading` 语义）。
+-- `m4Pro`：2 个 E 三元组 + 10 个合并双 bank 的 P 核心组，GPU 用 iSMC `report-m4-pro-4` 的 22 个独立 `Tg*` 组。
++- M2 / M4 / M5 / M6 恢复为 #358 / 1.10.3 已验证并发布的表；iSMC 的 open-source 拆分暂不覆盖已验证基线。
+ - 新增/更新测试：M3 Pro/Max 计划结构、M3 Base CPU 结构、21 对 GPU 的 max 归约、M3 Air 回放/第二拍计数、占位值过滤在每组三元组上仍生效。
+ - 本机 Mac15,9 空载/满载对照：`Tf*` +5–8 °C，`Tp*` +12–20 °C，确认新表跟随 P 核负载；M3 Max 上 21 对 `Tg*` 可读。
+ 
+ ## 7. 待改（需要真机 dump 或决策）
+ 
+-1. **M2 Base / Pro / Max**：按 iSMC SKU 标签拆表；E 用 `Te04–06` 聚合，P 用各自三元组。
++1. **M2 Base / Pro / Max**：暂不按 iSMC 拆表；以 #358 已验证表为准，等真机 dump 再讨论。
+ 2. **M3 Base**：已换 16 个 P 三元组 + 2 个 E 三元组；仍需要 Mac15,12/13 的负载 dump 确认 Key 可读性。
+-3. **M4 Base / Max**：按 iSMC 的三元组拆表；M4 Pro 已按 iSMC #28 合并双 bank（两个 bank 交替 live，不是二选一），仍需 Mac16,8 负载验收。
+-4. **GPU（M1/M2/M4 Base/Max）**：按 iSMC 的 `Tg*` 分组重建；M3 Pro/Max 和 M4 Pro 已改。DeepSeek 清单里 M4 Pro 的“相邻 Key 成对”是错的，iSMC 标的是不同 GPU 编号。
+-5. **40 °C 哨兵与 die 回退**：Fanny 的做法是直接剔除 40.0，并在全核停核时回退 `TCMb/TCMz`。我们目前接受 40.0、全停核返回 nil；如果要做，需要先在 M3 Max/M4 Pro 上验证 die 传感器的可读性和数值。
++3. **M4 Base / Pro / Max**：暂不按 iSMC 拆表；以 #358 已验证表为准。iSMC #28 的“双 bank 交替”只作为后续真机验收的参考。
++4. **GPU（M1/M2/M4）**：暂不按 iSMC 重建；以 #358 已验证表为准。
++5. **40 °C 哨兵与 die 回退**：组级规则已做（同组有真实值丢 40，整组 40 保留 40）；Fanny 的 `TCMb/TCMz` die 回退仍未做，需要先在 M3 Max/M4 Pro 上验证。
+ 
+ 这些改动会改变用户看到的温度数值，建议各自单独验证/验收，不和 #422 的修复混在一起发布。逐型号的“现在 Key / 应改为 Key”完整清单见 [`sensor-key-fix-list.md`](sensor-key-fix-list.md)；40.0 与其他项目的处理见 [`parked-40-and-complete-key-sources.md`](parked-40-and-complete-key-sources.md)。
+ 
+```
+
+**File**: `docs/research/sensor-key-fix-list.md` (modified, +15/-12)
+```diff
+@@ -5,22 +5,21 @@
+ > 主要依据：iSMC `src/temp.txt`；旁证：smctemp、Fanny、mectrics、本机 Mac15,9 空载/满载。
+ > 置信度：**高** = 多项目一致或本机实测；**中** = iSMC 单家详细 dump；**待验证** = 需要对应真机。
+ >
+-> **状态（2026-12-08 实施）**：M3 Pro/Max/Ultra CPU 之前已修；本轮又修了 **M3 Base CPU**、**M3 Pro/Max/Ultra GPU**、**M3 Base GPU 的 pair 归约（max）**、**M4 Pro CPU/GPU**，并加入 **组级 40.0 停核过滤**。其余条目仍待目标机型 dump 或产品决策。
++> **状态（2026-12-08 修订）**：M3 Pro/Max/Ultra CPU、M3 Base CPU、M3 Pro/Max/Ultra GPU、M3 Base GPU pair 归约（max）已修；组级 40.0 过滤保留。**M2 / M4 / M5 / M6 按 #358 / 1.10.3 已验证并发布的表为准，本清单里的 open-source 建议不覆盖它们**；M4 Pro 的双 bank 合并暂不采用。
+ 
+ ## 0. 总表
+ 
+ | 型号 | CPU | GPU | 优先级 |
+ | --- | --- | --- | --- |
+ | M1 / Pro / Max / Ultra | 可用（probe B），可选升级 | 单键，可升级成对 | 低 |
+-| M2 Base | **取错**（把第二 P bank 当 E 核） | **取错**（单键，且不是 base 的簇） | 高 |
+-| M2 Pro / Max / Ultra | **部分错**（E 核标签错，缺 E 聚合） | **取错**（单键） | 高 |
++| M2 Base | 保持 #358 表（已验证） | 保持 #358 表 | — |
++| M2 Pro / Max / Ultra | 保持 #358 表（已验证） | 保持 #358 表 | — |
+ | M3 Base | **已修**（iSMC Tp/Te；待真机复核） | 已对（pair 改 max） | — |
+ | M3 Pro / Max / Ultra | **已修**（iSMC 三元组） | **已修**（`Tg*` 成对；待 GPU 负载复核） | — |
+-| M4 Base | **取错**（Stats 混用 SKU） | **取错**（12 个单键） | 中 |
+-| M4 Pro | **已修**（双 bank 合并 + 40 组级过滤） | **已修**（22 个独立 `Tg*` 组） | — |
+-| M4 Max | **取错**（缺 P11–12） | **取错**（缺 Max 簇） | 中 |
+-| M5 Base / Pro / Max | 保持 | 保持 | — |
+-| M6 / A18 Pro | 保持 | 保持 | — |
++| M4 Base / Pro / Max | 保持 #358 表（已验证） | 保持 #358 表 | — |
++| M5 Base / Pro / Max | 保持 #358 表（已验证） | 保持 #358 表 | — |
++| M6 | 保持 #358 表（已验证） | 保持 #358 表 | — |
++| A18 Pro | 保持 | 保持 | — |
+ | Intel | 保持 | 保持 | — |
+ 
+ ## 1. 已修（M3 Pro/Max/Ultra CPU）
+@@ -45,7 +44,9 @@ P（三组共用） : Tp04/05/06, Tp0C/0D/0E, Tp0K/0L/0M, Tp0R/0S/0T,
+ 
+ 本机 Mac15,9：`Tf*` 满载只涨 5–8 °C，`Tp*` 涨 12–20 °C；旧平均 60→66，新平均 72→82（空载→满载）。
+ 
+-## 2. CPU 待修
++## 2. CPU 待修（M2/M4 建议暂不实施）
 +
-+@MainActor
-+final class SettingsWindowMinimumSizeTests: XCTestCase {
-+    func testContentSizeBelowTheMinimumIsRaised() {
-+        XCTAssertEqual(
-+            SettingsWindowController.contentSizeClampedToMinimum(NSSize(width: 700, height: 520)),
-+            NSSize(width: SettingsView.minimumWidth, height: SettingsView.minimumHeight)
-+        )
-+    }
++> M2/M4 以 #358 / 1.10.3 已验证表为准；下面是 open-source 建议，留作后续真机验收时参考。
+ 
+ ### M2 Base
+ 
+@@ -126,7 +127,7 @@ P: Tp00/01/02, Tp04/05/06, Tp08/09/0A, Tp0C/0D/0E,
+ 
+ 依据：iSMC M4 Base（6 个 m4* dump）。置信度：中。
+ 
+-### M4 Pro（已修，待 Mac16,8 负载验收）
++### M4 Pro（未实施，以 #358 为准）
+ 
+ 原实现：同 M4 Base。
+ 
+@@ -172,7 +173,9 @@ P: Tp1i…2G（同 Pro 的 10 组）,
+ 
+ 依据：iSMC M4 Max（Mac16,9）；Fabric 1–2 在 Max 上是 P11–12。置信度：中。
+ 
+-## 3. GPU 待修
++## 3. GPU 待修（M2/M4 建议暂不实施）
 +
-+    func testContentSizeAtOrAboveTheMinimumIsUnchanged() {
-+        XCTAssertEqual(
-+            SettingsWindowController.contentSizeClampedToMinimum(NSSize(width: 1200, height: 800)),
-+            NSSize(width: 1200, height: 800)
-+        )
-+        XCTAssertEqual(
-+            SettingsWindowController.contentSizeClampedToMinimum(
-+                NSSize(width: SettingsView.minimumWidth, height: SettingsView.minimumHeight)
-+            ),
-+            NSSize(width: SettingsView.minimumWidth, height: SettingsView.minimumHeight)
-+        )
-+    }
-+}
++> M2/M4 以 #358 / 1.10.3 已验证表为准；下面是 open-source 建议，留作后续真机验收时参考。
+ 
+ ### M1 全系
+ 
+@@ -257,7 +260,7 @@ Tg0C/0D, Tg0G/0H, Tg0K/0L, Tg0O/0P, Tg0U/0V,
+ Tg0X/0Y, Tg0d/0e, Tg0j/0k, Tg0m/0n
+ ```
+ 
+-### M4 Pro（已修）
++### M4 Pro（未实施，以 #358 为准）
+ 
+ 改为（iSMC 的 Pro 簇；部分 SKU 缺 Key 会自动跳过）：
+ 
+```
+
+**File**: `docs/sensor-capability-matrix.md` (modified, +4/-6)
+```diff
+@@ -23,7 +23,7 @@ CPU/GPU 温度在进入平均前必须落在 **10–120 °C**。正数但落在
+ 
+ 依据：Apple Silicon 停核/电源门控的核不返回真实结温，而是返回占位值——`-4`、`0`、约 `1.5–5 °C`，或整组统一的 `40 °C`。在 M4 Pro（`Mac16,8`）上把 `~1.5–5 °C` 的占位值一起平均，会让 CPU 温度掉到约 15 °C，负载上来又跳回 40–60 °C。上游 Stats 在 CPU 模块用 `10 ≤ v ≤ 120` 过滤掉这些值（`exelban/stats` #3271、#3692，修复 commit `5de11712`）。
+ 
+-注意：统一的 `40 °C` 停核占位值落在区间内。现在的处理是**组级**规则（对齐 iSMC）：同一组里还有真实值时丢弃 40.0，整组都是 40.0 时保留 40.0；不做全局过滤。M4 Pro 的双 bank 已合并到同一组，停核 bank 的 40.0 不会赢。全组 40.0 时的 `TCMb/TCMz` die 回退仍未做（需要真机验证 die key）。
++注意：统一的 `40 °C` 停核占位值落在区间内。现在的处理是**组级**规则（对齐 iSMC）：同一组里还有真实值时丢弃 40.0，整组都是 40.0 时保留 40.0；不做全局过滤。单 Key 组（M4/M5/M6 的现有表）不受影响；全组 40.0 时的 `TCMb/TCMz` die 回退仍未做（需要真机验证 die key）。
+ 
+ ### 影响到的型号
+ 
+@@ -54,11 +54,9 @@ CPU/GPU 温度在进入平均前必须落在 **10–120 °C**。正数但落在
+ | M2 Base/Pro/Max/Ultra | 保留现有 12 个 `Tp*` | `Tg0f/Tg0j` | `candidate` | 现有生产表未改动，避免回归；base 与 Pro/Max 布局差异仍需负载 dump 才能定论 |
+ | M3 Base（Mac15,12/13） | iSMC 的 2 个 E 三元组 + 16 个 P 三元组（每组取 `max`）；`Tf*` 不再探测 | **6 对 `Tg*`**：`Tg0O/P`、`Tg0C/D`、`Tg0W/X`、`Tg0a/b`、`Tg0i/j`、`Tg0u/v`，每组取 `max` | `candidate`（CPU）/ `communityMapped`（GPU 可读性实测） | CPU 换成 iSMC M3 Base 布局，仍需 Mac15,12/13 负载 dump 复核 16 个 P 三元组；GPU pair 是 probe+max，改用 max；`Tf*` 在 Mac15,12 全部 `KEY_INFO_FAILED`，不再探测 |
+ | M3 Pro/Max/Ultra | iSMC 的 E 三元组 + 12 个 `Tp*` 三元组（每组取 `max`）；Pro 3 个 E 组，Max/Ultra 2 个 | iSMC 的 21 对 `Tg*`（同 GPU 编号成对，每组取 `max`）；`Tf*` 不再探测 | `communityMapped`（iSMC + 本机 Mac15,9：`Tf*` +5–8 °C、`Tp*` +12–20 °C；`Tg*` 可读） | CPU 已修；GPU 从 `Tf*` Fabric 换成 `Tg*` 成对（iSMC/smctemp/Fanny 一致）。仍缺 GPU 负载验证；缺失的 pair 由 capability cache 跳过 |
+-| M4 Pro | **已修**：2 个 E 三元组 + 10 个 P 核心组，每组合并 bank A/B，组内取 `max` | **已修**：22 个独立 `Tg*` 组（iSMC `report-m4-pro-4`） | `communityMapped`（iSMC #28 + Mac16,8 report） | 两个 P bank 交替 live、停核 bank 读 40.0；合并后组级丢 40。仍建议用 Mac16,8 负载 dump 做最终验收 |
+-| M4 Base/Max | 暂保留 Stats 的 12 个 Key（待按 SKU 重做） | 暂保留 Stats 的 12 个 Key | `candidate` | iSMC #41 明确说 M4 Max 只有 idle dump、M4 Air 还有未命名传感器；Base/Max 暂不硬凑 |
+-| M5 Base | 4 个 Super 核 `Tp00/Tp04/Tp0C/Tp0G` + 4 个 E 核 `Te04/Te08/Te0C/Te0R` | `Tg04/Tg0G/Tg0K/Tg0m/Tg0p/Tg1A/Tg1g/Tg1s` | `communityMapped`（CPU）/ `candidate`（GPU） | iSMC 的 MacBook Air/Pro 负载显示 `Tp0O…Tp1E` 跟随 GPU 负载，不是 CPU 核心，已从 CPU 平均中移除 |
+-| M5 Pro/Max | 6 组 Super 三探针（`Tp00…Tp0y`）+ 2 个 P-cluster（`Tm*` 子集） | `Tg08/Tg0C/Tg0O/Tg0R/Tg0U/Tg0X/Tg0a/Tg0d` | `candidate` | `Tp1E…1g` 是 P-cluster 聚合值，不作为 Super 核心；`Tm*` 的 probe→core 关系未解，按 cluster 聚合 |
+-| M6（2S+4P+6E） | 2 组 Super 对 + 4 组 Performance 对 + 1 个 E-cluster（`Te07/08/09`） | 18 个 `Tg*` 单键槽位 | `candidate` / `communityMapped` | `Te0c/0e/0f/0h/0i`、`Ts00–08` 是 SoC die 探针，不是 E 核，已排除；GPU 是槽位不是 18 个核心 |
++| M4 Base/Pro/Max | 按 #358 / 1.10.3 保留 12 个 Stats Key（已验证基线） | 12 个 Stats Key（含 `Tg0J/Tg0T`） | `candidate` | 之前“部分芯片读不到”的修复已验证并发布；iSMC 的 Pro 拆分暂不覆盖这条基线，等 Mac16,8 真机验收后再讨论 |
++| M5 Base/Pro/Max | 6 Super + 12 Performance（18 个 `Tp*` 单键） | 8 个 `Tg*` 单键（`Tg0U/Tg0X/Tg0d/Tg0g/Tg0j/Tg1Y/Tg1c/Tg1g`） | `communityMapped` | #358 / 1.10.3 已验证并发布的 M5 表；读不到的 key 由能力探测跳过，未知芯片不继承 |
++| M6（2S+4P+6E） | 12 P + 6 E（18 个单键） | 12 个 `Tg*` 单键 | `communityMapped` | #358 / 1.10.3 已验证并发布的 M6 表；保留原表，不按 iSMC 的未发布布局覆盖 |
+ | A18 Pro | 2 个 P 三探针 + 4 个 E 三探针 | 4 对 `Tg*` | `communityMapped` / `candidate` | 新增芯片识别；未知 A 系列（A17/A19）不会继承 A18 的映射 |
+ | 未知芯片 | 空计划 | 空计划 | `unsupported` | 不猜测、不套用邻近型号 |
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #421** (closed): feat(quick-actions): add desktop actions and keystroke display settings (@NingG-RY)
+- **PR #420** (2026-12-07): fix(menubar): prevent network speed clipping and show low rates in B/s (@NingG-RY)
+- **PR #418** (2026-12-07): feat(icon): add a full °C temperature unit option (#412) (@lingyired)
 - **PR #407** (closed): feat(airpods): redesign listening controls as tracks and harden spatial confirmation (@KryptonGao)
 - **PR #399** (2026-11-26): fix(settings): 补齐 CoreSettingsProvider 映射并加固开发 Profile (@lingyired)
 - **PR #394** (2026-11-25): feat(settings): 设置语义基础设施（Settings Semantic Infrastructure） (@lingyired)
-- **PR #386** (2026-11-24): feat: add memory pressure to the bottom indicator / 底部指示器新增内存压力 (@kongyuna)
-- **PR #382** (2026-11-24): 精简设置文案并修复音频、强退和发布验证 (@lingyired)
-- **PR #373** (2026-11-22): fix(release): verify the public appcast through the GitHub API first (@lingyired)
 
 ---
 
@@ -2049,60 +2247,60 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. quick-actions): sync appearance switches and rename the tile to Dark Mode
+## X. sensors): use iSMC M3 GPU pairs and M3 Base Tp/Te triplets
 
 **RULE**:
-When implementing operations in `Sources/StatusTrioCore/Monitoring/SystemAppearanceController.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/StatusTrioCore/Monitoring/SensorCapabilityCatalog.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingyired/status-trio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `db13cc70`: quick-actions): sync appearance switches and rename the tile to Dark Mode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `64277fcc`: sensors): use iSMC M3 GPU pairs and M3 Base Tp/Te triplets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/Monitoring/SystemAppearanceController.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/StatusTrioCore/Monitoring/SensorCapabilityCatalog.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-
-    /// Right-click menu order: the on/off switch first, then the policy. The
-    /// tile presents the action as "Dark Mode", so Dark reads as On and Light
-    /// as Off; Automatic only changes what happens over time.
-    static let menuOrder: [SystemAppearanceMode] = [.dark, .light, .automatic]
-        let applied = read() == SystemAppearanceSnapshot(isDark: dark, isAutomatic: false)
-        Self.reannounceThemeChange()
-        return applied
-        let applied = read()?.isAutomatic == automatic
-        Self.reannounceThemeChange()
-        return applied
-    }
-
-    /// Re-broadcasts the system's appearance-change notification after a write.
-    ///
-    /// SkyLight does post `AppleInterfaceThemeChangedNotification` itself, but a
-    /// receiving app that reads `effectiveAppearance` while the bridge is still
-    /// settling keeps painting the old theme until the *next* change. Posting
-    /// once more makes those apps re-read the settled value, which is what the
-    /// Appearance settings pane's own switch effectively does.
-    private static func reannounceThemeChange() {
-        DistributedNotificationCenter.default().post(
-            name: Notification.Name("AppleInterf
+                  reference: "Mac15,12 M3 Air owner dump: all 12 Tg* readable, second probe +4.40 °C; pair = probe+max, take the max",
+                  aggregation: .maximum)
+        }
+        // iSMC's M3 Base layout: 16 P-core triplets for the four P cores, and
+        // two E clusters (Te04/05/06, Te0K/0L/0M). Stats' Tf* CPU table is a
+        // fabric block and most of it is absent on Mac15,12.
+        let performanceTriplets = [
+            ["Tp00", "Tp01", "Tp02"], ["Tp04", "Tp05", "Tp06"],
+            ["Tp08", "Tp09", "Tp0A"], ["Tp0C", "Tp0D", "Tp0E"],
+            ["Tp0G", "Tp0H", "Tp0I"], ["Tp0K", "Tp0L", "Tp0M"],
+            ["Tp0O", "Tp0P", "Tp0Q"], ["Tp0S", "Tp0T", "Tp0U"],
+            ["Tp0W", "Tp0X", "Tp0Y"], ["Tp0a", "Tp0b", "Tp0c"],
+            ["Tp0e", "Tp0f", "Tp0g"], ["Tp0i", "Tp0j", "Tp0k"],
+            ["Tp0m", "Tp0n", "Tp0o"], ["Tp0q", "Tp0r", "Tp0s"],
+            ["Tp0u", "Tp0v", "Tp0w"], ["Tp0y", "Tp0z", "Tp10"]
+        ]
+        let efficiencyTriplets = [["Te04", "Te05", "Te06"], ["Te0K", "Te0L", "Te0M"]]
+        let cpuGroups = (efficiencyTriplets + performanceTriplets).enumerated().map { index, keys in
+            group("m3-base-\(index)", .cpuCore, key
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        return read() == SystemAppearanceSnapshot(isDark: dark, isAutomatic: false)
-        return read()?.isAutomatic == automatic
-        if !applied || snapshot?.mode != mode {
-            // Never leave a fabricated switch state: re-read whichever theme the
-            // system actually settled on and surface the failure.
-            snapshot = access.read()
-            lastError = "The system appearance did not change."
-        isApplying = false
+                  reference: "Mac15,12 M3 Air owner dump: all 12 Tg* readable, second probe +4.40 °C; pair representative not load-verified")
+        let cpuKeys = ["Te05", "Te0L", "Te0P", "Te0S",
+                       "Tf04", "Tf09", "Tf0A", "Tf0B", "Tf0D", "Tf0E",
+                       "Tf44", "Tf49", "Tf4A", "Tf4B", "Tf4D", "Tf4E"]
+            cpuPlan: plan(.cpuCore,
+                          singleKeyGroups(.cpuCore, keys: cpuKeys, evidence: .candidate,
+                                          reference: "Existing M3 CPU table; Te05 verified on Mac15,12"),
+                          evidence: .candidate,
+                          notes: "On Mac15,12 only Te05 has been confirmed; the Tf* CPU fabric keys may be absent. The M3 base Tp* P-core layout is documented by iSMC but not loaded-tested here."),
+                          notes: "Six Tg* probe pairs from the M3 Air dump; each pair is one GPU zone. Readability is measured, but which probe best represents the zone still needs a loaded comparison. Tf14/Tf18/Tf19/Tf1A/Tf24/Tf28/Tf29/Tf2A are KEY_INFO_FAILED on this SKU and are not probed."),
+        let gpuKeys = ["Tf14", "Tf18", "Tf19", "Tf1A", "Tf24", "Tf28", "Tf29", "Tf2A"]
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `db13cc70` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `64277fcc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

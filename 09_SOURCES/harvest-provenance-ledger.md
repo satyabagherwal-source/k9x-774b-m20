@@ -17431,3 +17431,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored` | `https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | `hf-moonmat` | Multi-dimensional audit evidence | 2026-12-09T06:14:04.738Z |
 | `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `b87439ef` | Multi-dimensional audit evidence | 2026-12-09T06:14:12.760Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `539214fd` | Multi-dimensional audit evidence | 2026-12-09T06:14:16.743Z |
+| `learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-09T06:26:05.134Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `af7e2817` | Multi-dimensional audit evidence | 2026-12-09T06:26:08.014Z |
+| `learn-github-lingyired-status-trio` | `https://github.com/lingyired/status-trio` | `36d0b1e0` | Multi-dimensional audit evidence | 2026-12-09T06:26:13.781Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `dbe00de7` | Multi-dimensional audit evidence | 2026-12-09T06:26:17.870Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `8f29360f` | Multi-dimensional audit evidence | 2026-12-09T06:26:21.607Z |
