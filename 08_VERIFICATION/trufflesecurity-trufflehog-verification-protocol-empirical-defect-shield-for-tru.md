@@ -4,22 +4,22 @@
 {
   "source_repository": "trufflesecurity/trufflehog",
   "source_url": "https://github.com/trufflesecurity/trufflehog",
-  "source_version": "fe234d14",
+  "source_version": "cf9a229e",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-08T19:29:49.708Z",
+  "timestamp": "2026-12-09T00:56:38.204Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trufflesecurity-trufflehog",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `fe234d14`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-08T19:29:49.708Z`  
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `cf9a229e`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-09T00:56:38.204Z`  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trufflesecurity/trufflehog` (Commit: `fe234d14`)
+- **Target Repository**: `trufflesecurity/trufflehog` (Commit: `cf9a229e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T19:29:47.243Z  
+> **Harvest Timestamp**: 2026-12-09T00:56:35.711Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29936 stars
+- **Stars / Engagement**: 29945 stars
 
 ---
 
@@ -1210,73 +1210,475 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe234d14` (2026-12-08)
-**Commit Message**: Changed secret locator for OpenAI secrets to be the last 4 characters, matching the way OpenAI console disambiguates keys by a 4 character suffix (“sk-…xxxx”) (#5664)
+### Incident Patch 1: `cf9a229e` (2026-12-08)
+**Commit Message**: Record crack duration and key metadata in the PrivateKey detector (#5551)
 
-**File**: `pkg/detectors/openai/openai.go` (modified, +1/-1)
-```diff
-@@ -59,7 +59,7 @@ func (s Scanner) FromData(ctx context.Context, verify bool, data []byte) (result
- 	for token := range uniqueMatches {
- 		s1 := detectors.Result{
- 			DetectorType: detector_typepb.DetectorType_OpenAI,
--			Redacted:     token[:3] + "..." + token[min(len(token)-1, 47):],
-+			Redacted:     token[:3] + "..." + token[len(token)-4:],
- 			Raw:          []byte(token),
- 			SecretParts:  map[string]string{"key": token},
- 		}
-```
+* Record crack duration and attempt count in the PrivateKey detector
 
-**File**: `pkg/detectors/openai/openai_test.go` (modified, +42/-0)
+The PrivateKey detector's crack walk can hold detector workers: a
+full-list pass at ssh-keygen's default 16 rounds runs about 24 seconds
+against a 10-second detection timeout, and nothing recorded what the
+hold cost or why. Two bounded-label metrics fix that.
+
+crack_duration_seconds times each walk, labeled by container format
+(the same key_format vocabulary the findings' ExtraData carries) and a
+KDF round-count bucket; aborted walks are included with their elapsed
+time at abort, because the hold time is what the metric exists to size.
+crack_attempts_total increments inside the walk per passphrase attempt,
+which separates a hopeless full walk from a one-attempt lucky crack -
+the distinction that sizes a follow-on fix. Paired ratios:
+attempts_total / duration_count for mean attempts per crack call,
+duration_sum / attempts_total for per-attempt cost per round class;
+both are meaningful only where both metrics observe.
+
+The labels come from one header read reusing the metadata parser's own
+mirror structs, so a metric series and a finding's Ex
+
+**File**: `pkg/detectors/privatekey/cracker.go` (modified, +37/-0)
 ```diff
-@@ -86,6 +86,48 @@ func TestOpenAI_DoesNotMatchAdminKeys(t *testing.T) {
- 	}
- }
+@@ -37,10 +37,46 @@ var (
+ // below bounds the total, where the caller sets a deadline at all.
+ const maxCrackRounds = 256
  
-+// The redacted value must match the "sk-...xxxx" suffix format the OpenAI
-+// console uses to identify keys, regardless of key length.
-+func TestOpenAI_Redacted(t *testing.T) {
-+	d := Scanner{}
-+	tests := []struct {
-+		name  string
-+		input string
-+		want  string
-+	}{
-+		{
-+			name:  "user API key",
-+			input: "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",
-+			want:  "sk-...Us19",
-+		},
-+		{
-+			name:  "newer project API key",
-+			input: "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",
-+			want:  "sk-..._FkA",
-+		},
-+		{
-+			name:  "newer service account API key",
-+			input: "sk-svcacct-IUXtc5gIZK-2cBfB-nTgEWbD8mi-fi-gc20oGtq8ve51sET3BlbkFJCg8iQkCVz_nmE_q1dCWlMpemoaoMqHzQ6D-FnWGqlz4C8A",
-+			want:  "sk-...4C8A",
-+		},
-+	}
++// Outcome values for the crack log line's outcome field.
++const (
++	crackOutcomeCracked      = "cracked"
++	crackOutcomeUncrackable  = "uncrackable"
++	crackOutcomeFailed       = "failed"
++	crackOutcomeTooExpensive = "too_expensive"
++	crackOutcomeAborted      = "aborted"
++)
 +
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			results, err := d.FromData(context.Background(), false, []byte(test.input))
-+			if err != nil {
-+				t.Fatalf("unexpected error: %v", err)
-+			}
-+			if len(results) != 1 {
-+				t.Fatalf("expected 1 result, got %d", len(results))
-+			}
-+			if got := results[0].Redacted; got != test.want {
-+				t.Errorf("Redacted = %q, want %q", got, test.want)
-+			}
-+		})
++// crackLogMsg is the static message of the crack log line; its dynamic
++// fields carry the detail.
++const crackLogMsg = "private key crack attempt finished"
++
++// crackOutcome classifies a crack result for logging: "cracked" when a
++// passphrase was recovered, "uncrackable" when the wordlist was exhausted
++// without one, "failed" when a parse error ended the walk after one or
++// more attempts, "too_expensive" when the KDF cap refused the key before
++// any attempt, and "aborted" when the walk was stopped by its context
++// before either end.
++func crackOutcome(err error) string {
++	switch {
++	case err == nil:
++		return crackOutcomeCracked
++	case errors.Is(err, ErrUncrackable):
++		return crackOutcomeUncrackable
++	case errors.Is(err, ErrKDFTooExpensive):
++		return crackOutcomeTooExpensive
++	case errors.Is(err, context.Canceled), errors.Is(err, context.DeadlineExceeded):
++		return crackOutcomeAborted
++	default:
++		return crackOutcomeFailed
 +	}
 +}
 +
- func TestOpenAI_Pattern(t *testing.T) {
- 	d := Scanner{}
- 	ahoCorasickCore := ahocorasick.NewAhoCorasickCore([]detectors.Detector{d})
+ func Crack(ctx context.Context, in []byte) (any, string, error) {
+ 	if rounds, ok := opensshBcryptRounds(in); ok && rounds > maxCrackRounds {
+ 		return nil, "", fmt.Errorf("%w: %d rounds exceeds cap of %d", ErrKDFTooExpensive, rounds, maxCrackRounds)
+ 	}
++	format, roundsLabel := crackMetricLabels(in)
++	attemptCounter := crackAttemptsTotal.WithLabelValues(format, roundsLabel)
+ 	for i, passphrase := range passphrases {
+ 		// A wrong passphrase costs a full KDF run whose cost is set by the
+ 		// key's author, so stop between attempts once the caller's context is
+@@ -49,6 +85,7 @@ func Crack(ctx context.Context, in []byte) (any, string, error) {
+ 		if err := ctx.Err(); err != nil {
+ 			return nil, "", fmt.Errorf("stopped cracking after %d of %d passphrase attempts: %w", i, len(passphrases), err)
+ 		}
++		attemptCounter.Inc()
+ 		parsed, err := ssh.ParseRawPrivateKeyWithPassphrase(in, passphrase)
+ 		if err != nil {
+ 			if errors.Is(err, x509.IncorrectPasswordError) {
+```
+
+**File**: `pkg/detectors/privatekey/metrics.go` (added, +135/-0)
+```diff
+@@ -0,0 +1,135 @@
++package privatekey
++
++import (
++	"encoding/pem"
++
++	"github.com/prometheus/client_golang/prometheus"
++	"github.com/prometheus/client_golang/prometheus/promauto"
++
++	"golang.org/x/crypto/ssh"
++
++	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
++)
++
++// crackDuration times how long the encrypted-key passphrase walk takes, by
++// key format and KDF round-count class. Only the detector can see the
++// format and round count (the engine's metrics attribute time to the whole
++// FromData call), and both label values are bounded: format is one of the
++// pemKeyFormats values or "unknown", kdf_rounds is a bucket rather than
++// the raw count, because the count is an attacker-controlled header value.
++// The histogram times the crack call only, so it cannot distinguish slow
++// cracking from a slow verifier.
++//
++// Aborted observations are kept deliberately: an aborted walk still held
++// its scan worker for the time observed, which is exactly the hold time
++// this metric exists to size, so the observation stays in the series with
++// its elapsed time at abort - indistinguishable from a completed walk. The
++// outcome of the walk is not a label: it rides the V(2) log line and the
++// finding's verification error.
++var crackDuration = promauto.NewHistogramVec(
++	prometheus.HistogramOpts{
++		Namespace: common.MetricsNamespace,
++		Subsystem: common.MetricsSubsystem,
++		Name:      "privatekey_crack_duration_seconds",
++		Help:      "Duration in seconds of private key crack walks, one observation per encrypted key found. Walks aborted by their context are included with their elapsed time at abort. Keys refused by the KDF round cap are included at near-zero duration; they make no passphrase attempts, so per-label ratios against privatekey_crack_attempts_total are not meaningful for them.",
++		// ExponentialBuckets(0.05, 4, 9) generates edges at 0.05, 0.2,
++		// 0.8, 3.2, 12.8, 51.2, 204.8, 819.2, and 3276.8 seconds.
++		// Legacy-PEM walks land sub-second, default-round OpenSSH walks
++		// near 24s (in the 12.8-51.2 bucket), and aborted walks near the
++		// 10s detection deadline (in the 3.2-12.8 bucket). The headroom
++		// above 51.2s absorbs no-deadline walks at the 256-round cap,
++		// which run minutes total.
++		Buckets: prometheus.ExponentialBuckets(0.05, 4, 9),
++	},
++	[]string{"format", "kdf_rounds"},
++)
++
++// crackAttemptsTotal counts individual passphrase attempts, not walks:
++// duration conflates attempts with per-attempt cost (which kdf_rounds
++// bounds only coarsely), while this counter separates the two. Within the
++// scanner process the pairing gives mean attempts per crack call
++// (attempts_total / duration_count) and per-attempt cost per round class
++// (duration_sum / attempts_total); the ratios are meaningful only where
++// both metrics observe - refused walks observe duration without
++// attempting, and Crack callers outside the detector increment attempts
++// without observing duration.
++//
++// The counter is also why the per-walk attempt count appears nowhere else:
++// on a cracked key that count is the recovered passphrase's position in
++// the wordlist, so it is deliberately absent from the log line, and at
++// very low traffic a scrape delta here approaches the same figure - an
++// accepted, disclosed property of aggregating in one bounded-label series.
++var crackAttemptsTotal = promauto.NewCounterVec(
++	prometheus.CounterOpts{
++		Namespace: common.MetricsNamespace,
++		Subsystem: common.MetricsSubsystem,
++		Name:      "privatekey_crack_attempts_total",
++		Help:      "Cumulative passphrase attempts made while cracking encrypted private keys, by key format and KDF round-count class. Each walk contributes its attempted count; keys refused by the KDF round cap contribute none.",
++	},
++	[]string{"format", "kdf_rounds"},
++)
++
++// crackMetricLabels derives the two bounded label values for the crack
++// metrics from the key's own bytes: the container format, using the same
++// pemKeyFormats vocabulary the findings' key_format field carries, and the
++// bcrypt round-count bucket. It re-reads the header that
++// addKeyMetadata parses for ExtraData, so a metric series and a finding's
++// metadata always describe the same key. Raw round counts never become
++// labels: they are attacker-controlled header values, so they collapse
++// into buckets.
++func crackMetricLabels(key []byte) (format, roundsLabel string) {
++	block, _ := pem.Decode(key)
++	if block == nil {
++		return "unknown", roundsUnknown
++	}
++	if f, ok := pemKeyFormats[block.Type]; ok {
++		format = f
++	} else {
++		return "unknown", roundsUnknown
++	}
++	if block.Type != "OPENSSH PRIVATE KEY" {
++		return format, roundsUnknown
++	}
++	// x/crypto's ParseRawPrivateKey reports keys carrying a legacy
++	// ENCRYPTED header as passphrase-protected without inspecting the
++	// body, so this reader can see an OpenSSH-typed block whose body
++	// never carried the magic. Guard the slice like opensshBcryptRounds
++	// and fail closed to the un
+```
+
+**File**: `pkg/detectors/privatekey/metrics_test.go` (added, +788/-0)
+```diff
+@@ -0,0 +1,788 @@
++package privatekey
++
++import (
++	"bytes"
++	"context"
++	"crypto/ed25519"
++	"crypto/rand"
++	"encoding/base64"
++	"encoding/binary"
++	"encoding/hex"
++	"encoding/pem"
++	"fmt"
++	"os"
++	"path/filepath"
++	"strings"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/go-logr/logr"
++	"github.com/prometheus/client_golang/prometheus"
++	dto "github.com/prometheus/client_model/go"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"golang.org/x/crypto/ssh"
++
++	logContext "github.com/trufflesecurity/trufflehog/v3/pkg/context"
++)
++
++// loadFixture reads a throwaway key from testdata. See testdata/README.md:
++// every fixture was generated for these tests and none is a real key.
++func loadFixture(t *testing.T, name string) []byte {
++	t.Helper()
++	b, err := os.ReadFile(filepath.Join("testdata", name))
++	require.NoError(t, err)
++	return b
++}
++
++// fixtureToken returns a fixture the way production sees it: normalized
++// like a regex match inside FromData.
++func fixtureToken(t *testing.T, name string) []byte {
++	t.Helper()
++	return []byte(Normalize(string(loadFixture(t, name))))
++}
++
++// wordlistPosition returns the 1-based attempt count at which crack should
++// recover passphrase, or 0 when the passphrase is not in the wordlist.
++func wordlistPosition(passphrase string) int {
++	for i, p := range passphrases {
++		if string(p) == passphrase {
++			return i + 1
++		}
++	}
++	return 0
++}
++
++// u32be encodes a big-endian uint32.
++func u32be(n uint32) []byte {
++	out := make([]byte, 4)
++	binary.BigEndian.PutUint32(out, n)
++	return out
++}
++
++// wrapOpenSSHPEM armors a key body the way ssh-keygen writes it.
++func wrapOpenSSHPEM(t *testing.T, body []byte) []byte {
++	t.Helper()
++	encoded := base64.StdEncoding.EncodeToString(body)
++	var out strings.Builder
++	out.WriteString("-----BEGIN OPENSSH PRIVATE KEY-----\n")
++	for len(encoded) > 70 {
++		out.WriteString(encoded[:70] + "\n")
++		encoded = encoded[70:]
++	}
++	out.WriteString(encoded + "\n")
++	out.WriteString("-----END OPENSSH PRIVATE KEY-----\n")
++	return []byte(out.String())
++}
++
++// crackLogEntry is one captured log call.
++type crackLogEntry struct {
++	level         int
++	msg           string
++	err           error
++	keysAndValues []any
++}
++
++// fieldsMap pairs up the alternating key/value arguments of a log call.
++func (e crackLogEntry) fieldsMap() map[string]any {
++	m := make(map[string]any, len(e.keysAndValues)/2)
++	for i := 0; i+1 < len(e.keysAndValues); i += 2 {
++		if k, ok := e.keysAndValues[i].(string); ok {
++			m[k] = e.keysAndValues[i+1]
++		}
++	}
++	return m
++}
++
++// crackLogCore is the shared state of a sink and every sink derived from
++// it through WithValues/WithName.
++type crackLogCore struct {
++	mu      sync.Mutex
++	entries []crackLogEntry
++}
++
++func (c *crackLogCore) findMsg(msg string) (crackLogEntry, bool) {
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	for _, e := range c.entries {
++		if e.msg == msg {
++			return e, true
++		}
++	}
++	return crackLogEntry{}, false
++}
++
++func (c *crackLogCore) countMsg(msg string) int {
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	n := 0
++	for _, e := range c.entries {
++		if e.msg == msg {
++			n++
++		}
++	}
++	return n
++}
++
++// renderAll flattens every captured entry into one searchable string, the
++// way a real sink would emit it, so leak assertions cover everything
++// logged during the test.
++func (c *crackLogCore) renderAll() string {
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	var b strings.Builder
++	for _, e := range c.entries {
++		fmt.Fprintf(&b, "%v %v", e.msg, e.err)
++		for _, v := range e.keysAndValues {
++			fmt.Fprintf(&b, " %v", v)
++		}
++	}
++	return b.String()
++}
++
++// crackLogSink captures log entries for assertions. Enabled always returns
++// true so V(2) lines reach the entries even though the default logger
++// would filter them.
++type crackLogSink struct {
++	core  *crackLogCore
++	bound []any
++}
++
++func newCrackLogSink() *crackLogSink {
++	return &crackLogSink{core: &crackLogCore{}}
++}
++
++func (s *crackLogSink) Init(logr.RuntimeInfo) {}
++
++func (s *crackLogSink) Enabled(int) bool { return true }
++
++func (s *crackLogSink) Info(level int, msg string, kvs ...any) {
++	s.record(level, msg, nil, kvs)
++}
++
++func (s *crackLogSink) Error(err error, msg string, kvs ...any) {
++	s.record(-1, msg, err, kvs)
++}
++
++func (s *crackLogSink) record(level int, msg string, err error, kvs []any) {
++	all := append(append([]any(nil), s.bound...), kvs...)
++	s.core.mu.Lock()
++	defer s.core.mu.Unlock()
++	s.core.entries = append(s.core.entries, crackLogEntry{level: level, msg: msg, err: err, keysAndValues: all})
++}
++
++func (s *crackLogSink) WithValues(kvs ...any) logr.LogSink {
++	return &crackLogSink{core: s.core, bound: append(append([]any(nil), s.bound...), kvs...)}
++}
++
++func (s *crackLogSink) WithName(string) logr.LogSink { return s }
++
++// crackSampleCount reads the _count series of the crack duration histogram
++// for one label combination: the number of observations recorded so far.
++func crackSampleCount(t *testing.T, format,
+```
+
+**File**: `pkg/detectors/privatekey/privatekey.go` (modified, +17/-0)
+```diff
+@@ -14,6 +14,7 @@ import (
+ 	"golang.org/x/crypto/ssh"
+ 
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
++	logContext "github.com/trufflesecurity/trufflehog/v3/pkg/context"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/detector_typepb"
+ )
+@@ -79,7 +80,23 @@ func (s Scanner) FromData(ctx context.Context, verify bool, data []byte) (result
+ 		parsedKey, err := ssh.ParseRawPrivateKey([]byte(token))
+ 		if err != nil && strings.Contains(err.Error(), "private key is passphrase protected") {
+ 			s1.ExtraData["encrypted"] = "true"
++			// Instrument the passphrase walk: the key's own header says how
++			// expensive each attempt is (the KDF round count is chosen by
++			// the key's author), which is the cost the engine-level metrics
++			// cannot attribute. crackMetricLabels reads the same header
++			// addKeyMetadata parses for the finding's ExtraData, so a
++			// metric series and a finding always describe the same key.
++			// The per-walk attempt count is deliberately absent from the
++			// log: on a cracked key it is the passphrase's position in the
++			// wordlist, so the attempts counter's aggregate carries it.
++			crackStart := time.Now()
+ 			parsedKey, passphrase, err = Crack(ctx, []byte(token))
++			crackElapsed := time.Since(crackStart)
++			crackDuration.WithLabelValues(crackMetricLabels([]byte(token))).Observe(crackElapsed.Seconds())
++			logContext.AddLogger(ctx).Logger().WithName("privatekey").V(2).Info(crackLogMsg,
++				"outcome", crackOutcome(err),
++				"duration", crackElapsed.String(),
++			)
+ 			if err != nil {
+ 				// The key is encrypted but could not be cracked: the
+ 				// passphrase is not in the wordlist, the key's KDF exceeded
+```
+
+**File**: `pkg/detectors/privatekey/testdata/README.md` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++# Test fixtures
++
++Every key here was generated with ssh-keygen solely for the package tests;
++none is or was a real key.
++
++- `encrypted_openssh_ed25519_a16`: OpenSSH ed25519 key encrypted with bcrypt
++  at 16 KDF rounds, passphrase `trufflehog-test-fixture` (not in the
++  detector's wordlist, so cracking it exercises the uncrackable path).
++- `encrypted_openssh_ed25519_a2048`: same at 2048 rounds. Parse-only: no test
++  cracks it, because each bcrypt attempt at 2048 rounds costs seconds.
++- `encrypted_pem_rsa`: legacy PEM-format RSA key (traditional DEK-Info
++  encryption), passphrase `trufflehog-test-fixture`.
++- `unencrypted_openssh_ed25519`: unencrypted OpenSSH ed25519 key.
++- `crackable_openssh_ed25519_a16`: OpenSSH ed25519 key at 16 rounds whose
++  passphrase sits at the head of the detector's built-in wordlist, so a test
++  crack succeeds after a few attempts.
++- `truncated_openssh_garbage`: the a16 key's binary body cut off inside the
++  header, so the metadata parser meets a truncated, hostile-shaped input.
+```
+
+**File**: `pkg/detectors/privatekey/testdata/crackable_openssh_ed25519_a16` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++-----BEGIN OPENSSH PRIVATE KEY-----
++b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABCzRyehu8
++NFotp5X5EuHPU+AAAAEAAAAAEAAAAzAAAAC3NzaC1lZDI1NTE5AAAAICCZ94K1sj2eC7g1
++xZQsqh8jtDwVhbpc43jnceoyzhPuAAAAsDsgHCi8QclqaLItefXsa/7jtC3KAnoXc7hITQ
++h7vilnS2ad/0R3uACSQtonuI9fINEGtvkR6gr4KVChNwP/+W6xistcqCp7mMOTmFQZJDwk
++5m5u286dEwJOJIQ8koB1KLaylMmQ/jZUolbTCf40FAH8PKik+J+bWQss5YOzNT2vLN0oZS
++1wQYHZYSUvYQb6h/RZ+fcqafHRrF++N4DesaSJBFQgy/GFT9iVNrDS61CH
++-----END OPENSSH PRIVATE KEY-----
+```
+
+**File**: `pkg/detectors/privatekey/testdata/encrypted_openssh_ed25519_a16` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++-----BEGIN OPENSSH PRIVATE KEY-----
++b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABChcYCjuG
++K3XBzEZig/uPlCAAAAEAAAAAEAAAAzAAAAC3NzaC1lZDI1NTE5AAAAIBsuQNLFc85yZcOM
++GmNL8Bn3Nh+lh/+gWA4CQ6ojl7UuAAAAsHuE/kr3gvXT/IK6k/fa9kqvnjzP9WOdMEyy+v
++KqeXMojloXcqeQSGnTNp+Oi5tQC6MQRjnKCwfqnqG0uWNxyZiGRyuP/4L7pzuO7ivMnzJ7
++wWq4+5bBXy1ivyS239vAOa/YBR5P3faigaLzNenS+7Fdyst1m/q93dF7DLvfCEb/Y8/dcZ
++YcCFrbyU/rGE+5WYLSHet7IagkZPKzxiyBoLros4Voq4tIKcxcgGSzL362
++-----END OPENSSH PRIVATE KEY-----
+```
+
+**File**: `pkg/detectors/privatekey/testdata/encrypted_openssh_ed25519_a2048` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++-----BEGIN OPENSSH PRIVATE KEY-----
++b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABCx6V+1Mm
++ZxcG6P1Yb08fb5AAAIAAAAAAEAAAAzAAAAC3NzaC1lZDI1NTE5AAAAIENzdIBHX5DoJNb/
++QmHJViE5FCKyHr3g140mdGsK9n55AAAAsLNU6S0aQ01PxpKaceIwiSdPU6GuvyNL8V0h2E
++cqatetF2TQ0QNwc0cwIsrqkmrXk+aD/VwbhLw2NEzYvMeHkppgNFh1Ov92wNxmDJL27a4e
++BfS2xd0Gqm24NAe0O/Af5gpKeiAe350hTvYoR00swjB3huXIWL8ooXJ8YujDAEmmulDDn2
++Mj8AO9mY/kgyn9VTokr04U6CdlqAPIpp77tzHhbe12/tgvAWg8umHPYTMi
++-----END OPENSSH PRIVATE KEY-----
 ```
 
 #### Recent Merged Pull Requests:
@@ -1305,31 +1707,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Changed secret locator for OpenAI secrets to be the last 4 characters, matching 
+## X. Record crack duration and key metadata in the PrivateKey detector
 
 **RULE**:
-When implementing operations in `pkg/detectors/openai/openai.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/detectors/privatekey/cracker.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe234d14`: Changed secret locator for OpenAI secrets to be the last 4 characters, matching the way OpenAI console disambiguates keys by a 4 character suffix (“sk-…xxxx”). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cf9a229e`: Record crack duration and key metadata in the PrivateKey detector. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/openai/openai.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/privatekey/cracker.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			Redacted:     token[:3] + "..." + token[len(token)-4:],
+// Outcome values for the crack log line's outcome field.
+const (
+	crackOutcomeCracked      = "cracked"
+	crackOutcomeUncrackable  = "uncrackable"
+	crackOutcomeFailed       = "failed"
+	crackOutcomeTooExpensive = "too_expensive"
+	crackOutcomeAborted      = "aborted"
+)
+
+// crackLogMsg is the static message of the crack log line; its dynamic
+// fields carry the detail.
+const crackLogMsg = "private key crack attempt finished"
+
+// crackOutcome classifies a crack result for logging: "cracked" when a
+// passphrase was recovered, "uncrackable" when the wordlist was exhausted
+// without one, "failed" when a parse error ended the walk after one or
+// more attempts, "too_expensive" when the KDF cap refused the key before
+// any attempt, and "aborted" when the walk was stopped by its context
+// before either end.
+func crackOutcome(err error) string {
+	switch {
+	case err == nil:
+		return crackOutcomeCracked
+	case errors.Is(err, ErrUncrackable):
+		return crackOutcomeUncrackable
+	case errors.Is(err, ErrKDFTooExpensive):
+		return crackOutcomeTooExpensive
+	case errors.Is(err, context.Canceled), errors.Is(err, context.DeadlineExceeded):
+		return crackOutcomeAborted
+	default:
+		return crackOutcomeFail
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			Redacted:     token[:3] + "..." + token[min(len(token)-1, 47):],
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe234d14` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cf9a229e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

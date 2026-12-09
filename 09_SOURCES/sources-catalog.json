@@ -2563,10 +2563,10 @@
     "repository": "nats-io/nats.go",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats.go",
-    "sourceVersion": "5e640dd9",
+    "sourceVersion": "9799b28d",
     "license": "Apache-2.0",
-    "contentHash": "ae3c6fe92acd160a819413a6ea16748b45f9143143872608e6a4a33408dab33e",
-    "lastHarvestedAt": "2026-12-08T01:08:09.773Z",
+    "contentHash": "4be3e6677fec757efe13c42ae771beee4a2081bfd50b427f6e49edf26eed22dd",
+    "lastHarvestedAt": "2026-12-09T00:56:35.767Z",
     "learningId": "learn-github-nats-io-nats-go"
   },
   "chrispybacon-dev-dockflare": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "fe234d14",
+    "sourceVersion": "cf9a229e",
     "license": "AGPL-3.0",
-    "contentHash": "cf0939e9e46862e5506e571d4945feeca3af9d894465922d3a8feacc6249680a",
-    "lastHarvestedAt": "2026-12-08T19:29:49.250Z",
+    "contentHash": "fe489675d5d6965ae89f7a9f12ff8003973629803d26de6c133588860c90dce2",
+    "lastHarvestedAt": "2026-12-09T00:56:37.783Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -4773,10 +4773,10 @@
     "repository": "etcd-io/etcd",
     "platform": "github",
     "sourceUrl": "https://github.com/etcd-io/etcd",
-    "sourceVersion": "37e76316",
+    "sourceVersion": "948fbeb5",
     "license": "Apache-2.0",
-    "contentHash": "0fa96f8abe123e47b09c4471286a8aa5697c528f4dd79227a14ede4196df4c6c",
-    "lastHarvestedAt": "2026-12-07T19:14:54.886Z",
+    "contentHash": "d05b4cbe33c5fc06000c616e67807f506c4a2725a17e2b6c0b835f7ff6fc9275",
+    "lastHarvestedAt": "2026-12-09T00:56:40.627Z",
     "learningId": "learn-github-etcd-io-etcd"
   },
   "wasm-bindgen-wasm-pack": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "3996a5a3",
+    "sourceVersion": "a2ad925a",
     "license": "NOASSERTION",
-    "contentHash": "af886b2a729ff9ded4586840577b27a7d6fef4435dfcac154a08b60919c93046",
-    "lastHarvestedAt": "2026-12-07T11:32:23.663Z",
+    "contentHash": "8f79f26f6ba893028a67d4be74be070a957bb7009e0310d22f5e9b2470c05115",
+    "lastHarvestedAt": "2026-12-09T00:56:28.648Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {
@@ -12335,8 +12335,8 @@
     "sourceUrl": "https://huggingface.co/Cactus-Compute/mirage",
     "sourceVersion": "hf-cactus-compute-mirage",
     "license": "Open-Source",
-    "contentHash": "07f95a74612f4525c05e67c8a12cccd5cc260c9bacd1e3c97911c5794e491012",
-    "lastHarvestedAt": "2026-12-04T07:49:56.484Z",
+    "contentHash": "c2225460bdc2858a949cfc560ec05e5c105488971f437ba944c3c641b5119586",
+    "lastHarvestedAt": "2026-12-09T00:56:25.833Z",
     "learningId": "learn-huggingface-cactus-compute-mirage"
   },
   "hf-conwayresearch-underdog-woof": {

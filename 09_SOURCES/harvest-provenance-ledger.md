@@ -17332,3 +17332,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-conwayresearch-underdog-woof` | `https://huggingface.co/ConwayResearch/Underdog-Woof` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-09T00:43:38.873Z |
 | `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `feddb7f7` | Multi-dimensional audit evidence | 2026-12-09T00:43:41.498Z |
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `2993eb07` | Multi-dimensional audit evidence | 2026-12-09T00:43:51.284Z |
+| `learn-huggingface-cactus-compute-mirage` | `https://huggingface.co/Cactus-Compute/mirage` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-09T00:56:25.833Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `a2ad925a` | Multi-dimensional audit evidence | 2026-12-09T00:56:28.648Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `9799b28d` | Multi-dimensional audit evidence | 2026-12-09T00:56:35.767Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `cf9a229e` | Multi-dimensional audit evidence | 2026-12-09T00:56:37.783Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `948fbeb5` | Multi-dimensional audit evidence | 2026-12-09T00:56:40.627Z |

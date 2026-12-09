@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-2RP4",
-    "timestamp": "2026-12-06T23:56:23.608Z",
-    "repository": "convaiinnovations/laya",
-    "learningId": "learn-huggingface-convaiinnovations-laya",
-    "contentHash": "ed6e37ad1e90cc840f72830bc9e3f972d02e5c6df661a622621e8111bbfab612",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-2ZZ6",
-    "timestamp": "2026-12-06T23:56:34.338Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "42a9ef7c86d0f05eb9b0f4b922f52a7f8dd0393fe6b432902f9c6f577116fa38",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-33TY",
-    "timestamp": "2026-12-06T23:56:39.334Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "ec70eaec160076ce7b236dddc2759de016ccdae063688665fe9efd0e66ad6106",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-GC4V",
-    "timestamp": "2026-12-07T00:06:56.623Z",
-    "repository": "ClickHouse/ClickHouse",
-    "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "2d4b09c8dc430d5f4dbf4772109ff073fdb5bc9b8da4d8f5f7aa336cbcb10956",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-VCM1",
-    "timestamp": "2026-12-07T00:18:37.081Z",
-    "repository": "tursodatabase/libsql",
-    "learningId": "learn-github-tursodatabase-libsql",
-    "contentHash": "1fef28f7a76b0ac3668e02658e66c29f4e1b5d89a61aa03153d0f325ea401665",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-BX3D",
     "timestamp": "2026-12-07T00:31:30.121Z",
     "repository": "czy0729/Bangumi",
@@ -7490,6 +7415,81 @@
     "repository": "authzed/spicedb",
     "learningId": "learn-github-authzed-spicedb",
     "contentHash": "ad91ee620e5d6a515d015d293f7682a84871c526b6456491212c0ec9ae339a27",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-3OIS",
+    "timestamp": "2026-12-09T00:56:25.828Z",
+    "repository": "Cactus-Compute/mirage",
+    "learningId": "learn-huggingface-cactus-compute-mirage",
+    "contentHash": "c2225460bdc2858a949cfc560ec05e5c105488971f437ba944c3c641b5119586",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-3QOY",
+    "timestamp": "2026-12-09T00:56:28.642Z",
+    "repository": "oven-sh/bun",
+    "learningId": "learn-github-oven-sh-bun",
+    "contentHash": "8f79f26f6ba893028a67d4be74be070a957bb7009e0310d22f5e9b2470c05115",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-3W6P",
+    "timestamp": "2026-12-09T00:56:35.761Z",
+    "repository": "nats-io/nats.go",
+    "learningId": "learn-github-nats-io-nats-go",
+    "contentHash": "4be3e6677fec757efe13c42ae771beee4a2081bfd50b427f6e49edf26eed22dd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-3XQQ",
+    "timestamp": "2026-12-09T00:56:37.778Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "fe489675d5d6965ae89f7a9f12ff8003973629803d26de6c133588860c90dce2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-3ZXQ",
+    "timestamp": "2026-12-09T00:56:40.622Z",
+    "repository": "etcd-io/etcd",
+    "learningId": "learn-github-etcd-io-etcd",
+    "contentHash": "d05b4cbe33c5fc06000c616e67807f506c4a2725a17e2b6c0b835f7ff6fc9275",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -17299,3 +17299,8 @@
 | `CYCLE-20261209-N8QA` | `2026-12-09T00:43:38.866Z` | `LoyalAI/Underdog-Woof` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md` | Yes (`bae4c5b5...`) |
 | `CYCLE-20261209-NAR7` | `2026-12-09T00:43:41.491Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13007` | Yes (`c32d43c6...`) |
 | `CYCLE-20261209-NIB1` | `2026-12-09T00:43:51.277Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13008` | Yes (`ad91ee62...`) |
+| `CYCLE-20261209-3OIS` | `2026-12-09T00:56:25.828Z` | `Cactus-Compute/mirage` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md` | Yes (`c2225460...`) |
+| `CYCLE-20261209-3QOY` | `2026-12-09T00:56:28.642Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13010` | Yes (`8f79f26f...`) |
+| `CYCLE-20261209-3W6P` | `2026-12-09T00:56:35.761Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13011` | Yes (`4be3e667...`) |
+| `CYCLE-20261209-3XQQ` | `2026-12-09T00:56:37.778Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13012` | Yes (`fe489675...`) |
+| `CYCLE-20261209-3ZXQ` | `2026-12-09T00:56:40.622Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13013` | Yes (`d05b4cbe...`) |

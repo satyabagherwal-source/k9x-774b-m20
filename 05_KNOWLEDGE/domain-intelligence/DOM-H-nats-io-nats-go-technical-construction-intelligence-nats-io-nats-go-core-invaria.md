@@ -4,24 +4,24 @@
 {
   "source_repository": "nats-io/nats.go",
   "source_url": "https://github.com/nats-io/nats.go",
-  "source_version": "5e640dd9",
+  "source_version": "9799b28d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T01:08:10.186Z",
+  "timestamp": "2026-12-09T00:56:36.235Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nats-io-nats-go",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `5e640dd9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T01:08:10.186Z`  
+> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `9799b28d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T00:56:36.235Z`  
 > **Learning ID**: `learn-github-nats-io-nats-go`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nats-io/nats.go:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T01:08:07.939Z  
+> **Harvest Timestamp**: 2026-12-09T00:56:33.879Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Golang client for NATS, the cloud native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 6829 stars
+- **Stars / Engagement**: 6831 stars
 
 ---
 
@@ -1575,402 +1575,516 @@ func endlessPublish(ctx context.Context, nc *nats.Conn, js jetstream.JetStream) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0f863291` (2026-12-07)
-**Commit Message**: [FIXED] Ordered consumer Info ignoring the default timeout (#2296)
+### Incident Patch 1: `4e7947ae` (2026-12-08)
+**Commit Message**: [FIXED] Deadlock when the async publish error handler republishes after an ack timeout (#2298)
 
-Info on an ordered consumer passed the context to the API request as
-is, so a context without a deadline waited for a response with no time
-limit while holding the consumer lock. Every other JetStream API call
-falls back to the default timeout in that case, and Info now does the
-same.
+Signed-off-by: Sami-Juhani <[REDACTED_EMAIL]>
 
-Signed-off-by: Dostonbek Soliyev <[REDACTED_EMAIL]>
-
-**File**: `jetstream/ordered.go` (modified, +4/-0)
+**File**: `jetstream/publish.go` (modified, +10/-13)
 ```diff
-@@ -700,6 +700,10 @@ func (c *orderedConsumer) Info(ctx context.Context) (*ConsumerInfo, error) {
- 	if c.currentConsumer == nil {
- 		return nil, ErrOrderedConsumerNotCreated
- 	}
-+	ctx, cancel := c.js.wrapContextWithoutDeadline(ctx)
-+	if cancel != nil {
-+		defer cancel()
-+	}
- 	infoSubject := fmt.Sprintf(apiConsumerInfoT, c.stream, c.currentConsumer.name)
- 	var resp consumerInfoResponse
+@@ -364,11 +364,11 @@ func (js *jetStream) publishMsgAsync(m *nats.Msg, retryWait time.Duration, retry
+ 		if js.publisher.ackTimeout > 0 {
+ 			paf.timeout = time.AfterFunc(js.publisher.ackTimeout, func() {
+ 				js.publisher.Lock()
+-				defer js.publisher.Unlock()
  
+ 				if _, ok := js.publisher.acks[id]; !ok {
+ 					// paf has already been resolved
+ 					// while waiting for the lock
++					js.publisher.Unlock()
+ 					return
+ 				}
+ 
+@@ -378,22 +378,19 @@ func (js *jetStream) publishMsgAsync(m *nats.Msg, retryWait time.Duration, retry
+ 				// check on anyone stalled and waiting.
+ 				js.maybeUnstall()
+ 
+-				// send error to user
+-				paf.err = ErrAsyncPublishTimeout
+-				if paf.errCh != nil {
+-					paf.errCh <- paf.err
+-				}
+-
+-				// call error callback if set
+-				if js.publisher.asyncPublisherOpts.aecb != nil {
+-					js.publisher.asyncPublisherOpts.aecb(js, paf.msg, ErrAsyncPublishTimeout)
+-				}
+-
+ 				// check on anyone one waiting on done status.
++				var dch chan struct{}
+ 				if js.publisher.doneCh != nil && len(js.publisher.acks) == 0 {
+-					close(js.publisher.doneCh)
++					dch = js.publisher.doneCh
+ 					js.publisher.doneCh = nil
+ 				}
++
++				// send error to user and call error callback
++				// without holding the lock.
++				js.handleAsyncErrAndUnlock(paf, ErrAsyncPublishTimeout)
++				if dch != nil {
++					close(dch)
++				}
+ 			})
+ 		}
+ 	} else {
 ```
 
-**File**: `jetstream/test/ordered_test.go` (modified, +35/-0)
+**File**: `jetstream/test/publish_test.go` (modified, +52/-0)
 ```diff
-@@ -1955,6 +1955,41 @@ func TestOrderedConsumerInfo(t *testing.T) {
+@@ -1836,6 +1836,58 @@ func TestPublishAsyncAckTimeout(t *testing.T) {
  	})
  }
  
-+func TestOrderedConsumerInfoDefaultTimeout(t *testing.T) {
-+	withJSServerInstance(t, func(t *testing.T, nc *nats.Conn, _ jetstream.JetStream, inst *testservice.Instance) {
-+		js, err := jetstream.New(nc, jetstream.WithDefaultTimeout(200*time.Millisecond))
-+		if err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
-+		ctx := newTesterCtx(t, 20*time.Second)
-+		if _, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}}); err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
-+		c, err := js.OrderedConsumer(ctx, "foo", jetstream.OrderedConsumerConfig{})
++func TestPublishAsyncAckTimeoutRepublishInErrHandler(t *testing.T) {
++	withJSServer(t, func(t *testing.T, nc *nats.Conn, _ jetstream.JetStream) {
++		var once sync.Once
++		republished := make(chan error, 1)
++		js, err := jetstream.New(nc,
++			jetstream.WithPublishAsyncTimeout(50*time.Millisecond),
++			jetstream.WithPublishAsyncErrHandler(func(js jetstream.JetStream, m *nats.Msg, e error) {
++				if !errors.Is(e, jetstream.ErrAsyncPublishTimeout) {
++					return
++				}
++				once.Do(func() {
++					_, err := js.PublishMsgAsync(&nats.Msg{Subject: m.Subject, Data: []byte("republished")})
++					republished <- err
++				})
++			}),
++		)
 +		if err != nil {
 +			t.Fatalf("Unexpected error: %v", err)
 +		}
 +
-+		// With the server down, the request gets no response. A context
-+		// without a deadline must fall back to the default timeout.
-+		inst.StopServer(t, inst.Servers[0])
++		ctx := newTesterCtx(t, 5*time.Second)
++		s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}, NoAck: true})
++		if err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
 +
-+		errs := make(chan error, 1)
-+		go func() {
-+			_, err := c.Info(context.Background())
-+			errs <- err
-+		}()
++		if _, err := js.PublishAsync("FOO.A", []byte("hello")); err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++
 +		select {
-+		case err := <-errs:
-+			if !errors.Is(err, context.DeadlineExceeded) {
-+				t.Fatalf("Expected error: %v; got: %v", context.DeadlineExceeded, err)
++		case err := <-republished:
++			if err != nil {
++				t.Fatalf("Unexpected error republishing: %v", err)
 +			}
++		case <-time.After(2 * time.Second):
++			t.Fatalf("Republish from error handler deadlocked")
++		}
++
++		checkFor(t, 2*time.Second, 50*time.Millisecond, func() error {
++			msg, err := s.GetLastMsgForSubject(ctx, "FOO.A")
++			if err != nil {
++				return err
++			}
++			if string(msg.Data) != "republished" {
++				return fmt.Errorf("expected last message %q; got %q", "republished", msg.Data)
++			}
++			return nil
++		})
++	})
++}
++
+ func TestPublishAsyncAckHandler(t *testing.T) {
+ 	withJSServer(t, func(t *testing.T, nc *nats.Conn, _ jetstream.JetStream) {
+ 		ctx := newTesterCtx(t, 5*time.Second)
+```
+
+**File**: `js.go` (modified, +15/-9)
+```diff
+@@ -1100,11 +1100,11 @@ func (js *js) PublishMsgAsync(m *Msg, opts ...PubOpt) (PubAckFuture, error) {
+ 		if js.opts.ackTimeout > 0 {
+ 			paf.timeout = time.AfterFunc(js.opts.ackTimeout, func() {
+ 				js.mu.Lock()
+-				defer js.mu.Unlock()
+ 
+ 				if _, ok := js.pafs[id]; !ok {
+ 					// paf has already been resolved
+ 					// while waiting for the lock
++					js.mu.Unlock()
+ 					return
+ 				}
+ 
+@@ -1117,21 +1117,27 @@ func (js *js) PublishMsgAsync(m *Msg, opts ...PubOpt) (PubAckFuture, error) {
+ 					js.stc = nil
+ 				}
+ 
++				// check on anyone one waiting on done status.
++				var dch chan struct{}
++				if js.dch != nil && len(js.pafs) == 0 {
++					dch = js.dch
++					js.dch = nil
++				}
++
+ 				// send error to user
+ 				paf.err = ErrAsyncPublishTimeout
+ 				if paf.errCh != nil {
+ 					paf.errCh <- paf.err
+ 				}
+ 
+-				// call error callback if set
+-				if js.opts.aecb != nil {
+-					js.opts.aecb(js, paf.msg, ErrAsyncPublishTimeout)
++				// call error callback if set, without holding the lock
++				cb := js.opts.aecb
++				js.mu.Unlock()
++				if cb != nil {
++					cb(js, paf.msg, ErrAsyncPublishTimeout)
+ 				}
+-
+-				// check on anyone one waiting on done status.
+-				if js.dch != nil && len(js.pafs) == 0 {
+-					close(js.dch)
+-					js.dch = nil
++				if dch != nil {
++					close(dch)
+ 				}
+ 			})
+ 		}
+```
+
+**File**: `test/js_test.go` (modified, +51/-0)
+```diff
+@@ -8915,6 +8915,57 @@ func TestPublishAsyncAckTimeout(t *testing.T) {
+ 	})
+ }
+ 
++func TestPublishAsyncAckTimeoutRepublishInErrHandler(t *testing.T) {
++	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
++		var once sync.Once
++		republished := make(chan error, 1)
++		js, err := nc.JetStream(
++			nats.PublishAsyncTimeout(50*time.Millisecond),
++			nats.PublishAsyncErrHandler(func(js nats.JetStream, m *nats.Msg, e error) {
++				if !errors.Is(e, nats.ErrAsyncPublishTimeout) {
++					return
++				}
++				once.Do(func() {
++					_, err := js.PublishMsgAsync(&nats.Msg{Subject: m.Subject, Data: []byte("republished")})
++					republished <- err
++				})
++			}),
++		)
++		if err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++
++		_, err = js.AddStream(&nats.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}, NoAck: true})
++		if err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++
++		if _, err := js.PublishAsync("FOO.A", []byte("hello")); err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++
++		select {
++		case err := <-republished:
++			if err != nil {
++				t.Fatalf("Unexpected error republishing: %v", err)
++			}
++		case <-time.After(2 * time.Second):
++			t.Fatalf("Republish from error handler deadlocked")
++		}
++
++		checkFor(t, 2*time.Second, 50*time.Millisecond, func() error {
++			msg, err := js.GetLastMsg("foo", "FOO.A")
++			if err != nil {
++				return err
++			}
++			if string(msg.Data) != "republished" {
++				return fmt.Errorf("expected last message %q; got %q", "republished", msg.Data)
++			}
++			return nil
++		})
++	})
++}
++
+ func TestPublishAsyncClearStall(t *testing.T) {
+ 	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
+ 		js, err := nc.JetStream(
+```
+
+---
+
+### Incident Patch 2: `80b07272` (2026-12-08)
+**Commit Message**: [FIXED] Release PublishAsyncComplete and stalled publishers when an async publish fails (#2299)
+
+Signed-off-by: Sami-Juhani <[REDACTED_EMAIL]>
+
+**File**: `jetstream/publish.go` (modified, +21/-1)
+```diff
+@@ -409,7 +409,10 @@ func (js *jetStream) publishMsgAsync(m *nats.Msg, retryWait time.Duration, retry
+ 		Header:  m.Header,
+ 	}
+ 	if err := js.conn.PublishMsg(pubMsg); err != nil {
+-		js.clearPAF(id)
++		// On retry, handleAsyncReply removes the paf after handling the error.
++		if pafRetry == nil {
++			js.clearPAF(id)
++		}
+ 		return nil, err
+ 	}
+ 
+@@ -503,6 +506,14 @@ func (js *jetStream) handleAsyncReply(m *nats.Msg) {
+ 				})
+ 				if err != nil {
+ 					js.publisher.Lock()
++					// A reconnect may have cleared the paf meanwhile.
++					if _, ok := js.publisher.acks[id]; !ok {
++						js.publisher.Unlock()
++						return
++					}
++					delete(js.publisher.acks, id)
++					js.maybeUnstall()
++					defer closeDchFn()()
+ 					js.handleAsyncErrAndUnlock(paf, err)
+ 				}
+ 			})
+@@ -670,7 +681,16 @@ func (js *jetStream) clearPAF(id string) {
+ 	js.publisher.Lock()
+ 	delete(js.publisher.acks, id)
+ 	js.maybeUnstall()
++	// Check on anyone waiting on done status.
++	var dch chan struct{}
++	if js.publisher.doneCh != nil && len(js.publisher.acks) == 0 {
++		dch = js.publisher.doneCh
++		js.publisher.doneCh = nil
++	}
+ 	js.publisher.Unlock()
++	if dch != nil {
++		close(dch)
++	}
+ }
+ 
+ func (paf *pubAckFuture) Ok() <-chan *PubAck {
+```
+
+**File**: `jetstream/test/publish_test.go` (modified, +38/-0)
+```diff
+@@ -1722,6 +1722,44 @@ func TestPublishAsyncRetry(t *testing.T) {
+ 	}
+ }
+ 
++func TestPublishAsyncRetryConnClosed(t *testing.T) {
++	withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
++		// No stream listens on "foo", so the first attempt gets a no
++		// responders reply and a retry is scheduled.
++		ack, err := js.PublishAsync("foo", []byte("hello"),
++			jetstream.WithRetryAttempts(1),
++			jetstream.WithRetryWait(300*time.Millisecond))
++		if err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++		if err := nc.Flush(); err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++		time.Sleep(100 * time.Millisecond)
++
++		publishComplete := js.PublishAsyncComplete()
++		// The retry fails to publish on the closed connection.
++		nc.Close()
++
++		select {
++		case <-publishComplete:
 +		case <-time.After(5 * time.Second):
-+			t.Fatal("Info did not return after the default timeout")
++			t.Fatalf("Did not receive completion signal")
++		}
++		select {
++		case err := <-ack.Err():
++			if !errors.Is(err, nats.ErrConnectionClosed) {
++				t.Fatalf("Expected error: %v; got: %v", nats.ErrConnectionClosed, err)
++			}
++		default:
++			t.Fatalf("Expected ack error once publish is complete")
++		}
++		if n := js.PublishAsyncPending(); n != 0 {
++			t.Fatalf("Expected no pending acks; got: %d", n)
 +		}
 +	})
 +}
 +
- func TestOrderedConsumerNextMaxWait(t *testing.T) {
- 	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
- 		ctx, cancel := context.WithCancel(context.Background())
+ func TestPublishAsyncRetryInErrHandler(t *testing.T) {
+ 	withJSServer(t, func(t *testing.T, nc *nats.Conn, _ jetstream.JetStream) {
+ 		streamCreated := make(chan struct{})
+```
+
+**File**: `js.go` (modified, +26/-1)
+```diff
+@@ -851,7 +851,21 @@ func (js *js) getPAF(id string) *pubAckFuture {
+ func (js *js) clearPAF(id string) {
+ 	js.mu.Lock()
+ 	delete(js.pafs, id)
++	// Check on anyone stalled and waiting.
++	if js.stc != nil && len(js.pafs) < js.opts.maxpa {
++		close(js.stc)
++		js.stc = nil
++	}
++	// Check on anyone waiting on done status.
++	var dch chan struct{}
++	if js.dch != nil && len(js.pafs) == 0 {
++		dch = js.dch
++		js.dch = nil
++	}
+ 	js.mu.Unlock()
++	if dch != nil {
++		close(dch)
++	}
+ }
+ 
+ // PublishAsyncPending returns how many PubAckFutures are pending.
+@@ -943,6 +957,14 @@ func (js *js) handleAsyncReply(m *Msg) {
+ 				}))
+ 				if err != nil {
+ 					js.mu.Lock()
++					// A reconnect may have cleared the paf meanwhile.
++					if _, ok := js.pafs[id]; !ok {
++						js.mu.Unlock()
++						return
++					}
++					delete(js.pafs, id)
++					closeStc()
++					defer closeDchFn()()
+ 					doErr(err)
+ 				}
+ 			})
+@@ -1153,7 +1175,10 @@ func (js *js) PublishMsgAsync(m *Msg, opts ...PubOpt) (PubAckFuture, error) {
+ 		return nil, err
+ 	}
+ 	if err := js.nc.publish(m.Subject, reply, false, hdr, m.Data); err != nil {
+-		js.clearPAF(id)
++		// On retry, handleAsyncReply removes the paf after handling the error.
++		if o.pafRetry == nil {
++			js.clearPAF(id)
++		}
+ 		return nil, err
+ 	}
+ 
+```
+
+**File**: `test/js_test.go` (modified, +43/-0)
+```diff
+@@ -9191,6 +9191,49 @@ func TestPublishAsyncRetry(t *testing.T) {
+ 	}
+ }
+ 
++func TestPublishAsyncRetryConnClosed(t *testing.T) {
++	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
++		js, err := nc.JetStream()
++		if err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++
++		// No stream listens on "foo", so the first attempt gets a no
++		// responders reply and a retry is scheduled.
++		ack, err := js.PublishAsync("foo", []byte("hello"),
++			nats.RetryAttempts(1),
++			nats.RetryWait(300*time.Millisecond))
++		if err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++		if err := nc.Flush(); err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++		time.Sleep(100 * time.Millisecond)
++
++		publishComplete := js.PublishAsyncComplete()
++		// The retry fails to publish on the closed connection.
++		nc.Close()
++
++		select {
++		case <-publishComplete:
++		case <-time.After(5 * time.Second):
++			t.Fatalf("Did not receive completion signal")
++		}
++		select {
++		case err := <-ack.Err():
++			if !errors.Is(err, nats.ErrConnectionClosed) {
++				t.Fatalf("Expected error: %v; got: %v", nats.ErrConnectionClosed, err)
++			}
++		default:
++			t.Fatalf("Expected ack error once publish is complete")
++		}
++		if n := js.PublishAsyncPending(); n != 0 {
++			t.Fatalf("Expected no pending acks; got: %d", n)
++		}
++	})
++}
++
+ func TestJetStreamCleanupPublisher(t *testing.T) {
+ 	t.Run("cleanup js publisher", func(t *testing.T) {
+ 		withJSServer(t, func(t *testing.T, nc *nats.Conn) {
 ```
 
 ---
 
-### Incident Patch 2: `f630075c` (2026-12-07)
-**Commit Message**: [FIXED] Handle server PING during slow CONNECT responses (#2301)
+### Incident Patch 3: `9799b28d` (2026-12-08)
+**Commit Message**: [FIXED] Ordered consumer ignoring ReplayPolicy (#2295)
 
-A slow auth callout can let the server send its first PING before
-it replies to CONNECT, making the client then fail with
-"nats: expected 'PONG', got 'PING'", masking an authorization error
-or preventing an authorized client from connecting.
+OrderedConsumerConfig documents a ReplayPolicy field, but the consumer
+config built for the server never copied it, so an ordered consumer was
+always created with ReplayInstantPolicy. The policy is now set on the
+initial consumer and on every consumer created after a reset.
 
-Instead we now reply with PONG and keep handling until the CONNECT
-response is received or times out. If writing PONG fails because the
-server already sent -ERR and closed the connection, drain remaining
-lines and prefer returning the server's -ERR over the write error.
+Signed-off-by: Dostonbek Soliyev <[REDACTED_EMAIL]>
 
-Signed-off-by: Waldemar Quevedo <[REDACTED_EMAIL]>
-
-**File**: `nats.go` (modified, +33/-2)
+**File**: `jetstream/ordered.go` (modified, +1/-0)
 ```diff
-@@ -3373,7 +3373,7 @@ func (nc *Conn) sendConnect() error {
- 	// we would need to transfer the excess read data to the readLoop.
- 	// Since in normal situations we just are looking for a PONG\r\n,
- 	// reading byte-by-byte here is ok.
--	proto, err := nc.readProto()
-+	proto, err := nc.readConnectReply()
- 	if err != nil {
- 		if !nc.initc {
- 			if asyncErrorCB := nc.Opts.AsyncErrorCB; asyncErrorCB != nil {
-@@ -3386,7 +3386,7 @@ func (nc *Conn) sendConnect() error {
- 	// If opts.Verbose is set, handle +OK
- 	if nc.Opts.Verbose && proto == okProto {
- 		// Read the rest now...
--		proto, err = nc.readProto()
-+		proto, err = nc.readConnectReply()
- 		if err != nil {
- 			if !nc.initc {
- 				if asyncErrorCB := nc.Opts.AsyncErrorCB; asyncErrorCB != nil {
-@@ -3465,6 +3465,37 @@ func (nc *Conn) readPostPongInfo() error {
- 	}
- }
- 
-+// readConnectReply answers any server PINGs while waiting for the CONNECT reply.
-+func (nc *Conn) readConnectReply() (string, error) {
-+	for {
-+		proto, err := nc.readProto()
-+		if err != nil || proto != pingProto {
-+			return proto, err
-+		}
-+		if err := nc.bw.writeDirect(pongProto); err != nil {
-+			// If the server sent PING followed by -ERR (e.g. a rejected auth
-+			// callout) and closed the connection before our PONG, the -ERR
-+			// may already be buffered in nc.br. Drain remaining lines so we
-+			// return the server error instead of masking it with the write error.
-+			for {
-+				proto, rerr := nc.readProto()
-+				if rerr != nil {
-+					return _EMPTY_, err
-+				}
-+				// Skip any extra server PINGs without writing again.
-+				if proto == pingProto {
-+					continue
-+				}
-+				// Prefer the server's -ERR over the PONG write error.
-+				if strings.HasPrefix(proto, _ERR_OP_) {
-+					return proto, nil
-+				}
-+				return _EMPTY_, err
-+			}
-+		}
-+	}
-+}
-+
- // reads a protocol line.
- func (nc *Conn) readProto() (string, error) {
- 	return nc.br.ReadString('\n')
+@@ -625,6 +625,7 @@ func (c *orderedConsumer) getConsumerConfig() *ConsumerConfig {
+ 		DeliverPolicy:     DeliverByStartSequencePolicy,
+ 		OptStartSeq:       nextSeq,
+ 		AckPolicy:         AckNonePolicy,
++		ReplayPolicy:      c.cfg.ReplayPolicy,
+ 		InactiveThreshold: 5 * time.Minute,
+ 		Replicas:          1,
+ 		HeadersOnly:       c.cfg.HeadersOnly,
 ```
 
-**File**: `nats_test.go` (modified, +287/-0)
+**File**: `jetstream/test/ordered_test.go` (modified, +4/-0)
 ```diff
-@@ -2514,6 +2514,293 @@ func TestClosedHandlerSetAfterAsyncSubClosed(t *testing.T) {
- 	}
- }
- 
-+func TestConnectHandlesServerPing(t *testing.T) {
-+	tests := []struct {
-+		name  string
-+		reply string
-+		err   error
-+	}{
-+		{"pong", pongProto, nil},
-+		{"auth error", "-ERR 'Authorization Violation'\r\n", ErrAuthorization},
-+	}
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			l, err := net.Listen("tcp", "127.0.0.1:0")
-+			if err != nil {
-+				t.Fatalf("Listen: %v", err)
-+			}
-+			defer l.Close()
-+
-+			const timeout = 2 * time.Second
-+			errCh := make(chan error, 1)
-+			done := make(chan struct{})
-+			defer close(done)
-+			go func() {
-+				conn, err := l.Accept()
-+				if err != nil {
-+					errCh <- err
-+					return
-+				}
-+				defer conn.Close()
-+				if err := conn.SetDeadline(time.Now().Add(timeout)); err != nil {
-+					errCh <- err
-+					return
-+				}
-+				if _, err := conn.Write([]byte("INFO {\"server_id\":\"foobar\"}\r\n")); err != nil {
-+					errCh <- err
-+					return
-+				}
-+				br := bufio.NewReader(conn)
-+				if line, err := br.ReadString('\n'); err != nil || !strings.HasPrefix(line, "CONNECT ") {
-+					errCh <- fmt.Errorf("expected CONNECT, got %q (%v)", line, err)
-+					return
-+				}
-+				if line, err := br.ReadString('\n'); err != nil || line != pingProto {
-+					errCh <- fmt.Errorf("expected PING, got %q (%v)", line, err)
-+					return
-+				}
-+				// Send the server's PING before replying to the client.
-+				if _, err := conn.Write([]byte(pingProto)); err != nil {
-+					errCh <- err
-+					return
-+				}
-+				if line, err := br.ReadString('\n'); err != nil || line != pongProto {
-+					errCh <- fmt.Errorf("expected PONG, got %q (%v)", line, err)
-+					return
-+				}
-+				_, err = conn.Write([]byte(test.reply))
-+				errCh <- err
-+				<-done
-+			}()
-+
-+			nc, err := Connect(l.Addr().String(), NoReconnect(), Timeout(timeout))
-+			if nc != nil {
-+				defer nc.Close()
-+			}
-+			if !errors.Is(err, test.err) {
-+				t.Fatalf("Expected %v, got %v", test.err, err)
-+			}
-+			select {
-+			case err := <-errCh:
-+				if err != nil {
-+					t.Fatal(err)
-+				}
-+			case <-time.After(timeout):
-+				t.Fatal("Timed out waiting for server")
-+			}
-+		})
-+	}
-+}
-+
-+type pongFailDialer struct {
-+	writeErr error
-+	pongCnt  atomic.Int32
-+}
-+
-+func (d *pongFailDialer) Dial(network, address string) (net.Conn, error) {
-+	c, err := net.Dial(network, address)
-+	if err != nil {
-+		return nil, err
-+	}
-+	return &pongFailConn{Conn: c, dialer: d}, nil
-+}
-+
-+type pongFailConn struct {
-+	net.Conn
-+	dialer *pongFailDialer
-+}
-+
-+func (c *pongFailConn) Write(b []byte) (int, error) {
-+	if string(b) == pongProto {
-+		c.dialer.pongCnt.Add(1)
-+		return 0, c.dialer.writeErr
-+	}
-+	return c.Conn.Write(b)
-+}
-+
-+func TestConnectHandlesServerPingWriteError(t *testing.T) {
-+	writeErr := errors.New("write pong failed")
-+	tests := []struct {
-+		name       string
-+		serverData string
-+		err        error
-+	}{
-+		{"ping then auth error", pingProto + "-ERR 'Authorization Violation'\r\n", ErrAuthorization},
-+		{"multiple pings then auth error", pingProto + pingProto + "-ERR 'Authorization Violation'\r\n", ErrAuthorization},
-+		{"ping then eof", pingProto, writeErr},
-+		{"ping then pong", pingProto + pongProto, writeErr},
-+	}
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			l, err := net.Listen("tcp", "127.0.0.1:0")
-+			if err != nil {
-+				t.Fatalf("Listen: %v", err)
-+			}
-+			defer l.Close()
-+
-+			const timeout = 2 * time.Second
-+			errCh := make(chan error, 1)
-+			go func() {
-+				conn, err := l.Accept()
-+				if err != nil {
-+					errCh <- err
-+					return
-+				}
-+				defer conn.Close()
-+				if err := conn.SetDeadline(time.Now().Add(timeout)); err != nil {
-+					errCh <- err
-+					return
-+				}
-+				if _, err := conn.Write([]byte("INFO {\"server_id\":\"foobar\"}\r\n")); err != nil {
-+					errCh <- err
-+					return
-+				}
-+				br := bufio.NewReader(conn)
-+				if line, err := br.ReadString('\n'); err != nil || !strings.HasPrefix(line, "CONNECT ") {
-+					errCh <- fmt.Errorf("expected CONNECT, got %q (%v)", line, err)
-+					return
-+				}
-+				if line, err := br.ReadString('\n'); err != nil || line != pingProto {
-+					errCh <- fmt.Errorf("expected PING, got %q (%v)", line, err)
-+					return
-+				}
-+				// Send PING and the follow-up reply, then close without waiting for PONG.
-+				_, err = conn.Write([]byte(test.serverData))
-+				errCh <- err
-+			}()
-+
-+			dialer := &pongFailDialer{writeErr: writeErr}
-+			nc, err := Connect(l.Addr().String(), NoReconnect(), Timeout(timeout), SetCustomDialer(dialer))
-+			if nc != nil {
-+				defer nc.Close()
-+			}
-+			if !errors.Is(err, test.err) {
-+				t.Fatalf("Expected %v, got %v", test.err, err)
-+			}
-+			if got := dialer.pongCnt.Load(); got != 1 {
-+				t.Fatalf("Expected 1 PONG write attempt, got %d", got)
-+			}
-+			select {
-+			case err := <-errCh:
-+				if err != nil {
-+					t.Fatal(err)
-+				}
-+			case <-time.After(timeout):
-+				t.Fatal("Timed out waiting for server")
-+			
-```
-
----
-
-### Incident Patch 3: `e60ade26` (2026-12-07)
-**Commit Message**: [FIXED] Reject overflow when parsing protocol integers (#2261)
-
-Narrow parseInt64 overflow rejection to subscription IDs: values that wrap to a positive int64 slip past the callers negative-value check.
-
-Signed-off-by: CJstate <[REDACTED_EMAIL]>
-
-**File**: `nats_test.go` (modified, +17/-0)
-```diff
-@@ -2513,3 +2513,20 @@ func TestClosedHandlerSetAfterAsyncSubClosed(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestParseInt64Overflow(t *testing.T) {
-+	// Subscription IDs are parsed into int64 and callers use -1 as the error
-+	// sentinel, so anything above MaxInt64 must be rejected before it wraps.
-+	for _, s := range []string{
-+		"9223372036854775808",  // MaxInt64+1.
-+		"18446744073709551617", // Wraps to 1 with uint64 arithmetic.
-+		"999999999999999999999999999999999999",
-+	} {
-+		if got := parseInt64([]byte(s)); got != -1 {
-+			t.Errorf("parseInt64(%q) = %d, want -1", s, got)
-+		}
-+	}
-+	if got := parseInt64([]byte("9223372036854775807")); got != math.MaxInt64 {
-+		t.Errorf("MaxInt64: got %d, want %d", got, int64(math.MaxInt64))
-+	}
-+}
-```
-
-**File**: `parser.go` (modified, +6/-0)
-```diff
-@@ -15,6 +15,7 @@ package nats
- 
- import (
- 	"fmt"
-+	"math"
- )
- 
- type msgArg struct {
-@@ -549,6 +550,11 @@ func parseInt64(d []byte) (n int64) {
- 		if dec < ascii_0 || dec > ascii_9 {
- 			return -1
- 		}
-+		// Reject values that would wrap to a positive subscription ID and
-+		// slip past the caller's negative-value check.
-+		if n > (math.MaxInt64-(int64(dec)-ascii_0))/10 {
-+			return -1
-+		}
- 		n = n*10 + (int64(dec) - ascii_0)
- 	}
- 	return n
+@@ -2132,6 +2132,7 @@ func TestOrderedConsumerConfig(t *testing.T) {
+ 					OptStartSeq:       10,
+ 					DeliverPolicy:     jetstream.DeliverByStartSequencePolicy,
+ 					AckPolicy:         jetstream.AckNonePolicy,
++					ReplayPolicy:      jetstream.ReplayOriginalPolicy,
+ 					MaxDeliver:        -1,
+ 					MaxWaiting:        512,
+ 					InactiveThreshold: 10 * time.Second,
+@@ -2157,6 +2158,7 @@ func TestOrderedConsumerConfig(t *testing.T) {
+ 					OptStartTime:      &time.Time{},
+ 					DeliverPolicy:     jetstream.DeliverByStartTimePolicy,
+ 					AckPolicy:         jetstream.AckNonePolicy,
++					ReplayPolicy:      jetstream.ReplayOriginalPolicy,
+ 					MaxDeliver:        -1,
+ 					MaxWaiting:        512,
+ 					InactiveThreshold: 10 * time.Second,
+@@ -2183,6 +2185,7 @@ func TestOrderedConsumerConfig(t *testing.T) {
+ 					OptStartTime:      nil,
+ 					DeliverPolicy:     jetstream.DeliverByStartSequencePolicy,
+ 					AckPolicy:         jetstream.AckNonePolicy,
++					ReplayPolicy:      jetstream.ReplayOriginalPolicy,
+ 					MaxDeliver:        -1,
+ 					MaxWaiting:        512,
+ 					InactiveThreshold: 10 * time.Second,
+@@ -2208,6 +2211,7 @@ func TestOrderedConsumerConfig(t *testing.T) {
+ 					OptStartTime:      &time.Time{},
+ 					DeliverPolicy:     jetstream.DeliverByStartTimePolicy,
+ 					AckPolicy:         jetstream.AckNonePolicy,
++					ReplayPolicy:      jetstream.ReplayOriginalPolicy,
+ 					MaxDeliver:        -1,
+ 					MaxWaiting:        512,
+ 					InactiveThreshold: 10 * time.Second,
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #2302** (closed): [WIP] Fix the failing GitHub Actions job test (1.27) (@piotrpio)
 - **PR #2301** (2026-12-07): [FIXED] Handle server PING during slow CONNECT responses (@wallyqs)
+- **PR #2299** (2026-12-08): [FIXED] Release PublishAsyncComplete and stalled publishers when an async publish fails (@Sami-Juhani)
+- **PR #2298** (2026-12-08): [FIXED] Deadlock when the async publish error handler republishes after an ack timeout (@Sami-Juhani)
 - **PR #2297** (2026-12-07): [FIXED] Deliver stream messages that have a Status header and no payload (@QuantIntellect)
 - **PR #2296** (2026-12-07): [FIXED] Ordered consumer Info ignoring the default timeout (@ruziba3vich)
-- **PR #2293** (2026-12-07): [FIXED] Avoid shadowing err on Read timeout check in Object Store (@aloneangel45)
-- **PR #2287** (closed): Fix server error loss when read returns data with EOF (@piotrpio)
 
 ---
 
@@ -1990,34 +2104,52 @@ Signed-off-by: CJstate <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Ordered consumer Info ignoring the default timeout
+## X. [FIXED] Deadlock when the async publish error handler republishes after an ack t
 
 **RULE**:
-When implementing operations in `jetstream/ordered.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `jetstream/publish.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0f863291`: [FIXED] Ordered consumer Info ignoring the default timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e7947ae`: [FIXED] Deadlock when the async publish error handler republishes after an ack timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/ordered.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/publish.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	ctx, cancel := c.js.wrapContextWithoutDeadline(ctx)
-	if cancel != nil {
-		defer cancel()
-	}
+					js.publisher.Unlock()
+				var dch chan struct{}
+					dch = js.publisher.doneCh
+
+				// send error to user and call error callback
+				// without holding the lock.
+				js.handleAsyncErrAndUnlock(paf, ErrAsyncPublishTimeout)
+				if dch != nil {
+					close(dch)
+				}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+				defer js.publisher.Unlock()
+				// send error to user
+				paf.err = ErrAsyncPublishTimeout
+				if paf.errCh != nil {
+					paf.errCh <- paf.err
+				}
+
+				// call error callback if set
+				if js.publisher.asyncPublisherOpts.aecb != nil {
+					js.publisher.asyncPublisherOpts.aecb(js, paf.msg, ErrAsyncPublishTimeout)
+				}
+
+					close(js.publisher.doneCh)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0f863291` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e7947ae` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T00:44:00.136Z",
+  "last_updated": "2026-12-09T00:56:48.905Z",
   "total_records": 3653,
   "domains": {
     "A": {
@@ -14367,8 +14367,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "05d34c2bbd9b5de99d8ab8be64b2ae2868f78eea87d7603d56313e19de948b04",
-      "created_at": "2026-12-08T19:29:50.081Z"
+      "content_hash": "2b8139bf4fd221466ebab56a0d74aeb0af49b34be57527bfb1456daaef51c96c",
+      "created_at": "2026-12-09T00:56:38.555Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -18301,8 +18301,8 @@
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "2fba4e474ac54f84d78e4543337353768882afa1673a3691abfe8f46a2dde315",
-      "created_at": "2026-12-07T11:32:24.625Z"
+      "content_hash": "5ee56bcef2a9c69f0bff640811a098338108dd6bcc0bcfe4737b85e7a09b5bf5",
+      "created_at": "2026-12-09T00:56:29.447Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants",
@@ -18361,8 +18361,8 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-learnings-technical-construction-intelligence-oven-sh-bun-learnings-.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "d953fe357e816d84238f698fbf61260792a3269949e3a443e128d0667e50d786",
-      "created_at": "2026-12-07T11:32:36.635Z"
+      "content_hash": "e46e079b49415c3dc49d0ddb95409be4b7cd2552accecd63791217dee89c0b7a",
+      "created_at": "2026-12-09T00:56:46.015Z"
     },
     "DOM-D-02DACB51": {
       "record_id": "DOM-D-02DACB51",
@@ -23301,8 +23301,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "repository": "nats-io/nats.go",
-      "content_hash": "0516ed392bc811464f4731e0003fec2e4f17a7fe107b5cffc704281bd7c1e3f2",
-      "created_at": "2026-12-08T01:08:10.528Z"
+      "content_hash": "5ac80c074b27f7eb1172fef411820b56cd5ebd33e9e63087c310e1c044125563",
+      "created_at": "2026-12-09T00:56:36.592Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -23310,8 +23310,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-learnings-technical-construction-intelligence-nats-io-nats-go-le.md",
       "repository": "nats-io-nats.go-learnings",
-      "content_hash": "4a304aef954011338a464548f91b1f3536ba74af15e143812eda3f6fe6916413",
-      "created_at": "2026-12-08T01:09:01.271Z"
+      "content_hash": "9dc75bcbf0f9f3049aeb0e096fe34d4b28fd03856b6ec9b7094c4a941681be01",
+      "created_at": "2026-12-09T00:56:48.905Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i",
@@ -24066,8 +24066,8 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/mirage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-mirage-research-knowledge-intelligence-cactus-compute-mirage-c.md",
       "repository": "Cactus-Compute/mirage",
-      "content_hash": "6541aa5715164c2c3c3918436dbac9c8ce960a1c356e4b1a18fc4af799a0a159",
-      "created_at": "2026-12-04T07:49:56.801Z"
+      "content_hash": "ed95e58a58734bad17514fc6b9291c69cd314feac79ea1e27db4383efb6b0ac5",
+      "created_at": "2026-12-09T00:56:26.237Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian",
@@ -24075,8 +24075,8 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-mirage-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-mirage-learnings-research-knowledge-intelligence-hf-cactus-com.md",
       "repository": "hf-cactus-compute-mirage-learnings",
-      "content_hash": "d1ee3c89321cc2f0fba19d666c328c6a62ecbb117bc96bd82eaa3b1ef5490484",
-      "created_at": "2026-12-04T07:50:16.052Z"
+      "content_hash": "a90ed18cccf6a90089807365c7592ddc09431e1d21621564a354a391f44d2f84",
+      "created_at": "2026-12-09T00:56:47.395Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-core-invar",
@@ -31621,8 +31621,8 @@
       "title": "Quality & Verification Intelligence: etcd-io/etcd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-etcd-io-etcd-quality-verification-intelligence-etcd-io-etcd-core-invariants.md",
       "repository": "etcd-io/etcd",
-      "content_hash": "27e217a465ee15f9dbf462b9dfac4119e13adb840d9b9b7730a311f50bd5ddab",
-      "created_at": "2026-11-18T06:57:56.492Z"
+      "content_hash": "8fbebe497665906076865d668476f5e95799522b9bef0fe6d2aae482fcde26bd",
+      "created_at": "2026-12-09T00:56:41.394Z"
     },
     "domain_intelligence-architecture-intelligence-orange-opensource-hurl-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-orange-opensource-hurl-learnings-core-invariants",

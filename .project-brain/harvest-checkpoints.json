@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T00:43:52.720Z",
+  "last_updated": "2026-12-09T00:56:40.639Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3981,14 +3981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-go",
-      "content_hash": "ae3c6fe92acd160a819413a6ea16748b45f9143143872608e6a4a33408dab33e",
-      "verified_at": "2026-12-08T01:08:09.784Z",
+      "content_hash": "4be3e6677fec757efe13c42ae771beee4a2081bfd50b427f6e49edf26eed22dd",
+      "verified_at": "2026-12-09T00:56:35.778Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T01:08:09.784Z"
+      "last_updated": "2026-12-09T00:56:35.778Z"
     },
     "ChrispyBacon-dev/DockFlare": {
       "repository": "ChrispyBacon-dev/DockFlare",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "cf0939e9e46862e5506e571d4945feeca3af9d894465922d3a8feacc6249680a",
-      "verified_at": "2026-12-08T19:29:49.263Z",
+      "content_hash": "fe489675d5d6965ae89f7a9f12ff8003973629803d26de6c133588860c90dce2",
+      "verified_at": "2026-12-09T00:56:37.795Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T19:29:49.263Z"
+      "last_updated": "2026-12-09T00:56:37.795Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -7281,14 +7281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-etcd-io-etcd",
-      "content_hash": "0fa96f8abe123e47b09c4471286a8aa5697c528f4dd79227a14ede4196df4c6c",
-      "verified_at": "2026-12-07T19:14:54.962Z",
+      "content_hash": "d05b4cbe33c5fc06000c616e67807f506c4a2725a17e2b6c0b835f7ff6fc9275",
+      "verified_at": "2026-12-09T00:56:40.639Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T19:14:54.962Z"
+      "last_updated": "2026-12-09T00:56:40.639Z"
     },
     "wasm-bindgen/wasm-pack": {
       "repository": "wasm-bindgen/wasm-pack",
@@ -11601,14 +11601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oven-sh-bun",
-      "content_hash": "af886b2a729ff9ded4586840577b27a7d6fef4435dfcac154a08b60919c93046",
-      "verified_at": "2026-12-07T11:32:23.675Z",
+      "content_hash": "8f79f26f6ba893028a67d4be74be070a957bb7009e0310d22f5e9b2470c05115",
+      "verified_at": "2026-12-09T00:56:28.658Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T11:32:23.675Z"
+      "last_updated": "2026-12-09T00:56:28.658Z"
     },
     "CodeEditApp/CodeEdit": {
       "repository": "CodeEditApp/CodeEdit",
@@ -18561,14 +18561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cactus-compute-mirage",
-      "content_hash": "07f95a74612f4525c05e67c8a12cccd5cc260c9bacd1e3c97911c5794e491012",
-      "verified_at": "2026-12-04T07:49:56.494Z",
+      "content_hash": "c2225460bdc2858a949cfc560ec05e5c105488971f437ba944c3c641b5119586",
+      "verified_at": "2026-12-09T00:56:25.845Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:49:56.494Z"
+      "last_updated": "2026-12-09T00:56:25.845Z"
     },
     "ConwayResearch/Underdog-Woof": {
       "repository": "ConwayResearch/Underdog-Woof",
