@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T17:34:53.880Z",
+  "timestamp": "2026-12-09T07:00:41.486Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-kormo-vl-kormo-web-11b-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-kormo-vl-kormo-web-11b-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T17:34:53.880Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T07:00:41.486Z`  
 > **Learning ID**: `LEARN-EVO-hf-kormo-vl-kormo-web-11b-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-kormo-vl-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T17:34:32.067Z  
+> **Timestamp**: 2026-12-09T07:00:26.431Z  
 > **Learning ID**: `learn-huggingface-kormo-vl-kormo-web-11b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/KORMo-VL/KORMo-Web-11B](https://huggingface.co/KORMo-VL/KORMo-Web-11B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T17:34:31.882Z  
+> **Harvest Timestamp**: 2026-12-09T07:00:26.271Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 2019 downloads | 117 likes
+- **Stars / Engagement**: 2262 downloads | 118 likes
 
 ---
 

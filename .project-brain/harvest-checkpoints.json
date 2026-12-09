@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T06:49:09.318Z",
+  "last_updated": "2026-12-09T07:00:34.218Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "f0320cd7b4d6b1b82967e8b553d0e17c7d65b695acc9648225143f1e1fc5f891",
-      "verified_at": "2026-12-08T23:42:51.289Z",
+      "content_hash": "5203b7344c444c86ac6ec8bc4b15d53ed593d6917e992007e89b05b0f5f38d54",
+      "verified_at": "2026-12-09T07:00:30.314Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T23:42:51.289Z"
+      "last_updated": "2026-12-09T07:00:30.314Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -19086,14 +19086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metrolistgroup-metrolist",
-      "content_hash": "bf34961f6a636f8eb507083ac5810548227245b88882356767d02cbbba1491b3",
-      "verified_at": "2026-12-06T05:36:25.508Z",
+      "content_hash": "0b799ab473b39247ed721128f85e4f8e37e0d361fa3c4b623222cac82a421eb3",
+      "verified_at": "2026-12-09T07:00:34.217Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:36:25.508Z"
+      "last_updated": "2026-12-09T07:00:34.217Z"
     },
     "GanymedeNil/document.ai": {
       "repository": "GanymedeNil/document.ai",
@@ -19401,14 +19401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-kormo-vl-kormo-web-11b",
-      "content_hash": "013e605c89e521efecb48d899d0fde73b5c6b7f465b3c69cb7c524710b24a2cc",
-      "verified_at": "2026-12-04T17:34:32.952Z",
+      "content_hash": "3b1b861f177961245f499833090118a96a3ab6aa28d342c397552dc6dd7b0e66",
+      "verified_at": "2026-12-09T07:00:27.203Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T17:34:32.952Z"
+      "last_updated": "2026-12-09T07:00:27.203Z"
     },
     "software-mansion/argent": {
       "repository": "software-mansion/argent",

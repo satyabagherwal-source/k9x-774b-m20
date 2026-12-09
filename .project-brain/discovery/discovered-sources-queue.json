@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T06:49:56.830Z",
+  "updated_at": "2026-12-09T07:00:42.128Z",
   "stats": {
-    "total_discovered": 16184,
-    "approved_pending_harvest": 15381,
+    "total_discovered": 16185,
+    "approved_pending_harvest": 15382,
     "harvested_count": 0,
     "rejected_count": 803,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15392,
+      "COMMUNITY_AND_EXPERT": 15393,
       "OFFICIAL_DOCUMENTATION": 449,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -350457,6 +350457,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
         "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-556B8396B6FA": {
+      "id": "SRC-556B8396B6FA",
+      "url": "https://github.com/user-attachments/assets/576cb3d6-fa7f-4421-9c48-a1a345e8e78b",
+      "title": "https://github.com/user-attachments/assets/576cb3d6-fa7f-4421-9c48-a1a345e8e78b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T07:00:42.127Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
+        "fileName": "metrolistgroup-metrolist-learnings.md"
       }
     }
   }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md`  
 > **Source**: github ([https://github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist))  
-> **Source Version**: `4d0cc506`  
+> **Source Version**: `85c3967f`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T05:36:23.617Z  
+> **Timestamp**: 2026-12-09T07:00:32.657Z  
 > **Learning ID**: `learn-github-metrolistgroup-metrolist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:36:23.611Z  
+> **Harvest Timestamp**: 2026-12-09T07:00:32.652Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Material Design YouTube Music client for Android, iOS and desktop
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 15827 stars
+- **Stars / Engagement**: 15972 stars
 
 ---
 
@@ -109,7 +109,7 @@ class AutomaticBackupWorker(
         if (backupResult.isFailure) return Result.retry()
 
         settings.autoBackupLastSuccessEpochMillis = System.currentTimeMillis()
-        runCatching { settings.flush() }
+        val _ = runCatching { settings.flush() }
         val pruneResult = runCatching { pruneBackups(directory) }
         if (pruneResult.isFailure) {
             WorkManager
@@ -644,6 +644,7 @@ import com.metrolist.shared.model.canSwitchToAudioTrack
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.isVideoSong
 import com.metrolist.shared.playback.PlaybackCrossfadeController
+import com.metrolist.shared.playback.PlaybackCrossfadeSkip
 import com.metrolist.shared.playback.SleepTimerController
 import com.metrolist.shared.playback.ffmpeg.DirectPlaybackCache
 import com.metrolist.shared.playback.playbackCrossfadeDurationMs
@@ -708,6 +709,8 @@ internal class AndroidQueueTransitions(
         private set
     private val crossfadeCompletionGuard = CrossfadeCompletionGuard()
     private val crossfadeController = PlaybackCrossfadeController<SongItem>()
+    private var crossfadeFramesActive = false
+    private var crossfadeSkip: PlaybackCrossfadeSkip? = null
     val crossfadeState: StateFlow<AndroidCrossfadeState?> = crossfadeController.state
     private val queuePreCacheScheduler = QueuePreCacheScheduler(scope)
     private val deferredSabrCacheSongs = linkedMapOf<String, SongItem>()
@@ -718,6 +721,7 @@ internal class AndroidQueueTransitions(
 
     fun observe(sleepTimer: SleepTimerController) {
         player.consumePreloadedNext = { consumePreloadedNext(player.currentPlaybackInstanceId) }
+        player.skipDuringCrossfade = ::finishCrossfadeForSkip
 
         scope.launch {
             nextTrackPreloadTriggers(
@@ -829,12 +833,7 @@ internal class AndroidQueueTransitions(
                 .collect { cacheSize ->
                     // Captures that fit the new limit stay, so the song that plays still fills and reaches the cache.
                     withContext(Dispatchers.IO) {
-                        if (cacheSize == 0) {
-                            DirectPlaybackCache.clear()
-                        } else {
-                            DirectPlaybackCache.retainWithin(playbackCaptureBudgetBytes(cacheSize))
-                        }
-       
+                        if (cacheSize ==
 ```
 
 ### Core Architecture Module: `androidApp/src/main/kotlin/com/metrolist/android/playback/AutomotiveQueuePolicy.kt`
@@ -1250,11 +1249,11 @@ internal fun queuePlaybackResolveBudget(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5819** (2026-12-06): **Playback stuttering (crackling?) with specific songs**
-  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Linux  ### Version  14.1.0  ### Issue  I can't really revert versions now unless i delete all the data i have somehow, but this didn't use to be an issue and I believe it started introduced in 14.1.0. I tested nightly and it is not resolved there. I don't really know what I'm supposed to get when it comes to logs so i zipped everything in the logs folder.  I'm on fedora 44 kde fwiw and i have fiddled with pipewire settings but only to increase the buffer or whatever it's called, because lag would make audio really choppy. The 2 songs i personally noticed choppy playback with are Reach Out To The Truth (persona 4) and Flower Man (deltarune OST). (a friend could reproduce this on nobara which is based on fedora, seems to be somewhat common in the deltarune OST from his testing?)  To be as clear as possible it's not pausing, it's sort of crackling like when you have a low buffer time with pipewire and your system's under load.  ### Logs  ```shell https://github.com/user-attachments/files/35924308/logs.zip ```
+- **Issue #5958** (2026-12-08): **[Desktop / Linux] Playback fails with SABR protocol failure on v14.1.0**
+  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Linux  ### Version  14.1.0  ### Issue  ### Description Audio playback fails on Linux Desktop (`v14.1.0` AppImage) and gets stuck on `Reconnecting...` (`0:00`). Mobile works fine on the same network/account.  ### Environment - **OS:** Arch Linux (`x86_64`, kernel `7.3.6-arch1-1`) - **App Version:** `v14.1.0` (`metrolist-desktop-linux-x64-14.1.0.AppImage`)  ### Error Details - **Error:** `Unable to prepare audio — SABR protocol failure: the UMP stream did not make audio progress or returned an unrecoverable protocol error.` - **Client / Profile:** `TVHTML5_SIMPLY` / `TVHTML5_SIMPLY_SABR__po` - **Transport:** `SABR` - **Failure Stage / Category:** `audio_prepare` / `SABR_PROTOCOL` (`SabrProtocolException`) - **Stream attempts:** `ANDROID_KIDS` (skipped) -> `IOS_PRODUCER` (skipped) -> `WEB_CREATOR` (skipped: login required) -> `WEB_KIDS` (skipped) -> `TVHTML5_SIMPLY` (playable response, then SABR failure)  ### Logs  ```shell Unable to prepare audio  SABR protocol failure: the UMP stream did not make audio progress or returned an unrecoverable protocol error.  videoId=0v5eHPfy5Lk songDurationSeconds=225 songExplicit=false songSource=youtube musicVideoType=MUSIC_VIDEO_TYPE_O
 
-- **Issue #5800** (2026-12-05): **[Desktop / Windows] DownloadManager fails with Unexpected JSON token at offset 0**
-  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Windows  ### Version  v14.1.0 & latest Nightly (Desktop)  ### Issue  Downloading any track on Metrolist Desktop (Windows) fails immediately with `"download failed. please retry"`.   - Streaming playback works normally on Desktop. - Tested both logged in and logged out (offline/guest). - Tested on both **v14.1.0** and the latest **Nightly** build. - Downloading the exact same tracks works fine on the Android app.   ### Logs  ```shell [2026-12-05 09:17:09.496] [INFO] [STDOUT] [DownloadManager] Download failed for P0Nryn0YZ-A: Unexpected JSON token at offset 0: Expected start of the array '[', but had ' ' instead at path: $ [2026-12-05 09:17:09.496] [INFO] [STDOUT] JSON input:                               ..... ```
+- **Issue #5933** (2026-12-09): **[Desktop Linux] Suggested songs after playlists no relialably shown**
+  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Linux  ### Version  14.1.0  ### Issue  Running the Linux Aarch64 appimage.  The suggested songs show up unrelialably. Here is a video and app.log I'm also using the app on Android and never have this issue.  https://github.com/user-attachments/assets/576cb3d6-fa7f-4421-9c48-a1a345e8e78b  ### Logs  ```shell [2026-12-07 20:02:39.460] [INFO] [Main] Metrolist starting up [2026-12-07 20:02:39.460] [INFO] [Main] OS: Linux [2026-12-07 20:02:39.461] [INFO] [Main] Java Version: feature=25 interim=0 update=5 patch=1 [2026-12-07 20:02:39.461] [INFO] [Main] App Version: 14.1.0 [2026-12-07 20:02:39.745] [WARN] [STDERR] SLF4J(I): Connected with provider of type [org.slf4j.simple.SimpleServiceProvider] [2026-12-07 20:02:40.075] [INFO] [STDOUT] [SKIKO] info: Renderer info: [2026-12-07 20:02:40.075] [INFO] [STDOUT]  GraphicsApi: OPENGL [2026-12-07 20:02:40.075] [INFO] [STDOUT] OS: linux arm64 [2026-12-07 20:02:40.075] [INFO] [STDOUT] Vendor: Mesa [2026-12-07 20:02:40.075] [INFO] [STDOUT] Model: Apple M1 (G13G B1) [2026-12-07 20:02:40.075] [INFO] [STDOUT] Total VRAM: 15432 MB [2026-12-07 20:02:40.299] [INFO] [Main] Skiko render API: requested=AUTO actual=OPENGL [2026-12-07 20:02:40.444]
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1271,897 +1270,321 @@ internal fun queuePlaybackResolveBudget(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `161ac0d1` (2026-12-05)
-**Commit Message**: fix(statistics): show full listening history in lifetime activity chart (#5530)
+### Incident Patch 1: `7c37896e` (2026-12-09)
+**Commit Message**: fix(desktop): load playlist suggestions on open
 
-* fix(statistics): show full listening history in lifetime activity chart
+Fetch remote suggestions when an editable desktop playlist opens, merge them with inline suggestions and exclude existing songs. Refetch on blocklist changes while preserving cancellation and request-failure fallback.
 
-* perf(statistics): virtualize off-screen weeks in activity heatmap
+Repository and desktop Linux CI passed at 5a04f02. Android and iOS were skipped. Runtime playlist behavior was not tested.
 
-* fix(statistics): keep heatmap scroll width invariant and reset selection on period change
+Co-authored-by: aph11 <[REDACTED_EMAIL]>
+Co-authored-by: coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>
 
-* fix(statistics): key virtualized heatmap week columns
-
-* fix(statistics): use LazyRow for ActivityHeatmap to avoid finite-width constraint overflow
-
-* fix(statistics): keep latest activity visible after resizing
-
----------
-
-Co-authored-by: nyxiereal <[REDACTED_EMAIL]>
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/ui/statistics/StatisticsCharts.kt` (modified, +122/-36)
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/state/content/PlaylistAlbumState.kt` (modified, +18/-0)
 ```diff
-@@ -27,13 +27,18 @@ import androidx.compose.foundation.layout.height
- import androidx.compose.foundation.layout.padding
- import androidx.compose.foundation.layout.size
- import androidx.compose.foundation.layout.width
-+import androidx.compose.foundation.layout.wrapContentWidth
-+import androidx.compose.foundation.lazy.LazyListState
-+import androidx.compose.foundation.lazy.LazyRow
-+import androidx.compose.foundation.lazy.rememberLazyListState
- import androidx.compose.foundation.rememberScrollState
- import androidx.compose.foundation.shape.RoundedCornerShape
- import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
- import androidx.compose.material3.MaterialTheme
- import androidx.compose.material3.Text
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.LaunchedEffect
-+import androidx.compose.runtime.derivedStateOf
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.mutableIntStateOf
- import androidx.compose.runtime.mutableStateOf
-@@ -73,6 +78,7 @@ import com.metrolist.shared.ui.screens.StatisticsPeriod
- import com.metrolist.shared.ui.utils.carouselScroll
- import com.metrolist.shared.utils.isDesktop
- import kotlinx.datetime.DateTimeUnit
-+import kotlinx.datetime.LocalDate
- import kotlinx.datetime.TimeZone
- import kotlinx.datetime.minus
- import kotlinx.datetime.plus
-@@ -92,18 +98,34 @@ internal fun ActivityHeatmap(
-     val formatter = rememberStatisticsFormatter()
-     val today = dateRange?.end ?: Clock.System.todayIn(TimeZone.currentSystemDefault())
-     val firstDate =
--        dateRange?.start ?: period.takeUnless { it == StatisticsPeriod.ALL }?.let {
--            Instant.fromEpochMilliseconds(it.epochRange().first).toLocalDateTime(TimeZone.currentSystemDefault()).date
-+        remember(today, dailyStats, period, dateRange) {
-+            dateRange?.start
-+                ?: if (period == StatisticsPeriod.ALL) {
-+                    dailyStats.entries
-+                        .asSequence()
-+                        .filter { it.value > 0 }
-+                        .mapNotNull { runCatching { LocalDate.parse(it.key) }.getOrNull() }
-+                        .filter { it <= today }
-+                        .minOrNull()
-+                } else {
-+                    Instant.fromEpochMilliseconds(period.epochRange().first).toLocalDateTime(TimeZone.currentSystemDefault()).date
-+                }
+@@ -788,6 +788,24 @@ object PlaylistAlbumState {
          }
-     val weeks =
--        remember(today, dailyStats, firstDate, dateRange) {
--            listeningActivityWeeks(today, dailyStats, firstDate, showFullRange = dateRange != null)
-+        remember(today, dailyStats, firstDate, period, dateRange) {
-+            listeningActivityWeeks(
-+                today = today,
-+                counts = dailyStats,
-+                firstDate = firstDate,
-+                showFullRange = dateRange != null || period == StatisticsPeriod.ALL,
-+            )
-         }
-     val days = remember(weeks) { weeks.flatten().filterNotNull() }
-     val buckets = remember(days) { listeningCountBuckets(days.maxOf { it.count }) }
--    var selectedDate by remember(today, dailyStats, firstDate) { mutableStateOf(today) }
--    val selectedDay = days.first { it.date == selectedDate }
--    val scroll = rememberScrollState()
-+    var selectedDate by remember(today, dailyStats, firstDate, period, dateRange) { mutableStateOf(today) }
-+    val selectedDay = days.firstOrNull { it.date == selectedDate } ?: days.last()
-+    val listState = rememberLazyListState()
-+    val viewportSize by remember(listState) { derivedStateOf { listState.layoutInfo.viewportSize } }
-     val labelHeight =
-         with(LocalDensity.current) {
-             MaterialTheme.typography.labelMedium.lineHeight
-@@ -119,25 +141,43 @@ internal fun ActivityHeatmap(
-         with(LocalDensity.current) {
-             weekdayLabels.maxOf { textMeasurer.measure(it, labelStyle).size.width }.toDp()
-         }
--    val monthLabels =
-+    val monthLabelsByWeek =
-         remember(weeks) {
--            weeks.mapIndexedNotNull { index, week ->
--                val day =
--                    week.filterNotNull().firstOrNull { it.date.day == 1 }
--                        ?: week.filterNotNull().firstOrNull()?.takeIf { index == 0 }
--                day?.let { index to it.date }
-+            buildMap {
-+                weeks.forEachIndexed { index, week ->
-+                    val day =
-+                        week.filterNotNull().firstOrNull { it.date.day == 1 }
-+                            ?: week.filterNotNull().firstOrNull()?.takeIf { index == 0 }
-+                    if (day != null) put(index, day.date)
-+                }
-             }
-         }
--    LaunchedEffect(scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
-+    LaunchedEffect(weeks.size, viewportSize) {
-+        if (weeks.isNotEmpty()) {
-+            listState.scrollToItem(weeks.lastIndex)
-+        }
-+    }
- 
-     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-         ChartDetail(formatter.date(selectedDate)
-```
-
----
-
-### Incident Patch 2: `a75c5565` (2026-12-05)
-**Commit Message**: fix(auth): backfill account identity for cookie-only sessions (#5778)
-
-* fix(auth): backfill account identity for cookie-only sessions
-
-* fix(auth): bound identity lookup timeout and guard delegated lock write
-
-* fix(auth): guard credential saves and blank-id delegated lookup
-
-* fix(auth): migrate cookie-scoped likes and keep startup backfill async
-
-* fix(auth): refresh likes after cookie identity backfill
-
-* fix(auth): make cookie-scoped likes migration retryable across save and restart
-
-* fix(auth): consume migrated destination order updates
-
-* style(auth): format credential recovery fixture
-
-* fix(auth): recover uncustomized migration, publish live identity, and defer votes
-
-* fix(auth): keep cookie-scoped likes until identity association verifies
-
-* fix(auth): refresh profile after account identity resolution
-
----------
-
-Co-authored-by: nyxiereal <[REDACTED_EMAIL]>
-
-**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/state/auth/AuthState.kt` (modified, +0/-1)
-```diff
-@@ -73,7 +73,6 @@ object AuthState {
-                 )
-             }
-         AuthManager().saveCredentials(sanitizedCookie, visitorData, dataSyncId, identity, sanitizedAuthUser)
--        GlobalYouTube.updateSession(sanitizedCookie, visitorData, dataSyncId, sanitizedAuthUser, useLoginForBrowse = true)
-         profilePicUrl = identity.thumbnailUrl
-         SongLikeState.refreshLikesFromRemoteAsync()
- 
-```
-
-**File**: `docs/device-connect.md` (modified, +1/-1)
-```diff
-@@ -56,7 +56,7 @@ Outgoing queues are bounded. Coalesce only adjacent redundant clock samples; pre
- 
- Normalize personal sync IDs `||account-id` to `account-id` and channel IDs `channel-id||account-id` to `channel-id`. Use one helper for login and pairing. Cache identity by exact cookie and data-sync ID; invalidate on logout or credential changes.
- 
--Login retains a valid identity extracted from the WebView. If it is missing, account discovery may recover the identity from exactly one account; multiple accounts require selection. Windows uses the helper credentials for discovery before validating and saving the selected account. An empty selectable list after helper login may reuse its validated identity.
-+Login retains a valid identity extracted from the WebView. If it is missing, account discovery may recover the identity from exactly one account; multiple accounts require selection. Cookie-only sign-in and restored sessions may also recover the API's selected account. Windows uses the helper credentials for discovery before validating and saving the selected account. An empty selectable list after helper login may reuse its validated identity.
- 
- Unresolved account IDs cannot pair. Exchange the `resolved` flag without an account proof so peers can show identity recovery instead of a false account mismatch. Obtain fresh account identity by signing in and selecting the same channel. Never guess a channel or allow unresolved identities. Genuine mismatches stay blocked.
- 
-```
-
-**File**: `docs/innertube.md` (modified, +2/-0)
-```diff
-@@ -86,6 +86,8 @@ Account discovery accepts the initial visitor-data publication while rejecting a
- 
- Session restoration reads and publishes the stored page under discovery's installation lock. The library forces a refresh for an already installed page when its observer starts, as well as for later page changes.
- 
-+Cookie-only restores recover their account identity in the background. Resolving a personal account preserves cookie-scoped likes, pending votes and custom ordering, then refreshes likes for the resolved session.
-+
- Isolated playlist edits and search-history clearing retain the selected account when delegation installs. Completed edits stay successful, without retrying their writes, and membership caches use the accepted session. Duplicate checks retry their membership read once after that installation. Playlist deletion uses the isolated edit path so a successful remote deletion can complete local cleanup.
- 
- ## Audio counterparts
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/auth/AccountSelection.kt` (modified, +9/-0)
-```diff
-@@ -22,6 +22,15 @@ fun singleAccountDataSyncId(
-         ?: accounts.singleOrNull()?.selectionDataSyncId(currentDataSyncId)
-         ?: currentDataSyncId
- 
-+fun activeAccountDataSyncId(
-+    currentDataSyncId: String,
-+    accounts: List<AccountsListResponse.Account>,
-+): String =
-+    sanitizeDataSyncId(currentDataSyncId).takeIf(String::isNotBlank)
-+        ?: accounts.firstOrNull { it.isSelected }?.selectionDataSyncId(currentDataSyncId)
-+        ?: accounts.singleOrNull()?.selectionDataSyncId(currentDataSyncId)
-+        ?: currentDataSyncId
-+
- /** Page id of a brand-account `DATASYNC_ID` (`<page>||<user>`); null for a personal `<user>||` or `||<user>` value. */
- fun delegatedSessionIdFromDataSyncId(rawDataSyncId: String): String? {
-     val raw = rawDataSyncId.trim()
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/auth/AuthManager.kt` (modified, +203/-57)
-```diff
-@@ -11,8 +11,10 @@ import com.metrolist.shared.constants.DelegatedSessionIdKey
- import com.metrolist.shared.playlist.LibraryDeletionTracker
- import com.metrolist.shared.settings.Settings
- import com.metrolist.shared.state.GlobalInnerTube
-+import com.metrolist.shared.state.GlobalYouTube
- import com.metrolist.shared.state.GlobalYouTubeRepository
- import com.metrolist.shared.state.SongLikeState
-+import com.metrolist.shared.ui.sanitizeDataSyncId
- import com.metrolist.shared.utils.clearWebCookies
- import com.metrolist.shared.youtube.logging.YtLogger
- import kotlinx.atomicfu.locks.ReentrantLock
-@@ -28,6 +30,7 @@ import kotlinx.coroutines.launch
- import kotlinx.coroutines.sync.Mutex
- import kotlinx.coroutines.sync.withLock
- import kotlinx.coroutines.withContext
-+import kotlinx.coroutines.withTimeoutOrNull
- import kotlin.time.Duration.Companion.minutes
- import kotlin.time.TimeMark
- import kotlin.time.TimeSource
-@@ -79,24 +82,40 @@ internal fun InnerTube.replaceSessionWithStoredDelegation(
-     }
- }
- 
-+private fun needsPersonalIdentityRecovery(
-+    cookie: String,
-+    dataSyncId: String,
-+    authUser: String,
-+): Boolean {
-+    if (dataSyncId.isBlank() ||
-+        Settings.shared.delegatedSessionDataSyncId != dataSyncId ||
-+        Settings.shared.delegatedSessionId.isNotEmpty()
-+    ) {
-+        return false
-+    }
-+    if (SongLikeState.hasPendingCookieOrderMigration()) return true
-+    val live = GlobalInnerTube.instance.sessionSnapshot()
-+    return live.cookie == cookie && live.authUser == authUser && live.dataSyncId != dataSyncId
-+}
-+
- /**
-  * Retries the brand page lookup when the signed-in account has none stored, which happens after an offline start,
-  * a service-only start or a failed lookup. Runs in the background, skips while a lookup is running and waits
-  * [delegatedSessionRetryInterval] between attempts for the same account.
-  */
- internal fun requestDelegatedSessionResolution() {
-+    val cookie = Settings.shared.innerTubeCookie
-+    if (!hasSupportedYouTubeAuthCookie(cookie)) return
-     val dataSyncId = Settings.shared.dataSyncId
--    if (dataSyncId.isBlank() ||
--        Settings.shared.delegatedSessionDataSyncId == dataSyncId ||
--        !hasSupportedYouTubeAuthCookie(Settings.shared.innerTubeCookie)
--    ) {
--        return
--    }
-+    val authUser = Settings.shared.innerTubeAuthUser
-+    val needsRecovery = needsPersonalIdentityRecovery(cookie, dataSyncId, authUser)
-+    if (dataSyncId.isNotBlank() && Settings.shared.delegatedSessionDataSyncId == dataSyncId && !needsRecovery) return
-+    val attemptKey = if (needsRecovery) "recovery:$dataSyncId" else dataSyncId.ifBlank { cookie }
-     val due =
-         delegatedSessionLock.withLock {
-             val last = lastDelegatedSessionAttempt
--            (last == null || last.first != dataSyncId || last.second.elapsedNow() >= delegatedSessionRetryInterval).also { due ->
--                if (due) lastDelegatedSessionAttempt = dataSyncId to TimeSource.Monotonic.markNow()
-+            (last == null || last.first != attemptKey || last.second.elapsedNow() >= delegatedSessionRetryInterval).also { due ->
-+                if (due) lastDelegatedSessionAttempt = attemptKey to TimeSource.Monotonic.markNow()
-             }
-         }
-     if (due) launchDelegatedSessionResolution(waitIfRunning = false)
-@@ -115,8 +134,16 @@ private fun launchDelegatedSessionResolution(waitIfRunning: Boolean) {
-             } finally {
-                 delegatedSessionMutex.unlock()
-             }
--        // Retry likes requests cancelled when the brand page was installed.
--        if (installed) SongLikeState.refreshLikesFromRemoteAsync()
-+        // Retry likes requests cancelled when the account identity or brand page was installed.
-+        if (installed) {
-+            SongLikeState.refreshLikesFromRemoteAsync()
-+        } else if (!isDelegatedSessionLookupPending()) {
-+            SongLikeState.syncPendingVotesAsync()
-+        }
-+        if (!isDelegatedSessionLookupPending()) {
-+            // Cookie-only validation can read the personal profile before discovery selects a brand account.
-+            AuthManager().fetchAndSaveAccountInfo()
-+        }
-     }
- }
- 
-@@ -138,10 +165,10 @@ internal suspend fun resolveDelegatedSessionSafely(
-  * are not reported to the personal account while a brand page may still be found.
-  */
- internal fun isDelegatedSessionLookupPending(): Boolean {
--    val dataSyncId = Settings.shared.dataSyncId
--    if (dataSyncId.isBlank() || !hasSupportedYouTubeAuthCookie(Settings.shared.innerTubeCookie)) return false
-+    if (!hasSupportedYouTubeAuthCookie(Settings.shared.innerTubeCookie)) return false
-     return delegatedSessionLock.withLock {
--        Settings.shared.delegatedSessionDataSyncId != dataSyncId
-+        val dataSyncId = Settings.shared.dataSyncId
-+        dataSyncId.isBlank() || Settings.shared.delegatedSessionDataSyncId != dataSyncId
-     }
- }
- 
-@@ -171,25 +198,59 @@ class AuthManager {
-         dataSyncId: String,
-         accountIn
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/auth/YouTubeSession.kt` (modified, +5/-2)
-```diff
-@@ -36,10 +36,13 @@ internal fun isExpiredYouTubeSessionResponse(
- 
- fun InnerTube.SessionSnapshot.isDelegationInstallationOf(previous: InnerTube.SessionSnapshot): Boolean {
-     val visitorPublished = previous.visitorData == null && visitorData != null
--    return previous.delegatedSessionId == null && delegatedSessionId != null &&
-+    val dataSyncIdBackfilled = previous.dataSyncId == null && dataSyncId != null
-+    val delegationInstalled = previous.delegatedSessionId == null && delegatedSessionId != null
-+    return (delegationInstalled || dataSyncIdBackfilled) &&
-         generation in (previous.generation + 1)..(previous.generation + if (visitorPublished) 2 else 1) &&
-         previous.copy(
--            delegatedSessionId = delegatedSessionId,
-+            dataSyncId = if (dataSyncIdBackfilled) dataSyncId else previous.dataSyncId,
-+            delegatedSessionId = if (delegationInstalled) delegatedSessionId else previous.delegatedSessionId,
-             visitorData = if (visitorPublished) visitorData else previous.visitorData,
-             generation = generation,
-         ) == this
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/state/SongLikeState.kt` (modified, +189/-18)
-```diff
-@@ -10,6 +10,8 @@ import com.metrolist.shared.api.PlaylistPage
- import com.metrolist.shared.api.SongVote
- import com.metrolist.shared.api.YouTubeRepository
- import com.metrolist.shared.auth.YouTubeSyncState
-+import com.metrolist.shared.auth.isDelegatedSessionLookupPending
-+import com.metrolist.shared.auth.requestDelegatedSessionResolution
- import com.metrolist.shared.auth.supportedYouTubeAuthCredential
- import com.metrolist.shared.db.MusicDatabase
- import com.metrolist.shared.db.entities.toSongItem
-@@ -219,38 +221,191 @@ object SongLikeState {
-     private fun savedCustomOrder(account: String): List<String>? =
-         if (account in customOrderUpdates) customOrderUpdates[account]?.map(SongItem::id) else loadCustomOrders()[account]
- 
-+    private fun cookieOrderAccount(
-+        cookie: String,
-+        authUser: String,
-+    ): String? =
-+        supportedYouTubeAuthCredential(cookie)?.let { credential ->
-+            val identity =
-+                DeviceCrypto
-+                    .hmacSha256(credential.encodeToByteArray(), LIKED_ORDER_ACCOUNT_LABEL.encodeToByteArray())
-+                    .toBase64()
-+            "$identity|$authUser"
-+        }
-+
-     private fun currentOrderAccount(settings: Settings = Settings.shared): String {
-         val authUser = settings.innerTubeAuthUser
-         val dataSyncId = settings.dataSyncId
-         if (dataSyncId.isNotBlank()) return "$dataSyncId|$authUser"
--        val credential = supportedYouTubeAuthCredential(settings.innerTubeCookie)
--        val identity =
--            credential?.let {
--                DeviceCrypto
--                    .hmacSha256(it.encodeToByteArray(), LIKED_ORDER_ACCOUNT_LABEL.encodeToByteArray())
--                    .toBase64()
--            } ?: "signed-out"
--        return "$identity|$authUser"
-+        return cookieOrderAccount(settings.innerTubeCookie, authUser) ?: "signed-out|$authUser"
-+    }
-+
-+    private fun isVerifiedPersonalSession(
-+        settings: Settings,
-+        account: String,
-+    ): Boolean {
-+        val dataSyncId = settings.dataSyncId
-+        return dataSyncId.isNotBlank() &&
-+            settings.delegatedSessionId.isEmpty() &&
-+            settings.delegatedSessionDataSyncId == dataSyncId &&
-+            account == "$dataSyncId|${settings.innerTubeAuthUser}"
-+    }
-+
-+    private fun isUnverifiedCookieIdentityTransition(
-+        settings: Settings,
-+        previous: String,
-+        current: String,
-+    ): Boolean {
-+        val dataSyncId = settings.dataSyncId
-+        if (dataSyncId.isBlank() || settings.delegatedSessionDataSyncId == dataSyncId) return false
-+        if (current != "$dataSyncId|${settings.innerTubeAuthUser}") return false
-+        val oldAccount = cookieOrderAccount(settings.innerTubeCookie, settings.innerTubeAuthUser) ?: return false
-+        return previous == oldAccount && previous != current
      }
  
-+    private fun migrateCookieOrderState(
-+        settings: Settings,
-+        oldAccount: String,
-+        newAccount: String,
-+    ) {
-+        customOrdersCache = null
-+        val orders = loadCustomOrders().toMutableMap()
-+        val migratedOrder =
-+            if (oldAccount in customOrderUpdates) {
-+                customOrderUpdates[oldAccount]?.map(SongItem::id)
-+            } else {
-+                orders[oldAccount]
-+            }
-+        val existingNewOrder = savedCustomOrder(newAccount)
-+        val hasFinalOrder =
-+            when {
-+                existingNewOrder != null -> {
-+                    orders[newAccount] = existingNewOrder
-+                    updateLikedSongs(_likedSongsFlow.value.applyCustomOrder(existingNewOrder))
-+                    true
-+                }
-+
-+                migratedOrder != null -> {
-+                    orders[newAccount] = migratedOrder
-+                    true
-+                }
-+
-+                settings.likedSongsOrderAccount == oldAccount && settings.likedSongsOrderCustomized -> {
-+                    orders[newAccount] = _likedSongsFlow.value.map(SongItem::id)
-+                    true
-+                }
-+
-+                else -> {
-+                    orders.remove(newAccount)
-+                    false
-+                }
-+            }
-+        // Keep likedSongsOrderAccount on oldAccount until the likes snapshot is written so both customized and uncustomized retries stay idempotent.
-+        val stagedOrdersJson = Json.encodeToString(orders)
-+        val songsJson = Json.encodeToString(_likedSongsFlow.value)
-+        val recencyJson = Json.encodeToString(likedSongRecency.value)
-+        val songIds = _likedSongsFlow.value.joinToString(",", transform = SongItem::id)
-+        persistenceGate.withLock {
-+            persistenceRevision.incrementAndGet()
-+            settings.likedSongsCustomOrdersJson = stagedOrdersJson
-+            settings.likedSongsJson = songsJson
-+            settings.likedSongsRecencyJson = recencyJson
-+            settings.likedSongIds = songIds
-+            settings.likedSongsOrderCustomized = has
-```
-
-**File**: `shared/src/desktopTest/kotlin/com/metrolist/shared/settings/LinuxCredentialRecoveryTest.kt` (modified, +499/-0)
-```diff
-@@ -1,21 +1,38 @@
- package com.metrolist.shared.settings
- 
-+import com.metrolist.innertubex.InnerTube
-+import com.metrolist.innertubex.models.AccountInfo
- import com.metrolist.innertubex.models.response.AccountsListResponse
-+import com.metrolist.shared.api.YouTubeRepository
- import com.metrolist.shared.auth.AuthManager
- import com.metrolist.shared.auth.invalidateYouTubeSession
- import com.metrolist.shared.auth.isDelegatedSessionLookupPending
- import com.metrolist.shared.auth.isDelegationInstallationOf
-+import com.metrolist.shared.auth.requestDelegatedSessionResolution
-+import com.metrolist.shared.auth.resetDelegatedSessionLookup
- import com.metrolist.shared.auth.resolveDelegatedSessionSafely
- import com.metrolist.shared.constants.DelegatedSessionDataSyncIdKey
- import com.metrolist.shared.constants.DelegatedSessionIdKey
-+import com.metrolist.shared.deviceconnect.AccountIdentity
-+import com.metrolist.shared.model.SongItem
- import com.metrolist.shared.state.GlobalInnerTube
- import com.metrolist.shared.state.GlobalYouTube
-+import com.metrolist.shared.state.SongLikeState
- import com.metrolist.shared.utils.LogBridge
- import com.russhwolf.settings.MapSettings
-+import io.ktor.client.HttpClient
-+import io.ktor.client.engine.mock.MockEngine
-+import io.ktor.client.engine.mock.respond
-+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
-+import io.ktor.http.HttpHeaders
-+import io.ktor.http.headersOf
-+import io.ktor.serialization.kotlinx.json.json
- import kotlinx.coroutines.CoroutineStart
- import kotlinx.coroutines.async
-+import kotlinx.coroutines.delay
- import kotlinx.coroutines.runBlocking
- import kotlinx.coroutines.withTimeout
-+import kotlinx.serialization.json.Json
- import java.io.File
- import java.util.Properties
- import java.util.concurrent.CountDownLatch
-@@ -605,6 +622,488 @@ class LinuxCredentialRecoveryTest {
-             }
-         }
- 
-+    @Test
-+    fun cookieOnlySessionBackfillsAccountIdentity() =
-+        runBlocking {
-+            val previous = GlobalInnerTube.instance.sessionSnapshot()
-+            val personal = AccountsListResponse.Account("Personal", null, null, null, true, null, "", "||personal-user")
-+            val brand = AccountsListResponse.Account("Brand", null, null, null, false, null, "brand-page", "brand-page||personal-user")
-+            val selectedBrand = brand.copy(isSelected = true)
-+            val unselectedPersonal = personal.copy(isSelected = false)
-+            val accountInfo = AccountInfo("Personal", "personal@example.com", "@personal", null)
++    suspend fun getPlaylistSuggestions(): YouTubeRepository.PlaylistSuggestions? {
++        val id = selectedPlaylistId ?: return null
++        return withContext(Dispatchers.IO) {
++            val remoteId =
++                database.dao().findPlaylistEntity(id)?.browseId
++                    ?: id.takeUnless { it.startsWith("LP") }
++                    ?: return@withContext null
 +            try {
-+                Settings.replaceSharedForTest(Settings(MapSettings()))
-+                val authManager = AuthManager()
++                GlobalYouTubeRepository.instance.getPlaylistSuggestions(remoteId)
++            } catch (error: CancellationException) {
++                throw error
++            } catch (error: Exception) {
++                YtLogger.e("PlaylistSuggestions", "Playlist suggestions failed type=${error::class.simpleName}")
++                null
++            }
++        }
++    }
 +
-+                assertTrue(
-+                    authManager.validateAndSaveCredentials(
-+                        cookie = "SAPISID=stored",
-+                        visitorData = "",
-+                        dataSyncId = "",
-+                        authUser = "0",
-+                        fetchAccountInfo = { accountInfo },
-+                        fetchAccounts = { listOf(personal, brand) },
-+                    ),
-+                )
-+                assertEquals("personal-user", Settings.shared.dataSyncId)
-+                assertTrue(AccountIdentity.snapshot().resolved)
-+
-+                assertTrue(
-+                    authManager.validateAndSaveCredentials(
-+                        cookie = "SAPISID=stored",
-+                        visitorData = "",
-+                        dataSyncId = "explicit-sync",
-+                        authUser = "0",
-+                        fetchAccountInfo = { accountInfo },
-+                        fetchAccounts = { error("Explicit dataSyncId must not query accounts list") },
-+                    ),
-+                )
-+                assertEquals("explicit-sync", Settings.shared.dataSyncId)
-+
-+                assertTrue(
-+                    authManager.validateAndSaveCredentials(
-+                        cookie = "SAPISID=timeout-fallback",
-+                        visitorData = "",
-+                        dataSyncId = "",
-+                        authUser = "0",
-+                        fetchAccountInfo = { accountInfo },
-+                        fetchAccounts = {
-+                            delay(500)
-+                            listOf(personal)
-+                        },
-+                        accountLookupTimeoutMs = 20L,
-+                    ),
-+                )
-+                assertEquals("SAPISID=timeout-fallback", Settings.shared.innerTubeCookie)
-+                assertEquals("", Settings.shared.dataSyncId)
-+
-+                Settings.shared.applyStringBatch(
-+                    mapOf("innerTubeCookie" to "SAPISID=stored", "dataSyncId" to "", "innerTubeAuthUser" to "0"),
-+                )
-+                authManager.restorePersistedSession()
-+                SongLikeState.refreshFromSettings()
-+                SongLikeState.activateCurrentAccount()
-+                SongLikeState.refreshFromSettings()
-+                val coo
+     fun addSong(
+         song: SongItem,
+         allowDuplicate: Boolean,
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/ui/screens/PlaylistScreen.kt` (modified, +19/-1)
+```diff
+@@ -64,6 +64,7 @@ import com.metrolist.desktop.utils.readPlaylistCover
+ import com.metrolist.innertubex.InnerTubeHttpException
+ import com.metrolist.shared.api.PlaylistNotFoundException
+ import com.metrolist.shared.api.PlaylistSongAlreadyPresentException
++import com.metrolist.shared.api.YouTubeRepository
+ import com.metrolist.shared.api.playlistSongs
+ import com.metrolist.shared.api.playlistSuggestions
+ import com.metrolist.shared.db.isHistoryPlaylistId
+@@ -105,6 +106,7 @@ import com.metrolist.shared.model.playlistOccurrenceIdentity
+ import com.metrolist.shared.model.playlistOccurrenceKey
+ import com.metrolist.shared.model.sortedForPlaylist
+ import com.metrolist.shared.playlist.PlaylistPartiallyUpdatedException
++import com.metrolist.shared.settings.BlockedContent
+ import com.metrolist.shared.settings.HiddenLibraryItems
+ import com.metrolist.shared.settings.SavedPlaylistSongSorting
+ import com.metrolist.shared.settings.Settings
+@@ -161,7 +163,7 @@ fun PlaylistScreen(
+         }
+     val currentSongs = PlaylistAlbumState.playlistData.playlistSongs()
+     val songs = remember(currentSongs) { currentSongs }
+-    val suggestions = PlaylistAlbumState.playlistData.playlistSuggestions()
++    val inlineSuggestions = PlaylistAlbumState.playlistData.playlistSuggestions()
+     val sorting =
+         Settings.shared.playlistSongSorting(
+             "playlist:${playlistInfo?.id.orEmpty()}",
+@@ -171,6 +173,22 @@ fun PlaylistScreen(
+     val sortMode = sorting.sort
+     val sortDirection = sorting.direction
+     val isEditable = playlistInfo.isUserCreatedPlaylist() && !PlaylistAlbumState.playlistHasMore
++    var remoteSuggestions by remember(playlistInfo?.id) { mutableStateOf<YouTubeRepository.PlaylistSuggestions?>(null) }
++    val loadRemoteSuggestions = !Settings.shared.hidePlaylistRecommendations && isEditable
++    val blockedVersion by BlockedContent.version.collectAsState()
++    // The repository drops blocked songs while fetching, so unblocking needs a new fetch to bring them back.
++    LaunchedEffect(playlistInfo?.id, loadRemoteSuggestions, blockedVersion) {
++        if (loadRemoteSuggestions) {
++            PlaylistAlbumState.getPlaylistSuggestions()?.let { remoteSuggestions = it }
++        }
++    }
++    val suggestions =
++        remember(remoteSuggestions, inlineSuggestions, songs, blockedVersion) {
++            val songIds = songs.mapTo(hashSetOf()) { it.id }
++            BlockedContent.filterSongs(
++                (remoteSuggestions?.songs.orEmpty() + inlineSuggestions).filterNot { it.id in songIds }.distinctBy { it.id },
++            )
++        }
+     val reorderMode = sortMode.isReordering(Settings.shared.playlistEditLock, isEditable)
+     var searchQuery by remember(playlistInfo?.id) { mutableStateOf("") }
+     val selection = rememberSelectionState(playlistInfo?.id)
 ```
 
 ---
 
-### Incident Patch 3: `e4ba89b7` (2026-12-05)
-**Commit Message**: fix(home): fill Speed Dial from the listener's own shelves first (#5550)
+### Incident Patch 2: `ba830437` (2026-12-08)
+**Commit Message**: fix(desktop): keep the dynamic macOS Dock icon after progress resets
 
-* fix(home): fill Speed Dial from the listener's own shelves first
+* fix(desktop): keep the dynamic macOS Dock icon after progress resets
 
+Nucleus taskbar progress sets the NSDockTile content view to nil when it
+applies NO_PROGRESS, and the JDK draws Taskbar.setIconImage into that view.
+The NO_PROGRESS update sent right after startup therefore replaced the
+dynamic icon with the bundle icon until the seed color changed. Keep the
+last Dock icon and set it again after each NO_PROGRESS update on macOS.
 
-* fix(home): keep hidden and blocked items out of Speed Dial slots
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Hidden shelves and blocked items were removed only after the Speed Dial
-limit, so with listener items first they could leave gaps. Leave them out
-before the limit, and shuffle only the recommendations visible next to the
-pins and the Surprise tile on refresh.
+* fix(desktop): serialize macOS Dock icon updates
 
+Store and apply the Dock icon under one lock so a restore from the progress
+thread cannot apply an older icon after a newer theme update, and convert
+the painter inside the failure guard so a rendering error is logged instead
+of escaping the effect.
 
-* fix(home): filter unavailable Speed Dial songs
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(home): select Speed Dial from the full candidate pool after visibility rules
+---------
 
-Hidden candidates used to take a slot before being dropped, so the list ended
-short even with eligible replacements, and re-enabling a shelf could not bring
-back recommendations discarded at load. Keep the uncapped pool, apply hidden
-shelves, Hide from Home, blocks and unavailable songs before the limit using the
-same hidden-ID helper as the shelf builder, and pick again when those settings
-change. Refresh shuffles only the visible unpinned slots and leaves pinned
-candidates at their priority positions.
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-
-* test(home): satisfy ktlint chain rule in SpeedDialPolicyTest
-
-
-* style(home): fi
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/ui/screens/HomeShelfBuilder.kt` (modified, +48/-17)
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/Main.kt` (modified, +2/-12)
 ```diff
-@@ -16,6 +16,38 @@ import com.metrolist.shared.model.isQuickPicksSection
- import com.metrolist.shared.settings.Settings
- import com.metrolist.shared.viewmodels.HomeViewModel.HomeUiState
- 
-+internal class HomeShelfTitles(
-+    val keepListening: String,
-+    val quickPicks: String,
-+    val forgottenFavorites: String,
-+    val newReleases: String,
-+    val charts: String,
-+    val albumCharts: String,
-+    val editorialPlaylists: String,
-+)
-+
-+// Canonical IDs of every item on a hidden shelf. The renderer and the Speed Dial selection share this so they cannot disagree.
-+internal fun speedDialHiddenItemIds(
-+    state: HomeUiState,
-+    titles: HomeShelfTitles,
-+    isVisible: (key: String, title: String, legacyKey: String?) -> Boolean,
-+): Set<String> =
-+    buildSet {
-+        (state.data.orEmpty() + state.sections)
-+            .filter { it.hasTitle && !isVisible(it.visibilityKey, it.title, it.legacyVisibilityKey) }
-+            .forEach { section -> section.items.mapTo(this, ::canonicalHomeItemId) }
-+        listOf(
-+            Triple("keep_listening", titles.keepListening, state.keepListening),
-+            Triple("quick_picks", titles.quickPicks, state.quickPicks),
-+            Triple("forgotten_favorites", titles.forgottenFavorites, state.forgottenFavorites),
-+            Triple("new_releases", titles.newReleases, state.newReleases),
-+            Triple("trending", titles.charts, state.trending),
-+            Triple("album_charts", titles.albumCharts, state.albumCharts),
-+            Triple("community_playlists", titles.editorialPlaylists, state.communityPlaylist),
-+        ).filterNot { (key, title, _) -> isVisible(key, title, null) }
-+            .forEach { (_, _, items) -> items.mapTo(this, ::canonicalHomeItemId) }
-+    }
-+
- object HomeShelfBuilder {
-     private const val MIN_KEEP_LISTENING_ITEMS = 5
- 
-@@ -75,21 +107,20 @@ object HomeShelfBuilder {
-                     if (includeHidden) {
-                         emptySet()
-                     } else {
--                        buildSet {
--                            (state.data.orEmpty() + state.sections)
--                                .filter { it.hasTitle && !isVisible(it.visibilityKey, it.title, it.legacyVisibilityKey) }
--                                .forEach { section -> section.items.mapTo(this, ::canonicalHomeItemId) }
--                            listOf(
--                                Triple("keep_listening", text.keepListening, state.keepListening),
--                                Triple("quick_picks", text.quickPicks, state.quickPicks),
--                                Triple("forgotten_favorites", text.forgottenFavorites, state.forgottenFavorites),
--                                Triple("new_releases", text.newReleases, state.newReleases),
--                                Triple("trending", text.charts, state.trending),
--                                Triple("album_charts", text.albumCharts, state.albumCharts),
--                                Triple("community_playlists", text.editorialPlaylists, state.communityPlaylist),
--                            ).filterNot { (key, title, _) -> isVisible(key, title) }
--                                .forEach { (_, _, items) -> items.mapTo(this, ::canonicalHomeItemId) }
+@@ -74,7 +74,6 @@ import androidx.compose.ui.graphics.drawscope.translate
+ import androidx.compose.ui.graphics.luminance
+ import androidx.compose.ui.graphics.painter.Painter
+ import androidx.compose.ui.graphics.toArgb
+-import androidx.compose.ui.graphics.toAwtImage
+ import androidx.compose.ui.input.pointer.pointerInput
+ import androidx.compose.ui.platform.LocalClipboard
+ import androidx.compose.ui.platform.LocalDensity
+@@ -142,6 +141,7 @@ import com.metrolist.desktop.utils.DesktopNativeCrashRecovery
+ import com.metrolist.desktop.utils.DesktopSingleInstance
+ import com.metrolist.desktop.utils.DesktopStartup
+ import com.metrolist.desktop.utils.DesktopUrlHandler
++import com.metrolist.desktop.utils.MacDockIcon
+ import com.metrolist.desktop.utils.MatugenColors
+ import com.metrolist.desktop.utils.NativeMemoryTrimmer
+ import com.metrolist.desktop.utils.STOP_OMARCHY_URL
+@@ -280,7 +280,6 @@ import sun.misc.SignalHandler
+ import java.awt.Desktop
+ import java.awt.Frame
+ import java.awt.GraphicsEnvironment
+-import java.awt.Taskbar
+ import java.awt.Toolkit
+ import java.awt.desktop.AppReopenedListener
+ import java.awt.event.HierarchyEvent
+@@ -1457,16 +1456,7 @@ private fun runDesktopApp(args: Array<String>) {
+             val density = LocalDensity.current
+             val layoutDirection = LocalLayoutDirection.current
+             LaunchedEffect(macDockIcon, density, layoutDirection) {
+-                runCatching {
+-                    if (Taskbar.isTaskbarSupported()) {
+-                        val taskbar = Taskbar.getTaskbar()
+-                        if (taskbar.isSupported(Taskbar.Feature.ICON_IMAGE)) {
+-                            taskbar.setIconImage(macDockIcon.toAwtImage(density, layoutDirection))
 -                        }
-+                        speedDialHiddenItemIds(
-+                            state = state,
-+                            titles =
-+                                HomeShelfTitles(
-+                                    keepListening = text.keepListening,
-+                                    quickPicks = text.quickPicks,
-+                                    forgottenFavorites = text.forgottenFavorites,
-+                                    newReleases = text.newReleases,
-+                                    charts = text.charts,
-+                                    albumCharts = text.albumCharts,
-+                                    editorialPlaylists = text.editorialPlaylists,
-+                                ),
-+                            isVisible = { key, title, legacyKey -> isVisible(key, title, legacyKey) },
-+                        )
-                     }
-                 val uniqueSpeedDial =
-                     state.speedDialItems
-@@ -538,11 +569,11 @@ class HomeShelfCache {
- }
- 
- // Title instead of params: YouTube rotates params between loads, while shelves sharing a browse ID differ by title.
--private val HomeSection.visibilityKey: String
-+internal val HomeSection.visibilityKey: String
-     get() = "section:${browseId ?: headerBrowseId ?: title}:$title"
- 
- // Key format before #5195, still read so sections hidden under it stay hidden.
--private val HomeSection.legacyVisibilityKey: String
-+internal val HomeSection.legacyVisibilityKey: String
-     get() = "section:${browseId ?: headerBrowseId ?: title}:${params.orEmpty()}"
- 
- private fun HomeSection.toHomeShelf(
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/viewmodels/HomeViewModel.kt` (modified, +159/-23)
-```diff
-@@ -11,6 +11,14 @@ import com.metrolist.shared.db.entities.withoutHistoryArtistPlaceholder
- import com.metrolist.shared.db.historyChanges
- import com.metrolist.shared.db.refreshSpeedDialArtwork
- import com.metrolist.shared.deviceconnect.DeviceCrypto
-+import com.metrolist.shared.generated.resources.Res
-+import com.metrolist.shared.generated.resources.albums
-+import com.metrolist.shared.generated.resources.filter_featured_playlists
-+import com.metrolist.shared.generated.resources.forgotten_favorites
-+import com.metrolist.shared.generated.resources.keep_listening
-+import com.metrolist.shared.generated.resources.most_viewed_videos
-+import com.metrolist.shared.generated.resources.new_releases
-+import com.metrolist.shared.generated.resources.quick_picks
- import com.metrolist.shared.model.AlbumItem
- import com.metrolist.shared.model.ArtistItem
- import com.metrolist.shared.model.ArtistTiny
-@@ -46,6 +54,10 @@ import com.metrolist.shared.state.GlobalYouTube
- import com.metrolist.shared.state.GlobalYouTubeRepository
- import com.metrolist.shared.ui.components.AUTO_PLAYLIST_ICON_LIKED
- import com.metrolist.shared.ui.screens.HomeShelfCache
-+import com.metrolist.shared.ui.screens.HomeShelfTitles
-+import com.metrolist.shared.ui.screens.legacyVisibilityKey
-+import com.metrolist.shared.ui.screens.speedDialHiddenItemIds
-+import com.metrolist.shared.ui.screens.visibilityKey
- import com.metrolist.shared.ui.toYouTubeRequestError
- import com.metrolist.shared.utils.Logger
- import com.metrolist.shared.utils.getCurrentTimeMillis
-@@ -77,8 +89,10 @@ import kotlinx.coroutines.withContext
- import kotlinx.serialization.Serializable
- import kotlinx.serialization.Transient
- import kotlinx.serialization.json.Json
-+import org.jetbrains.compose.resources.getString
- import kotlin.concurrent.Volatile
- import kotlin.io.encoding.Base64
-+import kotlin.random.Random
- import kotlin.time.TimeSource
- 
- private const val HOME_CHIP_FRESHNESS_MS = 120_000L
-@@ -281,6 +295,11 @@ class HomeViewModel(
-         GlobalYouTube.innerTube.locale.let { "${it.hl}:${it.gl}" }
- 
-     @Volatile private var speedDialRecommendationItems: List<YTItem> = emptyList()
-+
-+    // Full candidate pool of the last unfiltered load, kept so visibility changes can pick again without a reload.
-+    @Volatile private var speedDialPool: SpeedDialPool? = null
-+
-+    @Volatile private var speedDialShuffleSeed: Long? = null
-     private var paginationJob: Job? = null
-     private var loadJob: Job? = null
-     private val quickPicksRebuildMutex = Mutex()
-@@ -337,6 +356,14 @@ class HomeViewModel(
-                     } while (!rebuildQuickPicks())
-                 }
-         }
-+        scope.launch {
-+            // Hidden shelves, Hide from Home and blocks decide which candidates are eligible, so pick again from the retained pool.
-+            combine(
-+                snapshotFlow { Settings.shared.homeSectionVisibility },
-+                snapshotFlow { Settings.shared.hiddenHomeItemsJson },
-+                BlockedContent.version,
-+            ) { _, _, _ -> }.drop(1).collectLatest { reselectSpeedDial() }
-+        }
-         scope.launch {
-             val cacheStart = TimeSource.Monotonic.markNow()
-             val restoredState = withContext(Dispatchers.Default) { loadLastHomePage() }
-@@ -447,11 +474,11 @@ class HomeViewModel(
-                     }
-                     cachedAllContent =
-                         cachedAllContent?.let { cached ->
--                            cached.withSpeedDialPins(pinned, cached.speedDialUnpinnedItems())
-+                            cached.withSpeedDialPins(pinned, speedDialRecommendationsFor(cached))
-                         }
-                     publishedPrimaryAllContent.update { primary ->
-                         primary?.let { (generation, state) ->
--                            generation to state.withSpeedDialPins(pinned, state.speedDialUnpinnedItems())
-+                            generation to state.withSpeedDialPins(pinned, speedDialRecommendationsFor(state))
-                         }
-                     }
-                     publishedPrimaryChipContent.update { primary ->
-@@ -604,6 +631,7 @@ class HomeViewModel(
-                             cachedAllContent = null
-                             cachedSelectedChipContent = null
-                             speedDialRecommendationItems = emptyList()
-+                            speedDialPool = null
-                             latestSpeedDialItemMetadata = emptyMap()
-                             Settings.shared.lastHomePageJson = ""
-                             _uiState.value = HomeUiState(isLoading = true)
-@@ -945,25 +973,42 @@ class HomeViewModel(
-                             "metadata merge localSongs=${localSongMetadata.size} homeSections=${homeSections.size} " +
-                                 "speedDialSections=${speedDialSections.size}",
-                         )
--                        val speedDialRecommendations =
-+                        val keepListeningGate = SpeedDialGat
-```
-
-**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/viewmodels/SpeedDialPolicy.kt` (modified, +64/-3)
-```diff
-@@ -8,6 +8,7 @@ import com.metrolist.shared.model.PodcastItem
- import com.metrolist.shared.model.SongItem
- import com.metrolist.shared.model.YTItem
- import com.metrolist.shared.model.canonicalHomeItemId
-+import kotlin.random.Random
- 
- internal const val SPEED_DIAL_ITEM_LIMIT = SpeedDialDao.MAX_PINNED_ITEMS
- 
-@@ -17,9 +18,10 @@ fun shouldShowSpeedDialSurprise(
- ): Boolean = isPinned || mediaItemCount > 0
- 
- internal fun speedDialRecommendations(
-+    listenAgain: List<YTItem>,
-     quickPicks: List<SongItem>,
-+    localHistory: List<SongItem>,
-     otherShelves: List<List<YTItem>>,
--    localFallback: List<SongItem>,
-     excludedPlaylistIds: Set<String> = emptySet(),
- ): List<YTItem> {
-     val balancedHomeItems =
-@@ -28,10 +30,69 @@ internal fun speedDialRecommendations(
-                 otherShelves.forEach { shelf -> shelf.getOrNull(index)?.let(::add) }
+-                    }
+-                }.onFailure {
+-                    AppLogger.warning("Main", "Failed to update macOS Dock icon", it)
+-                }
++                MacDockIcon.set(macDockIcon, density, layoutDirection)
              }
          }
--    return (quickPicks + balancedHomeItems)
-+    // General home shelves (seasonal, genre, podcast) only fill the slots the listener's own items leave free.
-+    return (listenAgain + quickPicks + localHistory + balancedHomeItems)
-+        .filterNot { it is SongItem && it.isUnavailable }
-         .filterNot { it is PlaylistItem && (it.isEditable || canonicalHomeItemId(it) in excludedPlaylistIds) }
-         .distinctBy(::canonicalHomeItemId)
--        .ifEmpty { localFallback.distinctBy(::canonicalHomeItemId) }
-+}
-+
-+// A refresh reorders only the recommendations Speed Dial shows next to the pins and the Surprise tile,
-+// so filler from further down the list never moves into view. Pinned candidates keep their own positions,
-+// so unpinning one later restores it at its original priority instead of promoting lower-priority filler.
-+internal fun List<YTItem>.shuffledWithinSpeedDial(
-+    pinnedIds: Set<String>,
-+    random: Random = Random.Default,
-+): List<YTItem> {
-+    val visibleSlots = (SPEED_DIAL_ITEM_LIMIT - 1 - pinnedIds.size).coerceAtLeast(0)
-+    val slots = indices.filter { canonicalHomeItemId(this[it]) !in pinnedIds }.take(visibleSlots)
-+    val shuffled = slots.map { this[it] }.shuffled(random)
-+    return toMutableList().also { result -> slots.forEachIndexed { index, slot -> result[slot] = shuffled[index] } }
-+}
-+
-+// A shelf is shown only while every gate (the shelf's own toggle and, for personal shelves, Keep listening or Quick picks) is visible.
-+internal data class SpeedDialGate(
-+    val key: String,
-+    val title: String,
-+    val legacyKey: String? = null,
-+)
-+
-+internal class SpeedDialShelf(
-+    val items: List<YTItem>,
-+    val gates: List<SpeedDialGate> = emptyList(),
-+)
-+
-+// The full, uncapped candidate pool in priority order. It is kept so a later visibility change can pick again.
-+internal class SpeedDialPool(
-+    val listenAgain: List<SpeedDialShelf> = emptyList(),
-+    val quickPicks: List<SpeedDialShelf> = emptyList(),
-+    val localHistory: List<SpeedDialShelf> = emptyList(),
-+    val otherShelves: List<SpeedDialShelf> = emptyList(),
-+    val excludedPlaylistIds: Set<String> = emptySet(),
-+) {
-+    /**
-+     * Candidates in priority order after every rule the renderer applies, before any limit is taken.
-+     * [hiddenItemIds] come from the same helper the shelf builder uses and [isExcluded] covers Hide from Home and blocked content.
-+     */
-+    fun eligible(
-+        isGateVisible: (SpeedDialGate) -> Boolean,
-+        hiddenItemIds: Set<String>,
-+        isExcluded: (YTItem) -> Boolean,
-+    ): List<YTItem> {
-+        val all = listenAgain + quickPicks + localHistory + otherShelves
-+        val (visible, gatedOut) = all.partition { shelf -> shelf.gates.all(isGateVisible) }
-+        val hidden = hiddenItemIds + gatedOut.flatMap { shelf -> shelf.items.map(::canonicalHomeItemId) }
-+        val visibleSet = visible.toSet()
-+
-+        fun List<SpeedDialShelf>.items() = filter { it in visibleSet }.flatMap { it.items }
-+        return speedDialRecommendations(
-+            listenAgain = listenAgain.items(),
-+            quickPicks = quickPicks.items().filterIsInstance<SongItem>(),
-+            localHistory = localHistory.items().filterIsInstance<SongItem>(),
-+            otherShelves = otherShelves.filter { it in visibleSet }.map { it.items },
-+            excludedPlaylistIds = excludedPlaylistIds,
-+        ).filterNot { canonicalHomeItemId(it) in hidden || isExcluded(it) }
-+    }
- }
  
- internal fun <T> personalizedSection(
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/utils/MacDockIcon.kt` (added, +56/-0)
+```diff
+@@ -0,0 +1,56 @@
++/*
++ * Metrolist Project (C) 2026
++ * Licensed under GPL-3.0 | See git history for contributors
++ */
++
++package com.metrolist.desktop.utils
++
++import androidx.compose.ui.graphics.painter.Painter
++import androidx.compose.ui.graphics.toAwtImage
++import androidx.compose.ui.unit.Density
++import androidx.compose.ui.unit.LayoutDirection
++import java.awt.Image
++import java.awt.Taskbar
++
++internal object MacDockIcon {
++    // set() runs on the UI thread and restore() on the progress thread. The JDK queues each icon to AppKit without
++    // waiting, so holding the lock across the read and the call keeps an older icon from being applied last.
++    private val lock = Any()
++    private var image: Image? = null
++
++    fun set(
++        painter: Painter,
++        density: Density,
++        layoutDirection: LayoutDirection,
++    ) {
++        synchronized(lock) {
++            runCatching {
++                val newImage = painter.toAwtImage(density, layoutDirection)
++                image = newImage
++                apply(newImage)
++            }.onFailure(::logFailure)
++        }
++    }
++
++    // The JDK draws Taskbar.setIconImage() as the NSDockTile content view, and Nucleus taskbar progress sets that
++    // view to nil when it clears the progress state, which brings back the bundle icon.
++    fun restore() {
++        synchronized(lock) {
++            val current = image ?: return
++            runCatching { apply(current) }.onFailure(::logFailure)
++        }
++    }
++
++    private fun apply(image: Image) {
++        if (Taskbar.isTaskbarSupported()) {
++            val taskbar = Taskbar.getTaskbar()
++            if (taskbar.isSupported(Taskbar.Feature.ICON_IMAGE)) {
++                taskbar.setIconImage(image)
++            }
++        }
++    }
++
++    private fun logFailure(error: Throwable) {
++        AppLogger.warning("Main", "Failed to update macOS Dock icon", error)
++    }
++}
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/utils/TaskbarProgressManager.kt` (modified, +5/-1)
+```diff
+@@ -131,7 +131,11 @@ internal object TaskbarProgressManager {
+         if (OsUtil.isWindows) {
+             applyOnWindowsExecutor(hwnd, update, stateChanged)
+         } else {
+-            withContext(Dispatchers.IO) { applyNative(0L, update, stateChanged) }
++            withContext(Dispatchers.IO) {
++                applyNative(0L, update, stateChanged).also {
++                    if (OsUtil.isMac && update.state == State.NO_PROGRESS) MacDockIcon.restore()
++                }
++            }
+         }
+ 
+     private suspend fun applyOnWindowsExecutor(
+```
+
+---
+
+### Incident Patch 3: `e7eb1f0c` (2026-12-08)
+**Commit Message**: fix(desktop): release macOS shortcut key taps when capture stops
+
+The macOS shortcut key capture released its CGEventTap and run loop
+source without disabling the tap or invalidating its port. The run loop
+still held the source, so each focus change left an enabled tap that no
+thread read. When the app quit, macOS delivered the key events queued on
+those taps to the focused app, which retyped earlier input there.
+
+Disable the tap, remove its source from the run loop and invalidate the
+port before releasing them.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/input/MacOsPhysicalKeyCapture.kt` (modified, +17/-0)
+```diff
+@@ -95,6 +95,7 @@ internal class MacOsPhysicalKeyCapture : PlatformPhysicalKeyCapture {
+     ) {
+         var eventTap: Pointer? = null
+         var source: Pointer? = null
++        var runLoop: Pointer? = null
+         try {
+             val coreGraphics = MacCoreGraphics.INSTANCE
+             val coreFoundation = MacCoreFoundation.INSTANCE
+@@ -111,6 +112,7 @@ internal class MacOsPhysicalKeyCapture : PlatformPhysicalKeyCapture {
+                 ) ?: return
+             eventTap = activeTap
+             val currentRunLoop = coreFoundation.CFRunLoopGetCurrent()
++            runLoop = currentRunLoop
+             val activeSource = coreFoundation.CFMachPortCreateRunLoopSource(null, activeTap, 0L) ?: return
+             source = activeSource
+             val activated =
+@@ -143,6 +145,13 @@ internal class MacOsPhysicalKeyCapture : PlatformPhysicalKeyCapture {
+                     activeGeneration = 0L
+                 }
+             }
++            // Releasing alone leaves the tap registered while the run loop retains its source. WindowServer keeps
++            // queueing key events for the unserviced port and replays them into the focused app when the process exits.
++            eventTap?.let { MacCoreGraphics.INSTANCE.CGEventTapEnable(it, false) }
++            if (runLoop != null && source != null) {
++                MacCoreFoundation.INSTANCE.CFRunLoopRemoveSource(runLoop, source, COMMON_RUN_LOOP_MODES)
++            }
++            eventTap?.let(MacCoreFoundation.INSTANCE::CFMachPortInvalidate)
+             source?.let(MacCoreFoundation.INSTANCE::CFRelease)
+             eventTap?.let(MacCoreFoundation.INSTANCE::CFRelease)
+         }
+@@ -251,6 +260,14 @@ private interface MacCoreFoundation : Library {
+         mode: Pointer,
+     )
+ 
++    fun CFRunLoopRemoveSource(
++        runLoop: Pointer,
++        source: Pointer,
++        mode: Pointer,
++    )
++
++    fun CFMachPortInvalidate(port: Pointer)
++
+     fun CFRunLoopRunInMode(
+         mode: Pointer,
+         seconds: Double,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5826** (2026-12-06): fix(ui): match native Android Settings title collapse (@nyxiereal)
-- **PR #5824** (2026-12-06): fix(sync): validate playback state and recover room connections (@nyxiereal)
-- **PR #5811** (2026-12-05): fix(playback): recover SABR video attestation (@nyxiereal)
-- **PR #5809** (2026-12-05): fix(downloads): keep the Android queue running after request cancellation (@nyxiereal)
-- **PR #5797** (closed): fix(desktop): renew rejected direct URLs during read-ahead (@SyberHexen)
-- **PR #5796** (2026-12-06): fix(desktop): fill PipeWire buffers with whole periods (@SyberHexen)
+- **PR #5963** (2026-12-09): fix(desktop): load playlist suggestions on open (@aph11)
+- **PR #5961** (closed): Codex/metrolist personal (@naxoruto)
+- **PR #5960** (closed): Actualizacion Readme (@naxoruto)
+- **PR #5959** (closed): docs(readme): introduce Al Toke (@naxoruto)
+- **PR #5954** (2026-12-08): feat(navigation): match Android Settings predictive back motion (@nyxiereal)
+- **PR #5953** (2026-12-08): perf(ios): reduce battery drain, audio overhead, and UI churn (@nyxiereal)
 
 ---
 
@@ -2181,64 +1604,45 @@ candidates at their priority positions.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. statistics): show full listening history in lifetime activity chart
+## X. desktop): load playlist suggestions on open
 
 **RULE**:
-When implementing operations in `shared/src/commonMain/kotlin/com/metrolist/shared/ui/statistics/StatisticsCharts.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MetrolistGroup/Metrolist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/state/content/PlaylistAlbumState.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MetrolistGroup/Metrolist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `161ac0d1`: statistics): show full listening history in lifetime activity chart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7c37896e`: desktop): load playlist suggestions on open. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/kotlin/com/metrolist/shared/ui/statistics/StatisticsCharts.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/state/content/PlaylistAlbumState.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.runtime.derivedStateOf
-import kotlinx.datetime.LocalDate
-        remember(today, dailyStats, period, dateRange) {
-            dateRange?.start
-                ?: if (period == StatisticsPeriod.ALL) {
-                    dailyStats.entries
-                        .asSequence()
-                        .filter { it.value > 0 }
-                        .mapNotNull { runCatching { LocalDate.parse(it.key) }.getOrNull() }
-                        .filter { it <= today }
-                        .minOrNull()
-                } else {
-                    Instant.fromEpochMilliseconds(period.epochRange().first).toLocalDateTime(TimeZone.currentSystemDefault()).date
-                }
-        remember(today, dailyStats, firstDate, period, dateRange) {
-            listeningActivityWeeks(
-                today = today,
-                counts = dailyStats,
-                firstDate = firstDate,
-                showFullRange = dateRange != null || period == St
+    suspend fun getPlaylistSuggestions(): YouTubeRepository.PlaylistSuggestions? {
+        val id = selectedPlaylistId ?: return null
+        return withContext(Dispatchers.IO) {
+            val remoteId =
+                database.dao().findPlaylistEntity(id)?.browseId
+                    ?: id.takeUnless { it.startsWith("LP") }
+                    ?: return@withContext null
+            try {
+                GlobalYouTubeRepository.instance.getPlaylistSuggestions(remoteId)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                YtLogger.e("PlaylistSuggestions", "Playlist suggestions failed type=${error::class.simpleName}")
+                null
+            }
+        }
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        dateRange?.start ?: period.takeUnless { it == StatisticsPeriod.ALL }?.let {
-            Instant.fromEpochMilliseconds(it.epochRange().first).toLocalDateTime(TimeZone.currentSystemDefault()).date
-        remember(today, dailyStats, firstDate, dateRange) {
-            listeningActivityWeeks(today, dailyStats, firstDate, showFullRange = dateRange != null)
-    var selectedDate by remember(today, dailyStats, firstDate) { mutableStateOf(today) }
-    val selectedDay = days.first { it.date == selectedDate }
-    val scroll = rememberScrollState()
-    val monthLabels =
-            weeks.mapIndexedNotNull { index, week ->
-                val day =
-                    week.filterNotNull().firstOrNull { it.date.day == 1 }
-                        ?: week.filterNotNull().firstOrNull()?.takeIf { index == 0 }
-                day?.let { index to it.date }
-    LaunchedEffect(scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `161ac0d1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7c37896e` are properly handled with clean fallback behavior.

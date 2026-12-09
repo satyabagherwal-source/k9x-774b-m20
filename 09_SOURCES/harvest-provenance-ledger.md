@@ -17443,3 +17443,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tencent-hy4-flash` | `https://huggingface.co/tencent/Hy4-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-09T06:48:57.390Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `4e608a01` | Multi-dimensional audit evidence | 2026-12-09T06:49:09.306Z |
 | `learn-dom-d-6ce222e6` | `project://hf-jesdga-qwen4-35b-a3b-basalt` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md` | 2026-12-09T06:49:53.993Z |
+| `learn-huggingface-kormo-vl-kormo-web-11b` | `https://huggingface.co/KORMo-VL/KORMo-Web-11B` | `hf-kormo-v` | Multi-dimensional audit evidence | 2026-12-09T07:00:27.193Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `fbfb0473` | Multi-dimensional audit evidence | 2026-12-09T07:00:30.305Z |
+| `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `85c3967f` | Multi-dimensional audit evidence | 2026-12-09T07:00:34.208Z |

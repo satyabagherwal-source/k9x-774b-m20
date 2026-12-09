@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T06:49:58.181Z",
+  "last_updated": "2026-12-09T07:00:43.032Z",
   "total_verified_learnings": 9266,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32810,
+  "total_items": 32813,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237671,13 +237671,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_url": "https://github.com/Hmbown/Codewhale",
       "source_version": "fbfb0473",
-      "content_hash": "f0320cd7b4d6b1b82967e8b553d0e17c7d65b695acc9648225143f1e1fc5f891",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "content_hash": "5203b7344c444c86ac6ec8bc4b15d53ed593d6917e992007e89b05b0f5f38d54",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -237847,7 +237847,7 @@
         {
           "number": 13001,
           "title": "runtime,ci): align 0.10.5 marketplace, StepFun routes, and Windows/security gate",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237855,7 +237855,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T23:42:50.870Z",
+      "verified_at": "2026-12-09T07:00:29.973Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237894,37 +237894,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
       "source_version": "fbfb0473",
-      "content_hash": "572eaa6bd942ca5e2d125a4de0cd073b4e4de8834158de7f7201670b5bf03909",
+      "content_hash": "928d2d666f35e9259fe72d44b9b8990f3a2b49f7fc5f7c3d413661045f0b0322",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T23:42:52.058Z"
+      "persisted_at": "2026-12-09T07:00:30.911Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
       "source_version": "fbfb0473",
-      "content_hash": "4639afee242d7085f8e96b475bef146bfb6516f9e3c073050c1b7a46bbed4a10",
+      "content_hash": "056004ac4fd015608fc4c4c060715a5d6265db1da7a664009a97c14deecd0d6d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T23:42:52.384Z"
+      "persisted_at": "2026-12-09T07:00:31.192Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
       "source_version": "fbfb0473",
-      "content_hash": "433187af81d77c7112377fc59b3d766b29d4c59760ca5d24ce2f1dda0e3209d1",
+      "content_hash": "2f5dc2bb7c4dab8902d1fcc70a64fd833c406dad050253f4f095689c60067944",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T23:42:52.680Z"
+      "persisted_at": "2026-12-09T07:00:31.440Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -248669,9 +248669,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "dce204b1a724272a8cd9dd12a166d9b14d9367b385ef18d4b2e29878ad8447a5",
+      "content_hash": "08fc03eecf2536724546487a6cf007d703b3604ae1f0e81f173fc60ca93b482d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T18:02:07.761Z"
+      "persisted_at": "2026-12-09T07:00:40.533Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -248693,9 +248693,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "a5c56b58a52b4cde6d17102d222625120d0aee6b2ad7ced843da403385e49f16",
+      "content_hash": "9b5b5bc08db1f80d66139d2f513f8f1dc5c9e02bf6349b634cd725ce4b694311",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T18:02:08.007Z"
+      "persisted_at": "2026-12-09T07:00:40.814Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -248705,9 +248705,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "e233d9ab6ffa8ad63c1f2448bb555866d5673f6f33fde281e4e0d6333af673f2",
+      "content_hash": "e40abb7b06dcdc1b701d76411796d7291bb7e4818b928454ec86ecc28269c1c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T18:02:08.216Z"
+      "persisted_at": "2026-12-09T07:00:41.047Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -263537,8 +263537,8 @@
       "slug": "metrolistgroup-metrolist",
       "platform": "github",
       "source_url": "https://github.com/MetrolistGroup/Metrolist",
-      "source_version": "4d0cc506",
-      "content_hash": "bf34961f6a636f8eb507083ac5810548227245b88882356767d02cbbba1491b3",
+      "source_version": "85c3967f",
+      "content_hash": "0b799ab473b39247ed721128f85e4f8e37e0d361fa3c4b623222cac82a421eb3",
       "dossier_path": "07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
       "promoted_rules": [
@@ -263576,6 +263576,11 @@
           "number": 12545,
           "title": "show full listening history in lifetime activity chart",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13073,
+          "title": "load playlist suggestions on open",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263583,7 +263588,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T05:36:25.051Z",
+      "verified_at": "2026-12-09T07:00:33.872Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263625,10 +263630,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-architecture-intelligence-metrolistgroup-metrolist-core.md",
       "title": "Architecture Intelligence: MetrolistGroup/Metrolist Core Invariants",
       "repository": "MetrolistGroup/Metrolist",
-      "source_version": "4d0cc506",
-      "content_hash": "42c066634bd75a7b95f872745d2868a6f4c8574bba64b61045a31c69147528b3",
+      "source_version": "85c3967f",
+      "content_hash": "382cecd956ea39187602dd5f1a0d57456915f9cfee120c18a755acf5c25e1d37",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T05:36:26.275Z"
+      "persisted_at": "2026-12-09T07:00:34.797Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist",
@@ -263637,10 +263642,10 @@
       "relative_path": "08_VERIFICATION/metrolistgroup-metrolist-verification-protocol-empirical-defect-shield-for-metro.md",
       "title": "Verification Protocol: Empirical Defect Shield for MetrolistGroup/Metrolist",
       "repository": "MetrolistGroup/Metrolist",
-      "source_version": "3a454ea1",
-      "content_hash": "cec7615db3499d69259ce0982276ac69b13bfc45fafcf3bba51df3f5dedcca96",
+      "source_version": "85c3967f",
+      "content_hash": "8497bfb65560b6c0063798295f64b063318eeede60f4419a5bfbce04748d0d70",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:25:53.887Z"
+      "persisted_at": "2026-12-09T07:00:35.058Z"
     },
     "learn-github-ehpanda-team-ehpanda": {
       "learning_id": "learn-github-ehpanda-team-ehpanda",
@@ -263943,9 +263948,9 @@
       "title": "Architecture Intelligence: metrolistgroup-metrolist-learnings Core Invariants",
       "repository": "metrolistgroup-metrolist-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3f976c7fd8da0bc1cba29e6c1fad63e8dc6c09f3d07172208b01fdeb575e009",
+      "content_hash": "dcebf41172547a66a533c1b9f4060dadf4b8b321a8530125fe6d42c8ff989477",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T05:36:35.650Z"
+      "persisted_at": "2026-12-09T07:00:42.760Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist-learn",
@@ -263955,9 +263960,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metrolistgroup-metrolist-learnings",
       "repository": "metrolistgroup-metrolist-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b4aa0ce8577d41abc7b0ef5c9192bd495f35f223e84ebb37c4e8ee57ee826ae",
+      "content_hash": "30712713617c4ac637078b3806246a767b8cb5a5217ca7646f1bb236fedf5c60",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:36:36.028Z"
+      "persisted_at": "2026-12-09T07:00:43.032Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants",
@@ -303289,7 +303294,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KORMo-VL/KORMo-Web-11B",
       "source_version": "hf-kormo-vl-kormo-web-11b",
-      "content_hash": "013e605c89e521efecb48d899d0fde73b5c6b7f465b3c69cb7c524710b24a2cc",
+      "content_hash": "3b1b861f177961245f499833090118a96a3ab6aa28d342c397552dc6dd7b0e66",
       "dossier_path": "07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md",
       "promoted_rules": [],
@@ -303298,7 +303303,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T17:34:32.541Z",
+      "verified_at": "2026-12-09T07:00:26.833Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303315,9 +303320,9 @@
       "title": "Research & Knowledge Intelligence: KORMo-VL/KORMo-Web-11B Core Invariants",
       "repository": "KORMo-VL/KORMo-Web-11B",
       "source_version": "hf-kormo-vl-kormo-web-11b",
-      "content_hash": "ab39c7edec62a4ef03dc5368826fa625618e279df53a64adf54925e5b49c79b5",
+      "content_hash": "399fa1a38170169ea61c404c9fe4a1cb2376171eff21755c3b081d4141f2aed8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T17:34:33.315Z"
+      "persisted_at": "2026-12-09T07:00:27.506Z"
     },
     "candidate_directive-bump-the-all-dependencies-group-with-5-updates": {
       "item_id": "candidate_directive-bump-the-all-dependencies-group-with-5-updates",
@@ -303365,9 +303370,9 @@
       "title": "Research & Knowledge Intelligence: hf-kormo-vl-kormo-web-11b-learnings Core Invariants",
       "repository": "hf-kormo-vl-kormo-web-11b-learnings",
       "source_version": "HEAD",
-      "content_hash": "41e525f7f2342ae7eecc5437af9ea555e96f6dac5cc318cd58b0b22eaab4c108",
+      "content_hash": "40cc796667538c3362312440b777199def9fcae4b6c10091dca99583deaca756",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T17:34:54.043Z"
+      "persisted_at": "2026-12-09T07:00:41.638Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants",
@@ -454392,26 +454397,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 13001,
       "title": "runtime,ci): align 0.10.5 marketplace, StepFun routes, and Windows/security gate",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_url": "https://github.com/Hmbown/Codewhale",
       "source_version": "fbfb0473",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-08T23:42:50.870Z"
+      "verified_at": "2026-12-09T07:00:29.973Z"
     },
     "candidate_directive-runtime-ci-align-0-10-5-marketplace-stepfun-routes-and-windows-security-gate": {
       "item_id": "candidate_directive-runtime-ci-align-0-10-5-marketplace-stepfun-routes-and-windows-security-gate",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-H9RZ-runtime-ci-align-0-10-5-marketplace-stepfun-routes-and-windows-security-gate.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-43I9-runtime-ci-align-0-10-5-marketplace-stepfun-routes-and-windows-security-gate.md",
       "title": "runtime,ci): align 0.10.5 marketplace, StepFun routes, and Windows/security gate",
-      "repository": "codewhale-hq-codewhale-learnings",
+      "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb4684a957953bdb561e17c3eac4e83266436629f259d532b77f0f5b260012ce",
+      "content_hash": "f8faaebfe7c200422edc954d5afa899cb0e0418bd62105f935a10ac002834142",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T23:43:01.062Z"
+      "persisted_at": "2026-12-09T07:00:40.263Z"
     },
     "rule-13002": {
       "learning_id": "rule-13002",
@@ -456809,6 +456814,44 @@
       "content_hash": "32916b1edb2f19bb51732162ae5e4f7407a9717421b31f06a7c867c1c6310efe",
       "domain_letter": "D",
       "persisted_at": "2026-12-09T06:49:54.650Z"
+    },
+    "rule-13073": {
+      "learning_id": "rule-13073",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13073,
+      "title": "load playlist suggestions on open",
+      "source_url": "https://github.com/MetrolistGroup/Metrolist",
+      "source_version": "85c3967f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T07:00:33.872Z"
+    },
+    "candidate_directive-load-playlist-suggestions-on-open": {
+      "item_id": "candidate_directive-load-playlist-suggestions-on-open",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3Z2X-load-playlist-suggestions-on-open.md",
+      "title": "load playlist suggestions on open",
+      "repository": "MetrolistGroup/Metrolist",
+      "source_version": "85c3967f",
+      "content_hash": "3e6bf634fbc04997da45e2f162e2e14bc53ff1bf69e8e53ab6763647dce85ddb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T07:00:34.525Z"
+    },
+    "candidate_directive-desktop-load-playlist-suggestions-on-open": {
+      "item_id": "candidate_directive-desktop-load-playlist-suggestions-on-open",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4588-desktop-load-playlist-suggestions-on-open.md",
+      "title": "desktop): load playlist suggestions on open",
+      "repository": "metrolistgroup-metrolist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a64c8a5b571e6781775c877837deee764c247ed9ad7be5f087b0f01033aa7d38",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T07:00:42.492Z"
     }
   },
   "ai-builder-brain": {

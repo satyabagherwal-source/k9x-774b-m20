@@ -17410,3 +17410,6 @@
 | `CYCLE-20261209-P160` | `2026-12-09T06:48:57.384Z` | `tencent/Hy4-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md` | Yes (`75a19457...`) |
 | `CYCLE-20261209-PAD0` | `2026-12-09T06:49:09.300Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`98991ec6...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T06:49:53.993Z` | `hf-jesdga-qwen4-35b-a3b-basalt` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6CE222E6` [Domain D] | Yes (`db115348...`) |
+| `CYCLE-20261209-3TF7` | `2026-12-09T07:00:27.187Z` | `KORMo-VL/KORMo-Web-11B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md` | Yes (`3b1b861f...`) |
+| `CYCLE-20261209-3VTO` | `2026-12-09T07:00:30.300Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13001` | Yes (`5203b734...`) |
+| `CYCLE-20261209-3YU2` | `2026-12-09T07:00:34.202Z` | `MetrolistGroup/Metrolist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13073` | Yes (`0b799ab4...`) |
