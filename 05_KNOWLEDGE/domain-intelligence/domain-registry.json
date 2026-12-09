@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T15:29:38.181Z",
+  "last_updated": "2026-12-09T15:46:14.534Z",
   "total_records": 3720,
   "domains": {
     "A": {
@@ -11752,8 +11752,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "0b5e376af95b4dd6bd57b4bfc7123dc872c574e28e0c91002aa2ef543ddb3358",
-      "created_at": "2026-12-08T17:06:27.640Z"
+      "content_hash": "f8c784e4aa46f8f591de69979d67e207c0b8397a2ac6d3d7bff9db12987c97a5",
+      "created_at": "2026-12-09T15:46:01.695Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -11821,8 +11821,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "2e5c65909935117abda9cff3bfb6a341e1dca186f1a590f0e67bd0bed830f4ea",
-      "created_at": "2026-12-08T17:06:37.131Z"
+      "content_hash": "01367963deae190dc3a3704c12288ea2af3662c61734cbf93835007984471409",
+      "created_at": "2026-12-09T15:46:11.868Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -22536,8 +22536,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "b03fbbab328fb55da8190282ecee37bb33544cfe05493366c50d048c98a57461",
-      "created_at": "2026-12-08T15:08:44.736Z"
+      "content_hash": "0bf926eb0f60dbf7d4f61cc80be2010b9b08c0b757036b6b65afb8d7b0d0275c",
+      "created_at": "2026-12-09T15:46:06.533Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -26308,8 +26308,8 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-learnings-architecture-intelligence-paradedb-paradedb-learning.md",
       "repository": "paradedb-paradedb-learnings",
-      "content_hash": "4a9c2d0802856c3c76488314d54271c159cf3b34b91cbc9f969afff9932d2c77",
-      "created_at": "2026-12-07T08:17:49.229Z"
+      "content_hash": "5b85190335f849e43b28bd22dde5d1365d8155fbf0bc6f0298630b8a4742abcd",
+      "created_at": "2026-12-09T15:46:14.534Z"
     },
     "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants",
@@ -44093,8 +44093,8 @@
       "title": "Research & Knowledge Intelligence: baidu/ERNIE-5.5-Flash-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-ernie-5-5-flash-preview-research-knowledge-intelligence-baidu-ernie-5-5.md",
       "repository": "baidu/ERNIE-5.5-Flash-Preview",
-      "content_hash": "0733e3f37f732c427eba807f3f3c92bd84d7d5d04b805e0f519c1283da7d0890",
-      "created_at": "2026-12-05T00:25:57.402Z"
+      "content_hash": "163957aae9a4ed1fe5f7bd336f3c61e8203b58d7ca9e7cfd15899e2318a4ef28",
+      "created_at": "2026-12-09T15:45:50.608Z"
     },
     "DOM-D-9FC91E58": {
       "record_id": "DOM-D-9FC91E58",
@@ -44144,8 +44144,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-ernie-5.5-flash-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-ernie-5-5-flash-preview-learnings-research-knowledge-intelligence-hf-ba.md",
       "repository": "hf-baidu-ernie-5.5-flash-preview-learnings",
-      "content_hash": "ad92811b8f23248039f3d004e9f7cda0dbb1fd8e912b0ff4844e5a6ec0664de1",
-      "created_at": "2026-12-05T00:26:16.364Z"
+      "content_hash": "3709550002b1903c5dda2d13df95c73c797512225ab8976d8cd2460ae61dfae5",
+      "created_at": "2026-12-09T15:46:10.250Z"
     },
     "domain_intelligence-product-intelligence-goodrain-rainbond-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-goodrain-rainbond-core-invariants",

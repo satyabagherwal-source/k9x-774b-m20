@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "c8bb7436",
+    "sourceVersion": "11b78e24",
     "license": "Apache-2.0",
-    "contentHash": "25e166e6f288b35880e7dac60fac7718ad8247c17b5fbe8180e45b082b9f5a02",
-    "lastHarvestedAt": "2026-12-08T17:06:26.855Z",
+    "contentHash": "5fe8c12cdf493629784de6ff1806fb125d6c58c6e1d5d783d301c367116ecdb4",
+    "lastHarvestedAt": "2026-12-09T15:46:00.928Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "56b5fee9",
+    "sourceVersion": "bdd69821",
     "license": "AGPL-3.0",
-    "contentHash": "4b4b32b64488efc9687059a1ca8240562f7323d0e8ca83bc885e1a7a05d34c86",
-    "lastHarvestedAt": "2026-12-08T15:08:44.168Z",
+    "contentHash": "e4c3514ea9f3a9ed2fec267caafc24e89bb3a42a9cd01d383eb6bc80b6ced091",
+    "lastHarvestedAt": "2026-12-09T15:46:05.783Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -13375,8 +13375,8 @@
     "sourceUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
     "sourceVersion": "hf-baidu-ernie-5.5-flash-preview",
     "license": "Open-Source",
-    "contentHash": "1c9f2e1dbe951ba8b6372f08cdc052ea73157a07ed6662f435089c3507cd0e4d",
-    "lastHarvestedAt": "2026-12-05T00:25:57.123Z",
+    "contentHash": "afcecb1709cae18ffd5e239ce2a542af72caaf1c09ca2fe7183e7d30670beeb4",
+    "lastHarvestedAt": "2026-12-09T15:45:50.247Z",
     "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview"
   },
   "hf-atomicchat-inkling-2-mini-gguf": {

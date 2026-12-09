@@ -17546,3 +17546,6 @@
 | `CYCLE-20261209-U1ST` | `2026-12-09T15:16:44.573Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13177` | Yes (`2076af28...`) |
 | `CYCLE-20261209-A4P3` | `2026-12-09T15:29:14.823Z` | `Aleph-Alpha/Bienenelfe-1.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1.1-learnings.md` | Yes (`b53a46f6...`) |
 | `CYCLE-20261209-AHF9` | `2026-12-09T15:29:31.317Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13178` | Yes (`2fa778ee...`) |
+| `CYCLE-20261209-VGRM` | `2026-12-09T15:45:50.242Z` | `baidu/ERNIE-5.5-Flash-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-preview-learnings.md` | Yes (`afcecb17...`) |
+| `CYCLE-20261209-VP0B` | `2026-12-09T15:46:00.923Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13179` | Yes (`5fe8c12c...`) |
+| `CYCLE-20261209-VSR6` | `2026-12-09T15:46:05.778Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13180` | Yes (`e4c3514e...`) |

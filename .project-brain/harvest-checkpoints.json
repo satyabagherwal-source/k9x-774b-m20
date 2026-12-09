@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T15:29:31.332Z",
+  "last_updated": "2026-12-09T15:46:05.793Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9291,14 +9291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-opa",
-      "content_hash": "25e166e6f288b35880e7dac60fac7718ad8247c17b5fbe8180e45b082b9f5a02",
-      "verified_at": "2026-12-08T17:06:26.866Z",
+      "content_hash": "5fe8c12cdf493629784de6ff1806fb125d6c58c6e1d5d783d301c367116ecdb4",
+      "verified_at": "2026-12-09T15:46:00.937Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T17:06:26.866Z"
+      "last_updated": "2026-12-09T15:46:00.938Z"
     },
     "dragonflydb/dragonfly": {
       "repository": "dragonflydb/dragonfly",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "4b4b32b64488efc9687059a1ca8240562f7323d0e8ca83bc885e1a7a05d34c86",
-      "verified_at": "2026-12-08T15:08:44.177Z",
+      "content_hash": "e4c3514ea9f3a9ed2fec267caafc24e89bb3a42a9cd01d383eb6bc80b6ced091",
+      "verified_at": "2026-12-09T15:46:05.792Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T15:08:44.177Z"
+      "last_updated": "2026-12-09T15:46:05.792Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",
@@ -20181,14 +20181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-ernie-5-5-flash-preview",
-      "content_hash": "1c9f2e1dbe951ba8b6372f08cdc052ea73157a07ed6662f435089c3507cd0e4d",
-      "verified_at": "2026-12-05T00:25:57.132Z",
+      "content_hash": "afcecb1709cae18ffd5e239ce2a542af72caaf1c09ca2fe7183e7d30670beeb4",
+      "verified_at": "2026-12-09T15:45:50.256Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T00:25:57.132Z"
+      "last_updated": "2026-12-09T15:45:50.256Z"
     },
     "AtomicChat/Inkling-2-Mini-GGUF": {
       "repository": "AtomicChat/Inkling-2-Mini-GGUF",

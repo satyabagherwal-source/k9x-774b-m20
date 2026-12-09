@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-4NG9",
-    "timestamp": "2026-12-08T02:33:29.529Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "055375365fcac7e2547da5b67de6bb597af0fd0961e64bcd6b3aaabc9c9ea650",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-K3BY",
-    "timestamp": "2026-12-08T02:45:29.950Z",
-    "repository": "Comfy-Org/MOSS-Image",
-    "learningId": "learn-huggingface-comfy-org-moss-image",
-    "contentHash": "89d88e1c4ffe91bd5958d759c052fefdb949284e3575859613d6cfd6f1fab589",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-K546",
-    "timestamp": "2026-12-08T02:45:32.262Z",
-    "repository": "NeuralNomadsAI/CodeNomad",
-    "learningId": "learn-github-neuralnomadsai-codenomad",
-    "contentHash": "90be7a75d4f54702e012c38fc46faa1b0b8ad1c056621431758d564d9023aacb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-KEE4",
     "timestamp": "2026-12-08T02:45:44.284Z",
     "repository": "StarTrail-org/LEANN",
@@ -7490,6 +7445,51 @@
     "repository": "databendlabs/databend",
     "learningId": "learn-github-databendlabs-databend",
     "contentHash": "2fa778ee9aeb30f89cdb79116d1eb28d956c46c304a6f8ec74ef2f10a5a24546",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-VGRM",
+    "timestamp": "2026-12-09T15:45:50.242Z",
+    "repository": "baidu/ERNIE-5.5-Flash-Preview",
+    "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
+    "contentHash": "afcecb1709cae18ffd5e239ce2a542af72caaf1c09ca2fe7183e7d30670beeb4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-VP0B",
+    "timestamp": "2026-12-09T15:46:00.923Z",
+    "repository": "open-policy-agent/opa",
+    "learningId": "learn-github-open-policy-agent-opa",
+    "contentHash": "5fe8c12cdf493629784de6ff1806fb125d6c58c6e1d5d783d301c367116ecdb4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-VSR6",
+    "timestamp": "2026-12-09T15:46:05.778Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "e4c3514ea9f3a9ed2fec267caafc24e89bb3a42a9cd01d383eb6bc80b6ced091",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

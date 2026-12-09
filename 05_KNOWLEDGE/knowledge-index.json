@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T15:29:38.448Z",
+  "last_updated": "2026-12-09T15:46:14.813Z",
   "total_verified_learnings": 9270,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33114,
+  "total_items": 33120,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -214855,8 +214855,8 @@
       "slug": "open-policy-agent-opa",
       "platform": "github",
       "source_url": "https://github.com/open-policy-agent/opa",
-      "source_version": "c8bb7436",
-      "content_hash": "25e166e6f288b35880e7dac60fac7718ad8247c17b5fbe8180e45b082b9f5a02",
+      "source_version": "11b78e24",
+      "content_hash": "5fe8c12cdf493629784de6ff1806fb125d6c58c6e1d5d783d301c367116ecdb4",
       "dossier_path": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "promoted_rules": [
@@ -214929,6 +214929,11 @@
           "number": 12760,
           "title": "build(deps): bump minimatch from 11.0.9 to 11.0.10 in /docs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13179,
+          "title": "fix TestServerGETBodyIgnored race and make it assert the discard",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214936,7 +214941,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T17:06:26.456Z",
+      "verified_at": "2026-12-09T15:46:00.586Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214978,10 +214983,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "repository": "open-policy-agent/opa",
-      "source_version": "c8bb7436",
-      "content_hash": "0b5e376af95b4dd6bd57b4bfc7123dc872c574e28e0c91002aa2ef543ddb3358",
+      "source_version": "11b78e24",
+      "content_hash": "f8c784e4aa46f8f591de69979d67e207c0b8397a2ac6d3d7bff9db12987c97a5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T17:06:27.640Z"
+      "persisted_at": "2026-12-09T15:46:01.695Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa",
@@ -214990,10 +214995,10 @@
       "relative_path": "08_VERIFICATION/open-policy-agent-opa-verification-protocol-empirical-defect-shield-for-open-pol.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent/opa",
       "repository": "open-policy-agent/opa",
-      "source_version": "c8bb7436",
-      "content_hash": "47b9f14fce22153d42259ceeab16a99c59b00a7b2c3faa5795484f2c4f486e06",
+      "source_version": "11b78e24",
+      "content_hash": "9ac6eaa4a615337b5da9af6e631d9d292965ecaafaca9096e5356f39fc96067a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T17:06:27.999Z"
+      "persisted_at": "2026-12-09T15:46:01.974Z"
     },
     "learn-github-cilium-cilium": {
       "learning_id": "learn-github-cilium-cilium",
@@ -215584,9 +215589,9 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e5c65909935117abda9cff3bfb6a341e1dca186f1a590f0e67bd0bed830f4ea",
+      "content_hash": "01367963deae190dc3a3704c12288ea2af3662c61734cbf93835007984471409",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T17:06:37.131Z"
+      "persisted_at": "2026-12-09T15:46:11.868Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning",
@@ -215596,9 +215601,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent-opa-learnings",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b5cfad8f5c77800680a364a79c2b11a70ecfbb35bd3bc0e260b6edbd7daccdc",
+      "content_hash": "bd54d84ab997f72b741b160bbc375db8760586d04a36d9c7ad6080f3f38a3cbb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T17:06:37.483Z"
+      "persisted_at": "2026-12-09T15:46:12.148Z"
     },
     "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
@@ -220066,8 +220071,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "56b5fee9",
-      "content_hash": "4b4b32b64488efc9687059a1ca8240562f7323d0e8ca83bc885e1a7a05d34c86",
+      "source_version": "bdd69821",
+      "content_hash": "e4c3514ea9f3a9ed2fec267caafc24e89bb3a42a9cd01d383eb6bc80b6ced091",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -220175,6 +220180,11 @@
           "number": 12939,
           "title": "use a Wolfi runtime for Stressgres",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13180,
+          "title": "add vector join queries to the Stack Overflow benchmark",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220182,7 +220192,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T15:08:43.858Z",
+      "verified_at": "2026-12-09T15:46:05.437Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220236,10 +220246,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "56b5fee9",
-      "content_hash": "ae10639db4fbbfac50f21803256abcb0c33b8409d4bd9fffd438186d6c231898",
+      "source_version": "bdd69821",
+      "content_hash": "7e982f7cb7f5dc256fc9a9b40da1606d2db99ae9bc2cbcbcf417012a3040ee12",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T15:08:44.979Z"
+      "persisted_at": "2026-12-09T15:46:06.862Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -257679,10 +257689,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "56b5fee9",
-      "content_hash": "b03fbbab328fb55da8190282ecee37bb33544cfe05493366c50d048c98a57461",
+      "source_version": "bdd69821",
+      "content_hash": "0bf926eb0f60dbf7d4f61cc80be2010b9b08c0b757036b6b65afb8d7b0d0275c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T15:08:44.736Z"
+      "persisted_at": "2026-12-09T15:46:06.533Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -274754,9 +274764,9 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a9c2d0802856c3c76488314d54271c159cf3b34b91cbc9f969afff9932d2c77",
+      "content_hash": "5b85190335f849e43b28bd22dde5d1365d8155fbf0bc6f0298630b8a4742abcd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T08:17:49.229Z"
+      "persisted_at": "2026-12-09T15:46:14.534Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings",
@@ -274766,9 +274776,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for paradedb-paradedb-learnings",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "39726869e4f92295f8bbcd91cbed3bc848dd0643b3e6b1c477e1e6e1b7c029a3",
+      "content_hash": "2a3adb0ddb06b3a667244fb088bd5af39e622d12465c83d29b1ba8293e555257",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T08:17:49.578Z"
+      "persisted_at": "2026-12-09T15:46:14.813Z"
     },
     "rule-8794": {
       "learning_id": "rule-8794",
@@ -352263,7 +352273,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
       "source_version": "hf-baidu-ernie-5.5-flash-preview",
-      "content_hash": "1c9f2e1dbe951ba8b6372f08cdc052ea73157a07ed6662f435089c3507cd0e4d",
+      "content_hash": "afcecb1709cae18ffd5e239ce2a542af72caaf1c09ca2fe7183e7d30670beeb4",
       "dossier_path": "07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-preview-learnings.md",
       "promoted_rules": [],
@@ -352272,7 +352282,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T00:25:56.789Z",
+      "verified_at": "2026-12-09T15:45:49.822Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -352289,9 +352299,9 @@
       "title": "Research & Knowledge Intelligence: baidu/ERNIE-5.5-Flash-Preview Core Invariants",
       "repository": "baidu/ERNIE-5.5-Flash-Preview",
       "source_version": "hf-baidu-ernie-5.5-flash-preview",
-      "content_hash": "0733e3f37f732c427eba807f3f3c92bd84d7d5d04b805e0f519c1283da7d0890",
+      "content_hash": "163957aae9a4ed1fe5f7bd336f3c61e8203b58d7ca9e7cfd15899e2318a4ef28",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T00:25:57.402Z"
+      "persisted_at": "2026-12-09T15:45:50.608Z"
     },
     "rule-10321": {
       "learning_id": "rule-10321",
@@ -352353,9 +352363,9 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-ernie-5.5-flash-preview-learnings Core Invariants",
       "repository": "hf-baidu-ernie-5.5-flash-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad92811b8f23248039f3d004e9f7cda0dbb1fd8e912b0ff4844e5a6ec0664de1",
+      "content_hash": "3709550002b1903c5dda2d13df95c73c797512225ab8976d8cd2460ae61dfae5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T00:26:16.364Z"
+      "persisted_at": "2026-12-09T15:46:10.250Z"
     },
     "rule-10323": {
       "learning_id": "rule-10323",
@@ -461269,6 +461279,82 @@
       "content_hash": "95a440737e073bd6433c89136e905b69a9cf111c55f7e68b7b958e1e5f29cc54",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T15:29:36.458Z"
+    },
+    "rule-13179": {
+      "learning_id": "rule-13179",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13179,
+      "title": "fix TestServerGETBodyIgnored race and make it assert the discard",
+      "source_url": "https://github.com/open-policy-agent/opa",
+      "source_version": "11b78e24",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T15:46:00.586Z"
+    },
+    "candidate_directive-fix-testservergetbodyignored-race-and-make-it-assert-the-discard": {
+      "item_id": "candidate_directive-fix-testservergetbodyignored-race-and-make-it-assert-the-discard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VPB9-fix-testservergetbodyignored-race-and-make-it-assert-the-discard.md",
+      "title": "fix TestServerGETBodyIgnored race and make it assert the discard",
+      "repository": "open-policy-agent/opa",
+      "source_version": "11b78e24",
+      "content_hash": "107920c2e0b56100764b5a740e0979f9d2dca4382e89cde9be1b521e0fea67e3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T15:46:01.318Z"
+    },
+    "rule-13180": {
+      "learning_id": "rule-13180",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13180,
+      "title": "add vector join queries to the Stack Overflow benchmark",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "bdd69821",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T15:46:05.437Z"
+    },
+    "candidate_directive-add-vector-join-queries-to-the-stack-overflow-benchmark": {
+      "item_id": "candidate_directive-add-vector-join-queries-to-the-stack-overflow-benchmark",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VT1M-add-vector-join-queries-to-the-stack-overflow-benchmark.md",
+      "title": "add vector join queries to the Stack Overflow benchmark",
+      "repository": "paradedb/paradedb",
+      "source_version": "bdd69821",
+      "content_hash": "6a45a5a3240d8139e20f946e355867dae1e76fda926c265f19876566157997fd",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T15:46:06.161Z"
+    },
+    "candidate_directive-server-fix-testservergetbodyignored-race-and-make-it-assert-the-discard": {
+      "item_id": "candidate_directive-server-fix-testservergetbodyignored-race-and-make-it-assert-the-discard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VX6E-server-fix-testservergetbodyignored-race-and-make-it-assert-the-discard.md",
+      "title": "server: fix TestServerGETBodyIgnored race and make it assert the discard",
+      "repository": "open-policy-agent-opa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e298dc8b618ed959801e00404c1e649efc2145d92512118805700ff913b10a79",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T15:46:11.511Z"
+    },
+    "candidate_directive-ci-add-vector-join-queries-to-the-stack-overflow-benchmark": {
+      "item_id": "candidate_directive-ci-add-vector-join-queries-to-the-stack-overflow-benchmark",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VZ81-ci-add-vector-join-queries-to-the-stack-overflow-benchmark.md",
+      "title": "ci: add vector join queries to the Stack Overflow benchmark",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fffe43ddb35b7c2c02d0e39cae2d96ec14daae524f6c108eb0fc1a418cc1096a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T15:46:14.168Z"
     }
   },
   "ai-builder-brain": {

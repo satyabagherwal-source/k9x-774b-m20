@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T15:29:31.328Z",
-  "total_cycles_completed": 16570,
-  "total_learnings_persisted": 16570,
-  "total_rules_promoted": 14269,
+  "last_updated": "2026-12-09T15:46:05.789Z",
+  "total_cycles_completed": 16573,
+  "total_learnings_persisted": 16573,
+  "total_rules_promoted": 14271,
   "history": [
-    {
-      "timestamp": "2026-12-09T01:49:51.193Z",
-      "repository": "google/tcmalloc",
-      "learningId": "learn-github-google-tcmalloc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T01:49:57.352Z",
-      "repository": "kgateway-dev/kgateway",
-      "learningId": "learn-github-kgateway-dev-kgateway",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T01:50:04.709Z",
-      "repository": "trinodb/trino",
-      "learningId": "learn-github-trinodb-trino",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T02:01:03.788Z",
       "repository": "thinkingmachines/Inkling-2-Small",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T15:29:31.328Z",
       "repository": "databendlabs/databend",
       "learningId": "learn-github-databendlabs-databend",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T15:45:50.253Z",
+      "repository": "baidu/ERNIE-5.5-Flash-Preview",
+      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T15:46:00.934Z",
+      "repository": "open-policy-agent/opa",
+      "learningId": "learn-github-open-policy-agent-opa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T15:46:05.789Z",
+      "repository": "paradedb/paradedb",
+      "learningId": "learn-github-paradedb-paradedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

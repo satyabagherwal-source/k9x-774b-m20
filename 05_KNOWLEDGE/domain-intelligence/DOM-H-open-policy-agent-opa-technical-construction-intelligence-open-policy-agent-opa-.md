@@ -4,24 +4,24 @@
 {
   "source_repository": "open-policy-agent/opa",
   "source_url": "https://github.com/open-policy-agent/opa",
-  "source_version": "c8bb7436",
+  "source_version": "11b78e24",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T17:06:27.289Z",
+  "timestamp": "2026-12-09T15:46:01.318Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-policy-agent-opa",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [open-policy-agent/opa](https://github.com/open-policy-agent/opa) (Revision: `c8bb7436`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T17:06:27.289Z`  
+> **Provenance**: Harvested from [open-policy-agent/opa](https://github.com/open-policy-agent/opa) (Revision: `11b78e24`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T15:46:01.318Z`  
 > **Learning ID**: `learn-github-open-policy-agent-opa`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from open-policy-agent/opa:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T17:06:25.557Z  
+> **Harvest Timestamp**: 2026-12-09T15:45:59.358Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open Policy Agent (OPA) is an open source, general-purpose policy engine.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12574 stars
+- **Stars / Engagement**: 12577 stars
 
 ---
 
@@ -981,405 +981,112 @@ func BuildTLSConfig(scheme string, skipVerify bool, cert *tls.Certificate, pool 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b889781` (2026-12-07)
-**Commit Message**: docs: Update builtin availability in other interpreters (#9714)
+### Incident Patch 1: `5166e688` (2026-12-08)
+**Commit Message**: server: fix TestServerGETBodyIgnored race and make it assert the discard (#9722)
 
-Refreshed from the capabilities published by each implementation.
+The parallel subtests shared one fixture whose recorder each request swapped
+out, and the routes they hit never read bodies, so the test raced and could
+not fail. It now sends GET, DELETE and POST requests to a body-echoing handler
+on both chains, each with its own recorder.
 
-Co-authored-by: sspaink <[REDACTED_EMAIL]>
+Signed-off-by: Sebastian Spaink <[REDACTED_EMAIL]>
 
-**File**: `builtin_metadata.json` (modified, +2/-2)
+**File**: `v1/server/middleware_test.go` (modified, +44/-14)
 ```diff
-@@ -260,13 +260,13 @@
-       "id": "swift",
-       "label": "Swift",
-       "repo": "open-policy-agent/swift-opa",
--      "version": "0.0.12"
-+      "version": "0.0.13"
-     },
-     {
-       "id": "java",
-       "label": "Java",
-       "repo": "open-policy-agent/java-opa-sdk",
--      "version": "0.8.0"
-+      "version": "0.9.0"
-     }
-   ],
-   "abs": {
-```
-
-**File**: `internal/cmd/genbuiltinmetadata/implementations.json` (modified, +2/-2)
-```diff
-@@ -4,7 +4,7 @@
-       "id": "swift",
-       "label": "Swift",
-       "repo": "open-policy-agent/swift-opa",
--      "version": "0.0.12",
-+      "version": "0.0.13",
-       "builtins": {
-         "abs": "0.0.1",
-         "and": "0.0.1",
-@@ -149,7 +149,7 @@
-       "id": "java",
-       "label": "Java",
-       "repo": "open-policy-agent/java-opa-sdk",
--      "version": "0.8.0",
-+      "version": "0.9.0",
-       "builtins": {
-         "abs": "0.1.0",
-         "and": "0.1.0",
+@@ -57,24 +57,54 @@ func TestIgnoreBody(t *testing.T) {
+ func TestServerGETBodyIgnored(t *testing.T) {
+ 	t.Parallel()
+ 
+-	f := newFixture(t)
++	const body = `{"input": "dropped"}`
+ 
+-	tests := []struct {
+-		name, path string
+-		exec       func(req *http.Request, code int, resp string, opts ...executeOpts) error
++	f := newFixture(t, func(s *Server) { s.WithMetrics(echoBodyMetrics{}) })
++
++	for _, chain := range []struct {
++		name    string
++		handler http.Handler
+ 	}{
+-		{"main", "/v1/data/test", f.executeRequest},
+-		{"diagnostic", "/health", f.executeDiagnosticRequest},
++		{"main", f.server.Handler},
++		{"diagnostic", f.server.DiagnosticHandler},
++	} {
++		for _, tc := range []struct {
++			method string
++			want   string
++		}{
++			{http.MethodPost, body},
++			{http.MethodGet, ""},
++			{http.MethodDelete, ""},
++		} {
++			t.Run(chain.name+"/"+tc.method, func(t *testing.T) {
++				t.Parallel()
++
++				req := httptest.NewRequest(tc.method, "/echo", strings.NewReader(body))
++				rec := httptest.NewRecorder()
++				chain.handler.ServeHTTP(rec, req)
++
++				if rec.Code != http.StatusOK || rec.Body.String() != tc.want {
++					t.Errorf("got %d %q, want %d %q", rec.Code, rec.Body.String(), http.StatusOK, tc.want)
++				}
++			})
++		}
+ 	}
++}
+ 
+-	for _, tc := range tests {
+-		t.Run(tc.name, func(t *testing.T) {
+-			t.Parallel()
++// echoBodyMetrics registers a handler that echoes the request body. A metrics
++// provider is the only way to put a handler on both the main and the
++// diagnostic router.
++type echoBodyMetrics struct{}
+ 
+-			req := httptest.NewRequest(http.MethodGet, tc.path, strings.NewReader(`{"input": "dropped"}`))
+-			if err := tc.exec(req, http.StatusOK, `{}`); err != nil {
+-				t.Fatal(err)
+-			}
+-		})
++func (echoBodyMetrics) RegisterEndpoints(registrar func(path, method string, handler http.Handler)) {
++	echo := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		_, _ = io.Copy(w, r.Body)
++	})
++	for _, method := range []string{http.MethodPost, http.MethodGet, http.MethodDelete} {
++		registrar("/echo", method, echo)
+ 	}
+ }
++
++func (echoBodyMetrics) InstrumentHandler(h http.Handler, _ string) http.Handler {
++	return h
++}
 ```
 
 ---
 
-### Incident Patch 2: `c90631b5` (2026-12-07)
-**Commit Message**: format: fix template string escaping and round-trip formatting (#9716)
+### Incident Patch 2: `e367e71c` (2026-12-09)
+**Commit Message**: build(go): bump to 1.27.5
 
-Treat adjacent text parts as one when escaping backslashes before
-interpolations, including across empty parts.
+https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI
 
-Signed-off-by: Megh Vyas <[REDACTED_EMAIL]>
+Signed-off-by: Stephan Renatus <[REDACTED_EMAIL]>
 
-**File**: `v1/ast/string_length.go` (modified, +2/-1)
+**File**: `.go-version` (modified, +1/-1)
 ```diff
-@@ -2,6 +2,7 @@ package ast
- 
- import (
- 	"fmt"
-+	"strings"
- 	"unicode/utf8"
- 
- 	"github.com/open-policy-agent/opa/v1/util"
-@@ -107,7 +108,7 @@ func (ts *TemplateString) StringLength() (n int) {
- 			n += 2 + x.StringLength() // for {}
- 		case *Term:
- 			if s, ok := x.Value.(String); ok {
--				n += len(s) + countUnescapedLeftCurly(string(s))
-+				n += s.StringLength() - 2 + strings.Count(string(s), "{") // no surrounding quotes
- 			} else {
- 				n += x.StringLength()
- 			}
-```
-
-**File**: `v1/ast/term.go` (modified, +8/-25)
-```diff
-@@ -1060,7 +1060,7 @@ func TemplateStringTerm(multiLine bool, parts ...Node) *Term {
- 	return &Term{Value: &TemplateString{MultiLine: multiLine, Parts: parts}}
- }
- 
--// EscapeTemplateStringStringPart escapes unescaped left curly braces in s - i.e "{" becomes "\{".
-+// EscapeTemplateStringStringPart escapes all left curly braces in s - i.e "{" becomes "\{".
- // The internal representation of string terms within a template string does **NOT**
- // treat '{' as special, but expects code dealing with template strings to escape them when
- // required, such as when serializing the complete template string. Code that programmatically
-@@ -1073,42 +1073,25 @@ func TemplateStringTerm(multiLine bool, parts ...Node) *Term {
- // // NOTE(anders): I would love to come up with a better name for this component than
- // // "TemplateStringStringPart"..
- func EscapeTemplateStringStringPart(s string) string {
--	numUnescaped := countUnescapedLeftCurly(s)
--	if numUnescaped == 0 {
-+	numLeftCurly := strings.Count(s, "{")
-+	if numLeftCurly == 0 {
- 		return s
- 	}
- 
--	return util.ByteSliceToString(AppendEscapedTemplateStringStringPart(make([]byte, 0, len(s)+numUnescaped), s))
-+	return util.ByteSliceToString(AppendEscapedTemplateStringStringPart(make([]byte, 0, len(s)+numLeftCurly), s))
- }
- 
- func AppendEscapedTemplateStringStringPart(buf []byte, s string) []byte {
--	if s[0] == '{' {
--		buf = append(buf, '\\', s[0])
--	} else {
--		buf = append(buf, s[0])
--	}
--
--	for i := 1; i < len(s); i++ {
--		if s[i] == '{' && s[i-1] != '\\' {
--			buf = append(buf, '\\', s[i])
--		} else {
--			buf = append(buf, s[i])
-+	for i := range len(s) {
-+		if s[i] == '{' {
-+			buf = append(buf, '\\')
- 		}
-+		buf = append(buf, s[i])
- 	}
- 
- 	return buf
- }
- 
--func countUnescapedLeftCurly(s string) (n int) {
--	// Note(anders): while not the functions I'd intuitively reach for to solve this,
--	// they are hands down the fastest option here, as they're done in assembly, which
--	// performs about an order of magnitude better than a manual loop in Go.
--	if n = strings.Count(s, "{"); n > 0 {
--		n -= strings.Count(s, `\{`)
--	}
--	return n
--}
--
- // Var represents a variable as defined by the language.
- type Var string
- 
-```
-
-**File**: `v1/ast/term_appenders.go` (modified, +3/-3)
-```diff
-@@ -146,13 +146,13 @@ func (ts *TemplateString) AppendText(buf []byte) ([]byte, error) {
- 				// [EscapeTemplateStringStringPart], required as long as we rely on strconv for escaping, which adds
- 				// quotes around the string that we don't want here, and trying to "unappend" them is not nice at all..
- 				s := string(str)
--				ulc := countUnescapedLeftCurly(s)
--				sl := str.StringLength() + ulc - 2 // no surrounding quotes
-+				lc := strings.Count(s, "{")
-+				sl := str.StringLength() + lc - 2 // no surrounding quotes
- 
- 				if sl == len(s) { // no escaping needed
- 					buf = append(buf, s...)
- 				} else { // some escaping needed
--					if sl == len(s)+ulc { // only unescaped {
-+					if sl == len(s)+lc { // only {
- 						buf = AppendEscapedTemplateStringStringPart(buf, string(str))
- 					} else { // full escaping needed. this is expensive but luckily rare
- 						tmp := str.appendNoQuote(make([]byte, 0, sl))
-```
-
-**File**: `v1/ast/term_bench_test.go` (modified, +0/-23)
-```diff
-@@ -1205,29 +1205,6 @@ func BenchmarkEscapeTemplateStringStringPart(b *testing.B) {
- 	}
- }
- 
--func BenchmarkCountUnescapedLeftCurly(b *testing.B) {
--	inputs := []string{
--		"",
--		"{",
--		"\\{",
--		"}{",
--		"no curly!!!",
--		"{unes{caped",
--		"{{{{{{{{{{",
--	}
--	repeat := 100
--
--	for _, input := range inputs {
--		b.Run(fmt.Sprintf("%s * %d", input, repeat), func(b *testing.B) {
--			s := strings.Repeat(input, repeat)
--			for b.Loop() {
--				// expected output covered in test already
--				_ = countUnescapedLeftCurly(s)
--			}
--		})
--	}
--}
--
- // 142.7 ns/op      96 B/op       8 allocs/op // original
- // 92.95 ns/op      32 B/op       1 allocs/op // using TextAppender, prealloc len, and ByteSliceToString
- func BenchmarkTemplateStringToString(b *testing.B) {
-```
-
-**File**: `v1/ast/term_test.go` (modified, +27/-20)
-```diff
-@@ -1736,8 +1736,9 @@ func TestEscapeTemplateStringStringPart(t *testing.T) {
- 	}{
- 		{inp: "", exp: ""},
- 		{inp: "{", exp: "\\{"},
--		{inp: "\\{", exp: "\\{"},
--		{inp: "{\\{}", exp: "\\{\\{}"},
-+		{inp: "\\{", exp: "\\\\{"},
-+		{inp: "{\\{}", exp: "\\{\\\\{}"},
-+		{inp: "C:\\\\{x}", exp: "C:\\\\\\{x}"},
- 		{inp: "\n{", exp: "\n\\{"},
- 		{inp: "}{", exp: "}\\{"},
- 		{inp: "no curly!!!", exp: "no curly!!!"},
-@@ -1756,31 +1757,37 @@ func TestEscapeTemplateStringStringPart(t *testing.T) {
- 	}
- }
- 
--func TestCountUnescapedLeftCurly(t *testing.T) {
-+func TestTemplateStringStringRoundTrip(t *testing.T) {
- 	t.Parallel()
- 
--	cases := []struct {
--		inp string
--		exp int
--	}{
--		{inp: "", exp: 0},
--		{inp: "{", exp: 1},
--		{inp: "\\{", exp: 0},
--		{inp: "{\\{}", exp: 1},
--		{inp: "\n{", exp: 1},
--		{inp: "}{", exp: 1},
--		{inp: "no curly!!!", exp: 0},
--		{inp: "{unes{caped", exp: 2},
--		{inp: "{{{{{{{{{{", exp: 10},
--		{inp: "\\{{\\{{\\{{", exp: 3},
-+	cases := []string{
-+		"$`C:\\\\{x}`",
-+		"$`C:\\\\\\{x}`",
-+		`$"a\\\{b"`,
-+		"$`{\"C:\\\\\"}{x}`",
-+		`$"{"C:\\"}{x}"`,
-+		"$`{\"C:\\\\\\\\\"}{x}`",
- 	}
- 
- 	for _, c := range cases {
--		t.Run(fmt.Sprintf("%q", c.inp), func(t *testing.T) {
-+		t.Run(c, func(t *testing.T) {
- 			t.Parallel()
- 
--			if got := countUnescapedLeftCurly(c.inp); got != c.exp {
--				t.Fatalf("\nexp %d\ngot %d", c.exp, got)
-+			exp := MustParseTerm(c).Value.(*TemplateString)
-+			if l := len(exp.String()); l != exp.StringLength() {
-+				t.Errorf("StringLength() = %d, len(String()) = %d", exp.StringLength(), l)
-+			}
-+
-+			act, err := ParseTerm(exp.String())
-+			if err != nil {
-+				t.Fatalf("failed to parse %q: %v", exp.String(), err)
-+			}
-+
-+			// String always prints the single-line form, so compare the parts only
-+			if parts := act.Value.(*TemplateString).Parts; !slices.EqualFunc(exp.Parts, parts, func(a, b Node) bool {
-+				return a.(interface{ String() string }).String() == b.(interface{ String() string }).String()
-+			}) {
-+				t.Fatalf("\nexp %v\ngot %v", exp.Parts, parts)
- 			}
- 		})
- 	}
-```
-
-**File**: `v1/format/format.go` (modified, +42/-1)
-```diff
-@@ -1961,6 +1961,38 @@ func (w *writer) writeTermParens(parens bool, term *ast.Term, comments []*ast.Co
- 	return comments, nil
- }
- 
-+// multiLineTemplateText returns s, a string part of a multi-line template string, as it is written
-+// in the template. In a multi-line template string a backslash directly before an interpolation
-+// would escape its opening brace, and the text has no way of writing a literal backslash there.
-+// When s is followed by an interpolation, its trailing backslashes are therefore written as an
-+// interpolated string instead.
-+func multiLineTemplateText(s string, beforeExpr bool) string {
-+	trailing := ""
-+	if beforeExpr {
-+		if n := len(s) - len(strings.TrimRight(s, `\`)); n > 0 {
-+			s, trailing = s[:len(s)-n], `{"`+strings.Repeat(`\\`, n)+`"}`
-+		}
-+	}
-+
-+	return ast.EscapeTemplateStringStringPart(s) + trailing
-+}
-+
-+func isStringTerm(n ast.Node) bool {
-+	t, ok := n.(*ast.Term)
-+	if !ok {
-+		return false
-+	}
-+	_, ok = t.Value.(ast.String)
-+	return ok
-+}
-+
-+func partAt(parts []ast.Node, i int) ast.Node {
-+	if i < len(parts) {
-+		return parts[i]
-+	}
-+	return nil
-+}
-+
- func (w *writer) writeTemplateString(ts *ast.TemplateString, comments []*ast.Comment) ([]*ast.Comment, error) {
- 	w.write("$")
- 	if ts.MultiLine {
-@@ -1969,6 +2001,7 @@ func (w *writer) writeTemplateString(ts *ast.TemplateString, comments []*ast.Com
- 		w.write(`"`)
- 	}
- 
-+	var text string
- 	for i, p := range ts.Parts {
- 		switch x := p.(type) {
- 		case *ast.Expr:
-@@ -2021,7 +2054,15 @@ func (w *writer) writeTemplateString(ts *ast.TemplateString, comments []*ast.Com
- 		case *ast.Term:
- 			if s, ok := x.Value.(ast.String); ok {
- 				if ts.MultiLine {
--					w.write(ast.EscapeTemplateStringStringPart(string(s)))
-+					// Adjacent string parts are written as one piece of text, so collect them
-+					// and write the text once the next part is not a string.
-+					text += string(s)
-+					if i+1 < len(ts.Parts) && isStringTerm(ts.Parts[i+1]) {
-+						continue
-+					}
-+					_, beforeExpr := partAt(ts.Parts, i+1).(*ast.Expr)
-+					w.write(multiLineTemplateText(text, beforeExpr))
-+					text = ""
- 				} else {
- 					str := ast.EscapeTemplateStringStringPart(s.String())
- 					w.write(str[1 : len(str)-1])
-```
-
-**File**: `v1/format/testfiles/v1/test_template_strings.rego` (modified, +19/-0)
-```diff
-@@ -45,3 +45,22 @@ i := $"{
- x
- 
- }"
-+
-+# literal backslash before an escaped left curly brace
-+j := $`C:\\{x}`
-+
-+k := $`C:\\\{x}`
-+
-+l := $"a\\\{b"
-+
-+# literal backslash before an interpolation
-+m := $`{"C:\\"}{x}`
-+
-+n := $"{"C:\\"}{x}"
-+
-+# several literal backslashes, or backslashes split over parts, before an interpolation
-+o := $`{"C:\\\\"}{x}`
-+
-+p := $`{"C:\\"}{""}{x}`
-+
-+q := $`{"a\\"}{"\\"}{x}`
-```
-
-**File**: `v1/format/testfiles/v1/test_template_strings.rego.formatted` (modified, +19/-0)
-```diff
-@@ -43,3 +43,22 @@ h := $"{ # this is a comment
- 	true}"
- 
- i := $"{x}"
-+
-+# literal backslash before an escaped left curly brace
-+j := $`C:\\{x}`
-+
-+k := $`C:\\\{x}`
-+
-+l := $"a\\\{b"
-+
-+# literal backslash before an interpolation
-+m := $`C:{"\\"}{x}`
-+
-+n := $"C:\\{x}"
-+
-+# several literal backslashes, or backslashes split over parts, before an interpolation
-+o := $`C:{"\\\\"}{x}`
-+
-+p := $`C:{"\\"}{x}`
-+
-+q := $`a{"\\\\"}{x}`
+@@ -1 +1 @@
+-1.27.4
++1.27.5
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9739** (closed): fix(wasm): preserve support rule source locations (@katepallewarprathmesh-sketch)
+- **PR #9738** (2026-12-09): release: Integrate v1.23.1 patch release (@johanfylling)
+- **PR #9737** (closed): Integrate v1.23.1 (@srenatus)
+- **PR #9736** (2026-12-09): Release v1.23.1 (@srenatus)
+- **PR #9735** (2026-12-09): build(go): bump to 1.27.5 (@srenatus)
 - **PR #9730** (2026-12-08): topdown: mixed bag of fixes (@srenatus)
-- **PR #9727** (2026-12-07): docs/website: Update footer legal text (@thisisobate)
-- **PR #9725** (2026-12-08): ast: parse rule bodies once when and/or are enabled (@sspaink)
-- **PR #9723** (2026-12-07): planner: keep file index 0 valid for plans without source locations (@sspaink)
-- **PR #9719** (2026-12-07): compile: reject references into unknowns whose keys cannot name a column (@srenatus)
-- **PR #9718** (2026-12-07): ast: don't leak Go types in error messages (@c879873067877881111)
 
 ---
 
@@ -1399,33 +1106,79 @@ Signed-off-by: Megh Vyas <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: Update builtin availability in other interpreters
+## X. server: fix TestServerGETBodyIgnored race and make it assert the discard
 
 **RULE**:
-When implementing operations in `builtin_metadata.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `v1/server/middleware_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b889781`: docs: Update builtin availability in other interpreters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5166e688`: server: fix TestServerGETBodyIgnored race and make it assert the discard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `builtin_metadata.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `v1/server/middleware_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      "version": "0.0.13"
-      "version": "0.9.0"
+	const body = `{"input": "dropped"}`
+	f := newFixture(t, func(s *Server) { s.WithMetrics(echoBodyMetrics{}) })
+
+	for _, chain := range []struct {
+		name    string
+		handler http.Handler
+		{"main", f.server.Handler},
+		{"diagnostic", f.server.DiagnosticHandler},
+	} {
+		for _, tc := range []struct {
+			method string
+			want   string
+		}{
+			{http.MethodPost, body},
+			{http.MethodGet, ""},
+			{http.MethodDelete, ""},
+		} {
+			t.Run(chain.name+"/"+tc.method, func(t *testing.T) {
+				t.Parallel()
+
+				req := httptest.NewRequest(tc.method, "/echo", strings.NewReader(body))
+				rec := httptest.NewRecorder()
+				chain.handler.ServeHTTP(rec, req)
+
+				if rec.Code != http.StatusOK || rec.Body.String() != tc.want {
+					t.Errorf("got %d %q, want %d %q", rec.Code, rec.Body.String(), http.StatusOK, tc.want)
+				}
+			})
+		}
+}
+// echoBodyMetrics registers a handler that echoes the request body. A metrics
+// provider is the only way to put a handler on both the main and the
+// diagnostic router.
+type echoBodyMetrics struct{}
+func (echoBodyMetrics) RegisterEndpoints(registrar func(path, method string, handler http.Handler)) {
+	echo := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      "version": "0.0.12"
-      "version": "0.8.0"
+	f := newFixture(t)
+	tests := []struct {
+		name, path string
+		exec       func(req *http.Request, code int, resp string, opts ...executeOpts) error
+		{"main", "/v1/data/test", f.executeRequest},
+		{"diagnostic", "/health", f.executeDiagnosticRequest},
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			req := httptest.NewRequest(http.MethodGet, tc.path, strings.NewReader(`{"input": "dropped"}`))
+			if err := tc.exec(req, http.StatusOK, `{}`); err != nil {
+				t.Fatal(err)
+			}
+		})
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b889781` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5166e688` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

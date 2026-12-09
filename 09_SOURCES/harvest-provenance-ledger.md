@@ -17579,3 +17579,6 @@ Every entry in this ledger must capture:
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `70540da0` | Multi-dimensional audit evidence | 2026-12-09T15:16:44.579Z |
 | `learn-huggingface-aleph-alpha-kolibri-1-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1.1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2026-12-09T15:29:14.828Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `c7a07f47` | Multi-dimensional audit evidence | 2026-12-09T15:29:31.321Z |
+| `learn-huggingface-baidu-ernie-5-5-flash-preview` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-09T15:45:50.247Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `11b78e24` | Multi-dimensional audit evidence | 2026-12-09T15:46:00.928Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `bdd69821` | Multi-dimensional audit evidence | 2026-12-09T15:46:05.783Z |
