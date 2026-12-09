@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source**: github ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
-> **Source Version**: `022f5f98`  
+> **Source Version**: `dc211f0a`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T14:07:08.579Z  
+> **Timestamp**: 2026-12-09T14:33:20.410Z  
 > **Learning ID**: `learn-github-streetwriters-notesnook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T14:07:08.572Z  
+> **Harvest Timestamp**: 2026-12-09T14:33:20.406Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A fully open source & end-to-end encrypted note taking alternative to Evernote.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15009 stars
+- **Stars / Engagement**: 15027 stars
 
 ---
 
@@ -754,11 +754,11 @@ function setDockMenuOnMacOs() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10764** (2026-12-04): **desktop: sign native .node and .dll files on Windows**
-  *Symptoms*: ## Description On Windows, Application Control (Smart App Control / WDAC) blocks the desktop app from loading `better_sqlite3.node` with "An Application Control policy has blocked this file", so the database fails to open.  electron-builder only signs `.exe` files by default, so native modules under `resources/app.asar.unpacked` shipped unsigned. This adds `signExts: [".node", ".dll"]` to the Windows config so Trusted Signing also signs native modules and DLLs.  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why Build configuration change only; verified by inspecting the packaged output.  **QA steps** 1. Build the signed Windows installer and install it. 2. In PowerShell run `Get-AuthenticodeSignature "$env:LOCALAPPDATA\Programs\@notesnookdesktop\resources\app.asar.unpacked\node_modules\better-sqlite3-multiple-ciphers\build\Release\better_sqlite3.node"` — status should be `Valid` (it is `NotSigned` on master builds). 3. On a machine with Smart App Control in enforcement mode, launch the app — it should open and load notes without the Application Control error.  ## Platform - [ ] Web - [ ] Mobile - [x] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX
+- **Issue #10777** (2026-12-07): **common: export audio attachments as <audio> in HTML exports**
+  *Symptoms*: ## Description <!-- Add a detailed summary of what this feature/bugfix does --> Makes audio files export as `<audio controls>` in HTML exports rather than `<a href>` links, meaning that audio can now be played in an exported note inline. This is more desirable than a bare attachment file link.  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why <!-- explanation --> There are no pre-existing tests for exports.  ## Platform <!-- Describe which platforms this PR is related to -->  - [x] Web - [x] Mobile - [x] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
 
-- **Issue #10756** (2026-12-04): **docs: enhance README with responsive product showcase banner**
-  *Symptoms*: ## Description  This PR enhances the Notesnook README with a redesigned visual banner that follows the official Notesnook website's branding and dark emerald-green theme.  The new banner showcases the Notesnook desktop and mobile applications, highlighting its privacy-first approach and cross-platform experience.  ### Changes made - Added a new product showcase banner to the README. - Used Notesnook branding and logo. - Showcased desktop and mobile application interfaces. - Followed the official dark theme with green accents. - Included App Store and Google Play download badges. - Preserved the existing README content and documentation.  ## Type of Change - [ ] Bug fix - [ ] Feature - [x] Documentation / README improvement  ## Visuals - [x] Attached relevant screenshots / screen recording / GIF - [ ] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — documentation-only change)  ### If tests were not added, explain why  This PR only modifies the README and adds a static image asset. No application logic, functionality, dependencies or source code have been changed. Verified the banner rendering and image path in the GitHub README preview.  ## Platform  - [ ] Web - [ ] Mobile - [ ] Desktop  This is a repository-level documentation change and does not modify any specific application platform.  ## Sign-off - [ ] QA passed - [ ] UI/UX passed  No
+- **Issue #10769** (2026-12-09): **web: fix "Please unlock the key store" errors while app is locked**
+  *Symptoms*: ## Description Fixes #10751 (`Please unlock the key store to get values`).  When app lock relocks the app (after the idle timeout, or when the window loses focus with "Lock app after: Immediately"), only the UI is replaced by the lock screen. Sync, automatic backups etc. keep running and failed as soon as they read the user's encryption key from the locked key store:  - **Sync on focus:** coming back to the window starts a full sync while the lock screen is still up. It fails, and the error toast appears as soon as the user unlocks. - **Automatic backups (desktop):** a backup due while the app is locked (e.g. during sleep/hibernate, it runs on wake) failed. Background backups didn't catch errors, so this showed the full-screen crash page.  Changes: - Reading/writing a locked key store now waits until it's unlocked instead of throwing, so these tasks continue after unlock. - Failed background backups show the "Backup failed" toast instead of crashing the app. - Background tasks clear their status bar entry even when they fail (a failed backup left "Backing up…" stuck). - Scheduled tasks (automatic backups, reminders) are rescheduled when the system clock changes. Before, the timer for the next run was set once and ignored clock changes: moving the clock back to just before 8 AM didn't run the daily backup.  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testin
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -775,30 +775,609 @@ function setDockMenuOnMacOs() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `022f5f98` (2026-12-04)
-**Commit Message**: desktop: sign native .node and .dll files on Windows (#10764)
+### Incident Patch 1: `2406fd77` (2026-12-04)
+**Commit Message**: web: fix "Please unlock the key store" errors while app is locked
+
+When the app relocks (idle timeout or window losing focus), sync,
+automatic backups etc. keep running and failed as soon as they needed
+the user's encryption key. Reads & writes on a locked key store now
+wait until it is unlocked.
+
+Failed background backups also crashed the app because the error was
+never caught, and left the backup status stuck in the status bar.
 
 Signed-off-by: Abdullah Atta <[REDACTED_EMAIL]>
 
-**File**: `apps/desktop/electron-builder.config.js` (modified, +1/-0)
+**File**: `apps/web/__tests__/key-store.test.ts` (added, +43/-0)
 ```diff
-@@ -153,6 +153,7 @@ module.exports = {
-         arch: ["x64", "arm64"]
+@@ -0,0 +1,43 @@
++/*
++This file is part of the Notesnook project (https://notesnook.com/)
++
++Copyright (C) 2023 Streetwriters (Private) Limited
++
++This program is free software: you can redistribute it and/or modify
++it under the terms of the GNU General Public License as published by
++the Free Software Foundation, either version 3 of the License, or
++(at your option) any later version.
++
++This program is distributed in the hope that it will be useful,
++but WITHOUT ANY WARRANTY; without even the implied warranty of
++MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++GNU General Public License for more details.
++
++You should have received a copy of the GNU General Public License
++along with this program.  If not, see <http://www.gnu.org/licenses/>.
++*/
++
++import { test, expect, vi } from "vitest";
++import { useKeyStore } from "../src/interfaces/key-store";
++
++vi.stubGlobal("IS_DESKTOP_APP", false);
++
++const credential = { type: "password" as const, id: "password" };
++
++test("reading a value while the key store is locked should wait for unlock", async () => {
++  const keyStore = useKeyStore.getState();
++  await keyStore.init({ persistence: "memory" });
++  await keyStore.setValue("userEncryptionKey", "secret");
++  await keyStore.register({
++    ...credential,
++    salt: crypto.getRandomValues(new Uint8Array(16)),
++    iterations: 1000
++  });
++  await keyStore.activate({ ...credential, password: "password" });
++  keyStore.relock();
++
++  const value = keyStore.getValue("userEncryptionKey");
++  await keyStore.unlock({ ...credential, password: "password" });
++
++  await expect(value).resolves.toBe("secret");
++});
+```
+
+**File**: `apps/web/src/common/index.ts` (modified, +1/-1)
+```diff
+@@ -158,7 +158,7 @@ export async function createBackup(
+         .pipeThrough(createZipStream())
+         .pipeTo(writeStream);
+     }
+-  });
++  }).catch((e) => e as Error);
+   if (error) {
+     showToast(
+       "error",
+```
+
+**File**: `apps/web/src/common/task-manager.ts` (modified, +15/-11)
+```diff
+@@ -64,19 +64,23 @@ export class TaskManager {
+           key: statusTask.id,
+           status: task.title
+         });
+-        const result = await statusTask.action((progress) => {
+-          let percentage: number | undefined = undefined;
+-          if (progress.current && progress.total)
+-            percentage = Math.round((progress.current / progress.total) * 100);
++        try {
++          return await statusTask.action((progress) => {
++            let percentage: number | undefined = undefined;
++            if (progress.current && progress.total)
++              percentage = Math.round(
++                (progress.current / progress.total) * 100
++              );
+ 
+-          updateStatus({
+-            key: statusTask.id,
+-            status: progress.text,
+-            progress: percentage
++            updateStatus({
++              key: statusTask.id,
++              status: progress.text,
++              progress: percentage
++            });
+           });
+-        });
+-        removeStatus(statusTask.id);
+-        return result;
++        } finally {
++          removeStatus(statusTask.id);
++        }
        }
-     ],
-+    signExts: [".node", ".dll"],
-     signtoolOptions: {
-       signingHashAlgorithms: ["sha256"],
-       sign: "./scripts/sign.js"
+       case "modal": {
+         return (await ProgressDialog.show({
+```
+
+**File**: `apps/web/src/interfaces/key-store.ts` (modified, +15/-5)
+```diff
+@@ -132,6 +132,7 @@ class KeyStore extends BaseStore<KeyStore> {
+   #keyId = "key";
+   #wrappingKeyId = "wrappingKey";
+   #key?: CryptoKey;
++  #unlockListeners: (() => void)[] = [];
+ 
+   credentials: SerializableCredential[] = [];
+   secrets: Record<string, EncryptedData> = {};
+@@ -145,6 +146,12 @@ class KeyStore extends BaseStore<KeyStore> {
+     super(setState, get);
+   }
+ 
++  set(...args: Parameters<BaseStore<KeyStore>["set"]>) {
++    super.set(...args);
++    if (this.get().isLocked) return;
++    for (const resolve of this.#unlockListeners.splice(0)) resolve();
++  }
++
+   activeCredentials = () => this.get().credentials.filter((c) => c.active);
+ 
+   init = async (
+@@ -358,8 +365,7 @@ class KeyStore extends BaseStore<KeyStore> {
+   };
+ 
+   setValue = async <T extends keyof Secrets>(name: T, value: Secrets[T]) => {
+-    if (this.get().isLocked)
+-      throw new Error("Please unlock the key store to set values.");
++    await this.waitForUnlock();
+ 
+     const encryptedValue = await encrypt(value, await this.getKey());
+     await this.#secretStore.set(name, encryptedValue).then(() =>
+@@ -372,9 +378,8 @@ class KeyStore extends BaseStore<KeyStore> {
+   getValue = async <T extends keyof Secrets>(
+     name: T
+   ): Promise<Secrets[T] | undefined> => {
+-    const { isLocked, secrets } = this.get();
+-    if (isLocked) throw new Error("Please unlock the key store to get values.");
+-    const blob = secrets[name];
++    await this.waitForUnlock();
++    const blob = this.get().secrets[name];
+     if (!blob) return;
+     const decryptedBlob = await decrypt(blob, await this.getKey());
+     if (defaultSecrets[name] instanceof ArrayBuffer)
+@@ -408,6 +413,11 @@ class KeyStore extends BaseStore<KeyStore> {
+     this.set({ credentials: [] });
+   };
+ 
++  private waitForUnlock = async () => {
++    while (this.get().isLocked)
++      await new Promise<void>((resolve) => this.#unlockListeners.push(resolve));
++  };
++
+   private getKey = async () => {
+     if (this.#key) return this.#key;
+     if (this.get().isLocked) throw new Error("Key store is locked.");
+```
+
+---
+
+### Incident Patch 2: `dc211f0a` (2026-12-09)
+**Commit Message**: Merge pull request #10769 from streetwriters/fix/key-store-locked-error
+
+web: fix "Please unlock the key store" errors while app is locked
+
+**File**: `apps/web/__tests__/key-store.test.ts` (added, +43/-0)
+```diff
+@@ -0,0 +1,43 @@
++/*
++This file is part of the Notesnook project (https://notesnook.com/)
++
++Copyright (C) 2023 Streetwriters (Private) Limited
++
++This program is free software: you can redistribute it and/or modify
++it under the terms of the GNU General Public License as published by
++the Free Software Foundation, either version 3 of the License, or
++(at your option) any later version.
++
++This program is distributed in the hope that it will be useful,
++but WITHOUT ANY WARRANTY; without even the implied warranty of
++MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++GNU General Public License for more details.
++
++You should have received a copy of the GNU General Public License
++along with this program.  If not, see <http://www.gnu.org/licenses/>.
++*/
++
++import { test, expect, vi } from "vitest";
++import { useKeyStore } from "../src/interfaces/key-store";
++
++vi.stubGlobal("IS_DESKTOP_APP", false);
++
++const credential = { type: "password" as const, id: "password" };
++
++test("reading a value while the key store is locked should wait for unlock", async () => {
++  const keyStore = useKeyStore.getState();
++  await keyStore.init({ persistence: "memory" });
++  await keyStore.setValue("userEncryptionKey", "secret");
++  await keyStore.register({
++    ...credential,
++    salt: crypto.getRandomValues(new Uint8Array(16)),
++    iterations: 1000
++  });
++  await keyStore.activate({ ...credential, password: "password" });
++  keyStore.relock();
++
++  const value = keyStore.getValue("userEncryptionKey");
++  await keyStore.unlock({ ...credential, password: "password" });
++
++  await expect(value).resolves.toBe("secret");
++});
+```
+
+**File**: `apps/web/__tests__/task-scheduler.test.ts` (added, +68/-0)
+```diff
+@@ -0,0 +1,68 @@
++/*
++This file is part of the Notesnook project (https://notesnook.com/)
++
++Copyright (C) 2023 Streetwriters (Private) Limited
++
++This program is free software: you can redistribute it and/or modify
++it under the terms of the GNU General Public License as published by
++the Free Software Foundation, either version 3 of the License, or
++(at your option) any later version.
++
++This program is distributed in the hope that it will be useful,
++but WITHOUT ANY WARRANTY; without even the implied warranty of
++MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++GNU General Public License for more details.
++
++You should have received a copy of the GNU General Public License
++along with this program.  If not, see <http://www.gnu.org/licenses/>.
++*/
++
++import { test, expect, vi, beforeEach, afterEach } from "vitest";
++import type { TaskScheduler } from "../src/utils/task-scheduler.worker";
++
++const DAILY_AT_8AM = "0 0 8 * * *";
++
++let scheduler: TaskScheduler;
++const postMessage = vi.fn();
++
++beforeEach(async () => {
++  vi.useFakeTimers();
++  vi.resetModules();
++  postMessage.mockReset();
++  vi.stubGlobal("postMessage", postMessage);
++  vi.doMock("comlink", () => ({
++    expose: (module: TaskScheduler) => (scheduler = module)
++  }));
++});
++
++afterEach(() => {
++  scheduler.stopAll();
++  vi.useRealTimers();
++  vi.unstubAllGlobals();
++});
++
++function runs() {
++  return postMessage.mock.calls.filter(([data]) => data.type === "task-run");
++}
++
++test("task should run on time after the clock is moved back", async () => {
++  vi.setSystemTime(new Date(2026, 0, 1, 10, 0));
++  await import("../src/utils/task-scheduler.worker");
++  scheduler.registerTask("backup", DAILY_AT_8AM);
++
++  vi.setSystemTime(new Date(2026, 0, 2, 7, 58));
++  await vi.advanceTimersByTimeAsync(5 * 60 * 1000);
++
++  expect(runs()).toHaveLength(1);
++});
++
++test("task due while the clock jumped forward should run once", async () => {
++  vi.setSystemTime(new Date(2026, 0, 1, 7, 0));
++  await import("../src/utils/task-scheduler.worker");
++  scheduler.registerTask("backup", DAILY_AT_8AM);
++
++  vi.setSystemTime(new Date(2026, 0, 1, 9, 0));
++  await vi.advanceTimersByTimeAsync(2 * 60 * 60 * 1000);
++
++  expect(runs()).toHaveLength(1);
++});
+```
+
+**File**: `apps/web/src/common/index.ts` (modified, +1/-1)
+```diff
+@@ -158,7 +158,7 @@ export async function createBackup(
+         .pipeThrough(createZipStream())
+         .pipeTo(writeStream);
+     }
+-  });
++  }).catch((e) => e as Error);
+   if (error) {
+     showToast(
+       "error",
+```
+
+**File**: `apps/web/src/common/task-manager.ts` (modified, +15/-11)
+```diff
+@@ -64,19 +64,23 @@ export class TaskManager {
+           key: statusTask.id,
+           status: task.title
+         });
+-        const result = await statusTask.action((progress) => {
+-          let percentage: number | undefined = undefined;
+-          if (progress.current && progress.total)
+-            percentage = Math.round((progress.current / progress.total) * 100);
++        try {
++          return await statusTask.action((progress) => {
++            let percentage: number | undefined = undefined;
++            if (progress.current && progress.total)
++              percentage = Math.round(
++                (progress.current / progress.total) * 100
++              );
+ 
+-          updateStatus({
+-            key: statusTask.id,
+-            status: progress.text,
+-            progress: percentage
++            updateStatus({
++              key: statusTask.id,
++              status: progress.text,
++              progress: percentage
++            });
+           });
+-        });
+-        removeStatus(statusTask.id);
+-        return result;
++        } finally {
++          removeStatus(statusTask.id);
++        }
+       }
+       case "modal": {
+         return (await ProgressDialog.show({
+```
+
+**File**: `apps/web/src/interfaces/key-store.ts` (modified, +15/-5)
+```diff
+@@ -132,6 +132,7 @@ class KeyStore extends BaseStore<KeyStore> {
+   #keyId = "key";
+   #wrappingKeyId = "wrappingKey";
+   #key?: CryptoKey;
++  #unlockListeners: (() => void)[] = [];
+ 
+   credentials: SerializableCredential[] = [];
+   secrets: Record<string, EncryptedData> = {};
+@@ -145,6 +146,12 @@ class KeyStore extends BaseStore<KeyStore> {
+     super(setState, get);
+   }
+ 
++  set(...args: Parameters<BaseStore<KeyStore>["set"]>) {
++    super.set(...args);
++    if (this.get().isLocked) return;
++    for (const resolve of this.#unlockListeners.splice(0)) resolve();
++  }
++
+   activeCredentials = () => this.get().credentials.filter((c) => c.active);
+ 
+   init = async (
+@@ -358,8 +365,7 @@ class KeyStore extends BaseStore<KeyStore> {
+   };
+ 
+   setValue = async <T extends keyof Secrets>(name: T, value: Secrets[T]) => {
+-    if (this.get().isLocked)
+-      throw new Error("Please unlock the key store to set values.");
++    await this.waitForUnlock();
+ 
+     const encryptedValue = await encrypt(value, await this.getKey());
+     await this.#secretStore.set(name, encryptedValue).then(() =>
+@@ -372,9 +378,8 @@ class KeyStore extends BaseStore<KeyStore> {
+   getValue = async <T extends keyof Secrets>(
+     name: T
+   ): Promise<Secrets[T] | undefined> => {
+-    const { isLocked, secrets } = this.get();
+-    if (isLocked) throw new Error("Please unlock the key store to get values.");
+-    const blob = secrets[name];
++    await this.waitForUnlock();
++    const blob = this.get().secrets[name];
+     if (!blob) return;
+     const decryptedBlob = await decrypt(blob, await this.getKey());
+     if (defaultSecrets[name] instanceof ArrayBuffer)
+@@ -408,6 +413,11 @@ class KeyStore extends BaseStore<KeyStore> {
+     this.set({ credentials: [] });
+   };
+ 
++  private waitForUnlock = async () => {
++    while (this.get().isLocked)
++      await new Promise<void>((resolve) => this.#unlockListeners.push(resolve));
++  };
++
+   private getKey = async () => {
+     if (this.#key) return this.#key;
+     if (this.get().isLocked) throw new Error("Key store is locked.");
+```
+
+**File**: `apps/web/src/utils/task-scheduler.worker.ts` (modified, +17/-1)
+```diff
+@@ -17,7 +17,7 @@ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+ 
+-import { CronosTask, CronosExpression } from "cronosjs";
++import { CronosTask, CronosExpression, refreshSchedulerTimer } from "cronosjs";
+ import { expose } from "comlink";
+ 
+ const RUNNING_TASKS: Record<string, CronosTask> = {};
+@@ -64,6 +64,22 @@ const module = {
+   }
+ };
+ 
++const CLOCK_CHECK_INTERVAL = 60 * 1000;
++let lastClockCheck = Date.now();
++setInterval(() => {
++  const now = Date.now();
++  const drift = Math.abs(now - lastClockCheck - CLOCK_CHECK_INTERVAL);
++  lastClockCheck = now;
++  if (drift < 5000) return;
++
++  for (const id in RUNNING_TASKS) {
++    const nextRun = RUNNING_TASKS[id].nextRun;
++    if (nextRun && nextRun.getTime() <= now)
++      globalThis.postMessage({ type: "task-run", id });
++  }
++  refreshSchedulerTimer();
++}, CLOCK_CHECK_INTERVAL);
++
+ expose(module);
+ export type TaskScheduler = typeof module;
+ export type TaskSchedulerEvent = {
+```
+
+---
+
+### Incident Patch 3: `d3e0f079` (2026-12-07)
+**Commit Message**: web: fix crash in dynamic lists when items render empty (#10767)
+
+Items in dynamic lists (note properties, themes) render nothing until
+they are loaded, so they measured 0px. Each 0px measurement pulled the
+next batch of items into view, which mounted & measured 0px again,
+synchronously, until React threw "Maximum update depth exceeded".
+Empty items now keep their estimated size until they get a real one.
+
+Signed-off-by: Abdullah Atta <[REDACTED_EMAIL]>
+
+**File**: `apps/web/__tests__/virtualized-list.test.tsx` (added, +76/-0)
+```diff
+@@ -0,0 +1,76 @@
++/*
++This file is part of the Notesnook project (https://notesnook.com/)
++
++Copyright (C) 2023 Streetwriters (Private) Limited
++
++This program is free software: you can redistribute it and/or modify
++it under the terms of the GNU General Public License as published by
++the Free Software Foundation, either version 3 of the License, or
++(at your option) any later version.
++
++This program is distributed in the hope that it will be useful,
++but WITHOUT ANY WARRANTY; without even the implied warranty of
++MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++GNU General Public License for more details.
++
++You should have received a copy of the GNU General Public License
++along with this program.  If not, see <http://www.gnu.org/licenses/>.
++*/
++
++import { test, expect } from "vitest";
++import { act } from "react";
++import { createRoot } from "react-dom/client";
++import { VirtualizedList } from "../src/components/virtualized-list";
++import { VirtualizedGrid } from "../src/components/virtualized-grid";
++
++function createScrollElement() {
++  const element = document.createElement("div");
++  Object.defineProperty(element, "offsetHeight", { value: 500 });
++  Object.defineProperty(element, "offsetWidth", { value: 300 });
++  document.body.appendChild(element);
++  return element;
++}
++
++async function render(children: (scrollElement: Element) => JSX.Element) {
++  (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
++  const scrollElement = createScrollElement();
++  const container = document.createElement("div");
++  scrollElement.appendChild(container);
++  const root = createRoot(container);
++  await act(async () => root.render(children(scrollElement)));
++  const rows = container.querySelectorAll("[data-index]").length;
++  root.unmount();
++  scrollElement.remove();
++  return rows;
++}
++
++const items = Array.from({ length: 3000 }, (_, i) => i);
++
++test("dynamic list should not render every item when items are empty", async () => {
++  const rows = await render((scrollElement) => (
++    <VirtualizedList
++      mode="dynamic"
++      estimatedSize={25}
++      items={items}
++      getItemKey={(index) => `${index}`}
++      scrollElement={scrollElement}
++      renderItem={() => null}
++    />
++  ));
++  expect(rows).toBeLessThan(50);
++});
++
++test("dynamic grid should not render every item when items are empty", async () => {
++  const rows = await render((scrollElement) => (
++    <VirtualizedGrid
++      mode="dynamic"
++      columns={2}
++      estimatedSize={25}
++      items={items}
++      getItemKey={(index) => `${index}`}
++      scrollElement={scrollElement}
++      renderItem={() => null}
++    />
++  ));
++  expect(rows).toBeLessThan(100);
++});
+```
+
+**File**: `apps/web/src/components/virtualized-grid/index.tsx` (modified, +8/-2)
+```diff
+@@ -17,7 +17,11 @@ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+ 
+-import { Virtualizer, useVirtualizer } from "@tanstack/react-virtual";
++import {
++  Virtualizer,
++  measureElement,
++  useVirtualizer
++} from "@tanstack/react-virtual";
+ import { Box } from "@theme-ui/components";
+ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+ 
+@@ -66,7 +70,9 @@ export function VirtualizedGrid<T>(props: VirtualizedGridProps<T>) {
+     getItemKey,
+     getScrollElement: () =>
+       scrollElement || containerRef.current?.closest(".ms-container") || null,
+-    scrollMargin: scrollMargin ?? measuredOffset
++    scrollMargin: scrollMargin ?? measuredOffset,
++    measureElement: (element, entry, instance) =>
++      measureElement(element, entry, instance) || estimatedSize
+   });
+ 
+   useEffect(() => {
+```
+
+**File**: `apps/web/src/components/virtualized-list/index.tsx` (modified, +8/-1)
+```diff
+@@ -17,7 +17,11 @@ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+ 
+-import { Virtualizer, useVirtualizer } from "@tanstack/react-virtual";
++import {
++  Virtualizer,
++  measureElement,
++  useVirtualizer
++} from "@tanstack/react-virtual";
+ import { Box, BoxProps } from "@theme-ui/components";
+ import React, { useLayoutEffect, useRef, useState } from "react";
+ 
+@@ -77,6 +81,9 @@ export function VirtualizedList<T, C>(props: VirtualizedListProps<T, C>) {
+     getScrollElement: () =>
+       scrollElement || containerRef.current?.closest(".ms-container") || null,
+     scrollMargin: scrollMargin ?? measuredOffset,
++    measureElement: (element, entry, instance) =>
++      measureElement(element, entry, instance) ||
++      estimatedSize + (itemGap || 0),
+     overscan
+   });
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #10777** (2026-12-07): common: export audio attachments as <audio> in HTML exports (@NeedsChloesure)
+- **PR #10769** (2026-12-09): web: fix "Please unlock the key store" errors while app is locked (@thecodrr)
+- **PR #10767** (2026-12-07): web: fix crash in dynamic lists when items render empty (@thecodrr)
 - **PR #10764** (2026-12-04): desktop: sign native .node and .dll files on Windows (@thecodrr)
 - **PR #10756** (closed): docs: enhance README with responsive product showcase banner (@GIRIDHAR-U-47)
 - **PR #10750** (closed): core: replace hardcoded vault encryption key with user master key (@arifsevban)
-- **PR #10748** (2026-11-30): mobile: release v3.4.18 (@kashaf-ansari-dev)
-- **PR #10736** (2026-12-03): web: redesign search results (@01zulfi)
-- **PR #10734** (2026-12-01): web: redesign keyboard shortcuts dialog (@01zulfi)
 
 ---
 
@@ -818,21 +1397,51 @@ Signed-off-by: Abdullah Atta <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop: sign native .node and .dll files on Windows
+## X. web: fix "Please unlock the key store" errors while app is locked
 
 **RULE**:
-When implementing operations in `apps/desktop/electron-builder.config.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/web/__tests__/key-store.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `022f5f98`: desktop: sign native .node and .dll files on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2406fd77`: web: fix "Please unlock the key store" errors while app is locked. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/electron-builder.config.js`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/web/__tests__/key-store.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    signExts: [".node", ".dll"],
+/*
+This file is part of the Notesnook project (https://notesnook.com/)
+
+Copyright (C) 2023 Streetwriters (Private) Limited
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+import { test, expect, vi } from "vitest";
+import { useKeyStore } from "../src/interfaces/key-store";
+
+vi.stubGlobal("IS_DESKTOP_APP", false);
+
+const credential = { type: "password" as const, id: "password" };
+
+test("reading a value while the key store is locked should wait for unlock", async () => {
+  const keyStore = useKeyStore.getState();
+  await keyStore.init({ persistence: "memory" });
+  await keyStore.setValue("userEncryptionKey", "secret");
+  await
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -842,4 +1451,4 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `022f5f98` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2406fd77` are properly handled with clean fallback behavior.

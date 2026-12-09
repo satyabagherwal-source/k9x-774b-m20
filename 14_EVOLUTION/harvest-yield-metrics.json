@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T14:21:39.821Z",
-  "total_cycles_completed": 16557,
-  "total_learnings_persisted": 16557,
-  "total_rules_promoted": 14261,
+  "last_updated": "2026-12-09T14:33:22.023Z",
+  "total_cycles_completed": 16560,
+  "total_learnings_persisted": 16560,
+  "total_rules_promoted": 14263,
   "history": [
-    {
-      "timestamp": "2026-12-09T01:18:24.275Z",
-      "repository": "pola-rs/polars",
-      "learningId": "learn-github-pola-rs-polars",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T01:18:29.188Z",
-      "repository": "TypeWhisper/typewhisper-mac",
-      "learningId": "learn-github-typewhisper-typewhisper-mac",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T01:18:31.247Z",
-      "repository": "Permify/permify",
-      "learningId": "learn-github-permify-permify",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T01:18:36.425Z",
       "repository": "rqlite/rqlite",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T14:21:39.821Z",
       "repository": "langchain4j/langchain4j",
       "learningId": "learn-github-langchain4j-langchain4j",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T14:33:13.269Z",
+      "repository": "inclusionAI/Ling-3.2-air",
+      "learningId": "learn-huggingface-inclusionai-ling-3-2-air",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T14:33:16.689Z",
+      "repository": "GitoxideLabs/gitoxide",
+      "learningId": "learn-github-gitoxidelabs-gitoxide",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T14:33:22.023Z",
+      "repository": "streetwriters/notesnook",
+      "learningId": "learn-github-streetwriters-notesnook",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

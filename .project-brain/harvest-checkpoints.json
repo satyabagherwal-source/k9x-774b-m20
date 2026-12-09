@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T14:21:39.824Z",
+  "last_updated": "2026-12-09T14:33:22.028Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4386,14 +4386,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-streetwriters-notesnook",
-      "content_hash": "7df218746090c73216e8953eb84a8712d8c9c3607978424e9d51caaded6603be",
-      "verified_at": "2026-12-06T14:07:10.377Z",
+      "content_hash": "c3c2a273fabc335239510b0d1642ba929eda00369d6a1f4257d203e3e7739d62",
+      "verified_at": "2026-12-09T14:33:22.026Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T14:07:10.377Z"
+      "last_updated": "2026-12-09T14:33:22.026Z"
     },
     "kgateway-dev/kgateway": {
       "repository": "kgateway-dev/kgateway",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "03205d15399ed7dd21b9e33e51cdc6eca7713f4be7057be8b9fb4f49c9063c26",
-      "verified_at": "2026-12-08T03:56:13.779Z",
+      "content_hash": "53657b717f29e983de2d657c7a3747b1430b856144c37f56ef8daa17ae51bcb7",
+      "verified_at": "2026-12-09T14:33:16.692Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T03:56:13.779Z"
+      "last_updated": "2026-12-09T14:33:16.692Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
@@ -20046,14 +20046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-ling-3-2-air",
-      "content_hash": "31264f0f6b9f10241fbce5e77d917a912589b2d1274a30cae26ddc12a226fa2b",
-      "verified_at": "2026-12-04T23:34:37.260Z",
+      "content_hash": "0f4a444397aa880f3f60f16e2bfd835060e16a23335f5511954e4cb2be928dce",
+      "verified_at": "2026-12-09T14:33:13.273Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:34:37.260Z"
+      "last_updated": "2026-12-09T14:33:13.273Z"
     },
     "microfeed/microfeed": {
       "repository": "microfeed/microfeed",

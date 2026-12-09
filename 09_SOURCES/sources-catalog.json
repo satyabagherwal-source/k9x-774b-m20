@@ -2833,10 +2833,10 @@
     "repository": "streetwriters/notesnook",
     "platform": "github",
     "sourceUrl": "https://github.com/streetwriters/notesnook",
-    "sourceVersion": "022f5f98",
+    "sourceVersion": "dc211f0a",
     "license": "GPL-3.0",
-    "contentHash": "7df218746090c73216e8953eb84a8712d8c9c3607978424e9d51caaded6603be",
-    "lastHarvestedAt": "2026-12-06T14:07:10.365Z",
+    "contentHash": "c3c2a273fabc335239510b0d1642ba929eda00369d6a1f4257d203e3e7739d62",
+    "lastHarvestedAt": "2026-12-09T14:33:22.016Z",
     "learningId": "learn-github-streetwriters-notesnook"
   },
   "kgateway-dev-kgateway": {
@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "8b8bb8b2",
+    "sourceVersion": "42363624",
     "license": "Apache-2.0",
-    "contentHash": "03205d15399ed7dd21b9e33e51cdc6eca7713f4be7057be8b9fb4f49c9063c26",
-    "lastHarvestedAt": "2026-12-08T03:56:13.767Z",
+    "contentHash": "53657b717f29e983de2d657c7a3747b1430b856144c37f56ef8daa17ae51bcb7",
+    "lastHarvestedAt": "2026-12-09T14:33:16.682Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -13285,8 +13285,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/Ling-3.2-air",
     "sourceVersion": "hf-inclusionai-ling-3.2-air",
     "license": "Open-Source",
-    "contentHash": "31264f0f6b9f10241fbce5e77d917a912589b2d1274a30cae26ddc12a226fa2b",
-    "lastHarvestedAt": "2026-12-04T23:34:37.251Z",
+    "contentHash": "0f4a444397aa880f3f60f16e2bfd835060e16a23335f5511954e4cb2be928dce",
+    "lastHarvestedAt": "2026-12-09T14:33:13.263Z",
     "learningId": "learn-huggingface-inclusionai-ling-3-2-air"
   },
   "microfeed-microfeed": {

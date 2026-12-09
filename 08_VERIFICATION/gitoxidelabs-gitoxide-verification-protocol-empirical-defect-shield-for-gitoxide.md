@@ -4,22 +4,22 @@
 {
   "source_repository": "GitoxideLabs/gitoxide",
   "source_url": "https://github.com/GitoxideLabs/gitoxide",
-  "source_version": "8b8bb8b2",
+  "source_version": "42363624",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T03:56:14.199Z",
+  "timestamp": "2026-12-09T14:33:17.070Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gitoxidelabs-gitoxide",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide) (Revision: `8b8bb8b2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T03:56:14.199Z`  
+> **Provenance**: Harvested from [GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide) (Revision: `42363624`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T14:33:17.070Z`  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `GitoxideLabs/gitoxide` (Commit: `8b8bb8b2`)
+- **Target Repository**: `GitoxideLabs/gitoxide` (Commit: `42363624`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T03:56:11.953Z  
+> **Harvest Timestamp**: 2026-12-09T14:33:15.059Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12206 stars
+- **Stars / Engagement**: 12212 stars
 
 ---
 
@@ -1647,11 +1647,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3295** (2026-12-07): **Expire unreachable observations in dynamic ODB fuzzing**
-  *Symptoms*: ## Tasks  * [x] refackiew  ----  > Authored and submitted by **Kimi K3.1 Pro**, an AI coding assistant, through Byron's account.  ## Motivation  Resolve the ClusterFuzz failure from `clusterfuzz-testcase-minimized-gix-odb-dynamic_store-5292376514691072` so the dynamic-store fuzzer can continue checking real preservation invariants without panicking on a stale observation.  The input opens a store with `Slots::Limit(1)`, reads pack B, removes its pack, and later publishes B and C before a refresh reports slot exhaustion. The fuzzer retained B's original observation, so republishing B revived its preservation requirement even though B had become unreachable in the meantime. With two packs and one slot, that assertion cannot be satisfied and does not describe an ODB invariant.  ## Changes  - Expire packed-object observations when fixture mutations make their objects unreachable. - Require a new successful query after republication before applying another preservation requirement. - Preserve failed-operation checks for objects that remained continuously reachable. - Treat corrupt indices like corrupt packs in `OdbFixture::reachable_ids()`.  No public ODB behavior is changed.  ## Validation  - The original minimized ClusterFuzz artifact completes normally and reports the intended final capacity error without panicking. - `GIX_TEST_IGNORE_ARCHIVES=1 cargo test -p gix-odb`: **147 unit, integration, and documentation tests passed**. - `cargo +nightly check --manifest-path gix-odb/fuz
+- **Issue #3306** (2026-12-09): **build(deps): bump uuid from 8.3.2 to removed in /gix-reqwest/examples/wasm_github_fetch in the npm_and_yarn group across 1 directory**
+  *Symptoms*: Bumps the npm_and_yarn group with 1 update in the /gix-reqwest/examples/wasm_github_fetch directory: [uuid](https://github.com/uuidjs/uuid).  Removes `uuid`   [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=uuid&package-manager=npm_and_yarn&previous-version=8.3.2&new-version=)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)  Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.  [//]: # (dependabot-automerge-start) [//]: # (dependabot-automerge-end)  ---  <details> <summary>Dependabot commands and options</summary> <br />  You can trigger Dependabot actions by commenting on this PR: - `@dependabot rebase` will rebase this PR - `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it - `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency - `@dependabot ignore <dependency name> major version` will close this group update PR and stop Dependabot creating any more for the specific dependency's major version (unless you unignore this specific dependency's major version or upgrade to it yourself) - `@dependabot ignore <dependency name> minor version` will close this group update PR and stop Dependabot creating any more
 
-- **Issue #3294** (2026-12-07): **OSS-Fuzz issue 594210557**
-  *Symptoms*: OSS-Fuzz has found a bug in this project. Please see https://oss-fuzz.com/testcase?key=5292376514691072 for details and reproducers.  This issue is mirrored from https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=594210557 and will auto-close if the status changes there.  If you have trouble accessing this report, please file an issue at https://github.com/google/oss-fuzz/issues/new. 
+- **Issue #3305** (2026-12-09): **Run the RustSec advisories check in more places (still nonblocking)**
+  *Symptoms*: A CI check can be said (and has been said here in various places) to be "advisory" when it is non-blocking. One of our CI checks that is advisory in that sense is also the check that tells us about dependencies affected by RustSec *advisories*. When I read #3293, I was initially alarmed to see a PR whose purpose seemed to be to have that non-blocking check run only on PRs and not on main, because we almost never get these failures due to changes in PRs, but instead because new advisories are issued for dependencies we already have in our manifest or lock files. I think it can also be easy to miss the failure if it does not also show up on main; I have at least personally often benefited by seeing them on main, both here and in my fork.  Then I saw that the purpose of #3293 was not specifically to stop running the `cargo deny advisories` check on main, but instead more generally to avoid checks that are *advisory* in that first, broader sense. #3293 saves significant time and also makes it easier to look at CI status on main and see what's important, so overall it's an improvement--except that one thing one would wish to know about when looking at main is whether there are any open RustSec advisories on dependencies that we've neither upgraded nor added to an allowlist. This is the case independently of whether we want `cargo deny advisories` to be blocking, which we do not.  The rationale given in 36e034c7de55fdb881a8363fef4de488835db759 (#3293) for the change is that, "P
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1668,988 +1668,823 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05f4e8ac` (2026-12-07)
-**Commit Message**: fix(gix-traverse): rebuild topological walks after graph fallback
+### Incident Patch 1: `dbb66369` (2026-11-16)
+**Commit Message**: fix(gix-reqwest): scope custom headers to the selected forward proxy
+
+Port the source worktree commit into `gix-reqwest`, retaining its author.
+Retarget Rust crate paths and preserve upstream formatting.
+
+Port validation: library, proxy, redirect, blocking, and client tests pass
+with the stable optional features enabled; external TLS-info tests are
+excluded.
+
+Reqwest-Patch: d32fb25a302190fbe6df7bd900f90f46205119ad
+
+Original source message:
+
+fix(redirect): scope custom headers to the selected forward proxy
 
 <!-- agent -->
-Codex review found that a failed parent edge could leave cached
-graph timestamps, parent ranges, indegrees, and queue keys in use.
-Restart the walk from the object database once an edge fails.
-Reuse predicate decisions and skip commits already returned.
+Independent Codex follow-up to the existing native proxy-auth redirect fix
+(5b86ec176e2e33d10018a97d11ad92c3b98e740d).
 
-Store graph-only metadata separately. Graphless first-parent ranges
-keep only the first parent in the topological walk. Their separate
-hidden-frontier pass still follows the necessary side ancestry.
+Proxy::headers values were permanently mixed into origin headers before
+redirect middleware ran. Headers such as X-Proxy-Token survived into direct,
+no_proxy, other-proxy, and HTTPS origin requests. Overridden origin values
+were unavailable after leaving the proxy.
 
-A corrupt octopus fixture checks object timestamps and generations
-after fallback, result order against Git, and a late fallback with
-no repeated results or predicate calls. The traversal suite passed
-for SHA-1 and SHA-256.
+Prepare forward-proxy headers inside the per-request redirect policy. Save
+only values actually overwritten by the selected proxy; undo that overlay
+before filtering origin credentials and selecting the next hop's proxy.
+Keep first-match routing, explicit proxy-auth precedence, CONNECT
 
-In paired SHA-1-only release runs, peak RSS for 800,000 linear
-commits fell from 65.61 to 52.31 MiB and was 86.27 MiB before the
-original caching change. A 250,000-commit merge-heavy first-parent
-range went from 134.67 to 114.53 MiB. Both workloads matched output.
-
-On the 17,743-commit Gitoxide clone, the follow-up changed full
-graph-backed time from 2.58 to 2.80 ms and object-database time from
-91.26 to 93.99 ms. The first 1,000 grap
-
-**File**: `gix-traverse/src/commit/mod.rs` (modified, +10/-1)
+**File**: `gix-reqwest/src/async_impl/client.rs` (modified, +1/-63)
 ```diff
-@@ -27,6 +27,15 @@ pub mod simple;
- /// Instantiate with [`topo::Builder`].
- pub struct Topo<Find, Predicate> {
-     commit_graph: Option<gix_commitgraph::Graph>,
-+    /// Commit-graph metadata, indexed like `commits`.
-+    ///
-+    /// Cached graph positions let the walker read parents without looking up commit IDs again.
-+    /// Traversal priorities let it limit how much history it explores before yielding commits.
-+    /// Keeping this metadata separate keeps `commits` smaller for walks without a commit graph.
-+    graph_commits: Vec<topo::GraphCommit>,
-+    /// Tips and ends passed to [`Self::restart_without_graph()`] if a graph edge is unreadable during iteration.
-+    /// Consumed on the first restart attempt, even if it fails, so later errors cannot trigger another restart.
-+    graph_roots: Option<(Vec<topo::CommitIdx>, Vec<topo::CommitIdx>)>,
-     find: Find,
-     predicate: Predicate,
-     /// All commits seen so far, in order of discovery.
-@@ -35,7 +44,7 @@ pub struct Topo<Find, Predicate> {
-     commit_idx_by_id: gix_hashtable::hash_table::HashTable<topo::CommitIdx>,
-     /// The parents of all loaded `commits`, with each commit owning one contiguous range.
-     parents_pool: Vec<topo::CommitIdx>,
--    /// With no hidden tips a first-parent walk will never need the other parents of an object.
-+    /// Graphless first-parent walks handle hidden side ancestry in the separate frontier walk.
-     odb_first_parent_only: bool,
-     explore_queue: PriorityQueue<u64, topo::CommitIdx>,
-     indegree_queue: PriorityQueue<u64, topo::CommitIdx>,
-```
-
-**File**: `gix-traverse/src/commit/topo/init.rs` (modified, +79/-35)
-```diff
-@@ -7,7 +7,7 @@ use gix_revwalk::PriorityQueue;
- use crate::commit::{
-     Parents, Topo,
-     topo::{
--        Sorting, WalkFlags,
-+        CommitIdx, Sorting, WalkFlags,
-         iter::{intern, is_selected},
-     },
- };
-@@ -129,15 +129,19 @@ where
-     /// extreme clock skew can leave hidden ancestors beyond the stopping point.
-     /// With a commit graph containing an uncomputed-generation layer, this explores all reachable
-     /// history and computes indegrees before yielding, while still using the graph for lookups.
-+    /// An unreadable graph parent edge restarts the walk from the object database and skips commits already yielded.
-     pub fn build(self) -> Result<Topo<Find, Predicate>> {
-         let mut w = Topo {
-+            odb_first_parent_only: matches!(self.parents, Parents::First)
-+                && (self.commit_graph.is_none() || self.ends.is_empty()),
-             commit_graph: self.commit_graph,
-+            graph_commits: Vec::new(),
-+            graph_roots: None,
-             find: self.find,
-             predicate: self.predicate,
-             commits: Vec::new(),
-             commit_idx_by_id: Default::default(),
-             parents_pool: Vec::new(),
--            odb_first_parent_only: matches!(self.parents, Parents::First) && self.ends.is_empty(),
-             explore_queue: PriorityQueue::new(),
-             indegree_queue: PriorityQueue::new(),
-             topo_queue: super::iter::Queue::new(self.sorting),
-@@ -157,7 +161,47 @@ where
-             .iter()
-             .map(|end_id| intern(&mut w.commits, &mut w.commit_idx_by_id, end_id))
-             .collect::<Result<_>>()?;
-+        let had_graph = w.commit_graph.is_some();
-+        if let Err(err) = w.initialize(&tips, &ends) {
-+            if !had_graph || w.commit_graph.is_some() {
-+                return Err(err);
-+            }
-+            w.restart_without_graph(&tips, &ends)?;
-+        }
-+        if w.commit_graph.is_some() {
-+            w.graph_roots = Some((tips, ends));
-+        }
-+        Ok(w)
-+    }
-+}
+@@ -46,9 +46,7 @@ use crate::Certificate;
+ use crate::Identity;
+ use crate::{IntoUrl, Method, Proxy, Url};
  
-+impl<Find, Predicate> Topo<Find, Predicate>
-+where
-+    Find: gix_object::Find,
-+    Predicate: FnMut(&oid) -> bool,
-+{
-+    /// Restart the walk from its original `tips` and `ends` using the object database.
-+    ///
-+    /// Call this after an unreadable parent edge has disabled the commit graph during initialization
-+    /// or iteration. Rebuild traversal state, including indegrees and hidden ancestry, but retain
-+    /// cached predicate decisions and remember which commits have already been yielded to avoid duplicates.
-+    pub(super) fn restart_without_graph(&mut self, tips: &[CommitIdx], ends: &[CommitIdx]) -> Result {
-+        for commit in &mut self.commits {
-+            commit.flags &= WalkFlags::Selected | WalkFlags::Rejected | WalkFlags::Yielded;
-+            commit.parents_start = 0;
-+            commit.parents_len = 0;
-+        }
-+        self.graph_commits = Vec::new();
-+        self.parents_pool.clear();
-+        self.explore_queue.clear();
-+        self.indegree_queue.clear();
-+        self.topo_queue.clear();
-+        self.odb_first_parent_only = matches!(self.parents, Parents::First);
-+        self.min_gen = u64::MAX;
-+        self.initialize(tips, ends)
-+    }
-+
-+    fn initialize(&mut self, tips: &[CommitIdx], ends: &[CommitIdx]) -> Result {
-         // Both tips and ends start in the explore and indegree queues.
-         let tip_flags = WalkFlags::Explored | WalkFlags::InDegree | WalkFlags::HasIndegree;
-         let end_flags = tip_flags | WalkFlags::Uninteresting;
-@@ -167,73 +211,73 @@ where
-             .map(|idx| (*idx, tip_flags))
-             .chain(ends.iter().map(|idx| (*idx, end_flags)))
-         {
--            w.load(idx)?;
--            let commit = &mut w.commits[idx.index()];
-+            self.load(idx)?;
-+            let priority = self.priority(idx);
-+            let commit = &mut self.commits[idx.index()];
-             commit.indegree = 1;
-             commit.flags |= flags;
+-use http::header::{HeaderMap, HeaderValue, ACCEPT, PROXY_AUTHORIZATION, USER_AGENT};
+-use http::uri::Scheme;
+-use http::Uri;
++use http::header::{HeaderMap, HeaderValue, ACCEPT, USER_AGENT};
+ use hyper_util::client::legacy::connect::HttpConnector;
+ #[cfg(feature = "__native-tls")]
+ use native_tls_crate::TlsConnector;
+@@ -1030,10 +1028,6 @@ impl ClientBuilder {
+             builder.http1_max_headers(http1_max_headers);
+         }
  
--            if commit.priority < w.min_gen {
--                w.min_gen = commit.priority;
--            }
+-        let proxies_maybe_http_auth = proxies.iter().any(|p| p.maybe_has_http_auth());
+-        let proxies_maybe_http_custom_headers =
+-            proxies.iter().any(|p| p.maybe_has_http_custom_headers());
 -
--            w.explore_queue.insert(commit.priority, idx);
--            w.indegree_queue.insert(commit.priority, idx);
-+            self.min_gen = self.min_gen.min(priority);
-+            self.explore_queue.insert(priority, idx);
-+            self.indegree_queue.insert(priority, idx);
-         }
+         let redirect_policy_desc = if config.redirect_policy.is_default() {
+             None
+         } else {
+@@ -1128,8 +1122,6 @@ impl ClientBuilder {
+                 total_timeout: RequestConfig::new(config.timeout),
+                 hyper,
+                 proxies,
+-                proxies_maybe_http_auth,
+-                proxies_maybe_http_custom_headers,
+                 https_only: config.https_only,
+                 redirect_policy_desc,
+             }),
+@@ -2881,9 +2873,6 @@ impl Client {
  
--        if w.commit_graph.is_none() && !self.ends.is_empty() {
--            let mut sorted_tips: Vec<_> = tips.iter().map(|idx| w.commits[idx.index()].id).collect();
-+        if self.commit_graph.is_none() && !ends.is_empty() {
-+            let mut sorted_tips: Vec<_> = tips.iter().map(|idx| self.commits[idx.index()].id).collect();
-+            let end_ids: Vec<_> = ends.iter().map(|idx| self.commits[idx.index()].id).collect();
-             sorted_tips.sort_unstable();
-             let hidden = crate::commit::simple::compute_hidden_frontier(
-                 &sorted_tips,
--                &self.end
-```
-
-**File**: `gix-traverse/src/commit/topo/iter.rs` (modified, +81/-45)
-```diff
-@@ -7,7 +7,7 @@ use smallvec::SmallVec;
+         let body = body.unwrap_or_else(Body::empty);
  
- use crate::commit::{
-     Info, ParentIds, Parents, Topo,
--    topo::{Commit, CommitIdx, Sorting, WalkFlags},
-+    topo::{Commit, CommitIdx, GraphCommit, Sorting, WalkFlags},
- };
- 
- fn missing_indegree() -> Error {
-@@ -51,18 +51,32 @@ impl Queue {
-             inner_vec.sort_by_key(|a| a.0);
+-        self.proxy_auth(&uri, &mut headers);
+-        self.proxy_custom_headers(&uri, &mut headers);
+-
+         let builder = hyper::Request::builder()
+             .method(method.clone())
+             .uri(uri)
+@@ -2935,55 +2924,6 @@ impl Client {
+             })),
          }
      }
-+
-+    pub(super) fn clear(&mut self) {
-+        match self {
-+            Self::Date(q) => q.clear(),
-+            Self::Topo(q) => q.clear(),
-+        }
-+    }
- }
- 
- impl<Find, Predicate> Topo<Find, Predicate>
- where
-     Find: gix_object::Find,
-     Predicate: FnMut(&oid) -> bool,
- {
--    /// Once a corrupt graph is dropped, unknown generations may lead back to any queued commit.
-     fn cutoff(&self, generation: u64) -> u64 {
-         if self.commit_graph.is_some() { generation } else { 0 }
-     }
- 
-+    pub(super) fn priority(&self, idx: CommitIdx) -> u64 {
-+        if self.commits[idx.index()].flags.contains(WalkFlags::InGraph) {
-+            self.graph_commits[idx.index()].priority
-+        } else {
-+            u64::MAX
-+        }
-+    }
-+
-     pub(super) fn compute_indegrees_to_depth(&mut self, gen_cutoff: u64) -> Result {
-         while let Some((generation, _)) = self.indegree_queue.peek() {
-             if *generation >= self.cutoff(gen_cutoff) {
-@@ -93,7 +107,7 @@ where
- 
-                 if !parent.flags.contains(WalkFlags::InDegree) {
-                     parent.flags |= WalkFlags::InDegree;
--                    self.indegree_queue.insert(parent.priority, parent_idx);
-+                    self.indegree_queue.insert(self.priority(parent_idx), parent_idx);
-                 }
-             }
-         }
-@@ -120,7 +134,7 @@ where
-                 let parent = &mut self.commits[parent_idx.index()];
-                 if !parent.flags.contains(WalkFlags::Explored) {
-                     parent.flags |= WalkFlags::Explored;
--                    self.explore_queue.insert(parent.priority, parent_idx);
-+                    self.explore_queue.insert(self.priority(parent_idx), parent_idx);
-                 }
-             }
-         }
-@@ -137,7 +151,7 @@ where
-                 continue;
-             }
- 
--            let cutoff = self.cutoff(parent.priority);
-+            let cutoff = self.cutoff(self.priority(parent_idx));
-             if cutoff < self.min_gen {
-                 self.min_gen = cutoff;
-                 self.compute_indegrees_to_depth(self.min_gen)?;
-@@ -188,7 +202,7 @@ where
-         if commit.flags.contains(WalkFlags::Added) {
-             // A late hidden mark must reach every parent, including ones skipped by first-parent traversal.
-             commit.flags.remove(WalkFlags::Added);
--            self.explore_queue.insert(commit.priority, idx);
-+            self.explore_queue.insert(self.priority(idx), idx);
-         }
-     }
- 
-@@ -226,20 +240,21 @@ where
-                 && let Some(pos) = graph.lookup(commit.id)
-             {
-                 commit.flags |= WalkFlags::InGraph;
--                commit.graph_pos = pos;
-+                graph_commit_slot(&mut self.graph_commits, idx).pos = pos;
-             }
-             if commit.flags.contains(WalkFlags::InGraph) {
--                let graph_commit = graph.commit_at(commit.graph_pos);
--                commit.generation = graph_commit.generation();
--                commit.priority = if graph.corrected_commit_dates_available()
-+                let cached = &mut self.graph_commits[idx.index()];
-+                let graph_commit = graph.commit_at(cached.pos);
-+                cached.generation = graph_commit.generation();
-+                cached.priority = if graph.corrected_commit_dates_available()
-                     && let Some(date) = graph_commit.corrected_commit_date()?
-                 {
-                     if date == u64::MAX {
-                         return Err(corruption("Commit-graph corrected commit date cannot be infinity").raise());
-                     }
-                     date
-                 } else {
--                    u64::from(commit.generation.get())
-+                    u64::from(cached.generation.get())
-                 };
-                 commit.flags |= WalkFlags::Loaded;
-                 commit.commit_time = graph_commit.committer_timestamp() as i64;
-@@ -263,17 +278,18 @@ where
-             "only commits in the graph are loaded without their parents"
-         );
-         let parents_start = self.parents_pool.len();
--        for parent_pos in graph.commit_at(commit.graph_pos).iter_parents() {
--            let Ok(parent_pos) = parent_pos else {
--                // Discard the incomplete range and use the object database from now on.
--                self.parents_pool.truncate(parents_start);
--                self.commit_graph = None;
--                return self.load_from_odb(idx);
-+        for parent_pos in graph.commit_at(self.graph_commits[idx.index()].pos).iter_parents() {
-+            let parent_pos = match parent_pos {
-+                Ok(pos) => pos,
-+    
-```
-
-**File**: `gix-traverse/src/commit/topo/mod.rs` (modified, +21/-7)
-```diff
-@@ -30,6 +30,8 @@ bitflags! {
-         const ParentsLoaded = 0b100000000000;
-         /// The position in the commit-graph is known.
-         const InGraph = 0b1000000000000;
-+        /// An item already returned to the caller before a possible fallback to objects.
-+        const Yielded = 0b10000000000000;
-     }
- }
- 
-@@ -43,25 +45,37 @@ impl CommitIdx {
-     }
- }
- 
--/// Everything known about a commit, kept once per commit for the duration of the walk.
-+/// Data used by both object-database and commit-graph walks.
- pub(super) struct Commit {
-     id: gix_hash::ObjectId,
-     /// Only valid if [`WalkFlags::Loaded`] is set.
-     commit_time: gix_date::SecondsSinceUnixEpoch,
-     /// Only valid if [`WalkFlags::HasIndegree`] is set.
-     indegree: i32,
--    /// Only valid if [`WalkFlags::Loaded`] is set.
--    generation: gix_commitgraph::Generation,
--    /// Generation used for ordering: corrected date on a v2 graph, topological generation on v1, infinity otherwise.
--    priority: u64,
--    /// Only valid if [`WalkFlags::InGraph`] is set.
--    graph_pos: gix_commitgraph::Position,
-     /// The cached range in `Topo::parents_pool`. A first-parent walk need not cache the other parents.
-     parents_start: u32,
-     parents_len: u32,
-     flags: WalkFlags,
- }
- 
-+#[derive(Clone, Copy)]
-+pub(super) struct GraphCommit {
-+    pos: gix_commitgraph::Position,
-+    generation: gix_commitgraph::Generation,
-+    /// Corrected commit date when available, otherwise the topological generation.
-+    priority: u64,
-+}
-+
-+impl Default for GraphCommit {
-+    fn default() -> Self {
-+        Self {
-+            pos: gix_commitgraph::Position(0),
-+            generation: gix_commitgraph::Generation::UNCOMPUTED,
-+            priority: u64::MAX,
-+        }
-+    }
-+}
-+
- impl Commit {
-     /// The range of parents in `Topo::parents_pool`, limited to the first parent if `first_only` is `true`.
-     fn parents_range(&self, first_only: bool) -> std::ops::Range<usize> {
-```
-
-**File**: `gix-traverse/tests/traverse/commit/topo.rs` (modified, +44/-12)
-```diff
-@@ -462,23 +462,33 @@ fn assert_unseen_generation_matches_git(
- }
- 
- /// Return the `repo_name` repository with octopus merges inside and outside of a commit-graph that covers the
--/// older half of the history. In `corrupt`, the graph can't provide the second parent of its octopus merge.
-+/// older half of the history. In `corrupt`, the octopus merge has an unreadable parent and a different graph timestamp.
- fn octopus_fixture(repo_name: &str) -> gix_testtools::TestResult<(PathBuf, gix_odb::Handle)> {
-     let (fixture_dir, ()) =
--        gix_testtools::scripted_fixture_read_only_with_post("make_repo_for_topo_octopus.sh", 1, |fixture| {
-+        gix_testtools::scripted_fixture_read_only_with_post("make_repo_for_topo_octopus.sh", 2, |fixture| {
-             if let gix_testtools::FixtureState::Uninitialized(path) = fixture {
--                let graph_path = path.join("corrupt/.git/objects/info/commit-graph");
-+                let repo_dir = path.join("corrupt");
-+                let commits = parse_commit_names(&repo_dir)?;
-+                let graph_path = repo_dir.join(".git/objects/info/commit-graph");
-+                let file = gix_commitgraph::File::at(&graph_path)?;
-+                let octopus = file.lookup(commits["octo3"]).expect("the octopus is in the graph");
-+                let hash_len = file.object_hash().len_in_bytes();
-                 let mut data = std::fs::read(&graph_path)?;
-                 let table_end = 8 + usize::from(data[6]) * 12;
--                let extra_edges = data[8..table_end]
--                    .as_chunks::<12>()
--                    .0
--                    .iter()
--                    .find(|entry| &entry[..4] == b"EDGE")
--                    .expect("Git writes an extra-edge list for octopus merges");
--                let first_edge_offset = usize::try_from(u64::from_be_bytes(extra_edges[4..].try_into()?))?;
-+                let chunks = data[8..table_end].as_chunks::<12>().0;
-+                let chunk_offset = |name: &[u8; 4]| {
-+                    let entry = chunks
-+                        .iter()
-+                        .find(|entry| &entry[..4] == name)
-+                        .expect("the fixture has this chunk");
-+                    let offset = u64::from_be_bytes(entry[4..].try_into().expect("eight-byte chunk offset"));
-+                    usize::try_from(offset).expect("the fixture offset fits in usize")
-+                };
-+                let first_edge_offset = chunk_offset(b"EDGE");
-+                let date_offset = chunk_offset(b"CDAT") + octopus.0 as usize * (hash_len + 16) + hash_len + 12;
-                 // The last edge of a commit, pointing to a commit position that is far out of range.
-                 data[first_edge_offset..][..4].copy_from_slice(&0x80ff_ffff_u32.to_be_bytes());
-+                data[date_offset..][..4].copy_from_slice(&1_700_000_650_u32.to_be_bytes());
-                 // Replace Git's read-only file rather than changing a live mapping.
-                 let replacement = graph_path.with_file_name("corrupt-commit-graph");
-                 std::fs::write(&replacement, data)?;
-@@ -613,24 +623,46 @@ fn corrupt_commit_graph_parents_are_read_from_the_odb() -> gix_testtools::TestRe
-                 first_only,
-                 "only a walk that needs the unreadable edge must fall back to the object database"
-             );
-+            assert_eq!(
-+                actual.iter().all(|info| info.generation.is_none()),
-+                !first_only,
-+                "after fallback, returned metadata comes from the object database"
-+            );
-+            assert_eq!(
-+                actual[0].commit_time,
-+                Some(if first_only { 1_700_000_650 } else { 1_700_000_600 }),
-+                "the merge uses its object timestamp once the graph is discarded"
-+            );
-             assert_eq!(
-                 actual[0].parent_ids.as_slice(),
-                 &all_parents[..if first_only { 1 } else { 3 }],
-                 "--{order} --{parent_mode}: the merge reports the requested parents in order"
-             );
-         }
-     }
-+    let mut selected = std::collections::HashSet::new();
-     let late_fallback = topo::Builder::from_iters(&odb, [commits["left"], commits["right"]], None::<Vec<ObjectId>>)
-         .sorting(topo::Sorting::TopoOrder)
-         .with_commit_graph(Some(graph))
-+        .with_predicate(|id| {
-+            assert!(selected.insert(id.to_owned()), "fallback reuses the predicate decision");
-+            true
-+        })
-         .build()?
--        .map(|info| info.map(|info| info.id))
-         .collect::<gix_error::Result<Vec<_>>>()?;
-     assert_eq!(
--        late_fallback,
-+        late_fallback.iter().map(|info| info.id).collect::<Vec<_>>(),
-         rev_list_baseline(&repo_dir, "late-fallback")?,
-         "a fallback on one branch must count outstanding children on the other before emitting their common root"
-     );
-+    let octopus = late_fallback
-+        .iter()
-+        .position(|
-```
-
----
-
-### Incident Patch 2: `34be18fb` (2026-12-06)
-**Commit Message**: change(gix-traverse)!: require `Visit::should_visit_entry`
-
-<!-- agent -->
-Breadth-first and depth-first tree traversals ask `Visit` delegates
-whether to visit an entry before tracking its path. A delegate can skip
-an entry and its subtree by returning `false`. Implementors must supply
-`should_visit_entry` and can return `true` to visit every entry.
-
-`gix rev list` uses the predicate to reject objects it has already seen
-before assembling their paths. This keeps the first encountered path
-and preserves interrupt handling. The remaining in-tree delegates
-explicitly accept every entry in the pre-visit check.
-
-Assisted-by: GPT 6.2 Sol
-Co-authored-by: GPT 6.2 Astra <[REDACTED_EMAIL]>
-
-**File**: `gitoxide-core/src/repository/revision/list.rs` (modified, +4/-3)
-```diff
-@@ -341,6 +341,10 @@ mod objects {
-     }
- 
-     impl<W: Write> Visit for Visitor<'_, W> {
-+        fn should_visit_entry(&mut self, entry: &EntryRef<'_>) -> bool {
-+            !entry.mode.is_commit() && (!self.seen.contains(entry.oid) || gix::interrupt::is_triggered())
-+        }
-+
-         fn pop_back_tracked_path_and_set_current(&mut self) {
-             self.path.pop_back_tracked_path_and_set_current();
-         }
-@@ -360,9 +364,6 @@ mod objects {
-             self.visit(entry, Kind::Tree)
-         }
-         fn visit_nontree(&mut self, entry: &EntryRef<'_>) -> Action {
--            if entry.mode.is_commit() {
--                return ControlFlow::Continue(false);
--            }
-             self.visit(entry, Kind::Blob)
-         }
-     }
-```
-
-**File**: `gitoxide-core/src/repository/tree.rs` (modified, +4/-0)
-```diff
-@@ -72,6 +72,10 @@ mod entries {
-     }
- 
-     impl gix::traverse::tree::Visit for Traverse<'_, '_> {
-+        fn should_visit_entry(&mut self, _entry: &EntryRef<'_>) -> bool {
-+            true
-+        }
-+
-         fn pop_back_tracked_path_and_set_current(&mut self) {
-             self.path = self.path_deque.pop_back().unwrap_or_default();
-         }
-```
-
-**File**: `gix-diff/src/tree_with_rewrites/function.rs` (modified, +4/-0)
-```diff
-@@ -236,6 +236,10 @@ mod tree_to_changes {
-     }
- 
-     impl gix_traverse::tree::Visit for Delegate<'_> {
-+        fn should_visit_entry(&mut self, _entry: &EntryRef<'_>) -> bool {
-+            true
-+        }
-+
-         fn pop_back_tracked_path_and_set_current(&mut self) {
-             self.recorder.pop_back_tracked_path_and_set_current();
-         }
-```
-
-**File**: `gix-index/src/init.rs` (modified, +4/-0)
-```diff
-@@ -174,6 +174,10 @@ pub mod from_tree {
-     }
- 
-     impl Visit for CollectEntries {
-+        fn should_visit_entry(&mut self, _entry: &gix_object::tree::EntryRef<'_>) -> bool {
-+            true
-+        }
-+
-         fn pop_back_tracked_path_and_set_current(&mut self) {
-             self.path = self.path_deque.pop_back().unwrap_or_default();
-         }
-```
-
-**File**: `gix-pack/src/data/output/count/objects/tree.rs` (modified, +4/-0)
-```diff
-@@ -94,6 +94,10 @@ pub mod traverse {
-     where
-         H: InsertImmutable,
-     {
-+        fn should_visit_entry(&mut self, _entry: &EntryRef<'_>) -> bool {
-+            true
-+        }
-+
-         fn pop_back_tracked_path_and_set_current(&mut self) {}
- 
-         fn pop_front_tracked_path_and_set_current(&mut self) {}
-```
-
-**File**: `gix-traverse/src/tree/breadthfirst.rs` (modified, +3/-0)
-```diff
-@@ -57,6 +57,9 @@ pub(super) mod function {
-         loop {
-             for entry in tree {
-                 let entry = entry.or_raise(|| gix_error::corruption("A tree could not be decoded during traversal"))?;
-+                if !delegate.should_visit_entry(&entry) {
-+                    continue;
-+                }
-                 if entry.mode.is_tree() {
-                     delegate.push_path_component(entry.filename);
-                     let action = delegate.visit_tree(&entry);
-```
-
-**File**: `gix-traverse/src/tree/depthfirst.rs` (modified, +3/-0)
-```diff
-@@ -71,6 +71,9 @@ pub(super) mod function {
-                     delegate.pop_back_tracked_path_and_set_current();
-                     while let Some(entry) = iter.next() {
-                         let entry = entry.or_raise(|| corruption("A tree could not be decoded during traversal"))?;
-+                        if !delegate.should_visit_entry(&entry) {
-+                            continue;
-+                        }
-                         if entry.mode.is_tree() {
-                             delegate.push_path_component(entry.filename);
-                             let res = delegate.visit_tree(&entry);
-```
-
-**File**: `gix-traverse/src/tree/mod.rs` (modified, +3/-0)
-```diff
-@@ -5,6 +5,9 @@ use gix_object::bstr::{BStr, BString};
- /// A trait to allow responding to a traversal designed to observe all entries in a tree, recursively while keeping track of
- /// paths if desired.
- pub trait Visit {
-+    /// Return `false` to skip an entry and its subtree before tracking its path, or `true` to visit it.
-+    fn should_visit_entry(&mut self, entry: &gix_object::tree::EntryRef<'_>) -> bool;
-+
-     /// Sets the full path in the back of the queue so future calls to push and pop components affect it instead.
-     ///
-     /// Note that the first call is made without an accompanying call to [`Self::push_back_tracked_path_component()`]
-```
-
----
-
-### Incident Patch 3: `6d02bc1e` (2026-12-06)
-**Commit Message**: Review corrected-date walks and document the old Git truncation bug
-
-- [P2] Fall back when older Git wrote nonmonotonic corrected dates — gix-revision/src/merge_base/function.rs:299-303
-  Older Git versions, including Apple Git 2.54, could truncate corrected dates above `u32::MAX` when computing a child's date. Those caches still advertise `GDA2`. On one such cache, the patch rejected a direct ancestor, counted a shared commit as exclusive, and yielded a parent before its child; the prior topological-level walks got all three right. Detect affected caches before using their dates as bounds and fall back to topological levels, preserving older-cache compatibility.
-
-  Resolution: Leave affected commit-graphs unsupported, matching Git’s normal read path. A likely uncommon legacy cache does not justify the extra code or the cost of scanning every v2 graph on first use. Affected caches can be discarded and rebuilt with a fixed Git without changing repository history. Keep this test as an ignored reproducer.
-
-- [P2] Check the remaining parents before returning ancestry success — gix-revision/src/merge_base/function.rs:446-447
-  For an uncached merge whose first parent is the queried ance
-
-**File**: `gix-revision/src/ahead_behind_counts.rs` (modified, +49/-10)
-```diff
-@@ -22,6 +22,8 @@ pub(crate) mod function {
-         },
-     };
- 
-+    const BOTH: Flags = Flags::COMMIT1.union(Flags::COMMIT2);
-+
-     /// Count commits reachable exclusively from `tip_commit_id` or `base_commit_id`, matching
-     /// `git rev-list --left-right --count tip...base`. Equal commits return zero for both counts.
-     /// All input commits must exist. Missing parents are treated as the end of the available history.
-@@ -31,8 +33,8 @@ pub(crate) mod function {
-     /// Reuse `graph` to retain cached commits between calls. Its flags are automatically cleared.
-     /// With nonzero, unsaturated commit-graph generations, traversal stops once only shared history remains.
-     /// Otherwise, the walk may visit all available ancestors to account for colors arriving at already visited commits.
--    /// Like in Git, the generation is the corrected commit date if all layers of the commit-graph have it, which limits
--    /// the walk to recent history, or the topological level otherwise.
-+    /// The walk uses corrected commit dates if every commit-graph layer provides them, and topological levels otherwise.
-+    /// When using corrected dates, it can defer shared commits whose topological levels are too low to reach the next exclusive commit.
-     /// Exact counts can require substantially more traversal than [`is_ancestor()`](crate::merge_base::is_ancestor()).
-     pub fn ahead_behind_counts(
-         tip_commit_id: ObjectId,
-@@ -47,8 +49,12 @@ pub(crate) mod function {
- 
-         graph.reset_commit_data(drop);
-         let kind = GenerationKind::from_graph(graph);
--        let both = Flags::COMMIT1 | Flags::COMMIT2;
-+        let bound_shared_history = matches!(kind, GenerationKind::CorrectedCommitDate)
-+            && graph
-+                .commit_graph()
-+                .is_some_and(gix_commitgraph::Graph::generation_numbers_available);
-         let mut queue = PriorityQueue::new();
-+        let mut deferred_shared = PriorityQueue::new();
-         let mut pending_exclusive = 2;
-         let mut pending_outside_commit_graph = 0;
-         let mut unreliable_generations = false;
-@@ -63,13 +69,18 @@ pub(crate) mod function {
- 
-         // Commits outside the commit-graph sort first; zero or saturated generations can violate parent ordering.
-         while pending_exclusive != 0 || pending_outside_commit_graph != 0 || unreliable_generations {
--            let Some((info, commit_id)) = queue.pop() else {
-+            let next = if bound_shared_history {
-+                pop_with_topological_bound(&mut queue, &mut deferred_shared, graph)
-+            } else {
-+                queue.pop_value()
-+            };
-+            let Some(commit_id) = next else {
-                 break;
-             };
--            pending_outside_commit_graph -= usize::from(info.is_outside_commit_graph());
-             let commit = graph.get_mut(&commit_id).expect("everything queued is in graph");
--            let colors = commit.data & both;
--            pending_exclusive -= usize::from(colors != both);
-+            pending_outside_commit_graph -= usize::from(commit.generation.is_none());
-+            let colors = commit.data & BOTH;
-+            pending_exclusive -= usize::from(colors != BOTH);
-             commit.data.remove(Flags::ENQUEUED);
-             for parent_commit_id in commit.parents.clone() {
-                 graph
-@@ -80,14 +91,14 @@ pub(crate) mod function {
-                         let info = GenThenTime::new(parent, kind);
-                         unreliable_generations |= !info.has_reliable_generation() && !info.is_outside_commit_graph();
-                         if parent.data.contains(Flags::ENQUEUED) {
--                            pending_exclusive -= usize::from((parent.data & both) != both);
-+                            pending_exclusive -= usize::from(!parent.data.contains(BOTH));
-                         } else {
-                             pending_outside_commit_graph += usize::from(info.is_outside_commit_graph());
-                             queue.insert(info, parent_commit_id);
-                             parent.data |= Flags::ENQUEUED;
-                         }
-                         parent.data |= colors;
--                        pending_exclusive += usize::from((parent.data & both) != both);
-+                        pending_exclusive += usize::from(!parent.data.contains(BOTH));
-                     })
-                     .or_raise(|| message("could not insert parent commit into graph for ahead/behind traversal"))?;
-             }
-@@ -96,10 +107,38 @@ pub(crate) mod function {
-         // Date ordering can revisit commits, so count only after their colors have settled.
-         let mut counts = Outcome::default();
-         graph.reset_commit_data(|flags| {
--            let colors = flags & both;
-+            let colors = flags & BOTH;
-             counts.ahead += usize::from(colors == Flags::COMMIT1);
-             counts.behind += usize::from(colors == Flags::COMMIT2);
-         });
-         Ok(
-```
-
-**File**: `gix-revision/src/merge_base/function.rs` (modified, +9/-7)
-```diff
-@@ -65,7 +65,7 @@ pub fn merge_base(
- /// generation of `ancestor_commit_id` stops the walk once only commits with a lower generation remain.
- /// Like in Git, generations are corrected commit dates if all layers of the commit-graph have them, which limits the walk
- /// to recent history, and topological levels otherwise. The latter still rule out commits if the former can't.
--/// In any case, the walk stops once `ancestor_commit_id` is reached.
-+/// Once the walk finds `ancestor_commit_id` among a commit's parents, it validates that full parent list before stopping.
- pub fn is_ancestor(
-     ancestor_commit_id: ObjectId,
-     descendant_commit_id: ObjectId,
-@@ -367,9 +367,9 @@ enum PaintMode {
- }
- 
- /// Paint the histories of `first` and `others` in their own color and return the merge-base candidates found on the way.
--/// In ancestor mode, only find out if `first` is an ancestor of one of the `others`: all parents must exist,
--/// commits with a lower reliable generation than `first` are skipped as they can't reach it, and the walk stops once
--/// it is reached. The returned candidates are incomplete then.
-+/// In ancestor mode, skip commits with a lower reliable generation than `first`. The parents of each processed
-+/// commit must exist. If one is `first` and was reached from the `others`, stop after checking the full parent list.
-+/// The returned candidates are incomplete then.
- fn paint_down_to_common(
-     first: ObjectId,
-     others: &[ObjectId],
-@@ -431,6 +431,7 @@ fn paint_down_to_common(
-             flags_without_result |= Flags::STALE;
-         }
- 
-+        let mut found_ancestor = false;
-         for parent_id in commit.parents.clone() {
-             let parent = graph
-                 .get_or_insert_full_commit(parent_id, |parent| {
-@@ -443,11 +444,12 @@ fn paint_down_to_common(
-                 parent.ok_or_raise(|| {
-                     message!("Parent commit {parent_id} could not be found for ancestry traversal").not_found()
-                 })?;
--                if parent_id == first && flags_without_result.contains(Flags::COMMIT2) {
--                    return Ok(out);
+-
+-    fn proxy_auth(&self, dst: &Uri, headers: &mut HeaderMap) {
+-        if !self.inner.proxies_maybe_http_auth {
+-            return;
+-        }
+-
+-        // Only set the header here if the destination scheme is 'http',
+-        // since otherwise, the header will be included in the CONNECT tunnel
+-        // request instead.
+-        if dst.scheme() != Some(&Scheme::HTTP) {
+-            return;
+-        }
+-
+-        if headers.contains_key(PROXY_AUTHORIZATION) {
+-            return;
+-        }
+-
+-        for proxy in self.inner.proxies.iter() {
+-            if let Some(proxy) = proxy.intercept(dst) {
+-                if let Some(header) = proxy.http_non_tunnel_basic_auth() {
+-                    headers.insert(PROXY_AUTHORIZATION, header);
 -                }
-+                found_ancestor |= parent_id == first && flags_without_result.contains(Flags::COMMIT2);
+-                // Use only the first matching proxy, as the connector does.
+-                break;
+-            }
+-        }
+-    }
+-
+-    fn proxy_custom_headers(&self, dst: &Uri, headers: &mut HeaderMap) {
+-        if !self.inner.proxies_maybe_http_custom_headers {
+-            return;
+-        }
+-
+-        if dst.scheme() != Some(&Scheme::HTTP) {
+-            return;
+-        }
+-
+-        for proxy in self.inner.proxies.iter() {
+-            if let Some(proxy) = proxy.intercept(dst) {
+-                if let Some(iter) = proxy.http_non_tunnel_custom_headers() {
+-                    iter.iter().for_each(|(key, value)| {
+-                        headers.insert(key, value.clone());
+-                    });
+-                }
+-                // Use only the first matching proxy, as the connector does.
+-                break;
+-            }
+-        }
+-    }
+ }
+ 
+ impl fmt::Debug for Client {
+@@ -3211,8 +3151,6 @@ struct ClientRef {
+     total_timeout: RequestConfig<TotalTimeout>,
+     read_timeout: Option<Duration>,
+     proxies: Arc<Vec<ProxyMatcher>>,
+-    proxies_maybe_http_auth: bool,
+-    proxies_maybe_http_custom_headers: bool,
+     https_only: bool,
+     redirect_policy_desc: Option<String>,
+ }
+```
+
+**File**: `gix-reqwest/src/redirect.rs` (modified, +107/-13)
+```diff
+@@ -8,7 +8,7 @@ use std::fmt;
+ use std::{error::Error as StdError, sync::Arc};
+ 
+ use crate::header::{AUTHORIZATION, COOKIE, PROXY_AUTHORIZATION, REFERER, WWW_AUTHENTICATE};
+-use http::{HeaderMap, HeaderValue};
++use http::{HeaderMap, HeaderName, HeaderValue};
+ use hyper::StatusCode;
+ 
+ use crate::{async_impl, proxy::Matcher as ProxyMatcher, Url};
+@@ -271,16 +271,26 @@ impl StdError for TooManyRedirects {}
+ pub(crate) struct TowerRedirectPolicy {
+     policy: Arc<Policy>,
+     proxies: Arc<Vec<ProxyMatcher>>,
++    proxies_maybe_http_headers: bool,
++    // Origin values replaced by the actual proxy selected for the preceding hop.
++    proxy_headers: Vec<(HeaderName, Vec<HeaderValue>)>,
++    payload_headers_removed: bool,
+     referer: bool,
+     urls: Vec<Url>,
+     https_only: bool,
+ }
+ 
+ impl TowerRedirectPolicy {
+     pub(crate) fn new(policy: Policy, proxies: Arc<Vec<ProxyMatcher>>) -> Self {
++        let proxies_maybe_http_headers = proxies
++            .iter()
++            .any(|proxy| proxy.maybe_has_http_auth() || proxy.maybe_has_http_custom_headers());
+         Self {
+             policy: Arc::new(policy),
+             proxies,
++            proxies_maybe_http_headers,
++            proxy_headers: Vec::new(),
++            payload_headers_removed: false,
+             referer: false,
+             urls: Vec::new(),
+             https_only: false,
+@@ -334,6 +344,13 @@ impl TowerPolicy<async_impl::body::Body, crate::Error> for TowerRedirectPolicy {
+                         next_url,
+                     ));
+                 }
++                // Tower removes payload headers when a redirect drops the body.
++                // Keep both saved origin values and new proxy overlays from restoring them.
++                self.payload_headers_removed |= attempt.status() == StatusCode::SEE_OTHER
++                    || (matches!(
++                        attempt.status(),
++                        StatusCode::MOVED_PERMANENTLY | StatusCode::FOUND
++                    ) && attempt.previous_method() == http::Method::POST);
+                 Ok(TowerAction::Follow)
              }
-         }
-+        if found_ancestor {
-+            break;
-+        }
-     }
+             ActionKind::Stop => Ok(TowerAction::Stop),
+@@ -343,20 +360,47 @@ impl TowerPolicy<async_impl::body::Body, crate::Error> for TowerRedirectPolicy {
  
-     Ok(out)
-```
-
-**File**: `gix-revision/tests/fixtures/make_ancestor_missing_parent_repo.sh` (modified, +4/-1)
-```diff
-@@ -8,12 +8,15 @@ tree_id=$(git mktree </dev/null)
- base_commit_id=$(printf 'base\n' | git commit-tree "$tree_id")
- parent_commit_id=$(printf 'parent\n' | git commit-tree "$tree_id" -p "$base_commit_id")
- tip_commit_id=$(printf 'tip\n' | git commit-tree "$tree_id" -p "$parent_commit_id")
-+# This merge reaches base directly, but its second parent will be missing.
-+merge_commit_id=$(printf 'merge\n' | git commit-tree "$tree_id" -p "$base_commit_id" -p "$parent_commit_id")
- git update-ref refs/tags/base "$base_commit_id"
- git update-ref refs/tags/parent "$parent_commit_id"
- git update-ref refs/tags/tip "$tip_commit_id"
-+git update-ref refs/tags/merge "$merge_commit_id"
- rm ".git/objects/${parent_commit_id:0:2}/${parent_commit_id:2}"
- 
--for direction in base-tip tip-base; do
-+for direction in base-tip tip-base base-merge; do
-   ancestor=${direction%-*}
-   descendant=${direction#*-}
-   status=0
-```
-
-**File**: `gix-revision/tests/fixtures/make_merge_base_repo_with_corrected_dates.sh` (modified, +5/-3)
-```diff
-@@ -13,7 +13,8 @@ set -eu -o pipefail
- # The topological generations of the side branch are low, so walks that are limited or ordered by them have to
- # go far down the mainline once they see the side branch. Its corrected commit dates are high though, which
- # keeps such walks at the top of the history.
--# `m20` continues the mainline after the side branch was created, without merging it.
-+# `m20` continues the old mainline without merging the side branch.
-+# `merge-m20` merges it with s3, making `m20` the only difference in ancestry between the two merges.
- # `past` is older than all other commits, but its parent `future` raises its corrected commit date so much
- # that the offset to its own date needs the overflow chunk of the commit-graph.
- # The `uncached*` commits are created after writing the commit-graphs, so they are never part of them.
-@@ -41,10 +42,11 @@ commit 1001 s1 s0
- commit 1002 s2 s1
- commit 1003 s3 s2
- commit 1010 alt s1
--commit 1100 m20 m19
-+commit 20 m20 m19
- commit 1500 merge1 m19 s1
- commit 2000 merge m19 s3
- commit 2001 top merge
-+commit 2002 merge-m20 m20 s3
- commit 2010 A m19 s3
- commit 2011 B s3 m19
- commit 3000000000 future s3
-@@ -82,7 +84,7 @@ function baseline () {
-   echo
- }
- 
--commits="m0 m19 m20 s1 s3 alt merge1 merge top A B past uncached1 uncached2"
-+commits="m0 m19 m20 s1 s3 alt merge1 merge merge-m20 top A B past uncached1 uncached2"
- for first in $commits; do
-   for second in $commits; do
-     baseline "$first" "$second"
-```
-
-**File**: `gix-revision/tests/revision/merge_base/corrected_dates.rs` (modified, +16/-0)
-```diff
-@@ -138,6 +138,22 @@ fn recent_commits_do_not_walk_old_history() -> TestResult {
-              and is visited first unless ordered by corrected commit date"
-         );
- 
-+        let mut graph = new_graph();
-+        assert_eq!(
-+            ahead_behind_counts(
-+                tag_commit_id(&root, "merge")?,
-+                tag_commit_id(&root, "merge-m20")?,
-+                &mut graph
-+            )?,
-+            Outcome { ahead: 1, behind: 2 },
-+            "each merge is exclusive and merge-m20 adds m20"
-+        );
-+        assert_eq!(
-+            graph.len(),
-+            5,
-+            "{graph_name}: the shared s3 has a higher corrected date than m20, but its level is too low to reach m20"
-+        );
-+
-         let mut graph = new_graph();
-         assert_eq!(
-             merge_base(tag_commit_id(&root, "A")?, &[tag_commit_id(&root, "B")?], &mut graph)?,
-```
-
-**File**: `gix-revision/tests/revision/merge_base/is_ancestor.rs` (modified, +17/-0)
-```diff
-@@ -216,5 +216,22 @@ fn missing_parents_are_errors_unless_the_graph_represents_a_shallow_boundary() -
-             "callers can represent intentional shallow roots by clearing their parents"
-         );
-     }
-+    let merge_commit_id = tag_commit_id(&root, "merge")?;
-+    assert_eq!(
-+        std::fs::read_to_string(root.join("base-merge.status"))?.trim(),
-+        "128",
-+        "Git fails when a later parent is missing"
-+    );
-+    let mut graph = gix_revision::Graph::new(&odb, None);
-+    let err =
-+        is_ancestor(base_commit_id, merge_commit_id, &mut graph).expect_err("the merge's second parent is missing");
-+    assert!(
-+        err.is_not_found(),
-+        "the missing parent retains its not-found classification"
-+    );
-+    assert!(
-+        err.to_string().contains(&parent_commit_id.to_string()),
-+        "the error identifies the missing parent"
-+    );
-     Ok(())
- }
-```
-
-**File**: `gix/tests/fixtures/make_nonmonotonic_commit_graph.sh` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+#!/usr/bin/env bash
-+set -eu -o pipefail
-+
-+# Older Git truncates the corrected date of "future" (2^32) when calculating
-+# the date of "child". The edge crosses a split commit-graph layer boundary.
-+# With the resulting dates, "root" sorts ahead of "child" as well.
-+git init -q
-+commit() {
-+  GIT_AUTHOR_DATE="@$1 +0000" GIT_COMMITTER_DATE="@$1 +0000" git commit -qm "$2" --allow-empty
-+  # Older 32-bit Git formats the commit date even when creating a lightweight tag.
-+  git update-ref "refs/tags/$2" HEAD
-+}
-+commit 3100000000 root
-+commit 4294967296 future
-+git -c commitGraph.generationVersion=2 commit-graph write --reachable --split=no-merge
-+commit 3000000000 child
-+commit 3000000001 tip
-+
-+# Record Git's answers from the objects before installing the affected graph.
-+git -c core.commitGraph=false merge-base --is-ancestor future child
-+printf '%s %s 0 ' "$(git rev-parse child)" "$(git rev-parse future)" >.git/history.baseline
-+git -c core.commitGraph=false rev-list --left-right --count child...future >>.git/history.baseline
-+git -c core.commitGraph=false rev-list --topo-order future tip >.git/topo.baseline
-+
-+git -c commitGraph.generationVersion=2 commit-graph write --reachable --split=no-merge
-```
-
-**File**: `gix/tests/gix/repository/revision.rs` (modified, +85/-0)
-```diff
-@@ -446,6 +446,91 @@ fn ahead_behind_counts_match_git() -> TestResult {
-     Ok(())
- }
- 
-+#[test]
-+#[ignore = "commit-graphs with corrected dates truncated by older Git are unsupported"]
-+fn nonmonotonic_corrected_dates_fall_back_to_topological_generations() -> TestResult {
-+    use gix::revision::walk::Sorting;
-+
-+    let (path, ()) =
-+        gix_testtools::scripted_fixture_read_only_with_post("make_nonmonotonic_commit_graph.sh", 3, |fixture| {
-+            if let gix_testtools::FixtureState::Uninitialized(path) = fixture {
-+                let repo = gix::open_opts(path, crate::util::restricted())?;
-+                let graph = repo.commit_graph()?;
-+                let split_dir = repo.objects.store_ref().path().join("info/commit-graphs");
-+                let chain_path = split_dir.join("commit-graph-chain");
-+                let chain = std::fs::read_to_string(&chain_path)?;
-+                let mut layers = chain.lines();
-+                let base = layers.next().expect("Git wrote a base layer");
-+                let layer = layers.next().expect("Git wrote a layer above the base");
-+                let base_graph = gix_commitgraph::Graph::from_file(
-+                    &split_dir.join(format!("graph-{base}.graph")),
-+                    repo.object_hash(),
-+                )?;
-+                assert!(
-+                    base_graph.corrected_commit_dates_available(),
-+                    "a valid layer can use dates above u32::MAX"
-+                );
-+                let graph_path = split_dir.join(format!("graph-{layer}.graph"));
-+                let mut data = std::fs::read(&graph_path)?;
-+                let generation_data = data[8..][..usize::from(data[6]) * 12]
-+                    .as_chunks::<12>()
-+                    .0
-+                    .iter()
-+                    .find(|entry| &entry[..4] == b"GDA2")
-+                    .expect("Git wrote corrected commit dates");
-+                let start = usize::try_from(u64::from_be_bytes(generation_data[4..].try_into()?))?;
-+                // Force the dates an affected Git writes, even when the fixture runs with fixed Git.
-+                for name in ["child", "tip"] {
-+                    let commit = graph
-+                        .commit_by_id(repo.rev_parse_single(name)?)
-+                        .expect("commit is cached");
-+                    data[start + commit.position().0 as usize * 4..][..4].fill(0);
-+                }
-+                let trailer_offset = data.len() - repo.object_hash().len_in_bytes();
-+                let (contents, trailer) = data.split_at_mut(trailer_offset);
-+                let mut hasher = gix_hash::hasher(repo.object_hash());
-+                hasher.update(contents);
-+                let checksum = hasher.try_finalize()?;
-+                trailer.copy_from_slice(checksum.as_slice());
-+                if checksum != layer {
-+                    std::fs::write(split_dir.join(format!("graph-{checksum}.graph")), data)?;
-+                    let replacement = split_dir.join("new-chain");
-+                    std::fs::write(&replacement, format!("{base}\n{checksum}\n"))?;
-+                    gix_testtools::rename(replacement, chain_path)?;
+     fn on_request(&mut self, req: &mut http::Request<async_impl::body::Body>) {
+         if let Ok(next_url) = Url::parse(&req.uri().to_string()) {
+-            let cross_host = remove_sensitive_headers(req.headers_mut(), &next_url, &self.urls);
+-            if cross_host && req.uri().scheme_str() == Some("http") {
+-                for proxy in self.proxies.iter() {
+-                    if let Some(proxy) = proxy.intercept(req.uri()) {
+-                        let header = proxy
+-                            .http_non_tunnel_custom_headers()
+-                            .and_then(|headers| headers.get(PROXY_AUTHORIZATION).cloned())
+-                            .or_else(|| proxy.http_non_tunnel_basic_auth());
+-                        if let Some(header) = header {
+-                            req.headers_mut().insert(PROXY_AUTHORIZATION, header);
++            // Undo the preceding proxy's overlay before filtering origin credentials.
++            // Headers already removed by Tower (for example on POST -> GET) stay removed.
++            for (name, values) in self.proxy_headers.drain(..) {
++                if req.headers_mut().remove(&name).is_some() {
++                    for value in values {
++                        req.headers_mut().append(name.clone(), value);
++                    }
 +                }
 +            }
-+            Ok(())
-+        })?;
-+    let repo = gix::open_opts(path, crate::util::restricted())?;
-+    let mut graph = repo.revision_graph()?;
-+    assert!(
-+        graph.commit_graph().is_some(),
-+        "the revision walks use the split commit-graph"
-+    );
-+    assert_history_queries_match_git(&repo, &mut graph, "history.baseline")?;
++            remove_sensitive_headers(req.headers_mut(), &next_url, &self.urls);
++            if self.proxies_maybe_http_headers && req.uri().scheme_str() == Some("http") {
++                if let Some(proxy) = self
++                    .proxies
++                    .iter()
++                    .find_map(|proxy| proxy.intercept(req.uri()))
++                {
++                    let mut headers = proxy.http_non_tunnel_custom_headers().unwrap_or_default();
++                    if !req.headers().contains_key(PROXY_AUTHORIZATION)
++                        && !headers.contains_key(PROXY_AUTHORIZATION)
++                    {
++                        if let Some(header) = proxy.http_non_tunnel_basic_auth() {
++                            headers.insert(PROXY_AUTHORIZATION, header);
+                         }
+-                        // Use only the first matching proxy, as the connector does.
+-                        break;
+                     }
++                    if self.payload_headers_removed {
++                        for name in [
++                            "content-type",
++                            "content-length",
++                            "content-encoding",
++                            "transfer-encoding",
++                        ] {
++                            headers.remove(name);
++                        }
++                    }
++                    for na
+```
+
+**File**: `gix-reqwest/tests/proxy.rs` (modified, +291/-0)
+```diff
+@@ -816,3 +816,294 @@ async fn connect_tunnel_tls_info_is_reported_when_enabled() {
+         }
+     }
+ }
 +
-+    let expected = std::fs::read_to_string(repo.git_dir().join("topo.baseline"))?;
-+    for sorting in [Sorting::TopoOrder, Sorting::DateOrder] {
-+        let actual = repo
-+            .rev_walk([repo.rev_parse_single("future")?, repo.rev_parse_single("tip")?])
-+            .sorting(sorting)
-+            .all()?
-+            .map(|info| {
-+                info.map(|info| {
-+                    assert!(info.generation.is_some(), "the walk still reads from the commit-graph");
-+                    info.id.to_string()
-+                })
++#[tokio::test]
++async fn redirect_scopes_custom_proxy_headers_and_restores_origin_values() {
++    let direct = server::http(|req| async move {
++        assert!(!req.headers().contains_key("x-proxy-token"));
++        assert!(!req.headers().contains_key("x-first-proxy"));
++        assert!(!req.headers().contains_key("authorization"));
++        let values: Vec<_> = req.headers().get_all("x-shared").iter().collect();
++        assert_eq!(values, ["origin-first", "origin-second"]);
++        http::Response::default()
++    });
++    let direct_url = format!("http://{}/end", direct.addr());
++    let second = server::http(move |req| {
++        let direct_url = direct_url.clone();
++        async move {
++            assert_eq!(req.headers()["x-proxy-token"], "second");
++            assert!(!req.headers().contains_key("x-first-proxy"));
++            assert!(!req.headers().contains_key("authorization"));
++            let values: Vec<_> = req.headers().get_all("x-shared").iter().collect();
++            assert_eq!(values, ["origin-first", "origin-second"]);
++            let destination = if req.uri().path() == "/next" {
++                "http://second.invalid/same".to_owned()
++            } else {
++                assert_eq!(req.uri().path(), "/same");
++                direct_url
++            };
++            http::Response::builder()
++                .status(302)
++                .header("location", destination)
++                .body(gix_reqwest::Body::default())
++                .unwrap()
++        }
++    });
++    let first = server::http(|req| async move {
++        assert_eq!(req.headers()["x-proxy-token"], "first");
++        assert_eq!(req.headers()["x-first-proxy"], "secret");
++        assert_eq!(req.headers()["x-shared"], "proxy-override");
++        assert_eq!(req.headers()["authorization"], "proxy-authorization");
++        http::Response::builder()
++            .status(302)
++            .header("location", "http://second.invalid/next")
++            .body(gix_reqwest::Body::default())
++            .unwrap()
++    });
++    let first_url = format!("http://{}", first.addr());
++    let mut first_headers = gix_reqwest::header::HeaderMap::new();
++    first_headers.insert("x-proxy-token", "first".parse().unwrap());
++    first_headers.insert("x-first-proxy", "secret".parse().unwrap());
++    first_headers.insert("x-shared", "proxy-override".parse().unwrap());
++    first_headers.insert("authorization", "proxy-authorization".parse().unwrap());
++    let mut second_headers = gix_reqwest::header::HeaderMap::new();
++    second_headers.insert("x-proxy-token", "second".parse().unwrap());
++    let client = gix_reqwest::Client::builder()
++        .no_proxy()
++        .proxy(
++            gix_reqwest::Proxy::custom(move |url| {
++                (url.host_str() == Some("first.invalid")).then(|| first_url.clone())
 +            })
-+            .collect::<gix::Result<Vec<_>>>()?;
-+        assert_eq!(
-+            actual,
-+            expected.lines().collect::<Vec<_>>(),
-+            "{sorting:?} yields children before parents"
-+        );
-+    }
-+    Ok(())
++            .headers(first_headers),
++        )
++        .proxy(
++            gix_reqwest::Proxy::http(format!("http://{}", second.addr()))
++                .unwrap()
++                .headers(second_headers)
++                .no_proxy(gix_reqwest::NoProxy::from_string("127.0.0.1")),
++        )
++        .timeout(std::time::Duration::from_secs(5))
++        .build()
++        .unwrap();
++    let mut headers = gix_reqwest::header::HeaderMap::new();
++    headers.append("x-shared", "origin-first".parse().unwrap());
++    let mut sensitive = gix_reqwest::header::HeaderValue::from_static("origin-second");
++    sensitive.set_sensitive(true);
++    headers.append("x-shared", sensitive);
++    headers.insert("authorization", "origin-authorization".parse().unwrap());
++    client
++        .get("http://first.invalid/start")
++        .headers(headers)
++        .send()
++        .await
++        .unwrap();
 +}
 +
- #[test]
- fn shallow_boundaries_stop_ancestry_and_counting_like_git() -> TestResult {
-     let repo = revision_query_repo("shallow")?;
++#[tokio::test]
++async fn same_authority_redirect_removes_headers_from_previous_proxy() {
++    use std::sync::{
++        atomic::{AtomicBool, Ordering},
++        Arc,
++    };
++    let use_proxy = Arc::new(AtomicBool::new(true));
++    let callback = use_proxy.clone();
++    let direct = server::http(|req| async move {
++        assert_eq!(req.uri().path(), "/end");
++        assert!(!req.headers().contains_key("x-proxy-token"));
++        assert!(!req.headers().contains_key("proxy-authorization"));
++        assert_eq!(req.headers()["authorization"], "origin-secret");
++        http::Response::default()
++    });
++    let proxy = server::http(move |req| {
++        let use_proxy = use_proxy.clone();
++        async move {
++            assert_eq!(req.headers()["x-proxy-token"], "secret");
++            assert_eq!(req.headers()["proxy-authorization"], "Basic dXNlcjpwYXNz");
++            assert_eq!(req.headers()["authorization"], "origin-secret");
++            use_proxy.store(false, Ordering::SeqCst);
++            http::Response::builder()
++                .status(302)
++                .header("location", "/end")
++                .heade
+```
+
+---
+
+### Incident Patch 2: `d0e5a138` (2026-11-16)
+**Commit Message**: change(gix-reqwest)!: require Rust 1.88 for WASM streaming
+
+<!-- agent -->
+The maintained fork inherited older optional WASM and test dependency
+ranges from `reqwest`. Byron requested bringing its direct dependencies up
+to their latest stable releases. Update those ranges and the selected
+lockfile entries, removing duplicate older compression and logging packages.
+
+The resulting direct versions are:
+
+- `rustls-pki-types` `1.16.0`
+- `wasm-streams` `0.7.1`
+- `flate2` `1.1.11`
+- `zstd` `0.14.4`
+- `env_logger` `0.11.11`
+- `brotli` `9.1.3`
+
+WASM `stream` support now requires Rust `1.88`, as declared by
+`wasm-streams`. Keep the declared crate baseline at Rust `1.85` and document
+the new optional-feature requirement. Existing dependency selections can
+already require newer Rust. No caller adaptation is needed for the APIs
+used by this fork.
+
+Expanded Clippy validation with JSON and multipart enabled exposed three
+existing upstream style idioms. Record them alongside the fork's existing
+explicit style exceptions, keeping imported implementation code unchanged.
+
+Validation: all `279` configured local HTTP tests pass with the configured
+QA exclusions retained, all `74` transport integration 
+
+**File**: `Cargo.lock` (modified, +28/-112)
+```diff
+@@ -23,34 +23,19 @@ dependencies = [
+  "memchr",
+ ]
+ 
+-[[package]]
+-name = "alloc-no-stdlib"
+-version = "2.0.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cc7bb162ec39d46ab1ca8c77bf72e890535becd1751bb45f64c597edb4c8c6b3"
+-
+ [[package]]
+ name = "alloc-no-stdlib"
+ version = "3.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c2fb6cfd47bf496ff64095c20eaba0c201404ee38714d4142fcfa1dc334fcc7a"
+ 
+-[[package]]
+-name = "alloc-stdlib"
+-version = "0.2.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0e76a019e91224d279006ff972f1e984179a6e9feb050adba6ce8274aef23195"
+-dependencies = [
+- "alloc-no-stdlib 2.0.4",
+-]
+-
+ [[package]]
+ name = "alloc-stdlib"
+ version = "0.3.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0b5c1865780388bfa186411ab5f247819487fc4864c6e9c3106611fa347586e1"
+ dependencies = [
+- "alloc-no-stdlib 3.0.0",
++ "alloc-no-stdlib",
+ ]
+ 
+ [[package]]
+@@ -413,34 +398,13 @@ dependencies = [
+ 
+ [[package]]
+ name = "brotli"
+-version = "8.0.4"
++version = "9.1.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5cc91aac060a7a1e25823bdccbfb6af1875b88f17c6daac97894eed8207166b3"
++checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
+ dependencies = [
+- "alloc-no-stdlib 2.0.4",
+- "alloc-stdlib 0.2.4",
+- "brotli-decompressor 5.0.3",
+-]
+-
+-[[package]]
+-name = "brotli"
+-version = "9.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "627b7cfb0578f0eafce087a90fcd40add1231900b69e4d4de2d456260a4f5d81"
+-dependencies = [
+- "alloc-no-stdlib 3.0.0",
+- "alloc-stdlib 0.3.0",
+- "brotli-decompressor 6.3.1",
+-]
+-
+-[[package]]
+-name = "brotli-decompressor"
+-version = "5.0.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3a32acac15fe1967bc3986b2a6347dffc965602354ea6f450ad07e8bfd253583"
+-dependencies = [
+- "alloc-no-stdlib 2.0.4",
+- "alloc-stdlib 0.2.4",
++ "alloc-no-stdlib",
++ "alloc-stdlib",
++ "brotli-decompressor",
+ ]
+ 
+ [[package]]
+@@ -449,8 +413,8 @@ version = "6.3.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "75c74c9c51b9140663e196b5fb88bc94c334d7a497c8311cb759d8557874747f"
+ dependencies = [
+- "alloc-no-stdlib 3.0.0",
+- "alloc-stdlib 0.3.0",
++ "alloc-no-stdlib",
++ "alloc-stdlib",
+ ]
+ 
+ [[package]]
+@@ -727,12 +691,12 @@ version = "0.4.47"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "84f840cff84d10085260e460023934d0af699e71212b09b2a41452e8bd9cda43"
+ dependencies = [
+- "brotli 9.1.1",
++ "brotli",
+  "compression-core",
+  "flate2",
+  "memchr",
+- "zstd 0.14.3",
+- "zstd-safe 8.2.0",
++ "zstd",
++ "zstd-safe",
+ ]
+ 
+ [[package]]
+@@ -1330,19 +1294,6 @@ dependencies = [
+  "regex",
+ ]
+ 
+-[[package]]
+-name = "env_logger"
+-version = "0.10.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4cd405aab171cb85d6735e5c8d9db038c17d3ca007a4d2c25f337935c3d90580"
+-dependencies = [
+- "humantime",
+- "is-terminal",
+- "log",
+- "regex",
+- "termcolor",
+-]
+-
+ [[package]]
+ name = "env_logger"
+ version = "0.11.11"
+@@ -1466,9 +1417,9 @@ checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
+ 
+ [[package]]
+ name = "flate2"
+-version = "1.1.10"
++version = "1.1.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6e634e2e0ebac1ee034020da1ca582e17ffe4e0f5e985823721e168928136dcb"
++checksum = "626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4"
+ dependencies = [
+  "crc32fast",
+  "miniz_oxide",
+@@ -1672,7 +1623,7 @@ dependencies = [
+  "clap_complete",
+  "crosstermion",
+  "document-features",
+- "env_logger 0.11.11",
++ "env_logger",
+  "futures-lite",
+  "gitoxide-core",
+  "gix",
+@@ -2719,13 +2670,13 @@ name = "gix-reqwest"
+ version = "0.1.0"
+ dependencies = [
+  "base64 0.23.1",
+- "brotli 8.0.4",
++ "brotli",
+  "bytes",
+  "cookie",
+  "cookie_store",
+  "doc-comment",
+  "encoding_rs",
+- "env_logger 0.10.2",
++ "env_logger",
+  "flate2",
+  "futures-channel",
+  "futures-core",
+@@ -2771,7 +2722,7 @@ dependencies = [
+  "wasm-bindgen-test",
+  "wasm-streams",
+  "web-sys",
+- "zstd 0.13.4",
++ "zstd",
+ ]
+ 
+ [[package]]
+@@ -3413,12 +3364,6 @@ version = "1.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "eaec953f16e5bcf6b8a3cb3aa959b17e5577dbd2693e94554c462c08be22624b"
+ 
+-[[package]]
+-name = "humantime"
+-version = "2.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "15cdd26707701c53297e2fa6afb323d55fbc1d0810c3aec078ae3ef0424c3c15"
+-
+ [[package]]
+ name = "hybrid-array"
+ version = "0.4.15"
+@@ -3741,17 +3686,6 @@ dependencies = [
+  "once_cell",
+ ]
+ 
+-[[package]]
+-name = "is-terminal"
+-version = "0.4.17"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46"
+-dependencies = [
+- "hermit-abi",
+- "libc",
+- "windows-sys 0.61.2",
+-
+```
+
+**File**: `deny.toml` (modified, +5/-0)
+```diff
+@@ -43,6 +43,11 @@ allow = [
+ # [possible values: any between 0.0 and 1.0].
+ confidence-threshold = 0.8
+ 
++# This release correctly declares the existing legacy zstd decoder license.
++exceptions = [
++    { name = "zstd-sys", version = "=2.1.3", allow = ["BSD-2-Clause"] },
++]
++
+ # This section is considered when running `cargo deny check bans`.
+ # More documentation about the 'bans' section can be found here:
+ # https://embarkstudios.github.io/cargo-deny/checks/bans/cfg.html
+```
+
+**File**: `gix-reqwest/Cargo.toml` (modified, +7/-4)
+```diff
+@@ -183,13 +183,13 @@ quinn = { version = "0.11.1", default-features = false, features = ["runtime-tok
+ futures-channel = { version = "0.3", optional = true }
+ 
+ [target.'cfg(not(all(target_arch = "wasm32", any(target_os = "unknown", target_os = "none"))))'.dev-dependencies]
+-env_logger = "0.10"
++env_logger = "0.11"
+ hyper = { version = "1.1.0", default-features = false, features = ["http1", "http2", "client", "server"] }
+ hyper-util = { version = "0.1.12", features = ["http1", "http2", "client", "client-legacy", "server-auto", "server-graceful", "tokio"] }
+ serde = { version = "1.0", features = ["derive"] }
+ flate2 = "1.0.13"
+-brotli_crate = { package = "brotli", version = "8" }
+-zstd_crate = { package = "zstd", version = "0.13" }
++brotli_crate = { package = "brotli", version = "9" }
++zstd_crate = { package = "zstd", version = "0.14" }
+ doc-comment = "0.3"
+ tokio = { version = "1.0", default-features = false, features = ["macros", "rt-multi-thread"] }
+ futures-util = { version = "0.3.28", default-features = false, features = ["std", "alloc"] }
+@@ -200,7 +200,7 @@ futures-util = { version = "0.3.28", default-features = false, features = ["std"
+ js-sys = "0.3.77"
+ wasm-bindgen = "0.2.89"
+ wasm-bindgen-futures = "0.4.18"
+-wasm-streams = { version = "0.5", optional = true }
++wasm-streams = { version = "0.7", optional = true }
+ 
+ [target.'cfg(all(target_arch = "wasm32", any(target_os = "unknown", target_os = "none")))'.dependencies.web-sys]
+ version = "0.3.28"
+@@ -249,16 +249,19 @@ large_enum_variant = "allow"
+ len_zero = "allow"
+ manual_range_contains = "allow"
+ map_clone = "allow"
++mem_replace_with_default = "allow"
+ missing_const_for_thread_local = "allow"
+ mixed_attributes_style = "allow"
+ multiple_bound_locations = "allow"
+ needless_borrow = "allow"
+ needless_borrows_for_generic_args = "allow"
++needless_borrowed_reference = "allow"
+ needless_lifetimes = "allow"
+ non_minimal_cfg = "allow"
+ question_mark = "allow"
+ redundant_closure = "allow"
+ redundant_pattern_matching = "allow"
++single_component_path_imports = "allow"
+ too_many_arguments = "allow"
+ type_complexity = "allow"
+ useless_borrows_in_formatting = "allow"
+```
+
+**File**: `gix-reqwest/README.md` (modified, +2/-0)
+```diff
+@@ -75,6 +75,8 @@ For advice and support from the upstream author, see reqwest's
+ 
+ ## Requirements
+ 
++The crate declares Rust 1.85, but dependency selections can require newer Rust. WASM `stream` support requires Rust 1.88.
++
+ By default, `gix-reqwest` uses [rustls](https://github.com/rustls/rustls), but when the `native-tls` feature is enabled
+ it will use the operating system TLS framework if available, meaning Windows and macOS.
+ On Linux, it will use the available OpenSSL (see https://docs.rs/openssl for supported versions and more details)
+```
+
+---
+
+### Incident Patch 3: `9db4827b` (2026-11-16)
+**Commit Message**: fix(gix-reqwest): report TLS metadata through `CONNECT`
+
+Port the source worktree commit into `gix-reqwest`, retaining its author.
+Retarget Rust crate paths and preserve upstream formatting.
+
+Port validation: library, proxy, redirect, blocking, and client tests pass
+with the stable optional features enabled; external TLS-info tests are
+excluded.
+
+Reqwest-Patch: 9b6e018702f05ba71b6349ea0349c5f1314d43c8
+
+Original source message:
+
+fix(proxy): report requested TLS information through CONNECT
+
+<!-- agent -->
+Codex follow-up to https://github.com/seanmonstar/reqwest/issues/2589
+and the connection metadata findings in #3055.
+
+Both HTTPS-over-HTTP-CONNECT backends hardcoded tls_info to false even
+though their TLS stream factories already expose the end-server certificate.
+Honor the client option in the native-TLS and rustls connection paths.
+
+A localhost CONNECT/TLS regression fails before this fix. It checks both
+backends with the option disabled and enabled, and verifies that the returned
+leaf certificate belongs to the end server. The test fixture's incomplete
+certificate chain requires certificate validation to be disabled in the test
+client; production certificate verification is unch
+
+**File**: `gix-reqwest/src/connect.rs` (modified, +2/-2)
+```diff
+@@ -837,7 +837,7 @@ impl ConnectorService {
+                             inner: TokioIo::new(io),
+                         }),
+                         is_proxy: false,
+-                        tls_info: false,
++                        tls_info: self.tls_info,
+                     });
+                 }
+             }
+@@ -885,7 +885,7 @@ impl ConnectorService {
+                             inner: TokioIo::new(io),
+                         }),
+                         is_proxy: false,
+-                        tls_info: false,
++                        tls_info: self.tls_info,
+                     });
+                 }
+             }
+```
+
+**File**: `gix-reqwest/tests/proxy.rs` (modified, +74/-0)
+```diff
+@@ -742,3 +742,77 @@ async fn return_to_original_host_drops_intermediate_proxy_credentials() {
+         .await
+         .unwrap();
+ }
++
++#[cfg(feature = "__rustls-aws-lc-rs")]
++#[tokio::test]
++async fn connect_tunnel_tls_info_is_reported_when_enabled() {
++    use std::sync::Arc;
++    use tokio::io::{AsyncReadExt, AsyncWriteExt};
++
++    let certificate =
++        rustls::pki_types::CertificateDer::from(include_bytes!("support/server.cert").to_vec());
++    let key =
++        rustls::pki_types::PrivateKeyDer::try_from(include_bytes!("support/server.key").to_vec())
++            .unwrap();
++    let config = rustls::ServerConfig::builder_with_provider(Arc::new(
++        rustls::crypto::aws_lc_rs::default_provider(),
++    ))
++    .with_safe_default_protocol_versions()
++    .unwrap()
++    .with_no_client_auth()
++    .with_single_cert(vec![certificate.clone()], key)
++    .unwrap();
++    let acceptor = tokio_rustls::TlsAcceptor::from(Arc::new(config));
++
++    let backends: &[fn(gix_reqwest::ClientBuilder) -> gix_reqwest::ClientBuilder] = &[
++        gix_reqwest::ClientBuilder::tls_backend_rustls,
++        #[cfg(feature = "__native-tls")]
++        gix_reqwest::ClientBuilder::tls_backend_native,
++    ];
++    for backend in backends {
++        for enabled in [false, true] {
++            let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++            let addr = listener.local_addr().unwrap();
++            let acceptor = acceptor.clone();
++            let task = tokio::spawn(async move {
++                let (mut socket, _) = listener.accept().await.unwrap();
++                let mut request = Vec::new();
++                while !request.ends_with(b"\r\n\r\n") {
++                    request.push(socket.read_u8().await.unwrap());
++                }
++                assert!(request.starts_with(b"CONNECT localhost:443 HTTP/1.1\r\n"));
++                socket
++                    .write_all(b"HTTP/1.1 200 Connection Established\r\n\r\n")
++                    .await
++                    .unwrap();
++                let mut stream = acceptor.accept(socket).await.unwrap();
++                request.clear();
++                while !request.ends_with(b"\r\n\r\n") {
++                    request.push(stream.read_u8().await.unwrap());
++                }
++                stream
++                    .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n")
++                    .await
++                    .unwrap();
++                stream.shutdown().await.unwrap();
++            });
++            let response = backend(gix_reqwest::Client::builder())
++                .danger_accept_invalid_certs(true)
++                .tls_info(enabled)
++                .timeout(std::time::Duration::from_secs(5))
++                .proxy(gix_reqwest::Proxy::all(format!("http://{addr}")).unwrap())
++                .build()
++                .unwrap()
++                .get("https://localhost/")
++                .send()
++                .await
++                .unwrap();
++            let info = response.extensions().get::<gix_reqwest::tls::TlsInfo>();
++            assert_eq!(info.is_some(), enabled);
++            if let Some(info) = info {
++                assert_eq!(info.peer_certificate(), Some(certificate.as_ref()));
++            }
++            task.await.unwrap();
++        }
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3295** (2026-12-07): Expire unreachable observations in dynamic ODB fuzzing (@Byron)
-- **PR #3293** (2026-12-07): Skip advisory QA jobs on main (@Byron)
-- **PR #3292** (2026-12-06): fix(gix-packetline): avoid aliasing violations in async `WithSidebands::poll_fill_buf()` (@cogito233)
-- **PR #3291** (2026-12-05): gix-config: skip tab-continuation baseline record on Git < 2.45.0 (@hossamradwaneg87-max)
-- **PR #3288** (2026-12-05): Match URL-scoped credential configuration like Git (@Byron)
-- **PR #3287** (closed): gix-dir: don't fold a directory the pathspec only partly matches (@hossamradwaneg87-max)
+- **PR #3306** (2026-12-09): build(deps): bump uuid from 8.3.2 to removed in /gix-reqwest/examples/wasm_github_fetch in the npm_and_yarn group across 1 directory (@dependabot[bot])
+- **PR #3305** (2026-12-09): Run the RustSec advisories check in more places (still nonblocking) (@EliahKagan)
+- **PR #3304** (2026-12-08): Always report transitive unmaintained advisories (@EliahKagan)
+- **PR #3303** (2026-12-09): build(deps): bump the npm_and_yarn group across 1 directory with 28 updates (@dependabot[bot])
+- **PR #3302** (closed): build(deps-dev): bump sha.js from 2.4.11 to 2.4.12 in /gix-reqwest/examples/wasm_github_fetch (@dependabot[bot])
+- **PR #3300** (2026-12-08): build(deps-dev): bump pbkdf2 from 3.0.17 to 3.1.7 in /gix-reqwest/examples/wasm_github_fetch (@dependabot[bot])
 
 ---
 
@@ -2669,40 +2504,63 @@ Co-authored-by: GPT 6.2 Astra <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gix-traverse): rebuild topological walks after graph fallback
+## X. gix-reqwest): scope custom headers to the selected forward proxy
 
 **RULE**:
-When implementing operations in `gix-traverse/src/commit/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix-reqwest/src/async_impl/client.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05f4e8ac`: gix-traverse): rebuild topological walks after graph fallback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dbb66369`: gix-reqwest): scope custom headers to the selected forward proxy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-traverse/src/commit/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-reqwest/src/async_impl/client.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Commit-graph metadata, indexed like `commits`.
-    ///
-    /// Cached graph positions let the walker read parents without looking up commit IDs again.
-    /// Traversal priorities let it limit how much history it explores before yielding commits.
-    /// Keeping this metadata separate keeps `commits` smaller for walks without a commit graph.
-    graph_commits: Vec<topo::GraphCommit>,
-    /// Tips and ends passed to [`Self::restart_without_graph()`] if a graph edge is unreadable during iteration.
-    /// Consumed on the first restart attempt, even if it fails, so later errors cannot trigger another restart.
-    graph_roots: Option<(Vec<topo::CommitIdx>, Vec<topo::CommitIdx>)>,
-    /// Graphless first-parent walks handle hidden side ancestry in the separate frontier walk.
+use http::header::{HeaderMap, HeaderValue, ACCEPT, USER_AGENT};
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// With no hidden tips a first-parent walk will never need the other parents of an object.
+use http::header::{HeaderMap, HeaderValue, ACCEPT, PROXY_AUTHORIZATION, USER_AGENT};
+use http::uri::Scheme;
+use http::Uri;
+        let proxies_maybe_http_auth = proxies.iter().any(|p| p.maybe_has_http_auth());
+        let proxies_maybe_http_custom_headers =
+            proxies.iter().any(|p| p.maybe_has_http_custom_headers());
+
+                proxies_maybe_http_auth,
+                proxies_maybe_http_custom_headers,
+        self.proxy_auth(&uri, &mut headers);
+        self.proxy_custom_headers(&uri, &mut headers);
+
+
+    fn proxy_auth(&self, dst: &Uri, headers: &mut HeaderMap) {
+        if !self.inner.proxies_maybe_http_auth {
+            return;
+        }
+
+        // Only set the header here if the destination scheme is 'http',
+        // since otherwise, the header will be included in the CONNECT tunnel
+        // request instead.
+        if dst.scheme() != Some(&Scheme::HTTP) {
+            return;
+        }
+
+        if headers.contains_key(PROXY_AUTHORIZATION) {
+            return;
+        }
+
+        for proxy in self.inner.proxies.iter() {
+            if let Some(proxy) = proxy.intercept(dst) {
+                if let Some(header) = proxy.http_non_tunnel_basic_auth() {
+        
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05f4e8ac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dbb66369` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

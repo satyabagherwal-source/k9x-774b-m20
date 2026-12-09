@@ -17532,3 +17532,6 @@
 | `CYCLE-20261209-UXVE` | `2026-12-09T14:21:26.906Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13168` | Yes (`fca6f291...`) |
 | `CYCLE-20261209-V2T7` | `2026-12-09T14:21:33.307Z` | `feathersjs/feathers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13169` | Yes (`9a3828df...`) |
 | `CYCLE-20261209-V7TT` | `2026-12-09T14:21:39.809Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13170` | Yes (`9e809ee6...`) |
+| `CYCLE-20261209-A2WA` | `2026-12-09T14:33:13.258Z` | `inclusionAI/Ling-3.2-air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ling-3.2-air-learnings.md` | Yes (`0f4a4443...`) |
+| `CYCLE-20261209-A5J9` | `2026-12-09T14:33:16.677Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13171` | Yes (`53657b71...`) |
+| `CYCLE-20261209-A9NF` | `2026-12-09T14:33:22.011Z` | `streetwriters/notesnook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13172` | Yes (`c3c2a273...`) |

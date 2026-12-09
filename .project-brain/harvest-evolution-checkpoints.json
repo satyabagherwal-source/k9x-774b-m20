@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T14:21:47.737Z",
+  "last_updated": "2026-12-09T14:33:31.525Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T14:00:06.441Z",
@@ -643,7 +643,7 @@
       "staged_for_review": 0
     },
     "gitoxidelabs-gitoxide-learnings.md": {
-      "processed_at": "2026-12-08T03:56:29.933Z",
+      "processed_at": "2026-12-09T14:33:26.097Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2198,7 +2198,7 @@
       "staged_for_review": 0
     },
     "streetwriters-notesnook-learnings.md": {
-      "processed_at": "2026-12-06T14:07:55.331Z",
+      "processed_at": "2026-12-09T14:33:29.937Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3783,7 +3783,7 @@
       "staged_for_review": 1
     },
     "hf-inclusionai-ling-3.2-air-learnings.md": {
-      "processed_at": "2026-12-04T23:34:57.985Z",
+      "processed_at": "2026-12-09T14:33:29.154Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4658,7 +4658,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9252,
+  "total_dossiers_evaluated": 9255,
   "total_canonical_promoted": 849,
-  "total_staged_for_review": 6935
+  "total_staged_for_review": 6937
 }

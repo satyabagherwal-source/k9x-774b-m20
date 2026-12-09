@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T14:21:47.260Z",
+  "last_updated": "2026-12-09T14:33:30.966Z",
   "total_records": 3718,
   "domains": {
     "A": {
@@ -22108,8 +22108,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "c7f3c9896499a970ff758f3e984f39954c78b85b7cfe6bd1ff12dc214e229b31",
-      "created_at": "2026-12-08T03:56:14.587Z"
+      "content_hash": "724b5aaba0f23b6668aaa3d8e7c44cb6cd12ad68682993a7ba3d302a0c207beb",
+      "created_at": "2026-12-09T14:33:17.452Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -22126,8 +22126,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "348d0f986e02ed4f866c8dd6e0d0ff9ffe7ec5f6aef8757a621c0765e2c841cc",
-      "created_at": "2026-12-08T03:56:31.261Z"
+      "content_hash": "b54f8e2031fb3d0168ae4730fbb310821b82d7995ac0d3c0560ba7384c7a2565",
+      "created_at": "2026-12-09T14:33:28.471Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",
@@ -42420,8 +42420,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ling-3.2-air Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ling-3-2-air-research-knowledge-intelligence-inclusionai-ling-3-2.md",
       "repository": "inclusionAI/Ling-3.2-air",
-      "content_hash": "d96cd0d240b41910812770154db20fd7c1f2d6f43c923ee1958dba4067714f41",
-      "created_at": "2026-12-04T23:34:37.533Z"
+      "content_hash": "02f320aff5176b59ae46ebbe5b9371f6ae3554c2a1c937fcbcb444f57ab3f82d",
+      "created_at": "2026-12-09T14:33:13.610Z"
     },
     "DOM-D-7E47FE9B": {
       "record_id": "DOM-D-7E47FE9B",
@@ -42471,8 +42471,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ling-3.2-air-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ling-3-2-air-learnings-research-knowledge-intelligence-hf-inclusi.md",
       "repository": "hf-inclusionai-ling-3.2-air-learnings",
-      "content_hash": "b1f83857d82fa4f148a49926210c758a8481ddfa3b25134a61ce7d0c686df0c1",
-      "created_at": "2026-12-04T23:34:58.284Z"
+      "content_hash": "d187721961922546bb3ee379d3ff471e38ff5d91e7ce8773df4720bb3c30e3d2",
+      "created_at": "2026-12-09T14:33:29.579Z"
     },
     "domain_intelligence-quality-verification-intelligence-apache-pinot-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-apache-pinot-core-invariants",
@@ -43320,8 +43320,8 @@
       "title": "Technical Construction Intelligence: streetwriters/notesnook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-streetwriters-notesnook-technical-construction-intelligence-streetwriters-notesn.md",
       "repository": "streetwriters/notesnook",
-      "content_hash": "79c9c8c12b22418cbc807c7b893dbbd5c50391ba797a64a44ee63282a8c71699",
-      "created_at": "2026-11-24T09:41:20.064Z"
+      "content_hash": "2425a70e8a0be4cd8a3d47a27fc4ca87a17b6ae8062728b7f41656e0cf82b91d",
+      "created_at": "2026-12-09T14:33:22.760Z"
     },
     "domain_intelligence-technical-construction-intelligence-streetwriters-notesnook-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-streetwriters-notesnook-learnings-core-invar",
@@ -43329,8 +43329,8 @@
       "title": "Technical Construction Intelligence: streetwriters-notesnook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-streetwriters-notesnook-learnings-technical-construction-intelligence-streetwrit.md",
       "repository": "streetwriters-notesnook-learnings",
-      "content_hash": "651b940964e769d92f8b2360f81895193798eded3f25ce9db5dba48e1f0e0107",
-      "created_at": "2026-11-24T09:42:34.971Z"
+      "content_hash": "f64132ccc87485b7c335065ab9c8852459fba5c942756f8b3031a8bdba73f49b",
+      "created_at": "2026-12-09T14:33:30.966Z"
     },
     "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-nano-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-nano-1-core-invariants",

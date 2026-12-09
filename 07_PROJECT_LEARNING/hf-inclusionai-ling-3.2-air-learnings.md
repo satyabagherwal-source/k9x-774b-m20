@@ -3,7 +3,7 @@
 > **Source Version**: `hf-inclusion`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T23:34:36.583Z  
+> **Timestamp**: 2026-12-09T14:33:12.410Z  
 > **Learning ID**: `learn-huggingface-inclusionai-ling-3-2-air`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-inclusionai-ling-3.2-air-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/inclusionAI/Ling-3.2-air](https://huggingface.co/inclusionAI/Ling-3.2-air))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:34:36.454Z  
+> **Harvest Timestamp**: 2026-12-09T14:33:12.258Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4721 downloads | 288 likes
+- **Stars / Engagement**: 6523 downloads | 296 likes
 
 ---
 

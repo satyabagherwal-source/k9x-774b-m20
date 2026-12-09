@@ -17565,3 +17565,6 @@ Every entry in this ledger must capture:
 | `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `b621cd91` | Multi-dimensional audit evidence | 2026-12-09T14:21:26.912Z |
 | `learn-github-feathersjs-feathers` | `https://github.com/feathersjs/feathers` | `29fdb7f0` | Multi-dimensional audit evidence | 2026-12-09T14:21:33.312Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `ddead6c6` | Multi-dimensional audit evidence | 2026-12-09T14:21:39.815Z |
+| `learn-huggingface-inclusionai-ling-3-2-air` | `https://huggingface.co/inclusionAI/Ling-3.2-air` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-09T14:33:13.263Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `42363624` | Multi-dimensional audit evidence | 2026-12-09T14:33:16.682Z |
+| `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `dc211f0a` | Multi-dimensional audit evidence | 2026-12-09T14:33:22.016Z |
