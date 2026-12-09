@@ -17557,3 +17557,6 @@
 | `CYCLE-20261209-C2BH` | `2026-12-09T16:26:44.285Z` | `orcarouter/Inkling-2-Mini-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings.md` | Yes (`eca0c865...`) |
 | `CYCLE-20261209-CATH` | `2026-12-09T16:26:55.301Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13183` | Yes (`bf8975a5...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T16:27:39.699Z` | `hf-weightspacelabs-theta-3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B95950F9` [Domain D] | Yes (`92e04872...`) |
+| `CYCLE-20261209-Y96R` | `2026-12-09T16:43:59.619Z` | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md` | Yes (`ded28b94...`) |
+| `CYCLE-20261209-YH0Z` | `2026-12-09T16:44:09.779Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13184` | Yes (`9c139d83...`) |
+| `CYCLE-20261209-YKD9` | `2026-12-09T16:44:14.109Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13185` | Yes (`09bd5cfb...`) |

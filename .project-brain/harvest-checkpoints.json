@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T16:26:55.319Z",
+  "last_updated": "2026-12-09T16:44:14.128Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3471,14 +3471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crate-crate",
-      "content_hash": "e5cc9f2ffecadf73742f054753bb29d6ed968821e33d99efa26aa63361066a34",
-      "verified_at": "2026-12-08T16:03:06.590Z",
+      "content_hash": "09bd5cfb561c0bb1e2b152b7cb74fa58a8d9f05674fd99150c1f6006e19a0489",
+      "verified_at": "2026-12-09T16:44:14.127Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T16:03:06.590Z"
+      "last_updated": "2026-12-09T16:44:14.127Z"
     },
     "NucleoidAI/Nucleoid": {
       "repository": "NucleoidAI/Nucleoid",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "1a31915096c9c6ebb7619390e95554b0beefb398deace3349d100255c279476f",
-      "verified_at": "2026-12-08T17:54:20.885Z",
+      "content_hash": "9c139d835f609b3ab11c7971f6f9e521ec1f93e3797a29859669638a377eae27",
+      "verified_at": "2026-12-09T16:44:09.797Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T17:54:20.885Z"
+      "last_updated": "2026-12-09T16:44:09.797Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -20241,14 +20241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
-      "content_hash": "57bd9fdb2abe6ae67a7ee236a43bf0ea4d63629156bf28ab0922d94c5860fa2d",
-      "verified_at": "2026-12-05T00:56:24.784Z",
+      "content_hash": "ded28b944e50e53123240312be64b0f756fc9c5cfb3de8db2904796a4d453869",
+      "verified_at": "2026-12-09T16:43:59.637Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T00:56:24.784Z"
+      "last_updated": "2026-12-09T16:43:59.637Z"
     },
     "MemTensor/MemT-1.0-Pro": {
       "repository": "MemTensor/MemT-1.0-Pro",

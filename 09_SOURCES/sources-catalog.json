@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "dd83b1a0",
+    "sourceVersion": "5238c289",
     "license": "Apache-2.0",
-    "contentHash": "e5cc9f2ffecadf73742f054753bb29d6ed968821e33d99efa26aa63361066a34",
-    "lastHarvestedAt": "2026-12-08T16:03:06.578Z",
+    "contentHash": "09bd5cfb561c0bb1e2b152b7cb74fa58a8d9f05674fd99150c1f6006e19a0489",
+    "lastHarvestedAt": "2026-12-09T16:44:14.115Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {
@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "b20f1a9e",
+    "sourceVersion": "06c567ee",
     "license": "MIT",
-    "contentHash": "1a31915096c9c6ebb7619390e95554b0beefb398deace3349d100255c279476f",
-    "lastHarvestedAt": "2026-12-08T17:54:20.872Z",
+    "contentHash": "9c139d835f609b3ab11c7971f6f9e521ec1f93e3797a29859669638a377eae27",
+    "lastHarvestedAt": "2026-12-09T16:44:09.785Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {
@@ -13415,8 +13415,8 @@
     "sourceUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
     "sourceVersion": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "57bd9fdb2abe6ae67a7ee236a43bf0ea4d63629156bf28ab0922d94c5860fa2d",
-    "lastHarvestedAt": "2026-12-05T00:56:24.774Z",
+    "contentHash": "ded28b944e50e53123240312be64b0f756fc9c5cfb3de8db2904796a4d453869",
+    "lastHarvestedAt": "2026-12-09T16:43:59.625Z",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf"
   },
   "hf-memtensor-memt-1.0-pro": {

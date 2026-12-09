@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
   "source_version": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T00:56:25.051Z",
+  "timestamp": "2026-12-09T16:44:00.059Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prism-ml/Ternary-Bonsai-2.5-27B-GGUF](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) (Revision: `hf-prism-m`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T00:56:25.051Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T16:44:00.059Z`  
 > **Learning ID**: `learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T00:56:23.963Z  
+> **Harvest Timestamp**: 2026-12-09T16:43:58.502Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1053547 downloads | 1242 likes
+- **Stars / Engagement**: 1273367 downloads | 1490 likes
 
 ---
 

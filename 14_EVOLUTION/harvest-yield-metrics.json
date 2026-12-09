@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T16:26:55.314Z",
-  "total_cycles_completed": 16580,
-  "total_learnings_persisted": 16580,
-  "total_rules_promoted": 14274,
+  "last_updated": "2026-12-09T16:44:14.123Z",
+  "total_cycles_completed": 16583,
+  "total_learnings_persisted": 16583,
+  "total_rules_promoted": 14276,
   "history": [
-    {
-      "timestamp": "2026-12-09T02:33:42.108Z",
-      "repository": "Edge0/Edge0-145B-NVFP4",
-      "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T02:33:45.695Z",
-      "repository": "vercel-labs/agent-desktop",
-      "learningId": "learn-github-vercel-labs-agent-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T02:44:34.905Z",
-      "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
-      "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T02:44:43.444Z",
       "repository": "software-mansion/react-native-screens",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T16:26:55.314Z",
       "repository": "opentofu/opentofu",
       "learningId": "learn-github-opentofu-opentofu",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:43:59.633Z",
+      "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:44:09.793Z",
+      "repository": "temporalio/temporal",
+      "learningId": "learn-github-temporalio-temporal",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:44:14.123Z",
+      "repository": "crate/crate",
+      "learningId": "learn-github-crate-crate",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

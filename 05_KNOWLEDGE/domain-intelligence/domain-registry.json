@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T16:27:43.046Z",
+  "last_updated": "2026-12-09T16:44:22.383Z",
   "total_records": 3723,
   "domains": {
     "A": {
@@ -21552,8 +21552,8 @@
       "title": "Architecture Intelligence: temporalio/temporal Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-architecture-intelligence-temporalio-temporal-core-invariant.md",
       "repository": "temporalio/temporal",
-      "content_hash": "aee863e7f4da82d71e1f434f0c38182e07d07ad1758f00b59181a2209dff75f4",
-      "created_at": "2026-12-06T13:26:23.991Z"
+      "content_hash": "36a033170c128089fa6b39b19e6f6043834431294c330ac38f00393731eccd4e",
+      "created_at": "2026-12-09T16:44:10.596Z"
     },
     "DOM-D-3FA9CA89": {
       "record_id": "DOM-D-3FA9CA89",
@@ -21612,8 +21612,8 @@
       "title": "Architecture Intelligence: temporalio-temporal-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-learnings-architecture-intelligence-temporalio-temporal-lear.md",
       "repository": "temporalio-temporal-learnings",
-      "content_hash": "267cff14b4c110d820fc228273c6e23c3ba4ce559c87a9647f54237197884398",
-      "created_at": "2026-12-06T13:27:00.372Z"
+      "content_hash": "8490237ad4daac18d31adcfe8a4dcfb4d45df63b42f59db946e0326adca81cac",
+      "created_at": "2026-12-09T16:44:20.540Z"
     },
     "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants",
@@ -26383,8 +26383,8 @@
       "title": "Quality & Verification Intelligence: crate/crate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crate-crate-quality-verification-intelligence-crate-crate-core-invariants.md",
       "repository": "crate/crate",
-      "content_hash": "79cdc5556bf3adb255ac2fd69c2a77b9e4471569bfcad1eca77054682183d839",
-      "created_at": "2026-12-04T05:25:42.584Z"
+      "content_hash": "e04229584de77e4179ebaac8d23f77e07e52cc5539f047d81e2888aee01838ca",
+      "created_at": "2026-12-09T16:44:14.928Z"
     },
     "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants",
@@ -44619,8 +44619,8 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2.5-27B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-5-27b-gguf-research-knowledge-intelligence-prism-ml.md",
       "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-      "content_hash": "79479609571ea649f8de3c9a038e33e98e010fe9abce6c03313af535a6e30952",
-      "created_at": "2026-12-05T00:56:25.052Z"
+      "content_hash": "c970daaac5cca04884e882f875bca9ee2f2ebb77f0f02307912ca56272aa2a66",
+      "created_at": "2026-12-09T16:44:00.060Z"
     },
     "DOM-D-C22BA2DB": {
       "record_id": "DOM-D-C22BA2DB",
@@ -44670,8 +44670,8 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-5-27b-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings",
-      "content_hash": "3abcab203785bff0782c32bfd72362840ac0a85abf0673bb1686aceeba1b50f4",
-      "created_at": "2026-12-05T00:56:43.869Z"
+      "content_hash": "ec140aa7ed6aef12465cb93e2b09cf5f12cbd38955091dbf25f6c836515f9c81",
+      "created_at": "2026-12-09T16:44:18.867Z"
     },
     "domain_intelligence-content-information-intelligence-rollup-rollup-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-rollup-rollup-core-invariants",
@@ -52950,8 +52950,8 @@
       "title": "Quality & Verification Intelligence: crate-crate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crate-crate-learnings-quality-verification-intelligence-crate-crate-learnings-co.md",
       "repository": "crate-crate-learnings",
-      "content_hash": "2e0f6eab1451f8e1c907edd1bd91228dd67968fef5cba345954cc0e41fc21b75",
-      "created_at": "2026-12-03T08:21:38.329Z"
+      "content_hash": "672c96b657e2f154488c3b3f1fa4048f9d92022e06281e1a913eb47bed8c157f",
+      "created_at": "2026-12-09T16:44:22.383Z"
     },
     "domain_intelligence-research-knowledge-intelligence-poseljacob-inkling-2-mini-tweet-v5-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-poseljacob-inkling-2-mini-tweet-v5-core-invarian",

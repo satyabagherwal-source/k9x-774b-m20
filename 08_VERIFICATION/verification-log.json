@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-WZKR",
-    "timestamp": "2026-12-08T03:23:31.227Z",
-    "repository": "vespa-engine/vespa",
-    "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "25d7ca1fb3c227ac874054a024e25645fdcf112f3b75d1dc523bc64d05a05337",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-A80O",
-    "timestamp": "2026-12-08T03:33:48.696Z",
-    "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
-    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
-    "contentHash": "8db7a8e81aed840000db8d871a28c78de0bbdccdc11e3a3d7aca3eec4337cde0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-AG24",
-    "timestamp": "2026-12-08T03:33:59.116Z",
-    "repository": "kumahq/kuma",
-    "learningId": "learn-github-kumahq-kuma",
-    "contentHash": "bdf59eb4a49fef161e8903cdcc326c7fd273fc81f953d13d8c9c73e492a8a4d0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-NN9J",
     "timestamp": "2026-12-08T03:44:14.983Z",
     "repository": "reflection/Beam-1.0-501B-A23B",
@@ -7490,6 +7445,51 @@
     "repository": "opentofu/opentofu",
     "learningId": "learn-github-opentofu-opentofu",
     "contentHash": "bf8975a579a3a0b318e06cbceec75f3c1602db189ab50e6fabf9bd83ec746307",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-Y96R",
+    "timestamp": "2026-12-09T16:43:59.619Z",
+    "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
+    "contentHash": "ded28b944e50e53123240312be64b0f756fc9c5cfb3de8db2904796a4d453869",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-YH0Z",
+    "timestamp": "2026-12-09T16:44:09.779Z",
+    "repository": "temporalio/temporal",
+    "learningId": "learn-github-temporalio-temporal",
+    "contentHash": "9c139d835f609b3ab11c7971f6f9e521ec1f93e3797a29859669638a377eae27",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-YKD9",
+    "timestamp": "2026-12-09T16:44:14.109Z",
+    "repository": "crate/crate",
+    "learningId": "learn-github-crate-crate",
+    "contentHash": "09bd5cfb561c0bb1e2b152b7cb74fa58a8d9f05674fd99150c1f6006e19a0489",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

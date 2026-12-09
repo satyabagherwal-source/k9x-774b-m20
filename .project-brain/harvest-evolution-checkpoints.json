@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T16:27:43.756Z",
+  "last_updated": "2026-12-09T16:44:23.049Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T14:00:06.441Z",
@@ -213,7 +213,7 @@
       "staged_for_review": 1
     },
     "temporalio-temporal-learnings.md": {
-      "processed_at": "2026-12-08T17:54:34.427Z",
+      "processed_at": "2026-12-09T16:44:19.294Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1328,7 +1328,7 @@
       "staged_for_review": 1
     },
     "crate-crate-learnings.md": {
-      "processed_at": "2026-12-08T16:03:13.281Z",
+      "processed_at": "2026-12-09T16:44:21.230Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3873,7 +3873,7 @@
       "staged_for_review": 1
     },
     "hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md": {
-      "processed_at": "2026-12-05T00:56:43.520Z",
+      "processed_at": "2026-12-09T16:44:18.410Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4663,7 +4663,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9279,
+  "total_dossiers_evaluated": 9282,
   "total_canonical_promoted": 851,
-  "total_staged_for_review": 6952
+  "total_staged_for_review": 6954
 }

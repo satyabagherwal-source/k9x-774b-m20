@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T16:27:42.654Z",
+  "last_updated": "2026-12-09T16:44:22.022Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127901,6 +127901,46 @@
       "source_repo": "opentofu-opentofu",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3C8034-where-provider-marks-are-tracked-for-res.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-YP1B",
+      "directive_title": "WHN impl 5: add HighPerfMinDispatchTimeout to matching",
+      "source_repo": "temporalio-temporal-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YP1B-whn-impl-5-add-highperfmindispatchtimeout-to-matching.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YQH2",
+      "directive_title": "ILIKE for non-ascii chars",
+      "source_repo": "crate-crate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YQH2-ilike-for-non-ascii-chars.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-78121B",
+      "directive_title": "WHN impl 5: add HighPerfMinDispatchTimeout to matching",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "temporalio-temporal",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-78121B-whn-impl-5-add-highperfmindispatchtimeou.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-A65142",
+      "directive_title": "ILIKE for non-ascii chars",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crate-crate",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A65142-ilike-for-non-ascii-chars.md",
       "staged_date": "2026-12-09"
     }
   ]

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T16:27:39.791Z",
+  "updated_at": "2026-12-09T16:44:21.535Z",
   "stats": {
-    "total_discovered": 16337,
-    "approved_pending_harvest": 15524,
+    "total_discovered": 16339,
+    "approved_pending_harvest": 15526,
     "harvested_count": 0,
     "rejected_count": 813,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15533,
+      "COMMUNITY_AND_EXPERT": 15535,
       "OFFICIAL_DOCUMENTATION": 459,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -353753,6 +353753,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-weightspacelabs-theta-3b-learnings.md",
         "fileName": "hf-weightspacelabs-theta-3b-learnings.md"
+      }
+    },
+    "SRC-61A6178E41B6": {
+      "id": "SRC-61A6178E41B6",
+      "url": "https://github.com/temporalio/temporal/pull/13710",
+      "title": "https://github.com/temporalio/temporal/pull/13710",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T16:44:19.652Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
+        "fileName": "temporalio-temporal-learnings.md"
+      }
+    },
+    "SRC-4EA8BC05C613": {
+      "id": "SRC-4EA8BC05C613",
+      "url": "https://github.com/crate/crate/issues/20773",
+      "title": "https://github.com/crate/crate/issues/20773",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T16:44:21.535Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
+        "fileName": "crate-crate-learnings.md"
       }
     }
   }

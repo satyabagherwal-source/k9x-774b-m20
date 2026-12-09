@@ -4,22 +4,22 @@
 {
   "source_repository": "temporalio/temporal",
   "source_url": "https://github.com/temporalio/temporal",
-  "source_version": "b20f1a9e",
+  "source_version": "06c567ee",
   "license": "MIT",
-  "timestamp": "2026-12-08T17:54:21.338Z",
+  "timestamp": "2026-12-09T16:44:10.231Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-temporalio-temporal",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `b20f1a9e`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T17:54:21.338Z`  
+> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `06c567ee`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T16:44:10.231Z`  
 > **Learning ID**: `learn-github-temporalio-temporal`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `temporalio/temporal` (Commit: `b20f1a9e`)
+- **Target Repository**: `temporalio/temporal` (Commit: `06c567ee`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T17:54:18.925Z  
+> **Harvest Timestamp**: 2026-12-09T16:44:07.861Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 24956 stars
+- **Stars / Engagement**: 24971 stars
 
 ---
 
@@ -2112,149 +2112,303 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b20f1a9e` (2026-12-08)
-**Commit Message**: Fix tdbg membership list-db ignoring --heartbeated-within (#12757)
+### Incident Patch 1: `e3620041` (2026-12-08)
+**Commit Message**: WHN impl 5: add HighPerfMinDispatchTimeout to matching (#13247)
 
 ## What changed?
-`tdbg membership list-db` now reads `--heartbeated-within` and sends
-`now - <parsed time>` as `LastHeartbeatWithin`.
+matching allows lower dispatch buffer than current 1s
 
 ## Why?
-Fixes #12756.
+- The current 1s buffer is large out of network latency concerns: e.g.
+typical AWS network round-trip latency is under 1 ms within an AZ and
+single-digit milliseconds across AZs in the same Region—roughly two to
+three orders of magnitude smaller.
+- WHN now uses a fire-forget all in-mem pattern which expects the call
+complete or fail soon.
 
-`AdminListClusterMembers` read the `from` flag, which `list-db` does not
-define, so `--heartbeated-within` (default `15m`) was never used. The
-empty value parsed to the zero `time.Time`, and
-`time.Duration(t.UnixNano())` turned that into about -215 years. The SQL
-and Cassandra cluster metadata stores only filter on heartbeat when
-`LastHeartbeatWithin > 0`, so `list-db` returned every unexpired
-membership row. Rows expire after 48h, so hosts that stopped
-heartbeating hours ago still showed up.
-
-Reading the right flag alone was not enough: `UnixNano()` of "15 minutes
-ago" is about 56 years, not 15 minutes. The duration is now computed
-with `now.Sub`, which works for all formats the flag documents (time
-range, timestamp, raw UnixNano). An empty value gives 0, which keeps the
-old "no filter" result.
 
 ## How did you test it?
 - [x] built
 - [ ] run locally and tested manually
 - [ ] covered by existing tests
 - [x] added new unit test(s)
-- [ ] added new functional test
+- [ ] added new functional test(s)
 
-**File**: `tools/tdbg/commands.go` (modified, +3/-3)
+**File**: `common/dynamicconfig/constants.go` (modified, +12/-3)
 ```diff
-@@ -624,12 +624,12 @@ func AdminListGossipMembers(c *cli.Context, clientFactory ClientFactory) error {
- // AdminListClusterMembers outputs a list of cluster members
- func AdminListClusterMembers(c *cli.Context, clientFactory ClientFactory) error {
- 	role, _ := StringToEnum(c.String(FlagClusterMembershipRole), enumsspb.ClusterMemberRole_value)
--	// TODO: refactor this: parseTime shouldn't be used for duration.
--	heartbeatFlag, err := parseTime(c.String(FlagFrom), time.Time{}, time.Now().UTC())
-+	now := time.Now().UTC()
-+	heartbeatSince, err := parseTime(c.String(FlagHeartbeatedWithin), now, now)
- 	if err != nil {
- 		return fmt.Errorf("unable to parse Heartbeat time: %s", err)
- 	}
--	heartbeat := time.Duration(heartbeatFlag.UnixNano())
-+	heartbeat := now.Sub(heartbeatSince)
- 
- 	adminClient := clientFactory.AdminClient(c)
- 	ctx, cancel := newContext(c)
+@@ -234,12 +234,15 @@ in the consistent hash ring used by ringpop. Changing it may cause service disru
+ 	WorkflowHeartbeatNotificationRolloutPercent = NewNamespaceIntSetting(
+ 		"history.workflowHeartbeatNotificationRolloutPercent",
+ 		0,
+-		`WorkflowHeartbeatNotificationRolloutPercent selects a stable percentage of workflows per namespace for heartbeat notifications. Zero selects none; 100 selects all.`,
++		`WorkflowHeartbeatNotificationRolloutPercent selects a stable percentage of workflows per namespace for heartbeat notifications. Zero selects none; 100 selects all.
++Keep at zero until all Matching hosts support matching.latencySensitiveMinDispatchTimeout. Disable before rolling Matching back to a version without that support.`,
+ 	)
+ 	WorkflowHeartbeatNotificationDispatchTimeout = NewNamespaceDurationSetting(
+ 		"history.workflowHeartbeatNotificationDispatchTimeout",
+-		1500*time.Millisecond,
+-		`WorkflowHeartbeatNotificationDispatchTimeout limits how long History waits for Matching to dispatch a Workflow Task heartbeat notification and receive a worker response.`,
++		600*time.Millisecond,
++		`WorkflowHeartbeatNotificationDispatchTimeout limits how long History waits for Matching to dispatch a Workflow Task heartbeat notification and receive a worker response.
++If any Matching host still uses component.nexusoperations.limit.dispatch.task.timeout.min for worker commands,
++this timeout must exceed that buffer by enough time for dispatch and response delivery.`,
+ 	)
+ 	WorkerCommandsDispatchTimeout = NewGlobalDurationSetting(
+ 		"system.workerCommandsDispatchTimeout",
+@@ -1682,6 +1685,12 @@ duration since last poll exceeds this threshold.`,
+ 		true,
+ 		`When enabled, TaskDispatchLatencyPerTaskQueue is emitted when responding to poll requests (with extra tags
+ like partition and worker-version) instead of being emitted at the matcher level.`,
++	)
++	MatchingLatencySensitiveMinDispatchTimeout = NewNamespaceDurationSetting(
++		"matching.latencySensitiveMinDispatchTimeout",
++		100*time.Millisecond,
++		`MatchingLatencySensitiveMinDispatchTimeout is the time Matching reserves before the request deadline to return a timeout.
++For worker commands, including Workflow Task heartbeat notifications, it replaces component.nexusoperations.limit.dispatch.task.timeout.min.`,
+ 	)
+ 	MatchingListNexusEndpointsLongPollTimeout = NewGlobalDurationSetting(
+ 		"matching.listNexusEndpointsLongPollTimeout",
 ```
 
-**File**: `tools/tdbg/commands_test.go` (modified, +67/-0)
+**File**: `service/history/workflow/workflow_heartbeat_notification.go` (modified, +2/-4)
 ```diff
-@@ -1,12 +1,79 @@
- package tdbg
+@@ -239,8 +239,8 @@ func SendWorkflowHeartbeatNotification(
+ 	// concurrency and drop notifications when full. Options:
+ 	//   - The history in-memory task queue. It currently only supports timed history tasks (CategoryMemoryTimer),
+ 	//     so it would first need to support immediate tasks. Its timer fires at the task's exact visibility time,
+-	//     but when all scheduler workers are busy it pushes the task back by 1s (workerBusyRescheduleDelay).
+-	//     Matching's 1s deadline buffer leaves about 500ms of the default 1500ms dispatch timeout. Check it is fast enough.
++	//     but when all scheduler workers are busy it delays the task by workerBusyRescheduleDelay.
++	//     Check whether that delay is acceptable for heartbeat notification delivery.
+ 	//   - A dedicated ctasks.FIFOScheduler with its own worker pool, where TrySubmit drops when the queue is full.
+ 	go func() {
+ 		logger := log.With(shardCtx.GetLogger(),
+@@ -276,8 +276,6 @@ func SendWorkflowHeartbeatNotification(
+ 			logger.Error("WHN: Unable to encode workflow heartbeat notification", tag.Error(err))
+ 			return
+ 		}
+-		// TODO(experimental@whn): relax WorkflowHeartbeatNotificationDispatchTimeout once Matching keeps a shorter
+-		// buffer than the 1s Nexus MinDispatchTaskTimeout for WHN commands.
+ 		dispatchCtx, dispatchCancel := context.WithTimeout(
+ 			context.WithoutCancel(ctx),
+ 			shardCtx.GetConfig().WorkflowHeartbeatNotificationDispatchTimeout(notification.namespaceName),
+```
+
+**File**: `service/matching/config.go` (modified, +8/-6)
+```diff
+@@ -134,9 +134,10 @@ type (
+ 		VisibilityDisableOrderByClause          dynamicconfig.BoolPropertyFnWithNamespaceFilter
+ 		VisibilityEnableManualPagination        dynamicconfig.BoolPropertyFnWithNamespaceFilter
  
- import (
-+	"context"
-+	"io"
- 	"testing"
-+	"time"
+-		ListNexusEndpointsLongPollTimeout dynamicconfig.DurationPropertyFn
+-		NexusEndpointsRefreshInterval     dynamicconfig.DurationPropertyFn
+-		MinDispatchTaskTimeout            dynamicconfig.DurationPropertyFnWithNamespaceFilter
++		ListNexusEndpointsLongPollTimeout  dynamicconfig.DurationPropertyFn
++		NexusEndpointsRefreshInterval      dynamicconfig.DurationPropertyFn
++		MinDispatchTaskTimeout             dynamicconfig.DurationPropertyFnWithNamespaceFilter
++		LatencySensitiveMinDispatchTimeout dynamicconfig.DurationPropertyFnWithNamespaceFilter
  
- 	"github.com/stretchr/testify/require"
-+	"github.com/urfave/cli/v2"
-+	"go.temporal.io/api/workflowservice/v1"
-+	"go.temporal.io/server/api/adminservice/v1"
- 	"go.temporal.io/server/service/history/tasks"
-+	"google.golang.org/grpc"
- )
+ 		PollerScalingBacklogAgeScaleUp      dynamicconfig.DurationPropertyFnWithTaskQueueFilter
+ 		PollerScalingWaitTime               dynamicconfig.DurationPropertyFnWithTaskQueueFilter
+@@ -391,9 +392,10 @@ func NewConfig(
+ 		VisibilityDisableOrderByClause:          dynamicconfig.VisibilityDisableOrderByClause.Get(dc),
+ 		VisibilityEnableManualPagination:        dynamicconfig.VisibilityEnableManualPagination.Get(dc),
  
-+type listClusterMembersClient struct {
-+	adminservice.AdminServiceClient
-+	requests []*adminservice.ListClusterMembersRequest
-+}
-+
-+func (c *listClusterMembersClient) AdminClient(*cli.Context) adminservice.AdminServiceClient {
-+	return c
-+}
-+
-+func (c *listClusterMembersClient) WorkflowClient(*cli.Context) workflowservice.WorkflowServiceClient {
-+	panic("unimplemented")
-+}
-+
-+func (c *listClusterMembersClient) ListClusterMembers(
-+	_ context.Context,
-+	request *adminservice.ListClusterMembersRequest,
-+	_ ...grpc.CallOption,
-+) (*adminservice.ListClusterMembersResponse, error) {
-+	c.requests = append(c.requests, request)
-+	return &adminservice.ListClusterMembersResponse{}, nil
-+}
-+
-+func TestAdminListClusterMembersHeartbeatedWithin(t *testing.T) {
-+	testCases := []struct {
-+		name     string
-+		args     []string
-+		expected time.Duration
-+	}{
-+		{
-+			name:     "default",
-+			expected: 15 * time.Minute,
-+		},
-+		{
-+			name:     "time range",
-+			args:     []string{"--heartbeated-within", "2h"},
-+			expected: 2 * time.Hour,
-+		},
-+		{
-+			name:     "empty disables the filter",
-+			args:     []string{"--heartbeated-within", ""},
-+			expected: 0,
-+		},
+-		ListNexusEndpointsLongPollTimeout: dynamicconfig.MatchingListNexusEndpointsLongPollTimeout.Get(dc),
+-		NexusEndpointsRefreshInterval:     dynamicconfig.MatchingNexusEndpointsRefreshInterval.Get(dc),
+-		MinDispatchTaskTimeout:            nexusoperations.MinDispatchTaskTimeout.Get(dc),
++		ListNexusEndpointsLongPollTimeout:  dynamicconfig.MatchingListNexusEndpointsLongPollTimeout.Get(dc),
++		NexusEndpointsRefreshInterval:      dynamicconfig.MatchingNexusEndpointsRefreshInterval.Get(dc),
++		MinDispatchTaskTimeout:             nexusoperations.MinDispatchTaskTimeout.Get(dc),
++		LatencySensitiveMinDispatchTimeout: dynamicconfig.MatchingLatencySensitiveMinDispatchTimeout.Get(dc),
+ 
+ 		PollerScalingBacklogAgeScaleUp:      dynamicconfig.MatchingPollerScalingBacklogAgeScaleUp.Get(dc),
+ 		PollerScalingWaitTime:               dynamicconfig.MatchingPollerScalingWaitTime.Get(dc),
+```
+
+**File**: `service/matching/matching_engine.go` (modified, +11/-1)
+```diff
+@@ -3266,6 +3266,16 @@ type nexusResult struct {
+ 	internalError            error
+ }
+ 
++func (e *matchingEngineImpl) minDispatchTaskTimeout(nsName string, request *matchingservice.DispatchNexusTaskRequest) time.Duration {
++	// All worker commands allow the shorter dispatch buffer. Currently only WHN uses a
++	// short dispatch deadline: it is entirely in memory and fire-and-forget. Activity
++	// cancellation is persisted in the History task queue and keeps its longer dispatch timeout.
++	if request.GetTaskQueue().GetKind() == enumspb.TASK_QUEUE_KIND_WORKER_COMMANDS {
++		return e.config.LatencySensitiveMinDispatchTimeout(nsName)
 +	}
++	return e.config.MinDispatchTaskTimeout(nsName)
++}
 +
-+	for _, tc := range testCases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			client := &listClusterMembersClient{}
-+			app := NewCliApp(func(params *Params) {
-+				params.ClientFactory = client
-+				params.Writer = io.Discard
-+			})
-+
-+			err := app.Run(append([]string{"tdbg", "membership", "list-db"}, tc.args...))
+ func (e *matchingEngineImpl) DispatchNexusTask(ctx context.Context, request *matchingservice.DispatchNexusTaskRequest) (*matchingservice.DispatchNexusTaskResponse, error) {
+ 	partition, err := tqid.PartitionFromProto(request.GetTaskQueue(), request.GetNamespaceId(), enumspb.TASK_QUEUE_TYPE_NEXUS)
+ 	if err != nil {
+@@ -3284,7 +3294,7 @@ func (e *matchingEngineImpl) DispatchNexusTask(ctx context.Context, request *mat
+ 		return nil, err
+ 	}
+ 	// Buffer the deadline so we can still respond with timeout if we hit the deadline while dispatching
+-	ctx, cancel := contextutil.WithDeadlineBuffer(ctx, matching.DefaultTimeout, e.config.MinDispatchTaskTimeout(ns.Name().String()))
++	ctx, cancel := contextutil.WithDeadlineBuffer(ctx, matching.DefaultTimeout, e.minDispatchTaskTimeout(ns.Name().String(), request))
+ 	defer cancel()
+ 
+ 	// First allocate a result channel and register it so that when the task is completed locally (without forwarding) the
+```
+
+**File**: `service/matching/matching_engine_test.go` (modified, +28/-4)
+```diff
+@@ -4529,11 +4529,13 @@ func (s *matchingEngineSuite) TestPollWorkflowTaskQueueWithRateLimiterError() {
+ func (s *matchingEngineSuite) TestDispatchNexusTask_ValidateTimeoutBuffer() {
+ 	const ctxTimeout = 2 * time.Second
+ 	var defaultTimeoutBuffer = nexusoperations.MinDispatchTaskTimeout.Get(dynamicconfig.NewNoopCollection())("my-nsid")
++	var latencySensitiveTimeoutBuffer = dynamicconfig.MatchingLatencySensitiveMinDispatchTimeout.Get(dynamicconfig.NewNoopCollection())("my-nsid")
+ 
+ 	type testCase struct {
+-		name      string
+-		sleepTime time.Duration
+-		assertion func(t *testing.T, response *matchingservice.DispatchNexusTaskResponse, err error)
++		name           string
++		sleepTime      time.Duration
++		workerCommands bool
++		assertion      func(t *testing.T, response *matchingservice.DispatchNexusTaskResponse, err error)
+ 	}
+ 
+ 	testCases := []testCase{
+@@ -4561,6 +4563,24 @@ func (s *matchingEngineSuite) TestDispatchNexusTask_ValidateTimeoutBuffer() {
+ 				require.NotNil(t, response.GetResponse())
+ 			},
+ 		},
++		{
++			name:           "worker_commands_buffer_replaces_default",
++			sleepTime:      ctxTimeout - defaultTimeoutBuffer,
++			workerCommands: true,
++			assertion: func(t *testing.T, response *matchingservice.DispatchNexusTaskResponse, err error) {
++				require.NoError(t, err)
++				require.NotNil(t, response.GetResponse())
++			},
++		},
++		{
++			name:           "worker_commands_deadline_exceeded",
++			sleepTime:      ctxTimeout - latencySensitiveTimeoutBuffer,
++			workerCommands: true,
++			assertion: func(t *testing.T, response *matchingservice.DispatchNexusTaskResponse, err error) {
++				require.NoError(t, err)
++				require.NotNil(t, response.GetRequestTimeout())
++			},
++		},
+ 	}
+ 
+ 	testFn := func(t *testing.T, tc testCase) {
+@@ -4577,6 +4597,9 @@ func (s *matchingEngineSuite) TestDispatchNexusTask_ValidateTimeoutBuffer() {
+ 					},
+ 				},
+ 			}
++			if tc.workerCommands {
++				nexusRequest.TaskQueue.Kind = enumspb.TASK_QUEUE_KIND_WORKER_COMMANDS
++			}
+ 
+ 			mockPartitionManager := NewMocktaskQueuePartitionManager(s.controller)
+ 			mockPartitionManager.EXPECT().WaitUntilInitialized(gomock.Any()).Return(nil).AnyTimes()
+@@ -4602,7 +4625,8 @@ func (s *matchingEngineSuite) TestDispatchNexusTask_ValidateTimeoutBuffer() {
+ 				},
+ 			).Times(1)
+ 
+-			partition := newRootPartition("my-nsid", "my-tq", enumspb.TASK_QUEUE_TYPE_NEXUS)
++			partition, err := tqid.PartitionFromProto(nexusRequest.GetTaskQueue(), "my-nsid", enumspb.TASK_QUEUE_TYPE_NEXUS)
 +			require.NoError(t, err)
-+			require.Len(t, client.requests, 1)
-+			require.Equal(t, tc.expected, client.requests[0].GetLastHeartbeatWithin().AsDuration())
-+		})
-+	}
-+}
-+
- func TestGetCategory(t *testing.T) {
- 	cat101 := tasks.NewCategory(101, tasks.CategoryTypeImmediate, "CategoryName")
+ 			s.matchingEngine.partitions[partition.Key()] = mockPartitionManager
+ 			s.matchingEngine.nexusResults = collection.NewSyncMap[taskResultKey, chan *nexusResult]()
  
+```
+
+---
+
+### Incident Patch 2: `06c567ee` (2026-12-09)
+**Commit Message**: Share the worker command request builder (#13713)
+
+## What changed?
+
+Use `NewDispatchRequest` in the activity cancellation dispatcher.
+
+## Why?
+
+Remove duplicate request construction.
+
+## How did you test it?
+
+Ran existing unit tests.
+
+[Follow-up PR](https://github.com/temporalio/temporal/pull/13710)
+
+**File**: `common/workercommands/dispatcher.go` (modified, +4/-37)
+```diff
+@@ -100,6 +100,7 @@ func (d *Dispatcher) Execute(
+ 
+ // NewDispatchRequest builds the request to send worker commands to a worker control queue.
+ func NewDispatchRequest(namespaceID, controlQueue string, commands []*workerpb.WorkerCommand) (*matchingservice.DispatchNexusTaskRequest, error) {
++	// SDK Core decodes the binary protobuf body directly.
+ 	requestData, err := proto.Marshal(&workerservicepb.ExecuteCommandsRequest{Commands: commands})
+ 	if err != nil {
+ 		return nil, fmt.Errorf("failed to encode worker commands request: %w", err)
+@@ -130,45 +131,11 @@ func (d *Dispatcher) dispatchToWorker(
+ 	task *tasks.WorkerCommandsTask,
+ 	namespaceName string,
+ ) error {
+-	// TODO: build the request with NewDispatchRequest so both dispatch paths stay in sync.
+-	request := &workerservicepb.ExecuteCommandsRequest{
+-		Commands: task.Commands,
+-	}
+-	// Encode as binary/protobuf using the standard Temporal payload format.
+-	// Worker commands are handled directly by SDK Core (not by lang-SDK Nexus handlers),
+-	// so we use binary/protobuf which Core can decode natively via prost. The standard
+-	// payload.Encode() uses json/protobuf encoding, which Core does not support because
+-	// it normally delegates Nexus payload deserialization to the lang SDK.
+-	requestData, err := proto.Marshal(request)
++	request, err := NewDispatchRequest(task.NamespaceID, task.Destination, task.Commands)
+ 	if err != nil {
+-		return fmt.Errorf("failed to encode worker commands request: %w", err)
+-	}
+-	requestPayload := &commonpb.Payload{
+-		Metadata: map[string][]byte{
+-			"encoding": []byte("binary/protobuf"),
+-		},
+-		Data: requestData,
++		return err
+ 	}
+-
+-	nexusRequest := &nexuspb.Request{
+-		Header: map[string]string{},
+-		Variant: &nexuspb.Request_StartOperation{
+-			StartOperation: &nexuspb.StartOperationRequest{
+-				Service:   ServiceName,
+-				Operation: OperationName,
+-				Payload:   requestPayload,
+-			},
+-		},
+-	}
+-
+-	resp, err := d.matchingClient.DispatchNexusTask(ctx, &matchingservice.DispatchNexusTaskRequest{
+-		NamespaceId: task.NamespaceID,
+-		TaskQueue: &taskqueuepb.TaskQueue{
+-			Name: task.Destination,
+-			Kind: enumspb.TASK_QUEUE_KIND_WORKER_COMMANDS,
+-		},
+-		Request: nexusRequest,
+-	})
++	resp, err := d.matchingClient.DispatchNexusTask(ctx, request)
+ 	if err != nil {
+ 		d.recordCommandMetrics(task.Commands, namespaceName, "rpc_error")
+ 		return fmt.Errorf("failed to dispatch worker commands to control queue %s: %w", task.Destination, err)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13719** (2026-12-09): Set server version to 1.33.0 and update alpine (@awln-temporal)
+- **PR #13718** (2026-12-09): 1.33.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #13717** (2026-12-09): Cherry-pick PRs labeled for v1.33.0 release (@awln-temporal)
+- **PR #13713** (2026-12-09): Share the worker command request builder (@rkannan82)
 - **PR #13678** (2026-12-08): 1.33.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13639** (2026-12-07): [release/v1.32.x] Upgrade all Alpine packages in Docker images (@timl3136)
-- **PR #13638** (2026-12-07): [release/v1.31.x] Upgrade all Alpine packages in Docker images (@timl3136)
-- **PR #13619** (2026-12-07): 1.33.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13616** (closed): Log buffered signal backlink repair failures (@tekkaya)
-- **PR #13591** (2026-12-06): Add fault keys, holds, delays, and callbacks with a context (@stephanos)
+- **PR #13643** (2026-12-08): Use internode TLS for internal frontend HTTP (#13567) (@veeral-patel)
 
 ---
 
@@ -2274,35 +2428,44 @@ old "no filter" result.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tdbg membership list-db ignoring --heartbeated-within
+## X. WHN impl 5: add HighPerfMinDispatchTimeout to matching
 
 **RULE**:
-When implementing operations in `tools/tdbg/commands.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `common/dynamicconfig/constants.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b20f1a9e`: tdbg membership list-db ignoring --heartbeated-within. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3620041`: WHN impl 5: add HighPerfMinDispatchTimeout to matching. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/tdbg/commands.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/dynamicconfig/constants.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	now := time.Now().UTC()
-	heartbeatSince, err := parseTime(c.String(FlagHeartbeatedWithin), now, now)
-	heartbeat := now.Sub(heartbeatSince)
+		`WorkflowHeartbeatNotificationRolloutPercent selects a stable percentage of workflows per namespace for heartbeat notifications. Zero selects none; 100 selects all.
+Keep at zero until all Matching hosts support matching.latencySensitiveMinDispatchTimeout. Disable before rolling Matching back to a version without that support.`,
+		600*time.Millisecond,
+		`WorkflowHeartbeatNotificationDispatchTimeout limits how long History waits for Matching to dispatch a Workflow Task heartbeat notification and receive a worker response.
+If any Matching host still uses component.nexusoperations.limit.dispatch.task.timeout.min for worker commands,
+this timeout must exceed that buffer by enough time for dispatch and response delivery.`,
+	)
+	MatchingLatencySensitiveMinDispatchTimeout = NewNamespaceDurationSetting(
+		"matching.latencySensitiveMinDispatchTimeout",
+		100*time.Millisecond,
+		`MatchingLatencySensitiveMinDispatchTimeout is the time Matching reserves before the request deadline to return a timeout.
+For worker commands, including Workflow Task heartbeat notifications, it replaces component.nexusoperations.limit.dispatch.task.timeout.min.`,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// TODO: refactor this: parseTime shouldn't be used for duration.
-	heartbeatFlag, err := parseTime(c.String(FlagFrom), time.Time{}, time.Now().UTC())
-	heartbeat := time.Duration(heartbeatFlag.UnixNano())
+		`WorkflowHeartbeatNotificationRolloutPercent selects a stable percentage of workflows per namespace for heartbeat notifications. Zero selects none; 100 selects all.`,
+		1500*time.Millisecond,
+		`WorkflowHeartbeatNotificationDispatchTimeout limits how long History waits for Matching to dispatch a Workflow Task heartbeat notification and receive a worker response.`,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b20f1a9e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3620041` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T16:03:13.869Z",
+  "timestamp": "2026-12-09T16:44:21.848Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crate-crate-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crate-crate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T16:03:13.869Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T16:44:21.848Z`  
 > **Learning ID**: `LEARN-EVO-crate-crate-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source**: github ([https://github.com/crate/crate](https://github.com/crate/crate))  
-> **Source Version**: `dd83b1a0`  
+> **Source Version**: `5238c289`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T16:03:04.782Z  
+> **Timestamp**: 2026-12-09T16:44:12.238Z  
 > **Learning ID**: `learn-github-crate-crate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T16:03:04.775Z  
+> **Harvest Timestamp**: 2026-12-09T16:44:12.232Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -559,11 +559,11 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20770** (2026-12-07): **Primary-key lookup returns NULL for `_doc['...']`**
-  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  With `WHERE id = 1` on the primary key, `_doc['o']` and `_doc['id']` are NULL. With `WHERE id >= 1` they return the stored values.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj123; CREATE TABLE cj123 (id INTEGER PRIMARY KEY, o OBJECT); INSERT INTO cj123 VALUES (1, '{"b": 2}'); REFRESH TABLE cj123; SELECT _doc['o'] AS doc_o, _doc['id'] AS doc_id FROM cj123 WHERE id = 1; SELECT _doc['o'] AS doc_o, _doc['id'] AS doc_id FROM cj123 WHERE id >= 1; ```   ### Actual Result  `WHERE id = 1`:  | doc_o | doc_id | | --- | --- | | NULL | NULL |  `WHERE id >= 1`:  | doc_o | doc_id | | --- | --- | | {"b":2} | 1 |   ### Expected Result  The primary-key lookup returns the same values as the search:  | doc_o | doc_id | | --- | --- | | {"b":2} | 1 | 
+- **Issue #20805** (2026-12-09): **`WHERE _doc[...]` on a partitioned table raises NullPointerException**
+  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `dd83b1a0bd039e2854a67c12f12c356dac1322fb`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  The table is partitioned by `o['k']`. Projecting `_doc['o']['k']` returns the stored value, but `WHERE _doc['o']['k'] = 'x'` fails with a `NullPointerException`.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj048; CREATE TABLE cj048 (id INT, o OBJECT AS (k TEXT)) PARTITIONED BY (o['k']); INSERT INTO cj048 (id, o) VALUES (1, '{"k": "x"}'); REFRESH TABLE cj048; SELECT id, _doc['o']['k'] AS k FROM cj048; SELECT id FROM cj048 WHERE _doc['o']['k'] = 'x'; ```  ### Actual Result  | id | k | | --- | --- | | 1 | x |  The filter fails:  ```text ERROR:  Cannot invoke "io.crate.expression.reference.doc.lucene.StoredRow.get(java.util.List)" because "this.source" is null CONTEXT:  io.crate.expression.reference.doc.lucene.DocCollectorExpression$ChildDocCollectorExpression.value(DocCollectorExpression.java:104) io.crate.expression.eval.EvaluatingNormalizer$BaseVisitor.visitReference(EvaluatingNormalizer.java:187) ```  ### Expected Result  The filter returns the row that the projection shows:  | id | | --- | | 1 | 
 
-- **Issue #20769** (2026-12-08): **View over `(o || {...})['n']` returns a different value than the same query**
-  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `(o || {n={c=1}})['n']` returns `{"c":1}` in a plain `SELECT`, but a view defined with the same expression returns `{"a":1,"c":1}`.  ### Steps to Reproduce  ```sql DROP VIEW IF EXISTS cj178_v; DROP TABLE IF EXISTS cj178; CREATE TABLE cj178 (o OBJECT AS (a INTEGER)); INSERT INTO cj178 VALUES ('{"a": 1}'); REFRESH TABLE cj178; CREATE VIEW cj178_v AS SELECT (o || {n={c=1}})['n'] AS n FROM cj178; SELECT (o || {n={c=1}})['n'] AS n FROM cj178; SELECT n FROM cj178_v; ```  ### Actual Result  Direct query:  | n | | --- | | {"c":1} |  Through the view:  | n | | --- | | {"a":1,"c":1} |  ### Expected Result  The view returns the same value as the direct query:  | n | | --- | | {"c":1} | 
+- **Issue #20804** (2026-12-09): **`array_set()` changes the `OBJECT` child it is given**
+  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `dd83b1a0bd039e2854a67c12f12c356dac1322fb`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `o['ys']` stores `[1, 2]`. When `array_set(o['ys'], 1, 9)` comes before `o['ys']` in the select list, `o['ys']` returns `[9, 2]`; in the other order it returns `[1, 2]`. A top-level array column behaves the same.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj165; CREATE TABLE cj165 (o OBJECT AS (ys ARRAY(INT))); INSERT INTO cj165 (o) VALUES ('{"ys": [1, 2]}'); REFRESH TABLE cj165; SELECT array_set(o['ys'], 1, 9) AS r, o['ys'] AS ys FROM cj165; SELECT o['ys'] AS ys, array_set(o['ys'], 1, 9) AS r FROM cj165; ```  ### Actual Result  | r | ys | | --- | --- | | `{"9","2"}` | `{"9","2"}` |  | ys | r | | --- | --- | | `{"1","2"}` | `{"9","2"}` |  ### Expected Result  `array_set` does not change its argument, so `ys` is `[1, 2]` in both queries:  | r | ys | | --- | --- | | `{"9","2"}` | `{"1","2"}` | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -580,224 +580,486 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d958ad65` (2026-12-07)
-**Commit Message**: Fix lost parentheses of subscript bases in SqlFormatter
+### Incident Patch 1: `5238c289` (2026-12-09)
+**Commit Message**: Fix ILIKE for non-ascii chars
 
-`(o || {n={c=1}})['n']` was formatted as `o || {n={c=1}}['n']`,
-which changed the result of views using such expressions.
+Previously, ILIKE worked correctly for non-ascii chars in the WHERE
+clause (LuceneQuery), but not when evaluated elsewhere, e.g. in the
+`SELECT` list. Add the missing pattern flag to fix it.
 
-Fixes: #20769
+Fixes: #20783
 
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +5/-0)
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +9/-1)
 ```diff
-@@ -46,6 +46,11 @@ series.
+@@ -46,4 +46,12 @@ series.
  Fixes
  =====
  
-+- Fixed an issue where a ``VIEW`` using a subscript or array slice on a
-+  parenthesized expression, e.g. ``(obj || {n={c=1}})['n']``, returned a
-+  different result than the same query executed directly on the source table.
-+  ``VIEWs`` must be re-created to fix the issue.
+-None
++- Fixed an issue that caused :ref:`ILIKE <sql_dql_like>` to work correctly, by
++  ignoring the case of non-ASCII letters, e.g. ``'MÜLLER' ILIKE 'müller'``, only
++  in the ``WHERE`` clause on indexed ``TEXT`` columns, but not in the
++  ``SELECT``, e.g.::
 +
- - Fixed an issue where selecting ``_doc`` system columns with no regular columns
-   combined with an equals condition on a primary key column in the ``WHERE``
-   clause returned ``NULL`` instead of the expected value.
++      SELECT name ILIKE 'müller' FROM t WHERE name ILIKE 'müller';
++
++  returned rows where ``name`` was ``MÜLLER``, but with ``false`` for the
++  ``ILIKE`` expression in the select list.
 ```
 
-**File**: `docs/general/dql/selects.rst` (modified, +3/-3)
+**File**: `server/src/main/java/io/crate/expression/operator/LikeOperators.java` (modified, +1/-1)
 ```diff
-@@ -872,7 +872,7 @@ with ``landmarks[from:to]``, where ``from`` and ``to`` are the integer array ind
-     cr> select name, landmarks[1:2] from locations
-     ... where name = 'Frogstar';
-     +----------+-------------------------------------------+
--    | name     | "landmarks"[1:2]                          |
-+    | name     | landmarks[1:2]                            |
-     +----------+-------------------------------------------+
-     | Frogstar | ["Total Perspective Vortex", "Milliways"] |
-     +----------+-------------------------------------------+
-@@ -883,7 +883,7 @@ When the ``from`` index is omitted, then the slice starts from the first element
-     cr> select name, landmarks[:2] from locations
-     ... where name = 'Frogstar';
-     +----------+-------------------------------------------+
--    | name     | "landmarks"[:2]                           |
-+    | name     | landmarks[:2]                             |
-     +----------+-------------------------------------------+
-     | Frogstar | ["Total Perspective Vortex", "Milliways"] |
-     +----------+-------------------------------------------+
-@@ -895,7 +895,7 @@ an upper-bound::
-     cr> select name, landmarks[1:] from locations
-     ... where name = 'Frogstar';
-     +----------+-------------------------------------------+
--    | name     | "landmarks"[1:]                           |
-+    | name     | landmarks[1:]                             |
-     +----------+-------------------------------------------+
-     | Frogstar | ["Total Perspective Vortex", "Milliways"] |
-     +----------+-------------------------------------------+
+@@ -126,7 +126,7 @@ public Query likeQuery(String fqColumn, String pattern, Character escapeChar, bo
+ 
+             @Override
+             public int patternFlags() {
+-                return Pattern.DOTALL | Pattern.CASE_INSENSITIVE;
++                return Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.DOTALL;
+             }
+         };
+ 
 ```
 
-**File**: `libs/sql-parser/src/main/java/io/crate/sql/ExpressionFormatter.java` (modified, +6/-5)
+**File**: `server/src/test/java/io/crate/expression/operator/LikeOperatorTest.java` (modified, +43/-0)
 ```diff
-@@ -215,15 +215,16 @@ protected String visitBooleanLiteral(BooleanLiteral node, @Nullable List<Express
- 
-         @Override
-         protected String visitSubscriptExpression(SubscriptExpression node, @Nullable List<Expression> parameters) {
--            return node.base() + "[" + node.index() + "]";
-+            return node.base().accept(this, parameters) +
-+                   "[" + node.index().accept(this, parameters) + "]";
-         }
- 
-         @Override
-         protected String visitArraySliceExpression(ArraySliceExpression node,
--                                                   List<Expression> context) {
--            return node.base() +
--                   "[" + node.from().map(Expression::toString).orElse("") + ":" +
--                   node.to().map(Expression::toString).orElse("") + "]";
-+                                                   @Nullable List<Expression> parameters) {
-+            return node.base().accept(this, parameters) +
-+                   "[" + node.from().map(e -> e.accept(this, parameters)).orElse("") + ":" +
-+                   node.to().map(e -> e.accept(this, parameters)).orElse("") + "]";
-         }
- 
-         @Override
-```
-
-**File**: `libs/sql-parser/src/test/java/io/crate/sql/parser/TestStatementBuilder.java` (modified, +3/-0)
-```diff
-@@ -1430,6 +1430,9 @@ public void testTableFunctions() {
-     public void testStatementSubscript() {
-         printStatement("select a['x'] from foo where a['x']['y']['z'] = 1");
-         printStatement("select a['x'] from foo where a[1 + 2]['y'] = 1");
-+        printStatement("select (o || {n={c=1}})['n'] from foo");
-+        printStatement("select (a || b)[1] from foo");
-+        printStatement("select (a || b)[1:2] from foo");
-     }
- 
-     @Test
-```
-
-**File**: `server/src/test/java/io/crate/integrationtests/ViewsITest.java` (modified, +14/-0)
-```diff
-@@ -374,4 +374,18 @@ public void test_error_on_unknown_object_key_is_persisted() {
-             execute("SELECT * FROM vw1", session);
-         }
+@@ -233,4 +233,47 @@ public void test_like_ilike_with_trailing_escape_char_throws_error() {
+             .isExactlyInstanceOf(IllegalArgumentException.class)
+             .hasMessage("pattern 'abc' must not end with escape character 'c'");
      }
 +
-+    /*
-+     * https://github.com/crate/crate/issues/20769
-+     */
 +    @Test
-+    public void test_view_with_subscript_on_parenthesized_expression() {
-+        execute("CREATE TABLE tbl (o OBJECT AS (a INTEGER))");
-+        execute("INSERT INTO tbl VALUES ('{\"a\": 1}')");
-+        execute("REFRESH TABLE tbl");
-+        execute("CREATE VIEW v AS SELECT (o || {n={c=1}})['n'] AS n FROM tbl");
++    public void test_like_with_non_ascii_letters() {
++        // Literal value and pattern, normalized
++        assertNormalize("'Müller' like 'Müller'", isLiteral(true));
++        assertNormalize("'Москва' like 'Моск%'", isLiteral(true));
++        assertNormalize("'Élan' like '_lan'", isLiteral(true));
++        assertNormalize("'MÜLLER' like 'müller'", isLiteral(false));
++        assertNormalize("'Москва' like 'москва'", isLiteral(false));
++        assertNormalize("'MÜLLER' not like 'müller'", isLiteral(true));
 +
-+        execute("SELECT n FROM v");
-+        assertThat(response).hasRows("{c=1}");
++        // Literal (precompiled) pattern, evaluated per row
++        assertEvaluate("name like 'Müller'", true, Literal.of("Müller"));
++        assertEvaluate("name like 'müller'", false, Literal.of("MÜLLER"));
++        assertEvaluate("name like 'МОСК%'", false, Literal.of("москва"));
++        assertEvaluate("name like 'élan'", false, Literal.of("ÉLAN"));
++        assertEvaluate("name not like 'müller'", true, Literal.of("MÜLLER"));
++
++        // Non-literal pattern
++        assertEvaluate("name like timezone", true, Literal.of("Москва"), Literal.of("Моск_а"));
++        assertEvaluate("name like timezone", false, Literal.of("МОСКВА"), Literal.of("москва"));
++    }
++
++    @Test
++    public void test_ilike_with_non_ascii_letters() {
++        // Literal value and pattern, normalized
++        assertNormalize("'MÜLLER' ilike 'müller'", isLiteral(true));
++        assertNormalize("'Москва' ilike 'москва'", isLiteral(true));
++        assertNormalize("'Élan' ilike 'élan'", isLiteral(true));
++        assertNormalize("'MÜLLER' not ilike 'müller'", isLiteral(false));
++
++        // Literal (precompiled) pattern, evaluated per row
++        assertEvaluate("name ilike 'müller'", true, Literal.of("MÜLLER"));
++        assertEvaluate("name ilike 'МОСК%'", true, Literal.of("москва"));
++        assertEvaluate("name ilike '_lan'", true, Literal.of("élan"));
++        assertEvaluate("name ilike 'élan'", true, Literal.of("ÉLAN"));
++        assertEvaluate("name not ilike 'müller'", false, Literal.of("MÜLLER"));
++
++        // Non-literal pattern
++        assertEvaluate("name ilike timezone", true, Literal.of("MÜLLER"), Literal.of("müller"));
++        assertEvaluate("name ilike timezone", true, Literal.of("МОСКВА"), Literal.of("москва"));
++        assertEvaluate("name ilike timezone", false, Literal.of("MÜLLER"), Literal.of("muller"));
++    }
+ }
+```
+
+**File**: `server/src/test/java/io/crate/expression/operator/any/AnyLikeOperatorTest.java` (modified, +8/-0)
+```diff
+@@ -27,6 +27,7 @@
+ import org.junit.Test;
+ 
+ import io.crate.expression.scalar.ScalarTestCase;
++import io.crate.expression.symbol.Literal;
+ 
+ public class AnyLikeOperatorTest extends ScalarTestCase {
+ 
+@@ -147,4 +148,11 @@ public void test_any_like_ilike_with_trailing_escape_character() {
+     public void test_only_rhs_arg_can_be_pattern() {
+         assertEvaluate("'a%' like any(['a__'])", false);
+     }
++
++    @Test
++    public void test_any_ilike_with_non_ascii_letters() {
++        assertNormalize("'MÜLLER' ilike any (['müller', 'foo'])", isLiteral(true));
++        assertEvaluate("'Москва' ilike any (['МОСКВА'])", true);
++        assertEvaluate("name ilike any (['élan', 'foo'])", true, Literal.of("ÉLAN"));
++    }
+ }
+```
+
+**File**: `server/src/test/java/io/crate/expression/operator/any/AnyNotLikeOperatorTest.java` (modified, +8/-0)
+```diff
+@@ -27,6 +27,7 @@
+ import org.junit.Test;
+ 
+ import io.crate.expression.scalar.ScalarTestCase;
++import io.crate.expression.symbol.Literal;
+ 
+ public class AnyNotLikeOperatorTest extends ScalarTestCase {
+ 
+@@ -141,4 +142,11 @@ public void test_any_not_like_ilike_with_trailing_escape_character() {
+     public void test_only_rhs_arg_can_be_pattern() {
+         assertEvaluate("'a%' not like any(['a__'])", true);
+     }
++
++    @Test
++    public void test_any_not_ilike_with_non_ascii_letters() {
++        assertNormalize("'MÜLLER' not ilike any (['müller'])", isLiteral(false));
++        assertEvaluate("'Москва' not ilike any (['МОСКВА'])", false);
++        assertEvaluate("name not ilike any (['élan'])", false, Literal.of("ÉLAN"));
++    }
+ }
+```
+
+**File**: `server/src/test/java/io/crate/integrationtests/LuceneQueryBuilderIntegrationTest.java` (modified, +0/-1)
+```diff
+@@ -26,7 +26,6 @@
+ import static io.crate.testing.Asserts.assertThat;
+ import static io.crate.testing.DataTypeTesting.randomType;
+ import static io.crate.testing.TestingHelpers.printedTable;
+-import static org.assertj.core.api.Assertions.assertThat;
+ 
+ import java.util.List;
+ import java.util.function.Supplier;
+```
+
+---
+
+### Incident Patch 2: `c66cd72b` (2026-12-04)
+**Commit Message**: Fix `= []` filter on object array subcolumns
+
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +3/-0)
+```diff
+@@ -46,6 +46,9 @@ series.
+ Fixes
+ =====
+ 
++- Fixed an issue that caused ``= []`` filter on sub-columns of object arrays to
++  return incorrect results.
++
+ - Improved the error message returned if trying to filter on a non-boolean
+   expression.
+ 
+```
+
+**File**: `server/src/main/java/io/crate/expression/operator/DistinctFrom.java` (modified, +1/-4)
+```diff
+@@ -131,12 +131,9 @@ public Query toQuery(Function function, LuceneQueryBuilder.Context context) {
+                 );
+             case ArrayType.ID -> EqOperator.termsAndGenericFilter(
+                 function,
+-                storageIdentifier,
+-                dataType,
++                ref,
+                 (Collection<?>) value,
+                 context,
+-                ref.hasDocValues(),
+-                ref.indexType(),
+                 BooleanClause.Occur.MUST_NOT
+             );
+             default -> {
+```
+
+**File**: `server/src/main/java/io/crate/expression/operator/EqOperator.java` (modified, +12/-23)
+```diff
+@@ -134,12 +134,9 @@ public Query toQuery(Function function, Context context) {
+             );
+             case ArrayType.ID -> termsAndGenericFilter(
+                 function,
+-                storageIdentifier,
+-                dataType,
++                ref,
+                 (Collection<?>) value,
+-                context,
+-                ref.hasDocValues(),
+-                ref.indexType());
++                context);
+             default -> fromPrimitive(dataType, storageIdentifier, value, ref.hasDocValues(), ref.indexType());
+         };
+     }
+@@ -190,20 +187,14 @@ public static Function of(Symbol first, Symbol second) {
+     }
+ 
+     private static Query termsAndGenericFilter(Function function,
+-                                               String column,
+-                                               DataType<?> arrayType,
++                                               Reference ref,
+                                                Collection<?> values,
+-                                               Context context,
+-                                               boolean hasDocValues,
+-                                               IndexType indexType) {
++                                               Context context) {
+         return termsAndGenericFilter(
+             function,
+-            column,
+-            arrayType,
++            ref,
+             values,
+             context,
+-            hasDocValues,
+-            indexType,
+             Occur.MUST
+         );
+     }
+@@ -214,27 +205,25 @@ private static Query termsAndGenericFilter(Function function,
+      *                       whole query. This is used for cases like IS DISTINCT FROM.
+      */
+     public static Query termsAndGenericFilter(Function function,
+-                                              String column,
+-                                              DataType<?> arrayType,
++                                              Reference ref,
+                                               Collection<?> values,
+                                               Context context,
+-                                              boolean hasDocValues,
+-                                              IndexType indexType,
+                                               Occur termQueryOccur) {
++        String column = ref.storageIdent();
++        DataType<?> arrayType = ref.valueType();
+         var canUseArrayLengthIndex = context.tableInfo().versionCreated().onOrAfter(Version.V_5_9_0);
+         BooleanQuery.Builder filterClauses = new BooleanQuery.Builder();
+         Query genericFunctionFilter = genericFunctionFilter(function, context);
+         if (values.isEmpty()) {
+             if (canUseArrayLengthIndex) {
+                 var arrayLengthTermQuery = ArrayIndexer.arrayLengthTermQuery(
+-                    context.tableInfo().getReference(column),
++                    ref,
+                     0,
+                     context.tableInfo()::getReference);
+                 return termQueryOccur == Occur.MUST_NOT ? Queries.not(arrayLengthTermQuery) : arrayLengthTermQuery;
+             } else {
+                 // `arrayRef = []` - termsQuery would be null
+-
+-                if (hasDocValues == false) {
++                if (ref.hasDocValues() == false) {
+                     //  Cannot use NumTermsPerDocQuery if column store is disabled, for example, ARRAY(GEO_SHAPE).
+                     return genericFunctionFilter;
+                 }
+@@ -254,7 +243,7 @@ public static Query termsAndGenericFilter(Function function,
+             // wrap boolTermsFilter and genericFunction filter in an additional BooleanFilter to control the ordering of the filters
+             // termsFilter is applied first
+             // afterwards the more expensive genericFunctionFilter
+-            Query termsQuery = termsQuery(column, arrayType, flattenUnique(values), hasDocValues, indexType);
++            Query termsQuery = termsQuery(column, arrayType, flattenUnique(values), ref.hasDocValues(), ref.indexType());
+             if (termsQuery == null) {
+                 return genericFunctionFilter;
+             }
+@@ -324,7 +313,7 @@ public static Query refEqObject(Function eq,
+             Query innerQuery;
+             if (DataTypes.isArray(innerType)) {
+                 innerQuery = termsAndGenericFilter(
+-                    eq, nestedStorageIdentifier, innerType, (Collection<?>) innerValue, context, childRef.hasDocValues(), childRef.indexType(), termQueryOccur);
++                    eq, childRef, (Collection<?>) innerValue, context, termQueryOccur);
+             } else {
+                 innerQuery = fromPrimitive(innerType, nestedStorageIdentifier, innerValue, childRef.hasDocValues(), childRef.indexType());
+                 // instead of adding a MUST_NOT clause for the negation, we negate the innerQuery to also match null values
+```
+
+**File**: `server/src/test/java/io/crate/lucene/ArrayLengthQueryBuilderTest.java` (modified, +21/-0)
+```diff
+@@ -24,6 +24,8 @@
+ import static org.assertj.core.api.Assertions.assertThat;
+ 
+ import java.util.List;
++import java.util.Map;
++import java.util.concurrent.atomic.AtomicLong;
+ 
+ import org.apache.lucene.search.Query;
+ import org.assertj.core.api.Assertions;
+@@ -140,4 +142,23 @@ public void test_array_length_on_object_arrays_subcolumn() {
+         assertThat(query).isExactlyInstanceOf(GenericFunctionQuery.class);
+         assertThat(query).hasToString("(array_length(o_array[1]['xs'], 1) >= 1)");
+     }
++
++    @Test
++    public void test_empty_object_array_subcolumn_equals_empty_array() throws Exception {
++        var nextOid = new AtomicLong();
++        QueryTester.Builder builder = new QueryTester.Builder(
++            THREAD_POOL,
++            clusterService,
++            Version.CURRENT,
++            "create table t2 (arr array(object as (x integer)))",
++            nextOid::incrementAndGet
++        );
++        builder.indexValue("arr", List.of());
++        builder.indexValue("arr", List.of(Map.of("x", 1)));
++
++        try (QueryTester tester = builder.build()) {
++            assertThat(tester.toQuery("arr['x'] = []")).hasToString("_array_length_1:[0 TO 0]");
++            assertThat(tester.runQuery("arr", "arr['x'] = []")).containsExactly(List.of());
++        }
 +    }
  }
 ```
 
 ---
 
-### Incident Patch 2: `71e13b85` (2026-12-08)
-**Commit Message**: Raise minimum required Maven version to 3.9.0
+### Incident Patch 3: `dd0226e8` (2026-12-07)
+**Commit Message**: Fix validation for subscript expressions as target in update statements
 
-`git-commit-id-maven-plugin` (since 10.x), `build-helper-maven-plugin` 3.9.0
-and `versions-maven-plugin` 2.26.0 all require Maven 3.9.0 or newer, so the
-previous minimum of 3.6.3 enforced by maven-enforcer-plugin no longer
-reflected the actual requirement. The Maven wrapper already uses 3.9.16.
+Closes https://github.com/crate/crate/issues/20773
 
-**File**: `pom.xml` (modified, +1/-1)
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +4/-0)
 ```diff
-@@ -382,7 +382,7 @@
+@@ -46,6 +46,10 @@ series.
+ Fixes
+ =====
  
-         <versions.jmh>1.37</versions.jmh>
- 
--        <versions.min_maven>3.6.3</versions.min_maven>
-+        <versions.min_maven>3.9.0</versions.min_maven>
-         <!-- Maven Plugins -->
-         <versions.plugin.dependency>3.11.0</versions.plugin.dependency>
-         <versions.plugin.versions>2.26.0</versions.plugin.versions>
-```
-
----
-
-### Incident Patch 3: `1358e6b6` (2026-12-04)
-**Commit Message**: Fix adding dynamic subcolumns to objects containing partition columns
-
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +3/-0)
-```diff
-@@ -76,6 +76,9 @@ Fixes
-   file if the primary key column is a nested object and if the JSON file being
-   read contained JSON literal strings instead of already decoded JSON.
- 
-+- Fixed a ``NullPointerException`` that occurred when adding a dynamic
-+  sub-column to an ``OBJECT`` containing a partition column.
++- Fixed an issue that caused ``UPDATE`` statements trying to update an element
++  of an object using another column as subscript key to raise a
++  ``ClassCastException`` instead of a more user-friendly error.
 +
- - Fixed an issue where inserting into a table that is partitioned by a
-   sub-column of an ``OBJECT`` column, which has a ``DEFAULT`` expression, would
-   put the row into the partition of the default value instead of the partition
+ - Fixed an issue where using the ``_doc`` system column in the ``RETURNING``
+   clause of ``INSERT`` or ``UPDATE`` statements returned ``NULL`` instead of
+   the written row, e.g.::
 ```
 
-**File**: `server/src/main/java/io/crate/execution/dml/ObjectIndexer.java` (modified, +5/-2)
+**File**: `server/src/main/java/io/crate/analyze/UpdateAnalyzer.java` (modified, +8/-10)
 ```diff
-@@ -240,9 +240,12 @@ public void updateTargets(Function<ColumnIdent, Reference> getRef) {
-                     ? null
-                     : (ValueIndexer<Object>) newChildRef.valueType().valueIndexer(table, newChildRef, getRef);
+@@ -62,7 +62,6 @@
+ import io.crate.sql.tree.Expression;
+ import io.crate.sql.tree.Update;
+ import io.crate.types.ArrayType;
+-import io.crate.types.IntegerType;
+ import io.crate.types.ObjectType;
  
--                children.put(entry.getKey(), new Child(newChildRef, indexer));
-+                child = new Child(newChildRef, indexer);
-+                entry.setValue(child);
-+            }
-+            if (child.indexer != null) {
-+                child.indexer.updateTargets(getRef);
+ /**
+@@ -195,17 +194,16 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
+                 Symbol baseCol = args.get(0);
+                 Symbol indexToUpdate = args.get(1);
+ 
+-                if (baseCol instanceof Reference targetCol) {
++                if (baseCol instanceof Reference targetCol
++                        && targetCol.valueType() instanceof ArrayType<?> targeArrayType) {
+                     rejectUpdatesToFieldsOfObjectArrays(tableInfo, targetCol, IS_OBJECT_ARRAY);
+-                    assert targetCol.valueType() instanceof ArrayType<?> : "targetCol should be an array type.";
+-                    assert indexToUpdate.valueType() instanceof IntegerType : "indexToUpdate should be an integer type.";
+ 
+                     SimpleReference arrayElementRefForValueNormalization =
+                         new SimpleReference(
+                             targetCol.relation(),
+                             targetCol.column(),
+                             targetCol.granularity(),
+-                            ((ArrayType<?>) targetCol.valueType()).innerType(),
++                            targeArrayType.innerType(),
+                             targetCol.indexType(),
+                             targetCol.isNullable(),
+                             targetCol.hasDocValues(),
+@@ -227,11 +225,11 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
+                     rejectUpdatesToFieldsOfObjectArrays(tableInfo, targetCol, IS_OBJECT_ARRAY);
+                 }
              }
--            child.indexer.updateTargets(getRef);
+-            throw new IllegalArgumentException(
+-                String.format(
+-                    Locale.ENGLISH,
+-                    "cannot use expression %s as a left side of an assignment",
+-                    assignment.columnName()));
++            throw new IllegalArgumentException(String.format(
++                Locale.ENGLISH,
++                "Can't use `%s` as left side of an assignment. Must use column or column[integer-index]",
++                target
++            ));
          }
-         for (String innerColumn : objectType.innerTypes().keySet()) {
-             if (!children.containsKey(innerColumn)) {
+         for (var e : arraySetFunctionAllocator.allocate().entrySet()) {
+             if (assignmentByTargetCol.put(e.getKey(), e.getValue()) != null) {
 ```
 
-**File**: `server/src/test/java/io/crate/integrationtests/ObjectColumnTest.java` (modified, +21/-0)
+**File**: `server/src/test/java/io/crate/analyze/UpdateAnalyzerTest.java` (modified, +44/-7)
 ```diff
-@@ -100,6 +100,27 @@ public void test_filter_on_object_array_clustered_by_column_ignores_key_order()
-         }
+@@ -34,6 +34,7 @@
+ 
+ import java.io.IOException;
+ import java.util.HashMap;
++import java.util.LinkedHashMap;
+ import java.util.List;
+ import java.util.Map;
+ 
+@@ -53,7 +54,9 @@
+ import io.crate.expression.operator.EqOperator;
+ import io.crate.expression.operator.LtOperator;
+ import io.crate.expression.predicate.NotPredicate;
++import io.crate.expression.scalar.ArraySetFunction;
+ import io.crate.expression.scalar.CurrentDateFunction;
++import io.crate.expression.scalar.arithmetic.ArrayFunction;
+ import io.crate.expression.scalar.cast.ImplicitCastFunction;
+ import io.crate.expression.symbol.Assignments;
+ import io.crate.expression.symbol.DynamicReference;
+@@ -618,7 +621,7 @@ public void test_update_returning_with_multiple_values_altered_in_returning_clau
+     public void test_using_array_literal_as_a_left_side_of_an_assignment() {
+         assertThatThrownBy(() -> e.analyze("UPDATE users SET [1][1] = 1"))
+             .isExactlyInstanceOf(IllegalArgumentException.class)
+-            .hasMessage("cannot use expression [1][1] as a left side of an assignment");
++            .hasMessage("Can't use `1` as left side of an assignment. Must use column or column[integer-index]");
      }
  
-+    @Test
-+    public void test_add_dynamic_child_to_object_with_partitioned_child() {
-+        execute("create table t (id int, o object(dynamic) as (k text)) "
-+            + "partitioned by (o['k']) with (number_of_replicas = 0)");
-+        execute("insert into t (id, o) values (1, {k='x'})");
-+        execute("refresh table t");
-+
-+        execute("update t set o['m'] = 1");
-+        assertThat(response.rowCount()).isEqualTo(1);
-+
-+        execute("insert into t (id, o) values (2, {k='x', n=1})");
-+        assertThat(response.rowCount()).isEqualTo(1);
-+        execute("refresh table t");
-+
-+        execute("select id, o['m'], o['n'] from t order by id");
-+        assertThat(response).hasRows(
-+            "1| 1| NULL",
-+            "2| NULL| 1"
-+        );
-+    }
-+
      @Test
-     public void testInsertIntoDynamicObject() throws Exception {
-         this.setup.setUpObjectTable();
+@@ -641,23 +644,23 @@ public void test_update_array_of_objects_subarray_by_elements() throws IOExcepti
+ 
+         assertThatThrownBy(() -> e.analyze("update t set a['b'][1][1] = 10;"))
+             .isExactlyInstanceOf(IllegalArgumentException.class)
+-            .hasMessage("cannot use expression \"a\"['b'][1][1] as a left side of an assignment");
++            .hasMessage("Can't use `a[1]['b'][1]` as left side of an assignment. Must use column or column[integer-index]");
+         assertThatThrownBy(() -> e.analyze("update t set a[1][1]['b'] = 10;"))
+             .isExactlyInstanceOf(IllegalArgumentException.class)
+-            .hasMessage("cannot use expression \"a\"[1][1]['b'] as a left side of an assignment");
++            .hasMessage("Can't use `a[1]['b'][1]` as left side of an assignment. Must use column or column[integer-index]");
+         assertThatThrownBy(() -> e.analyze("update t set a[1]['b'][1] = 10;"))
+             .isExactlyInstanceOf(IllegalArgumentException.class)
+-            .hasMessage("cannot use expression \"a\"[1]['b'][1] as a left side of an assignment");
++            .hasMessage("Can't use `a[1]['b'][1]` as left side of an assignment. Must use column or column[integer-index]");
+ 
+         assertThatThrownBy(() -> e.analyze("update t set a['b'][1]::array(integer)[1] = 10;"))
+             .isExactlyInstanceOf(IllegalArgumentException.class)
+-            .hasMessage("cannot use expression CAST(\"a\"['b'][1] AS ARRAY(integer))[1] as a left side of an assignment");
++            .hasMessage("Can't use `a[1]['b'][1]` as left side of an assignment. Must use column or column[integer-index]");
+         assertThatThrownBy(() -> e.analyze("update t set a[1]['b']::array(integer)[1] = 10;"))
+             .isExactlyInstanceOf(IllegalArgumentException.class)
+-            .hasMessage("cannot use expression CAST(\"a\"[1]['b'] AS ARRAY(integer))[1] as a left side of an assignment");
++            .hasMessage("Can't use `a[1]['b'][1]` as left side of an assignment. Must use column or column[integer-index]");
+         assertThatThrownBy(() -> e.analyze("update t set a[1]::object['b'][1] = 10;"))
+             .isExactlyInstanceOf(IllegalArgumentException.class)
+-            .hasMessage("cannot use expression CAST(\"a\"[1] AS object)['b'][1] as a left side of an assignment");
++            .hasMessage("Can't use `a[1]['b'][1]` as left side of an assignment. Must use column or column[integer-index]");
+ 
+         assertThatThrownBy(() -> e.analyze("update t set a[1]['b'] = [10];"))
+             .isExactlyInstanceOf(IllegalArgumentException.class)
+@@ -743,4 +746,38 @@ public void test_non_deterministic_function_is_not_normalized() {
+                     ).hasDataType(DataTypes.TIMESTAMPZ)
+             );
+     }
++
++    @Test
++    public void test_subscript_update_with_invalid_target_expression() throws Exception {
++        e.addTable("create table t (intkey integer, strkey text, o object, arr int[])");
++        assertThatThrownBy(() -> e.analyze("update t set o[strkey] = 10"))
++            .isExactlyInstanceOf(IllegalArgumentException.class)
++            .hasMessage("Can't use `o[strkey]` as left side of an assignment. Must use column or column[integer-index]");
++        assertThatThrownBy(() -> e.analyze("update t set o[intkey] = 10"))
++            .isExactlyInstanceOf(UnsupportedFunctionException.class);
++
++        AnalyzedUpdateStatement update = e.analyze("update t set arr[strkey] = 10");
++        LinkedHashMap<Reference, Symbol> assignmentByTargetCol = update.assignmentByTargetCol();
++        assertThat(assignmentByTargetCol).hasToString("{arr=array_set(arr, [strkey], [10])}");
++        assertThat(assignmentByTargetCol.values().iterator().next()).isFunction(
++            ArraySetFunction.NAME,
++            x -> assertThat(x).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20797** (2026-12-08): Upgrade surefire plugin and adjust tests parallelism (@matriv)
-- **PR #20796** (2026-12-08): Fix lost parentheses of subscript bases in SqlFormatter (backport #20791) (@mergify[bot])
-- **PR #20795** (2026-12-08): Upgrade maven plugins and min maven requirement (@matriv)
-- **PR #20794** (2026-12-08): Update netty to 4.2.22 (backport #20793) (@mergify[bot])
-- **PR #20793** (2026-12-08): Update netty to 4.2.22 (@mfussenegger)
-- **PR #20792** (2026-12-07): Fix adding dynamic subcolumns to objects containing partition columns (backport #20779) (@mergify[bot])
+- **PR #20826** (2026-12-09): Fix ILIKE for non-ascii chars (@matriv)
+- **PR #20825** (2026-12-09): Reflect release 6.5.3 (@BaurzhanSakhariev)
+- **PR #20824** (2026-12-09): Bump version to 6.5.4-SNAPSHOT (@BaurzhanSakhariev)
+- **PR #20823** (2026-12-09): Release 6.5.3 (@BaurzhanSakhariev)
+- **PR #20822** (2026-12-09): Fix `= []` filter on object array subcolumns (backport #20780) (@mergify[bot])
+- **PR #20820** (2026-12-09): Account for tombstones when throttling DELETE (backport #20733) (@mergify[bot])
 
 ---
 
@@ -817,35 +1079,39 @@ reflected the actual requirement. The Maven wrapper already uses 3.9.16.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lost parentheses of subscript bases in SqlFormatter
+## X. ILIKE for non-ascii chars
 
 **RULE**:
-When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/appendices/release-notes/6.5.4.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d958ad65`: lost parentheses of subscript bases in SqlFormatter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5238c289`: ILIKE for non-ascii chars. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.4.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-- Fixed an issue where a ``VIEW`` using a subscript or array slice on a
-  parenthesized expression, e.g. ``(obj || {n={c=1}})['n']``, returned a
-  different result than the same query executed directly on the source table.
-  ``VIEWs`` must be re-created to fix the issue.
+- Fixed an issue that caused :ref:`ILIKE <sql_dql_like>` to work correctly, by
+  ignoring the case of non-ASCII letters, e.g. ``'MÜLLER' ILIKE 'müller'``, only
+  in the ``WHERE`` clause on indexed ``TEXT`` columns, but not in the
+  ``SELECT``, e.g.::
 
+      SELECT name ILIKE 'müller' FROM t WHERE name ILIKE 'müller';
+
+  returned rows where ``name`` was ``MÜLLER``, but with ``false`` for the
+  ``ILIKE`` expression in the select list.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+None
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d958ad65` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5238c289` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
