@@ -17337,3 +17337,7 @@ Every entry in this ledger must capture:
 | `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `9799b28d` | Multi-dimensional audit evidence | 2026-12-09T00:56:35.767Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `cf9a229e` | Multi-dimensional audit evidence | 2026-12-09T00:56:37.783Z |
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `948fbeb5` | Multi-dimensional audit evidence | 2026-12-09T00:56:40.627Z |
+| `learn-huggingface-comfy-org-relayvsr` | `https://huggingface.co/Comfy-Org/RelayVSR` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-09T01:07:46.803Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `bb710c9b` | Multi-dimensional audit evidence | 2026-12-09T01:07:49.070Z |
+| `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `0c37a4fb` | Multi-dimensional audit evidence | 2026-12-09T01:07:57.662Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `3f13cf79` | Multi-dimensional audit evidence | 2026-12-09T01:07:59.672Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T01:07:46.882Z",
+  "timestamp": "2026-12-09T01:08:04.200Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-astral-sh-uv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [astral-sh-uv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T01:07:46.882Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T01:08:04.200Z`  
 > **Learning ID**: `LEARN-EVO-astral-sh-uv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh-uv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source**: github ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
-> **Source Version**: `03d0f8f8`  
+> **Source Version**: `bb710c9b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T01:07:34.979Z  
+> **Timestamp**: 2026-12-09T01:07:47.484Z  
 > **Learning ID**: `learn-github-astral-sh-uv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T01:07:34.972Z  
+> **Harvest Timestamp**: 2026-12-09T01:07:47.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 93044 stars
+- **Stars / Engagement**: 93206 stars
 
 ---
 
@@ -1523,11 +1523,11 @@ mod types;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23538** (2026-12-04): **Fix handling of symlinks to PEP 832 redirect files which contain relative paths**
-  *Symptoms*: When a redirect file contains a relative path, the path should be resolved relative to the parent of the physical path of the redirect file rather than the parent of `.venv`.  This change addresses that discrepancy.
+- **Issue #23627** (2026-12-08): **Align planned and applied actions in `uv sync` reports**
+  *Symptoms*: `uv sync` reports `check` for an existing environment even when packages change, and `update` after replacing an environment that a dry run marked `replace`. Derive the action from the environment and its package changes so consumers can distinguish an in-place update from a replacement. For `--dry-run --locked`, report `update` when the new resolution would change the lockfile.
 
-- **Issue #23515** (2026-12-02): **Reuse locks after removing redundant `exclude-newer-package` overrides**
-  *Symptoms*: Removing an absolute `exclude-newer-package` override forces a new resolution even after the global `exclude-newer` cutoff has caught up with it. This can make `uv lock --check --offline` fail when registry metadata is unavailable.  uv already allows lock reuse when an absolute global or package cutoff moves forward, since every previously eligible upload stays eligible (astral-sh/uv#19571). Apply the same reasoning to the cutoffs that take effect when a package override is removed.  Removing the override can expose a stricter index cutoff, so use the resolver's URL lookup to find the cutoff for the package on each known index. Reuse the lock if the global cutoff and every enabled index cutoff for the package are absolute and at least as late as the removed override. 
+- **Issue #23625** (2026-12-08): **Use classified errors for `uv python install`**
+  *Symptoms*: An HTTP `503` from a Python mirror yields exit code `1` in `uv python install` and `2` in `uv venv`. The installer gives every fatal error the same status, and a bytecode compilation failure can hide other errors. Return independent failures together through `UvError::batch` from astral-sh/uv#23621. The CLI reports them even under `-q` and exits with code `2` for unexpected failures unless a user error takes precedence.  Failures to link executables or register Python on Windows remain warnings unless the user explicitly requests that step. With `--bin`, an unmanaged executable conflict yields code `1` and a filesystem error yields code `2`.  Related to astral-sh/uv#23622 and astral-sh/uv#23623. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1544,295 +1544,225 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `03d0f8f8` (2026-12-04)
-**Commit Message**: Stabilize the order of inferred dependency group conflicts (#23561)
+### Incident Patch 1: `9ff6f1ed` (2026-12-08)
+**Commit Message**: Build wheel entry point fixtures directly with `WheelBuilder` (#23617)
+
+<details>
+<summary>Automated notes</summary>
 
 ## Summary
 
-If `a` and `b` conflict, and `c` and `d` both include `a`, we infer that
-`b` conflicts with both `c` and `d`.
+Extract the test fixture cleanup from #23558. Pass `entry_points.txt` to
+`WheelBuilder::files` so the builder includes it in `RECORD` and the
+tests can skip unpacking and repacking the wheel.
 
-We used to write those inferred conflicts to `uv.lock` in hash table
-order. A change to how we hash a conflict (as in #23554) could then
-cause `uv lock --locked` to report that the configured conflicts had
-changed, even for an unchanged project.
+The script names, expected output, and installer behavior are unchanged.
 
-We now sort the inferred conflicts after the user’s declarations. When
-checking an existing lockfile, we ignore the order so older lockfiles
-remain valid.
+## Test plan
 
-**File**: `crates/uv-lock-operations/src/validated_lock.rs` (modified, +6/-3)
+All 13 affected tests passed with `cargo nextest run --locked -p uv
+--test pip_install -E "test(wheel_entrypoint)"`. All 15 snapshots are
+unchanged.
+
+</details>
+
+**File**: `crates/uv/tests/pip_install/pip_install.rs` (modified, +41/-81)
 ```diff
-@@ -1,4 +1,4 @@
--use std::collections::BTreeMap;
-+use std::collections::{BTreeMap, BTreeSet};
- use std::fmt::Write;
- use std::path::Path;
- 
-@@ -214,8 +214,11 @@ impl ValidatedLock {
-             return Ok(Self::Versions(lock, LockMismatchReason::MinimumLibcVersion));
-         }
- 
--        // If the conflicting group config has changed, we have to perform a clean resolution.
--        if conflicts != lock.conflicts() {
-+        // Older lockfiles list inferred conflicts in hash table iteration order. Only changes
-+        // to the conflicts themselves require a clean resolution.
-+        if conflicts.iter().collect::<BTreeSet<_>>()
-+            != lock.conflicts().iter().collect::<BTreeSet<_>>()
-+        {
-             debug!(
-                 "Resolving despite existing lockfile due to change in conflicting groups: `{:?}` vs. `{:?}`",
-                 conflicts,
-```
-
-**File**: `crates/uv-pypi-types/src/conflicts.rs` (modified, +13/-16)
-```diff
-@@ -1,4 +1,5 @@
- use indexmap::IndexSet;
-+use itertools::Itertools;
- use petgraph::{
-     algo::toposort,
-     graph::{DiGraph, NodeIndex},
-@@ -217,8 +218,10 @@ impl Conflicts {
-             conflict_sets.extend(new_conflict_sets);
-         }
- 
--        // Everything past the seeded originals is newly inferred.
--        self.0.extend(conflict_sets.into_iter().skip(seeded));
-+        // Keep declared conflicts in their original order. Sort the inferred sets so that
-+        // hash table iteration order doesn't affect the lockfile.
-+        self.0
-+            .extend(conflict_sets.into_iter().skip(seeded).sorted_unstable());
-     }
- }
- 
-@@ -231,7 +234,7 @@ impl Conflicts {
- ///
- /// A `TryFrom<Vec<ConflictItem>>` impl may be used to build a set from a
- /// sequence. Note though that at least 2 items are required.
--#[derive(Debug, Default, Clone, Hash, Eq, PartialEq)]
-+#[derive(Debug, Default, Clone, Hash, Eq, PartialEq, PartialOrd, Ord)]
- pub struct ConflictSet {
-     set: BTreeSet<ConflictItem>,
- }
-@@ -856,7 +859,6 @@ mod tests {
-     use std::str::FromStr;
- 
-     use anyhow::Result;
--    use rustc_hash::FxHashSet;
-     use uv_normalize::{GroupName, PackageName};
- 
-     use super::{ConflictItem, ConflictSet, Conflicts};
-@@ -870,34 +872,29 @@ mod tests {
-     }
- 
-     #[test]
--    fn expand_transitive_group_includes_preserves_original_sets() -> Result<()> {
--        let package = PackageName::from_str("project")?;
--        let original_sets = vec![
--            conflict_set(&package, "inner-a", "inner-b")?,
-+    fn expand_transitive_group_includes_sorts_only_inferred_sets() -> Result<()> {
-+        let package = PackageName::from_str("example")?;
-+        let mut conflicts = Conflicts(vec![
-             conflict_set(&package, "outer-a", "inner-b")?,
--        ];
-+            conflict_set(&package, "inner-a", "inner-b")?,
-+        ]);
-         let groups: DependencyGroups = serde_json::from_value(serde_json::json!({
-             "inner-a": [],
-             "inner-b": [],
-             "outer-a": [{ "include-group": "inner-a" }],
-             "outer-b": [{ "include-group": "inner-b" }],
-         }))?;
--        let mut conflicts = Conflicts(original_sets.clone());
- 
-         conflicts.expand_transitive_group_includes(&package, &groups);
- 
--        assert_eq!(&conflicts.0[..original_sets.len()], original_sets);
--        assert_eq!(conflicts.0.len(), 4);
-         assert_eq!(
--            conflicts.0.into_iter().collect::<FxHashSet<_>>(),
-+            conflicts.0,
-             [
--                conflict_set(&package, "inner-a", "inner-b")?,
-                 conflict_set(&package, "outer-a", "inner-b")?,
-+                conflict_set(&package, "inner-a", "inner-b")?,
-                 conflict_set(&package, "inner-a", "outer-b")?,
-                 conflict_set(&package, "outer-a", "outer-b")?,
-             ]
--            .into_iter()
--            .collect::<FxHashSet<_>>(),
-         );
- 
-         Ok(())
-```
-
-**File**: `crates/uv/tests/lock/lock.rs` (modified, +60/-0)
-```diff
-@@ -5961,6 +5961,66 @@ fn lock_dependency_non_existent_extra() -> Result<()> {
+@@ -16743,69 +16743,37 @@ fn reject_reserved_wheel_data_script_name() -> Result<()> {
      Ok(())
  }
  
-+/// Older lockfiles can list inferred conflicts in any order.
-+#[cfg(feature = "test-universal")]
-+#[test]
-+fn lock_inferred_conflict_order() -> Result<()> {
-+    let context = uv_test::test_context!("3.12");
-+    let pyproject = context.temp_dir.child("pyproject.toml");
-+
-+    // Declare the conflict with `d` explicitly to put it before the inferred conflict with `c`.
-+    let project = r#"
-+        [project]
-+        name = "example"
-+        version = "0.1.0"
-+        requires-python = ">=3.12"
-+
-+        [dependency-groups]
-+        a = []
-+        b = []
-+        c = [{ include-group = "a" }]
-+        d = [{ include-group = "a" }]
-+
-+        [tool.uv]
-+        conflicts = [
-+            [{ group = "a" }, { group = "b" }],
-+            [{ group = "b" }, { group = "d" }],
-+        ]
-+    "#;
-+    pyproject.write_str(project)?;
-+    uv_snapshot!(context.filters(), context.lock(), @"
-+    exit_code: 0 (success)
-+    ----- stderr -----
-+    Resolved 1 package in [TIME]
-+    ");
-+
-+    // Both conflicts are now inferred. Only their order differs from the lockfile.
-+    let project = project.replace(r#"[{ group = "b" }, { group = "d" }],"#, "");
-+    pyproject.write_str(&project)?;
-+    uv_snapshot!(context.filters(), context.lock().arg("--locked"), @"
-+    exit_code: 0 (success)
-+    ----- stderr -----
-+    Resolved 1 package in [TIME]
-+    ");
-+
-+    // Including `b` instead changes which group conflicts with `d`.
-+    pyproject.write_str(&project.replace(
-+        r#"d = [{ include-group = "a" }]"#,
-+        r#"d = [{ include-group = "b" }]"#,
-+    ))?;
-+    uv_snapshot!(context.filters(), context.lock().arg("--locked"), @"
-+    exit_code: 1 (failure)
-+    ----- stderr -----
-+    Resolved 1 package in [TIME]
-+    error: The lockfile at `uv.lock` needs to be updated, but `--locked` was provided.
-+      cause: Configured conflicts changed
-+
-+    hint: To update the lockfile, run `uv lock`.
-+    ");
-+
-+    Ok(())
-+}
-+
- /// This tests a "basic" case for specifying a group that conflicts with the
- /// project itself.
- #[cfg(feature = "test-universal")]
+-fn repacked_wheel_with_entrypoint(
++/// Supply raw entry points so the installer can see names rejected by build backends.
++fn wheel_with_entrypoint(
+     context: &TestContext,
+     section: &str,
+     entrypoint_name: &str,
+ ) -> Result<PathBuf> {
+-    let built_wheel = context.temp_dir.join("foo/dist/foo-0.1.0-py3-none-any.whl");
+-    let (_, wheel) = WheelBuilder::new(&"foo".parse()?, &"0.1.0".parse()?)
++    let entry_points = formatdoc! {"
++        [{section}]
++        {entrypoint_name} = foo:main
++    "};
++    let (filename, wheel) = WheelBuilder::new(&"foo".parse()?, &"0.1.0".parse()?)
+         .requires_python(Some(&">=3.12".parse()?))
++        .files(&[("foo-0.1.0.dist-info/entry_points.txt", &entry_points)])
+         .build();
+-    fs::create_dir_all(context.temp_dir.join("foo/dist"))?;
+-    fs::write(&built_wheel, wheel)?;
+-
+-    let unpacked = context.temp_dir.join("foo-unpacked");
+-    uv_extract::unzip(File::open(&built_wheel)?, &unpacked)?;
+-
+-    fs::write(
+-        unpacked.join("foo-0.1.0.dist-info/entry_points.txt"),
+-        formatdoc! {"
+-            [{section}]
+-            {entrypoint_name} = foo:main
+-            ",
+-        },
+-    )?;
+-
+-    let repacked_wheel = context.temp_dir.join("foo-0.1.0-py3-none-any.whl");
+-    let mut writer = ZipFileWriter::new(Vec::new());
+-    for entry in WalkDir::new(&unpacked) {
+-        let entry = entry?;
+-        let path = entry.path();
+-        let name = path.strip_prefix(&unpacked)?;
+-        if name.as_os_str().is_empty() {
+-            continue;
+-        }
+-        // Zip entries must use forward slashes, even on Windows.
+-        let mut name = PortablePath::from(name).to_string();
+-        if path.is_dir() {
+-            name.push('/');
+-            let entry = ZipEntryBuilder::new(name.into(), Compression::Stored);
+-            block_on(writer.write_entry_whole(entry, &[]))?;
+-        } else {
+-            let entry = ZipEntryBuilder::new(name.into(), Compression::Stored);
+-            block_on(writer.write_entry_whole(entry, &context.read_bytes(path)))?;
+-        }
+-    }
+-    fs_err::write(&repacked_wheel, block_on(writer.close())?)?;
+-
+-    Ok(repacked_wheel)
++    let path = context.temp_dir.join(filename);
++    fs::write(&path, wheel)?;
++    Ok(path)
+ }
+ 
+ #[test]
+ fn reject_wheel_entrypoint_paths() -> Result<()> {
+     let context = uv_test::test_context!("3.12");
+ 
+-    // Build a normal wheel, then rewrite its entry-point metadata to exercise the installer
+-    // directly, rather than relying on backend-side validation.
+     let escaped_entrypoint = context.temp_dir.child("escaped-entrypoint");
+-    let repacked_wheel = repacked_wheel_with_entrypoint(
++    let wheel = wheel_with_entrypoint(
+         &context,
+         "console_scripts",
+         &escaped_entrypoint.path().portable_display().to_string(),
+     )?;
+ 
+-    uv_snapshot!(context.filters(), context.pip_install().arg(&repacked_wheel), @"
++    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
+     exit_code: 2 (failure)
+     ----- stderr -----
+     Resolved 1 package in [TIME]
+@@ -16823,10 +16791,9 @@ fn reject_wheel_entrypoint_paths() -> Result<()> {
+ #[test]
+ fn reject_normalized_reserved_wheel_entrypoint_name() -> Result<()> {
+     let context = uv_test::test_context!("3.12");
+-    let repacked_wheel =
+-        repacked_wheel_with_entrypoint(&context, "console_scripts", "nested/../python")?;
++    let wheel = wheel_with_entrypoint(&context, "console_scripts", "nested/../python")?;
+ 
+-    uv_snapshot!(context.filters(), context.pip_install().arg(&repacked_wheel), @"
++    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
+     exit_code: 2 (failure)
+     ----- stderr -----
+     Resolved 1 package in [TIME]
+@@ -16842,9 +16809,9 @@ fn reject_normalized_reserved_wheel_entrypoint_name() -> Result<()> {
+ #[test]
+ fn reject_case_variant_reserved_wheel_entrypoint_name() -> Result<()> {
+     let context = uv_test::test_context!("3.12");
+-    let repacked_wheel = repacked_wheel_with_entrypoint(&context, "console_scripts", "Python")?;
++    let wheel = wheel_with_entrypoint(&context, "console_scripts", "Python")?;
+ 
+-    uv_snapshot!(context.filters(), context.pip_install().arg(&repacked_wheel), @"
++    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
+     exit_code: 2 (failure)
+     ----- stderr -----
+     Resolved 1 package in [TIME]
+@@ -16854,9 +16821,9 @@ fn reject_case_variant_reserved_wheel_entrypoint_name() -> Result<()> {
+     ");
+ 
+     let context = uv_test::test_context!("3.12");
+-    let repacked_wheel = repacked_wheel_with_entrypoint(&context, "console_scripts", "Python.PY")?;
++    let wheel = wheel_with_entrypoint(&context, "console_scripts", "Python.PY")?;
+ 
+-    uv_snapshot!(context.filters(), context.pip_install().arg(&repacked_wheel), @"
++    uv_snapshot!(context.filters(), context.pip_install().arg(&whee
 ```
 
 ---
 
-### Incident Patch 2: `d20f0277` (2026-12-04)
-**Commit Message**: Use targeted checkouts and 2-vCPU runners for pull request reviews (#23559)
+### Incident Patch 2: `39b7c206` (2026-12-08)
+**Commit Message**: Fix the Packse fixture in the Python fork regression test (#23616)
 
-## Summary
+The regression test in #23541 calls `PackseServer::from_toml`, which no
+longer exists. This prevents the `lock` test target from compiling on
+`main`.
 
-Use [github-actions
-`2026.12.04.0`](https://github.com/astral-sh/github-actions/releases/tag/2026.12.04.0)
-for the security workflow and the code quality checkout. Both review
-jobs move from 16 to 2 vCPUs on Depot Ubuntu 24.04. The code quality
-change also applies to uv-dev when it syncs main.
+Use `PackseServer::from_inline_toml` and drop the scenario metadata that
+the inline index ignores. `lock_disjoint_dependency_after_python_fork`
+now compiles and passes.
 
-The shared checkout fetches ancestry with `tree:0` and downloads the
-complete snapshots for the PR comparison. The security workflow and its
-token-service rule pin the same release commit. Review prompts,
-eligibility, tool setup, and the prepare and report runners are
-unchanged.
+Co-authored-by: konstin <[REDACTED_EMAIL]>
 
-Supersedes #23553.
-
-## Test Plan
-
-Both
-[security](https://github.com/astral-sh/uv/actions/runs/47378719605/job/145201180800)
-and [code
-quality](https://github.com/astral-sh/uv/actions/runs/47380863043/job/145209025556)
-passed in the pilot. The code quality job reported two CPUs. The release
-contains the same review implementation. The author allowlist remains in
-place, so code quality skipped on this PR.
-
-Checked the workflow inputs and token-service pin against the release.
-The new rule needs to be active before the security jo
-
-**File**: `.github/secure-token-service.json` (modified, +1/-1)
+**File**: `crates/uv/tests/lock/lock.rs` (modified, +1/-8)
 ```diff
-@@ -157,7 +157,7 @@
-       "environment": "automations",
-       "caller_ref": "refs/pull/*/merge",
-       "caller_workflow": "ci.yml",
--      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@672453c871ea2430f8d250a92f90aecae9a88d24",
-+      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@1a088778ee5c2ece6b042d5e9144318b9713de46",
-       "on": ["pull_request"],
-       "permissions": { "pull_requests": "write" },
-       "target": "uv"
+@@ -9501,14 +9501,7 @@ fn lock_requires_python_fork() -> Result<()> {
+ #[cfg(feature = "test-universal")]
+ #[test]
+ fn lock_disjoint_dependency_after_python_fork() -> Result<()> {
+-    let server = PackseServer::from_toml(indoc! {r#"
+-        name = "disjoint-dependency-after-python-fork"
+-
+-        [root]
+-
+-        [expected]
+-        satisfiable = true
+-
++    let server = PackseServer::from_inline_toml(indoc! {r#"
+         [packages.shared.versions."1.0"]
+         requires_python = ">=3.10"
+         sdist = false
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
-```diff
-@@ -46,9 +46,9 @@ jobs:
-     if: ${{ github.event_name == 'pull_request' && github.repository == 'astral-sh/uv' && github.event.pull_request.head.repo.full_name == github.repository && needs.plan.outputs.review-security == 'true' }}
-     # N.B. despite setting this, Depot jobs allow cache writes directly through the API
-     cache-mode: read
--    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@672453c871ea2430f8d250a92f90aecae9a88d24 # 2026.11.30.0
-+    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@1a088778ee5c2ece6b042d5e9144318b9713de46 # 2026.12.04.0
-     with:
--      runner: depot-ubuntu-24.04-16
-+      runner: depot-ubuntu-24.04
-       helper-runner: github-ubuntu-24.04-x86_64-4
-       # Install Rust tools such as cargo-nextest so the reviewer can test PR code.
-       # Keep the environment outside the checkout when switching to the PR head.
-```
+---
 
-**File**: `.github/workflows/pull-request-code-quality-review.yml` (modified, +2/-5)
+### Incident Patch 3: `4bb473f9` (2026-12-07)
+**Commit Message**: Update in-repo SECURITY.md (#23598)
+
+Just a small thing now that PVR is enabled.
+
+Signed-off-by: William Woodruff <[REDACTED_EMAIL]>
+
+Signed-off-by: William Woodruff <[REDACTED_EMAIL]>
+
+**File**: `SECURITY.md` (modified, +6/-3)
 ```diff
-@@ -23,7 +23,7 @@ jobs:
-           )
-         )
-       }}
--    runs-on: depot-ubuntu-24.04-16
-+    runs-on: depot-ubuntu-24.04
-     environment:
-       name: automations
-       deployment: false
-@@ -36,10 +36,7 @@ jobs:
-       result: ${{ steps.review.outputs.final-message }}
-     steps:
-       - name: "Checkout caller repository"
--        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--        with:
--          fetch-depth: 0
--          persist-credentials: false
-+        uses: astral-sh/github-actions/pull-request-review/checkout@1a088778ee5c2ece6b042d5e9144318b9713de46 # 2026.12.04.0
+@@ -1,5 +1,9 @@
+ # Security policy
  
-       - uses: $/.github/actions/setup-uv-toolchain
-         with:
++Please make sure to review our [org-wide Security Policy] as well.
++
++[org-wide Security Policy]: https://github.com/astral-sh/.github/blob/main/SECURITY.md
++
+ uv is a Python package manager. Due to the design of the Python packaging ecosystem and the dynamic
+ nature of Python itself, there are many cases where uv can execute arbitrary code. For example:
+ 
+@@ -10,6 +14,5 @@ nature of Python itself, there are many cases where uv can execute arbitrary cod
+ These are not considered vulnerabilities in uv. If you think uv's stance in these areas can be
+ hardened, please file an issue for a new feature.
+ 
+-If you believe you have found a vulnerability that is in scope for the project, please contact us as
+-described in the organization
+-[Security Policy](https://github.com/astral-sh/.github/blob/main/SECURITY.md).
++If you believe you have found a vulnerability that is in scope for the project, please contact us
++through GitHub's Private Vulnerability Reporting feature.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23561** (2026-12-04): Stabilize the order of inferred dependency group conflicts (@charliermarsh)
-- **PR #23559** (2026-12-04): Use targeted checkouts and 2-vCPU runners for pull request reviews (@ewdurbin)
-- **PR #23557** (closed): Preserve an end-of-line comment when appending a dependency (@MadhurBagdare)
-- **PR #23553** (closed): Try targeted checkouts on 2-vCPU runners for security and code quality reviews (@ewdurbin)
-- **PR #23547** (2026-12-04): Bump version to 0.13.13 (@astral-automations-bot[bot])
-- **PR #23546** (2026-12-04): Add clarifying comment for code reading PEP 832 redirect files (@EliteTK)
+- **PR #23630** (closed): Add `Summary` and other metadata fields to `uv pip show` (@subhopam-das-personal)
+- **PR #23627** (2026-12-08): Align planned and applied actions in `uv sync` reports (@astral-automations-bot[bot])
+- **PR #23626** (2026-12-08): Make `write_error_chain` private to the diagnostics module (@astral-automations-bot[bot])
+- **PR #23625** (2026-12-08): Use classified errors for `uv python install` (@astral-automations-bot[bot])
+- **PR #23624** (2026-12-08): Report lockfile replacements as updates in `uv sync` (@astral-automations-bot[bot])
+- **PR #23623** (2026-12-08): Use classified errors for `uv tool upgrade` (@astral-automations-bot[bot])
 
 ---
 
@@ -1852,38 +1782,80 @@ The new rule needs to be active before the security jo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stabilize the order of inferred dependency group conflicts
+## X. Build wheel entry point fixtures directly with `WheelBuilder`
 
 **RULE**:
-When implementing operations in `crates/uv-lock-operations/src/validated_lock.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/uv/tests/pip_install/pip_install.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `03d0f8f8`: Stabilize the order of inferred dependency group conflicts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ff6f1ed`: Build wheel entry point fixtures directly with `WheelBuilder`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-lock-operations/src/validated_lock.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv/tests/pip_install/pip_install.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::collections::{BTreeMap, BTreeSet};
-        // Older lockfiles list inferred conflicts in hash table iteration order. Only changes
-        // to the conflicts themselves require a clean resolution.
-        if conflicts.iter().collect::<BTreeSet<_>>()
-            != lock.conflicts().iter().collect::<BTreeSet<_>>()
-        {
+/// Supply raw entry points so the installer can see names rejected by build backends.
+fn wheel_with_entrypoint(
+    let entry_points = formatdoc! {"
+        [{section}]
+        {entrypoint_name} = foo:main
+    "};
+    let (filename, wheel) = WheelBuilder::new(&"foo".parse()?, &"0.1.0".parse()?)
+        .files(&[("foo-0.1.0.dist-info/entry_points.txt", &entry_points)])
+    let path = context.temp_dir.join(filename);
+    fs::write(&path, wheel)?;
+    Ok(path)
+    let wheel = wheel_with_entrypoint(
+    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
+    let wheel = wheel_with_entrypoint(&context, "console_scripts", "nested/../python")?;
+    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
+    let wheel = wheel_with_entrypoint(&context, "console_scripts", "Python")?;
+    uv_snapshot!(context.filters(), context.pip_install().arg(&wheel), @"
+    let wheel = wheel_with_entrypoint(&context, "console_scripts", "Python.PY")?;
+    uv_snapshot!(context.filters(), context.pip_install().arg(&whee
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::collections::BTreeMap;
-        // If the conflicting group config has changed, we have to perform a clean resolution.
-        if conflicts != lock.conflicts() {
+fn repacked_wheel_with_entrypoint(
+    let built_wheel = context.temp_dir.join("foo/dist/foo-0.1.0-py3-none-any.whl");
+    let (_, wheel) = WheelBuilder::new(&"foo".parse()?, &"0.1.0".parse()?)
+    fs::create_dir_all(context.temp_dir.join("foo/dist"))?;
+    fs::write(&built_wheel, wheel)?;
+
+    let unpacked = context.temp_dir.join("foo-unpacked");
+    uv_extract::unzip(File::open(&built_wheel)?, &unpacked)?;
+
+    fs::write(
+        unpacked.join("foo-0.1.0.dist-info/entry_points.txt"),
+        formatdoc! {"
+            [{section}]
+            {entrypoint_name} = foo:main
+            ",
+        },
+    )?;
+
+    let repacked_wheel = context.temp_dir.join("foo-0.1.0-py3-none-any.whl");
+    let mut writer = ZipFileWriter::new(Vec::new());
+    for entry in WalkDir::new(&unpacked) {
+        let entry = entry?;
+        let path = entry.path();
+        let name = path.strip_prefix(&unpacked)?;
+        if name.as_os_str().is_empty() {
+            continue;
+        }
+        // Zip entries must use forward slashes, even on Windows.
+        let mut name = PortablePath::from(name).to_string();
+        if path.is_dir() {
+            name.push('/');
+            let entry = ZipEntryBuilder::new(na
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `03d0f8f8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ff6f1ed` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

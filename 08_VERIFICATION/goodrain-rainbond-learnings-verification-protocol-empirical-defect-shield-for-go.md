@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T01:18:55.335Z",
+  "timestamp": "2026-12-09T01:08:07.992Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-goodrain-rainbond-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [goodrain-rainbond-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T01:18:55.335Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T01:08:07.992Z`  
 > **Learning ID**: `LEARN-EVO-goodrain-rainbond-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source**: github ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
-> **Source Version**: `a9808565`  
+> **Source Version**: `0c37a4fb`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T01:18:41.584Z  
+> **Timestamp**: 2026-12-09T01:07:56.014Z  
 > **Learning ID**: `learn-github-goodrain-rainbond`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T01:18:41.580Z  
+> **Harvest Timestamp**: 2026-12-09T01:07:56.008Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Rainbond is an open-source container platform that requires no Kubernetes expertise. Its core capabilities are 100% open source.  It abstracts away infrastructure complexity and provides a unified way to deploy and manage business applications, AI-generated projects, open-source AI software, and large language model services. AI helps teams deploy 
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6318 stars
+- **Stars / Engagement**: 6320 stars
 
 ---
 
@@ -1315,544 +1315,1601 @@ var (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `39ba0382` (2026-12-07)
-**Commit Message**: fix: preserve captured VM boot hardware (#2787)
+### Incident Patch 1: `c2652402` (2026-12-08)
+**Commit Message**: fix(cnb): verify legacy catalog when compiled defaults are used (#2796)
+
+A legacy-bootstrap release has no manifest or lock, so every language
+was reported unknown and automatic default builds failed with
+"capability is unknown" in builder, console and UI.
+
+Treat the legacy catalog as verified exactly when the final configuration
+uses the compiled default images (or their offline goodrain.me copies).
+Any CNB_BUILDER_IMAGE / CNB_RUN_IMAGE override keeps the state unknown,
+and digest-pinned releases are unchanged.
+
+Signed-off-by: yangkaa <[REDACTED_EMAIL]>
+
+**File**: `builder/build/cnb/automatic_default_test.go` (modified, +25/-8)
+```diff
+@@ -137,14 +137,6 @@ func TestGeneratedRuntimeCapabilitiesDriveActualAutomaticSelection(t *testing.T)
+ 	t.Setenv("CNB_BUILDER_IMAGE", "")
+ 	t.Setenv("CNB_RUN_IMAGE", "")
+ 	capabilities := RuntimeCapabilities()
+-	if constants.CNBReleaseManifestSHA256 == "" || constants.CNBReleaseLockSHA256 == "" {
+-		for key, value := range capabilities.Languages {
+-			if value.State != "unknown" || value.Identity != "" {
+-				t.Fatalf("legacy %s was attested: %+v", key, value)
+-			}
+-		}
+-		return
+-	}
+ 	for _, lang := range []code.Lang{code.JavaMaven, code.Nodejs, code.Python, code.Golang, code.NetCore, code.PHP} {
+ 		rule := versionPolicyRules[lang]
+ 		capability := capabilities.Languages[rule.policyKey]
+@@ -342,3 +334,28 @@ func TestAutomaticNodeDefaultStillRejectsForbiddenOrMissingDefault(t *testing.T)
+ 		t.Fatalf("explicit current selection remains forbidden: %v", err)
+ 	}
+ }
++
++// A legacy release trusts only its compiled default images; an operator override
++// of either image leaves the catalog unknown so automatic defaults stay blocked.
++func TestLegacyReleaseVerifiesOnlyCompiledDefaultImages(t *testing.T) {
++	if constants.CNBReleaseVersion != cnbruntime.LegacyRelease {
++		t.Skip("generated release pins images by digest")
++	}
++	t.Setenv("CNB_BUILDER_IMAGE", "")
++	t.Setenv("CNB_RUN_IMAGE", "")
++	for key, value := range RuntimeCapabilities().Languages {
++		if value.State != "verified" || value.Identity == "" {
++			t.Fatalf("legacy %s with compiled defaults must be verified: %+v", key, value)
++		}
++	}
++	for _, env := range []string{"CNB_BUILDER_IMAGE", "CNB_RUN_IMAGE"} {
++		t.Run(env, func(t *testing.T) {
++			t.Setenv(env, "custom.example/changed:mutable")
++			for key, value := range RuntimeCapabilities().Languages {
++				if value.State != "unknown" || value.Identity != "" {
++					t.Fatalf("legacy %s with %s override must stay unknown: %+v", key, env, value)
++				}
++			}
++		})
++	}
++}
+```
+
+**File**: `builder/build/cnb/config.go` (modified, +21/-21)
+```diff
+@@ -42,12 +42,7 @@ func GetCNBBuilderImage() string {
+ 	if v := os.Getenv("CNB_BUILDER_IMAGE"); v != "" {
+ 		return v
+ 	}
+-	if isOfflineMode() {
+-		img := path.Join(builder.REGISTRYDOMAIN, cnbBuilderShortName)
+-		logrus.Infof("Offline mode: using CNB builder image from internal registry: %s", img)
+-		return img
+-	}
+-	return DefaultCNBBuilder
++	return defaultImage(DefaultCNBBuilder, cnbBuilderShortName)
+ }
+ 
+ // GetCNBRunImage returns the CNB run image reference.
+@@ -56,25 +51,35 @@ func GetCNBRunImage() string {
+ 	if v := os.Getenv("CNB_RUN_IMAGE"); v != "" {
+ 		return v
+ 	}
++	return defaultImage(DefaultCNBRunImage, cnbRunShortName)
++}
++
++// defaultImage is the compiled default image, or its internal registry copy in
++// offline mode. Env overrides are applied by the callers.
++func defaultImage(online, shortName string) string {
+ 	if isOfflineMode() {
+-		img := path.Join(builder.REGISTRYDOMAIN, cnbRunShortName)
+-		logrus.Infof("Offline mode: using CNB run image from internal registry: %s", img)
++		img := path.Join(builder.REGISTRYDOMAIN, shortName)
++		logrus.Infof("Offline mode: using CNB image from internal registry: %s", img)
+ 		return img
+ 	}
+-	return DefaultCNBRunImage
++	return online
++}
++
++// defaultImagesForLanguage returns the compiled defaults the final configuration
++// is expected to use when no env override is set.
++func defaultImagesForLanguage(lang code.Lang) (string, string) {
++	if lang == code.PHP {
++		return defaultImage(DefaultPHPCNBBuilder, phpBuilderShortName), defaultImage(DefaultPHPCNBRunImage, phpRunShortName)
++	}
++	return defaultImage(DefaultCNBBuilder, cnbBuilderShortName), defaultImage(DefaultCNBRunImage, cnbRunShortName)
+ }
+ 
+ func GetCNBBuilderImageForLanguage(lang code.Lang) string {
+ 	if lang == code.PHP {
+ 		if v := os.Getenv("CNB_BUILDER_IMAGE"); v != "" {
+ 			return v
+ 		}
+-		if isOfflineMode() {
+-			img := path.Join(builder.REGISTRYDOMAIN, phpBuilderShortName)
+-			logrus.Infof("Offline mode: using PHP CNB builder image from internal registry: %s", img)
+-			return img
+-		}
+-		return DefaultPHPCNBBuilder
++		return defaultImage(DefaultPHPCNBBuilder, phpBuilderShortName)
+ 	}
+ 	return GetCNBBuilderImage()
+ }
+@@ -84,12 +89,7 @@ func GetCNBRunImageForLanguage(lang code.Lang) string {
+ 		if v := os.Getenv("CNB_RUN_IMAGE"); v != "" {
+ 			return v
+ 		}
+-		if isOfflineMode() {
+-			img := path.Join(builder.REGISTRYDOMAIN, phpRunShortName)
+-			logrus.Infof("Offline mode: using PHP CNB run image from internal registry: %s", img)
+-			return img
+-		}
+-		return DefaultPHPCNBRunImage
++		return defaultImage(DefaultPHPCNBRunImage, phpRunShortName)
+ 	}
+ 	return GetCNBRunImage()
+ }
+```
+
+**File**: `builder/build/cnb/runtime_capabilities.go` (modified, +15/-4)
+```diff
+@@ -11,22 +11,33 @@ func RuntimeCapabilities() cnbruntime.Capabilities {
+ 	expected, actual := map[string]cnbruntime.Images{}, map[string]cnbruntime.Images{}
+ 	for key := range cnbruntime.CompiledCatalog() {
+ 		lang := code.Nodejs
+-		images := cnbruntime.Images{Builder: constants.CNBBuilderImage, Run: constants.CNBRunImage}
+ 		if key == "php" {
+ 			lang = code.PHP
+-			images = cnbruntime.Images{Builder: constants.PHPCNBBuilderImage, Run: constants.PHPCNBRunImage}
+ 		}
+-		expected[key] = images
++		expected[key] = expectedImages(key)
+ 		actual[key] = cnbruntime.Images{Builder: GetCNBBuilderImageForLanguage(lang), Run: GetCNBRunImageForLanguage(lang)}
+ 	}
+ 	return cnbruntime.New(constants.CNBReleaseVersion, constants.CNBReleaseManifestSHA256, constants.CNBReleaseLockSHA256, cnbruntime.CompiledCatalog(), expected, actual)
+ }
+ 
+-func runtimeCapabilityForImages(key, builderImage, runImage string) cnbruntime.Language {
++// expectedImages is what a release binds its catalog to: generated digest pins
++// for a real release, or the compiled defaults (offline copies included) for a
++// legacy release.
++func expectedImages(key string) cnbruntime.Images {
++	lang := code.Nodejs
+ 	images := cnbruntime.Images{Builder: constants.CNBBuilderImage, Run: constants.CNBRunImage}
+ 	if key == "php" {
++		lang = code.PHP
+ 		images = cnbruntime.Images{Builder: constants.PHPCNBBuilderImage, Run: constants.PHPCNBRunImage}
+ 	}
++	if constants.CNBReleaseVersion == cnbruntime.LegacyRelease {
++		images.Builder, images.Run = defaultImagesForLanguage(lang)
++	}
++	return images
++}
++
++func runtimeCapabilityForImages(key, builderImage, runImage string) cnbruntime.Language {
++	images := expectedImages(key)
+ 	return cnbruntime.New(constants.CNBReleaseVersion, constants.CNBReleaseManifestSHA256, constants.CNBReleaseLockSHA256,
+ 		map[string]cnbruntime.Language{key: cnbruntime.CompiledCatalog()[key]}, map[string]cnbruntime.Images{key: images},
+ 		map[string]cnbruntime.Images{key: {Builder: builderImage, Run: runImage}}).Languages[key]
+```
+
+**File**: `util/cnbruntime/capabilities.go` (modified, +26/-4)
+```diff
+@@ -11,6 +11,10 @@ import (
+ 	"github.com/goodrain/rainbond/util/constants"
+ )
+ 
++// LegacyRelease marks binaries that compile their CNB catalog and images in
++// directly, without a generated release manifest and lock.
++const LegacyRelease = "legacy-bootstrap"
++
+ type Images struct {
+ 	Builder string `json:"builder"`
+ 	Run     string `json:"run"`
+@@ -36,21 +40,39 @@ type Capabilities struct {
+ // New compares the final configured image references with the generated expected
+ // pins. Registry aliases are equivalent only when their immutable digests agree.
+ // ManifestSHA256 is the platform_sync semantic snapshot identity, not a raw file hash.
++//
++// A legacy release has no manifest or lock. Its catalog was compiled together
++// with its default images, so it is verified exactly when the final
++// configuration still uses those compiled defaults; any override stays unknown.
+ func New(release, manifest, lock string, catalog map[string]Language, expected, actual map[string]Images) Capabilities {
+ 	result := Capabilities{Version: 1, ReleaseVersion: release, ManifestSHA256: manifest, LockSHA256: lock, Languages: map[string]Language{}}
++	legacy := release == LegacyRelease && manifest == "" && lock == ""
+ 	for key, value := range catalog {
+ 		value.Versions = append([]constants.CNBVersion{}, value.Versions...)
+ 		value.SupportedArchitectures = append([]string{}, value.SupportedArchitectures...)
+ 		value.State, value.Identity = "unknown", ""
+ 		value.BuilderDigest, value.RunDigest = digest(actual[key].Builder), digest(actual[key].Run)
+-		if validSHA(manifest) && validSHA(lock) && value.BuilderDigest != "" && value.RunDigest != "" &&
+-			value.BuilderDigest == digest(expected[key].Builder) && value.RunDigest == digest(expected[key].Run) {
+-			value.State = "verified"
+-			encoded, _ := json.Marshal(struct {
++		var encoded []byte
++		switch {
++		case legacy:
++			if actual[key].Builder != "" && actual[key].Run != "" && actual[key] == expected[key] {
++				encoded, _ = json.Marshal(struct {
++					Release  string
++					Key      string
++					Images   Images
++					Language Language
++				}{release, key, actual[key], value})
++			}
++		case validSHA(manifest) && validSHA(lock) && value.BuilderDigest != "" && value.RunDigest != "" &&
++			value.BuilderDigest == digest(expected[key].Builder) && value.RunDigest == digest(expected[key].Run):
++			encoded, _ = json.Marshal(struct {
+ 				Manifest, Lock string
+ 				Key            string
+ 				Language       Language
+ 			}{manifest, lock, key, value})
++		}
++		if encoded != nil {
++			value.State = "verified"
+ 			hash := sha256.Sum256(encoded)
+ 			value.Identity = hex.EncodeToString(hash[:])
+ 		}
+```
+
+**File**: `util/cnbruntime/capabilities_test.go` (modified, +20/-0)
+```diff
+@@ -39,3 +39,23 @@ func TestCapabilitiesBindActualImageDigestsAndSemanticReleaseIdentity(t *testing
+ 		}
+ 	}
+ }
++
++func TestLegacyReleaseVerifiesCompiledDefaultImagesOnly(t *testing.T) {
++	catalog := map[string]Language{"nodejs": {Versions: []constants.CNBVersion{{Version: "24.13.0", Default: true}}}}
++	defaults := map[string]Images{"nodejs": {Builder: "registry.example/goodrain/builder:1", Run: "registry.example/goodrain/run:1"}}
++	verified := New(LegacyRelease, "", "", catalog, defaults, defaults).Languages["nodejs"]
++	if verified.State != "verified" || len(verified.Identity) != 64 {
++		t.Fatalf("legacy defaults must be verified: %+v", verified)
++	}
++	moved := New(LegacyRelease, "", "", catalog, defaults, map[string]Images{"nodejs": {Builder: "registry.example/goodrain/builder:2", Run: defaults["nodejs"].Run}}).Languages["nodejs"]
++	if moved.State != "unknown" || moved.Identity != "" {
++		t.Fatalf("legacy override must stay unknown: %+v", moved)
++	}
++	if other := New("v6.13.0", "", "", catalog, defaults, defaults).Languages["nodejs"]; other.State != "unknown" {
++		t.Fatalf("a non-legacy release without hashes must stay unknown: %+v", other)
++	}
++	changed := New(LegacyRelease, "", "", catalog, defaults, map[string]Images{"nodejs": {Builder: "registry.example/goodrain/builder:1", Run: "registry.example/goodrain/run:1"}}).Languages["nodejs"]
++	if changed.Identity != verified.Identity {
++		t.Fatal("legacy identity must be deterministic")
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `eacb5911` (2026-12-07)
+**Commit Message**: feat: bind native Console OS security evidence
+
+Signed-off-by: 张启航 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/cnb-os-native-source-check.yml` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++name: Console OS native evidence source checks
++'on':
++  push:
++    branches: [codex/public-source-check-20261207-os-evidence]
++    paths: [.github/workflows/cnb-os-native-source-check.yml]
++permissions:
++  contents: read
++concurrency:
++  group: console-os-native-source-check
++  cancel-in-progress: false
++jobs:
++  source-check:
++    uses: ./.github/workflows/normal-public-source-check.yml
++    with:
++      expected_source_sha: ${{ github.sha }}
+```
+
+**File**: `.github/workflows/release-v6.yml` (modified, +51/-2)
+```diff
+@@ -580,6 +580,7 @@ jobs:
+ 
+       - name: Build and push to Docker Hub
+         id: build
++        if: inputs.producer_context == ''
+         uses: docker/build-push-action@v6
+         with:
+           platforms: linux/${{ matrix.arch }}
+@@ -602,9 +603,54 @@ jobs:
+           tags: |
+             rainbond/rainbond:${{ env.VERSION }}${{ env.IS_MULTI_ARCH == 'true' && format('-{0}', matrix.arch) || '' }}
+ 
++      - name: Build the exact image and export its original native source outputs
++        id: native-build
++        if: inputs.producer_context != ''
++        env:
++          GH_TOKEN: ${{ github.token }}
++          RELEASE_DESC: ${{ env.release_desc }}
++          VERSION: ${{ env.VERSION }}
++          IMAGE_VERSION: ${{ env.VERSION }}${{ env.IS_MULTI_ARCH == 'true' && format('-{0}', matrix.arch) || '' }}
++          BUILD_OUTPUTS: ${{ inputs.outputs }}
++          CACHE_FROM: type=registry,ref=rainbond/rainbond:buildcache-${{ matrix.arch }}-${{ hashFiles('Dockerfile', 'requirements.txt', 'scripts/install_openapi_client.sh') }}
++          CACHE_TO: type=registry,ref=rainbond/rainbond:buildcache-${{ matrix.arch }}-${{ hashFiles('Dockerfile', 'requirements.txt', 'scripts/install_openapi_client.sh') }},mode=max,image-manifest=true,oci-mediatypes=true,ignore-error=true
++          RAINBOND_ERROR_REPORTING_DSN: ${{ secrets.RAINBOND_ERROR_REPORTING_DSN }}
++          RAINBOND_ERROR_REPORTING_FRONTEND_DSN: ${{ secrets.RAINBOND_ERROR_REPORTING_FRONTEND_DSN }}
++          RAINBOND_ERROR_REPORTING_CONSOLE_DSN: ${{ secrets.RAINBOND_ERROR_REPORTING_CONSOLE_DSN }}
++          RAINBOND_ERROR_REPORTING_BACKEND_DSN: ${{ secrets.RAINBOND_ERROR_REPORTING_BACKEND_DSN }}
++        run: python3 .release-control/hack/release/console_native_export.py build --root source --metadata "$RUNNER_TEMP/native-metadata.json" --work "$RUNNER_TEMP/console-native-security-${{ matrix.arch }}"
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        if: inputs.producer_context != ''
++        id: os-captures
++        with:
++          name: console-native-security-data-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.arch }}
++          path: ${{ runner.temp }}/console-native-security-${{ matrix.arch }}/captures/*.json
++          retention-days: 30
++          if-no-files-found: error
++      - name: Bind actual native capture file references
++        if: inputs.producer_context != ''
++        env:
++          OS_CAPTURE_ARTIFACT_ID: ${{ steps.os-captures.outputs.artifact-id }}
++          OS_CAPTURE_ARTIFACT_NAME: console-native-security-data-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.arch }}
++        run: python3 .release-control/hack/release/console_native_export.py bind --work "$RUNNER_TEMP/console-native-security-${{ matrix.arch }}"
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        if: inputs.producer_context != ''
++        id: os-envelope
++        with:
++          name: console-native-security-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.arch }}
++          path: ${{ runner.temp }}/console-native-security-${{ matrix.arch }}/envelope/*.json
++          retention-days: 30
++          if-no-files-found: error
++      - name: Attach original native OS capture to the original image part
++        if: inputs.producer_context != ''
++        env:
++          OS_ENVELOPE_ARTIFACT_ID: ${{ steps.os-envelope.outputs.artifact-id }}
++          OS_ENVELOPE_ARTIFACT_NAME: console-native-security-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.arch }}
++        run: python3 .release-control/hack/release/console_native_export.py attach --metadata "$RUNNER_TEMP/native-metadata.json" --work "$RUNNER_TEMP/console-native-security-${{ matrix.arch }}"
++
+       - name: Save image digest for Aliyun sync
+         env:
+-          IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
++          IMAGE_DIGEST: ${{ inputs.producer_context != '' && steps.native-build.outputs.digest || steps.build.outputs.digest }}
+         run: printf '%s\n' "$IMAGE_DIGEST" > "$RUNNER_TEMP/image-digest"
+ 
+       - name: Upload image digest
+@@ -619,7 +665,7 @@ jobs:
+         if: inputs.producer_context != ''
+         id: native-proof
+         env:
+-          BUILDX_DIGEST: ${{ steps.build.outputs.digest }}
++          BUILDX_DIGEST: ${{ inputs.producer_context != '' && steps.native-build.outputs.digest || steps.build.outputs.digest }}
+         run: python3 .release-control/hack/release/release_build_proof.py record --context "$RUNNER_TEMP/release-context/context.json" --metadata "$RUNNER_TEMP/native-metadata.json" --output "$RUNNER_TEMP/native-parts"
+       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         if: inputs.producer_context != ''
+@@ -628,6 +674,9 @@ jobs:
+           path: ${{ runner.temp }}/native-parts/release-native-*.json
+           retention-days: 30
+           if-no-files-found: error
++      - name: Delete native payloads, temporary recipes and synthe
+```
+
+**File**: `hack/release/console-curl-package-policy.json` (added, +396/-0)
+```diff
+@@ -0,0 +1,396 @@
++{
++  "CVEs": [
++    "CVE-2026-12064",
++    "CVE-2026-8458"
++  ],
++  "lock_policy": {
++    "group": "curl",
++    "indexes": {
++      "amd64": {
++        "file": "curl-amd64-Packages.xz",
++        "repository_path": "main/binary-amd64/Packages.xz"
++      },
++      "arm64": {
++        "file": "curl-arm64-Packages.xz",
++        "repository_path": "main/binary-arm64/Packages.xz"
++      }
++    },
++    "inrelease_file": "curl-InRelease",
++    "key_file": "/usr/share/keyrings/debian-archive-keyring.gpg",
++    "official_repository": "https://deb.debian.org/debian trixie-backports",
++    "package_sets": {
++      "build": [
++        "curl",
++        "libcurl4t64",
++        "libnghttp3-9",
++        "libngtcp2-16",
++        "libngtcp2-crypto-ossl0",
++        "libcurl4-openssl-dev",
++        "libnghttp3-dev",
++        "libngtcp2-dev",
++        "libngtcp2-crypto-ossl-dev"
++      ],
++      "runtime": [
++        "curl",
++        "libcurl4t64",
++        "libnghttp3-9",
++        "libngtcp2-16",
++        "libngtcp2-crypto-ossl0"
++      ]
++    },
++    "packages": {
++      "amd64": [
++        {
++          "Architecture": "amd64",
++          "Depends": "libcurl4t64 (= 8.23.0-2~bpo13+1), libc6 (>= 2.34), zlib1g (>= 1:1.1.4)",
++          "Description": "command line tool for transferring data with URL syntax",
++          "Description-md5": "f83293d10df083ae6f7bb7d01642913c",
++          "Filename": "pool/main/c/curl/curl_8.23.0-2~bpo13+1_amd64.deb",
++          "Homepage": "https://curl.se/",
++          "Installed-Size": "527",
++          "Maintainer": "Debian Curl Maintainers <team+curl@tracker.debian.org>",
++          "Multi-Arch": "foreign",
++          "Package": "curl",
++          "Priority": "optional",
++          "Recommends": "bash-completion",
++          "SHA256": "7f3285e1f0045243b95aa77f41b042696381579a07d6a9ba5ff376d40cd1c903",
++          "Section": "web",
++          "Size": "295864",
++          "Version": "8.23.0-2~bpo13+1"
++        },
++        {
++          "Architecture": "amd64",
++          "Conflicts": "libcurl4-gnutls-dev, libssl1.0-dev",
++          "Depends": "libbrotli-dev, libcurl4t64 (= 8.23.0-2~bpo13+1), libidn2-dev, libkrb5-dev, libldap-dev, libnghttp2-dev, libnghttp3-dev (>= 1.11.0~), libngtcp2-crypto-ossl-dev (>= 1.16.0~), libngtcp2-dev (>= 1.16.0~), libpsl-dev, librtmp-dev, libssh2-1-dev, libssl-dev, libzstd-dev, zlib1g-dev",
++          "Description": "development files and documentation for libcurl (OpenSSL flavour)",
++          "Description-md5": "133120dd689c1a9785ccd7cd427dd344",
++          "Filename": "pool/main/c/curl/libcurl4-openssl-dev_8.23.0-2~bpo13+1_amd64.deb",
++          "Homepage": "https://curl.se/",
++          "Installed-Size": "2489",
++          "Maintainer": "Debian Curl Maintainers <team+curl@tracker.debian.org>",
++          "Multi-Arch": "same",
++          "Package": "libcurl4-openssl-dev",
++          "Priority": "optional",
++          "Provides": "libcurl-dev, libcurl-ssl-dev, libcurl3-dev, libcurl3-openssl-dev, libcurl4-dev",
++          "SHA256": "bbc44a5fa968e657a9b7f75ddcb5fd3e6d9acb3bb881476fdc4fdd0f18680a20",
++          "Section": "libdevel",
++          "Size": "572840",
++          "Source": "curl",
++          "Suggests": "dpkg-dev, libcurl4-doc, libidn-dev, pkgconf",
++          "Version": "8.23.0-2~bpo13+1"
++        },
++        {
++          "Architecture": "amd64",
++          "Breaks": "libcurl4 (<< 8.23.0-2~bpo13+1)",
++          "Conflicts": "libcurl3",
++          "Depends": "libnghttp3-9 (>= 1.11.0~), libngtcp2-16 (>= 1.20.0), libbrotli1 (>= 0.6.0), libc6 (>= 2.34), libgssapi-krb5-2 (>= 1.17), libidn2-0 (>= 2.0.0), libldap2 (>= 2.6.2), libnghttp2-14 (>= 1.50.0), libngtcp2-crypto-ossl0 (>= 1.22.0), libpsl5t64 (>= 0.16.0), libssh2-1t64 (>= 1.11.1), libssl3t64 (>= 3.5.0), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.3.4)",
++          "Description": "easy-to-use client-side URL transfer library (OpenSSL flavour)",
++          "Description-md5": "f1c7f18aba2d8ab7a7e32acea1dc61e7",
++          "Filename": "pool/main/c/curl/libcurl4t64_8.23.0-2~bpo13+1_amd64.deb",
++          "Homepage": "https://curl.se/",
++          "Installed-Size": "1127",
++          "Maintainer": "Debian Curl Maintainers <team+curl@tracker.debian.org>",
++          "Multi-Arch": "same",
++          "Package": "libcurl4t64",
++          "Priority": "optional",
++          "Provides": "libcurl4 (= 8.23.0-2~bpo13+1)",
++          "Recommends": "ca-certificates",
++          "Replaces": "libcurl3, libcurl4",
++          "SHA256": "947e7da3e54561a81c4c8597fedf1b484ce3d71abea50c0fd630aa5600c91a8b",
++          "Section": "libs",
++          "Size": "441396",
++          "Source": "curl",
++          "Version": "8.23.0-2~bpo13+1"
++        },
++        {
++          "Architecture": "amd64",
++          "Depends": "libc6 (>= 2.14)",
++          "Description": "HTTP/3 mapping over QUIC and QPACK (library)",
++          "Description-md5": "a31982b29f83bb8f288135cfcd531be2",
++          "Filename": "pool/main/n/nghttp3/libnghttp3-9_1.1
+```
+
+**File**: `hack/release/console-ncurses-source-lock.json` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++{
++  "schema": 1,
++  "source_package": "ncurses",
++  "source_version": "6.5+20250216-2",
++  "base_version": "6.5",
++  "base_patchdate": "20250216",
++  "source_directory": "ncurses-6.5-20250216",
++  "CVE": "CVE-2025-69720",
++  "archives": [
++    {
++      "name": "ncurses_6.5+20250216.orig.tar.gz",
++      "url": "https://deb.debian.org/debian/pool/main/n/ncurses/ncurses_6.5+20250216.orig.tar.gz",
++      "size": 3774714,
++      "sha256": "b37baafa436e7133bb12a185cb8f60e1599b1947e9f0181c76f3190acf28b6eb"
++    },
++    {
++      "name": "ncurses_6.5+20250216-2.debian.tar.xz",
++      "url": "https://deb.debian.org/debian/pool/main/n/ncurses/ncurses_6.5+20250216-2.debian.tar.xz",
++      "size": 50420,
++      "sha256": "546930a8992ae3325d8c38378f290265d969cf6333cfae9648ac6d69e1e8a8a6"
++    }
++  ],
++  "functional_patch_sha256": "8baa9ed0dce561fa07de34f87a945d8be9205ccf3a1192129be9e6c1113bb0c1",
++  "infocmp_c_before_sha256": "a409632f2ac61da2e6f91fb7dd4ffcb66d15391d746ef41a14be590050efb67f",
++  "infocmp_c_after_sha256": "43008ab6058b9325269d419de72eba36450227dcb3500845f4e33e6ca2cbd1b2",
++  "upstream_patch": {
++    "url": "https://invisible-island.net/archives/ncurses/6.5/ncurses-6.5-20251213.patch.gz",
++    "sha256": "2f5ddabe050a92d33b1351cb71c3c7cf12e2b6bd495dde0389aae89064412ece",
++    "signature_url": "https://invisible-island.net/archives/ncurses/6.5/ncurses-6.5-20251213.patch.gz.asc",
++    "signature_sha256": "ae5e933d44a7a4c2113f1fe1c6b394aad6caebd8b37fee11a4f943ea5cbf324c",
++    "key_sha256": "625ba6adbd01b26df703f58e444adc5db5878483483801970b0ef709825061b4",
++    "fingerprint": "19882D92DDA4C400C22C0D56CC2AF4472167BE03"
++  },
++  "reviewed_base_source_chain": {
++    "origin": "Debian trixie signed Sources",
++    "source_index_sha256": "b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c",
++    "source_index_path": "main/source/Sources.xz",
++    "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
++    "base_upstream_signature_currently_rechecked": false,
++    "archive_hashes_authenticated_by_signed_Debian_Source_index": true
++  },
++  "expected_debian_patches": [
++    "01-debian-no-ada-doc.diff",
++    "02-debian-backspace.diff",
++    "03-debian-ncursesconfig-omit-L.diff"
++  ],
++  "package_version_and_RCS_rewritten": false
++}
+```
+
+**File**: `hack/release/console-os-reference-components.json` (added, +926/-0)
+```diff
+@@ -0,0 +1,926 @@
++{
++  "signed_index_proof": "evidence/signed-index-verification.json",
++  "systemd": {
++    "amd64": {
++      "libsystemd0": {
++        "version": "257.13-1~deb13u1",
++        "deb_sha256": "ab0d4127b5e46e6f8c015a1db15a62ba9ae274cdefa150083adf90ada0600ea1",
++        "files": [
++          {
++            "path": "usr/lib/x86_64-linux-gnu/libsystemd.so.0.40.0",
++            "size": 1131784,
++            "mode": "0o644",
++            "uid": 0,
++            "gid": 0,
++            "type": "file",
++            "link_target": null,
++            "sha256": "c59f9015342de9c2dcb2decccb3d83218849fe3e4388c723a6528254fd7606f0",
++            "elf": {
++              "class": 2,
++              "byte_order": 1,
++              "machine": 62
++            },
++            "homed_marker_hits": [
++              "org.freedesktop.home1"
++            ]
++          }
++        ],
++        "package_fields": {
++          "Package": "libsystemd0",
++          "Version": "257.13-1~deb13u1",
++          "Source": "systemd",
++          "Architecture": "amd64",
++          "Depends": "libc6 (>= 2.39), libcap2 (>= 1:2.10)",
++          "Pre-Depends": null,
++          "Filename": "pool/main/s/systemd/libsystemd0_257.13-1~deb13u1_amd64.deb",
++          "SHA256": "ab0d4127b5e46e6f8c015a1db15a62ba9ae274cdefa150083adf90ada0600ea1"
++        }
++      },
++      "libudev1": {
++        "version": "257.13-1~deb13u1",
++        "deb_sha256": "5d41c284f5a93b05bc7d648b61a02dd2bb9ff05b2261ad1a8b7d96044a0cfa88",
++        "files": [
++          {
++            "path": "usr/lib/x86_64-linux-gnu/libudev.so.1.7.10",
++            "size": 280936,
++            "mode": "0o644",
++            "uid": 0,
++            "gid": 0,
++            "type": "file",
++            "link_target": null,
++            "sha256": "902fd5e300dacfd8f8292ce18fb8aca4775d67218cb44414a2a6fd89e09cc9a9",
++            "elf": {
++              "class": 2,
++              "byte_order": 1,
++              "machine": 62
++            },
++            "homed_marker_hits": []
++          }
++        ],
++        "package_fields": {
++          "Package": "libudev1",
++          "Version": "257.13-1~deb13u1",
++          "Source": "systemd",
++          "Architecture": "amd64",
++          "Depends": "libc6 (>= 2.38), libcap2 (>= 1:2.10)",
++          "Pre-Depends": null,
++          "Filename": "pool/main/s/systemd/libudev1_257.13-1~deb13u1_amd64.deb",
++          "SHA256": "5d41c284f5a93b05bc7d648b61a02dd2bb9ff05b2261ad1a8b7d96044a0cfa88"
++        }
++      },
++      "libsystemd-shared": {
++        "version": "257.13-1~deb13u1",
++        "deb_sha256": "2d349824e57f88507e2a33360610d8afc143a4ad5e80ee4bf8f37b826d6f37f9",
++        "files": [
++          {
++            "path": "usr/lib/x86_64-linux-gnu/systemd/libsystemd-core-257.so",
++            "size": 2455984,
++            "mode": "0o644",
++            "uid": 0,
++            "gid": 0,
++            "type": "file",
++            "link_target": null,
++            "sha256": "1f7ea1b1aae9272febf71b7a74321c85327c53f1b163016063e6d09bc2677fc5",
++            "elf": {
++              "class": 2,
++              "byte_order": 1,
++              "machine": 62
++            },
++            "homed_marker_hits": []
++          },
++          {
++            "path": "usr/lib/x86_64-linux-gnu/systemd/libsystemd-shared-257.so",
++            "size": 4451744,
++            "mode": "0o644",
++            "uid": 0,
++            "gid": 0,
++            "type": "file",
++            "link_target": null,
++            "sha256": "9f6f06ff4883d23eee5e628c625878e8bc7f60613e945e04ead7793ae969f37c",
++            "elf": {
++              "class": 2,
++              "byte_order": 1,
++              "machine": 62
++            },
++            "homed_marker_hits": [
++              "org.freedesktop.home1"
++            ]
++          }
++        ],
++        "package_fields": {
++          "Package": "libsystemd-shared",
++          "Version": "257.13-1~deb13u1",
++          "Source": "systemd",
++          "Architecture": "amd64",
++          "Depends": "libacl1 (>= 2.2.23), libaudit1 (>= 1:2.2.1), libblkid1 (>= 2.30.2), libc6 (>= 2.39), libcap2 (>= 1:2.10), libcrypt1 (>= 1:4.4.0), libmount1 (>= 2.30), libpam0g (>= 0.99.7.1), libseccomp2 (>= 2.4.1), libselinux1 (>= 3.1~), libssl3t64 (>= 3.4.0)",
++          "Pre-Depends": null,
++          "Filename": "pool/main/s/systemd/libsystemd-shared_257.13-1~deb13u1_amd64.deb",
++          "SHA256": "2d349824e57f88507e2a33360610d8afc143a4ad5e80ee4bf8f37b826d6f37f9"
++        }
++      },
++      "systemd-homed": {
++        "version": "257.13-1~deb13u1",
++        "deb_sha256": "8057d41992ef5da6344e19ec73411e451533b258102621556655780c1975a461",
++        "files": [
++          {
++            "path": "etc/systemd/homed.conf",
++            "size": 890,
++            "mode": "0o644",
++            "uid": 0,
++            "gid": 0,
++            "type": "file",
++            "link_target": null,
++            "sha256": "4ec3ffcb5776cc7f1e35a3ddeea93cb241a1784864b3d3e395510db1d2325247"
++          },
++  
+```
+
+**File**: `hack/release/console-os-source-helpers.json` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++{
++  "curl": {
++    "build/os-security/install_curl.sh": "4012e52a211a620cb3d2d4d7606ad001759a96b2ef8d77ae5af7749cfc9c741c",
++    "build/os-security/verify_packages.py": "700048bfd69b761967ad747100d45312f9248bf8e24d609376739b344b03f2c0"
++  },
++  "ncurses": {
++    "build/ncurses-security/artifact.py": "bed143607acae1268d36079bfcd2036b7c8d0786d0d876048287a021a51ca35f",
++    "build/ncurses-security/build.sh": "847e659ca5b76878eb65128947f9528643d34384aad2a8406a0473c77ffbf8c9",
++    "build/ncurses-security/fetch_source.py": "6304cd9df0657586a0fbcc0bba269ffe31f689965a7d4f5d4f5eaa797cebdf71",
++    "build/ncurses-security/source-lock.json": "d829a2c6c752f5d0cdbb83340c864596a08b6dc109104355e6ceea389dabd079"
++  },
++  "sqlite": {
++    "build/sqlite-security/build.sh": "edc1071b8a4d5ab94bd2589e5c07366b9277f31b7078c1987019caaebabccabc",
++    "build/sqlite-security/fetch_source.py": "90c231d0d2a2ff2a0f6546fdbfd01a163e14101c4d81d370b27ca1ef65fecfde",
++    "build/sqlite-security/install_fixed.py": "c55b7e91d82922f1cbfe93352c860acf28eaf7b156ca4eae05286f9e2be3c139",
++    "build/sqlite-security/record_build.py": "8c4d7131985d7b07474a203e1dd882d019519ffe24835cfcb7d210f93afa07a4"
++  },
++  "util": {
++    "build/util-linux-security/artifact.py": "47da8624c7d37f9689a9a0361965e8fa0126c5949b5ea16775fe555f5ba3ad82",
++    "build/util-linux-security/baseline-components.json": "1fc14ef260675aa5cb90aff34a3a3b4f28baca0a4dcd2633adaa6bd1400999d2",
++    "build/util-linux-security/build.sh": "c48ff6ac378ce438da6e957b1c71d3caf48b78b7916a765f6b96435a7e1615ea",
++    "build/util-linux-security/upstream-signing-key.asc": "04538d71df1c7887fe82659baf38120509960060bf3831d93f0bd671bc4a8fda",
++    "build/util-linux-security/verify_source.py": "9c1ae5264c0aebba6ccbd4492343b8b1caeb91ee58025a8541f8e8d34034d8dc"
++  }
++}
+```
+
+**File**: `hack/release/console-security-probes/curl_identity.py` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++"""Final readonly Curl CLI and benign library version mapping; no network request."""
++import ctypes
++import ctypes.util
++import hashlib
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++
++sha=lambda path:hashlib.sha256(Path(path).read_bytes()).hexdigest()
++assert Path(shutil.which('curl')).resolve()==Path('/usr/bin/curl').resolve()
++version=subprocess.check_output(['/usr/bin/curl','--version'],text=True).strip()
++assert version.split()[:2]==['curl','8.23.0']
++library=ctypes.CDLL(ctypes.util.find_library('curl'));library.curl_version.restype=ctypes.c_char_p
++client=library.curl_version().decode();assert client.startswith('libcurl/8.23.0 ')
++paths=sorted({line.split(None,5)[-1].strip()for line in Path('/proc/self/maps').read_text().splitlines()if'libcurl.so.'in line and len(line.split(None,5))==6})
++loader={k:os.environ[k]for k in('LD_PRELOAD','LD_LIBRARY_PATH')if os.environ.get(k)}
++assert paths and not loader
++print(json.dumps({'CLI':{'path':'/usr/bin/curl','sha256':sha('/usr/bin/curl'),'version':version},
++                  'loaded_libraries':[{'path':p,'sha256':sha(p)}for p in paths],
++                  'client_library_version':client,'loader_environment':loader},sort_keys=True))
+```
+
+**File**: `hack/release/console-security-probes/libmount_identity.py` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++"""Benign library-only check; never invokes mount or a namespace program."""
++import ctypes
++import hashlib
++import json
++import os
++from pathlib import Path
++
++record = json.loads(Path('/usr/local/share/rainbond-util-linux/actual-code-provenance.json').read_text())
++library = ctypes.CDLL('libmount.so.1')
++version = ctypes.c_char_p()
++library.mnt_get_library_version.argtypes = [ctypes.POINTER(ctypes.c_char_p)]
++library.mnt_get_library_version(ctypes.byref(version))
++features = ctypes.POINTER(ctypes.c_char_p)()
++library.mnt_get_library_features.argtypes = [ctypes.POINTER(ctypes.POINTER(ctypes.c_char_p))]
++count = library.mnt_get_library_features(ctypes.byref(features))
++assert 0 <= count < 100
++actual = {'version': version.value.decode(), 'features': [features[i].decode() for i in range(count)]}
++assert actual == record['build']['libmount_after']
++paths = sorted({line.split(None, 5)[-1].strip() for line in Path('/proc/self/maps').read_text().splitlines()
++                if 'libmount.so.' in line and len(line.split(None, 5)) == 6})
++sha = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
++assert paths and all(sha(path) == record['build']['artifacts']['libmount.so.1.1.0']['sha256'] for path in paths)
++loader = {name: os.environ[name] for name in ('LD_PRELOAD', 'LD_LIBRARY_PATH') if os.environ.get(name)}
++assert not loader
++print(json.dumps({'logical_library': 'libmount.so.1', 'actual_library': actual,
++                  'actual_loaded_library_paths': [{'path': p, 'sha256': sha(p)} for p in paths],
++                  'loader_environment': loader, 'mount_or_namespace_command_executed': False}, sort_keys=True))
+```
+
+---
+
+### Incident Patch 3: `cfa64a45` (2026-12-08)
+**Commit Message**: fix: surface build progress and log collection failures (#2794)
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `api/controller/vm_delivery.go` (modified, +1/-1)
+**File**: `builder/build/cnb/build.go` (modified, +7/-1)
 ```diff
-@@ -32,7 +32,7 @@ func VMDeliveryCapture(w http.ResponseWriter, r *http.Request) {
- 	result, err := handler.VMDeliveryCaptureCommand(r.Context(), r.Context().Value(ctxutil.ContextKey("service_id")).(string), chi.URLParam(r, "name"), action, request)
- 	if err != nil {
- 		message := "vm_delivery_unavailable"
--		for _, safe := range []error{handler.ErrVMDeliveryShutdown, handler.ErrVMDeliveryDiskCount, handler.ErrVMDeliveryDiskInUse} {
-+		for _, safe := range []error{handler.ErrVMDeliveryShutdown, handler.ErrVMDeliveryDiskCount, handler.ErrVMDeliveryDiskInUse, handler.ErrVMDeliveryDiskBus} {
- 			if errors.Is(err, safe) {
- 				message = safe.Error()
- 			}
-```
-
-**File**: `api/handler/vm_delivery.go` (modified, +30/-1)
-```diff
-@@ -37,6 +37,9 @@ var ErrVMDeliveryDiskCount = errors.New("vm_delivery_single_disk_required")
+@@ -5,6 +5,7 @@ import (
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
++	"time"
  
- // ErrVMDeliveryDiskInUse rejects a disk with readers outside this capture.
- var ErrVMDeliveryDiskInUse = errors.New("vm_delivery_disk_in_use")
-+
-+// ErrVMDeliveryDiskBus rejects capture when the source controller cannot be preserved.
-+var ErrVMDeliveryDiskBus = errors.New("vm_delivery_disk_bus_unavailable")
- var deliveryVMGVR = kv.SchemeGroupVersion.WithResource("virtualmachines")
- var deliveryVMIGVR = kv.SchemeGroupVersion.WithResource("virtualmachineinstances")
- 
-@@ -60,6 +63,7 @@ type VMDeliveryStatus struct {
- 	ShareID     string `json:"share_id,omitempty"`
- 	EventID     string `json:"event_id,omitempty"`
- 	BootMode    string `json:"boot_mode,omitempty"`
-+	DiskBus     string `json:"disk_bus,omitempty"`
- 	RequestSize string `json:"request_size,omitempty"`
- 	CapacityGiB int64  `json:"capacity_gib,omitempty"`
- }
-@@ -146,6 +150,26 @@ func resolveVMDeliveryRootPVC(vm *kv.VirtualMachine) (string, error) {
- 	return names[0], nil
- }
- 
-+func resolveVMDeliveryDiskBus(vm *kv.VirtualMachine, pvcName string) (string, error) {
-+	for _, volume := range vm.Spec.Template.Spec.Volumes {
-+		matches := volume.DataVolume != nil && volume.DataVolume.Name == pvcName ||
-+			volume.PersistentVolumeClaim != nil && !volume.PersistentVolumeClaim.ReadOnly && volume.PersistentVolumeClaim.ClaimName == pvcName
-+		if !matches {
-+			continue
-+		}
-+		for _, disk := range vm.Spec.Template.Spec.Domain.Devices.Disks {
-+			if disk.Name != volume.Name || disk.Disk == nil {
-+				continue
-+			}
-+			switch disk.Disk.Bus {
-+			case kv.DiskBusVirtio, kv.DiskBusSATA, kv.DiskBusSCSI:
-+				return string(disk.Disk.Bus), nil
-+			}
-+		}
-+	}
-+	return "", ErrVMDeliveryDiskBus
-+}
-+
- func (c *vmDeliveryCapture) owned(obj metav1.Object, name string) bool {
- 	return obj.GetLabels()["service_id"] == c.scope.ServiceID && obj.GetLabels()[deliveryCaptureLabel] == name
- }
-@@ -222,6 +246,10 @@ func (c *vmDeliveryCapture) prepare(ctx context.Context, name string) (*VMDelive
- 	if pvc.Labels["service_id"] != c.scope.ServiceID {
- 		return nil, vmrestore.ErrConflict
+ 	"github.com/goodrain/rainbond/builder/build"
+ 	jobc "github.com/goodrain/rainbond/builder/job"
+@@ -89,14 +90,19 @@ func (b *Builder) Build(re *build.Request) (*build.Response, error) {
+ 		logrus.Warnf("inject mirror config failed: %v", err)
  	}
-+	diskBus, err := resolveVMDeliveryDiskBus(vm, pvcName)
-+	if err != nil {
-+		return nil, err
-+	}
- 	if err := c.readers(ctx, pvcName, ""); err != nil {
+ 
++	preparing := time.Now()
++	re.Logger.Info("Preparing source directory access", map[string]string{"step": "build-prepare"})
+ 	if err := b.setSourceDirPermissions(re); err != nil {
+ 		logrus.Warnf("set source dir permissions failed: %v", err)
++		re.Logger.Info(fmt.Sprintf("Warning: source directory access preparation encountered an error: %v", err), map[string]string{"step": "build-prepare"})
++	} else {
++		re.Logger.Info(fmt.Sprintf("Source directory access ready (elapsed %s)", time.Since(preparing).Round(time.Millisecond)), map[string]string{"step": "build-prepare"})
+ 	}
+ 
+ 	buildImageName := build.CreateImageName(re.ServiceID, re.DeployVersion)
+ 
+ 	if err := b.runCNBBuildJob(re, buildImageName); err != nil {
+-		re.Logger.Error(util.Translation("CNB build failed"), map[string]string{"step": "build-code", "status": "failure"})
++		re.Logger.Error(fmt.Sprintf("%s: %v", util.Translation("CNB build failed"), err), map[string]string{"step": "build-code", "status": "failure"})
+ 		logrus.Error("CNB build job error:", err.Error())
  		return nil, err
  	}
-@@ -242,7 +270,7 @@ func (c *vmDeliveryCapture) prepare(ctx context.Context, name string) (*VMDelive
- 	if vm.Spec.Template.Spec.Domain.Firmware != nil && vm.Spec.Template.Spec.Domain.Firmware.Bootloader != nil && vm.Spec.Template.Spec.Domain.Firmware.Bootloader.EFI != nil {
- 		boot = "uefi"
- 	}
--	export.SetAnnotations(map[string]string{deliveryCapturePrefix + "vm-uid": string(vm.UID), deliveryCapturePrefix + "pvc-uid": string(pvc.UID), deliveryCapturePrefix + "boot-mode": boot})
-+	export.SetAnnotations(map[string]string{deliveryCapturePrefix + "vm-uid": string(vm.UID), deliveryCapturePrefix + "pvc-uid": string(pvc.UID), deliveryCapturePrefix + "boot-mode": boot, deliveryCapturePrefix + "disk-bus": diskBus})
- 	a := export.GetAnnotations()
- 	size := pvc.Spec.Resources.Requests[corev1.ResourceStorage]
- 	if capacity := pvc.Status.Capacity[corev1.ResourceStorage]; capacity.Cmp(size) > 0 {
-@@ -278,6 +306,7 @@ func (c *vmDeliveryCapture) status(ctx context.Context, name string) (*VMDeliver
- 	}
- 	a := export.GetAnnotations()
- 	result := &VMDeliveryStatus{CaptureID: name, Phase: "exporting", BootMode: a[deliveryCapturePrefix+"boot-mode"], ShareID: a[deliveryCapturePrefix+"share-id"], EventID: a[deliveryCapturePrefix+"event-id"], ImageName: a[deliveryCapturePrefix+"image"]}
-+	result.DiskBus = a[deliveryCapturePrefix+"disk-bus"]
- 	result.RequestSize = a[deliveryCapturePrefix+"disk-size"]
- 	fmt.Sscan(a[deliveryCapturePrefix+"disk-gib"], &result.CapacityGiB)
- 	if result.ImageName == "" {
 ```
 
-**File**: `api/handler/vm_delivery_boot_test.go` (added, +118/-0)
+**File**: `builder/build/cnb/job.go` (modified, +34/-5)
 ```diff
-@@ -0,0 +1,118 @@
-+package handler
+@@ -19,6 +19,20 @@ import (
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ )
+ 
++// cnbStartupScript emits markers before work that can otherwise remain silent.
++// Keep the failing command's exit code and exec the lifecycle without a wrapper.
++const cnbStartupScript = `echo '[BUILD STAGE] Preparing source directory permissions'
++started=$(date +%s)
++chown -R cnb:cnb /workspace
++result=$?
++if [ "$result" -ne 0 ]; then
++  echo "[BUILD STAGE] Source directory permission preparation failed (exit code $result)" >&2
++  exit "$result"
++fi
++echo "[BUILD STAGE] Source directory permissions ready (elapsed $(($(date +%s)-started))s)"
++echo '[BUILD STAGE] Starting CNB lifecycle'
++exec "$@"`
++
+ // runCNBBuildJob creates and runs the CNB build pod
+ func (b *Builder) runCNBBuildJob(re *build.Request, buildImageName string) error {
+ 	name := fmt.Sprintf("%s-%s", re.ServiceID, re.DeployVersion)
+@@ -74,7 +88,11 @@ func (b *Builder) runCNBBuildJob(re *build.Request, buildImageName string) error
+ 		RunAsGroup: &rootUser,
+ 	}
+ 
+-	ctx, cancel := context.WithCancel(context.Background())
++	parent := re.Ctx
++	if parent == nil {
++		parent = context.Background()
++	}
++	ctx, cancel := context.WithCancel(parent)
+ 	defer cancel()
+ 
+ 	secret, err := b.createAuthSecret(re)
+@@ -139,7 +157,7 @@ func (b *Builder) runCNBBuildJob(re *build.Request, buildImageName string) error
+ 		ImagePullPolicy: corev1.PullIfNotPresent,
+ 		Stdin:           true,
+ 		StdinOnce:       true,
+-		Command:         []string{"sh", "-c", `chown -R cnb:cnb /workspace && exec "$@"`, "--"},
++		Command:         []string{"sh", "-c", cnbStartupScript, "--"},
+ 		Args:            append([]string{CNBLifecycleCreatorPath}, creatorArgs...),
+ 		Env:             b.buildEnvVars(re),
+ 		VolumeMounts:    mounts,
+@@ -153,6 +171,7 @@ func (b *Builder) runCNBBuildJob(re *build.Request, buildImageName string) error
+ 
+ 	writer := newCNBPhaseWriter(re.Logger.GetWriter("builder", "info"), re.Logger)
+ 	defer writer.finish()
++	re.Logger.Info(fmt.Sprintf("CNB build image: %s; run image: %s", cnbBuilderImage, cnbRunImage), map[string]string{"step": "build-prepare"})
+ 	reChan := channels.NewRingChannel(10)
+ 
+ 	logrus.Debugf("create CNB job[name: %s; namespace: %s]", job.Name, job.Namespace)
+@@ -165,9 +184,10 @@ func (b *Builder) runCNBBuildJob(re *build.Request, buildImageName string) error
+ 
+ 	re.Logger.Info(util.Translation("create CNB build job success"), map[string]string{"step": "build-exector"})
+ 
+-	defer b.jobCtrl.DeleteJob(job.Name)
++	defer func() { cancel(); b.jobCtrl.DeleteJob(job.Name) }()
+ 
+ 	err = b.waitingComplete(re, reChan)
++	cancel()
+ 	writer.finish()
+ 	return err
+ }
+@@ -431,14 +451,23 @@ func (b *Builder) waitingComplete(re *build.Request, reChan *channels.RingChanne
+ 	logComplete := false
+ 	jobComplete := false
+ 	var err error
++	ctx := re.Ctx
++	if ctx == nil {
++		ctx = context.Background()
++	}
+ 
+ 	timeout := time.NewTimer(time.Minute * 60)
+ 	defer timeout.Stop()
+ 	for {
+ 		select {
++		case <-ctx.Done():
++			return ctx.Err()
+ 		case <-timeout.C:
+-			return fmt.Errorf("cnb build timed out (exceeded 60 minutes)")
+-		case jobStatus := <-reChan.Out():
++			return fmt.Errorf("cnb build timed out (exceeded 60 minutes): %w", context.DeadlineExceeded)
++		case jobStatus, open := <-reChan.Out():
++			if !open {
++				return fmt.Errorf("cnb build status channel closed before completion")
++			}
+ 			status, ok := jobStatus.(string)
+ 			if !ok {
+ 				logrus.Warnf("unexpected job status type: %T", jobStatus)
+```
+
+**File**: `builder/build/cnb/startup_test.go` (added, +78/-0)
+```diff
+@@ -0,0 +1,78 @@
++package cnb
 +
 +import (
 +	"context"
-+	"encoding/json"
-+	"errors"
-+	"fmt"
++	"io"
++	"os"
++	"os/exec"
++	"path/filepath"
++	"strings"
 +	"testing"
 +
++	"github.com/eapache/channels"
++	"github.com/goodrain/rainbond/builder/build"
++	"github.com/goodrain/rainbond/builder/parser/code"
++	"github.com/goodrain/rainbond/event"
 +	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	kv "kubevirt.io/api/core/v1"
 +)
 +
-+// capability_id: rainbond.vm-delivery.boot-hardware
-+func TestVMDeliveryFreezesSourceDiskBusWithArtifact(t *testing.T) {
-+	c, f, name := deliveryCaptureFixture(t)
-+	ctx := context.Background()
-+	vm, err := f.dynamic.Resource(deliveryVMGVR).Namespace(f.scope.Namespace).Get(ctx, "source", metav1.GetOptions{})
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	disks, _, err := unstructured.NestedSlice(vm.Object, "spec", "template", "spec", "domain", "devices", "disks")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	disks[0].(map[string]interface{})["disk"].(map[string]interface{})["bus"] = "virtio"
-+	if err = unstructured.SetNestedSlice(vm.Object, disks, "spec", "template", "spec", "domain", "devices", "disks"); err != nil {
-+		t.Fatal(err)
-+	}
-+	if _, err = f.dynamic.Resource(deliveryVMGVR).Namespace(f.scope.Namespace).Update(ctx, vm, metav1.UpdateOptions{}); err != nil {
-+		t.Fatal(err)
-+	}
-+	if _, err = c.prepare(ctx, name); err != nil {
-+		t.Fatal(err)
-+	}
-+	// Source configuration may later change; the captured artifact must retain its own bus.
-+	disks[0].(map[string]interface{})["disk"].(map[string]interface{})["bus"] = "sata"
-+	if err = unstructured.SetNestedSlice(vm.Object, disks, "spec", "template", "spec", "domain", "devices", "disks"); err != nil {
-+		t.Fatal(err)
-+	}
-+	if _, err = f.dynamic.Resource(deliveryVMGVR).Namespace(f.scope.Namespace).Update(ctx, vm, metav1.UpdateOptions{}); err != nil {
-+		t.Fatal(err)
-+	}
-+	status, err := c.status(ctx, name)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	raw, err := json.Marshal(status)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	var fields map[string]interface{}
-+	if err = json.Unmarshal(raw, &fields); err != nil {
-+		t.Fatal(err)
-+	}
-+	if fields["disk_bus"] != "virtio" {
-+		t.Fatalf("captured disk bus missing or taken from changed VM: %s", raw)
++// capability_id: rainbond.cnb.build-startup-observability
++func TestCNBStartupReportsPermissionPreparationAndPreservesExit(t *testing.T) {
++	for _, fail := range []bool{false, true} {
++		t.Run(map[bool]string{false: "success", true: "permission failure"}[fail], func(t *testing.T) {
++			dir := t.TempDir()
++			chown := "#!/bin/sh\nexit 0\n"
++			if fail {
++				chown = "#!/bin/sh\nexit 17\n"
++			}
++			if err := os.WriteFile(filepath.Join(dir, "chown"), []byte(chown), 0755); err != nil {
++				t.Fatal(err)
++			}
++			command := exec.Command("sh", "-c", cnbStartupScript, "--", "sh", "-c", "echo lifecycle-started")
++			command.Env = append(os.Environ(), "PATH="+dir+":"+os.Getenv("PATH"))
++			output, err := command.CombinedOutput()
++			if !strings.Contains(string(output), "Preparing source directory permissions") {
++				t.Fatalf("missing startup log: %s", output)
++			}
++			if fail {
++				if err == nil || command.ProcessState.ExitCode() != 17 || strings.Contains(string(output), "lifecycle-started") || !strings.Contains(string(output), "failed") {
++					t.Fatalf("permission failure was hidden: %s, %v", output, err)
++				}
++			} else if err != nil || !strings.Contains(string(output), "Starting CNB lifecycle") || !strings.Contains(string(output), "elapsed") || !strings.Contains(string(output), "lifecycle-started") {
++				t.Fatalf("missing stage transition: %s, %v", output, err)
++			}
++		})
 +	}
 +}
 +
-+// capability_id: rainbond.vm-delivery.boot-hardware
-+func TestVMDeliveryCapturePreservesSupportedControllersAndRejectsUnknownHardware(t *testing.T) {
-+	for _, dataVolume := range []bool{false, true} {
-+		for _, bus := range []string{"virtio", "sata", "scsi", "", "unsupported"} {
-+			t.Run(bus+fmt.Sprint(dataVolume), func(t *testing.T) {
-+				c, f, name := deliveryCaptureFixture(t)
-+				ctx := context.Background()
-+				object, err := f.dynamic.Resource(deliveryVMGVR).Namespace(f.scope.Namespace).Get(ctx, "source", metav1.GetOptions{})
-+				if err != nil {
-+					t.Fatal(err)
-+				}
-+				var vm kv.VirtualMachine
-+				if err := runtime.DefaultUnstructuredConverter.FromUnstructured(object.Object, &vm); err != nil {
-+					t.Fatal(err)
-+				}
-+				vm.Spec.Template.Spec.Domain.Devices.Disks[0].Disk.Bus = kv.DiskBus(bus)
-+				if dataVolume {
-+					vm.Spec.Template.Spec.Volumes[0].PersistentVolumeClaim = nil
-+					vm.Spec.Template.Spec.Volumes[0].DataVolume = &kv.DataVolumeSource{Name: "active-a"}
-+				}
-+				vm.Spec.Template.Spec.Volumes = append([]kv.Volume{
-+					{Name: "seed", VolumeSource: kv.VolumeSource{ConfigMap: &kv.ConfigMapVolumeSource{LocalObjectReference: corev1.LocalObjectReference{Name: "seed"}}}},
-+					{Name: "readonly", VolumeSource: kv.VolumeSource{PersistentVolumeClaim: &kv.PersistentVolumeClaimVolumeSource{PersistentVolumeClaimVolumeSource: corev1.PersistentVolumeClaimVolumeSource{ClaimName: "active-a", ReadOnly: true}}}},
-+				}, vm.Spec.Template.Spec.Volumes...)
-+				vm.Spec.Template.Spec.Domain.Devices.Disks = append([]kv.Disk{
-+					{Name: "seed", DiskDevice: kv.DiskDevice{CDRom: &kv.CDRomTarget{Bus: kv.DiskBusSATA}}},
-+					{Name: "readonly", DiskDevice: kv.DiskDevice{Disk: &kv.DiskTarget{Bus: kv.DiskBusSCSI}}},
-+				}, vm.Spec.Template.Spec.Domain.Devices.Disks...)
-+				object.Object, err = runtime.DefaultUnstructuredConverter.ToUnstructured(&vm)
-+				if err != nil {
-+					t.Fatal(err)
-+				}
-+				if _, err = f.dynamic.Resource(deliveryVMGVR).Namespace(f.scope.Namespace).Update(ctx, object, metav1.UpdateOptions{}); err != nil {
-+					t.Fatal(err)
-+				}
-+				status, err := c.prepare(ctx, name)
-+				if bus == "" || bus == "unsupported" {
-+					if !errors.Is(err, ErrVMDeliveryDiskBus) {
-+						t.Fatalf("unsupported controller must block capture: %v", err)
-+					}
-+					if _, err := c.release(ctx, name); err != nil {
-+						t.Fatal("failed capture could not release admission", err)
-+					}
-+					return
-+				}
-+				if err != nil {
-+					t.Fatal(err)
-+				}
-+				if status.DiskBus != bus {
-+					t.Fatalf("controller = %q, want %q", status.DiskBus, bus)
-+				}
-+			})
++// capability_id: rainbond.cnb.build-startup-observability
++func TestCNBWaitingRespectsCancellationAndClosedResults(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	cancel()
++	result := channels.NewRingChannel(1)
++	defer result.Close()
++	if err := (&Builder{}).waitingComplete(&build.Request{Ctx: ctx, Logger: event.GetTestLogger()}, result); err != context.Canceled {
++		t.Fatalf("cancellation not propagated: %v", err)
++	}
++	closed := channels.NewRingChannel(1)
++	closed.Close()
++	if err := (&Builder{}).waitingComplete(&build.Request{Logger: event.GetTestLogger()}, closed); err == nil {
++		t.Fatal("closed result channel must not wait for the build timeout")
++	}
++}
++
++// capability_id: rainbond.cnb.build-startup-observability
++func TestCNBJobInheritsCancellation(t *testing.T) {
++	ctx, cancel := context.WithCancel(context.Background())
++	cancel()
++	ctrl := &mockJobCtrl{execJobFn: func(jobCtx context.Context, _ *corev1.Pod, _ io.Writer, _ *channels.RingChannel) error {
++		if jobCtx.Err() != context.Canceled {
++			t.Fatal("build pod context detached from the request")
 +		}
++		return jobCtx.Err()
++	}}
++	err := newTestBuilder(ctrl).runCNBBuildJob(&build.Request{Ctx: ctx, ServiceID: "svc", DeployVersion: "v1", SourceDir: newNodeDir(t), Lang: code.Nodejs, BuildEnvs: map[string]string{}, Logger: event.GetTestLogger()}, "registry.example/app:v1")
++	if err == nil {
++		t.Fatal("canceled build must not continue")
 +	}
 +}
 ```
 
-**File**: `api/handler/vm_delivery_lifecycle_test.go` (modified, +1/-1)
+**File**: `builder/job/job.go` (modified, +201/-157)
 ```diff
-@@ -39,7 +39,7 @@ func deliveryCaptureFixture(t *testing.T) (*vmDeliveryCapture, bindingConsumerFi
- 	f := newBindingConsumerFixture(t)
- 	name := "delivery-" + strings.Repeat("a", 32)
- 	off := false
--	vm := &kv.VirtualMachine{ObjectMeta: metav1.ObjectMeta{Name: "source", Namespace: f.scope.Namespace, UID: "vm-source", Labels: map[string]string{"service_id": f.scope.ServiceID}}, Spec: kv.VirtualMachineSpec{Running: &off, Template: &kv.VirtualMachineInstanceTemplateSpec{Spec: kv.VirtualMachineInstanceSpec{Domain: kv.DomainSpec{Devices: kv.Devices{Disks: []kv.Disk{{Name: "root", DiskDevice: kv.DiskDevice{Disk: &kv.DiskTarget{}}}}}}, Volumes: []kv.Volume{{Name: "root", VolumeSource: kv.VolumeSource{PersistentVolumeClaim: &kv.PersistentVolumeClaimVolumeSource{PersistentVolumeClaimVolumeSource: corev1.PersistentVolumeClaimVolumeSource{ClaimName: "active-a"}}}}}}}}}
-+	vm := &kv.VirtualMachine{ObjectMeta: metav1.ObjectMeta{Name: "source", Namespace: f.scope.Namespace, UID: "vm-source", Labels: map[string]string{"service_id": f.scope.ServiceID}}, Spec: kv.VirtualMachineSpec{Running: &off, Template: &kv.VirtualMachineInstanceTemplateSpec{Spec: kv.VirtualMachineInstanceSpec{Domain: kv.DomainSpec{Devices: kv.Devices{Disks: []kv.Disk{{Name: "root", DiskDevice: kv.DiskDevice{Disk: &kv.DiskTarget{Bus: kv.DiskBusSATA}}}}}}, Volumes: []kv.Volume{{Name: "root", VolumeSource: kv.VolumeSource{PersistentVolumeClaim: &kv.PersistentVolumeClaimVolumeSource{PersistentVolumeClaimVolumeSource: corev1.PersistentVolumeClaimVolumeSource{ClaimName: "active-a"}}}}}}}}}
- 	object, err := runtime.DefaultUnstructuredConverter.ToUnstructured(vm)
- 	if err != nil {
- 		t.Fatal(err)
+@@ -19,7 +19,6 @@
+ package job
+ 
+ import (
+-	"bufio"
+ 	"context"
+ 	"fmt"
+ 	"io"
+@@ -55,6 +54,7 @@ type controller struct {
+ 	namespace          string
+ 	subJobStatus       sync.Map
+ 	jobContainerStatus sync.Map
++	jobLogs            sync.Map
+ }
+ 
+ var jobController *controller
+@@ -70,56 +70,23 @@ func InitJobController(rbdNamespace string, stop chan struct{}, kubeClient kuber
+ 		AddFunc: func(obj interface{}) {
+ 			job, _ := obj.(*corev1.Pod)
+ 			logrus.Infof("[Watch] Build job pod %s created", job.Name)
++			jobController.publishPodState(job)
+ 		},
+ 		DeleteFunc: func(obj interface{}) {
+-			job, _ := obj.(*corev1.Pod)
+-			if val, exist := jobController.subJobStatus.Load(job.Name); exist {
+-				ch := val.(*channels.RingChannel)
+-				ch.In() <- "cancel"
++			job, ok := obj.(*corev1.Pod)
++			if !ok {
++				if tombstone, valid := obj.(cache.DeletedFinalStateUnknown); valid {
++					job, _ = tombstone.Obj.(*corev1.Pod)
++				}
+ 			}
+-
++			if job == nil {
++				return
++			}
++			jobController.publishJobDeletion(job.Name)
+ 			logrus.Infof("[Watch] Build job pod %s deleted", job.Name)
+ 		},
+ 		UpdateFunc: func(old, cur interface{}) {
+-			job, _ := cur.(*corev1.Pod)
+-			if len(job.Status.ContainerStatuses) > 0 {
+-				buildContainer := job.Status.ContainerStatuses[0]
+-				terminated := buildContainer.State.Terminated
+-				if terminated != nil && terminated.ExitCode == 0 {
+-					if val, exist := jobController.subJobStatus.Load(job.Name); exist {
+-						logrus.Infof("job %s container exit 0 and complete", job.Name)
+-						ch := val.(*channels.RingChannel)
+-						ch.In() <- "complete"
+-					}
+-				}
+-				if terminated != nil && terminated.ExitCode > 0 {
+-					if val, exist := jobController.subJobStatus.Load(job.Name); exist {
+-						logrus.Infof("job[%s] container exit %d and failed", job.Name, terminated.ExitCode)
+-						ch := val.(*channels.RingChannel)
+-						ch.In() <- "failed"
+-					}
+-				}
+-				waiting := buildContainer.State.Waiting
+-				if waiting != nil && waiting.Reason == "CrashLoopBackOff" {
+-					logrus.Infof("job %s container status is waiting and reason is CrashLoopBackOff", job.Name)
+-					if val, exist := jobController.subJobStatus.Load(job.Name); exist {
+-						ch := val.(*channels.RingChannel)
+-						ch.In() <- "failed"
+-					}
+-				}
+-				if buildContainer.State.Running != nil || terminated != nil || (waiting != nil && waiting.Reason == "CrashLoopBackOff") {
+-					// job container is ready
+-					if val, exist := jobController.jobContainerStatus.Load(job.Name); exist {
+-						jobContainerCh := val.(chan struct{})
+-						// no block channel write
+-						select {
+-						case jobContainerCh <- struct{}{}:
+-						default:
+-							// if channel is block, ignore it
+-						}
+-					}
+-				}
+-			}
++			jobController.publishPodState(cur.(*corev1.Pod))
+ 		},
+ 	}
+ 	infFactory := informers.NewSharedInformerFactoryWithOptions(
+@@ -156,102 +123,157 @@ func (c *controller) GetServiceJobs(serviceID string) ([]*corev1.Pod, error) {
+ }
+ 
+ func (c *controller) ExecJob(ctx context.Context, job *corev1.Pod, logger io.Writer, result *channels.RingChannel) error {
+-	// one job, one job container channel
++	existing, _ := c.GetJob(job.Name)
++	if existing == nil {
++		if err := applyBuildPodResources(job); err != nil {
++			return fmt.Errorf("configure build pod resources: %w", err)
++		}
++	}
++	output := newBuildLogWriter(logger, time.Now())
+ 	jobContainerCh := make(chan struct{}, 1)
+-	if j, _ := c.GetJob(job.Name); j != nil {
+-		c.jobContainerStatus.Store(job.Name, jobContainerCh)
+-		go c.getLogger(ctx, job.Name, logger, result, jobContainerCh)
++	c.jobLogs.Store(job.Name, output)
++	c.jobContainerStatus.Store(job.Name, jobContainerCh)
++	if result != nil {
+ 		c.subJobStatus.Store(job.Name, result)
+-		return nil
+ 	}
+-	if err := applyBuildPodResources(job); err != nil {
+-		return fmt.Errorf("configure build pod resources: %w", err)
++	if existing == nil {
++		created, err := c.KubeClient.CoreV1().Pods(c.namespace).Create(ctx, job, metav1.CreateOptions{})
++		if err != nil {
++			c.jobLogs.Delete(job.Name)
++			c.jobContainerStatus.Delete(job.Name)
++			c.subJobStatus.Delete(job.Name)
++			return err
++		}
++		existing = created
++		output.message("build container created; waiting for scheduling and image preparation")
+ 	}
+-	c.jobContainerStatus.Store(job.Name, jobContainerCh)
+-	_, err := c.KubeClient.CoreV1().Pods(c.namespace).Create(ctx, job, metav1.CreateOptions{})
+-	if err != nil {
+-		return err
++	go c.getLogger(ctx, job.Name, output, result, jobContainerCh)
++	if ctx.Err() == nil {
++		c.publishPodState(existing)
++		go c.monitorJob(ctx, job.Name, output)
+ 	}
++	return nil
++}
+ 
+-	// 检查 Pod 是否成功创建并运行
+-	go func() {
+-		// 最多检查 30 次，每次间隔 2 秒
+-		for i := 0; i < 30; i++ {
++// publishPodState is shared by informer add/update events and the bounded poll
++// fallback, so fast-starting and already-running containers cannot miss logging.
++func (c *controller) publishPodState(pod *corev1.Pod) {
++	value, ok := c.jobLogs.Load(pod.Name)
++	if !ok {
++		return
++	}
++	o
 ```
 
-**File**: `test-manifest.json` (modified, +22/-0)
+**File**: `builder/job/log_stream.go` (added, +120/-0)
 ```diff
-@@ -12792,6 +12792,28 @@
+@@ -0,0 +1,120 @@
++package job
++
++import (
++	"bufio"
++	"context"
++	"fmt"
++	"io"
++	"strings"
++	"time"
++
++	corev1 "k8s.io/api/core/v1"
++	k8sErrors "k8s.io/apimachinery/pkg/api/errors"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++)
++
++type buildLogOpener func(context.Context, *corev1.PodLogOptions) (io.ReadCloser, error)
++
++// followBuildLogs retries log collection, never the build itself. Timestamps and
++// occurrence counts reconcile only the replay boundary, preserving real repeats.
++func followBuildLogs(ctx context.Context, open buildLogOpener, finished func(context.Context) bool, writer io.Writer, notice func(string), wait func(context.Context, time.Duration) bool) error {
++	var last time.Time
++	counts := make(map[string]int)
++	var lastErr error
++	for attempt := 1; attempt <= 3; attempt++ {
++		if err := ctx.Err(); err != nil {
++			return err
++		}
++		opts := &corev1.PodLogOptions{Follow: true, Timestamps: true}
++		if !last.IsZero() {
++			since := metav1.NewTime(last)
++			opts.SinceTime = &since
++		}
++		budget := make(map[string]int, len(counts))
++		for line, count := range counts {
++			budget[line] = count
++		}
++		streamCtx, cancel := context.WithCancel(ctx)
++		opening := time.AfterFunc(15*time.Second, cancel)
++		reader, err := open(streamCtx, opts)
++		opening.Stop()
++		if err == nil {
++			if attempt > 1 {
++				notice("build log connection restored")
++			}
++			buffer := bufio.NewReader(reader)
++			for {
++				line, readErr := buffer.ReadString('\n')
++				if line != "" {
++					stamp, body, timestamped := strings.Cut(line, " ")
++					timestamp, parseErr := time.Parse(time.RFC3339Nano, stamp)
++					if !timestamped || parseErr != nil {
++						body = line
++					} else {
++						if timestamp.Before(last) {
++							if readErr != nil {
++								err = readErr
++								break
++							}
++							continue
++						}
++						if timestamp.Equal(last) && budget[body] > 0 {
++							budget[body]--
++							if readErr != nil {
++								err = readErr
++								break
++							}
++							continue
++						}
++						if timestamp.After(last) {
++							last = timestamp
++							counts = make(map[string]int)
++							budget = make(map[string]int)
++						}
++						counts[body]++
++					}
++					if !strings.HasSuffix(body, "\n") {
++						body += "\n"
++					}
++					if _, err = io.WriteString(writer, body); err != nil {
++						reader.Close()
++						cancel()
++						return fmt.Errorf("write build log: %w", err)
++					}
++				}
++				if readErr != nil {
++					err = readErr
++					break
++				}
++			}
++			reader.Close()
++		}
++		cancel()
++		if ctx.Err() != nil {
++			return ctx.Err()
++		}
++		if err == io.EOF && finished(ctx) {
++			return nil
++		}
++		lastErr = err
++		notice(fmt.Sprintf("build log connection interrupted (attempt %d/3): %v", attempt, err))
++		if k8sErrors.IsForbidden(err) || k8sErrors.IsUnauthorized(err) {
++			return err
++		}
++		if attempt < 3 && !wait(ctx, time.Duration(attempt)*time.Second) {
++			return ctx.Err()
++		}
++	}
++	return fmt.Errorf("build logs unavailable after 3 attempts: %w", lastErr)
++}
++
++func waitForLogRetry(ctx context.Context, delay time.Duration) bool {
++	timer := time.NewTimer(delay)
++	defer timer.Stop()
++	select {
++	case <-ctx.Done():
++		return false
++	case <-timer.C:
++		return true
++	}
++}
+```
+
+**File**: `builder/job/observability.go` (added, +165/-0)
+```diff
+@@ -0,0 +1,165 @@
++package job
++
++import (
++	"fmt"
++	"io"
++	"net/url"
++	"regexp"
++	"strings"
++	"sync"
++	"time"
++
++	corev1 "k8s.io/api/core/v1"
++)
++
++const buildSilenceInterval = time.Minute
++
++var diagnosticURL = regexp.MustCompile(`https?://[^\s"<>]+`)
++var diagnosticCredential = regexp.MustCompile(`(?i)(authorization\s*[:=]\s*(?:bearer\s+|basic\s+)?|(?:password|token|api[_-]?key|secret)\s*[:=]\s*)[^\s,;]+`)
++var logANSI = regexp.MustCompile(`\x1b\[[0-?]*[ -/]*[@-~]`)
++
++// buildLogWriter serializes build output and platform diagnostics. Platform
++// status messages never count as fresh output from the build process.
++type buildLogWriter struct {
++	mu           sync.Mutex
++	writer       io.Writer
++	lastOutput   time.Time
++	lastReminder time.Time
++	stage        string
++	stageStarted time.Time
++	podState     string
++	terminal     bool
++	terminalSent sync.Once
++	seenEvents   map[string]bool
++}
++
++func newBuildLogWriter(writer io.Writer, now time.Time) *buildLogWriter {
++	if writer == nil {
++		writer = io.Discard
++	}
++	return &buildLogWriter{writer: writer, lastOutput: now, stage: "waiting for build container", stageStarted: now, seenEvents: make(map[string]bool)}
++}
++
++func (w *buildLogWriter) Write(data []byte) (int, error) {
++	w.mu.Lock()
++	defer w.mu.Unlock()
++	n, err := w.writer.Write(data)
++	if n > 0 {
++		now := time.Now()
++		w.lastOutput = now
++		for _, line := range strings.Split(string(data[:n]), "\n") {
++			line = strings.TrimSpace(logANSI.ReplaceAllString(line, ""))
++			stage := ""
++			switch line {
++			case "[BUILD STAGE] Preparing source directory permissions":
++				stage = "preparing source directory permissions"
++			case "[BUILD STAGE] Starting CNB lifecycle":
++				stage = "starting CNB lifecycle; waiting for its first phase log"
++			case "===> ANALYZING", "===> DETECTING", "===> RESTORING", "===> BUILDING", "===> EXPORTING":
++				stage = strings.TrimPrefix(line, "===> ")
++			}
++			if stage != "" && stage != w.stage {
++				w.stage, w.stageStarted = stage, now
++			}
++		}
++	}
++	return n, err
++}
++
++func (w *buildLogWriter) message(message string) {
++	w.mu.Lock()
++	defer w.mu.Unlock()
++	w.messageLocked(message)
++}
++
++func (w *buildLogWriter) messageLocked(message string) {
++	if _, err := fmt.Fprintf(w.writer, "[BUILD STATUS] %s\n", sanitizeBuildDiagnostic(message)); err != nil {
++		// The caller still tracks the real build outcome when its log sink fails.
++		return
++	}
++}
++
++func (w *buildLogWriter) reportSilence(now time.Time) {
++	w.mu.Lock()
++	defer w.mu.Unlock()
++	if w.terminal || now.Sub(w.lastOutput) < buildSilenceInterval || (!w.lastReminder.IsZero() && now.Sub(w.lastReminder) < buildSilenceInterval) {
++		return
++	}
++	w.lastReminder = now
++	w.messageLocked(fmt.Sprintf("no new build output for %s; last confirmed stage: %s (elapsed %s); container state: %s. Build execution is still being monitored", now.Sub(w.lastOutput).Round(time.Second), w.stage, now.Sub(w.stageStarted).Round(time.Second), w.podState))
++}
++
++func (w *buildLogWriter) observePod(pod *corev1.Pod, now time.Time) {
++	w.mu.Lock()
++	defer w.mu.Unlock()
++	state := string(pod.Status.Phase)
++	if state == "" {
++		state = "Pending"
++	}
++	var details []string
++	if pod.Status.Reason != "" {
++		details = append(details, pod.Status.Reason)
++	}
++	for _, condition := range pod.Status.Conditions {
++		if condition.Type == corev1.PodScheduled && condition.Status == corev1.ConditionFalse {
++			details = append(details, condition.Reason+": "+condition.Message)
++		}
++	}
++	for _, container := range append(append([]corev1.ContainerStatus{}, pod.Status.InitContainerStatuses...), pod.Status.ContainerStatuses...) {
++		if waiting := container.State.Waiting; waiting != nil {
++			details = append(details, container.Name+": "+waiting.Reason+": "+waiting.Message)
++		}
++		if terminated := container.State.Terminated; terminated != nil {
++			details = append(details, fmt.Sprintf("%s: %s (exit code %d)", container.Name, terminated.Reason, terminated.ExitCode))
++		}
++	}
++	if len(details) > 0 {
++		state += "; " + strings.Join(details, "; ")
++	}
++	state = sanitizeBuildDiagnostic(state)
++	if state != w.podState {
++		w.podState = state
++		w.messageLocked("build container state: " + state)
++	}
++	if pod.Status.Phase == corev1.PodRunning && w.stage == "waiting for build container" {
++		w.stage, w.stageStarted = "container started; waiting for build process output", now
++	}
++	w.terminal = pod.Status.Phase == corev1.PodFailed || pod.Status.Phase == corev1.PodSucceeded
++}
++
++func (w *buildLogWriter) observeEvents(events []corev1.Event) {
++	w.mu.Lock()
++	defer w.mu.Unlock()
++	for _, e := range events {
++		if e.Type != corev1.EventTypeWarning && e.Reason != "Pulling" && e.Reason != "Pulled" && e.Reason != "Failed" {
++			continue
++		}
++		message := sanitizeBuildDiagnostic(e.Reason + ": " + e.Message)
++		if w.seenEvents[message] {
++			continue
++		}
++		// Events are bounded per build so repeated cluster errors cannot grow memory forever.
++		if len(w.seenEvents) >= 100 {
++			retu
+```
+
+**File**: `builder/job/observability_test.go` (added, +355/-0)
+```diff
+@@ -0,0 +1,355 @@
++package job
++
++import (
++	"bytes"
++	"context"
++	"errors"
++	"io"
++	"strings"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/eapache/channels"
++	corev1 "k8s.io/api/core/v1"
++	k8sErrors "k8s.io/apimachinery/pkg/api/errors"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/client-go/informers"
++	"k8s.io/client-go/kubernetes/fake"
++	k8stesting "k8s.io/client-go/testing"
++)
++
++// capability_id: rainbond.builder.build-observability
++func TestBuildObservationReportsSilenceWithoutFailingBuild(t *testing.T) {
++	var output bytes.Buffer
++	now := time.Unix(100, 0)
++	w := newBuildLogWriter(&output, now)
++	w.observePod(&corev1.Pod{Status: corev1.PodStatus{Phase: corev1.PodRunning}}, now)
++	w.Write([]byte("\x1b[36m===> RESTORING\x1b[0m\n"))
++	w.mu.Lock()
++	w.lastOutput = now
++	w.stageStarted = now
++	w.mu.Unlock()
++	w.reportSilence(now.Add(59 * time.Second))
++	if strings.Contains(output.String(), "no new build output") {
++		t.Fatal("silence warning was emitted before the threshold")
++	}
++	w.reportSilence(now.Add(time.Minute))
++	w.reportSilence(now.Add(61 * time.Second))
++	if strings.Count(output.String(), "no new build output") != 1 || !strings.Contains(output.String(), "RESTORING") || !strings.Contains(output.String(), "1m0s") {
++		t.Fatalf("missing or repeated silence warning: %s", output.String())
++	}
++	if strings.Contains(output.String(), "failed") {
++		t.Fatal("silence must not imply build failure")
++	}
++	w.reportSilence(now.Add(2 * time.Minute))
++	if strings.Count(output.String(), "no new build output") != 2 {
++		t.Fatal("status messages incorrectly reset the last build output time")
++	}
++	w.observePod(&corev1.Pod{Status: corev1.PodStatus{Phase: corev1.PodSucceeded}}, now.Add(2*time.Minute))
++	w.reportSilence(now.Add(3 * time.Minute))
++	if strings.Count(output.String(), "no new build output") != 2 {
++		t.Fatal("completed builds must not keep emitting silence warnings")
++	}
++}
++
++// capability_id: rainbond.builder.build-observability
++func TestBuildObservationPreservesFailureAndDeduplicatesEvents(t *testing.T) {
++	var output bytes.Buffer
++	w := newBuildLogWriter(&output, time.Now())
++	pod := &corev1.Pod{Status: corev1.PodStatus{Phase: corev1.PodPending, ContainerStatuses: []corev1.ContainerStatus{{Name: "build", State: corev1.ContainerState{Waiting: &corev1.ContainerStateWaiting{Reason: "ImagePullBackOff", Message: "Get https://registry.example/v2/: connection timed out"}}}}}}
++	w.observePod(pod, time.Now())
++	w.observePod(pod, time.Now())
++	if strings.Count(output.String(), "ImagePullBackOff") != 1 || !strings.Contains(output.String(), "registry.example") {
++		t.Fatalf("missing or duplicate waiting reason: %s", output.String())
++	}
++	e := corev1.Event{ObjectMeta: metav1.ObjectMeta{UID: "event"}, Reason: "Failed", Message: "registry connection timed out"}
++	w.observeEvents([]corev1.Event{e, e})
++	if strings.Count(output.String(), "registry connection timed out") != 1 {
++		t.Fatal("duplicate Kubernetes events must be suppressed")
++	}
++	pod.Status = corev1.PodStatus{Phase: corev1.PodFailed, ContainerStatuses: []corev1.ContainerStatus{{Name: "build", State: corev1.ContainerState{Terminated: &corev1.ContainerStateTerminated{Reason: "OOMKilled", ExitCode: 137}}}}}
++	w.observePod(pod, time.Now())
++	if !strings.Contains(output.String(), "OOMKilled") || !strings.Contains(output.String(), "137") {
++		t.Fatalf("missing container failure evidence: %s", output.String())
++	}
++}
++
++// capability_id: rainbond.builder.build-observability
++func TestBuildDiagnosticRemovesSensitiveURLParts(t *testing.T) {
++	message := sanitizeBuildDiagnostic("Get https://$REGISTRY_USER:$REGISTRY_PASSWORD@registry.example/v2/?token=$REGISTRY_TOKEN: timeout")
++	for _, placeholder := range []string{"$REGISTRY_USER", "$REGISTRY_PASSWORD", "$REGISTRY_TOKEN"} {
++		if strings.Contains(message, placeholder) {
++			t.Fatal("diagnostic exposed a sensitive URL component")
++		}
++	}
++	if !strings.Contains(message, "registry.example") || !strings.Contains(message, "timeout") {
++		t.Fatal("diagnostic removed the useful error context")
++	}
++	if len(sanitizeBuildDiagnostic(strings.Repeat("x", 10000))) > 2200 {
++		t.Fatal("diagnostics must be bounded")
++	}
++}
++
++// capability_id: rainbond.builder.build-observability
++func TestBuildObservationSerializesWrites(t *testing.T) {
++	var output bytes.Buffer
++	w := newBuildLogWriter(&output, time.Now())
++	var group sync.WaitGroup
++	for i := 0; i < 20; i++ {
++		group.Add(1)
++		go func() { defer group.Done(); w.Write([]byte("build output\n")); w.message("status update") }()
++	}
++	group.Wait()
++	if strings.Count(output.String(), "build output\n") != 20 || strings.Count(output.String(), "status update") != 20 {
++		t.Fatal("concurrent log messages were lost")
++	}
++}
++
++type interruptedLogReader struct{ read bool }
++
++func (r *interruptedLogReader) Read(p []byte) (int, error) {
++	if r.read {
++		return 0, io.ErrUnexpectedEOF
++	}
++	r.read = true
++	return copy(p, "2026-12-08T01:0
+```
+
+**File**: `test-manifest.json` (modified, +37/-0)
+```diff
+@@ -611,6 +611,25 @@
        "test_type": "regression",
        "status": "active"
      },
 +    {
-+      "id": "rainbond.vm-delivery.boot-hardware",
-+      "title": "Preserve captured VM boot controllers and initialize cloned Linux instances",
-+      "title_zh": "\u4fdd\u7559\u4ea4\u4ed8\u865a\u62df\u673a\u7684\u7cfb\u7edf\u76d8\u63a7\u5236\u5668\u5e76\u521d\u59cb\u5316\u514b\u9686\u5b9e\u4f8b",
++      "id": "rainbond.builder.build-observability",
++      "title": "Build startup status, silence reminders and resilient log collection",
++      "title_zh": "Build startup status, silence reminders and resilient log collection",
 +      "interface_type": "workflow",
-+      "interface": "VMDeliveryCaptureCommand -> buildVMRuntimeConfig",
++      "interface": "builder.job.ExecJob",
 +      "code_paths": [
-+        "api/handler/vm_delivery.go",
-+        "api/controller/vm_delivery.go",
-+        "worker/appm/conversion/vm_runtime.go"
++        "builder/job/job.go",
++        "builder/job/observability.go",
++        "builder/job/log_stream.go"
 +      ],
 +      "tests": [
 +        {
-+          "path": "api/handler/vm_delivery_boot_test.go"
-+        },
-+        {
-+          "path": "worker/appm/conversion/vm_delivery_boot_test.go"
++          "path": "builder/job/observability_test.go"
 +        }
 +      ],
 +      "test_type": "regression",
 +      "status": "active"
 +    },
      {
-       "id": "rainbond.vm-delivery.capture-admission",
-       "title": "VM delivery capture serializes power and storage mutations",
-```
-
-**File**: `test-manifest.md` (modified, +11/-0)
-```diff
-@@ -649,6 +649,7 @@
- | rainbond.vm-build.vmdk-self-contained | 校验自包含VMDK并保留原始字节交由CDI导入 | active | regression | VMBuildItem.vmBuild | builder/sourceutil/vmdk_test.go::TestInspectVMDKAcceptsOnlyBoundedSelfContainedSparseImages<br>builder/sourceutil/vmdk_test.go::TestInspectVMDKRejectsDescriptorLegacyAndWrongExtensionPayload<br>builder/sourceutil/vmdk_name_test.go::TestVMDKInputNamesAllowDefaultVMwareNamesWithoutRelaxingDockerNames<br>builder/sourceutil/vm_wrapper_test.go::TestVMWrapperCannotHideVMDKFromPreflight<br>builder/sourceutil/vm_wrapper_test.go::TestVMWrapperRetainsExistingRawAndQCOWArchives<br>builder/sourceutil/vm_wrapper_test.go::TestVMWrapperBoundsNamesTypesAndXZDictionary<br>builder/sourceutil/vm_wrapper_test.go::TestVMWrapperRejectsBzipAndZstdIncludingSkippableFrames<br>builder/parser/vm_service_compat_test.go::TestVMServiceParseAcceptsSingleVMDKURLAndLocalUpload<br>builder/exector/build_from_vm_test.go::TestRenderVMDKValidatesWithoutConvertingDisk<br>builder/exector/build_from_vm_content_test.go::TestVMDKValidationPreservesBytesForRawImport<br>builder/exector/build_from_vm_content_test.go::TestVMDKValidationRejectsParentsAndExternalFilesBeforeQEMU |
- | rainbond.vm-capabilities.password-bootstrap-env-gate | Gate VM password bootstrap capability by environment | active | regression | api.handler.BuildVMCapabilities | api/handler/vm_capability_test.go::TestBuildVMCapabilitiesPasswordBootstrapEnvGate<br>api/controller/vm_capability_test.go::TestVMCapabilityControllerReturnsPasswordBootstrapGate |
- | rainbond.vm-config-file-injected-as-configmap-volume | 将 VM 配置文件卷注入为 guest 可见的 ConfigMap 配置盘 | active | regression | worker/appm/volume.ConfigFileVolume.CreateVolume | worker/appm/volume/share_file_vm_test.go::TestConfigFileVolumeCreateVolumeForVMBuildsGuestVisibleConfigDisk |
-+| rainbond.vm-delivery.boot-hardware | 保留交付虚拟机的系统盘控制器并初始化克隆实例 | active | regression | VMDeliveryCaptureCommand -> buildVMRuntimeConfig | api/handler/vm_delivery_boot_test.go<br>worker/appm/conversion/vm_delivery_boot_test.go |
- | rainbond.vm-delivery.capture-admission | VM delivery capture serializes power and storage mutations | active | regression | pkg/vmrestore.Store.ClaimDeliveryCapture | pkg/vmrestore/delivery_admission_test.go::TestDeliveryCaptureOwnsMutationUntilReleased<br>pkg/vmrestore/delivery_admission_test.go::TestDeliveryCaptureRejectsInvalidIdentityAndUnavailableStore |
- | rainbond.vm-delivery.current-system-disk | VM delivery captures the installed system disk and cleans readers before release | active | integration | api/handler.VMDeliveryCaptureCommand | api/handler/vm_delivery_test.go::TestVMDeliverySelectsInstalledDiskAndRejectsAdditionalDisks<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryCaptureIsIdempotentAndReleasesOnlyAfterReadersGone<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryRejectsReplacedPVCAndCanCleanRejectedAdmission<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryFacadeRejectsForeignTenantAndReturnsOnlyOwnedProgress<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryRejectsExternalDiskReaders<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryInvalidSourcesNeverPublish<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryBuildRequiresReadyCompressedExport<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryRejectsAlteredExportOwnership<br>api/handler/vm_delivery_lifecycle_test.go::TestVMDeliveryWaitsForExportDeletionBeforeReleasingAdmission |
- | rainbond.vm-delivery.isolated-image | VM delivery artifacts preserve compressed disks and never mutate source builds | active | regression | builder/exector.ImageShareItem.vmDeliveryBuild | builder/exector/vm_delivery_test.go::TestVMDeliveryBuildNeverReusesSourceVersionOrWritesIt<br>builder/exector/vm_delivery_test.go::TestVMDeliveryDownloadPreservesCompressedHTTPBytes<br>builder/exector/vm_delivery_test.go::TestVMDeliveryCopyChecksGzipIntegrityAndFreeSpace |
-@@ -7335,6 +7336,16 @@
- - 代码路径: `worker/appm/volume/config-file.go`, `worker/appm/volume/volume.go`
- - 测试路径: `worker/appm/volume/share_file_vm_test.go::TestConfigFileVolumeCreateVolumeForVMBuildsGuestVisibleConfigDisk`
- 
-+### 保留交付虚拟机的系统盘控制器并初始化克隆实例
-+
-+- Capability ID: `rainbond.vm-delivery.boot-hardware`
-+- 状态: `active`
-+- 测试类型: `regression`
-+- 接口类型: `workflow`
-+- 业务入口: `VMDeliveryCaptureCommand -> buildVMRuntimeConfig`
-+- 代码路径: `api/handler/vm_delivery.go`, `api/controller/vm_delivery.go`, `worker/appm/conversion/vm_runtime.go`
-+- 测试路径: `api/handler/vm_delivery_boot_test.go`, `worker/appm/conversion/vm_delivery_boot_test.go`
-+
- ### VM delivery capture serializes power and storage mutations
- 
- - Capability ID: `rainbond.vm-delivery.capture-admission`
-```
-
-**File**: `worker/appm/conversion/vm_delivery_boot_test.go` (added, +123/-0)
-```diff
-@@ -0,0 +1,123 @@
-+package conversion
-+
-+import (
-+	"strings"
-+	"testing"
-+
-+	"github.com/goodrain/rainbond/worker/appm/volume"
-+	kv "kubevirt.io/api/core/v1"
-+)
-+
-+// capability_id: rainbond.vm-delivery.boot-hardware
-+func TestCapturedDiskPreservesBootBusWithoutLoginCredentials(t *testing.T) {
-+	for _, bus := range []kv.DiskBus{kv.DiskBusVirtio, kv.DiskBusSATA, kv.DiskBusSCSI} {
-+		t.Run(string(bus), func(t *testing.T) {
-+			cfg, err := buildVMRuntimeConfig(map[string]string{
-+				vmOSNameKey: "Ubuntu 24.04", vmBootSourceFormatKey: "raw.gz",
-+				vmDiskLayoutKey: `[{"disk_key":"disk","disk_role":"root","device_type":"disk","bus":"` + string(bus) + `","captured_system_disk":true}]`,
-+			}, nil, nil, nil)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if cfg.RootDiskBus != bus {
-+				t.Fatalf("captured boot bus %q became %q after login data was removed", bus, cfg.RootDiskBus)
-+			}
-+			original := []kv.Disk{{Name: "root", DiskDevice: kv.DiskDevice{Disk: &kv.DiskTarget{Bus: kv.DiskBusSATA}}}}
-+			meta := map[string]volume.VMDiskMeta{"disk": {DiskKey: "disk", DiskName: "root", DeviceType: "disk"}}
-+			result := applyVMLoginRootDiskBus(original, meta, vmBootPathImportedRootDisk, cfg.RootDiskBus)
-+			if result[0].Disk.Bus != bus {
-+				t.Fatalf("rendered bus = %q, want captured %q", result[0].Disk.Bus, bus)
-+			}
-+			if original[0].Disk.Bus != kv.DiskBusSATA {
-+				t.Fatal("source disk definition was mutated")
-+			}
-+		})
-+	}
-+}
-+
-+// capability_id: rainbond.vm-delivery.boot-hardware
-+func TestCapturedLinuxDiskGetsNewInstanceBootstrapWithoutLogin(t *testing.T) {
-+	cfg, err := buildVMRuntimeConfig(map[string]string{
-+		vmOSNameKey: "Ubuntu 24.04", vmBootSourceFormatKey: "raw.gz",
-+		vmDiskLayoutKey: `[{"disk_key":"disk","disk_role":"root","device_type":"disk","bus":"virtio","captured_system_disk":true}]`,
-+	}, nil, nil, nil)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if len(cfg.Volumes) != 1 || cfg.Volumes[0].CloudInitNoCloud == nil {
-+		t.Fatal("captured Linux disk must receive fresh instance metadata to regenerate old MAC matching")
-+	}
-+	if cfg.Volumes[0].Name != vmGuestSyncVolume {
-+		t.Fatal("unexpected bootstrap volume")
-+	}
-+	if len(cfg.Disks) != 1 || cfg.Disks[0].Disk == nil || cfg.Disks[0].Disk.Bus != kv.DiskBusVirtio {
-+		t.Fatal("bootstrap disk must use the imported root disk controller")
-+	}
-+	userData := cfg.Volumes[0].CloudInitNoCloud.UserData
-+	if !strings.HasPrefix(userData, "#cloud-config\n") || strings.Contains(userData, "ssh_authorized_keys") || strings.Contains(userData, "passwd") {
-+		t.Fatal("clone initialization must not inject login credentials")
-+	}
-+	for _, tc := range []struct{ name, os, layout string }{
-+		{"Windows", "Windows Server 2022", `[{"disk_role":"root","bus":"virtio","captured_system_disk":true}]`},
-+		{"unknown OS", "", `[{"disk_role":"root","bus":"virtio","captured_system_disk":true}]`},
-+		{"ordinary Linux image", "Ubuntu 24.04", `[{"disk_role":"root","bus":"virtio"}]`},
-+		{"data disk", "Ubuntu 24.04", `[{"disk_role":"data","bus":"virtio","captured_system_disk":true}]`},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			other, err := buildVMRuntimeConfig(map[string]string{vmOSNameKey: tc.os, vmDiskLayoutKey: tc.layout}, nil, nil, nil)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if len(other.Volumes) != 0 {
-+				t.Fatal("clone initialization escaped the captured Linux root disk scope")
-+			}
-+		})
-+	}
-+}
-+
-+// capability_id: rainbond.vm-delivery.boot-hardware
-+func TestCapturedBootBusRejectsUnknownController(t *testing.T) {
-+	for _, layout := range []string{
-+		`[{"disk_key":"disk","disk_role":"root","bus":"unsupported"}]`,
-+		`[{"disk_key":"disk","disk_role":"root","captured_system_disk":true}]`,
-+	} {
-+		_, err := buildVMRuntimeConfig(map[string]string{vmDiskLayoutKey: layout}, nil, nil, nil)
-+		if err == nil {
-+			t.Fatal("missing or unknown captured disk bus must not silently fall back to SATA")
-+		}
-+	}
-+}
-+
-+// capability_id: rainbond.vm-delivery.boot-hardware
-+func TestCapturedBootMetadataIsScopedAndRejectsAmbiguousRoots(t *testing.T) {
-+	for _, raw := range []string{
-+		"[",
-+		`[{"disk_role":"root","bus":"virtio","captured_system_disk":true},{"disk_role":"root","bus":"sata"}]`,
-+		`[{"disk_role":"root","device_type":"cdrom","bus":"sata","captured_system_disk":true}]`,
-+	} {
-+		if _, err := buildVMRuntimeConfig(map[string]string{vmDiskLayoutKey: raw}, nil, nil, nil); err == nil {
-+			t.Fatal("invalid or ambiguous captured root metadata must fail")
-+		}
-+	}
-+	for _, tc := range []struct {
-+		name, os, layout string
-+		bus              kv.DiskBus
-+	}{
-+		{"Windows captured root", "Windows 11", `[{"disk_role":"root","bus":"scsi","captured_system_disk":true}]`, kv.DiskBusSCSI},
-+		{"ordinary Linux root", "Ubuntu 24.04", `[{"disk_role":"root","bus":"virtio"}]`, kv.DiskBusSATA},
-+		{"captured Linux data disk", "Ubuntu 24.04", `[{"disk_role":"data","bus":"virtio","captured_system_disk":true}]`, kv.DiskBusSATA},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			cfg, err :=
-```
-
-**File**: `worker/appm/conversion/vm_runtime.go` (modified, +69/-19)
-```diff
-@@ -74,7 +74,7 @@ type vmLoginBootstrap struct {
- }
- 
- type vmRuntimeConfig struct {
--	// RootDiskBus stays SATA unless login bootstrap was validated for a Linux disk image.
-+	// RootDiskBus preserves captured hardware; ordinary images retain their existing defaults.
- 	RootDiskBus kubevirtv1.DiskBus
- 	Networks    []kubevirtv1.Network
- 	Interfaces  []kubevirtv1.Interface
-@@ -86,14 +86,16 @@ type vmRuntimeConfig struct {
- }
- 
- type vmDiskLayoutItem struct {
--	DiskKey    string `json:"disk_key"`
--	DiskName   string `json:"disk_name"`
--	DiskRole   string `json:"disk_role"`
--	DeviceType string `json:"device_type"`
--	SourceKind string `json:"source_kind"`
--	Image      string `json:"image"`
--	OrderIndex int    `json:"order_index"`
--	Boot       bool   `json:"boot"`
-+	DiskKey            string             `json:"disk_key"`
-+	DiskName           string             `json:"disk_name"`
-+	DiskRole           string             `json:"disk_role"`
-+	DeviceType         string             `json:"device_type"`
-+	SourceKind         string             `json:"source_kind"`
-+	Image              string             `json:"image"`
-+	OrderIndex         int                `json:"order_index"`
-+	Boot               bool               `json:"boot"`
-+	Bus                kubevirtv1.DiskBus `json:"bus,omitempty"`
-+	CapturedSystemDisk bool               `json:"captured_system_disk,omitempty"`
- }
- 
- func buildVMRuntimeConfig(extensionSet map[string]string, envs []corev1.EnvVar, envVarSecrets []*corev1.Secret,
-@@ -105,6 +107,11 @@ func buildVMRuntimeConfig(extensionSet map[string]string, envs []corev1.EnvVar,
- 	if login.Mode != vmLoginModeNone && (!looksLikeLinuxGuestHint(extensionSet[vmOSNameKey]) || vmBootSourceUsesCDRom(extensionSet)) {
- 		return vmRuntimeConfig{}, errors.New("VM login bootstrap requires a Linux disk image")
- 	}
-+	capturedBus, captured, err := capturedVMRootDiskBus(extensionSet)
-+	if err != nil {
-+		return vmRuntimeConfig{}, err
-+	}
-+	initializeCaptured := captured && looksLikeLinuxGuestHint(extensionSet[vmOSNameKey]) && !vmBootSourceUsesCDRom(extensionSet)
- 	interfaceModel := resolveVMInterfaceModel()
- 	cfg := vmRuntimeConfig{
- 		RootDiskBus: kubevirtv1.DiskBusSATA,
-@@ -135,6 +142,9 @@ func buildVMRuntimeConfig(extensionSet map[string]string, envs []corev1.EnvVar,
- 	if login.Mode != vmLoginModeNone {
- 		cfg.RootDiskBus = kubevirtv1.DiskBusVirtio
- 	}
-+	if captured {
-+		cfg.RootDiskBus = capturedBus
-+	}
- 	if envConfigMap := buildVMEnvConfigMap(extensionSet, envs, envVarSecrets); envConfigMap != nil {
- 		cfg.ConfigMaps = append(cfg.ConfigMaps, envConfigMap)
- 		cfg.Volumes = append(cfg.Volumes, kubevirtv1.Volume{
-@@ -155,7 +165,7 @@ func buildVMRuntimeConfig(extensionSet map[string]string, envs []corev1.EnvVar,
- 			},
- 		})
- 	}
--	syncVolume, err := buildVMGuestSyncVolume(extensionSet, guestFiles, login)
-+	syncVolume, err := buildVMGuestSyncVolume(extensionSet, guestFiles, login, initializeCaptured)
- 	if err != nil {
- 		return vmRuntimeConfig{}, err
- 	}
-@@ -166,7 +176,7 @@ func buildVMRuntimeConfig(extensionSet map[string]string, envs []corev1.EnvVar,
- 				Bus: kubevirtv1.DiskBusSATA,
- 			},
- 		}
--		if login.Mode != vmLoginModeNone {
-+		if login.Mode != vmLoginModeNone || initializeCaptured {
- 			syncDiskDevice = kubevirtv1.DiskDevice{
- 				Disk: &kubevirtv1.DiskTarget{Bus: cfg.RootDiskBus},
- 			}
-@@ -179,9 +189,44 @@ func buildVMRuntimeConfig(extensionSet map[string]string, envs []corev1.EnvVar,
- 	return cfg, nil
- }
- 
-+func capturedVMRootDiskBus(extensionSet map[string]string) (kubevirtv1.DiskBus, bool, error) {
-+	layout, err := buildVMDiskLayout(extensionSet)
-+	if err != nil {
-+		return "", false, err
-+	}
-+	var capturedBus kubevirtv1.DiskBus
-+	rootCount := 0
-+	for _, item := range layout {
-+		if item.DiskRole != vmDiskRoleRoot {
-+			continue
-+		}
-+		if item.DeviceType != "" && item.DeviceType != vmDiskDeviceDisk {
-+			if item.CapturedSystemDisk {
-+				return "", false, errors.New("captured VM root must be a disk device")
-+			}
-+			continue
-+		}
-+		rootCount++
-+		if item.Bus != "" && item.Bus != kubevirtv1.DiskBusVirtio && item.Bus != kubevirtv1.DiskBusSATA && item.Bus != kubevirtv1.DiskBusSCSI {
-+			return "", false, errors.New("invalid VM root disk controller")
-+		}
-+		if item.CapturedSystemDisk {
-+			if item.Bus == "" {
-+				return "", false, errors.New("captured VM root disk controller is missing")
-+			}
-+			capturedBus = item.Bus
-+		}
-+	}
-+	if capturedBus != "" && rootCount != 1 {
-+		return "", false, errors.New("captured VM root disk is ambiguous")
-+	}
-+	return capturedBus, capturedBus != "", nil
-+}
-+
- func applyVMLoginRootDiskBus(disks []kubevirtv1.Disk, diskMeta map[string]volume.VMDiskMeta,
- 	bootPath vmBootPath, rootDiskBus kubevirtv1.DiskBus) []kubevirtv1.Disk {
--	if bootPath != vmBootPathImportedRootDisk || rootDiskBus != kubevirtv1.DiskBusVirtio {
-+	if bootPath != vmBootPathImportedRootDisk || (rootDiskBus != kubevirtv1.DiskBusVirtio &&
-+		rootDiskBus != kubevirtv1.DiskBusSATA && rootDiskBus != kubevirtv1.DiskBusSCS
+       "id": "rainbond.builder.build-pod-resources",
+       "title": "Build pod CPU and memory from chaos environment",
+@@ -4311,6 +4330,24 @@
+       "test_type": "regression",
+       "status": "active"
+     },
++    {
++      "id": "rainbond.cnb.build-startup-observability",
++      "title": "CNB permission preparation logs and cancellation propagation",
++      "title_zh": "CNB permission preparation logs and cancellation propagation",
++      "interface_type": "workflow",
++      "interface": "builder.build.cnb.runCNBBuildJob",
++      "code_paths": [
++        "builder/build/cnb/job.go",
++        "builder/build/cnb/build.go"
++      ],
++      "tests": [
++        {
++          "path": "builder/build/cnb/startup_test.go"
++        }
++      ],
++      "test_type": "regression",
++      "status": "active"
++    },
+     {
+       "id": "rainbond.cnb.builder-image",
+       "title": "Resolve CNB builder image from environment",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2787** (2026-12-07): fix: preserve captured VM boot hardware (@ZhangSetSail)
-- **PR #2786** (2026-12-07): feat: prepare native CNB release and verified upgrade workflow (@ZhangSetSail)
-- **PR #2780** (2026-12-04): fix: remove recycle recovery and restrict service cleanup (@ZhangSetSail)
-- **PR #2779** (2026-12-03): feat: add scoped component file management (@ZhangSetSail)
-- **PR #2778** (2026-12-03): fix: preserve VM build provenance and existing disk identities (@ZhangSetSail)
-- **PR #2777** (2026-12-02): fix: integrate recovery admission and runtime reliability safeguards (@ZhangSetSail)
+- **PR #2799** (2026-12-08): fix: publish delivery artifacts to the managed registry (@ZhangSetSail)
+- **PR #2798** (2026-12-08): fix: retain Pod type metadata in resource center YAML (@ZhangSetSail)
+- **PR #2797** (2026-12-09): fix: pin startup identity for stopped VM snapshots (@ZhangSetSail)
+- **PR #2796** (2026-12-08): fix(cnb): verify legacy catalog when compiled defaults are used (@yangkaa)
+- **PR #2795** (2026-12-08): fix: use Aliyun tags for the BuildKit and PHP build images (@yangkaa)
+- **PR #2794** (2026-12-08): fix: surface build progress and log collection failures (@ZhangSetSail)
 
 ---
 
@@ -1872,31 +2929,62 @@ Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve captured VM boot hardware
+## X. cnb): verify legacy catalog when compiled defaults are used
 
 **RULE**:
-When implementing operations in `api/controller/vm_delivery.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `builder/build/cnb/automatic_default_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `39ba0382`: preserve captured VM boot hardware. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c2652402`: cnb): verify legacy catalog when compiled defaults are used. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/controller/vm_delivery.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `builder/build/cnb/automatic_default_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		for _, safe := range []error{handler.ErrVMDeliveryShutdown, handler.ErrVMDeliveryDiskCount, handler.ErrVMDeliveryDiskInUse, handler.ErrVMDeliveryDiskBus} {
+
+// A legacy release trusts only its compiled default images; an operator override
+// of either image leaves the catalog unknown so automatic defaults stay blocked.
+func TestLegacyReleaseVerifiesOnlyCompiledDefaultImages(t *testing.T) {
+	if constants.CNBReleaseVersion != cnbruntime.LegacyRelease {
+		t.Skip("generated release pins images by digest")
+	}
+	t.Setenv("CNB_BUILDER_IMAGE", "")
+	t.Setenv("CNB_RUN_IMAGE", "")
+	for key, value := range RuntimeCapabilities().Languages {
+		if value.State != "verified" || value.Identity == "" {
+			t.Fatalf("legacy %s with compiled defaults must be verified: %+v", key, value)
+		}
+	}
+	for _, env := range []string{"CNB_BUILDER_IMAGE", "CNB_RUN_IMAGE"} {
+		t.Run(env, func(t *testing.T) {
+			t.Setenv(env, "custom.example/changed:mutable")
+			for key, value := range RuntimeCapabilities().Languages {
+				if value.State != "unknown" || value.Identity != "" {
+					t.Fatalf("legacy %s with %s override must stay unknown: %+v", key, env, value)
+				}
+			}
+		})
+	}
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		for _, safe := range []error{handler.ErrVMDeliveryShutdown, handler.ErrVMDeliveryDiskCount, handler.ErrVMDeliveryDiskInUse} {
+	if constants.CNBReleaseManifestSHA256 == "" || constants.CNBReleaseLockSHA256 == "" {
+		for key, value := range capabilities.Languages {
+			if value.State != "unknown" || value.Identity != "" {
+				t.Fatalf("legacy %s was attested: %+v", key, value)
+			}
+		}
+		return
+	}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `39ba0382` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c2652402` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

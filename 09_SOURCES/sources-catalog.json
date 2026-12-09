@@ -2623,10 +2623,10 @@
     "repository": "goodrain/rainbond",
     "platform": "github",
     "sourceUrl": "https://github.com/goodrain/rainbond",
-    "sourceVersion": "a9808565",
+    "sourceVersion": "0c37a4fb",
     "license": "NOASSERTION",
-    "contentHash": "7f8edbaec7de4b8d922b57f433adbe56a53564e7dae69985ae1fab5304ce71a9",
-    "lastHarvestedAt": "2026-12-08T01:18:42.804Z",
+    "contentHash": "a87dbcacf0a92d4d87565db30cecd0f3a730bf2ba76007ecc779cc02c277891c",
+    "lastHarvestedAt": "2026-12-09T01:07:57.662Z",
     "learningId": "learn-github-goodrain-rainbond"
   },
   "bee-san-ciphey": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "06ec9428",
+    "sourceVersion": "3f13cf79",
     "license": "BSD-3-Clause",
-    "contentHash": "2f12ca2f117d4534d58abc29cce8ac08449245e9fdba16a17a6f6dfaec1cacdc",
-    "lastHarvestedAt": "2026-12-08T19:40:22.713Z",
+    "contentHash": "5c9ccad71660a1b2b9a6e3dc51f5a6db294cf6005e49cba68cbf82c17579cdca",
+    "lastHarvestedAt": "2026-12-09T01:07:59.672Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -7823,10 +7823,10 @@
     "repository": "astral-sh/uv",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/uv",
-    "sourceVersion": "03d0f8f8",
+    "sourceVersion": "bb710c9b",
     "license": "Apache-2.0",
-    "contentHash": "ac906fd7a6e18c4f270da0213926b3d38deaa68b0f3d8ce2c5cc16dbd248b629",
-    "lastHarvestedAt": "2026-12-06T01:07:36.575Z",
+    "contentHash": "b70d55b7e23930b6ebb8011ebc1872189a5742d1c60fb543563b04bfc7d7b231",
+    "lastHarvestedAt": "2026-12-09T01:07:49.070Z",
     "learningId": "learn-github-astral-sh-uv"
   },
   "thaw-app-thaw": {
@@ -12365,8 +12365,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/RelayVSR",
     "sourceVersion": "hf-comfy-org-relayvsr",
     "license": "Open-Source",
-    "contentHash": "da78a9e352f4babba5fe93245fed513f9c1aa6f232ad9d778d31242ccb97b3a5",
-    "lastHarvestedAt": "2026-12-04T07:59:48.826Z",
+    "contentHash": "9141d71a984ed4881f61a78fe52a0c3777b498d438d7603cca5466e6a0bc0500",
+    "lastHarvestedAt": "2026-12-09T01:07:46.803Z",
     "learningId": "learn-huggingface-comfy-org-relayvsr"
   },
   "hf-zyphra-zonos3-mini": {

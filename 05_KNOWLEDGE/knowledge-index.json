@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T00:56:49.230Z",
+  "last_updated": "2026-12-09T01:08:08.786Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32652,
+  "total_items": 32659,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "06ec9428",
-      "content_hash": "39c1f7451ddc5de7976a882dcd27614a32513a974ee3a6f48ae61b535fbbc946",
+      "source_version": "3f13cf79",
+      "content_hash": "6b68aaad88d90581f46792104a197d28dca0bca46a5fb5071fa47fea82ee3f3b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:40:23.478Z"
+      "persisted_at": "2026-12-09T01:08:00.623Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -227201,8 +227201,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "06ec9428",
-      "content_hash": "2f12ca2f117d4534d58abc29cce8ac08449245e9fdba16a17a6f6dfaec1cacdc",
+      "source_version": "3f13cf79",
+      "content_hash": "5c9ccad71660a1b2b9a6e3dc51f5a6db294cf6005e49cba68cbf82c17579cdca",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -227530,6 +227530,11 @@
           "number": 12975,
           "title": ".github: require bugreport for LLM-assisted bug reports",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13016,
+          "title": "go.toolchain.rev: update to Go 1.27.5",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227537,7 +227542,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T19:40:22.411Z",
+      "verified_at": "2026-12-09T01:07:59.281Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241161,8 +241166,8 @@
       "slug": "astral-sh-uv",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/uv",
-      "source_version": "03d0f8f8",
-      "content_hash": "ac906fd7a6e18c4f270da0213926b3d38deaa68b0f3d8ce2c5cc16dbd248b629",
+      "source_version": "bb710c9b",
+      "content_hash": "b70d55b7e23930b6ebb8011ebc1872189a5742d1c60fb543563b04bfc7d7b231",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
       "promoted_rules": [
@@ -241230,6 +241235,11 @@
           "number": 12503,
           "title": "Stabilize the order of inferred dependency group conflicts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13014,
+          "title": "Build wheel entry point fixtures directly with `WheelBuilder`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241237,7 +241247,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T01:07:36.194Z",
+      "verified_at": "2026-12-09T01:07:48.708Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241279,10 +241289,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "repository": "astral-sh/uv",
-      "source_version": "03d0f8f8",
-      "content_hash": "30d56e1e1d4255267e12a16b74498d5fa891446e1f8b8b2d4bdcdea1ad54bc19",
+      "source_version": "bb710c9b",
+      "content_hash": "c00a0ce54b36cf2baff528d8c8296478d009f491dd083e033d50ccfb97dfcbce",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T01:07:37.180Z"
+      "persisted_at": "2026-12-09T01:07:49.779Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv",
@@ -241291,10 +241301,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-uv-verification-protocol-empirical-defect-shield-for-astral-sh-uv.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/uv",
       "repository": "astral-sh/uv",
-      "source_version": "03d0f8f8",
-      "content_hash": "a5538faa5275ce3199bcfb28e8da1b67c245a7b2f5ea9d735e38188f65d2a187",
+      "source_version": "bb710c9b",
+      "content_hash": "ad5a0947d56098e15663a6b5544467d4710f770360ba7242d371a0aa0c2228ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T01:07:37.448Z"
+      "persisted_at": "2026-12-09T01:07:50.120Z"
     },
     "learn-github-callstack-agent-device": {
       "learning_id": "learn-github-callstack-agent-device",
@@ -241622,9 +241632,9 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f7448ccdba5a3f3a370ba75652da103baaae6d555f6744fe418b62b76998bf4",
+      "content_hash": "ca3c882e474bc47bb4ed95e2287a4a985df429ec4905c874abb336ed5a4efeca",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T01:07:47.303Z"
+      "persisted_at": "2026-12-09T01:08:04.655Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-astral-sh-uv-learnings",
@@ -241634,9 +241644,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-uv-learnings",
       "repository": "astral-sh-uv-learnings",
       "source_version": "HEAD",
-      "content_hash": "3de56e98e48035ab075d6b9ddba3c8b59fe83998b12a8ee96270184bcd4cef28",
+      "content_hash": "7a57cb350bcbf51170c4ed6de51274c08d6fc65e83e5eae5a120f83048e7edf4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T01:07:47.610Z"
+      "persisted_at": "2026-12-09T01:08:04.984Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-embeddinggemma-2-learnings-core-invari",
@@ -260025,8 +260035,8 @@
       "slug": "goodrain-rainbond",
       "platform": "github",
       "source_url": "https://github.com/goodrain/rainbond",
-      "source_version": "a9808565",
-      "content_hash": "7f8edbaec7de4b8d922b57f433adbe56a53564e7dae69985ae1fab5304ce71a9",
+      "source_version": "0c37a4fb",
+      "content_hash": "a87dbcacf0a92d4d87565db30cecd0f3a730bf2ba76007ecc779cc02c277891c",
       "dossier_path": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "promoted_rules": [
@@ -260084,6 +260094,11 @@
           "number": 12855,
           "title": "preserve captured VM boot hardware",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13015,
+          "title": "verify legacy catalog when compiled defaults are used",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260091,7 +260106,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T01:18:42.543Z",
+      "verified_at": "2026-12-09T01:07:57.244Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260133,10 +260148,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "repository": "goodrain/rainbond",
-      "source_version": "2b2b787d",
-      "content_hash": "7e158a017557aac18dd78748acffa294b2e51fa7b80747e75a7735973befb6f3",
+      "source_version": "0c37a4fb",
+      "content_hash": "e58494133040128e56065941c45390de67634b313f3195cd4b0600ff1af3b4e4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T05:25:11.597Z"
+      "persisted_at": "2026-12-09T01:07:58.350Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond",
@@ -260145,10 +260160,10 @@
       "relative_path": "08_VERIFICATION/goodrain-rainbond-verification-protocol-empirical-defect-shield-for-goodrain-rai.md",
       "title": "Verification Protocol: Empirical Defect Shield for goodrain/rainbond",
       "repository": "goodrain/rainbond",
-      "source_version": "a9808565",
-      "content_hash": "3fd56585cf84742783bb728cdd3a4183f7a5e92788d1bb83dcb2e47f73b867ca",
+      "source_version": "0c37a4fb",
+      "content_hash": "072f99cd3240bfe394e8aa4e81a917aa9c89265ca2e126fe29a9cf7ad6867a8a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T01:18:43.740Z"
+      "persisted_at": "2026-12-09T01:07:58.648Z"
     },
     "learn-github-seekstorm-seekstorm": {
       "learning_id": "learn-github-seekstorm-seekstorm",
@@ -260256,9 +260271,9 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "06483e7cbfe7225b52b47d72e42b997497d852cffa3d5e407aba9210fc91900c",
+      "content_hash": "bf379d9051b167bb6b69d72a6dbd1640166d0ce8bf1cb45e6bc54d7ac617ea72",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T05:25:22.943Z"
+      "persisted_at": "2026-12-09T01:08:08.513Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings",
@@ -260268,9 +260283,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goodrain-rainbond-learnings",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0b6378c7b588711da115ed837f2d70c841240df24ee89b12fa78cefff3b9d3b",
+      "content_hash": "e8ea978bc211d391c1053e0147ed10f37ae4bc8d57a21e088e714e14ae594b98",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T01:18:55.935Z"
+      "persisted_at": "2026-12-09T01:08:08.786Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -264775,7 +264790,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/RelayVSR",
       "source_version": "hf-comfy-org-relayvsr",
-      "content_hash": "da78a9e352f4babba5fe93245fed513f9c1aa6f232ad9d778d31242ccb97b3a5",
+      "content_hash": "9141d71a984ed4881f61a78fe52a0c3777b498d438d7603cca5466e6a0bc0500",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md",
       "promoted_rules": [],
@@ -264784,7 +264799,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T07:59:48.495Z",
+      "verified_at": "2026-12-09T01:07:46.398Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264801,9 +264816,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/RelayVSR Core Invariants",
       "repository": "Comfy-Org/RelayVSR",
       "source_version": "hf-comfy-org-relayvsr",
-      "content_hash": "60db679c1e5e3193b03e693c148d9e884f7f11ce991551cb8e69b5a3c6be41b9",
+      "content_hash": "a14bec20972ee4ebad1ecc5ba6628fe81d7621971fc25c0def77d8a2daec2fae",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T07:59:49.113Z"
+      "persisted_at": "2026-12-09T01:07:47.159Z"
     },
     "learn-github-medialab-xan": {
       "learning_id": "learn-github-medialab-xan",
@@ -265094,9 +265109,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-relayvsr-learnings Core Invariants",
       "repository": "hf-comfy-org-relayvsr-learnings",
       "source_version": "HEAD",
-      "content_hash": "f62229acf5786f3eb3be1c251ac4fd94f549db21bc7a3b88ae6cc0c6ac4d44e3",
+      "content_hash": "dce059a6d14d96073b144c73b24bb9e4a7ca30aef426221759f9b3a59ec69f41",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T08:00:04.547Z"
+      "persisted_at": "2026-12-09T01:08:05.633Z"
     },
     "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari": {
       "item_id": "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari",
@@ -305712,10 +305727,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "1780eabb",
-      "content_hash": "f70eb3d868163486720697f592a48ebe747276319bf017eac352d942a672ad8d",
+      "source_version": "3f13cf79",
+      "content_hash": "fa2356eec6ed1bbca061fabb32322605f80dd03954fb27c4ece8f6325f3b94bb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T05:22:45.922Z"
+      "persisted_at": "2026-12-09T01:08:00.324Z"
     },
     "rule-9268": {
       "learning_id": "rule-9268",
@@ -454482,6 +454497,96 @@
       "content_hash": "075a8f7ad616d0203d644e299a33f2bab831b4b731eaf047cc1990e1504bd48e",
       "domain_letter": "D",
       "persisted_at": "2026-12-09T00:56:41.038Z"
+    },
+    "rule-13014": {
+      "learning_id": "rule-13014",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13014,
+      "title": "Build wheel entry point fixtures directly with `WheelBuilder`",
+      "source_url": "https://github.com/astral-sh/uv",
+      "source_version": "bb710c9b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T01:07:48.708Z"
+    },
+    "candidate_directive-build-wheel-entry-point-fixtures-directly-with-wheelbuilder": {
+      "item_id": "candidate_directive-build-wheel-entry-point-fixtures-directly-with-wheelbuilder",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-INIB-build-wheel-entry-point-fixtures-directly-with-wheelbuilder.md",
+      "title": "Build wheel entry point fixtures directly with `WheelBuilder`",
+      "repository": "astral-sh-uv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2c5800dadb47e80cf3f6246c5e2167ecabf7b9414483441577ecf6cbf469d8f9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T01:08:04.356Z"
+    },
+    "rule-13015": {
+      "learning_id": "rule-13015",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13015,
+      "title": "verify legacy catalog when compiled defaults are used",
+      "source_url": "https://github.com/goodrain/rainbond",
+      "source_version": "0c37a4fb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T01:07:57.244Z"
+    },
+    "candidate_directive-verify-legacy-catalog-when-compiled-defaults-are-used": {
+      "item_id": "candidate_directive-verify-legacy-catalog-when-compiled-defaults-are-used",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IIMW-verify-legacy-catalog-when-compiled-defaults-are-used.md",
+      "title": "verify legacy catalog when compiled defaults are used",
+      "repository": "goodrain/rainbond",
+      "source_version": "0c37a4fb",
+      "content_hash": "3fefca57f4375d6dfacf2f9b8404f7f5f9cbc869c13798d5de5cf75925867bf8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T01:07:58.047Z"
+    },
+    "rule-13016": {
+      "learning_id": "rule-13016",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13016,
+      "title": "go.toolchain.rev: update to Go 1.27.5",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "3f13cf79",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T01:07:59.281Z"
+    },
+    "candidate_directive-go-toolchain-rev-update-to-go-1-27-5": {
+      "item_id": "candidate_directive-go-toolchain-rev-update-to-go-1-27-5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IK68-go-toolchain-rev-update-to-go-1-27-5.md",
+      "title": "go.toolchain.rev: update to Go 1.27.5",
+      "repository": "tailscale/tailscale",
+      "source_version": "3f13cf79",
+      "content_hash": "45bbefd106fa668fe7b33039c9cfa5a1388056b7263b7f4ec699078670a13617",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T01:08:00.033Z"
+    },
+    "candidate_directive-cnb-verify-legacy-catalog-when-compiled-defaults-are-used": {
+      "item_id": "candidate_directive-cnb-verify-legacy-catalog-when-compiled-defaults-are-used",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IQFO-cnb-verify-legacy-catalog-when-compiled-defaults-are-used.md",
+      "title": "cnb): verify legacy catalog when compiled defaults are used",
+      "repository": "goodrain-rainbond-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50a7736f9942b3fbe40bdf57c2588826744bda9abfb3688dd182415617829386",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T01:08:08.154Z"
     }
   },
   "ai-builder-brain": {

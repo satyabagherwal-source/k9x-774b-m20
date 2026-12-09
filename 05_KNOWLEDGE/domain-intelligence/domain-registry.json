@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T00:56:48.905Z",
+  "last_updated": "2026-12-09T01:08:08.513Z",
   "total_records": 3653,
   "domains": {
     "A": {
@@ -18430,8 +18430,8 @@
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "repository": "astral-sh/uv",
-      "content_hash": "30d56e1e1d4255267e12a16b74498d5fa891446e1f8b8b2d4bdcdea1ad54bc19",
-      "created_at": "2026-12-06T01:07:37.180Z"
+      "content_hash": "c00a0ce54b36cf2baff528d8c8296478d009f491dd083e033d50ccfb97dfcbce",
+      "created_at": "2026-12-09T01:07:49.779Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants",
@@ -18457,8 +18457,8 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-learnings-architecture-intelligence-astral-sh-uv-learnings-core-inv.md",
       "repository": "astral-sh-uv-learnings",
-      "content_hash": "2f7448ccdba5a3f3a370ba75652da103baaae6d555f6744fe418b62b76998bf4",
-      "created_at": "2026-12-06T01:07:47.303Z"
+      "content_hash": "ca3c882e474bc47bb4ed95e2287a4a985df429ec4905c874abb336ed5a4efeca",
+      "created_at": "2026-12-09T01:08:04.655Z"
     },
     "DOM-D-CCF89F8A": {
       "record_id": "DOM-D-CCF89F8A",
@@ -23337,8 +23337,8 @@
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "7e158a017557aac18dd78748acffa294b2e51fa7b80747e75a7735973befb6f3",
-      "created_at": "2026-12-03T05:25:11.597Z"
+      "content_hash": "e58494133040128e56065941c45390de67634b313f3195cd4b0600ff1af3b4e4",
+      "created_at": "2026-12-09T01:07:58.350Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -23406,8 +23406,8 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-learnings-technical-construction-intelligence-goodrain-rainbon.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "06483e7cbfe7225b52b47d72e42b997497d852cffa3d5e407aba9210fc91900c",
-      "created_at": "2026-12-03T05:25:22.943Z"
+      "content_hash": "bf379d9051b167bb6b69d72a6dbd1640166d0ce8bf1cb45e6bc54d7ac617ea72",
+      "created_at": "2026-12-09T01:08:08.513Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -24638,8 +24638,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/RelayVSR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-relayvsr-research-knowledge-intelligence-comfy-org-relayvsr-core-in.md",
       "repository": "Comfy-Org/RelayVSR",
-      "content_hash": "60db679c1e5e3193b03e693c148d9e884f7f11ce991551cb8e69b5a3c6be41b9",
-      "created_at": "2026-12-04T07:59:49.113Z"
+      "content_hash": "a14bec20972ee4ebad1ecc5ba6628fe81d7621971fc25c0def77d8a2daec2fae",
+      "created_at": "2026-12-09T01:07:47.159Z"
     },
     "domain_intelligence-technical-construction-intelligence-medialab-xan-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-medialab-xan-core-invariants",
@@ -24674,8 +24674,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-relayvsr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-relayvsr-learnings-research-knowledge-intelligence-hf-comfy-org-rel.md",
       "repository": "hf-comfy-org-relayvsr-learnings",
-      "content_hash": "f62229acf5786f3eb3be1c251ac4fd94f549db21bc7a3b88ae6cc0c6ac4d44e3",
-      "created_at": "2026-12-04T08:00:04.547Z"
+      "content_hash": "dce059a6d14d96073b144c73b24bb9e4a7ca30aef426221759f9b3a59ec69f41",
+      "created_at": "2026-12-09T01:08:05.633Z"
     },
     "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari": {
       "record_id": "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari",
@@ -33295,8 +33295,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "f70eb3d868163486720697f592a48ebe747276319bf017eac352d942a672ad8d",
-      "created_at": "2026-12-08T05:22:45.922Z"
+      "content_hash": "fa2356eec6ed1bbca061fabb32322605f80dd03954fb27c4ece8f6325f3b94bb",
+      "created_at": "2026-12-09T01:08:00.324Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",

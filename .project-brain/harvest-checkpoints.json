@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T00:56:40.639Z",
+  "last_updated": "2026-12-09T01:07:59.682Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4071,14 +4071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goodrain-rainbond",
-      "content_hash": "7f8edbaec7de4b8d922b57f433adbe56a53564e7dae69985ae1fab5304ce71a9",
-      "verified_at": "2026-12-08T01:18:42.812Z",
+      "content_hash": "a87dbcacf0a92d4d87565db30cecd0f3a730bf2ba76007ecc779cc02c277891c",
+      "verified_at": "2026-12-09T01:07:57.671Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T01:18:42.812Z"
+      "last_updated": "2026-12-09T01:07:57.671Z"
     },
     "bee-san/Ciphey": {
       "repository": "bee-san/Ciphey",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "2f12ca2f117d4534d58abc29cce8ac08449245e9fdba16a17a6f6dfaec1cacdc",
-      "verified_at": "2026-12-08T19:40:22.721Z",
+      "content_hash": "5c9ccad71660a1b2b9a6e3dc51f5a6db294cf6005e49cba68cbf82c17579cdca",
+      "verified_at": "2026-12-09T01:07:59.682Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T19:40:22.721Z"
+      "last_updated": "2026-12-09T01:07:59.682Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -11766,14 +11766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-uv",
-      "content_hash": "ac906fd7a6e18c4f270da0213926b3d38deaa68b0f3d8ce2c5cc16dbd248b629",
-      "verified_at": "2026-12-06T01:07:36.584Z",
+      "content_hash": "b70d55b7e23930b6ebb8011ebc1872189a5742d1c60fb543563b04bfc7d7b231",
+      "verified_at": "2026-12-09T01:07:49.079Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T01:07:36.584Z"
+      "last_updated": "2026-12-09T01:07:49.079Z"
     },
     "thaw-app/Thaw": {
       "repository": "thaw-app/Thaw",
@@ -18606,14 +18606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-relayvsr",
-      "content_hash": "da78a9e352f4babba5fe93245fed513f9c1aa6f232ad9d778d31242ccb97b3a5",
-      "verified_at": "2026-12-04T07:59:48.835Z",
+      "content_hash": "9141d71a984ed4881f61a78fe52a0c3777b498d438d7603cca5466e6a0bc0500",
+      "verified_at": "2026-12-09T01:07:46.812Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:59:48.835Z"
+      "last_updated": "2026-12-09T01:07:46.812Z"
     },
     "Zyphra/ZONOS3-Mini": {
       "repository": "Zyphra/ZONOS3-Mini",
