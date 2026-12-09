@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "4f047ce4",
+    "sourceVersion": "70540da0",
     "license": "Apache-2.0",
-    "contentHash": "5af7659e615fb7820ee7750ac798ff190fbddb732d1ad5492878842e56a76629",
-    "lastHarvestedAt": "2026-12-08T16:43:53.012Z",
+    "contentHash": "2076af28012febc3a90c3ecfb41a914eea5b24659aca8a381b5c086e744360e8",
+    "lastHarvestedAt": "2026-12-09T15:16:44.579Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {
@@ -13335,8 +13335,8 @@
     "sourceUrl": "https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF",
     "sourceVersion": "hf-nari-labs-qwen3.8-27b-nariq-gguf",
     "license": "Open-Source",
-    "contentHash": "be820872cf54ffec61c2f1720568298db7df009bf72fdf18525f093bbcf7d25f",
-    "lastHarvestedAt": "2026-12-05T00:05:34.043Z",
+    "contentHash": "8d9fdccd2656e74fa92ab4183424a627a09861a1cfc9b1b7f5fe1aa7a7ec0f8d",
+    "lastHarvestedAt": "2026-12-09T15:16:34.543Z",
     "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf"
   },
   "nihildigit-piko": {

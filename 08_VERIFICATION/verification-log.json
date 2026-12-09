@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-QYZ5",
-    "timestamp": "2026-12-08T02:22:51.281Z",
-    "repository": "meta/docusaurus",
-    "learningId": "learn-github-meta-docusaurus",
-    "contentHash": "a596410e768cf7fc580fbe5d13a8835de97c5c55c32b97302265394a48f005b6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-R7TJ",
-    "timestamp": "2026-12-08T02:23:02.743Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "9eb64a5ce5093203deead91a80e48229fd319f9778c85697bac59183ceef4f1c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-4E37",
     "timestamp": "2026-12-08T02:33:17.395Z",
     "repository": "autogluon/chronos-2",
@@ -7490,6 +7460,36 @@
     "repository": "juicedata/juicefs",
     "learningId": "learn-github-juicedata-juicefs",
     "contentHash": "88c2787c1f4dad167cdd7b336b29769fa495f8bbbc7415fb520e8e3cf559cdda",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-TU20",
+    "timestamp": "2026-12-09T15:16:34.536Z",
+    "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+    "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
+    "contentHash": "8d9fdccd2656e74fa92ab4183424a627a09861a1cfc9b1b7f5fe1aa7a7ec0f8d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-U1ST",
+    "timestamp": "2026-12-09T15:16:44.573Z",
+    "repository": "rook/rook",
+    "learningId": "learn-github-rook-rook",
+    "contentHash": "2076af28012febc3a90c3ecfb41a914eea5b24659aca8a381b5c086e744360e8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

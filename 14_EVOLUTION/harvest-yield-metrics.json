@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T14:57:30.668Z",
-  "total_cycles_completed": 16566,
-  "total_learnings_persisted": 16566,
-  "total_rules_promoted": 14267,
+  "last_updated": "2026-12-09T15:16:44.585Z",
+  "total_cycles_completed": 16568,
+  "total_learnings_persisted": 16568,
+  "total_rules_promoted": 14268,
   "history": [
-    {
-      "timestamp": "2026-12-09T01:40:05.251Z",
-      "repository": "meta/folly",
-      "learningId": "learn-github-meta-folly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T01:40:12.090Z",
-      "repository": "karmada-io/karmada",
-      "learningId": "learn-github-karmada-io-karmada",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T01:40:17.052Z",
       "repository": "arangodb/arangodb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T14:57:30.668Z",
       "repository": "juicedata/juicefs",
       "learningId": "learn-github-juicedata-juicefs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T15:16:34.549Z",
+      "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+      "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T15:16:44.585Z",
+      "repository": "rook/rook",
+      "learningId": "learn-github-rook-rook",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

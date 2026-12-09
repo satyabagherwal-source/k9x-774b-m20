@@ -17542,3 +17542,5 @@
 | `CYCLE-20261209-53IV` | `2026-12-09T14:57:20.407Z` | `llamaindex/OCRia-nano` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md` | Yes (`9655bae9...`) |
 | `CYCLE-20261209-5BFM` | `2026-12-09T14:57:30.658Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13176` | Yes (`88c2787c...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T14:58:07.765Z` | `hf-llamaindex-ocria-nano-1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1905D6B9` [Domain D] | Yes (`e5301cf1...`) |
+| `CYCLE-20261209-TU20` | `2026-12-09T15:16:34.536Z` | `nari-labs/Qwen3.8-27B-NariQ-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings.md` | Yes (`8d9fdccd...`) |
+| `CYCLE-20261209-U1ST` | `2026-12-09T15:16:44.573Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13177` | Yes (`2076af28...`) |

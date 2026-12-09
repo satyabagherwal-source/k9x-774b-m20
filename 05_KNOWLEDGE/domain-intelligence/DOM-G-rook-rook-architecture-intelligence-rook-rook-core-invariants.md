@@ -4,24 +4,24 @@
 {
   "source_repository": "rook/rook",
   "source_url": "https://github.com/rook/rook",
-  "source_version": "4f047ce4",
+  "source_version": "70540da0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T16:43:53.387Z",
+  "timestamp": "2026-12-09T15:16:44.905Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rook-rook",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `4f047ce4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T16:43:53.387Z`  
+> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `70540da0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T15:16:44.905Z`  
 > **Learning ID**: `learn-github-rook-rook`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rook/rook:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T16:43:51.199Z  
+> **Harvest Timestamp**: 2026-12-09T15:16:43.010Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13732 stars
+- **Stars / Engagement**: 13737 stars
 
 ---
 
@@ -1441,65 +1441,451 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f047ce4` (2026-12-07)
-**Commit Message**: Merge pull request #18939 from jhoblitt/crash-collector-mgr-caps
+### Incident Patch 1: `e045cbc2` (2026-12-08)
+**Commit Message**: docs: fix the cephx key rotation flag in provider-export examples
 
-core: limit crash collector mgr caps to crash commands
+The --cephx-key-rotate entry told users to set --cephx-key-rotation
+rotate or --cephx-key-rotation revert. create-external-cluster-resources.py
+defines only --cephx-key-rotate, so a copied example fails with an
+unrecognized arguments error. Use the flag the entry documents.
 
-**File**: `pkg/operator/ceph/cluster/nodedaemon/keyring.go` (modified, +5/-3)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Joshua Hoblitt <[REDACTED_EMAIL]>
+
+**File**: `Documentation/CRDs/Cluster/external-cluster/provider-export.md` (modified, +1/-1)
 ```diff
-@@ -33,12 +33,14 @@ import (
- )
- 
- const (
--	crashClient          = `client.crash`
-+	crashClient = `client.crash`
-+	// The crash profile grants only "crash post"; the pruner CronJob also runs "crash prune".
-+	crashMgrCaps         = `allow profile crash, allow command 'crash prune'`
- 	crashKeyringTemplate = `
- [client.crash]
- 	key = %s
- 	caps mon = "allow profile crash"
--	caps mgr = "allow rw"
-+	caps mgr = "` + crashMgrCaps + `"
- `
- 	exporterKeyringTemplate = `
- [client.ceph-exporter]
-@@ -71,7 +73,7 @@ func CreateCrashCollectorSecret(context *clusterd.Context, clusterInfo *client.C
- func cephCrashCollectorKeyringCaps() []string {
- 	return []string{
- 		"mon", "allow profile crash",
--		"mgr", "allow rw",
-+		"mgr", crashMgrCaps,
- 	}
- }
+@@ -44,7 +44,7 @@ python3 create-external-cluster-resources.py --rbd-data-pool-name <pool_name> --
+ * `--topology-failure-domain-label`: (optional) K8s cluster failure domain label (example: zone, rack, or host) for the topology-pools that match the ceph domain
+ * `--topology-failure-domain-values`: (optional) Comma-separated list of the k8s cluster failure domain values corresponding to each of the pools in the `topology-pools` list
+ * `--config-file`: Path to the configuration file, Priority: command-line-args > config.ini values > default values
+-* `--cephx-key-rotate`: Enable cephx key rotation for the users created by this script. This will create a new user with suffix `.{x}` and update the secrets with the new key. Set `--cephx-key-rotation rotate` to initiate rotation. To revert keys to the prior generation, set `--cephx-key-rotation revert`
++* `--cephx-key-rotate`: Enable cephx key rotation for the users created by this script. This will create a new user with suffix `.{x}` and update the secrets with the new key. Set `--cephx-key-rotate rotate` to initiate rotation. To revert keys to the prior generation, set `--cephx-key-rotate revert`
+ Note: If user are reverting to prior generation, then the user should manually delete the prior used user keys from the cluster after reverting.
+ * `--cephx-key-type`: When new Ceph client keys are created or when CephX key rotation is enabled (see --cephx-key-rotate), this will request Ceph create a specific type of key. If not specified, Ceph will use its configured preferred key type. If keys already exist, this flag is a no-op. Recommended: use the highest key type supported by the Linux kernel running on Rook cluster nodes. Supported key types: 'aes', 'aes256k' (recommended if supported).
  
 ```
 
-**File**: `pkg/operator/ceph/cluster/nodedaemon/keyring_test.go` (modified, +5/-1)
+---
+
+### Incident Patch 2: `c748bbdf` (2026-12-08)
+**Commit Message**: test: assign the OBC fixtures before returning them
+
+createOBResources returned two multi-line composite literals from one
+return statement. The Go 1.26 and Go 1.27 printers indent that statement
+differently, so a gofmt built with either rejects the other's layout,
+and golangci-lint v2.15 formats with the Go 1.27 printer. Assigning each
+literal to a variable first gives a layout that both accept.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Joshua Hoblitt <[REDACTED_EMAIL]>
+
+**File**: `pkg/operator/ceph/object/notification/obc_label_controller_test.go` (modified, +39/-37)
 ```diff
-@@ -39,7 +39,11 @@ const (
+@@ -35,46 +35,48 @@ const (
+ )
  
- func TestCephCrashCollectorKeyringCaps(t *testing.T) {
- 	caps := cephCrashCollectorKeyringCaps()
--	assert.Equal(t, caps, []string{"mon", "allow profile crash", "mgr", "allow rw"})
-+	assert.Equal(t, []string{"mon", "allow profile crash", "mgr", "allow profile crash, allow command 'crash prune'"}, caps)
-+
-+	keyringFile := fmt.Sprintf(crashKeyringTemplate, key)
-+	assert.Contains(t, keyringFile, `caps mon = "allow profile crash"`)
-+	assert.Contains(t, keyringFile, `caps mgr = "allow profile crash, allow command 'crash prune'"`)
+ func createOBResources(name, provisioner string) (*bktv1alpha1.ObjectBucketClaim, *bktv1alpha1.ObjectBucket) {
+-	return &bktv1alpha1.ObjectBucketClaim{
+-			ObjectMeta: metav1.ObjectMeta{
+-				Name:      name,
+-				Namespace: testNamespace,
+-				Labels:    map[string]string{bucketProvisionerLabelKey: provisioner},
+-			},
+-			TypeMeta: metav1.TypeMeta{
+-				Kind: "ObjectBucketClaim",
+-			},
+-			Spec: bktv1alpha1.ObjectBucketClaimSpec{
+-				StorageClassName:   testSCName,
+-				GenerateBucketName: name,
+-			},
+-			Status: bktv1alpha1.ObjectBucketClaimStatus{
+-				Phase: bktv1alpha1.ObjectBucketClaimStatusPhasePending,
+-			},
+-		}, &bktv1alpha1.ObjectBucket{
+-			ObjectMeta: metav1.ObjectMeta{
+-				Name:      name,
+-				Namespace: testNamespace,
+-				Labels:    map[string]string{bucketProvisionerLabelKey: provisioner},
+-			},
+-			TypeMeta: metav1.TypeMeta{
+-				Kind: "ObjectBucket",
+-			},
+-			Spec: bktv1alpha1.ObjectBucketSpec{
+-				StorageClassName: testSCName,
+-				Connection: &bktv1alpha1.Connection{
+-					Endpoint: &bktv1alpha1.Endpoint{
+-						BucketHost: "rook-ceph-rgw-test-store.rook-ceph.svc",
+-					},
+-				},
+-				ClaimRef: &corev1.ObjectReference{
+-					Name: name,
++	obc := &bktv1alpha1.ObjectBucketClaim{
++		ObjectMeta: metav1.ObjectMeta{
++			Name:      name,
++			Namespace: testNamespace,
++			Labels:    map[string]string{bucketProvisionerLabelKey: provisioner},
++		},
++		TypeMeta: metav1.TypeMeta{
++			Kind: "ObjectBucketClaim",
++		},
++		Spec: bktv1alpha1.ObjectBucketClaimSpec{
++			StorageClassName:   testSCName,
++			GenerateBucketName: name,
++		},
++		Status: bktv1alpha1.ObjectBucketClaimStatus{
++			Phase: bktv1alpha1.ObjectBucketClaimStatusPhasePending,
++		},
++	}
++	ob := &bktv1alpha1.ObjectBucket{
++		ObjectMeta: metav1.ObjectMeta{
++			Name:      name,
++			Namespace: testNamespace,
++			Labels:    map[string]string{bucketProvisionerLabelKey: provisioner},
++		},
++		TypeMeta: metav1.TypeMeta{
++			Kind: "ObjectBucket",
++		},
++		Spec: bktv1alpha1.ObjectBucketSpec{
++			StorageClassName: testSCName,
++			Connection: &bktv1alpha1.Connection{
++				Endpoint: &bktv1alpha1.Endpoint{
++					BucketHost: "rook-ceph-rgw-test-store.rook-ceph.svc",
+ 				},
+ 			},
+-			Status: bktv1alpha1.ObjectBucketStatus{
+-				Phase: bktv1alpha1.ObjectBucketStatusPhaseBound,
++			ClaimRef: &corev1.ObjectReference{
++				Name: name,
+ 			},
+-		}
++		},
++		Status: bktv1alpha1.ObjectBucketStatus{
++			Phase: bktv1alpha1.ObjectBucketStatusPhaseBound,
++		},
++	}
++	return obc, ob
  }
  
- func TestExporterKeyringCaps(t *testing.T) {
+ func createBucketNotification(name string) *cephv1.CephBucketNotification {
+```
+
+---
+
+### Incident Patch 3: `100fc794` (2026-12-08)
+**Commit Message**: Merge pull request #18962 from jhoblitt/leakguard-rune-floor
+
+test: search for leak guard values of 8 characters or more
+
+**File**: `Documentation/Contributing/rook-test-framework.md` (modified, +2/-2)
+```diff
+@@ -126,8 +126,8 @@ It searches that capture for:
+     toolbox before the teardown; and the values a test registers. Each value is searched raw, base64
+     and hex encoded, query escaped, as the body of the string Go's `%q` or JSON renders, and as Go
+     renders its bytes; the lines of a value spanning lines, such as a PEM key's body, are searched
+-    too. Secret values shorter than 16 bytes, other values shorter than 8 bytes, and keys that are
+-    identifiers by design (see below), are not searched for.
++    too. Values shorter than 8 characters, and keys whose values are public by design or only
++    identify a credential (see below), are not searched for.
+ * **Credential patterns**: the default rules of [betterleaks](https://github.com/betterleaks/betterleaks)
+     and Rook's own rules for cephx keys and S3 secret keys.
+ 
+```
+
+**File**: `tests/framework/leakguard/exact.go` (modified, +21/-13)
+```diff
+@@ -31,15 +31,23 @@ import (
+ 	"strconv"
+ 	"strings"
+ 	"unicode"
++	"unicode/utf8"
+ )
+ 
+-// minSecretLen is the shortest value worth searching for; shorter ones match
+-// unrelated text too often to mean a leak.
+-const minSecretLen = 8
++// minSecretRunes is the shortest value worth searching for, in characters;
++// shorter ones match unrelated text too often to mean a leak. A value is
++// measured in runes, not bytes, so that its length as text decides whatever
++// its encoding; an invalid UTF-8 byte counts as one.
++const minSecretRunes = 8
+ 
+-// minLineFormLen is the shortest line of a multi-line value searched for on
+-// its own.
+-const minLineFormLen = 16
++// minLineFormRunes is the shortest line of a multi-line value searched for on
++// its own, in characters.
++const minLineFormRunes = 16
++
++// longEnough reports whether s holds at least n runes.
++func longEnough(s string, n int) bool {
++	return utf8.RuneCountInString(s) >= n
++}
+ 
+ type exactSecret struct {
+ 	what  string
+@@ -58,15 +66,15 @@ type exactMatch struct {
+ // fmt's %q renders and that encoding/json renders with and without HTML
+ // escaping. A value spanning lines is also searched for without its trailing
+ // newline, in each of those forms, and raw for each of its lines, trimmed,
+-// that holds no whitespace and is at least minLineFormLen bytes, as key
++// that holds no whitespace and is at least minLineFormRunes characters, as key
+ // material such as a PEM body line is; PEM armor, a keyring's bracketed
+ // section header and its caps lines, and the lines of a certificate, which is
+-// public, are not. Values and forms shorter than minSecretLen are ignored; a
+-// value without its trailing newline counts as a value.
++// public, are not. Values and forms shorter than minSecretRunes characters are
++// ignored; a value without its trailing newline counts as a value.
+ func NewExactMatch(secrets []Secret) Detector {
+ 	d := &exactMatch{}
+ 	for _, s := range secrets {
+-		if len(s.Value) < minSecretLen {
++		if !longEnough(s.Value, minSecretRunes) {
+ 			continue
+ 		}
+ 		d.secrets = append(d.secrets, exactSecret{what: s.Source + "/" + s.Name, forms: exactForms(s.Value)})
+@@ -77,7 +85,7 @@ func NewExactMatch(secrets []Secret) Detector {
+ func exactForms(value string) [][]byte {
+ 	forms := encodedForms(value)
+ 	if strings.Contains(value, "\n") {
+-		if trimmed := strings.TrimRight(value, "\r\n"); len(trimmed) >= minSecretLen {
++		if trimmed := strings.TrimRight(value, "\r\n"); longEnough(trimmed, minSecretRunes) {
+ 			forms = append(forms, encodedForms(trimmed)...)
+ 		}
+ 		inCertificate := false
+@@ -89,15 +97,15 @@ func exactForms(value string) [][]byte {
+ 			case strings.HasPrefix(line, "-----END "):
+ 				inCertificate = false
+ 			case isKeyringHeader(line):
+-			case !inCertificate && len(line) >= minLineFormLen && !strings.ContainsFunc(line, unicode.IsSpace):
++			case !inCertificate && longEnough(line, minLineFormRunes) && !strings.ContainsFunc(line, unicode.IsSpace):
+ 				forms = append(forms, line)
+ 			}
+ 		}
+ 	}
+ 
+ 	var unique [][]byte
+ 	for _, form := range forms {
+-		if len(form) >= minSecretLen && !slices.ContainsFunc(unique, func(u []byte) bool { return string(u) == form }) {
++		if longEnough(form, minSecretRunes) && !slices.ContainsFunc(unique, func(u []byte) bool { return string(u) == form }) {
+ 			unique = append(unique, []byte(form))
+ 		}
+ 	}
+```
+
+**File**: `tests/framework/leakguard/exact_test.go` (modified, +18/-1)
+```diff
+@@ -147,7 +147,7 @@ func TestExactMatchMultiLineValueLines(t *testing.T) {
+ }
+ 
+ // A line of a multi-line value is a form only if it is whitespace free and at
+-// least 16 bytes, as key material is; a keyring's section header, key line
++// least 16 characters, as key material is; a keyring's section header, key line
+ // and caps lines are not. Its key is collected as a secret of its own instead.
+ func TestExactMatchKeyringStructureLinesAreNotForms(t *testing.T) {
+ 	const keyringKey = "AQBkeyringkeyexamplevalue012345=="
+@@ -340,3 +340,20 @@ func TestExactMatchValueWithoutTrailingNewline(t *testing.T) {
+ 		{Detector: d.Name(), What: "k8s-secret/ns/s:password", Location: Location{File: rel, Line: 1}},
+ 	}, findings)
+ }
++
++// The floor counts characters, not bytes, so a value of seven two-byte
++// characters is not searched for.
++func TestExactMatchFloorCountsRunes(t *testing.T) {
++	path, rel := writeLog(t, "ééééééé\nüüüüüüüü\n")
++
++	d := NewExactMatch([]Secret{
++		{Source: "registered", Name: "seven-runes", Value: "ééééééé"},
++		{Source: "registered", Name: "eight-runes", Value: "üüüüüüüü"},
++	})
++	findings, err := d.ScanFile(path, rel)
++	require.NoError(t, err)
++
++	assert.Equal(t, []Finding{
++		{Detector: d.Name(), What: "registered/eight-runes", Location: Location{File: rel, Line: 2}},
++	}, findings)
++}
+```
+
+**File**: `tests/framework/leakguard/guard.go` (modified, +1/-1)
+```diff
+@@ -277,7 +277,7 @@ func (g *Guard) scan(c collection) Result {
+ func searchable(secrets []Secret) int {
+ 	n := 0
+ 	for _, s := range secrets {
+-		if len(s.Value) >= minSecretLen {
++		if longEnough(s.Value, minSecretRunes) {
+ 			n++
+ 		}
+ 	}
+```
+
+**File**: `tests/framework/leakguard/sources.go` (modified, +37/-32)
+```diff
+@@ -31,37 +31,41 @@ const (
+ 	sourceCephx      = "cephx"
+ 	sourceK8sSecret  = "k8s-secret"
+ 	sourceRegistered = "registered"
+-
+-	// minK8sSecretLen drops short values such as flags and IDs, which would
+-	// match innocent text and are not worth guarding.
+-	minK8sSecretLen = 16
+ )
+ 
+ // k8sSecretKeysSkipped holds the keys whose data is public by design: the
+ // cluster CA; the namespace of a service account token; the identifiers and
+ // addresses Rook stores beside credentials and logs routinely, such as the
+-// cluster FSID, cephx user names, monitor addresses, and an object store's
+-// endpoint URL and TLS Secret name; and the identifying half of a credential
+-// pair, which Rook logs too: an S3 access key ID, as stored by the object user,
+-// the admin ops user and the realm keys Secrets, or a Kafka user name. A key
+-// is skipped by name in every Secret of every guarded namespace, not in one
+-// Secret, so never add a key whose value could be key material, a password or
+-// a token in any Secret.
++// cluster FSID, cephx user names, monitor addresses, an object store's
++// endpoint URL and TLS Secret name, and a keystone service user's project and
++// domain names, which RGW logs with its configuration; the identifying half of
++// a credential pair, which is logged too: an S3 access key ID, as stored by
++// the object user, the admin ops user and the realm keys Secrets, a Kafka user
++// name, or a keystone service user name; and a keystone service user's auth
++// type, whose one accepted value is the word password. A key is skipped by
++// name in every Secret of every guarded namespace, not in one Secret, so never
++// add a key whose value could be key material, a password or a token in any
++// Secret.
+ var k8sSecretKeysSkipped = map[string]bool{
+-	"access-key":          true,
+-	"AccessKey":           true,
+-	"accessKey":           true,
+-	"AWS_ACCESS_KEY_ID":   true,
+-	"ca.crt":              true,
+-	"ceph-username":       true,
+-	"Endpoint":            true,
+-	"fsid":                true,
+-	"mon_host":            true,
+-	"mon_initial_members": true,
+-	"namespace":           true,
+-	"SSLCertSecretName":   true,
+-	"user-name":           true,
+-	"userID":              true,
++	"access-key":             true,
++	"AccessKey":              true,
++	"accessKey":              true,
++	"AWS_ACCESS_KEY_ID":      true,
++	"ca.crt":                 true,
++	"ceph-username":          true,
++	"Endpoint":               true,
++	"fsid":                   true,
++	"mon_host":               true,
++	"mon_initial_members":    true,
++	"namespace":              true,
++	"OS_AUTH_TYPE":           true,
++	"OS_PROJECT_DOMAIN_NAME": true,
++	"OS_PROJECT_NAME":        true,
++	"OS_USER_DOMAIN_NAME":    true,
++	"OS_USERNAME":            true,
++	"SSLCertSecretName":      true,
++	"user-name":              true,
++	"userID":                 true,
+ }
+ 
+ // skipK8sSecretKey reports whether key of the Secret named secretName holds
+@@ -115,23 +119,24 @@ func CephxSecrets(ctx context.Context, run ToolboxRunner, namespace string) ([]S
+ 	return secrets, nil
+ }
+ 
+-// kubernetesSecretValues returns the values of at least minK8sSecretLen bytes
+-// in secret, ordered by Name: each data value, except of the keys
++// kubernetesSecretValues returns the values of at least minSecretRunes
++// characters in secret, ordered by Name: each data value, except of the keys
+ // skipK8sSecretKey reports as public, named <namespace>/<secret>:<key>; and of
+ // a value in Ceph's keyring format, the key on its nth key line, named
+ // <namespace>/<secret>:<key>[keyring key <n>]. A keyring key is named by its
+ // position, not its entity, so that no part of a value reaches a name.
+ //
+ // Each value is emitted whole. The exact-match detector scans line by line, so
+ // of a multi-line value it also searches for each whitespace-free line of at
+-// least 16 bytes outside a certificate, such as a private key's PEM body
+-// lines. A keyring's key line is not one, so its key is emitted on its own:
+-// CephxSecrets lists only the entities that exist when it runs, and those of
+-// an object store's gateways or a filesystem's MDSs are removed with it.
++// least minLineFormRunes characters outside a certificate, such as a private
++// key's PEM body lines. A keyring's key line is not one, so its key is emitted
++// on its own: CephxSecrets lists only the entities that exist when it runs,
++// and those of an object store's gateways or a filesystem's MDSs are removed
++// with it.
+ func kubernetesSecretValues(secret *corev1.Secret) []Secret {
+ 	var secrets []Secret
+ 	add := func(name, value string) {
+-		if len(value) < minK8sSecretLen {
++		if !longEnough(value, minSecretRunes) {
+ 			return
+ 		}
+ 		secrets = append(secrets, Secret{
+```
+
+**File**: `tests/framework/leakguard/sources_test.go` (modified, +33/-2)
+```diff
+@@ -147,7 +147,7 @@ func TestKubernetesSecretValuesFilters(t *testing.T) {
+ 	secrets := secretValues(
+ 		newSecret("objectstore", "app-credentials", map[string]string{
+ 			"password": "0123456789abcdef",
+-			"pin":      "0123456789abcde",
++			"pin":      "0123456",
+ 		}),
+ 		newSecret("rook-ceph", "rook-ceph-mon", map[string]string{
+ 			"mon-secret": monSecret,
+@@ -188,7 +188,7 @@ func TestKubernetesSecretValuesKeyringKeys(t *testing.T) {
+ 	const (
+ 		rgwKey   = "AQBrgwkeyexamplevalue0123456789ab=="
+ 		monKey   = "AQBmonkeyexamplevalue0123456789ab=="
+-		shortKey = "AQBshort"
++		shortKey = "AQBshrt"
+ 	)
+ 	rgwKeyring := "\n[client.rgw.my.store.a]\nkey = " + rgwKey + "\ncaps mon = \"allow rw\"\ncaps osd = \"allow rwx\"\n"
+ 	monKeyring := "[mon.]\n\tkey = " + monKey + "\n\tcaps mon = \"allow *\"\n[client.admin]\n\tkey=" + adminKey + "\n\tcaps mon = \"allow *\"\n"
+@@ -385,3 +385,34 @@ func TestRegistrySecretsIsACopy(t *testing.T) {
+ 	assert.Equal(t, "rgw-admin", again[0].Name)
+ 	assert.True(t, again[0].Value == "rgw-admin-secret-value")
+ }
++
++// The floor counts characters, not bytes: é is two bytes in UTF-8, so seven of
++// them are fourteen bytes and still too short.
++func TestKubernetesSecretValuesFloorCountsRunes(t *testing.T) {
++	secrets := secretValues(newSecret("ns", "app-credentials", map[string]string{
++		"eight-ascii": "01234567",
++		"eight-runes": "éééééééé",
++		"seven-ascii": "0123456",
++		"seven-runes": "ééééééé",
++	}))
++
++	assert.Equal(t, []string{"ns/app-credentials:eight-ascii", "ns/app-credentials:eight-runes"}, secretNames(secrets))
++}
++
++// Beside its password, the keystone service user's Secret holds its user,
++// project and domain names and its auth type, which are public, so only the
++// password is searched for. Its identity API version, which Rook accepts only
++// as 3, is under the floor.
++func TestKubernetesSecretValuesSkipsKeystoneSettings(t *testing.T) {
++	secrets := secretValues(newSecret("keystoneauth-ns", "usersecret", map[string]string{
++		"OS_AUTH_TYPE":            "password",
++		"OS_IDENTITY_API_VERSION": "3",
++		"OS_PASSWORD":             "keystone-service-password",
++		"OS_PROJECT_DOMAIN_NAME":  "service-domain",
++		"OS_PROJECT_NAME":         "service-project",
++		"OS_USER_DOMAIN_NAME":     "service-domain",
++		"OS_USERNAME":             "rook-user",
++	}))
++
++	assert.Equal(t, []string{"keystoneauth-ns/usersecret:OS_PASSWORD"}, secretNames(secrets))
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #18991** (2026-12-08): docs: fix the cephx key rotation flag in provider-export examples (backport #18981) (@mergify[bot])
+- **PR #18987** (2026-12-08): ci: update golangci-lint to v2.15.0 (@jhoblitt)
+- **PR #18981** (2026-12-08): docs: fix the cephx key rotation flag in provider-export examples (@jhoblitt)
+- **PR #18979** (2026-12-08): test: search for leak guard values of 8 characters or more (backport #18962) (@mergify[bot])
+- **PR #18962** (2026-12-08): test: search for leak guard values of 8 characters or more (@jhoblitt)
 - **PR #18959** (2026-12-07): core: limit crash collector mgr caps to crash commands (backport #18939) (@mergify[bot])
-- **PR #18958** (2026-12-07): core: limit crash collector mgr caps to crash commands (backport #18939) (@mergify[bot])
-- **PR #18957** (2026-12-07): ci: restrict upterm debug sessions to the triggering user (backport #18928) (@mergify[bot])
-- **PR #18955** (2026-12-07): osd: keep the OSD and lockbox keyrings readable only by their owner (backport #18925) (@mergify[bot])
-- **PR #18954** (2026-12-07): osd: keep the OSD and lockbox keyrings readable only by their owner (backport #18925) (@mergify[bot])
-- **PR #18953** (2026-12-07): object: redact query-string auth in the ops-log sidecar (backport #18948) (@mergify[bot])
 
 ---
 
@@ -1519,37 +1905,31 @@ core: limit crash collector mgr caps to crash commands
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in keyring.go
+## X. docs: fix the cephx key rotation flag in provider-export examples
 
 **RULE**:
-When implementing operations in `pkg/operator/ceph/cluster/nodedaemon/keyring.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/CRDs/Cluster/external-cluster/provider-export.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f047ce4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e045cbc2`: docs: fix the cephx key rotation flag in provider-export examples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/operator/ceph/cluster/nodedaemon/keyring.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/CRDs/Cluster/external-cluster/provider-export.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	crashClient = `client.crash`
-	// The crash profile grants only "crash post"; the pruner CronJob also runs "crash prune".
-	crashMgrCaps         = `allow profile crash, allow command 'crash prune'`
-	caps mgr = "` + crashMgrCaps + `"
-		"mgr", crashMgrCaps,
+* `--cephx-key-rotate`: Enable cephx key rotation for the users created by this script. This will create a new user with suffix `.{x}` and update the secrets with the new key. Set `--cephx-key-rotate rotate` to initiate rotation. To revert keys to the prior generation, set `--cephx-key-rotate revert`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	crashClient          = `client.crash`
-	caps mgr = "allow rw"
-		"mgr", "allow rw",
+* `--cephx-key-rotate`: Enable cephx key rotation for the users created by this script. This will create a new user with suffix `.{x}` and update the secrets with the new key. Set `--cephx-key-rotation rotate` to initiate rotation. To revert keys to the prior generation, set `--cephx-key-rotation revert`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f047ce4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e045cbc2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

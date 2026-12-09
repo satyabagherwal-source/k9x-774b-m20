@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T14:58:11.302Z",
+  "last_updated": "2026-12-09T15:16:52.261Z",
   "total_verified_learnings": 9270,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33108,
+  "total_items": 33111,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213756,8 +213756,8 @@
       "slug": "rook-rook",
       "platform": "github",
       "source_url": "https://github.com/rook/rook",
-      "source_version": "4f047ce4",
-      "content_hash": "5af7659e615fb7820ee7750ac798ff190fbddb732d1ad5492878842e56a76629",
+      "source_version": "70540da0",
+      "content_hash": "2076af28012febc3a90c3ecfb41a914eea5b24659aca8a381b5c086e744360e8",
       "dossier_path": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "promoted_rules": [
@@ -213830,6 +213830,11 @@
           "number": 12952,
           "title": "Empirical Invariant Guard in keyring.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13177,
+          "title": "fix the cephx key rotation flag in provider-export examples",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213837,7 +213842,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T16:43:52.649Z",
+      "verified_at": "2026-12-09T15:16:44.251Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213879,10 +213884,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "repository": "rook/rook",
-      "source_version": "4f047ce4",
-      "content_hash": "d7709edb57cd6b0a63ad39b443595ba69322b5afb9d4db7490f21bb771818134",
+      "source_version": "70540da0",
+      "content_hash": "a857cf4410829c9b45acae0672e686be39d2b41a8b36b85b3972f705621719cf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:43:53.798Z"
+      "persisted_at": "2026-12-09T15:16:45.187Z"
     },
     "agent_contract-agent-contract-rook-rook-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-rook-rook-autonomous-specialist-persona",
@@ -213891,10 +213896,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/rook-rook-agent-contract-rook-rook-autonomous-specialist-persona.md",
       "title": "Agent Contract: rook/rook Autonomous Specialist Persona",
       "repository": "rook/rook",
-      "source_version": "4f047ce4",
-      "content_hash": "15038851f600f8f489299038842121f7beb7ff2950ceea3fb57bb8d9e362141e",
+      "source_version": "70540da0",
+      "content_hash": "56ec205d0d0f5875f1ba6ce37c6b78b00be765f28a70e9bb4c0da1f44f232015",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:43:54.090Z"
+      "persisted_at": "2026-12-09T15:16:45.449Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook",
@@ -213903,10 +213908,10 @@
       "relative_path": "08_VERIFICATION/rook-rook-verification-protocol-empirical-defect-shield-for-rook-rook.md",
       "title": "Verification Protocol: Empirical Defect Shield for rook/rook",
       "repository": "rook/rook",
-      "source_version": "4f047ce4",
-      "content_hash": "01a167ca9384f18c0e9ac69052db4eaba5c5f91bf0c1385a4e5511467e98a0e4",
+      "source_version": "70540da0",
+      "content_hash": "0d048c5d3ddcf0af8e20005b1bfd6e2439bdcc52eb03830d712fd7719036cc72",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T16:43:54.351Z"
+      "persisted_at": "2026-12-09T15:16:45.690Z"
     },
     "learn-github-zama-ai-tfhe-rs": {
       "learning_id": "learn-github-zama-ai-tfhe-rs",
@@ -233918,9 +233923,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "37cc23c3c0ff1bd03687fa44b82c393b04b594e746e5dc7090c49b706dd0ee67",
+      "content_hash": "aafdd87d620fc5903ec2e1ba5cc7ac30226ea6a3876836a9bb50ca7171f3c7cc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T09:37:32.278Z"
+      "persisted_at": "2026-12-09T15:16:51.993Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233930,9 +233935,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "890199ccd0fab6273d852859600f0d8ba2cbc0c4e9110159a3d4b58217994554",
+      "content_hash": "863728936a688c3d508d26896289c39600437e28420311c6c88e60fe3da20024",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T09:37:32.710Z"
+      "persisted_at": "2026-12-09T15:16:52.261Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -252942,9 +252947,9 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "5dd5cbf924dfcc43f57c538c992f56383994a9bb18e82ef4de6ba6a27878cdff",
+      "content_hash": "4e105db0134ba8e2c395f6a3becdc2853a29bc85cac794e96ec90e858fc3606b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:44:00.806Z"
+      "persisted_at": "2026-12-09T15:16:50.347Z"
     },
     "agent_contract-agent-contract-rook-rook-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-rook-rook-learnings-autonomous-specialist-persona",
@@ -252954,9 +252959,9 @@
       "title": "Agent Contract: rook-rook-learnings Autonomous Specialist Persona",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9cc410cd331eb99211130bf6605216eb8150aa4ab173f010ffa24aa6c5a7ae8",
+      "content_hash": "e8c113a79316bd61175c3d1bd398fa51c0104e3825500e91d6df77852dad04c2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:44:01.120Z"
+      "persisted_at": "2026-12-09T15:16:50.603Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings",
@@ -252966,9 +252971,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rook-rook-learnings",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0d88c802297e54c6ae602567aafdf96be10d68f3651da4846747eac668c20e6",
+      "content_hash": "ec163f0d72ca6225180563f3f9a92f9f95a9650f58039e2e85f414536735ecce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T16:44:01.379Z"
+      "persisted_at": "2026-12-09T15:16:50.826Z"
     },
     "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
@@ -349491,7 +349496,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF",
       "source_version": "hf-nari-labs-qwen3.8-27b-nariq-gguf",
-      "content_hash": "be820872cf54ffec61c2f1720568298db7df009bf72fdf18525f093bbcf7d25f",
+      "content_hash": "8d9fdccd2656e74fa92ab4183424a627a09861a1cfc9b1b7f5fe1aa7a7ec0f8d",
       "dossier_path": "07_PROJECT_LEARNING/hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings.md",
       "promoted_rules": [],
@@ -349500,7 +349505,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T00:05:33.714Z",
+      "verified_at": "2026-12-09T15:16:34.183Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -349517,9 +349522,9 @@
       "title": "Research & Knowledge Intelligence: nari-labs/Qwen3.8-27B-NariQ-GGUF Core Invariants",
       "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
       "source_version": "hf-nari-labs-qwen3.8-27b-nariq-gguf",
-      "content_hash": "aae4e3e9322e7169c0cc7bfb14502974e73212e4f1c7ae6367412c73f44ff862",
+      "content_hash": "ebe6240fc47d6055d1c92380e62d1c22228340da3b87a371093100d1189a41c5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T00:05:34.316Z"
+      "persisted_at": "2026-12-09T15:16:34.854Z"
     },
     "rule-10252": {
       "learning_id": "rule-10252",
@@ -349555,9 +349560,9 @@
       "title": "Research & Knowledge Intelligence: hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings Core Invariants",
       "repository": "hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "35e60c5458a08db8419b66f47a5d0e63b49c69aca2da898f4fd37a652e48f4f3",
+      "content_hash": "33fc71e72a3a51ab05553e53d7ebf2c3279c4042acb131ba24805e520bddbbea",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T00:05:48.093Z"
+      "persisted_at": "2026-12-09T15:16:49.018Z"
     },
     "rule-10253": {
       "learning_id": "rule-10253",
@@ -451220,13 +451225,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PTIP-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-U7BG-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e41c1200faf438deb7d3199b143a62f7de3353789568ba68e3d799a761be419f",
+      "content_hash": "b821e7078368e1f2daa3553e435c0a4043e4739b6451db26044feb351b35a7e9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T09:37:31.826Z"
+      "persisted_at": "2026-12-09T15:16:51.724Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -461183,6 +461188,44 @@
       "content_hash": "e7b60bb8bc3e93043366dfbd6aa0bf2568258ce4eaa096e3c3fa376967223aa4",
       "domain_letter": "A",
       "persisted_at": "2026-12-09T14:58:09.225Z"
+    },
+    "rule-13177": {
+      "learning_id": "rule-13177",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13177,
+      "title": "fix the cephx key rotation flag in provider-export examples",
+      "source_url": "https://github.com/rook/rook",
+      "source_version": "70540da0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T15:16:44.251Z"
+    },
+    "candidate_directive-fix-the-cephx-key-rotation-flag-in-provider-export-examples": {
+      "item_id": "candidate_directive-fix-the-cephx-key-rotation-flag-in-provider-export-examples",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U221-fix-the-cephx-key-rotation-flag-in-provider-export-examples.md",
+      "title": "fix the cephx key rotation flag in provider-export examples",
+      "repository": "rook/rook",
+      "source_version": "70540da0",
+      "content_hash": "a02710b73722cc67b81667f26a82c9f6ce46ed04ca190e29b144fce5b09bda5f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T15:16:44.909Z"
+    },
+    "candidate_directive-docs-fix-the-cephx-key-rotation-flag-in-provider-export-examples": {
+      "item_id": "candidate_directive-docs-fix-the-cephx-key-rotation-flag-in-provider-export-examples",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U61B-docs-fix-the-cephx-key-rotation-flag-in-provider-export-examples.md",
+      "title": "docs: fix the cephx key rotation flag in provider-export examples",
+      "repository": "rook-rook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6df910a2fda8097d440d386c38e0cd7d5bbff92d859bc0cdcd057a91f6335ebb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T15:16:50.064Z"
     }
   },
   "ai-builder-brain": {

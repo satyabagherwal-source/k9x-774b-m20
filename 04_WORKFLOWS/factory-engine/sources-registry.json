@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T14:57:34.314Z",
-    "lastVerified": "2026-12-09T14:57:34.314Z",
+    "lastChecked": "2026-12-09T15:16:48.478Z",
+    "lastVerified": "2026-12-09T15:16:48.478Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-09T14:21:35.980Z",
+    "lastChecked": "2026-12-09T15:16:46.199Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-09T14:21:35.980Z"
+    "lastVerified": "2026-12-09T15:16:46.200Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -579,8 +579,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T07:56:36.032Z",
-    "lastVerified": "2026-12-09T07:56:36.032Z",
+    "lastChecked": "2026-12-09T15:16:40.701Z",
+    "lastVerified": "2026-12-09T15:16:40.701Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -2190,9 +2190,9 @@
   "danilowoz-react-content-loader": {
     "name": "react-content-loader",
     "officialUrl": "https://github.com/danilowoz/react-content-loader",
-    "lastChecked": "2026-12-06T15:02:11.347Z",
+    "lastChecked": "2026-12-09T15:16:35.861Z",
     "revisionIdentifier": "c8a6b6c6",
-    "lastVerified": "2026-12-06T15:02:11.347Z"
+    "lastVerified": "2026-12-09T15:16:35.861Z"
   },
   "chaos-mesh-chaos-mesh": {
     "name": "chaos-mesh",
@@ -2232,9 +2232,9 @@
   "oceanbase-oceanbase": {
     "name": "oceanbase",
     "officialUrl": "https://github.com/oceanbase/oceanbase",
-    "lastChecked": "2026-12-08T14:47:09.095Z",
+    "lastChecked": "2026-12-09T15:16:43.222Z",
     "revisionIdentifier": "d375c6d7",
-    "lastVerified": "2026-12-08T14:47:09.095Z"
+    "lastVerified": "2026-12-09T15:16:43.222Z"
   },
   "hf-ashmotv-h3-style-transfer-lora": {
     "name": "Ashmotv/H3-Style-Transfer-LoRA",
@@ -3595,9 +3595,9 @@
   "sigoden-aichat": {
     "name": "aichat",
     "officialUrl": "https://github.com/sigoden/aichat",
-    "lastChecked": "2026-12-08T04:28:39.436Z",
+    "lastChecked": "2026-12-09T15:16:30.728Z",
     "revisionIdentifier": "82976d34",
-    "lastVerified": "2026-12-08T04:28:39.436Z"
+    "lastVerified": "2026-12-09T15:16:30.728Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -6705,14 +6705,14 @@
     "officialUrl": "https://github.com/rook/rook",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T16:43:51.199Z",
-    "lastVerified": "2026-12-08T16:43:51.199Z",
+    "lastChecked": "2026-12-09T15:16:43.010Z",
+    "lastVerified": "2026-12-09T15:16:43.010Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rook-rook",
-    "contentHash": "5af7659e615fb7820ee7750ac798ff190fbddb732d1ad5492878842e56a76629",
+    "contentHash": "2076af28012febc3a90c3ecfb41a914eea5b24659aca8a381b5c086e744360e8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -15727,12 +15727,12 @@
     "officialUrl": "https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T00:05:33.229Z",
-    "lastVerified": "2026-12-05T00:05:33.229Z",
+    "lastChecked": "2026-12-09T15:16:33.613Z",
+    "lastVerified": "2026-12-09T15:16:33.613Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
-    "contentHash": "be820872cf54ffec61c2f1720568298db7df009bf72fdf18525f093bbcf7d25f",
+    "contentHash": "8d9fdccd2656e74fa92ab4183424a627a09861a1cfc9b1b7f5fe1aa7a7ec0f8d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

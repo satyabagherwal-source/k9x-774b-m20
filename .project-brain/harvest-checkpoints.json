@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T14:57:30.671Z",
+  "last_updated": "2026-12-09T15:16:44.589Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9066,14 +9066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rook-rook",
-      "content_hash": "5af7659e615fb7820ee7750ac798ff190fbddb732d1ad5492878842e56a76629",
-      "verified_at": "2026-12-08T16:43:53.022Z",
+      "content_hash": "2076af28012febc3a90c3ecfb41a914eea5b24659aca8a381b5c086e744360e8",
+      "verified_at": "2026-12-09T15:16:44.588Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T16:43:53.022Z"
+      "last_updated": "2026-12-09T15:16:44.588Z"
     },
     "genkit-ai/genkit": {
       "repository": "genkit-ai/genkit",
@@ -20121,14 +20121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
-      "content_hash": "be820872cf54ffec61c2f1720568298db7df009bf72fdf18525f093bbcf7d25f",
-      "verified_at": "2026-12-05T00:05:34.052Z",
+      "content_hash": "8d9fdccd2656e74fa92ab4183424a627a09861a1cfc9b1b7f5fe1aa7a7ec0f8d",
+      "verified_at": "2026-12-09T15:16:34.552Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T00:05:34.052Z"
+      "last_updated": "2026-12-09T15:16:34.552Z"
     },
     "NihilDigit/piko": {
       "repository": "NihilDigit/piko",

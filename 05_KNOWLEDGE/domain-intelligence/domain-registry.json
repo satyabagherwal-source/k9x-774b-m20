@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T14:58:10.996Z",
+  "last_updated": "2026-12-09T15:16:51.993Z",
   "total_records": 3720,
   "domains": {
     "A": {
@@ -11560,8 +11560,8 @@
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "d7709edb57cd6b0a63ad39b443595ba69322b5afb9d4db7490f21bb771818134",
-      "created_at": "2026-12-08T16:43:53.798Z"
+      "content_hash": "a857cf4410829c9b45acae0672e686be39d2b41a8b36b85b3972f705621719cf",
+      "created_at": "2026-12-09T15:16:45.187Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants",
@@ -16511,8 +16511,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "37cc23c3c0ff1bd03687fa44b82c393b04b594e746e5dc7090c49b706dd0ee67",
-      "created_at": "2026-12-09T09:37:32.278Z"
+      "content_hash": "aafdd87d620fc5903ec2e1ba5cc7ac30226ea6a3876836a9bb50ca7171f3c7cc",
+      "created_at": "2026-12-09T15:16:51.993Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -21141,8 +21141,8 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-learnings-architecture-intelligence-rook-rook-learnings-core-invariant.md",
       "repository": "rook-rook-learnings",
-      "content_hash": "5dd5cbf924dfcc43f57c538c992f56383994a9bb18e82ef4de6ba6a27878cdff",
-      "created_at": "2026-12-08T16:44:00.806Z"
+      "content_hash": "4e105db0134ba8e2c395f6a3becdc2853a29bc85cac794e96ec90e858fc3606b",
+      "created_at": "2026-12-09T15:16:50.347Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-",
@@ -43418,8 +43418,8 @@
       "title": "Research & Knowledge Intelligence: nari-labs/Qwen3.8-27B-NariQ-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nari-labs-qwen3-8-27b-nariq-gguf-research-knowledge-intelligence-nari-labs-qw.md",
       "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
-      "content_hash": "aae4e3e9322e7169c0cc7bfb14502974e73212e4f1c7ae6367412c73f44ff862",
-      "created_at": "2026-12-05T00:05:34.316Z"
+      "content_hash": "ebe6240fc47d6055d1c92380e62d1c22228340da3b87a371093100d1189a41c5",
+      "created_at": "2026-12-09T15:16:34.854Z"
     },
     "DOM-D-07A2BC67": {
       "record_id": "DOM-D-07A2BC67",
@@ -43469,8 +43469,8 @@
       "title": "Research & Knowledge Intelligence: hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nari-labs-qwen3-8-27b-nariq-gguf-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings",
-      "content_hash": "35e60c5458a08db8419b66f47a5d0e63b49c69aca2da898f4fd37a652e48f4f3",
-      "created_at": "2026-12-05T00:05:48.093Z"
+      "content_hash": "33fc71e72a3a51ab05553e53d7ebf2c3279c4042acb131ba24805e520bddbbea",
+      "created_at": "2026-12-09T15:16:49.018Z"
     },
     "domain_intelligence-research-knowledge-intelligence-gluesql-gluesql-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-gluesql-gluesql-core-invariants",
