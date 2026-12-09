@@ -4,22 +4,22 @@
 {
   "source_repository": "EL4CTEO/fast-anything",
   "source_url": "https://github.com/EL4CTEO/fast-anything",
-  "source_version": "0b51d12b",
+  "source_version": "7e3b8dbd",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T15:24:16.905Z",
+  "timestamp": "2026-12-09T04:09:14.467Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-el4cteo-fast-anything",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `0b51d12b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T15:24:16.905Z`  
+> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `7e3b8dbd`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T04:09:14.467Z`  
 > **Learning ID**: `learn-github-el4cteo-fast-anything`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `EL4CTEO/fast-anything` (Commit: `0b51d12b`)
+- **Target Repository**: `EL4CTEO/fast-anything` (Commit: `7e3b8dbd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T15:24:14.971Z  
+> **Harvest Timestamp**: 2026-12-09T04:09:13.185Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6921 stars
+- **Stars / Engagement**: 7070 stars
 
 ---
 
@@ -301,6 +301,19 @@ pub struct Micro {
     pub clock_ns: f64,
 }
 
+/// Whether the project has a .fast/state.json that can't be read or parsed.
+pub fn unreadable(root: &Path) -> bool {
+    fs::read(util::absolute(root).join(".fast").join("state.json"))
+        .is_ok_and(|bytes| serde_json::from_slice::<State>(&bytes).is_err())
+}
+
+/// What opening a project does about a state.json that can't be parsed.
+#[derive(PartialEq)]
+enum Unreadable {
+    Fail,
+    MoveAside,
+}
+
 pub struct Ctx {
     pub root: PathBuf,
     pub fast: PathBuf,
@@ -315,6 +328,16 @@ impl Ctx {
     }
 
     pub fn open(root: &Path) -> Result<Ctx> {
+        Ctx::open_as(root, Unreadable::Fail)
+    }
+
+    /// [`Ctx::open`], except that a state.json that can't be parsed (cut short, merge conflict markers) is
+    /// moved aside to state.json.bad and replaced by an empty state, for the command that writes a new one anyway.
+    pub fn open_or_reset(root: &Path) -> Result<Ctx> {
+        Ctx::open_as(root, Unreadable::MoveAside)
+    }
+
+    fn open_as(root: &Path, on_bad: Unreadable) -> Result<Ctx> {
         let root = util::absolute(root);
         ensure!(root.is_dir(), "{} isn't a folder", root.display());
         let fast = root.join(".fast");
@@ -325,43 +348,14 @@ impl Ctx {
         }
         let path = fast.join("state.json");
         let state = if path.exists() {
-            serde_json::from_str(&fs::read_to_string(&path)?).context("reading .fast/state.json")?
-        } else {
-            State { version: 1, ..State::default() }
-        };
-        Ok(Ctx { root, fast, state })
-    }
-
-    pub fn save(&self) -> Result<()> {
-        let tmp = self.fast.join("state.json.tmp");
-        fs::write(&tmp, serde_json::to_string_pretty(&self.state)?)?;
-        fs::rename(&tmp, self.fast.join("state.json")).context("saving .fast/state.json")
-    }
-
-    pub fn runtime(&self) -> Result<&str> {
-        self.state.runtime.as_deref().context("no scan yet: run  fast-anything scan -- python your_app.py  (or node)")
-    }
-
-    pub fn lib_dir(&self) -> PathBuf {
-        self.fast.join("lib")
-    }
-
-    pub fn crate_dir(&self, port: &Port) -> PathBuf {
-        self.root.join(port.crate_dir.replace('/', std::path::MAIN_SEPARATOR_STR))
-    }
-
-    /// Recorded calls of the port kept out of its crate folder, so the agent writing it never sees them.
-    pub fn holdout(&self, port: &Port) -> PathBuf {
-        let name = Path::new(&port.crate_dir).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-        self.fast.join("holdout").join(format!("{name}.jsonl"))
-    }
-
-    /// How many recorded calls of the port are held out.
-    pub fn held_out(&self, port: &Port) -> usize {
-        util::count_lines(&self.holdout(port))
-    }
-
-    pub fn base_dir(&
+            match serde_json::from_slice(&fs::read(&path).context("reading .fast/state.json")?) {
+                Ok(state) => state,
+                Err(e) if on_bad == Unreadable::MoveAside => {
+                    let bad = fast.join("state.json.bad");
+                    fs::rename(&path, &bad)
+                        .with_context(|| format!("moving the unreadable {} aside", path.display()))?;
+                    crate::ui::notice(format!(
+                        "{} can't be read ({e}); it was moved to {} and this scan starts from an em
 ```
 
 ### Core Architecture Module: `src/util.rs`
@@ -373,6 +367,7 @@ use std::ffi::OsString;
 use std::io::Read;
 use std::path::{Component, Path, PathBuf};
 use std::process::{Command, Output, Stdio};
+use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 pub fn absolute(p: &Path) -> PathBuf {
@@ -422,6 +417,13 @@ pub fn forward_slashes(p: &Path) -> String {
 /// A name safe for Rust crates and Python modules.
 pub fn slug(id: &str) -> String {
     id.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' }).collect()
+}
+
+/// Eight hex digits that follow `text` exactly (FNV-1a, folded to 32 bits). `slug` folds case and punctuation
+/// together, so names made from it alone can collide: this tells the originals apart.
+pub fn tag(text: &str) -> String {
+    let h = text.bytes().fold(0xcbf2_9ce4_8422_2325_u64, |h, b| (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3));
+    format!("{:08x}", (h ^ (h >> 32)) & 0xffff_ffff)
 }
 
 /// Strict and reserved Rust 2024 keywords that are valid after `r#`.
@@ -493,16 +495,23 @@ pub fn output_stopping(
         .stderr(Stdio::piped())
         .spawn()
         .with_context(|| format!("couldn't start {what} ({})", cmd.get_program().to_string_lossy()))?;
-    fn drain<R: Read + Send + 'static>(r: Option<R>) -> std::thread::JoinHandle<Vec<u8>> {
+    /// Copies what `r` yields into `sink` as it arrives, so a reader still blocked later has left what it got.
+    fn drain<R: Read + Send + 'static>(r: Option<R>, sink: Arc<Mutex<Vec<u8>>>) -> std::thread::JoinHandle<()> {
         std::thread::spawn(move || {
-            let mut buf = Vec::new();
-            if let Some(mut r) = r {
-                let _ = r.read_to_end(&mut buf);
+            let Some(mut r) = r else { return };
+            let mut chunk = [0u8; 8192];
+            loop {
+                match r.read(&mut chunk) {
+                    Ok(0) => break,
+                    Ok(n) => sink.lock().unwrap_or_else(PoisonError::into_inner).extend_from_slice(&chunk[..n]),
+                    Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
+                    Err(_) => break,
+                }
             }
-            buf
         })
     }
-    let (stdout, stderr) = (drain(child.stdout.take()), drain(child.stderr.take()));
+    let (out_buf, err_buf) = (Arc::new(Mutex::new(Vec::new())), Arc::new(Mutex::new(Vec::new())));
+    let readers = [drain(child.stdout.take(), out_buf.clone()), drain(child.stderr.take(), err_buf.clone())];
     let started = Instant::now();
     let mut asked: Option<(Instant, bool)> = None;
     let status = loop {
@@ -519,9 +528,19 @@ pub fn output_stopping(
         }
         std::thread::sleep(Duration::from_millis(50));
     };
-    let out = Output { status, stdout: stdout.join().unwrap_or_default(), stderr: stderr.join().unwrap_or_default() };
+    // A grandchild that inherited the pipes keeps them open after the app is gone, and its output isn't the app's:
+    // wait a moment for the rest of what the app wrote, then take what there is and let the readers go.
+    let until = Instant::now() + PIPE_GRACE;
+    while readers.iter().any(|r| !r.is_finished()) && Instant::now() < until {
+        std::thread::sleep(Duration::from_millis(10));
+    }
+    let take = |buf: &Mutex<Vec<u8>>| std::mem::take(&mut *buf.lock().unwrap_or_else(PoisonError::into_inner));
+    let out = Output { status, stdout: take(&out_buf), stderr: take(&err_buf) };
     Ok((out, asked.is_some()))
 }
+
+/// How long output_stopping waits for the pipes to close once the app has ended.
+const PIPE_GRACE: Duration = Duration::from_secs(2);
 
 /// Ask a process to close the way a user would. False if it can't be asked (a console app on Windows).
 fn ask_to_close(pid: u32, signal: &str) -> bool {
@@ -591,50 +610,6 @@ pub fn civil_date(days: i64) -> (i64, u32, u32) {
     let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
     let mp = (5 * doy + 2) / 153;
     let (day, month) = (doy - (153 * mp + 2) / 5 + 1, if mp < 10 { mp + 3 } else { mp - 9 });
-    (yoe + era * 400 + i64::from(month <= 2), month as u32, day as u32)
-}
-
-/// Today's date in UTC, e.g. "2026-11-26"; None if the clock is before 1970.
-pub fn today() -> Option<String> {
-    now_utc().map(|t| t[..10].to_string())
-}
-
-/// The time in UTC, e.g. "2026-11-26T18:40:00Z"; None if the clock is before 1970.
-pub fn now_utc() -> Option<String> {
-    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).ok()?.as_secs();
-    Some(utc(secs))
-}
-
-fn utc(secs: u64) -> String {
-    let (y, m, d) = civil_date((secs / 86_400) as i64);
-    let t = secs % 86_400;
-    format!("{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z", t / 3600, t / 60 % 60, t % 60)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_search_path_entry_with_the_separator_is_named_in_the_error() {
-        let sep = if cfg!(windows) { ';' } else { ':' };
-        let ok = join_search_path([PathBuf::from("a"), PathBuf::from("b")]).unwrap();
-        assert_eq!(std::env::split_paths(&ok).count(), 2);
-        let err = join_search_path([PathBuf::from("a"), PathBuf::from(format!("x{sep}y"))]).unwrap_err().to_string();
-        assert!(err.contains(&format!("x{sep}y")) && err.contains("can't go on a search path"), "{err}");
-    }
-
-    #[test]
-    fn relative_paths() {
-        let r = relative(Path::new("/a/b/c"), Path::new("/a/.fast/lib"));
-        assert_eq!(forward_slashes(&r), "../../.fast/lib");
-        assert_eq!(forward_slashes(&relative(Path::new("/a"), Path::new("/a/x"))), "x");
-    }
-
-    #[test]
-    fn formatting() {
-        assert_eq!(thousands(1234567), "1,234,567");
-        assert_eq!(th
 ```
 
 ### Core Architecture Module: `examples/cuda-host/device.rs`
@@ -995,413 +970,1035 @@ func findDuplicates(names []string, maxDistance int) [][2]int {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c024b577` (2026-12-05)
-**Commit Message**: fix(agent): run Codex with --sandbox workspace-write (#206)
+### Incident Patch 1: `e9bbf15b` (2026-12-07)
+**Commit Message**: Fix overload picks, port name collisions, pipe-held scans, agent diagnostics and unreadable state
 
-Codex removed `--full-auto` from `codex exec` in 0.147.0, so the codex
-preset failed before the agent ran. `--sandbox workspace-write` is the
-replacement that Codex's deprecation warning named.
+- port/go: among overloads that share an id, pick the one worth porting (then a
+  portable one) instead of the first listed; rank() lists it first so the
+  backends' lookup by id finds the same function; an overload that calls its
+  sibling now covers it (compare indices, not ids); go ports each id once.
+- New ports get a folder and extension name ending in a tag of their exact id,
+  so ids that slug alike (work/Work, a_b.f/a.b_f) no longer overwrite each
+  other; existing ports keep their names. Ports whose bridge files are named
+  from the slug of the id (Java, Kotlin, C#, PHP, Go, C family) bail on a clash.
+- output_stopping: drain the pipes into shared buffers and give a lingering
+  grandchild at most 2s after the app ends, so scan --duration no longer waits
+  for it.
+- agent: send the prompt from a thread so an agent that exits first is reported
+  by its exit status, and read the log lossily so a console code page tail shows.
+- state: an unparseable state.json says how to recover, scan moves it aside to
+  state.json.bad, clean --all still resets, and a state without the scan comm
 
-**File**: `src/agent.rs` (modified, +3/-2)
+**File**: `CHANGELOG.md` (modified, +8/-0)
 ```diff
-@@ -17,7 +17,8 @@ pub fn argv(spec: &str) -> Vec<String> {
-             "--allowedTools",
-             "Read Edit Write Glob Grep Bash(cargo check:*) Bash(cargo build:*) Bash(cargo test:*) Bash(cargo fmt:*)",
-         ],
--        "codex" => &["codex", "exec", "--full-auto", "-"],
-+        // `codex exec` dropped `--full-auto` in 0.147; `--sandbox workspace-write` is what it meant.
-+        "codex" => &["codex", "exec", "--sandbox", "workspace-write", "-"],
-         _ => &[],
-     };
-     if preset.is_empty() {
-@@ -71,7 +72,7 @@ mod tests {
-     #[test]
-     fn presets_and_custom() {
-         assert_eq!(super::argv("claude")[0], "claude");
--        assert_eq!(super::argv("codex"), ["codex", "exec", "--full-auto", "-"]);
-+        assert_eq!(super::argv("codex"), ["codex", "exec", "--sandbox", "workspace-write", "-"]);
-         assert_eq!(super::argv("aider --yes"), ["aider", "--yes"]);
-     }
- }
+@@ -1,5 +1,13 @@
+ # Changelog
+ 
++## Unreleased
++
++- `port` and `go` pick, among overloads that share an id, the one worth porting instead of the first listed (a delegating `work(n)` over the hot `work(n, mod)`); an overload that calls its sibling now covers it, and `go` ports each id once.
++- New ports get a folder and extension name that end in a short tag of their exact id, so ids that differ only by case or punctuation (`work` and `Work`, `a_b.f` and `a.b_f`) no longer overwrite each other's crate, recordings and library. Existing ports keep their names. Java, Kotlin, C#, PHP, Go and C-family ports whose bridge files would still collide say so instead of overwriting.
++- `scan --duration` no longer waits for a helper process the app left running that still holds its output pipes: it returns about two seconds after the app ends.
++- `--agent`: the log tail is shown even when the agent wrote it in the console's code page, and an agent that exits before reading its prompt is reported by its exit status instead of a broken pipe.
++- A `.fast/state.json` that can't be parsed now says how to recover; `scan` moves it aside to `state.json.bad` and starts over, and `clean --all` removes `.fast`. A state without the scan command no longer panics `port`.
++
+ ## 1.8.0
+ 
+ - `scan`: a function is marked "port it" only when its own code (plus the helpers a port would cover) takes at least 2% of the run. Functions whose time is in callees or I/O now say "time is in callees/I/O" instead of "port it".
 ```
 
----
-
-### Incident Patch 2: `f738fdc5` (2026-12-06)
-**Commit Message**: fix(scaffold): escape non-rawable and Rust 2024 keywords in generated identifiers
-
-**File**: `src/native.rs` (modified, +14/-7)
+**File**: `src/agent.rs` (modified, +50/-6)
 ```diff
-@@ -38,13 +38,7 @@ pub struct Flavor {
- 
- pub fn snake(name: &str) -> String {
-     let s: String = name.chars().map(|c| if c.is_ascii_alphanumeric() || c == '_' { c } else { '_' }).collect();
--    match s.as_str() {
--        "type" | "match" | "fn" | "ref" | "move" | "loop" | "mod" | "use" | "impl" | "self" | "box" | "gen" | "in"
--        | "where" | "trait" | "struct" | "enum" | "crate" | "super" | "unsafe" | "async" | "await" | "dyn" => {
--            format!("r#{s}")
--        }
--        _ => s,
+@@ -53,18 +53,31 @@ pub fn run(spec: &str, dir: &Path, prompt: &str, log_path: &Path) -> Result<()>
+         other => other,
+     }
+     .with_context(|| format!("couldn't start the agent ({}); is it installed and on PATH?", argv[0]))?;
+-    if let Some(mut stdin) = child.stdin.take() {
+-        stdin.write_all(prompt.as_bytes())?;
 -    }
-+    util::rust_ident(&s)
- }
- 
- /// How NaN and infinity travel in the JSON: the tag, then the names for NaN, +inf and -inf.
-@@ -815,4 +809,17 @@ mod tests {
-             assert_eq!(serde_json::to_string(&write(-0.0_f64)).unwrap(), "-0.0");
-         }
-     }
-+
-+    #[test]
-+    fn snake_produces_valid_rust_2024_identifiers() {
-+        for kw in ["self", "super", "crate", "Self"] {
-+            let id = snake(kw);
-+            assert_eq!(id, format!("{kw}_"), "{kw} cannot be a raw identifier in Rust");
-+        }
-+        for kw in ["type", "for", "const", "let", "mut", "return", "final", "override", "abstract", "become", "try"] {
-+            assert_eq!(snake(kw), format!("r#{kw}"), "{kw} must be raw-escaped");
-+        }
-+        assert_eq!(snake("_"), "__");
-+        assert_eq!(snake("1st"), "_1st");
-+    }
- }
-```
-
-**File**: `src/node.rs` (modified, +7/-9)
-```diff
-@@ -5,7 +5,7 @@ use crate::backend::{self, Profile, Recording};
- use crate::hotspot::Hotspot;
- use crate::python::DISABLE_ENV;
- use crate::state::{Ctx, Port, Verify};
--use crate::util::{combined, forward_slashes, output, relative, slug, tail};
-+use crate::util::{combined, forward_slashes, output, relative, rust_ident, slug, tail};
- use anyhow::{Context, Result, bail, ensure};
- use serde_json::{Value, json};
- use std::fs;
-@@ -379,14 +379,7 @@ fn snake(name: &str) -> String {
-             s.push(c);
-         }
-     }
--    match s.as_str() {
--        "type" | "match" | "fn" | "ref" | "move" | "loop" | "mod" | "use" | "impl" | "trait" | "struct" | "enum"
--        | "where" | "mut" | "self" | "super" | "crate" | "box" | "gen" | "dyn" | "unsafe" | "extern" | "pub" | "as"
--        | "in" => {
--            format!("r#{s}")
--        }
--        _ => s,
--    }
-+    rust_ident(&s)
- }
- 
- pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
-@@ -2506,6 +2499,11 @@ assert.ok(!same([Number.MAX_VALUE, Infinity], [Number.MAX_VALUE, Number.MAX_VALU
-         assert!(is_node("node") && is_node("/usr/bin/node") && is_node("C:\\nodejs\\node.exe") && !is_node("python"));
-         assert_eq!(snake("editDistance"), "edit_distance");
-         assert_eq!(snake("type"), "r#type");
-+        assert_eq!(snake("self"), "self_");
-+        assert_eq!(snake("super"), "super_");
-+        assert_eq!(snake("crate"), "crate_");
-+        assert_eq!(snake("final"), "r#final");
-+        assert_eq!(snake("$"), "__");
-     }
- 
-     #[test]
-```
-
-**File**: `src/python.rs` (modified, +27/-11)
-```diff
-@@ -4,7 +4,7 @@
- use crate::backend::{self, Profile, Recording};
- use crate::hotspot::Hotspot;
- use crate::state::{Ctx, Port, Verify};
--use crate::util::{combined, forward_slashes, output, relative, tail};
-+use crate::util::{combined, forward_slashes, output, relative, rust_ident, tail};
- use anyhow::{Context, Result, bail, ensure};
- use serde_json::{Value, json};
- use std::fs;
-@@ -472,15 +472,8 @@ fn split_top(s: &str) -> Vec<String> {
-     out
- }
- 
--const RUST_KEYWORDS: &[&str] = &[
--    "as", "async", "await", "box", "break", "const", "continue", "crate", "do", "dyn", "else", "enum", "extern",
--    "false", "final", "fn", "for", "gen", "if", "impl", "in", "let", "loop", "macro", "match", "mod", "move", "mut",
--    "override", "priv", "pub", "ref", "return", "static", "struct", "trait", "true", "try", "type", "typeof", "unsafe",
--    "unsized", "use", "virtual", "where", "while", "yield",
--];
--
- fn ident(name: &str) -> String {
--    if RUST_KEYWORDS.contains(&name) { format!("r#{name}") } else { name.to_string() }
-+    rust_ident(name)
- }
- 
- /// Unescape a single Python string literal (as emitted by `ast.unparse`, e.g. `'\\n'`, `"don't"`).
-@@ -723,14 +716,20 @@ pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
-     if ret.contains("PyTuple") {
-         params.insert(0, "py: Python<'_>".into());
-     }
-+    let func = ident(&hs.name);
-+    let pyfunction = if func.strip_prefix("r#").unwrap_or(&func) == hs.name {
-+        "#[pyfunction]".to_string()
-+    } else {
-+        format!("#[pyfunction(name = {:?})]", hs.name)
-+    };
-     format!(
-         "//! Rust port of {id} ({file}:{line}), generated by fast-anything.\n\
-          //! Replace the todo!() with a faithful, fast port. TASK.md has the original and real calls.\n\
-          //! Check it with:  fast-anything verify {id}\n\n\
-          use pyo3::prelude::*;\n\
-          {types}\n\
-          {structs}\
--         #[pyfunction]\n\
-+         {pyfunction}\n\
-          {signature}\
-          #[allow(unused_variables)]\n\
-          fn {func}({params}) -> PyResult<{ret}> {{\n    todo!(\"port {id}\")\n}}\n\n\
-@@ -739,7 +738,6 @@ pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
-         id = port.id,
-         file = hs.file,
-         line = hs.line,
--        func = ident(&hs.name),
-         params = params.join(", "),
-         ext = port.ext,
-         types = match (hs.params.iter().any(|p| p.splat), hs.params.iter().any(|p| p.kwsplat),) {
-@@ -1966,6 +1964,24 @@ sys.exit(1 if fails else 0)
- 
-         let v: Value = serde_json::from_str(r#"{"$obj": ["geo", "Point", [["x", 1.5], ["type", "a"]]]}"#).unwrap();
-         assert_eq!(py_value(&v), r#"Point(x=1.5, type="a")"#);
-+
-+        // Non-rawable Rust keywords (crate, self, super, Self) must not emit invalid r#crate / r#self.
-+        let mut kw_hs = Hotspot {
-+            name: "crate".into(),
-+            params: vec![
-+                Param { name: "super".into(), annotation: Some("str".into()), ..Param::default() },
-+                Param { name: "rec".into(), annotation: Some("Rec".into()), ..Param::default() },
-+            ],
-+            returns: Some("int".into()),
-+            ..Hotspot::default()
-+        };
-+        kw_hs.records.insert("Rec".into(), vec![field("crate", "int"), field("self", "str")]);
-+        let kw_lib = lib_rs(&kw_hs, &port());
-+        assert!(kw_lib.contains("#[pyfunction(name = \"crate\")]"), "{kw_lib}");
-+        assert!(kw_lib.contains("fn crate_(super_: &str, rec: Rec) -> PyResult<i64>"), "{kw_lib}");
-+        assert!(kw_lib.contains("#[pyo3(attribute(\"crate\"))]\n    crate_: i64,"), "{kw_lib}");
-+        assert!(kw_lib.contains("#[pyo3(attribute(\"self\"))]\n    self_: String,"), "{kw_lib}");
-+        assert!(!kw_lib.contains("r#crate") && !kw_lib.contains("r#self") && !kw_lib.contains("r#super"), "{kw_lib}");
-     }
- 
-     #[test]
-```
-
-**File**: `src/util.rs` (modified, +70/-0)
-```diff
-@@ -40,6 +40,32 @@ pub fn slug(id: &str) -> String {
-     id.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' }).collect()
- }
- 
-+/// Strict and reserved Rust 2024 keywords that are valid after `r#`.
-+const RAWABLE_KEYWORDS: &[&str] = &[
-+    "abstract", "as", "async", "await", "become", "box", "break", "const", "continue", "do", "dyn", "else", "enum",
-+    "extern", "false", "final", "fn", "for", "gen", "if", "impl", "in", "let", "loop", "macro", "match", "mod", "move",
-+    "mut", "override", "priv", "pub", "ref", "return", "static", "struct", "trait", "true", "try", "type", "typeof",
-+    "unsafe", "unsized", "use", "virtual", "where", "while", "yield",
-+];
-+
-+/// Escape a sanitized ASCII identifier so it is a valid Rust 2024 identifier.
-+/// `crate`, `self`, `super`, and `Self` cannot be raw identifiers (`r#...`), so they take a trailing `_`.
-+pub fn rust_ident(s: &str) -> String {
-+    if s.is_empty() {
-+        "_arg".into()
-+    } else if s == "_" {
-+        "__".into()
-+    } else if s.starts_with(|c: char| c.is_ascii_digit()) {
-+        format!("_{s}")
-+    } else if matches!(s, "crate" | "self" | "super" | "Self") {
-+        format!("{s}_")
-+    } else if RAWABLE_KEYWORDS.contains(&s) {
-+        format!("r#{s}")
-+    } else {
-+        s.to_string()
++    // From a thread: an agent that never reads its stdin, or has already exited, mustn't leave us stuck or
++    // hide why it exited behind a broken pipe.
++    let sender = child.stdin.take().map(|mut stdin| {
++        let prompt = prompt.to_owned();
++        std::thread::spawn(move || stdin.write_all(prompt.as_bytes()))
++    });
+     let status = child.wait()?;
+-    let text = fs::read_to_string(log_path).unwrap_or_default();
++    // one still writing is left alone: something else may hold the agent's stdin open
++    let sent = sender.filter(|t| t.is_finished()).and_then(|t| t.join().ok());
+     ensure!(
+         status.success(),
+         "the agent exited with {status}. Log: {}\n{}",
+         log_path.display(),
+-        crate::util::tail(&text, 15)
++        log_tail(log_path, 15)
+     );
+-    Ok(())
++    match sent {
++        Some(Err(e)) if e.kind() != ErrorKind::BrokenPipe => Err(e).context("couldn't hand the task to the agent"),
++        _ => Ok(()),
 +    }
 +}
 +
- /// Non-blank lines in a file, 0 if it can't be read.
- pub fn count_lines(path: &Path) -> usize {
-     std::fs::read_to_string(path).map(|t| t.lines().filter(|l| !l.trim().is_empty()).count()).unwrap_or(0)
-@@ -239,4 +265,48 @@ mod tests {
-         assert_eq!(utc(20_783 * 86_400 + 18 * 3600 + 40 * 60 + 5), "2026-11-26T18:40:05Z");
-         assert!(now_utc().unwrap().starts_with(&today));
++/// The last `n` lines of the agent's log. A console writes the machine's own code page (the OEM one on
++/// Windows), which isn't UTF-8: the log is read as bytes, with what doesn't decode shown as �.
++fn log_tail(path: &Path, n: usize) -> String {
++    crate::util::tail(&String::from_utf8_lossy(&fs::read(path).unwrap_or_default()), n)
+ }
+ 
+ #[cfg(test)]
+@@ -75,4 +88,35 @@ mod tests {
+         assert_eq!(super::argv("codex"), ["codex", "exec", "--sandbox", "workspace-write", "-"]);
+         assert_eq!(super::argv("aider --yes"), ["aider", "--yes"]);
      }
 +
-+    #[test]
-+    fn rust_ident_compiles_for_all_rust_2024_keywords() {
-+        assert_eq!(rust_ident("crate"), "crate_");
-+        assert_eq!(rust_ident("self"), "self_");
-+        assert_eq!(rust_ident("super"), "super_");
-+        assert_eq!(rust_ident("Self"), "Self_");
-+        assert_eq!(rust_ident("_"), "__");
-+        assert_eq!(rust_ident("1st"), "_1st");
-+        assert_eq!(rust_ident(""), "_arg");
-+        assert_eq!(rust_ident("normal"), "normal");
-+        assert_eq!(rust_ident("type"), "r#type");
-+        assert_eq!(rust_ident("gen"), "r#gen");
++    fn temp(name: &str) -> std::path::PathBuf {
++        let dir = std::env::temp_dir().join(format!("fa-agent-{name}-{}", std::process::id()));
++        let _ = std::fs::remove_dir_all(&dir);
++        std::fs::create_dir_all(&dir).unwrap();
++        dir
++    }
 +
-+        // Compile every keyword (both rawable and non-rawable) as a fn name and param under Rust 2024.
-+        let mut src = String::from("#![allow(non_snake_case, unused_variables, dead_code)]\n");
-+        for (i, kw) in
-+            RAWABLE_KEYWORDS.iter().copied().chain(["crate", "self", "super", "Self", "_", "1st", ""]).enumerate()
-+        {
-+            let id = rust_ident(kw);
-+            src.push_str(&format!("pub fn f_{i}({id}: i64) -> i64 {{ {id} }}\n"));
-+            if !kw.is_empty() && kw != "_" && kw != "1st" {
-+                src.push_str(&format!("pub mod m_{i} {{ pub fn {id}() {{}} }}\n"));
-+            }
-+        }
-+        let mut child = Command::new("rustc")
-+            .args(["--edition=2024", "--crate-type=lib", "--emit=metadata", "-o"])
-+            .arg(std::env::temp_dir().join(format!("fa-rust-ident-{}.rmeta", std::process::id())))
-+            .arg("-")
-+            .stdin(Stdio::piped())
-+            .stdout(Stdio::piped())
-+            .stderr(Stdio::piped())
-+            .spawn()
-+            .expect("rustc must run");
-+        use std::io::Write;
-+        child.stdin.take().unwrap().write_all(src.as_bytes()).unwrap();
-+        let out = child.wait_with_output().unwrap();
-+        let _ = std::fs::remove_file(std::env::temp_dir().join(format!("fa-rust-ident-{}.rmeta", std::process::id())));
-+        assert!(
-+            out.status.success(),
-+            "rustc rejected generated identifiers:\n{}",
-+            String::from_utf8_lossy(&out.stderr)
-+        );
++    #[test]
++    fn a_log_in_the_consoles_code_page_still_shows_its_tail() {
++        let dir = temp("log");
++        let log = dir.join("agent.log");
++        // "non è riconosciuto" in Windows-1252 and CP850: the è is not UTF-8
++        std::fs::write(&log, b"first\nnon \xe8 riconosciuto come comando\n").unwrap();
++        let tail = super::log_tail(&log, 1);
++        assert!(tail.starts_with("non ") && tail.ends_with(" riconosciuto come comando"), "{tail}");
++        assert_eq!(super::log_tail(&dir.join("missing.log"), 15), "");
++        let _ = std::fs::remove_dir_all(dir);
++    }
++
++    #[test]
++    fn an_agent_that_exits_without_reading_its_prompt_is_reported_by_its_exit() {
++        let dir = temp("exit");
++        // bigger than a pipe holds, so the write can't just land in the buffer
++        let prompt = "x".repeat(1 << 20);
++        let spec = if cfg!(windows) { "cmd /C exit 3" } else { "false" };
++        let err = super::run(spec, &dir, &prompt, &dir.join("agent.log")).unwrap_err().to_string();
++        assert!(err.starts_with("the agent exited with"), "{err}");
++        assert!(err.contains("agent.log"), "{err}");
++        let _ = std::fs::remove_dir_all(dir);
 +    }
  }
 ```
 
----
-
-### Incident Patch 3: `77933c60` (2026-12-05)
-**Commit Message**: fix(cfamily): record declaration start so Allman and multiline signatures keep line and source
-
-**File**: `src/cfamily.rs` (modified, +81/-11)
+**File**: `src/backend.rs` (modified, +9/-0)
 ```diff
-@@ -322,6 +322,7 @@ struct CFunc {
-     class: Option<String>,
-     is_static: bool,
-     template: bool,
-+    decl_start: usize,
-     body_open: usize,
-     body_close: usize,
-     params: Vec<Param>,
-@@ -433,7 +434,10 @@ fn parse(src: &str) -> Vec<CFunc> {
-                     stack.push(Scope::Other);
-                     continue;
-                 }
--                let head = text[stmt..i].trim();
-+                let raw_head = &text[stmt..i];
-+                let head = raw_head.trim_start();
-+                let decl_start = stmt + (raw_head.len() - head.len());
-+                let head = head.trim_end();
-                 let w: Vec<&str> = words(head).collect();
-                 let scope = if w.first() == Some(&"namespace") {
-                     Scope::Namespace(w.get(1).map(|s| s.to_string()).unwrap_or_default())
-@@ -449,7 +453,7 @@ fn parse(src: &str) -> Vec<CFunc> {
-                     } else {
-                         Scope::Class(w.get(k + 1).map(|s| s.to_string()).unwrap_or_default())
-                     }
--                } else if let Some(f) = function_head(head, i, &stack) {
-+                } else if let Some(f) = function_head(head, decl_start, i, &stack) {
-                     found.push(f);
-                     Scope::Body(found.len() - 1)
-                 } else {
-@@ -480,7 +484,7 @@ fn parse(src: &str) -> Vec<CFunc> {
-     found
+@@ -129,6 +129,15 @@ impl Lang {
+         )
+     }
+ 
++    /// Writes bridge files or classes next to the original source whose names come from `util::slug` of the
++    /// port's id, so ids that slug alike would overwrite each other's.
++    pub fn names_bridge_by_slug(self) -> bool {
++        matches!(
++            self,
++            Lang::Java | Lang::Kotlin | Lang::CSharp | Lang::Php | Lang::Go | Lang::C | Lang::Cpp | Lang::Cuda
++        )
++    }
++
+     pub fn label(self) -> &'static str {
+         match self {
+             Lang::Python => "Python",
+```
+
+**File**: `src/hotspot.rs` (modified, +75/-1)
+```diff
+@@ -71,6 +71,18 @@ impl Hotspot {
+         self.portable() && self.covered_by.is_none() && self.share >= WORTH_IT && !self.in_callees()
+     }
+ 
++    /// How good a pick this is among overloads, which share an id: 0 the one worth porting, 1 one that can be
++    /// ported, 2 neither.
++    pub fn pick_order(&self) -> u8 {
++        if self.worth_it() {
++            0
++        } else if self.portable() {
++            1
++        } else {
++            2
++        }
++    }
++
+     /// Most of the time is in calls this function makes that a port can't take along (a database,
+     /// the network, a library), not in its own body.
+     pub fn in_callees(&self) -> bool {
+@@ -255,7 +267,7 @@ pub fn rank(mut list: Vec<Hotspot>, wall: f64) -> Vec<Hotspot> {
+                 .filter(|&j| {
+                     let g = &list[j];
+                     g.portable()
+-                        && g.id != h.id
++                        && j != i
+                         && g.share >= 0.9 * h.share
+                         && g.calls.iter().any(|c| helper_indices(&list, g, c).contains(&i))
+                 })
+@@ -285,9 +297,28 @@ pub fn rank(mut list: Vec<Hotspot>, wall: f64) -> Vec<Hotspot> {
+         }
+     }
+     list.sort_by(|a, b| b.score.total_cmp(&a.score).then(b.share.total_cmp(&a.share)));
++    best_overload_first(&mut list);
+     list
  }
  
--fn function_head(head: &str, brace: usize, stack: &[Scope]) -> Option<CFunc> {
-+fn function_head(head: &str, decl_start: usize, brace: usize, stack: &[Scope]) -> Option<CFunc> {
-     let hb = head.as_bytes();
-     let close = head.rfind(')')?;
-     let after = &head[close + 1..];
-@@ -520,6 +524,7 @@ fn function_head(head: &str, brace: usize, stack: &[Scope]) -> Option<CFunc> {
-         class,
-         is_static,
-         template,
-+        decl_start,
-         body_open: brace,
-         body_close: 0,
-         params: parse_params(&head[open + 1..close]),
-@@ -829,11 +834,7 @@ fn describe(ctx: &Ctx, b: &Build, lang: Lang) -> Result<Vec<Described>> {
-         for f in &funcs {
-             let body = &text[f.body_open + 1..f.body_close];
-             let (blockers, warnings, calls) = blockers(f, body, cpp, &funcs);
--            // the declaration starts at the line of its return type
--            let decl_start = src[..f.body_open]
--                .rfind(&f.ret.split_whitespace().next().unwrap_or(&f.name).to_string())
--                .unwrap_or(f.body_open);
--            let line = line_of(&src, decl_start.min(f.body_open));
-+            let line = line_of(&src, f.decl_start);
-             let mut qual: Vec<String> = f.namespaces.iter().filter(|n| !n.is_empty()).cloned().collect();
-             qual.extend(f.class.clone());
-             qual.push(f.name.clone());
-@@ -850,9 +851,7 @@ fn describe(ctx: &Ctx, b: &Build, lang: Lang) -> Result<Vec<Described>> {
-                 warnings,
-                 params: f.params.clone(),
-                 returns: Some(f.ret.clone()),
--                source: src[src[..f.body_open].rfind(['\n', ';', '}']).map(|i| i + 1).unwrap_or(0)..=f.body_close]
--                    .trim()
--                    .replace('\r', ""),
-+                source: src[f.decl_start..=f.body_close].trim().replace('\r', ""),
-                 calls,
-                 owner: f.class.clone(),
-                 ..Hotspot::default()
-@@ -2504,6 +2503,77 @@ mod tests {
-         forced.unwrap();
++/// Overloads share an id, and whatever looks a function up by id takes the first one listed. So among
++/// functions with the same id, the one worth porting (else one that can be ported) takes the earliest of
++/// their places; the rest of the order stays.
++fn best_overload_first(list: &mut [Hotspot]) {
++    let mut places: std::collections::HashMap<&str, Vec<usize>> = std::collections::HashMap::new();
++    for (i, h) in list.iter().enumerate() {
++        places.entry(h.id.as_str()).or_default().push(i);
++    }
++    let shared: Vec<Vec<usize>> = places.into_values().filter(|p| p.len() > 1).collect();
++    for places in shared {
++        let mut group: Vec<Hotspot> = places.iter().map(|&i| std::mem::take(&mut list[i])).collect();
++        group.sort_by_key(Hotspot::pick_order);
++        for (&i, h) in places.iter().zip(group) {
++            list[i] = h;
++        }
++    }
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -656,4 +687,47 @@ mod tests {
+             assert!(!by_id(&ranked, "m.outer").portable(), "{called}");
+         }
+     }
++
++    #[test]
++    fn overloads_share_an_id_and_the_one_worth_porting_comes_first() {
++        // work(n) hands over to the loop in work(n, mod): all the time is in its callee, so the delegator
++        // takes the bigger share and would list first
++        let overload = |line: u32, cumtime: f64, tottime: f64| Hotspot {
++            line,
++            file: "App.java".into(),
++            tottime,
++            ..hs("work", Some("App"), cumtime, 1.0, false)
++        };
++        let ranked = rank(vec![overload(2, 9.9, 0.0), overload(6, 9.5, 9.5)], 10.0);
++        assert!(ranked.iter().all(|h| h.id == "App.work"));
++        assert_eq!((ranked[0].line, ranked[1].line), (6, 2));
++        assert!(ranked[0].worth_it() && !ranked[1].worth_it() && ranked[1].in_callees());
++        assert_eq!(ranked.iter().map(Hotspot::pick_order).collect::<Vec<_>>(), [0, 1]);
++        // the order of the rest doesn't change
++        let other = Hotspot { file: "App.java".into(), ..hs("scan", Some("App"), 9.7, 1.0, false) };
++        let ranked = rank(vec![overload(2, 9.9, 0.0), other, overload(6, 9.5, 9.5)], 10.0);
++        assert_eq!(
++            ranked.iter().map(|h| (h.id.as_str(), h.line)).collect::<Vec<_>>(),
++            [("App.work", 6), ("App.scan", 0), ("App.work", 2)]
++        );
++    }
++
++    #[test]
++    fn an_overload_that_calls_its_sibling_covers_it() {
++        // C++: f(int x) { return f(x, 7); }, and the loop is in f(int x, int m)
++        let overload = |line: u32, cumtime: f64, tottime: f64, calls: &[&str]| Hotspot {
++            line,
++            file: "main.cpp".into(),
++            tottime,
++            ..calling(hs("f", Some("main"), cumtime, 1.0, false), calls)
++        };
++        let ranked = rank(vec![overload(3, 9.0, 9.0, &[]), overload(8, 9.5, 0.1, &["f"])], 10.0);
++        assert_eq!(ranked[0].line, 8, "the outer one is the one to port");
++        assert!(ranked[0].worth_it() && ranked[0].covered_by.is_none());
++        assert_eq!(ranked[1].covered_by.as_deref(), Some("main.f"));
++        assert!((ranked[0].own_share.unwrap() - 0.91).abs() < 1e-9, "{:?}", ranked[0].own_share);
++        // a function never covers itself
++        let ranked = rank(vec![overload(8, 9.5, 9.5, &["f"])], 10.0);
++        assert!(ranked[0].worth_it() && ranked[0].covered_by.is_none());
++    }
+ }
+```
+
+**File**: `src/pipeline.rs` (modified, +172/-11)
+```diff
+@@ -55,7 +55,8 @@ pub fn scan_with(
+         !(calibrate && duration.is_some()),
+         "--calibrate times the app until it exits, so it can't be used with --duration"
+     );
+-    let mut ctx = Ctx::open(root)?;
++    // a scan writes a new state anyway, so one that can't be read is no reason to stop it
++    let mut ctx = Ctx::open_or_reset(root)?;
+     let command = match crate::python::unwrap_env_runner(&command, |argv| env_runner_output(&ctx.root, argv))? {
+         Some(unwrapped) => {
+             ui::step(format!("{} runs {}", ui::bold(command[..2].join(" ")), ui::bold(&unwrapped[0])));
+@@ -203,15 +204,40 @@ fn pick<'a>(hotspots: &'a [Hotspot], id: Option<&str>) -> Result<&'a Hotspot> {
+             .find(|h| h.worth_it())
+             .context("no function worth porting in the last scan (see  fast-anything status  for why)");
+     };
+-    if let Some(h) = hotspots.iter().find(|h| h.id == id) {
++    // overloads share an id: the one worth porting, else one that can be ported, else the first listed
++    if let Some(h) = hotspots.iter().filter(|h| h.id == id).min_by_key(|h| h.pick_order()) {
+         return Ok(h);
+     }
+     let hits: Vec<&Hotspot> = hotspots.iter().filter(|h| h.name == id || h.qualname == id).collect();
+-    match hits.as_slice() {
+-        [one] => Ok(one),
+-        [] => bail!("{id} wasn't in the last scan; run  fast-anything scan -- ...  again, or check the name"),
+-        many => bail!("{id} is ambiguous: {}", many.iter().map(|h| h.id.as_str()).collect::<Vec<_>>().join(", ")),
++    let mut ids: Vec<&str> = Vec::new();
++    for h in &hits {
++        if !ids.contains(&h.id.as_str()) {
++            ids.push(&h.id);
++        }
++    }
++    match (hits.iter().copied().min_by_key(|h| h.pick_order()), ids.len()) {
++        (Some(h), 1) => Ok(h),
++        (None, _) => bail!("{id} wasn't in the last scan; run  fast-anything scan -- ...  again, or check the name"),
++        _ => bail!("{id} is ambiguous: {}", ids.join(", ")),
++    }
++}
++
++/// The folder (relative to the project) and the extension name of a port that doesn't exist yet. Both end in
++/// a tag of the exact id: a name made from the id alone can't tell `work` from `Work` (one folder on Windows
++/// and macOS) or `a_b.f` from `a.b_f`, and two ports would then overwrite each other.
++fn new_port_names(id: &str) -> (String, String) {
++    let tag = util::tag(id);
++    (format!(".fast/ports/{}-{tag}", id.replace([':', '/', '\\'], ".")), format!("fa_{}_{tag}", util::slug(id)))
++}
++
++/// The other port whose bridge files `id` would overwrite: some languages name them from the slug of the id,
++/// which folds case and punctuation together.
++fn bridge_clash<'a>(ctx: &'a Ctx, id: &str, lang: Lang) -> Option<&'a Port> {
++    if !lang.names_bridge_by_slug() {
++        return None;
+     }
++    let slug = util::slug(id);
++    ctx.state.ports.values().find(|p| p.id != id && p.lang == lang && util::slug(&p.id) == slug)
+ }
+ 
+ #[derive(Serialize)]
+@@ -234,8 +260,20 @@ pub fn port(root: &Path, id: Option<&str>, samples: usize) -> Result<PortOut> {
+     if !hs.portable() {
+         bail!("{} can't be ported yet: {}", hs.id, hs.blockers.join("; "));
+     }
++    if let Some(other) = bridge_clash(&ctx, &hs.id, lang) {
++        bail!(
++            "{} would overwrite the bridge files of {}: {} names them from the id with case and punctuation ignored. Port only one of the two",
++            hs.id,
++            other.id,
++            lang.label()
++        );
++    }
+     let module = hs.module.clone().unwrap_or_default();
+-    let crate_rel = format!(".fast/ports/{}", hs.id.replace([':', '/', '\\'], "."));
++    // a port that already exists keeps its names; a new one gets names no other id can share
++    let (crate_rel, ext) = match ctx.state.ports.get(&hs.id) {
++        Some(p) => (p.crate_dir.clone(), p.ext.clone()),
++        None => new_port_names(&hs.id),
++    };
+     let dir = ctx.root.join(&crate_rel);
+     fs::create_dir_all(&dir)?;
+ 
+@@ -271,7 +309,7 @@ pub fn port(root: &Path, id: Option<&str>, samples: usize) -> Result<PortOut> {
+         file: hs.file.clone(),
+         module,
+         func: hs.name.clone(),
+-        ext: format!("fa_{}", util::slug(&hs.id)),
++        ext,
+         crate_dir: crate_rel,
+         recorded: rec.kept,
+         calls_seen: rec.calls,
+@@ -524,7 +562,15 @@ pub fn clean(root: &Path, all: bool) -> Result<()> {
+     }
+ 
+     if all {
+-        let disabled = disable_all(root)?;
++        // without a readable state there's no telling which ports are switched on
++        let disabled = if crate::state::unreadable(root) {
++            ui::notice(
++                ".fast/state.json can't be read, so ports that are switched on can't be switched back: if one was, remove its  >>> fast-anything  block from your source file",
++            );
++            Vec::new()
++        } else {
++            disable_all(root)?
++        };
+         for id in disabled {
+             ui::ok(format!("{} is back to the original code", ui::bold(&
+```
+
+**File**: `src/state.rs` (modified, +102/-2)
+```diff
+@@ -199,6 +199,19 @@ pub struct Micro {
+     pub clock_ns: f64,
+ }
+ 
++/// Whether the project has a .fast/state.json that can't be read or parsed.
++pub fn unreadable(root: &Path) -> bool {
++    fs::read(util::absolute(root).join(".fast").join("state.json"))
++        .is_ok_and(|bytes| serde_json::from_slice::<State>(&bytes).is_err())
++}
++
++/// What opening a project does about a state.json that can't be parsed.
++#[derive(PartialEq)]
++enum Unreadable {
++    Fail,
++    MoveAside,
++}
++
+ pub struct Ctx {
+     pub root: PathBuf,
+     pub fast: PathBuf,
+@@ -213,6 +226,16 @@ impl Ctx {
+     }
+ 
+     pub fn open(root: &Path) -> Result<Ctx> {
++        Ctx::open_as(root, Unreadable::Fail)
++    }
++
++    /// [`Ctx::open`], except that a state.json that can't be parsed (cut short, merge conflict markers) is
++    /// moved aside to state.json.bad and replaced by an empty state, for the command that writes a new one anyway.
++    pub fn open_or_reset(root: &Path) -> Result<Ctx> {
++        Ctx::open_as(root, Unreadable::MoveAside)
++    }
++
++    fn open_as(root: &Path, on_bad: Unreadable) -> Result<Ctx> {
+         let root = util::absolute(root);
+         ensure!(root.is_dir(), "{} isn't a folder", root.display());
+         let fast = root.join(".fast");
+@@ -223,7 +246,25 @@ impl Ctx {
+         }
+         let path = fast.join("state.json");
+         let state = if path.exists() {
+-            serde_json::from_str(&fs::read_to_string(&path)?).context("reading .fast/state.json")?
++            match serde_json::from_slice(&fs::read(&path).context("reading .fast/state.json")?) {
++                Ok(state) => state,
++                Err(e) if on_bad == Unreadable::MoveAside => {
++                    let bad = fast.join("state.json.bad");
++                    fs::rename(&path, &bad)
++                        .with_context(|| format!("moving the unreadable {} aside", path.display()))?;
++                    crate::ui::notice(format!(
++                        "{} can't be read ({e}); it was moved to {} and this scan starts from an empty state. Ports under .fast/ports are kept, but no longer listed",
++                        path.display(),
++                        bad.display()
++                    ));
++                    State { version: 1, ..State::default() }
++                }
++                Err(e) => {
++                    return Err(e).context(
++                        "reading .fast/state.json (it can't be parsed: run  fast-anything scan -- ...  to start over, which keeps the old file as state.json.bad, or delete it)",
++                    );
++                }
++            }
+         } else {
+             State { version: 1, ..State::default() }
+         };
+@@ -236,8 +277,14 @@ impl Ctx {
+         fs::rename(&tmp, self.fast.join("state.json")).context("saving .fast/state.json")
+     }
+ 
++    /// The interpreter or compiler of the last scan. A state without the command of that scan counts as no
++    /// scan: the commands that run the app again slice it.
+     pub fn runtime(&self) -> Result<&str> {
+-        self.state.runtime.as_deref().context("no scan yet: run  fast-anything scan -- python your_app.py  (or node)")
++        self.state
++            .runtime
++            .as_deref()
++            .filter(|_| !self.state.command.is_empty())
++            .context("no scan yet: run  fast-anything scan -- python your_app.py  (or node)")
+     }
+ 
+     pub fn lib_dir(&self) -> PathBuf {
+@@ -293,6 +340,59 @@ impl Ctx {
+ mod tests {
+     use super::*;
+ 
++    fn project_with_state(name: &str, state: &[u8]) -> PathBuf {
++        let root = std::env::temp_dir().join(format!("fa-state-{name}-{}", std::process::id()));
++        let _ = fs::remove_dir_all(&root);
++        fs::create_dir_all(root.join(".fast")).unwrap();
++        fs::write(root.join(".fast/state.json"), state).unwrap();
++        root
++    }
++
++    #[test]
++    fn a_state_that_cant_be_read_says_what_to_do_and_scan_starts_over() {
++        let cases: [(&str, &[u8]); 3] = [
++            ("cut", br#"{ "version": 1, "#),
++            ("conflict", b"<<<<<<< HEAD\n{}\n=======\n{}\n>>>>>>> x\n"),
++            ("bytes", b"\xff\xfe{"),
++        ];
++        for (name, bytes) in cases {
++            let root = project_with_state(name, bytes);
++            assert!(unreadable(&root), "{name}");
++            let err = format!("{:#}", Ctx::open(&root).err().expect("a state that can't be parsed"));
++            assert!(err.contains(".fast/state.json") && err.contains("fast-anything scan"), "{name}: {err}");
++            assert_eq!(fs::read(root.join(".fast/state.json")).unwrap(), bytes, "open leaves the file alone");
++
++            let ctx = Ctx::open_or_reset(&root).unwrap();
++            assert!(ctx.state.command.is_empty() && ctx.state.ports.is_empty() && ctx.state.version == 1);
++            assert_eq!(fs::read(root.join(".fast/state.json.bad")).unwrap(), bytes, "{name}: kept for the user");
++            assert!(!root.join(".fast/state.json").exists() && !unreadable(&root));
++           
+```
+
+**File**: `src/util.rs` (modified, +95/-7)
+```diff
+@@ -5,6 +5,7 @@ use std::ffi::OsString;
+ use std::io::Read;
+ use std::path::{Component, Path, PathBuf};
+ use std::process::{Command, Output, Stdio};
++use std::sync::{Arc, Mutex, PoisonError};
+ use std::time::{Duration, Instant};
+ 
+ pub fn absolute(p: &Path) -> PathBuf {
+@@ -56,6 +57,13 @@ pub fn slug(id: &str) -> String {
+     id.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' }).collect()
+ }
+ 
++/// Eight hex digits that follow `text` exactly (FNV-1a, folded to 32 bits). `slug` folds case and punctuation
++/// together, so names made from it alone can collide: this tells the originals apart.
++pub fn tag(text: &str) -> String {
++    let h = text.bytes().fold(0xcbf2_9ce4_8422_2325_u64, |h, b| (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3));
++    format!("{:08x}", (h ^ (h >> 32)) & 0xffff_ffff)
++}
++
+ /// Strict and reserved Rust 2024 keywords that are valid after `r#`.
+ const RAWABLE_KEYWORDS: &[&str] = &[
+     "abstract", "as", "async", "await", "become", "box", "break", "const", "continue", "do", "dyn", "else", "enum",
+@@ -125,16 +133,23 @@ pub fn output_stopping(
+         .stderr(Stdio::piped())
+         .spawn()
+         .with_context(|| format!("couldn't start {what} ({})", cmd.get_program().to_string_lossy()))?;
+-    fn drain<R: Read + Send + 'static>(r: Option<R>) -> std::thread::JoinHandle<Vec<u8>> {
++    /// Copies what `r` yields into `sink` as it arrives, so a reader still blocked later has left what it got.
++    fn drain<R: Read + Send + 'static>(r: Option<R>, sink: Arc<Mutex<Vec<u8>>>) -> std::thread::JoinHandle<()> {
+         std::thread::spawn(move || {
+-            let mut buf = Vec::new();
+-            if let Some(mut r) = r {
+-                let _ = r.read_to_end(&mut buf);
++            let Some(mut r) = r else { return };
++            let mut chunk = [0u8; 8192];
++            loop {
++                match r.read(&mut chunk) {
++                    Ok(0) => break,
++                    Ok(n) => sink.lock().unwrap_or_else(PoisonError::into_inner).extend_from_slice(&chunk[..n]),
++                    Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
++                    Err(_) => break,
++                }
+             }
+-            buf
+         })
+     }
+-    let (stdout, stderr) = (drain(child.stdout.take()), drain(child.stderr.take()));
++    let (out_buf, err_buf) = (Arc::new(Mutex::new(Vec::new())), Arc::new(Mutex::new(Vec::new())));
++    let readers = [drain(child.stdout.take(), out_buf.clone()), drain(child.stderr.take(), err_buf.clone())];
+     let started = Instant::now();
+     let mut asked: Option<(Instant, bool)> = None;
+     let status = loop {
+@@ -151,10 +166,20 @@ pub fn output_stopping(
+         }
+         std::thread::sleep(Duration::from_millis(50));
+     };
+-    let out = Output { status, stdout: stdout.join().unwrap_or_default(), stderr: stderr.join().unwrap_or_default() };
++    // A grandchild that inherited the pipes keeps them open after the app is gone, and its output isn't the app's:
++    // wait a moment for the rest of what the app wrote, then take what there is and let the readers go.
++    let until = Instant::now() + PIPE_GRACE;
++    while readers.iter().any(|r| !r.is_finished()) && Instant::now() < until {
++        std::thread::sleep(Duration::from_millis(10));
++    }
++    let take = |buf: &Mutex<Vec<u8>>| std::mem::take(&mut *buf.lock().unwrap_or_else(PoisonError::into_inner));
++    let out = Output { status, stdout: take(&out_buf), stderr: take(&err_buf) };
+     Ok((out, asked.is_some()))
+ }
+ 
++/// How long output_stopping waits for the pipes to close once the app has ended.
++const PIPE_GRACE: Duration = Duration::from_secs(2);
++
+ /// Ask a process to close the way a user would. False if it can't be asked (a console app on Windows).
+ fn ask_to_close(pid: u32, signal: &str) -> bool {
+     let flag = format!("-{signal}");
+@@ -256,6 +281,69 @@ mod tests {
+         assert!(err.contains(&format!("x{sep}y")) && err.contains("can't go on a search path"), "{err}");
      }
  
 +    #[test]
-+    fn describe_preserves_multiline_and_allman_signatures() {
-+        let dir = std::env::temp_dir().join(format!("fa-cfamily-desc-{}", std::process::id()));
-+        let _ = fs::remove_dir_all(&dir);
-+        fs::create_dir_all(&dir).unwrap();
-+        let c_src = concat!(
-+            "#include <stddef.h>\n",
-+            "// leading comment\n",
-+            "long count(const int *xs, size_t n, int max)\n",
-+            "{\n",
-+            "    return (long) n + max;\n",
-+            "}\n\n",
-+            "int weighted_sum(\n",
-+            "    const int *xs,\n",
-+            "    size_t n,\n",
-+            "    int weight\n",
-+            ") {\n",
-+            "    return weight;\n",
-+            "}\n\n",
-+            "int *first_ptr(int *xs)\n",
-+            "{\n",
-+            "    return xs;\n",
-+            "}\n\n",
-+            "int inline_ok(int a) { return a + 1; }\n",
-+        );
-+        let cpp_src = concat!(
-+            "#include <utility>\n",
-+            "std::pair<int, int> make_pair_fn(\n",
-+            "    int a,\n",
-+            "    int b\n",
-+            ")\n",
-+            "{\n",
-+            "    return {a, b};\n",
-+            "}\n",
-+        );
-+        fs::write(dir.join("demo.c"), c_src).unwrap();
-+        fs::write(dir.join("demo.cpp"), cpp_src).unwrap();
++    fn a_grandchild_holding_the_pipes_does_not_hold_up_the_result() {
++        // the app prints and exits, but leaves a process behind that inherited its stdout and stderr
++        let mut cmd = if cfg!(windows) {
++            let mut c = Command::new("cmd");
++            c.args(["/C", "echo hi & start /B ping -n 20 127.0.0.1 > nul"]);
++            c
++        } else {
++            let mut c = Command::new("sh");
++            c.args(["-c", "echo hi; sleep 20 &"]);
++            c
++        };
++        let started = Instant::now();
++        let (out, stopped) = output_stopping(
++            &mut cmd,
++            "the test app",
++            Some(Duration::from_secs(60)),
++            Duration::from_secs(1),
++            "TERM",
++            || true,
++        )
++        .unwrap();
++        assert!(started.elapsed() < Duration::from_secs(15), "waited for the grandchild: {:?}", started.elapsed());
++        assert!(!stopped && out.status.success());
+
+```
+
+---
+
+### Incident Patch 2: `b26b549e` (2026-12-07)
+**Commit Message**: Python backend: stop verify hanging on derived inputs, keep recording from breaking apps, fix scaffold types
+
+- verify: calls to the original on made-up edge/smaller inputs run under a watchdog (call_limited, built on
+  stop_after); an input it never returns on (`while n:` with n = -1) is skipped as a TimeoutError instead of
+  hanging verify forever. stop_after now joins its timer so `fired` is settled.
+- resolve and the env-runner query read the interpreter path as UTF-8 even when a Windows pipe is in the ANSI
+  code page (PYTHONUTF8/PYTHONIOENCODING for resolve, -X utf8 for `uv run`/`poetry run`).
+- Recorder.wrap never lets an encoding failure reach the app (RecursionError, unset dataclass field, lone
+  surrogate); Recorder.write drops a case that isn't valid JSON instead of losing every recording.
+- NumPy float scalars write NaN/inf as {"$float": ...}, so recordings stay valid JSON and the mutation check
+  no longer trips on nan != nan.
+- Scaffold: a returned dict is a PyDict (insertion order kept), a bytearray parameter is Cow<[u8]>, set/dict
+  keys that are f64 fall back to PyAny; bytearray is recorded and replayed as a bytearray; `same` checks dict
+  key order.
+- Decorated fu
+
+**File**: `src/python.rs` (modified, +347/-23)
+```diff
+@@ -51,7 +51,8 @@ pub fn unwrap_env_runner(command: &[String], query: impl Fn(&[&str]) -> Result<S
+         _ => {}
+     }
+     let mut ask = command[..2].iter().map(String::as_str).collect::<Vec<_>>();
+-    ask.extend(["python", "-c", "import sys; print(sys.executable)"]);
++    // -X utf8: a piped stdout is in the ANSI code page on Windows, and the path is read back as UTF-8
++    ask.extend(["python", "-X", "utf8", "-c", "import sys; print(sys.executable)"]);
+     let exe = query(&ask)?.trim().to_string();
+     ensure!(!exe.is_empty(), "{shown} didn't say which python it uses");
+     Ok(Some(std::iter::once(exe).chain(rest.iter().cloned()).collect()))
+@@ -115,7 +116,8 @@ pub fn resolve(program: &str, args: &[String], root: &Path) -> Result<String> {
+         cmd.arg(sel);
+     }
+     let out = output(
+-        cmd.args(["-c", "import sys; print(sys.executable); print(*sys.version_info[:2])"]).current_dir(root),
++        utf8_output(cmd.args(["-c", "import sys; print(sys.executable); print(*sys.version_info[:2])"]))
++            .current_dir(root),
+         "python",
+     )?;
+     ensure!(out.status.success(), "{program} failed:\n{}", tail(&combined(&out), 5));
+@@ -148,18 +150,17 @@ pub fn bench_command(ctx: &Ctx, python: &str) -> Result<(String, Vec<String>)> {
+     Ok((python.to_string(), args.to_vec()))
+ }
+ 
++/// Make Python write UTF-8 to a pipe: on Windows (before Python 3.15) that is the ANSI code page, which
++/// mangles a path like `C:\Users\Dánièle\venv` once it's read back as UTF-8.
++fn utf8_output(cmd: &mut Command) -> &mut Command {
++    cmd.env("PYTHONIOENCODING", "utf-8").env("PYTHONUTF8", "1")
++}
 +
-+        let ctx = Ctx::open(&dir).unwrap();
-+        let c_desc = describe(&ctx, &Build::parse(&["cc".into(), "demo.c".into()]).unwrap(), Lang::C).unwrap();
-+        fn by<'a>(items: &'a [Described], name: &str) -> &'a Hotspot {
-+            &item
+ fn helper_command(ctx: &Ctx, python: &str, runner: &Path, mode: &str, job_path: &Path, app_args: &[String]) -> Command {
+     let app_args = strip_launcher_selector(ctx, app_args);
+     let mut cmd = Command::new(python);
+-    cmd.arg(runner)
+-        .arg(mode)
+-        .arg(job_path)
+-        .arg("--")
+-        .args(app_args)
+-        .current_dir(&ctx.root)
+-        .env("PYTHONIOENCODING", "utf-8")
+-        .env("PYTHONUTF8", "1")
+-        .stdin(Stdio::null());
++    cmd.arg(runner).arg(mode).arg(job_path).arg("--").args(app_args).current_dir(&ctx.root).stdin(Stdio::null());
++    utf8_output(&mut cmd);
+     cmd
+ }
+ 
+@@ -328,7 +329,8 @@ fn rust_type_at(
+         "bytes" if owned => "Vec<u8>".into(),
+         "bytes" => "&[u8]".into(),
+         "bytearray" if owned => "Vec<u8>".into(),
+-        "bytearray" => "&[u8]".into(),
++        // PyO3's &[u8] only takes bytes; a Cow borrows those and copies a bytearray
++        "bytearray" => "std::borrow::Cow<'_, [u8]>".into(),
+         "None" if owned => "()".into(),
+         _ => {
+             if let Some(t) = known(a) {
+@@ -363,14 +365,24 @@ fn rust_type_at(
+                 if kv.len() != 2 {
+                     return None;
+                 }
+-                format!(
+-                    "std::collections::HashMap<{}, {}>",
+-                    rust_type_in(&kv[0], true, known)?,
+-                    rust_type_at(&kv[1], true, returned, known)?
+-                )
++                let key = rust_type_in(&kv[0], true, known)?;
++                let value = rust_type_at(&kv[1], true, returned, known)?;
++                if key.contains("f64") {
++                    return None; // f64 is neither Eq nor Hash: no HashMap key
++                }
++                if returned {
++                    // a HashMap would come back in a random order; a dict keeps the order it was built in
++                    "Py<pyo3::types::PyDict>".into()
++                } else {
++                    format!("std::collections::HashMap<{key}, {value}>")
++                }
+             } else {
+                 let x = inner(&["set", "Set", "frozenset"])?;
+-                format!("std::collections::HashSet<{}>", rust_type_in(x, true, known)?)
++                let elem = rust_type_in(x, true, known)?;
++                if elem.contains("f64") {
++                    return None; // f64 is neither Eq nor Hash: no HashSet element
++                }
++                format!("std::collections::HashSet<{elem}>")
+             }
+         }
+     })
+@@ -734,7 +746,7 @@ pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
+         .as_deref()
+         .and_then(|a| rust_type_at(a, true, true, &|_| None))
+         .unwrap_or_else(|| "Py<PyAny>".into());
+-    if ret.contains("PyTuple") {
++    if ret.contains("PyTuple") || ret.contains("PyDict") {
+         params.insert(0, "py: Python<'_>".into());
+     }
+     let func = ident(&hs.name);
+@@ -819,6 +831,9 @@ fn py_value(v: &Value) -> String {
+             Some((tag, Value::String(s))) if tag == "$bytes" => {
+                 format!("__import__('base64').b64decode({s:?})")
+             }
++            Some((tag, Value::String(s))) if tag == "$bytearray" => {
++                format!("bytearray(__import__('base64').b64decode({s:?}))")
++            }
+             Some((tag, Value::String(s))) if tag == "$float" => format!("float({s:?})"),
+    
+```
+
+**File**: `src/python/runner.py` (modified, +120/-30)
+```diff
+@@ -92,27 +92,44 @@ def enc_numpy(v):
+             raise Unsupported("ndarray over 1 MiB")
+         return {"$ndarray": [v.dtype.str, list(v.shape), base64.b64encode(v.tobytes()).decode("ascii")]}
+     if isinstance(v, np.generic) and v.dtype.kind in ARRAY_KINDS:
+-        return {"$npscalar": [v.dtype.str, v.item()]}
++        # through enc(): JSON has no NaN or infinity, a float scalar writes them as {"$float": ...}
++        return {"$npscalar": [v.dtype.str, enc(v.item())]}
+     raise Unsupported(type(v).__name__)
+ 
+ 
+ def enc(v):
+     if type(v).__module__ == "numpy" and "numpy" in sys.modules:
+         return enc_numpy(v)
+-    if v is None or isinstance(v, (bool, int, str)):
++    if isinstance(v, str):
++        if not v.isascii():
++            try:
++                v.encode("utf-8")
++            except UnicodeEncodeError:  # os.fsdecode and surrogateescape leave lone surrogates in a str
++                raise Unsupported("str with lone surrogates") from None
++        return v
++    if v is None or isinstance(v, (bool, int)):
+         return v
+     fields = record_fields(v)
+     if fields is not None:  # before tuple: a NamedTuple is one
+         cls = type(v)
+-        return {"$obj": [cls.__module__, cls.__qualname__, [[f, enc(getattr(v, f))] for f in fields]]}
++        items = []
++        for f in fields:
++            try:
++                x = getattr(v, f)
++            except AttributeError:  # a field=init=False that was never set
++                raise Unsupported("dataclass with an unset field") from None
++            items.append([f, enc(x)])
++        return {"$obj": [cls.__module__, cls.__qualname__, items]}
+     if isinstance(v, float):
+         return v if math.isfinite(v) else {"$float": repr(v)}
+     if isinstance(v, list):
+         return [enc(x) for x in v]
+     if isinstance(v, tuple):
+         return {"$tuple": [enc(x) for x in v]}
+-    if isinstance(v, (bytes, bytearray)):
+-        return {"$bytes": base64.b64encode(bytes(v)).decode("ascii")}
++    if isinstance(v, bytes):
++        return {"$bytes": base64.b64encode(v).decode("ascii")}
++    if isinstance(v, bytearray):  # replayed as a bytearray too: a port taking one must accept it
++        return {"$bytearray": base64.b64encode(bytes(v)).decode("ascii")}
+     if isinstance(v, dict):
+         return {"$dict": [[enc(k), enc(x)] for k, x in v.items()]}
+     if isinstance(v, (set, frozenset)):
+@@ -129,6 +146,8 @@ def dec(v):
+             return tuple(dec(i) for i in x)
+         if tag == "$bytes":
+             return base64.b64decode(x)
++        if tag == "$bytearray":
++            return bytearray(base64.b64decode(x))
+         if tag == "$dict":
+             return {dec(k): dec(i) for k, i in x}
+         if tag == "$set":
+@@ -152,7 +171,7 @@ def dec(v):
+             return np.frombuffer(base64.b64decode(data), dtype=np.dtype(dtype)).reshape(shape).copy()
+         if tag == "$npscalar":
+             import numpy as np
+-            return np.dtype(x[0]).type(x[1])
++            return np.dtype(x[0]).type(dec(x[1]))
+         raise ValueError("unknown tag " + tag)
+     return v
+ 
+@@ -191,7 +210,8 @@ def same(a, b, scale=0.0):
+         scale = largest(a)
+         return len(a) == len(b) and all(same(x, y, scale) for x, y in zip(a, b))
+     if isinstance(a, dict) and isinstance(b, dict):
+-        return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
++        # the same keys in the same order: the app can iterate, print or json.dumps the dict
++        return list(a) == list(b) and all(same(a[k], b[k]) for k in a)
+     return a == b
+ 
+ 
+@@ -288,7 +308,39 @@ def fire():
+     timer = threading.Timer(seconds, fire)
+     timer.daemon = True
+     timer.start()
+-    return lambda: timer.cancel() or bool(fired)
++
++    def stopped():
++        timer.cancel()
++        timer.join()  # a fire() already under way is over, so `fired` is settled
++        return bool(fired)
++
++    return stopped
++
++
++CALL_LIMIT = 2.0  # seconds a call to the original may take on an input fast-anything made up
++
++
++def call_limited(original, args, kwargs, left):
++    """original(*args, **kwargs) for an input fast-anything made up, as a TimeoutError when it takes
++    longer than CALL_LIMIT (or than `left` seconds of the derivation budget, if that's sooner): an input
++    the original never returns on (`while n:` with n = -1) isn't a fair test, and verify must not wait for
++    it forever. Only Python code is interrupted; a native call that never returns still blocks."""
++    stopped = stop_after(min(CALL_LIMIT, max(left, 0.25)))
++    fired = False
++    try:
++        try:
++            return original(*args, **kwargs)
++        finally:
++            fired = stopped()
++            if fired:  # it may have returned just as it was interrupted: let that interrupt land here
++                try:
++                    time.sleep(0.05)
++                except KeyboardInterrupt:
++                    pass
++    except KeyboardInterrupt:
++        if not fired and not stopped():
++        
+```
+
+---
+
+### Incident Patch 3: `82a85fa1` (2026-12-07)
+**Commit Message**: Fix the Java and Kotlin backends: deep JFR stacks, spaced paths, Kotlin literal bodies
+
+- jfr print keeps 64 frames per stack (its default of 5 never credited callers more than
+  5 frames above the leaf: streams, comparators, recursion), and the events are moved out
+  of the parsed JSON instead of cloned twice
+- the Flight Recorder options are passed as separate arguments (source mode) or quoted in
+  JAVA_TOOL_OPTIONS (Maven and Gradle), so a project path with spaces works
+- Describe.java: only ++ and -- write a static field; !FLAG, ~MASK, -EPS no longer block
+- declared_release takes its 12-character window by characters, not bytes: a non-ASCII
+  comment after the version no longer panics
+- Kotlin code_only keeps the quotes of string and char literals, so an expression body that
+  ends in a literal no longer swallows the next declaration
+- Kotlin: `fun interface X {` is a type, not a function, and no longer drops every later
+  function in the file
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/java.rs` (modified, +127/-13)
+```diff
+@@ -305,6 +305,24 @@ fn closed(_: &Path) -> bool {
+     true
+ }
+ 
++/// Silences Flight Recorder's startup messages, except when it fails to start.
++const QUIET_STARTUP: &str = "-Xlog:jfr+startup=error";
++
++/// How many frames of each stack `jfr print` keeps. Its default is 5, which loses every caller that
++/// sits further up than that (streams, comparators, recursion); Flight Recorder records up to 64.
++const STACK_DEPTH: &str = "64";
++
++/// The option that starts Flight Recorder, writing one recording per JVM into `dir`.
++fn recording_option(dir: &Path, window: &str) -> String {
++    format!("-XX:StartFlightRecording:filename={}/%p.jfr,settings=profile{window}", util::forward_slashes(dir))
++}
++
++/// `JAVA_TOOL_OPTIONS` for a build: what was there, then the recording. The JVM splits the variable
++/// on spaces unless the option is quoted, and the recording's path may hold some.
++fn tool_options(existing: &str, record: &str) -> String {
++    format!("{existing} \"{record}\" {QUIET_STARTUP}").trim().to_string()
++}
++
+ /// Profile the app with Flight Recorder and rank the methods `describe` finds in its sources
+ /// (given the JDK that runs the build). `duration`: stop the app after that many seconds.
+ pub(crate) fn profile_with(
+@@ -322,17 +340,15 @@ pub(crate) fn profile_with(
+     // with --duration, the recording also ends (and is written) on its own after that long: where
+     // the app can't be asked to close (a console app on Windows), it's then stopped without losing it
+     let window = duration.map(|d| format!(",duration={}s", d.ceil() as u64)).unwrap_or_default();
+-    let flags = format!(
+-        "-XX:StartFlightRecording:filename={}/%p.jfr,settings=profile{window} -Xlog:jfr+startup=error",
+-        util::forward_slashes(&jfr_dir)
+-    );
++    let record = recording_option(&jfr_dir, &window);
+     let mut cmd = if build { app_command(program, args) } else { Command::new(program) };
+     if build {
+         // every JVM the build starts (Maven's own, Gradle's forked app) records itself
+         let existing = std::env::var("JAVA_TOOL_OPTIONS").unwrap_or_default();
+-        cmd.env("JAVA_TOOL_OPTIONS", format!("{existing} {flags}").trim());
++        cmd.env("JAVA_TOOL_OPTIONS", tool_options(&existing, &record));
+     } else {
+-        cmd.args(flags.split(' ')).args(args);
++        // one argument each: the project's path may hold spaces
++        cmd.arg(&record).arg(QUIET_STARTUP).args(args);
+     }
+     let started = Instant::now();
+     // asked to close (SIGTERM) at the end, the JVM runs its shutdown hooks and writes the recording
+@@ -350,32 +366,35 @@ pub(crate) fn profile_with(
+     let mut unreadable = None;
+     for f in fs::read_dir(&jfr_dir)?.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "jfr")) {
+         let printed = output(
+-            Command::new(tool(&java, "jfr")).args(["print", "--events", "jdk.ExecutionSample", "--json"]).arg(&f),
++            Command::new(tool(&java, "jfr"))
++                .args(["print", "--events", "jdk.ExecutionSample", "--stack-depth", STACK_DEPTH, "--json"])
++                .arg(&f),
+             "jfr",
+         )?;
+         if !printed.status.success() {
+             // a helper JVM the build stopped before it wrote its recording (Kotlin's compiler daemon)
+             unreadable.get_or_insert_with(|| tail(&combined(&printed), 10));
+             continue;
+         }
+-        let recording: Value = serde_json::from_slice(&printed.stdout).context("parsing the flight recording")?;
+-        if let Some(list) = recording["recording"]["events"].as_array() {
+-            events.extend(list.iter().cloned());
++        let mut recording: Value = serde_json::from_slice(&printed.stdout).context("parsing the flight recording")?;
++        // the events are moved out, not cloned: a long recording is a lot of JSON
++        let list = recording.get_mut("recording").and_then(|r| r.get_mut("events")).map(Value::take);
++        if let Some(Value::Array(list)) = list {
++            events.extend(list);
+         }
+     }
+     if let (true, Some(log)) = (events.is_empty(), unreadable) {
+         bail!("reading the flight recording failed:\n{log}");
+     }
+     ensure!(!events.is_empty(), "no flight recording was written: did a JVM run the app?");
+-    let recording = serde_json::json!({ "recording": { "events": events } });
+ 
+     let methods = describe(&java)?;
+     let mut by_name: HashMap<(String, String), Vec<usize>> = HashMap::new();
+     for (i, m) in methods.iter().enumerate() {
+         by_name.entry((m.class.clone(), m.name.clone())).or_default().push(i);
+     }
+     let (mut total, mut own, mut incl) = (0u64, HashMap::<usize, u64>::new(), HashMap::<usize, u64>::new());
+-    for ev in recording["recording"]["events"].as_array().map(Vec::as_slice).unwrap_or_default() {
++    for ev in &events {
+         let Some(frames) = ev["values"]["stackTrace"]["frames"].as_array() else { continue };
+         if frames.is_empty() {
+             continu
+```
+
+**File**: `src/java/Describe.java` (modified, +8/-1)
+```diff
+@@ -117,7 +117,14 @@ void wrote(ExpressionTree target) {
+                 }
+                 @Override public Void visitAssignment(AssignmentTree a, Void x) { wrote(a.getVariable()); return super.visitAssignment(a, x); }
+                 @Override public Void visitCompoundAssignment(CompoundAssignmentTree a, Void x) { wrote(a.getVariable()); return super.visitCompoundAssignment(a, x); }
+-                @Override public Void visitUnary(UnaryTree u, Void x) { wrote(u.getExpression()); return super.visitUnary(u, x); }
++                @Override public Void visitUnary(UnaryTree u, Void x) {
++                    // only ++ and -- write; !FLAG, ~MASK and -EPS just read
++                    switch (u.getKind()) {
++                        case PREFIX_INCREMENT, PREFIX_DECREMENT, POSTFIX_INCREMENT, POSTFIX_DECREMENT -> wrote(u.getExpression());
++                        default -> { }
++                    }
++                    return super.visitUnary(u, x);
++                }
+                 @Override public Void visitLambdaExpression(LambdaExpressionTree l, Void x) { return super.visitLambdaExpression(l, x); }
+             }.scan(mt.getBody(), null);
+             if (!io.isEmpty()) blockers.add("does I/O: " + String.join(", ", io.stream().limit(3).toList()));
+```
+
+**File**: `src/kotlin.rs` (modified, +44/-1)
+```diff
+@@ -53,7 +53,8 @@ fn in_kotlin_sources(p: &Path) -> bool {
+ // ------------------------------------------------------------------ reading Kotlin
+ 
+ /// The source with comments, strings and char literals blanked out (same length, newlines kept),
+-/// so braces, parentheses and keywords can be found by scanning.
++/// so braces, parentheses and keywords can be found by scanning. A literal keeps its quotes, so a
++/// line that ends with one still ends with something (`= c == 'a'` doesn't end with `==`).
+ fn code_only(src: &str) -> String {
+     let b = src.as_bytes();
+     let mut out = b.to_vec();
+@@ -89,6 +90,11 @@ fn code_only(src: &str) -> String {
+                 *c = b' ';
+             }
+         }
++        // a terminated literal keeps its quotes (a comment, or a literal the file ends in, doesn't)
++        if (b[i] == b'"' || b[i] == b'\'') && end - i >= 2 && b[end - 1] == b[i] {
++            out[i] = b[i];
++            out[end - 1] = b[i];
++        }
+         i = end;
+     }
+     String::from_utf8(out).unwrap_or_default()
+@@ -403,6 +409,11 @@ fn describe_file(path: &Path) -> Vec<Method> {
+                     while j < c.len() && c[j].is_ascii_whitespace() {
+                         j += 1;
+                     }
++                    // `fun interface Validator {` declares a type, not a function
++                    if word_at(c, j, "interface") {
++                        i += 3;
++                        continue;
++                    }
+                     let generic = c.get(j) == Some(&b'<');
+                     if generic {
+                         j = matching(c, j).map_or(c.len(), |k| k + 1);
+@@ -1036,6 +1047,38 @@ mod tests {
+         assert_eq!(named[0].class, "demo.Tools");
+     }
+ 
++    #[test]
++    fn an_expression_body_that_ends_in_a_literal_ends_there() {
++        let text = "package demo\n\n\
++                    fun isVowel(c: Char): Boolean = c == 'a' || c == 'e' || c == 'u'\n\n\
++                    fun greet(name: String): String = \"Hello, \" + name + \"!\"\n\n\
++                    fun orElse(s: String?): String = s ?: \"x\"\n\n\
++                    fun lit(): String = \"lit\"\n\n\
++                    fun raw(): String = \"\"\"a\"b\"\"\"\n\n\
++                    fun main() { println(\"hi\") }\n";
++        let ms = describe_text("lits.kt", text);
++        let lines: Vec<(&str, u32, u32)> = ms.iter().map(|m| (m.name.as_str(), m.line, m.end_line)).collect();
++        assert_eq!(
++            lines,
++            [("isVowel", 3, 3), ("greet", 5, 5), ("orElse", 7, 7), ("lit", 9, 9), ("raw", 11, 11), ("main", 13, 13)]
++        );
++        for m in ms.iter().filter(|m| m.name != "main") {
++            // none of them reaches into main: no I/O blocker, no call to it, and its own source
++            assert!(m.blockers.iter().all(|b| !b.contains("I/O")), "{}: {:?}", m.name, m.blockers);
++            assert!(m.calls.is_empty() && !m.source.contains("main"), "{}: {:?} {}", m.name, m.calls, m.source);
++        }
++    }
++
++    #[test]
++    fn a_fun_interface_doesnt_hide_the_functions_after_it() {
++        let text = "package demo\n\nfun interface Validator {\n    fun validate(x: Int): Boolean\n}\n\n\
++                    fun first(x: Int): Int {\n    return x + 1\n}\n\nfun second(x: Int): Int {\n    return x * 2\n}\n";
++        let ms = describe_text("iface.kt", text);
++        let names: Vec<&str> = ms.iter().map(|m| m.name.as_str()).collect();
++        assert_eq!(names, ["first", "second"]);
++        assert_eq!((ms[0].line, ms[1].line), (7, 11));
++    }
++
+     #[test]
+     fn expression_bodies_are_portable() {
+         let text = "package demo\n\nfun twice(xs: List<Int>): List<Int> =\n    xs.map { it * 2 }\n        .filter { it > 0 }\n\n\
 ```
 
 #### Recent Merged Pull Requests:
@@ -1430,34 +2027,37 @@ replacement that Codex's deprecation warning named.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. agent): run Codex with --sandbox workspace-write
+## X. overload picks, port name collisions, pipe-held scans, agent diagnostics and unr
 
 **RULE**:
-When implementing operations in `src/agent.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c024b577`: agent): run Codex with --sandbox workspace-write. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e9bbf15b`: overload picks, port name collisions, pipe-held scans, agent diagnostics and unreadable state. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/agent.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // `codex exec` dropped `--full-auto` in 0.147; `--sandbox workspace-write` is what it meant.
-        "codex" => &["codex", "exec", "--sandbox", "workspace-write", "-"],
-        assert_eq!(super::argv("codex"), ["codex", "exec", "--sandbox", "workspace-write", "-"]);
+## Unreleased
+
+- `port` and `go` pick, among overloads that share an id, the one worth porting instead of the first listed (a delegating `work(n)` over the hot `work(n, mod)`); an overload that calls its sibling now covers it, and `go` ports each id once.
+- New ports get a folder and extension name that end in a short tag of their exact id, so ids that differ only by case or punctuation (`work` and `Work`, `a_b.f` and `a.b_f`) no longer overwrite each other's crate, recordings and library. Existing ports keep their names. Java, Kotlin, C#, PHP, Go and C-family ports whose bridge files would still collide say so instead of overwriting.
+- `scan --duration` no longer waits for a helper process the app left running that still holds its output pipes: it returns about two seconds after the app ends.
+- `--agent`: the log tail is shown even when the agent wrote it in the console's code page, and an agent that exits before reading its prompt is reported by its exit status instead of a broken pipe.
+- A `.fast/state.json` that can't be parsed now says how to recover; `scan` moves it aside to `state.json.bad` and starts over, and `clean --all` removes `.fast`. A state without the scan command 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "codex" => &["codex", "exec", "--full-auto", "-"],
-        assert_eq!(super::argv("codex"), ["codex", "exec", "--full-auto", "-"]);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c024b577` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e9bbf15b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

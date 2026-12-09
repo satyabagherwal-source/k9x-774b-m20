@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T03:58:55.628Z",
+  "last_updated": "2026-12-09T04:09:32.326Z",
   "directives": [
     {
       "id": "CD-001",
@@ -125367,6 +125367,57 @@
       "source_repo": "gauthierpiarrette-highball",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F24649-empirical-invariant-guard-in-package-swi.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-ZZ6Q",
+      "directive_title": "overload picks, port name collisions, pipe-held scans, agent diagnostics and unr",
+      "source_repo": "el4cteo-fast-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZZ6Q-overload-picks-port-name-collisions-pipe-held-scans-agent-diagnostics-and-unr.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-00PV",
+      "directive_title": "PG-PG DDL replication (1/18): proto and model types",
+      "source_repo": "peerdb-io-peerdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-00PV-pg-pg-ddl-replication-1-18-proto-and-model-types.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ZW4L",
+      "directive_title": "judge a post-stop crash by the stopped process's version",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "a8acbd80",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZW4L-judge-a-post-stop-crash-by-the-stopped-process-s-version.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E86C08",
+      "directive_title": "overload picks, port name collisions, pipe-held scans, agent diagnostics and unr",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "el4cteo-fast-anything",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E86C08-overload-picks-port-name-collisions-pipe.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-B8FCF4",
+      "directive_title": "PG-PG DDL replication (1/18): proto and model types",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "peerdb-io-peerdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B8FCF4-pg-pg-ddl-replication-1-18-proto-and-mod.md",
       "staged_date": "2026-12-09"
     }
   ]

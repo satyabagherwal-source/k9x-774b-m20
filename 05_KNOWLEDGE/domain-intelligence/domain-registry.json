@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T03:58:56.018Z",
+  "last_updated": "2026-12-09T04:09:32.605Z",
   "total_records": 3658,
   "domains": {
     "A": {
@@ -11024,8 +11024,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "42bcf45cc76b1f25675bf9ca5b0a18060293109973dae84cdce1ae40d73cc017",
-      "created_at": "2026-12-08T22:43:31.403Z"
+      "content_hash": "4329bdc2fe5e61f6c41d2db79980e02b4eaf237b7b46705eab5838852d7cc84c",
+      "created_at": "2026-12-09T04:09:26.656Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -18226,10 +18226,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-research-knowledge-intelligence-au.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "content_hash": "96e4aa9e64afb47d5a9cf1c06361ce5134022535a53da621f5ac916fdb587122",
-      "created_at": "2026-12-06T02:44:48.075Z"
+      "content_hash": "8b95fb6ea449163fb8c7267e83e277ed29f1a2c5b4669b41265a7e5770ff50a8",
+      "created_at": "2026-12-09T04:09:12.622Z"
     },
     "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants",
@@ -23201,8 +23201,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-autotrust-decider-pro-vision-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-learnings-research-knowledge-intel.md",
       "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
-      "content_hash": "eed1fc7a9e74f60db73474756de9b13c4491824ea7f663dc2d0920714badd0ec",
-      "created_at": "2026-11-29T18:47:40.143Z"
+      "content_hash": "c1f7ebeef308d905dd168ea5340bf84cb366ca231d9c2521b6cd101dfd624411",
+      "created_at": "2026-12-09T04:09:31.528Z"
     },
     "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria",
@@ -31196,8 +31196,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "6fcad50d2ed0776b146ffc1c224eb89a4af8ccd658f82bc771691ae68f254145",
-      "created_at": "2026-12-08T04:18:19.763Z"
+      "content_hash": "d850b788657c1381afde43dc3828e7e97f242551baa75cd420d18fef5bb448b0",
+      "created_at": "2026-12-09T04:09:23.020Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -31205,8 +31205,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "c890fe567ff11a13b3d146cc4e9506bcbc43950d73cabc8caac08ef1398343e0",
-      "created_at": "2026-12-08T04:18:32.025Z"
+      "content_hash": "4e3477ce0228b07b8f05f92daf4a6f441950cfd880508bd105a3a790406d8734",
+      "created_at": "2026-12-09T04:09:32.605Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -41731,8 +41731,8 @@
       "title": "Architecture Intelligence: EL4CTEO/fast-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-architecture-intelligence-el4cteo-fast-anything-core-invar.md",
       "repository": "EL4CTEO/fast-anything",
-      "content_hash": "51176cd41495e7d29eeba26eab5ec46f317a56ba0b2f6a9858afcb4800d8b7c8",
-      "created_at": "2026-12-07T15:24:17.186Z"
+      "content_hash": "6d5490360431c632d6fab8a3e1ddbf9cb4bced904cacf8aefe55e46178efcb51",
+      "created_at": "2026-12-09T04:09:14.764Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants",
@@ -41749,8 +41749,8 @@
       "title": "Architecture Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-learnings-architecture-intelligence-el4cteo-fast-anything-.md",
       "repository": "el4cteo-fast-anything-learnings",
-      "content_hash": "8d35d0a46d22a006772a6cf26edb89897103e29dcd6c2ad4bfaf30eabd4acabf",
-      "created_at": "2026-12-07T15:24:34.397Z"
+      "content_hash": "c6408f0626e44899ac7611aee5d16abfeca729c5fa43973467cfc84632727950",
+      "created_at": "2026-12-09T04:09:30.627Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants",

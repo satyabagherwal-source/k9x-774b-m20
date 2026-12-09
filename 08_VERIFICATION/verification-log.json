@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-X4TM",
-    "timestamp": "2026-12-07T08:43:53.386Z",
-    "repository": "goss-org/goss",
-    "learningId": "learn-github-goss-org-goss",
-    "contentHash": "9a503d4e7fa0c54cdde0bbae64eb621554dd30cb7b9396fead0c47cde2b438b4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-XDGM",
-    "timestamp": "2026-12-07T08:44:04.582Z",
-    "repository": "necolas/react-native-web",
-    "learningId": "learn-github-necolas-react-native-web",
-    "contentHash": "73c66d10e4ab099a6ca990632f4383f2a6e530a9634693f20e021afff99f9ee4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-UHV9",
-    "timestamp": "2026-12-07T09:09:49.941Z",
-    "repository": "rehypejs/rehype",
-    "learningId": "learn-github-rehypejs-rehype",
-    "contentHash": "2e04d32d6e29828c25b5044411cc6213d371a4b15cc49d34bc78dfe4929df2ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-XI9V",
-    "timestamp": "2026-12-07T09:12:10.435Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "4c1144c6a81963aa9c5544bc5f62a39d728d09b18c17469c9c6e75d065053d7a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-ID38",
     "timestamp": "2026-12-07T09:28:23.492Z",
     "repository": "Tencent-TDS/KuiklyUI",
@@ -7490,6 +7430,66 @@
     "repository": "ytsaurus/ytsaurus",
     "learningId": "learn-github-ytsaurus-ytsaurus",
     "contentHash": "7959c4272af3b615d705167679716752f4f24350b64f4e04e7bf2011b3cc154f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-ZL9W",
+    "timestamp": "2026-12-09T04:09:12.308Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+    "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+    "contentHash": "ff0471113ba133434258729766154f9fe8238f039407f8192addcf10251cb2cf",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-ZMLV",
+    "timestamp": "2026-12-09T04:09:14.035Z",
+    "repository": "EL4CTEO/fast-anything",
+    "learningId": "learn-github-el4cteo-fast-anything",
+    "contentHash": "aa1926f864511a1a5a63f7554397fdb7671b39fb08603dcb63897a948902f089",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-ZT1X",
+    "timestamp": "2026-12-09T04:09:22.389Z",
+    "repository": "PeerDB-io/peerdb",
+    "learningId": "learn-github-peerdb-io-peerdb",
+    "contentHash": "bb32bc8aec96d8189082aad28f306df0915e29083b0b6f22181361aa09970dbf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-ZVVQ",
+    "timestamp": "2026-12-09T04:09:26.054Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "a89004ef454144e0991fd767f6c1dc3657b882b78d1b1ae82e799fc4111ba45c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

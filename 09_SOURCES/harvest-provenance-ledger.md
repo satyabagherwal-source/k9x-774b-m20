@@ -17393,3 +17393,7 @@ Every entry in this ledger must capture:
 | `learn-github-gauthierpiarrette-highball` | `https://github.com/gauthierpiarrette/highball` | `2dc1b6f4` | Multi-dimensional audit evidence | 2026-12-09T03:58:36.052Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `4e608a01` | Multi-dimensional audit evidence | 2026-12-09T03:58:41.319Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `2dae1b01` | Multi-dimensional audit evidence | 2026-12-09T03:58:47.146Z |
+| `learn-huggingface-autotrust-autotrust-decider-pro-vision-27b` | `https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-09T04:09:12.314Z |
+| `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `7e3b8dbd` | Multi-dimensional audit evidence | 2026-12-09T04:09:14.042Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `d1136561` | Multi-dimensional audit evidence | 2026-12-09T04:09:22.395Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `a8acbd80` | Multi-dimensional audit evidence | 2026-12-09T04:09:26.060Z |

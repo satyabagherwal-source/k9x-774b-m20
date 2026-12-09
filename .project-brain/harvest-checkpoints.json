@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T03:58:47.158Z",
+  "last_updated": "2026-12-09T04:09:26.070Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "6f7a544f0c2833abdab22c31f0652c46f08ec21b5f92713a189bc9532e7eba8d",
-      "verified_at": "2026-12-08T22:43:30.816Z",
+      "content_hash": "a89004ef454144e0991fd767f6c1dc3657b882b78d1b1ae82e799fc4111ba45c",
+      "verified_at": "2026-12-09T04:09:26.069Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T22:43:30.816Z"
+      "last_updated": "2026-12-09T04:09:26.069Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "f63d4e3b889c9e4e6e6a00c61535668d97ae6304c54c3fc460521fad28946a37",
-      "verified_at": "2026-12-08T04:18:19.199Z",
+      "content_hash": "bb32bc8aec96d8189082aad28f306df0915e29083b0b6f22181361aa09970dbf",
+      "verified_at": "2026-12-09T04:09:22.404Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T04:18:19.199Z"
+      "last_updated": "2026-12-09T04:09:22.404Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -18950,15 +18950,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
-      "content_hash": "5c781feb2bbbe96561cf08f3cc7d1eb23c24ecefc1454e8e722f1411f2549270",
-      "verified_at": "2026-12-06T02:44:47.795Z",
+      "learning_id": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+      "content_hash": "ff0471113ba133434258729766154f9fe8238f039407f8192addcf10251cb2cf",
+      "verified_at": "2026-12-09T04:09:12.324Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T02:44:47.795Z"
+      "last_updated": "2026-12-09T04:09:12.324Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
@@ -19971,14 +19971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-el4cteo-fast-anything",
-      "content_hash": "48e2e7e52c223b2be8b5e9bcd5e3ce4bd8aa34134ca453a33047c4b43e0baab6",
-      "verified_at": "2026-12-07T15:24:16.606Z",
+      "content_hash": "aa1926f864511a1a5a63f7554397fdb7671b39fb08603dcb63897a948902f089",
+      "verified_at": "2026-12-09T04:09:14.124Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:24:16.606Z"
+      "last_updated": "2026-12-09T04:09:14.125Z"
     },
     "daveebbelaar/bama": {
       "repository": "daveebbelaar/bama",

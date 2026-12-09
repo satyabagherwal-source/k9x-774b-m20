@@ -4,22 +4,22 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "ae04fbc0",
+  "source_version": "a8acbd80",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-08T22:43:31.137Z",
+  "timestamp": "2026-12-09T04:09:26.377Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `ae04fbc0`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-08T22:43:31.137Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `a8acbd80`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-09T04:09:26.377Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `freenet/freenet-core` (Commit: `ae04fbc0`)
+- **Target Repository**: `freenet/freenet-core` (Commit: `a8acbd80`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T22:43:29.248Z  
+> **Harvest Timestamp**: 2026-12-09T04:09:24.446Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3140 stars
+- **Stars / Engagement**: 3141 stars
 
 ---
 
@@ -1749,11 +1749,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6736** (2026-12-08): **fix(storage): lift compaction marker after hosted state shrinks (#5853)**
-  *Symptoms*: Part of #5853.  ## Problem  `ReDb::reclaim_free_pages` skips startup compaction whenever the redb file is at most `1.25x` (`COMPACTION_REGROWTH_FACTOR`) the size recorded by the last compaction (`settled_at_bytes`), and it checks this marker before inspecting live page usage. Because redb reuses freed pages without returning them to the OS, a node that settled at a higher watermark (for example 20 GiB) and later trims its hosted state (for example under #6729's 5 GiB desktop default) keeps a 20 GiB file across restarts forever.  ## Fix  1. **Track held hosted state beside `settled_at_bytes` in `COMPACTION_MARKER_TABLE`**:    - Store `settled_held_bytes` (cheap sum of `HostingMetadata::size_bytes` across valid 32-byte-keyed rows of `HOSTING_METADATA_TABLE`, avoiding `WriteTransaction::stats()`'s full-file tree walk) alongside `settled_held_for_bytes` (the exact `settled_at_bytes` it was written with).    - Lift the settled marker at startup when held state drops to at most `0.6x` (`COMPACTION_HELD_SHRINK_FACTOR = 0.6`, a 40% drop) of a positive recorded baseline, so compaction runs once after a large shed (including desktop peers trimming from 8.5-10 GiB or restarting midway through #6729's paced shrink to 5 GiB) and then re-settles.    - Backward/forward and rollback compatibility: older builds read only `settled_at_bytes`. On upgrade from an older build (or re-upgrade after a rollback where an older build overwrote only `settled_at_bytes`), `settled_held_for_bytes` is absent
+- **Issue #6740** (2026-12-09): **fix: keep a probation marker installed after the committing process started**
+  *Symptoms*: ## Problem  A node's crash-loop rollback (#4073) is armed by a probation marker that names the newly installed version. The node running when that marker is written commits probation once it has been up for 60 s, and it removes any marker naming a different version as stale.  If a manual `freenet update` (or any install that doesn't restart the node first) lands within the first 60 s of the old process's life, the old process's commit deletes the new binary's marker before that binary has even started. The new release then runs with no rollback protection. This was observed in the #6710 end-to-end run (0.2.900 running, 0.2.901 installed at t<60 s, marker gone at t=60 s).  ## Approach  - The process records its own start time as the first statement of `freenet_main` (`rollback::note_process_start`). - When the commit finds a marker for another version installed at or after that start, it leaves it in place (`CommitOutcome::KeptForLaterInstall`). That marker protects the binary that replaced this one. - Everything else is unchanged:   - A marker older than the process is cleared as before.   - An unknown start time (including an unreadable clock) is cleared as before.   - The version on probation commits as before. - The process's own start time is used rather than the #6710 `running_node.json` record. That record is written only under systemd and can be consumed or overwritten by other starts, while this decision is needed on every platform and concerns only this process.  ## 
+  **Post-Mortem & Fix Analysis**:
+  > **Review summary (Full tier)**  Lenses: skeptical/brick-safety, testing, and code-first/big-picture, each blind to the others, on 34f8c32e6. A delta re-review ran on e899dd0f6. Codex is out of quota until 12-10, so extra Claude lenses stand in for it.  Nothing was blocking. The findings from the first round are fixed in e899dd0f6: - **Untested wiring:** the path from `note_process_start` to the commit decision had no test. `commit_probation_in` plus `the_commit_timer_decides_with_the_recorded_process_start` now cover it. Passing `None` from the wrapper, or storing 0 from `note_process_start`, now turns the test red. - **Unreadable clock:** it stored 0, which would keep every other-version marker. It now leaves the start time unknown. - **Stale docs:** the module lifecycle doc and `commit_probation` doc described the old behaviour. They now cover the keep, the "protects only upgrades from a release containing this" limit, the clock-skew bound, and why the process's own start time is use
+  > <!-- claude-rule-review --> ### Rule Review: No blocking issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 2 (`crates/core/src/bin/commands/rollback.rs`, `crates/core/src/bin/freenet.rs`)  #### Warnings None.  - **Regression test:** the `fix:` PR adds tests that fail without the fix. `an_old_process_keeps_the_marker_of_a_version_installed_while_it_ran` follows the full path through to rollback. - **Edge cases:** the tests cover the same-second boundary, a start one second after the install, a start exactly `PROBATION_MAX_AGE_SECS` after it, and an unknown start time (`None`). They also cover the running-version commit at start offsets of -30, 0 and +30 seconds. The tests for the new constructors and the announcement text are also present. - **Process-global state:** the `OnceLock` start time is only touched by one test, `the_commit_timer_decides_with_the_recorded_process_start`. The `freenet.rs` pin test only scrapes source. That matches th
 
-- **Issue #6734** (2026-12-08): **ci(release): add standing workflow_dispatch cold-install E2E check**
-  *Symptoms*: Closes #6732.  ## Summary  Ports and hardens the macOS and Windows cold-install E2E workflow from closed draft #6706 into a standing `workflow_dispatch` workflow (`.github/workflows/install-e2e.yml`) and documents it in `docs/RELEASING.md` and `AGENTS.md`.  ### Changes  - **`.github/workflows/install-e2e.yml`**:   - `workflow_dispatch` inputs: `freenet_release_tag` (default `latest`, or a specific `vX.Y.Z` tag >= `v0.2.172`) and `river_desktop_version` (default `latest` resolved from `https://freenet.org/river/update/stable/manifest.json`, or an explicit `X.Y.Z`). Also triggers on `pull_request` touching `.github/workflows/install-e2e.yml`.   - Uses `permissions: contents: read`, `persist-credentials: false` on `actions/checkout@v7`, and per-run concurrency groups for manual dispatches.   - **macOS (`macos-install-e2e`)**: resolves `latest` once via redirect; downloads `Freenet.dmg` and `SHA256SUMS.txt{,.sig,.sigset}`; verifies Ed25519 `.sig` fail-closed with OpenSSL >= 3.0 against `docker/freenet-node/release-signing-key.der`, SHA-256, Apple notarization (`xcrun stapler validate`), `codesign` (pinned to Team ID `R55ZESJCXG` and `Developer ID Application: Ian CLARKE (R55ZESJCXG)`, plus hardened runtime on `.app`), and Gatekeeper `Notarized Developer ID` on both DMG and `Freenet.app`; verifies universal `x86_64` + `arm64` slices via `lipo -archs` for both `freenet-bin` and `fdev`, hybrid `.sigset` via `freenet-bin verify-release --expect release`, and exact `--version` match; 
+- **Issue #6739** (2026-12-09): **rollback: an old node's healthy-uptime commit discards the probation marker of a version installed during its first 60 s**
+  *Symptoms*: ## Problem  `commit_probation_at` (`crates/core/src/bin/commands/rollback.rs`, the `Some(state)` arm returning `ClearedStale`) removes a probation marker that names a different version than the running one. It assumes such a marker "can no longer protect anything". That assumption is wrong in one case: the running process is the OLD version, and the marker protects the NEW binary that an install just put on disk.  The commit is a one-shot task that fires 60 s after node start (`COMMIT_HEALTHY_UPTIME_SECS`). If a manual `freenet update` (or any install) lands within the first 60 s of the old node's start, the old node's commit then discards N's marker:  ``` Freenet 0.2.900: discarded a post-update probation marker belonging to 0.2.901 (not the running version); auto-rollback protection for 0.2.901 is gone. ```  N then runs with no crash-loop rollback protection at all.  Observed in the #6710 end-to-end test under a systemd user unit: O started at T, the install happened at T+27 s, and O discarded the marker at T+60 s. A node that has been up longer than 60 s is unaffected, because its commit already ran (finding no marker) before the install.  Severity is low: it needs an install within a minute of a node start. But the failure is silent loss of the brick-safety net, and it is the same family as #6700 (the old process acting on the new version's probation).  ## Possible fix  Only clear a marker for a different version when this process started AFTER the marker was installed (`
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1770,1042 +1773,1021 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ae04fbc0` (2026-12-08)
-**Commit Message**: fix(storage): lift compaction marker after hosted state shrinks (#5853) (#6736)
+### Incident Patch 1: `3e3f24cb` (2026-12-08)
+**Commit Message**: fix: judge a post-stop crash by the stopped process's version (#6710)
 
-**File**: `crates/core/src/contract/executor.rs` (modified, +8/-0)
+**File**: `.claude/rules/deployment.md` (modified, +9/-0)
 ```diff
-@@ -3303,6 +3303,14 @@ mod tests {
-                 "MIN_COMPACTION_RECLAIM_BYTES",
-                 "threshold that decides whether redb compaction is worth running, not a budget",
-             ),
-+            (
-+                "MIN_COMPACTION_FREE_DISK_BYTES",
-+                "minimum free disk headroom required before running redb startup compaction, not memory",
-+            ),
-+            (
-+                "MAX_COMPACTION_FREE_DISK_BYTES",
-+                "ceiling on free disk headroom required before running redb startup compaction, not memory",
-+            ),
-             // Test-support harness, not a running node.
-             (
-                 "STANDALONE_CONTRACT_STORE_BYTES",
+@@ -67,6 +67,15 @@ must still clear. Only a supervisor-run update without `--force`
+ honours the record; an absent, unreadable or corrupt record means not opted
+ out. To clear a stale one, delete the file.
+ 
++A sibling record, `running_node.json` (#6700), lets the post-stop run skip
++counting a crash of a process that an install replaced while it ran. It only
++protects upgrades FROM a version that writes it; a missing, unknown,
++overwritten or unconsumable record counts the crash as before; and it is a
++hint, never authoritative: never use it to add a count, roll back, or decide
++anything else. Unlike the opt-out record it IS written by a start that later
++loses with exit 43 (it is written first so an early crash still finds one);
++that only drops the protection for the running instance, which then counts.
++
+ There are THREE ways the gate is controlled, not two. The third is BUILD-TIME
+ and is the easiest to set by accident:
+ 
 ```
 
-**File**: `crates/core/src/contract/storages/redb.rs` (modified, +1848/-89)
+**File**: `crates/core/src/bin/commands/rollback.rs` (modified, +859/-40)
 ```diff
-@@ -67,11 +67,113 @@ const COMPACTION_MARKER_TABLE: TableDefinition<&[u8], u64> =
- /// Key under which the post-compaction file size is stored.
- const COMPACTION_MARKER_KEY: &[u8] = b"settled_at_bytes";
+@@ -96,6 +96,18 @@
+ //!    [`ROLLBACK_CRASH_THRESHOLD`]th crash the previous binary is restored
+ //!    (after verifying its integrity), the bad version is pinned
+ //!    ([`pin_known_bad_at`]), and the marker is cleared.
++//!
++//!    The post-stop run is the binary ON DISK, which after a manual install
++//!    is not the binary of the process that stopped. A node that systemd
++//!    starts directly records its version and the unit's invocation ID at
++//!    start ([`record_running_node`]); the post-stop run of the same
++//!    invocation reads that record once, and does not count a crash of a
++//!    process that ran another version and started before the install
++//!    (#6700). Three limits. It protects only upgrades FROM a version that
++//!    writes the record, i.e. one containing #6700. A missing, unknown,
++//!    overwritten, unreadable or unconsumable record counts the crash, as
++//!    before. And the record is a hint, never authoritative: nothing may use
++//!    it to ADD a count, roll back, or decide anything but this one skip.
+ //! 4. **Pin**: a pinned version is refused by both the installer
+ //!    (`commands::update`) and the node's update checks
+ //!    (`commands::auto_update`) so we never loop update -> crash -> revert ->
+@@ -263,6 +275,17 @@ pub(crate) enum PostStopOutcome {
+     /// reached. The caller must NOT perform a normal update this cycle; the
+     /// supervisor will restart the same (probationary) binary.
+     CrashRecorded { crash_count: u32 },
++    /// A crash attributed to a process that predates the install of the
++    /// probationary version (#6700): its record names another version and a
++    /// start no later than the install. The attribution is inferred from that
++    /// record, and also covers a version that was itself on probation when a
++    /// newer one was installed over it. Not counted, and the marker is left as
++    /// it was. The caller exits exactly as after a recorded crash: no update
++    /// check and no install.
++    NotChargedToProbation {
++        stopped_version: String,
++        probation_version: String,
++    },
+     /// The previous binary was restored. The caller should exit "success" so
+     /// the supervisor restarts the now-rolled-back binary.
+     RolledBack {
+@@ -415,14 +438,16 @@ fn atomic_write_record_with(
+ /// Every file [`atomic_write_record`] writes in the state directory. Only
+ /// their temporaries are swept; `record_writes_name_only_swept_files` keeps
+ /// this list complete. Two are the #3934 lockout files, written from
+-/// `auto_update` (#5763), and the last is the auto-update opt-out record
+-/// written by `freenet network` (#6664).
+-const RECORD_FILES: [&str; 5] = [
++/// `auto_update` (#5763), then the auto-update opt-out record written by
++/// `freenet network` (#6664), and last the running-node record a node started
++/// by systemd writes for its post-stop run (#6700).
++const RECORD_FILES: [&str; 6] = [
+     UPDATE_COOLDOWN_FILE,
+     DOWNLOAD_BUDGET_FILE,
+     super::auto_update::UPDATE_FAILURES_FILE,
+     super::auto_update::LOCKOUT_RETRY_FILE,
+     super::auto_update::AUTO_UPDATE_OPT_OUT_FILE,
++    RUNNING_NODE_FILE,
+ ];
+ /// How old a temporary must be before the sweep removes it: far longer than
+ /// any write takes, so a write in progress in another process is never hit.
+@@ -1878,22 +1903,262 @@ pub(crate) fn classify_stop(status: &str) -> StopClass {
+     }
+ }
  
-+/// Key under which the sum of `HostingMetadata::size_bytes` at settlement is
-+/// stored, paired with [`COMPACTION_MARKER_HELD_FOR_KEY`].
++// ── Version of the process that stopped (#6700) ────────────────────────────
++
++/// The environment variable systemd sets to a unit's invocation ID (systemd
++/// 232 and later). systemd assigns a new ID every time it starts the unit,
++/// including each automatic restart, and the unit's `ExecStopPost` commands
++/// run with the ID of the main process that just stopped (measured on systemd
++/// 255 with a `Restart=on-failure` unit: every restart had a fresh ID, and
++/// each `ExecStopPost` saw the ID of the run it followed).
++pub(crate) const INVOCATION_ID_ENV_VAR: &str = "INVOCATION_ID";
++
++/// Record of the `freenet network` process a systemd unit started directly,
++/// written by that process at start ([`record_running_node`]) and read once by
++/// the post-stop `freenet update` of the same unit run
++/// ([`take_running_node_record_at`]).
 +///
-+/// Stored as additional keys in [`COMPACTION_MARKER_TABLE`] so older releases
-+/// (which read only [`COMPACTION_MARKER_KEY`]) remain forward- and
-+/// backward-compatible without any schema change.
-+const COMPACTION_MARKER_HELD_KEY: &[u8] = b"settled_held_bytes";
-+
-+/// Key recording the exact `settled_at_bytes` value that
-+/// [`COMPACTION_MARKER_HELD_KEY`] was written alongside. If a rollback to an
-+/// older release later compacts and overwrites only [`COMPACTION_MARKER_KEY`],
-+/// this mismatch detects the stale held-state value and falls back to comparing
-+/// current held state against `settled_at_bytes`.
-+const COMPACTION_MARKER_HELD_FOR_KEY: &[u8] = b"settled_held_for_bytes";
-+
- /// How much the file must grow past the last settled size before compaction is
- /// worth attempting again. Compaction cannot help until genuinely new dead
- /// space has accumulated, and the marker records where it bottomed out.
- const COMPACTION_REGROWTH_FACTOR: f64 = 1.25;
- 
-+/// Fraction of the held hosted-state sum at last compaction at or below which
-+/// the settled marker is lifted (a 40% drop).
++/// It exists because the post-stop run is the binary now ON DISK, which is not
++/// the stopped process's binary after a manual `freenet update` replaced it
++/// (#6700). Without it, a crash of the old process counts against the new
++/// version's probation. Written with [`atomic_write_record`] (unique temporary
++/// names) because two units sharing a state directory may both write it.
 +///
-+/// redb reuses freed pages without shrinking the file, so a node that compacted
-+/// at e.g. 20 GiB and later trims to 5 GiB stays within
-+/// [`COMPACTION_REGROWTH_FACTOR`] forever unless a large drop in held state
-+/// also lifts the marker (#5853).
-+///
-+/// Stricter than `1.0 - MIN_COMPACTION_RECLAIM_FRACTION` (0.75) so normal
-+/// restart-to-restart hosting churn does not trigger futile stats walks, while
-+/// loose enough that desktop peers settled in the 8.5-10 GiB range or
-+/// restarting midway through #6729's paced shrink to 5 GiB still lift the
-+/// marker and reclaim their dead space.
-+const COMPACTION_HELD_SHRINK_FACTOR: f64 = 0.6;
-+
-+/// Minimum free disk space on the database mount required before running
-+/// trailing-slack trim or [`Database::compact`].
-+///
-+/// redb compacts in-place by relocating high pages into lower free slots, which
-+/// normally reuses space inside the file on non-CoW mounts. However, even
-+/// `Database::drop` commits `ALLOCATOR_STATE_TABLE` before trimming, and
-+/// `compact()` can need transient disk space (buddy-allocator `grow()`, CoW
-+/// blocks on APFS/Btrfs/ZFS or sparse holes, and commit/repair metadata). An
-+/// `ENOSPC` mid-trim or mid-compaction can leave the file needing repair on
-+/// reopen, which fails startup on a full disk.
-+///
-+/// Pre-trim requires at least `MIN_COMPACTION_FREE_DISK_BYTES` (64 MiB) before
-+/// any stats walk or close/reopen. Pre-compaction scales as `in_use_bytes / 8`
-+/// clamped to `[MIN_COMPACTION_FREE_DISK_BYTES, MAX_COMPACTION_FREE_DISK_BYTES]`
-+/// (64-256 MiB): enough to protect a nearly full disk from `ENOSPC` during
-+/// startup compaction without trapping a tight-disk peer (e.g. 300 MiB free
-+/// with a bloated 20 GiB file) from reclaiming 15 GiB. On CoW filesystems with
-+/// snapshots (e.g. APFS) or heavily sparse files, a single relocation commit
-+/// can transiently need more than 256 MiB; if `compact()` exhausts the disk to
-+/// 0 bytes, no data is lost (redb's commit protocol preserves the last durable
-+/// slot), but reopening to repair will still require space to be freed first.
-+const MIN_COMPACTION_FREE_DISK_BYTES: u64 = 64 * 1024 * 1024;
-+const MAX_COMPACTION_FREE_DISK_BYTES: u64 = 256 * 1024 * 1024;
-+const COMPACTION_FREE_DISK_IN_USE_DIVISOR: u64 = 8;
-+
-+/// Persisted snapshot of where the last compaction settled.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+struct CompactionMarker {
-+    settled_bytes: u64,
-+    /// Sum of `HostingMetadata::size_bytes` when `settled_bytes` was recorded,
-+    /// or `None` if written (or later overwritten) by a pre-#5853 build.
-+    settled_held_bytes: Option<u64>,
-+}
-+
-+/// Result of reading the held hosted-state sum from `HOSTING_METADATA_TABLE`.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+enum HeldStateRead {
-+    /// Sum of `HostingMetadata::size_bytes` across valid 32-byte-keyed rows.
-+    Bytes(u64),
-+    /// `HOSTING_METADATA_TABLE` is absent or empty while `STATE_TABLE` still
-+    /// holds rows (an unmigrated legacy database, a crash before migration, or
-+    /// a test fixture without hosting metadata). Kept distinct from `Bytes(0)`
-+    /// so startup does not mistake unpopulated metadata for "all contracts
-+    /// evicted" or persist `settled_held_bytes = Some(0)` before
-+    /// `HostingManager::load_from_storage` runs.
-+    Unpopulated,
-+}
-+
-+impl HeldStateRead {
-+    fn as_bytes(self) -> Option<u64> {
-+        match self {
-+            Self::Bytes(b) => Some(b),
-+            Self::Unpopulated => None,
-+        }
-+    }
-
++/// Two departures from the sibling records, both deliberate and both failing
++/// toward counting the crash:
++/// - It is written as the first act of `freenet network`, BEFORE the node
++///   learns whether it holds its port, so that a crash anywhere in startup
++///   finds a record. A duplicate start that loses with exit 43
 ```
 
-**File**: `crates/core/src/ring/hosting.rs` (modified, +108/-2)
+**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +13/-0)
 ```diff
-@@ -4662,20 +4662,38 @@ impl HostingManager {
+@@ -1463,6 +1463,15 @@ pub fn generate_system_service_file(
+ }
  
-         let total_loaded = loaded + migrated;
-         self.hold_restored_state(&mut cache);
-+        let restored_bytes = cache.current_bytes();
-+        drop(cache);
-+
-+        // Raise any lowered compaction-marker held baseline up to
-+        // `restored_bytes` (an O(1) read-only no-op in steady state when the
-+        // stored baseline is already >= `restored_bytes` or absent). Calling
-+        // unconditionally (not only when `migrated > 0`) both recovers after a
-+        // crash between persisting migrated rows and updating the marker and
-+        // keeps the baseline accurate if hosted state grew inside the 1.25x
-+        // regrowth window before a later trim (#5853).
-+        if let Err(e) = storage.raise_compaction_marker_held_bytes(restored_bytes) {
-+            tracing::warn!(
-+                error = %e,
-+                migrated_legacy = migrated,
-+                restored_bytes,
-+                "Failed to raise compaction marker held baseline after loading hosted state"
-+            );
-+        }
+ /// The user unit with `MemoryMax={memory_max}`.
++///
++/// `Restart=always` relies on the default `RestartMode=normal` (do not set
++/// `RestartMode=` here): every restart starts a new unit run with a fresh
++/// `INVOCATION_ID`, which `rollback::take_running_node_record_at` uses to tell
++/// the stopped process's record from an earlier one (#6700). Measured on
++/// systemd 255 for user and system units; `RestartMode=direct` also gave a
++/// fresh ID there. This note is a Rust comment, not a `#` line in the unit,
++/// because any change to the unit text rewrites every deployed unit on its
++/// next update.
+ #[cfg(target_os = "linux")]
+ pub(crate) fn generate_user_service_file_with_memory_max(
+     binary_path: &Path,
+@@ -1760,6 +1769,10 @@ WantedBy=default.target
+ }
  
-         if migrated > 0 || migration_failures > 0 {
-             tracing::info!(
-                 loaded_with_metadata = loaded,
-                 migrated_legacy = migrated,
-                 migration_failures = migration_failures,
-                 total_contracts = total_loaded,
--                total_bytes = cache.current_bytes(),
-+                total_bytes = restored_bytes,
-                 "Loaded hosting cache from storage (with legacy migration)"
-             );
-         } else {
-             tracing::info!(
-                 loaded_contracts = total_loaded,
--                total_bytes = cache.current_bytes(),
-+                total_bytes = restored_bytes,
-                 "Loaded hosting cache from storage"
-             );
+ /// The system unit with `MemoryMax={memory_max}`.
++///
++/// `Restart=always` relies on the default `RestartMode=normal`, as for the
++/// user unit: see the note on [`generate_user_service_file_with_memory_max`]
++/// (#6700).
+ #[cfg(target_os = "linux")]
+ pub(crate) fn generate_system_service_file_with_memory_max(
+     binary_path: &Path,
+```
+
+**File**: `crates/core/src/bin/commands/update.rs` (modified, +70/-0)
+```diff
+@@ -606,6 +606,31 @@ impl UpdateCommand {
+                     // Not a probation crash (clean/voluntary stop, no probation,
+                     // or a stale marker): fall through to the normal update flow.
+                 }
++                rollback::PostStopOutcome::NotChargedToProbation {
++                    stopped_version,
++                    probation_version,
++                } => {
++                    // #6700: the stopped process is attributed to a version
++                    // an install replaced while it ran, so its crash says
++                    // nothing about the version on probation. Said on stderr
++                    // so the journal shows why the count was left alone.
++                    stderr_line!(
++                        "Freenet: the node that stopped (status {status}) is recorded as \
++                         {stopped_version}, started before {probation_version} was installed; not \
++                         counting this stop against {probation_version}'s post-update probation."
++                    );
++                    tracing::warn!(
++                        stopped_version = %stopped_version,
++                        probation_version = %probation_version,
++                        node_stop_status = %status,
++                        "Crash of a replaced process not charged to probation (#6700)"
++                    );
++                    // Exit exactly as after a recorded crash: no update check
++                    // and no install. Only the count differs from before
++                    // #6700; what this run DOES is unchanged, so a release
++                    // that has not run yet is never replaced from here.
++                    std::process::exit(EXIT_CODE_ALREADY_UP_TO_DATE);
++                }
+                 rollback::PostStopOutcome::CrashRecorded { crash_count } => {
+                     // Critical brick-safety signal: emit on stderr even under
+                     // --quiet (the supervisor routes it to the journal/log).
+@@ -6148,6 +6173,51 @@ done
          }
-@@ -7365,6 +7383,94 @@ mod tests {
-         );
      }
  
-+    /// Regression for #5853 startup ordering: if a node crashed between
-+    /// synchronous `HOSTING_METADATA_TABLE` removal and async `STATE_TABLE`
-+    /// deletion, `ReDb::new` may have refreshed `settled_held_bytes` down to
-+    /// the remaining metadata sum on `NotWorthwhile` before `load_from_storage`
-+    /// resurrected those rows. Migrating them back must raise the marker's
-+    /// held baseline so later real eviction still lifts the marker.
-+    #[cfg(feature = "redb")]
-+    #[tokio::test]
-+    async fn load_from_storage_raises_compaction_marker_held_bytes_when_migrating() {
-+        use freenet_stdlib::prelude::WrappedState;
-+
-+        let temp_dir = tempfile::TempDir::new().unwrap();
-+        let storage = crate::contract::storages::ReDb::new(temp_dir.path())
-+            .await
-+            .unwrap();
-+
-+        let kept = make_contract_key(90);
-+        let resurrected = make_contract_key(91);
-+
-+        // `kept` has both state and metadata (500 bytes).
-+        storage
-+            .store_state_sync(&kept, WrappedState::new(vec![0x11; 500]))
-+            .unwrap();
-+        storage
-+            .store_hosting_metadata(
-+                &kept,
-+                crate::contract::storages::HostingMetadata::new(
-+                    1_700_000_000_000,
-+                    1,
-+                    500,
-+                    **kept.code_hash(),
-+                    false,
-+                ),
-+            )
-+            .unwrap();
-+
-+        // `resurrected` still has state (1500 bytes) but lost its metadata row
-+        // before a crash.
-+        storage
-+            .store_state_sync(&resurrected, WrappedState::new(vec![0x22; 1500]))
-+            .unwrap();
-+
-+        // Simulate `ReDb::new` having refreshed the marker down to 500 bytes.
-+        storage.test_set_compaction_marker(20_000, Some(500));
-+
-+        let manager = HostingManager::new(DEFAULT_HOSTING_BUDGET_BYTES);
-+        let loaded = manager
-+            .load_from_storage(&storage, |id| {
-+                if *id == *resurrected.id() {
-+                    Some(*resurrected.code_hash())
-+                } else if *id == *kept.id() {
-+                    Some(*kept.code_hash())
-+                } else {
-+                    None
-+                }
-+            })
-+            .unwrap();
-+        assert_eq!(loaded, 2);
++    /// #6700: a crash not charged to probation must leave the post-stop run
++    /// doing exactly what it did for that crash before #6700 (exit "already up
++    /// to date" after a recorded crash), never fall through to the update
++    /// flow, which could install over a release that has not run yet. The
++    /// region is bounded by the arm's own pattern and the next arm's, and the
++    /// exit must be at statement position on a code line.
++    #[test]
++    fn a_crash_not_charged_to_probation_exits_without_updating() {
++        let src = include_str!("update.rs").replace("\r\n", "\n");
++        let production = src
++            .split_once(concat!("#[cfg(test)]\n", "mod tests {"))
++            .expect("test module")
++            .0;
++        let code: String = production
++            .lines()
++            .filter(|l| !l.trim_start().starts_with("//"))
++            .collect::<Vec<_>>()
++            .join("\n");
++        let start = code
++            .find("rollback::PostStopOutcome::NotChargedToProbation {")
++            .expect("the NotChargedToProbation arm");
 +        assert_eq!(
-+            storage.test_compaction_marker_held_bytes(),
-+            Some(2_000),
-+            "migrating resurrected rows must raise settled_held_bytes to restored total"
++            code.matches("rollback::PostStopOutcome::NotChargedToProbation {")
++                .count(),
++            1,
++            "one arm only"
 +        );
++        let rest = &code[start..];
++        let end = rest
++            .find("rollback::PostStopOutcome::CrashRecorded {")
++            .expect("the CrashRecorded arm follows");
++        let arm = &rest[..end];
++        assert!(
++            arm.lines()
++                .any(|l| l.trim() == "std::process::exit(EXIT_CODE_ALREADY_UP_TO_DATE);"),
++            "the arm must exit as after a recorded crash:\n{arm}"
++        );
++        for forbidden in [".await", "probe_latest_tag", "replace_binary", "download"] {
++            assert!(
++                !arm.contains(forbidden),
++                "the arm must not reach `{forbidden}`"
++            );
++        }
++    }
 +
-+        // Steady-state restart (`migrated == 0`) with a lowered marker must
-+        // also self-heal (e.g. crash after persisting migrated rows, or growth
-+        // within the 1.25x regrowth window followed by restart).
-+        storage.test_set_compaction_marker(20_000, Some(800));
-+        let manager2 = HostingManager::new(DEFAULT_HOSTING_BUDGET_BYTES);
-+        let loaded2 = manager2
-+            .load_from_storage(&storage, |id| {
-+                if *id == *resurrected.id() {
-+                    Some(*resurrected.code_hash())
-+               
+     /// #6664: the opt-out check sits after the crash-loop rollback (which is
+     /// not an update and must still run) and before the first GitHub request.
+     #[test]
+```
+
+**File**: `crates/core/src/bin/freenet.rs` (modified, +28/-0)
+```diff
+@@ -2387,6 +2387,13 @@ fn freenet_main() -> anyhow::Result<()> {
+             rt.block_on(commands::secrets_cmd::run(cfg))
+         }
+         Some(Command::Network { mut config }) => {
++            // #6700: record this process's version for the post-stop `freenet
++            // update` of the same systemd unit run, which is the binary ON DISK
++            // and so not this one once an install replaces it. Written first,
++            // before anything that can fail, so the record exists for as much
++            // of this process's life as possible. A no-op unless systemd
++            // started this process directly (see `should_record_running_node`).
++            commands::rollback::record_running_node(build_info::VERSION);
+             config.mode = Some(OperationMode::Network);
+             // `--disable-auto-update` placed BEFORE the subcommand lands in the
+             // top-level `cli.config`, which this arm otherwise discards. Merge it
+@@ -3531,6 +3538,27 @@ mod tests {
+         }
+     }
+ 
++    /// #6700: the `network` arm, the one the systemd units start, records the
++    /// running version for its post-stop run, as its first statement. Without the call the post-stop
++    /// run never knows the stopped process's version, so a crash of a process
++    /// an install replaced is charged to the new version again. Line comments
++    /// are stripped first, so a commented-out call does not satisfy this.
++    #[test]
++    fn the_network_arm_records_the_running_version_for_the_post_stop_run() {
++        let src = strip_line_comments(include_str!("freenet.rs"));
++        let prod = production_region(&src);
++        let arm = braced_block(prod, "Some(Command::Network { mut config }) => {");
++        // The FIRST statement, not merely present: everything before it is time
++        // this process can crash without a record, and a crash then is counted
++        // against whatever version is installed.
++        assert!(
++            squeeze(arm).starts_with(&squeeze(
++                "commands::rollback::record_running_node(build_info::VERSION);"
++            )),
++            "record_running_node must be the first statement of the `network` arm (#6700)"
++        );
++    }
++
+     /// The subcommand's own value wins; the top-level one only fills a gap.
+     #[test]
+     fn subcommand_ws_api_address_beats_the_pre_subcommand_one() {
 ```
 
 ---
 
-### Incident Patch 2: `cddc2e6d` (2026-12-08)
-**Commit Message**: ci(test): fix and run loopback test-network tests (#6712) (#6726)
+### Incident Patch 2: `a8acbd80` (2026-12-09)
+**Commit Message**: fix: keep a probation marker installed after the committing process started (#6740)
 
-**File**: `.claude/rules/testing.md` (modified, +8/-0)
+**File**: `crates/core/src/bin/commands/rollback.rs` (modified, +250/-15)
 ```diff
-@@ -175,6 +175,14 @@ Running all tests?
+@@ -88,7 +88,9 @@
+ //!    #5244); the marker then stays armed, nothing retries within the process,
+ //!    and [`commit_announcement`] says so rather than reporting a disarm that
+ //!    did not happen. A marker naming a DIFFERENT version is also removed here,
+-//!    and that removal can fail the same way — but it is a materially different
++//!    unless it was installed at or after this process started (#6739): that
++//!    marker protects the binary that replaced this one and is left for it.
++//!    The removal can fail the same way — but it is a materially different
+ //!    situation (that marker could never have rolled this node back, see step
+ //!    3), so the two failures are distinct outcomes with distinct wording.
+ //! 3. **Detect + revert**: a crash during probation increments the marker's
+@@ -887,17 +889,38 @@ pub(crate) fn commit_announcement(
+              which will also block capturing a rollback target for the next update. Check its \
+              permissions and free space."
+         )),
++        // Not silent: the commit timer otherwise announces every outcome that
++        // touches the marker, and an operator reading the journal after a
++        // manual update should see why this one did not.
++        CommitOutcome::KeptForLaterInstall { marker_version } => Some(format!(
++            "Freenet {current_version}: left the post-update probation marker for \
++             {marker_version} in place; it was installed after this process started, so it \
++             protects the binary that replaced this one (#6739)."
++        )),
+         CommitOutcome::Nothing => None,
+     }
+ }
  
- Running specific integration test?
-   → Use: cargo test -p freenet --test simulation_integration
+ /// Clear probation if the running version matches the marker (it has proven
+ /// healthy). A marker for a DIFFERENT version is stale (e.g. an external install
+-/// replaced the binary, or two binaries share a `$HOME`) and is also removed.
++/// replaced the binary, or two binaries share a `$HOME`) and is also removed,
++/// unless it was written after this process started (#6739): then this process
++/// is the one an install replaced, and the marker protects the new binary.
++///
++/// Committing and clearing a stale marker both DISARM rollback for the marker's
++/// version, so both are announced on stderr as well as through `tracing` — see
++/// [`commit_announcement`] for why stderr specifically. Keeping a later install's
++/// marker disarms nothing and is announced so the operator is not left guessing.
+ ///
+-/// Both outcomes DISARM rollback for the marker's version, so both are announced
+-/// on stderr as well as through `tracing` — see [`commit_announcement`] for why
+-/// stderr specifically.
++/// The #6739 keep only helps when the process making the decision has this
++/// fix: an older release still running when a fixed release is installed
++/// clears the new marker as before, so the fix protects upgrades FROM a release
++/// that contains it, as the #6700 record does.
++///
++/// The start time is this process's own ([`note_process_start`]), not the #6700
++/// `running_node.json` record's: that record is written only under systemd and
++/// is consumed or overwritten by other starts, while this decision is needed on
++/// every platform and concerns only this process.
+ ///
+ /// Reached only from the node's commit timer, so "survived the window ⇒
+ /// committed" holds for a process that actually ran the network. A node parked
+@@ -908,6 +931,14 @@ pub(crate) fn commit_announcement(
+ /// evidence the mechanism does not have.
+ pub fn commit_probation(current_version: &str) {
+     if let Some(dir) = state_dir() {
++        commit_probation_in(dir.as_path(), current_version);
++    }
++}
 +
-+Running loopback `test-network` integration tests?
-+  → Use: cargo nextest run -p freenet --features test-network --test gateway_inbound_identity --test test_network_integration
-+  → Rules for `freenet-test-network` real-process tests:
-+    - Always use a real-time Tokio runtime (`flavor = "multi_thread"` or default `#[tokio::test]`), NEVER `start_paused = true`.
-+    - Pin `.backend(Backend::Local)` for loopback tests, reuse `.binary(FreenetBinary::Path(PathBuf::from(env!("CARGO_BIN_EXE_freenet"))))`, and pass `.extra_args_all(["--disable-auto-update", "--ws-api-address", "127.0.0.1"])` (so the WS API binds IPv4 loopback directly instead of silently degrading to `[::1]`-only when `127.0.0.1` collides).
-+    - Serialize multi-test binaries with `#[serial_test::serial]` for plain `cargo test` safety, set `FREENET_LOG_TO_STDERR=1` when running so child logs land in `peer.log`, and call `network.dump_logs(None)` before failing after `build()`.
-+    - Because `test_unit` in `.github/workflows/ci.yml` compiles with `freenet/test-network`, keep any new non-ignored `test-network` binary in sync across `ci.yml` (parallel `Test` exclusion + serial loopback step) and `.config/nextest.toml` (`test-network-nodes`).
++/// [`commit_probation`] for a given state directory, with this process's
++/// recorded start time. Split out so a test can drive the real wiring.
++fn commit_probation_in(dir: &Path, current_version: &str) {
++    {
+         // Ordering: transition, then log, then announce. The stderr write goes
+         // LAST because it is the only step that can fail or block.
+         //
+@@ -926,7 +957,7 @@ pub fn commit_probation(current_version: &str) {
+         // The message is built up front because the `match` below consumes
+         // `outcome`; building a string cannot fail, so doing it early costs
+         // nothing.
+-        let outcome = commit_probation_at(dir.as_path(), current_version);
++        let outcome = commit_probation_at(dir, current_version, process_started_at_unix());
+         let announcement = commit_announcement(&outcome, current_version);
+         match outcome {
+             CommitOutcome::Committed => tracing::info!(
+@@ -961,6 +992,12 @@ pub fn commit_probation(current_version: &str) {
+                 "A stale probation marker for another version could not be removed; rollback is \
+                  not armed for the running version, but the state directory is not writable."
+             ),
++            CommitOutcome::KeptForLaterInstall { marker_version } => tracing::info!(
++                running = current_vers
+```
+
+**File**: `crates/core/src/bin/freenet.rs` (modified, +20/-0)
+```diff
+@@ -2304,6 +2304,10 @@ fn quic_ignore_crash_breaker_from(matches: &clap::ArgMatches) -> Option<bool> {
+ }
+ 
+ fn freenet_main() -> anyhow::Result<()> {
++    // #6739: first, so an install that lands while this process runs is always
++    // dated after it; the probation commit uses this to tell a marker that
++    // protects the binary that replaced this process from a stale one.
++    commands::rollback::note_process_start();
+     // Parsed in two steps so the node arms can see where a value came from
+     // (`quic_ignore_crash_breaker_from`); errors exit as `Cli::parse` does.
+     // Decided before parsing, which would reject arguments macOS adds (#6093).
+@@ -3559,6 +3563,22 @@ mod tests {
+         );
+     }
+ 
++    /// #6739: `freenet_main` records the process start time as its FIRST
++    /// statement. Recorded later, an install landing in between would be dated
++    /// before this process and its marker discarded as stale again. Line
++    /// comments are stripped first, so a commented-out call does not satisfy
++    /// this.
++    #[test]
++    fn freenet_main_records_the_process_start_first() {
++        let src = strip_line_comments(include_str!("freenet.rs"));
++        let prod = production_region(&src);
++        let body = braced_block(prod, "fn freenet_main() -> anyhow::Result<()> {");
++        assert!(
++            squeeze(body).starts_with(&squeeze("commands::rollback::note_process_start();")),
++            "note_process_start must be the first statement of freenet_main (#6739)"
++        );
++    }
++
+     /// The subcommand's own value wins; the top-level one only fills a gap.
+     #[test]
+     fn subcommand_ws_api_address_beats_the_pre_subcommand_one() {
+```
+
+---
+
+### Incident Patch 3: `92ffe4be` (2026-12-09)
+**Commit Message**: fix(connect): accept joiner at first hop after repeated Rejected replies (#6738)
+
+**File**: `.claude/rules/ring.md` (modified, +43/-18)
+```diff
+@@ -795,24 +795,49 @@ WHY:   the connection lands wherever the request passed through, so the
+        joiner's gap-targeted desired_location is ignored.
+ See: RelayState::handle_request in operations/connect.rs
+ 
+-EXCEPTION (#6247): a joiner no acceptor can reach. The FIRST hop (the joiner
+-is its upstream and it holds a transport at the joiner's address) takes the
+-joiner itself, away from the target, once the joiner has
+-UNREACHABLE_JOINER_MIN_REPORTS (3) failed-acceptor reports within 10 minutes,
+-counted across the joiner's transactions and only for ConnectFailed reports
+-naming an acceptor whose answer this relay passed upstream, one report per
+-answer (RelayedAcceptors, RelayState::accept_unreachable_joiner). Any node
+-can be a first hop; on a gateway it is the common case. Not counted for a
+-joiner that is already this node's ring peer. Without it, a joiner behind a NAT
+-that drops every peer's hole punch ends with zero ring connections while its
+-gateway has room. Admission is ConnectionManager::
+-should_accept_unreachable_joiner: no topology filter, but at most 3/4 of
+-max_connections (open + pending), 2 per source (IPv4 address or IPv6 /48;
+-loopback exempt), max_connections/10 admissions per 10 minutes, blocklist.
+-Do not raise the report threshold without evidence that stranded joiners
+-produce more reports (the observed case produced about 5 before its gateway
+-dropped it), and do not widen this to non-first hops: most joiners fail some
+-punches and still connect elsewhere, which the rate and fill bounds absorb.
++EXCEPTION (#6247, #6735): a joiner no acceptor can reach or whose downstream
++relays are all full. The FIRST hop (the joiner is its upstream and it holds a
++transport at the joiner's address) takes the joiner itself, away from the
++target, once the joiner has UNREACHABLE_JOINER_MIN_REPORTS (3) failure reports
++within 10 minutes, counted across the joiner's transactions:
++  - #6247 (`ConnectFailed`): only for ConnectFailed reports naming an acceptor
++    whose answer this relay passed upstream, one report per answer
++    (RelayedAcceptors, RelayState::accept_unreachable_joiner).
++  - #6735 (`Rejected`): at most one report per failed transaction (when all
++    retry hops and normal terminus acceptance are exhausted, right before
++    sending Rejected upstream), only when at least one real (non-synthetic)
++    downstream Rejected arrived, no Response was already relayed in that
++    transaction, the request arrived with non-degenerate routing budgets
++    (`ttl >= max_ttl.min(MIN_REJECTED_FALLBACK_TTL)` where
++    `MIN_REJECTED_FALLBACK_TTL = 5` and `ttl >= 2`, plus
++    `uphill_budget >= MIN_REJECTED_FALLBACK_UPHILL_BUDGET` = 4), and its
++    incoming `visited` bloom filter was sparse
++    (`<= MAX_REJECTED_FALLBACK_VISITED_BITS`, 40 bits: `own` + `gateway` + up
++    to ~8 failed dials; this excludes both crafted dense filters and
++    well-connected peers with `>= 10` connections in `initial_join_procedure`).
++    Note: peers with 1..8 connections still in `initial_join_procedure` below
++    `min_connections` can still reach an unconnected gateway with a sparse
++    filter and cannot be distinguished from 0-connection joiners without an
++    untrusted wire claim.
++Any node can be a first hop; on a gateway it is the common case. Not counted
++for a joiner that is already this node's ring peer (`location_for_peer` skips
++maintenance `acquire_new` / `LatticeProbe` CONNECTs). Both paths share one
++report table (1024 entries max, evicting the oldest entry of the largest
++non-loopback source first with deterministic oldest-timestamp tie-breaking so
++one port-cycling IP cannot evict honest reports) and one admission gate
++(`ConnectionManager::should_accept_first_hop_fallback`, with per-cause counters
++and logs): no topology filter, at most 3/4 of max_connections (open + pending),
++at most 2 per source (IPv4 address or IPv6 /48; loopback exempt) both
++live+pending AND admitted per 10-minute window (so one host cycling disconnects
++cannot exhaust the global rate cap, and a real non-loopback CGNAT burst admits
++at most 2 peers per IPv4 via this path), at most max_connections/10 total
++admissions per 10 minutes (with `RepeatedRejected` capped at `(rate_cap / 2).max(1)`
++so saturation traffic cannot starve `#6247` strict-NAT joiners), and operator
++blocklist. Do not raise the report threshold without evidence that stranded
++joiners produce more reports (the observed #6247 case produced about 5 before
++its gateway dropped it), and do not widen this to non-first hops: most joiners
++fail some punches or rejections and still connect elsewhere, which the rate
++and fill bounds absorb.
  ```
  
- ### Cross-test interference is invisible to CI — only plain `cargo test` can see it
+ ## Common Patterns
 ```
 
-**File**: `.config/nextest.toml` (modified, +12/-0)
+**File**: `crates/core/src/node/testing_impl.rs` (modified, +28/-0)
 ```diff
-@@ -311,7 +311,19 @@ slow-timeout = { period = "1200s", terminate-after = 2 }
- # other's. Default-profile overrides also apply to every other profile.
- [test-groups]
- opt-out-nodes = { max-threads = 1 }
-+# #6712 loopback `test-network` tests spawn real nodes via `freenet-test-network`,
-+# which creates run directories with 1-second timestamp granularity (`!exists()`
-+# check) and binds loopback ports via `UdpSocket::bind("127.0.0.1:0")` without an
-+# in-process port-retry loop (even for TCP `ws_port`). Serializing them prevents
-+# same-second temp-dir collisions and reduces port races in both local and CI
-+# nextest runs; `[profile.ci]`'s `retries = 2` is intentionally retained here to
-+# absorb `freenet-test-network`'s lack of an in-process port-retry loop.
-+test-network-nodes = { max-threads = 1 }
- 
- [[profile.default.overrides]]
- filter = "binary(update_honours_opt_out)"
- test-group = "opt-out-nodes"
-+
-+[[profile.default.overrides]]
-+filter = "binary(gateway_inbound_identity) | binary(test_network_integration) | binary(connection_cap) | binary(diagnose_connectivity)"
-+test-group = "test-network-nodes"
-```
-
-**File**: `.github/workflows/ci-cache-warm.yml` (modified, +2/-2)
-```diff
-@@ -120,15 +120,15 @@ jobs:
-           export PATH="$PWD/target/debug:$PATH"
-           make -C apps/freenet-ping -f run-ping.mk build
- 
--      # The three test invocations of ci.yml test_unit, compiled but not run.
-+      # The test invocations of ci.yml test_unit, compiled but not run.
-       - name: Compile tests
-         env:
-           CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER: clang
-           CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS: -C link-arg=-fuse-ld=mold
-         run: |
-           cargo nextest run --workspace --exclude freenet-ping-types \
-             --no-default-features \
--            --features trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection \
-+            --features trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection,freenet/test-network \
-             --profile ci --no-run
-           cargo nextest run -p freenet-ping-app \
-             --features testing --profile ci --no-run
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +39/-4)
-```diff
-@@ -984,8 +984,9 @@ jobs:
-       # Conversely this step is the ONLY gate on the bench targets, which declare
-       # `required-features = ["bench"]` and so build under no other invocation,
-       # and on non-default-feature code (`sqlite`, `console-subscriber`,
--      # `test-network`, `jemalloc-prof`, `nightly_tests`). Do not "simplify" the
--      # two into one; neither subsumes the other.
-+      # `jemalloc-prof`, `nightly_tests`), as well as the only clippy gate on
-+      # `test-network` (which `test_unit` compiles and runs for loopback tests).
-+      # Do not "simplify" the two into one; neither subsumes the other.
-       #
-       # KNOWN GAP, not closed here: `redb` is default-ON, so the ~16
-       # `cfg(not(feature = "redb"))` / `cfg(all(feature = "sqlite",
-@@ -1189,6 +1190,7 @@ jobs:
-           fallback: none
- 
-       - name: Build
-+        id: build
-         env:
-           # Use mold linker to avoid rust-lld crashes (see issue #2519)
-           CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER: clang
-@@ -1221,6 +1223,12 @@ jobs:
-         # feature, breaking test code that uses Ping::insert().
-         # Skip blocked_peers tests (run serially below — they spin up 3 real
-         # nodes each and timeout under parallel resource contention).
-+        # Also enable `freenet/test-network` here so the workspace compiles once
-+        # with the same feature set, while skipping the test-network binaries in
-+        # the parallel sweep: `gateway_inbound_identity` and
-+        # `test_network_integration` run serially below (#6712), and
-+        # `connection_cap` / `diagnose_connectivity` remain manual-only (the
-+        # other four test-network files are `#[ignore]`).
-         # `quic-panic-injection` (test builds only; it refuses to build without
-         # debug assertions) lets graceful_shutdown_exit_code abort a unix peer
-         # on an injected QUIC panic, the only real-process test of the peer
-@@ -1231,8 +1239,35 @@ jobs:
-         run: |
-           cargo nextest run --workspace --exclude freenet-ping-types \
-             --no-default-features \
--            --features trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection \
--            --profile ci -E 'not test(blocked_peers)'
-+            --features trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection,freenet/test-network \
-+            --profile ci -E 'not test(blocked_peers) and not binary(gateway_inbound_identity) and not binary(test_network_integration) and not binary(connection_cap) and not binary(diagnose_connectivity)'
-+
-+      - name: Test loopback test-network (serial)
-+        # Continue after a `Test` failure so a red unit test does not hide this
-+        # signal, while skipping if tool install or workspace `Build` failed.
-+        # Placed immediately after `Test` (before `Test blocked-peers`) so Cargo
-+        # reuses `Test`'s compiled workspace artifacts without re-linking
-+        # `freenet-ping-app`.
-+        if: ${{ !cancelled() && steps.install-nextest.conclusion == 'success' && steps.build.conclusion == 'success' }}
-+        env:
-+          CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER: clang
-+          CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS: -C link-arg=-fuse-ld=mold
-+          FREENET_BACKOFF_BASE_SECS: "5"
-+          # Spawned child nodes inherit RUST_LOG and FREENET_LOG_TO_STDERR;
-+          # sending info logs to stderr directs them into each node's `peer.log`
-+          # so `freenet-test-network` failure dumps actually contain child logs
-+          # (step-level env vars do not enter the rust-cache key).
-+          RUST_LOG: info
-+          FREENET_LOG_TO_STDERR: "1"
-+        # Runs the loopback `test-network` integration tests (`gateway_inbound_identity`
-+        # and `test_network_integration`, #6712) sequentially with the exact same
-+        # workspace/feature flags as the main `Test` step so Cargo reuses all
-+        # compiled artifacts without rebuilding `freenet`.
-+        run: |
-+          cargo nextest run --workspace --exclude freenet-ping-types \
-+            --no-default-features \
-+            --features trace,websocket,redb,wasmtime-backend,testing,freenet/quic-panic-injection,freenet/test-network \
-+            --profile ci -E 'binary(gateway_inbound_identity) | binary(test_network_integration)' -j 1
- 
-       - name: Test blocked-peers (serial)
-         # `!cancelled()` deliberately keeps this running after an earlier
-```
-
-**File**: `crates/core/tests/gateway_inbound_identity.rs` (modified, +97/-30)
-```diff
-@@ -6,47 +6,114 @@
- //! and the bridge synthesized a PeerId with its own pubkey, never re-keying to the remote.
- //! The result: gateways had zero routable neighbors even though peers connected successfully.
- 
--use std::time::Duration;
-+use std::collections::BTreeSet;
-+use std::path::PathBuf;
-+use std::time::{Duration, Instant};
- 
--use freenet_test_network::{BuildProfile, FreenetBinary, TestNetwork};
-+use freenet_test_network::{Backend, FreenetBinary, TestNetwork};
- 
--/// Gateways should expose at least one non-gateway neighbor in their ring snapshot after peers join.
--#[test_log::test(tokio::test(flavor = "current_thread", start_paused = true))]
-+/// Gateways should expose every joined remote peer under its real peer ID
-+/// (and never under the gateway's own ID) in raw node diagnostics.
-+// Real spawned node processes talk over real sockets, so this test must use a
-+// real-time Tokio runtime (not `start_paused = true`, which immediately advances
-+// connectivity and RPC timeouts while waiting on child-process I/O).
-+#[test_log::test(tokio::test(flavor = "multi_thread", worker_threads = 2))]
- async fn gateway_records_real_peer_ids_on_inbound() -> anyhow::Result<()> {
--    // Small, fast network: 1 gateway + 2 peers.
-+    // Small, fast loopback network: 1 gateway + 2 peers.
-+    // 60s connectivity_timeout gives debug-build CI runner startup headroom.
-     let network = TestNetwork::builder()
-+        .backend(Backend::Local)
-         .gateways(1)
-         .peers(2)
-         .require_connectivity(0.5) // Allow startup even if the bug is present; assertions below enforce correctness.
--        .connectivity_timeout(Duration::from_secs(20))
-+        .connectivity_timeout(Duration::from_secs(60))
-         .preserve_temp_dirs_on_failure(true)
--        .binary(FreenetBinary::CurrentCrate(BuildProfile::Debug))
-+        .binary(FreenetBinary::Path(PathBuf::from(env!(
-+            "CARGO_BIN_EXE_freenet"
-+        ))))
-+        .extra_args_all(["--disable-auto-update", "--ws-api-address", "127.0.0.1"])
-         .build()
-         .await?;
- 
--    // Give topology maintenance a moment to run.
--    tokio::time::sleep(Duration::from_secs(5)).await;
--
--    let snapshots = network.ring_snapshot().await?;
--    let gateways: Vec<_> = snapshots.iter().filter(|p| p.is_gateway).collect();
--    assert_eq!(
--        gateways.len(),
--        1,
--        "expected exactly one gateway in the snapshot"
--    );
--
--    let gateway = gateways[0];
--    assert!(
--        !gateway.connections.is_empty(),
--        "gateway should report at least one peer connection, found none"
--    );
--    assert!(
--        gateway
--            .connections
-+    // Query raw `collect_diagnostics()` rather than `ring_snapshot()`, because
-+    // `ring_snapshot()` strips `conn == self.peer_id` before returning (which
-+    // would make the self-ID assertion vacuous). Poll up to 15s so staggered
-+    // peers finish binding their WebSocket listeners and connecting without
-+    // paying a blind fixed sleep.
-+    let deadline = Instant::now() + Duration::from_secs(15);
-+
-+    loop {
-+        let diagnostics = network.collect_diagnostics().await?;
-+        assert_eq!(
-+            diagnostics.peers.len(),
-+            3,
-+            "expected 1 gateway and 2 peers in diagnostics"
-+        );
-+
-+        let gateways: Vec<_> = diagnostics.peers.iter().filter(|p| p.is_gateway).collect();
-+        assert_eq!(
-+            gateways.len(),
-+            1,
-+            "expected exactly one gateway in diagnostics"
-+        );
-+        let gateway = gateways[0];
-+
-+        // Fail immediately if the gateway itself responded and reported its own
-+        // peer ID as a neighbor, even while another peer is still booting.
-+        if gateway.error.is_none()
-+            && gateway
-+                .connected_peer_ids
-+                .iter()
-+                .any(|peer_id| peer_id == &gateway.peer_id)
-+        {
-+            network.dump_logs(None);
-+            anyhow::bail!(
-+                "gateway connections must reference remote peers, not itself (gateway={}, conns={:?})",
-+                gateway.peer_id,
-+                gateway.connected_peer_ids
-+            );
-+        }
-+
-+        let peer_errors: Vec<(&str, &str)> = diagnostics
-+            .peers
-             .iter()
--            .all(|peer_id| peer_id != &gateway.id),
--        "gateway connections must reference remote peers, not itself"
--    );
-+            .filter_map(|p| p.error.as_deref().map(|err| (p.peer_id.as_str(), err)))
-+            .collect();
-+
-+        if peer_errors.is_empty() {
-+            let expected_peers: BTreeSet<String> = diagnostics
-+                .peers
-+                .iter()
-+                .filter(|p| !p.is_gateway)
-+                .map(|p| p.peer_id.clone())
-+                .collect();
-+            assert_eq!(
-+                expected_peers.len(),
-+                2,
-+                "expected two distinct non-gateway peer IDs"
-+            );
-+
-+            let observ
-```
-
-**File**: `crates/core/tests/test_network_integration.rs` (modified, +74/-36)
-```diff
-@@ -3,26 +3,36 @@
- //!
- //! This shows how much simpler tests become with the test-network crate
- 
-+use std::path::PathBuf;
-+use std::time::Duration;
-+
- use freenet_stdlib::client_api::WebApi;
--use freenet_test_network::TestNetwork;
-+use freenet_test_network::{Backend, FreenetBinary, TestNetwork};
-+use serial_test::serial;
- use testresult::TestResult;
- use tokio_tungstenite::connect_async;
- use tracing::info;
- 
--// Helper to get or create network
-+// Helper to get or create a loopback network.
-+// 60s connectivity_timeout gives debug-build CI runner startup headroom.
- async fn get_network() -> TestNetwork {
-     TestNetwork::builder()
-+        .backend(Backend::Local)
-         .gateways(1)
-         .peers(2)
--        .binary(freenet_test_network::FreenetBinary::CurrentCrate(
--            freenet_test_network::BuildProfile::Debug,
--        ))
-+        .connectivity_timeout(Duration::from_secs(60))
-+        .preserve_temp_dirs_on_failure(true)
-+        .binary(FreenetBinary::Path(PathBuf::from(env!(
-+            "CARGO_BIN_EXE_freenet"
-+        ))))
-+        .extra_args_all(["--disable-auto-update", "--ws-api-address", "127.0.0.1"])
-         .build()
-         .await
-         .expect("Failed to start test network")
- }
- 
- #[test_log::test(tokio::test)]
-+#[serial]
- async fn test_network_connectivity() -> TestResult {
-     let network = get_network().await;
- 
-@@ -40,6 +50,7 @@ async fn test_network_connectivity() -> TestResult {
- }
- 
- #[test_log::test(tokio::test)]
-+#[serial]
- async fn test_multiple_connections() -> TestResult {
-     let network = get_network().await;
- 
-@@ -60,43 +71,70 @@ async fn test_multiple_connections() -> TestResult {
-     Ok(())
- }
- 
--/// Verify that all peers have ring locations after network startup.
--///
--/// This test catches bugs where ObservedAddress is not properly sent to peers,
--/// which would leave them without a ring location (loc=N/A).
-+/// Verify that every node in a loopback TestNetwork reports a valid ring
-+/// location via `NodeDiagnostics` after startup.
- ///
--/// See PR #2333 for context on why this validation is important.
-+/// Note: `freenet-test-network` passes `--public-network-address` to local
-+/// peers, so this loopback check validates the diagnostics reporting path;
-+/// `ObservedAddress` discovery for peers without a preconfigured public
-+/// address is covered by NAT tests.
- #[test_log::test(tokio::test)]
-+#[serial]
- async fn test_all_peers_have_ring_locations() -> TestResult {
--    use std::time::Duration;
-+    use std::time::Instant;
-     use tokio::time::sleep;
- 
-     let network = get_network().await;
--
--    // Give network time to fully establish connections and exchange locations
--    sleep(Duration::from_secs(5)).await;
--
--    let diagnostics = network.collect_diagnostics().await?;
--
--    let mut missing_locations = Vec::new();
--    for peer in &diagnostics.peers {
--        let has_location = peer
--            .location
--            .as_ref()
--            .map(|s| !s.is_empty() && s != "N/A")
--            .unwrap_or(false);
--
--        if !has_location {
--            missing_locations.push(peer.peer_id.clone());
-+    let deadline = Instant::now() + Duration::from_secs(15);
-+
-+    loop {
-+        let diagnostics = network.collect_diagnostics().await?;
-+        assert_eq!(
-+            diagnostics.peers.len(),
-+            3,
-+            "expected 1 gateway and 2 peers in diagnostics"
-+        );
-+
-+        let peer_errors: Vec<(&str, &str)> = diagnostics
-+            .peers
-+            .iter()
-+            .filter_map(|p| p.error.as_deref().map(|err| (p.peer_id.as_str(), err)))
-+            .collect();
-+
-+        if peer_errors.is_empty() {
-+            let missing_locations: Vec<_> = diagnostics
-+                .peers
-+                .iter()
-+                .filter(|peer| {
-+                    !peer
-+                        .location
-+                        .as_deref()
-+                        .and_then(|s| s.parse::<f64>().ok())
-+                        .is_some_and(|loc| (0.0..=1.0).contains(&loc))
-+                })
-+                .map(|peer| (peer.peer_id.clone(), peer.location.clone()))
-+                .collect();
-+
-+            if missing_locations.is_empty() {
-+                info!("All {} peers have ring locations", diagnostics.peers.len());
-+                return Ok(());
-+            }
-+
-+            if Instant::now() >= deadline {
-+                network.dump_logs(None);
-+                panic!(
-+                    "Peers missing valid ring locations after 15s: {:?}",
-+                    missing_locations
-+                );
-+            }
-+        } else if Instant::now() >= deadline {
-+            network.dump_logs(None);
-+            panic!(
-+                "Diagnostics queries still failing after 15s: {:?}",
-+                peer_errors
-+            );
-         }
--    }
--
--    assert!(
--        missing_locations.is_empty(),
--        "Peers missing ring locations (ObservedAddress may not be working): {:?}",
--        missing
-```
-
----
-
-### Incident Patch 3: `3fc3558b` (2026-12-08)
-**Commit Message**: fix: 5 GiB desktop hosting cap, gradual shrink, admit at the cap (#6729)
-
-**File**: `crates/core/src/config.rs` (modified, +752/-62)
-```diff
-@@ -171,12 +171,16 @@ pub struct ConfigArgs {
-     /// memory overhead is bounded independently at 1/8 of the host/cgroup
-     /// memory limit); WASM code blobs and the compile cache share the disk
-     /// budget (`--hosting-disk-pct` of reachable disk up to `--max-hosting-disk`,
--    /// default 32 GiB).
-+    /// default 5 GiB on a desktop peer, 32 GiB on a gateway or hosted server).
-     ///
-     /// When omitted, state storage tracks available disk headroom directly
-     /// (`disk_budget - wasm_bytes - compile_cache_bytes`, up to `--max-hosting-disk`,
-     /// eliminating the `#5652` dead-band). Set this explicitly to cap contract
--    /// state below the disk budget.
-+    /// state below the disk budget. A value above the profile's default disk
-+    /// cap leaves an unset `--max-hosting-disk` at 32 GiB, as on releases
-+    /// before the 5 GiB desktop default, and that 32 GiB is then saved to
-+    /// `config.toml` as the disk cap; to return to the default later, remove
-+    /// both `max-hosting-storage` and `max-hosting-disk` from the file.
-     #[arg(long, env = "MAX_HOSTING_STORAGE")]
-     pub max_hosting_storage: Option<u64>,
- 
-@@ -191,7 +195,10 @@ pub struct ConfigArgs {
-     /// large data disk does not get an unbounded budget. Bounds contract state,
-     /// WASM code, and the compile cache together (database overhead is extra).
-     /// Raising this automatically raises default state storage capacity unless
--    /// `--max-hosting-storage` is set lower. Default: 32 GiB.
-+    /// `--max-hosting-storage` is set lower. Default: 5 GiB on a desktop peer,
-+    /// 32 GiB on a gateway or hosted-mode server. Lowering it (including the
-+    /// 32 GiB -> 5 GiB default change for desktop peers) sheds the excess
-+    /// gradually, lowest-value unsubscribed contracts first.
-     #[arg(long, env = "MAX_HOSTING_DISK")]
-     pub max_hosting_disk: Option<u64>,
- 
-@@ -1013,6 +1020,7 @@ impl ConfigArgs {
-         // Set when the merge below reads a format-1 `compile-isolation = "off"`
-         // as the old default; reported by `Config::log_config_file_notes`.
-         let mut compile_isolation_legacy_off = false;
-+        let mut hosting_disk_legacy_default = false;
- 
-         // Captured BEFORE the merge below, because the merge folds a PERSISTED
-         // `allowed-source-cidrs` back into `self` and `build()` then persists
-@@ -1287,23 +1295,49 @@ impl ConfigArgs {
-             }
-             self.log_level.get_or_insert(cfg.log_level);
-             // #4565 / #6636 upgrade migration: skip merging `cfg.max_hosting_storage`
--            // when it matches the legacy 1 GiB flat sentinel, the 32 GiB default, or
--            // `cfg.max_hosting_disk`, so upgrading or raising `--max-hosting-disk` on
--            // an existing node is never silently pinned to the previous cap. Explicit
--            // operator overrides smaller than `max_hosting_disk` still persist across
--            // flagless restarts.
--            if cfg.max_hosting_storage != crate::ring::LEGACY_FLAT_HOSTING_BUDGET_BYTES
--                && cfg.max_hosting_storage != default_max_hosting_storage()
--                && cfg.max_hosting_storage != cfg.max_hosting_disk
--            {
-+            // when it matches the legacy 1 GiB flat sentinel or the node's disk
-+            // cap, so upgrading or raising `--max-hosting-disk` on an existing node
-+            // is never silently pinned to the previous cap. Explicit operator
-+            // overrides still persist across flagless restarts.
-+            //
-+            // An ABSENT key deserializes to 32 GiB, so only a key the file sets
-+            // is merged. Releases 0.2.173 and 0.2.174 skipped the key at exactly
-+            // 32 GiB, and earlier ones wrote a RAM-scaled value of at most 1 GiB,
-+            // so a 32 GiB the file holds was chosen. It matches the disk cap only
-+            // when the file chose that too: on a desktop peer the disk key must
-+            // be in the file (a legacy file's old 32 GiB disk default was read as
-+            // unset, and an absent one deserializes to 32 GiB, not the desktop
-+            // default); on a gateway or hosted server an absent disk key is that
-+            // profile's own 32 GiB default. From format 3 the key is written only
-+            // when it differs from the disk cap, so a key the file sets is a
-+            // choice whatever disk cap the node now runs with.
-+            let storage_profile = MemoryProfile::from_roles(
-+                self.network_api.is_gateway || cfg.is_gateway,
-+                self.ws_api.hosted_mode.unwrap_or(cfg.ws_api.hosted_mode),
-+            );
-+            let storage_is_default = cfg.max_hosting_storage
-+                == crate::ring::LEGACY_FLAT_HOSTING_BUDGET_BYTES
-+                || !file_meta.values.contains_key("max-hosting-storage")
-+                || (file_meta.legacy
-+                    && cfg.max_hosting_storage == cfg.max_hosting_disk
-+                    && (storage_profile !=
-```
-
-**File**: `crates/core/src/contract/executor.rs` (modified, +20/-0)
-```diff
-@@ -3239,6 +3239,26 @@ mod tests {
-                 "DEFAULT_MAX_HOSTING_DISK_BYTES",
-                 "DISK cap for hosted contracts, not resident memory",
-             ),
-+            (
-+                "DESKTOP_DEFAULT_MAX_HOSTING_DISK_BYTES",
-+                "DISK cap for hosted contracts on desktop peers, not resident memory",
-+            ),
-+            (
-+                "LEGACY_DEFAULT_MAX_HOSTING_DISK_BYTES",
-+                "old persisted DISK-cap default recognised on upgrade, not a budget",
-+            ),
-+            (
-+                "SHRINK_PACE_MIN_STEP_BYTES",
-+                "per-sweep step of a paced hosting shrink, on disk, not memory",
-+            ),
-+            (
-+                "SHRINK_PACE_MIN_FREE_DISK_BYTES",
-+                "free-DISK threshold below which a hosting shrink is not paced",
-+            ),
-+            (
-+                "WRITE_ADMISSION_HEADROOM_BYTES",
-+                "DISK pre-write admission headroom over the hosting disk budget, not memory",
-+            ),
-             (
-                 "DEFAULT_MAX_TOTAL_SNAPSHOT_BYTES",
-                 "on-disk aggregate cap for delegate secret snapshots across all delegates/secrets, not resident memory",
-```
-
-**File**: `crates/core/src/ring.rs` (modified, +36/-1)
-```diff
-@@ -169,8 +169,13 @@ pub use hosting::{AdmissionPolicy, DemandOrigin};
- /// `hosting-disk-pct` / `max-hosting-disk` defaults from these so the operator-
- /// facing defaults and the in-code sizing math share one source of truth.
- pub(crate) use hosting::{
--    DEFAULT_HOSTING_DISK_PCT, DEFAULT_MAX_HOSTING_DISK_BYTES, DEFAULT_RESIDENT_OVERHEAD_MEM_SHARE,
-+    DEFAULT_HOSTING_DISK_PCT, DEFAULT_RESIDENT_OVERHEAD_MEM_SHARE,
-+    LEGACY_DEFAULT_MAX_HOSTING_DISK_BYTES, default_max_hosting_disk_bytes_for_profile,
- };
-+/// The per-profile values behind [`default_max_hosting_disk_bytes_for_profile`],
-+/// named by `config` tests.
-+#[cfg(test)]
-+pub(crate) use hosting::{DEFAULT_MAX_HOSTING_DISK_BYTES, DESKTOP_DEFAULT_MAX_HOSTING_DISK_BYTES};
- /// Widths of the two hosted-set demand-signal histograms carried on the router
- /// snapshot, re-exported so `router` sizes its wire arrays from the same
- /// definition the bucketing code uses.
-@@ -8801,6 +8806,36 @@ mod k_closest_source_tests {
-         );
+@@ -1718,6 +1718,9 @@ pub struct SimNetwork {
+     max_connections: usize,
+     min_connections: usize,
+     start_backoff: Duration,
++    /// Per-node virtual-time start delays for `run_controlled_simulation`,
++    /// allowing late-joiner scenarios where early peers form a ring first.
++    node_start_delays: HashMap<NodeLabel, Duration>,
+     /// Master seed for deterministic RNG - used to derive per-peer seeds
+     seed: u64,
+     /// VirtualTime for deterministic simulation - always enabled
+@@ -2053,6 +2056,7 @@ impl SimNetwork {
+             max_connections,
+             min_connections,
+             start_backoff: Duration::from_millis(1),
++            node_start_delays: HashMap::new(),
+             seed,
+             virtual_time,
+             running_nodes: HashMap::new(),
+@@ -3115,6 +3119,14 @@ impl SimNetwork {
+         self.start_backoff = value;
      }
  
-+    /// The hosting budget's write admission is re-based on current usage at
-+    /// each recompute, and the shrink converges under a steady writer only if
-+    /// every re-base follows a shed (`HostingManager::recompute_effective_budget`).
-+    /// So each maintenance tick must run the eviction sweep before the
-+    /// recompute. Comment lines are dropped, so a commented-out call fails.
-+    #[test]
-+    fn the_maintenance_tick_sheds_before_it_recomputes_the_budget() {
-+        let src = production_source();
-+        let body = extract_fn_body(
-+            src,
-+            "async fn sweep_get_subscription_cache(ring: Arc<Self>, interval_duration: Duration) {",
-+        );
-+        let code: String = body
-+            .lines()
-+            .filter(|line| !line.trim_start().starts_with("//"))
-+            .flat_map(|line| line.chars())
-+            .filter(|c| !c.is_whitespace())
-+            .collect();
-+        let sweep_at = code
-+            .find("ring.sweep_expired_get_subscriptions();")
-+            .expect("the tick runs the eviction sweep");
-+        let recompute_at = code
-+            .find("ring.hosting_manager.recompute_effective_budget(post_available);")
-+            .expect("the tick recomputes the hosting budget");
-+        assert!(
-+            sweep_at < recompute_at,
-+            "the eviction sweep must run before recompute_effective_budget in each tick"
-+        );
++    /// Make a specific node in `run_controlled_simulation` wait `delay` of
++    /// virtual time before starting, so it joins after earlier nodes have
++    /// already formed (or saturated) the ring.
++    pub fn with_node_start_delay(&mut self, label: NodeLabel, delay: Duration) -> &mut Self {
++        self.node_start_delays.insert(label, delay);
++        self
 +    }
 +
-     /// In a simulation the sweep's free-space figure is the fixed fallback and
-     /// the real read is never made; outside one it is the real read.
-     #[test]
+     /// Enables the chaos driver which periodically crashes and restarts nodes.
+     pub fn with_churn(&mut self, config: ChurnConfig) -> &mut Self {
+         self.churn_config = Some(config);
+@@ -6497,6 +6509,11 @@ impl SimNetwork {
+             let shared_storage = Arc::new(Mutex::new(Some(shared_storage)));
+             let contract_stores = contract_stores.clone();
+             let label_for_closure = label.clone();
++            let start_delay = self
++                .node_start_delays
++                .get(&label)
++                .copied()
++                .unwrap_or(Duration::ZERO);
+ 
+             sim.host(host_name, move || {
+                 let node = node.clone();
+@@ -6507,6 +6524,9 @@ impl SimNetwork {
+                 let label = label_for_closure.clone();
+ 
+                 async move {
++                    if !start_delay.is_zero() {
++                        tokio::time::sleep(start_delay).await;
++                    }
+                     let node = node
+                         .lock()
+                         .unwrap()
+@@ -6594,6 +6614,11 @@ impl SimNetwork {
+             let shared_storage = Arc::new(Mutex::new(Some(shared_storage)));
+             let contract_stores = contract_stores.clone();
+             let label_for_closure = label.clone();
++            let start_delay = self
++                .node_start_delays
++                .get(&label)
++                .copied()
++                .unwrap_or(Duration::ZERO);
+ 
+             sim.host(host_name, move || {
+                 let node = node.clone();
+@@ -6604,6 +6629,9 @@ impl SimNetwork {
+                 let label = label_for_closure.clone();
+ 
+                 async move {
++                    if !start_delay.is_zero() {
++                        tokio::time::sleep(start_delay).await;
++                    }
+                     let node = node
+                         .lock()
+                         .unwrap()
 ```
 
-**File**: `crates/core/src/ring/hosting.rs` (modified, +1165/-25)
+**File**: `crates/core/src/operations/connect.rs` (modified, +104/-37)
 ```diff
-@@ -42,6 +42,8 @@ use crate::util::backoff::{ExponentialBackoff, TrackedBackoff};
- use crate::util::time_source::{DynTimeSource, InstantTimeSrc, TimeSource};
- #[cfg(test)]
- pub(crate) use cache::DEFAULT_FANOUT_BANDWIDTH_CEILING_BYTES_PER_SEC;
-+#[cfg(test)]
-+pub(crate) use cache::DESKTOP_DEFAULT_MAX_HOSTING_DISK_BYTES;
- /// Fixed per-entry resident charge; re-exported for the `Ring` wiring tests (#5647).
- #[cfg(test)]
- pub(crate) use cache::HOSTED_ENTRY_BYTES;
-@@ -66,6 +68,7 @@ pub(crate) use cache::{
+@@ -162,7 +162,8 @@ use crate::node::OpManager;
+ use crate::node::network_status::StartupRoundOutcome;
+ use crate::operations::OpError;
+ use crate::ring::{
+-    KnownPeerKeyLocation, PeerAddr, PeerKeyLocation, UNREACHABLE_JOINER_MIN_REPORTS,
++    FirstHopFallbackCause, KnownPeerKeyLocation, PeerAddr, PeerKeyLocation,
++    UNREACHABLE_JOINER_MIN_REPORTS,
  };
- pub(crate) use cache::{
-     DEFAULT_HOSTING_DISK_PCT, DEFAULT_MAX_HOSTING_DISK_BYTES, DEFAULT_RESIDENT_OVERHEAD_MEM_SHARE,
-+    LEGACY_DEFAULT_MAX_HOSTING_DISK_BYTES, default_max_hosting_disk_bytes_for_profile,
- };
- pub(crate) use cache::{GENUINE_ACCESS_RECENCY_BUCKETS, READ_COUNT_HIST_BUCKETS};
- use cache::{HostingCache, HostingCacheStats, ReasonRow};
-@@ -107,6 +110,140 @@ use crate::tracing::event_kind::{STATE_SIZE_BUCKET_COUNT, state_size_bucket};
- /// restores hosting headroom without delay.
- pub(crate) const DISK_BUDGET_SHRINK_WINDOW: usize = 3;
+ use crate::router::{EstimatorType, IsotonicEstimator, IsotonicEvent};
+ use crate::transport::TransportKeypair;
+@@ -580,17 +581,23 @@ pub(crate) trait RelayContext {
+     /// address must be known before acceptance decisions can be made.
+     fn should_accept(&self, joiner: &KnownPeerKeyLocation) -> bool;
  
-+/// A shrinking state budget lowers the installed eviction ceiling by at most
-+/// `1/SHRINK_PACE_DIVISOR` of the hosted bytes per sweep (~3% a minute at the
-+/// 60 s cadence), so a node holding far more than its new budget sheds it over
-+/// tens of minutes instead of in one pass.
-+///
-+/// Why pace at all: the unified decision sheds everything above the budget in
-+/// one call, and a budget can drop far below what a node holds: a desktop peer
-+/// upgrading from the 32 GiB to the 5 GiB default cap, or an operator lowering
-+/// `--max-hosting-disk`. Shedding thousands of copies at once is the #6527
-+/// incident shape (v0.2.172 evicted ~75% of desktop peers' hosted contracts in
-+/// one sweep). The decision still picks the victims, so the order is unchanged:
-+/// lowest-value unsubscribed contracts first, subscribed ones only as a last
-+/// resort on hard overflow.
-+pub(crate) const SHRINK_PACE_DIVISOR: u64 = 32;
-+
-+/// Smallest per-sweep step of a paced shrink (128 MiB), so a small excess is
-+/// shed promptly rather than approached asymptotically.
-+pub(crate) const SHRINK_PACE_MIN_STEP_BYTES: u64 = 128 * 1024 * 1024;
-+
-+/// Free space on the data-dir mount below which a cap-driven shrink is no
-+/// longer paced at its usual rate (1 GiB): with the disk this full, freeing
-+/// space slowly could let it fill, so it sheds what the disk is short of this
-+/// floor, at least one pace step, per sweep ([`short_disk_state_budget`]).
-+pub(crate) const SHRINK_PACE_MIN_FREE_DISK_BYTES: u64 = 1024 * 1024 * 1024;
-+
-+/// Room over the disk budget that pre-write admission allows while the data-dir
-+/// mount has at least [`SHRINK_PACE_MIN_FREE_DISK_BYTES`] free (64 MiB, above
-+/// the 50 MiB state size limit so any single state fits).
-+///
-+/// Without it a node whose state has filled its budget refuses every fresh PUT,
-+/// growing UPDATE and new code blob, its own client's included: eviction sheds
-+/// down to the budget, the gate refuses anything that would pass it, and nothing
-+/// evicts to make room for a refused write. With it the write lands and the next
-+/// eviction sheds the lowest-value copies instead. During a paced shrink it is
-+/// measured from current usage; it stays below [`SHRINK_PACE_MIN_STEP_BYTES`],
-+/// so the shrink still converges under a constant writer.
-+pub(crate) const WRITE_ADMISSION_HEADROOM_BYTES: u64 = 64 * 1024 * 1024;
-+
-+// A paced shrink converges under a constant writer only while the admission
-+// headroom re-based at each recompute is smaller than the step shed per sweep,
-+// and the shed bytes have been deleted by then (see the admission comment in
-+// `recompute_effective_budget` for when deletion lags).
-+const _: () = assert!(WRITE_ADMISSION_HEADROOM_BYTES < SHRINK_PACE_MIN_STEP_BYTES);
-+
-+/// The state budget to install this sweep: `target`, raised so that at most
-+/// one pace step of hosted state is shed per sweep when `target` is below what
-+/// the node holds.
-+///
-+/// Unpaced when the target already covers the hosted bytes (nothing to shed)
-+/// or when `pace` is false. Callers pace only a shrink a configured cap drives
-+/// ([`shrink_may_be_paced`]): a budget that dropped because free disk shrank
-+/// is shed at once, as before pacing existed.
-+pub(crate) fn paced_state_budget(target: u64, current_bytes: u64, pace: bool) -> u64 {
-+    if !pace || target >= current_bytes {
-+        return target;
-+    }
-+    let step = (current_bytes / SHRINK_PACE_DIVISOR).max(SHRINK_PACE_MIN_STEP_BYTES);
-+    target.max(current_bytes.saturating_sub(step))
-+}
-+
-+/// The state budget to install when a configured cap binds but the mount has
-+/// less than [`SHRINK_PACE_MIN_FREE_DISK_BYTES`] free: shed what the disk is
-+/// short of that floor, and at least one pace step, but not the whole excess
-+/// over the cap. A single low reading (a large download, an OS update) would
-+/// otherwise turn a paced shrink into a bulk shed of the remaini
+-    /// Whether to accept a joiner this node reaches directly but whose
+-    /// acceptors could not reach it (#6247,
+-    /// [`RelayState::accept_unreachable_joiner`]). Skips the topology filter
++    /// Cause-tagged first-hop fallback admission check for a joiner this node
++    /// reaches directly after repeated failed-acceptor reports
++    /// (`ConnectFailed`, #6247) or downstream rejections (`Rejected`, #6735)
++    /// ([`RelayState::accept_unreachable_joiner`] /
++    /// [`RelayState::accept_rejected_joiner`]). Skips the topology filter
+     /// of [`Self::should_accept`] and keeps its hard limits; see
+-    /// `ConnectionManager::should_accept_unreachable_joiner`.
+-    fn should_accept_unreachable_joiner(&self, joiner: &KnownPeerKeyLocation) -> bool;
++    /// `ConnectionManager::should_accept_first_hop_fallback`.
++    fn should_accept_first_hop_fallback(
++        &self,
++        joiner: &KnownPeerKeyLocation,
++        cause: FirstHopFallbackCause,
++    ) -> bool;
+ 
+-    /// Records a failed-acceptor report for the joiner at `joiner_addr` and
+-    /// returns its reports in the current window, kept across the joiner's
+-    /// transactions (#6247); see
+-    /// `ConnectionManager::record_unreachable_joiner_report`.
++    /// Records a first-hop fallback failure report (`ConnectFailed` or
++    /// `Rejected`) for the joiner at `joiner_addr` and returns its reports in
++    /// the current window, kept across the joiner's transactions (#6247,
++    /// #6735); see `ConnectionManager::record_unreachable_joiner_report`.
+     fn record_unreachable_joiner_report(&self, joiner_addr: SocketAddr) -> u32;
+ 
+     /// Choose the next hop for the request, avoiding peers already visited
+@@ -1096,34 +1103,64 @@ impl RelayState {
+         self.reject_retries = self.reject_retries.saturating_add(1);
+     }
+ 
+-    /// The first hop's fallback for a joiner no acceptor can reach (#6247).
++    /// The first hop's fallback for a joiner that cannot reach an acceptor
++    /// (#6247) or whose downstream relays repeatedly reject it (#6735).
+     ///
+     /// A first hop that is not the CONNECT's terminus (a gateway, usually,
+     /// for a joiner targeting a location away from it) forwards the request
+-    /// and re-routes it after each `ConnectFailed`, and never accepts the
+-    /// joiner itself. A joiner behind a NAT that drops every peer's hole punch
+-    /// then ends with no ring connection, although this node, which it
+-    /// reaches directly, may have room. So each `ConnectFailed` this node
+-    /// receives for an acceptor whose answer it relayed to the joiner
+-    /// (`backed`) is recorded against the joiner, across its transactions; once
+-    /// the joiner has `UNREACHABLE_JOINER_MIN_REPORTS` reports in the window,
+-    /// this node accepts it itself if
+-    /// [`RelayContext::should_accept_unreachable_joiner`] admits it.
++    /// and re-routes it after each `ConnectFailed` or `Rejected`, and never
++    /// accepts the joiner itself. A joiner behind a NAT that drops every
++    /// peer's hole punch, or a late joiner arriving into a saturated ring
++    /// where every relay is full, then ends with no ring connection even
++    /// though this node, which it reaches directly, has room. So each backed
++    /// failure (`ConnectFailed` for an acceptor whose answer this relay passed
++    /// upstream, or a failed transaction that saw a real downstream `Rejected`
++    /// with non-degenerate routing budgets and no relayed `Response`) is
++    /// recorded against the joiner across its transactions; once the joiner
++    /// has `UNREACHABLE_JOINER_MIN_REPORTS` reports in the window, this node
++    /// accepts it itself if [`RelayContext::should_accept_first_hop_fallback`]
++    /// admits it.
+     ///
+-    /// `backed` is the caller's proof that a real acceptor answered: the joiner
+-    /// sends `ConnectFailed` itself, so a report this node did not relay an
+-    /// answer for is not counted, and one relayed answer backs one report.
++    /// `backed` is the caller's proof that the failure came from a real
++    /// downstream interaction: on `ConnectFailed`, a relayed acceptor answer
++    /// backs one report; on `Rejected`, a real (non-synthetic) downstream
++    /// `Rejected` with `initial_ttl >= max_ttl.min(MIN_REJECTED_FALLBACK_TTL)`
++    /// (and `>= 2`), `
 ```
 
-**File**: `crates/core/src/ring/hosting/cache.rs` (modified, +43/-2)
+**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +1517/-10)
 ```diff
-@@ -62,10 +62,48 @@ const FALLBACK_TOTAL_RAM_BYTES: u64 = 1024 * 1024 * 1024;
- /// via `--hosting-disk-pct`.
- pub const DEFAULT_HOSTING_DISK_PCT: f64 = 0.5;
- 
--/// Default hard upper clamp for the aggregate disk budget (#4683): 32 GiB.
-+/// Default hard upper clamp for the aggregate disk budget (#4683) on a
-+/// gateway or hosted-mode server (`MemoryProfile::Server`): 32 GiB.
- /// Operator-overridable via `--max-hosting-disk`.
-+///
-+/// Through 0.2.174 this was the default for EVERY node, and `config.toml`
-+/// persists `max-hosting-disk`, so every install from that era carries this
-+/// value; see [`LEGACY_DEFAULT_MAX_HOSTING_DISK_BYTES`].
- pub const DEFAULT_MAX_HOSTING_DISK_BYTES: u64 = 32 * 1024 * 1024 * 1024;
- 
-+/// Default hard upper clamp for the aggregate disk budget on a background
-+/// desktop peer (`MemoryProfile::Desktop`): 5 GiB.
-+///
-+/// A desktop peer shares a user's own disk, and 32 GiB of contract state is
-+/// enough to alarm someone who installed Freenet to chat. Dedicated gateways
-+/// and hosted servers keep [`DEFAULT_MAX_HOSTING_DISK_BYTES`]: their operators
-+/// provisioned the disk to serve the network. Operator-overridable via
-+/// `--max-hosting-disk`. The 50%-of-reachable-disk share still applies below
-+/// this cap.
-+pub const DESKTOP_DEFAULT_MAX_HOSTING_DISK_BYTES: u64 = 5 * 1024 * 1024 * 1024;
-+
-+/// The `max-hosting-disk` value every node auto-persisted before the desktop
-+/// default dropped to [`DESKTOP_DEFAULT_MAX_HOSTING_DISK_BYTES`] (32 GiB, the
-+/// default since #4702).
-+///
-+/// Used ONLY as an upgrade-migration sentinel in `config::ConfigArgs::build`:
-+/// a persisted file value equal to this on a desktop peer is treated as the
-+/// old auto-written default, not an operator choice, so upgrading desktop
-+/// peers adopt the new default. Kept separate from
-+/// [`DEFAULT_MAX_HOSTING_DISK_BYTES`] so the sentinel stays put if the server
-+/// default ever moves.
-+pub const LEGACY_DEFAULT_MAX_HOSTING_DISK_BYTES: u64 = 32 * 1024 * 1024 * 1024;
-+
-+/// Default aggregate disk-budget cap for a node with the given memory profile.
-+pub(crate) const fn default_max_hosting_disk_bytes_for_profile(
-+    profile: crate::config::MemoryProfile,
-+) -> u64 {
-+    match profile {
-+        crate::config::MemoryProfile::Desktop => DESKTOP_DEFAULT_MAX_HOSTING_DISK_BYTES,
-+        crate::config::MemoryProfile::Server => DEFAULT_MAX_HOSTING_DISK_BYTES,
-+    }
-+}
-+
- /// Minimum state-byte floor retained by `recompute_effective_budget` when
- /// non-state disk usage (`wasm_bytes + compile_cache_bytes`) alone approaches
- /// or exceeds `disk_budget`: 16 MiB (capped by `disk_budget` itself). Prevents
-@@ -80,7 +118,10 @@ pub(crate) const MIN_STATE_DISK_FLOOR_BYTES: u64 = 16 * 1024 * 1024;
- /// resident-overhead memory axis). When no explicit `--max-hosting-storage` cap
- /// is set, `HostingManager::recompute_effective_budget` sizes the live state
- /// budget directly to `disk_budget - wasm_bytes - compile_cache_bytes` (fixing
--/// `#5652`), up to [`DEFAULT_MAX_HOSTING_DISK_BYTES`].
-+/// `#5652`), up to the node's `max-hosting-disk`. This value is only the
-+/// serde fallback for `max-hosting-storage` and the budget before
-+/// `configure_disk_budget` runs; `ConfigArgs::build` resolves the real default
-+/// per profile ([`default_max_hosting_disk_bytes_for_profile`]).
- pub fn default_hosting_budget_bytes() -> u64 {
-     DEFAULT_MAX_HOSTING_DISK_BYTES
+@@ -1870,6 +1870,38 @@ async fn dispatch_relay_forward(
+     }
  }
-```
-
-**File**: `crates/core/src/ring/hosting/disk_usage.rs` (modified, +3/-2)
-```diff
-@@ -14,7 +14,8 @@
- //!   rejects a new state write that would push aggregate on-disk usage past the
- //!   disk budget.
- //!
--//! The disk budget is `clamp(0.5 * (used + available), 128 MiB, 32 GiB)`, tunable
-+//! The disk budget is `clamp(0.5 * (used + available), 128 MiB, max-hosting-disk)`
-+//! (5 GiB by default on a desktop peer, 32 GiB on a gateway or hosted server), tunable
- //! via `--hosting-disk-pct` / `--max-hosting-disk`. This module owns the
- //! accounting + telemetry those two decisions read.
- //!
-@@ -1846,7 +1847,7 @@ mod tests {
-     /// The database size is injected at 40 GiB. Each gate is probed at its
-     /// exact admit/refuse boundary computed from the figure WITHOUT it, so
-     /// charging any part of it to any gate turns an admit into a refusal. (The
--    /// eviction-budget side, where the 32 GiB cap matters, is
-+    /// eviction-budget side, where the disk cap matters, is
-     /// `measured_db_size_does_not_change_the_eviction_budget` in `hosting.rs`.)
-     #[test]
-     fn reported_gauges_never_enter_the_budget_or_admission() {
-```
-
-**File**: `docs/design/hosting-eviction.md` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ Hosting retention and transit offer admission are governed by one unified multi-
- - **Zero slack eviction.** When all five ceilings have headroom, all shadow prices are `0.0` and zero contracts are evicted.
- - **Subscription-first tiering.** Unsubscribed contracts (Tier 0) are always evicted before downstream-subscribed contracts (Tier 1), which are always evicted before locally-subscribed contracts (Tier 2). Within a tier, victims are ordered ascending by net score `B_i - sum_r p_r * C_{i,r}` with deterministic `recency_seq` and key-bytes tiebreaks.
- - **Transit offers (`AdmissionPolicy::Offer`, `#4735`).** Non-terminus transit PUT hops and non-subscribing transit GET return paths evaluate `evaluate_offer` before storing: they admit under slack or when strictly beating Tier 0 victims, never displacing subscribed incumbents or higher-value Tier 0 incumbents. Recently evicted contracts' ongoing CPU/bandwidth/message costs are remembered in a bounded decaying LRU (`PostEvictionCostHistory`, cap 1024, `H = 4 days`) so storm contracts re-offered on transit are priced honestly without a binary quarantine.
--- **Disk-sized default state budget.** Contract state lives on disk, not in RAM. When no explicit `--max-hosting-storage` cap is set, the state budget tracks available disk capacity (`hosting_disk_pct` of reachable disk up to `max_hosting_disk`, minus WASM and compile-cache usage), while in-RAM hosting overhead is bounded independently by the resident memory axis. Downward shrinks of the disk-derived eviction ceiling are debounced across 3 sweep ticks (~3 min) so brief third-party disk dips do not trigger mass eviction (while pre-write admission remains immediate), and under sustained tight-disk pressure oldest-used on-disk Wasmtime compile-cache artifacts are reclaimed down to a 32 MiB floor before hosted contract state is squeezed.
-+- **Disk-sized default state budget.** Contract state lives on disk, not in RAM. When no explicit `--max-hosting-storage` cap is set, the state budget tracks available disk capacity (`hosting_disk_pct` of reachable disk up to `max_hosting_disk`, minus WASM and compile-cache usage), while in-RAM hosting overhead is bounded independently by the resident memory axis. `max_hosting_disk` defaults to 5 GiB on a desktop peer and 32 GiB on a gateway or hosted server; a desktop peer's persisted 32 GiB default (written by every release through 0.2.174) is re-derived on upgrade. Downward shrinks of the disk-derived eviction ceiling are debounced across 3 sweep ticks (~3 min) so brief third-party disk dips do not trigger mass eviction. A node holding more than its new budget (an upgrade to the lower desktop default, an operator lowering the cap) sheds the excess a pace step per sweep (`paced_state_budget`: 1/32 of hosted bytes, at least 128 MiB, ~3% a minute), lowest-value copies first. Only a shrink that a configured cap drives is paced: a drop caused by free disk shrinking is shed at once, and a cap-driven shrink with under 1 GiB free sheds what the disk is short of that 1 GiB, at least one pace step, per sweep (`short_disk_state_budget`). A restored set is kept whole for one subscription lease after startup (`STARTUP_SHRINK_GRACE`) unless the disk is short. A budget held at startup because the restored set exceeds it is paced down by the sweep even if no disk recompute ever runs. Pre-write admission (state writes, growing UPDATEs, new code blobs) allows 64 MiB past the disk budget while the mount has at least 1 GiB free, measured from current usage during a paced shrink, so a node whose state fills its cap still takes new writes and eviction sheds lowest-value copies for them; with under 1 GiB free the gate is the budget itself. Under sustained tight-disk pressure oldest-used on-disk Wasmtime compile-cache artifacts are reclaimed down to a 32 MiB floor before hosted contract state is squeezed.
  
- ## Telemetry
- - Per-node aggregate gauges on `RouterSnapshotInfo` (mirroring unified total, resident-memory, and ongoing-cost evictions onto existing fields; retired legacy counters remain `Option<u64>` `None` for 1-release positional bincode wire compatibility).
++/// Minimum clamped initial `ttl` required for a first-hop `Rejected` fallback
++/// report (#6735).
++///
++/// `RelayState::forward_to_peer` decrements `state.request.ttl` by 1 on every
++/// forward including retries, and downstream uphill routing requires `ttl >= 2`.
++/// Requiring `initial_ttl >= max_ttl.min(MIN_REJECTED_FALLBACK_TTL)` (and `>= 2`)
++/// ensures even the first hop's second retry (`ttl - 3`) hands hop 2 `ttl >= 2`
++/// on standard rings (`max_hops_to_live = 7..=10`), while still working on
++/// smaller configured test rings.
++pub(crate) const MIN_REJECTED_FALLBACK_TTL: u8 = 5;
++
++/// Minimum clamped initial `uphill_budget` required for a first-hop `Rejected`
++/// fallback report (#6735). Honest joiners always originate with
++/// `DEFAULT_UPHILL_BUDGET` (8); requiring at least half prevents crippled
++/// requests from forcing downstream `UphillBudgetExhausted` on an unsaturated ring.
++pub(crate) const MIN_REJECTED_FALLBACK_UPHILL_BUDGET: u8 = DEFAULT_UPHILL_BUDGET / 2;
++
++/// Maximum incoming `VisitedPeers` bloom-filter set bits allowed for a
++/// first-hop `Rejected` fallback report (#6735).
++///
++/// Each marked address sets up to 4 bits (`NUM_HASHES = 4` in a 512-bit
++/// bloom). A freshly bootstrapping joiner with zero ring connections marks
++/// its own address (if known), its target gateway, and any recently failed
++/// dials (e.g., stale cached peers on restart plus a few failed punches; up to
++/// ~10 addresses = `<= 40` bits). Excluding denser incoming filters prevents
++/// both (a) already-connected peers with `>= 10` connections in
++/// `initial_join_procedure` from burning gateway fallback capacity on routine
++/// `Rejected` replies, and (b) crafted near-saturated bloom filters from
++/// forcing `NoUphillPeers` rejections on an unsaturated ring (measured
++/// false-positive rate in `visited_peers.rs` is ~1 in 8,400 at 10 peers).
++pub(crate) const MAX_REJECTED_FALLBACK_VISITED_BITS: u32 = 40;
++
+ async fn drive_relay_connect(
+     op_manager: &Arc<OpManager>,
+     incoming_tx: Transaction,
+@@ -1908,6 +1940,18 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+         .max(1)
+         .min(u8::MAX as usize) as u8;
+     request.ttl = request.ttl.min(max_ttl);
++    // Snapshot the clamped initial budgets and incoming visited-filter density
++    // before forwarding mutates `state.request`, so the first-hop `Rejected`
++    // fallback (#6735) ignores requests crippled to force an immediate
++    // downstream rejection (hop 2 needs `ttl >= 2` to route uphill even after
++    // first-hop retries, so hop 1 requires `ttl >= max_ttl.min(MIN_REJECTED_FALLBACK_TTL)`
++    // and `>= 2`, plus `uphill_budget >= MIN_REJECTED_FALLBACK_UPHILL_BUDGET`),
++    // or requests carrying a dense `visited` bloom filter (either a
++    // well-connected peer in `initial_join_procedure` or a crafted filter).
++    let initial_ttl = request.ttl;
++    let min_rejected_ttl = max_ttl.min(MIN_REJECTED_FALLBACK_TTL);
++    let initial_uphill_budget = request.uphill_budget;
++    let initial_visited_bits = request.visited.set_bits();
+ 
+     let mut state = RelayState {
+         upstream_addr,
+@@ -1926,6 +1970,15 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+     // backs one failed-acceptor report naming that acceptor (#6247,
+     // `RelayState::accept_unreachable_joiner`).
+     let mut relayed_acceptors = super::RelayedAcceptors::default();
++    // Whether this transaction already relayed any `Response` upstream (unlike
++    // `state.response_forwarded`, never cleared on `ConnectFailed`). Stops a
++    // transaction governed by `ConnectFailed` from also counting a subsequent
++    // re-route `Rejected` (#6735).
++    let mut relayed_any_response = false;
++    // Whether at least one real (non-synthetic) downstream `Rejected` arrived
++    // in this transaction (#6735). Unsent forwards and pre-response downstream
++    // disconnects feed synthetic retries and never back the first-hop fallback.
++    let mut saw_downstream_rejected = false;
+ 
+     // Snapshot the estimator so the driver works on a stable read; the
+     // `record_forward_outcome`-equivalent below writes back via the
+@@ -2238,6 +2291,7 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                 )
+                 .await?;
+                 state.response_forwarded = true;
++                relayed_any_response = true;
+                 relayed_acceptors.relayed(relayed_acceptor);
+                 pre_forward_budget = None;
+                 active_connect_failed = None;
+@@ -2264,6 +2318,7 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                     }
+                 } else {
+                     pre_forward_budget = None;
++                    saw_downstream_rejected = true;
+                 }
+                 let failed_peer = state.forwarded_to.take();
+                 s
+```
+
+**File**: `crates/core/src/operations/visited_peers.rs` (modified, +18/-1)
+```diff
+@@ -140,7 +140,7 @@ pub struct VisitedPeers {
+ 
+ impl std::fmt::Debug for VisitedPeers {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+-        let set_bits = self.bits.iter().map(|b| b.count_ones()).sum::<u32>();
++        let set_bits = self.set_bits();
+         f.debug_struct("VisitedPeers")
+             .field("set_bits", &set_bits)
+             .field("total_bits", &BLOOM_BITS)
+@@ -149,6 +149,23 @@ impl std::fmt::Debug for VisitedPeers {
+ }
+ 
+ impl VisitedPeers {
++    /// Number of set bits in this bloom filter (0..=512). Used by the first-hop
++    /// `Rejected` fallback (#6735) to distinguish freshly bootstrapping joiners
++    /// from already-connected peers or requests carrying a dense bloom filter.
++    pub(crate) fn set_bits(&self) -> u32 {
++        self.bits.iter().map(|b| b.count_ones()).sum()
++    }
++
++    /// Test helper: construct a `VisitedPeers` with exactly `bit_count` bits
++    /// set (clamped to `BLOOM_BITS`), for testing exact bloom-density boundaries.
++    #[cfg(test)]
++    pub(crate) fn with_exact_set_bits(tx: &Transaction, bit_count: usize) -> Self {
++        let mut filter = Self::new(tx);
++        for bit in 0..bit_count.min(BLOOM_BITS) {
++            filter.bits[bit / 8] |= 1 << (bit % 8);
++        }
++        filter
++    }
+     /// Creates a new empty bloom filter using the transaction ID as hash key.
+     ///
+     /// The transaction ID is used to derive hash keys, ensuring that:
+```
+
+**File**: `crates/core/src/ring.rs` (modified, +2/-2)
+```diff
+@@ -112,8 +112,8 @@ pub(crate) use connection_manager::{
+ };
+ // Address-scope classifier, shared with the CONNECT relay's scope rule (#6378).
+ pub(crate) use connection_manager::is_non_global_observed_ip;
+-// First-hop fallback threshold for a joiner no acceptor can reach (#6247).
+-pub(crate) use connection_manager::UNREACHABLE_JOINER_MIN_REPORTS;
++// First-hop fallback threshold and cause for stranded joiners (#6247, #6735).
++pub(crate) use connection_manager::{FirstHopFallbackCause, UNREACHABLE_JOINER_MIN_REPORTS};
+ // Nearest-neighbor ring lattice (successor+predecessor base edges).
+ // `nn_lattice_active_for` is the full activation gate — the flag AND the
+ // minimum-degree floor (`NN_LATTICE_MIN_MAX_CONNECTIONS`) — used by the
+```
+
+**File**: `crates/core/src/ring/connection_manager.rs` (modified, +491/-65)
+```diff
+@@ -1,8 +1,12 @@
+ //! # Lock Ordering
+ //!
+-//! To prevent deadlocks, all `RwLock`-protected fields in [`ConnectionManager`] **must** be
++//! To prevent deadlocks, nested locks in [`ConnectionManager`] **must** be
+ //! acquired in the following order whenever multiple locks are held simultaneously:
+ //!
++//! 0. `unreachable_joiners` (`Mutex`, nested above `location_for_peer`,
++//!    `connections_by_location`, and `pending_reservations` in
++//!    `should_accept_first_hop_fallback`; never acquired while holding any of
++//!    those locks)
+ //! 1. `location_for_peer`
+ //! 2. `connections_by_location`
+ //! 3. `pending_reservations`
+@@ -106,48 +110,53 @@ const KLEINBERG_FILTER_MIN_CONNECTIONS: usize = 3;
+ 
+ /// The share of `max_connections`, as numerator over
+ /// [`UNREACHABLE_JOINER_FILL_DENOMINATOR`], up to which a first hop admits a
+-/// joiner that no acceptor could reach (#6247,
+-/// [`ConnectionManager::should_accept_unreachable_joiner`]), counting open
++/// stranded joiner (#6247 `ConnectFailed`, #6735 `Rejected`,
++/// [`ConnectionManager::should_accept_first_hop_fallback`]), counting open
+ /// connections and pending reservations. The rest stays for connections chosen
+ /// by the topology filter. Three quarters, not a half: the gateway in #6247
+ /// held about 100 of its 200 connections when it left the joiner stranded, so
+ /// a half would have refused it.
+ const UNREACHABLE_JOINER_FILL_NUMERATOR: usize = 3;
+ const UNREACHABLE_JOINER_FILL_DENOMINATOR: usize = 4;
+ 
+-/// How many ring connections or pending reservations from one source (an IPv4
+-/// address, or an IPv6 /48) a first hop may hold for the unreachable-joiner
+-/// admission to still admit another joiner from that source (#6247). Users
+-/// behind one carrier-grade NAT share an address, so the bound is above one,
+-/// but one host cannot take more than this many slots by this path. IPv6 is
+-/// grouped by /48, not by the /64 of the transient budget, because one
++/// How many live ring connections or pending reservations from one source (an
++/// IPv4 address, or an IPv6 /48) a first hop may hold, AND how many fallback
++/// admissions that source may take within [`UNREACHABLE_JOINER_REPORT_WINDOW`],
++/// for the first-hop fallback to still admit another joiner from that source
++/// (#6247, #6735). Users behind one carrier-grade NAT share an address, so the
++/// bound is above one, but one host cannot take more than this many slots or
++/// burn more than this many rate-window admissions by cycling connections. IPv6
++/// is grouped by /48, not by the /64 of the transient budget, because one
+ /// subscriber is commonly delegated a /56 or a /48 and so holds hundreds of
+ /// /64s; peer locations mask IPv6 to /48 for the same reason.
+ const UNREACHABLE_JOINER_PER_SOURCE: usize = 2;
+ 
+-/// Failed-acceptor reports for one joiner, within
++/// Failure reports (`ConnectFailed` under #6247, or failed downstream-rejected
++/// transactions under #6735) for one joiner, within
+ /// [`UNREACHABLE_JOINER_REPORT_WINDOW`], after which a first hop takes the
+-/// joiner itself (#6247).
++/// joiner itself.
+ ///
+ /// Three, because a stranded joiner produces few reports. The 2026-12-07
+ /// joiner's CONNECT went through its gateway about 5 times before the gateway
+ /// dropped its transient connection, and the regression simulation's
+ /// partitioned node sends 5 reports in 600 s; a threshold above that never
+-/// fires for the case it exists for. Ordinary joiners also fail punches and some will reach
+-/// three; what bounds the gateway's cost of admitting them is the fill
+-/// ceiling, the per-source bound and the admission rate, not this count.
++/// fires for the case it exists for. Ordinary joiners also see some punch
++/// failures or rejections; what bounds the gateway's cost of admitting them is
++/// the fill ceiling, the per-source bound and the admission rate, not this
++/// count.
+ pub(crate) const UNREACHABLE_JOINER_MIN_REPORTS: u32 = 3;
+ 
+-/// How long a first hop keeps a joiner's failed-acceptor reports
++/// How long a first hop keeps a joiner's fallback failure reports
+ /// ([`UNREACHABLE_JOINER_MIN_REPORTS`]) counted from its most recent report.
+ const UNREACHABLE_JOINER_REPORT_WINDOW: Duration = Duration::from_secs(600);
+ 
+-/// How many joiners a first hop keeps reports for. At the bound the entry
+-/// with the oldest last report is dropped, so a flood of addresses costs
+-/// only reports, never memory or slots.
++/// How many joiners a first hop keeps fallback failure reports for. At the
++/// bound, expired entries are pruned first and then the oldest entry of the
++/// largest non-loopback source is dropped, so one address cycling ports cannot
++/// evict honest joiners' reports or grow memory past the cap.
+ const UNREACHABLE_JOINER_MAX_TRACKED: usize = 1024;
+ 
+-/// How many joiners the unreachable-joiner admission may admit per
++/// How many joiners the first-hop fallback may admit per
+ /// [`UNREACHABLE_JOINER_REPORT_WINDOW`], as a divisor of `max_conn
+```
+
+**File**: `crates/core/tests/simulation_integration.rs` (modified, +161/-0)
+```diff
+@@ -9661,6 +9661,167 @@ fn test_unreachable_joiner_gets_gateway_ring_connection() {
+     );
+ }
+ 
++/// #6735: a late zero-connection joiner arriving into a saturated ring where
++/// every non-gateway relay is full must still be admitted by its first hop
++/// (gateway) once its CONNECTs are repeatedly `Rejected`, while the gateway
++/// itself has room below the first-hop fallback fill ceiling (3/4 of
++/// `max_connections`).
++///
++/// Shape: 1 gateway (`max_connections = 12`, fallback ceiling 9) and 7 regular
++/// nodes (`max_connections = 3`, `min_connections = 3`) on loopback (note:
++/// loopback exempts `UNREACHABLE_JOINER_PER_SOURCE = 2`; on a real non-loopback
++/// CGNAT IPv4 address the gateway admits at most 2 peers per source), UDP
++/// gateway joins. `should_accept` stops accepting once
++/// `open + 1 >= max_connections`, so regular peers saturate at 2 connections
++/// (`PEER_MAX_CONNECTIONS - 1`). Nodes 1..=6 start at t = 0 and fill their
++/// caps; node 7 starts at t = 60 s when every early peer is full and the
++/// gateway still has spare slots below its 3/4 fallback ceiling. Without the
++/// #6735 fix, every relay returns `Rejected` and the gateway forwards without
++/// taking the late joiner itself; with the fix, the gateway admits node 7 after
++/// `UNREACHABLE_JOINER_MIN_REPORTS` (3) rejected transactions.
++#[test]
++fn test_late_joiner_in_saturated_ring_gets_gateway_ring_connection() {
++    use freenet::dev_tool::{NodeLabel, ScheduledOperation, SimOperation, register_crdt_contract};
++
++    const SEED: u64 = 0x6735_0000_0001;
++    const NETWORK_NAME: &str = "saturated-late-joiner-gw";
++    const NUM_NODES: usize = 7;
++    const LATE_NODE: usize = 7;
++    const PEER_MAX_CONNECTIONS: usize = 3;
++    const PEER_ACCEPT_CAP: usize = PEER_MAX_CONNECTIONS - 1;
++    const GW_MAX_CONNECTIONS: usize = 12;
++    const LATE_START_DELAY: Duration = Duration::from_secs(60);
++    const LATE_JOIN_BUDGET: Duration = Duration::from_secs(120);
++
++    setup_deterministic_state(SEED);
++    let rt = create_runtime();
++    let mut sim = rt.block_on(async {
++        SimNetwork::new(
++            NETWORK_NAME,
++            1,                    // gateways
++            NUM_NODES,            // nodes
++            7,                    // ring_max_htl
++            3,                    // rnd_if_htl_above
++            PEER_MAX_CONNECTIONS, // max_connections
++            PEER_MAX_CONNECTIONS, // min_connections (early peers actively fill to cap)
++            SEED,
++        )
++        .await
++    });
++    sim.with_gateway_max_connections(GW_MAX_CONNECTIONS);
++    // Match #6735's motivating production shape (unmarked gateways joined over
++    // legacy UDP, as in `joiners_behind_one_address_recover_from_saturation_on_udp_gateway_joins`).
++    sim.with_unmarked_gateways();
++    sim.with_start_backoff(Duration::ZERO);
++    sim.with_controlled_op_interval(Duration::from_secs(5));
++    let late_label = NodeLabel::node(NETWORK_NAME, LATE_NODE);
++    let gw_label = NodeLabel::gateway(NETWORK_NAME, 0);
++    let late_addr = sim.node_address(&late_label).expect("late joiner address");
++    let gw_addr = sim.node_address(&gw_label).expect("gateway address");
++    let early_addrs: Vec<SocketAddr> = (1..LATE_NODE)
++        .map(|i| {
++            sim.node_address(&NodeLabel::node(NETWORK_NAME, i))
++                .expect("early node address")
++        })
++        .collect();
++    sim.with_node_start_delay(late_label.clone(), LATE_START_DELAY);
++    sim.wait_for_join_convergence_before_ops(1.0, LATE_START_DELAY + LATE_JOIN_BUDGET);
++
++    let contract = SimOperation::create_test_contract(0x67);
++    let contract_id = *contract.key().id();
++    register_crdt_contract(contract_id);
++    let operations = vec![
++        ScheduledOperation::new(
++            gw_label.clone(),
++            SimOperation::Put {
++                contract: contract.clone(),
++                state: SimOperation::create_crdt_state(1, 0x67),
++                subscribe: true,
++            },
++        ),
++        ScheduledOperation::new(
++            late_label.clone(),
++            SimOperation::Get {
++                contract_id,
++                return_contract_code: true,
++                subscribe: false,
++            },
++        ),
++    ];
++
++    let result = sim.run_controlled_simulation(
++        SEED,
++        operations,
++        LATE_START_DELAY + LATE_JOIN_BUDGET + Duration::from_secs(90),
++        Duration::from_secs(30),
++    );
++    assert!(
++        result.turmoil_result.is_ok(),
++        "simulation failed: {:?}",
++        result.turmoil_result.err()
++    );
++
++    let count_of = |addr: SocketAddr| {
++        result
++            .topology_snapshots
++            .iter()
++            .find(|snap| snap.peer_addr == addr)
++            .map(|snap| snap.connection_count)
++    };
++    let gw_conns = count_of(gw_addr).expect("gateway topology snapshot");
++    let late_conns = count_of(late_addr).unwrap_or(0);
++    let early_full = early_addrs
++        .iter
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6740** (2026-12-09): fix: keep a probation marker installed after the committing process started (@sanity)
+- **PR #6738** (2026-12-09): fix(connect): accept joiner at first hop after repeated Rejected replies (@sanity)
+- **PR #6737** (2026-12-09): feat(hosting): add Tier-0 contract count bound and decision telemetry (@sanity)
 - **PR #6736** (2026-12-08): fix(storage): lift compaction marker after hosted state shrinks (#5853) (@sanity)
 - **PR #6734** (2026-12-08): ci(release): add standing workflow_dispatch cold-install E2E check (@sanity)
 - **PR #6731** (2026-12-08): fix: refuse an all-zero X25519 shared secret on intro decrypt (@sanity)
-- **PR #6730** (2026-12-08): test: pin connect backoff in the single-host GET sims (@sanity)
-- **PR #6729** (2026-12-08): fix: 5 GiB desktop hosting cap, gradual shrink, admit at the cap (@sanity)
-- **PR #6727** (2026-12-08): fix(connect): probe gateway version via handshake-only transient dial and close promptly (@sanity)
 
 ---
 
@@ -2825,28 +2807,29 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storage): lift compaction marker after hosted state shrinks
+## X. judge a post-stop crash by the stopped process's version
 
 **RULE**:
-When implementing operations in `crates/core/src/contract/executor.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/deployment.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ae04fbc0`: storage): lift compaction marker after hosted state shrinks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3e3f24cb`: judge a post-stop crash by the stopped process's version. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/contract/executor.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/deployment.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            (
-                "MIN_COMPACTION_FREE_DISK_BYTES",
-                "minimum free disk headroom required before running redb startup compaction, not memory",
-            ),
-            (
-                "MAX_COMPACTION_FREE_DISK_BYTES",
-                "ceiling on free disk headroom required before running redb startup compaction, not memory",
-            ),
+A sibling record, `running_node.json` (#6700), lets the post-stop run skip
+counting a crash of a process that an install replaced while it ran. It only
+protects upgrades FROM a version that writes it; a missing, unknown,
+overwritten or unconsumable record counts the crash as before; and it is a
+hint, never authoritative: never use it to add a count, roll back, or decide
+anything else. Unlike the opt-out record it IS written by a start that later
+loses with exit 43 (it is written first so an early crash still finds one);
+that only drops the protection for the running instance, which then counts.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2856,7 +2839,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ae04fbc0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3e3f24cb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

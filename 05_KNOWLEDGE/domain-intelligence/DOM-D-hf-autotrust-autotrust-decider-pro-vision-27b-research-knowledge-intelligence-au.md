@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
   "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T18:47:27.485Z",
+  "timestamp": "2026-12-09T04:09:12.621Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [autotrust/AutoTrust-Decider-Pro-Vision-27B](https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B) (Revision: `hf-autotru`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T18:47:27.485Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T04:09:12.621Z`  
 > **Learning ID**: `learn-huggingface-autotrust-autotrust-decider-pro-vision-27b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B](https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T18:47:26.486Z  
+> **Harvest Timestamp**: 2026-12-09T04:09:11.382Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 113562 downloads | 6419 likes
+- **Stars / Engagement**: 4788 downloads | 557 likes
 
 ---
 
