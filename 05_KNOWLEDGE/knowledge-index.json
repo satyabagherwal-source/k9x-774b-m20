@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T23:54:12.913Z",
+  "last_updated": "2026-12-09T00:05:09.480Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32626,
+  "total_items": 32632,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213891,8 +213891,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "e469122b",
-      "content_hash": "56d9b65abaa7a37c26d5c98ef178f4f60e0b989f84e5f645a3b3928e0eae837f",
+      "source_version": "a22a06cd",
+      "content_hash": "2e68cdccd5aaa1e271b5912908f888a19d9301647567d68f414d2342e6e0bad2",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -214080,6 +214080,11 @@
           "number": 12924,
           "title": "panic on deserialization of a server key with GF5",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13003,
+          "title": "proven compact list checks before the GPU expansion",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214087,7 +214092,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T12:31:53.044Z",
+      "verified_at": "2026-12-09T00:05:00.737Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214129,10 +214134,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "e469122b",
-      "content_hash": "ccf3c5961a8c878e65a5029ee23eac434e08a3baae3a5d3b2ac9dfbf32a64db8",
+      "source_version": "a22a06cd",
+      "content_hash": "a03050771c1e345aa1f5ddc0b9470c907e3025f96d69a26e96ddb3bbe75d0867",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T12:31:54.255Z"
+      "persisted_at": "2026-12-09T00:05:01.834Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -214141,10 +214146,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "e469122b",
-      "content_hash": "cb78640ffa97128a473d1a9d282f42fdc8c1c6644a70a08090e0710cba3250d3",
+      "source_version": "a22a06cd",
+      "content_hash": "4ffb8efa83bd86d115cb8044135a9a976c49525049ba2c0dc21eee9c3b4079da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T12:31:54.588Z"
+      "persisted_at": "2026-12-09T00:05:02.116Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -239229,8 +239234,8 @@
       "slug": "oxc-project-oxc",
       "platform": "github",
       "source_url": "https://github.com/oxc-project/oxc",
-      "source_version": "99ec1465",
-      "content_hash": "763972f666189c33f1710345a677032aefd45c0d1bb32ea37c90a7bf9bd9fa35",
+      "source_version": "87e7dfcb",
+      "content_hash": "a95ae2f57f4f21af0fcddad5f38af5a1154cbde3675a6defbda87fad172ee936",
       "dossier_path": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "promoted_rules": [
@@ -239330,7 +239335,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T10:14:03.050Z",
+      "verified_at": "2026-12-09T00:04:50.754Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239384,10 +239389,10 @@
       "relative_path": "08_VERIFICATION/oxc-project-oxc-verification-protocol-empirical-defect-shield-for-oxc-project-ox.md",
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project/oxc",
       "repository": "oxc-project/oxc",
-      "source_version": "99ec1465",
-      "content_hash": "f94f2642cc5c9688ca90cc49db24e9c638bbb829d3c93daeacdb17a020ff5918",
+      "source_version": "87e7dfcb",
+      "content_hash": "30172aa1fa58ee1efcbe511b7589e74611ac5e9df226429645ab7c7c08f69140",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T10:14:04.214Z"
+      "persisted_at": "2026-12-09T00:04:52.251Z"
     },
     "learn-github-agent-field-agentfield": {
       "learning_id": "learn-github-agent-field-agentfield",
@@ -239762,9 +239767,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project-oxc-learnings",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "155f726504ff12ad6bdb323f37e5421592dae3cce7cfe32c05bb3210ed61fb44",
+      "content_hash": "ab498b067686f4205206369f7c9aed1cf357dbcd1074faf2a5cf7852b80268c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T10:14:19.969Z"
+      "persisted_at": "2026-12-09T00:05:07.241Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants",
@@ -261379,7 +261384,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
       "source_version": "hf-minimaxai-minimax-h3-image",
-      "content_hash": "dfbc638998013810b982499a5f2a1303db3764638039ba7b8a299611b1c39e6f",
+      "content_hash": "e612565b64882afdc8878e076c52c7b2a7ea80e2f3ccc05267eac3323e2148bb",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md",
       "promoted_rules": [],
@@ -261388,7 +261393,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T07:08:02.381Z",
+      "verified_at": "2026-12-09T00:04:47.543Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261405,9 +261410,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image Core Invariants",
       "repository": "MiniMaxAI/MiniMax-H3-Image",
       "source_version": "hf-minimaxai-minimax-h3-image",
-      "content_hash": "46659bd6a12d54c78b4ddbea86f73b0bf28cc964788703ce0da4ebe16a78367a",
+      "content_hash": "29e7972f0b189fe7a3ee7353c3d2aac87d67b7e6bd9c071060244f4e2764264d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T07:08:03.055Z"
+      "persisted_at": "2026-12-09T00:04:48.422Z"
     },
     "rule-8652": {
       "learning_id": "rule-8652",
@@ -261594,9 +261599,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-h3-image-learnings",
       "source_version": "HEAD",
-      "content_hash": "557e97a23a342ff77e4f1ddbe47b3232da7427afc3d78d6849fcbd0204d1293e",
+      "content_hash": "c87a205775b88a80973af3f09f90bb448256ef57c089535dfd59ae1afe875f4f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T07:08:14.461Z"
+      "persisted_at": "2026-12-09T00:05:07.901Z"
     },
     "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria",
@@ -286549,9 +286554,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "30414780cc62a2099372dac4127e0823d8e2211944de148e8eb5120c37d249fb",
+      "content_hash": "2dacdb0fa6c5817ac3da64641e2750f2e3d16a60050ca853ce270c12ed0e8d4d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T19:04:17.216Z"
+      "persisted_at": "2026-12-09T00:05:09.178Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -286561,9 +286566,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e630ab6dcd576ec7a3b319fdd9db468b26d3edb511f17b45851f7de3b27a03c",
+      "content_hash": "755b6121ece9409c324376b5af2d3676e977aaefe27ef2fd1ea835e29ef4280e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T19:04:17.483Z"
+      "persisted_at": "2026-12-09T00:05:09.480Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -454100,6 +454105,80 @@
       "content_hash": "1638c59c79b8ecd730b990d667bb7ad44504e7cefe2390bbd87352347d3b769b",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T23:54:09.902Z"
+    },
+    "candidate_directive-formatter_core-formatter_htmlish-formatter_markdown-oxfmt-take-no-indention-on": {
+      "item_id": "candidate_directive-formatter_core-formatter_htmlish-formatter_markdown-oxfmt-take-no-indention-on",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9OKJ-formatter_core-formatter_htmlish-formatter_markdown-oxfmt-take-no-indention-on.md",
+      "title": "formatter_core,formatter_htmlish,formatter_markdown,oxfmt): take no indention on",
+      "repository": "oxc-project-oxc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a09a67553587f9e8480feca91217c46f790a565c21cf00a0845764dfb7947640",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-09T00:05:06.602Z"
+    },
+    "domain_intelligence-content-information-intelligence-oxc-project-oxc-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-oxc-project-oxc-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-oxc-project-oxc-content-information-intelligence-oxc-project-oxc-core-invariants.md",
+      "title": "Content & Information Intelligence: oxc-project/oxc Core Invariants",
+      "repository": "oxc-project/oxc",
+      "source_version": "87e7dfcb",
+      "content_hash": "91f881949a5d7b42b82af9f1593e4178c9aeccd50e152dd3aaf93e4a5f279cf8",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-09T00:04:51.962Z"
+    },
+    "rule-13003": {
+      "learning_id": "rule-13003",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13003,
+      "title": "proven compact list checks before the GPU expansion",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "a22a06cd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T00:05:00.737Z"
+    },
+    "candidate_directive-proven-compact-list-checks-before-the-gpu-expansion": {
+      "item_id": "candidate_directive-proven-compact-list-checks-before-the-gpu-expansion",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9KLW-proven-compact-list-checks-before-the-gpu-expansion.md",
+      "title": "proven compact list checks before the GPU expansion",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "a22a06cd",
+      "content_hash": "edeae2aaa5afe3e92fbbad0397322bc54d1bc81253f9eaba79c542c2c35d00a5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T00:05:01.467Z"
+    },
+    "domain_intelligence-content-information-intelligence-oxc-project-oxc-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-oxc-project-oxc-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-oxc-project-oxc-learnings-content-information-intelligence-oxc-project-oxc-learn.md",
+      "title": "Content & Information Intelligence: oxc-project-oxc-learnings Core Invariants",
+      "repository": "oxc-project-oxc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "26b8d96b20866753f14b3d916dabbc93300a0234e02bf49a29772eb943a4b0de",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-09T00:05:06.940Z"
+    },
+    "candidate_directive-gpu-proven-compact-list-checks-before-the-gpu-expansion": {
+      "item_id": "candidate_directive-gpu-proven-compact-list-checks-before-the-gpu-expansion",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9QAH-gpu-proven-compact-list-checks-before-the-gpu-expansion.md",
+      "title": "gpu): proven compact list checks before the GPU expansion",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5cb2aecd5de6f3914716cd628afaf27173ab1419ebbcbb056a9c991fb0e8d2ff",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T00:05:08.832Z"
     }
   },
   "ai-builder-brain": {

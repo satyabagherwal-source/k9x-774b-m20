@@ -17320,3 +17320,6 @@ Every entry in this ledger must capture:
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `fbfb0473` | Multi-dimensional audit evidence | 2026-12-08T23:42:51.279Z |
 | `learn-huggingface-videorebirthai-hyperflow-h3-flash` | `https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash` | `hf-videore` | Multi-dimensional audit evidence | 2026-12-08T23:53:56.803Z |
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `025a9d71` | Multi-dimensional audit evidence | 2026-12-08T23:54:01.139Z |
+| `learn-huggingface-minimaxai-minimax-h3-image` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-09T00:04:48.055Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `87e7dfcb` | Multi-dimensional audit evidence | 2026-12-09T00:04:51.145Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `a22a06cd` | Multi-dimensional audit evidence | 2026-12-09T00:05:01.088Z |

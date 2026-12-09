@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T23:54:12.406Z",
-  "total_records": 3651,
+  "last_updated": "2026-12-09T00:05:09.178Z",
+  "total_records": 3653,
   "domains": {
     "A": {
       "total": 34,
@@ -3077,7 +3077,7 @@
       ]
     },
     "I": {
-      "total": 219,
+      "total": 221,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3297,7 +3297,9 @@
         "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-core-invariants",
         "domain_intelligence-content-information-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings",
-        "DOM-I-FD9DF955"
+        "DOM-I-FD9DF955",
+        "domain_intelligence-content-information-intelligence-oxc-project-oxc-core-invariants",
+        "domain_intelligence-content-information-intelligence-oxc-project-oxc-learnings-core-invariants"
       ]
     },
     "J": {
@@ -11500,8 +11502,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "ccf3c5961a8c878e65a5029ee23eac434e08a3baae3a5d3b2ac9dfbf32a64db8",
-      "created_at": "2026-12-08T12:31:54.255Z"
+      "content_hash": "a03050771c1e345aa1f5ddc0b9470c907e3025f96d69a26e96ddb3bbe75d0867",
+      "created_at": "2026-12-09T00:05:01.834Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -23770,8 +23772,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-research-knowledge-intelligence-minimaxai-minimax-.md",
       "repository": "MiniMaxAI/MiniMax-H3-Image",
-      "content_hash": "46659bd6a12d54c78b4ddbea86f73b0bf28cc964788703ce0da4ebe16a78367a",
-      "created_at": "2026-12-04T07:08:03.055Z"
+      "content_hash": "29e7972f0b189fe7a3ee7353c3d2aac87d67b7e6bd9c071060244f4e2764264d",
+      "created_at": "2026-12-09T00:04:48.422Z"
     },
     "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-core-invariants",
@@ -23830,8 +23832,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-learnings-research-knowledge-intelligence-hf-minim.md",
       "repository": "hf-minimaxai-minimax-h3-image-learnings",
-      "content_hash": "557e97a23a342ff77e4f1ddbe47b3232da7427afc3d78d6849fcbd0204d1293e",
-      "created_at": "2026-12-04T07:08:14.461Z"
+      "content_hash": "c87a205775b88a80973af3f09f90bb448256ef57c089535dfd59ae1afe875f4f",
+      "created_at": "2026-12-09T00:05:07.901Z"
     },
     "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria",
@@ -28647,8 +28649,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "30414780cc62a2099372dac4127e0823d8e2211944de148e8eb5120c37d249fb",
-      "created_at": "2026-12-07T19:04:17.216Z"
+      "content_hash": "2dacdb0fa6c5817ac3da64641e2750f2e3d16a60050ca853ce270c12ed0e8d4d",
+      "created_at": "2026-12-09T00:05:09.178Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -63785,6 +63787,24 @@
       "confidence": 0.87,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-08T22:11:33.720Z"
+    },
+    "domain_intelligence-content-information-intelligence-oxc-project-oxc-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-oxc-project-oxc-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: oxc-project/oxc Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-oxc-project-oxc-content-information-intelligence-oxc-project-oxc-core-invariants.md",
+      "repository": "oxc-project/oxc",
+      "content_hash": "91f881949a5d7b42b82af9f1593e4178c9aeccd50e152dd3aaf93e4a5f279cf8",
+      "created_at": "2026-12-09T00:04:51.962Z"
+    },
+    "domain_intelligence-content-information-intelligence-oxc-project-oxc-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-oxc-project-oxc-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: oxc-project-oxc-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-oxc-project-oxc-learnings-content-information-intelligence-oxc-project-oxc-learn.md",
+      "repository": "oxc-project-oxc-learnings",
+      "content_hash": "26b8d96b20866753f14b3d916dabbc93300a0234e02bf49a29772eb943a4b0de",
+      "created_at": "2026-12-09T00:05:06.940Z"
     }
   }
 }

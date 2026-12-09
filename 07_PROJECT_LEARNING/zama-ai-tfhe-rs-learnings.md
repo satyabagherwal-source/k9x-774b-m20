@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `e469122b`  
+> **Source Version**: `a22a06cd`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T12:31:51.566Z  
+> **Timestamp**: 2026-12-09T00:04:59.507Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T12:31:51.559Z  
+> **Harvest Timestamp**: 2026-12-09T00:04:59.501Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: TFHE-rs: A Pure Rust implementation of the TFHE Scheme for Boolean and Integer Arithmetics Over Encrypted Data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 1687 stars
+- **Stars / Engagement**: 1688 stars
 
 ---
 
@@ -1969,194 +1969,1052 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a3a7e58c` (2026-12-08)
-**Commit Message**: fix(shortint): panic on deserialization of a server key with GF5 (#4317)
+### Incident Patch 1: `579ab36d` (2026-12-08)
+**Commit Message**: fix(gpu): proven compact list checks before the GPU expansion (#4289)
 
-**File**: `tfhe/src/shortint/engine/server_side.rs` (modified, +28/-8)
+* fix(gpu): verify the proof when a proven list cannot be moved to the GPU
+
+* chore(gpu): check InvalidZkProof for proven lists the GPU cannot expand
+
+* fix(gpu): check the parameters of compact lists before the GPU expansion
+
+* chore(gpu): check that compact lists with other parameters are rejected on GPU
+
+* chore(ci): run gpu_zk_tests when the integer compact list code changes
+
+**File**: `.github/workflows/gpu_zk_tests.yml` (modified, +2/-0)
 ```diff
-@@ -6,6 +6,7 @@ use crate::core_crypto::commons::parameters::{
- };
- use crate::core_crypto::commons::traits::{CastInto, Container, UnsignedInteger};
- use crate::core_crypto::entities::*;
-+use crate::error;
- use crate::shortint::atomic_pattern::compressed::CompressedAtomicPatternServerKey;
- use crate::shortint::atomic_pattern::AtomicPatternServerKey;
- use crate::shortint::parameters::KeySwitch32PBSParameters;
-@@ -35,6 +36,25 @@ impl ShortintEngine {
-         pbs_level: DecompositionLevelCount,
-         grouping_factor: LweBskGroupingFactor,
-     ) -> ThreadCount {
-+        Self::try_get_thread_count_for_multi_bit_pbs(
-+            lwe_dimension,
-+            glwe_dimension,
-+            polynomial_size,
-+            pbs_base_log,
-+            pbs_level,
-+            grouping_factor,
+@@ -54,6 +54,8 @@ jobs:
+               - backends/tfhe-cuda-backend/**
+               - backends/tfhe-cuda-common/**
+               - backends/zk-cuda-backend/**
++              - tfhe/src/integer/ciphertext/**
++              - tfhe/src/integer/gpu/ciphertext/**
+               - tfhe/src/integer/gpu/zk/**
+               - tfhe/src/shortint/parameters/**
+               - tfhe/src/zk/**
+```
+
+**File**: `tfhe/src/high_level_api/compact_list.rs` (modified, +122/-5)
+```diff
+@@ -501,6 +501,8 @@ pub(crate) mod zk {
+         IntegerProvenCompactCiphertextListConformanceParams, ReRandomizationSeed,
+     };
+     #[cfg(feature = "gpu")]
++    use crate::integer::gpu::ciphertext::compact_list::has_expected_container_length;
++    #[cfg(feature = "gpu")]
+     use crate::integer::gpu::zk::CudaProvenCompactCiphertextList;
+ 
+     #[derive(Serialize, Deserialize, Versionize)]
+@@ -809,24 +811,45 @@ pub(crate) mod zk {
+                     // it if requested, then return an empty expander. Re-randomization would not
+                     // change that result.
+                     let cpu_ct = self.inner.on_cpu();
+-                    if cpu_ct.is_empty() {
++                    let verify_on_cpu = || -> crate::Result<()> {
+                         if let Some((crs, pk, metadata)) = verification_materials {
+                             if cpu_ct.verify(crs, &pk.key.key, metadata)
+                                 == crate::zk::ZkVerificationOutcome::Invalid
+                             {
+                                 return Err(crate::ErrorKind::InvalidZkProof.into());
+                             }
+                         }
++                        Ok(())
++                    };
++                    if cpu_ct.is_empty() {
++                        verify_on_cpu()?;
+                         return Ok(CompactCiphertextListExpander::empty(self.tag.clone()));
+                     }
+ 
+                     let streams = &gpu_key.streams;
+                     let proven_ct = match &self.inner {
+-                        InnerProvenCompactCiphertextList::Cpu(inner) => MaybeCloned::Cloned(
+-                            CudaProvenCompactCiphertextList::from_proven_compact_ciphertext_list(
++                        InnerProvenCompactCiphertextList::Cpu(inner) => {
++                            match CudaProvenCompactCiphertextList::from_proven_compact_ciphertext_list(
+                                 inner, streams,
+-                            )?,
+-                        ),
++                            ) {
++                                Ok(gpu_ct) => MaybeCloned::Cloned(gpu_ct),
++                                // As on the CPU, an invalid proof is reported before an error of
++                                // the expansion. The proof is only verified here when the list
++                                // cannot be moved to the GPU. The CPU verification does not check
++                                // the container lengths, so it only runs when they are correct.
++                                Err(err) => {
++                                    let has_valid_containers = inner
++                                        .ct_list
++                                        .proved_lists
++                                        .iter()
++                                        .all(|(list, _)| has_expected_container_length(&list.ct_list));
++                                    if has_valid_containers {
++                                        verify_on_cpu()?;
++                                    }
++                                    return Err(err);
++                                }
++                            }
++                        }
+                         InnerProvenCompactCiphertextList::Cuda(inner)
+                             if streams.is_on_first_gpu(inner.gpu_indexes()) =>
+                         {
+@@ -2278,6 +2301,100 @@ mod tests {
+         }
+     }
+ 
++    /// Lists that cannot be moved to the GPU must still give `InvalidZkProof` when their proof is
++    /// not valid, as on CPU.
++    #[cfg(all(feature = "zk-pok", feature = "gpu"))]
++    #[test]
++    fn test_gpu_verify_and_expand_unsupported_list_with_invalid_proof() {
++        let config = crate::ConfigBuilder::with_custom_parameters(
++            PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
 +        )
-+        .unwrap_or_else(|err| todo!("{err}"))
++        .use_dedicated_compact_public_key_parameters((
++            PARAM_PKE_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++            PARAM_KEYSWITCH_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++        ))
++        .build();
++
++        let ck = crate::ClientKey::generate(config);
++        let pk = crate::CompactPublicKey::new(&ck);
++        set_server_key(CompressedServerKey::new(&ck).decompress_to_gpu());
++
++        let crs = CompactPkeCrs::from_config(config, 32).unwrap();
++        let metadata = b"hlapi";
++
++        let packed_list = ProvenCompactCiphertextList::builder(&pk)
++            .push(17u32)
++            .build_with_proof_packed(&crs, metadata, ZkComputeLoad::Proof)
++            .unwrap();
++
++        // The GPU only expands packed lists
++        let mut unpacked_list = packed_list.clone();
++        unpacked_list.inner =
++            crate::integer::ciphertext::CompactCiphertextList::builder(&pk.key.key)
++                .push(17u32)
++                .build_with_proof(&crs, metadata, ZkComputeLoad::Proof)
++                .unwrap()
++                .into();
++
++        // The GPU does not expand strings. The 16 blocks of the u32 ho
+```
+
+**File**: `tfhe/src/integer/gpu/ciphertext/compact_list.rs` (modified, +59/-19)
+```diff
+@@ -4,7 +4,8 @@ use crate::core_crypto::gpu::lwe_ciphertext_list::CudaLweCiphertextList;
+ use crate::core_crypto::gpu::lwe_keyswitch_key::CudaLweKeyswitchKey;
+ use crate::core_crypto::gpu::CudaStreams;
+ use crate::core_crypto::prelude::{
+-    lwe_compact_ciphertext_list_size, CiphertextModulus, LweCiphertext, LweCiphertextCount,
++    lwe_compact_ciphertext_list_mask_count, lwe_compact_ciphertext_list_size, CiphertextModulus,
++    LweCiphertext, LweCiphertextCount, LweCompactCiphertextListOwned,
+ };
+ use crate::integer::ciphertext::{CompactCiphertextListExpander, DataKind};
+ use crate::integer::gpu::ciphertext::compressed_ciphertext_list::CudaExpandable;
+@@ -264,6 +265,22 @@ fn check_data_info_is_supported_on_gpu(data_info: &[DataKind]) -> crate::Result<
+         })
+ }
+ 
++/// Checks that the container of `lwe_list` has the length given by its LWE size and ciphertext
++/// count. Both can come from deserialized data, so the length is computed with checked arithmetic
++/// and an overflow gives `false`.
++pub(crate) fn has_expected_container_length(lwe_list: &LweCompactCiphertextListOwned<u64>) -> bool {
++    let Some(lwe_dimension) = lwe_list.lwe_size().0.checked_sub(1).map(LweDimension) else {
++        return false;
++    };
++    let lwe_ciphertext_count = lwe_list.lwe_ciphertext_count();
++    let mask_count = lwe_compact_ciphertext_list_mask_count(lwe_dimension, lwe_ciphertext_count);
++    mask_count
++        .0
++        .checked_mul(lwe_dimension.0)
++        .and_then(|mask_length| mask_length.checked_add(lwe_ciphertext_count.0))
++        == Some(lwe_list.as_ref().len())
++}
++
+ /// Returns the computing keyswitch key of `sks`, the GPU expansion only supports the standard
+ /// atomic pattern
+ fn standard_computing_ks_key(sks: &CudaServerKey) -> crate::Result<&CudaLweKeyswitchKey<u64>> {
+@@ -280,8 +297,8 @@ impl CudaFlattenedVecCompactCiphertextList {
+     /// Moves compact lists sharing the `data_info` metadata to the GPU.
+     ///
+     /// The lists may be user provided data, so nothing here may panic or make the backend access
+-    /// memory out of bounds. Checking that the metadata matches the ciphertexts is left to
+-    /// conformance: a list that does not would only expand to meaningless blocks.
++    /// memory out of bounds. Checking that the `data_info` metadata matches the ciphertexts is
++    /// left to conformance: a list that does not would only expand to meaningless blocks.
+     pub(crate) fn from_vec_shortint_compact_ciphertext_list(
+         vec_compact_list: &[crate::shortint::ciphertext::CompactCiphertextList],
+         data_info: Vec<DataKind>,
+@@ -298,14 +315,31 @@ impl CudaFlattenedVecCompactCiphertextList {
+                 crate::error!("Cannot move an empty compact ciphertext list to the GPU")
+             })?;
+ 
+-        // We assume all ciphertexts will have the same lwe dimension
+-        let lwe_dimension = first.ct_list.lwe_size().to_lwe_dimension();
+-        let ciphertext_modulus = first.ct_list.ciphertext_modulus();
+-
+-        let degree = first.degree;
+-        let message_modulus = first.message_modulus;
+-        let carry_modulus = first.carry_modulus;
+-        let expansion_kind = first.expansion_kind;
++        // The GPU expands all the lists with the parameters of the first one. The CPU expands each
++        // list with its own parameters, so lists with different parameters are rejected.
++        let list_parameters = |list: &crate::shortint::ciphertext::CompactCiphertextList| {
++            (
++                list.ct_list.lwe_size(),
++                list.ct_list.ciphertext_modulus(),
++                list.degree,
++                list.message_modulus,
++                list.carry_modulus,
++                list.expansion_kind,
++            )
++        };
++        let first_parameters = list_parameters(first);
++        if vec_compact_list
++            .iter()
++            .any(|list| list_parameters(list) != first_parameters)
++        {
++            return Err(crate::error!(
++                "The compact ciphertext lists do not all have the same parameters, they cannot \
++                 be expanded together on the GPU"
++            ));
++        }
++        let (lwe_size, ciphertext_modulus, degree, message_modulus, carry_modulus, expansion_kind) =
++            first_parameters;
++        let lwe_dimension = lwe_size.to_lwe_dimension();
+ 
+         // The expansion computes degrees from it, which would underflow
+         if message_modulus.0 == 0 {
+@@ -334,19 +368,15 @@ impl CudaFlattenedVecCompactCiphertextList {
+         let total_size = vec_compact_list
+             .iter()
+             .try_fold(0usize, |acc, compact_list| {
+-                let expected_length = lwe_compact_ciphertext_list_size(
+-                    lwe_dimension,
+-                    compact_list.ct_list.lwe_ciphertext_count(),
+-                );
+                 let actual_length = compact_list.ct_list.as_ref().len();
+-                if actual_length != expected_length {
++                if !has_expect
+```
+
+**File**: `tfhe/src/integer/gpu/zk/mod.rs` (modified, +97/-0)
+```diff
+@@ -1052,6 +1052,103 @@ mod tests {
+         }
+     }
+ 
++    /// The GPU expands all the compact lists of a proven list with the parameters of the first
++    /// one, so lists with different parameters must be rejected.
++    #[test]
++    fn test_proven_lists_with_different_parameters_on_gpu() {
++        use crate::core_crypto::prelude::{
++            lwe_compact_ciphertext_list_size, CiphertextModulus, LweCompactCiphertextList, LweSize,
++        };
++        use crate::shortint::parameters::{
++            AtomicPatternKind, CarryModulus, CompactCiphertextListExpansionKind, Degree,
++            MessageModulus, PBSOrder,
++        };
++
++        let ctx = MalformedListTestContext::new();
++        let proven_ct = ctx.proven_list();
++        assert!(proven_ct.ct_list.proved_lists.len() > 1);
++        assert!(ctx.move_to_gpu(&proven_ct).is_ok());
++
++        type CompactList = crate::shortint::ciphertext::CompactCiphertextList;
++        let change_ciphertext_modulus = |list: &mut CompactList| {
++            list.ct_list = LweCompactCiphertextList::from_container(
++                list.ct_list.as_ref().to_vec(),
++                list.ct_list.lwe_size(),
++                list.ct_list.lwe_ciphertext_count(),
++                CiphertextModulus::try_new_power_of_2(63).unwrap(),
++            );
++        };
++        let changes: [fn(&mut CompactList); 6] = [
++            change_ciphertext_modulus,
++            |list| {
++                let lwe_size = list.ct_list.lwe_size().0 + 1;
++                let container_len = lwe_compact_ciphertext_list_size(
++                    LweSize(lwe_size).to_lwe_dimension(),
++                    list.ct_list.lwe_ciphertext_count(),
++                );
++                list.ct_list = LweCompactCiphertextList::from_container(
++                    vec![0u64; container_len],
++                    LweSize(lwe_size),
++                    list.ct_list.lwe_ciphertext_count(),
++                    list.ct_list.ciphertext_modulus(),
++                );
++            },
++            |list| list.degree = Degree::new(list.degree.get() - 1),
++            |list| list.message_modulus = MessageModulus(2 * list.message_modulus.0),
++            |list| list.carry_modulus = CarryModulus(2 * list.carry_modulus.0),
++            |list| {
++                list.expansion_kind = CompactCiphertextListExpansionKind::NoCasting(
++                    AtomicPatternKind::Standard(PBSOrder::KeyswitchBootstrap),
++                );
++            },
++        ];
++
++        for (index, change) in changes.into_iter().enumerate() {
++            let mut changed_ct = proven_ct.clone();
++            change(&mut changed_ct.ct_list.proved_lists[1].0);
++
++            let err = ctx
++                .move_to_gpu(&changed_ct)
++                .err()
++                .unwrap_or_else(|| panic!("change {index} must be rejected"));
++            assert!(
++                err.to_string()
++                    .contains("do not all have the same parameters"),
++                "change {index}: unexpected error: {err}"
++            );
++        }
++
++        // The same ciphertext modulus on all the lists passes the move to the GPU, but it must be
++        // the modulus of the server key for the expansion
++        let num_blocks = 64 / (ctx.pke_params.message_modulus.0.ilog2() as usize);
++        let single_list_ct = CompactCiphertextList::builder(&ctx.pk)
++            .extend_with_num_blocks(std::iter::once(random::<u64>()), num_blocks)
++            .build_with_proof_packed(
++                &ctx.crs,
++                MalformedListTestContext::METADATA,
++                ZkComputeLoad::Proof,
++            )
++            .unwrap();
++        assert_eq!(single_list_ct.ct_list.proved_lists.len(), 1);
++
++        for mut changed_ct in [proven_ct, single_list_ct] {
++            for (list, _) in changed_ct.ct_list.proved_lists.iter_mut() {
++                change_ciphertext_modulus(list);
++            }
++
++            let err = ctx
++                .move_to_gpu(&changed_ct)
++                .unwrap()
++                .expand_without_verification(&ctx.cuda_ksk(), &ctx.streams)
++                .err()
++                .expect("a list with another ciphertext modulus must not be expanded");
++            assert!(
++                err.to_string().contains("ciphertext modulus"),
++                "unexpected error: {err}"
++            );
++        }
 +    }
 +
-+    pub(crate) fn try_get_thread_count_for_multi_bit_pbs(
-+        lwe_dimension: LweDimension,
-+        glwe_dimension: GlweDimension,
-+        polynomial_size: PolynomialSize,
-+        pbs_base_log: DecompositionBaseLog,
-+        pbs_level: DecompositionLevelCount,
-+        grouping_factor: LweBskGroupingFactor,
-+    ) -> Result<ThreadCount, crate::Error> {
-         // TODO
-         // Will be used later when we dynamically compute thread counts, put them in the public
-         // signature of the function for now
-@@ -48,14 +68,14 @@ impl ShortintEngine {
+     /// Metadata describing another number of blocks than the list holds is not conformant.
+     /// Rejecting it is conformance's job, but the GPU must still handle it gracefully: no
+     /// panic, no out of bounds read of the boolean flags in the backend, and no allocation
+```
+
+---
+
+### Incident Patch 2: `a22a06cd` (2026-12-08)
+**Commit Message**: fix(gpu): remove wrapping add (#4322)
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cuh` (modified, +8/-4)
+```diff
+@@ -3370,10 +3370,14 @@ __host__ void host_addition_plaintext_scalar(
+   dim3 grid(num_blocks, 1, 1);
+   dim3 thds(num_threads, 1, 1);
  
-         // For now optimal threads for m6i.metal across 1_1, 2_2, 3_3 and 4_4 params
-         match grouping_factor.0 {
--            2 => ThreadCount(5),
--            3 => ThreadCount(7),
--            4 => ThreadCount(9),
--            _ => {
--                todo!(
--                    "Currently shortint only supports grouping factor 2, 3 and 4 for multi bit PBS"
--                )
+-  cuda_memcpy_async_gpu_to_gpu((T *)output->ptr, (T const *)lwe_input->ptr,
+-                               safe_mul_sizeof<T>((size_t)(lwe_dimension + 1),
+-                                                  (size_t)lwe_ciphertext_count),
+-                               stream, gpu_index);
++  // Skip the mask memcpy when source and destination alias.
++  if (output->ptr != lwe_input->ptr) {
++    cuda_memcpy_async_gpu_to_gpu(
++        (T *)output->ptr, (T const *)lwe_input->ptr,
++        safe_mul_sizeof<T>((size_t)(lwe_dimension + 1),
++                           (size_t)lwe_ciphertext_count),
++        stream, gpu_index);
++  }
+   plaintext_addition_scalar<T>
+       <<<grid, thds, 0, stream>>>((T *)output->ptr, (T const *)lwe_input->ptr,
+                                   plaintext_input, lwe_dimension, num_entries);
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/radix_ciphertext.cuh` (modified, +6/-3)
+```diff
+@@ -132,9 +132,12 @@ void copy_radix_ciphertext_slice_async(
+   in_ptr = &in_ptr[input_start_lwe_index * lwe_size];
+   auto num_blocks = input_end_lwe_index - input_start_lwe_index;
+ 
+-  cuda_memcpy_async_gpu_to_gpu(out_ptr, in_ptr,
+-                               safe_mul_sizeof<Torus>(num_blocks, lwe_size),
+-                               stream, gpu_index);
++  // Skip the memcpy when source and destination slices alias.
++  if (out_ptr != in_ptr) {
++    cuda_memcpy_async_gpu_to_gpu(out_ptr, in_ptr,
++                                 safe_mul_sizeof<Torus>(num_blocks, lwe_size),
++                                 stream, gpu_index);
++  }
+   for (uint i = 0; i < num_blocks; i++) {
+     output_radix->degrees[i + output_start_lwe_index] =
+         input_radix->degrees[i + input_start_lwe_index];
+```
+
+**File**: `backends/tfhe-cuda-common/cuda/src/device.cu` (modified, +3/-0)
+```diff
+@@ -319,6 +319,9 @@ void cuda_memcpy_with_size_tracking_async_gpu_to_gpu(
+   if (size == 0 || !gpu_memory_allocated)
+     return;
+ 
++  GPU_ASSERT(dest != src,
++             "Cuda error: gpu-to-gpu memcpy source and destination alias");
++
+   int src_gpu_index = validate_device_ptr(src);
+   int dest_gpu_index = validate_device_ptr(dest);
+   cuda_set_device(gpu_index);
+```
+
+**File**: `tfhe/src/integer/gpu/ffi.rs` (modified, +16/-8)
+```diff
+@@ -573,8 +573,10 @@ where
+         chosen_multiplier.l >= numerator_bits;
+ 
+     let rhs = if scalar_divisor_ffi.is_chosen_multiplier_geq_two_pow_numerator {
+-        let cst = chosen_multiplier.multiplier
+-            - (<Scalar::Unsigned as Reciprocable>::DoublePrecision::ONE << numerator_bits);
++        // Mirrors the CPU path, the wrapping_sub is needed
++        let cst = chosen_multiplier.multiplier.wrapping_sub(
++            <Scalar::Unsigned as Reciprocable>::DoublePrecision::ONE << numerator_bits,
++        );
+         Scalar::DoublePrecision::cast_from(cst)
+     } else {
+         Scalar::DoublePrecision::cast_from(chosen_multiplier.multiplier)
+@@ -3134,8 +3136,10 @@ pub(crate) unsafe fn cuda_backend_unchecked_signed_scalar_div_rem_assign<
+         chosen_multiplier.l >= numerator_bits;
+ 
+     let rhs = if scalar_divisor_ffi.is_chosen_multiplier_geq_two_pow_numerator {
+-        let cst = chosen_multiplier.multiplier
+-            - (<Scalar::Unsigned as Reciprocable>::DoublePrecision::ONE << numerator_bits);
++        // Mirrors the CPU path, the wrapping_sub is needed
++        let cst = chosen_multiplier.multiplier.wrapping_sub(
++            <Scalar::Unsigned as Reciprocable>::DoublePrecision::ONE << numerator_bits,
++        );
+         Scalar::DoublePrecision::cast_from(cst)
+     } else {
+         Scalar::DoublePrecision::cast_from(chosen_multiplier.multiplier)
+@@ -3396,8 +3400,10 @@ where
+         chosen_multiplier.l >= numerator_bits;
+ 
+     let rhs = if scalar_divisor_ffi.is_chosen_multiplier_geq_two_pow_numerator {
+-        let cst = chosen_multiplier.multiplier
+-            - (<Scalar::Unsigned as Reciprocable>::DoublePrecision::ONE << numerator_bits);
++        // Mirrors the CPU path, the wrapping_sub is needed
++        let cst = chosen_multiplier.multiplier.wrapping_sub(
++            <Scalar::Unsigned as Reciprocable>::DoublePrecision::ONE << numerator_bits,
++        );
+         Scalar::DoublePrecision::cast_from(cst)
+     } else {
+         Scalar::DoublePrecision::cast_from(chosen_multiplier.multiplier)
+@@ -3637,8 +3643,10 @@ pub(crate) unsafe fn cuda_backend_unchecked_signed_scalar_div_assign<T: Unsigned
+         chosen_multiplier.l >= numerator_bits;
+ 
+     let rhs = if scalar_divisor_ffi.is_chosen_multiplier_geq_two_pow_numerator {
+-        let cst = chosen_multiplier.multiplier
+-            - (<Scalar::Unsigned as Reciprocable>::DoublePrecision::ONE << numerator_bits);
++        // Mirrors the CPU path, the wrapping_sub is needed
++        let cst = chosen_multiplier.multiplier.wrapping_sub(
++            <Scalar::Unsigned as Reciprocable>::DoublePrecision::ONE << numerator_bits,
++        );
+         Scalar::DoublePrecision::cast_from(cst)
+     } else {
+         Scalar::DoublePrecision::cast_from(chosen_multiplier.multiplier)
+```
+
+---
+
+### Incident Patch 3: `9e57b5f6` (2026-12-08)
+**Commit Message**: fix(gpu): check msm inputs in g1_msm_gpu and g2_msm_gpu (#4288)
+
+* fix(gpu): check msm point coordinates against the field modulus
+
+* chore(gpu): add msm tests for coordinates not below the field modulus
+
+* fix(gpu): return an error from msm for an invalid gpu_index
+
+* chore(gpu): add msm test for gpu_index not below the GPU count
+
+* fix(gpu): check msm input lengths before stream creation
+
+* chore(gpu): add length mismatch tests for g1_msm_gpu and g2_msm_gpu
+
+* fix(gpu): use the arkworks msm scalar rule in g1_msm_gpu, g2_msm_gpu
+
+* chore(gpu): compare GPU and CPU msm for points outside the subgroup
+
+* chore(gpu): document the coordinate precondition of the msm C wrappers
+
+* chore(gpu): document that msm does not reduce scalars modulo r
+
+* fix(gpu): check the msm stream and gpu_index before the empty input return
+
+* chore(gpu): check msm coordinates in the points copy loop
+
+* chore(gpu): share the code of g1_msm_gpu and g2_msm_gpu
+
+* chore(gpu): remove the msm scalar rule for points outside the subgroup
+
+**File**: `backends/zk-cuda-backend/src/bindings.rs` (modified, +3/-0)
+```diff
+@@ -223,3 +223,6 @@ unsafe extern "C" {
+ unsafe extern "C" {
+     pub fn scalar_modulus_limbs_wrapper(limbs: *mut u64);
+ }
++unsafe extern "C" {
++    pub fn fp_modulus_wrapper(result: *mut Fp);
++}
+```
+
+**File**: `backends/zk-cuda-backend/src/c_wrapper.cu` (modified, +7/-0)
+```diff
+@@ -357,4 +357,11 @@ void scalar_modulus_limbs_wrapper(uint64_t* limbs) {
+     std::memcpy(limbs, modulus, 5 * sizeof(uint64_t));
+ }
+ 
++// Base field modulus accessor. Returns p in normal form.
++// The byte layout of Fp is the same for 32-bit and 64-bit limbs on a little-endian host.
++void fp_modulus_wrapper(Fp* result) {
++    PANIC_IF_FALSE(result != nullptr, "fp_modulus error: result is null");
++    *result = fp_modulus();
++}
++
+ } // extern "C"
+```
+
+**File**: `backends/zk-cuda-backend/src/include/api.h` (modified, +9/-0)
+```diff
+@@ -102,6 +102,8 @@ bool g2_is_infinity_wrapper(const G2Point* point);
+ // Unmanaged MSM wrappers (points/scalars/scratch on device, result on host)
+ // Points MUST be in Montgomery form. Caller provides a scratch buffer.
+ // Zero internal allocations — all device memory is caller-provided.
++// Each coordinate of a point that is not at infinity must be below the base
++// field modulus p. These wrappers do not check it. The caller must check it.
+ void g1_msm_unmanaged_wrapper_async(
+     cudaStream_t stream,
+     uint32_t gpu_index,
+@@ -129,6 +131,10 @@ size_t pippenger_scratch_size_g2_wrapper(uint32_t n, uint32_t gpu_index);
+ 
+ // Managed MSM wrappers with BigInt scalars (320-bit scalars)
+ // Handles memory allocation and transfers internally.
++// Each coordinate of a point that is not at infinity must be below the base
++// field modulus p. This applies to the limbs as passed, for both values of
++// points_in_montgomery. These wrappers do not check it. The Rust
++// G1Projective::msm and G2Projective::msm check it and return an error.
+ void g1_msm_managed_wrapper(
+     cudaStream_t stream,
+     uint32_t gpu_index,
+@@ -168,6 +174,9 @@ bool is_on_curve_g2_wrapper(const G2Point* point);
+ // Scalar modulus accessor - returns the scalar field modulus (group order)
+ void scalar_modulus_limbs_wrapper(uint64_t* limbs);
+ 
++// Base field modulus accessor. Returns p in normal form (not Montgomery form).
++void fp_modulus_wrapper(Fp* result);
++
+ #ifdef __cplusplus
+ }
+ #endif
+```
+
+**File**: `backends/zk-cuda-backend/src/types/g1.rs` (modified, +39/-7)
+```diff
+@@ -74,6 +74,11 @@ impl G1Affine {
+         G1Projective { inner: proj }
+     }
+ 
++    /// Returns true when the point is at infinity or each coordinate is below p.
++    fn coordinates_are_reduced(&self) -> bool {
++        self.inner.infinity || self.inner.x.is_reduced() && self.inner.y.is_reduced()
++    }
++
+     /// Check if the point is on the curve (satisfies y^2 = x^3 + b)
+     /// Only available when the `validate_points` feature is enabled
+     #[cfg(feature = "validate_points")]
+@@ -232,9 +237,27 @@ impl G1Projective {
+     /// which avoids a costly CPU-side conversion loop. For best performance, pass points in
+     /// Montgomery form.
+     ///
+-    /// The caller is responsible for creating and destroying the stream.
++    /// Each coordinate of a point that is not at infinity must be below the base field modulus
++    /// p. This applies to the limbs as passed, for both values of `points_in_montgomery`.
++    ///
++    /// Each scalar is used as an integer. It is not reduced modulo the order r of the scalar
++    /// field. The term of a point `P` and a scalar `s` is `s * P`, also for `s >= r`. The
++    /// result is equal to the arkworks MSM result when every point is in the subgroup of order
++    /// r and every scalar is below r. For a point outside this subgroup the two results can be
++    /// different.
++    ///
++    /// `stream` must be a valid CUDA stream of the GPU `gpu_index`. The caller is responsible
++    /// for creating and destroying the stream.
+     ///
+-    /// Returns the MSM result if successful, or an error if MSM computation fails.
++    /// Returns the MSM result if successful. Returns an error if:
++    /// - `stream` is null,
++    /// - `gpu_index` is not below the number of GPUs,
++    /// - a coordinate is not below p,
++    /// - the number of points does not fit in `u32`.
++    ///
++    /// # Panics
++    ///
++    /// Panics if `points` and `scalars` have different lengths.
+     #[allow(clippy::not_unsafe_ptr_arg_deref)]
+     #[must_use = "GPU MSM result must be handled"]
+     pub fn msm(
+@@ -249,17 +272,26 @@ impl G1Projective {
+             scalars.len(),
+             "GPU MSM: points and scalars must have the same length"
+         );
+-        if points.is_empty() {
+-            return Ok(Self::infinity());
+-        }
+         if stream.is_null() {
+             return Err("GPU MSM: stream pointer is null".to_string());
+         }
++        super::check_gpu_index(gpu_index)?;
++        if points.is_empty() {
++            return Ok(Self::infinity());
++        }
+         let n: u32 = points
+             .len()
+             .try_into()
+             .map_err(|_| format!("GPU MSM: input length too large for u32: {}", points.len()))?;
+-        let points_ffi: Vec<G1Point> = points.iter().map(|p| p.inner).collect();
++        let mut points_ffi: Vec<G1Point> = Vec::with_capacity(points.len());
++        for (point_idx, p) in points.iter().enumerate() {
++            if !p.coordinates_are_reduced() {
++                return Err(format!(
++                    "GPU MSM: a coordinate of point {point_idx} is not below the field modulus"
++                ));
++            }
++            points_ffi.push(p.inner);
++        }
+         let scalars_ffi: Vec<ScalarFFI> = scalars.iter().map(|s| *s.inner()).collect();
+         let mut result = G1ProjectivePoint::default();
+         // NOTE: This method uses the managed API (g1_msm_managed_wrapper) which handles
+@@ -275,7 +307,7 @@ impl G1Projective {
+         //   corrupted), the CUDA runtime will report an error through `cudaGetLastError()`.
+         // - This function borrows the stream for the duration of the call; it does not take
+         //   ownership. The caller remains responsible for destroying the stream after use.
+-        // - `gpu_index` is passed directly to CUDA; the C++ wrapper validates it
++        // - `gpu_index` was checked above to be below the number of GPUs
+         // - `points_ffi` and `scalars_ffi` are valid Vec slices with matching length `n`
+         // - `result` is a valid stack-allocated output
+         // - The managed wrapper handles all device memory allocation/deallocation internally
+```
+
+**File**: `backends/zk-cuda-backend/src/types/g2.rs` (modified, +42/-7)
+```diff
+@@ -74,6 +74,14 @@ impl G2Affine {
+         G2Projective { inner: proj }
+     }
+ 
++    /// Returns true when the point is at infinity or each coordinate is below p.
++    fn coordinates_are_reduced(&self) -> bool {
++        self.inner.infinity
++            || [self.inner.x, self.inner.y]
++                .iter()
++                .all(|c| c.c0.is_reduced() && c.c1.is_reduced())
++    }
++
+     /// Check if the point is on the curve (satisfies y^2 = x^3 + b')
+     /// Only available when the `validate_points` feature is enabled
+     #[cfg(feature = "validate_points")]
+@@ -239,9 +247,27 @@ impl G2Projective {
+     /// If `points_in_montgomery` is true, points are assumed to already be in Montgomery form,
+     /// which avoids a costly conversion. For best performance, pass points in Montgomery form.
+     ///
+-    /// The caller is responsible for creating and destroying the stream.
++    /// Each coordinate of a point that is not at infinity must be below the base field modulus
++    /// p. This applies to the limbs as passed, for both values of `points_in_montgomery`.
++    ///
++    /// Each scalar is used as an integer. It is not reduced modulo the order r of the scalar
++    /// field. The term of a point `P` and a scalar `s` is `s * P`, also for `s >= r`. The
++    /// result is equal to the arkworks MSM result when every point is in the subgroup of order
++    /// r and every scalar is below r. For a point outside this subgroup the two results can be
++    /// different.
++    ///
++    /// `stream` must be a valid CUDA stream of the GPU `gpu_index`. The caller is responsible
++    /// for creating and destroying the stream.
+     ///
+-    /// Returns the MSM result if successful, or an error if MSM computation fails.
++    /// Returns the MSM result if successful. Returns an error if:
++    /// - `stream` is null,
++    /// - `gpu_index` is not below the number of GPUs,
++    /// - a coordinate is not below p,
++    /// - the number of points does not fit in `u32`.
++    ///
++    /// # Panics
++    ///
++    /// Panics if `points` and `scalars` have different lengths.
+     #[allow(clippy::not_unsafe_ptr_arg_deref)]
+     #[must_use = "GPU MSM result must be handled"]
+     pub fn msm(
+@@ -256,17 +282,26 @@ impl G2Projective {
+             scalars.len(),
+             "GPU MSM: points and scalars must have the same length"
+         );
+-        if points.is_empty() {
+-            return Ok(Self::infinity());
+-        }
+         if stream.is_null() {
+             return Err("GPU MSM: stream pointer is null".to_string());
+         }
++        super::check_gpu_index(gpu_index)?;
++        if points.is_empty() {
++            return Ok(Self::infinity());
++        }
+         let n: u32 = points
+             .len()
+             .try_into()
+             .map_err(|_| format!("GPU MSM: input length too large for u32: {}", points.len()))?;
+-        let points_ffi: Vec<G2Point> = points.iter().map(|p| p.inner).collect();
++        let mut points_ffi: Vec<G2Point> = Vec::with_capacity(points.len());
++        for (point_idx, p) in points.iter().enumerate() {
++            if !p.coordinates_are_reduced() {
++                return Err(format!(
++                    "GPU MSM: a coordinate of point {point_idx} is not below the field modulus"
++                ));
++            }
++            points_ffi.push(p.inner);
++        }
+         let scalars_ffi: Vec<ScalarFFI> = scalars.iter().map(|s| *s.inner()).collect();
+         let mut result = G2ProjectivePoint::default();
+         // NOTE: This method uses the managed API (g2_msm_managed_wrapper) which handles
+@@ -282,7 +317,7 @@ impl G2Projective {
+         //   corrupted), the CUDA runtime will report an error through `cudaGetLastError()`.
+         // - This function borrows the stream for the duration of the call; it does not take
+         //   ownership. The caller remains responsible for destroying the stream after use.
+-        // - `gpu_index` is passed directly to CUDA; the C++ wrapper validates it
++        // - `gpu_index` was checked above to be below the number of GPUs
+         // - `points_ffi` and `scalars_ffi` are valid Vec slices with matching length `n`
+         // - `result` is a valid stack-allocated output
+         // - The managed wrapper handles all device memory allocation/deallocation internally
+```
+
+**File**: `backends/zk-cuda-backend/src/types/mod.rs` (modified, +152/-11)
+```diff
+@@ -62,6 +62,37 @@ impl Fp {
+     pub fn from_bigint(bigint: &[u64; FP_LIMBS]) -> Self {
+         Self { limb: *bigint }
+     }
++
++    /// Returns true when the value is below the base field modulus p.
++    pub(crate) fn is_reduced(&self) -> bool {
++        // Limbs are little-endian: compare from the most significant limb.
++        self.limb.iter().rev().lt(fp_modulus().limb.iter().rev())
++    }
++}
++
++/// Base field modulus p in normal form, read once from C++.
++pub(crate) fn fp_modulus() -> &'static Fp {
++    static FP_MODULUS: std::sync::OnceLock<Fp> = std::sync::OnceLock::new();
++    FP_MODULUS.get_or_init(|| {
++        let mut modulus = Fp::default();
++        // SAFETY: `modulus` is a valid, stack-allocated Fp with repr(C) layout. The FFI
++        // function only writes to it.
++        unsafe { crate::bindings::fp_modulus_wrapper(&mut modulus) };
++        modulus
++    })
++}
++
++/// Returns an error if `gpu_index` is not below the number of GPUs.
++pub(crate) fn check_gpu_index(gpu_index: u32) -> Result<(), String> {
++    // SAFETY: cuda_get_number_of_gpus has no preconditions.
++    let num_gpus = unsafe { tfhe_cuda_common::cuda_bind::cuda_get_number_of_gpus() };
++    if u32::try_from(num_gpus).is_ok_and(|num_gpus| gpu_index < num_gpus) {
++        Ok(())
++    } else {
++        Err(format!(
++            "GPU MSM: gpu_index {gpu_index} is not below the number of GPUs ({num_gpus})"
++        ))
++    }
+ }
+ 
+ /// Convert an Fp value to a decimal string.
+@@ -156,6 +187,18 @@ mod tests {
+         0x25ed2192b203c1fe,
+     ];
+ 
++    fn g2_generator() -> G2Affine {
++        let x = Fp2 {
++            c0: Fp::new(G2_GENERATOR_X_C0),
++            c1: Fp::new(G2_GENERATOR_X_C1),
++        };
++        let y = Fp2 {
++            c0: Fp::new(G2_GENERATOR_Y_C0),
++            c1: Fp::new(G2_GENERATOR_Y_C1),
++        };
++        G2Affine::new(x, y, false)
++    }
++
+     #[test]
+     fn g1_infinity_is_at_infinity() {
+         assert!(G1Affine::infinity().is_infinity());
+@@ -178,13 +221,19 @@ mod tests {
+ 
+     #[test]
+     fn g1_msm_empty_returns_infinity() {
+-        let result = G1Projective::msm(&[], &[], std::ptr::null_mut(), 0, false).unwrap();
++        let stream = unsafe { tfhe_cuda_common::cuda_bind::cuda_create_stream_ffi(0) };
++        let result = G1Projective::msm(&[], &[], stream, 0, false);
++        unsafe { tfhe_cuda_common::cuda_bind::cuda_destroy_stream(stream, 0) };
++        let result = result.unwrap();
+         assert!(result.to_affine().is_infinity());
+     }
+ 
+     #[test]
+     fn g2_msm_empty_returns_infinity() {
+-        let result = G2Projective::msm(&[], &[], std::ptr::null_mut(), 0, false).unwrap();
++        let stream = unsafe { tfhe_cuda_common::cuda_bind::cuda_create_stream_ffi(0) };
++        let result = G2Projective::msm(&[], &[], stream, 0, false);
++        unsafe { tfhe_cuda_common::cuda_bind::cuda_destroy_stream(stream, 0) };
++        let result = result.unwrap();
+         assert!(result.to_affine().is_infinity());
+     }
+ 
+@@ -207,15 +256,7 @@ mod tests {
+ 
+     #[test]
+     fn g2_msm_one_times_generator() {
+-        let x = Fp2 {
+-            c0: Fp::new(G2_GENERATOR_X_C0),
+-            c1: Fp::new(G2_GENERATOR_X_C1),
+-        };
+-        let y = Fp2 {
+-            c0: Fp::new(G2_GENERATOR_Y_C0),
+-            c1: Fp::new(G2_GENERATOR_Y_C1),
+-        };
+-        let gen = G2Affine::new(x, y, false);
++        let gen = g2_generator();
+         let one = Scalar::from_u64(1);
+ 
+         let stream = unsafe { tfhe_cuda_common::cuda_bind::cuda_create_stream_ffi(0) };
+@@ -227,4 +268,104 @@ mod tests {
+         let affine_result = G2Affine::new(normalized.X(), normalized.Y(), false);
+         assert_eq!(affine_result, gen);
+     }
++
++    #[test]
++    fn fp_is_reduced_limits() {
++        let p = *fp_modulus();
++        let mut p_minus_one = p;
++        p_minus_one.limb[0] -= 1;
++        println!("p = {p:?}");
++        assert!(Fp::default().is_reduced(), "0 must be accepted");
++        assert!(p_minus_one.is_reduced(), "p - 1 must be accepted");
++        assert!(!p.is_reduced(), "p must be rejected");
++    }
++
++    #[test]
++    fn g1_msm_rejects_coordinate_not_below_modulus() {
++        let point = G1Affine::new(*fp_modulus(), Fp::new(G1_GENERATOR_Y), false);
++        let one = Scalar::from_u64(1);
++
++        let stream = unsafe { tfhe_cuda_common::cuda_bind::cuda_create_stream_ffi(0) };
++        let result = G1Projective::msm(&[point], &[one], stream, 0, false);
++        unsafe { tfhe_cuda_common::cuda_bind::cuda_destroy_stream(stream, 0) };
++
++        let err = result.expect_err("expected an error for x = p");
++        assert!(err.contains("field modulus"), "unexpected error: {err}");
++    }
++
++    #[test]
++    fn g2_msm_rejects_coordinate_not_below_modulus() {
++        let gen = g2_generator();
++        let y = Fp2 {
++            c0: gen.y().c0,
++            c1: *fp_modulus(),
++        };
++        let point = G2Affine::new(gen.x(), y, false);
++        let one = Scalar::from_u64(1);
++
++        let
+```
+
+**File**: `tfhe-zk-pok/src/gpu/mod.rs` (modified, +61/-58)
+```diff
+@@ -180,27 +180,31 @@ pub fn zp_to_cuda_scalar(zp: &Zp) -> CudaScalar {
+ // GPU MSM functions
+ // ---------------------------------------------------------------------------
+ 
+-/// GPU-accelerated multi-scalar multiplication for G1.
+-///
+-/// # Panics
+-///
+-/// - If `gpu_index >= number of available GPUs`.
+-/// - If `bases` and `scalars` have different lengths (checked inside the backend).
+-/// - If the GPU MSM call fails.
+-#[must_use]
+-pub fn g1_msm_gpu(bases: &[G1Affine], scalars: &[Zp], gpu_index: u32) -> G1 {
+-    use crate::curve_446::g1::G1Projective;
+-
+-    // Convert points to zk-cuda-backend format (normal form)
+-    let gpu_bases: Vec<_> = bases
+-        .iter()
+-        .map(|b| zk_cuda_backend::g1_affine_from_arkworks(&b.inner))
+-        .collect();
++/// Runs the GPU MSM of `bases` and `scalars` on a new stream of `gpu_index`. `group` is
++/// "G1" or "G2" and names the group in the panic messages.
++fn msm_gpu<Base, CudaBase, CudaResult>(
++    bases: &[Base],
++    scalars: &[Zp],
++    gpu_index: u32,
++    group: &str,
++    base_to_cuda: impl Fn(&Base) -> CudaBase,
++    cuda_msm: impl FnOnce(
++        &[CudaBase],
++        &[CudaScalar],
++        *mut std::ffi::c_void,
++        u32,
++        bool,
++    ) -> Result<CudaResult, String>,
++) -> CudaResult {
++    assert_eq!(
++        bases.len(),
++        scalars.len(),
++        "{group} GPU MSM: bases and scalars must have the same length"
++    );
+ 
+-    let gpu_scalars: Vec<_> = scalars
+-        .iter()
+-        .map(|s| zk_cuda_backend::Scalar::from(s.inner.into_bigint().0))
+-        .collect();
++    // Convert points (normal form) and scalars to zk-cuda-backend format
++    let gpu_bases: Vec<_> = bases.iter().map(base_to_cuda).collect();
++    let gpu_scalars: Vec<_> = scalars.iter().map(zp_to_cuda_scalar).collect();
+ 
+     let num_gpus = get_num_gpus();
+     assert!(
+@@ -210,14 +214,37 @@ pub fn g1_msm_gpu(bases: &[G1Affine], scalars: &[Zp], gpu_index: u32) -> G1 {
+     // SAFETY: gpu_index was validated by the assert above
+     let stream = unsafe { cuda_create_stream_ffi(gpu_index) };
+ 
+-    let result =
+-        zk_cuda_backend::G1Projective::msm(&gpu_bases, &gpu_scalars, stream, gpu_index, false);
++    let result = cuda_msm(&gpu_bases, &gpu_scalars, stream, gpu_index, false);
+ 
+     // SAFETY: stream was created by cuda_create_stream_ffi above with the same gpu_index and is not
+     // used after this point
+     unsafe { cuda_destroy_stream(stream, gpu_index) };
+ 
+-    let gpu_result = result.unwrap_or_else(|e| panic!("G1 GPU MSM failed: {e}"));
++    result.unwrap_or_else(|e| panic!("{group} GPU MSM failed: {e}"))
++}
++
++/// GPU-accelerated multi-scalar multiplication for G1.
++///
++/// Each base must be in the subgroup of order r. For the bases that prove and verify use, the
++/// CRS conformance check ensures this.
++///
++/// # Panics
++///
++/// - If `gpu_index >= number of available GPUs`.
++/// - If `bases` and `scalars` have different lengths.
++/// - If the GPU MSM call fails.
++#[must_use]
++pub fn g1_msm_gpu(bases: &[G1Affine], scalars: &[Zp], gpu_index: u32) -> G1 {
++    use crate::curve_446::g1::G1Projective;
++
++    let gpu_result = msm_gpu(
++        bases,
++        scalars,
++        gpu_index,
++        "G1",
++        g1_affine_to_cuda,
++        zk_cuda_backend::G1Projective::msm,
++    );
+ 
+     // Convert result from Montgomery form back to arkworks types
+     let normalized = gpu_result.from_montgomery_normalized();
+@@ -237,50 +264,26 @@ pub fn g1_msm_gpu(bases: &[G1Affine], scalars: &[Zp], gpu_index: u32) -> G1 {
+ 
+ /// GPU-accelerated multi-scalar multiplication for G2.
+ ///
++/// Each base must be in the subgroup of order r. For the bases that prove and verify use, the
++/// CRS conformance check ensures this.
++///
+ /// # Panics
+ ///
+ /// - If `gpu_index >= number of available GPUs`.
+-/// - If `bases` and `scalars` have different lengths (checked inside the backend).
++/// - If `bases` and `scalars` have different lengths.
+ /// - If the GPU MSM call fails.
+ #[must_use]
+ pub fn g2_msm_gpu(bases: &[G2Affine], scalars: &[Zp], gpu_index: u32) -> G2 {
+     use crate::curve_446::g2::G2Projective;
+-    use ark_ec::AffineRepr;
+-
+-    // Convert points to zk-cuda-backend format (normal form)
+-    let gpu_bases: Vec<_> = bases
+-        .iter()
+-        .map(|b| {
+-            if b.inner.is_zero() {
+-                return zk_cuda_backend::G2Affine::infinity();
 -            }
-+            2 => Ok(ThreadCount(5)),
-+            3 => Ok(ThreadCount(7)),
-+            4 => Ok(ThreadCount(9)),
-+            _ => Err(error!(
-+                "Currently shortint only supports grouping factor 2, 3 and 4 for multi bit PBS, \
-+                got {}",
-+                grouping_factor.0
-+            )),
-         }
-     }
+-            let x = fq2_to_cuda_fp2(&b.inner.x);
+-            let y = fq2_to_cuda_fp2(&b.inner.y);
+-            zk_cuda_backend::G2Affine::new(x, y, false)
+-        })
+-        .collect();
+-
+-    let gpu_scalars: Vec<_> = scalars
+-        .iter()
+-        .map(|s| zk_cuda_backend::Scalar::from(s.inner.into_bigint().0))
+-        .collect();
  
+-    let num_gpus = get_num_gpus();
+-    assert!(
+-        gpu_index < num_gpus,
+-        "gpu_index {gpu_index} exceeds available GPUs ({num_gpus})",
++    let gpu_result = msm_gpu(
++        bases,
++        scalars,
++        gpu_index,
++     
 ```
 
-**File**: `tfhe/src/shortint/server_key/mod.rs` (modified, +21/-11)
+**File**: `tfhe-zk-pok/src/gpu/tests/zk_cuda_backend.rs` (modified, +25/-0)
 ```diff
-@@ -156,7 +156,9 @@ impl Display for CheckError {
- impl std::error::Error for CheckError {}
- 
- #[derive(Clone, Debug, PartialEq, Versionize)]
--#[versionize(convert = "SerializableShortintBootstrappingKey<InputScalar, ABox<[tfhe_fft::c64]>>")]
-+#[versionize(
-+    try_convert = "SerializableShortintBootstrappingKey<InputScalar, ABox<[tfhe_fft::c64]>>"
-+)]
- pub enum ShortintBootstrappingKey<InputScalar>
- where
-     InputScalar: UnsignedInteger,
-@@ -267,39 +269,47 @@ where
-     }
+@@ -450,3 +450,28 @@ fn test_scalar_validation() {
+         "Scalar equal to r should reduce to zero"
+     );
  }
- 
--impl<InputScalar> From<SerializableShortintBootstrappingKey<InputScalar, ABox<[tfhe_fft::c64]>>>
-+impl<InputScalar> TryFrom<SerializableShortintBootstrappingKey<InputScalar, ABox<[tfhe_fft::c64]>>>
-     for ShortintBootstrappingKey<InputScalar>
- where
-     InputScalar: UnsignedInteger,
- {
--    fn from(
-+    type Error = crate::Error;
-+
-+    fn try_from(
-         value: SerializableShortintBootstrappingKey<InputScalar, ABox<[tfhe_fft::c64]>>,
--    ) -> Self {
-+    ) -> Result<Self, Self::Error> {
-         match value {
-             SerializableShortintBootstrappingKey::Classic {
-                 bsk,
-                 modulus_switch_noise_reduction_key,
--            } => Self::Classic {
-+            } => Ok(Self::Classic {
-                 bsk,
-                 modulus_switch_noise_reduction_key,
--            },
-+            }),
-             SerializableShortintBootstrappingKey::MultiBit {
-                 fourier_bsk,
-                 deterministic_execution,
-             } => {
--                let thread_count = ShortintEngine::get_thread_count_for_multi_bit_pbs(
-+                if fourier_bsk.glwe_size().0 == 0 {
-+                    return Err(crate::error!(
-+                        "Invalid multi bit bootstrapping key: glwe_size cannot be 0"
-+                    ));
-+                }
-+
-+                let thread_count = ShortintEngine::try_get_thread_count_for_multi_bit_pbs(
-                     fourier_bsk.input_lwe_dimension(),
-                     fourier_bsk.glwe_size().to_glwe_dimension(),
-                     fourier_bsk.polynomial_size(),
-                     fourier_bsk.decomposition_base_log(),
-                     fourier_bsk.decomposition_level_count(),
-                     fourier_bsk.grouping_factor(),
--                );
--                Self::MultiBit {
-+                )?;
-+                Ok(Self::MultiBit {
-                     fourier_bsk,
-                     thread_count,
-                     deterministic_execution,
--                }
-+                })
-             }
-         }
-     }
-@@ -314,7 +324,7 @@ where
-         D: serde::Deserializer<'de>,
-     {
-         let deser_sk = SerializableShortintBootstrappingKey::deserialize(deserializer)?;
--        Ok(Self::from(deser_sk))
-+        Self::try_from(deser_sk).map_err(serde::de::Error::custom)
-     }
- }
- 
-```
-
-**File**: `tfhe/src/shortint/server_key/tests/mod.rs` (modified, +28/-0)
-```diff
-@@ -7,3 +7,31 @@ pub mod shortint_compact_pk;
- 
- /// Number of assert in randomized tests
- const NB_TESTS: usize = 200;
 +
 +#[test]
-+fn deserialize_multi_bit_bsk_with_unsupported_grouping_factor_ci_run_filter() {
-+    use crate::core_crypto::prelude::*;
-+    use crate::shortint::server_key::ShortintBootstrappingKey;
-+    use tfhe_versionable::{Unversionize, Versionize};
++fn test_fp_modulus_wrapper_matches_arkworks() {
++    use ark_ff::PrimeField;
 +
-+    let fourier_bsk = FourierLweMultiBitBootstrapKeyOwned::new(
-+        LweDimension(5),
-+        GlweSize(2),
-+        PolynomialSize(256),
-+        DecompositionBaseLog(2),
-+        DecompositionLevelCount(1),
-+        LweBskGroupingFactor(5),
-+    );
-+    let bsk = ShortintBootstrappingKey::<u64>::MultiBit {
-+        fourier_bsk,
-+        thread_count: ThreadCount(1),
-+        deterministic_execution: false,
-+    };
++    let mut modulus = zk_cuda_backend::Fp::default();
++    // SAFETY: `modulus` is a valid, stack-allocated Fp with repr(C) layout. The FFI function only
++    // writes to it.
++    unsafe { zk_cuda_backend::bindings::fp_modulus_wrapper(&mut modulus) };
++    assert_eq!(modulus.limb, crate::curve_446::Fq::MODULUS.0);
++}
 +
-+    let versioned_bytes = bincode::serialize(&bsk.versionize()).unwrap();
-+    let versioned = bincode::deserialize(&versioned_bytes).unwrap();
-+    assert!(ShortintBootstrappingKey::<u64>::unversionize(versioned).is_err());
++#[test]
++#[should_panic(expected = "bases and scalars must have the same length")]
++fn test_g1_msm_gpu_length_mismatch() {
++    let gen = G1::GENERATOR.normalize();
++    let _ = crate::gpu::g1_msm_gpu(&[gen, gen], &[Zp::ONE], 0);
++}
 +
-+    let bytes = bincode::serialize(&bsk).unwrap();
-+    assert!(bincode::deserialize::<ShortintBootstrappingKey<u64>>(&bytes).is_err());
++#[test]
++#[should_panic(expected = "bases and scalars must have the same length")]
++fn test_g2_msm_gpu_length_mismatch() {
++    let gen = G2::GENERATOR.normalize();
++    let _ = crate::gpu::g2_msm_gpu(&[gen, gen], &[Zp::ONE], 0);
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4349** (2026-12-08): feat(gpu): add a function to get gpu size for otp decompress (@agnesLeroy)
 - **PR #4343** (closed): chore(hlapi): format the GPU one time pad size estimates test (@mayeul-zama)
+- **PR #4342** (2026-12-08): chore(gpu): fix nightly multi bit runs (@agnesLeroy)
+- **PR #4340** (2026-12-08): chore(gpu): remove block info from noise squashed ciphertexts (@agnesLeroy)
 - **PR #4337** (2026-12-07): chore: bump filelock from 4.2.9 to 4.3.0 in /ci (@dependabot[bot])
-- **PR #4333** (2026-12-08): chore(gpu): add one time pad transciphering benchmarks (@enzodimaria)
-- **PR #4331** (2026-12-07): chore: fix bad merge for dep in tfhe-experimental (@IceTDrinker)
-- **PR #4330** (closed): chore(ci): run gpu_zk_tests when the integer compact list code changes (@pdroalves)
-- **PR #4329** (2026-12-07): chore(ci): add a release workflow for tfhe-experimental (@mayeul-zama)
+- **PR #4335** (2026-12-08): chore(hlapi)!: remove the extended-types feature (@mayeul-zama)
 
 ---
 
@@ -2176,62 +3034,29 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. shortint): panic on deserialization of a server key with GF5
+## X. gpu): proven compact list checks before the GPU expansion
 
 **RULE**:
-When implementing operations in `tfhe/src/shortint/engine/server_side.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/gpu_zk_tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a3a7e58c`: shortint): panic on deserialization of a server key with GF5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `579ab36d`: gpu): proven compact list checks before the GPU expansion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/shortint/engine/server_side.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/gpu_zk_tests.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::error;
-        Self::try_get_thread_count_for_multi_bit_pbs(
-            lwe_dimension,
-            glwe_dimension,
-            polynomial_size,
-            pbs_base_log,
-            pbs_level,
-            grouping_factor,
-        )
-        .unwrap_or_else(|err| todo!("{err}"))
-    }
-
-    pub(crate) fn try_get_thread_count_for_multi_bit_pbs(
-        lwe_dimension: LweDimension,
-        glwe_dimension: GlweDimension,
-        polynomial_size: PolynomialSize,
-        pbs_base_log: DecompositionBaseLog,
-        pbs_level: DecompositionLevelCount,
-        grouping_factor: LweBskGroupingFactor,
-    ) -> Result<ThreadCount, crate::Error> {
-            2 => Ok(ThreadCount(5)),
-            3 => Ok(ThreadCount(7)),
-            4 => Ok(ThreadCount(9)),
-            _ => Err(error!(
-                "Currently shortint only supports grouping factor 2, 3 and 4 for multi bit PBS, \
-                got {}",
-                grouping_factor.0
-            )),
+              - tfhe/src/integer/ciphertext/**
+              - tfhe/src/integer/gpu/ciphertext/**
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            2 => ThreadCount(5),
-            3 => ThreadCount(7),
-            4 => ThreadCount(9),
-            _ => {
-                todo!(
-                    "Currently shortint only supports grouping factor 2, 3 and 4 for multi bit PBS"
-                )
-            }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a3a7e58c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `579ab36d` are properly handled with clean fallback behavior.

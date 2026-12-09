@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T23:54:01.149Z",
+  "last_updated": "2026-12-09T00:05:01.099Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "56d9b65abaa7a37c26d5c98ef178f4f60e0b989f84e5f645a3b3928e0eae837f",
-      "verified_at": "2026-12-08T12:31:53.463Z",
+      "content_hash": "2e68cdccd5aaa1e271b5912908f888a19d9301647567d68f414d2342e6e0bad2",
+      "verified_at": "2026-12-09T00:05:01.098Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T12:31:53.464Z"
+      "last_updated": "2026-12-09T00:05:01.098Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -11631,14 +11631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oxc-project-oxc",
-      "content_hash": "763972f666189c33f1710345a677032aefd45c0d1bb32ea37c90a7bf9bd9fa35",
-      "verified_at": "2026-12-07T10:14:03.359Z",
+      "content_hash": "a95ae2f57f4f21af0fcddad5f38af5a1154cbde3675a6defbda87fad172ee936",
+      "verified_at": "2026-12-09T00:04:51.228Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T10:14:03.359Z"
+      "last_updated": "2026-12-09T00:04:51.228Z"
     },
     "pointfreeco/swift-composable-architecture": {
       "repository": "pointfreeco/swift-composable-architecture",
@@ -18531,14 +18531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-h3-image",
-      "content_hash": "dfbc638998013810b982499a5f2a1303db3764638039ba7b8a299611b1c39e6f",
-      "verified_at": "2026-12-04T07:08:02.746Z",
+      "content_hash": "e612565b64882afdc8878e076c52c7b2a7ea80e2f3ccc05267eac3323e2148bb",
+      "verified_at": "2026-12-09T00:04:48.065Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:08:02.746Z"
+      "last_updated": "2026-12-09T00:04:48.065Z"
     },
     "Marker-Inc-Korea/AutoRAG": {
       "repository": "Marker-Inc-Korea/AutoRAG",

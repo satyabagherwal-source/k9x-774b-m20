@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-FZVT",
-    "timestamp": "2026-12-06T21:46:42.665Z",
-    "repository": "embassy-rs/embassy",
-    "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "e122f5c6f7dfc11dc9941a63480cd9d1f71ac5f03aa55e7ab9e68cf75de915e9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-GB2N",
-    "timestamp": "2026-12-06T21:46:57.167Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "5f27153a63d0812fcba61dafb7a6c03d8444fe7f8cac263187fac4df1ebefeb5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-JCS4",
-    "timestamp": "2026-12-06T22:17:18.964Z",
-    "repository": "webrtc-rs/webrtc",
-    "learningId": "learn-github-webrtc-rs-webrtc",
-    "contentHash": "4f682d252f2a81cfcae9c41ee55dc121249fdc25043db3442ab3e0a550d5d144",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-77DY",
     "timestamp": "2026-12-06T22:35:51.718Z",
     "repository": "nativewind/nativewind",
@@ -7490,6 +7445,51 @@
     "repository": "biomejs/biome",
     "learningId": "learn-github-biomejs-biome",
     "contentHash": "2ada99fce0fb1c00828de543f3acbfbc281fedca80cd522bed8801c0e877b4c1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-9A9E",
+    "timestamp": "2026-12-09T00:04:48.050Z",
+    "repository": "MiniMaxAI/MiniMax-H3-Image",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
+    "contentHash": "e612565b64882afdc8878e076c52c7b2a7ea80e2f3ccc05267eac3323e2148bb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-9CN8",
+    "timestamp": "2026-12-09T00:04:51.140Z",
+    "repository": "oxc-project/oxc",
+    "learningId": "learn-github-oxc-project-oxc",
+    "contentHash": "a95ae2f57f4f21af0fcddad5f38af5a1154cbde3675a6defbda87fad172ee936",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-9KBF",
+    "timestamp": "2026-12-09T00:05:01.083Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "2e68cdccd5aaa1e271b5912908f888a19d9301647567d68f414d2342e6e0bad2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

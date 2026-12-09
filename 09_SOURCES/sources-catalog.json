@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "e469122b",
+    "sourceVersion": "a22a06cd",
     "license": "NOASSERTION",
-    "contentHash": "56d9b65abaa7a37c26d5c98ef178f4f60e0b989f84e5f645a3b3928e0eae837f",
-    "lastHarvestedAt": "2026-12-08T12:31:53.452Z",
+    "contentHash": "2e68cdccd5aaa1e271b5912908f888a19d9301647567d68f414d2342e6e0bad2",
+    "lastHarvestedAt": "2026-12-09T00:05:01.088Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "99ec1465",
+    "sourceVersion": "87e7dfcb",
     "license": "MIT",
-    "contentHash": "763972f666189c33f1710345a677032aefd45c0d1bb32ea37c90a7bf9bd9fa35",
-    "lastHarvestedAt": "2026-12-07T10:14:03.351Z",
+    "contentHash": "a95ae2f57f4f21af0fcddad5f38af5a1154cbde3675a6defbda87fad172ee936",
+    "lastHarvestedAt": "2026-12-09T00:04:51.145Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {
@@ -12315,8 +12315,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
     "sourceVersion": "hf-minimaxai-minimax-h3-image",
     "license": "Open-Source",
-    "contentHash": "dfbc638998013810b982499a5f2a1303db3764638039ba7b8a299611b1c39e6f",
-    "lastHarvestedAt": "2026-12-04T07:08:02.737Z",
+    "contentHash": "e612565b64882afdc8878e076c52c7b2a7ea80e2f3ccc05267eac3323e2148bb",
+    "lastHarvestedAt": "2026-12-09T00:04:48.055Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image"
   },
   "marker-inc-korea-autorag": {

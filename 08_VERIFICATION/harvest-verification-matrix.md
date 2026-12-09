@@ -17287,3 +17287,6 @@
 | `CYCLE-20261208-H289` | `2026-12-08T23:42:51.273Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13001` | Yes (`f0320cd7...`) |
 | `CYCLE-20261208-VBR1` | `2026-12-08T23:53:56.797Z` | `VideoRebirthAI/hyperflow-h3-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md` | Yes (`ecce4a20...`) |
 | `CYCLE-20261208-VF3H` | `2026-12-08T23:54:01.133Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13002` | Yes (`2ada99fc...`) |
+| `CYCLE-20261209-9A9E` | `2026-12-09T00:04:48.050Z` | `MiniMaxAI/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md` | Yes (`e612565b...`) |
+| `CYCLE-20261209-9CN8` | `2026-12-09T00:04:51.140Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md` | Yes (`a95ae2f5...`) |
+| `CYCLE-20261209-9KBF` | `2026-12-09T00:05:01.083Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13003` | Yes (`2e68cdcc...`) |

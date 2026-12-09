@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T10:14:19.292Z",
+  "timestamp": "2026-12-09T00:05:06.436Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-oxc-project-oxc-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [oxc-project-oxc-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T10:14:19.292Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T00:05:06.436Z`  
 > **Learning ID**: `LEARN-EVO-oxc-project-oxc-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source**: github ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
-> **Source Version**: `99ec1465`  
+> **Source Version**: `87e7dfcb`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T10:14:01.902Z  
+> **Timestamp**: 2026-12-09T00:04:50.330Z  
 > **Learning ID**: `learn-github-oxc-project-oxc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T10:14:00.643Z  
+> **Harvest Timestamp**: 2026-12-09T00:04:50.324Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 23834 stars
+- **Stars / Engagement**: 23863 stars
 
 ---
 
@@ -1092,11 +1092,17 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30926** (2026-12-07): **chore(submodules,deps): update submodule SHAs and `@babel/*` to v8.1.5**
-  *Symptoms*: ## Summary  Updates the conformance submodule SHAs alongside `@babel/*` packages to `v8.1.5`, and regenerates the conformance snapshots.  Updating either independently fails CI: - Updating the Babel submodule alone breaks `update-transformer-fixtures` on `babel-plugin-transform-class-properties/test/fixtures/private/optional-chain-assignment-right-hand-side/input.js` with `@babel/helper-member-expression-to-functions@8.0.5` (seen in [run 47789614285](https://github.com/oxc-project/oxc/actions/runs/47789614285/job/146528325257)). - Updating `@babel/*` to `8.1.5` alone (as in #30899) fails transform conformance on `public/arrow-static-this-without-transform/input.js` against the older Babel submodule fixtures.  ## Changes  - `test262`: `d23f81a` → `b0f0d09` - `babel`: `a6c5ca3` → `ab263aa` - `TypeScript`: `6327ae1` → `7141cc0` - `estree-conformance`: `ce67ca1` → `bca7640` - `@babel/*`: `^8.0.0` → `^8.1.5` (with updated `pnpm-lock.yaml`) - Regenerated coverage (`tasks/coverage/snapshots/*.snap`, including `runtime.snap`) and transform conformance (`tasks/transform_conformance/snapshots/*.snap.md`) snapshots. 
+- **Issue #31044** (2026-12-08): **refactor(minifier): merge duplicate chain-folding helpers**
+  *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"dd6fd25bf1d6e8445487582c24ab3721fdb293d9","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-08T23:17:01.133705Z">2026-12-08T23:17:01.133705Z</relative-time> | `dd6fd25` | Draft marked ready |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as rea
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** > [!WARNING] > oxc-project has exceeded the Hobby plan limit of 5 active contributors. [Upgrade your plan](https://app.codspeed.io/settings/organizations/oxc-project/billing?utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) or [apply to the open source program](https://app.codspeed.io/oss-program-application?owner=oxc-project&utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) by January 17, 2027 to keep using CodSpeed.    `✅ 81` untouched benchmarks   `⏩ 29` skipped benchmarks[^skipped]        ---  <sub>Comparing <code>codex/merge-chain-folding-helpers</code> (dd6fd25) with <code>main</code> (264fe0f)</sub>  <a href="https://app.codspeed.io/oxc-project/oxc/branches/codex%2Fmerge-chain-folding-helpers?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-color-scheme: dark)" srcset="https://codspeed.io/pr-r
 
-- **Issue #30924** (2026-12-07): **bun crashes when loading oxc parser npm package**
-  *Symptoms*: <!-- ⚠️ IMPORTANT ⚠️ Please use the appropriate template for each!  - If you are reporting a bug for Oxlint:   - https://github.com/oxc-project/oxc/issues/new?template=linter_bug_report.yaml - If you are reporting a bug for the Oxc VS Code extension:   - https://github.com/oxc-project/oxc-vscode/issues/new - If you are reporting a bug for Oxfmt, especially a difference with Prettier:   - https://github.com/oxc-project/oxc/issues/new?template=formatter_diff_report.yaml  Other than that, feel free to enter whatever information you like.  Please include as much detail as possible, such as version information. Also, if you have steps to reproduce the issue, a reproduction repository, or a link to the Oxc Playground (https://playground.oxc.rs), that would be very helpful. --> 
+- **Issue #31042** (2026-12-08): **refactor(minifier): remove redundant `undefined` check in `fold_object_exp`**
+  *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"369c3b047c9487c7004c371b6ce54384939aa3a0","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-08T23:17:02.726936Z">2026-12-08T23:17:02.726936Z</relative-time> | `369c3b0` | Draft marked ready |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as rea
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** > [!WARNING] > oxc-project has exceeded the Hobby plan limit of 5 active contributors. [Upgrade your plan](https://app.codspeed.io/settings/organizations/oxc-project/billing?utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) or [apply to the open source program](https://app.codspeed.io/oss-program-application?owner=oxc-project&utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) by January 17, 2027 to keep using CodSpeed.    `✅ 81` untouched benchmarks   `⏩ 29` skipped benchmarks[^skipped]        ---  <sub>Comparing <code>codex/remove-redundant-undefined-spread-check</code> (369c3b0) with <code>main</code> (4ba48f1)</sub>  <a href="https://app.codspeed.io/oxc-project/oxc/branches/codex%2Fremove-redundant-undefined-spread-check?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-color-scheme: dark)" srcset="
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1113,872 +1119,1370 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0614a09c` (2026-12-07)
-**Commit Message**: fix(formatter_htmlish): print a `prettier-ignore`d self-closing element as written when its parent borrows its end (#30918)
+### Incident Patch 1: `8fd6fc29` (2026-12-08)
+**Commit Message**: fix(formatter_core,formatter_htmlish,formatter_markdown,oxfmt): take no indention on an empty line after a literal line, and resume a markdown `<script>` body's text at its column (#30941)
 
-A `prettier-ignore`d self-closing element (a void element included) lent
-its closing `/>` to a parent that borrows it, the way an ignored element
-with an end tag lends its `>` (DIVERGENCES.md#ignored-closing-end-once).
-But the `/>` it lent is the printed form, and the source may not end in
-it. The source was cut by that length, so the space before `/>` was
-lost, and a `<br>` written without a slash panicked.
+Two printer facts left whitespace or columns wrong where a host embeds
+another language's text:
 
-### Example
+1. An empty line ended by a literal line (a newline inside a multi-line
+`Text` included) got the pending indention, so a blank line inside a
+Markdown list item's or blockquote's code block or HTML block printed `
+` / `> `. The printer never trims: the indention of a line no content
+claims must not be written. Now an empty line takes no indention, a
+blockquote's `>` trimmed, whatever line break ends it (a new
+FORMATTER_POLICY.md rule, "Blank lines"); the IR -> Prettier doc mirror
+ends such a line with a hardline at the root, which Prettier trims.
+2. A `<script type="text/markdown">` body is dispatched dedented, but
+its IR was written without an `embedded_root`, so the newlines in its
+texts (a `prettier-ignore`d table) resumed at column 0: the next pass
+read those lines as indented code. Now the dedented body is written in
+an `embedded_root`, decided where it is dedented. The host's `${}` in
+such a bod
 
-Input (`a.html`):
-
-```html
-<b><!-- prettier-ignore --><br /></b>
-<b><!-- prettier-ignore --><br></b>
-```
-
-Before output (each line on its own, as the second panics and prints
-nothing else):
-
-```text
-<b><!-- prettier-ignore --><br/></b>
-thread 'main' panicked at crates/oxc_formatter_htmlish/src/print/mod.rs:96:25:
-byte range starts at 30 but ends at 29
-```
-
-After output:
-
-```html
-<b><!-- prettier-ignore --><br /></b>
-<b><!-- prettier-ignore --><br></b>
-```
-
-A suppressed self-closing element now lends nothing, so its source
-prints whole, its own end included.
-Prettier prints the parent's `/>` after it a second time (`<br
-/>/></b>`). This is th
-
-**File**: `crates/oxc_formatter_htmlish/DIVERGENCES.md` (modified, +2/-0)
+**File**: `apps/oxfmt/DIVERGENCES.md` (modified, +101/-4)
 ```diff
-@@ -490,6 +490,8 @@ HTML makes it a parse error that browsers ignore in text (or replace with U+FFFD
+@@ -1345,10 +1345,10 @@ Prettier falls back to the source shape when the content fails to format, while
+ The verbatim content cannot be re-indented, so its source indentation stays and may look misaligned once hugged (as with any verbatim template Prettier hugs).
+ Under `embeddedLanguageFormatting: off`, the source shape still decides, like Prettier.
  
- A `prettier-ignore`d last child whose closing `>` its parent borrows prints its source without that `>`.
- Prettier strips it only when the next sibling borrows it, so the parent prints it a second time.
-+A `prettier-ignore`d self-closing element lends nothing: its source's own end (`<br>`, `<br />`) prints with it, as written,
-+where Prettier prints the parent's `/>` after it too (`<b><!-- prettier-ignore --><br /></b>` prints `<br />/></b>`).
+-## md-in-js-text-newline-column
++## embedded-markdown-text-newline-column
  
- ## line-break-before-borrowed-end
+ - Why: invariant
+-- Pin: `conformance/fixtures/md-in-js/ignored-block-in-list.js`, `conformance/fixtures/xxx-in-md/multiline-text-in-nested-root.md`
++- Pin: `conformance/fixtures/md-in-js/ignored-block-in-list.js`, `conformance/fixtures/xxx-in-md/multiline-text-in-nested-root.md`, `conformance/fixtures/html/markdown-script-multiline-text.html`
  
-```
-
-**File**: `crates/oxc_formatter_htmlish/src/tree/build/mod.rs` (modified, +7/-1)
-```diff
-@@ -227,6 +227,8 @@ impl Builder<'_> {
-             return Borrows::default();
-         }
-         let in_block = item.parent.is_some_and(|parent| t.is_block(parent));
-+        // A suppressed self-closing element lends no `/>`: its source's own end prints with it (`<br>`, `<br />`)
-+        let lends_closing_end = |id: NodeId| !(t[id].suppressed && t[id].self_closing);
-         Borrows {
-             parent_opening_end: item.prev.is_none() && item.glued_before() && !in_block,
-             prev_closing_end: item.prev.is_some_and(|prev| {
-@@ -236,9 +238,13 @@ impl Builder<'_> {
-                     // Its `{` is lent like `{{`, so a fill measures it with the word glued before it, as Prettier does
-                     && !t.is_icu(prev)
-                     && !t[prev].text_like
-+                    && lends_closing_end(prev)
-             }) && item.glued_before(),
-             last_child_closing_end: item.last_child.is_some_and(|last| {
--                t[last].glued_after() && !t[last].ends_in_text_like && !t.is_block(last)
-+                t[last].glued_after()
-+                    && !t[last].ends_in_text_like
-+                    && !t.is_block(last)
-+                    && lends_closing_end(last)
-             }) && !item.pre_like,
-             parent_closing_start: item.next.is_none()
-                 && item.glued_after()
-```
-
-**File**: `crates/oxc_formatter_htmlish/tests/fixtures/html/ignored-closing-end-once.html` (modified, +2/-0)
-```diff
-@@ -2,3 +2,5 @@
- <mark>
- <input />
- </mark></time>
-+<b><!-- prettier-ignore --><br /></b>
-+<b><!-- prettier-ignore --><br></b>
-```
-
-**File**: `crates/oxc_formatter_htmlish/tests/fixtures/html/ignored-closing-end-once.html.snap` (modified, +6/-0)
-```diff
-@@ -6,6 +6,8 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
- <mark>
- <input />
- </mark></time>
-+<b><!-- prettier-ignore --><br /></b>
-+<b><!-- prettier-ignore --><br></b>
+ ```js
+ /* input */
+@@ -1379,8 +1379,42 @@ const doc = markdown`
+ `;
+ ```
  
- ==================== Output ====================
- ------------------
-@@ -17,6 +19,8 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
- <input />
- </mark
- ></time>
-+<b><!-- prettier-ignore --><br /></b>
-+<b><!-- prettier-ignore --><br></b>
- 
- -------------------
- { printWidth: 100 }
-@@ -27,5 +31,7 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
- <input />
- </mark
- ></time>
-+<b><!-- prettier-ignore --><br /></b>
-+<b><!-- prettier-ignore --><br></b>
- 
- ===================== End =====================
-```
-
----
-
-### Incident Patch 2: `191f00cb` (2026-12-07)
-**Commit Message**: fix(formatter_htmlish): print a `<script>` / `<style>` body that does not format as written, its lines untouched (#30798)
-
-A `<script>` / `<style>` body that does not format
-(`embeddedLanguageFormatting: off`, an unknown `type`, a body its parser
-rejects) was dedented and re-indented as the element's children. Its
-lines are its code's, so that writes spaces into a multi-line string or
-template literal.
-
-### Example
-
-Input, formatted with `embeddedLanguageFormatting: off`:
-
-```html
-<div>
-<script>
-const s = `a
-b`
-</script>
-</div>
-```
-
-Before output:
-
-```html
-<div>
-  <script>
-    const s = `a
-    b`
-  </script>
-</div>
-```
-
-After output:
-
-```html
-<div>
-  <script>
-const s = `a
-b`
-</script>
-</div>
-```
-
-Before, the template literal's value became `"a\n b"`. Now the body
-prints byte for byte as written, its edges included: the formatter
-cannot tell a line inside a string from one between statements. Prettier
-re-indents the same way, so this is a divergence,
-`DIVERGENCES.md#verbatim-embedded-body` (semantics).
-`prettier-plugin-astro` already keeps such a body as written.
-
-The outputs come from `cargo run -p oxc_formatter_htmlish --example
-htmlish_formatter` at the parent commit and at this 
-
-**File**: `apps/oxfmt/conformance/snapshots/prettier.snap.md` (modified, +20/-2)
-```diff
-@@ -606,21 +606,35 @@
- 
- ## html
- 
--231/237 (97.47%)
-+224/237 (94.51%)
- 
- ### Failed
- 
- - externals/prettier/html/basics/broken-html.html (💥, 88.89%)
-   - crates/oxc_formatter_htmlish/DIVERGENCES.md#unclosed-at-end
- - externals/prettier/html/basics/with-colon.html (💥, 98.37%)
-   - crates/oxc_formatter_htmlish/DIVERGENCES.md#prefixed-script-style
-+- externals/prettier/html/js/something-else.html (💥, 50.00%)
-+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
-+- externals/prettier/html/multiparser/unknown/unknown-lang.html (💥, 50.00%)
-+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
- - externals/prettier/html/prettier_ignore/unclosed2.html (💥, 66.67%)
-   - crates/oxc_formatter_htmlish/DIVERGENCES.md#unclosed-at-end
-   - crates/oxc_formatter_htmlish/DIVERGENCES.md#omitted-end-tag
-+- externals/prettier/html/script/script.html (💥, 95.12%)
-+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
-+- externals/prettier/html/svg/embeded/svg.html (💥✨, 72.41%)
-+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
-+- externals/prettier/html/svg/embeded/svg.svg (💥✨, 64.29%)
-+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
- - externals/prettier/html/tags/tags.html (💥✨✨✨, 99.82%)
-   - crates/oxc_formatter_htmlish/DIVERGENCES.md#script-display-none
- - externals/prettier/html/tags/tags2.html (💥💥✨✨, 97.17%)
-   - crates/oxc_formatter_htmlish/DIVERGENCES.md#dialog-out-of-flow
-+- externals/prettier/html/whitespace/snippet: `U+2005` should indent like `U+005F` not like `U+0020` (💥, 42.86%)
-+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
-+- externals/prettier/misc/embedded-language-formatting/in-html/test.html (💥✨, 71.43%)
-+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
- 
- ## angular-html
- 
-@@ -685,7 +699,7 @@
- 
- ## vue
- 
--169/187 (90.37%)
-+165/187 (88.24%)
- 
- ### Failed
- 
-@@ -701,6 +715,8 @@
-   - crates/oxc_formatter_htmlish/DIVERGENCES.md#interpolation-element-as-text
- - externals/prettier/vue/multiparser/snippet: non-space (💥, 0.00%)
-   - crates/oxc_formatter_htmlish/DIVERGENCES.md#vue-block-unicode-whitespace
-+- externals/prettier/vue/multiparser/unknown/unknown.vue (💥✨✨, 85.56%)
-+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
- - externals/prettier/vue/ts-expression/filter.vue (💥, 64.29%)
-   - apps/oxfmt/DIVERGENCES.md#js-in-vue-bitwise-or
- - externals/prettier/vue/vue-3/script-setup.vue (💥, 71.43%)
-@@ -714,5 +730,7 @@
-   - apps/oxfmt/DIVERGENCES.md#js-in-vue-trailing-line-comment
- - externals/prettier/vue/vue/filter.vue (💥💥💥, 60.53%)
-   - apps/oxfmt/DIVERGENCES.md#js-in-vue-bitwise-or
-+- externals/prettier/vue/vue/interpolations.vue (💥💥💥, 75.00%)
-+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#verbatim-embedded-body
- - externals/prettier/vue/vue/slot-ts.vue (💥💥💥, 92.31%)
-   - apps/oxfmt/DIVERGENCES.md#js-in-vue-removed-attributes-as-written
-```
-
-**File**: `crates/oxc_formatter_htmlish/DIVERGENCES.md` (modified, +45/-0)
-```diff
-@@ -243,6 +243,51 @@ Prettier's srcset parser treats a zero density as absent and drops it.
- Only embedded languages stay as written: `<script>` / `<style>` bodies, `style` / `on*` attributes and a front matter body.
- Prettier prints `class` and `srcset` in its embed step, which `off` skips together with the embedded languages.
- 
-+## verbatim-embedded-body
-+
-+- Why: semantics (a body's lines are its code's: indenting them changes a multi-line string's value)
-+- Pin: `tests/fixtures/html/verbatim-embedded-body.html`
-+- Conformance:
-+  - `externals/prettier/html/js/something-else.html`
-+  - `externals/prettier/html/multiparser/unknown/unknown-lang.html`
-+  - `externals/prettier/html/script/script.html`
-+  - `externals/prettier/html/svg/embeded/svg.html`
-+  - `externals/prettier/html/svg/embeded/svg.svg`
-+  - `externals/prettier/html/whitespace/snippet: *` (`U+2005` should indent like `U+005F`, its body indented with a U+2005)
-+  - `externals/prettier/misc/embedded-language-formatting/in-html/test.html`
-+  - `externals/prettier/vue/multiparser/unknown/unknown.vue`
-+  - `externals/prettier/vue/vue/interpolations.vue`
-+
+-A newline inside a text of the embedded markdown (a `prettier-ignore`d block) resumes at the markdown's column 0, as in a Markdown code block.
+-Prettier resumes it at the JS column 0 while the text keeps its own indentation, so every pass moves the line left by the template's indentation: it is not a fixpoint.
 +```html
-+<!-- input (a body that does not format: `embeddedLanguageFormatting: off`, an unknown type, a parse failure) -->
++<!-- input -->
 +<div>
-+  <script type="text/x-unknown">
-+    const s = `a
-+b`
++  <script type="text/markdown">
++    <!-- prettier-ignore-start -->
++    | a | b |
++    |--|--|
++    <!-- prettier-ignore-end -->
 +  </script>
 +</div>
 +
 +<!-- ours -->
 +<div>
-+  <script type="text/x-unknown">
-+    const s = `a
-+b`
++  <script type="text/markdown">
++    <!-- prettier-ignore-start -->
++    | a | b |
++    |--|--|
++    <!-- prettier-ignore-end -->
 +  </script>
 +</div>
 +
 +<!-- prettier -->
 +<div>
-+  <script type="text/x-unknown">
-+    const s = `a
-+    b`
++  <script type="text/markdown">
++    <!-- prettier-ignore-start -->
++| a | b |
++|--|--|
++<!-- prettier-ignore-end -->
 +  </script>
 +</div>
 +```
 +
-+A `<script>` / `<style>` body that does not format prints as written with its element, its lines and the whitespace at its edges included:
-+the formatter cannot tell a line inside a string or a template literal from one between statements.
-+Prettier dedents the body and indents it as the element's children, which writes spaces into the value of `` `a⏎b` ``.
++A newline inside a text of the embedded markdown (a `prettier-ignore`d block or range) resumes at the markdown's column 0, as in a Markdown code block:
++in a `markdown` template, and in a `<script type="text/markdown">` body.
++Prettier resumes it at the host's column 0 while the text keeps its own indentation, so every pass moves the line left by the markdown's indentation: it is not a fixpoint.
++In a `<script>`, the next pass reads the body with no common indentation left, so its other lines are indented code blocks there.
+ 
+ ## line-ranged-code-block
+ 
+@@ -1473,6 +1507,69 @@ Prettier looks it up in linguist, where `lwc` is an alias of its Lightning Web C
+ A blank `.json` file formats to an empty one, and so does a code block of blank lines, an empty block like `jsonc` / `css` / `js` in Prettier too.
+ Prettier keeps `json` / `json5` blocks as written: their parser rejects a blank document inside Markdown.
+ 
++## blank-line-in-text-in-container
 +
- ## script-display-none
++- Why: uniform-rule (an empty line takes no indention; `oxc_formatter_core`'s FORMATTER_POLICY.md "Blank lines")
++- Pin: `conformance/fixtures/xxx-in-md/blank-line-in-text-in-container.md`
++- Conformance:
++  - `externals/prettier/markdown/code/0-indent-js.md`
++
++`````markdown
++<!-- input -->
++- item
++
++  ```js
++  const s = `a
++
++  b`;
++  ```
++
++<!-- ours -->
++- item
++
++  ```js
++  const s = `a
++
++  b`;
++  ```
++
++<!-- prettier: the blank line is `  ` -->
++- item
++
++  ```js
++  const s = `a
++  
++  b`;
++  ```
++`````
++
++`````markdown
++<!-- input -->
++> ```js
++> const s = `a
++>
++> b`;
++> ```
++
++<!-- ours -->
++> ```js
++> const s = `a
++>
++> b`;
++> ```
++
++<!-- prettier: the blank line is `> ` -->
++> ```js
++> const s = `a
++> 
++> b`;
++> ```
++`````
++
++A blank line inside a multi-line text of a code block in a list item or a blockquote takes no indentation, and the blockquote's `>` no trailing space,
++as Prettier prints a blank line of a code block whose language it does not format (` ```text `).
++Prettier's `replaceEndOfLine()` turns the child's strings into literal lines, which write the container's indentation without trimming it.
++
+ ## multiline-text-in-code-block-fits
  
- - Why: semantics (whitespace added on both sides of a `script` renders between its inline neighbors)
+ - Why: uniform-rule (embedded code formats like its standalone file)
 ```
 
-**File**: `crates/oxc_formatter_htmlish/src/print/element.rs` (modified, +14/-4)
+**File**: `apps/oxfmt/conformance/fixtures/html-in-js/host-part-in-markdown-script.js` (added, +9/-0)
 ```diff
-@@ -13,11 +13,12 @@ use oxc_htmlish_parser::ast::{NodeId, NodeKind};
- use super::{
-     HtmlishFormatter,
-     children::{has_leading_line_break, has_trailing_line_break, write_children},
--    embed::content_language,
-+    embed::{content_language, embedded_content_ir},
-     format_ir, format_with,
-     tag::{
-         closing_end_borrowed, closing_end_marker, closing_start_borrowed, closing_start_marker,
--        opening_end_borrowed, opening_end_marker, write_closing_tag, write_opening_tag,
-+        closing_tag_suffix, opening_end_borrowed, opening_end_marker, opening_tag_prefix,
-+        write_closing_tag, write_opening_tag,
-     },
-     text::trim_preserving_indentation,
- };
-@@ -30,7 +31,11 @@ use crate::{
- pub fn write_element<'a>(t: &'a Tree<'a>, id: NodeId, f: &mut HtmlishFormatter<'_, 'a>) {
-     let item = &t[id];
- 
--    if should_preserve_content(t, id) {
-+    // A `<script>` / `<style>` body formatted in its language, tried before the layout around it:
-+    // one that does not format prints as written with the element (DIVERGENCES.md#verbatim-embedded-body)
-+    let body = item.only_child().filter(|&child| item.script_like && t.is_text(child));
-+    let body_ir = body.and_then(|child| embedded_content_ir(t, id, t.text(child), f));
-+    if (body.is_some() && body_ir.is_none()) || should_preserve_content(t, id) {
-         let content = node_content(t, id);
-         // A Vue block that is no markup (`<i18n lang="json">`): its content formatted in its language,
-         // on lines of its own and not indented, as Prettier does
-@@ -149,9 +154,14 @@ pub fn write_element<'a>(t: &'a Tree<'a>, id: NodeId, f: &mut HtmlishFormatter<'
-     });
- 
-     let force_break = force_break_children(t, id);
-+    let body_ir = body_ir.map(format_ir);
-     let children = format_with(|f| {
-         write!(f, line_before);
--        write_children(t, id, force_break, f);
-+        if let (Some(child), Some(ir)) = (body, &body_ir) {
-+            write!(f, [opening_tag_prefix(t, child), ir, closing_tag_suffix(t, child)]);
-+        } else {
-+            write_children(t, id, force_break, f);
-+        }
-     });
-     print_tag(
-         f,
-```
-
-**File**: `crates/oxc_formatter_htmlish/src/print/embed.rs` (modified, +8/-10)
-```diff
-@@ -190,15 +190,15 @@ fn holds_character_reference(value: &str) -> bool {
-     })
- }
- 
--/// Writes the body of `<script>` / `<style>` element `id` formatted in its language;
--/// `false` when it has none or the dispatcher leaves it as written.
--pub fn write_embedded_content<'a>(
-+/// The body of `<script>` / `<style>` element `id` formatted in its language;
-+/// `None` when it has none or the dispatcher leaves it as written.
-+pub fn embedded_content_ir<'a>(
-     t: &'a Tree<'a>,
-     id: NodeId,
-     value: &'a str,
--    f: &mut HtmlishFormatter<'_, 'a>,
--) -> bool {
--    let Some(language) = content_language(t, id) else { return false };
-+    f: &HtmlishFormatter<'_, 'a>,
-+) -> Option<ArenaVec<'a, FormatElement<'a>>> {
-+    let language = content_language(t, id)?;
-     // A Markdown body starts at the line after the tag, dedented
-     let value = if language == "markdown" {
-         let value = value
-@@ -214,10 +214,8 @@ pub fn write_embedded_content<'a>(
-     let embedded_in =
-         f.context().embedded_in().filter(|e| language == "html" && e.placeholder.is_some());
-     let context = embedded_in.as_ref().map(|e| e as &dyn Any);
--    let Some(ir) = dispatch_fragment_ir(f, language, value, context) else { return false };
--    let ir = if t.tag(id) == "script" { escape_script_end(ir, value, f) } else { ir };
--    f.write_elements(ir);
--    true
-+    let ir = dispatch_fragment_ir(f, language, value, context)?;
-+    Some(if t.tag(id) == "script" { escape_script_end(ir, value, f) } else { ir })
- }
- 
- /// The first `</script` ends a `<script>` body, so the source `body` holds none:
-```
-
-**File**: `crates/oxc_formatter_htmlish/src/print/text.rs` (modified, +4/-38)
-```diff
-@@ -3,19 +3,14 @@
- use oxc_allocator::StringBuilder;
- use oxc_formatter_core::{
-     FormatOptions,
--    builders::{
--        align, dedent_to_root, exact_line_breaks, hard_line_break, soft_line_break_or_space, space,
--        text,
--    },
-+    builders::{align, dedent_to_root, hard_line_break, soft_line_break_or_space, space, text},
-     spec::cjk,
-     text_width, write,
- };
- use oxc_htmlish_parser::ast::NodeId;
- 
- use super::{
--    HtmlishFormatter,
--    embed::write_embedded_content,
--    format_with,
-+    HtmlishFormatter, format_with,
-     tag::{closing_tag_suffix, opening_tag_prefix},
- };
- use crate::tree::Tree;
-@@ -36,14 +31,7 @@ pub fn write_text<'a>(t: &'a Tree<'a>, id: NodeId, f: &mut HtmlishFormatter<'_,
-         write!(f, suffix);
-         return;
-     }
--    if parent.script_like {
--        write!(f, prefix);
--        if !write_embedded_content(t, t.parent(id), value, f) {
--            write_dedented_lines(value, f);
--        }
--        write!(f, suffix);
--        return;
--    }
-+    debug_assert!(!parent.script_like, "a script-like body is written by its element");
- 
-     // One word: no separator for a fill to decide
-     let word = value.trim_ascii();
-@@ -81,23 +69,6 @@ pub fn write_text<'a>(t: &'a Tree<'a>, id: NodeId, f: &mut HtmlishFormatter<'_,
-     fill.finish();
- }
- 
--/// Writes `value`'s lines, trimmed and dedented ([`trim_preserving_indentation`], [`dedent`]),
--/// joined by line breaks: every blank line is kept, and prints without indentation.
--fn write_dedented_lines<'a>(value: &'a str, f: &mut HtmlishFormatter<'_, 'a>) {
--    let mut breaks = 0;
--    for line in dedent(trim_preserving_indentation(value)) {
--        if line.is_empty() {
--            breaks += 1;
--            continue;
--        }
--        if breaks > 0 {
--            write!(f, exact_line_breaks(breaks));
--        }
--        write!(f, text(line));
--        breaks = 1;
--    }
--}
--
- /// Whitespace-separated words, each with whether a line break precedes it
- fn words(value: &str) -> impl Iterator<Item = (&str, bool)> {
-     let bytes = value.as_bytes();
-@@ -129,7 +100,7 @@ pub fn trim_preserving_indentation(value: &str) -> &str {
-     &value[start..]
- }
- 
--/// [`dedent`] as one text; borrowed when no line is indented.
-+/// The lines of `value` with their common indentation removed, as one text; borrowed when no line is indented.
- pub fn dedent_string<'a>(value: &'a str, f: &HtmlishFormatter<'_, 'a>) -> &'a str {
-     let min = common_indentation(value);
-     if min == 0 {
-@@ -145,11 +116,6 @@ pub fn dedent_string<'a>(value: &'a str, f: &HtmlishFormatter<'_, 'a>) -> &'a st
-     out.into_str()
- }
- 
--/// The lines of `value` with their common indentation removed.
--fn dedent(value: &str) -> impl Iterator<Item = &str> {
--    dedent_by(value, common_indentation(value))
--}
--
- /// The lines of `value` with `min` bytes of indentation removed.
- fn dedent_by(value: &str, min: usize) -> impl Iterator<Item = &str> {
-     value.split('\n').map(move |line| line.get(min..).unwrap_or(""))
-```
-
-**File**: `crates/oxc_formatter_htmlish/tests/fixtures/html/crlf/verbatim.html.snap` (modified, +20/-20)
-```diff
-@@ -48,13 +48,13 @@ second">x</p>
-   comment
- -->
-   <script>
--    const   a = 1
-+  const   a = 1
- 
--    foo( a )
--  </script>
-+  foo( a )
-+</script>
-   <style>
--    a { color : red }
--  </style>
-+  a { color : red }
-+</style>
-   <p
-     title="first
- second"
-@@ -83,13 +83,13 @@ second"
-   comment
- -->
-   <script>
--    const   a = 1
-+  const   a = 1
- 
--    foo( a )
--  </script>
-+  foo( a )
-+</script>
-   <style>
--    a { color : red }
--  </style>
-+  a { color : red }
-+</style>
-   <p
-     title="first
- second"
-@@ -118,13 +118,13 @@ second"
-   comment
- -->
-   <script>
--    const   a = 1
-+  const   a = 1
- 
--    foo( a )
--  </script>
-+  foo( a )
-+</script>
-   <style>
--    a { color : red }
--  </style>
-+  a { color : red }
-+</style>
-   <p
-     title="first
- second"
-@@ -153,13 +153,13 @@ second"
-   comment
- -->
-   <script>
--    const   a = 1
-+  const   a = 1
- 
--    foo( a )
--  </script>
-+  foo( a )
-+</script>
-   <style>
--    a { color : red }
--  </style>
-+  a { color : red }
-+</style>
-   <p
-     title="first
- second"
-```
-
-**File**: `crates/oxc_formatter_htmlish/tests/fixtures/html/script-display-none.html.snap` (modified, +6/-26)
-```diff
-@@ -35,22 +35,12 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
-   <span>b</span>
- </div>
- <p>
--  x<script>
--    var   y=1
--  </script
-+  x<script>var   y=1</script
-   >z
- </p>
--<p>
--  <span>a</span
--  ><style>
--    a{color:red}
--  </style
--  ><span>b</span>
--</p>
-+<p><span>a</span><style>a{color:red}</style><span>b</span></p>
- <div>x</div>
--<script>
--  a()
--</script>
-+<script>a()</script>
- <script src="b.js"></script>
- <div>y</div>
- <div>x</div>
-@@ -84,22 +74,12 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
-   <span>b</span>
- </div>
- <p>
--  x<script>
--    var   y=1
--  </script
-+  x<script>var   y=1</script
-   >z
- </p>
--<p>
--  <span>a</span
--  ><style>
--    a{color:red}
--  </style
--  ><span>b</span>
--</p>
-+<p><span>a</span><style>a{color:red}</style><span>b</span></p>
- <div>x</div>
--<script>
--  a()
--</script>
-+<script>a()</script>
- <script src="b.js"></script>
- <div>y</div>
- <div>x</div>
-```
-
-**File**: `crates/oxc_formatter_htmlish/tests/fixtures/html/verbatim-embedded-body.html` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+<div>
-+  <script type="text/x-unknown">
-+    const s = `a
-+b`
+@@ -0,0 +1,9 @@
++// A `${}` in a dedented Markdown body keeps its own columns: its template literal's value never moves
++const t = html`<div>
++  <script type="text/markdown">
++    # Title
++
++    ${`first
++last`}
 +  </script>
-+  <style type="text/x-unknown">
-+    a {
-+      content: "x\
-+y"
-+    }
-+  </style>
++</div>`;
+```
+
+**File**: `apps/oxfmt/conformance/fixtures/html-in-js/host-part-in-markdown-script.js.snap.md` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++# Input
++
++`````js
++// A `${}` in a dedented Markdown body keeps its own columns: its template literal's value never moves
++const t = html`<div>
++  <script type="text/markdown">
++    # Title
++
++    ${`first
++last`}
++  </script>
++</div>`;
++
++`````
++
++# Output
++
++## `{"printWidth":80}`
++
++`````js
++// A `${}` in a dedented Markdown body keeps its own columns: its template literal's value never moves
++const t = html`<div>
++  <script type="text/markdown">
++    # Title
++
++    ${`first
++last`}
++  </script>
++</div>`;
++
++`````
++
++## `{"printWidth":100,"htmlWhitespaceSensitivity":"ignore"}`
++
++`````js
++// A `${}` in a dedented Markdown body keeps its own columns: its template literal's value never moves
++const t = html`
++  <div>
++    <script type="text/markdown">
++      # Title
++
++      ${`first
++last`}
++    </script>
++  </div>
++`;
++
++`````
+```
+
+**File**: `apps/oxfmt/conformance/fixtures/html/markdown-script-multiline-text.html` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++<div>
++  <script type="text/markdown">
++    # Title
++
++    <!-- prettier-ignore -->
++    | a  |  b |
++    |--|--|
++    |  c | d |
++
++    <!-- prettier-ignore -->
++    - x
++
++    - y
++
++    <!-- prettier-ignore-start -->
++    | e | f |
++    |--|--|
++    <!-- prettier-ignore-end -->
++  </script>
 +</div>
+```
+
+**File**: `apps/oxfmt/conformance/fixtures/html/markdown-script-multiline-text.html.snap.md` (added, +105/-0)
+```diff
+@@ -0,0 +1,105 @@
++# Input
++
++`````html
++<div>
++  <script type="text/markdown">
++    # Title
++
++    <!-- prettier-ignore -->
++    | a  |  b |
++    |--|--|
++    |  c | d |
++
++    <!-- prettier-ignore -->
++    - x
++
++    - y
++
++    <!-- prettier-ignore-start -->
++    | e | f |
++    |--|--|
++    <!-- prettier-ignore-end -->
++  </script>
++</div>
++
++`````
++
++# Output
++
++## `{"printWidth":80}`
++
++`````html
++<div>
++  <script type="text/markdown">
++    # Title
++
++    <!-- prettier-ignore -->
++    | a  |  b |
++    |--|--|
++    |  c | d |
++
++    <!-- prettier-ignore -->
++    - x
++
++    - y
++
++    <!-- prettier-ignore-start -->
++    | e | f |
++    |--|--|
++    <!-- prettier-ignore-end -->
++  </script>
++</div>
++
++`````
++
++## `{"printWidth":100,"htmlWhitespaceSensitivity":"ignore","singleAttributePerLine":true}`
++
++`````html
++<div>
++  <script type="text/markdown">
++    # Title
++
++    <!-- prettier-ignore -->
++    | a  |  b |
++    |--|--|
++    |  c | d |
++
++    <!-- prettier-ignore -->
++    - x
++
++    - y
++
++    <!-- prettier-ignore-start -->
++    | e | f |
++    |--|--|
++    <!-- prettier-ignore-end -->
++  </script>
++</div>
++
++`````
++
++## `{"printWidth":120,"htmlWhitespaceSensitivity":"strict","bracketSameLine":true}`
++
++`````html
++<div>
++  <script type="text/markdown">
++    # Title
++
++    <!-- prettier-ignore -->
++    | a  |  b |
++    |--|--|
++    |  c | d |
++
++    <!-- prettier-ignore -->
++    - x
++
++    - y
++
++    <!-- prettier-ignore-start -->
++    | e | f |
++    |--|--|
++    <!-- prettier-ignore-end -->
++  </script>
++</div>
++
++`````
+```
+
+**File**: `apps/oxfmt/conformance/fixtures/xxx-in-md/blank-line-in-text-in-container.md` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++- item
++
++  ```js
++  const s = `a
++
++  b`;
++  ```
++
++> ```js
++> const s = `a
++>
++> b`;
++> ```
++
++- item
++
++  ```html
++  <script>
++    let a: T = 1;
++
++    b();
++  </script>
++  ```
+```
+
+**File**: `apps/oxfmt/conformance/fixtures/xxx-in-md/blank-line-in-text-in-container.md.snap.md` (added, +59/-0)
+```diff
+@@ -0,0 +1,59 @@
++# Input
++
++`````md
++- item
++
++  ```js
++  const s = `a
++
++  b`;
++  ```
++
++> ```js
++> const s = `a
++>
++> b`;
++> ```
++
++- item
++
++  ```html
++  <script>
++    let a: T = 1;
++
++    b();
++  </script>
++  ```
++
++`````
++
++# Output
++
++## `{"printWidth":80}`
++
++`````md
++- item
++
++  ```js
++  const s = `a
++
++  b`;
++  ```
++
++> ```js
++> const s = `a
++>
++> b`;
++> ```
++
++- item
++
++  ```html
++  <script>
++    let a: T = 1;
++
++    b();
++  </script>
++  ```
++
++`````
+```
+
+**File**: `apps/oxfmt/conformance/snapshots/prettier.snap.md` (modified, +3/-1)
+```diff
+@@ -579,14 +579,16 @@
+ 
+ ## markdown
+ 
+-1489/1501 (99.20%)
++1488/1501 (99.13%)
+ 
+ ### Failed
+ 
+ - externals/prettier/markdown/blockquote/ignore-code.md (💥✨✨, 99.67%)
+   - crates/oxc_formatter_markdown/DIVERGENCES.md#ignored-block-trailing-quote-line
+ - externals/prettier/markdown/blockquote/notext-end.md (💥💥✨, 94.07%)
+   - crates/oxc_formatter_markdown/DIVERGENCES.md#line-shapes
++- externals/prettier/markdown/code/0-indent-js.md (💥, 90.00%)
++  - apps/oxfmt/DIVERGENCES.md#blank-line-in-text-in-container
+ - externals/prettier/markdown/code/lwc/lwc.md (💥✨, 90.00%)
+   - apps/oxfmt/DIVERGENCES.md#lwc-code-block
+ - externals/prettier/markdown/commonmark-test-suite/snippet: example-2.md (Tabs) (💥, 0.00%)
 ```
 
 ---
 
-### Incident Patch 3: `4c16782c` (2026-12-07)
-**Commit Message**: fix(formatter,formatter_json,formatter_graphql): keep LS / PS as written in verbatim text (#30907)
+### Incident Patch 2: `f549b31f` (2026-12-08)
+**Commit Message**: fix(formatter_core,formatter): resolve host IR spliced into an embedded child against the host's roots (#30940)
 
-Suppressed nodes (JS, JSON, GraphQL) and JS block comments normalized
-U+2028 LINE SEPARATOR / U+2029 PARAGRAPH SEPARATOR to `\n`, along with
-CR / CRLF.
+A host that splices its own IR into an embedded child's IR (html-in-js
+and css-in-js substitute each `${}` after the child formats) puts that
+IR inside the child's roots. Root-relative IR (a multi-line `Text`'s
+newlines, literal lines, `dedent_to_root`) resolves by its position at
+print time, so the host's `${}` resolved against the child's roots:
 
-- In a string literal, a raw LS / PS is valid, but a `\n` ends the
-string, so the output fails to re-parse.
-- In a block comment, it changes the comment's text, and the comment
-then counts as multiline for the layout.
-
-The IR only forbids `\r` (`debug_assert_no_cr_line_break`), so these
-sites now normalize CR / CRLF only. Prettier prints LS / PS as written
-there too, and GraphQL doesn't treat them as line terminators at all.
+- a template literal in a `${}` inside a Markdown code block of a
+`<script type="text/markdown">` gains the code block's indentation,
+again on every pass: its value changes
+- a `${}` breaking inside a Markdown blockquote prints the `>` on its JS
+lines, and the output does not parse (`detect_code_removal` panics)
 
 ### Example
 
-`<LS>` below stands for a raw U+2028.
-
-Input ([playground for this
-example](https://playground.oxc.rs/?t=formatter&options=%7B%22run%22%3A%7B%22formatter%22%3Atrue%7D%7D&code=%2F%2F+prettier-ignore%0Aconst++s+%3D+%22x%E2%80%A8y%22%3B%0Afoo%28%2F*+c%E2%80%A8d+*%2F+a%2C+b%29%3B%0A);
-the playground runs the released Oxc version, so it doesn't include this
-fix):
+Input:
 
 ```js
-// prettier-ignore
-const  s = "x<LS>y";
-foo(/* c<LS>d */ a, b);
+const t = html`<div>
+  <script type="text/markdown">
+~~~text
+${`first
+last`}
+~~~
+  </script>
+</div>`;
 ```
 
-Before output:
+No playground link: the playground runs the JS formatter without oxfmt's
+embedded-language dispatcher, so it leaves the `html` template as
+written.
+
+Before output (`oxfmt`, pass 1, then pass 2):
 
 ```js
-// prettier-ignore
-const  s = "x
-y";
-foo(
-  /
+const t = html`<div>
+  <script type="text/markdown">
+    \`\`\`text
+    ${`first
+    
 
-**File**: `crates/oxc_formatter/src/formatter/trivia.rs` (modified, +2/-2)
+**File**: `apps/oxfmt/DIVERGENCES.md` (modified, +81/-0)
 ```diff
-@@ -79,7 +79,7 @@
- //! 3. Preserves comment relationships and spacing
- //! 4. Advances cursor for processed comments
- use oxc_ast::{Comment, CommentContent, CommentKind};
--use oxc_formatter_core::{LineTerminators, SourceText, normalize_newlines_in};
-+use oxc_formatter_core::{CarriageReturn, SourceText, normalize_newlines_in};
- use oxc_span::Span;
- use oxc_syntax::line_terminator::LineTerminatorSplitter;
+@@ -1628,6 +1628,87 @@ On the next parse (Prettier's and ours), the block closes there and the rest of
+ An HTML `<script>` body never prints `</script`: one the formatting produces (an embedded template part printed from its cooked value, html-in-js or gql-in-js) prints as `<\/script`.
+ Prettier keeps it in html-in-js, css-in-js and markdown-in-js, but a gql-in-js part prints the cooked `</script`, which closes the `<script>` there.
  
-@@ -583,7 +583,7 @@ impl<'a> Format<'a, JsFormatContext<'a>> for FormatCommentText<'_> {
-                         }
-                     }
-                 } else {
--                    let normalized = normalize_newlines_in(content, LineTerminators, f.allocator());
-+                    let normalized = normalize_newlines_in(content, CarriageReturn, f.allocator());
-                     write!(f, [text(normalized)]);
-                 }
-             } else {
++## host-part-in-child-root
++
++- Why: semantics
++- Pin: `conformance/fixtures/html-in-js/host-part-in-child-root.js`, `conformance/fixtures/xxx-in-md/host-part-in-code-block.md`
++
++````js
++// input
++const t = html`<div>
++  <script type="text/markdown">
++\`\`\`js
++foo(${`first
++last`});
++\`\`\`
++  </script>
++</div>`;
++
++// ours
++const t = html`<div>
++  <script type="text/markdown">
++    \`\`\`js
++    foo(
++      ${`first
++last`},
++    );
++    \`\`\`
++  </script>
++</div>`;
++
++// prettier
++const t = html`<div>
++  <script type="text/markdown">
++    \`\`\`js
++    foo(
++      ${`first
++    last`},
++    );
++    \`\`\`
++  </script>
++</div>`;
++````
++
++A `${}` keeps its own columns inside a root of the child (here the Markdown code block's), so its template literal's value stays `first⏎last`.
++Prettier substitutes the expression's doc into the child's, where its literal lines return to the child's root: the value gains the code block's indentation.
++
++## host-part-in-blockquote
++
++- Why: semantics
++- Pin: `conformance/fixtures/html-in-js/host-part-in-blockquote.js`
++
++```js
++// input
++const t = html`<div>
++  <script type="text/markdown">
++> quote ${() => { a(); b(); }}
++  </script>
++</div>`;
++
++// ours
++const t = html`<div>
++  <script type="text/markdown">
++    > quote ${() => {
++        a();
++        b();
++      }}
++  </script>
++</div>`;
++
++// prettier
++const t = html`<div>
++  <script type="text/markdown">
++    > quote ${() => {
++    >   a();
++    >   b();
++    > }}
++  </script>
++</div>`;
++```
++
++The lines of a `${}` that breaks inside a blockquote of the child are JS code, which takes the blockquote's `>` as spaces of its width.
++Prettier prints the `>` on them, and the output does not parse.
++
+ ## style-attribute-last-semicolon-comment
+ 
+ - Why: uniform-rule (comment presence never changes layout)
 ```
 
-**File**: `crates/oxc_formatter/src/utils/suppressed.rs` (modified, +4/-3)
-```diff
-@@ -1,5 +1,5 @@
- use oxc_ast::Comment;
--use oxc_formatter_core::{LineTerminators, normalize_newlines_in};
-+use oxc_formatter_core::{CarriageReturn, normalize_newlines_in};
- use oxc_span::Span;
- 
- use crate::{
-@@ -71,10 +71,11 @@ pub struct FormatSuppressedNode(pub Span);
- 
- impl<'a> Format<'a, JsFormatContext<'a>> for FormatSuppressedNode {
-     fn fmt(&self, f: &mut JsFormatter<'_, 'a>) {
--        // The IR only supports `\n` as a line break. Normalize CRLF / CR / LS / PS to LF;
-+        // The IR only supports `\n` as a line break. Normalize CRLF / CR to LF;
-         // the printer will re-emit the configured `LineEnding` at the final stage.
-+        // LS / PS stay as written, as Prettier keeps them: a line break would end a string they're in.
-         let raw = f.source_text().text_for(&self.0);
--        let normalized = normalize_newlines_in(raw, LineTerminators, f.allocator());
-+        let normalized = normalize_newlines_in(raw, CarriageReturn, f.allocator());
-         write!(f, [text(normalized)]);
- 
-         // The suppressed node contains comments that should be marked as printed.
-```
-
-**File**: `crates/oxc_formatter/tests/fixtures/js/comments/line-separator-in-block-comment.js` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+// The block comments contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR.
-+// They print as written, not as a line break.
-+
-+/* a b */
-+const x = 1;
-+foo(/* c d */ a, b);
-```
-
-**File**: `crates/oxc_formatter/tests/fixtures/js/comments/line-separator-in-block-comment.js.snap` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+---
-+source: crates/oxc_formatter/tests/fixtures/mod.rs
-+---
-+==================== Input ====================
-+// The block comments contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR.
-+// They print as written, not as a line break.
-+
-+/* a b */
-+const x = 1;
-+foo(/* c d */ a, b);
-+
-+==================== Output ====================
-+------------------
-+{ printWidth: 80 }
-+------------------
-+// The block comments contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR.
-+// They print as written, not as a line break.
-+
-+/* a b */
-+const x = 1;
-+foo(/* c d */ a, b);
-+
-+-------------------
-+{ printWidth: 100 }
-+-------------------
-+// The block comments contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR.
-+// They print as written, not as a line break.
-+
-+/* a b */
-+const x = 1;
-+foo(/* c d */ a, b);
-+
-+===================== End =====================
-```
-
-**File**: `crates/oxc_formatter/tests/fixtures/js/ignore/line-separator-in-string.js` (added, +8/-0)
+**File**: `apps/oxfmt/conformance/fixtures/html-in-js/host-part-in-blockquote.js` (added, +8/-0)
 ```diff
 @@ -0,0 +1,8 @@
-+// The strings contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR,
-+// which are valid in a string literal. A suppressed node prints them as is,
-+// like a formatted one, instead of turning them into a line break,
-+// which would end the string.
-+
-+// prettier-ignore
-+const  a = [" ", " "];
-+const b = [" ", " "];
++// A `${}` breaking inside a blockquote of the child: its lines are JS, the `>` no part of them
++const quote = html`<div>
++  <script type="text/markdown">
++> quote ${() => { a(); b(); }}
++> ${`first
++last`}
++  </script>
++</div>`;
 ```
 
-**File**: `crates/oxc_formatter/tests/fixtures/js/ignore/line-separator-in-string.js.snap` (added, +39/-0)
+**File**: `apps/oxfmt/conformance/fixtures/html-in-js/host-part-in-blockquote.js.snap.md` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++# Input
++
++`````js
++// A `${}` breaking inside a blockquote of the child: its lines are JS, the `>` no part of them
++const quote = html`<div>
++  <script type="text/markdown">
++> quote ${() => { a(); b(); }}
++> ${`first
++last`}
++  </script>
++</div>`;
++
++`````
++
++# Output
++
++## `{"printWidth":80}`
++
++`````js
++// A `${}` breaking inside a blockquote of the child: its lines are JS, the `>` no part of them
++const quote = html`<div>
++  <script type="text/markdown">
++    > quote ${() => {
++        a();
++        b();
++      }}
++    > ${`first
++last`}
++  </script>
++</div>`;
++
++`````
++
++## `{"printWidth":100,"htmlWhitespaceSensitivity":"ignore"}`
++
++`````js
++// A `${}` breaking inside a blockquote of the child: its lines are JS, the `>` no part of them
++const quote = html`
++  <div>
++    <script type="text/markdown">
++      > quote ${() => {
++          a();
++          b();
++        }}
++      > ${`first
++last`}
++    </script>
++  </div>
++`;
++
++`````
+```
+
+**File**: `apps/oxfmt/conformance/fixtures/html-in-js/host-part-in-child-root.js` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++// A `${}` keeps its own columns inside a root of the child: its template literal's value never moves
++
++const fence = html`<div>
++  <script type="text/markdown">
++~~~text
++${`first
++last`}
++~~~
++  </script>
++</div>`;
++
++const listFence = html`<div>
++  <script type="text/markdown">
++- item
++
++  ~~~text
++  ${`first
++last`}
++  ~~~
++  </script>
++</div>`;
++
++const formattedFence = html`<div>
++  <script type="text/markdown">
++\`\`\`js
++foo(${`first
++last`});
++\`\`\`
++  </script>
++</div>`;
++
++const listFormattedFence = html`<div>
++  <script type="text/markdown">
++- item
++
++  \`\`\`js
++  foo(${`first
++last`});
++  \`\`\`
++  </script>
++</div>`;
++
++const afterNewline = html`<div>
++  <script type="text/markdown">
++~~~text
++${`first
++${foo({
++  a: 1,
++})}
++last`}
++~~~
++  </script>
++</div>`;
++
++// The outer `${}` sits in an inner html-in-js template, in a code block of the child
++const nested = html`<div>
++  <script type="text/markdown">
++- item
++
++  ~~~js
++  const u = html\`<b>${`first
++last`}</b>\${inner}\`;
++  ~~~
++  </script>
++</div>`;
+```
+
+**File**: `apps/oxfmt/conformance/fixtures/html-in-js/host-part-in-child-root.js.snap.md` (added, +241/-0)
+```diff
+@@ -0,0 +1,241 @@
++# Input
++
++`````js
++// A `${}` keeps its own columns inside a root of the child: its template literal's value never moves
++
++const fence = html`<div>
++  <script type="text/markdown">
++~~~text
++${`first
++last`}
++~~~
++  </script>
++</div>`;
++
++const listFence = html`<div>
++  <script type="text/markdown">
++- item
++
++  ~~~text
++  ${`first
++last`}
++  ~~~
++  </script>
++</div>`;
++
++const formattedFence = html`<div>
++  <script type="text/markdown">
++\`\`\`js
++foo(${`first
++last`});
++\`\`\`
++  </script>
++</div>`;
++
++const listFormattedFence = html`<div>
++  <script type="text/markdown">
++- item
++
++  \`\`\`js
++  foo(${`first
++last`});
++  \`\`\`
++  </script>
++</div>`;
++
++const afterNewline = html`<div>
++  <script type="text/markdown">
++~~~text
++${`first
++${foo({
++  a: 1,
++})}
++last`}
++~~~
++  </script>
++</div>`;
++
++// The outer `${}` sits in an inner html-in-js template, in a code block of the child
++const nested = html`<div>
++  <script type="text/markdown">
++- item
++
++  ~~~js
++  const u = html\`<b>${`first
++last`}</b>\${inner}\`;
++  ~~~
++  </script>
++</div>`;
++
++`````
++
++# Output
++
++## `{"printWidth":80}`
++
++`````js
++// A `${}` keeps its own columns inside a root of the child: its template literal's value never moves
++
++const fence = html`<div>
++  <script type="text/markdown">
++    \`\`\`text
++    ${`first
++last`}
++    \`\`\`
++  </script>
++</div>`;
++
++const listFence = html`<div>
++  <script type="text/markdown">
++    - item
++
++      \`\`\`text
++      ${`first
++last`}
++      \`\`\`
++  </script>
++</div>`;
++
++const formattedFence = html`<div>
++  <script type="text/markdown">
++    \`\`\`js
++    foo(
++      ${`first
++last`},
++    );
++    \`\`\`
++  </script>
++</div>`;
++
++const listFormattedFence = html`<div>
++  <script type="text/markdown">
++    - item
++
++      \`\`\`js
++      foo(
++        ${`first
++last`},
++      );
++      \`\`\`
++  </script>
++</div>`;
++
++const afterNewline = html`<div>
++  <script type="text/markdown">
++    \`\`\`text
++    ${`first
++${foo({
++  a: 1,
++})}
++last`}
++    \`\`\`
++  </script>
++</div>`;
++
++// The outer `${}` sits in an inner html-in-js template, in a code block of the child
++const nested = html`<div>
++  <script type="text/markdown">
++    - item
++
++      \`\`\`js
++      const u = html\`<b
++          >${`first
++last`}</b
++        >\${inner}\`;
++      \`\`\`
++  </script>
++</div>`;
++
++`````
++
++## `{"printWidth":100,"htmlWhitespaceSensitivity":"ignore"}`
++
++`````js
++// A `${}` keeps its own columns inside a root of the child: its template literal's value never moves
++
++const fence = html`
++  <div>
++    <script type="text/markdown">
++      \`\`\`text
++      ${`first
++last`}
++      \`\`\`
++    </script>
++  </div>
++`;
++
++const listFence = html`
++  <div>
++    <script type="text/markdown">
++      - item
++
++        \`\`\`text
++        ${`first
++last`}
++        \`\`\`
++    </script>
++  </div>
++`;
++
++const formattedFence = html`
++  <div>
++    <script type="text/markdown">
++      \`\`\`js
++      foo(
++        ${`first
++last`},
++      );
++      \`\`\`
++    </script>
++  </div>
++`;
++
++const listFormattedFence = html`
++  <div>
++    <script type="text/markdown">
++      - item
++
++        \`\`\`js
++        foo(
++          ${`first
++last`},
++        );
++        \`\`\`
++    </script>
++  </div>
++`;
++
++const afterNewline = html`
++  <div>
++    <script type="text/markdown">
++      \`\`\`text
++      ${`first
++${foo({
++  a: 1,
++})}
++last`}
++      \`\`\`
++    </script>
++  </div>
++`;
++
++// The outer `${}` sits in an inner html-in-js template, in a code block of the child
++const nested = html`
++  <div>
++    <script type="text/markdown">
++      - item
++
++        \`\`\`js
++        const u = html\`
++          <b>
++            ${`first
++last`}
++          </b>
++          \${inner}
++        \`;
++        \`\`\`
++    </script>
++  </div>
++`;
++
++`````
+```
+
+**File**: `apps/oxfmt/conformance/fixtures/xxx-in-md/host-part-in-code-block.md` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++- item
++
++  ```js
++  const t = html`<div>
++  <script type="text/markdown">
++  ~~~text
++  ${`first
++  last`}
++  ~~~
++  </script>
++  </div>`;
++  ```
+```
+
+**File**: `apps/oxfmt/conformance/fixtures/xxx-in-md/host-part-in-code-block.md.snap.md` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++# Input
++
++`````md
++- item
++
++  ```js
++  const t = html`<div>
++  <script type="text/markdown">
++  ~~~text
++  ${`first
++  last`}
++  ~~~
++  </script>
++  </div>`;
++  ```
++
++`````
++
++# Output
++
++## `{"printWidth":80}`
++
++`````md
++- item
++
++  ```js
++  const t = html`<div>
++    <script type="text/markdown">
++      \`\`\`text
++      ${`first
++  last`}
++      \`\`\`
++    </script>
++  </div>`;
++  ```
++
++`````
+```
+
+**File**: `apps/oxfmt/src/prettier_compat/to_prettier_doc.rs` (modified, +19/-1)
+```diff
+@@ -113,6 +113,8 @@ enum StartTagInfo {
+     LineSuffix,
+     Labelled,
+     MarkAsRoot,
++    /// A `host_frame` or `host_part`
++    HostScope,
+ }
+ 
+ /// Simulates a subset of the `oxc_formatter` printer's runtime state.
+@@ -590,6 +592,7 @@ fn extract_start_tag_info(tag: &Tag) -> StartTagInfo {
+         Tag::StartLineSuffix => StartTagInfo::LineSuffix,
+         Tag::StartLabelled(_) => StartTagInfo::Labelled,
+         Tag::StartMarkAsRoot(_) => StartTagInfo::MarkAsRoot,
++        Tag::StartHostFrame(_) | Tag::StartHostPart(_) => StartTagInfo::HostScope,
+         _ => unreachable!("end tags should not be passed to `extract_start_tag_info()`"),
+     }
+ }
+@@ -686,7 +689,9 @@ fn build_doc(start_info: Option<&StartTagInfo>, children: Vec<Value>) -> Value {
+         // NOTE: Prettier's `label` doc wraps contents
+         // with an arbitrary label value used by doc utilities (e.g., `stripTrailingHardline`).
+         // We drop the label here since `LabelId` is opaque and the printer ignores it.
+-        StartTagInfo::Labelled => normalize_array(children),
++        // Known gap: Prettier's doc has no "the root of an earlier point", so a host part reads the child's roots there
++        // (Prettier's own behavior: a spliced `${}` inside a child's `markAsRoot` changes its template literal's value)
++        StartTagInfo::Labelled | StartTagInfo::HostScope => normalize_array(children),
+     }
+ }
+ 
+@@ -871,6 +876,19 @@ mod tests {
+     const EMPTY: FormatElement<'static> = FormatElement::Line(LineMode::Empty);
+     const SPACE: FormatElement<'static> = FormatElement::Space;
+ 
++    #[test]
++    fn host_scopes_are_transparent() {
++        let doc = to_doc(&[
++            FormatElement::Tag(Tag::StartHostFrame(0)),
++            A,
++            FormatElement::Tag(Tag::StartHostPart(0)),
++            A,
++            FormatElement::Tag(Tag::EndHostPart),
++            FormatElement::Tag(Tag::EndHostFrame),
++        ]);
++        assert_eq!(doc["doc"], json!(["a", "a"]));
++    }
++
+     #[test]
+     fn exact_line_breaks_expand_to_that_many_hardlines() {
+         let doc = to_doc(&[A, exact(3), A]);
+```
+
+---
+
+### Incident Patch 3: `4ba48f1b` (2026-12-08)
+**Commit Message**: fix(linter): treat `*.test-d.*` and `*.spec-d.*` files as test files (#30837)
+
+Vitest's type-test convention (`*.test-d.*` / `*.spec-d.*`, covered by
+Vitest's default `typecheck.include` pattern
+`**/*.{test,spec}-d.?(c|m)[jt]s?(x)`) was not recognized by
+`is_jestlike_file`, which only accepted `test`/`spec` as the dot-segment
+before the final extension. Since every jest/vitest rule is gated on
+`frameworks().is_test()` via `ContextHost::sniff_for_frameworks`, those
+files were silently skipped by the whole vitest (and jest) plugin unless
+they happened to import `vitest`, even when they use Vitest globals.
+`settings.vitest.typecheck` had no effect because file detection never
+consults it.
+
+Input (`types.test-d.ts`, `.oxlintrc.json` enabling the `vitest` plugin
+and `vitest/padding-around-test-blocks`):
+
+```ts
+describe('types', () => {
+  it('a', () => {
+    expectTypeOf(1).toEqualTypeOf<number>()
+  })
+  it('b', () => {
+    expectTypeOf('').toEqualTypeOf<string>()
+  })
+})
+```
+
+Before:
+
+```text
+Found 0 warnings and 0 errors.
+```
+
+After:
+
+```text
+x vitest(padding-around-test-blocks): Expected blank line before this statement
+   ,-[types.test-d.ts:5:3]
+ 4 |   })
+ 5 |   it('b', () => {
+   : 
+
+**File**: `apps/oxlint/fixtures/cli/vitest_typecheck_files/.oxlintrc.json` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++{
++  "plugins": ["vitest"],
++  "rules": {
++    "vitest/padding-around-test-blocks": "error",
++    "vitest/valid-describe-callback": "error"
++  }
++}
+```
+
+**File**: `apps/oxlint/fixtures/cli/vitest_typecheck_files/types.spec-d.ts` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++describe('types', () => {
++  it('a', () => {
++    expectTypeOf(1).toEqualTypeOf<number>()
++  })
++  it.skipIf(false)('b', () => {
++    expectTypeOf('').toEqualTypeOf<string>()
++  })
++})
+```
+
+**File**: `apps/oxlint/fixtures/cli/vitest_typecheck_files/types.test-d.ts` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++describe('types', () => {
++  it('a', () => {
++    expectTypeOf(1).toEqualTypeOf<number>()
++  })
++  it('b', () => {
++    expectTypeOf('').toEqualTypeOf<string>()
++  })
++})
++
++describe.todo('pending')
+```
+
+**File**: `apps/oxlint/src/lint.rs` (modified, +11/-0)
+```diff
+@@ -1271,6 +1271,17 @@ mod test {
+         Tester::new().test_and_snapshot(args);
+     }
+ 
++    #[test]
++    fn test_vitest_typecheck_test_d_files() {
++        let args = &[
++            "-c",
++            "fixtures/cli/vitest_typecheck_files/.oxlintrc.json",
++            "fixtures/cli/vitest_typecheck_files/types.test-d.ts",
++            "fixtures/cli/vitest_typecheck_files/types.spec-d.ts",
++        ];
++        Tester::new().test_and_snapshot(args);
++    }
++
+     #[test]
+     fn test_import_plugin_enabled_in_config() {
+         let args_1 = &["-c", ".oxlintrc.json", "test.js"];
+```
+
+**File**: `apps/oxlint/src/snapshots/_-c fixtures__cli__vitest_typecheck_files__.oxlintrc.json fixtures__cli__vitest_typecheck_files__types.test-d.ts fixtures__cli__vitest_typecheck_files__types.spec-d.ts@oxlint.snap` (added, +39/-0)
 ```diff
 @@ -0,0 +1,39 @@
 +---
-+source: crates/oxc_formatter/tests/fixtures/mod.rs
++source: apps/oxlint/src/tester.rs
 +---
-+==================== Input ====================
-+// The strings contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR,
-+// which are valid in a string literal. A suppressed node prints them as is,
-+// like a formatted one, instead of turning them into a line break,
-+// which would end the string.
++########## 
++arguments: -c fixtures/cli/vitest_typecheck_files/.oxlintrc.json fixtures/cli/vitest_typecheck_files/types.test-d.ts fixtures/cli/vitest_typecheck_files/types.spec-d.ts
++working directory: 
++----------
 +
-+// prettier-ignore
-+const  a = [" ", " "];
-+const b = [" ", " "];
++  x vitest(padding-around-test-blocks): Expected blank line before this statement
++   ,-[fixtures/cli/vitest_typecheck_files/types.spec-d.ts:5:3]
++ 4 |   })
++ 5 |   it.skipIf(false)('b', () => {
++   :   ^
++ 6 |     expectTypeOf('').toEqualTypeOf<string>()
++   `----
++  help: Insert a blank line before this statement
 +
-+==================== Output ====================
-+------------------
-+{ printWidth: 80 }
-+------------------
-+// The strings contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR,
-+// which are valid in a string literal. A suppressed node prints them as is,
-+// like a formatted one, instead of turning them into a line break,
-+// which would end the string.
++  x vitest(padding-around-test-blocks): Expected blank line before this statement
++   ,-[fixtures/cli/vitest_typecheck_files/types.test-d.ts:5:3]
++ 4 |   })
++ 5 |   it('b', () => {
++   :   ^
++ 6 |     expectTypeOf('').toEqualTypeOf<string>()
++   `----
++  help: Insert a blank line before this statement
 +
-+// prettier-ignore
-+const  a = [" ", " "];
-+const b = [" ", " "];
++  ! vitest(warn-todo): The use of `.todo` is not recommended.
++    ,-[fixtures/cli/vitest_typecheck_files/types.test-d.ts:10:10]
++  9 | 
++ 10 | describe.todo('pending')
++    :          ^^^^
++    `----
++  help: Write an actual test and remove the `.todo` modifier before pushing/merging your changes.
 +
-+-------------------
-+{ printWidth: 100 }
-+-------------------
-+// The strings contain a raw U+2028 LINE SEPARATOR and U+2029 PARAGRAPH SEPARATOR,
-+// which are valid in a string literal. A suppressed node prints them as is,
-+// like a formatted one, instead of turning them into a line break,
-+// which would end the string.
-+
-+// prettier-ignore
-+const  a = [" ", " "];
-+const b = [" ", " "];
-+
-+===================== End =====================
++Found 1 warning and 2 errors.
++Finished in <variable>ms on 2 files with 75 rules using 1 threads.
++----------
++CLI result: LintFoundErrors
++----------
 ```
 
-**File**: `crates/oxc_formatter_graphql/src/comments.rs` (modified, +4/-3)
+**File**: `crates/oxc_linter/src/context/host.rs` (modified, +5/-2)
 ```diff
-@@ -1,5 +1,5 @@
- use oxc_formatter_core::{
--    LineTerminators, SourceText, SpanCursor,
-+    CarriageReturn, SourceText, SpanCursor,
-     builders::{
-         empty_line, expand_parent, hard_line_break, line_suffix, line_suffix_boundary, space, text,
-     },
-@@ -271,10 +271,11 @@ pub fn is_suppressed_before(f: &GraphqlFormatter<'_, '_>, before: u32) -> bool {
- /// then advances the comment cursor past the span.
- pub fn write_suppressed_node(span: Span, f: &mut GraphqlFormatter<'_, '_>) {
-     flush_leading_comments(span.start, f);
--    // The IR only supports `\n` as a line break. Normalize CRLF / CR / LS / PS to LF;
-+    // The IR only supports `\n` as a line break. Normalize CRLF / CR to LF;
-     // the printer will re-emit the configured `LineEnding` at the final stage.
-+    // LS / PS stay as written, as Prettier keeps them: they aren't line terminators in GraphQL.
-     let raw = f.context().source_text().text_for(&span);
--    let normalized = normalize_newlines_in(raw, LineTerminators, f.allocator());
-+    let normalized = normalize_newlines_in(raw, CarriageReturn, f.allocator());
-     write!(f, text(normalized));
-     // The verbatim text already includes inside-span comments;
-     // advance the cursor so they aren't re-emitted later.
+@@ -29,7 +29,9 @@ use crate::{
+ };
+ 
+ #[cfg(not(test))]
+-use crate::frameworks::{has_jest_imports, has_vitest_imports, is_jestlike_file};
++use crate::frameworks::{
++    has_jest_imports, has_vitest_imports, is_jestlike_file, is_vitestlike_file,
++};
+ 
+ use super::LintContext;
+ 
+@@ -493,7 +495,8 @@ impl<'a> ContextHost<'a> {
+     #[cfg(not(test))]
+     fn sniff_for_frameworks(mut self) -> Self {
+         if self.plugins().has_test() {
+-            let vitest_like = has_vitest_imports(self.module_record());
++            let vitest_like =
++                is_vitestlike_file(&self.file_path) || has_vitest_imports(self.module_record());
+             let jest_like =
+                 is_jestlike_file(&self.file_path) || has_jest_imports(self.module_record());
+ 
 ```
 
-**File**: `crates/oxc_formatter_graphql/tests/fixtures/graphql/suppression-line-separator.graphql` (added, +7/-0)
+**File**: `crates/oxc_linter/src/frameworks.rs` (modified, +41/-10)
 ```diff
-@@ -0,0 +1,7 @@
-+# The strings contain a raw U+2028 and U+2029, which are valid in a GraphQL string
-+# and not line terminators in GraphQL
+@@ -1,6 +1,4 @@
+-use std::hash;
+-#[cfg(not(test))]
+-use std::path::Path;
++use std::{ffi::OsStr, hash, path::Path};
+ 
+ use bitflags::bitflags;
+ 
+@@ -74,22 +72,25 @@ impl FrameworkFlags {
+     }
+ }
+ 
++fn file_stem_suffix(path: &Path) -> Option<&str> {
++    path.file_name().and_then(OsStr::to_str)?.split('.').rev().nth(1)
++}
 +
-+# prettier-ignore
-+query   Suppressed   { a(s: " ", t: " ") }
+ /// <https://jestjs.io/docs/configuration#testmatch-arraystring>
+-#[cfg(not(test))]
+ pub fn is_jestlike_file(path: &Path) -> bool {
+-    use std::ffi::OsStr;
+-
+     if path.components().any(|c| match c {
+         std::path::Component::Normal(p) => p == OsStr::new("__tests__"),
+         _ => false,
+     }) {
+         return true;
+     }
+ 
+-    path.file_name() // foo/bar/baz.test.ts -> baz.test.ts
+-        .and_then(OsStr::to_str)
+-        .and_then(|filename| filename.split('.').rev().nth(1)) // baz.test.ts -> test
+-        .is_some_and(|name_or_first_ext| name_or_first_ext == "test" || name_or_first_ext == "spec")
++    matches!(file_stem_suffix(path), Some("test" | "spec"))
++}
 +
-+query Formatted { a(s: " ", t: " ") }
++/// <https://vitest.dev/guide/testing-types.html>
++pub fn is_vitestlike_file(path: &Path) -> bool {
++    matches!(file_stem_suffix(path), Some("test-d" | "spec-d"))
+ }
+ 
+ #[cfg(not(test))]
+@@ -111,3 +112,33 @@ pub enum FrameworkOptions {
+     Default,  // default
+     VueSetup, // context is inside `<script setup>`
+ }
++
++#[cfg(test)]
++mod tests {
++    use std::path::Path;
++
++    use super::{is_jestlike_file, is_vitestlike_file};
++
++    #[test]
++    fn test_is_jestlike_file() {
++        assert!(is_jestlike_file(Path::new("foo.test.ts")));
++        assert!(is_jestlike_file(Path::new("foo.spec.tsx")));
++        assert!(is_jestlike_file(Path::new("src/__tests__/foo.ts")));
++        assert!(!is_jestlike_file(Path::new("foo.ts")));
++        assert!(!is_jestlike_file(Path::new("foo.test-d.ts")));
++        assert!(!is_jestlike_file(Path::new("foo.spec-d.ts")));
++    }
++
++    #[test]
++    fn test_is_vitestlike_file() {
++        assert!(is_vitestlike_file(Path::new("types.test-d.ts")));
++        assert!(is_vitestlike_file(Path::new("types.spec-d.ts")));
++        assert!(is_vitestlike_file(Path::new("types.test-d.mts")));
++        assert!(is_vitestlike_file(Path::new("types.spec-d.cts")));
++        assert!(is_vitestlike_file(Path::new("types.test-d.tsx")));
++        assert!(!is_vitestlike_file(Path::new("types.d.ts")));
++        assert!(!is_vitestlike_file(Path::new("types.test-d.d.ts")));
++        assert!(!is_vitestlike_file(Path::new("types.test.ts")));
++        assert!(!is_vitestlike_file(Path::new("types.ts")));
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30926** (2026-12-07): chore(submodules,deps): update submodule SHAs and `@babel/*` to v8.1.5 (@camc314)
-- **PR #30923** (2026-12-07): chore(deps): update rust crate serde_json to v1.0.157 (@camc314)
-- **PR #30920** (2026-12-07): release(crates): oxc v0.162.0 (@oxc-guard[bot])
-- **PR #30919** (2026-12-07): release(apps): oxlint v1.97.0 && oxfmt v0.82.0 (@oxc-guard[bot])
-- **PR #30918** (2026-12-07): fix(formatter_htmlish): print a `prettier-ignore`d self-closing element as written when its parent borrows its end (@leaysgur)
-- **PR #30911** (2026-12-07): feat(minifier): drop unused inert inline class instantiations (@Dunqing)
+- **PR #31044** (2026-12-08): refactor(minifier): merge duplicate chain-folding helpers (@camc314)
+- **PR #31042** (2026-12-08): refactor(minifier): remove redundant `undefined` check in `fold_object_exp` (@camc314)
+- **PR #31041** (2026-12-08): refactor(minifier): remove redundant `has_var_stmt` guard in `try_fold_if` (@camc314)
+- **PR #31040** (2026-12-08): refactor(minifier): remove no-op negation in `string_to_equivalent_number_value` (@camc314)
+- **PR #31035** (2026-12-08): refactor(minifier): remove unreachable empty check in `remove_unused_array_expr` (@camc314)
+- **PR #31033** (2026-12-08): refactor(minifier): merge `ShiftLeft` and `ShiftRightZeroFill` folding arms (@camc314)
 
 ---
 
@@ -1998,32 +2502,71 @@ foo(
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. formatter_htmlish): print a `prettier-ignore`d self-closing element as written w
+## X. formatter_core,formatter_htmlish,formatter_markdown,oxfmt): take no indention on
 
 **RULE**:
-When implementing operations in `crates/oxc_formatter_htmlish/DIVERGENCES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/oxfmt/DIVERGENCES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0614a09c`: formatter_htmlish): print a `prettier-ignore`d self-closing element as written when its parent borrows its end. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8fd6fc29`: formatter_core,formatter_htmlish,formatter_markdown,oxfmt): take no indention on an empty line after a literal line, and resume a markdown `<script>` body's text at its column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_formatter_htmlish/DIVERGENCES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/oxfmt/DIVERGENCES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-A `prettier-ignore`d self-closing element lends nothing: its source's own end (`<br>`, `<br />`) prints with it, as written,
-where Prettier prints the parent's `/>` after it too (`<b><!-- prettier-ignore --><br /></b>` prints `<br />/></b>`).
+## embedded-markdown-text-newline-column
+- Pin: `conformance/fixtures/md-in-js/ignored-block-in-list.js`, `conformance/fixtures/xxx-in-md/multiline-text-in-nested-root.md`, `conformance/fixtures/html/markdown-script-multiline-text.html`
+```html
+<!-- input -->
+<div>
+  <script type="text/markdown">
+    <!-- prettier-ignore-start -->
+    | a | b |
+    |--|--|
+    <!-- prettier-ignore-end -->
+  </script>
+</div>
+
+<!-- ours -->
+<div>
+  <script type="text/markdown">
+    <!-- prettier-ignore-start -->
+    | a | b |
+    |--|--|
+    <!-- prettier-ignore-end -->
+  </script>
+</div>
+
+<!-- prettier -->
+<div>
+  <script type="text/markdown">
+    <!-- prettier-ignore-start -->
+| a | b |
+|--|--|
+<!-- prettier-ignore-end -->
+  </script>
+</div>
+```
+
+A newline inside a text of the embedded markdown (a `prettier-ignore`d block or range) resumes at the markdown's column 0, as in a Markdown code block:
+in a `markdown` template, and in a `<script type="text/markdown">` body.
+Prettier resumes it at the host's column 0 while the text keeps its own indentation, so every pass moves the line left by the markdown's indentation: it is not a fixpoint.
+In a `<script>`, the next pass reads the body with no common in
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+## md-in-js-text-newline-column
+- Pin: `conformance/fixtures/md-in-js/ignored-block-in-list.js`, `conformance/fixtures/xxx-in-md/multiline-text-in-nested-root.md`
+A newline inside a text of the embedded markdown (a `prettier-ignore`d block) resumes at the markdown's column 0, as in a Markdown code block.
+Prettier resumes it at the JS column 0 while the text keeps its own indentation, so every pass moves the line left by the template's indentation: it is not a fixpoint.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0614a09c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8fd6fc29` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

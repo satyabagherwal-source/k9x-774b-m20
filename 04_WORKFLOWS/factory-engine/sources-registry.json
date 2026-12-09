@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T23:54:08.065Z",
-    "lastVerified": "2026-12-08T23:54:08.065Z",
+    "lastChecked": "2026-12-09T00:05:04.899Z",
+    "lastVerified": "2026-12-09T00:05:04.899Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T23:18:43.754Z",
-    "lastVerified": "2026-12-08T23:18:43.754Z",
+    "lastChecked": "2026-12-09T00:04:58.902Z",
+    "lastVerified": "2026-12-09T00:04:58.902Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1765,22 +1765,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zama-ai-tfhe-rs": {
-    "name": "tfhe-rs",
+    "name": "zama-ai/tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T18:27:02.622Z",
-    "lastVerified": "2026-12-08T18:27:02.622Z",
+    "lastChecked": "2026-12-09T00:04:59.501Z",
+    "lastVerified": "2026-12-09T00:04:59.501Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "56d9b65abaa7a37c26d5c98ef178f4f60e0b989f84e5f645a3b3928e0eae837f",
+    "contentHash": "2e68cdccd5aaa1e271b5912908f888a19d9301647567d68f414d2342e6e0bad2",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e469122b"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "alibaba-zvec": {
     "name": "alibaba/zvec",
@@ -2190,12 +2189,12 @@
     "lastVerified": "2026-12-06T15:02:11.347Z"
   },
   "chaos-mesh-chaos-mesh": {
-    "name": "chaos-mesh/chaos-mesh",
+    "name": "chaos-mesh",
     "officialUrl": "https://github.com/chaos-mesh/chaos-mesh",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T00:22:11.608Z",
-    "lastVerified": "2026-12-08T00:22:11.608Z",
+    "lastChecked": "2026-12-09T00:04:51.675Z",
+    "lastVerified": "2026-12-09T00:04:51.675Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chaos-mesh-chaos-mesh",
@@ -2204,7 +2203,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "17b3ff69"
   },
   "tailscale-tailscale": {
     "name": "tailscale/tailscale",
@@ -5204,9 +5204,9 @@
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
     "officialUrl": "https://github.com/orbitinghail/sqlsync",
-    "lastChecked": "2026-12-07T18:23:56.640Z",
+    "lastChecked": "2026-12-09T00:04:56.419Z",
     "revisionIdentifier": "7dc1af6b",
-    "lastVerified": "2026-12-07T18:23:56.640Z"
+    "lastVerified": "2026-12-09T00:04:56.419Z"
   },
   "smol-rs-smol": {
     "name": "smol",
@@ -8437,14 +8437,14 @@
     "officialUrl": "https://github.com/oxc-project/oxc",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T10:14:00.643Z",
-    "lastVerified": "2026-12-07T10:14:00.643Z",
+    "lastChecked": "2026-12-09T00:04:50.324Z",
+    "lastVerified": "2026-12-09T00:04:50.324Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "763972f666189c33f1710345a677032aefd45c0d1bb32ea37c90a7bf9bd9fa35",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "contentHash": "a95ae2f57f4f21af0fcddad5f38af5a1154cbde3675a6defbda87fad172ee936",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 19,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11758,9 +11758,9 @@
   "zekunyan-ttgtagcollectionview": {
     "name": "TTGTagCollectionView",
     "officialUrl": "https://github.com/zekunyan/TTGTagCollectionView",
-    "lastChecked": "2026-12-05T23:07:31.680Z",
+    "lastChecked": "2026-12-09T00:04:49.229Z",
     "revisionIdentifier": "cad737af",
-    "lastVerified": "2026-12-05T23:07:31.680Z"
+    "lastVerified": "2026-12-09T00:04:49.229Z"
   },
   "evanw-esbuild": {
     "name": "esbuild",
@@ -14487,12 +14487,12 @@
     "officialUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T07:08:01.882Z",
-    "lastVerified": "2026-12-04T07:08:01.882Z",
+    "lastChecked": "2026-12-09T00:04:46.898Z",
+    "lastVerified": "2026-12-09T00:04:46.898Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
-    "contentHash": "dfbc638998013810b982499a5f2a1303db3764638039ba7b8a299611b1c39e6f",
+    "contentHash": "e612565b64882afdc8878e076c52c7b2a7ea80e2f3ccc05267eac3323e2148bb",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
