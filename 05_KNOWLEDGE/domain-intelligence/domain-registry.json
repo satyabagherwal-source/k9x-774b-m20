@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T07:24:46.619Z",
+  "last_updated": "2026-12-09T07:35:29.078Z",
   "total_records": 3667,
   "domains": {
     "A": {
@@ -20317,8 +20317,8 @@
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "repository": "cachix/devenv",
-      "content_hash": "c0c876cb9194bfe0aab7a3d66ddfb14bf3aebc1da818621f9c35466de742cea1",
-      "created_at": "2026-12-06T07:06:04.358Z"
+      "content_hash": "57f1bb89266150f911933963887d468b3755c6ddcb1ea9fb0811c613de8a20d5",
+      "created_at": "2026-12-09T07:35:10.442Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants",
@@ -20335,8 +20335,8 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-learnings-architecture-intelligence-cachix-devenv-learnings-core-i.md",
       "repository": "cachix-devenv-learnings",
-      "content_hash": "f1af8e009ec0e88d6989b928fe0d404cfbda2e3ae2e8e8d1e855c8a87eaf481f",
-      "created_at": "2026-12-06T07:06:16.048Z"
+      "content_hash": "0f507f6cd7490ac1b3f105c70717d7d773bb90a4935d5d12467757e0e7e82641",
+      "created_at": "2026-12-09T07:35:27.118Z"
     },
     "DOM-D-B43360BC": {
       "record_id": "DOM-D-B43360BC",
@@ -34152,8 +34152,8 @@
       "title": "Research & Knowledge Intelligence: akhaliq/MiniMax-H3-Image-Character-Swap Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akhaliq-minimax-h3-image-character-swap-research-knowledge-intelligence-akhal.md",
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
-      "content_hash": "b44ac1ea1d84b56bbf3b58276f40efdfd2ba50b99b5d2b881a9c47ab3e16e0dd",
-      "created_at": "2026-12-04T18:25:10.232Z"
+      "content_hash": "c0057b47ba3ebc4b6ecbbf8142ef74615712298872a1d6c931b028a546f66427",
+      "created_at": "2026-12-09T07:35:06.777Z"
     },
     "DOM-D-C41D220B": {
       "record_id": "DOM-D-C41D220B",
@@ -34203,8 +34203,8 @@
       "title": "Research & Knowledge Intelligence: hf-akhaliq-minimax-h3-image-character-swap-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akhaliq-minimax-h3-image-character-swap-learnings-research-knowledge-intellig.md",
       "repository": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
-      "content_hash": "8d6c6c170fba81052834dc003755e0ce9c68f295e0f2f9b4d3c58c73d7efbdd6",
-      "created_at": "2026-12-04T18:25:32.583Z"
+      "content_hash": "822449493f5c5c67b8bdcba6f39c3e209391a5a4a4d9cc0111e8fa274cac1b59",
+      "created_at": "2026-12-09T07:35:27.954Z"
     },
     "domain_intelligence-design-intelligence-argoproj-argo-workflows-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-argoproj-argo-workflows-core-invariants",
@@ -40876,8 +40876,8 @@
       "title": "Design Intelligence: abue-ammar/tinycast Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-design-intelligence-abue-ammar-tinycast-core-invariants.md",
       "repository": "abue-ammar/tinycast",
-      "content_hash": "c035bf37d171bfcb64671ee98fc037cb43e9e27bd665349d7f942947df19dc5f",
-      "created_at": "2026-12-06T06:10:34.437Z"
+      "content_hash": "b166b68da780cb7eabdf3c5b7a4a3c4c92af35843459fed310b91edd02687f1b",
+      "created_at": "2026-12-09T07:35:14.103Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants",
@@ -40885,8 +40885,8 @@
       "title": "Design Intelligence: abue-ammar-tinycast-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-learnings-design-intelligence-abue-ammar-tinycast-learnings-.md",
       "repository": "abue-ammar-tinycast-learnings",
-      "content_hash": "76e7b10958aa8743c1e9ad76018192bc174f7bc3c76a55ae538ccc27da0cbce1",
-      "created_at": "2026-12-06T06:10:40.044Z"
+      "content_hash": "cd02bfc2a862a878b0c6f1ae90372e5fb88229d6c0e3e3318461760856b1d855",
+      "created_at": "2026-12-09T07:35:29.078Z"
     },
     "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants",
@@ -56681,8 +56681,8 @@
       "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
       "repository": "datalevin/datalevin",
-      "content_hash": "1a8da6750072cfe6d4e5e02434acdca5781057f794ed65015b21d23d018de878",
-      "created_at": "2026-12-08T05:57:56.871Z"
+      "content_hash": "5ca4b48efd052985acb1d50b60c5dca50a7c6f3f53c1c1ffb8956f87b138021d",
+      "created_at": "2026-12-09T07:35:22.454Z"
     },
     "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant",

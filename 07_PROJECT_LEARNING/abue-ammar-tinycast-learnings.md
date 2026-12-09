@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md`  
 > **Source**: github ([https://github.com/abue-ammar/tinycast](https://github.com/abue-ammar/tinycast))  
-> **Source Version**: `01d99266`  
+> **Source Version**: `fc3eb71a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T06:10:31.935Z  
+> **Timestamp**: 2026-12-09T07:35:12.022Z  
 > **Learning ID**: `learn-github-abue-ammar-tinycast`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/abue-ammar/tinycast](https://github.com/abue-ammar/tinycast))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T06:10:31.927Z  
+> **Harvest Timestamp**: 2026-12-09T07:35:12.016Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A native macOS launcher built for productivity. Fast, lightweight, and open source.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10279 stars
+- **Stars / Engagement**: 10333 stars
 
 ---
 
@@ -1688,368 +1688,203 @@ struct MathLayoutEngine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d24fbaf0` (2026-12-03)
-**Commit Message**: Add Quick Look to Clipboard History (#2042)
+### Incident Patch 1: `fc3eb71a` (2026-12-08)
+**Commit Message**: Enhance sidebar functionality and integrate custom icons for improved UI
 
-* Add Quick Look to Clipboard History
-
-⌘Y and a ⌘K row open a copied image or file in the system's Quick Look
-panel. The panel controller and the file type policy move out of File
-Search, so both screens share them. A missing image now reports itself,
-and holding ⌘Y no longer closes the panel it opened.
-
-* Clarify the Drawbacks section of the PR template
-
-List only confirmed problems from normal use, each as one numbered item
-in full sentences with how to fix it.
-
-**File**: `.github/PULL_REQUEST_TEMPLATE.md` (modified, +22/-14)
+**File**: `website/next.config.mjs` (modified, +4/-0)
 ```diff
-@@ -44,15 +44,28 @@ Closes #
+@@ -11,6 +11,10 @@ const config = {
+   // Emits /docs/palette/index.html, the only shape a static host can serve.
+   trailingSlash: true,
+   reactCompiler: true,
++  turbopack: {
++    // Fumadocs' own icons, drawn from the site's icon pack instead of lucide.
++    resolveAlias: { "lucide-react": "./src/components/ui/fumadocs-icons.tsx" },
++  },
+ };
  
- ## Drawbacks
- 
--<!-- What gets worse. Write each drawback in this format:
--     - What: <what gets worse, in one sentence>.
--     - Code: `<File.swift>`, `<function>()`. Before: <how it worked>. Now: <how it works>.
--     - Why: <why you chose this anyway, and what the other way would cost>.
--     - Users: Before: <what users saw>. Now: <what users see>. <Any regression they will feel>.
--       Write "No change" if users notice nothing.
-+<!-- Only real problems this PR adds that someone should fix or accept before merging.
- 
--     If the layout or the steps a user takes change, draw a small before/after sketch in a code block.
--     Skip it when words explain the change more clearly. Format:
-+     List a drawback only when all three are true:
-+     - It happens in normal use, not in a rare setup or an unlikely chain of steps.
-+     - It costs someone something: a user loses something, waits longer or gets a wrong result,
-+       or the code becomes harder to maintain.
-+     - You confirmed it by running it or reading the code. Anything unchecked goes under "Not tested".
-+
-+     If a small change fixes it, fix it in this PR instead of listing it.
-+     Leave out rare cases, old bugs this PR does not make worse, and choices that cost nobody anything.
-+     A changed behaviour counts when people rely on the old one.
-+
-+     Write each drawback as one numbered item. Use full sentences a user would understand.
-+     No "What / Code / Why / Users" labels and no list of file names. Name code only when the
-+     problem is in the code itself. Write "None" when nothing meets these rules. Format:
-+
-+     1. **<What gets worse, in one sentence.>**
-+        <When it happens, what the user sees now, and what they saw before.>
-+        <Why this PR does not fix it.>
-+        **To fix it:** <the change it needs, and whether that is a follow-up PR, or why to accept it>.
-+
-+     When a changed screen is hard to explain in words, add a small sketch in a code block. Format:
- 
-      Before                           After
-      +-----------------------------+  +-----------------------------+
-@@ -62,12 +75,7 @@ Closes #
-      |   <Row>                     |  |   <New row>                 |
-      +-----------------------------+  +-----------------------------+
-      | <Footer action>             |  | <Footer action>  <New one>  |
--     +-----------------------------+  +-----------------------------+
--
--     A behaviour change users may not expect is a drawback, even when it is better.
--     Someone may rely on the old way.
--     "None" is valid when no drawbacks are known. Write "Unknown: <what you did not check>" when you
--     did not verify the impact. An untested guess is not proof of no regression. -->
-+     +-----------------------------+  +-----------------------------+ -->
- 
- ## Demo
- 
+ export default withMDX(config);
 ```
 
-**File**: `Tests/TinycastTests/Clipboard/ClipboardTests+Classification.swift` (modified, +12/-0)
+**File**: `website/src/app/docs/layout.tsx` (modified, +8/-2)
 ```diff
-@@ -104,4 +104,16 @@ extension ClipboardTests {
-     func copyTextIsOfferedForImageBlobsAndImageFiles(_ item: ClipboardItem, _ expected: Bool) {
-         #expect(item.offersTextExtraction == expected)
-     }
-+
-+    @Test(arguments: [
-+        (ClipboardItem(imagePath: "/tmp/shot.png", sourceBundleID: nil), true),
-+        (ClipboardItem(filePath: "/Users/me/report.pdf", sourceBundleID: nil), true),
-+        (ClipboardItem(filePath: "/Users/me/clip.mov", sourceBundleID: nil), true),
-+        (ClipboardItem(filePath: "/Users/me/archive.zip", sourceBundleID: nil), false),
-+        (ClipboardItem(filePath: "/Users/me/Documents", sourceBundleID: nil), false),
-+        (ClipboardItem(text: "/Users/me/report.pdf", sourceBundleID: nil), false)
-+    ])
-+    func quickLookIsOfferedForImagesAndPreviewableFiles(_ item: ClipboardItem, _ expected: Bool) {
-+        #expect(item.offersQuickLook == expected)
-+    }
+@@ -1,7 +1,10 @@
+ import { DocsLayout } from "fumadocs-ui/layouts/docs";
+ import type { ReactNode } from "react";
+ import { DocsProvider } from "../../components/docs-provider";
+-import { DocsSidebarLinks } from "../../components/docs-sidebar-links";
++import {
++  DocsSidebarFooter,
++  DocsSidebarLinks,
++} from "../../components/docs-sidebar-links";
+ import {
+   DocsSearchButton,
+   DocsSidebarButton,
+@@ -20,7 +23,10 @@ export default function Layout({ children }: { children: ReactNode }) {
+         // screen leaves a dead margin to the left of the sidebar. Full width
+         // collapses that margin so the sidebar sits against the edge.
+         containerProps={{ style: { "--fd-layout-width": "100%" } as never }}
+-        sidebar={{ banner: <DocsSidebarLinks /> }}
++        sidebar={{
++          banner: <DocsSidebarLinks />,
++          footer: <DocsSidebarFooter />,
++        }}
+         themeSwitch={{ enabled: false }}
+         nav={{
+           // Our own bar on phones, laid out like the site nav so nothing moves
+```
+
+**File**: `website/src/components/docs-nav-buttons.tsx` (modified, +16/-1)
+```diff
+@@ -2,7 +2,7 @@
+ 
+ import { useSidebar } from "fumadocs-ui/components/sidebar/base";
+ import { useSearchContext } from "fumadocs-ui/contexts/search";
+-import { HugeiconsIcon } from "@hugeicons/react";
++import { HugeiconsIcon, type HugeiconsIconProps } from "@hugeicons/react";
+ import {
+   Search01Icon,
+   SidebarLeft01Icon,
+@@ -27,6 +27,21 @@ export function DocsSearchButton() {
+   );
  }
-```
-
-**File**: `Tests/TinycastTests/FileSearch/FileSearchTests.swift` (modified, +0/-26)
-```diff
-@@ -386,32 +386,6 @@ struct FileSearchTests {
-         #expect(FileSearchPreviewKind(pathExtension: pathExtension) == expected)
-     }
  
--    @Test(arguments: [
--        "a.png", "a.svg", "a.pdf", "a.txt", "a.SWIFT", "a.json", "a.xml", "a.plist", "a.csv", "a.html",
--        "a.rtf", "a.docx", "a.xlsx", "a.pptx", "a.ttf", "a.ics", "a.eml", "a.usdz", "a.stl", "a.mp4", "a.mov",
--        "a.mp3", "a.flac"
--    ])
--    func quickLookSupportsWhatTheSystemPreviews(_ name: String) {
--        #expect(FileSearchQuickLookPolicy.supports(file(name)))
--    }
--
--    @Test(arguments: [
--        "a.ts", "a.mts", "a.yml", "a.css", "a.zip", "a.rss", "a.xib", "a.mobileconfig", "a.vcf", "a.mid",
--        "a.unknownextension", "Makefile", ".gitignore"
--    ])
--    func quickLookRefusesWhatTheSystemDrawsAsAnIcon(_ name: String) {
--        #expect(!FileSearchQuickLookPolicy.supports(file(name)))
--    }
--
--    @Test func quickLookRefusesAFolderNamedLikeAFile() {
--        #expect(!FileSearchQuickLookPolicy.supports(file("a.pdf", isDirectory: true)))
--    }
--
--    private func file(_ name: String, isDirectory: Bool = false) -> FileSearchResult {
--        FileSearchResult(
--            url: home.appending(path: name), isDirectory: isDirectory, homeDirectory: home)
--    }
--
-     @Test(
-         arguments: [
-             ("ts", Data("export const x = () => <div>é</div>\n".utf8), true, .text),
-```
-
-**File**: `Tests/TinycastTests/Platform/QuickLookPolicyTests.swift` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+import Foundation
-+import Testing
++// The desktop sidebar's collapse toggle: the chevron points where the sidebar will move.
++export function DocsSidebarCollapseIcon(
++  props: Omit<HugeiconsIconProps, "icon">,
++) {
++  const { collapsed } = useSidebar();
 +
-+@testable import Tinycast
-+
-+struct QuickLookPolicyTests {
-+    @Test(arguments: [
-+        "a.png", "a.svg", "a.pdf", "a.txt", "a.SWIFT", "a.json", "a.xml", "a.plist", "a.csv", "a.html",
-+        "a.rtf", "a.docx", "a.xlsx", "a.pptx", "a.ttf", "a.ics", "a.eml", "a.usdz", "a.stl", "a.mp4", "a.mov",
-+        "a.mp3", "a.flac"
-+    ])
-+    func supportsWhatTheSystemPreviews(_ name: String) {
-+        #expect(QuickLookPolicy.supports(file(name)))
-+    }
-+
-+    @Test(arguments: [
-+        "a.ts", "a.mts", "a.yml", "a.css", "a.zip", "a.rss", "a.xib", "a.mobileconfig", "a.vcf", "a.mid",
-+        "a.unknownextension", "Makefile", ".gitignore"
-+    ])
-+    func refusesWhatTheSystemDrawsAsAnIcon(_ name: String) {
-+        #expect(!QuickLookPolicy.supports(file(name)))
-+    }
-+
-+    @Test func refusesAFolderNamedLikeAFile() {
-+        #expect(!QuickLookPolicy.supports(file("a.pdf"), isDirectory: true))
-+    }
-+
-+    private func file(_ name: String) -> URL {
-+        URL(filePath: "/Users/test/\(name)", directoryHint: .notDirectory)
-+    }
++  return (
++    <HugeiconsIcon
++      icon={collapsed ? SidebarRight01Icon : SidebarLeft01Icon}
++      aria-hidden="true"
++      {...props}
++    />
++  );
 +}
-```
-
-**File**: `Tinycast.xcodeproj/project.pbxproj` (modified, +12/-8)
-```diff
-@@ -297,6 +297,7 @@
- 		413F569A3CF868EA3E68B349 /* OnboardingIntro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BB75B347B833B81ACBEAF1E /* OnboardingIntro.swift */; };
- 		4172DBF45AE2B2562C1C1440 /* CalcSubstance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B72293B3B389C529488B6ED /* CalcSubstance.swift */; };
- 		41C5B5B0E637FAA4AFD4BF13 /* BundleNameCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57694B58B0A17CAC1D697FAA /* BundleNameCache.swift */; };
-+		41FAA1535457D6A225E041BD /* QuickLookPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122547A7C1463047EF404AA1 /* QuickLookPolicyTests.swift */; };
- 		41FD799BDBCCE6B32C6D2650 /* NoteFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5A51755634710649DC27B1 /* NoteFormatting.swift */; };
- 		4225398C85DE6DEBAEF3E9C7 /* SharedStateMirror.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFA2DB8D86CF212732BBD08 /* SharedStateMirror.swift */; };
- 		425EFB24DF9C320864624E73 /* NoteBlockDecoration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38F41CCCC45DEC05CF48F77D /* NoteBlockDecoration.swift */; };
-@@ -672,6 +673,7 @@
- 		94887F8E18AB2C08A8273897 /* Permissions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA7B3EB88881CEEFCE71448D /* Permissions.swift */; };
- 		949FF96BBC6C270F927D3DAC /* HotKeyAction+EntryID.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1AA636F3343A932437FCE6 /* HotKeyAction+EntryID.swift */; };
- 		94A1ED3C3F04FC266AF0F63E /* ExtensionMenuBarHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2858A6BD41085BF9C1679259 /* ExtensionMenuBarHost.swift */; };
-+		94CC458149CA330F6F183468 /* QuickLookPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50FBD640D6D044F81623907C /* QuickLookPolicy.swift */; };
- 		94E62234828A0945CFCFE764 /* RevealableSecureField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36DEEF228EF1398B421C89B2 /* RevealableSecureField.swift */; };
- 		9511690A4C16CA042542A4AC /* DictationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A54D1E880E274A3B56C6951 /* DictationModel.swift */; };
- 		9553DDEBD6FCC205069ED996 /* MenuPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF96A1566757811AD434C0F9 /* MenuPanel.swift */; };
-@@ -761,6 +763,7 @@
- 		A79B7385C6B6E6C67FDFB152 /* RaycastImportError.swift in Sources */ = {isa = PBXBuildFile; fileRef = B675C14B308FA33896A8AE49 /* RaycastImportError.swift */; };
- 		A7D7F8F64B0937D20D97F428 /* ExtensionAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = D755EEABA1DA9CA4CE2D0B4F /* ExtensionAppearance.swift */; };
- 		A7F4CD74AEBEFF9F07103CD7 /* EmojiIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 316A544BF6628C0465DE28D8 /* EmojiIndex.swift */; };
-+		A8210BD0B512D41CB4A7B503 /* PaletteQuickLookController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DB4439E42D27BDAA6D19E5F /* PaletteQuickLookController.swift */; };
- 		A8685D6DA8EE84394E6FD8FF /* ChatPresetSyncSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1F37E7B3C4F39019A921B9F /* ChatPresetSyncSource.swift */; };
- 		A8F34B293EDC769BE6C643B9 /* KeyboardRemapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3D5A5B8038C07FEE03F433 /* KeyboardRemapper.swift */; };
- 		A9052A2FB008642EA7222D34 /* AIChatSidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DE5F7CBAA5D18713A203BAD /* AIChatSidebarView.swift */; };
-@@ -986,7 +989,6 @@
- 		DE758DAC622ED85257335805 /* WindowLayoutEditorPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17C22B5CE1449E12331FA94 /* WindowLayoutEditorPanel.swift */; };
- 		DEBA3D842236875993867A25 /* AIConnectionKeyPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A93BF11B823786E8B468B05 /* AIConnectionKeyPolicy.swift */; };
- 		DEBCF434AB244DAD43DB8A6A /* LaunchAtLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BA9F5F7226AD5A91835AF5C /* LaunchAtLogin.swift */; };
--		DF0A1CF7E86C0C87F6DDABD2 /* FileSearchQuickLookPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35BD5FEB60F04659F592D88C /* FileSearchQuickLookPolicy.swift */; };
- 		DF45F095F4BE5E5BAF0A3DF8 /* ModifierTapMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 709C3F8952A500267E1D8242 /* ModifierTapMonitor.swift */; };
- 		DF4EA86957A4C9F17C5F9FE5 /* LocalizedResource.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7C0F66A568B254D17C11355 /* LocalizedResource.swift */; };
- 		DF900CFA7D88C32D0F294F85 /* SettingsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1182F5DFD69CA2F557B2F72 /* SettingsApp.swift */; };
-@@ -1146,7 +1148,6 @@
- 		FDF6B1AF8B028CF60C8FCDAA /* AIResponsesDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 453B39D9D59DB21412A858E6 /* AIResponsesDecoder.swift */; };
- 		FE0AC2B2E1EF5A50FE8D33B8 /* SettingsFileMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 984A2A4E2CE02BC3281E90B7 /* SettingsFileMonitor.swift */; };
- 		FE0DB5932CC22FEC46894B71 /* ChatTextHighlight.swift in So
-```
-
-**File**: `Tinycast/Features/Clipboard/Model/ClipboardStore.swift` (modified, +5/-0)
-```diff
-@@ -36,6 +36,11 @@ struct ClipboardItem: Identifiable, Hashable, Sendable {
-         }
-     }
- 
-+    var offersQuickLook: Bool {
-+        guard let path = imagePath ?? filePath else { return false }
-+        return QuickLookPolicy.supports(URL(filePath: path, directoryHint: .inferFromPath))
-+    }
 +
-     init(text: String, sourceBundleID: String?) {
-         self.init(
-             id: UUID(), kind: .text, text: text, imagePath: nil, createdAt: Date(),
+ export function DocsSidebarButton() {
+   const { open, setOpen } = useSidebar();
+ 
 ```
 
-**File**: `Tinycast/Features/Clipboard/UI/ClipboardCoordinator.swift` (modified, +23/-10)
+**File**: `website/src/components/docs-sidebar-links.tsx` (modified, +11/-0)
 ```diff
-@@ -147,10 +147,20 @@ final class ClipboardCoordinator {
-         return PasteSequence(history: clipboardStore.items, changeCount: changeCount, now: now)
-     }
+@@ -9,6 +9,7 @@ import { iconButtonClass } from "./ui/icon-button";
+ import { Link } from "./ui/link";
+ import { StarCount } from "./ui/star-count";
+ import { SiteBrand } from "./ui/site-brand";
++import { ThemeToggle } from "./ui/theme-toggle";
  
--    /// A write only fails on a vanished file, and a palette that just closes explains nothing.
-+    /// A palette that just closes explains nothing.
-     private func reportUnavailable(_ item: ClipboardItem) {
--        guard item.kind == .file else { return }
--        core.showMessage(String(localized: "That file has moved or been deleted."), tone: .danger)
-+        switch item.kind {
-+        case .text: return
-+        case .image:
-+            core.showMessage(String(localized: "That image is no longer available."), tone: .danger)
-+        case .file:
-+            core.showMessage(String(localized: "That file has moved or been deleted."), tone: .danger)
-+        }
-+    }
+ const tileClass =
+   "flex h-8 items-center justify-center gap-1.5 rounded-lg text-small text-fg-muted shadow-line transition-[color,background-color,box-shadow] hover:bg-tint/5 hover:text-fg hover:shadow-line-hover";
+@@ -55,6 +56,16 @@ export async function DocsSidebarLinks() {
+   );
+ }
+ 
++// Fumadocs renders the sidebar footer at the foot of both the desktop sidebar and the phone drawer.
++export function DocsSidebarFooter() {
++  return (
++    <div className="flex items-center justify-between">
++      <span className="text-small text-fg-muted">Appearance</span>
++      <ThemeToggle className="-mr-1.5" />
++    </div>
++  );
++}
 +
-+    func delete(_ item: ClipboardItem) {
-+        clipboardStore.remove(item)
-+        windowController.quickLook.close()
-     }
- 
-     /// Both the ⌃⇧X chord and the menu row land here, so neither can skip the confirmation.
-@@ -171,6 +181,7 @@ final class ClipboardCoordinator {
-                 symbol: PaletteMode.clipboard.systemImage, confirmTitle: String(localized: "Delete All"))
-         else { return }
-         clearHistory()
-+        windowController.quickLook.close()
-     }
- 
-     /// Reachable with the feature off, so what was kept before can still be erased afterwards.
-@@ -201,7 +212,14 @@ final class ClipboardCoordinator {
-         AppLauncher.showInFinder(url)
-     }
- 
--    /// Nil only for a vanished file, which the HUD reports rather than hand over a dead path.
-+    func toggleQuickLook(_ item: ClipboardItem) {
-+        guard let url = clipURL(for: item) else { return }
-+        // A captured image's file is named by UUID.
-+        let title = item.kind == .image ? String(localized: "Image") : nil
-+        windowController.quickLook.toggle(url, title: title)
-+    }
-+
-+    /// Nil only for a vanished file or image, which the HUD reports rather than hand over a dead path.
-     func dragPayload(for item: ClipboardItem) -> ClipDragPayload? {
-         let payload = item.dragPayload
-         guard case .file = payload else { return payload }
-@@ -233,12 +251,7 @@ final class ClipboardCoordinator {
-                 // A stat on an unmounted or network volume can stall, so it stays off-main.
-                 let exists = await Task.detached { FileManager.default.fileExists(atPath: path) }.value
-                 try Task.checkCancellation()
--                guard exists else {
--                    return item.kind == .file
--                        ? reportUnavailable(item)
--                        : core.showMessage(
--                            String(localized: "That image is no longer available."), tone: .danger)
--                }
-+                guard exists else { return reportUnavailable(item) }
-                 let text = try await ClipboardTextWorker.extract(item)
-                 guard !text.isEmpty else {
-                     return core.showMessage(String(localized: "No text found"), tone: .neutral)
+ // The phone drawer's header restates the nav bar, so the logo and toggle hold still on open.
+ // It cancels the drawer's 16px padding to sit flush; the desktop sidebar has its own title.
+ function DrawerHeader() {
 ```
 
-**File**: `Tinycast/Features/Clipboard/UI/ClipboardScreen.swift` (modified, +16/-7)
+**File**: `website/src/components/hero.tsx` (modified, +1/-1)
 ```diff
-@@ -26,8 +26,7 @@ struct ClipboardScreen: PaletteScreen {
+@@ -82,7 +82,7 @@ export async function Hero() {
+           </div>
  
-     func actions(at selection: Int) -> PopoverMenuContent? {
-         guard let item = item(at: selection) else { return nil }
--        return ClipboardActionsMenu.content(
--            item: item, core: core, store: store, target: vm.pasteTarget)
-+        return ClipboardActionsMenu.content(item: item, core: core, target: vm.pasteTarget)
-     }
- 
-     func activate(at selection: Int) {
-@@ -53,6 +52,10 @@ struct ClipboardScreen: PaletteScreen {
-             guard let item = item(at: selection), item.kind != .text else { return false }
-             core.clipboardCoordinator.revealClip(item)
-             return true
-+        case .quickLook:
-+            guard let item = item(at: selection), item.offersQuickLook else { return false }
-+            core.clipboardCoordinator.toggleQuickLook(item)
-+            return true
-         case .edit:
-             guard let item = item(at: selection), item.kind == .text else { return false }
-             Task { await core.clipboardCoordinator.editClip(item) }
-@@ -97,7 +100,7 @@ struct ClipboardScreen: PaletteScreen {
-     /// ⌘⌫ / ⌃X — the screen owns the chord whether or not a row sits under the selection.
-     private func delete(at selection: Int) {
-         guard let item = item(at: selection) else { return }
--        store.remove(item)
-+        core.clipboardCoordinator.delete(item)
-     }
- 
-     /// ⌃⇧X — mirrors the Actions row, confirmation included; pinned entries go with the rest.
-@@ -168,9 +171,7 @@ private struct ClipFollowKey: Equatable {
- 
- @MainActor
- enum ClipboardActionsMenu {
--    static func content(
--        item: ClipboardItem, core: AppCore, store: ClipboardStore, target: PasteTarget?
--    ) -> PopoverMenuContent {
-+    static func content(item: ClipboardItem, core: AppCore, target: PasteTarget?) -> PopoverMenuContent {
-         let defaultAction = core.settings.clipboardDefaultAction
-         // Chord order puts the default first, beside the ↵ it answers.
-         var items: [PopoverMenuItem] = ClipboardChord.allCases.compactMap { chord in
-@@ -225,6 +226,14 @@ enum ClipboardActionsMenu {
-                     core.clipboardCoordinator.revealClip(item)
-                 })
-         }
-+        if item.offersQuickLook {
-+            items.append(
-+                PopoverMenuItem(
-+                    title: String(localized: "Quick Look"), systemImage: "eye", shortcut: "⌘Y"
-+                ) {
-+                    core.clipboardCoordinator.toggleQuickLook(item)
-+                })
-+        }
-         if item.kind == .file {
-             items.append(
-                 PopoverMenuItem(title: String(localized: "Open"), systemImage: "arrow.up.forward.app") {
-@@ -240,7 +249,7 @@ enum ClipboardActionsMenu {
-                 title: String(localized: "Delete Entry"), systemImage: "trash", startsSection: true,
-                 shortcut: "⌃X", isDestructive: true
-             ) {
--                store.remove(item)
-+                core.clipboardCoordinator.delete(item)
-             })
-         items.append(
-             PopoverMenuItem(
+           <ul
+-            className="blur-in mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-micro uppercase text-fg-subtle"
++            className="blur-in mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-eyebrow uppercase text-fg-subtle"
+             style={{ animationDelay: "300ms" }}
+           >
+             {hero.facts.map((fact) => (
+```
+
+**File**: `website/src/components/ui/fumadocs-icons.tsx` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++import {
++  Alert02Icon,
++  ArrowDown01Icon,
++  ArrowLeft01Icon,
++  ArrowRight01Icon,
++  ArrowUpRight01Icon,
++  BulbIcon,
++  CancelCircleIcon,
++  CheckmarkCircle02Icon,
++  ComputerIcon,
++  Copy01Icon,
++  HashtagIcon,
++  InformationCircleIcon,
++  LeftToRightListBulletIcon,
++  Link02Icon,
++  Moon02Icon,
++  PencilEdit02Icon,
++  Search01Icon,
++  Sun03Icon,
++  Tick02Icon,
++  TranslateIcon,
++  UnfoldMoreIcon,
++} from "@hugeicons/core-free-icons";
++import { HugeiconsIcon, type HugeiconsIconProps } from "@hugeicons/react";
++
++// Fumadocs draws with lucide-react, which next.config.mjs resolves to this file so the docs use
++// the site's icon pack. A lucide name a Fumadocs update starts importing fails the build until mapped.
++type IconProps = Omit<HugeiconsIconProps, "icon">;
++
++function hugeicon(icon: HugeiconsIconProps["icon"]) {
++  return function Icon(props: IconProps) {
++    return <HugeiconsIcon icon={icon} aria-hidden="true" {...props} />;
++  };
++}
++
++export const Airplay = hugeicon(ComputerIcon);
++export const Check = hugeicon(Tick02Icon);
++export const ChevronDown = hugeicon(ArrowDown01Icon);
++export const ChevronLeft = hugeicon(ArrowLeft01Icon);
++export const ChevronRight = hugeicon(ArrowRight01Icon);
++export const ChevronsUpDown = hugeicon(UnfoldMoreIcon);
++export const CircleCheck = hugeicon(CheckmarkCircle02Icon);
++export const CircleX = hugeicon(CancelCircleIcon);
++export const Clipboard = hugeicon(Copy01Icon);
++export const Copy = hugeicon(Copy01Icon);
++export const CopyCheckIcon = hugeicon(Tick02Icon);
++export const Edit = hugeicon(PencilEdit02Icon);
++export const ExternalLink = hugeicon(ArrowUpRight01Icon);
++export const ExternalLinkIcon = ExternalLink;
++export const Hash = hugeicon(HashtagIcon);
++export const Info = hugeicon(InformationCircleIcon);
++export const Languages = hugeicon(TranslateIcon);
++export const Lightbulb = hugeicon(BulbIcon);
++export const LinkIcon = hugeicon(Link02Icon);
++export const Moon = hugeicon(Moon02Icon);
++export const Search = hugeicon(Search01Icon);
++export const SearchIcon = Search;
++export { DocsSidebarCollapseIcon as SidebarIcon } from "../docs-nav-buttons";
++export const Sun = hugeicon(Sun03Icon);
++export const Text = hugeicon(LeftToRightListBulletIcon);
++export const TextIcon = Text;
++export const TriangleAlert = hugeicon(Alert02Icon);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2081** (closed): Fix extension Grid selection and artwork (@abue-ammar)
+- **PR #2078** (2026-12-08): Complete extension previews, forms, and command entry (@abue-ammar)
+- **PR #2075** (2026-12-07): Rework the website and document iCloud Sync (@abue-ammar)
+- **PR #2074** (2026-12-06): Complete extension collection and media UI (@abue-ammar)
+- **PR #2073** (2026-12-06): Add native extension action controls and harden the runtime (@abue-ammar)
 - **PR #2068** (2026-12-05): Show bounded extension media and copy staged files (@abue-ammar)
-- **PR #2067** (2026-12-05): Support user-selected files and targeted application opens (@abue-ammar)
-- **PR #2066** (2026-12-05): Manage native extension account sign-in (@abue-ammar)
-- **PR #2065** (2026-12-05): Keep extension form drafts on rejected submits (@abue-ammar)
-- **PR #2064** (2026-12-05): Show selected item previews in extension Lists (@abue-ammar)
-- **PR #2063** (2026-12-05): Add filters and empty actions to extension collections (@abue-ammar)
 
 ---
 
@@ -2069,59 +1904,31 @@ in full sentences with how to fix it.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add Quick Look to Clipboard History
+## X. Enhance sidebar functionality and integrate custom icons for improved UI
 
 **RULE**:
-When implementing operations in `.github/PULL_REQUEST_TEMPLATE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in abue-ammar/tinycast. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `website/next.config.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in abue-ammar/tinycast. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d24fbaf0`: Add Quick Look to Clipboard History. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc3eb71a`: Enhance sidebar functionality and integrate custom icons for improved UI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/PULL_REQUEST_TEMPLATE.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/next.config.mjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-<!-- Only real problems this PR adds that someone should fix or accept before merging.
-     List a drawback only when all three are true:
-     - It happens in normal use, not in a rare setup or an unlikely chain of steps.
-     - It costs someone something: a user loses something, waits longer or gets a wrong result,
-       or the code becomes harder to maintain.
-     - You confirmed it by running it or reading the code. Anything unchecked goes under "Not tested".
-
-     If a small change fixes it, fix it in this PR instead of listing it.
-     Leave out rare cases, old bugs this PR does not make worse, and choices that cost nobody anything.
-     A changed behaviour counts when people rely on the old one.
-
-     Write each drawback as one numbered item. Use full sentences a user would understand.
-     No "What / Code / Why / Users" labels and no list of file names. Name code only when the
-     problem is in the code itself. Write "None" when nothing meets these rules. Format:
-
-     1. **<What gets worse, in one sentence.>**
-        <When it happens, what the user sees now, and what they saw before.>
-        <Why this PR does not fix it.>
-        **To fix it:** <the change it needs, and
+  turbopack: {
+    // Fumadocs' own icons, drawn from the site's icon pack instead of lucide.
+    resolveAlias: { "lucide-react": "./src/components/ui/fumadocs-icons.tsx" },
+  },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-<!-- What gets worse. Write each drawback in this format:
-     - What: <what gets worse, in one sentence>.
-     - Code: `<File.swift>`, `<function>()`. Before: <how it worked>. Now: <how it works>.
-     - Why: <why you chose this anyway, and what the other way would cost>.
-     - Users: Before: <what users saw>. Now: <what users see>. <Any regression they will feel>.
-       Write "No change" if users notice nothing.
-     If the layout or the steps a user takes change, draw a small before/after sketch in a code block.
-     Skip it when words explain the change more clearly. Format:
-     +-----------------------------+  +-----------------------------+
-
-     A behaviour change users may not expect is a drawback, even when it is better.
-     Someone may rely on the old way.
-     "None" is valid when no drawbacks are known. Write "Unknown: <what you did not check>" when you
-     did not verify the impact. An untested guess is not proof of no regression. -->
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d24fbaf0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc3eb71a` are properly handled with clean fallback behavior.

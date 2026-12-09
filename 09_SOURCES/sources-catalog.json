@@ -2783,10 +2783,10 @@
     "repository": "cachix/devenv",
     "platform": "github",
     "sourceUrl": "https://github.com/cachix/devenv",
-    "sourceVersion": "10658d8a",
+    "sourceVersion": "f8f65b8f",
     "license": "Apache-2.0",
-    "contentHash": "bfffc86c34773c404b00aa85f1342a3205b7bd4866a5d1c18af4f8d04001966d",
-    "lastHarvestedAt": "2026-12-07T18:35:36.925Z",
+    "contentHash": "d580005853e2b95d69efbb33dc15c5632e6fb596daf239188c316731e6e2d040",
+    "lastHarvestedAt": "2026-12-09T07:35:09.840Z",
     "learningId": "learn-github-cachix-devenv"
   },
   "pubkey-rxdb": {
@@ -12925,8 +12925,8 @@
     "sourceUrl": "https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap",
     "sourceVersion": "hf-akhaliq-minimax-h3-image-character-swap",
     "license": "Open-Source",
-    "contentHash": "98a1c3f26a6ccd99cbe161219899dc3ec1fe0c4ba6b85e93a0bd006ffa65e450",
-    "lastHarvestedAt": "2026-12-04T18:25:09.945Z",
+    "contentHash": "92dfd80660609ee4a89afc60a33d084da243e501ea142745627b6e92da69ad87",
+    "lastHarvestedAt": "2026-12-09T07:35:06.474Z",
     "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap"
   },
   "hf-inworld-voice-isolator": {
@@ -13183,10 +13183,10 @@
     "repository": "abue-ammar/tinycast",
     "platform": "github",
     "sourceUrl": "https://github.com/abue-ammar/tinycast",
-    "sourceVersion": "01d99266",
+    "sourceVersion": "fc3eb71a",
     "license": "NOASSERTION",
-    "contentHash": "50c96f559e62e8b23489416329bf8ac2cc318671b93fa7c9096749a466420ffd",
-    "lastHarvestedAt": "2026-12-06T06:10:33.712Z",
+    "contentHash": "24f3552b2ec9f5fcd53f08bc28d468106c2bdf24554b886b27e0930b3cc148ac",
+    "lastHarvestedAt": "2026-12-09T07:35:13.502Z",
     "learningId": "learn-github-abue-ammar-tinycast"
   },
   "baarai-artex": {
@@ -14063,10 +14063,10 @@
     "repository": "datalevin/datalevin",
     "platform": "github",
     "sourceUrl": "https://github.com/datalevin/datalevin",
-    "sourceVersion": "9395199e",
+    "sourceVersion": "b0762925",
     "license": "EPL-2.0",
-    "contentHash": "c5a70a8dfc8d750c8b8624fdfadab230ccc6b9eccfe2c8d92ca14697b51200b5",
-    "lastHarvestedAt": "2026-12-08T05:57:56.406Z",
+    "contentHash": "6105b3c5a4626a0f0b0a7ce712d8fab9e5b45693eaecf1fbbd6e2907a891aa1d",
+    "lastHarvestedAt": "2026-12-09T07:35:21.893Z",
     "learningId": "learn-github-datalevin-datalevin"
   },
   "hf-google-medgemma-2-26b-a4b-it": {

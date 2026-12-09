@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T07:24:37.593Z",
-  "total_cycles_completed": 16463,
-  "total_learnings_persisted": 16463,
-  "total_rules_promoted": 14165,
+  "last_updated": "2026-12-09T07:35:21.900Z",
+  "total_cycles_completed": 16467,
+  "total_learnings_persisted": 16467,
+  "total_rules_promoted": 14168,
   "history": [
-    {
-      "timestamp": "2026-12-08T18:47:24.740Z",
-      "repository": "sigstore/cosign",
-      "learningId": "learn-github-sigstore-cosign",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T18:47:27.271Z",
-      "repository": "neuron-core/neuron-ai",
-      "learningId": "learn-github-neuron-core-neuron-ai",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T19:03:13.773Z",
-      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T19:03:27.633Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T19:03:30.269Z",
       "repository": "matrixorigin/matrixone",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-09T07:24:37.593Z",
       "repository": "apache/pinot",
       "learningId": "learn-github-apache-pinot",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T07:35:06.481Z",
+      "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
+      "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T07:35:09.846Z",
+      "repository": "cachix/devenv",
+      "learningId": "learn-github-cachix-devenv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T07:35:13.508Z",
+      "repository": "abue-ammar/tinycast",
+      "learningId": "learn-github-abue-ammar-tinycast",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T07:35:21.900Z",
+      "repository": "datalevin/datalevin",
+      "learningId": "learn-github-datalevin-datalevin",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

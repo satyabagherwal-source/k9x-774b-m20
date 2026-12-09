@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T07:24:37.598Z",
+  "last_updated": "2026-12-09T07:35:21.903Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4311,14 +4311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cachix-devenv",
-      "content_hash": "bfffc86c34773c404b00aa85f1342a3205b7bd4866a5d1c18af4f8d04001966d",
-      "verified_at": "2026-12-07T18:35:36.937Z",
+      "content_hash": "d580005853e2b95d69efbb33dc15c5632e6fb596daf239188c316731e6e2d040",
+      "verified_at": "2026-12-09T07:35:09.849Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T18:35:36.937Z"
+      "last_updated": "2026-12-09T07:35:09.849Z"
     },
     "pubkey/rxdb": {
       "repository": "pubkey/rxdb",
@@ -19476,14 +19476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
-      "content_hash": "98a1c3f26a6ccd99cbe161219899dc3ec1fe0c4ba6b85e93a0bd006ffa65e450",
-      "verified_at": "2026-12-04T18:25:09.953Z",
+      "content_hash": "92dfd80660609ee4a89afc60a33d084da243e501ea142745627b6e92da69ad87",
+      "verified_at": "2026-12-09T07:35:06.484Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T18:25:09.953Z"
+      "last_updated": "2026-12-09T07:35:06.484Z"
     },
     "inworld/voice-isolator": {
       "repository": "inworld/voice-isolator",
@@ -19896,14 +19896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-abue-ammar-tinycast",
-      "content_hash": "50c96f559e62e8b23489416329bf8ac2cc318671b93fa7c9096749a466420ffd",
-      "verified_at": "2026-12-06T06:10:33.723Z",
+      "content_hash": "24f3552b2ec9f5fcd53f08bc28d468106c2bdf24554b886b27e0930b3cc148ac",
+      "verified_at": "2026-12-09T07:35:13.511Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T06:10:33.723Z"
+      "last_updated": "2026-12-09T07:35:13.511Z"
     },
     "BaaRai/ARTEX": {
       "repository": "BaaRai/ARTEX",
@@ -21261,14 +21261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-datalevin-datalevin",
-      "content_hash": "c5a70a8dfc8d750c8b8624fdfadab230ccc6b9eccfe2c8d92ca14697b51200b5",
-      "verified_at": "2026-12-08T05:57:56.419Z",
+      "content_hash": "6105b3c5a4626a0f0b0a7ce712d8fab9e5b45693eaecf1fbbd6e2907a891aa1d",
+      "verified_at": "2026-12-09T07:35:21.903Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T05:57:56.419Z"
+      "last_updated": "2026-12-09T07:35:21.903Z"
     },
     "google/medgemma-2-26B-A4B-it": {
       "repository": "google/medgemma-2-26B-A4B-it",

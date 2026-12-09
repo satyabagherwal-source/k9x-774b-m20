@@ -17419,3 +17419,7 @@
 | `CYCLE-20261209-HXDS` | `2026-12-09T07:11:25.504Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13076` | Yes (`837b44ab...`) |
 | `CYCLE-20261209-YL8M` | `2026-12-09T07:24:22.918Z` | `HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md` | Yes (`bc6460df...`) |
 | `CYCLE-20261209-YWJW` | `2026-12-09T07:24:37.580Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13077` | Yes (`c349ef58...`) |
+| `CYCLE-20261209-CDT1` | `2026-12-09T07:35:06.469Z` | `akhaliq/MiniMax-H3-Image-Character-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md` | Yes (`92dfd806...`) |
+| `CYCLE-20261209-CGEJ` | `2026-12-09T07:35:09.835Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13078` | Yes (`d5800058...`) |
+| `CYCLE-20261209-CJ89` | `2026-12-09T07:35:13.497Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13079` | Yes (`24f3552b...`) |
+| `CYCLE-20261209-CPPB` | `2026-12-09T07:35:21.887Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13080` | Yes (`6105b3c5...`) |

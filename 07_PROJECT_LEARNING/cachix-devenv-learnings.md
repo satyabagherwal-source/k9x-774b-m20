@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source**: github ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
-> **Source Version**: `10658d8a`  
+> **Source Version**: `f8f65b8f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T18:35:35.090Z  
+> **Timestamp**: 2026-12-09T07:35:08.333Z  
 > **Learning ID**: `learn-github-cachix-devenv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T18:35:34.948Z  
+> **Harvest Timestamp**: 2026-12-09T07:35:08.328Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast, Declarative, Reproducible, and Composable Developer Environments using Nix
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7881 stars
+- **Stars / Engagement**: 7883 stars
 
 ---
 
@@ -380,6 +380,9 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 use walkdir::WalkDir;
 
+// Keep directory scans bounded now that walkdir 3 leaves handles open by default.
+const MAX_OPEN_DIRECTORIES: usize = 10;
+
 /// Represents a file that's being tracked for changes
 #[derive(Debug, Clone)]
 pub struct TrackedFile {
@@ -541,7 +544,11 @@ pub fn compute_directory_hash<P: AsRef<Path>>(path: P) -> CacheResult<Option<Str
     let mut entries = Vec::new();
 
     // Skip the root directory itself, sort by file name for consistent ordering
-    for entry in WalkDir::new(path).min_depth(1).sort_by_file_name() {
+    for entry in WalkDir::new(path)
+        .min_depth(1)
+        .sort_by_file_name()
+        .max_open(MAX_OPEN_DIRECTORIES)
+    {
         match entry {
             Ok(entry) => {
                 let entry_path = entry.path().to_string_lossy().into_owned();
@@ -597,7 +604,11 @@ pub fn compute_directory_content_hash<P: AsRef<Path>>(path: P) -> CacheResult<St
     let mut entries = Vec::new();
 
     // Skip the root directory itself, sort by file name for consistent ordering
-    for entry in WalkDir::new(path).min_depth(1).sort_by_file_name() {
+    for entry in WalkDir::new(path)
+        .min_depth(1)
+        .sort_by_file_name()
+        .max_open(MAX_OPEN_DIRECTORIES)
+    {
         match entry {
             Ok(entry) => {
                 let rel = entry
@@ -652,14 +663,7 @@ mod tests {
         let temp_dir = TempDir::new().unwrap();
         let file_path = temp_dir.path().join("test.txt");
 
-        // Create test file
-        {
-            let mut file = File::create(&file_path).unwrap();
-            file.write_all(b"test content").unwrap();
-        }
-
-        let hash = compute_file_hash(&file_path).unwrap();
-        assert!(!hash.is_empty(
+       
 ```
 
 ### Core Architecture Module: `devenv-cache-core/src/lib.rs`
@@ -1679,11 +1683,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3316** (2026-10-28): **macOS: background process manager becomes unreachable after 3 days, because tmp_cleaner deletes its pid and config files in /tmp**
-  *Symptoms*: ### Describe the bug  When I have `devenv up` running for more than three days on macOS, the CLI loses track of the daemon. `devenv processes down`, `devenv processes restart <name>`, and the rest report:  ``` No process manager is running. Start processes first with `devenv up -d` ```  while every process is still running. `devenv up` then fails, because its ports, such as Postgres’, are still taken. The only way out is to find the `daemon-processes` PID and signal it by hand.   #### Cause  `.devenv/run` points to `/tmp/devenv-<hash>`. The manager writes `processes/native-manager.pid` and `processes/daemon-config.json` there once, at startup, and does not touch them again.  macOS runs `/usr/libexec/tmp_cleaner` nightly (launchd job `com.apple.tmp_cleaner`). It deletes every regular file under `/tmp` whose atime, mtime, and ctime are all older than 3 days:  ```sh find -dx . -fstype local -type f -atime +3 -mtime +3 -ctime +3 -delete ```  Sockets are not regular files, so `native.sock` survives. The pid file and the config do not. In our case the run directory was created on day 0 and both files were gone two weeks later, with the socket still present and the daemon still running.  The job is part of the system and cannot be configured or turned off. PostgreSQL works around the same cleaner by re-touching its socket lock files in `/tmp` every hour.  ### To reproduce  1. On macOS, `devenv up -d` in a project with processes. 2. Wait more than 3 days, or simulate it: `touch -t 20
+- **Issue #3431** (2026-12-08): **Tests failing early on wait_for_port give no verbose reason why they failed**
+  *Symptoms*: **Describe the bug**   I debugged a silently failing test for quite a while until realizing (with some AI help) that it was stuck on a typo in the wait_for_port number and then failed with a timeout.  **To reproduce**  Create an enterTest with `wait_for_port` that waits on a port that never opens.  **Version**  devenv 2.0.6 (aarch64-darwin) 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for reporting this. devenv 2.1.0 added a diagnostic that shows the port number and timeout when `wait_for_port` fails. The report uses 2.0.6, which predates that change. [Fix in 2232bac](https://github.com/cachix/devenv/commit/2232bac693d7db7083d6b4372e149d6c8a0c4a65)  I verified with devenv 2.4.1 on x86_64 Linux that `devenv test` exits with status 1 and prints `Error: Port 65534 did not become available within 1 seconds.` both in the default TUI and with `--no-tui`.  Closing as fixed. If the timeout is still silent on macOS after upgrading the CLI and running `devenv update`, please reply with the version and test output so we can take another look.
 
-- **Issue #3292** (2026-10-19): **Terminal spacing gets offset after running task**
-  *Symptoms*: **Describe the bug** <!-- A clear and concise description of what the bug is. --> I have a task that will often mess up the spacing of my terminal indefinitely after it is killed:  <img width="1112" height="152" alt="Image" src="https://github.com/user-attachments/assets/cb16d4ac-f295-4339-9a25-9300610cf7e3" />  <img width="1134" height="124" alt="Image" src="https://github.com/user-attachments/assets/4ef8c1dd-c235-4d4e-895a-fa3567485219" />  The only way I know to fix it once this happens is to start a new terminal session.  **To reproduce** <!-- Please provide a Short, Self Contained, Correct (Compilable), Example: https://sscce.org The best way is to create a gist with `devenv.nix`, `devenv.yaml`, and optionally `devenv.lock`.  Create gist here: https://gist.github.com/  Make sure to include full logs and what you expected to happen. -->  This is an abridged version of the devenv.nix I'm using: ``` { pkgs, lib, config, inputs, ... }:  {   tasks = {     "tests:cypress" = {       exec = ''         SPEC=$(printf '%s' "$DEVENV_TASK_INPUT" | jq -r '.spec')         FILE=$(find ./cypress/component -iname "*$SPEC*" | head)          npx cypress run --env fileConfig=staging --component --headed --no-exit --spec $FILE       '';     };      # Doesn't always happen automatically for some reason.     "utils:killCypress" = {       exec = ''         kill -9 $(lsof -t -c /^Cypress$/) &> /dev/null       '';        after = [         "tests:cypress"       ];     };   }; } ```  **Version** <!-
+- **Issue #3430** (2026-12-08): **zsh auto-activation: devenv shell gets no terminal when the hook runs while stdio is redirected (e.g. Powerlevel10k instant prompt)**
+  *Symptoms*: **Describe the bug**  With zsh auto-activation (`eval "$(devenv hook zsh)"`) and [Powerlevel10k instant prompt](https://github.com/romkatv/powerlevel10k#instant-prompt) enabled, opening a new terminal tab whose working directory is already inside a devenv project gives a devenv shell that shows no command output. Typing still works and Enter moves to a new line, but `echo hello`, `git status` and so on print nothing. Exiting the devenv shell with Ctrl+D gives back a working parent shell. `cd`-ing into the project from an already open shell works fine.  I haven't experienced this incompatibility with any other tools, and since Powerlevel10k is fairly popular, I'm posting this as bug here (with a workaround for others experiencing the same problem), but I understand if you decide to close this because it's a unsupported use case.  **To reproduce**  Minimal, without Powerlevel10k. This `.zshrc` does what instant prompt does: it points stdio away from the terminal during startup and restores it in a precmd function at the first prompt.  ```zsh # /tmp/zdot/.zshrc exec {fd0}<&0 {fd1}>&1 {fd2}>&2 </dev/null >/tmp/startup-output.log 2>&1 restore_stdio() {   exec 0<&$fd0 1>&$fd1 2>&$fd2   precmd_functions=(${precmd_functions:#restore_stdio}) } precmd_functions+=(restore_stdio)  eval "$(devenv hook zsh)" ```  1. `cd` into a trusted devenv project. 2. Start a new shell there: `ZDOTDIR=/tmp/zdot zsh -i`. 3. Once the devenv shell is up, run `echo hello`. Nothing is printed. The output is 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1700,787 +1706,272 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43c7caba` (2026-12-07)
-**Commit Message**: fix(secretspec): bind as_path secrets to process lifetimes (#3247)
+### Incident Patch 1: `6c757a7d` (2026-12-08)
+**Commit Message**: languages.haskell: strip date suffixes from GHC versions for HLS (#3421)
 
-Keep SecretSpec as_path files readable across shell exports, direnv reloads,
-and exec on Linux and macOS. Use file-lease 0.2.1 for memory-backed storage
-and automatic cleanup when the consuming process exits.
+GHC now publishes date-suffixed patch releases, and nixos-26.11 ships
+one (9.12.4.20261102) as its default compiler. devenv derives the
+Haskell Language Server's supportedGhcVersions by stripping dots from
+the GHC version, producing 912420261102 - a value HLS's version enum
+rejects, failing devenv evaluation with:
 
-Transfer lease ownership before detached process tasks start and wait for
-the launch marker in the process-attachment fixture.
+    error: each element in supportedGhcVersions must be one of [...]
+    but is: [ "912420261102" ]
 
-The SecretSpec and process-startup fixtures passed on all three platforms.
-The focused macOS process-attachment rerun passed at 5db0b696.
+HLS keys its compilers on the base release version, so drop version
+components after the third: a date-suffixed patch release maps to the
+identifier its base release uses (9.12.4.20261102 -> 9124), while
+shorter versions (9.6.7 -> 967, 9.12 -> 912) are unchanged.
+
+Co-authored-by: Zev Isert <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +6/-0)
+```diff
+@@ -15,6 +15,12 @@
+ 
+ ### Bug Fixes
+ 
++- Fixed `languages.haskell` failing to evaluate on nixpkgs channels that
++  ship date-suffixed GHC patch releases (nixos-26.11's `9.12.4.20261102`).
++  The Haskell Language Server's `supportedGhcVersions` now receives the
++  base release identifier (`9124`) instead of the dots-stripped full
++  version (`912420261102`), which the language server's version enum
++  rejects.
+ - Fixed nested input overrides in `devenv.yaml` being silently ignored below the first level ([#3378](https://github.com/cachix/devenv/issues/3378)).
+ - Fixed terminal replies arriving out of order in `devenv shell`, which could break color detection in commands such as `gh`.
+ - On macOS, `devenv shell` rescans watched files after FSEvents drops notifications without restarting the event stream ([#3403](https://github.com/cachix/devenv/issues/3403)).
+```
+
+**File**: `src/modules/languages/haskell.nix` (modified, +11/-2)
+```diff
+@@ -12,8 +12,17 @@ let
+     makeWrapper ${cfg.stack.package}/bin/stack $out/bin/stack \
+       ${lib.concatMapStringsSep " \\\n      " (arg: "--add-flags \"${arg}\"") cfg.stack.args}
+   '';
+-  # ghc.version with removed dots
+-  ghcVersion = lib.replaceStrings [ "." ] [ "" ] cfg.package.version;
++  # HLS keys its compilers on the base release version, but GHC now publishes
++  # date-suffixed patch releases (9.12.4.20261102 ships in nixos-26.11).
++  # Stripping dots alone yields "912420261102", which haskell-language-server's
++  # supportedGhcVersions enum rejects. Drop version components after the third
++  # so a date-suffixed patch release maps to the identifier its base release
++  # uses (9.12.4.20261102 -> 9124); shorter versions (9.6.7 -> 967,
++  # 9.12 -> 912) are unchanged.
++  ghcVersion = let
++    parts = lib.splitVersion cfg.package.version;
++    base = lib.take (if lib.length parts > 3 then 3 else lib.length parts) parts;
++  in lib.concatStrings base;
+ in
+ {
+   imports = [
+```
+
+---
+
+### Incident Patch 2: `8df36949` (2026-12-08)
+**Commit Message**: fix(hook): restore terminal I/O for zsh auto-activation (#3434)
+
+Use zsh’s terminal device for the spawned devenv shell when startup hooks temporarily redirect the standard streams. Add an isolated PTY regression test for the first prompt.
+
+Fixes #3430.
 
 Assisted by Codex.
 
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -55,6 +55,8 @@
- - Fixed auto-activation waiting for the next prompt when you `cd` from one devenv project directly into another, so you had to press Enter before the second project's shell started. It now starts right away ([#3129](https://github.com/cachix/devenv/issues/3129)).
- - `devenv up` and `devenv test` no longer run the prerequisites of a process with `start.enable = false`. They now run when that process is started, or when an enabled process depends on it ([#3272](https://github.com/cachix/devenv/issues/3272)).
- - Fixed `languages.javascript.npm.install.enable` corrupting `node_modules` when several shells start at once. Concurrent shells now wait for one npm install to finish instead of running their own.
-+- Project SecretSpec `as_path` values now use SecretSpec-owned memory-backed files on Linux and macOS, released when the consumer exits, including after `SIGKILL`. Shells, commands, direnv and `print-dev-env` manage their leases automatically without additional configuration. On macOS, repeated exports from the same shell reuse RAM volumes, and an independent guardian cleans up after a keeper crash, with recovery on the next lease if both helpers are killed. Unsupported platforms return an error.
-+- Fixed the process proxy crashing while accepting connections with newer versions of Tokio.
+@@ -15,6 +15,7 @@
  
- ## 2.4.0 (2026-09-24)
+ ### Bug Fixes
  
++- Fixed zsh auto-activation opening a devenv shell with no visible output when prompt initialization redirects terminal I/O, as with Powerlevel10k instant prompt ([#3430](https://github.com/cachix/devenv/issues/3430)).
+ - Fixed `languages.haskell` failing to evaluate on nixpkgs channels that
+   ship date-suffixed GHC patch releases (nixos-26.11's `9.12.4.20261102`).
+   The Haskell Language Server's `supportedGhcVersions` now receives the
 ```
 
-**File**: `Cargo.lock` (modified, +177/-392)
+**File**: `devenv/hooks/hook.posix.sh` (modified, +11/-1)
 ```diff
-@@ -197,6 +197,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75"
- dependencies = [
-  "cfg-if",
-+ "const-random",
-  "getrandom 0.3.4",
-  "once_cell",
-  "version_check",
-@@ -298,7 +299,7 @@ version = "1.1.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
- dependencies = [
-- "windows-sys 0.60.2",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -309,7 +310,7 @@ checksum = "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
- dependencies = [
-  "anstyle",
-  "once_cell_polyfill",
-- "windows-sys 0.60.2",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -905,23 +906,17 @@ dependencies = [
-  "aws-smithy-async",
-  "aws-smithy-runtime-api",
-  "aws-smithy-types",
-- "h2 0.3.27",
-- "h2 0.4.15",
-- "http 0.2.12",
-+ "h2",
-  "http 1.4.2",
-- "http-body 0.4.6",
-- "hyper 0.14.32",
-- "hyper 1.10.1",
-- "hyper-rustls 0.24.2",
-- "hyper-rustls 0.27.9",
-+ "hyper",
-+ "hyper-rustls",
-  "hyper-util",
-  "pin-project-lite",
-- "rustls 0.21.12",
-- "rustls 0.23.41",
-+ "rustls",
-  "rustls-native-certs",
-  "rustls-pki-types",
-  "tokio",
-- "tokio-rustls 0.26.4",
-+ "tokio-rustls",
-  "tower",
-  "tracing",
- ]
-@@ -1085,7 +1080,7 @@ dependencies = [
-  "http 1.4.2",
-  "http-body 1.0.1",
-  "http-body-util",
-- "hyper 1.10.1",
-+ "hyper",
-  "hyper-util",
-  "itoa",
-  "matchit",
-@@ -1179,9 +1174,9 @@ dependencies = [
- 
- [[package]]
- name = "azure_security_keyvault_secrets"
--version = "1.0.0"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e96b370d75ebb8807cc1ccfc6fe647b1e61e13052cba2e800b95f0cf0bd27d9a"
-+checksum = "a344d7c923ea305fa36bdad4d36c54e7c6fb806077430efcafb19ee40ed7b786"
- dependencies = [
-  "async-lock",
-  "async-trait",
-@@ -1668,34 +1663,6 @@ dependencies = [
-  "nom 7.1.3",
- ]
- 
--[[package]]
--name = "cf-rustracing"
--version = "1.2.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "93f85c3824e4191621dec0551e3cef3d511f329da9a8990bf3e450a85651d97e"
--dependencies = [
-- "backtrace",
-- "rand 0.8.6",
-- "tokio",
-- "trackable",
--]
--
--[[package]]
--name = "cf-rustracing-jaeger"
--version = "1.2.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a6a5f80d44c257c3300a7f45ada676c211e64bbbac591bbec19344a8f61fbcab"
--dependencies = [
-- "cf-rustracing",
-- "hostname",
-- "local-ip-address",
-- "percent-encoding",
-- "rand 0.9.4",
-- "thrift_codec",
-- "tokio",
-- "trackable",
--]
--
- [[package]]
- name = "cfb-mode"
- version = "0.8.2"
-@@ -2439,10 +2406,10 @@ dependencies = [
- ]
- 
- [[package]]
--name = "daemonize"
--version = "0.5.0"
-+name = "daemonix"
-+version = "0.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ab8bfdaacb3c887a54d41bdf48d3af8873b3f5566469f8ba21b92057509f116e"
-+checksum = "f0b747381562a10fd2104e9333ad72fe5158d79de81b64426fc9e229c6d3fb38"
- dependencies = [
-  "libc",
- ]
-@@ -2525,6 +2492,19 @@ dependencies = [
-  "syn 2.0.118",
- ]
- 
-+[[package]]
-+name = "dashmap"
-+version = "5.5.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "978747c1d849a7d2ee5e8adc0159961c48fb7e5db2f06af6723b80123bb53856"
-+dependencies = [
-+ "cfg-if",
-+ "hashbrown 0.14.5",
-+ "lock_api",
-+ "once_cell",
-+ "parking_lot_core",
-+]
-+
- [[package]]
- name = "data-encoding"
- version = "2.11.0"
-@@ -2745,6 +2725,7 @@ dependencies = [
-  "dialoguer",
-  "etcetera",
-  "fd-lock",
-+ "file-lease",
-  "futures",
-  "hostname",
-  "include_dir",
-@@ -2855,7 +2836,7 @@ dependencies = [
-  "serde_norway",
-  "serde_repr",
-  "sha2 0.11.0",
-- "socket2 0.6.4",
-+ "socket2",
-  "tempfile",
-  "thiserror 2.0.18",
-  "tokio",
-@@ -2973,7 +2954,7 @@ dependencies = [
-  "serde_json",
-  "signal-hook 0.4.4",
-  "signal-hook-tokio",
-- "socket2 0.6.4",
-+ "socket2",
-  "tempfile",
-  "tokio",
-  "tokio-util",
-@@ -2997,7 +2978,7 @@ dependencies = [
-  "pingora-proxy",
-  "serde",
-  "serde_json",
-- "socket2 0.6.4",
-+ "socket2",
-  "tempfile",
-  "whoami",
- ]
-@@ -3225,7 +3206,7 @@ dependencies = [
-  "libc",
-  "option-ext",
-  "redox_users",
-- "windows-sys 0.59.0",
-+ "windows-sys 0.60.2",
- ]
- 
- [[package]]
-@@ -3552,7 +3533,7 @@ checksum = "0ce92ff622d6dadf7349484f42c93271a0d49b7cc4d466a936405bacbe10aa78"
- dependencies = [
-  "cfg-if",
-  "rustix 1.1.4",
-- "windows-sys 0.59.0",
-+ "windows-sys 0.52.0",
- ]
- 
- [[package]]
-@@ -3574,9 +3555,9 @@ checksum = "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d"
- 
- [[package]]
- name = "file-lease"
--version = "0.2.0"
-+version = "0.2.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "42c7b104a34bde65ef60a8906d4b3477cdcca268c94d108a79c4d4cc48bbddd4"
-+checksum = "b058cc71c5c89bd310235cbf5943df4c725d183fc1ef0fc16002daf738542bd7"
- dependencies = [
-  "core-foundation 0.10.1",
-  "libc",
-@@ -3696,6 +3677,18 @@ dependencies = [
-  "spin",
- ]
- 
-+[[package]]
-+name = "flurry"
-+version = "0.5.2"
-+source = "reg
-```
-
-**File**: `Cargo.nix` (modified, +379/-1076)
-```diff
-@@ -953,6 +953,11 @@ rec {
-             name = "cfg-if";
-             packageId = "cfg-if";
-           }
-+          {
-+            name = "const-random";
-+            packageId = "const-random";
-+            optional = true;
-+          }
-           {
-             name = "getrandom";
-             packageId = "getrandom 0.3.4";
-@@ -987,7 +992,7 @@ rec {
-           "runtime-rng" = [ "getrandom" ];
-           "serde" = [ "dep:serde" ];
-         };
--        resolvedDefaultFeatures = [ "default" "getrandom" "runtime-rng" "std" ];
-+        resolvedDefaultFeatures = [ "compile-time-rng" "const-random" "default" "getrandom" "runtime-rng" "std" ];
-       };
-       "aho-corasick" = rec {
-         crateName = "aho-corasick";
-@@ -1214,7 +1219,7 @@ rec {
-         dependencies = [
-           {
-             name = "windows-sys";
--            packageId = "windows-sys 0.60.2";
-+            packageId = "windows-sys 0.61.2";
-             target = { target, features }: (target."windows" or false);
-             features = [ "Win32_System_Console" "Win32_Foundation" ];
-           }
-@@ -1239,7 +1244,7 @@ rec {
-           }
-           {
-             name = "windows-sys";
--            packageId = "windows-sys 0.60.2";
-+            packageId = "windows-sys 0.61.2";
-             target = { target, features }: (target."windows" or false);
-             features = [ "Win32_System_Console" "Win32_Foundation" ];
-           }
-@@ -2620,7 +2625,7 @@ rec {
-           "rustls" = [ "aws-smithy-runtime/tls-rustls" ];
-           "test-util" = [ "aws-credential-types/test-util" "aws-smithy-runtime/test-util" ];
-         };
--        resolvedDefaultFeatures = [ "default" "default-https-client" "rt-tokio" "rustls" ];
-+        resolvedDefaultFeatures = [ "default-https-client" "rt-tokio" ];
-       };
-       "aws-sdk-signin" = rec {
-         crateName = "aws-sdk-signin";
-@@ -2819,7 +2824,7 @@ rec {
-           "rustls" = [ "aws-smithy-runtime/tls-rustls" ];
-           "test-util" = [ "aws-credential-types/test-util" "aws-smithy-runtime/test-util" ];
-         };
--        resolvedDefaultFeatures = [ "default" "default-https-client" "rt-tokio" "rustls" ];
-+        resolvedDefaultFeatures = [ "default-https-client" "rt-tokio" ];
-       };
-       "aws-sdk-sso" = rec {
-         crateName = "aws-sdk-sso";
-@@ -3399,58 +3404,24 @@ rec {
-           }
-           {
-             name = "h2";
--            packageId = "h2 0.3.27";
--            rename = "h2-0-3";
--            optional = true;
--          }
--          {
--            name = "h2";
--            packageId = "h2 0.4.15";
-+            packageId = "h2";
-             usesDefaultFeatures = false;
-           }
--          {
--            name = "http";
--            packageId = "http 0.2.12";
--            rename = "http-02x";
--            optional = true;
--          }
-           {
-             name = "http";
-             packageId = "http 1.4.2";
-             rename = "http-1x";
-             optional = true;
-           }
--          {
--            name = "http-body";
--            packageId = "http-body 0.4.6";
--            rename = "http-body-04x";
--            optional = true;
--          }
-           {
-             name = "hyper";
--            packageId = "hyper 0.14.32";
--            rename = "hyper-0-14";
--            optional = true;
--            usesDefaultFeatures = false;
--            features = [ "client" "http1" "http2" "tcp" "stream" ];
--          }
--          {
--            name = "hyper";
--            packageId = "hyper 1.10.1";
-+            packageId = "hyper";
-             optional = true;
-             features = [ "client" "http1" "http2" ];
-           }
-           {
-             name = "hyper-rustls";
--            packageId = "hyper-rustls 0.24.2";
--            rename = "legacy-hyper-rustls";
--            optional = true;
--            usesDefaultFeatures = false;
--            features = [ "http1" "tls12" "logging" "acceptor" "tokio-runtime" "http2" ];
--          }
--          {
--            name = "hyper-rustls";
--            packageId = "hyper-rustls 0.27.9";
-+            packageId = "hyper-rustls";
-             optional = true;
-             usesDefaultFeatures = false;
-             features = [ "http2" "http1" "native-tokio" "tls12" ];
-@@ -3467,13 +3438,7 @@ rec {
-           }
-           {
-             name = "rustls";
--            packageId = "rustls 0.21.12";
--            rename = "legacy-rustls";
--            optional = true;
--          }
--          {
--            name = "rustls";
--            packageId = "rustls 0.23.41";
-+            packageId = "rustls";
-             optional = true;
-             usesDefaultFeatures = false;
-           }
-@@ -3494,7 +3459,7 @@ rec {
-           }
-           {
-             name = "tokio-rustls";
--            packageId = "tokio-rustls 0.26.4";
-+            packageId = "tokio-rustls";
-             optional = true;
-             usesDefaultFeatures = false;
-           }
-@@ -3541,7 +3506,7 @@ rec {
-           }
-           {
-             name = "tokio-rustls";
--          
-```
-
-**File**: `Cargo.toml` (modified, +5/-4)
-```diff
-@@ -122,7 +122,8 @@ schematic = { version = "0.19", features = [
- ] }
- secrecy = "0.10"
- # https://github.com/mikaelmello/inquire/pull/330
--secretspec = { git = "https://github.com/cachix/secretspec", rev = "4e12489a9ab3f5fa687776c29388f95738543e14" }
-+file-lease = "0.2"
-+secretspec = { git = "https://github.com/cachix/secretspec", rev = "94a94ebdfe27cfdc558a4e1b0bb31ca67933781b" }
- semver = "1"
- serde = { version = "1.0.228", features = ["derive"] }
- # default-features = false drops the `reqwest` feature (remote https
-@@ -181,9 +182,9 @@ signal-hook = "0.4"
- signal-hook-tokio = { version = "0.4", features = ["futures-v0_3"] }
- socket2 = "0.6"
- process-wrap = { version = "9.1", features = ["tokio1"] }
--pingora-core = { version = "=0.8.1", default-features = false }
--pingora-http = { version = "=0.8.1", default-features = false }
--pingora-proxy = { version = "=0.8.1", default-features = false }
-+pingora-core = { version = "=0.9.1", default-features = false }
-+pingora-http = { version = "=0.9.1", default-features = false }
-+pingora-proxy = { version = "=0.9.1", default-features = false }
- portable-pty = "0.9.0"
- ignore = "0.4.25"
- proptest = "1.11"
-```
-
-**File**: `devenv-proxy/src/lib.rs` (modified, +1/-3)
-```diff
-@@ -413,9 +413,7 @@ where
-     ) {
-         let fds = fds.expect("Pingora provides an inherited listener table on Unix");
-         for prebound in self.prebound.drain(..) {
--            fds.lock()
--                .await
--                .add(prebound.bind, prebound.socket.into_raw_fd());
-+            fds.lock().add(prebound.bind, prebound.socket.into_raw_fd());
-         }
-         ready.notify_ready();
-         pingora_core::services::Service::start_service(
-```
-
-**File**: `devenv/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -64,6 +64,7 @@ shell-escape.workspace = true
- rmcp.workspace = true
- axum.workspace = true
- reqwest.workspace = true
-+file-lease.workspace = true
- secretspec.workspace = true
- secrecy.workspace = true
- url.workspace = true
-```
-
-**File**: `devenv/direnvrc` (modified, +2/-2)
-```diff
-@@ -29,7 +29,7 @@ _nix_direnv_preflight () {
-     mkdir -p "$layout_dir"
-   fi
- 
--  export DEVENV_DIRENVRC_VERSION=2
-+  export DEVENV_DIRENVRC_VERSION=3
-   export DEVENV_DIRENVRC_ROLLING_UPGRADE=0
+@@ -75,7 +75,13 @@ _devenv_hook_check() {
+         # Mark activated before launching so exiting the shell (or a SIGINT/
+         # failure inside it) doesn't re-launch on the next prompt redraw.
+         _DEVENV_HOOK_ACTIVATED="$PWD"
+-        _DEVENV_HOOK_DIR="$project_dir" _DEVENV_CALLER=hook _DEVENV_SHELL_HINT=@DEVENV_SHELL_HINT@ devenv shell@DEVENV_SHELL_ARGS@
++        # Prompt setup can temporarily redirect zsh's standard streams. Use
++        # its terminal device for the child shell while that redirect is active.
++        if [[ @DEVENV_SHELL_HINT@ == zsh && -o interactive && -c "${TTY:-}" && ( ! -t 0 || ! -t 1 ) ]]; then
++            _devenv_hook_start_shell "$project_dir" <"$TTY" >"$TTY" 2>&1
++        else
++            _devenv_hook_start_shell "$project_dir"
++        fi
+         local exit_dir_file="$project_dir/.devenv/exit-dir"
+         if [[ -f "$exit_dir_file" ]]; then
+             local target_dir
+@@ -98,3 +104,7 @@ _devenv_hook_check() {
+         _DEVENV_HOOK_UNTRUSTED="$PWD"
+     fi
  }
- 
-@@ -116,7 +116,7 @@ use_devenv() {
- 
-   # Watch default files even if build fails (so fixes trigger reload)
-   watch_file ".envrc" "$HOME/.direnvrc" "$HOME/.config/direnv/direnvrc"
--  watch_file "devenv.nix" "devenv.lock" "devenv.yaml" "devenv.local.nix" "devenv.local.yaml"
-+  watch_file "devenv.nix" "devenv.lock" "devenv.yaml" "devenv.local.nix" "devenv.local.yaml" "secretspec.toml"
- 
-   # Keep watching the previous dependency set so edits can recover from failed evals.
-   # DEVENV_DOTFILE is available from the previously-loaded environment.
++
++_devenv_hook_start_shell() {
++    _DEVENV_HOOK_DIR="$1" _DEVENV_CALLER=hook _DEVENV_SHELL_HINT=@DEVENV_SHELL_HINT@ devenv shell@DEVENV_SHELL_ARGS@
++}
 ```
 
-**File**: `devenv/src/commands/daemon_processes.rs` (modified, +15/-10)
+**File**: `tests/hook-zsh-startup-stdio/.test.sh` (added, +44/-0)
 ```diff
-@@ -3,9 +3,10 @@
- //!
- //! Invoked by `devenv up -d` via re-exec to avoid fork-safety issues in
- //! multithreaded programs. The parent serializes the task config to a JSON
--//! file, disconnects its standard streams, and spawns it in a separate process
--//! group. The implementation does not create a new Unix session.
-+//! file and spawns it in a separate process group. The daemon waits for the
-+//! launcher to transfer any secret files before starting its tasks.
- 
-+use std::io::Read;
- use std::path::Path;
- use std::sync::Arc;
- 
-@@ -14,6 +15,18 @@ use miette::{IntoDiagnostic, Result, WrapErr};
- use tokio_shutdown::Shutdown;
- 
- pub fn run(config_file: &Path) -> Result<()> {
-+    let config_json = std::fs::read_to_string(config_file)
-+        .into_diagnostic()
-+        .wrap_err("Failed to read daemon config")?;
-+    let config: tasks::Config = serde_json::from_str(&config_json).into_diagnostic()?;
-+    let _ = std::fs::remove_file(config_file);
+@@ -0,0 +1,44 @@
++#!/usr/bin/env bash
++set -euo pipefail
 +
-+    // EOF means the launcher exited before authorizing startup.
-+    std::io::stdin()
-+        .read_exact(&mut [0])
-+        .into_diagnostic()
-+        .wrap_err("Launcher exited before authorizing daemon startup")?;
++export ZDOTDIR="$PWD/zdot"
++mkdir -p "$ZDOTDIR"
++devenv hook zsh > "$ZDOTDIR/devenv-hook.zsh"
 +
-     let runtime = tokio::runtime::Builder::new_multi_thread()
-         .enable_all()
-         .build()
-@@ -23,14 +36,6 @@ pub fn run(config_file: &Path) -> Result<()> {
-         let shutdown = Shutdown::new();
-         shutdown.install_signals().await;
- 
--        let config_json = tokio::fs::read_to_string(config_file)
--            .await
--            .into_diagnostic()
--            .wrap_err("Failed to read daemon config")?;
--        let config: tasks::Config = serde_json::from_str(&config_json).into_diagnostic()?;
--
--        let _ = tokio::fs::remove_file(config_file).await;
--
-         let tasks_runner = Arc::new(
-             tasks::Tasks::builder(
-                 config,
++cat > "$ZDOTDIR/.zshrc" <<'EOF'
++PROMPT='outer-prompt> '
++
++# Simulate a prompt that redirects I/O during startup and restores it in precmd.
++exec {input_fd}<&0 {output_fd}>&1 {error_fd}>&2 </dev/null >startup.log 2>&1
++restore_stdio() {
++  exec 0<&$input_fd 1>&$output_fd 2>&$error_fd
++  precmd_functions=(${precmd_functions:#restore_stdio})
++}
++precmd_functions=(restore_stdio)
++
++devenv() {
++  case "$1" in
++    hook-should-activate) print -r -- "$PWD" ;;
++    shell)
++      if [[ -t 0 && -t 1 && -t 2 ]]; then
++        print -r -- 'devenv received terminal I/O'
++      else
++        print -r -- 'devenv inherited redirected I/O'
++      fi
++      ;;
++  esac
++}
++
++source "$ZDOTDIR/devenv-hook.zsh"
++EOF
++
++# Skip system zsh startup files so completion setup on the runner cannot prompt.
++devenv-run-tests pty startup.typescript 'env -u DEVENV_ROOT zsh -d -i' >/dev/null <<'EOF'
++expect:outer-prompt>
++send:exit\n
++EOF
++
++if ! grep -aFq 'devenv received terminal I/O' startup.typescript; then
++  cat startup.typescript startup.log >&2
++  exit 1
++fi
+```
+
+**File**: `tests/hook-zsh-startup-stdio/devenv.nix` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++{ pkgs, ... }:
++
++{
++  packages = [ pkgs.zsh ];
++}
 ```
 
 ---
 
-### Incident Patch 2: `10658d8a` (2026-12-07)
-**Commit Message**: feat(devenv-run-tests): add a ready: PTY directive with its own startup timeout
+### Incident Patch 3: `3dbbf333` (2026-12-07)
+**Commit Message**: test(asm): build and run a native program on each Linux platform
 
-**File**: `devenv-run-tests/src/main.rs` (modified, +8/-0)
+The test built an x86_64 Linux program, so it failed on aarch64-linux.
+
+**File**: `tests/asm/.test-config.yml` (added, +3/-0)
 ```diff
-@@ -93,6 +93,13 @@ struct PtyArgs {
-     )]
-     step_timeout: u64,
+@@ -0,0 +1,3 @@
++supported_systems:
++  - aarch64-linux
++  - x86_64-linux
+```
+
+**File**: `tests/asm/devenv.nix` (modified, +27/-13)
+```diff
+@@ -1,19 +1,33 @@
++{ pkgs, ... }:
++let
++  host = pkgs.stdenv.hostPlatform;
++in
+ {
+   languages.asm = {
+     enable = true;
+-    x86_64.nasm.enable = true;
+-  };
+-  enterTest = ''
+-    if ! command -v nasm >/dev/null; then
+-      echo "ERROR: nasm not found"
+-    fi
+-    if ! command -v asm-lsp >/dev/null; then
+-      echo "ERROR: asm-lsp not found"
+-      exit 1
+-    fi
++  }
++  // (
++    if host.isx86_64 then
++      { x86_64.nasm.enable = true; }
++    else if host.isAarch64 then
++      { arm.enable = true; }
++    else
++      throw "tests/asm does not support ${host.system}"
++  );
  
-+    #[clap(
-+        long,
-+        default_value_t = 600,
-+        help = "Seconds allowed per ready: directive (exit 124)"
-+    )]
-+    startup_timeout: u64,
+-    nasm -f elf64 test_hello_world.asm -o test_hello_world.o
+-    ld test_hello_world.o -o test_hello_world
+-    ./test_hello_world
++  enterTest = ''
++    ${
++      if host.isx86_64 then
++        ''
++          nasm -f elf64 test_hello_world.asm -o test_hello_world.o
++          ld test_hello_world.o -o test_hello_world
++        ''
++      else
++        ''
++          cc -nostdlib -static test_hello_world_aarch64_linux.s -o test_hello_world
++        ''
++    }
++    [[ "$(./test_hello_world)" == "Hello, World!" ]]
++    asm-lsp version
+   '';
+ }
+```
+
+**File**: `tests/asm/test_hello_world_aarch64_linux.s` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++.global _start
 +
-     #[clap(
-         long,
-         default_value = "120x40",
-@@ -731,6 +738,7 @@ fn main() -> Result<ExitCode> {
-             &pty_args.transcript,
-             &pty_args.command,
-             std::time::Duration::from_secs(pty_args.step_timeout),
-+            std::time::Duration::from_secs(pty_args.startup_timeout),
-             &pty_args.size,
-         )?;
-         return Ok(ExitCode::from((code & 0xff) as u8));
-```
-
-**File**: `devenv-run-tests/src/pty.rs` (modified, +22/-9)
-```diff
-@@ -6,6 +6,8 @@
- //! - `expect:TEXT` — wait until TEXT appears in session output. Each match
- //!   consumes output up to and including it, so repeated patterns match
- //!   successive occurrences.
-+//! - `ready:TEXT` — like `expect:`, but bounded by the startup timeout. Use it
-+//!   to wait for the command to come up, which can include evaluation and builds.
- //! - `send:BYTES` — write BYTES to the PTY, decoding printf-style escapes
- //!   (`\003`, `\x03`, `\e`, `\r`, `\n`, `\t`, `\\`).
- //! - `resize:COLSxROWS` — resize the PTY and deliver the resulting SIGWINCH
-@@ -34,11 +36,17 @@ use std::time::{Duration, Instant};
- /// capturing PTY output to `transcript`. Mirrors the child's exit status,
- /// with 128+N for death by signal N (so a SIGINT-terminated session reports
- /// 130, like `script -e`). Each `expect` and the final drain are bounded by
--/// `step_timeout`; on expiry the process group is killed and the driver
--/// exits 124. A failed `run` directive exits 125. Input is always sent exactly
--/// once: retrying an interactive command can hide dropped-input bugs or repeat
--/// a non-idempotent action.
--pub fn run(transcript: &Path, command: &str, step_timeout: Duration, size: &str) -> Result<i32> {
-+/// `step_timeout`, each `ready` by `startup_timeout`; on expiry the process
-+/// group is killed and the driver exits 124. A failed `run` directive exits
-+/// 125. Input is always sent exactly once: retrying an interactive command can
-+/// hide dropped-input bugs or repeat a non-idempotent action.
-+pub fn run(
-+    transcript: &Path,
-+    command: &str,
-+    step_timeout: Duration,
-+    startup_timeout: Duration,
-+    size: &str,
-+) -> Result<i32> {
-     let pty = native_pty_system()
-         .openpty(parse_size(size)?)
-         .map_err(|e| miette!("failed to open pty: {e}"))?;
-@@ -154,17 +162,22 @@ pub fn run(transcript: &Path, command: &str, step_timeout: Duration, size: &str)
-         if line.is_empty() {
-             continue;
-         }
--        if let Some(pattern) = line.strip_prefix("expect:") {
-+        let wait = match line.split_once(':') {
-+            Some(("expect", pattern)) => Some(("expect", pattern, step_timeout)),
-+            Some(("ready", pattern)) => Some(("ready", pattern, startup_timeout)),
-+            _ => None,
-+        };
-+        if let Some((directive, pattern, timeout)) = wait {
-             let needle = pattern.as_bytes();
--            let deadline = Instant::now() + step_timeout;
-+            let deadline = Instant::now() + timeout;
-             loop {
-                 if let Some(pos) = find(&output[search_pos..], needle) {
-                     search_pos += pos + needle.len();
-                     break;
-                 }
-                 let now = Instant::now();
-                 if now >= deadline {
--                    fail_expect("expect timed out", pattern, &output);
-+                    fail_expect(&format!("{directive} timed out"), pattern, &output);
-                     child_guard.terminate();
-                     return Ok(124);
-                 }
-@@ -174,7 +187,7 @@ pub fn run(transcript: &Path, command: &str, step_timeout: Duration, size: &str)
-                     Err(mpsc::RecvTimeoutError::Disconnected) => {
-                         if find(&output[search_pos..], needle).is_none() {
-                             fail_expect(
--                                "session output ended before expect matched",
-+                                &format!("session output ended before {directive} matched"),
-                                 pattern,
-                                 &output,
-                             );
-```
-
-**File**: `tests/process-attach-interactive/.test.sh` (modified, +11/-11)
-```diff
-@@ -2,8 +2,9 @@
- 
- # PTY merge gate for attaching to a detached native process manager.
- # Sessions are driven by `devenv-run-tests pty`: stdin is a directive script
--# (expect:/send:/run:), so actions follow observed events and every controller
--# command is bounded. Inputs are sent once; a dropped command is a test failure.
-+# (ready:/expect:/send:/run:), so actions follow observed events and every
-+# controller command is bounded. Inputs are sent once; a dropped command is a
-+# test failure.
- # Attach streams replay a log backlog, so an expect can consume a stale
- # occurrence; markers are unique per session to keep matches live.
- # Expected text must lie within one styled span: the TUI emits escape codes
-@@ -78,7 +79,7 @@ run_detach_session() {
-   marker=$3
-   set +e
-   devenv-run-tests pty "$output" "$command" >/dev/null <<EOF
--expect:Attached to the running process manager
-+ready:Attached to the running process manager
- run:curl -s -o /dev/null http://127.0.0.1:$PORT_ALPHA/$marker
- expect:$marker
- send:\003
-@@ -103,11 +104,10 @@ kill -0 "$DAEMON_PID"
- # E04: plain interactive `devenv up` attaches and a second Ctrl-C detaches.
- # Readiness probes can push the startup line out of the visible log backlog.
- # Check readiness directly, then synchronize on a fresh request marker.
--# Allow for lock validation and evaluation before the attach client opens.
- http_is_ready "$PORT_ALPHA"
- set +e
--devenv-run-tests pty --step-timeout 90 plain-up.typescript "devenv up" >/dev/null <<EOF
--expect:Attached to the running process manager
-+devenv-run-tests pty plain-up.typescript "devenv up" >/dev/null <<EOF
-+ready:Attached to the running process manager
- run:curl -s -o /dev/null http://127.0.0.1:$PORT_ALPHA/plain-up-marker
- expect:plain-up-marker
- send:\003
-@@ -139,7 +139,7 @@ http_is_ready "$PORT_ALPHA"
- # like; each cycle's check observes the previous cycle's residue.
- set +e
- devenv-run-tests pty fd-baseline.typescript "devenv processes attach" >/dev/null <<EOF
--expect:Attached to the running process manager
-+ready:Attached to the running process manager
- run:sh .fd-count.sh $DAEMON_PID > fd-baseline.txt
- send:\003
- expect:Detach
-@@ -160,7 +160,7 @@ for cycle in $(seq 1 5); do
-   transcript="repeat-attach-$cycle.typescript"
-   set +e
-   devenv-run-tests pty "$transcript" "devenv processes attach" >/dev/null <<EOF
--expect:Attached to the running process manager
-+ready:Attached to the running process manager
- run:[ ! -s fd-baseline.txt ] || [ "\$(sh .fd-count.sh $DAEMON_PID)" -le "\$(cat fd-baseline.txt)" ]
- run:curl -s -o /dev/null http://127.0.0.1:$PORT_ALPHA/$marker
- expect:$marker
-@@ -190,7 +190,7 @@ done
- # row (alpha, always last), and the compact process footer confirms selection.
- set +e
- devenv-run-tests pty attached-commands.typescript "devenv processes attach" >/dev/null <<EOF
--expect:Attached to the running process manager
-+ready:Attached to the running process manager
- run:[ ! -s fd-baseline.txt ] || [ "\$(sh .fd-count.sh $DAEMON_PID)" -le "\$(cat fd-baseline.txt)" ]
- run:curl -s -o /dev/null http://127.0.0.1:$PORT_ALPHA/e06-sync-marker
- expect:e06-sync-marker
-@@ -264,7 +264,7 @@ fi
- # checks are one-shot.
- set +e
- devenv-run-tests pty stop-manager.typescript "devenv processes attach" >/dev/null <<EOF
--expect:Attached to the running process manager
-+ready:Attached to the running process manager
- send:\003
- expect:Detach
- send:s
-@@ -287,7 +287,7 @@ start_daemon
- DAEMON_PID=$(sed -n '1p' "$PID_FILE")
- set +e
- devenv-run-tests pty manager-loss.typescript "devenv processes attach" >/dev/null <<EOF
--expect:Attached to the running process manager
-+ready:Attached to the running process manager
- run:kill -TERM $DAEMON_PID
- expect:process manager went away
- EOF
-```
-
-**File**: `tests/reload-alternate-screen-input/.test.sh` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- set -eu
- 
- devenv-run-tests pty shell.typescript "devenv shell" >/dev/null <<'EOF'
--expect:DEVENV_SHELL_READY
-+ready:DEVENV_SHELL_READY
- send:./alternate-screen-reader.sh\n
- expect:READY
- send:\033\004
-```
-
-**File**: `tests/secretspec-redaction/.test.sh` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ set -eu
- export DEVENV_NO_AI_AGENT=1
- 
- devenv-run-tests pty redaction.typescript "devenv shell" >/dev/null <<'SCRIPT'
--expect:REDACTION_SHELL_READY
-+ready:REDACTION_SHELL_READY
- send:./print-secrets.sh\n
- expect:TOKEN=[REDACTED]
- expect:FILE=[REDACTED]
-```
-
----
-
-### Incident Patch 3: `2ee9f8fb` (2026-12-07)
-**Commit Message**: docs: fix stray quote in PHP-FPM pool directives link (#3425)
-
-Signed-off-by: ChetanChekuri <[REDACTED_EMAIL]>
-
-**File**: `docs/src/content/docs/languages/php.md` (modified, +1/-1)
-```diff
-@@ -425,7 +425,7 @@ phpfpm.phpPackage
- 
- 
- PHP-FPM pool directives. Refer to the “List of pool directives” section of
--[https://www.php.net/manual/en/install.fpm.configuration.php"](https://www.php.net/manual/en/install.fpm.configuration.php%22)
-+[https://www.php.net/manual/en/install.fpm.configuration.php](https://www.php.net/manual/en/install.fpm.configuration.php)
- the manual for details. Note that settings names must be
- enclosed in quotes (e.g. ` "pm.max_children" ` instead of
- ` pm.max_children `).
-```
-
-**File**: `src/modules/languages/php.nix` (modified, +1/-1)
-```diff
-@@ -123,7 +123,7 @@ let
-           default = { };
-           description = ''
-             PHP-FPM pool directives. Refer to the "List of pool directives" section of
--            <https://www.php.net/manual/en/install.fpm.configuration.php">
-+            <https://www.php.net/manual/en/install.fpm.configuration.php>
-             the manual for details. Note that settings names must be
-             enclosed in quotes (e.g. `"pm.max_children"` instead of
-             `pm.max_children`).
++.section .rodata
++msg:
++	.ascii "Hello, World!\n"
++	len = . - msg
++
++.text
++
++_start:
++	mov x0, #1      // stdout
++	ldr x1, =msg    // message pointer
++	mov x2, #len    // message length
++	mov x8, #64     // sys_write
++	svc #0
++
++	mov x0, #0      // exit code 0
++	mov x8, #93     // sys_exit
++	svc #0
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3435** (2026-12-08): Upgrade walkdir to 3 (@domenkozar)
+- **PR #3434** (2026-12-08): fix(hook): restore terminal I/O for zsh auto-activation (@domenkozar)
+- **PR #3433** (2026-12-08): docs: register six missing language pages (@domenkozar)
+- **PR #3432** (2026-12-08): docs: explain SecretSpec selection with devenv profiles (@domenkozar)
 - **PR #3428** (2026-12-07): chore(deps): bump cachix/cachix-action from 17 to 18 (@dependabot[bot])
-- **PR #3425** (2026-12-07): docs: fix stray quote in PHP-FPM pool directives link (@ChetanChekuri)
-- **PR #3424** (2026-12-07): docs: fix nixpkgs license list link (@ChetanChekuri)
-- **PR #3417** (2026-12-06): chore(deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs (@dependabot[bot])
-- **PR #3415** (2026-12-01): Document semantic versioning and remove repository Claude Code setup (@domenkozar)
-- **PR #3414** (2026-11-30): fix(trafficserver): support Traffic Server 10 (@domenkozar)
+- **PR #3427** (closed): fix(gc): keep project files untouched during garbage collection (@NginxL)
 
 ---
 
@@ -2500,13 +1991,13 @@ Signed-off-by: ChetanChekuri <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. secretspec): bind as_path secrets to process lifetimes
+## X. languages.haskell: strip date suffixes from GHC versions for HLS
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43c7caba`: secretspec): bind as_path secrets to process lifetimes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c757a7d`: languages.haskell: strip date suffixes from GHC versions for HLS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2514,8 +2005,12 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Project SecretSpec `as_path` values now use SecretSpec-owned memory-backed files on Linux and macOS, released when the consumer exits, including after `SIGKILL`. Shells, commands, direnv and `print-dev-env` manage their leases automatically without additional configuration. On macOS, repeated exports from the same shell reuse RAM volumes, and an independent guardian cleans up after a keeper crash, with recovery on the next lease if both helpers are killed. Unsupported platforms return an error.
-- Fixed the process proxy crashing while accepting connections with newer versions of Tokio.
+- Fixed `languages.haskell` failing to evaluate on nixpkgs channels that
+  ship date-suffixed GHC patch releases (nixos-26.11's `9.12.4.20261102`).
+  The Haskell Language Server's `supportedGhcVersions` now receives the
+  base release identifier (`9124`) instead of the dots-stripped full
+  version (`912420261102`), which the language server's version enum
+  rejects.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2525,4 +2020,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43c7caba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c757a7d` are properly handled with clean fallback behavior.

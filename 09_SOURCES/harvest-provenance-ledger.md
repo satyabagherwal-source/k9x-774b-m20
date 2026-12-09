@@ -17452,3 +17452,7 @@ Every entry in this ledger must capture:
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `f7f75f32` | Multi-dimensional audit evidence | 2026-12-09T07:11:25.509Z |
 | `learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct` | `https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-09T07:24:22.924Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `698d35c4` | Multi-dimensional audit evidence | 2026-12-09T07:24:37.586Z |
+| `learn-huggingface-akhaliq-minimax-h3-image-character-swap` | `https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap` | `hf-akhaliq` | Multi-dimensional audit evidence | 2026-12-09T07:35:06.474Z |
+| `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `f8f65b8f` | Multi-dimensional audit evidence | 2026-12-09T07:35:09.840Z |
+| `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `fc3eb71a` | Multi-dimensional audit evidence | 2026-12-09T07:35:13.502Z |
+| `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `b0762925` | Multi-dimensional audit evidence | 2026-12-09T07:35:21.893Z |

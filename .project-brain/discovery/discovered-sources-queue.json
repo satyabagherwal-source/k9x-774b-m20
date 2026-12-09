@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T07:24:44.109Z",
+  "updated_at": "2026-12-09T07:35:26.450Z",
   "stats": {
-    "total_discovered": 16194,
-    "approved_pending_harvest": 15390,
+    "total_discovered": 16197,
+    "approved_pending_harvest": 15393,
     "harvested_count": 0,
     "rejected_count": 804,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15401,
+      "COMMUNITY_AND_EXPERT": 15404,
       "OFFICIAL_DOCUMENTATION": 450,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -350670,6 +350670,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
         "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-D3CF78244980": {
+      "id": "SRC-D3CF78244980",
+      "url": "https://github.com/cachix/devenv/commit/2232bac693d7db7083d6b4372e149d6c8a0c4a65",
+      "title": "https://github.com/cachix/devenv/commit/2232bac693d7db7083d6b4372e149d6c8a0c4a65",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T07:35:26.055Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-9ED3866B08DF": {
+      "id": "SRC-9ED3866B08DF",
+      "url": "https://github.com/romkatv/powerlevel10k",
+      "title": "https://github.com/romkatv/powerlevel10k",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T07:35:26.182Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-92B6C0B492E7": {
+      "id": "SRC-92B6C0B492E7",
+      "url": "https://github.com/cachix/devenv/issues/3430",
+      "title": "https://github.com/cachix/devenv/issues/3430",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T07:35:26.450Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
       }
     }
   }

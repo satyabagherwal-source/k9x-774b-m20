@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T07:24:46.971Z",
+  "last_updated": "2026-12-09T07:35:29.343Z",
   "total_verified_learnings": 9266,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32824,
+  "total_items": 32830,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -249498,8 +249498,8 @@
       "slug": "cachix-devenv",
       "platform": "github",
       "source_url": "https://github.com/cachix/devenv",
-      "source_version": "10658d8a",
-      "content_hash": "bfffc86c34773c404b00aa85f1342a3205b7bd4866a5d1c18af4f8d04001966d",
+      "source_version": "f8f65b8f",
+      "content_hash": "d580005853e2b95d69efbb33dc15c5632e6fb596daf239188c316731e6e2d040",
       "dossier_path": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "promoted_rules": [
@@ -249562,6 +249562,11 @@
           "number": 12820,
           "title": "bind as_path secrets to process lifetimes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13078,
+          "title": "languages.haskell: strip date suffixes from GHC versions for HLS",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249569,7 +249574,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T18:35:36.522Z",
+      "verified_at": "2026-12-09T07:35:09.508Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249611,10 +249616,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "repository": "cachix/devenv",
-      "source_version": "6987ab28",
-      "content_hash": "c0c876cb9194bfe0aab7a3d66ddfb14bf3aebc1da818621f9c35466de742cea1",
+      "source_version": "f8f65b8f",
+      "content_hash": "57f1bb89266150f911933963887d468b3755c6ddcb1ea9fb0811c613de8a20d5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T07:06:04.358Z"
+      "persisted_at": "2026-12-09T07:35:10.442Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv",
@@ -249623,10 +249628,10 @@
       "relative_path": "08_VERIFICATION/cachix-devenv-verification-protocol-empirical-defect-shield-for-cachix-devenv.md",
       "title": "Verification Protocol: Empirical Defect Shield for cachix/devenv",
       "repository": "cachix/devenv",
-      "source_version": "10658d8a",
-      "content_hash": "67af2d08be3b52a31779c57c14e06dab25105bf4670978c35ff7c4501f20b68b",
+      "source_version": "f8f65b8f",
+      "content_hash": "471eb770a51607fb5b9fdc0184700b96f2efd7a33c8a8557962d9afb6361bb3c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T18:35:38.057Z"
+      "persisted_at": "2026-12-09T07:35:10.700Z"
     },
     "learn-github-necolas-react-native-web": {
       "learning_id": "learn-github-necolas-react-native-web",
@@ -249927,9 +249932,9 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "f1af8e009ec0e88d6989b928fe0d404cfbda2e3ae2e8e8d1e855c8a87eaf481f",
+      "content_hash": "0f507f6cd7490ac1b3f105c70717d7d773bb90a4935d5d12467757e0e7e82641",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T07:06:16.048Z"
+      "persisted_at": "2026-12-09T07:35:27.118Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings",
@@ -249939,9 +249944,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cachix-devenv-learnings",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "277f6fa725438df7feca8a5bc5e3a167950c916d17e2ea2fb8cc89fe75a39d19",
+      "content_hash": "bcf1bd0923ec4c28b472b91e5c0c494d8e9d659b9b7fb1a42b1d51c76d188819",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T18:35:49.251Z"
+      "persisted_at": "2026-12-09T07:35:27.373Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar",
@@ -308692,7 +308697,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap",
       "source_version": "hf-akhaliq-minimax-h3-image-character-swap",
-      "content_hash": "98a1c3f26a6ccd99cbe161219899dc3ec1fe0c4ba6b85e93a0bd006ffa65e450",
+      "content_hash": "92dfd80660609ee4a89afc60a33d084da243e501ea142745627b6e92da69ad87",
       "dossier_path": "07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md",
       "promoted_rules": [],
@@ -308701,7 +308706,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T18:25:09.611Z",
+      "verified_at": "2026-12-09T07:35:06.132Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -308718,9 +308723,9 @@
       "title": "Research & Knowledge Intelligence: akhaliq/MiniMax-H3-Image-Character-Swap Core Invariants",
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
       "source_version": "hf-akhaliq-minimax-h3-image-character-swap",
-      "content_hash": "b44ac1ea1d84b56bbf3b58276f40efdfd2ba50b99b5d2b881a9c47ab3e16e0dd",
+      "content_hash": "c0057b47ba3ebc4b6ecbbf8142ef74615712298872a1d6c931b028a546f66427",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T18:25:10.232Z"
+      "persisted_at": "2026-12-09T07:35:06.777Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akhaliq-minimax-h3-image-character-swap-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akhaliq-minimax-h3-image-character-swap-learn",
@@ -308730,9 +308735,9 @@
       "title": "Research & Knowledge Intelligence: hf-akhaliq-minimax-h3-image-character-swap-learnings Core Invariants",
       "repository": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d6c6c170fba81052834dc003755e0ce9c68f295e0f2f9b4d3c58c73d7efbdd6",
+      "content_hash": "822449493f5c5c67b8bdcba6f39c3e209391a5a4a4d9cc0111e8fa274cac1b59",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T18:25:32.583Z"
+      "persisted_at": "2026-12-09T07:35:27.954Z"
     },
     "rule-9323": {
       "learning_id": "rule-9323",
@@ -335246,8 +335251,8 @@
       "slug": "abue-ammar-tinycast",
       "platform": "github",
       "source_url": "https://github.com/abue-ammar/tinycast",
-      "source_version": "01d99266",
-      "content_hash": "50c96f559e62e8b23489416329bf8ac2cc318671b93fa7c9096749a466420ffd",
+      "source_version": "fc3eb71a",
+      "content_hash": "24f3552b2ec9f5fcd53f08bc28d468106c2bdf24554b886b27e0930b3cc148ac",
       "dossier_path": "07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
       "promoted_rules": [
@@ -335280,6 +335285,11 @@
           "number": 12551,
           "title": "Add Quick Look to Clipboard History",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13079,
+          "title": "Enhance sidebar functionality and integrate custom icons for improved UI",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -335287,7 +335297,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T06:10:33.338Z",
+      "verified_at": "2026-12-09T07:35:13.188Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -335329,10 +335339,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-design-intelligence-abue-ammar-tinycast-core-invariants.md",
       "title": "Design Intelligence: abue-ammar/tinycast Core Invariants",
       "repository": "abue-ammar/tinycast",
-      "source_version": "01d99266",
-      "content_hash": "c035bf37d171bfcb64671ee98fc037cb43e9e27bd665349d7f942947df19dc5f",
+      "source_version": "fc3eb71a",
+      "content_hash": "b166b68da780cb7eabdf3c5b7a4a3c4c92af35843459fed310b91edd02687f1b",
       "domain_letter": "F",
-      "persisted_at": "2026-12-06T06:10:34.437Z"
+      "persisted_at": "2026-12-09T07:35:14.103Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast",
@@ -335341,10 +335351,10 @@
       "relative_path": "08_VERIFICATION/abue-ammar-tinycast-verification-protocol-empirical-defect-shield-for-abue-ammar.md",
       "title": "Verification Protocol: Empirical Defect Shield for abue-ammar/tinycast",
       "repository": "abue-ammar/tinycast",
-      "source_version": "01d99266",
-      "content_hash": "ee4f8ec7ee1abff6522502fbe656f31947ce5d7a4b0cfdf237f90bc420987066",
+      "source_version": "fc3eb71a",
+      "content_hash": "7eb5fd31774faa286eea76274e9c5b55dcf0c46cce8bc8accee4fd1c3a9d62a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T06:10:34.767Z"
+      "persisted_at": "2026-12-09T07:35:14.351Z"
     },
     "candidate_directive-calendar-stop-re-checking-access-every-minute-without-a-grant": {
       "item_id": "candidate_directive-calendar-stop-re-checking-access-every-minute-without-a-grant",
@@ -335366,9 +335376,9 @@
       "title": "Design Intelligence: abue-ammar-tinycast-learnings Core Invariants",
       "repository": "abue-ammar-tinycast-learnings",
       "source_version": "HEAD",
-      "content_hash": "76e7b10958aa8743c1e9ad76018192bc174f7bc3c76a55ae538ccc27da0cbce1",
+      "content_hash": "cd02bfc2a862a878b0c6f1ae90372e5fb88229d6c0e3e3318461760856b1d855",
       "domain_letter": "F",
-      "persisted_at": "2026-12-06T06:10:40.044Z"
+      "persisted_at": "2026-12-09T07:35:29.078Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast-learnings",
@@ -335378,9 +335388,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for abue-ammar-tinycast-learnings",
       "repository": "abue-ammar-tinycast-learnings",
       "source_version": "HEAD",
-      "content_hash": "adc6150ca1f2afa4bf9c16dbd075727e8f55c919b5d413325228cd9f5c2f56b1",
+      "content_hash": "8c7a2165050cff34a059ffa8a03ffb62434264db820a05d9175e375112daeb56",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T06:10:40.358Z"
+      "persisted_at": "2026-12-09T07:35:29.343Z"
     },
     "rule-9924": {
       "learning_id": "rule-9924",
@@ -420651,8 +420661,8 @@
       "slug": "datalevin-datalevin",
       "platform": "github",
       "source_url": "https://github.com/datalevin/datalevin",
-      "source_version": "9395199e",
-      "content_hash": "c5a70a8dfc8d750c8b8624fdfadab230ccc6b9eccfe2c8d92ca14697b51200b5",
+      "source_version": "b0762925",
+      "content_hash": "6105b3c5a4626a0f0b0a7ce712d8fab9e5b45693eaecf1fbbd6e2907a891aa1d",
       "dossier_path": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
       "promoted_rules": [
@@ -420665,6 +420675,11 @@
           "number": 12492,
           "title": "Empirical Invariant Guard in sf1-seed42-answers.edn",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13080,
+          "title": "Empirical Invariant Guard in mixed_reference.clj",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -420672,7 +420687,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T05:57:55.999Z",
+      "verified_at": "2026-12-09T07:35:21.569Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -420714,10 +420729,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
       "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
       "repository": "datalevin/datalevin",
-      "source_version": "9395199e",
-      "content_hash": "1a8da6750072cfe6d4e5e02434acdca5781057f794ed65015b21d23d018de878",
+      "source_version": "b0762925",
+      "content_hash": "5ca4b48efd052985acb1d50b60c5dca50a7c6f3f53c1c1ffb8956f87b138021d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T05:57:56.871Z"
+      "persisted_at": "2026-12-09T07:35:22.454Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin",
@@ -420726,10 +420741,10 @@
       "relative_path": "08_VERIFICATION/datalevin-datalevin-verification-protocol-empirical-defect-shield-for-datalevin-.md",
       "title": "Verification Protocol: Empirical Defect Shield for datalevin/datalevin",
       "repository": "datalevin/datalevin",
-      "source_version": "fc56446e",
-      "content_hash": "c903959fedb1d746a6d0d702d0154cfcd20e8f4858343737e8129cbeea408731",
+      "source_version": "b0762925",
+      "content_hash": "21726f0c13a983fe56333a84d66f5b588755aaf99f00e760098ac987dd2bc167",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T23:17:55.141Z"
+      "persisted_at": "2026-12-09T07:35:22.701Z"
     },
     "rule-12125": {
       "learning_id": "rule-12125",
@@ -457012,6 +457027,84 @@
       "content_hash": "b3bdfa9882110c54bfaec94c886901687309cbd65b98934db6ea9063a975461e",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T07:24:44.599Z"
+    },
+    "rule-13078": {
+      "learning_id": "rule-13078",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13078,
+      "title": "languages.haskell: strip date suffixes from GHC versions for HLS",
+      "source_url": "https://github.com/cachix/devenv",
+      "source_version": "f8f65b8f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T07:35:09.508Z"
+    },
+    "candidate_directive-languages-haskell-strip-date-suffixes-from-ghc-versions-for-hls": {
+      "item_id": "candidate_directive-languages-haskell-strip-date-suffixes-from-ghc-versions-for-hls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CTIN-languages-haskell-strip-date-suffixes-from-ghc-versions-for-hls.md",
+      "title": "languages.haskell: strip date suffixes from GHC versions for HLS",
+      "repository": "cachix-devenv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bcd308ea94c752d63f1bdc04066835938b67788d60965c74f7505739dac8ed05",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T07:35:26.835Z"
+    },
+    "rule-13079": {
+      "learning_id": "rule-13079",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13079,
+      "title": "Enhance sidebar functionality and integrate custom icons for improved UI",
+      "source_url": "https://github.com/abue-ammar/tinycast",
+      "source_version": "fc3eb71a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T07:35:13.188Z"
+    },
+    "candidate_directive-enhance-sidebar-functionality-and-integrate-custom-icons-for-improved-ui": {
+      "item_id": "candidate_directive-enhance-sidebar-functionality-and-integrate-custom-icons-for-improved-ui",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CV1P-enhance-sidebar-functionality-and-integrate-custom-icons-for-improved-ui.md",
+      "title": "Enhance sidebar functionality and integrate custom icons for improved UI",
+      "repository": "abue-ammar-tinycast-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f76b7f08b8c94c58cf5b6d5aae9e8dc55e110e10b71c3408e305e5da4e92bf1a",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T07:35:28.816Z"
+    },
+    "rule-13080": {
+      "learning_id": "rule-13080",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13080,
+      "title": "Empirical Invariant Guard in mixed_reference.clj",
+      "source_url": "https://github.com/datalevin/datalevin",
+      "source_version": "b0762925",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T07:35:21.569Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-mixed_reference-clj": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-mixed_reference-clj",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CPXS-empirical-invariant-guard-in-mixed_reference-clj.md",
+      "title": "Empirical Invariant Guard in mixed_reference.clj",
+      "repository": "datalevin/datalevin",
+      "source_version": "b0762925",
+      "content_hash": "a44dfb104bb4396a35e88b84868e2f6ebded230afb6fd615f96b5f3e8ed55020",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T07:35:22.196Z"
     }
   },
   "ai-builder-brain": {

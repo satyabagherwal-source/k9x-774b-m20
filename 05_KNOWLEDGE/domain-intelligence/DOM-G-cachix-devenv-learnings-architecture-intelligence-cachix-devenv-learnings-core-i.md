@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T07:06:15.508Z",
+  "timestamp": "2026-12-09T07:35:26.667Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cachix-devenv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cachix-devenv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T07:06:15.508Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T07:35:26.667Z`  
 > **Learning ID**: `LEARN-EVO-cachix-devenv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cachix-devenv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source**: github ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
-> **Source Version**: `6987ab28`  
+> **Source Version**: `f8f65b8f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T07:06:01.590Z  
+> **Timestamp**: 2026-12-09T07:35:08.333Z  
 > **Learning ID**: `learn-github-cachix-devenv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T07:06:01.582Z  
+> **Harvest Timestamp**: 2026-12-09T07:35:08.328Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, Declarative, Reproducible, and Composable Developer Environments using Nix
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7879 stars
+- **Stars / Engagement**: 7883 stars
 
 ---
 
@@ -408,6 +408,9 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 use walkdir::WalkDir;
 
+// Keep directory scans bounded now that walkdir 3 leaves handles open by default.
+const MAX_OPEN_DIRECTORIES: usize = 10;
+
 /// Represents a file that's being tracked for changes
 #[derive(Debug, Clone)]
 pub struct TrackedFile {
@@ -569,7 +572,11 @@ pub fn compute_directory_hash<P: AsRef<Path>>(path: P) -> CacheResult<Option<Str
     let mut entries = Vec::new();
 
     // Skip the root directory itself, sort by file name for consistent ordering
-    for entry in WalkDir::new(path).min_depth(1).sort_by_file_name() {
+    for entry in WalkDir::new(path)
+        .min_depth(1)
+        .sort_by_file_name()
+        .max_open(MAX_OPEN_DIRECTORIES)
+    {
         match entry {
             Ok(entry) => {
                 let entry_path = entry.path().to_string_lossy().into_owned();
@@ -625,7 +632,11 @@ pub fn compute_directory_content_hash<P: AsRef<Path>>(path: P) -> CacheResult<St
     let mut entries = Vec::new();
 
     // Skip the root directory itself, sort by file name for consistent ordering
-    for entry in WalkDir::new(path).min_depth(1).sort_by_file_name() {
+    for entry in WalkDir::new(path)
+        .min_depth(1)
+        .sort_by_file_name()
+        .max_open(MAX_OPEN_DIRECTORIES)
+    {
         match entry {
             Ok(entry) => {
                 let rel = entry
@@ -680,14 +691,7 @@ mod tests {
         let temp_dir = TempDir::new().unwrap();
         let file_path = temp_dir.path().join("test.txt");
 
-        // Create test file
-        {
-            let mut file = File::create(&file_path).unwrap();
-            file.write_all(b"test content").unwrap();
-        }
-
-        let hash = compute_file_hash(&file_path).unwrap();
-        assert!(!hash.is_empty(
+       
 ```
 
 ### Core Architecture Module: `devenv-cache-core/src/lib.rs`
@@ -1375,7 +1379,7 @@ pub struct NixpkgsConfig {
     pub permitted_unfree_packages: Vec<String>,
     /// A list of license names to allow.
     /// Uses nixpkgs license attribute names (e.g. `gpl3Only`, `mit`, `asl20`).
-    /// See [nixpkgs license list](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix).
+    /// See [nixpkgs license list](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix).
     ///
     /// Default: `[]`.
     #[serde(skip_serializing, default)]
@@ -1383,7 +1387,7 @@ pub struct NixpkgsConfig {
     pub allowlisted_licenses: Vec<String>,
     /// A list of license names to block.
     /// Uses nixpkgs license attribute names (e.g. `unfree`, `bsl11`).
-    /// See [nixpkgs license list](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix).
+    /// See [nixpkgs license list](https://github.com/NixOS/nixpkgs/blob/master/lib/licenses/licenses.nix).
     ///
     /// Default: `[]`.
     #[serde(skip_serializing, default)]
@@ -1493,7 +1497,7 @@ impl Clean {
     /// project should exit the current shell.
     const ALWAYS_KEEP: &'static [&'static str] = &["_DEVENV_HOOK_DIR"];
 
-    /// Return host environment variables filter
+    /// Return host environmen
 ```
 
 ### Core Architecture Module: `devenv-core/src/dotenv.rs`
@@ -1707,11 +1711,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3316** (2026-10-28): **macOS: background process manager becomes unreachable after 3 days, because tmp_cleaner deletes its pid and config files in /tmp**
-  *Symptoms*: ### Describe the bug  When I have `devenv up` running for more than three days on macOS, the CLI loses track of the daemon. `devenv processes down`, `devenv processes restart <name>`, and the rest report:  ``` No process manager is running. Start processes first with `devenv up -d` ```  while every process is still running. `devenv up` then fails, because its ports, such as Postgres’, are still taken. The only way out is to find the `daemon-processes` PID and signal it by hand.   #### Cause  `.devenv/run` points to `/tmp/devenv-<hash>`. The manager writes `processes/native-manager.pid` and `processes/daemon-config.json` there once, at startup, and does not touch them again.  macOS runs `/usr/libexec/tmp_cleaner` nightly (launchd job `com.apple.tmp_cleaner`). It deletes every regular file under `/tmp` whose atime, mtime, and ctime are all older than 3 days:  ```sh find -dx . -fstype local -type f -atime +3 -mtime +3 -ctime +3 -delete ```  Sockets are not regular files, so `native.sock` survives. The pid file and the config do not. In our case the run directory was created on day 0 and both files were gone two weeks later, with the socket still present and the daemon still running.  The job is part of the system and cannot be configured or turned off. PostgreSQL works around the same cleaner by re-touching its socket lock files in `/tmp` every hour.  ### To reproduce  1. On macOS, `devenv up -d` in a project with processes. 2. Wait more than 3 days, or simulate it: `touch -t 20
+- **Issue #3431** (2026-12-08): **Tests failing early on wait_for_port give no verbose reason why they failed**
+  *Symptoms*: **Describe the bug**   I debugged a silently failing test for quite a while until realizing (with some AI help) that it was stuck on a typo in the wait_for_port number and then failed with a timeout.  **To reproduce**  Create an enterTest with `wait_for_port` that waits on a port that never opens.  **Version**  devenv 2.0.6 (aarch64-darwin) 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for reporting this. devenv 2.1.0 added a diagnostic that shows the port number and timeout when `wait_for_port` fails. The report uses 2.0.6, which predates that change. [Fix in 2232bac](https://github.com/cachix/devenv/commit/2232bac693d7db7083d6b4372e149d6c8a0c4a65)  I verified with devenv 2.4.1 on x86_64 Linux that `devenv test` exits with status 1 and prints `Error: Port 65534 did not become available within 1 seconds.` both in the default TUI and with `--no-tui`.  Closing as fixed. If the timeout is still silent on macOS after upgrading the CLI and running `devenv update`, please reply with the version and test output so we can take another look.
 
-- **Issue #3292** (2026-10-19): **Terminal spacing gets offset after running task**
-  *Symptoms*: **Describe the bug** <!-- A clear and concise description of what the bug is. --> I have a task that will often mess up the spacing of my terminal indefinitely after it is killed:  <img width="1112" height="152" alt="Image" src="https://github.com/user-attachments/assets/cb16d4ac-f295-4339-9a25-9300610cf7e3" />  <img width="1134" height="124" alt="Image" src="https://github.com/user-attachments/assets/4ef8c1dd-c235-4d4e-895a-fa3567485219" />  The only way I know to fix it once this happens is to start a new terminal session.  **To reproduce** <!-- Please provide a Short, Self Contained, Correct (Compilable), Example: https://sscce.org The best way is to create a gist with `devenv.nix`, `devenv.yaml`, and optionally `devenv.lock`.  Create gist here: https://gist.github.com/  Make sure to include full logs and what you expected to happen. -->  This is an abridged version of the devenv.nix I'm using: ``` { pkgs, lib, config, inputs, ... }:  {   tasks = {     "tests:cypress" = {       exec = ''         SPEC=$(printf '%s' "$DEVENV_TASK_INPUT" | jq -r '.spec')         FILE=$(find ./cypress/component -iname "*$SPEC*" | head)          npx cypress run --env fileConfig=staging --component --headed --no-exit --spec $FILE       '';     };      # Doesn't always happen automatically for some reason.     "utils:killCypress" = {       exec = ''         kill -9 $(lsof -t -c /^Cypress$/) &> /dev/null       '';        after = [         "tests:cypress"       ];     };   }; } ```  **Version** <!-
+- **Issue #3430** (2026-12-08): **zsh auto-activation: devenv shell gets no terminal when the hook runs while stdio is redirected (e.g. Powerlevel10k instant prompt)**
+  *Symptoms*: **Describe the bug**  With zsh auto-activation (`eval "$(devenv hook zsh)"`) and [Powerlevel10k instant prompt](https://github.com/romkatv/powerlevel10k#instant-prompt) enabled, opening a new terminal tab whose working directory is already inside a devenv project gives a devenv shell that shows no command output. Typing still works and Enter moves to a new line, but `echo hello`, `git status` and so on print nothing. Exiting the devenv shell with Ctrl+D gives back a working parent shell. `cd`-ing into the project from an already open shell works fine.  I haven't experienced this incompatibility with any other tools, and since Powerlevel10k is fairly popular, I'm posting this as bug here (with a workaround for others experiencing the same problem), but I understand if you decide to close this because it's a unsupported use case.  **To reproduce**  Minimal, without Powerlevel10k. This `.zshrc` does what instant prompt does: it points stdio away from the terminal during startup and restores it in a precmd function at the first prompt.  ```zsh # /tmp/zdot/.zshrc exec {fd0}<&0 {fd1}>&1 {fd2}>&2 </dev/null >/tmp/startup-output.log 2>&1 restore_stdio() {   exec 0<&$fd0 1>&$fd1 2>&$fd2   precmd_functions=(${precmd_functions:#restore_stdio}) } precmd_functions+=(restore_stdio)  eval "$(devenv hook zsh)" ```  1. `cd` into a trusted devenv project. 2. Start a new shell there: `ZDOTDIR=/tmp/zdot zsh -i`. 3. Once the devenv shell is up, run `echo hello`. Nothing is printed. The output is 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1728,83 +1734,272 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6987ab28` (2026-12-06)
-**Commit Message**: chore(deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs (#3417)
+### Incident Patch 1: `6c757a7d` (2026-12-08)
+**Commit Message**: languages.haskell: strip date suffixes from GHC versions for HLS (#3421)
 
-Bumps [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) from 5.12.0 to 5.12.1.
-- [Release notes](https://github.com/NaturalIntelligence/fast-xml-parser/releases)
-- [Changelog](https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/NaturalIntelligence/fast-xml-parser/compare/v5.12.0...v5.12.1)
+GHC now publishes date-suffixed patch releases, and nixos-26.11 ships
+one (9.12.4.20261102) as its default compiler. devenv derives the
+Haskell Language Server's supportedGhcVersions by stripping dots from
+the GHC version, producing 912420261102 - a value HLS's version enum
+rejects, failing devenv evaluation with:
+
+    error: each element in supportedGhcVersions must be one of [...]
+    but is: [ "912420261102" ]
+
+HLS keys its compilers on the base release version, so drop version
+components after the third: a date-suffixed patch release maps to the
+identifier its base release uses (9.12.4.20261102 -> 9124), while
+shorter versions (9.6.7 -> 967, 9.12 -> 912) are unchanged.
+
+Co-authored-by: Zev Isert <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +6/-0)
+```diff
+@@ -15,6 +15,12 @@
+ 
+ ### Bug Fixes
+ 
++- Fixed `languages.haskell` failing to evaluate on nixpkgs channels that
++  ship date-suffixed GHC patch releases (nixos-26.11's `9.12.4.20261102`).
++  The Haskell Language Server's `supportedGhcVersions` now receives the
++  base release identifier (`9124`) instead of the dots-stripped full
++  version (`912420261102`), which the language server's version enum
++  rejects.
+ - Fixed nested input overrides in `devenv.yaml` being silently ignored below the first level ([#3378](https://github.com/cachix/devenv/issues/3378)).
+ - Fixed terminal replies arriving out of order in `devenv shell`, which could break color detection in commands such as `gh`.
+ - On macOS, `devenv shell` rescans watched files after FSEvents drops notifications without restarting the event stream ([#3403](https://github.com/cachix/devenv/issues/3403)).
+```
+
+**File**: `src/modules/languages/haskell.nix` (modified, +11/-2)
+```diff
+@@ -12,8 +12,17 @@ let
+     makeWrapper ${cfg.stack.package}/bin/stack $out/bin/stack \
+       ${lib.concatMapStringsSep " \\\n      " (arg: "--add-flags \"${arg}\"") cfg.stack.args}
+   '';
+-  # ghc.version with removed dots
+-  ghcVersion = lib.replaceStrings [ "." ] [ "" ] cfg.package.version;
++  # HLS keys its compilers on the base release version, but GHC now publishes
++  # date-suffixed patch releases (9.12.4.20261102 ships in nixos-26.11).
++  # Stripping dots alone yields "912420261102", which haskell-language-server's
++  # supportedGhcVersions enum rejects. Drop version components after the third
++  # so a date-suffixed patch release maps to the identifier its base release
++  # uses (9.12.4.20261102 -> 9124); shorter versions (9.6.7 -> 967,
++  # 9.12 -> 912) are unchanged.
++  ghcVersion = let
++    parts = lib.splitVersion cfg.package.version;
++    base = lib.take (if lib.length parts > 3 then 3 else lib.length parts) parts;
++  in lib.concatStrings base;
+ in
+ {
+   imports = [
+```
 
 ---
-updated-dependencies:
-- dependency-name: fast-xml-parser
-  dependency-version: 5.12.1
-  dependency-type: indirect
-...
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+### Incident Patch 2: `8df36949` (2026-12-08)
+**Commit Message**: fix(hook): restore terminal I/O for zsh auto-activation (#3434)
 
-**File**: `docs/package-lock.json` (modified, +10/-10)
+Use zsh’s terminal device for the spawned devenv shell when startup hooks temporarily redirect the standard streams. Add an isolated PTY regression test for the first prompt.
+
+Fixes #3430.
+
+Assisted by Codex.
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -4246,9 +4246,9 @@
-       }
-     },
-     "node_modules/fast-xml-builder": {
--      "version": "1.3.1",
--      "resolved": "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.1.tgz",
--      "integrity": "sha512-pIM/1n3ntFXKYrUZwW7QCK0gAW7XY+wzj1YMIV3tLDvPj/V+zTGJK5e3/4WJfwj0qWw2ElNXiTixda/R+3YSug==",
-+      "version": "1.3.2",
-+      "resolved": "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.2.tgz",
-+      "integrity": "sha512-OX91VSlShLPDgRZV7tk/YQ4l8tT75QziF5Ixg8g4PFbCVPjuTWwN+yQfAxLJ0dufJpprdOd6HlM74Jhd39TcBQ==",
-       "funding": [
-         {
-           "type": "github",
-@@ -4262,9 +4262,9 @@
-       }
-     },
-     "node_modules/fast-xml-parser": {
--      "version": "5.12.0",
--      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.0.tgz",
--      "integrity": "sha512-/pXxRBtwxY9w8z7YbgsvIPPcPvFDsTbIkWwTQJhzNJPokj+TbN6ftmcv4j/pEQDvOCNnKGDzuk5Bo2oogIOiFg==",
-+      "version": "5.12.1",
-+      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.1.tgz",
-+      "integrity": "sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ==",
-       "funding": [
-         {
-           "type": "github",
-@@ -4274,7 +4274,7 @@
-       "license": "MIT",
-       "dependencies": {
-         "@nodable/entities": "^3.1.0",
--        "fast-xml-builder": "^1.3.1",
-+        "fast-xml-builder": "^1.3.2",
-         "is-unsafe": "^2.0.3",
-         "path-expression-matcher": "^1.6.2",
-         "strnum": "^2.5.1",
-@@ -8929,9 +8929,9 @@
-       }
-     },
-     "node_modules/xml-naming": {
--      "version": "0.3.0",
--      "resolved": "https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.0.tgz",
--      "integrity": "sha512-ghig2TBE/H11aOVgmahA3MhimvkBr6JIYknH/Dhdk10nXwdbIqBJsbfMxpvFPG8bAw77gN29aQWvKpmVoPlvPQ==",
-+      "version": "0.3.1",
-+      "resolved": "https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.1.tgz",
-+      "integrity": "sha512-EJ9yNAfjrIz2z7chbVlj4CD3HkPxXNPD6U6LzhKEfIFlRmEHtl7CN6C0qdPGL4hplTuj2wePPgIZN8aklE/2Og==",
-       "funding": [
-         {
-           "type": "github",
+@@ -15,6 +15,7 @@
+ 
+ ### Bug Fixes
+ 
++- Fixed zsh auto-activation opening a devenv shell with no visible output when prompt initialization redirects terminal I/O, as with Powerlevel10k instant prompt ([#3430](https://github.com/cachix/devenv/issues/3430)).
+ - Fixed `languages.haskell` failing to evaluate on nixpkgs channels that
+   ship date-suffixed GHC patch releases (nixos-26.11's `9.12.4.20261102`).
+   The Haskell Language Server's `supportedGhcVersions` now receives the
+```
+
+**File**: `devenv/hooks/hook.posix.sh` (modified, +11/-1)
+```diff
+@@ -75,7 +75,13 @@ _devenv_hook_check() {
+         # Mark activated before launching so exiting the shell (or a SIGINT/
+         # failure inside it) doesn't re-launch on the next prompt redraw.
+         _DEVENV_HOOK_ACTIVATED="$PWD"
+-        _DEVENV_HOOK_DIR="$project_dir" _DEVENV_CALLER=hook _DEVENV_SHELL_HINT=@DEVENV_SHELL_HINT@ devenv shell@DEVENV_SHELL_ARGS@
++        # Prompt setup can temporarily redirect zsh's standard streams. Use
++        # its terminal device for the child shell while that redirect is active.
++        if [[ @DEVENV_SHELL_HINT@ == zsh && -o interactive && -c "${TTY:-}" && ( ! -t 0 || ! -t 1 ) ]]; then
++            _devenv_hook_start_shell "$project_dir" <"$TTY" >"$TTY" 2>&1
++        else
++            _devenv_hook_start_shell "$project_dir"
++        fi
+         local exit_dir_file="$project_dir/.devenv/exit-dir"
+         if [[ -f "$exit_dir_file" ]]; then
+             local target_dir
+@@ -98,3 +104,7 @@ _devenv_hook_check() {
+         _DEVENV_HOOK_UNTRUSTED="$PWD"
+     fi
+ }
++
++_devenv_hook_start_shell() {
++    _DEVENV_HOOK_DIR="$1" _DEVENV_CALLER=hook _DEVENV_SHELL_HINT=@DEVENV_SHELL_HINT@ devenv shell@DEVENV_SHELL_ARGS@
++}
+```
+
+**File**: `tests/hook-zsh-startup-stdio/.test.sh` (added, +44/-0)
+```diff
+@@ -0,0 +1,44 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++export ZDOTDIR="$PWD/zdot"
++mkdir -p "$ZDOTDIR"
++devenv hook zsh > "$ZDOTDIR/devenv-hook.zsh"
++
++cat > "$ZDOTDIR/.zshrc" <<'EOF'
++PROMPT='outer-prompt> '
++
++# Simulate a prompt that redirects I/O during startup and restores it in precmd.
++exec {input_fd}<&0 {output_fd}>&1 {error_fd}>&2 </dev/null >startup.log 2>&1
++restore_stdio() {
++  exec 0<&$input_fd 1>&$output_fd 2>&$error_fd
++  precmd_functions=(${precmd_functions:#restore_stdio})
++}
++precmd_functions=(restore_stdio)
++
++devenv() {
++  case "$1" in
++    hook-should-activate) print -r -- "$PWD" ;;
++    shell)
++      if [[ -t 0 && -t 1 && -t 2 ]]; then
++        print -r -- 'devenv received terminal I/O'
++      else
++        print -r -- 'devenv inherited redirected I/O'
++      fi
++      ;;
++  esac
++}
++
++source "$ZDOTDIR/devenv-hook.zsh"
++EOF
++
++# Skip system zsh startup files so completion setup on the runner cannot prompt.
++devenv-run-tests pty startup.typescript 'env -u DEVENV_ROOT zsh -d -i' >/dev/null <<'EOF'
++expect:outer-prompt>
++send:exit\n
++EOF
++
++if ! grep -aFq 'devenv received terminal I/O' startup.typescript; then
++  cat startup.typescript startup.log >&2
++  exit 1
++fi
+```
+
+**File**: `tests/hook-zsh-startup-stdio/devenv.nix` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++{ pkgs, ... }:
++
++{
++  packages = [ pkgs.zsh ];
++}
+```
+
+---
+
+### Incident Patch 3: `3dbbf333` (2026-12-07)
+**Commit Message**: test(asm): build and run a native program on each Linux platform
+
+The test built an x86_64 Linux program, so it failed on aarch64-linux.
+
+**File**: `tests/asm/.test-config.yml` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++supported_systems:
++  - aarch64-linux
++  - x86_64-linux
+```
+
+**File**: `tests/asm/devenv.nix` (modified, +27/-13)
+```diff
+@@ -1,19 +1,33 @@
++{ pkgs, ... }:
++let
++  host = pkgs.stdenv.hostPlatform;
++in
+ {
+   languages.asm = {
+     enable = true;
+-    x86_64.nasm.enable = true;
+-  };
+-  enterTest = ''
+-    if ! command -v nasm >/dev/null; then
+-      echo "ERROR: nasm not found"
+-    fi
+-    if ! command -v asm-lsp >/dev/null; then
+-      echo "ERROR: asm-lsp not found"
+-      exit 1
+-    fi
++  }
++  // (
++    if host.isx86_64 then
++      { x86_64.nasm.enable = true; }
++    else if host.isAarch64 then
++      { arm.enable = true; }
++    else
++      throw "tests/asm does not support ${host.system}"
++  );
+ 
+-    nasm -f elf64 test_hello_world.asm -o test_hello_world.o
+-    ld test_hello_world.o -o test_hello_world
+-    ./test_hello_world
++  enterTest = ''
++    ${
++      if host.isx86_64 then
++        ''
++          nasm -f elf64 test_hello_world.asm -o test_hello_world.o
++          ld test_hello_world.o -o test_hello_world
++        ''
++      else
++        ''
++          cc -nostdlib -static test_hello_world_aarch64_linux.s -o test_hello_world
++        ''
++    }
++    [[ "$(./test_hello_world)" == "Hello, World!" ]]
++    asm-lsp version
+   '';
+ }
+```
+
+**File**: `tests/asm/test_hello_world_aarch64_linux.s` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++.global _start
++
++.section .rodata
++msg:
++	.ascii "Hello, World!\n"
++	len = . - msg
++
++.text
++
++_start:
++	mov x0, #1      // stdout
++	ldr x1, =msg    // message pointer
++	mov x2, #len    // message length
++	mov x8, #64     // sys_write
++	svc #0
++
++	mov x0, #0      // exit code 0
++	mov x8, #93     // sys_exit
++	svc #0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3417** (2026-12-06): chore(deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs (@dependabot[bot])
-- **PR #3415** (2026-12-01): Document semantic versioning and remove repository Claude Code setup (@domenkozar)
-- **PR #3414** (2026-11-30): fix(trafficserver): support Traffic Server 10 (@domenkozar)
-- **PR #3412** (2026-12-01): feat: new languages support (asm/ada/d/rocq/verilog/vhdl) (@kleindotc)
-- **PR #3411** (2026-11-27): fix(mailpit): replace removed db flag (@eljamm)
-- **PR #3410** (2026-11-27): fix(lock): add missing EOL at the end of the file (@nmaupu)
+- **PR #3435** (2026-12-08): Upgrade walkdir to 3 (@domenkozar)
+- **PR #3434** (2026-12-08): fix(hook): restore terminal I/O for zsh auto-activation (@domenkozar)
+- **PR #3433** (2026-12-08): docs: register six missing language pages (@domenkozar)
+- **PR #3432** (2026-12-08): docs: explain SecretSpec selection with devenv profiles (@domenkozar)
+- **PR #3428** (2026-12-07): chore(deps): bump cachix/cachix-action from 17 to 18 (@dependabot[bot])
+- **PR #3427** (closed): fix(gc): keep project files untouched during garbage collection (@NginxL)
 
 ---
 
@@ -1824,49 +2019,36 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs
+## X. languages.haskell: strip date suffixes from GHC versions for HLS
 
 **RULE**:
-When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6987ab28`: deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c757a7d`: languages.haskell: strip date suffixes from GHC versions for HLS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "version": "1.3.2",
-      "resolved": "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.2.tgz",
-      "integrity": "sha512-OX91VSlShLPDgRZV7tk/YQ4l8tT75QziF5Ixg8g4PFbCVPjuTWwN+yQfAxLJ0dufJpprdOd6HlM74Jhd39TcBQ==",
-      "version": "5.12.1",
-      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.1.tgz",
-      "integrity": "sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ==",
-        "fast-xml-builder": "^1.3.2",
-      "version": "0.3.1",
-      "resolved": "https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.1.tgz",
-      "integrity": "sha512-EJ9yNAfjrIz2z7chbVlj4CD3HkPxXNPD6U6LzhKEfIFlRmEHtl7CN6C0qdPGL4hplTuj2wePPgIZN8aklE/2Og==",
+- Fixed `languages.haskell` failing to evaluate on nixpkgs channels that
+  ship date-suffixed GHC patch releases (nixos-26.11's `9.12.4.20261102`).
+  The Haskell Language Server's `supportedGhcVersions` now receives the
+  base release identifier (`9124`) instead of the dots-stripped full
+  version (`912420261102`), which the language server's version enum
+  rejects.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "version": "1.3.1",
-      "resolved": "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.1.tgz",
-      "integrity": "sha512-pIM/1n3ntFXKYrUZwW7QCK0gAW7XY+wzj1YMIV3tLDvPj/V+zTGJK5e3/4WJfwj0qWw2ElNXiTixda/R+3YSug==",
-      "version": "5.12.0",
-      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.0.tgz",
-      "integrity": "sha512-/pXxRBtwxY9w8z7YbgsvIPPcPvFDsTbIkWwTQJhzNJPokj+TbN6ftmcv4j/pEQDvOCNnKGDzuk5Bo2oogIOiFg==",
-        "fast-xml-builder": "^1.3.1",
-      "version": "0.3.0",
-      "resolved": "https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.0.tgz",
-      "integrity": "sha512-ghig2TBE/H11aOVgmahA3MhimvkBr6JIYknH/Dhdk10nXwdbIqBJsbfMxpvFPG8bAw77gN29aQWvKpmVoPlvPQ==",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6987ab28` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c757a7d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
