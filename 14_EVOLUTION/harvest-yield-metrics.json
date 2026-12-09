@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T09:56:35.977Z",
-  "total_cycles_completed": 16490,
-  "total_learnings_persisted": 16490,
-  "total_rules_promoted": 14214,
+  "last_updated": "2026-12-09T10:12:36.810Z",
+  "total_cycles_completed": 16492,
+  "total_learnings_persisted": 16492,
+  "total_rules_promoted": 14215,
   "history": [
-    {
-      "timestamp": "2026-12-08T20:42:08.929Z",
-      "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
-      "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T20:42:11.936Z",
-      "repository": "rerun-io/rerun",
-      "learningId": "learn-github-rerun-io-rerun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T20:42:21.174Z",
       "repository": "microsoft/agent-governance-toolkit",
@@ -1403,6 +1389,20 @@
       "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
       "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T10:12:26.328Z",
+      "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T10:12:36.810Z",
+      "repository": "encoredev/encore",
+      "learningId": "learn-github-encoredev-encore",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

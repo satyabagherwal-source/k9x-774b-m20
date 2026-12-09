@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T09:57:24.768Z",
+  "last_updated": "2026-12-09T10:12:46.291Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-09T05:19:16.588Z",
+      "processed_at": "2026-12-09T10:12:43.912Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1033,9 +1033,9 @@
       "staged_for_review": 1
     },
     "encoredev-encore-learnings.md": {
-      "processed_at": "2026-12-05T08:46:03.441Z",
+      "processed_at": "2026-12-09T10:12:41.997Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "xudong-huang-may-learnings.md": {
       "processed_at": "2026-12-08T15:19:35.460Z",
@@ -4388,8 +4388,8 @@
       "staged_for_review": 1
     },
     "hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md": {
-      "processed_at": "2026-12-04T19:57:10.402Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-09T10:12:41.118Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md": {
@@ -4643,7 +4643,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9195,
+  "total_dossiers_evaluated": 9198,
   "total_canonical_promoted": 841,
-  "total_staged_for_review": 6904
+  "total_staged_for_review": 6906
 }

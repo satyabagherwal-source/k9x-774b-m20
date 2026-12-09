@@ -4,22 +4,22 @@
 {
   "source_repository": "encoredev/encore",
   "source_url": "https://github.com/encoredev/encore",
-  "source_version": "a75e30b4",
+  "source_version": "12bd01f6",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-06T05:36:27.954Z",
+  "timestamp": "2026-12-09T10:12:37.273Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-encoredev-encore",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `a75e30b4`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-06T05:36:27.954Z`  
+> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `12bd01f6`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-09T10:12:37.273Z`  
 > **Learning ID**: `learn-github-encoredev-encore`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `encoredev/encore` (Commit: `a75e30b4`)
+- **Target Repository**: `encoredev/encore` (Commit: `12bd01f6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:36:25.484Z  
+> **Harvest Timestamp**: 2026-12-09T10:12:34.915Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Encore lets AI agents ship to production safely, at scale, in your own cloud.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 12784 stars
+- **Stars / Engagement**: 12791 stars
 
 ---
 
@@ -1779,216 +1779,256 @@ func Get(ctx context.Context, slug string) (*Bit, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a75e30b4` (2026-12-05)
-**Commit Message**: runtimes/go: read call metadata on a gateway from verified callers
+### Incident Patch 1: `12bd01f6` (2026-12-08)
+**Commit Message**: v2/compiler/build: gzip the linked static config so large apps build on Linux (#2686)
 
-A process hosting a gateway now reads Encore call metadata (the
-X-Encore-Meta-* headers) only from requests that one of its inbound service
-auth methods verifies. Any other request is handled as an external request,
-with the metadata headers removed from it. Before, a request whose metadata
-failed verification was answered with a 500.
+## Problem
 
-This matches the gateway in the Rust runtime.
+The compiler links each app's static config into the binary as one
+linker flag:
+`-ldflags "-X 'encore.dev/appruntime/shared/appconf.static=<base64
+JSON>'"` (`writeStaticConfig` in `v2/compiler/build/build.go`). Both app
+builds and test builds go through it.
 
-**File**: `runtimes/go/appruntime/apisdk/api/gateway_inbound_test.go` (added, +306/-0)
-```diff
-@@ -0,0 +1,306 @@
-+package api
-+
-+import (
-+	"context"
-+	"io"
-+	"net/http"
-+	"net/http/httptest"
-+	"reflect"
-+	"testing"
-+
-+	"github.com/benbjohnson/clock"
-+	"github.com/frankban/quicktest"
-+	jsoniter "github.com/json-iterator/go"
-+	"github.com/rs/zerolog"
-+
-+	encore "encore.dev"
-+	"encore.dev/appruntime/apisdk/api/transport"
-+	"encore.dev/appruntime/exported/config"
-+	"encore.dev/appruntime/exported/model"
-+	"encore.dev/appruntime/shared/health"
-+	"encore.dev/appruntime/shared/reqtrack"
-+	"encore.dev/appruntime/shared/testsupport"
-+	"encore.dev/appruntime/shared/traceprovider"
-+	"encore.dev/beta/errs"
-+	"encore.dev/metrics"
-+	"encore.dev/pubsub"
-+)
-+
-+type inboundTestAuthData struct {
-+	Role string
-+}
-+
-+type inboundTestReq struct{}
-+
-+// inboundTestResp reports the auth info the endpoint was called with.
-+type inboundTestResp struct {
-+	UID  string
-+	Role string
-+}
-+
-+const (
-+	inboundTestSvc      = "svc"
-+	inboundTestOtherSvc = "other"
-+)
-+
-+// newInboundTestServer returns a server for the given runtime config that hosts
-+// the service "svc", with an auth handler and two endpoints: "/auth", which
-+// requires auth, and "/private", which is private.
-+//
-+// The auth handler accepts the Authorization header "token" as the user
-+// "token-user".
-+func newInboundTestServer(t *testing.T, runtime *config.Runtime) *Server {
-+	t.Helper()
-+
-+	RegisteredAuthDataType = reflect.TypeOf((*inboundTestAuthData)(nil))
-+	t.Cleanup(func() { RegisteredAuthDataType = nil })
-+
-+	static := &config.Static{}
-+	logger := zerolog.New(io.Discard)
-+	rt := reqtrack.New(logger, nil, &traceprovider.DefaultFactory{})
-+	json := jsoniter.ConfigCompatibleWithStandardLibrary
-+	tsMgr := testsupport.NewManager(static, rt, logger)
-+	srv := NewServer(
-+		static, runtime, rt, nil,
-+		encore.NewManager(static, runtime, rt),
-+		pubsub.NewManager(static, runtime, rt, tsMgr, logger, json),
-+		logger, metrics.NewRegistry(rt, 0), health.NewCheckRegistry(), tsMgr, json, clock.New(),
-+	)
-+
-+	srv.setAuthHandler(&AuthHandlerDesc[string]{
-+		Service:     inboundTestSvc,
-+		Endpoint:    "AuthHandler",
-+		HasAuthData: true,
-+		DecodeAuth: func(req *http.Request) (string, error) {
-+			if token := req.Header.Get("Authorization"); token != "" {
-+				return token, nil
-+			}
-+			return "", errs.B().Code(errs.Unauthenticated).Msg("missing auth param").Err()
-+		},
-+		AuthHandler: func(ctx context.Context, token string) (model.AuthInfo, error) {
-+			if token != "token" {
-+				return model.AuthInfo{}, errs.B().Code(errs.Unauthenticated).Msg("invalid token").Err()
-+			}
-+			return model.AuthInfo{UID: "token-user", UserData: &inboundTestAuthData{Role: "token-role"}}, nil
-+		},
-+	})
-+
-+	endpoint := func(name, path string, access Access) *Desc[*inboundTestReq, *inboundTestResp] {
-+		return &Desc[*inboundTestReq, *inboundTestResp]{
-+			Service:  inboundTestSvc,
-+			Endpoint: name,
-+			Path:     path,
-+			RawPath:  path,
-+			Access:   access,
-+			Methods:  []string{"GET"},
-+			DecodeReq: func(req *http.Request, ps UnnamedParams, json jsoniter.API) (*inboundTestReq, UnnamedParams, error) {
-+				return &inboundTestReq{}, ps, nil
-+			},
-+			CloneReq:       func(r *inboundTestReq) (*inboundTestReq, error) { return r, nil },
-+			ReqPath:        func(r *inboundTestReq) (string, UnnamedParams, error) { return path, nil, nil },
-+			ReqUserPayload: func(r *inboundTestReq) any { return r },
-+			AppHandler: func(ctx context.Context, r *inboundTestReq) (*inboundTestResp, error) {
-+				resp := &inboundTestResp{}
-+				if curr := srv.rt.Current(); curr.Req != nil && curr.Req.RPCData != nil {
-+					resp.UID = string(curr.Req.RPCData.UserID)
-+					if data, ok := curr.Req.RPCData.AuthData.(*inboundTestAuthData); ok && data != nil {
-+						resp.Role = data.Role
-+					}
-+				}
-+				return resp, nil
-+			},
-+			EncodeResp: func(w http.ResponseWriter, json jsoniter.API, resp *inboundTestResp, status int) error {
-+				data, err := json.Marshal(resp)
-+				_, _ = w.Write(data)
-+				return err
-+			},
-+			CloneResp: func(r *inboundTestResp) (*inboundTestResp, error) { return r, nil },
-+		}
-+	}
-+	srv.registerEndpoint(endpoint("Auth", "/auth", RequiresAuth), nil)
-+	srv.registerEndpoint(endpoint("Private", "/private", Private), nil)
-+
-+	return srv
-+}
-+
-+// inboundTestRuntime returns a runtime config for a process hosting the
-+// service "svc", which accepts service-to-service calls with the given method.
-+func inboundTestRuntime(method string, gateway bool) *config.Runtime {
-+	rtCfg := &config.Runtime{
-+		AppSlug:        "app",
-+		EnvName:        "env",
-+		EnvCloud:       "aws",
-+		HostedServices: []string{inboundTestSvc},
-+		AuthKeys:       []config.EncoreAuthKey{{KeyID: 1, Data: []byte("0123456789abcdef0123456789abcdef")}},
-+		ServiceAuth:    []config.ServiceAuth{{Method: method}},
-+		// A service hosted elsewhere, so the server can sign calls with the method.
-+		ServiceDiscovery: map[string]config.Service{
-+			inboundTestOtherSvc: {
-+				Name:        inboundTestOtherSvc,
-+				URL:         "http://lo
+Linux refuses to start a program with any single argument over 32 pages,
+which is 128 KiB with 4 KiB pages. Once an app's static config passes
+that, go fails to start:
+
+```
+fork/exec .../encore-go/bin/go: argument list too long
 ```
 
-**File**: `runtimes/go/appruntime/apisdk/api/server.go` (modified, +18/-0)
+macOS limits only the total size of arguments and environment, so the
+same app builds on a Mac and fails in Linux CI or a Linux build
+container. The flag grows with the number of services, endpoints and
+Pub/Sub subscriptions, so an app near the limit starts failing when it
+adds one more service. Test builds hit it first, because their config
+also lists each service's absolute folder in `TestServiceMap`.
+
+## Fix
+
+The compiler now gzips the JSON before base64 and marks it with the
+`gzip:` prefix that `ENCORE_RUNTIME_CONFIG` and `ENCORE_APP_META`
+already use. `config.ParseStatic` reads either form, so a b
+
+**File**: `runtimes/go/appruntime/exported/config/parse.go` (modified, +25/-1)
 ```diff
-@@ -520,7 +520,25 @@ func (s *Server) handler(w http.ResponseWriter, req *http.Request) {
- 	errs.HTTPError(w, errs.B().Code(errs.NotFound).Msg("endpoint not found").Err())
+@@ -497,15 +497,39 @@ func ParseRuntime(runtimeConfig, runtimeConfigPath, processCfg, infraCfgPath, de
+ 	return cfg
  }
  
-+// isVerifiedInternalCall reports whether req is a service-to-service call
-+// that one of the inbound service auth methods verifies.
-+func (s *Server) isVerifiedInternalCall(req *http.Request) bool {
-+	t := transport.HTTPRequest(req)
-+	if _, found := t.ReadMeta(callerMetaName); !found {
-+		return false
+-// ParseStatic parses the Encore static config.
++// EncodeStatic encodes the Encore static config for linking into a binary, in the form ParseStatic reads.
++// It is gzipped, since a large app's config can pass Linux's 128 KiB limit on one command-line argument.
++func EncodeStatic(static *Static) (string, error) {
++	data, err := json.Marshal(static)
++	if err != nil {
++		return "", fmt.Errorf("marshal the static config: %w", err)
 +	}
-+	verified, err := svcauth.Verify(t, s.inboundSvcAuth)
-+	return verified && err == nil
++	var buf bytes.Buffer
++	gz := gzip.NewWriter(&buf)
++	if _, err := gz.Write(data); err != nil {
++		return "", fmt.Errorf("gzip the static config: %w", err)
++	}
++	if err := gz.Close(); err != nil {
++		return "", fmt.Errorf("gzip the static config: %w", err)
++	}
++	return "gzip:" + base64.StdEncoding.EncodeToString(buf.Bytes()), nil
 +}
 +
- func (s *Server) extractCallMeta(w http.ResponseWriter, req *http.Request) (updatedReq *http.Request, internalCaller Caller, ok bool) {
-+	// A gateway receives requests from outside the application, so it only reads
-+	// call metadata from callers it can verify. Any other request is handled as
-+	// an external request, without the metadata it came with.
-+	if s.IsGateway() && !s.isVerifiedInternalCall(req) {
-+		stripInboundMeta(req.Header)
++// ParseStatic parses the Encore static config, gzipped as EncodeStatic writes it, or as base64 JSON without gzip.
+ func ParseStatic(config string) *Static {
+ 	if config == "" {
+ 		log.Fatalln("encore runtime: fatal error: no encore static config provided")
+ 	}
++	config, isGzipped := strings.CutPrefix(config, "gzip:")
+ 	bytes, err := base64.StdEncoding.DecodeString(config)
+ 	if err != nil {
+ 		log.Fatalln("encore runtime: fatal error: could not decode encore static config:", err)
+ 	}
++	if isGzipped {
++		if bytes, err = gunzip(bytes); err != nil {
++			log.Fatalln("encore runtime: fatal error: could not gunzip encore static config:", err)
++		}
 +	}
-+
- 	// Extract the metadata from the request so we can allow access to the private router.
- 	// If the metadata is not present, then we assume this is a public request.
- 	meta, err := s.MetaFromRequest(transport.HTTPRequest(req))
+ 	var cfg Static
+ 	if err := json.Unmarshal(bytes, &cfg); err != nil {
+ 		log.Fatalln("encore runtime: fatal error: could not parse encore static config:", err)
 ```
 
-**File**: `runtimes/go/appruntime/apisdk/api/svcauth/pkgfn.go` (modified, +6/-0)
+**File**: `runtimes/go/appruntime/exported/config/parse_test.go` (modified, +35/-0)
 ```diff
-@@ -61,6 +61,12 @@ func LoadMethods(clock clock.Clock, cfg *config.Runtime) (inbound, outbound map[
+@@ -223,3 +223,38 @@ func TestParseInfraConfigSQLAuthMethod(t *testing.T) {
+ 	}
+ 	c.Assert(got, qt.DeepEquals, map[string]SQLAuthMethod{"iam": SQLAuthGCPIAM, "pw": SQLAuthPassword})
+ }
++
++func TestParseStatic(t *testing.T) {
++	static := &Static{
++		EncoreCompiler: "EncoreCLI/test",
++		AppCommit:      CommitInfo{Revision: "abc123"},
++		Testing:        true,
++		TestServiceMap: map[string]string{"svc": "/app/svc"},
++	}
++
++	t.Run("reads what EncodeStatic writes", func(t *testing.T) {
++		c := qt.New(t)
++		encoded, err := EncodeStatic(static)
++		c.Assert(err, qt.IsNil)
++		c.Assert(ParseStatic(encoded), qt.DeepEquals, static)
++	})
++
++	t.Run("reads base64 JSON without gzip", func(t *testing.T) {
++		c := qt.New(t)
++		data, err := json.Marshal(static)
++		c.Assert(err, qt.IsNil)
++		c.Assert(ParseStatic(base64.StdEncoding.EncodeToString(data)), qt.DeepEquals, static)
++	})
++}
++
++func TestEncodeStatic(t *testing.T) {
++	t.Run("writes the same string for the same config", func(t *testing.T) {
++		c := qt.New(t)
++		static := &Static{TestServiceMap: map[string]string{"a": "/app/a", "b": "/app/b", "c": "/app/c"}}
++		first, err := EncodeStatic(static)
++		c.Assert(err, qt.IsNil)
++		second, err := EncodeStatic(static)
++		c.Assert(err, qt.IsNil)
++		c.Assert(second, qt.Equals, first)
++	})
++}
+```
+
+**File**: `v2/compiler/build/build.go` (modified, +5/-6)
+```diff
+@@ -5,7 +5,6 @@ package build
+ import (
+ 	"bytes"
+ 	"context"
+-	"encoding/base64"
+ 	"encoding/json"
+ 	"fmt"
+ 	"go/token"
+@@ -329,13 +328,13 @@ func (b *builder) buildMain() {
+ }
  
- 	// Load all the inbound auth methods.
- 	for _, authCfg := range cfg.ServiceAuth {
-+		// A process hosting a gateway receives requests from outside the application.
-+		// The noop method performs no verification, so it's not used to accept
-+		// inbound calls there.
-+		if authCfg.Method == "noop" && len(cfg.Gateways) > 0 {
-+			continue
+ func (b *builder) writeStaticConfig(ldflags *strings.Builder, static *config.Static) {
+-	// Marshal the static config and add it as a linker flag.
+-	ldflags.WriteString("-X 'encore.dev/appruntime/shared/appconf.static=")
+-	data, err := json.Marshal(static)
++	// Encode the static config and add it as a linker flag.
++	encoded, err := config.EncodeStatic(static)
+ 	if err != nil {
+-		b.errs.Fatalf(token.NoPos, "unable to marshal static config: %v", err)
++		b.errs.Fatalf(token.NoPos, "unable to encode static config: %v", err)
+ 	}
+-	ldflags.WriteString(base64.StdEncoding.EncodeToString(data))
++	ldflags.WriteString("-X 'encore.dev/appruntime/shared/appconf.static=")
++	ldflags.WriteString(encoded)
+ 	ldflags.WriteByte('\'')
+ }
+ 
+```
+
+**File**: `v2/compiler/build/build_test.go` (modified, +46/-0)
+```diff
+@@ -11,6 +11,7 @@ import (
+ 	"os"
+ 	"os/exec"
+ 	"path/filepath"
++	"reflect"
+ 	"runtime"
+ 	"slices"
+ 	"strings"
+@@ -133,6 +134,51 @@ func buildEmptyMain(t *testing.T, cfg *Config, debug builderpkg.DebugMode) map[s
+ 	return settings
+ }
+ 
++func TestWriteStaticConfig(t *testing.T) {
++	t.Run("a large app's config fits in one Linux command-line argument", func(t *testing.T) {
++		// Linux refuses to start a program with any one argument over 32 pages (128 KiB with 4 KiB pages).
++		const maxArgLen = 128 * 1024
++
++		// A thousand services in a deep checkout, as a large app's test build links them.
++		static := &config.Static{
++			EncoreCompiler: "EncoreCLI/test",
++			Testing:        true,
++			TestServiceMap: map[string]string{},
++			PubsubTopics:   map[string]*config.StaticPubsubTopic{},
 +		}
- 		inbound[authCfg.Method], err = load(authCfg)
- 		if err != nil {
- 			return nil, nil, err
++		root := "/home/someone/src/github.com/example-org/example-app/backend"
++		for i := range 1000 {
++			name := fmt.Sprintf("service-%04d", i)
++			static.TestServiceMap[name] = fmt.Sprintf("%s/services/group-%02d/%s", root, i%40, name)
++			static.PubsubTopics[name+"-events"] = &config.StaticPubsubTopic{
++				Subscriptions: map[string]*config.StaticPubsubSubscription{
++					name + "-events-handler": {Service: name, SvcNum: uint16(i + 1), TraceIdx: uint32(i)},
++				},
++			}
++		}
++
++		ctx := context.Background()
++		b := &builder{ctx: ctx, errs: perr.NewList(ctx, token.NewFileSet())}
++		var ldflags strings.Builder
++		b.writeStaticConfig(&ldflags, static)
++		if b.errs.Len() > 0 {
++			t.Fatalf("write the static config: %s", b.errs.FormatErrors())
++		}
++
++		if n := ldflags.Len(); n > maxArgLen {
++			t.Errorf("-ldflags is %d bytes, over Linux's %d byte limit on one argument", n, maxArgLen)
++		}
++		_, encoded, found := strings.Cut(ldflags.String(), "appconf.static=")
++		if !found {
++			t.Fatalf("no static config in ldflags %q", ldflags.String())
++		}
++		encoded, _, _ = strings.Cut(encoded, "'")
++		if got := config.ParseStatic(encoded); !reflect.DeepEqual(got, static) {
++			t.Errorf("the runtime read back a different static config")
++		}
++	})
++}
++
+ func run() int {
+ 	if len(os.Args) != 2 {
+ 		log.Fatal("usage: run <pkg>")
+```
+
+**File**: `v2/compiler/build/tests_test.go` (modified, +1/-11)
+```diff
+@@ -2,8 +2,6 @@ package build
+ 
+ import (
+ 	"context"
+-	"encoding/base64"
+-	"encoding/json"
+ 	"go/token"
+ 	"slices"
+ 	"strings"
+@@ -60,13 +58,5 @@ func linkedStaticConfig(t *testing.T, args []string) config.Static {
+ 		t.Fatalf("no static config in ldflags %q", args[i+1])
+ 	}
+ 	encoded, _, _ = strings.Cut(encoded, "'")
+-	data, err := base64.StdEncoding.DecodeString(encoded)
+-	if err != nil {
+-		t.Fatalf("decode the linked static config: %v", err)
+-	}
+-	var static config.Static
+-	if err := json.Unmarshal(data, &static); err != nil {
+-		t.Fatalf("parse the linked static config: %v", err)
+-	}
+-	return static
++	return *config.ParseStatic(encoded)
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2686** (2026-12-08): v2/compiler/build: gzip the linked static config so large apps build on Linux (@twindebank)
 - **PR #2684** (2026-12-05): runtimes/go: read call metadata on a gateway from verified callers (@eandre)
 - **PR #2683** (2026-12-04): ci: keep a v1 branch at main (@eandre)
 - **PR #2669** (2026-12-02): v2/compiler/build: speed up local builds by leaving out debug info, as go run does (@twindebank)
 - **PR #2668** (2026-12-02): v2/compiler/build: reuse cached go test results after a commit or branch switch (@twindebank)
 - **PR #2667** (2026-12-02): cli/daemon: fail encore check as soon as the app crashes, and show the error (@twindebank)
-- **PR #2665** (2026-12-02): cli/daemon/dash: cut the CPU the dashboard uses for each open tab (@twindebank)
 
 ---
 
@@ -2008,82 +2048,55 @@ This matches the gateway in the Rust runtime.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. runtimes/go: read call metadata on a gateway from verified callers
+## X. v2/compiler/build: gzip the linked static config so large apps build on Linux
 
 **RULE**:
-When implementing operations in `runtimes/go/appruntime/apisdk/api/gateway_inbound_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `runtimes/go/appruntime/exported/config/parse.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a75e30b4`: runtimes/go: read call metadata on a gateway from verified callers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `12bd01f6`: v2/compiler/build: gzip the linked static config so large apps build on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `runtimes/go/appruntime/apisdk/api/gateway_inbound_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `runtimes/go/appruntime/exported/config/parse.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-package api
-
-import (
-	"context"
-	"io"
-	"net/http"
-	"net/http/httptest"
-	"reflect"
-	"testing"
-
-	"github.com/benbjohnson/clock"
-	"github.com/frankban/quicktest"
-	jsoniter "github.com/json-iterator/go"
-	"github.com/rs/zerolog"
-
-	encore "encore.dev"
-	"encore.dev/appruntime/apisdk/api/transport"
-	"encore.dev/appruntime/exported/config"
-	"encore.dev/appruntime/exported/model"
-	"encore.dev/appruntime/shared/health"
-	"encore.dev/appruntime/shared/reqtrack"
-	"encore.dev/appruntime/shared/testsupport"
-	"encore.dev/appruntime/shared/traceprovider"
-	"encore.dev/beta/errs"
-	"encore.dev/metrics"
-	"encore.dev/pubsub"
-)
-
-type inboundTestAuthData struct {
-	Role string
+// EncodeStatic encodes the Encore static config for linking into a binary, in the form ParseStatic reads.
+// It is gzipped, since a large app's config can pass Linux's 128 KiB limit on one command-line argument.
+func EncodeStatic(static *Static) (string, error) {
+	data, err := json.Marshal(static)
+	if err != nil {
+		return "", fmt.Errorf("marshal the static config: %w", err)
+	}
+	var buf bytes.Buffer
+	gz := gzip.NewWriter(&buf)
+	if _, err := gz.Write(data); err != nil {
+		return "", fmt.Errorf("gzip the static config: %w", err)
+	}
+	if err := gz.Close(); err != nil {
+		return "", fmt.Errorf("gzip the static config: %w", err)
+	}
+	return "gzip:" + base64.StdEncoding.EncodeToString(buf.Bytes()), nil
 }
 
-type inboundTestReq struct{}
-
-// inboundTestResp reports the auth info the endpoint was called with.
-type inboundTestResp struct {
-	UID  string
-	Role string
-}
-
-const (
-	inboundTestSvc      = "svc"
-	inboundTestOtherSvc = "other"
-)
-
-// newInboundTestServer returns a server for the given runtime config that hosts
-// the service "svc", with an auth handler and two endpoints: "/auth", which
-// requires auth, and "/private", which is private.
-//
-// The auth handler accepts the Authorization header "token" as the user
-// "token-user".
-fu
+// ParseStatic parses the Encore static config, gzipped as EncodeStatic writes it, or as base64 JSON without gzip.
+	config, isGzipped := strings.CutPrefix(config, "gzip:")
+	if isGzipped {
+		if bytes, err = gunzip(bytes); err != nil {
+			log.Fatalln("encore runtime: fatal error: could not gunzip encore static config:", err)
+		}
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// ParseStatic parses the Encore static config.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a75e30b4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `12bd01f6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

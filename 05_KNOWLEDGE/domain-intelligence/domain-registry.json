@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T09:57:23.761Z",
+  "last_updated": "2026-12-09T10:12:45.337Z",
   "total_records": 3695,
   "domains": {
     "A": {
@@ -9573,8 +9573,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "79a722b31a7b1805e77e1bff18d7da1724c515f62e38ccf6647be5d633f51e32",
-      "created_at": "2026-12-06T05:36:28.331Z"
+      "content_hash": "9f2f04475623f2fa69411dd530f03d66db80698e9c87f10782cced1c68de8ddc",
+      "created_at": "2026-12-09T10:12:37.640Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -9660,8 +9660,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "fc08f5dc1d90aef2c883a6890aef1878edab8a0db0879c30fbe5535c88c56f3f",
-      "created_at": "2026-12-05T08:46:04.455Z"
+      "content_hash": "f48d95d8a4953d8ce5ff7257cfdae5eff19dc58a493bb70cd57c269152191151",
+      "created_at": "2026-12-09T10:12:43.226Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -34825,8 +34825,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "b32badafb4483dfa0b1726e44113345eb5f06967cc44dc904fabc9fbf6d14c00",
-      "created_at": "2026-12-09T05:19:18.101Z"
+      "content_hash": "e22e83c46fd8628f7d7115e6fe1b52c83235980964361a586aa6650388ace5fe",
+      "created_at": "2026-12-09T10:12:45.337Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -58003,8 +58003,8 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/Qwen4-35B-A3B-Uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-qwen4-35b-a3b-uncensored-research-knowledge-intelligence-openu.md",
       "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
-      "content_hash": "cbd60d449885df6b0200ea1b4ef2152fc46ef8736ef858988487d64cf3fae7eb",
-      "created_at": "2026-12-04T19:55:10.789Z"
+      "content_hash": "3ee475644cc74ac66ee368658b41265dcec4992cca2e379ee207fa593a12e059",
+      "created_at": "2026-12-09T10:12:26.730Z"
     },
     "DOM-D-033F571D": {
       "record_id": "DOM-D-033F571D",
@@ -58156,8 +58156,8 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-qwen4-35b-a3b-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-qwen4-35b-a3b-uncensored-learnings-research-knowledge-intellig.md",
       "repository": "hf-openuncensored-qwen4-35b-a3b-uncensored-learnings",
-      "content_hash": "717aa5af2622e075297be6bf37f33387156fffc7f0402976cbcf7dac852749f3",
-      "created_at": "2026-12-04T19:57:10.906Z"
+      "content_hash": "df22190358cb96d90af119fde333b3becb0bdb6abde95601481ff38990cf31c8",
+      "created_at": "2026-12-09T10:12:41.602Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen4-35b-a3b-uncensored-gguf-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen4-35b-a3b-uncensored-gguf-core-in",

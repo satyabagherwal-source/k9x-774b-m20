@@ -4903,10 +4903,10 @@
     "repository": "encoredev/encore",
     "platform": "github",
     "sourceUrl": "https://github.com/encoredev/encore",
-    "sourceVersion": "a75e30b4",
+    "sourceVersion": "12bd01f6",
     "license": "MPL-2.0",
-    "contentHash": "4cbaed0f4c1500605ec67393ad2214cfd93d33292aa2c6e04151a573f3519549",
-    "lastHarvestedAt": "2026-12-06T05:36:27.552Z",
+    "contentHash": "062ee7a6aabbdd14a5c7cd8fda02b411927ac7a29252e16217ea5367feae1cb6",
+    "lastHarvestedAt": "2026-12-09T10:12:36.802Z",
     "learningId": "learn-github-encoredev-encore"
   },
   "rqlite-rqlite": {
@@ -14155,8 +14155,8 @@
     "sourceUrl": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored",
     "sourceVersion": "hf-openuncensored-qwen4-35b-a3b-uncensored",
     "license": "Open-Source",
-    "contentHash": "4ee726ce0101e0441383943d2c9e52ecc762adfc3b90b093bbae5a13c055fc81",
-    "lastHarvestedAt": "2026-12-04T19:55:10.529Z",
+    "contentHash": "d29f0e0526a56dfe49b6cbe18c836cf407e84736cd8c4406e8aa4f5b059b9093",
+    "lastHarvestedAt": "2026-12-09T10:12:26.320Z",
     "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored"
   },
   "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf": {

@@ -17490,3 +17490,5 @@ Every entry in this ledger must capture:
 | `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `8de8df39` | Multi-dimensional audit evidence | 2026-12-09T09:55:19.055Z |
 | `learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf` | `https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-09T09:56:35.970Z |
 | `learn-dom-f-a5336a68` | `project://hf-orcarouter-qwen4-35b-a3b-abliterated-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md` | 2026-12-09T09:57:19.974Z |
+| `learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored` | `https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-09T10:12:26.320Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `12bd01f6` | Multi-dimensional audit evidence | 2026-12-09T10:12:36.802Z |

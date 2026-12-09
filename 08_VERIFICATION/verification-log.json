@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-4NUV",
-    "timestamp": "2026-12-07T16:45:38.119Z",
-    "repository": "typedb/typedb",
-    "learningId": "learn-github-typedb-typedb",
-    "contentHash": "cce3a91a90619c1165995a6b470f5a749da5c3bcf779e90b7500b624ae77252b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-JPLB",
-    "timestamp": "2026-12-07T16:57:20.207Z",
-    "repository": "Automattic/harper",
-    "learningId": "learn-github-automattic-harper",
-    "contentHash": "23cbe19501df12ebe28222688c25917098b74ecdd45bbf5a86b487f921f784ad",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-JRQK",
     "timestamp": "2026-12-07T16:57:22.988Z",
     "repository": "preactjs/preact",
@@ -7492,6 +7462,36 @@
     "contentHash": "13c4482693f8560193254af8281fb9505124f3389ad64450297c086f73b62e27",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-YPMY",
+    "timestamp": "2026-12-09T10:12:26.314Z",
+    "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+    "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
+    "contentHash": "d29f0e0526a56dfe49b6cbe18c836cf407e84736cd8c4406e8aa4f5b059b9093",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-YXQ4",
+    "timestamp": "2026-12-09T10:12:36.796Z",
+    "repository": "encoredev/encore",
+    "learningId": "learn-github-encoredev-encore",
+    "contentHash": "062ee7a6aabbdd14a5c7cd8fda02b411927ac7a29252e16217ea5367feae1cb6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

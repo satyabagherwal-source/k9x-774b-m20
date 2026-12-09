@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T09:56:35.982Z",
+  "last_updated": "2026-12-09T10:12:36.815Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7476,14 +7476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-encoredev-encore",
-      "content_hash": "4cbaed0f4c1500605ec67393ad2214cfd93d33292aa2c6e04151a573f3519549",
-      "verified_at": "2026-12-06T05:36:27.564Z",
+      "content_hash": "062ee7a6aabbdd14a5c7cd8fda02b411927ac7a29252e16217ea5367feae1cb6",
+      "verified_at": "2026-12-09T10:12:36.814Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:36:27.564Z"
+      "last_updated": "2026-12-09T10:12:36.814Z"
     },
     "rqlite/rqlite": {
       "repository": "rqlite/rqlite",
@@ -21396,14 +21396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
-      "content_hash": "4ee726ce0101e0441383943d2c9e52ecc762adfc3b90b093bbae5a13c055fc81",
-      "verified_at": "2026-12-04T19:55:10.536Z",
+      "content_hash": "d29f0e0526a56dfe49b6cbe18c836cf407e84736cd8c4406e8aa4f5b059b9093",
+      "verified_at": "2026-12-09T10:12:26.332Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:55:10.536Z"
+      "last_updated": "2026-12-09T10:12:26.332Z"
     },
     "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF": {
       "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",

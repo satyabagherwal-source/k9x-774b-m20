@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T09:57:23.381Z",
+  "last_updated": "2026-12-09T10:12:44.988Z",
   "directives": [
     {
       "id": "CD-001",
@@ -123950,11 +123950,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-HQ6I",
+      "id": "CD-Z41G",
       "directive_title": "benchmark): accept PDF detail with hidden workspace status",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-HQ6I-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z41G-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -126788,6 +126788,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-Z2E0",
+      "directive_title": "v2/compiler/build: gzip the linked static config so large apps build on Linux",
+      "source_repo": "encoredev-encore-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z2E0-v2-compiler-build-gzip-the-linked-static-config-so-large-apps-build-on-linux.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-AF80BB",
+      "directive_title": "v2/compiler/build: gzip the linked static config so large apps build on Linux",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "encoredev-encore",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AF80BB-v2-compiler-build-gzip-the-linked-static.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-9FAAF3",
+      "directive_title": "benchmark): accept PDF detail with hidden workspace status",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9FAAF3-benchmark-accept-pdf-detail-with-hidden-.md",
+      "staged_date": "2026-12-09"
     }
   ]
 }
