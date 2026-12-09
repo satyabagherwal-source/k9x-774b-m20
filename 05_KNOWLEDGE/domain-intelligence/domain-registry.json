@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T19:36:05.522Z",
-  "total_records": 3735,
+  "last_updated": "2026-12-09T19:47:47.997Z",
+  "total_records": 3737,
   "domains": {
     "A": {
       "total": 38,
@@ -1592,7 +1592,7 @@
       ]
     },
     "G": {
-      "total": 588,
+      "total": 590,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2181,7 +2181,9 @@
         "domain_intelligence-architecture-intelligence-maotoumao-musicfree-core-invariants",
         "domain_intelligence-architecture-intelligence-maotoumao-musicfree-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-core-invariants",
-        "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-gardener-gardener-core-invariants",
+        "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants"
       ]
     },
     "H": {
@@ -16526,8 +16528,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "7412e1c1e11bbf586c37a2d532f2904e431dc019034daba5ee9ee642f23c8ad3",
-      "created_at": "2026-12-09T16:14:49.338Z"
+      "content_hash": "4a1098a6e598e2e7024df2122f44ce562f1bd2da9dd61762863ce6cbfa0caa40",
+      "created_at": "2026-12-09T19:47:47.997Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -51725,8 +51727,8 @@
       "title": "Research & Knowledge Intelligence: ai-sage/GigaAM-v4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigaam-v4-research-knowledge-intelligence-ai-sage-gigaam-v4-core-inva.md",
       "repository": "ai-sage/GigaAM-v4",
-      "content_hash": "23c2a93dddc6aef5a735b4125e0cdb04a2a8e4d2a64a81f5c529991d2ab92b5b",
-      "created_at": "2026-12-05T03:34:50.698Z"
+      "content_hash": "bd7df0ce59e7438a2c7ecc49f1728833219964c2b9c91043dfc5d2ebd1e34a1b",
+      "created_at": "2026-12-09T19:47:27.000Z"
     },
     "DOM-D-CE27DBB4": {
       "record_id": "DOM-D-CE27DBB4",
@@ -51776,8 +51778,8 @@
       "title": "Research & Knowledge Intelligence: hf-ai-sage-gigaam-v4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigaam-v4-learnings-research-knowledge-intelligence-hf-ai-sage-gigaam.md",
       "repository": "hf-ai-sage-gigaam-v4-learnings",
-      "content_hash": "9a3903d21db51223f49cbaa88c92e0dfb1e8fca320b76f2138627018b2dbc03b",
-      "created_at": "2026-12-05T03:35:03.616Z"
+      "content_hash": "f24c1e0cb0d576d8f8f0ead4a63fb6fd4d63c273591f68a3a166ad04f2c1ae08",
+      "created_at": "2026-12-09T19:47:43.935Z"
     },
     "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-core-inva": {
       "record_id": "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-core-inva",
@@ -65492,6 +65494,24 @@
       "repository": "hf-ideogram-ai-ideogram-4.6-dev-learnings",
       "content_hash": "9d6f2a7b217bf0f97f1e065e9bad684074a491bf1df50ad22bab6f61f92fd113",
       "created_at": "2026-12-09T19:36:01.902Z"
+    },
+    "domain_intelligence-architecture-intelligence-gardener-gardener-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-gardener-gardener-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: gardener/gardener Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gardener-gardener-architecture-intelligence-gardener-gardener-core-invariants.md",
+      "repository": "gardener/gardener",
+      "content_hash": "6ca73f8f09efe0cc1c5ef79df1f32b0235c4ab8b2834c00357f89a9aeb6a5e2e",
+      "created_at": "2026-12-09T19:47:40.198Z"
+    },
+    "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: gardener-gardener-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gardener-gardener-learnings-architecture-intelligence-gardener-gardener-learning.md",
+      "repository": "gardener-gardener-learnings",
+      "content_hash": "3dca43c0e3798b97cf3137c5e82033f989eb06b4c4086805289386d293fdb0fc",
+      "created_at": "2026-12-09T19:47:46.438Z"
     }
   }
 }

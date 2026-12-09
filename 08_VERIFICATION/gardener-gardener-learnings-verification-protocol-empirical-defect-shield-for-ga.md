@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T21:03:48.868Z",
+  "timestamp": "2026-12-09T19:47:45.961Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gardener-gardener-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gardener-gardener-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T21:03:48.868Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T19:47:45.961Z`  
 > **Learning ID**: `LEARN-EVO-gardener-gardener-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source**: github ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
-> **Source Version**: `2ba90165`  
+> **Source Version**: `8aab7609`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T21:03:35.478Z  
+> **Timestamp**: 2026-12-09T19:47:37.951Z  
 > **Learning ID**: `learn-github-gardener-gardener`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T21:03:35.473Z  
+> **Harvest Timestamp**: 2026-12-09T19:47:37.946Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -751,14 +751,14 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16528** (2026-12-08): **Use `namespace` var in istio-ingressgateway Dashboard**
-  *Symptoms*: <!-- Please ensure that you do not include company internal information. -->  **How to categorize this PR?** <!-- Please select area, kind, and priority for this pull request. This helps the community categorizing it. Replace below TODOs or exchange the existing identifiers with those that fit best in your opinion. If multiple identifiers make sense you can also state the commands multiple times, e.g.   /area control-plane   /area auto-scaling   ...  If the PR affects cryptography or security mechanisms (encryption, keys, ciphers, hashes, signatures, etc.), mark it as crypto relevant. /label crypto  "/area" identifiers:     audit-logging|auto-scaling|backup|compliance|control-plane-migration|control-plane|cost|delivery|dev-productivity|disaster-recovery|documentation|high-availability|logging|metering|monitoring|networking|open-source|ops-productivity|os|performance|quality|robustness|scalability|security|storage|testing|usability|user-management "/kind" identifiers:     api-change|bug|cleanup|discussion|enhancement|epic|flake|impediment|poc|post-mortem|question|regression|task|technical-debt|test --> /area monitoring /kind enhancement  **What this PR does / why we need it**: The dashboard "Istio ingress-gateway" has a dropdown for `namespace`, but this wasn't used for most of the panels. This PR introduces the additional selector for the plutono and perses dashboard where it was missing.   **Which issue(s) this PR fixes**: Fixes #  **Special notes for your reviewer**:  **Rel
+- **Issue #16539** (2026-12-09): **Add NetworkUnavailable to example nodeConditions in 90-shoot.yaml**
+  *Symptoms*: <!-- Please ensure that you do not include company internal information. -->  **How to categorize this PR?** /area documentation /kind cleanup  **What this PR does / why we need it**: Adds `NetworkUnavailable` to the commented-out example `nodeConditions` list in `example/90-shoot.yaml`. The `defaultMachineControllerManagerNodeConditions` already includes `NetworkUnavailable`, so the example should reflect this to avoid confusion for users configuring their Shoot spec.  **Which issue(s) this PR fixes**: Fixes #  **Special notes for your reviewer**: Single-line comment addition to the example YAML only — no functional change.  **Release note**: ```other operator NONE ```
 
-- **Issue #16524** (2026-12-08): **Update dependency-watchdog to v1.9.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [gardener/dependency-watchdog](https://redirect.github.com/gardener/dependency-watchdog) |  | minor | `v1.8.1` → `v1.9.0` | ![age](https://developer.mend.io/api/mc/badges/age/github-releases/gardener%2fdependency-watchdog/v1.9.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/github-releases/gardener%2fdependency-watchdog/v1.8.1/v1.9.0?slim=true) | | [github.com/gardener/dependency-watchdog](https://redirect.github.com/gardener/dependency-watchdog) | require | minor | `v1.8.1` → `v1.9.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fgardener%2fdependency-watchdog/v1.9.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fgardener%2fdependency-watchdog/v1.8.1/v1.9.0?slim=true) |  ---  ### Release Notes  <details> <summary>gardener/dependency-watchdog</summary>  ### [`v1.9.0`](https://redirect.github.com/gardener/dependency-watchdog/releases/tag/v1.9.0)  [Compare Source](https://redirect.github.com/gardener/dependency-watchdog/compare/v1.8.1...v1.9.0)  ### \[github.com/gardener/dependency-watchdog:v1.9.0]  #### ⚠️ Breaking Changes  - `[OPERATOR]` dependency-watchdog now defaults the KCM's `--node-monitor-grace-period` to the new default of `50s` instead of `40s` a
+- **Issue #16538** (2026-12-09): **Update kubernetes monorepo to v0.37.4**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [k8s.io/api](https://redirect.github.com/kubernetes/api) | `v0.37.3` → `v0.37.4` | ![age](https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fapi/v0.37.4?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/k8s.io%2fapi/v0.37.3/v0.37.4?slim=true) | | [k8s.io/apiextensions-apiserver](https://redirect.github.com/kubernetes/apiextensions-apiserver) | `v0.37.3` → `v0.37.4` | ![age](https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fapiextensions-apiserver/v0.37.4?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/k8s.io%2fapiextensions-apiserver/v0.37.3/v0.37.4?slim=true) | | [k8s.io/apimachinery](https://redirect.github.com/kubernetes/apimachinery) | `v0.37.3` → `v0.37.4` | ![age](https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fapimachinery/v0.37.4?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/k8s.io%2fapimachinery/v0.37.3/v0.37.4?slim=true) | | [k8s.io/apiserver](https://redirect.github.com/kubernetes/apiserver) | `v0.37.3` → `v0.37.4` | ![age](https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fapiserver/v0.37.4?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/k8s.io%2fapiserver/v0.37.3/v0.37.4?slim=true) | | [k8s.io/cli-runtime](https:
   **Post-Mortem & Fix Analysis**:
-  > /lgtm /approve /retest
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16524#issuecomment-7506695115" title="Approved">shafeeqes</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)~~ [shafeeqes]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+  > ### ℹ️ Artifact update notice  ##### File name: go.mod  In order to perform the update(s) described in the table above, Renovate ran the `go get` command, which resulted in the following additional change(s):   - 3 additional dependencies were updated   Details:   | **Package**                 | **Change**             | | :-------------------------- | :--------------------- | | `k8s.io/controller-manager` | `v0.37.3` -> `v0.37.4` | | `k8s.io/kms`                | `v0.37.3` -> `v0.37.4` | | `k8s.io/streaming`          | `v0.37.3` -> `v0.37.4` |  ##### File name: hack/tools/go.mod  In order to perform the update(s) described in the table above, Renovate ran the `go get` command, which resulted in the following additional change(s):   - 1 additional dependency was updated   Details:   | **Package**           | **Change**             | | :-------------------- | :--------------------- | | `k8s.io/apimachinery` | `v0.37.3` -> `v0.37.4` |
+  > /label skip-review
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -775,173 +775,801 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ba90165` (2026-12-08)
-**Commit Message**: Fix dropped values in gardenlet self-upgrade `Gardenlet` (#16470)
+### Incident Patch 1: `10f5ab6b` (2026-12-08)
+**Commit Message**: Fix several `gardener-controller-manager` bugs (#16533)
 
-* [gardenlet] Propagate `image` to self-upgrade `Gardenlet` resource
+* Delete stale extension `ClusterRole`s of `Project`s
 
-The self-upgrade `ConfigMap` template never rendered `.Values.image` into
-`.spec.deployment.image`, so a manually installed gardenlet with a pinned
-`image` silently reverted to the chart default (tag `latest`) on the next
-self-upgrade. We now persist `.Values.image`, but only when it differs from
-the chart default: the default uses tag `latest`, and persisting it would
-pin self-upgrades to `latest` instead of tracking the version implied by
-`.spec.deployment.helm.ociRepository`.
-
-Assisted-by: Claude <[REDACTED_EMAIL]>
+The cluster-scoped `ClusterRole`s were listed with `client.InNamespace`, which never matches them in the cache, hence only the stale `RoleBinding`s were deleted.
 
 Signed-off-by: rfranzke <[REDACTED_EMAIL]>
+Assisted-by: Claude <[REDACTED_EMAIL]>
 
-* Accept both `componentImageVectorOverwrites` keys in self-upgrade `ConfigMap`
+* Do not wipe aggregated rules of extension `ClusterRole`s of `Project`s
 
-The template only read the singular `.Values.componentImageVectorOverwrite`, so the plural `.Values.componentImageVectorOverwrites` used everywhere else in the chart was dropped from the self-upgrade `Gardenlet`. We now accept both keys for backwards compatibility, preferring the plural one. The rendered field name stays singular (`componentImageVectorOverwrite`) since that is the `Gardenlet` API field.
+Setting `.rules` to `nil` on every reconciliation removed the rules filled by the aggregation controller of `kube-controller-manager`, i.e., the extension role permissions were temporarily revoked until they were aggregated again.
 
-Assis
+Signed-off-by: rfranzke <[REDACTED_EMAIL]>
+Assisted-by: Claude <[REDACTED_EMAIL]>
 
-**File**: `charts/gardener/gardenlet/templates/configmap-selfupgrade-config.yaml` (modified, +18/-2)
+* Fix enqueueing self-hosted `Shoot`s in `controllerinstallation-shoot` controller
+
+`MapToAllSelfHostedShoots` listed `Shoot`s as `PartialObjectMetadata`, hence the type assertion to `Shoot` always failed and no self-hosted `Shoot` was ever enqueued on changes to `ControllerRegistration`s, `ControllerDeployment`s, or referenced resources. Now, it selects them via the `shoot.gardener.cloud/self-hosted` label maintained by `gardener-apiserver`.
+
+Signe
+
+**File**: `pkg/component/garden/projectrbac/projectrbac.go` (modified, +14/-6)
 ```diff
-@@ -27,14 +27,30 @@ data:
-         imageVectorOverwrite: |
-           {{- .Values.imageVectorOverwrite | nindent 10 }}
-         {{- end }}
--        {{- if .Values.componentImageVectorOverwrite }}
-+        {{- $componentImageVectorOverwrites := or .Values.componentImageVectorOverwrites .Values.componentImageVectorOverwrite }}
-+        {{- if $componentImageVectorOverwrites }}
-         componentImageVectorOverwrite: |
--          {{- .Values.componentImageVectorOverwrite | nindent 10 }}
-+          {{- $componentImageVectorOverwrites | nindent 10 }}
-         {{- end }}
-         {{- if .Values.chartsImageVectorOverwrite }}
-         chartsImageVectorOverwrite: |
-           {{- .Values.chartsImageVectorOverwrite | nindent 10 }}
-         {{- end }}
-+        {{- /* The default image uses the `latest` tag. Persisting it would pin self-upgrades to `latest` instead of tracking the version from `.spec.deployment.helm.ociRepository`, so we only persist the customized image fields. `ref` is mutually exclusive with `repository`/`tag` in the `Gardenlet` API. */}}
-+        {{- $image := dict }}
-+        {{- if .Values.image.ref }}
-+        {{- $_ := set $image "ref" .Values.image.ref }}
-+        {{- else if not (and (eq .Values.image.repository "europe-docker.pkg.dev/gardener-project/releases/gardener/gardenlet") (eq .Values.image.tag "latest")) }}
-+        {{- $_ := set $image "repository" .Values.image.repository }}
-+        {{- $_ := set $image "tag" .Values.image.tag }}
-+        {{- end }}
-+        {{- if ne .Values.image.pullPolicy "IfNotPresent" }}
-+        {{- $_ := set $image "pullPolicy" .Values.image.pullPolicy }}
-+        {{- end }}
-+        {{- if $image }}
-+        image:
-+          {{- $image | toYaml | nindent 10 }}
-+        {{- end }}
-         replicaCount: {{ .Values.replicaCount }}
-         {{- if .Values.revisionHistoryLimit }}
-         revisionHistoryLimit: {{ .Values.revisionHistoryLimit }}
+@@ -257,7 +257,10 @@ func (p *projectRBAC) reconcileResources(
+ 		clusterRole.OwnerReferences = []metav1.OwnerReference{*ownerRef}
+ 		clusterRole.Labels = labels
+ 		clusterRole.AggregationRule = aggregationRule
+-		clusterRole.Rules = rules
++		// The rules of aggregated `ClusterRole`s are managed by the aggregation controller of `kube-controller-manager`.
++		if aggregationRule == nil {
++			clusterRole.Rules = rules
++		}
+ 		return nil
+ 	}); err != nil {
+ 		return err
+@@ -361,15 +364,20 @@ func (p *projectRBAC) DeleteStaleExtensionRolesResources(ctx context.Context) er
+ }
+ 
+ func (p *projectRBAC) deleteExtensionRolesResources(ctx context.Context, wantedExtensionRolesNames sets.Set[string]) error {
+-	for _, list := range []client.ObjectList{
+-		&rbacv1.RoleBindingList{},
+-		&rbacv1.ClusterRoleList{},
++	labels := client.MatchingLabels(p.getExtensionRolesResourceLabels())
++
++	for _, item := range []struct {
++		list        client.ObjectList
++		listOptions []client.ListOption
++	}{
++		{list: &rbacv1.RoleBindingList{}, listOptions: []client.ListOption{labels, client.InNamespace(*p.project.Spec.Namespace)}},
++		{list: &rbacv1.ClusterRoleList{}, listOptions: []client.ListOption{labels}},
+ 	} {
+-		if err := p.client.List(ctx, list, client.InNamespace(*p.project.Spec.Namespace), client.MatchingLabels(p.getExtensionRolesResourceLabels())); err != nil {
++		if err := p.client.List(ctx, item.list, item.listOptions...); err != nil {
+ 			return err
+ 		}
+ 
+-		if err := meta.EachListItem(list, func(obj runtime.Object) error {
++		if err := meta.EachListItem(item.list, func(obj runtime.Object) error {
+ 			o := obj.(client.Object)
+ 			if wantedExtensionRolesNames.Has(getExtensionRoleNameFromRBAC(o.GetName(), p.project.Name)) {
+ 				return nil
+```
+
+**File**: `pkg/component/garden/projectrbac/projectrbac_test.go` (modified, +22/-16)
+```diff
+@@ -7,7 +7,6 @@ package projectrbac_test
+ import (
+ 	"context"
+ 	"errors"
+-	"slices"
+ 
+ 	. "github.com/onsi/ginkgo/v2"
+ 	. "github.com/onsi/gomega"
+@@ -457,6 +456,26 @@ var _ = Describe("ProjectRBAC", func() {
+ 			Expect(c.Get(ctx, client.ObjectKeyFromObject(roleBindingProjectExtensionRole1), actualRB)).To(Succeed())
+ 			Expect(actualRB.Subjects).To(Equal(roleBindingProjectExtensionRole1.Subjects))
+ 		})
++
++		It("should not overwrite the aggregated rules of extension cluster roles", func() {
++			project.Spec.Members = []gardencorev1beta1.ProjectMember{{Role: "extension:" + extensionRole1}}
++
++			aggregatedRules := []rbacv1.PolicyRule{{
++				APIGroups: []string{"foo.gardener.cloud"},
++				Resources: []string{"bars"},
++				Verbs:     []string{"get"},
++			}}
++
++			clusterRole := clusterRoleProjectExtensionRole1.DeepCopy()
++			clusterRole.Rules = aggregatedRules
++			Expect(c.Create(ctx, clusterRole)).To(Succeed())
++
++			Expect(projectRBAC.Deploy(ctx)).To(Succeed())
++
++			Expect(c.Get(ctx, client.ObjectKeyFromObject(clusterRole), clusterRole)).To(Succeed())
++			Expect(clusterRole.AggregationRule).To(Equal(clusterRoleProjectExtensionRole1.AggregationRule))
++			Expect(clusterRole.Rules).To(Equal(aggregatedRules))
++		})
+ 	})
+ 
+ 	Describe("#Destroy", func() {
+@@ -549,20 +568,6 @@ var _ = Describe("ProjectRBAC", func() {
+ 
+ 		It("should return an error because deleting a stale clusterrole failed", func() {
+ 			fakeClient := fakeclient.NewClientBuilder().WithScheme(kubernetes.GardenScheme).WithInterceptorFuncs(interceptor.Funcs{
+-				List: func(ctx context.Context, cl client.WithWatch, list client.ObjectList, opts ...client.ListOption) error {
+-					// The fake client filters cluster-scoped resources by namespace (unlike the real
+-					// API server which ignores InNamespace for cluster-scoped resources). Strip the
+-					// InNamespace option so that ClusterRoles are returned by the list call.
+-					if _, ok := list.(*rbacv1.ClusterRoleList); ok {
+-						filteredOpts := slices.DeleteFunc(opts, func(opt client.ListOption) bool {
+-							_, isInNamespace := opt.(client.InNamespace)
+-							return isInNamespace
+-						})
+-
+-						return cl.List(ctx, list, filteredOpts...)
+-					}
+-					return cl.List(ctx, list, opts...)
+-				},
+ 				Delete: func(ctx context.Context, c client.WithWatch, obj client.Object, opts ...client.DeleteOption) error {
+ 					// The rolebinding deletes succeed, but the first clusterrole delete fails
+ 					if _, ok := obj.(*rbacv1.ClusterRole); ok {
+@@ -605,9 +610,10 @@ var _ = Describe("ProjectRBAC", func() {
+ 
+ 			Expect(projectRBAC.DeleteStaleExtensionRolesResources(ctx)).To(Succeed())
+ 
+-			// Verify role1 still exists (not stale), role2 was deleted (stale)
+ 			Expect(c.Get(ctx, client.ObjectKeyFromObject(rb1), &rbacv1.RoleBinding{})).To(Succeed())
+ 			Expect(c.Get(ctx, client.ObjectKeyFromObject(rb2), &rbacv1.RoleBinding{})).To(BeNotFoundError())
++			Expect(c.Get(ctx, client.ObjectKeyFromObject(cr1), &rbacv1.ClusterRole{})).To(Succeed())
++			Expect(c.Get(ctx, client.ObjectKeyFromObject(cr2), &rbacv1.ClusterRole{})).To(BeNotFoundError())
+ 		})
+ 	})
+ })
+```
+
+**File**: `pkg/controllermanager/controller/controllerregistration/controllerinstallation/shoot/add.go` (modified, +3/-6)
+```diff
+@@ -20,10 +20,10 @@ import (
+ 	"sigs.k8s.io/controller-runtime/pkg/manager"
+ 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
+ 
+-	v1beta1helper "github.com/gardener/gardener/pkg/api/core/v1beta1/helper"
+ 	controllermanagerconfigv1alpha1 "github.com/gardener/gardener/pkg/apis/config/controllermanager/v1alpha1"
+ 	gardencorev1 "github.com/gardener/gardener/pkg/apis/core/v1"
+ 	gardencorev1beta1 "github.com/gardener/gardener/pkg/apis/core/v1beta1"
++	v1beta1constants "github.com/gardener/gardener/pkg/apis/core/v1beta1/constants"
+ 	"github.com/gardener/gardener/pkg/controllermanager/controller/controllerregistration/controllerinstallation"
+ 	"github.com/gardener/gardener/pkg/controllerutils"
+ 	"github.com/gardener/gardener/pkg/controllerutils/mapper"
+@@ -101,15 +101,12 @@ func MapToAllSelfHostedShoots(log logr.Logger, r *controllerinstallation.Reconci
+ 	return func(ctx context.Context, _ client.Object) []reconcile.Request {
+ 		shootList := &metav1.PartialObjectMetadataList{}
+ 		shootList.SetGroupVersionKind(gardencorev1beta1.SchemeGroupVersion.WithKind("ShootList"))
+-		if err := r.Client.List(ctx, shootList); err != nil {
++		if err := r.Client.List(ctx, shootList, client.MatchingLabels{v1beta1constants.ShootIsSelfHosted: "true"}); err != nil {
+ 			log.Error(err, "Failed to list shoots")
+ 			return nil
+ 		}
+ 
+-		return mapper.ObjectListToRequests(shootList, func(obj client.Object) bool {
+-			shoot, ok := obj.(*gardencorev1beta1.Shoot)
+-			return ok && v1beta1helper.IsShootSelfHosted(shoot.Spec.Provider.Workers)
+-		})
++		return mapper.ObjectListToRequests(shootList)
+ 	}
+ }
+ 
+```
+
+**File**: `pkg/controllermanager/controller/controllerregistration/controllerinstallation/shoot/add_test.go` (modified, +27/-22)
+```diff
+@@ -46,19 +46,30 @@ var _ = Describe("Add", func() {
+ 			reconciler.Client = fakeClient
+ 		})
+ 
++		createShoots := func() {
++			GinkgoHelper()
++
++			Expect(fakeClient.Create(ctx, &gardencorev1beta1.Shoot{ObjectMeta: metav1.ObjectMeta{Name: "regular", Namespace: "garden"}})).To(Succeed())
++			Expect(fakeClient.Create(ctx, &gardencorev1beta1.Shoot{
++				ObjectMeta: metav1.ObjectMeta{Name: "self-hosted", Namespace: "garden", Labels: map[string]string{"shoot.gardener.cloud/self-hosted": "true"}},
++				Spec: gardencorev1beta1.ShootSpec{Provider: gardencorev1beta1.Provider{Workers: []gardencorev1beta1.Worker{{
++					Name:         "control-plane",
++					ControlPlane: &gardencorev1beta1.WorkerControlPlane{},
++				}}}},
++			})).To(Succeed())
++		}
++
++		selfHostedShootRequest := reconcile.Request{NamespacedName: types.NamespacedName{Name: "self-hosted", Namespace: "garden"}}
++
+ 		Describe("#MapToAllSelfHostedShoots", func() {
+ 			It("should return empty when no shoots exist", func() {
+ 				Expect(MapToAllSelfHostedShoots(log, reconciler)(ctx, nil)).To(BeEmpty())
+ 			})
+ 
+-			It("should return empty because shoots listed as PartialObjectMetadata cannot be type-asserted to Shoot for self-hosted filtering", func() {
+-				shoot1 := &gardencorev1beta1.Shoot{ObjectMeta: metav1.ObjectMeta{Name: "shoot1", Namespace: "garden"}}
+-				shoot2 := &gardencorev1beta1.Shoot{ObjectMeta: metav1.ObjectMeta{Name: "shoot2", Namespace: "garden"}}
+-
+-				Expect(fakeClient.Create(ctx, shoot1)).To(Succeed())
+-				Expect(fakeClient.Create(ctx, shoot2)).To(Succeed())
++			It("should return requests for self-hosted shoots only", func() {
++				createShoots()
+ 
+-				Expect(MapToAllSelfHostedShoots(log, reconciler)(ctx, nil)).To(BeEmpty())
++				Expect(MapToAllSelfHostedShoots(log, reconciler)(ctx, nil)).To(ConsistOf(selfHostedShootRequest))
+ 			})
+ 		})
+ 
+@@ -167,15 +178,11 @@ var _ = Describe("Add", func() {
+ 				Expect(MapControllerDeploymentToAllSelfHostedShoots(log, reconciler)(ctx, controllerDeployment)).To(BeEmpty())
+ 			})
+ 
+-			It("should return empty because even when a ControllerRegistration references the deployment, shoots listed as PartialObjectMetadata cannot pass the self-hosted filter", func() {
+-				shoot1 := &gardencorev1beta1.Shoot{ObjectMeta: metav1.ObjectMeta{Name: "shoot1", Namespace: "garden"}}
+-				shoot2 := &gardencorev1beta1.Shoot{ObjectMeta: metav1.ObjectMeta{Name: "shoot2", Namespace: "garden"}}
+-
+-				Expect(fakeClient.Create(ctx, shoot1)).To(Succeed())
+-				Expect(fakeClient.Create(ctx, shoot2)).To(Succeed())
++			It("should return requests for self-hosted shoots because a ControllerRegistration references the deployment", func() {
++				createShoots()
+ 				Expect(fakeClient.Create(ctx, controllerRegistration)).To(Succeed())
+ 
+-				Expect(MapControllerDeploymentToAllSelfHostedShoots(log, reconciler)(ctx, controllerDeployment)).To(BeEmpty())
++				Expect(MapControllerDeploymentToAllSelfHostedShoots(log, reconciler)(ctx, controllerDeployment)).To(ConsistOf(selfHostedShootRequest))
+ 			})
+ 		})
+ 
+@@ -215,22 +222,20 @@ var _ = Describe("Add", func() {
+ 				Expect(MapResourceReferenceToAllSelfHostedShoots(log, reconciler)(ctx, configMap)).To(BeEmpty())
+ 			})
+ 
+-			It("should return empty when ControllerDeployment matches a referenced ConfigMap (chain ends in self-hosted filter that drops PartialObjectMetadata-listed shoots)", func() {
+-				shoot := &gardencorev1beta1.Shoot{ObjectMeta: metav1.ObjectMeta{Name: "shoot", Namespace: "garden"}}
+-				Expect(fakeClient.Create(ctx, shoot)).To(Succeed())
++			It("should return requests for self-hosted shoots when ControllerDeployment matches a referenced ConfigMap", func() {
++				createShoots()
+ 				Expect(fakeClient.Create(ctx, controllerDeployment)).To(Succeed())
+ 				Expect(fakeClient.Create(ctx, controllerRegistration)).To(Succeed())
+ 
+-				Expect(MapResourceReferenceToAllSelfHostedShoots(log, reconciler)(ctx, configMap)).To(BeEmpty())
++				Expect(MapResourceReferenceToAllSelfHostedShoots(log, reconciler)(ctx, configMap)).To(ConsistOf(selfHostedShootRequest))
+ 			})
+ 
+-			It("should return empty when ControllerDeployment matches a referenced Secret (chain ends in self-hosted filter that drops PartialObjectMetadata-listed shoots)", func() {
+-				shoot := &gardencorev1beta1.Shoot{ObjectMeta: metav1.ObjectMeta{Name: "shoot", Namespace: "garden"}}
+-				Expect(fakeClient.Create(ctx, shoot)).To(Succeed())
++			It("should return requests for self-hosted shoots when ControllerDeployment matches a referenced Secret", func() {
++				createShoots()
+ 				Expect(fakeClient.Create(ctx, controllerDeployment)).To(Succeed())
+ 				Expect(fakeClient.Create(ctx, controllerRegistration)).To(Succeed())
+ 
+-				Expect(MapResourceReferenceToAllSelfHostedShoots(log, reconciler)(ctx, secret)).To(BeEmpty())
++				Expect(MapResourceReferenceToAllSelfHostedShoots(log, reconciler)(ctx, secret)).To(ConsistOf(selfHostedShootRequest))
+ 			})
+ 
+ 			It("should return nil when the resource name does not match any reference
+```
+
+**File**: `pkg/controllermanager/controller/managedseedset/add.go` (modified, +2/-2)
+```diff
+@@ -318,8 +318,8 @@ func (p *seedPredicate) filterSeed(obj client.Object) bool {
+ 		return false
+ 	}
+ 
+-	managedSeedSet := &seedmanagementv1alpha1.ManagedSeedSet{}
+-	if err := p.reader.Get(p.ctx, client.ObjectKey{Namespace: seed.Namespace, Name: controllerRef.Name}, managedSeedSet); err != nil {
++	managedSeedSet := &seedmanagementv1alpha1.ManagedSeedSet{ObjectMeta: metav1.ObjectMeta{Name: controllerRef.Name, Namespace: managedSeed.Namespace}}
++	if err := p.reader.Get(p.ctx, client.ObjectKeyFromObject(managedSeedSet), managedSeedSet); err != nil {
+ 		return false
+ 	}
+ 
+```
+
+**File**: `pkg/controllermanager/controller/managedseedset/add_test.go` (modified, +2/-4)
+```diff
+@@ -454,15 +454,13 @@ var _ = Describe("Add", func() {
+ 
+ 			oldSeed = &gardencorev1beta1.Seed{
+ 				ObjectMeta: metav1.ObjectMeta{
+-					Name:      name + "0",
+-					Namespace: namespace,
++					Name: name + "0",
+ 				},
+ 			}
+ 
+ 			newSeed = &gardencorev1beta1.Seed{
+ 				ObjectMeta: metav1.ObjectMeta{
+-					Name:      name + "0",
+-					Namespace: namespace,
++					Name: name + "0",
+ 				},
+ 			}
+ 		})
+```
+
+**File**: `test/integration/controllermanager/controllerregistration/controllerinstallation/shoot/shoot_test.go` (modified, +29/-0)
+```diff
+@@ -535,5 +535,34 @@ var _ = Describe("ControllerInstallation-Shoot controller test", func() {
+ 				g.Expect(configMapRefVersion).To(Equal(updatedConfigMap.ResourceVersion))
+ 			}).Should(Succeed())
+ 		})
++
++		It("should update the ResourceRefs of the ControllerInstallation when a referenced resource changes", func() {
++			By("Wait until ControllerInstallation is created")
++			controllerInstallationList := &gardencorev1beta1.ControllerInstallationList{}
++			Eventually(func(g Gomega) {
++				g.Expect(testClient.List(ctx, controllerInstallationList, client.MatchingFields{
++					core.RegistrationRefName: ctrlReg.Name,
++					core.ShootRefName:        shoot.Name,
++					core.ShootRefNamespace:   shoot.Namespace,
++				})).To(Succeed())
++				g.Expect(controllerInstallationList.Items).To(HaveLen(1))
++			}).Should(Succeed())
++			controllerInstallation := controllerInstallationList.Items[0].DeepCopy()
++
++			By("Update referenced Secret")
++			patch := client.MergeFrom(referencedSecret.DeepCopy())
++			referencedSecret.Data = map[string][]byte{"token": []byte("n3w-s3cret")}
++			Expect(testClient.Patch(ctx, referencedSecret, patch)).To(Succeed())
++
++			By("Expect ResourceRefs of ControllerInstallation to be updated")
++			Eventually(func(g Gomega) {
++				g.Expect(testClient.Get(ctx, client.ObjectKeyFromObject(controllerInstallation), controllerInstallation)).To(Succeed())
++				g.Expect(controllerInstallation.Spec.ResourceRefs).To(ContainElement(MatchFields(IgnoreExtras, Fields{
++					"Kind":            Equal("Secret"),
++					"Name":            Equal(referencedSecret.Name),
++					"ResourceVersion": Equal(referencedSecret.ResourceVersion),
++				})))
++			}).Should(Succeed())
++		})
+ 	})
+ })
+```
+
+**File**: `test/integration/controllermanager/project/project/project_test.go` (modified, +39/-0)
+```diff
+@@ -5,6 +5,7 @@
+ package project_test
+ 
+ import (
++	"slices"
+ 	"time"
+ 
+ 	. "github.com/onsi/ginkgo/v2"
+@@ -615,6 +616,44 @@ var _ = Describe("Project controller tests", func() {
+ 			}).Should(Succeed())
+ 		})
+ 
++		It("should delete stale extension ClusterRole and RoleBinding", func() {
++			By("Add new member with extension role")
++			patch := client.MergeFrom(project.DeepCopy())
++			project.Spec.Members = append(project.Spec.Members, gardencorev1beta1.ProjectMember{
++				Subject: rbacv1.Subject{
++					APIGroup: rbacv1.GroupName,
++					Kind:     rbacv1.UserKind,
++					Name:     testUserName,
++				},
++				Role: "extension:stale",
++			})
++			Expect(testClient.Patch(ctx, project, patch)).To(Succeed())
++
++			By("Wait until ClusterRole and RoleBinding are created")
++			var (
++				clusterRole = &rbacv1.ClusterRole{ObjectMeta: metav1.ObjectMeta{Name: "gardener.cloud:extension:project:" + project.Name + ":stale"}}
++				roleBinding = &rbacv1.RoleBinding{ObjectMeta: metav1.ObjectMeta{Name: "gardener.cloud:extension:project:" + project.Name + ":stale", Namespace: projectNamespaceKey.Name}}
++			)
++
++			Eventually(func(g Gomega) {
++				g.Expect(testClient.Get(ctx, client.ObjectKeyFromObject(clusterRole), clusterRole)).To(Succeed())
++				g.Expect(testClient.Get(ctx, client.ObjectKeyFromObject(roleBinding), roleBinding)).To(Succeed())
++			}).Should(Succeed())
++
++			By("Remove member with extension role")
++			patch = client.MergeFrom(project.DeepCopy())
++			project.Spec.Members = slices.DeleteFunc(project.Spec.Members, func(member gardencorev1beta1.ProjectMember) bool {
++				return member.Role == "extension:stale"
++			})
++			Expect(testClient.Patch(ctx, project, patch)).To(Succeed())
++
++			By("Ensure ClusterRole and RoleBinding are deleted")
++			Eventually(func(g Gomega) {
++				g.Expect(testClient.Get(ctx, client.ObjectKeyFromObject(clusterRole), clusterRole)).To(BeNotFoundError())
++				g.Expect(testClient.Get(ctx, client.ObjectKeyFromObject(roleBinding), roleBinding)).To(BeNotFoundError())
++			}).Should(Succeed())
++		})
++
+ 		Describe("NamespacedCloudProfile access", func() {
+ 			var (
+ 				parentCloudProfile        *gardencorev1beta1.CloudProfile
 ```
 
 ---
 
-### Incident Patch 2: `828ae283` (2026-12-08)
-**Commit Message**: Update local gardener setup to support SELinux and Fedora's systemd-resolved configuration (#16243)
+### Incident Patch 2: `31671f2e` (2026-12-08)
+**Commit Message**: [GEP-28] Make `gardenadm bootstrap` more idempotent by Preserving the `Shoot` UID (#16526)
 
-* Small fixes for local gardener setup
+* Prefactor: Reorder init flow to make actual dependencies more obvious
 
-Signed-off-by: Timon Engelke <[REDACTED_EMAIL]>
+Co-authored-by: Stefan Majer <[REDACTED_EMAIL]>
 
-* dev-setup: check for systemd-resolved
+Signed-off-by: Johannes Scheerer <[REDACTED_EMAIL]>
 
-Signed-off-by: Timon Engelke <[REDACTED_EMAIL]>
+* Preserve `Shoot` UID in `gardenadm bootstrap`.
 
----------
+Some infrastructures rely on the `Shoot` UID as key for infrastructure
+resources. To make `gardenadm bootstrap` more idempotent for those
+infrastructures, we need to keep the `Shoot` UID stable across
+`gardenadm bootstrap` invocations. Previously, the `Shoot` UID was
+regenerated for every `gardenadm bootstrap` call.
 
-Signed-off-by: Timon Engelke <[REDACTED_EMAIL]>
+Within the runtime cluster, e.g. the initial `kind` cluster, the
+`Cluster` resource is used to store the `Shoot` UID. If a `gardenadm
+bootstrap` invocation finds an existing `Cluster` resource for the
+self-hosted shoot cluster to be created the `Shoot` UID is reused.
 
-**File**: `dev-setup/infra.sh` (modified, +1/-1)
+The `Shoot` UID is also copied into the first control plane node so that
+`gardenadm init` on the control plane node finds the `Shoot` UID
+generated by `gardenadm bootstrap`.
+
+Co-authored-by: Stefan Majer <[REDACTED_EMAIL]>
+
+Signed-off-by: Johannes Scheerer <[REDACTED_EMAIL]>
+
+* Make `golangci-l
+
+**File**: `pkg/gardenadm/botanist/botanist.go` (modified, +45/-10)
 ```diff
-@@ -351,7 +351,7 @@ nameserver $dns_ip
- nameserver $dns_ipv6
- EOF
-         fi
--      elif [[ "$OSTYPE" == "linux"* && -f /etc/systemd/resolved.conf ]]; then
-+      elif [[ "$OSTYPE" == "linux"* ]] && systemctl is-active --quiet systemd-resolved; then
-         if [[ ! -d /etc/systemd/resolved.conf.d ]]; then
-           ${SUDO}mkdir -p /etc/systemd/resolved.conf.d
-         fi
+@@ -13,6 +13,8 @@ import (
+ 	"github.com/go-logr/logr"
+ 	"github.com/spf13/afero"
+ 	corev1 "k8s.io/api/core/v1"
++	apierrors "k8s.io/apimachinery/pkg/api/errors"
++	"k8s.io/apimachinery/pkg/api/meta"
+ 	"k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/apimachinery/pkg/util/uuid"
+ 	"k8s.io/client-go/rest"
+@@ -26,8 +28,10 @@ import (
+ 	gardenletconfigv1alpha1 "github.com/gardener/gardener/pkg/apis/config/gardenlet/v1alpha1"
+ 	gardencorev1 "github.com/gardener/gardener/pkg/apis/core/v1"
+ 	gardencorev1beta1 "github.com/gardener/gardener/pkg/apis/core/v1beta1"
++	extensionsv1alpha1 "github.com/gardener/gardener/pkg/apis/extensions/v1alpha1"
+ 	"github.com/gardener/gardener/pkg/client/kubernetes"
+ 	fakekubernetes "github.com/gardener/gardener/pkg/client/kubernetes/fake"
++	"github.com/gardener/gardener/pkg/extensions"
+ 	"github.com/gardener/gardener/pkg/gardenadm"
+ 	gardenadmadmission "github.com/gardener/gardener/pkg/gardenadm/admission"
+ 	"github.com/gardener/gardener/pkg/gardenlet/operation"
+@@ -38,10 +42,15 @@ import (
+ 	sshutils "github.com/gardener/gardener/pkg/utils/ssh"
+ )
+ 
+-// GardenadmBaseDir is the directory that gardenadm works with for storing information, transferring manifests, etc.
+-// NB: We don't use filepath.Join here, because we explicitly need Linux path separators for the target machine,
+-// even when running `gardenadm bootstrap` on Windows.
+-const GardenadmBaseDir = "/var/lib/gardenadm"
++const (
++	// GardenadmBaseDir is the directory that gardenadm works with for storing information, transferring manifests, etc.
++	// NB: We don't use filepath.Join here, because we explicitly need Linux path separators for the target machine,
++	// even when running `gardenadm bootstrap` on Windows.
++	GardenadmBaseDir = "/var/lib/gardenadm"
++
++	// shootUIDFileName is the name of the file storing the UID of the Shoot cluster.
++	shootUIDFileName = "shoot-uid"
++)
+ 
+ // GardenadmBotanist is a struct which has methods that perform operations for a self-hosted shoot cluster.
+ type GardenadmBotanist struct {
+@@ -151,7 +160,7 @@ func NewGardenadmBotanist(
+ 		return nil, fmt.Errorf("failed creating gardenadm botanist: %w", err)
+ 	}
+ 
+-	if err := initializeShootResource(resources, gardenadmBotanist.FS, runsControlPlane); err != nil {
++	if err := initializeShootResource(ctx, clientSet, resources, gardenadmBotanist.FS, runsControlPlane); err != nil {
+ 		return nil, fmt.Errorf("failed initializing shoot resource: %w", err)
+ 	}
+ 
+@@ -352,7 +361,13 @@ func newFakeSeedClientSet(kubernetesVersion string) kubernetes.Interface {
+ 		Build()
+ }
+ 
+-func initializeShootResource(resources gardenadm.Resources, fs afero.Afero, runsControlPlane bool) error {
++func initializeShootResource(
++	ctx context.Context,
++	clientSet kubernetes.Interface,
++	resources gardenadm.Resources,
++	fs afero.Afero,
++	runsControlPlane bool,
++) error {
+ 	shoot := resources.Shoot
+ 	shoot.Status.TechnicalID = gardenerutils.ComputeTechnicalID(resources.Project.Name, shoot)
+ 	shoot.Status.Gardener = gardencorev1beta1.Gardener{Name: "gardenadm", Version: version.Get().GitVersion}
+@@ -381,9 +396,29 @@ func initializeShootResource(resources gardenadm.Resources, fs afero.Afero, runs
+ 			}
+ 		}
+ 	} else {
+-		// For `gardenadm bootstrap`, we don't need a stable UID. We generate a random one instead, because we might not be
+-		// able to persist the generated UID in /var/lib/gardenadm (e.g., when running `gardenadm bootstrap` on macOS).
+-		shoot.Status.UID = uuid.NewUUID()
++		// For `gardenadm bootstrap`, a stable UID is preferred as some infrastructures depend on it. We check the Cluster
++		// resource for a previously generated one. If no UID is found we generate a random one instead. Storing it locally
++		// is no option as we might run on a client operating system, e.g. macOS or windows.
++		if clientSet == nil {
++			shoot.Status.UID = uuid.NewUUID()
++			return nil
++		}
++
++		cluster := &extensionsv1alpha1.Cluster{}
++		if err := clientSet.Client().Get(ctx, client.ObjectKey{Name: shoot.Status.TechnicalID}, cluster); meta.IsNoMatchError(err) || apierrors.IsNotFound(err) {
++			shoot.Status.UID = uuid.NewUUID()
++			return nil
++		} else if err != nil {
++			return fmt.Errorf("failed fetching cluster resource: %w", err)
++		}
++
++		shootFromCluster, err := extensions.ShootFromCluster(cluster)
++		if err != nil {
++			return fmt.Errorf("failed decoding shoot from cluster: %w", err)
++		} else if shootFromCluster == nil {
++			return fmt.Errorf("failed decoding shoot from cluster: decoded shoot is nil")
++		}
++		shoot.Status.UID = shootFromCluster.Status.UID
+ 	}
+ 
+ 	return nil
+@@ -404,7 +439,7 @@ func ValidateShootStateForInit(resources gardenadm.Resources) error {
+ 
+ func shootUID(fs afero.Afero) (types.UID, error) {
+ 	var (
+-		path                    = filepath.Join(string(filepath.Separator), GardenadmBaseDir, "shoot-uid")
++		path                    = filepath.Join(string(filepath.Separator), GardenadmBaseDir, shootUIDFileName)
+ 		permissions os.FileMode = 0600
+ 	)
+ 
 ```
 
-**File**: `dev-setup/infra/docker-compose.yaml` (modified, +12/-12)
+**File**: `pkg/gardenadm/botanist/ssh.go` (modified, +13/-0)
 ```diff
-@@ -10,7 +10,7 @@ services:
-       - "[fd00:ff::53]:53:53/udp"
-     volumes:
-       # Mount the config as read-only.
--      - ./bind:/etc/bind:ro
-+      - ./bind:/etc/bind:ro,z
-       # Mount the volume storing the zone state (ensure persistence across container restarts).
-       # We don't want bind to update our zone files on the host (resulting in git changes and persistence after stopping
-       # the local setup). Instead, we initialize the zone file in the volume only when absent and destroy the volume when
-@@ -36,9 +36,9 @@ services:
-       REGISTRY_HTTP_TLS_CERTIFICATE: /etc/distribution/tls/registry.crt
-       REGISTRY_HTTP_TLS_KEY: /etc/distribution/tls/registry.key
-     volumes:
--      - ../../dev/local-registry/localhost:/var/lib/registry
--      - ./registry/config.yaml:/etc/distribution/config.yml
--      - ./registry/tls:/etc/distribution/tls:ro
-+      - ../../dev/local-registry/localhost:/var/lib/registry:z
-+      - ./registry/config.yaml:/etc/distribution/config.yml:z
-+      - ./registry/tls:/etc/distribution/tls:ro,z
-     networks:
-       kind:
-         aliases:
-@@ -50,8 +50,8 @@ services:
-     environment:
-       REGISTRY_PROXY_REMOTEURL: https://gcr.io
-     volumes:
--      - ../../dev/local-registry/gcr:/var/lib/registry
--      - ./registry/config.yaml:/etc/distribution/config.yml
-+      - ../../dev/local-registry/gcr:/var/lib/registry:z
-+      - ./registry/config.yaml:/etc/distribution/config.yml:z
-     networks:
-       kind:
-         aliases:
-@@ -63,8 +63,8 @@ services:
-     environment:
-       REGISTRY_PROXY_REMOTEURL: https://registry.k8s.io
-     volumes:
--      - ../../dev/local-registry/k8s:/var/lib/registry
--      - ./registry/config.yaml:/etc/distribution/config.yml
-+      - ../../dev/local-registry/k8s:/var/lib/registry:z
-+      - ./registry/config.yaml:/etc/distribution/config.yml:z
-     networks:
-       kind:
-         aliases:
-@@ -76,8 +76,8 @@ services:
-     environment:
-       REGISTRY_PROXY_REMOTEURL: https://quay.io
-     volumes:
--      - ../../dev/local-registry/quay:/var/lib/registry
--      - ./registry/config.yaml:/etc/distribution/config.yml
-+      - ../../dev/local-registry/quay:/var/lib/registry:z
-+      - ./registry/config.yaml:/etc/distribution/config.yml:z
-     networks:
-       kind:
-         aliases:
-@@ -89,8 +89,8 @@ services:
-     environment:
-       REGISTRY_PROXY_REMOTEURL: https://europe-docker.pkg.dev
-     volumes:
--      - ../../dev/local-registry/europe-docker-pkg-dev:/var/lib/registry
--      - ./registry/config.yaml:/etc/distribution/config.yml
-+      - ../../dev/local-registry/europe-docker-pkg-dev:/var/lib/registry:z
-+      - ./registry/config.yaml:/etc/distribution/config.yml:z
-     networks:
-       kind:
-         aliases:
+@@ -166,6 +166,10 @@ func (b *GardenadmBotanist) CopyManifests(ctx context.Context, configDir fs.FS)
+ 		return err
+ 	}
+ 
++	if err := b.copyShootUID(ctx); err != nil {
++		return err
++	}
++
+ 	return b.copyShootState(ctx)
+ }
+ 
+@@ -211,6 +215,15 @@ func copyImageVectorOverrides(ctx context.Context, conn *sshutils.Connection) er
+ 	return nil
+ }
+ 
++func (b *GardenadmBotanist) copyShootUID(ctx context.Context) error {
++	var (
++		targetPath  = filepath.Join(string(filepath.Separator), GardenadmBaseDir, shootUIDFileName)
++		content     = []byte(b.Shoot.GetInfo().Status.UID)
++		permissions = "0600"
++	)
++	return b.sshConnection.Copy(ctx, targetPath, permissions, content)
++}
++
+ func (b *GardenadmBotanist) copyShootState(ctx context.Context) error {
+ 	shootState := &gardencorev1beta1.ShootState{}
+ 	if err := b.GardenClient.Get(ctx, client.ObjectKeyFromObject(b.Shoot.GetInfo()), shootState); err != nil {
+```
+
+**File**: `pkg/gardenadm/cmd/init/init.go` (modified, +4/-4)
+```diff
+@@ -161,10 +161,6 @@ func RunInitFlow(ctx context.Context, b *gardenadmbotanist.GardenadmBotanist, op
+ 				WithDependencies(reconcileGardenerResourceManagerInPodNetwork).
+ 				SkipIf(podNetworkAvailable || opts.UseHostNetwork),
+ 		)
+-		reconcileControlPlane = g.AddGroup(
+-			b.ReconcileControlPlaneTaskGroup(false).
+-				WithDependencies(gardenadmbotanist.TaskGroupReconcileExtensionControllers),
+-		)
+ 		syncPointBootstrapped = flow.NewTaskIDs(
+ 			reconcileNetworkPolicies,
+ 			reconcileRuntimeGardenerResourceManager,
+@@ -175,6 +171,10 @@ func RunInitFlow(ctx context.Context, b *gardenadmbotanist.GardenadmBotanist, op
+ 			reconcileExtensionControllersInPodNetwork,
+ 		)
+ 
++		reconcileControlPlane = g.AddGroup(
++			b.ReconcileControlPlaneTaskGroup(false).
++				WithDependencies(gardenadmbotanist.TaskGroupReconcileExtensionControllers),
++		)
+ 		// When extension-based exposure is configured, first deploy the SelfHostedShootExposure object
+ 		// so the extension controller provisions the necessary resources. The DNSRecord step then reads the
+ 		// resulting ingress from the status. For DNS-based exposure the SelfHostedShootExposure
+```
+
+---
+
+### Incident Patch 3: `c6a13eea` (2026-12-08)
+**Commit Message**: Revert "Deduplicate `OSC` error messages (#16242)" (#16521)
+
+This reverts commit 0e17c4f3d66ad67d6cf72dc974a29efd859d7457.
+
+Signed-off-by: Tim Usner <[REDACTED_EMAIL]>
+
+**File**: `pkg/component/extensions/operatingsystemconfig/operatingsystemconfig.go` (modified, +1/-60)
+```diff
+@@ -5,9 +5,7 @@
+ package operatingsystemconfig
+ 
+ import (
+-	"cmp"
+ 	"context"
+-	"errors"
+ 	"fmt"
+ 	"maps"
+ 	"slices"
+@@ -17,7 +15,6 @@ import (
+ 
+ 	"github.com/Masterminds/semver/v3"
+ 	"github.com/go-logr/logr"
+-	"github.com/hashicorp/go-multierror"
+ 	corev1 "k8s.io/api/core/v1"
+ 	"k8s.io/apimachinery/pkg/api/resource"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+@@ -283,63 +280,7 @@ func (o *operatingSystemConfig) reconcile(ctx context.Context, reconcileFn func(
+ 		return err
+ 	}
+ 
+-	err = flow.Parallel(fns...)(ctx)
+-
+-	// Deduplicate error messages to avoid flooding the shoot status with many near-identical error messages.
+-	// Log the original error to ensure that the full context is still available in the gardenlet logs.
+-	deduplicatedErr := DeduplicateOSCErrors(err)
+-	if err != deduplicatedErr {
+-		o.log.Error(err, "Failed to reconcile OperatingSystemConfig resources")
+-	}
+-
+-	return deduplicatedErr
+-}
+-
+-// DeduplicateOSCErrors collapses a *multierror.Error by grouping entries that share the same
+-// unwrapped cause. This prevents the shoot status from being flooded with many
+-// near-identical error messages when all OSC resources fail for the same underlying reason.
+-func DeduplicateOSCErrors(err error) error {
+-	// Only start deduplication if there are more than 5 errors to retain the OSC and worker pool context.
+-	const errorThreshold = 5
+-
+-	var multiErr *multierror.Error
+-	if !errors.As(err, &multiErr) || len(multiErr.Errors) <= errorThreshold {
+-		return err
+-	}
+-
+-	// Group errors by the message of their direct cause (one Unwrap level).
+-	// Preserve insertion order so the output is deterministic.
+-	occurrences := make(map[string]int)
+-
+-	for _, e := range multiErr.Errors {
+-		cause := errors.Unwrap(e)
+-		causeText := e.Error()
+-		if cause != nil {
+-			causeText = cause.Error()
+-		}
+-		occurrences[causeText]++
+-	}
+-
+-	if len(occurrences) == len(multiErr.Errors) {
+-		// All causes are unique — nothing to deduplicate.
+-		return err
+-	}
+-
+-	sortedCauses := slices.SortedFunc(maps.Keys(occurrences), func(a, b string) int {
+-		// sort by error count - higher counts first
+-		return cmp.Or(occurrences[b]-occurrences[a], strings.Compare(a, b))
+-	})
+-
+-	var deduped *multierror.Error
+-	for _, causeText := range sortedCauses {
+-		if occurrences[causeText] == 1 {
+-			deduped = multierror.Append(deduped, fmt.Errorf("[%d] occurrence of: %s", occurrences[causeText], causeText))
+-		} else {
+-			deduped = multierror.Append(deduped, fmt.Errorf("[%d] occurrences of: %s", occurrences[causeText], causeText))
+-		}
+-	}
+-	deduped.ErrorFormat = multiErr.ErrorFormat
+-	return deduped.ErrorOrNil()
++	return flow.Parallel(fns...)(ctx)
+ }
+ 
+ func (o *operatingSystemConfig) loadOldOriginalsFromSystem(ctx context.Context) error {
+```
+
+**File**: `pkg/component/extensions/operatingsystemconfig/operatingsystemconfig_test.go` (modified, +0/-107)
+```diff
+@@ -6,7 +6,6 @@ package operatingsystemconfig_test
+ 
+ import (
+ 	"context"
+-	"errors"
+ 	"fmt"
+ 	"maps"
+ 	"strconv"
+@@ -1298,112 +1297,6 @@ var _ = Describe("OperatingSystemConfig", func() {
+ 		})
+ 	})
+ 
+-	Describe("#DeduplicateOSCErrors", func() {
+-		It("should return nil when err is nil", func() {
+-			Expect(DeduplicateOSCErrors(nil)).To(Succeed())
+-		})
+-
+-		It("should return a plain error unchanged", func() {
+-			err := fmt.Errorf("plain error")
+-			Expect(DeduplicateOSCErrors(err)).To(Equal(err))
+-		})
+-
+-		It("should return a single-entry multierror unchanged", func() {
+-			err := multierror.Append(nil, fmt.Errorf("outer: %w", fmt.Errorf("cause")))
+-			Expect(DeduplicateOSCErrors(err)).To(Equal(err))
+-		})
+-
+-		It("should leave a multierror with 5 or fewer errors unchanged regardless of duplicate causes", func() {
+-			cause := fmt.Errorf("same cause")
+-			err := multierror.Append(nil,
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool1-init for worker pool1: %w", cause),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool1-reconcile for worker pool1: %w", cause),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool2-init for worker pool2: %w", cause),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool2-reconcile for worker pool2: %w", cause),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool3-init for worker pool3: %w", cause),
+-			)
+-			Expect(DeduplicateOSCErrors(err)).To(Equal(err))
+-		})
+-
+-		It("should leave a multierror with all unique causes unchanged", func() {
+-			err := multierror.Append(nil,
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool1-init for worker pool1: %w", fmt.Errorf("cause A")),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool2-init for worker pool2: %w", fmt.Errorf("cause B")),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool3-init for worker pool3: %w", fmt.Errorf("cause C")),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool4-init for worker pool4: %w", fmt.Errorf("cause D")),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool5-init for worker pool5: %w", fmt.Errorf("cause E")),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool6-init for worker pool6: %w", fmt.Errorf("cause F")),
+-			)
+-			result := DeduplicateOSCErrors(err)
+-			Expect(result.Error()).To(ContainSubstring("cause A"))
+-			Expect(result.Error()).To(ContainSubstring("cause F"))
+-			var multiErr *multierror.Error
+-			Expect(errors.As(result, &multiErr)).To(BeTrue())
+-			Expect(multiErr.Errors).To(HaveLen(6))
+-		})
+-
+-		It("should collapse multiple errors sharing the same cause into one", func() {
+-			cause := fmt.Errorf("extension not installed")
+-			err := multierror.Append(nil,
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool1-init for worker pool1: %w", cause),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool1-reconcile for worker pool1: %w", cause),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool2-init for worker pool2: %w", cause),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool2-reconcile for worker pool2: %w", cause),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool3-init for worker pool3: %w", cause),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool3-reconcile for worker pool3: %w", cause),
+-			)
+-			result := DeduplicateOSCErrors(err)
+-			var multiErr *multierror.Error
+-			Expect(errors.As(result, &multiErr)).To(BeTrue())
+-			Expect(multiErr.Errors).To(HaveLen(1))
+-			Expect(multiErr.Errors[0].Error()).To(ContainSubstring("[6] occurrences of: extension not installed"))
+-		})
+-
+-		It("should group errors by cause and emit one entry per unique cause", func() {
+-			causeA := fmt.Errorf("cause A")
+-			causeB := fmt.Errorf("cause B")
+-			err := multierror.Append(nil,
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool1-init for worker pool1: %w", causeA),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool1-reconcile for worker pool1: %w", causeA),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool2-init for worker pool2: %w", causeA),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool2-reconcile for worker pool2: %w", causeA),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool3-init for worker pool3: %w", causeB),
+-				fmt.Errorf("failed reconciling OperatingSystemConfig ns/osc-pool3-reconcile for worker pool3: %w", causeB),
+-			)
+-			result := DeduplicateOSCErrors(err)
+-			var multiErr *multierror.Error
+-			Expect(errors.As(result, &multiErr)).To(BeTrue())
+-			Expect(multiErr.Errors).To(HaveLen(2))
+-			Expect(multiErr.Errors[0].Error()).To(ContainSubstring("cause A"))
+-			Expect(multiErr.Errors[1].Error()).To(ContainSubstring("cause B"))
+-		})
+-
+-		It("should sort higher-count cau
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16528** (2026-12-08): Use `namespace` var in istio-ingressgateway Dashboard (@voelzmo)
-- **PR #16524** (2026-12-08): Update dependency-watchdog to v1.9.0 (@renovate[bot])
-- **PR #16519** (2026-12-07): Update module golang.org/x/crypto to v0.60.0 (@renovate[bot])
-- **PR #16518** (2026-12-07): Update golang.org/x/exp digest to 7640f1e (@renovate[bot])
-- **PR #16517** (2026-12-05): Update golang.org/x/tools digest to 31a69d9 (@renovate[bot])
-- **PR #16516** (2026-12-04): Update golang.org/x/tools digest to fac4126 (@renovate[bot])
+- **PR #16539** (2026-12-09): Add NetworkUnavailable to example nodeConditions in 90-shoot.yaml (@elankath)
+- **PR #16538** (2026-12-09): Update kubernetes monorepo to v0.37.4 (@renovate[bot])
+- **PR #16537** (2026-12-09): Update module github.com/distribution/distribution/v3 to v3.1.4 (@renovate[bot])
+- **PR #16536** (2026-12-09): Update dependency kubernetes/kubernetes to v1.37.4 (@renovate[bot])
+- **PR #16534** (2026-12-09): Update go (patch) (@renovate[bot])
+- **PR #16533** (2026-12-08): Fix several `gardener-controller-manager` bugs (@rfranzke)
 
 ---
 
@@ -961,48 +1589,49 @@ Signed-off-by: Timon Engelke <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dropped values in gardenlet self-upgrade `Gardenlet`
+## X. several `gardener-controller-manager` bugs
 
 **RULE**:
-When implementing operations in `charts/gardener/gardenlet/templates/configmap-selfupgrade-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/component/garden/projectrbac/projectrbac.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ba90165`: dropped values in gardenlet self-upgrade `Gardenlet`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `10f5ab6b`: several `gardener-controller-manager` bugs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/gardener/gardenlet/templates/configmap-selfupgrade-config.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/component/garden/projectrbac/projectrbac.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        {{- $componentImageVectorOverwrites := or .Values.componentImageVectorOverwrites .Values.componentImageVectorOverwrite }}
-        {{- if $componentImageVectorOverwrites }}
-          {{- $componentImageVectorOverwrites | nindent 10 }}
-        {{- /* The default image uses the `latest` tag. Persisting it would pin self-upgrades to `latest` instead of tracking the version from `.spec.deployment.helm.ociRepository`, so we only persist the customized image fields. `ref` is mutually exclusive with `repository`/`tag` in the `Gardenlet` API. */}}
-        {{- $image := dict }}
-        {{- if .Values.image.ref }}
-        {{- $_ := set $image "ref" .Values.image.ref }}
-        {{- else if not (and (eq .Values.image.repository "europe-docker.pkg.dev/gardener-project/releases/gardener/gardenlet") (eq .Values.image.tag "latest")) }}
-        {{- $_ := set $image "repository" .Values.image.repository }}
-        {{- $_ := set $image "tag" .Values.image.tag }}
-        {{- end }}
-        {{- if ne .Values.image.pullPolicy "IfNotPresent" }}
-        {{- $_ := set $image "pullPolicy" .Values.image.pullPolicy }}
-        {{- end }}
-        {{- if $image }}
-        image:
-          {{- $image | toY
+		// The rules of aggregated `ClusterRole`s are managed by the aggregation controller of `kube-controller-manager`.
+		if aggregationRule == nil {
+			clusterRole.Rules = rules
+		}
+	labels := client.MatchingLabels(p.getExtensionRolesResourceLabels())
+
+	for _, item := range []struct {
+		list        client.ObjectList
+		listOptions []client.ListOption
+	}{
+		{list: &rbacv1.RoleBindingList{}, listOptions: []client.ListOption{labels, client.InNamespace(*p.project.Spec.Namespace)}},
+		{list: &rbacv1.ClusterRoleList{}, listOptions: []client.ListOption{labels}},
+		if err := p.client.List(ctx, item.list, item.listOptions...); err != nil {
+		if err := meta.EachListItem(item.list, func(obj runtime.Object) error {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        {{- if .Values.componentImageVectorOverwrite }}
-          {{- .Values.componentImageVectorOverwrite | nindent 10 }}
+		clusterRole.Rules = rules
+	for _, list := range []client.ObjectList{
+		&rbacv1.RoleBindingList{},
+		&rbacv1.ClusterRoleList{},
+		if err := p.client.List(ctx, list, client.InNamespace(*p.project.Spec.Namespace), client.MatchingLabels(p.getExtensionRolesResourceLabels())); err != nil {
+		if err := meta.EachListItem(list, func(obj runtime.Object) error {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ba90165` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `10f5ab6b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

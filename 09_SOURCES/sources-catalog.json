@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "2ba90165",
+    "sourceVersion": "8aab7609",
     "license": "Apache-2.0",
-    "contentHash": "6e507c6ee366471131fafd9d95fe629934a2f38732d64a6b6f39186b30016950",
-    "lastHarvestedAt": "2026-12-08T21:03:36.957Z",
+    "contentHash": "5dc81f7935e4fdac0ad3f9a249096fb4372260e92bd61d2fac3159b718bec4ec",
+    "lastHarvestedAt": "2026-12-09T19:47:39.524Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -13685,8 +13685,8 @@
     "sourceUrl": "https://huggingface.co/ai-sage/GigaAM-v4",
     "sourceVersion": "hf-ai-sage-gigaam-v4",
     "license": "Open-Source",
-    "contentHash": "1ba6108fdb7087dc210cca099ed15265a88688c1f3253d3159f175bc8cc37d68",
-    "lastHarvestedAt": "2026-12-05T03:34:50.418Z",
+    "contentHash": "bf6e34c30608dcc487566897823c0664245632b7c13f2ca540cd64484532feac",
+    "lastHarvestedAt": "2026-12-09T19:47:26.642Z",
     "learningId": "learn-huggingface-ai-sage-gigaam-v4"
   },
   "atuinsh-atuin": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T19:35:25.678Z",
+  "last_updated": "2026-12-09T19:47:39.534Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "6e507c6ee366471131fafd9d95fe629934a2f38732d64a6b6f39186b30016950",
-      "verified_at": "2026-12-08T21:03:36.965Z",
+      "content_hash": "5dc81f7935e4fdac0ad3f9a249096fb4372260e92bd61d2fac3159b718bec4ec",
+      "verified_at": "2026-12-09T19:47:39.533Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T21:03:36.965Z"
+      "last_updated": "2026-12-09T19:47:39.533Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",
@@ -20691,14 +20691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ai-sage-gigaam-v4",
-      "content_hash": "1ba6108fdb7087dc210cca099ed15265a88688c1f3253d3159f175bc8cc37d68",
-      "verified_at": "2026-12-05T03:34:50.427Z",
+      "content_hash": "bf6e34c30608dcc487566897823c0664245632b7c13f2ca540cd64484532feac",
+      "verified_at": "2026-12-09T19:47:26.652Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T03:34:50.427Z"
+      "last_updated": "2026-12-09T19:47:26.652Z"
     },
     "atuinsh/atuin": {
       "repository": "atuinsh/atuin",

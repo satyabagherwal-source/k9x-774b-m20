@@ -17606,3 +17606,5 @@
 | `CYCLE-20261209-2MQ7` | `2026-12-09T19:35:21.487Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13210` | Yes (`0353fa70...`) |
 | `CYCLE-20261209-2PY6` | `2026-12-09T19:35:25.662Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13211` | Yes (`1648fffa...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T19:36:00.352Z` | `hf-ideogram-ai-ideogram-4.6-dev` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-9BC484B8` [Domain D] | Yes (`6434157a...`) |
+| `CYCLE-20261209-I698` | `2026-12-09T19:47:26.636Z` | `ai-sage/GigaAM-v4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md` | Yes (`bf6e34c3...`) |
+| `CYCLE-20261209-IG73` | `2026-12-09T19:47:39.519Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13212` | Yes (`5dc81f79...`) |

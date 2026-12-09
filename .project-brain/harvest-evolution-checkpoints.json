@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T19:36:06.076Z",
+  "last_updated": "2026-12-09T19:47:48.489Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T19:21:41.906Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-09T16:14:48.165Z",
+      "processed_at": "2026-12-09T19:47:47.021Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -358,7 +358,7 @@
       "staged_for_review": 1
     },
     "gardener-gardener-learnings.md": {
-      "processed_at": "2026-12-08T21:03:46.980Z",
+      "processed_at": "2026-12-09T19:47:44.282Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4103,7 +4103,7 @@
       "staged_for_review": 1
     },
     "hf-ai-sage-gigaam-v4-learnings.md": {
-      "processed_at": "2026-12-05T03:35:03.316Z",
+      "processed_at": "2026-12-09T19:47:43.546Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4673,7 +4673,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9324,
+  "total_dossiers_evaluated": 9327,
   "total_canonical_promoted": 855,
-  "total_staged_for_review": 6979
+  "total_staged_for_review": 6981
 }

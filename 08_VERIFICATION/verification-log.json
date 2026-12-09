@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-FF65",
-    "timestamp": "2026-12-08T05:57:49.325Z",
-    "repository": "zoontek/react-native-permissions",
-    "learningId": "learn-github-zoontek-react-native-permissions",
-    "contentHash": "9b766f2b982c774296af232ad3bb289d0d58e0008119f89e903f03bc9d3c6741",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-FKMO",
-    "timestamp": "2026-12-08T05:57:56.400Z",
-    "repository": "datalevin/datalevin",
-    "learningId": "learn-github-datalevin-datalevin",
-    "contentHash": "c5a70a8dfc8d750c8b8624fdfadab230ccc6b9eccfe2c8d92ca14697b51200b5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-SRIL",
     "timestamp": "2026-12-08T06:08:11.853Z",
     "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
@@ -7490,6 +7460,36 @@
     "repository": "matrixorigin/matrixone",
     "learningId": "learn-github-matrixorigin-matrixone",
     "contentHash": "1648fffa66c20f5918b6cdd32485ad4771c679dfa016019c3e55ec87595dbc19",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-I698",
+    "timestamp": "2026-12-09T19:47:26.636Z",
+    "repository": "ai-sage/GigaAM-v4",
+    "learningId": "learn-huggingface-ai-sage-gigaam-v4",
+    "contentHash": "bf6e34c30608dcc487566897823c0664245632b7c13f2ca540cd64484532feac",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-IG73",
+    "timestamp": "2026-12-09T19:47:39.519Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "5dc81f7935e4fdac0ad3f9a249096fb4372260e92bd61d2fac3159b718bec4ec",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
