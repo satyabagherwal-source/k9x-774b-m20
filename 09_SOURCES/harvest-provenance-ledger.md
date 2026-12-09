@@ -17412,3 +17412,6 @@ Every entry in this ledger must capture:
 | `learn-github-kirillzyusko-react-native-keyboard-controller` | `https://github.com/kirillzyusko/react-native-keyboard-controller` | `41ff5e7b` | Multi-dimensional audit evidence | 2026-12-09T05:06:23.396Z |
 | `learn-huggingface-maxwell-model-maxwell-v1-flash` | `https://huggingface.co/maxwell-model/Maxwell-V1-Flash` | `hf-maxwell` | Multi-dimensional audit evidence | 2026-12-09T05:18:51.962Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `c99ffed8` | Multi-dimensional audit evidence | 2026-12-09T05:19:08.160Z |
+| `learn-huggingface-minimaxai-minimax-h3-image-pe` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-09T05:29:35.194Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `9b26e2b4` | Multi-dimensional audit evidence | 2026-12-09T05:29:37.140Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `5b65289c` | Multi-dimensional audit evidence | 2026-12-09T05:29:50.394Z |

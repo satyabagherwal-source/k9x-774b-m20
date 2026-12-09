@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T05:19:18.874Z",
+  "last_updated": "2026-12-09T05:29:57.330Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32759,
+  "total_items": 32764,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -245753,8 +245753,8 @@
       "slug": "iii-hq-iii",
       "platform": "github",
       "source_url": "https://github.com/iii-hq/iii",
-      "source_version": "06a8c1f1",
-      "content_hash": "3076b4fba2cb30e4ef3cfd536cf26eeb1367b9fe7273fe3784e53021224a82af",
+      "source_version": "9b26e2b4",
+      "content_hash": "c18c2cad914e552c86dfc5b402b157cc65f7081a46d2ba21afbf1f951f5c5eef",
       "dossier_path": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "promoted_rules": [
@@ -245817,6 +245817,11 @@
           "number": 12800,
           "title": "don't warn while an observer waits for its source",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13056,
+          "title": "compose::add starts a declared worker that does not run",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245824,7 +245829,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T16:45:24.993Z",
+      "verified_at": "2026-12-09T05:29:36.831Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245866,10 +245871,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "repository": "iii-hq/iii",
-      "source_version": "06a8c1f1",
-      "content_hash": "b8cf05f991f51f66b058b101587d83ad78f07b85f6bdaae3b18df90921a714de",
+      "source_version": "9b26e2b4",
+      "content_hash": "8dcc09bd9ce6cbf40b63ef6b28d88df7b4d890af149594f9ebf668a92703333c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T16:45:26.212Z"
+      "persisted_at": "2026-12-09T05:29:37.709Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona",
@@ -245878,10 +245883,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/iii-hq-iii-agent-contract-iii-hq-iii-autonomous-specialist-persona.md",
       "title": "Agent Contract: iii-hq/iii Autonomous Specialist Persona",
       "repository": "iii-hq/iii",
-      "source_version": "06a8c1f1",
-      "content_hash": "8f72b2615dd640cf3b568d72400a70be1280f76d12e9eb3c91b3430383e0506f",
+      "source_version": "9b26e2b4",
+      "content_hash": "81185f5c86dbd96bc5591d70d1ddc3e5592d4ae5182322e4c82afe47f254ad7e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T16:45:26.543Z"
+      "persisted_at": "2026-12-09T05:29:37.953Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii",
@@ -245890,10 +245895,10 @@
       "relative_path": "08_VERIFICATION/iii-hq-iii-verification-protocol-empirical-defect-shield-for-iii-hq-iii.md",
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "0c4e78ad",
-      "content_hash": "90d67db346d8dc82481b367a346c2d8d32f2ee3d9854af3d9c7b1614810b11b4",
+      "source_version": "9b26e2b4",
+      "content_hash": "aeb9166d3065f86cdeb9c264f0893caa5953715d3b0c16c66d8a79e2d083f16e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T01:08:08.674Z"
+      "persisted_at": "2026-12-09T05:29:38.174Z"
     },
     "learn-github-meshery-meshery": {
       "learning_id": "learn-github-meshery-meshery",
@@ -246123,9 +246128,9 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "3275e1b82684ff56a19a37be232d7dddb9ef1c38c71e48258b3424036996f0b9",
+      "content_hash": "873a2a54f998e640b152c38067257694dbcde13579533785f626f73d2750cd8d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T16:45:43.895Z"
+      "persisted_at": "2026-12-09T05:29:55.015Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona",
@@ -246135,9 +246140,9 @@
       "title": "Agent Contract: iii-hq-iii-learnings Autonomous Specialist Persona",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "40f6643d21c68f8de30609e60302fe51f76c89096b636637dfc065003be68f40",
+      "content_hash": "7628ad45bb953b6849ba164548b6966ddebd15a40733321c4befe315b152b2ce",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T16:45:44.224Z"
+      "persisted_at": "2026-12-09T05:29:55.277Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii-learnings",
@@ -246147,9 +246152,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "50308226be1d2c5d79d849d6d19e3629a12011ed25fe5f130549f014db322334",
+      "content_hash": "2587a512aa1ce44b6f55829966c376f2040a010289ac665f062e5983e5424828",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:45:44.513Z"
+      "persisted_at": "2026-12-09T05:29:55.494Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear",
@@ -267890,8 +267895,8 @@
       "slug": "redisearch-redisearch",
       "platform": "github",
       "source_url": "https://github.com/RediSearch/RediSearch",
-      "source_version": "01014085",
-      "content_hash": "6a59c1047cadb01f4fd0ac6b1405ea2ca22a186c0fa0f369eb4284260abc8d90",
+      "source_version": "5b65289c",
+      "content_hash": "d42de03034f0bc445c71dfd65c56f44cec6742d228999c3dc8793a9bd863a1c2",
       "dossier_path": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "promoted_rules": [
@@ -267974,6 +267979,11 @@
           "number": 12878,
           "title": "[MOD-21407] Drain the reply worker between standalone timeout tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13057,
+          "title": "[MOD-19366] Build the numeric top-k for a query in numeric_score_source",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267981,7 +267991,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T03:56:25.332Z",
+      "verified_at": "2026-12-09T05:29:50.077Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287242,7 +287252,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
       "source_version": "hf-minimaxai-minimax-h3-image-pe",
-      "content_hash": "27d83b071b08c586ac90710975005c9ac9157c9ae92f7cd7f8f5b2c37fcf02f9",
+      "content_hash": "c7749736563865b0839e95d72e237527f6368dc54a56dba2d4577c7a5ff8514e",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md",
       "promoted_rules": [],
@@ -287251,7 +287261,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T16:06:23.933Z",
+      "verified_at": "2026-12-09T05:29:34.861Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287268,9 +287278,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image-PE Core Invariants",
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
       "source_version": "hf-minimaxai-minimax-h3-image-pe",
-      "content_hash": "347cb6b1cf2e492619e4c50991775291c17b887d8583d301396e470370e1ba38",
+      "content_hash": "f3b5e9238c4e5bc32888ecf04f57bc42ccb854d4b3f642f6927f6ccfe309414f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T16:06:24.487Z"
+      "persisted_at": "2026-12-09T05:29:35.502Z"
     },
     "learn-huggingface-internlm-sage-s2-1-flash": {
       "learning_id": "learn-huggingface-internlm-sage-s2-1-flash",
@@ -287445,9 +287455,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-pe-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-h3-image-pe-learnings",
       "source_version": "HEAD",
-      "content_hash": "563e13e78573c515eb910f53efe4702876fcd7cff0eea7b520ed6e41d2f7c55f",
+      "content_hash": "6dbd4f555a9cf75a2bfc6f6faf2f04c9104e25de3ff2263f9a35e1c1de319c3a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T16:06:46.759Z"
+      "persisted_at": "2026-12-09T05:29:56.064Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-internlm-sage-s2-1-flash-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-internlm-sage-s2-1-flash-learnings-core-invar",
@@ -288367,10 +288377,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "repository": "RediSearch/RediSearch",
-      "source_version": "01014085",
-      "content_hash": "6bad6b0b2e27b33cabf1d63a08cde5bceb28660b41f6709e6847dc5fb0a24fa0",
+      "source_version": "5b65289c",
+      "content_hash": "7449a329791a10024cf5d8410fa49d5ca1e87a0b558dc70b494eaa29fef62e82",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T03:56:26.529Z"
+      "persisted_at": "2026-12-09T05:29:50.961Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch",
@@ -288379,10 +288389,10 @@
       "relative_path": "08_VERIFICATION/redisearch-redisearch-verification-protocol-empirical-defect-shield-for-redisear.md",
       "title": "Verification Protocol: Empirical Defect Shield for RediSearch/RediSearch",
       "repository": "RediSearch/RediSearch",
-      "source_version": "01014085",
-      "content_hash": "0c884e489fcd94e2bbbd0f7c94c8a1dbe9cd9b4c9b247db980349872e1f463c1",
+      "source_version": "5b65289c",
+      "content_hash": "cbdb92f67095bdc37df2bec00cffde7f4c978b48953ed86b1c7e284c30b8272b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T03:56:26.851Z"
+      "persisted_at": "2026-12-09T05:29:51.217Z"
     },
     "learn-huggingface-autogluon-chronos-2": {
       "learning_id": "learn-huggingface-autogluon-chronos-2",
@@ -319395,9 +319405,9 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "39e486d520a09ada185f1abd62d5ec515b94922a486c71a89459209c964cdc27",
+      "content_hash": "ea747dc28299a3e65e2d3c8429ca38e8d617362b0cd559d686fc9b73326c1e2d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T23:34:04.745Z"
+      "persisted_at": "2026-12-09T05:29:57.084Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning",
@@ -319407,9 +319417,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for redisearch-redisearch-learnings",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "c27936637b0518a3edcf0d8315a0959efe59e1dbf687afebc2aa67c040bb66f4",
+      "content_hash": "5def6712102287e8036810f2d50a9ade9fb7348304621ab1025232ba4dfa2018",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:34:05.005Z"
+      "persisted_at": "2026-12-09T05:29:57.330Z"
     },
     "rule-9566": {
       "learning_id": "rule-9566",
@@ -456056,6 +456066,70 @@
       "content_hash": "6c8295ef669147ca0923abf4e6207325972ccf08e559821deaed9b75df66727a",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T05:19:15.390Z"
+    },
+    "rule-13056": {
+      "learning_id": "rule-13056",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13056,
+      "title": "compose::add starts a declared worker that does not run",
+      "source_url": "https://github.com/iii-hq/iii",
+      "source_version": "9b26e2b4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T05:29:36.831Z"
+    },
+    "candidate_directive-compose-add-starts-a-declared-worker-that-does-not-run": {
+      "item_id": "candidate_directive-compose-add-starts-a-declared-worker-that-does-not-run",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V0DC-compose-add-starts-a-declared-worker-that-does-not-run.md",
+      "title": "compose::add starts a declared worker that does not run",
+      "repository": "iii-hq/iii",
+      "source_version": "9b26e2b4",
+      "content_hash": "9c799dab539b83455ca1ad8d60c73fbb338c4b9291fd8c15087a225a137e9cb8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T05:29:37.444Z"
+    },
+    "rule-13057": {
+      "learning_id": "rule-13057",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13057,
+      "title": "[MOD-19366] Build the numeric top-k for a query in numeric_score_source",
+      "source_url": "https://github.com/RediSearch/RediSearch",
+      "source_version": "5b65289c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T05:29:50.077Z"
+    },
+    "candidate_directive-mod-19366-build-the-numeric-top-k-for-a-query-in-numeric_score_source": {
+      "item_id": "candidate_directive-mod-19366-build-the-numeric-top-k-for-a-query-in-numeric_score_source",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VFB7-mod-19366-build-the-numeric-top-k-for-a-query-in-numeric_score_source.md",
+      "title": "[MOD-19366] Build the numeric top-k for a query in numeric_score_source",
+      "repository": "redisearch-redisearch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e7ca5065935f36ddf9882788a72d606400b7ab1a33416a2d1f2a78af03b88a99",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T05:29:56.806Z"
+    },
+    "candidate_directive-compose-compose-add-starts-a-declared-worker-that-does-not-run": {
+      "item_id": "candidate_directive-compose-compose-add-starts-a-declared-worker-that-does-not-run",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VDQA-compose-compose-add-starts-a-declared-worker-that-does-not-run.md",
+      "title": "compose): compose::add starts a declared worker that does not run",
+      "repository": "iii-hq-iii-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d7ff6b208f0d15cf1d66449664aa7f6960eba5e7252c441ecde23c25baee0b65",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T05:29:54.759Z"
     }
   },
   "ai-builder-brain": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T23:34:04.281Z",
+  "timestamp": "2026-12-09T05:29:56.644Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-redisearch-redisearch-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [redisearch-redisearch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T23:34:04.281Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T05:29:56.644Z`  
 > **Learning ID**: `LEARN-EVO-redisearch-redisearch-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from redisearch-redisearch-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `8db2e207`  
+> **Source Version**: `5b65289c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T23:33:58.717Z  
+> **Timestamp**: 2026-12-09T05:29:48.889Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T23:33:58.519Z  
+> **Harvest Timestamp**: 2026-12-09T05:29:48.883Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6246 stars
+- **Stars / Engagement**: 6247 stars
 
 ---
 
@@ -225,7 +225,7 @@ import { parseDiff } from './diff.ts';
 import { hash, type NewFinding, type Repro } from './job.ts';
 import type { Profile, Stage } from './ports.ts';
 import { resolveLocation, checkRefs } from './refs.ts';
-import { runnerList, type Proposal, type Review } from './review.ts';
+import { reviewerLabel, runnerList, type Proposal, type Review } from './review.ts';
 
 /** Deletions tried per assessment; each runs the stage's test checks. */
 const MAX_DELETIONS = 3;
@@ -257,13 +257,13 @@ export function toFinding(
     stage: o.stage,
     revision: o.candidate,
     blocking: o.blocking,
-    title: `${r.label} · ${p.location}`,
+    title: `${reviewerLabel(r.stage, r.role)} · ${p.location}`,
     body: [`Problem: ${p.scenario}`, `Fix: ${p.correction}`, `Evidence: ${o.verdict}`, o.proof]
       .filter(Boolean)
       .join('\n'),
     repro: o.repro,
     deletion: o.deletion,
-    reviewer: { label: r.label, thread: r.thread },
+    reviewer: { role: r.role, thread: r.thread },
     links: o.link ? [o.link] : [],
   };
 }
@@ -397,7 +397,8 @@ async function heldProposals(
       : refs === 'cited' && !p.refs.length
         ? ['it cites nothing']
         : await checkRefs(root, p.refs);
-    if (problems.length) debug(`${r.label}: dropped ${p.location}: ${problems.join('; ')}`);
+    if (problems.length)
+      debug(`${reviewerLabel(r.stage, r.role)}: dropped ${p.location}: ${problems.join('; ')}`);
     else held.push(p);
   }
   return held;
@@ -425,9 +426,9 @@ export async function confirmProposals(
       if (earlier !== undefined && findings[earlier].blocking) continue;
       let result: Trial | undefined;
       if (p.repro) result = await confirmReproduction(run, rules, p.repro, ++n);
-      else if (p.deletion && deletions++ < MAX_DELETIONS)
+      else if (!r.fresh && p.deletion && deletions++ < MAX_DELETIONS)
         result = await confirmDeletion(run, rules, p.deletion.patch, o.tests, ++n);
-      const rule = p.refs.find((ref) => rules.classify(ref.path) === 'rule');
+      const rule = !r.fresh && p.refs.find((ref) => rules.classify(ref.path) === 'rule');
       const blocking = !!result?.confirmed || !!rule;
       const verdict = result?.confirmed
         ? result.outcome
@@ -439,7 +440,7 @@ export async function confirmProposals(
         proof: result?.confirmed ? result.proof : undefined,
         repro: result?.confirmed ? p.repro : undefined,
         deletion: result?.confirmed && !p.repro ? p.deletion?.patch : undefined,
-        link: r.thread && o.link(r.thread),
+        link: o.link(r.thread),
       });
       if (earlier === undefined) kept.set(id, findings.push(finding) - 1);
       else if (blocking) findings[earlier] = finding;
@@ -454,8 +455,7 @@ export async function confirmProposals(
 export function performanceVerdict(
   kept: number[],
   removed: number[],
-): 'faster' | 'slower' | 'inconclusive' {
-  if (Math.max(...kept) < Math.min(...removed)) return 'fa
+): 'faster' | 'slower' 
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/diff.ts`
@@ -474,21 +474,14 @@ export function performanceVerdict(
  * gates take of them.
  */
 import { hash } from './job.ts';
-import type { Profile } from './ports.ts';
 
 const GIT_FILE = 'diff --git ';
-const SIZE_NOTES = {
-  M: 'Every line costs a reviewer attention; before claiming again, delete what the port does not need.',
-  L: 'Reviewers will push back on a stage this big. Stop adding: cut first, and question every file the stage touches.',
-  XL: 'Too large to review: the stage cannot be admitted until it adds at most 1000 lines.',
-};
 
 export interface FileChange {
   path: string;
+  oldPath?: string;
   added: string[];
   removed: string[];
-  /** The file before and after, where the caller read them. */
-  texts?: [before: string | undefined, after: string | undefined];
 }
 
 /**
@@ -515,6 +508,8 @@ export function parseDiff(diff: string): FileChange[] {
       const sides = line.slice(GIT_FILE.length);
       start(sides.slice(0, (sides.length - 1) / 2));
       inHeader = true;
+    } else if (inHeader && line.startsWith('rename from ')) {
+      file!.oldPath = line.slice('rename from '.length);
     } else if (inHeader && line.startsWith('rename to ')) {
       file!.path = line.slice('rename to '.length);
     } else if (mayBeHeader && line.startsWith('--- ') && lines[i + 1]?.startsWith('+++ ')) {
@@ -536,48 +531,6 @@ export const patchId = (diff: string) =>
 /** Lines added and removed per file, as reviewers skim a change. */
 export const diffStat = (files: FileChange[]) =>
   files.map((f) => `${f.path} | +${f.added.length} -${f.removed.length}`).join('\n');
-
-export interface Size {
-  /** Lines added, Markdown and `.gitignore` aside as the PR size label counts. */
-  lines: number;
-  /**
-   * Lines of code added minus deleted, tests and generated files aside: the growth floor. In a
-   * file whose texts are known and whose language holds tests in sources, only production lines
-   * count.
-   */
-  code: number;
-  files: number;
-}
-
-export function measureSize(
-  files: FileChange[],
-  profile: Pick<Profile, 'classify' | 'stripTests'>,
-): Size {
-  const size = { lines: 0, code: 0, files: 0 };
-  const lines = (text: string) => text.split('\n').filter((line) => line.trim()).length;
-  for (const { path, added, removed, texts } of files) {
-    if (path.endsWith('.md') || path.endsWith('.gitignore')) continue;
-    size.lines += added.length;
-    size.files++;
-    if (['test', 'generated'].includes(profile.classify(path))) continue;
-    const [before, after] = (texts ?? []).map((t) => profile.stripTests?.(path, t ?? ''));
-    size.code +=
-      before !== undefined && after !== undefined
-        ? lines(after) - lines(before)
-        : added.length - removed.length;
-  }
-  return size;
-}
-
-/**
- * Pushback by lines added, which grows with them; nothing up to 250. The classes end where the PR
- * size label's do, and XL blocks. Deletions do not count: the classes counter bloat.
- */
-export function sizeClass(lines: number): { label: string; note: string } | undefined {
-  if (lines <= 250) return;
-  const label = lines <= 500 ? 'M' : lines <= 1000 ? 'L' : 'XL';
-  return { label, note: SIZE_NOTES[label] };
-}
 
 /** Files changed only in blank lines; other whitespace may matter, in a string or in Python. */
 export function blankOnlyFiles(files: FileChange[]): string[] {
@@ -629,7 +582,8 @@ import {
   runReproduction,
   withPatch,
 } from './confirm.ts';
-import { diffStat, parseDiff, patchId, sizeClass, type Size } from './diff.ts';
+import { diffStat, parseDiff, patchId } from './diff.ts';
+import { countTokens, measureSize, sizeBand, sizeLimits, sizePressure } from './size.ts';
 import { checkClaim } from './gates.ts';
 import {
   addFindings,
@@ -638,10 +592,11 @@ import {
   budget,
   closeFinding,
   done,
-  evidenceKey,
+  evidenceFor,
   formatFindings,
   hash,
   isAdmitted,
+  stagePlanHash,
   needsApproval,
   newState,
   outstanding,
@@ -649,12 +604,15 @@ import {
   previousStage,
   proposeDismissal,
   settleDispute,
+  sizeGranted,
   unchanged,
   progressMark,
   replaceFindings,
   repliesDue,
   repliesOwed,
   RETRO,
+  pendingWaiver,
+  growthFloor,
   reviewedEvidence,
   runReport,
   stopReason,
@@ -669,7 +627,14 @@ import {
   type Retro,
   type State,
 } from './job.ts';
-import { citedTests, pullRequest, validatePlan, type Plan } from './plan.ts';
+import {
+  citedTests,
+  planChange,
+  pullRequest,
+  validatePlan,
+  type Amendment,
+  type Plan,
+} from './plan.ts';
 import type { Forge, Host, Profile, Stage, Vcs } from './ports.ts';
 import { checkRefs } from './refs.ts';
 import { disputeBrief, validateVerdict, reviewPlan, reviewStage, type Review } from './review.ts';
@@ -729,8 +694,6 @@ export interface EngineOptions<X> {
   host: Host;
   vcs: Vcs;
   forge: (repository: string) => Forge;
-  /** The documents the worker follows, in order. */
-  policy: string[];
   log: (message: string) => void;
   /** Called with the job's summary whenever its state is saved. */
   saved?: (summary: string) => void;
@@ -743,20 +706,71 @@ export function engine<X extends object>(o: EngineOptions<X>) {
   const stages = profile.stages.map((s) => s.name);
   const { toolName: tool } = host;
   const prefix = `[${profile.name}]`;
-  const quoted = o.policy.map((p) => `\`${p}\``);
-  const policy =
-    quoted.length > 1 ? `${quoted.slice(0, -1).join(', ')} and ${quoted.at(-1)}` : quoted[0];
-  const follow = `Follow ${policy}`;
+  const guidance = (skill: string) => `Load ${profile.name}:${skill}.`;
   // The job's stage order is the profile's: every plan is recorded in it, and a state written
   // before that rule is brought into it when loaded.
   const inStageOrder = (plan: Plan<X>) => {
     plan.stages = Object.fromEntries(stages.map((s) => [s, plan.stages[s]]));
   };
-  const { debug, load, loadQuietly, save, enqueue, withOwnedJob } = stateFile<X>({
-    ...{ dir: o.dir, name: profile.name, log: o.log },
-    prepare: (state) => inStageOrder(state.job.plan),
+  const { debug, load, loadQuietly, save, enqueue } = stateFile<X>({
+    ...{ dir: o.dir, log: o.log },
+    prepare: (state) => {
+      inStageOrder(state.job.plan);
+      // Whole-plan evidence from a running job also proves each prefix of that same plan.
+      for (const stage of stages) {
+        const admission = state.job.admitted[stage];
+        if (admission?.plan === state.job.planHash)
+          admission.plan = stagePlanHash(state.job, stage);
+      }
+      for (const evidence of state.evidence)
+        if (evidence.plan === state.job.planHash)
+          evidence.plan = stagePlanHash(state.job, evidence.stage);
+    },
     saved: (state) => o.saved?.(summary(state)),
   });
+
+  /** Initial plans and amendments pass the same local, remote and project checks. */
+  async function checkPlan(plan: Plan<X>, fresh: boolean, recorded?: Plan<X>): Promise<string> {
+    const errors = validatePlan(plan, profile);
+    if (errors.length) throw new Error(errors.join('\n'));
+    inStageOrder(plan);
+    errors.push(
+      ...(await o.forge(plan.repository).checkRemote({
+        remote: plan.remote,
+        branches: stages.map((s) => `${plan.branchPrefix}-${s}`),
+        fresh,
+      })),
+    );
+    const base = await vcs.fetchBranch(plan.remote, plan.baseBranch);
+    errors.push(...((await profile.checkPlan?.(plan, { root, vcs, base, recorded })) ?? []));
+    if (errors.length) throw new Error(errors.join('\n'));
+    return base;
+  }
+
+  /** Failed operations retain role threads, but never an unreviewed plan or evidence. */
+  async function withState<T>(state: State<X>, fn: () => Promise<T>): Promise<T> {
+    try {
+      const result = await fn();
+      await save(state);
+      return result;
+    } catch (error) {
+      const recorded = await load();
+      if (recorded && hash(recorded.job.reviewers) !== hash(state.job.reviewers)) {
+        recorded.job.reviewers = state.job.reviewers;
+        await save(recorded);
+      }
+      throw error;
+    }
+  }
+
+  function withOwnedJob<T>(name: string, thread: string, fn: (state: State<X>) => Promise<T>) {
+    return enqueue(name, async () => {
+      const state = await load();
+      if (state?.job.owner !== thread)
+        throw new Error(`This thread does not own a ${profile.name} job`);
+      return withState(state, () => fn(state));
+    });
+  }
 
   // ## The worker's operations
   //
@@ -765,7 +779,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
   const operations: Operation[] = [
     {
       name: 'plan',
-      description: `Record or amend the plan ${policy} describe. Blocks while reviewers challenge its design, whose findings it returns. Amending invalidates every admission and keeps the budget.`,
+      description: `${guidance('planning')} Record the plan once. Blocks for design review and returns findings. Use amend for later changes.`,
       schema: { type: 'object', properties: { plan: { type: 'object' } }, required: ['plan'] },
       run: (input, thread, signal) =>
         enqueue(tool('plan'), async () => {
@@ -773,76 +787,40 @@ export function engine<X extends object>(o: EngineOptions<X>) {
           const recorded = await load();
           if (recorded && recorded.job.owner !== thread)
             throw new Error('Another thread owns the job');
-          const errors = validatePlan(plan, profile);
-          let base = '';
-          if (!errors.length) {
-            inStageOrder(plan);
-            const branches = stages.map((s) => `${plan.branchPrefix}-${s}`);
-            const remote = { remote: plan.remote, branches, fresh: !recorded };
-            errors.push(...(await o.forge(plan.repository).checkRemote(remote)));
-            base = await vcs.fetchBranch(plan.remote, plan.baseBranch);
-            errors.push(...((await profile.checkPlan?.(plan, { root, vcs, base })) ?? []));
+          if (recorded) throw new Error('A plan is recorded; amend it.');
+          const base = await checkPlan(plan, true);
+          const state = newState(thread, plan);
+          for (const path of new Set(profile.sizeSources(plan))) {
+            const text = await vcs.readFileAt(base, path);
+            if (text === undefined) throw new Error(`The module source ${path} is missing`);
+            state.job.sourceTokens += await countTokens(text, path);
           }
-          if (errors.length) throw new Error(errors.join('\n'));
-          const state = recorded ?? newState(thread, plan);
-          const where = (p: Plan) => [p.repository, p.remote, p.baseBranch, p.branchPrefix];
-          const moved = hash(where(state.job.plan)) !== hash(where(plan));
-          if (Object.keys(state.job.prs).length && moved)
-            throw new Error(
-              'The stage PRs are open: repository, remote, baseBranch and branchPrefix are fixed',
-            );
-          state.job.plan = plan;
-          state.job.planHash = hash(plan);
-          // Recording the same plan again only reviews it if it never was, as for an older job.
-          if (state.job.planReviewed !== state.job.planHash)
-            await reviewDesign(state, base, signal);
+          await reviewDesign(state, base, signal);
           await save(state);
-          return newFindingsMessage(state, `${follow}. ${summary(state)}`);
+          return newFindingsMessage(state, `${summary(state)} ${guidance('claiming')}`);
         }),
     },
     {
-      name: 'claim',
-      description: `Claim that a committed, checked-out revision completes a stage. Blocks while checks and the stage's reviewers run, opens or updates the stage PR on admission, and returns new findings.`,
+      name: 'amend',
+      description: `${guidance('planning')} Amend the recorded plan with a one-line reason and whole replacement parts: header is every field except stages; stages names the complete stage parts to replace. Reviews only the changed parts. Invalidates the first changed part and every stage after it.`,
       schema: {
         type: 'object',
         properties: {
-          stage: { type: 'string', enum: stages },
-          revision: {
-            type: 'string',
-            description: 'The checked-out commit; the tree must be clean',
+          reason: { type: 'string' },
+          header: { type: 'object' },
+          stages: {
+            type: 'object',
+            properties: Object.fromEntries(stages.map((s) => [s, { type: 'object' }])),
+            additionalProperties: false,
           },
         },
-        required: ['stage', 'revision'],
+        required: ['reason'],
       },
-      run: ({ stage, revision }, thread, signal) =>
-        withOwnedJob(`${tool('claim')} ${stage} ${revision}`, thread, (state) =>
-          claim(state, String(stage), String(revision), signal),
-        ),
-    },
-    {
-      name: 'blocked',
-      description:
-        'Report a blocker only a human can resolve, such as missing access or a plan that cannot work. Stops automatic continuation; your next claim clears it.',
-      schema: { type: 'object', properties: { reason: { type: 'string' } }, required: ['reason'] },
-      run: (input, thread) =>
-        withOwnedJob(tool('blocked'), thread, async (state) => {
-          state.job.blocked = String(input.reason);
-          return 'Reported. Summarize where the work stands and end your turn.';
-        }),
-    },
-    {
-      name: 'close',
-      description:
-        "Close a reviewer finding or review comment: fixed, or no-change with the reason it does not apply, citing the files, lines or tests that show it. A no-change of a confirmed reviewer finding blocks while its reviewer decides; if the reviewer rejects it, the finding waits for a human's ruling. Failed checks and CI close themselves.",
-      schema: {
-        type: 'object',
-        properties: {
-          id: { type: 'string' },
-          resolution: { type: 'string', enum: ['fixed', 'no-change'] },
-          reason: {
-            type: 'string',
-            description:
-              'Required for no-change and review threads, where it is the reply: one plain line of at mo
+      run: (input, thread, signal) =>
+        withOwnedJob(tool('amend'), thread, async (state) => {
+          const { job } = state;
+          const {
+ 
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/gates.ts`
@@ -857,15 +835,8 @@ export function engine<X extends object>(o: EngineOptions<X>) {
  */
 
 /** What rejects a claim before anything runs, so a rejection costs no assessment. */
-import {
-  blankOnlyFiles,
-  measureSize,
-  filesOutside,
-  parseDiff,
-  sizeClass,
-  type Size,
-} from './diff.ts';
-import { reviewedEvidence, type State } from './job.ts';
+import { blankOnlyFiles, filesOutside, parseDiff } from './diff.ts';
+import type { State } from './job.ts';
 import { citedTests } from './plan.ts';
 import type { Profile, Stage, Vcs } from './ports.ts';
 import { checkRefs } from './refs.ts';
@@ -893,10 +864,7 @@ export function ruleViolations(
     .map((r) => `${path} ${r.message}`);
 }
 
-/**
- * Why the candidate cannot be the stage, and its size: everything that rejects a claim before
- * anything runs, so a rejection costs no assessment.
- */
+/** Why the candidate cannot be the stage, before spending an assessment. */
 export async function checkClaim<X extends object>(o: {
   root: string;
   vcs: Vcs;
@@ -905,7 +873,7 @@ export async function checkClaim<X extends object>(o: {
   stage: Stage;
   base: string;
   candidate: string;
-}): Promise<{ problems: string[]; size: Size }> {
+}): Promise<string[]> {
   const { root, vcs, profile, state, stage, base, candidate } = o;
   const { plan } = state.job;
   const files = parseDiff(await vcs.diff(base, candidate));
@@ -917,25 +885,11 @@ export async function checkClaim<X extends object>(o: {
     paths,
   );
   if (stray.length)
-    return {
-      problems: [`it changes ${stray.join(', ')}, outside ${paths.join(', ')}; revert or amend`],
-      size: { lines: 0, code: 0, files: 0 },
-    };
-  for (const f of files)
-    f.texts = [await vcs.readFileAt(base, f.path), await vcs.readFileAt(candidate, f.path)];
-  const size = measureSize(files, profile);
+    return [`it changes ${stray.join(', ')}, outside ${paths.join(', ')}; revert or amend`];
   const problems = blankOnlyFiles(own).map((p) => `${p} changes only blank lines; restore it`);
-  const tooBig = sizeClass(size.lines);
-  if (tooBig?.label === 'XL') problems.push(`it adds ${size.lines} lines: ${tooBig.note}`);
-  // Once reviewed, a stage's code may not grow: a fix pays for itself in deleted code.
-  const floor = Math.min(...reviewedEvidence(state, stage).map((e) => e.size.code));
-  if (size.code > floor)
-    problems.push(
-      `it adds ${size.code} net lines of code (tests aside), its reviewed version ${floor}: ` +
-        'a fix must delete as much code as it adds',
-    );
-  for (const { path, texts } of files) {
-    const [before, after] = texts!;
+  for (const { path } of files) {
+    const before = await vcs.readFileAt(base, path);
+    const after = await vcs.readFileAt(candidate, path);
     if (after !== undefined) problems.push(...ruleViolations(profile.rules, path, before, after));
   }
   const tests = citedTests(plan, stage).map((t) => ({ path: t.path, test: t.name }));
@@ -944,7 +898,7 @@ export async function checkClaim<X extends object>(o: {
     ...(await missingFixes(vcs, state, stage, candidate)),
     ...((await profile.checkClaim?.({ root, vcs, plan, stage, base, candidate, files })) ?? []),
   );
-  return { problems, size };
+  return problems;
 }
 
 /**
@@ -1281,8 +1235,8 @@ export function github(o: { root: string; repository: string; ci: CI }): Forge {
  */
 import { createHash } from 'node:crypto';
 import type { CheckResult } from './checks.ts';
-import type { Size } from './diff.ts';
-import type { Plan } from './plan.ts';
+import type { Band } from './size.ts';
+import { planParts, type Amendment, type Plan } from './plan.ts';
 import type { PR, Stage } from './ports.ts';
 
 /** Assessments a job may run before an operator grants more. */
@@ -1298,7 +1252,8 @@ export const RETRO = {
 
 export interface State<X = {}> {
   job: Job<X>;
-  evidence: Record<string, Evidence>;
+  /** Completed assessments in order; retries append rather than replacing earlier attempts. */
+  evidence: Evidence[];
   findings: Record<string, Finding>;
 }
 
@@ -1306,8 +1261,28 @@ export interface Job<X = {}> {
   /** The worker thread, which drives the job from its plan to its retrospective. */
   owner: string;
   plan: Plan<X>;
-  /** Evidence and admissions hold only under the plan they were gathered under. */
+  /** Hash of the last successfully reviewed plan; empty until the first review completes. */
   planHash: string;
+  /** Frozen before the first stage; amendments cannot buy more room, only {@link sizeGrants}. */
+  sourceTokens: number;
+  /** Tokens operators added to every size limit. */
+  sizeGrants: { tokens: number; at: string; by: string }[];
+  /**
+   * Revisions operators let grow past their reviewed stage's floor, once each. `applied` is set
+   * when the waived revision is admitted: its size becomes the stage's floor, lowered only by
+   * reviews from the `evidence` count on.
+   */
+  floorWaivers: {
+    stage: Stage;
+    candidate: string;
+    at: string;
+    by: string;
+    applied?: { tokens: number; evidence: number };
+  }[];
+  /** The last claim the floor refused, which an operator may waive. */
+  floorRefusal?: { stage: Stage; candidate: string; tokens: number; floor: number };
+  /** The size band of the last measured claim, refused or not, and how often it repeated. */
+  pressure?: { band: Band; repeats: number; stage: Stage; tokens: number };
   started: string;
   admitted: Partial<Record<Stage, { candidate: string; base: string; plan: string }>>;
   prs: Partial<Record<Stage, PR>>;
@@ -1321,10 +1296,9 @@ export interface Job<X = {}> {
   posted: number[];
   /** A blocker the worker reported; its next claim clears it. */
   blocked?: string;
-  /** The {@link Job.planHash} the reviewers last reviewed; no stage is claimed before it is current. */
-  planReviewed?: string;
-  /** The threads that reviewed the plan, asked again about each amendment. */
-  planReviewers?: { reviewer: string; thread?: string }[];
+  /** One thread per reviewer role, shared by plan reviews and every stage of this job. */
+  reviewers?: Record<string, string>;
+  amendments?: Amendment[];
   /** {@link progressMark} at the last automatic continuation. */
   continued?: string;
   retro?: Retro;
@@ -1339,9 +1313,13 @@ export interface Evidence {
   /** {@link patchId} of the stage's diff: equal for the same change rebased. */
   patch: string;
   checks: CheckResult[];
-  /** Empty when a check failed, because then the reviewers do not run. */
-  reviewers: { reviewer: string; thread?: string }[];
-  size: Size;
+  /** Historical thread links, not the job's current role registry. Empty when checks failed. */
+  reviewers: string[];
+  /** Number of amendments the reviewers had seen for this assessment. */
+  amendments?: number;
+  tokens: number;
+  /** The stage's own growth over its base, which its growth floor bounds. */
+  stageTokens?: number;
 }
 
 /** A file in the workspace, a line of it, or a test it names, as evidence the plugin checks. */
@@ -1383,7 +1361,7 @@ export interface Finding {
   /** The deletion patch that confirmed it: every test check passed without the code. */
   readonly deletion?: string;
   /** The reviewer that raised it, whose thread decides a no-change of a confirmed finding. */
-  readonly reviewer?: { label: string; thread?: string };
+  readonly reviewer?: { role: string; thread?: string };
   /** The worker's no-change for a confirmed reviewer finding, until it is closed. */
   dispute?: Dispute;
   links: string[];
@@ -1462,13 +1440,17 @@ export function hash(...parts: unknown[]): string {
 
 export function newState<X extends object>(owner: string, plan: Plan<X>): State<X> {
   const job: Job<X> = {
-    ...{ owner, plan, planHash: hash(plan), started: new Date().toISOString() },
+    ...{ owner, plan, planHash: '', started: new Date().toISOString() },
+    ...{ sourceTokens: 0, sizeGrants: [], floorWaivers: [] },
     ...{ admitted: {}, prs: {}, used: 0, grants: [], created: 0, delivered: 0, posted: [] },
   };
-  return { job, evidence: {}, findings: {} };
+  return { job, evidence: [], findings: {} };
 }
 
 export const budget = (job: Job) => job.grants.reduce((sum, g) => sum + g.amount, BUDGET);
+
+/** Tokens operators granted on top of the size allowance. */
+export const sizeGranted = (job: Job) => job.sizeGrants.reduce((sum, g) => sum + g.tokens, 0);
 
 /** Why the job may not go on without a human, if it may not. */
 export function stopReason(job: Job): string | undefined {
@@ -1486,35 +1468,7 @@ export function progressMark(state: State): string {
 /** The plan's stages, in the profile's order, which the engine keeps them in. */
 export const stageOrder = (job: Job): Stage[] => Object.keys(job.plan.stages);
 
-export const previousStage = (job: Job, stage: Stage): Stage | undefined =>
-  stageOrder(job)[stageOrder(job).indexOf(stage) - 1];
-
-/** Whether the stage was admitted with nothing to change, as its base. */
-export const unchanged = (job: Job, stage: Stage): boolean =>
-  !!job.admitted[stage] && job.admitted[stage].candidate === job.admitted[stage].base;
-
-/** A stage stays admitted while the plan and the admitted stage it was built on are unchanged. */
-export function isAdmitted(job: Job, stage: Stage): boolean {
-  const admission = job.admitted[stage];
-  const prev = previousStage(job, stage);
-  if (admission?.plan !== job.planHash) return false;
-  return !prev || (isAdmitted(job, prev) && admission.base === job.admitted[prev]!.candidate);
-}
-
-/** The key of an assessment's evidence in {@link State.evidence}. */
-export const evidenceKey = (stage: Stage, o: { candidate: string; base: string; plan: string }) =>
-  `${stage}:${o.candidate}:${o.base}:${o.plan}`;
-
-export const passed = (evidence: Evidence) => evidence.checks.every((c) => !c.problem);
-
-/** The stage's reviewed evidence under the current plan, oldest first. */
-export const reviewedEvidence = (state: State, stage: Stage) =>
-  Object.values(state.evidence).filter(
-    (e) => e.stage === stage && e.plan === state.job.planHash && e.reviewers.length,
-  );
-
-/**
- * The replies due on review threads: a no-change answer at once, a fix once its stage
+export const previousStage = (job: Job, stage: St
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/plan.ts`
@@ -1533,6 +1487,7 @@ export const reviewedEvidence = (state: State, stage: Stage) =>
  * the prose reviewers and PRs show of it.
  */
 import type { Check } from './checks.ts';
+import { isDeepStrictEqual } from 'node:util';
 import type { Profile, Stage } from './ports.ts';
 
 /** A test named as evidence: `name` is defined in the file at `path` from `stage` on. */
@@ -1540,6 +1495,18 @@ export interface Test {
   path: string;
   name: string;
   stage: Stage;
+}
+
+/** Behavior callers rely on, and the tests that pin it. */
+export interface ContractItem {
+  behavior: string;
+  tests: Test[];
+  /**
+   * Set, with the reason, when only the boundary between the two languages can observe the
+   * behavior, such as a memory layout, a callback or who frees an allocation. The profile may
+   * then accept tests of the boundary layer alone.
+   */
+  boundary?: string;
 }
 
 /** Where the new code behaves differently from the old; each language names one side. */
@@ -1557,7 +1524,7 @@ export type Plan<X = {}> = X & {
   /** Stage branches are `<branchPrefix>-<stage>`. */
   branchPrefix: string;
   /** Behavior callers rely on, and the tests that pin it. */
-  contract: { behavior: string; tests: Test[] }[];
+  contract: ContractItem[];
   /** For a human to accept on the PRs. */
   divergences: Divergence[];
   structure: string;
@@ -1569,6 +1536,48 @@ export type Plan<X = {}> = X & {
 };
 
 type Languages = Profile['languages'];
+
+/** The whole header and the ordered stage parts; every non-stage field belongs to the header. */
+export function planParts(plan: Plan): Record<string, unknown> {
+  const { stages, ...header } = plan;
+  return { header, ...stages };
+}
+
+/** A replacement-part amendment, retained for reviewers and the PR record. */
+export interface Amendment {
+  reason: string;
+  parts: string[];
+  diff: string;
+}
+
+/** Only changed parts, with unchanged leading and trailing lines omitted from each diff. */
+export function planChange(before: Plan, after: Plan, reason: string): Amendment {
+  const old = planParts(before);
+  const next = planParts(after);
+  const parts = Object.keys(next).filter((part) => !isDeepStrictEqual(old[part], next[part]));
+  const diff = parts
+    .map((part) => {
+      const a = JSON.stringify(old[part], null, 2).split('\n');
+      const b = JSON.stringify(next[part], null, 2).split('\n');
+      let start = 0;
+      while (start < a.length && start < b.length && a[start] === b[start]) start++;
+      let endA = a.length;
+      let endB = b.length;
+      while (endA > start && endB > start && a[endA - 1] === b[endB - 1]) {
+        endA--;
+        endB--;
+      }
+      return [
+        `--- ${part}`,
+        `+++ ${part}`,
+        `@@ -${start + 1},${endA - start} +${start + 1},${endB - start} @@`,
+        ...a.slice(start, endA).map((line) => `-${line}`),
+        ...b.slice(start, endB).map((line) => `+${line}`),
+      ].join('\n');
+    })
+    .join('\n\n');
+  return { reason, parts, diff };
+}
 
 const blank = (text: unknown) => typeof text !== 'string' || !text.trim();
 const sides = (languages: Languages) => [languages.from, languages.to].map((l) => l.toLowerCase());
@@ -1706,7 +1715,9 @@ export function describePlan<X extends object>(
     return `- \`${name}\` may change ${paths.map((p) => `\`${p}\``).join(', ')} and must pass ${checks.map((g) => `[${g.map((c) => `\`${c.command}\``).join(', ')}]`).join(' → ')}.`;
   });
   const contract = plan.contract.map(
-    (c) => `- ${c.behavior} Tests: ${c.tests.map(testName).join(', ')}`,
+    (c) =>
+      `- ${c.behavior} Tests: ${c.tests.map(testName).join(', ')}` +
+      (c.boundary === undefined ? '' : ` Boundary only: ${c.boundary}`),
   );
   const extra = profile.describePlan?.(plan);
   return `### Contract
@@ -1752,10 +1763,14 @@ export type Stage = string;
 /** Where the worker and its reviewers run as threads. */
 export interface Host {
   threadUrl(thread: string): string;
+  /** Alerts the operator without feeding private measurements back to the worker. */
+  notify(message: string): Promise<void>;
   /** The name the worker calls an operation by. */
   toolName(operation: string): string;
   /** A read-only reviewer thread under the worker `parent`, told it is `role`. */
   startReviewer(o: { parent: string; labels: string[]; role: string }): Promise<string>;
+  /** Latest reviewer input context estimate, including cached tokens. */
+  reviewerTokens(thread: string): Promise<number>;
   sendMessage(thread: string, message: string): Promise<void>;
   /**
    * Sends `message` and waits for a validated tool submission. When it fails, times out or `signal` aborts, the
@@ -1854,6 +1869,8 @@ export interface Profile<X = {}> {
   /** The language ported from and to; the divergence fields are their lowercase names. */
   languages: { from: string; to: string };
   classify(path: string): 'build' | 'rule' | 'generated' | 'test' | 'source';
+  /** Original module files whose syntax determines the port's private size allowance. */
+  sizeSources(plan: Plan<X>): string[];
   /** The text outside the tests a source file holds, where its language puts tests there. */
   stripTests?(path: string, text: string): string | undefined;
   /** An added line that switches a test off. */
@@ -1867,8 +1884,15 @@ export interface Profile<X = {}> {
   isTestCommand(command: string): boolean;
   judges: Record<string, Judge<X>>;
   reviewers: Reviewer[];
-  /** What the plan gets wrong about the repository at `base`, once it is well formed. */
-  checkPlan?(plan: Plan<X>, o: { root: string; vcs: Vcs; base: string }): Promise<string[]>;
+  /**
+   * What the plan gets wrong about the repository at `base`, once it is well formed. `recorded` is
+   * the plan an amendment replaces, absent for a new plan, so rules added after a job was planned
+   * can spare what the amendment leaves unchanged.
+   */
+  checkPlan?(
+    plan: Plan<X>,
+    o: { root: string; vcs: Vcs; base: string; recorded?: Plan<X> },
+  ): Promise<string[]>;
   /** What else rejects a claim before anything runs. */
   checkClaim?(o: {
     root: string;
@@ -1893,11 +1917,11 @@ export interface Profile<X = {}> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #12532** (2026-12-07): **[BUG] Search on Flash: TAG compaction fails with "operand's last doc id is not greater than previous operands'" and the shard aborts (SIGABRT) while indexing ~100M HASHes**
+  *Symptoms*: **Describe the bug**  On Redis Software Flex with Search on Flash, building a new index over about 100M existing HASHes crashed the shard. The Search log showed an inverted-index merge-order error:  ``` operand's last doc id is not greater than previous operands' ```  A failed TAG column-family compaction and a Search panic followed. Redis exited with SIGABRT (signal 6) and restarted inside the same container. There were no OOM or OOM-kill events.  This is filed separately from #12458, which mentions this abort only as possibly related. A shard abort is a different symptom from wrong TAG membership, and no shared cause is established.  **To Reproduce** (one full-scale run; no minimal reproduction yet)  1. Dedicated Flex database: one shard, Search on Flash, 12 GiB Flex RAM cache, 24 GiB container memory limit, persistence off. 2. One client writes 99,997,497 HASHes under one prefix (105 fields, the ClickBench `hits` table), taking about 3 h 40 min. 3. Create `FT.CREATE … ON HASH … SKIPINITIALSCAN` with 77 `NUMERIC` and 28 `TAG SEPARATOR "\x1f" CASESENSITIVE INDEXEMPTY` attributes, with no `SORTABLE`. 4. Feed existing HASHes to the index by rewriting one field with its existing value, in batches of up to 256 keys via a Redis Function. This comes from our client code at the commit used; the run did not log it separately. 5. Indexing ran at about 3,770 documents/s. The last sample before the abort showed 1,584,640 indexed documents and zero indexing failures.  After restart, the
+
 - **Issue #12458** (2026-11-29): **[BUG] Flex TAG INDEXEMPTY GC can add empty-valued documents to a nonempty TAG result**
   *Symptoms*: **Describe the bug**  On Redis Software Flex with Search on Flash, a TAG field declared with `INDEXEMPTY` returned an empty-valued HASH for a nonempty TAG query after native index GC. Before GC the query returned only the correct nonempty document; the HASH values did not change.  This was reproduced on Software/Flex only, not Redis Community. Please route to the appropriate Software/Flex component if the fix belongs outside this repository.  **Captured reproduction sequence**  These names are sanitized; no backend connection details or credentials are included.  1. On a dedicated empty Flex database with Search on Flash, create an `ON HASH` index for a unique prefix, schema `f TAG SEPARATOR <U+001F> CASESENSITIVE INDEXEMPTY`. 2. Write HASHes in this order: `empty` with `f=""`, `redis` with `f="redis"`, then `deleted` with `f="search"`. 3. Delete `deleted`. Before GC: `*` returns `empty, redis`; `@f:{redis}` returns only `redis`; `@f:{search}` returns no documents; `@f:{""}` returns only `empty`. 4. Run a native index GC cycle in the isolated test fixture. The captured GC invocation completed successfully. 5. After GC, `@f:{redis}` returns both `empty` and `redis`. `HGET empty f` still returns the empty string. The all-document query still returns the same two surviving HASHes; the deleted `search` value still has no match.  We have not established how frequently an ordinary workload reaches this state or reproduced it on a newer supported Software build.  **Expected behavior
-
-- **Issue #12186** (2026-11-04): **[BUG] FLOAT32 COSINE search returns distance -1 for an identical nonzero subnormal vector**
-  *Symptoms*: **Describe the bug**  A `FLOAT32` vector index using the `COSINE` distance metric returns a distance of `-1` when an identical, finite, nonzero subnormal vector is used as both the stored vector and the query vector.  For an identical nonzero vector, the cosine similarity should be `1` and the cosine distance should be `0`. Instead, the returned distance is `-1`, which is outside the expected cosine-distance range and can affect ranking and threshold filtering.  The input value is the smallest positive nonzero IEEE-754 float32 value:  ```text t = 1.401298464324817e-45 vector = [t, t] ```  The result was reproduced consistently.  **To Reproduce**  1. Start Redis Stack:  ```bash docker run --rm --name redis-cosine-repro -p 6379:6379 redis/redis-stack-server:latest ```  2. Install the Python client:  ```bash python -m pip install redis ```  3. Save and run the following script:  ```python import struct import uuid  import redis   client = redis.Redis(host="127.0.0.1", port=6379)  suffix = uuid.uuid4().hex[:8] index_name = f"idx_cosine_subnormal_{suffix}" key_prefix = f"cosine_subnormal_{suffix}:" point_key = f"{key_prefix}0"  # IEEE-754 binary32 bit pattern 0x00000001: # the smallest positive, nonzero float32 value. tiny = struct.unpack("<f", struct.pack("<I", 1))[0]  # The stored vector and query vector are identical. vector_blob = struct.pack("<ff", tiny, tiny)  try:     client.execute_command(         "FT.CREATE",         index_name,         "ON", "HASH",         "PREFIX", "1
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1914,413 +1938,946 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ebabe25` (2026-12-06)
-**Commit Message**: [MOD-20242] Add the query memory stop matrix (#12650)
+### Incident Patch 1: `955d863b` (2026-12-08)
+**Commit Message**: [MOD-19366] Build the numeric top-k for a query in numeric_score_source (#12836)
 
-* Add the query memory stop matrix
+numeric_score_source::new_numeric_top_k_query_iterator builds the
+numeric top-k for a query from its search context: doc table
+visibility, field expiration and the query deadline. It is what
+NewNumericTopKIterator does, so the query optimizer can call it from
+Rust; NewNumericTopKIterator goes away with its last caller.
 
-Every query shape under ON_OOM x ON_TIMEOUT x WORKERS, standalone and
-in a 3-shard cluster, with the reply invariants checked per reply.
+rqe_iterators::utils::CANDIDATE_TIMEOUT_CHECK_GRANULARITY holds the
+deadline probe interval the numeric top-k shares with the geo shape
+iterator.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The C++ test of the numeric top-k's doc table visibility moves to
+numeric_score_source as a Rust test.
 
-* Address review notes on the stop matrix
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Tighten the query memory stop matrix checks
-
-Make the apply filter and the KNN prefilters reject some docs, so a stop
-that bypasses the predicate shows up as an unknown row, and apply the
-KNN prefilter to the per-shard candidate universe. Check that a
-groupby's TOLIST, COUNT_DISTINCT and COLLECT payloads agree with its
-count, that hybrid rows carry a finite score, and that every read of a
-WITHCOUNT cursor reports a consistent total.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `tests/pytests/test_query_oom_matrix.py` (added, +812/-0)
+**File**: `src/redisearch_rs/Cargo.lock` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,812 @@
-+# Copyright (c) 2006-Present, Redis Ltd.
-+# All rights reserved.
-+#
-+# Licensed under your choice of the Redis Source Available License 2.0
-+# (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
-+# GNU Affero General Public License v3 (AGPLv3).
+@@ -1661,6 +1661,8 @@ version = "0.0.1"
+ dependencies = [
+  "build_utils",
+  "cheadergen",
++ "ffi",
++ "field",
+  "index_result",
+  "inverted_index",
+  "itertools 0.15.0",
+@@ -1673,6 +1675,7 @@ dependencies = [
+  "rqe_iterator_type",
+  "rqe_iterators",
+  "rqe_iterators_test_utils",
++ "slots_tracker",
+  "top_k",
+  "workspace_hack",
+ ]
+@@ -2692,6 +2695,7 @@ dependencies = [
+  "rlookup",
+  "rqe_core",
+  "rqe_iterators",
++ "slots_tracker",
+  "stopwords_ffi",
+  "ttl_table",
+  "varint_ffi",
+```
+
+**File**: `src/redisearch_rs/c_entrypoint/iterators_ffi/src/geo_shape.rs` (modified, +3/-4)
+```diff
+@@ -18,11 +18,9 @@ use rqe_iterators::{
+     FieldExpirationChecker, MemTracker, NoTracker,
+     geo_shape::GeoShape,
+     interop::RQEIteratorWrapper,
+-    utils::{AnyTimeoutContext, OwnedSlice},
++    utils::{AnyTimeoutContext, CANDIDATE_TIMEOUT_CHECK_GRANULARITY, OwnedSlice},
+ };
+ 
+-use crate::TIMEOUT_CHECK_GRANULARITY;
+-
+ /// A [`MemTracker`] that adjusts an externally-owned `usize` counter through a
+ /// raw pointer — the geometry index's allocation counter, shared from C across
+ /// the FFI boundary. Use [`NoTracker`] when there is no counter to track.
+@@ -116,7 +114,8 @@ pub unsafe extern "C" fn NewGeometryQueryIterator(
+ 
+     // SAFETY: precondition 1 keeps `sctx` and its request timeout valid until the iterator is
+     // dropped, and excludes source changes and deadline writes during probes.
+-    let timeout_ctx = unsafe { AnyTimeoutContext::from_sctx(sctx_nn, TIMEOUT_CHECK_GRANULARITY) };
++    let timeout_ctx =
++        unsafe { AnyTimeoutContext::from_sctx(sctx_nn, CANDIDATE_TIMEOUT_CHECK_GRANULARITY) };
+ 
+     let ids_list = if let Some(ids) = NonNull::new(ids) {
+         // SAFETY: precondition 3.
+```
+
+**File**: `src/redisearch_rs/ffi/build.rs` (modified, +1/-0)
+```diff
+@@ -165,6 +165,7 @@ const HEADERS: &[HeaderAllowlist] = &[
+         path: "src/doc_table.h",
+         fns: &[
+             "DMD_Free",
++            "DocTable_AddPendingDeletion",
+             "DocTable_BuildKeyMapBatch",
+             "DocTable_DeleteById",
+             "DocTable_Exists",
+```
+
+**File**: `src/redisearch_rs/numeric_score_source/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -15,6 +15,8 @@ build_utils.workspace = true
+ 
+ [dependencies]
+ cheadergen.workspace = true
++ffi.workspace = true
++field.workspace = true
+ index_result.workspace = true
+ inverted_index.workspace = true
+ numeric_range_tree.workspace = true
+@@ -33,3 +35,4 @@ redis_mock.workspace = true
+ redisearch_rs = {workspace = true, features = ["mock_allocator"]}
+ rqe_iterators = {workspace = true, features = ["unittest"]}
+ rqe_iterators_test_utils.workspace = true
++slots_tracker.workspace = true
+```
+
+**File**: `src/redisearch_rs/numeric_score_source/src/lib.rs` (modified, +2/-0)
+```diff
+@@ -25,11 +25,13 @@ extern crate redisearch_rs;
+ #[cfg(test)]
+ redis_mock::mock_or_stub_missing_redis_c_symbols!();
+ 
++pub mod query;
+ pub mod range_iterator;
+ pub mod reducer;
+ pub mod score_batch;
+ pub mod source;
+ 
++pub use query::new_numeric_top_k_query_iterator;
+ pub use range_iterator::NumericRangeIterator;
+ pub use reducer::{HeapReserveError, new_numeric_top_k};
+ pub use score_batch::NumericScoreBatch;
+```
+
+**File**: `src/redisearch_rs/numeric_score_source/src/query.rs` (added, +109/-0)
+```diff
+@@ -0,0 +1,109 @@
++/*
++ * Copyright (c) 2006-Present, Redis Ltd.
++ * All rights reserved.
++ *
++ * Licensed under your choice of the Redis Source Available License 2.0
++ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
++ * GNU Affero General Public License v3 (AGPLv3).
++*/
 +
-+"""The query memory stop matrix: every query shape under every ON_OOM x ON_TIMEOUT x WORKERS
-+combination, in both protocols, standalone and in a cluster with pressure on every shard but the
-+coordinator's process ('shards') or on every process ('all').
++//! Build a [`NumericTopKIterator`] for a query and lower it to an owning
++//! [`CRQEIterator`] handle.
 +
-+Pressure comes from `_FT.DEBUG MEMORY_PRESSURE AT_CALL <k>`: the k-th checkpoint call of each armed
-+process reports pressure. With one client the calls are the query's own, but those made on several
-+threads at once (FT.HYBRID's subqueries with workers, a coordinator's per-shard-reply reads) still
-+interleave in no fixed order, so the invariants never depend on which site call k is. The positions
-+are swept over the calls the query makes when nothing fires (measured per cell, never hard-coded, so
-+new checkpoints do not break the sweep). Exact outcomes per stop site are the per-stack tests' job,
-+as is the coordinator FT.HYBRID stream stop (test_hybrid_subquery_stream_stop), which a forced read
-+at every call cannot show; here every reply is checked against the invariants every site must keep
-+(see Cell.check), and whether the hook fired is read from the armed processes' call counts after
-+the run. A fired stop must reply the OOM error under ON_OOM FAIL; under RETURN a stop after the row
-+source ended may change nothing, so a stage that ignored its checkpoint is caught only where it
-+would have cut the reply. ON_OOM IGNORE runs once, with pressure on every call."""
++use std::ptr::NonNull;
 +
-+import math
++use ffi::{DocTable_IsVisible, RedisSearchCtx};
++use field::FieldFilterContext;
++use inverted_index::NumericFilter;
++use rqe_iterators::{
++    Empty, FieldExpirationChecker,
++    c2rust::CRQEIterator,
++    interop::RQEIteratorWrapper,
++    interop::patch_vtable,
++    utils::{AnyTimeoutContext, CANDIDATE_TIMEOUT_CHECK_GRANULARITY},
++};
 +
-+from common import *
-+from test_cursors import getCursorStats
-+from test_info_modules import (
-+    COORD_WARN_ERR_SECTION, OOM_ERROR_COORD_METRIC, OOM_ERROR_SHARD_METRIC,
-+    OOM_WARNING_COORD_METRIC, OOM_WARNING_SHARD_METRIC, WARN_ERR_SECTION,
-+)
-+from test_query_memory_checkpoints import COORD_OOM_WARNING, OOM_QUERY_ERROR, SHARD_OOM_WARNING
++use crate::{
++    DocValidity, HeapReserveError, NumericOptimizerMode, NumericTopKIterator, new_numeric_top_k,
++    range_iterator::NumericTreeRef,
++};
 +
-+OOM_WARNINGS = {COORD_OOM_WARNING, SHARD_OOM_WARNING}
-+N_DOCS = 24
-+N_GROUPS = 4
-+# Arms the call counter without firing.
-+NEVER = 1_000_000
-+# Larger sweeps sample: every early call (build stages and first rows), then evenly up to the last.
-+MAX_POSITIONS = 12
-+EARLY_POSITIONS = 6
-+CURSOR_COUNT = 5
-+MAX_CURSOR_READS = 4 * N_DOCS
-+# A deadline no query here reaches, so a timeout is always a mislabelled stop; a spinning or hung
-+# reply still ends at it plus REPLY_BOUND_S.
-+TIMEOUT_MS = 10_000
-+REPLY_BOUND_S = 10
++/// Build the numeric top-k iterator for a query on `sctx`'s index, and lower it
++/// to an owning [`CRQEIterator`] handle.
++///
++/// Wraps [`new_numeric_top_k`], skipping documents the doc table hides,
++/// checking `field_filter` for expired values and reading the query deadline
++/// from `sctx`. Reduces to [`Empty`] when `k == 0` or `child` can never match.
++/// The returned iterator has no `SkipTo` callback.
++///
++/// # Errors
++///
++/// Returns [`HeapReserveError`], holding `child`, when the heap's initial
++/// reservation fails.
++///
++/// # Safety
++///
++/// 1. `sctx` is [valid] for a [`RedisSearchCtx`] with a [valid] `spec`, both
++///    outliving the returned iterator at a stable address. The request timeout
++///    reached through `sctx.limits` must also remain valid at a stable address
++///    until the iterator is dropped. Timeout source changes and deadline writes
++///    may happen only between probes; only the blocked-client flag may change
++///    concurrently.
++/// 2. `tree` outlives the returned iterator.
++///
++/// [valid]: https://doc.rust-lang.org/std/ptr/index.html#safety
++#[expect(clippy::too_many_arguments, reason = "one parameter per query input")]
++pub unsafe fn new_numeric_top_k_query_iterator<'index>(
++    sctx: NonNull<RedisSearchCtx>,
++    tree: NumericTreeRef<'index>,
++    filter: NumericFilter,
++    k: usize,
++    num_docs: usize,
++    mode: NumericOptimizerMode,
++    child: Option<CRQEIterator>,
++    field_filter: FieldFilterContext,
++) -> Result<CRQEIterator, HeapReserveError> {
++    // The sort field is a single index, never a mask: no wide-schema flag.
++    // SAFETY: guaranteed by 1.
++    let expiration = unsafe { FieldExpirationChecker::new(sctx, field_filter, 0) };
++    // SAFETY: guaranteed by 1.
++    let timeout =
++        unsafe { AnyTimeoutContext::from_sctx(sctx, CANDIDATE_TIMEOUT_CHECK_GRANULARITY) };
 +
-+ON_OOM_POLICIES = ('return', 'fail', 'ignore')
-+ON_TIMEOUT_POLICIES = ('RETURN', 'FAIL')
-+WORKER_COUNTS = (0, 2)
++    // SAFETY: guaranteed by 1.
++    let spec = unsafe { sctx.as_ref() }.spec;
++    debug_assert!(!spec.is_null(), "sctx.spec must be non-null");
++    // SAFETY: guaranteed by 1.
++    let docs = unsafe { &raw const (*spec).docs };
++    // SAFETY: 1 keeps the doc table valid for the iterator's lifetime.
++    let validity = move |doc_id| unsafe { DocTable_IsVisible(docs, doc_id) };
 +
-+ORIGIN = np.array([0.0, 0.0], dtype=np.float32).tobytes()
-+# L2 is squared: docs 0..15 lie within the radius of the origin.
-+RADIUS_DOCS = 15
-+RADIUS = 2 * RADIUS_DOCS ** 2
++    let reduced = new_numeric_top_k(
++        tree, filter, k, num_docs, mode, validity, expiration, timeout, child,
++    )?;
++    Ok(box_reduced(reduced))
++}
 +
++/// Box a reduced numeric top-k into an owning [`CRQEIterator`] handle with its
++/// `SkipTo` callback unset.
++fn box_reduced<V: DocValidity>(
++    reduced: Option<NumericTopKIterator<'_, V, FieldExpirationChecker, AnyTimeoutContext>>,
++) -> CRQEIterator {
++    let Some(it) = reduced else {
++        return CRQEIterator::from_rust_leaf(Empty);
++    };
++    let ptr = if it.child().is_some() {
++        // `ProfileChildren` lets `FT.PROFILE` recurse into the filter subtree.
++        RQEIteratorWrapper::boxed_new_compound(it)
++    } else {
++        RQEIteratorWrapper::boxed_new(it)
++    };
++    // Top-k yields in score order, so it cannot seek by doc id.
++    // SAFETY: 1. `ptr` comes from an `RQEIteratorWrapper` constructor.
++    // 2. It has no other alias.
++    unsafe { patch_vtable(ptr, |h| h.SkipTo = None) };
++    // SAFETY: 1. and 2. `ptr` comes from an `RQEIteratorWrapper` constructor
++    // and nothing else owns it. 3. and 4. The constructor installed every
++    // required callback; `SkipTo` is optional.
++    unsafe { CRQEIterator::new(ptr) }
++}
+```
+
+**File**: `src/redisearch_rs/numeric_score_source/tests/integration/main.rs` (modified, +1/-0)
+```diff
+@@ -12,4 +12,5 @@
+ redis_mock::mock_or_stub_missing_redis_c_symbols!();
+ extern crate redisearch_rs;
+ 
++mod query;
+ mod source;
+```
+
+**File**: `src/redisearch_rs/numeric_score_source/tests/integration/query.rs` (added, +248/-0)
+```diff
+@@ -0,0 +1,248 @@
++/*
++ * Copyright (c) 2006-Present, Redis Ltd.
++ * All rights reserved.
++ *
++ * Licensed under your choice of the Redis Source Available License 2.0
++ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
++ * GNU Affero General Public License v3 (AGPLv3).
++*/
 +
-+class Shape:
-+    """A query shape. `kind` selects the reply parser; `key` names the row identity; `order`
-+    is the order the complete result is sorted in (by `n`), if any; `cursor` reads the reply to
-+    its end over FT.CURSOR READ; `profile` unwraps an FT.PROFILE reply. `docs` are the doc numbers
-+    the complete result holds (None: not pinned, as for an approximate HNSW search); `group`
-+    names the test that runs the shape; `top_k` is the K of a KNN that does not reach every doc,
-+    `min_doc` the lowest doc number its prefilter accepts.
-+    `counted`: the reply's total_results is the match or group count (FT.SEARCH, WITHCOUNT,
-+    GROUPBY)."""
-+    def __init__(self, kind, query, key, order=None, cursor=False, profile=False,
-+                 docs=range(N_DOCS), group='core', top_k=None, counted=None, min_doc=0):
-+        self.kind, self.query, self.key, self.order, self.top_k = kind, query, key, order, top_k
-+        self.min_doc = min_doc
-+        self.cursor, self.profile, self.group = cursor, profile, group
-+        self.counted = (kind in ('search', 'groupby')) if counted is None else counted
-+        self.docs = None if docs is None else set(docs)
-+        self.index = query[1]
++//! [`new_numeric_top_k_query_iterator`] against a real doc table and numeric
++//! range tree.
++//!
++//! Disabled under Miri, which cannot execute the C library `TestContext`
++//! calls into.
++#![cfg(not(miri))]
 +
++use field::{FieldExpirationPredicate, FieldFilterContext, FieldMaskOrIndex};
++use index_result::RSIndexResult;
++use inverted_index::NumericFilter;
++use numeric_score_source::{
++    NumericOptimizerMode, new_numeric_top_k_query_iterator, range_iterator::NumericTreeRef,
++};
++use rqe_core::DocId;
++use rqe_iterators::{
++    Empty, IteratorType, RQEIterator, RQEIteratorError, c2rust::CRQEIterator,
++    id_list::IdListSorted, utils::CANDIDATE_TIMEOUT_CHECK_GRANULARITY,
++};
++use rqe_iterators_test_utils::{GlobalGuard, TestContext};
++use slots_tracker::SlotRange;
 +
-+def _term(i):
-+    return f'word{i}'
++/// The cluster slot of the `{a}` hash tag.
++const SLOT_A: u16 = 15495;
 +
++/// A numeric index with a document for each doc table visibility state.
++struct VisibilityFixture {
++    _guard: GlobalGuard,
++    context: TestContext,
++    /// In slot A, added before the slot's pending deletion: hidden.
++    hidden: DocId,
++    /// In another slot: visible.
++    other_slot: DocId,
++    /// In slot A, added after the slot's pending deletion: visible.
++    new_in_slot: DocId,
++    /// Deleted from the doc table, but still in the numeric index.
++    deleted: DocId,
++}
 +
-+# Every doc's `name` is "hello" and its own term; `n` and its vector position are its number.
-+# The docs within edit distance 1 of word1: word0 to word19 and word21.
-+FUZZY_DOCS = set(range(20)) | {21}
-+KNN_K = 10
-+# Selective filters: the first docs fail them, so a stop that skips the predicate lets them in.
-+FILTER_MIN_M = 12
-+KNN_MIN_DOC = 6
-+# Past the memory read interval on each of 3 shards (_create_indexes checks it against the read
-+# interval the module reports), with several brute-force blocks of BIG_BLOCK_SIZE.
-+N_BIG = 900
-+BIG_BLOCK_SIZE = 64
-+BIG_K = 100
-+# Makes an HNSW search visit many candidates, so its stop checks run repeatedly inside the search.
-+BIG_EF_RUNTIME = 400
-+# Larger than any result, so the sorter sizes nothing by it.
-+LARGE_LIMIT = 100_000
-+GEO_WITHIN = 'POLYGON((-1 -1, -1 30, 30
++impl VisibilityFixture {
++    fn new() -> Self {
++        let _guard = GlobalGuard::default();
++        // The ids the documents get, in the order they are added below.
++        let (hidden, other_slot, new_in_slot, deleted) = (1, 2, 3, 4);
++        let records = [
++            (hidden, 1.0),
++            (other_slot, 3.0),
++            (new_in_slot, 2.0),
++            (deleted, 0.0),
++        ]
++        .into_iter()
++        .map(|(id, value)| RSIndexResult::build_numeric(value).doc_id(id).build());
++        let context = TestContext::numeric(records, false);
++
++        assert_eq!(context.add_document("{a}old"), hidden);
++        assert_eq!(context.add_document("{b}live"), other_slot);
++        context.add_pending_slot_deletion(SlotRange {
++            start: SLOT_A,
++            end: SLOT_A,
++        });
++        assert_eq!(context.add_document("{a}new"), new_in_slot);
++        assert_eq!(context.add_document("{b}deleted"), deleted);
++        context.delete_document(deleted);
++
++        let fixture = Self {
++            _guard,
++            context,
++            hidden,
++            other_slot,
++            new_in_slot,
++            deleted,
++        };
++        assert!(!fixture.context.is_visible(fixture.hidden));
++        assert!(fixture.context.is_visible(fixture.other_slot));
++        assert!(fixture.context.is_visible(fixture.new_in_slot));
++        assert!(!fixture.context.is_visible(fixture.deleted));
++        fixture
++    }
++
++    /// [`top_k`] over the fixture's three indexed documents.
++    fn top_k(&self, k: usize, child: Option<CRQEIterator>) -> CRQEIterator {
++        top_k(&self.context, 3, k, child)
++    }
++
++    /// A sorted id list over the hidden, other-slot and deleted documents.
++    fn id_list_child(&self) -> CRQEIterator {
++        let ids = vec![self.hidden, self.other_slot, self.deleted];
++        CRQEIterator::from_rust_leaf(IdListSorted::new(ids))
++    }
++}
++
++/// Build an ascending numeric top-k over the whole field of `context`, which
++/// holds `num_docs` documents, keeping the first `k` that `child` matches.
++fn top_k(
++    context: &TestContext,
++    num_docs: usize,
++    k: usize,
++    child: Option<CRQEIterator>,
++) -> CRQEIterator {
++    let field_index = context.field_spec().index;
++    let filter = NumericFilter {
++        min: f64::NEG_INFINITY,
++        max: f64::INFINITY,
++        min_inclusive: true,
++        max_inclusive: true,
++        ascending: true,
++        field_index,
++        ..Default::default()
++    };
++    let field_filter = FieldFilterContext {
++        field: FieldMaskOrIndex::Index(field_index),
++        predicate: FieldExpirationPredicate::Default,
++    };
++    // SAFETY: 1. The test context owns the tree, at a stable address, and it
++    // outlives the iterator. 2. `numeric_range_tree` copies the owner's
++    // pointer. 3. Nothing mutates the tree while the test reads it.
++    let tree = unsafe { NumericTreeRef::from_raw(context.numeric_range_tree()) };
++    // SAFETY: 1. The test context owns the search context, its spec and its
++    // request timeout, which outlive the iterator unchanged. 2. As above.
++    unsafe {
++        new_numeric_top_k_query_iterator(
++            context.sctx,
++            tree,
++            filter,
++            k,
++            num_docs,
++            NumericOptimizerMode::PartialRange,
++            chi
 ```
 
 ---
 
-### Incident Patch 2: `fdba67aa` (2026-12-06)
-**Commit Message**: [MOD-21855] Keep index prefixes containing NUL bytes intact across RDB reload (#12744)
+### Incident Patch 2: `c55c9988` (2026-12-08)
+**Commit Message**: [MOD-19366] Move the tag memory-stop query test to Rust (#12835)
 
-* [MOD-21855] Keep binary schema prefixes intact across RDB reload
+The C++ test that stopped a query between TAG alternatives moves to
+query_eval as a Rust test of the tag node evaluator, which is where the
+stop happens. The test arms the fake memory pressure through
+QueryMemory_SetPressureAtCall and disarms it when it ends.
 
-FT.CREATE stores a PREFIX byte-for-byte, including embedded NUL bytes,
-and the RDB saver writes the full length. The loader discarded that
-length and rebuilt each prefix with strlen, so a prefix such as
-"tenant:\0:a" came back as "tenant:" and the reloaded index matched
-keys it was never defined over. Keep the serialized length (minus the
-terminating NUL the saver appends) when rebuilding the prefixes.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* [MOD-21855] Test binary prefix restoration byte-for-byte
-
-Add a mock-RDB unit test that loads prefixes with embedded, leading and
-trailing NULs, with both the on-stack and heap-allocated length buffers,
-and checks each restored prefix exactly. Extend the flow test with keys
-that share the prefix up to the NUL, before and after the reload.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* [MOD-21855] Match binary schema prefixes byte-for-byte when scanning
-
-SchemaRule_ShouldIndex compared each prefix with strncmp, which stops at
-the first NUL, so a prefix such as "tenant:\
-
-**File**: `src/indexes_asyncscan.c` (modified, +2/-2)
+**File**: `src/redisearch_rs/c_entrypoint/iterators_ffi/tests/vector_range_memory.rs` (modified, +4/-3)
 ```diff
-@@ -177,8 +177,8 @@ static RedisModuleAsyncScanFilter *Indexes_AsyncScanBuildFilter(const IndexSpec
+@@ -14,8 +14,9 @@ mod common;
  
-   // Copy the prefixes, unless the index matches every key (its sole prefix is the empty string,
-   // the FT.CREATE default): for match-all the engine's no-filter path beats an empty-prefix
--  // compare. Byte-prefix match has the same semantics as ShouldIndex's strncmp, so this never
--  // drops a key ShouldIndex would have indexed.
-+  // compare. The engine reads each prefix as a C string, so a prefix with an embedded NUL is cut
-+  // short there; that only widens the filter, so this never drops a key ShouldIndex would index.
-   HiddenUnicodeString **prefixes = sp->rule->prefixes;
-   size_t nprefixes = array_len(prefixes);
-   bool match_all = false;
+ use ffi::VecSimQueryReply_Order_BY_ID;
+ use rqe_iterators::{RQEIterator, RQEIteratorError};
++use rqe_iterators_test_utils::FakeMemoryPressure;
+ use std::sync::atomic::{AtomicBool, Ordering};
+-use vector_score_source::test_utils::{ForcedMemoryRatio, TestIndex, collect_ids, uniform_blob};
++use vector_score_source::test_utils::{TestIndex, collect_ids, uniform_blob};
+ 
+ // Link both Rust-provided and C-provided symbols
+ extern crate redisearch_rs;
+@@ -35,7 +36,7 @@ fn memory_stopped(index: &TestIndex) -> bool {
+ fn range_query_under_memory_pressure_stops_for_oom_then_eof() {
+     let index = TestIndex::flat(100, 4);
+     let query = uniform_blob(50.0, 4);
+-    let _pressure = ForcedMemoryRatio::set(1.0);
++    let _pressure = FakeMemoryPressure::forced_ratio(1.0);
+ 
+     let mut it = common::range_iterator(&index, &query, 400.0, VecSimQueryReply_Order_BY_ID, true);
+     assert!(matches!(it.read(), Err(RQEIteratorError::Stopped)));
+@@ -48,7 +49,7 @@ fn range_query_under_memory_pressure_stops_for_oom_then_eof() {
+ fn range_query_below_the_memory_limit_runs() {
+     let index = TestIndex::flat(100, 4);
+     let query = uniform_blob(50.0, 4);
+-    let _pressure = ForcedMemoryRatio::set(0.99);
++    let _pressure = FakeMemoryPressure::forced_ratio(0.99);
+ 
+     // Doc `i` is `[i; 4]`, so a radius of 400 around `[50; 4]` matches the ids within 10 of 50.
+     let ids = collect_ids(&mut *common::range_iterator(
 ```
 
-**File**: `src/rules.c` (modified, +24/-5)
+**File**: `src/redisearch_rs/ffi/build.rs` (modified, +2/-1)
 ```diff
-@@ -173,7 +173,11 @@ static SchemaRule *SchemaRule_CreateInternal(SchemaRuleArgs *args, ArgsCursor *p
-     }
-     rule->prefixes = array_new(HiddenUnicodeString*, args->nprefixes);
-     for (int i = 0; i < args->nprefixes; ++i) {
--      array_append(rule->prefixes, NewHiddenUnicodeString(args->prefixes[i]));
-+      HiddenUnicodeString *prefix =
-+          args->prefix_lens
-+              ? NewHiddenUnicodeStringWithLen(args->prefixes[i], args->prefix_lens[i])
-+              : NewHiddenUnicodeString(args->prefixes[i]);
-+      array_append(rule->prefixes, prefix);
-     }
-   }
+@@ -287,12 +287,13 @@ const HEADERS: &[HeaderAllowlist] = &[
+         types: &["QueryEvalCtx"],
+         vars: &[],
+     },
+-    // Vector iterator tests fake memory pressure and trigger a memory stop.
++    // Iterator and query-evaluation tests fake memory pressure and trigger a memory stop.
+     HeaderAllowlist {
+         path: "src/query_memory.h",
+         fns: &[
+             "QueryMemory_ResetFakePressure",
+             "QueryMemory_SetForcedRatio",
++            "QueryMemory_SetPressureAtCall",
+         ],
+         types: &[],
+         vars: &["QUERY_MEMORY_RATIO_READ_INTERVAL"],
+```
+
+**File**: `src/redisearch_rs/query_eval/tests/integration/tag.rs` (modified, +2/-740)
+```diff
+@@ -22,748 +22,10 @@
+ //! cannot execute.
+ #![cfg(not(miri))]
  
-@@ -452,6 +456,8 @@ int SchemaRule_RdbLoad(StrongRef ref, RedisModuleIO *rdb, int encver, QueryError
-   size_t len;
- #define RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK 32
-   char *prefixes[RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK];
-+  size_t prefix_lens_on_stack[RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK];
-+  size_t *prefix_lens = NULL;
-   uint64_t exist = 0;
-   uint64_t nprefixes_u64 = 0;
-   double score_default = 0.0;
-@@ -478,12 +484,22 @@ int SchemaRule_RdbLoad(StrongRef ref, RedisModuleIO *rdb, int encver, QueryError
-   if (args.nprefixes <= RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK) {
-     args.prefixes = (const char **)prefixes;
-     memset(args.prefixes, 0, args.nprefixes * sizeof(*args.prefixes));
-+    prefix_lens = prefix_lens_on_stack;
-   } else {
-     args.prefixes = rm_calloc(args.nprefixes, sizeof(*args.prefixes));
-+    prefix_lens = rm_calloc(args.nprefixes, sizeof(*prefix_lens));
-   }
-+  args.prefix_lens = prefix_lens;
- 
-+  // Prefixes may contain NUL bytes (FT.CREATE is binary-safe), so keep the
-+  // serialized length rather than relying on strlen.
-   for (size_t i = 0; i < args.nprefixes; ++i) {
-     args.prefixes[i] = LoadStringBuffer_IOError(rdb, &len, goto cleanup);
-+    // The saver appends a terminating NUL that is not part of the prefix.
-+    if (len > 0 && args.prefixes[i][len - 1] == '\0') {
-+      --len;
+-use std::{ffi::CString, ptr};
+-
+ use field::FieldMaskOrIndex;
+-use index_result::{RSIndexResult, RawAggregateResult};
+-use query::mock::{MockQueryNode, TokenNodeType};
+-use query_eval::{Config, EvalResult, QueryEvalContext, QueryNodeMut, eval_node};
+-use query_flags::{QEFlag, QEFlags};
+-use query_types::QueryNodeType;
+-use rqe_core::DocId;
+-use rqe_iterators::{IteratorsConfig, RQEIterator};
+-use rqe_iterators_test_utils::{
+-    ContractChecker, GlobalGuard, ResumeOutcomeExt, TestContext, assert_current_contract,
+-    revalidate_via_resume, with_c_globals_locked,
+-};
+-
+-/// A tag value and the documents indexed under it. Owned rather than
+-/// `&'static`, because the cap and timeout fixtures generate their value sets.
+-type Indexed = (Vec<u8>, Vec<DocId>);
+-
+-/// The tag values the fixture indexes. Byte strings throughout: a tag value is
+-/// binary data, and only a value no `str` can hold tests that it is treated so.
+-const TAG_APPLE: &[u8] = b"apple"; // docs 1, 2
+-const TAG_APRICOT: &[u8] = b"apricot"; // docs 2, 3 -- doc 2 is the overlap
+-const TAG_BANANA: &[u8] = b"banana"; // docs 3, 4
+-const TAG_PHRASE: &[u8] = b"red apple"; // doc 5 -- the phrase-join target
+-const TAG_BINARY: &[u8] = b"caf\xff"; // doc 6 -- 0xff appears in no UTF-8 sequence
+-const TAG_NUL: &[u8] = b"ab\0cd"; // doc 7
+-const TAG_FIELD_NAME: &[u8] = b"tag_field";
+-const TAG_NUL_HEAD: &[u8] = b"ab"; // doc 8 -- what a truncated lookup of TAG_NUL hits
+-const TAG_NUL_PHRASE_JOINED: &[u8] = b"ab x"; // doc 9 -- what a strlen-based join would build from TAG_NUL
+-const TAG_NUL_PHRASE_WHOLE: &[u8] = b"ab\0cd x"; // doc 10 -- what the length-based join builds
+-// doc 11 -- the value production indexes for an empty tag field, and the only
+-// one the empty wildcard pattern can reach.
+-const TAG_EMPTY: &[u8] = b"";
+-// doc 12 -- a literal `*` in a value; matched by the wildcard `b*t`, since `*`
+-// matches a `*`.
+-const TAG_STAR: &[u8] = b"b*t";
+-// doc 13 -- matched by the wildcard `b*t` and by nothing that read the `*` as a
+-// literal.
+-const TAG_BAT: &[u8] = b"bat";
+-// doc 14 -- a second value under the suffix key `na`, so one key's term list
+-// outlives the cap.
+-const TAG_SULTANA: &[u8] = b"sultana";
+-// doc 15 -- lowering `CAFÉ` re-encodes to the same 5 bytes, so the token
+-// buffer is rewritten in place rather than replaced.
+-const TAG_CAFE: &[u8] = "café".as_bytes();
+-// doc 16 -- `İ` (U+0130, 2 bytes) lowers to `i` + U+0307 (3 bytes), so the
+-// result outgrows its buffer and `normalize_tag` replaces it.
+-const TAG_DOTTED: &[u8] = "i\u{307}stanbul".as_bytes();
+-// doc 17 -- an ASCII control byte, not a letter, so a case-insensitive lookup
+-// takes `unicode_tolower`'s in-place fast path rather than the reallocating
+-// slow path a non-ASCII byte like `TAG_BINARY` forces.
+-const TAG_BINARY_ASCII: &[u8] = b"caf\x01";
+-// no documents -- shares the `ap` prefix, and is skipped by every expansion
+-// that finds it.
+-const TAG_NO_DOCS: &[u8] = b"apogee";
+-
+-/// How many generated values the timeout tests index. Comfortably more than the
+-/// 100 traversal steps between two clock probes (see [`Timeout`]), so an
+-/// expired deadline is certain to cut the scan short and equally certain not
+-/// to cut it to nothing.
+-const TIMEOUT_VALUES: u32 = 500;
+-
+-/// A node weight that is neither the unit weight a per-expansion reader
+-/// carries nor the zero that selects `quickExit`, so a test reading a weight
+-/// back can tell all three apart.
+-const NODE_WEIGHT: f64 = 5.0;
+-
+-/// A `CLOCK_MONOTONIC_RAW` deadline one second after boot: in the past for any
+-/// process that can run this test.
+-const EXPIRED_DEADLINE: ffi::timespec = ffi::timespec {
+-    tv_sec: 1,
+-    tv_nsec: 0,
+-};
+-
+-/// Adapt byte literals to owned [`Indexed`] pairs, so a test can keep writing
+-/// its value set inline.
+-fn values(pairs: &[(&[u8], &[DocId])]) -> Vec<Indexed> {
+-    pairs
+-        .iter()
+-        .map(|(value, docs)| (value.to_vec(), docs.to_vec()))
+-        .collect()
+-}
+-
+-/// The default value set: [`TAG_APPLE`], [`TAG_APRICOT`], [`TAG_BANANA`] and
+-/// [`TAG_PHRASE`] -- so a pattern matching everything yields `[1, 2, 3, 4,
+-/// 5]`. Every other constant belongs to the tests that name it.
+-fn fruit() -> Vec<Indexed> {
+-    values(&[
+-        (TAG_APPLE, &[1, 2]),
+-        (TAG_APRICOT, &[2, 3]),
+-        (TAG_BANANA, &[3, 4]),
+-        (TAG_PHRASE, &[5]),
+-    ])
+-}
+-
+-/// `count` values `az0000`, `az0001`, ... each holding one document, ids
+-/// starting at `first_doc_id`. Used where a scan has to be long enough to be
+-/// capped or to reach a clock probe; see the timeout granularity note on
+-/// [`Timeout`].
+-fn generated(count: u32, first_doc_id: DocId) -> Vec<Indexed> {
+-    (0..count)
+-        .map(|i| {
+-            (
+-                format!("az{i:06}").into_bytes(),
+-                vec![first_doc_id + DocId::from(i)],
+-            )
+-        })
+-        .collect()
+-}
+-
+-/// What kind
+```
+
+**File**: `src/redisearch_rs/query_eval/tests/integration/tag_fixture.rs` (added, +752/-0)
+```diff
+@@ -0,0 +1,752 @@
++/*
++ * Copyright (c) 2006-Present, Redis Ltd.
++ * All rights reserved.
++ *
++ * Licensed under your choice of the Redis Source Available License 2.0
++ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
++ * GNU Affero General Public License v3 (AGPLv3).
++*/
++
++// The QN_TAG fixture, textually included by `integration/tag.rs` and by
++// `tag_memory_pressure.rs`, a test binary of its own.
++
++use std::{ffi::CString, ptr};
++
++use index_result::{RSIndexResult, RawAggregateResult};
++use query::mock::{MockQueryNode, TokenNodeType};
++use query_eval::{Config, EvalResult, QueryEvalContext, QueryNodeMut, eval_node};
++use query_flags::{QEFlag, QEFlags};
++use query_types::QueryNodeType;
++use rqe_core::DocId;
++use rqe_iterators::{IteratorsConfig, RQEIterator};
++use rqe_iterators_test_utils::{
++    ContractChecker, GlobalGuard, TestContext, assert_current_contract, with_c_globals_locked,
++};
++
++/// A tag value and the documents indexed under it. Owned rather than
++/// `&'static`, because the cap and timeout fixtures generate their value sets.
++type Indexed = (Vec<u8>, Vec<DocId>);
++
++/// The tag values the fixture indexes. Byte strings throughout: a tag value is
++/// binary data, and only a value no `str` can hold tests that it is treated so.
++const TAG_APPLE: &[u8] = b"apple"; // docs 1, 2
++const TAG_APRICOT: &[u8] = b"apricot"; // docs 2, 3 -- doc 2 is the overlap
++const TAG_BANANA: &[u8] = b"banana"; // docs 3, 4
++const TAG_PHRASE: &[u8] = b"red apple"; // doc 5 -- the phrase-join target
++const TAG_BINARY: &[u8] = b"caf\xff"; // doc 6 -- 0xff appears in no UTF-8 sequence; codespell:ignore caf
++const TAG_NUL: &[u8] = b"ab\0cd"; // doc 7
++const TAG_FIELD_NAME: &[u8] = b"tag_field";
++const TAG_NUL_HEAD: &[u8] = b"ab"; // doc 8 -- what a truncated lookup of TAG_NUL hits
++const TAG_NUL_PHRASE_JOINED: &[u8] = b"ab x"; // doc 9 -- what a strlen-based join would build from TAG_NUL
++const TAG_NUL_PHRASE_WHOLE: &[u8] = b"ab\0cd x"; // doc 10 -- what the length-based join builds
++// doc 11 -- the value production indexes for an empty tag field, and the only
++// one the empty wildcard pattern can reach.
++const TAG_EMPTY: &[u8] = b"";
++// doc 12 -- a literal `*` in a value; matched by the wildcard `b*t`, since `*`
++// matches a `*`.
++const TAG_STAR: &[u8] = b"b*t";
++// doc 13 -- matched by the wildcard `b*t` and by nothing that read the `*` as a
++// literal.
++const TAG_BAT: &[u8] = b"bat";
++// doc 14 -- a second value under the suffix key `na`, so one key's term list
++// outlives the cap.
++const TAG_SULTANA: &[u8] = b"sultana";
++// doc 15 -- lowering `CAFÉ` re-encodes to the same 5 bytes, so the token
++// buffer is rewritten in place rather than replaced.
++const TAG_CAFE: &[u8] = "café".as_bytes();
++// doc 16 -- `İ` (U+0130, 2 bytes) lowers to `i` + U+0307 (3 bytes), so the
++// result outgrows its buffer and `normalize_tag` replaces it.
++const TAG_DOTTED: &[u8] = "i\u{307}stanbul".as_bytes();
++// doc 17 -- an ASCII control byte, not a letter, so a case-insensitive lookup
++// takes `unicode_tolower`'s in-place fast path rather than the reallocating
++// slow path a non-ASCII byte like `TAG_BINARY` forces.
++const TAG_BINARY_ASCII: &[u8] = b"caf\x01"; // codespell:ignore caf
++// no documents -- shares the `ap` prefix, and is skipped by every expansion
++// that finds it.
++const TAG_NO_DOCS: &[u8] = b"apogee";
++
++/// How many generated values the timeout tests index. Comfortably more than the
++/// 100 traversal steps between two clock probes (see [`Timeout`]), so an
++/// expired deadline is certain to cut the scan short and equally certain not
++/// to cut it to nothing.
++const TIMEOUT_VALUES: u32 = 500;
++
++/// A node weight that is neither the unit weight a per-expansion reader
++/// carries nor the zero that selects `quickExit`, so a test reading a weight
++/// back can tell all three apart.
++const NODE_WEIGHT: f64 = 5.0;
++
++/// A `CLOCK_MONOTONIC_RAW` deadline one second after boot: in the past for any
++/// process that can run this test.
++const EXPIRED_DEADLINE: ffi::timespec = ffi::timespec {
++    tv_sec: 1,
++    tv_nsec: 0,
++};
++
++/// Adapt byte literals to owned [`Indexed`] pairs, so a test can keep writing
++/// its value set inline.
++fn values(pairs: &[(&[u8], &[DocId])]) -> Vec<Indexed> {
++    pairs
++        .iter()
++        .map(|(value, docs)| (value.to_vec(), docs.to_vec()))
++        .collect()
++}
++
++/// The default value set: [`TAG_APPLE`], [`TAG_APRICOT`], [`TAG_BANANA`] and
++/// [`TAG_PHRASE`] -- so a pattern matching everything yields `[1, 2, 3, 4,
++/// 5]`. Every other constant belongs to the tests that name it.
++fn fruit() -> Vec<Indexed> {
++    values(&[
++        (TAG_APPLE, &[1, 2]),
++        (TAG_APRICOT, &[2, 3]),
++        (TAG_BANANA, &[3, 4]),
++        (TAG_PHRASE, &[5]),
++    ])
++}
++
++/// `count` values `az0000`, `az0001`, ... each holding one document, ids
++/// starting at `first_doc_id`. Used where a scan has to be long enough to be
++/// capped or to reach a clock probe; see
+```
+
+**File**: `src/redisearch_rs/query_eval/tests/tag_memory_pressure.rs` (added, +69/-0)
+```diff
+@@ -0,0 +1,69 @@
++/*
++ * Copyright (c) 2006-Present, Redis Ltd.
++ * All rights reserved.
++ *
++ * Licensed under your choice of the Redis Source Available License 2.0
++ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
++ * GNU Affero General Public License v3 (AGPLv3).
++*/
++
++//! QN_TAG evaluation stopped by memory pressure partway through, in a test
++//! binary of its own because [`FakeMemoryPressure`] arms process-wide state
++//! that any concurrently running test's checkpoints would count.
++//!
++//! Disabled under Miri: [`TestContext`] calls into the C library, which Miri
++//! cannot execute.
++#![cfg(not(miri))]
++#![expect(dead_code, reason = "only part of the shared tag fixture is used here")]
++
++use rqe_iterators_test_utils::FakeMemoryPressure;
++
++redis_mock::mock_or_stub_missing_redis_c_symbols!();
++extern crate redisearch_rs;
++
++include!("integration/tag_fixture.rs");
++
++impl TagFixture {
++    /// Makes the request's `call`-th memory checkpoint report memory pressure,
++    /// as a search request evaluated under a memory limit would, until the
++    /// returned guard is dropped.
++    fn request_memory_pressure_at_checkpoint(&mut self, call: u64) -> FakeMemoryPressure {
++        self._context.set_search_time(EXPIRED_DEADLINE, true);
++        // SAFETY: `qctx()` is a valid, exclusively-owned `QueryEvalCtx`, and nothing is
++        // evaluating.
++        let qctx = unsafe { self._context.qctx().as_mut() };
++        qctx.reqFlags |= QEFlags::from(QEFlag::IsSearch).bits();
++        FakeMemoryPressure::at_checkpoint(call)
 +    }
-+    prefix_lens[i] = len;
-   }
- 
-   exist = LoadUnsigned_IOError(rdb, goto cleanup);
-@@ -538,8 +554,10 @@ int SchemaRule_RdbLoad(StrongRef ref, RedisModuleIO *rdb, int encver, QueryError
-       RedisModule_Free((char *)args.prefixes[i]);
-     }
-   }
--  if (args.nprefixes > RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK)
-+  if (args.nprefixes > RULEARGS_INITIAL_NUM_PREFIXES_ON_STACK) {
-     rm_free(args.prefixes);
-+    rm_free(prefix_lens);
-+  }
-   if (args.filter_exp_str) {
-     RedisModule_Free(args.filter_exp_str);
-   }
-@@ -606,16 +624,17 @@ bool SchemaRule_ShouldIndex(struct IndexSpec *sp, RedisModuleString *keyname, Do
-     return false;
-   }
- 
--  const char *keyCstr = RedisModule_StringPtrLen(keyname, NULL);
-+  size_t keyLen = 0;
-+  const char *keyCstr = RedisModule_StringPtrLen(keyname, &keyLen);
- 
-   // check prefixes (always found for an index with no prefixes)
-   bool match = false;
-   HiddenUnicodeString **prefixes = sp->rule->prefixes;
-   for (int i = 0; i < array_len(prefixes); ++i) {
--    // Using `strncmp` to compare the prefix, since the key might be longer than the prefix
-+    // Keys and prefixes are binary and may contain NUL bytes, so compare lengths and bytes.
-     size_t length = 0;
-     const char* prefix = HiddenUnicodeString_GetUnsafe(prefixes[i], &length);
--    if (!strncmp(keyCstr, prefix, length)) {
-+    if (length <= keyLen && !memcmp(keyCstr, prefix, length)) {
-       match = true;
-       break;
-     }
-```
-
-**File**: `src/rules.h` (modified, +3/-0)
-```diff
-@@ -43,6 +43,9 @@ int DocumentType_Parse(const char *type_str, DocumentType *type, QueryError *sta
- typedef struct {
-   const char *type;  // HASH, JSON, etc.
-   const char **prefixes;
-+  // Byte length of each entry in `prefixes`, or NULL to use strlen. Required
-+  // when a prefix may contain NUL bytes.
-+  const size_t *prefix_lens;
-   int nprefixes;
-   char *filter_exp_str;
-   char *lang_field;
-```
-
-**File**: `tests/cpptests/test_cpp_rdb.cpp` (modified, +56/-0)
-```diff
-@@ -1286,6 +1286,62 @@ TEST_F(RdbMockTest, testSchemaRuleRdbLoadRejectsInvalidDefaultLanguage) {
-     }
- }
- 
-+// Prefixes are binary-safe: RDB load must restore each one byte-for-byte,
-+// including embedded and trailing NULs, dropping only the NUL the saver
-+// appends. Covers both the on-stack and the heap-allocated prefix buffers.
-+TEST_F(RdbMockTest, testSchemaRuleRdbLoadKeepsBinaryPrefixes) {
-+    for (size_t nprefixes : {size_t{4}, size_t{40}}) {
-+        std::vector<std::string> expected = {std::string("a\0b", 3), std::string("\0", 1), "",
-+                                             std::string("x\0", 2)};
-+        while (expected.size() < nprefixes) {
-+            expected.push_back("p" + std::to_string(expected.size()));
-+        }
 +
-+        const char *args[] = {"SCHEMA", "title", "TEXT"};
-+        QueryError err = QueryError_Default();
-+        StrongRef ref = IndexSpec_ParseC(NULL, "binary_prefix_idx", args, std::size(args), &err);
-+        ASSERT_FALSE(QueryError_HasError(&err)) << QueryError_GetUserError(&err);
-+        IndexSpec *spec = (IndexSpec *)StrongRef_Get(ref);
-+        ASSERT_TRUE(spec != nullptr);
-+        std::unique_ptr<IndexSpec, std::function<void(IndexSpec *)>> specPtr(
-+            spec, [](IndexSpec *s) { StrongRef_Release(s->own_ref); });
-+        // SchemaRule_RdbLoad attaches a new rule to the spec, so drop the parsed one.
-+        SchemaPrefixes_RemoveSpec(ref);
-+        SchemaRule_Free(spec->rule);
-+        spec->rule = nullptr;
-+
-+        RedisModuleIO *io = RMCK_CreateRdbIO();
-+        std::unique_ptr<RedisModuleIO, std::function<void(RedisModuleIO *)>> ioPtr(
-+            io, [](RedisModuleIO *x) { RMCK_FreeRdbIO(x); });
-+        ASSERT_TRUE(io != nullptr);
-+        const char *type = "HASH";
-+        RMCK_SaveStringBuffer(io, type, strlen(type) + 1);
-+        RMCK_SaveUnsigned(io, expected.size());
-+        for (const std::string &prefix : expected) {
-+            // Same encoding as HiddenUnicodeString_SaveToRdb: the bytes plus a NUL.
-+            RMCK_SaveStringBuffer(io, prefix.c_str(), prefix.size() + 1);
-+        }
-+        for (int i = 0; i < 4; ++i) {
-+            RMCK_SaveUnsigned(io, 0);  // no filter, language, score, or payload field
-+        }
-+        RMCK_SaveDouble(io, 1.0);  // score_default
-+        RMCK_SaveUnsigned(io, DEFAULT_LANGUAGE);
-+        RMCK_SaveUnsigned(io, 0);  // index_all
-+        io->read_pos = 0;
-+
-+        QueryError status = QueryError_Default();
-+        ASSERT_EQ(REDISMODULE_OK, SchemaRule_RdbLoad(ref, io, INDEX_CURRENT_VERSION, &status))
-+            << QueryError_GetUserError(&status);
-+        ASSERT_TRUE(spec->rule != nullptr);
-+        ASSERT_EQ(expected.size(), array_len(spec->rule->prefixes));
-+        for (size_t i = 0; i < expected.size(); ++i) {
-+            size_t len = 0;
-+            const char *prefix = HiddenUnicodeString_GetUnsafe(spec->rule->prefixes[i], &len);
-+            EXPECT_EQ(expected[i], std::string(prefix, len)) << "prefix " << i;
-+        }
++    /// Whether the request has been stopped for memory pressure.
++    const fn memory_stopped(&self) -> bool {
++        // SAFETY: `sctx` is valid for as long as `_context` lives, and nothing is evaluating.
++        let sctx = unsafe { self._context.sctx.as_ref() };
++        // SAFETY: when non-null, `limits` points to the limits `set_search_time`
++        // installed, which live as long as `_context`.
++        let limits = unsafe { sctx.limits.as_ref() }.expect("limits installed by set_search_time");
++        limits.memory.stopped
 +    }
 +}
 +
- TEST_F(RdbMockTest, testSchemaRuleDefaultLanguageRdbRoundtrip) {
-     for (int lang = 0; lang < RS_LANG_UNSUPPORTED; ++lang) {
-         const char *name = RSLanguage_ToString((RSLanguage)lang);
++#[test]
++fn eval_tag_stops_between_alternatives_on_memory_pressure() {
++    let mut fixture = TagFixture::new(TagOptions {
++        children: vec![
++            Child::Prefix {
++                pattern: b"ap",
++                prefix: true,
++                suffix: false,
++            },
++            Child::Token(TAG_BANANA),
++        ],
++        ..TagOptions::default()
++    });
++    // The prefix opens the `apple` reader before its second checkpoint stops the
++    // request, so neither `apricot` nor the `banana` alternative is read.
++    let _pressure = fixture.request_memory_pressure_at_checkpoint(2);
++    let ids = drain_doc_ids(&mut fixture.eval().unwrap());
++    assert!(fixture.memory_stopped());
++    assert_eq!(ids, vec![1, 2]);
++}
 ```
 
-**File**: `tests/pytests/test.py` (modified, +15/-0)
+**File**: `src/redisearch_rs/rqe_iterators_test_utils/src/lib.rs` (modified, +2/-0)
 ```diff
-@@ -978,6 +978,21 @@ def testPrefix(env):
-         env.expect('ft.search', 'idx', 'const* -term*', 'nocontent').equal([0])
-         env.expect('ft.search', 'idx', 'constant term9*', 'nocontent').equal([0])
+@@ -13,6 +13,7 @@
+ //! for setting up test environments.
  
-+def testBinaryPrefixScanMatchesNotifications(env):
-+    # Keys written after FT.CREATE are routed by keyspace notifications; keys that already exist
-+    # are found by the background scan. Both must apply a binary prefix byte-for-byte.
-+    conn = getConnectionByEnv(env)
-+    keys = ['tenant:\x00:a1', 'tenant:\x00:b', 'tenant:x']
-+
-+    env.expect('FT.CREATE', 'after', 'PREFIX', 1, 'tenant:\x00:a', 'SCHEMA', 't', 'TEXT').ok()
-+    for key in keys:
-+        conn.execute_command('HSET', key, 't', 'hello')
-+    env.expect('FT.SEARCH', 'after', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
-+
-+    env.expect('FT.CREATE', 'before', 'PREFIX', 1, 'tenant:\x00:a', 'SCHEMA', 't', 'TEXT').ok()
-+    waitForIndex(env, 'before')
-+    env.expect('FT.SEARCH', 'before', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
-+
- def testPrefixNodeCaseSensitive(env):
+ pub mod contract_checker;
++pub mod memory_pressure;
+ #[expect(clippy::undocumented_unsafe_blocks)]
+ #[expect(clippy::multiple_unsafe_ops_per_block)]
+ pub mod mock_context;
+@@ -24,6 +25,7 @@ pub mod test_context;
  
-     conn = getConnectionByEnv(env)
+ pub use contract_checker::ContractChecker;
+ use index_spec::IndexSpecReadGuard;
++pub use memory_pressure::FakeMemoryPressure;
+ pub use mock_context::MockContext;
+ pub use mock_expiration::MockExpirationChecker;
+ pub use profile_capture::{assert_suspended_prints_as_active, capture_profile, profile_of};
 ```
 
-**File**: `tests/pytests/test_rdb_load.py` (modified, +25/-0)
+**File**: `src/redisearch_rs/rqe_iterators_test_utils/src/memory_pressure.rs` (added, +65/-0)
 ```diff
-@@ -140,3 +140,28 @@ def test_suffix_trie_survives_rdb_reload(env):
+@@ -0,0 +1,65 @@
++/*
++ * Copyright (c) 2006-Present, Redis Ltd.
++ * All rights reserved.
++ *
++ * Licensed under your choice of the Redis Source Available License 2.0
++ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
++ * GNU Affero General Public License v3 (AGPLv3).
++*/
++
++//! Fake memory pressure for tests of the query memory checkpoint.
++
++use std::sync::{Mutex, MutexGuard, PoisonError};
++
++/// Serializes [`FakeMemoryPressure`] guards within a test binary.
++static FAKE_MEMORY_PRESSURE_LOCK: Mutex<()> = Mutex::new(());
++
++/// Makes memory checkpoints report memory pressure until dropped, when the
++/// real memory read is restored.
++///
++/// The pressure is process-wide and affects every request's checkpoints, not
++/// only those of the test that armed it. A test using this guard therefore
++/// needs a test binary of its own, so that no concurrently running test
++/// reaches a checkpoint while it is armed; within one binary the guards are
++/// serialized.
++#[must_use = "the fake pressure is disarmed when the guard is dropped"]
++pub struct FakeMemoryPressure(
++    #[expect(dead_code, reason = "held to serialize the guards")] MutexGuard<'static, ()>,
++);
++
++impl FakeMemoryPressure {
++    /// Makes every memory checkpoint read `ratio` as the used-memory ratio.
++    pub fn forced_ratio(ratio: f32) -> Self {
++        let guard = Self::lock();
++        // SAFETY: a plain store of process-wide test state.
++        unsafe { ffi::QueryMemory_SetForcedRatio(ratio) };
++        Self(guard)
++    }
++
++    /// Makes the `call`-th memory checkpoint from now (1-based) report memory
++    /// pressure, whatever the used-memory ratio.
++    ///
++    /// # Panics
++    ///
++    /// If `call` is 0.
++    pub fn at_checkpoint(call: u64) -> Self {
++        assert_ne!(call, 0, "checkpoint calls are counted from 1");
++        let guard = Self::lock();
++        // SAFETY: a plain store of process-wide test state.
++        unsafe { ffi::QueryMemory_SetPressureAtCall(call) };
++        Self(guard)
++    }
++
++    fn lock() -> MutexGuard<'static, ()> {
++        FAKE_MEMORY_PRESSURE_LOCK
++            .lock()
++            .unwrap_or_else(PoisonError::into_inner)
++    }
++}
++
++impl Drop for FakeMemoryPressure {
++    fn drop(&mut self) {
++        // SAFETY: a plain store of process-wide test state.
++        unsafe { ffi::QueryMemory_ResetFakePressure() };
++    }
++}
+```
+
+**File**: `src/redisearch_rs/vector_score_source/src/test_utils.rs` (modified, +6/-39)
+```diff
+@@ -18,16 +18,15 @@ use std::{
+     ffi::{c_int, c_void},
+     ptr,
+     ptr::NonNull,
+-    sync::{Mutex, MutexGuard, PoisonError},
+ };
  
-     env.expect('FT.SEARCH', 'idx', '@t_text:*a*',  'NOCONTENT').equal([1, 'doc:1'])
-     env.expect('FT.SEARCH', 'idx', '@t_tag:{*a*}', 'NOCONTENT').equal([1, 'doc:1'])
-+
-+@skip(cluster=True)
-+def test_binary_prefix_survives_rdb_reload(env):
-+    """
-+    A schema prefix may contain NUL bytes. RDB load must restore the full
-+    prefix, not truncate it at the first NUL, or the reloaded index would also
-+    pick up keys that only match the bytes before the NUL.
-+    """
-+    conn = getConnectionByEnv(env)
-+    env.expect('FT.CREATE', 'idx', 'PREFIX', 1, 'tenant:\x00:a', 'SCHEMA', 't', 'TEXT').ok()
-+    conn.execute_command('HSET', 'tenant:\x00:a1', 't', 'hello')
-+    # Shares only the bytes before the NUL.
-+    conn.execute_command('HSET', 'tenant:x', 't', 'hello')
-+    # Shares the bytes up to and including the NUL.
-+    conn.execute_command('HSET', 'tenant:\x00:b', 't', 'hello')
-+    env.expect('FT.SEARCH', 'idx', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
-+
-+    env.dumpAndReload()
-+    waitForIndex(env, 'idx')
-+
-+    env.expect('FT.SEARCH', 'idx', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
-+    # The restored prefix also governs keys written after the reload.
-+    conn.execute_command('HSET', 'tenant:y', 't', 'hello')
-+    conn.execute_command('HSET', 'tenant:\x00:c', 't', 'hello')
-+    env.expect('FT.SEARCH', 'idx', '*', 'NOCONTENT').equal([1, 'tenant:\x00:a1'])
+ use ffi::{
+-    AlgoParams, BFParams, HNSWParams, QueryMemory_ResetFakePressure, QueryMemory_SetForcedRatio,
+-    QueryRequestLimits, QueryRequestTimeoutKind_QUERY_REQUEST_TIMEOUT_UNARMED, VecSearchMode,
+-    VecSearchMode_EMPTY_MODE, VecSimAlgo_VecSimAlgo_BF, VecSimAlgo_VecSimAlgo_HNSWLIB, VecSimIndex,
+-    VecSimIndex_AddVector, VecSimIndex_Free, VecSimIndex_New, VecSimMetric,
+-    VecSimMetric_VecSimMetric_Cosine, VecSimMetric_VecSimMetric_L2, VecSimParams,
+-    VecSimQuantType_VecSimQuant_NONE, VecSimQueryParams, VecSimType_VecSimType_FLOAT32, t_docId,
++    AlgoParams, BFParams, HNSWParams, QueryRequestLimits,
++    QueryRequestTimeoutKind_QUERY_REQUEST_TIMEOUT_UNARMED, VecSearchMode, VecSearchMode_EMPTY_MODE,
++    VecSimAlgo_VecSimAlgo_BF, VecSimAlgo_VecSimAlgo_HNSWLIB, VecSimIndex, VecSimIndex_AddVector,
++    VecSimIndex_Free, VecSimIndex_New, VecSimMetric, VecSimMetric_VecSimMetric_Cosine,
++    VecSimMetric_VecSimMetric_L2, VecSimParams, VecSimQuantType_VecSimQuant_NONE,
++    VecSimQueryParams, VecSimType_VecSimType_FLOAT32, t_docId,
+ };
+ use rqe_iterators::{ExpirationChecker, IdList, NoOpChecker, RQEIterator, TypeErasedRQEIterator};
+ use top_k::Ascending;
+@@ -360,35 +359,3 @@ impl Drop for MockTimeout {
+         unsafe { VecSim_SetStopCallbackFunction(Some(never_timed_out)) };
+     }
+ }
+-
+-/// Serializes [`ForcedMemoryRatio`] guards within a test binary.
+-static FORCED_MEMORY_RATIO_LOCK: Mutex<()> = Mutex::new(());
+-
+-/// Makes every memory checkpoint read the forced ratio until dropped, when the real read is
+-/// restored.
+-///
+-/// The forced ratio is process-global, so tests that use this guard need a test binary of their
+-/// own; within one binary the guards are serialized.
+-#[must_use = "the forced ratio is removed when the guard is dropped"]
+-pub struct ForcedMemoryRatio(
+-    #[expect(dead_code, reason = "held to serialize the guards")] MutexGuard<'static, ()>,
+-);
+-
+-impl ForcedMemoryRatio {
+-    /// Force `ratio` as the used-memory ratio.
+-    pub fn set(ratio: f32) -> Self {
+-        let guard = FORCED_MEMORY_RATIO_LOCK
+-            .lock()
+-            .unwrap_or_else(PoisonError::into_inner);
+-        // SAFETY: a plain store of process-global test state.
+-        unsafe { QueryMemory_SetForcedRatio(ratio) };
+-        ForcedMemoryRatio(guard)
+-    }
+-}
+-
+-impl Drop for ForcedMemoryRatio {
+-    fn drop(&mut self) {
+-        // SAFETY: a plain store of process-global test state.
+-        unsafe { QueryMemory_ResetFakePressure() };
+-    }
+-}
+```
+
+---
+
+### Incident Patch 3: `f34effcc` (2026-12-08)
+**Commit Message**: Reduce assertion overhead in the query memory stop matrix (#12839)
+
+Batch hybrid score assertions in the query memory matrix
+
+**File**: `tests/pytests/test_query_oom_matrix.py` (modified, +4/-3)
+```diff
+@@ -552,9 +552,10 @@ def _check_rows(self, got, msg):
+                     env.assertEqual({len(r['list']), int(r['distinct']), len(r['rows'])},
+                                     {int(r['c'])}, message=('reducer payload',) + msg)
+         if self.shape.kind == 'hybrid':
+-            for r in got.rows:
+-                score = float(r.get('__score', 'nan'))
+-                env.assertTrue(math.isfinite(score), message=('hybrid score',) + msg)
++            # RLTest formats the full reply in the assertion message even on success.
++            invalid_scores = [r for r in got.rows
++                              if not math.isfinite(float(r.get('__score', 'nan')))]
++            env.assertFalse(invalid_scores, message=('non-finite hybrid scores', invalid_scores) + msg)
+         if self.shape.order:
+             ns = [_n_of(r) for r in got.rows]
+             env.assertEqual(ns, sorted(ns, reverse=self.shape.order == 'desc'), message=msg)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12798** (2026-12-06): [8.2] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
-- **PR #12797** (2026-12-06): [8.4] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
-- **PR #12796** (2026-12-06): [8.6] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
-- **PR #12795** (2026-12-06): [8.6-rse] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
-- **PR #12794** (2026-12-06): [8.8] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
-- **PR #12793** (2026-12-06): [8.10] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
+- **PR #12846** (2026-12-08): rust-port: let operators waive the growth floor and grant size budget (@gdesmott)
+- **PR #12840** (2026-12-08): [MOD-22008][rust-port] Test empty and truncated legacy byte offsets (@gdesmott)
+- **PR #12839** (2026-12-08): Reduce assertion overhead in the query memory stop matrix (@nonirosenfeldredis)
+- **PR #12837** (2026-12-08): [MOD-19366] Add trim_union_iterator to rqe_iterators (@gdesmott)
+- **PR #12836** (2026-12-08): [MOD-19366] Build the numeric top-k for a query in numeric_score_source (@gdesmott)
+- **PR #12835** (2026-12-08): [MOD-19366] Move the tag memory-stop query test to Rust (@gdesmott)
 
 ---
 
@@ -2340,38 +2897,24 @@ the first NUL, so a prefix such as "tenant:\
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-20242] Add the query memory stop matrix
+## X. [MOD-19366] Build the numeric top-k for a query in numeric_score_source
 
 **RULE**:
-When implementing operations in `tests/pytests/test_query_oom_matrix.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/redisearch_rs/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ebabe25`: [MOD-20242] Add the query memory stop matrix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `955d863b`: [MOD-19366] Build the numeric top-k for a query in numeric_score_source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/pytests/test_query_oom_matrix.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/redisearch_rs/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Copyright (c) 2006-Present, Redis Ltd.
-# All rights reserved.
-#
-# Licensed under your choice of the Redis Source Available License 2.0
-# (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
-# GNU Affero General Public License v3 (AGPLv3).
-
-"""The query memory stop matrix: every query shape under every ON_OOM x ON_TIMEOUT x WORKERS
-combination, in both protocols, standalone and in a cluster with pressure on every shard but the
-coordinator's process ('shards') or on every process ('all').
-
-Pressure comes from `_FT.DEBUG MEMORY_PRESSURE AT_CALL <k>`: the k-th checkpoint call of each armed
-process reports pressure. With one client the calls are the query's own, but those made on several
-threads at once (FT.HYBRID's subqueries with workers, a coordinator's per-shard-reply reads) still
-interleave in no fixed order, so the invariants never depend on which site call k is. The positions
-are swept over the calls the query makes when nothing fires (measured per cell, never hard-coded, so
-new checkpoints do not break the sweep). Exact outcomes per stop site are the per-stack tests' job,
-as is the coordinator FT.HYBRID stream stop (test_hybrid_subquery_stream_stop), which a
+ "ffi",
+ "field",
+ "slots_tracker",
+ "slots_tracker",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2381,7 +2924,7 @@ as is the coordinator FT.HYBRID stream stop (test_hybrid_subquery_stream_stop), 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ebabe25` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `955d863b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

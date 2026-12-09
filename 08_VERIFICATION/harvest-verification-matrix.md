@@ -17379,3 +17379,6 @@
 | `CYCLE-20261209-14PR` | `2026-12-09T05:06:23.391Z` | `kirillzyusko/react-native-keyboard-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13054` | Yes (`9397eed7...`) |
 | `CYCLE-20261209-H6B7` | `2026-12-09T05:18:51.955Z` | `maxwell-model/Maxwell-V1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md` | Yes (`0354ae3e...`) |
 | `CYCLE-20261209-HIT5` | `2026-12-09T05:19:08.153Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13055` | Yes (`1a2a9a3e...`) |
+| `CYCLE-20261209-UYMS` | `2026-12-09T05:29:35.188Z` | `MiniMaxAI/MiniMax-H3-Image-PE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md` | Yes (`c7749736...`) |
+| `CYCLE-20261209-V04V` | `2026-12-09T05:29:37.135Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13056` | Yes (`c18c2cad...`) |
+| `CYCLE-20261209-VAD1` | `2026-12-09T05:29:50.389Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13057` | Yes (`d42de030...`) |

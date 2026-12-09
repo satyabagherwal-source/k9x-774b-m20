@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "06a8c1f1",
+    "sourceVersion": "9b26e2b4",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "3076b4fba2cb30e4ef3cfd536cf26eeb1367b9fe7273fe3784e53021224a82af",
-    "lastHarvestedAt": "2026-12-07T16:45:25.412Z",
+    "contentHash": "c18c2cad914e552c86dfc5b402b157cc65f7081a46d2ba21afbf1f951f5c5eef",
+    "lastHarvestedAt": "2026-12-09T05:29:37.140Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "01014085",
+    "sourceVersion": "5b65289c",
     "license": "NOASSERTION",
-    "contentHash": "6a59c1047cadb01f4fd0ac6b1405ea2ca22a186c0fa0f369eb4284260abc8d90",
-    "lastHarvestedAt": "2026-12-08T03:56:25.719Z",
+    "contentHash": "d42de03034f0bc445c71dfd65c56f44cec6742d228999c3dc8793a9bd863a1c2",
+    "lastHarvestedAt": "2026-12-09T05:29:50.394Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {
@@ -12775,8 +12775,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
     "sourceVersion": "hf-minimaxai-minimax-h3-image-pe",
     "license": "Open-Source",
-    "contentHash": "27d83b071b08c586ac90710975005c9ac9157c9ae92f7cd7f8f5b2c37fcf02f9",
-    "lastHarvestedAt": "2026-12-04T16:06:24.214Z",
+    "contentHash": "c7749736563865b0839e95d72e237527f6368dc54a56dba2d4577c7a5ff8514e",
+    "lastHarvestedAt": "2026-12-09T05:29:35.194Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe"
   },
   "hf-internlm-sage-s2.1-flash": {

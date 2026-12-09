@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `01014085`  
+> **Source Version**: `5b65289c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T03:56:23.959Z  
+> **Timestamp**: 2026-12-09T05:29:48.889Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T03:56:23.952Z  
+> **Harvest Timestamp**: 2026-12-09T05:29:48.883Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6246 stars
+- **Stars / Engagement**: 6247 stars
 
 ---
 
@@ -555,7 +555,7 @@ import {
   withPatch,
 } from './confirm.ts';
 import { diffStat, parseDiff, patchId } from './diff.ts';
-import { countTokens, measureSize, sizeBand, sizePressure } from './size.ts';
+import { countTokens, measureSize, sizeBand, sizeLimits, sizePressure } from './size.ts';
 import { checkClaim } from './gates.ts';
 import {
   addFindings,
@@ -576,12 +576,15 @@ import {
   previousStage,
   proposeDismissal,
   settleDispute,
+  sizeGranted,
   unchanged,
   progressMark,
   replaceFindings,
   repliesDue,
   repliesOwed,
   RETRO,
+  pendingWaiver,
+  growthFloor,
   reviewedEvidence,
   runReport,
   stopReason,
@@ -789,9 +792,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
         withOwnedJob(tool('amend'), thread, async (state) => {
           const { job } = state;
           const {
-            reason,
-            header,
-            stages: 
+ 
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/gates.ts`
@@ -1234,9 +1235,26 @@ export interface Job<X = {}> {
   plan: Plan<X>;
   /** Hash of the last successfully reviewed plan; empty until the first review completes. */
   planHash: string;
-  /** Frozen before the first stage; amendments cannot buy more room. */
+  /** Frozen before the first stage; amendments cannot buy more room, only {@link sizeGrants}. */
   sourceTokens: number;
-  pressure?: { band: Band; repeats: number };
+  /** Tokens operators added to every size limit. */
+  sizeGrants: { tokens: number; at: string; by: string }[];
+  /**
+   * Revisions operators let grow past their reviewed stage's floor, once each. `applied` is set
+   * when the waived revision is admitted: its size becomes the stage's floor, lowered only by
+   * reviews from the `evidence` count on.
+   */
+  floorWaivers: {
+    stage: Stage;
+    candidate: string;
+    at: string;
+    by: string;
+    applied?: { tokens: number; evidence: number };
+  }[];
+  /** The last claim the floor refused, which an operator may waive. */
+  floorRefusal?: { stage: Stage; candidate: string; tokens: number; floor: number };
+  /** The size band of the last measured claim, refused or not, and how often it repeated. */
+  pressure?: { band: Band; repeats: number; stage: Stage; tokens: number };
   started: string;
   admitted: Partial<Record<Stage, { candidate: string; base: string; plan: string }>>;
   prs: Partial<Record<Stage, PR>>;
@@ -1272,6 +1290,8 @@ export interface Evidence {
   /** Number of amendments the reviewers had seen for this assessment. */
   amendments?: number;
   tokens: number;
+  /** The stage's own growth over its base, which its growth floor bounds. */
+  stageTokens?: number;
 }
 
 /** A file in the workspace, a line of it, or a test it names, as evidence the plugin checks. */
@@ -1393,13 +1413,16 @@ export function hash(...parts: unknown[]): string {
 export function newState<X extends object>(owner: string, plan: Plan<X>): State<X> {
   const job: Job<X> = {
     ...{ owner, plan, planHash: '', started: new Date().toISOString() },
-    sourceTokens: 0,
+    ...{ sourceTokens: 0, sizeGrants: [], floorWaivers: [] },
     ...{ admitted: {}, prs: {}, used: 0, grants: [], created: 0, delivered: 0, posted: [] },
   };
   return { job, evidence: [], findings: {} };
 }
 
 export const budget = (job: Job) => job.grants.reduce((sum, g) => sum + g.amount, BUDGET);
+
+/** Tokens operators granted on top of the size allowance. */
+export const sizeGranted = (job: Job) => job.sizeGrants.reduce((sum, g) => sum + g.tokens, 0);
 
 /** Why the job may not go on without a human, if it may not. */
 export function stopReason(job: Job): string | undefined {
@@ -1417,33 +1440,7 @@ export function progressMark(state: State): string {
 /** The plan's stages, in the profile's order, which the engine keeps them in. */
 export const stageOrder = (job: Job): Stage[] => Object.keys(job.plan.stages);
 
-export const previousStage = (job: Job, stage: Stage): Stage | undefined =>
-  stageOrder(job)[stageOrder(job).indexOf(stage) - 1];
-
-/** Admission depends on the header and the stage's prefix, never on a later part. */
-export const stagePlanHash = (job: Job, stage: Stage): string => {
-  const parts = planParts(job.plan);
-  return hash(
-    parts.header,
-    ...stageOrder(job)
-      .slice(0, stageOrder(job).indexOf(stage) + 1)
-      .map((s) => parts[s]),
-  );
-};
-
-/** Whether the stage was admitted with nothing to change, as its base. */
-export const unchanged = (job: Job, stage: Stage): boolean =>
-  !!job.admitted[stage] && job.admitted[stage].candidate === job.admitted[stage].base;
-
-/** A stage stays admitted while the plan and the admitted stage it was built on are unchanged. */
-export function isAdmitted(job: Job, stage: Stage): boolean {
-  const admission = job.admitted[stage];
-  const prev = previousStage(job, stage);
-  if (admission?.plan !== stagePlanHash(job, stage)) return false;
-  return !prev || (isAdmitted(job, prev) && admission.base === job.admitted[prev]!.candidate);
-}
-
-/** The latest assessment of exactly this stage, candidate, base
+export const previousStage = (job: Job, stage: St
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/plan.ts`
@@ -1913,242 +1910,946 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4d1b9d4` (2026-12-07)
-**Commit Message**: [MOD-21407] Drain the reply worker between standalone timeout tests (#12803)
+### Incident Patch 1: `955d863b` (2026-12-08)
+**Commit Message**: [MOD-19366] Build the numeric top-k for a query in numeric_score_source (#12836)
 
-Wait for the cancelled reply worker before reusing its sync point
+numeric_score_source::new_numeric_top_k_query_iterator builds the
+numeric top-k for a query from its search context: doc table
+visibility, field expiration and the query deadline. It is what
+NewNumericTopKIterator does, so the query optimizer can call it from
+Rust; NewNumericTopKIterator goes away with its last caller.
 
-**File**: `tests/pytests/test_blocked_client_timeout.py` (modified, +3/-0)
+rqe_iterators::utils::CANDIDATE_TIMEOUT_CHECK_GRANULARITY holds the
+deadline probe interval the numeric top-k shares with the geo shape
+iterator.
+
+The C++ test of the numeric top-k's doc table visibility moves to
+numeric_score_source as a Rust test.
+
+**File**: `src/redisearch_rs/Cargo.lock` (modified, +4/-0)
 ```diff
-@@ -6835,6 +6835,9 @@ def _test_fail_timeout_reply_boundary_impl(self, query_args, before, cmd_name=No
-             env.expect(debug_cmd(), 'SYNC_POINT', 'SIGNAL', point).ok()
-             t_query.join(timeout=10)
-             env.expect('CONFIG', 'SET', ON_TIMEOUT_CONFIG, prev_policy).ok()
-+            # The client can finish while the worker is still parked. Let it leave
-+            # before the next test re-arms the same reply boundary.
-+            _wait_for_background_fail_workers(env)
+@@ -1661,6 +1661,8 @@ version = "0.0.1"
+ dependencies = [
+  "build_utils",
+  "cheadergen",
++ "ffi",
++ "field",
+  "index_result",
+  "inverted_index",
+  "itertools 0.15.0",
+@@ -1673,6 +1675,7 @@ dependencies = [
+  "rqe_iterator_type",
+  "rqe_iterators",
+  "rqe_iterators_test_utils",
++ "slots_tracker",
+  "top_k",
+  "workspace_hack",
+ ]
+@@ -2692,6 +2695,7 @@ dependencies = [
+  "rlookup",
+  "rqe_core",
+  "rqe_iterators",
++ "slots_tracker",
+  "stopwords_ffi",
+  "ttl_table",
+  "varint_ffi",
+```
+
+**File**: `src/redisearch_rs/c_entrypoint/iterators_ffi/src/geo_shape.rs` (modified, +3/-4)
+```diff
+@@ -18,11 +18,9 @@ use rqe_iterators::{
+     FieldExpirationChecker, MemTracker, NoTracker,
+     geo_shape::GeoShape,
+     interop::RQEIteratorWrapper,
+-    utils::{AnyTimeoutContext, OwnedSlice},
++    utils::{AnyTimeoutContext, CANDIDATE_TIMEOUT_CHECK_GRANULARITY, OwnedSlice},
+ };
  
-     def _test_fail_timeout_before_store_impl(self, query_args, cmd_name=None):
-         self._test_fail_timeout_reply_boundary_impl(query_args, True, cmd_name)
+-use crate::TIMEOUT_CHECK_GRANULARITY;
+-
+ /// A [`MemTracker`] that adjusts an externally-owned `usize` counter through a
+ /// raw pointer — the geometry index's allocation counter, shared from C across
+ /// the FFI boundary. Use [`NoTracker`] when there is no counter to track.
+@@ -116,7 +114,8 @@ pub unsafe extern "C" fn NewGeometryQueryIterator(
+ 
+     // SAFETY: precondition 1 keeps `sctx` and its request timeout valid until the iterator is
+     // dropped, and excludes source changes and deadline writes during probes.
+-    let timeout_ctx = unsafe { AnyTimeoutContext::from_sctx(sctx_nn, TIMEOUT_CHECK_GRANULARITY) };
++    let timeout_ctx =
++        unsafe { AnyTimeoutContext::from_sctx(sctx_nn, CANDIDATE_TIMEOUT_CHECK_GRANULARITY) };
+ 
+     let ids_list = if let Some(ids) = NonNull::new(ids) {
+         // SAFETY: precondition 3.
+```
+
+**File**: `src/redisearch_rs/ffi/build.rs` (modified, +1/-0)
+```diff
+@@ -165,6 +165,7 @@ const HEADERS: &[HeaderAllowlist] = &[
+         path: "src/doc_table.h",
+         fns: &[
+             "DMD_Free",
++            "DocTable_AddPendingDeletion",
+             "DocTable_BuildKeyMapBatch",
+             "DocTable_DeleteById",
+             "DocTable_Exists",
+```
+
+**File**: `src/redisearch_rs/numeric_score_source/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -15,6 +15,8 @@ build_utils.workspace = true
+ 
+ [dependencies]
+ cheadergen.workspace = true
++ffi.workspace = true
++field.workspace = true
+ index_result.workspace = true
+ inverted_index.workspace = true
+ numeric_range_tree.workspace = true
+@@ -33,3 +35,4 @@ redis_mock.workspace = true
+ redisearch_rs = {workspace = true, features = ["mock_allocator"]}
+ rqe_iterators = {workspace = true, features = ["unittest"]}
+ rqe_iterators_test_utils.workspace = true
++slots_tracker.workspace = true
+```
+
+**File**: `src/redisearch_rs/numeric_score_source/src/lib.rs` (modified, +2/-0)
+```diff
+@@ -25,11 +25,13 @@ extern crate redisearch_rs;
+ #[cfg(test)]
+ redis_mock::mock_or_stub_missing_redis_c_symbols!();
+ 
++pub mod query;
+ pub mod range_iterator;
+ pub mod reducer;
+ pub mod score_batch;
+ pub mod source;
+ 
++pub use query::new_numeric_top_k_query_iterator;
+ pub use range_iterator::NumericRangeIterator;
+ pub use reducer::{HeapReserveError, new_numeric_top_k};
+ pub use score_batch::NumericScoreBatch;
+```
+
+**File**: `src/redisearch_rs/numeric_score_source/src/query.rs` (added, +109/-0)
+```diff
+@@ -0,0 +1,109 @@
++/*
++ * Copyright (c) 2006-Present, Redis Ltd.
++ * All rights reserved.
++ *
++ * Licensed under your choice of the Redis Source Available License 2.0
++ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
++ * GNU Affero General Public License v3 (AGPLv3).
++*/
++
++//! Build a [`NumericTopKIterator`] for a query and lower it to an owning
++//! [`CRQEIterator`] handle.
++
++use std::ptr::NonNull;
++
++use ffi::{DocTable_IsVisible, RedisSearchCtx};
++use field::FieldFilterContext;
++use inverted_index::NumericFilter;
++use rqe_iterators::{
++    Empty, FieldExpirationChecker,
++    c2rust::CRQEIterator,
++    interop::RQEIteratorWrapper,
++    interop::patch_vtable,
++    utils::{AnyTimeoutContext, CANDIDATE_TIMEOUT_CHECK_GRANULARITY},
++};
++
++use crate::{
++    DocValidity, HeapReserveError, NumericOptimizerMode, NumericTopKIterator, new_numeric_top_k,
++    range_iterator::NumericTreeRef,
++};
++
++/// Build the numeric top-k iterator for a query on `sctx`'s index, and lower it
++/// to an owning [`CRQEIterator`] handle.
++///
++/// Wraps [`new_numeric_top_k`], skipping documents the doc table hides,
++/// checking `field_filter` for expired values and reading the query deadline
++/// from `sctx`. Reduces to [`Empty`] when `k == 0` or `child` can never match.
++/// The returned iterator has no `SkipTo` callback.
++///
++/// # Errors
++///
++/// Returns [`HeapReserveError`], holding `child`, when the heap's initial
++/// reservation fails.
++///
++/// # Safety
++///
++/// 1. `sctx` is [valid] for a [`RedisSearchCtx`] with a [valid] `spec`, both
++///    outliving the returned iterator at a stable address. The request timeout
++///    reached through `sctx.limits` must also remain valid at a stable address
++///    until the iterator is dropped. Timeout source changes and deadline writes
++///    may happen only between probes; only the blocked-client flag may change
++///    concurrently.
++/// 2. `tree` outlives the returned iterator.
++///
++/// [valid]: https://doc.rust-lang.org/std/ptr/index.html#safety
++#[expect(clippy::too_many_arguments, reason = "one parameter per query input")]
++pub unsafe fn new_numeric_top_k_query_iterator<'index>(
++    sctx: NonNull<RedisSearchCtx>,
++    tree: NumericTreeRef<'index>,
++    filter: NumericFilter,
++    k: usize,
++    num_docs: usize,
++    mode: NumericOptimizerMode,
++    child: Option<CRQEIterator>,
++    field_filter: FieldFilterContext,
++) -> Result<CRQEIterator, HeapReserveError> {
++    // The sort field is a single index, never a mask: no wide-schema flag.
++    // SAFETY: guaranteed by 1.
++    let expiration = unsafe { FieldExpirationChecker::new(sctx, field_filter, 0) };
++    // SAFETY: guaranteed by 1.
++    let timeout =
++        unsafe { AnyTimeoutContext::from_sctx(sctx, CANDIDATE_TIMEOUT_CHECK_GRANULARITY) };
++
++    // SAFETY: guaranteed by 1.
++    let spec = unsafe { sctx.as_ref() }.spec;
++    debug_assert!(!spec.is_null(), "sctx.spec must be non-null");
++    // SAFETY: guaranteed by 1.
++    let docs = unsafe { &raw const (*spec).docs };
++    // SAFETY: 1 keeps the doc table valid for the iterator's lifetime.
++    let validity = move |doc_id| unsafe { DocTable_IsVisible(docs, doc_id) };
++
++    let reduced = new_numeric_top_k(
++        tree, filter, k, num_docs, mode, validity, expiration, timeout, child,
++    )?;
++    Ok(box_reduced(reduced))
++}
++
++/// Box a reduced numeric top-k into an owning [`CRQEIterator`] handle with its
++/// `SkipTo` callback unset.
++fn box_reduced<V: DocValidity>(
++    reduced: Option<NumericTopKIterator<'_, V, FieldExpirationChecker, AnyTimeoutContext>>,
++) -> CRQEIterator {
++    let Some(it) = reduced else {
++        return CRQEIterator::from_rust_leaf(Empty);
++    };
++    let ptr = if it.child().is_some() {
++        // `ProfileChildren` lets `FT.PROFILE` recurse into the filter subtree.
++        RQEIteratorWrapper::boxed_new_compound(it)
++    } else {
++        RQEIteratorWrapper::boxed_new(it)
++    };
++    // Top-k yields in score order, so it cannot seek by doc id.
++    // SAFETY: 1. `ptr` comes from an `RQEIteratorWrapper` constructor.
++    // 2. It has no other alias.
++    unsafe { patch_vtable(ptr, |h| h.SkipTo = None) };
++    // SAFETY: 1. and 2. `ptr` comes from an `RQEIteratorWrapper` constructor
++    // and nothing else owns it. 3. and 4. The constructor installed every
++    // required callback; `SkipTo` is optional.
++    unsafe { CRQEIterator::new(ptr) }
++}
+```
+
+**File**: `src/redisearch_rs/numeric_score_source/tests/integration/main.rs` (modified, +1/-0)
+```diff
+@@ -12,4 +12,5 @@
+ redis_mock::mock_or_stub_missing_redis_c_symbols!();
+ extern crate redisearch_rs;
+ 
++mod query;
+ mod source;
+```
+
+**File**: `src/redisearch_rs/numeric_score_source/tests/integration/query.rs` (added, +248/-0)
+```diff
+@@ -0,0 +1,248 @@
++/*
++ * Copyright (c) 2006-Present, Redis Ltd.
++ * All rights reserved.
++ *
++ * Licensed under your choice of the Redis Source Available License 2.0
++ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
++ * GNU Affero General Public License v3 (AGPLv3).
++*/
++
++//! [`new_numeric_top_k_query_iterator`] against a real doc table and numeric
++//! range tree.
++//!
++//! Disabled under Miri, which cannot execute the C library `TestContext`
++//! calls into.
++#![cfg(not(miri))]
++
++use field::{FieldExpirationPredicate, FieldFilterContext, FieldMaskOrIndex};
++use index_result::RSIndexResult;
++use inverted_index::NumericFilter;
++use numeric_score_source::{
++    NumericOptimizerMode, new_numeric_top_k_query_iterator, range_iterator::NumericTreeRef,
++};
++use rqe_core::DocId;
++use rqe_iterators::{
++    Empty, IteratorType, RQEIterator, RQEIteratorError, c2rust::CRQEIterator,
++    id_list::IdListSorted, utils::CANDIDATE_TIMEOUT_CHECK_GRANULARITY,
++};
++use rqe_iterators_test_utils::{GlobalGuard, TestContext};
++use slots_tracker::SlotRange;
++
++/// The cluster slot of the `{a}` hash tag.
++const SLOT_A: u16 = 15495;
++
++/// A numeric index with a document for each doc table visibility state.
++struct VisibilityFixture {
++    _guard: GlobalGuard,
++    context: TestContext,
++    /// In slot A, added before the slot's pending deletion: hidden.
++    hidden: DocId,
++    /// In another slot: visible.
++    other_slot: DocId,
++    /// In slot A, added after the slot's pending deletion: visible.
++    new_in_slot: DocId,
++    /// Deleted from the doc table, but still in the numeric index.
++    deleted: DocId,
++}
++
++impl VisibilityFixture {
++    fn new() -> Self {
++        let _guard = GlobalGuard::default();
++        // The ids the documents get, in the order they are added below.
++        let (hidden, other_slot, new_in_slot, deleted) = (1, 2, 3, 4);
++        let records = [
++            (hidden, 1.0),
++            (other_slot, 3.0),
++            (new_in_slot, 2.0),
++            (deleted, 0.0),
++        ]
++        .into_iter()
++        .map(|(id, value)| RSIndexResult::build_numeric(value).doc_id(id).build());
++        let context = TestContext::numeric(records, false);
++
++        assert_eq!(context.add_document("{a}old"), hidden);
++        assert_eq!(context.add_document("{b}live"), other_slot);
++        context.add_pending_slot_deletion(SlotRange {
++            start: SLOT_A,
++            end: SLOT_A,
++        });
++        assert_eq!(context.add_document("{a}new"), new_in_slot);
++        assert_eq!(context.add_document("{b}deleted"), deleted);
++        context.delete_document(deleted);
++
++        let fixture = Self {
++            _guard,
++            context,
++            hidden,
++            other_slot,
++            new_in_slot,
++            deleted,
++        };
++        assert!(!fixture.context.is_visible(fixture.hidden));
++        assert!(fixture.context.is_visible(fixture.other_slot));
++        assert!(fixture.context.is_visible(fixture.new_in_slot));
++        assert!(!fixture.context.is_visible(fixture.deleted));
++        fixture
++    }
++
++    /// [`top_k`] over the fixture's three indexed documents.
++    fn top_k(&self, k: usize, child: Option<CRQEIterator>) -> CRQEIterator {
++        top_k(&self.context, 3, k, child)
++    }
++
++    /// A sorted id list over the hidden, other-slot and deleted documents.
++    fn id_list_child(&self) -> CRQEIterator {
++        let ids = vec![self.hidden, self.other_slot, self.deleted];
++        CRQEIterator::from_rust_leaf(IdListSorted::new(ids))
++    }
++}
++
++/// Build an ascending numeric top-k over the whole field of `context`, which
++/// holds `num_docs` documents, keeping the first `k` that `child` matches.
++fn top_k(
++    context: &TestContext,
++    num_docs: usize,
++    k: usize,
++    child: Option<CRQEIterator>,
++) -> CRQEIterator {
++    let field_index = context.field_spec().index;
++    let filter = NumericFilter {
++        min: f64::NEG_INFINITY,
++        max: f64::INFINITY,
++        min_inclusive: true,
++        max_inclusive: true,
++        ascending: true,
++        field_index,
++        ..Default::default()
++    };
++    let field_filter = FieldFilterContext {
++        field: FieldMaskOrIndex::Index(field_index),
++        predicate: FieldExpirationPredicate::Default,
++    };
++    // SAFETY: 1. The test context owns the tree, at a stable address, and it
++    // outlives the iterator. 2. `numeric_range_tree` copies the owner's
++    // pointer. 3. Nothing mutates the tree while the test reads it.
++    let tree = unsafe { NumericTreeRef::from_raw(context.numeric_range_tree()) };
++    // SAFETY: 1. The test context owns the search context, its spec and its
++    // request timeout, which outlive the iterator unchanged. 2. As above.
++    unsafe {
++        new_numeric_top_k_query_iterator(
++            context.sctx,
++            tree,
++            filter,
++            k,
++            num_docs,
++            NumericOptimizerMode::PartialRange,
++            chi
 ```
 
 ---
 
-### Incident Patch 2: `44ae586b` (2026-12-07)
-**Commit Message**: Fix rust-port Amp plugin reviews failing because their turn ending was never seen (#12806)
+### Incident Patch 2: `c55c9988` (2026-12-08)
+**Commit Message**: [MOD-19366] Move the tag memory-stop query test to Rust (#12835)
 
-rust-port: deliver reviewer turn endings to the review handshake
+The C++ test that stopped a query between TAG alternatives moves to
+query_eval as a Rust test of the tag node evaluator, which is where the
+stop happens. The test arms the fake memory pressure through
+QueryMemory_SetPressureAtCall and disarms it when it ends.
 
-Amp keeps one handler per plugin for request events such as agent.end:
-amp.on replaces any handler already registered for the event. ampHost
-registered the reviewer handshake's agent.end handler, then the plugin
-registered the job's turn hook, which replaced it. A reviewer's
-submit_review was therefore never settled: the plugin waited for a turn
-ending that only the job hook saw, and failed every review after two
-minutes with "Reviewer submitted but its turn did not end". Reviewers
-that ended without submitting were never nudged either.
-
-ampHost now exposes endReview instead of registering its own handler,
-and the plugin's single agent.end handler offers each turn ending to it
-before the job hook, which ignores threads that do not own the job.
-
-**File**: `.amp/plugins/rust-port/amp/plugin.ts` (modified, +20/-14)
+**File**: `src/redisearch_rs/c_entrypoint/iterators_ffi/tests/vector_range_memory.rs` (modified, +4/-3)
 ```diff
-@@ -11,7 +11,7 @@
-  * The Amp plugin: the {@link Host} on Amp threads, and the engine's operations and turn hooks
-  * registered with Amp.
-  */
--import type { PluginAPI, ThreadID } from '@ampcode/plugin';
-+import type { AgentEndResult, PluginAPI, ThreadID } from '@ampcode/plugin';
- import { createHash } from 'node:crypto';
- import { readFile } from 'node:fs/promises';
- import { join } from 'node:path';
-@@ -33,11 +33,15 @@ function threadID(id: string): ThreadID {
-   return id;
- }
+@@ -14,8 +14,9 @@ mod common;
  
--/** Workers and reviewers as Amp threads, labelled `name`, with tools named `port_<operation>`. */
-+/**
-+ * Workers and reviewers as Amp threads, labelled `name`, with tools named `port_<operation>`.
-+ * Amp keeps one `agent.end` handler per plugin, the last registered, so the plugin's handler
-+ * passes each turn ending to {@link endReview} rather than this registering its own.
-+ */
- export function ampHost(
--  amp: Pick<PluginAPI, 'system' | 'threads' | 'createAgent' | 'registerTool' | 'on'>,
-+  amp: Pick<PluginAPI, 'system' | 'threads' | 'createAgent' | 'registerTool'>,
-   name: string,
--): Host {
-+): Host & { endReview(thread: string, status: string): AgentEndResult } {
-   const pending = new Map<string, { submit(input: unknown): void; end(status: string): boolean }>();
-   amp.registerTool({
-     name: 'submit_review',
-@@ -95,17 +99,17 @@ export function ampHost(
-       return 'Review submitted.';
-     },
-   });
--  amp.on('agent.end', (event) => {
--    const review = pending.get(event.thread.id);
--    if (review?.end(event.status))
--      return {
--        action: 'continue',
--        userMessage:
--          'Your review has not been submitted. Call submit_review with your findings, or the verdict requested for this dispute.',
--        maxContinuations: 1,
--      };
--  });
-   return {
-+    /** Settles the pending review of `thread` when its turn ends, or nudges it to submit. */
-+    endReview(thread, status) {
-+      if (pending.get(thread)?.end(status))
-+        return {
-+          action: 'continue',
-+          userMessage:
-+            'Your review has not been submitted. Call submit_review with your findings, or the verdict requested for this dispute.',
-+          maxContinuations: 1,
-+        };
-+    },
-     threadUrl: (thread) => new URL(`/threads/${thread}`, amp.system.ampURL).toString(),
-     toolName: (operation) => `port_${operation}`,
+ use ffi::VecSimQueryReply_Order_BY_ID;
+ use rqe_iterators::{RQEIterator, RQEIteratorError};
++use rqe_iterators_test_utils::FakeMemoryPressure;
+ use std::sync::atomic::{AtomicBool, Ordering};
+-use vector_score_source::test_utils::{ForcedMemoryRatio, TestIndex, collect_ids, uniform_blob};
++use vector_score_source::test_utils::{TestIndex, collect_ids, uniform_blob};
  
-@@ -297,6 +301,8 @@ export default function (amp: PluginAPI) {
-   });
+ // Link both Rust-provided and C-provided symbols
+ extern crate redisearch_rs;
+@@ -35,7 +36,7 @@ fn memory_stopped(index: &TestIndex) -> bool {
+ fn range_query_under_memory_pressure_stops_for_oom_then_eof() {
+     let index = TestIndex::flat(100, 4);
+     let query = uniform_blob(50.0, 4);
+-    let _pressure = ForcedMemoryRatio::set(1.0);
++    let _pressure = FakeMemoryPressure::forced_ratio(1.0);
  
-   amp.on('agent.end', async (event) => {
-+    const nudge = threads.endReview(event.thread.id, event.status);
-+    if (nudge) return nudge;
-     if (event.status !== 'done') return;
-     const next = await port.endTurn(event.thread.id);
-     if (next && 'stop' in next) {
+     let mut it = common::range_iterator(&index, &query, 400.0, VecSimQueryReply_Order_BY_ID, true);
+     assert!(matches!(it.read(), Err(RQEIteratorError::Stopped)));
+@@ -48,7 +49,7 @@ fn range_query_under_memory_pressure_stops_for_oom_then_eof() {
+ fn range_query_below_the_memory_limit_runs() {
+     let index = TestIndex::flat(100, 4);
+     let query = uniform_blob(50.0, 4);
+-    let _pressure = ForcedMemoryRatio::set(0.99);
++    let _pressure = FakeMemoryPressure::forced_ratio(0.99);
+ 
+     // Doc `i` is `[i; 4]`, so a radius of 400 around `[50; 4]` matches the ids within 10 of 50.
+     let ids = collect_ids(&mut *common::range_iterator(
 ```
 
-**File**: `.amp/plugins/rust-port/amp/test/plugin.test.ts` (modified, +20/-8)
+**File**: `src/redisearch_rs/ffi/build.rs` (modified, +2/-1)
 ```diff
-@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os';
- import { join } from 'node:path';
- import { test } from 'node:test';
- import { validateProposals, validateVerdict } from '../../core/review.ts';
--import { ampHost, pluginDrift } from '../plugin.ts';
-+import plugin, { ampHost, pluginDrift } from '../plugin.ts';
- 
- /** An Amp whose reviewer submissions and turn endings are driven by the test. */
- function amp() {
-@@ -38,7 +38,6 @@ function amp() {
-     ),
-   };
-   let submit: any;
--  let end: any;
-   const api = {
-     system: { ampURL: new URL('https://ampcode.com') },
-     createAgent: (config: CreateAgentConfig) => {
-@@ -52,15 +51,13 @@ function amp() {
-     registerTool: (tool: any) => {
-       submit = tool.execute;
+@@ -287,12 +287,13 @@ const HEADERS: &[HeaderAllowlist] = &[
+         types: &["QueryEvalCtx"],
+         vars: &[],
      },
--    on: (_event: string, handler: any) => {
--      end = handler;
--    },
-   } as any;
-+  const threads = ampHost(api, 'rust-port');
-   return {
--    threads: ampHost(api, 'rust-port'),
-+    threads,
-     seen,
-     submit: (input: unknown, id = 'T-r') => submit(input, { thread: { id } }),
--    end: (status = 'done') => end({ thread: { id: 'T-r' }, status }),
-+    end: (status = 'done') => threads.endReview('T-r', status),
-   };
- }
+-    // Vector iterator tests fake memory pressure and trigger a memory stop.
++    // Iterator and query-evaluation tests fake memory pressure and trigger a memory stop.
+     HeaderAllowlist {
+         path: "src/query_memory.h",
+         fns: &[
+             "QueryMemory_ResetFakePressure",
+             "QueryMemory_SetForcedRatio",
++            "QueryMemory_SetPressureAtCall",
+         ],
+         types: &[],
+         vars: &["QUERY_MEMORY_RATIO_READ_INTERVAL"],
+```
+
+**File**: `src/redisearch_rs/query_eval/tests/integration/tag.rs` (modified, +2/-740)
+```diff
+@@ -22,748 +22,10 @@
+ //! cannot execute.
+ #![cfg(not(miri))]
  
-@@ -102,7 +99,7 @@ test('a reviewer is a labelled read-only thread under the worker that answers wh
- test('a reviewer that ends without submission is nudged once, then fails immediately', async () => {
-   const { threads, seen, end, submit } = amp();
-   const response = threads.ask('T-r', 'the brief', asked);
--  assert.equal(end().action, 'continue');
-+  assert.equal(end()?.action, 'continue');
-   assert.equal(end(), undefined);
-   await assert.rejects(response, /without submit_review/);
-   assert.equal(seen.cancelled, 1);
-@@ -158,3 +155,18 @@ test('operations wait while the checkout holds another build of the plugin than
-   await writeFile(bundle, 'loaded');
-   assert.equal(await drift(), undefined);
- });
+-use std::{ffi::CString, ptr};
+-
+ use field::FieldMaskOrIndex;
+-use index_result::{RSIndexResult, RawAggregateResult};
+-use query::mock::{MockQueryNode, TokenNodeType};
+-use query_eval::{Config, EvalResult, QueryEvalContext, QueryNodeMut, eval_node};
+-use query_flags::{QEFlag, QEFlags};
+-use query_types::QueryNodeType;
+-use rqe_core::DocId;
+-use rqe_iterators::{IteratorsConfig, RQEIterator};
+-use rqe_iterators_test_utils::{
+-    ContractChecker, GlobalGuard, ResumeOutcomeExt, TestContext, assert_current_contract,
+-    revalidate_via_resume, with_c_globals_locked,
+-};
+-
+-/// A tag value and the documents indexed under it. Owned rather than
+-/// `&'static`, because the cap and timeout fixtures generate their value sets.
+-type Indexed = (Vec<u8>, Vec<DocId>);
+-
+-/// The tag values the fixture indexes. Byte strings throughout: a tag value is
+-/// binary data, and only a value no `str` can hold tests that it is treated so.
+-const TAG_APPLE: &[u8] = b"apple"; // docs 1, 2
+-const TAG_APRICOT: &[u8] = b"apricot"; // docs 2, 3 -- doc 2 is the overlap
+-const TAG_BANANA: &[u8] = b"banana"; // docs 3, 4
+-const TAG_PHRASE: &[u8] = b"red apple"; // doc 5 -- the phrase-join target
+-const TAG_BINARY: &[u8] = b"caf\xff"; // doc 6 -- 0xff appears in no UTF-8 sequence
+-const TAG_NUL: &[u8] = b"ab\0cd"; // doc 7
+-const TAG_FIELD_NAME: &[u8] = b"tag_field";
+-const TAG_NUL_HEAD: &[u8] = b"ab"; // doc 8 -- what a truncated lookup of TAG_NUL hits
+-const TAG_NUL_PHRASE_JOINED: &[u8] = b"ab x"; // doc 9 -- what a strlen-based join would build from TAG_NUL
+-const TAG_NUL_PHRASE_WHOLE: &[u8] = b"ab\0cd x"; // doc 10 -- what the length-based join builds
+-// doc 11 -- the value production indexes for an empty tag field, and the only
+-// one the empty wildcard pattern can reach.
+-const TAG_EMPTY: &[u8] = b"";
+-// doc 12 -- a literal `*` in a value; matched by the wildcard `b*t`, since `*`
+-// matches a `*`.
+-const TAG_STAR: &[u8] = b"b*t";
+-// doc 13 -- matched by the wildcard `b*t` and by nothing that read the `*` as a
+-// literal.
+-const TAG_BAT: &[u8] = b"bat";
+-// doc 14 -- a second value under the suffix key `na`, so one key's term list
+-// outlives the cap.
+-const TAG_SULTANA: &[u8] = b"sultana";
+-// doc 15 -- lowering `CAFÉ` re-encodes to the same 5 bytes, so the token
+-// buffer is rewritten in place rather than replaced.
+-const TAG_CAFE: &[u8] = "café".as_bytes();
+-// doc 16 -- `İ` (U+0130, 2 bytes) lowers to `i` + U+0307 (3 bytes), so the
+-// result outgrows its buffer and `normalize_tag` replaces it.
+-const TAG_DOTTED: &[u8] = "i\u{307}stanbul".as_bytes();
+-// doc 17 -- an ASCII control byte, not a letter, so a case-insensitive lookup
+-// takes `unicode_tolower`'s in-place fast path rather than the reallocating
+-// slow path a non-ASCII byte like `TAG_BINARY` forces.
+-const TAG_BINARY_ASCII: &[u8] = b"caf\x01";
+-// no documents -- shares the `ap` prefix, and is skipped by every expansion
+-// that finds it.
+-const TAG_NO_DOCS: &[u8] = b"apogee";
+-
+-/// How many generated values the timeout tests index. Comfortably more than the
+-/// 100 traversal steps between two clock probes (see [`Timeout`]), so an
+-/// expired deadline is certain to cut the scan short and equally certain not
+-/// to cut it to nothing.
+-const TIMEOUT_VALUES: u32 = 500;
+-
+-/// A node weight that is neither the unit weight a per-expansion reader
+-/// carries nor the zero that selects `quickExit`, so a test reading a weight
+-/// back can tell all three apart.
+-const NODE_WEIGHT: f64 = 5.0;
+-
+-/// A `CLOCK_MONOTONIC_RAW` deadline one second after boot: in the past for any
+-/// process that can run this test.
+-const EXPIRED_DEADLINE: ffi::timespec = ffi::timespec {
+-    tv_sec: 1,
+-    tv_nsec: 0,
+-};
+-
+-/// Adapt byte literals to owned [`Indexed`] pairs, so a test can keep writing
+-/// its value set inline.
+-fn values(pairs: &[(&[u8], &[DocId])]) -> Vec<Indexed> {
+-    pairs
+-        .iter()
+-        .map(|(value, docs)| (value.to_vec(), docs.to_vec()))
+-        .collect()
+-}
+-
+-/// The default value set: [`TAG_APPLE`], [`TAG_APRICOT`], [`TAG_BANANA`] and
+-/// [`TAG_PHRASE`] -- so a pattern matching everything yields `[1, 2, 3, 4,
+-/// 5]`. Every other constant belongs to the tests that name it.
+-fn fruit() -> Vec<Indexed> {
+-    values(&[
+-        (TAG_APPLE, &[1, 2]),
+-        (TAG_APRICOT, &[2, 3]),
+-        (TAG_BANANA, &[3, 4]),
+-        (TAG_PHRASE, &[5]),
+-    ])
+-}
+-
+-/// `count` values `az0000`, `az0001`, ... each holding one document, ids
+-/// starting at `first_doc_id`. Used where a scan has to be long enough to be
+-/// capped or to reach a clock probe; see the timeout granularity note on
+-/// [`Timeout`].
+-fn generated(count: u32, first_doc_id: DocId) -> Vec<Indexed> {
+-    (0..count)
+-        .map(|i| {
+-            (
+-                format!("az{i:06}").into_bytes(),
+-                vec![first_doc_id + DocId::from(i)],
+-            )
+-        })
+-        .collect()
+-}
+-
+-/// What kind
+```
+
+**File**: `src/redisearch_rs/query_eval/tests/integration/tag_fixture.rs` (added, +752/-0)
+```diff
+@@ -0,0 +1,752 @@
++/*
++ * Copyright (c) 2006-Present, Redis Ltd.
++ * All rights reserved.
++ *
++ * Licensed under your choice of the Redis Source Available License 2.0
++ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
++ * GNU Affero General Public License v3 (AGPLv3).
++*/
 +
-+test('the plugin registers one handler per turn event, which is all Amp keeps', async () => {
-+  const root = await mkdtemp(join(tmpdir(), 'plugin-'));
-+  const events: string[] = [];
-+  plugin({
-+    system: { workspaceRoot: `file://${root}`, ampURL: new URL('https://ampcode.com') },
-+    helpers: { filePathFromURI: (uri: string) => new URL(uri).pathname },
-+    onDispose: () => {},
-+    logger: { log: () => {} },
-+    registerTool: () => {},
-+    registerCommand: () => {},
-+    on: (event: string) => void events.push(event),
-+  } as any);
-+  assert.deepEqual(events.sort(), ['agent.end', 'agent.start']);
-+});
++// The QN_TAG fixture, textually included by `integration/tag.rs` and by
++// `tag_memory_pressure.rs`, a test binary of its own.
++
++use std::{ffi::CString, ptr};
++
++use index_result::{RSIndexResult, RawAggregateResult};
++use query::mock::{MockQueryNode, TokenNodeType};
++use query_eval::{Config, EvalResult, QueryEvalContext, QueryNodeMut, eval_node};
++use query_flags::{QEFlag, QEFlags};
++use query_types::QueryNodeType;
++use rqe_core::DocId;
++use rqe_iterators::{IteratorsConfig, RQEIterator};
++use rqe_iterators_test_utils::{
++    ContractChecker, GlobalGuard, TestContext, assert_current_contract, with_c_globals_locked,
++};
++
++/// A tag value and the documents indexed under it. Owned rather than
++/// `&'static`, because the cap and timeout fixtures generate their value sets.
++type Indexed = (Vec<u8>, Vec<DocId>);
++
++/// The tag values the fixture indexes. Byte strings throughout: a tag value is
++/// binary data, and only a value no `str` can hold tests that it is treated so.
++const TAG_APPLE: &[u8] = b"apple"; // docs 1, 2
++const TAG_APRICOT: &[u8] = b"apricot"; // docs 2, 3 -- doc 2 is the overlap
++const TAG_BANANA: &[u8] = b"banana"; // docs 3, 4
++const TAG_PHRASE: &[u8] = b"red apple"; // doc 5 -- the phrase-join target
++const TAG_BINARY: &[u8] = b"caf\xff"; // doc 6 -- 0xff appears in no UTF-8 sequence; codespell:ignore caf
++const TAG_NUL: &[u8] = b"ab\0cd"; // doc 7
++const TAG_FIELD_NAME: &[u8] = b"tag_field";
++const TAG_NUL_HEAD: &[u8] = b"ab"; // doc 8 -- what a truncated lookup of TAG_NUL hits
++const TAG_NUL_PHRASE_JOINED: &[u8] = b"ab x"; // doc 9 -- what a strlen-based join would build from TAG_NUL
++const TAG_NUL_PHRASE_WHOLE: &[u8] = b"ab\0cd x"; // doc 10 -- what the length-based join builds
++// doc 11 -- the value production indexes for an empty tag field, and the only
++// one the empty wildcard pattern can reach.
++const TAG_EMPTY: &[u8] = b"";
++// doc 12 -- a literal `*` in a value; matched by the wildcard `b*t`, since `*`
++// matches a `*`.
++const TAG_STAR: &[u8] = b"b*t";
++// doc 13 -- matched by the wildcard `b*t` and by nothing that read the `*` as a
++// literal.
++const TAG_BAT: &[u8] = b"bat";
++// doc 14 -- a second value under the suffix key `na`, so one key's term list
++// outlives the cap.
++const TAG_SULTANA: &[u8] = b"sultana";
++// doc 15 -- lowering `CAFÉ` re-encodes to the same 5 bytes, so the token
++// buffer is rewritten in place rather than replaced.
++const TAG_CAFE: &[u8] = "café".as_bytes();
++// doc 16 -- `İ` (U+0130, 2 bytes) lowers to `i` + U+0307 (3 bytes), so the
++// result outgrows its buffer and `normalize_tag` replaces it.
++const TAG_DOTTED: &[u8] = "i\u{307}stanbul".as_bytes();
++// doc 17 -- an ASCII control byte, not a letter, so a case-insensitive lookup
++// takes `unicode_tolower`'s in-place fast path rather than the reallocating
++// slow path a non-ASCII byte like `TAG_BINARY` forces.
++const TAG_BINARY_ASCII: &[u8] = b"caf\x01"; // codespell:ignore caf
++// no documents -- shares the `ap` prefix, and is skipped by every expansion
++// that finds it.
++const TAG_NO_DOCS: &[u8] = b"apogee";
++
++/// How many generated values the timeout tests index. Comfortably more than the
++/// 100 traversal steps between two clock probes (see [`Timeout`]), so an
++/// expired deadline is certain to cut the scan short and equally certain not
++/// to cut it to nothing.
++const TIMEOUT_VALUES: u32 = 500;
++
++/// A node weight that is neither the unit weight a per-expansion reader
++/// carries nor the zero that selects `quickExit`, so a test reading a weight
++/// back can tell all three apart.
++const NODE_WEIGHT: f64 = 5.0;
++
++/// A `CLOCK_MONOTONIC_RAW` deadline one second after boot: in the past for any
++/// process that can run this test.
++const EXPIRED_DEADLINE: ffi::timespec = ffi::timespec {
++    tv_sec: 1,
++    tv_nsec: 0,
++};
++
++/// Adapt byte literals to owned [`Indexed`] pairs, so a test can keep writing
++/// its value set inline.
++fn values(pairs: &[(&[u8], &[DocId])]) -> Vec<Indexed> {
++    pairs
++        .iter()
++        .map(|(value, docs)| (value.to_vec(), docs.to_vec()))
++        .collect()
++}
++
++/// The default value set: [`TAG_APPLE`], [`TAG_APRICOT`], [`TAG_BANANA`] and
++/// [`TAG_PHRASE`] -- so a pattern matching everything yields `[1, 2, 3, 4,
++/// 5]`. Every other constant belongs to the tests that name it.
++fn fruit() -> Vec<Indexed> {
++    values(&[
++        (TAG_APPLE, &[1, 2]),
++        (TAG_APRICOT, &[2, 3]),
++        (TAG_BANANA, &[3, 4]),
++        (TAG_PHRASE, &[5]),
++    ])
++}
++
++/// `count` values `az0000`, `az0001`, ... each holding one document, ids
++/// starting at `first_doc_id`. Used where a scan has to be long enough to be
++/// capped or to reach a clock probe; see
 ```
 
-**File**: `.amp/plugins/rust-port/dist/plugin.js` (modified, +17/-10)
+**File**: `src/redisearch_rs/query_eval/tests/tag_memory_pressure.rs` (added, +69/-0)
 ```diff
-@@ -17726,7 +17726,11 @@ function threadID(id) {
-         throw new Error(`${id} is not an Amp thread`);
-     return id;
+@@ -0,0 +1,69 @@
++/*
++ * Copyright (c) 2006-Present, Redis Ltd.
++ * All rights reserved.
++ *
++ * Licensed under your choice of the Redis Source Available License 2.0
++ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
++ * GNU Affero General Public License v3 (AGPLv3).
++*/
++
++//! QN_TAG evaluation stopped by memory pressure partway through, in a test
++//! binary of its own because [`FakeMemoryPressure`] arms process-wide state
++//! that any concurrently running test's checkpoints would count.
++//!
++//! Disabled under Miri: [`TestContext`] calls into the C library, which Miri
++//! cannot execute.
++#![cfg(not(miri))]
++#![expect(dead_code, reason = "only part of the shared tag fixture is used here")]
++
++use rqe_iterators_test_utils::FakeMemoryPressure;
++
++redis_mock::mock_or_stub_missing_redis_c_symbols!();
++extern crate redisearch_rs;
++
++include!("integration/tag_fixture.rs");
++
++impl TagFixture {
++    /// Makes the request's `call`-th memory checkpoint report memory pressure,
++    /// as a search request evaluated under a memory limit would, until the
++    /// returned guard is dropped.
++    fn request_memory_pressure_at_checkpoint(&mut self, call: u64) -> FakeMemoryPressure {
++        self._context.set_search_time(EXPIRED_DEADLINE, true);
++        // SAFETY: `qctx()` is a valid, exclusively-owned `QueryEvalCtx`, and nothing is
++        // evaluating.
++        let qctx = unsafe { self._context.qctx().as_mut() };
++        qctx.reqFlags |= QEFlags::from(QEFlag::IsSearch).bits();
++        FakeMemoryPressure::at_checkpoint(call)
++    }
++
++    /// Whether the request has been stopped for memory pressure.
++    const fn memory_stopped(&self) -> bool {
++        // SAFETY: `sctx` is valid for as long as `_context` lives, and nothing is evaluating.
++        let sctx = unsafe { self._context.sctx.as_ref() };
++        // SAFETY: when non-null, `limits` points to the limits `set_search_time`
++        // installed, which live as long as `_context`.
++        let limits = unsafe { sctx.limits.as_ref() }.expect("limits installed by set_search_time");
++        limits.memory.stopped
++    }
++}
++
++#[test]
++fn eval_tag_stops_between_alternatives_on_memory_pressure() {
++    let mut fixture = TagFixture::new(TagOptions {
++        children: vec![
++            Child::Prefix {
++                pattern: b"ap",
++                prefix: true,
++                suffix: false,
++            },
++            Child::Token(TAG_BANANA),
++        ],
++        ..TagOptions::default()
++    });
++    // The prefix opens the `apple` reader before its second checkpoint stops the
++    // request, so neither `apricot` nor the `banana` alternative is read.
++    let _pressure = fixture.request_memory_pressure_at_checkpoint(2);
++    let ids = drain_doc_ids(&mut fixture.eval().unwrap());
++    assert!(fixture.memory_stopped());
++    assert_eq!(ids, vec![1, 2]);
++}
+```
+
+**File**: `src/redisearch_rs/rqe_iterators_test_utils/src/lib.rs` (modified, +2/-0)
+```diff
+@@ -13,6 +13,7 @@
+ //! for setting up test environments.
+ 
+ pub mod contract_checker;
++pub mod memory_pressure;
+ #[expect(clippy::undocumented_unsafe_blocks)]
+ #[expect(clippy::multiple_unsafe_ops_per_block)]
+ pub mod mock_context;
+@@ -24,6 +25,7 @@ pub mod test_context;
+ 
+ pub use contract_checker::ContractChecker;
+ use index_spec::IndexSpecReadGuard;
++pub use memory_pressure::FakeMemoryPressure;
+ pub use mock_context::MockContext;
+ pub use mock_expiration::MockExpirationChecker;
+ pub use profile_capture::{assert_suspended_prints_as_active, capture_profile, profile_of};
+```
+
+**File**: `src/redisearch_rs/rqe_iterators_test_utils/src/memory_pressure.rs` (added, +65/-0)
+```diff
+@@ -0,0 +1,65 @@
++/*
++ * Copyright (c) 2006-Present, Redis Ltd.
++ * All rights reserved.
++ *
++ * Licensed under your choice of the Redis Source Available License 2.0
++ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
++ * GNU Affero General Public License v3 (AGPLv3).
++*/
++
++//! Fake memory pressure for tests of the query memory checkpoint.
++
++use std::sync::{Mutex, MutexGuard, PoisonError};
++
++/// Serializes [`FakeMemoryPressure`] guards within a test binary.
++static FAKE_MEMORY_PRESSURE_LOCK: Mutex<()> = Mutex::new(());
++
++/// Makes memory checkpoints report memory pressure until dropped, when the
++/// real memory read is restored.
++///
++/// The pressure is process-wide and affects every request's checkpoints, not
++/// only those of the test that armed it. A test using this guard therefore
++/// needs a test binary of its own, so that no concurrently running test
++/// reaches a checkpoint while it is armed; within one binary the guards are
++/// serialized.
++#[must_use = "the fake pressure is disarmed when the guard is dropped"]
++pub struct FakeMemoryPressure(
++    #[expect(dead_code, reason = "held to serialize the guards")] MutexGuard<'static, ()>,
++);
++
++impl FakeMemoryPressure {
++    /// Makes every memory checkpoint read `ratio` as the used-memory ratio.
++    pub fn forced_ratio(ratio: f32) -> Self {
++        let guard = Self::lock();
++        // SAFETY: a plain store of process-wide test state.
++        unsafe { ffi::QueryMemory_SetForcedRatio(ratio) };
++        Self(guard)
++    }
++
++    /// Makes the `call`-th memory checkpoint from now (1-based) report memory
++    /// pressure, whatever the used-memory ratio.
++    ///
++    /// # Panics
++    ///
++    /// If `call` is 0.
++    pub fn at_checkpoint(call: u64) -> Self {
++        assert_ne!(call, 0, "checkpoint calls are counted from 1");
++        let guard = Self::lock();
++        // SAFETY: a plain store of process-wide test state.
++        unsafe { ffi::QueryMemory_SetPressureAtCall(call) };
++        Self(guard)
++    }
++
++    fn lock() -> MutexGuard<'static, ()> {
++        FAKE_MEMORY_PRESSURE_LOCK
++            .lock()
++            .unwrap_or_else(PoisonError::into_inner)
++    }
++}
++
++impl Drop for FakeMemoryPressure {
++    fn drop(&mut self) {
++        // SAFETY: a plain store of process-wide test state.
++        unsafe { ffi::QueryMemory_ResetFakePressure() };
++    }
++}
+```
+
+**File**: `src/redisearch_rs/vector_score_source/src/test_utils.rs` (modified, +6/-39)
+```diff
+@@ -18,16 +18,15 @@ use std::{
+     ffi::{c_int, c_void},
+     ptr,
+     ptr::NonNull,
+-    sync::{Mutex, MutexGuard, PoisonError},
+ };
+ 
+ use ffi::{
+-    AlgoParams, BFParams, HNSWParams, QueryMemory_ResetFakePressure, QueryMemory_SetForcedRatio,
+-    QueryRequestLimits, QueryRequestTimeoutKind_QUERY_REQUEST_TIMEOUT_UNARMED, VecSearchMode,
+-    VecSearchMode_EMPTY_MODE, VecSimAlgo_VecSimAlgo_BF, VecSimAlgo_VecSimAlgo_HNSWLIB, VecSimIndex,
+-    VecSimIndex_AddVector, VecSimIndex_Free, VecSimIndex_New, VecSimMetric,
+-    VecSimMetric_VecSimMetric_Cosine, VecSimMetric_VecSimMetric_L2, VecSimParams,
+-    VecSimQuantType_VecSimQuant_NONE, VecSimQueryParams, VecSimType_VecSimType_FLOAT32, t_docId,
++    AlgoParams, BFParams, HNSWParams, QueryRequestLimits,
++    QueryRequestTimeoutKind_QUERY_REQUEST_TIMEOUT_UNARMED, VecSearchMode, VecSearchMode_EMPTY_MODE,
++    VecSimAlgo_VecSimAlgo_BF, VecSimAlgo_VecSimAlgo_HNSWLIB, VecSimIndex, VecSimIndex_AddVector,
++    VecSimIndex_Free, VecSimIndex_New, VecSimMetric, VecSimMetric_VecSimMetric_Cosine,
++    VecSimMetric_VecSimMetric_L2, VecSimParams, VecSimQuantType_VecSimQuant_NONE,
++    VecSimQueryParams, VecSimType_VecSimType_FLOAT32, t_docId,
+ };
+ use rqe_iterators::{ExpirationChecker, IdList, NoOpChecker, RQEIterator, TypeErasedRQEIterator};
+ use top_k::Ascending;
+@@ -360,35 +359,3 @@ impl Drop for MockTimeout {
+         unsafe { VecSim_SetStopCallbackFunction(Some(never_timed_out)) };
+     }
  }
--/** Workers and reviewers as Amp threads, labelled `name`, with tools named `port_<operation>`. */
-+/**
-+ * Workers and reviewers as Amp threads, labelled `name`, with tools named `port_<operation>`.
-+ * Amp keeps one `agent.end` handler per plugin, the last registered, so the plugin's handler
-+ * passes each turn ending to {@link endReview} rather than this registering its own.
-+ */
- function ampHost(amp, name) {
-     const pending = new Map();
-     amp.registerTool({
-@@ -17783,16 +17787,16 @@ function ampHost(amp, name) {
-             return 'Review submitted.';
-         },
-     });
--    amp.on('agent.end', (event) => {
--        const review = pending.get(event.thread.id);
--        if (review?.end(event.status))
--            return {
--                action: 'continue',
--                userMessage: 'Your review has not been submitted. Call submit_review with your findings, or the verdict requested for this dispute.',
--                maxContinuations: 1,
--            };
--    });
-     return {
-+        /** Settles the pending review of `thread` when its turn ends, or nudges it to submit. */
-+        endReview(thread, status) {
-+            if (pending.get(thread)?.end(status))
-+                return {
-+                    action: 'continue',
-+                    userMessage: 'Your review has not been submitted. Call submit_review with your findings, or the verdict requested for this dispute.',
-+                    maxContinuations: 1,
-+                };
-+        },
-         threadUrl: (thread) => new URL(`/threads/${thread}`, amp.system.ampURL).toString(),
-         toolName: (operation) => `port_${operation}`,
-         async startReviewer({ parent, labels, role }) {
-@@ -17960,6 +17964,9 @@ function plugin (amp) {
-         return content ? { message: { content, display: true } } : {};
-     });
-     amp.on('agent.end', async (event) => {
-+        const nudge = threads.endReview(event.thread.id, event.status);
-+        if (nudge)
-+            return nudge;
-         if (event.status !== 'done')
-             return;
-         const next = await port.endTurn(event.thread.id);
+-
+-/// Serializes [`ForcedMemoryRatio`] guards within a test binary.
+-static FORCED_MEMORY_RATIO_LOCK: Mutex<()> = Mutex::new(());
+-
+-/// Makes every memory checkpoint read the forced ratio until dropped, when the real read is
+-/// restored.
+-///
+-/// The forced ratio is process-global, so tests that use this guard need a test binary of their
+-/// own; within one binary the guards are serialized.
+-#[must_use = "the forced ratio is removed when the guard is dropped"]
+-pub struct ForcedMemoryRatio(
+-    #[expect(dead_code, reason = "held to serialize the guards")] MutexGuard<'static, ()>,
+-);
+-
+-impl ForcedMemoryRatio {
+-    /// Force `ratio` as the used-memory ratio.
+-    pub fn set(ratio: f32) -> Self {
+-        let guard = FORCED_MEMORY_RATIO_LOCK
+-            .lock()
+-            .unwrap_or_else(PoisonError::into_inner);
+-        // SAFETY: a plain store of process-global test state.
+-        unsafe { QueryMemory_SetForcedRatio(ratio) };
+-        ForcedMemoryRatio(guard)
+-    }
+-}
+-
+-impl Drop for ForcedMemoryRatio {
+-    fn drop(&mut self) {
+-        // SAFETY: a plain store of process-global test state.
+-        unsafe { QueryMemory_ResetFakePressure() };
+-    }
+-}
+```
+
+---
+
+### Incident Patch 3: `f34effcc` (2026-12-08)
+**Commit Message**: Reduce assertion overhead in the query memory stop matrix (#12839)
+
+Batch hybrid score assertions in the query memory matrix
+
+**File**: `tests/pytests/test_query_oom_matrix.py` (modified, +4/-3)
+```diff
+@@ -552,9 +552,10 @@ def _check_rows(self, got, msg):
+                     env.assertEqual({len(r['list']), int(r['distinct']), len(r['rows'])},
+                                     {int(r['c'])}, message=('reducer payload',) + msg)
+         if self.shape.kind == 'hybrid':
+-            for r in got.rows:
+-                score = float(r.get('__score', 'nan'))
+-                env.assertTrue(math.isfinite(score), message=('hybrid score',) + msg)
++            # RLTest formats the full reply in the assertion message even on success.
++            invalid_scores = [r for r in got.rows
++                              if not math.isfinite(float(r.get('__score', 'nan')))]
++            env.assertFalse(invalid_scores, message=('non-finite hybrid scores', invalid_scores) + msg)
+         if self.shape.order:
+             ns = [_n_of(r) for r in got.rows]
+             env.assertEqual(ns, sorted(ns, reverse=self.shape.order == 'desc'), message=msg)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12812** (2026-12-07): rust-port: keep port behavior out of the FFI crate (@gdesmott)
-- **PR #12809** (2026-12-07): Roll up rust-port size pressure, plan amendments, reviewer lifetimes and worker context (@JonasKruckenberg)
-- **PR #12807** (2026-12-07): [MOD-21522] Assert the Chinese dictionary loader's unreachable paths (@gdesmott)
-- **PR #12806** (2026-12-07): Fix rust-port Amp plugin reviews failing because their turn ending was never seen (@gdesmott)
-- **PR #12803** (2026-12-07): [MOD-21407] Drain the reply worker between standalone timeout tests (@dor-forer)
-- **PR #12798** (2026-12-06): [8.2] [MOD-21911] Stabilize the background-indexing yield test (@dor-forer)
+- **PR #12846** (2026-12-08): rust-port: let operators waive the growth floor and grant size budget (@gdesmott)
+- **PR #12840** (2026-12-08): [MOD-22008][rust-port] Test empty and truncated legacy byte offsets (@gdesmott)
+- **PR #12839** (2026-12-08): Reduce assertion overhead in the query memory stop matrix (@nonirosenfeldredis)
+- **PR #12837** (2026-12-08): [MOD-19366] Add trim_union_iterator to rqe_iterators (@gdesmott)
+- **PR #12836** (2026-12-08): [MOD-19366] Build the numeric top-k for a query in numeric_score_source (@gdesmott)
+- **PR #12835** (2026-12-08): [MOD-19366] Move the tag memory-stop query test to Rust (@gdesmott)
 
 ---
 
@@ -2168,23 +2869,24 @@ before the job hook, which ignores threads that do not own the job.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-21407] Drain the reply worker between standalone timeout tests
+## X. [MOD-19366] Build the numeric top-k for a query in numeric_score_source
 
 **RULE**:
-When implementing operations in `tests/pytests/test_blocked_client_timeout.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/redisearch_rs/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4d1b9d4`: [MOD-21407] Drain the reply worker between standalone timeout tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `955d863b`: [MOD-19366] Build the numeric top-k for a query in numeric_score_source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/pytests/test_blocked_client_timeout.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/redisearch_rs/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            # The client can finish while the worker is still parked. Let it leave
-            # before the next test re-arms the same reply boundary.
-            _wait_for_background_fail_workers(env)
+ "ffi",
+ "field",
+ "slots_tracker",
+ "slots_tracker",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2194,4 +2896,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4d1b9d4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `955d863b` are properly handled with clean fallback behavior.

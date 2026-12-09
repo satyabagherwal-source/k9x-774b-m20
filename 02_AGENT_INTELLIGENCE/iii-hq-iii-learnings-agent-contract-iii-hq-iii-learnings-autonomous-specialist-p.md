@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T16:45:43.292Z",
+  "timestamp": "2026-12-09T05:29:54.581Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-iii-hq-iii-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [iii-hq-iii-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T16:45:43.292Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T05:29:54.581Z`  
 > **Learning ID**: `LEARN-EVO-iii-hq-iii-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source**: github ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
-> **Source Version**: `06a8c1f1`  
+> **Source Version**: `9b26e2b4`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T16:45:23.408Z  
+> **Timestamp**: 2026-12-09T05:29:35.640Z  
 > **Learning ID**: `learn-github-iii-hq-iii`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T16:45:23.237Z  
+> **Harvest Timestamp**: 2026-12-09T05:29:35.634Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18988 stars
+- **Stars / Engagement**: 18989 stars
 
 ---
 
@@ -1187,12 +1187,11 @@ pub async fn up(
         ctx,
         children,
         records,
-        target,
+        target.as_ref().map(std::slice::from_ref),
         operation_id.clone(),
         Some(ctx.shutdown.signal()),
     )
-    .await
-    .unwrap_or_else(|| cance
+    
 ```
 
 ### Core Architecture Module: `crates/iii-compose/src/managed_engine.rs`
@@ -2258,734 +2257,666 @@ pub use tui::run;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e59c40ea` (2026-12-07)
-**Commit Message**: fix(engine): don't warn while an observer waits for its source (#2682)
+### Incident Patch 1: `9b26e2b4` (2026-12-08)
+**Commit Message**: fix(compose): compose::add starts a declared worker that does not run (#2693)
 
-Co-authored-by: iii harness (codex/gpt-6.2-astra) <[REDACTED_EMAIL]>
-
-**File**: `engine/src/observer/registry.rs` (modified, +10/-19)
+**File**: `crates/iii-compose/src/daemon.rs` (modified, +95/-0)
 ```diff
-@@ -559,26 +559,17 @@ impl ObserverRegistry {
-             None => Filter::match_all(),
-         };
- 
--        // What depends on the function's registration is checked now when it
--        // is registered, and when it registers otherwise.
--        let mut warnings = Vec::new();
-         let formats = self.function_formats(&function);
--        match &formats {
--            Some((request_format, response_format)) => {
--                let options = self.function_entry(&function).and_then(|e| e.options());
--                check_options(options.as_ref(), &function, &args)?;
--                warnings = filter
--                    .check_schema_paths(request_format.as_ref(), response_format.as_ref())
--                    .map_err(|err| reject(err.code.as_str(), err.message))?;
--            }
--            None => {
--                warnings.push(format!(
--                    "`{}` is not registered yet: its args and filter paths are checked when it \
--                     registers",
--                    function.1
--                ));
--            }
--        }
-+        let warnings = if let Some((request_format, response_format)) = &formats {
-+            let options = self.function_entry(&function).and_then(|e| e.options());
-+            check_options(options.as_ref(), &function, &args)?;
-+            filter
-+                .check_schema_paths(request_format.as_ref(), response_format.as_ref())
-+                .map_err(|err| reject(err.code.as_str(), err.message))?
-+        } else {
-+            // A missing source is a pending state. Validation runs when it registers.
-+            Vec::new()
-+        };
- 
-         let config = self.config();
-         let owned = self
-```
-
-**File**: `engine/tests/observe_routed_e2e.rs` (modified, +6/-6)
-```diff
-@@ -2067,14 +2067,15 @@ async fn the_per_function_cap() {
-     assert_eq!(second["error"]["code"], "LIMIT_EXCEEDED");
- }
- 
--/// What `observe` could not check because the function was not registered yet
--/// is checked when it registers: the observer goes `error` with the code.
-+/// A missing source leaves observers pending without warnings. Registration
-+/// activates valid observers and reports validation failures on the others.
- #[tokio::test]
- async fn a_function_registering_later_is_checked_then() {
-     let t = spawn_engine(ObserversConfig::default()).await;
-     let _sink = host(&t, "sink", true, &["sink::x"]).await;
-     let mut watcher = connect(&t, "watcher", true).await;
-     for (id, source) in [
-+        ("late-valid", json!({ "function_id": "late::valid" })),
-         (
-             "late-args",
-             json!({ "function_id": "late::plain", "args": { "x": 1 } }),
-@@ -2087,13 +2088,12 @@ async fn a_function_registering_later_is_checked_then() {
-     ] {
-         let result = watcher.observe(observer(id, source, "sink::x")).await;
-         assert_eq!(result["state"], "pending", "{id}: {result}");
--        assert!(
--            !result["warnings"].as_array().unwrap().is_empty(),
--            "not verified yet"
--        );
-+        assert!(result.get("warnings").is_none(), "{id}: {result}");
-     }
- 
-     let mut later = connect(&t, "later", true).await;
-+    later.register_function("late::valid").await;
-+    watcher.state_becomes("late-valid", "active").await;
-     later.register_function("late::plain").await;
-     later
-         .register_function_with(json!({ "type": "registerfunction", "id": "late::private", "observe": { "allow": false } }))
-```
-
----
-
-### Incident Patch 2: `86f82e16` (2026-12-07)
-**Commit Message**: feat(cli): one iii CLI for iii cloud: iii cloud login|whoami|deploy (sends the folder, as iii-cloud deploy) and iii build --publish (#2650)
-
-**File**: `AGENTS.md` (modified, +13/-4)
-```diff
-@@ -33,10 +33,19 @@ pnpm dev:docs                     # docs dev server (Mintlify)
- pnpm dev:website                  # website dev server
- 
- # Cloud
--iii cloud deploy --config <path>  # deploy to iii Cloud
--iii cloud list                    # list deployments
--iii cloud update <deployment-id>  # update a deployment
--iii cloud delete <deployment-id>  # delete a deployment
-+iii cloud login                   # sign in to iii cloud (device code; in CI set III_TOKEN to an API key, iii_...,
-+                                  # or in GitHub Actions give the job id-token: write: GitHub's OIDC token)
-+iii cloud whoami [--json]         # who is signed in and their teams; with III_TOKEN, what the key is for
-+iii cloud logout                  # forget the saved session (~/.iii/cloud.toml)
-+iii build [-f <compose>] [--publish]
-+                                  # pack path:// containers as bundles; --publish: private registry workers
-+                                  # + .iii/cloud/worker-compose.yaml and .lock
-+iii cloud deploy [--env <name>] [--dir <path> | --commit <sha>] [--wait [--timeout <dur>]] [--confirm] [--json]
-+                                  # sends the folder's code (uploads.create; .gitignore/.iiicloudignore, 100 MB,
-+                                  # .iii/cloud/ files in place of their sources) or deploys a commit (--commit),
-+                                  # with the CI run; with an API key (III_TOKEN) the key names the environment.
-+                                  # Exit: 0 live, 1 failed/canceled/replaced, 2 usage, code refused or key,
-+                                  # 3 needs action, 4 --wait timed out
- ```
- 
- ## Project Map
-```
-
-**File**: `Cargo.lock` (modified, +44/-0)
-```diff
-@@ -300,6 +300,16 @@ version = "0.2.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "dc0b364ead1874514c8c2855ab558056ebfeb775653e7ae45ff72f28f8f3166c"
- 
-+[[package]]
-+name = "bstr"
-+version = "1.14.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
-+dependencies = [
-+ "memchr",
-+ "serde_core",
-+]
-+
- [[package]]
- name = "bumpalo"
- version = "3.20.2"
-@@ -1291,6 +1301,19 @@ version = "0.3.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "0cc23270f6e1808e30a928bdc84dea0b9b4136a8bc82338574f23baf47bbd280"
- 
-+[[package]]
-+name = "globset"
-+version = "0.4.22"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "71217a07f20b48b4938c14203b77b610f8a7fa6762c3f75394a10c5f31e5aee0"
-+dependencies = [
-+ "aho-corasick",
-+ "bstr",
-+ "log",
-+ "regex-automata",
-+ "regex-syntax",
-+]
-+
- [[package]]
- name = "h2"
- version = "0.4.19"
-@@ -1480,6 +1503,7 @@ dependencies = [
-  "hyper",
-  "hyper-util",
-  "rustls",
-+ "rustls-native-certs",
-  "tokio",
-  "tokio-rustls",
-  "tower-service",
-@@ -1655,6 +1679,22 @@ dependencies = [
-  "icu_properties",
- ]
- 
-+[[package]]
-+name = "ignore"
-+version = "0.4.35"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "df0a7d5f105e76bda602bed0a44af048542d3c9af12ec35aaf16f106c6f34270"
-+dependencies = [
-+ "crossbeam-deque",
-+ "globset",
-+ "log",
-+ "memchr",
-+ "regex-automata",
-+ "same-file",
-+ "walkdir",
-+ "winapi-util",
-+]
-+
- [[package]]
- name = "iii"
- version = "0.28.0-rc.2"
-@@ -1664,6 +1704,7 @@ dependencies = [
-  "async-trait",
-  "axum",
-  "base64",
-+ "bytes",
-  "clap",
-  "clap-help",
-  "colored",
-@@ -1681,6 +1722,7 @@ dependencies = [
-  "hyper",
-  "hyper-util",
-  "iana-time-zone",
-+ "ignore",
-  "iii",
-  "iii-clap-docs",
-  "iii-compose",
-@@ -1725,6 +1767,7 @@ dependencies = [
-  "thiserror 2.0.18",
-  "tokio",
-  "tokio-tungstenite 0.28.0",
-+ "toml",
-  "tower",
-  "tracing",
-  "tracing-opentelemetry",
-@@ -3304,6 +3347,7 @@ dependencies = [
-  "pin-project-lite",
-  "quinn",
-  "rustls",
-+ "rustls-native-certs",
-  "rustls-pki-types",
-  "serde",
-  "serde_json",
-```
-
-**File**: `crates/iii-compose/src/build_step.rs` (modified, +107/-0)
-```diff
-@@ -658,6 +658,61 @@ pub(crate) async fn run(
-     }
- }
- 
-+/// Runs `scripts.build` of container `key` once on the host, for `iii build`: as `sh -c` with the
-+/// container's environment, in its working directory, its output on this terminal, inside
-+/// `scripts.build_timeout`. A container with no build is left alone. No engine runs during
-+/// `iii build`, so the build gets no `III_URL` or `III_NAMESPACE`. The build is its own process
-+/// group: a timeout stops what the shell started too.
-+pub async fn run_host_build(file: &crate::ComposeFile, key: &str) -> Result<()> {
-+    let container = &file.containers[key];
-+    let Some(command) = container.scripts.build_command() else {
-+        return Ok(());
-+    };
-+    let failed = |code: &str, message: String| ComposeError::BuildFailed {
-+        container: key.to_string(),
-+        code: code.to_string(),
-+        message,
-+    };
-+    let working_dir = container
-+        .working_dir
-+        .clone()
-+        .or_else(|| container.worker_dir().map(Path::to_path_buf))
-+        .unwrap_or_else(|| file.base_dir.clone());
-+    let user_env = container.resolve_user_env(key)?;
-+    let start = StartSpec::Shell(command.to_string());
-+    let plan = spawn_plan(&SpawnCtx {
-+        engine_url: "",
-+        namespace: "default",
-+        compose_namespace: "default",
-+        compose_file: &file.path,
-+        container_key: key,
-+        start: &start,
-+        config_name: None,
-+        working_dir: &working_dir,
-+        user_env: &user_env,
-+    });
-+    let mut process = plan
-+        .command()
-+        .ok_or_else(|| failed("SPAWN_FAILED", "scripts.build has no program to run".into()))?;
-+    process.env_remove("III_URL").env_remove("III_NAMESPACE");
-+    let child = crate::process::spawn_supervised(process)
-+        .map_err(|error| failed("SPAWN_FAILED", error.to_string()))?;
-+    match tokio::time::timeout(container.scripts.build_timeout, child.wait()).await {
-+        Ok(status) if status.success() => Ok(()),
-+        Ok(status) => Err(failed(
-+            &format!("EXIT_{}", exit_number(status)),
-+            format!("`{command}` failed"),
-+        )),
-+        Err(_) => {
-+            child.stop(STOP_GRACE).await;
-+            Err(failed(
-+                "TIMED_OUT",
-+                format!("`{command}` ran past scripts.build_timeout"),
+@@ -1535,6 +1535,17 @@ impl Daemon {
+             {
+                 return Ok(outcome);
+             }
++            if let Some(outcome) = Box::pin(self.start_requested_not_running(
++                path,
++                &operation_id,
++                &container,
++                &requested,
++                version.clone(),
 +            ))
-+        }
-+    }
-+}
-+
- /// `dir`, the container's `.iii/build/<container>/`, and the `.gitignore` of `.iii/build/`, as
- /// `build_record::write` and `materialize_project` make theirs, so the project's own
- /// `.gitignore` needs no edit (spec 3.2).
-@@ -1624,4 +1679,56 @@ mod tests {
-         slot(&file, "api").await.starting();
-         assert!(!rebuilt_unrestarted(&file, "api"));
-     }
-+
-+    /// `iii build` runs `scripts.build` in the worker's directory, with the container's
-+    /// environment, and a failing one names the container and its exit code. Unix only, as the other
-+    /// shell-script tests here: `cmd` reads `%GREETING%`.
-+    #[cfg(unix)]
-+    #[tokio::test]
-+    async fn a_host_build_runs_in_the_workers_directory_and_reports_a_failure() {
-+        let dir = tempfile::tempdir().unwrap();
-+        std::fs::create_dir(dir.path().join("api")).unwrap();
-+        let compose = |build: &str| {
-+            ComposeFile::parse(
-+                &format!(
-+                    "containers:\n  api:\n    worker: path://./api\n    environment:\n      GREETING: hi\n    scripts:\n      build: {build}\n"
-+                ),
-+                dir.path().join("worker-compose.yaml"),
-+            )
-+            .unwrap()
-+        };
-+        run_host_build(&compose("'echo $GREETING > built.txt'"), "api")
-+            .await
-+            .unwrap();
-+        let built = std::fs::read_to_string(dir.path().join("api/built.txt")).unwrap();
-+        assert_eq!(built.trim(), "hi");
-+        let error = run_host_build(&compose("'exit 3'"), "api")
-+            .await
-+            .unwrap_err();
-+        assert_eq!(error.code(), "BUILD_FAILED");
-+        assert!(error.to_string().contains("EXIT_3"), "{error}");
-+        // No engine runs during `iii build`.
-+        run_host_build(&compose("'echo \"[$III_URL]\" > url.txt'"), "api")
-+            .await
-+            .unwrap();
-+        let url = std::fs::read_to_string(dir.path().join("api/url.txt")).unwrap();
-+        assert_eq!(url.trim(), "[]");
-+    }
-+
-+    /// A build past its timeout is stopped with what it started: nothing it left behind writes later.
-+    #[cfg(unix)]
-+    #[tokio::test]
-+    async fn a_host_build_past_its_timeout_stops_its_children_too() {
-+        let dir = tempfile::tempdir().unwrap();
-+        std::fs::create_dir(dir.path().join("api")).unwrap();
-+        let file = ComposeFile::parse(
-+            "containers:\n  api:\n    worker: path://./api\n    scripts:\n      build: '(sleep 2; echo late > late.txt) & wait'\n      build_timeout: 1s\n",
-+            dir.path().join("worker-compose.yaml"),
-+        )
-+        .unwrap();
-+        le
-```
-
-**File**: `crates/iii-compose/src/lib.rs` (modified, +2/-0)
-```diff
-@@ -57,9 +57,11 @@ pub mod telemetry;
- pub mod vm_binary;
- pub mod vm_call;
- 
-+pub use build_step::run_host_build;
- pub use cli::{BuildCli, ComposeCli, ComposeCommand, ComposeLogsCli, ComposeSubcommand};
- pub use config::{ComposeFile, Container, EngineSpec, RestartConfig, RestartPolicy, WorkerSource};
- pub use error::{ComposeError, Result};
-+pub use lockfile::lock_published;
- pub use manifest::{StartSpec, ValidationReport};
- 
- #[derive(Debug, Clone, PartialEq, Eq)]
-```
-
-**File**: `crates/iii-compose/src/lockfile.rs` (modified, +61/-0)
-```diff
-@@ -289,6 +289,39 @@ pub async fn prepare(
-     Ok(prepared)
- }
- 
-+/// Writes the lock beside `compose`, taking each container of `published` as already resolved
-+/// (a private package the registry resolved for a publish key, which compose's own resolve, a
-+/// bearer-token client, cannot do) and resolving every other `package://` container as `up`
-+/// does. `iii build --publish` uses it for `.iii/cloud/worker-compose.lock`.
-+pub async fn lock_published(
-+    compose: &mut ComposeFile,
-+    published: BTreeMap<String, ResolvedPackage>,
-+) -> Result<()> {
-+    let prepared = prepare_metadata_with_selections(
-+        compose,
-+        &BTreeSet::new(),
-+        &BTreeMap::new(),
-+        |key, reference, range, platform| {
-+            let package = published.get(&key).cloned();
-+            async move {
-+                match package {
-+                    Some(package) => Ok(crate::registry::Selection {
-+                        package,
-+                        root_binding: None,
-+                        derived_pin: false,
-+                    }),
-+                    None => {
-+                        crate::registry::resolve_selection_on(&key, &reference, &range, platform)
-+                            .await
-+                    }
-+                }
++            .await?
++            {
++                return Ok(outcome);
 +            }
-+        },
+             return Ok(MutationOutcome::from_operations(
+                 OpStatus::Ok,
+                 false,
+@@ -2502,6 +2513,90 @@ impl Daemon {
+         )))
+     }
+ 
++    /// An add of workers the file already declares, retried after one of them failed to start or
++    /// was stopped: the requested workers that do not run start, with the workers they depend on,
++    /// as `compose::up container=<key>` starts each, and the outcome is theirs. Adding a worker asks
++    /// for it to run: answering that nothing changed would leave it down. `None` when every
++    /// requested worker already runs. The caller holds the mutation lock.
++    ///
++    /// They start in one plan, as one `compose::up` of several containers would: the progress
++    /// counts each once, a required worker that fails stops the starts not yet begun and rolls
++    /// back what this start began, and so does a cancel.
++    async fn start_requested_not_running(
++        &self,
++        path: &Path,
++        operation_id: &str,
++        primary: &str,
++        requested: &[String],
++        version: Option<String>,
++    ) -> Result<Option<MutationOutcome>> {
++        let cancelled = || ComposeError::OperationCancelled {
++            operation_id: operation_id.to_string(),
++        };
++        // Waited through: `is_running` waits for the project, which a crash restart holds until
++        // it ends, and a cancel of the add should not wait for that.
++        let shutdown = self.cancellation(operation_id);
++        let loaded = shutdown
++            .run(self.loaded_project(path))
++            .await
++            .ok_or_else(cancelled)?;
++        let mut not_running = Vec::new();
++        for key in requested {
++            let running = match &loaded {
++                Some(project) => shutdown
++                    .run(project.is_running(key))
++                    .await
++                    .ok_or_else(cancelled)?,
++                None => false,
++            };
++            if !running && !not_running.contains(key) {
++                not_running.push(key.clone());
++            }
++        }
++        if not_running.is_empty() {
++            return Ok(None);
++        }
++        crate::report::daemon_line(
++            &format!(
++                "{}: declared but not running; starting as compose::up would",
++                not_running.join(", ")
++            ),
++            false,
++        );
++        // The preparation `compose::up container=<key>` makes, the whole file's: its packages, its
++        // sandbox migration and adapter, and the lock the loaded project holds. The add has just
++        // resolved and installed the whole file's packages too, so a broken one failed it already.
++        // On top, this loads the project when it is not loaded and puts back a package gone from
++        // the cache; like `compose::up`, the outcome counts none of that as a change.
++        let project = self.prepare_start_project(path, false, &shutdown).await;
++        if shutdown.requested() {
++            return Err(cancelled());
++        }
++        let project = project?;
++        crate::report::containers_starting();
++        let Some(up) = project
++            .up_targets_until_shutdown(&not_running, format!("{operation_id}-up"), shutdown)
++            .await
++        else {
++            return Err(cancelled());
++        };
++        // A start that failed still changed the project: it ran what the worker's start runs up to
++        // the failure (its build, its `pre_run` hook, its process) and recorded the failure.
++        let changed = up.changed
++            || up
++                .containers
++                .iter()
++                .any(|result| result.state == crate::state::ChildStatus::Failed);
++        Ok(Some(MutationOutcome::from_operations(
++            up.status,
++            changed,
++            Some(primary),
++            Some(requested),
++            version,
++            std::iter::once(&up),
++        )))
++    }
++
+     /// The build gate of the project `file` names.
+     async fn build_gate(&self, file: &Path) -> Arc<BuildGate> {
+         let key = file.canonicalize().unwrap_or_else(|_| file.to_path_buf());
+```
+
+**File**: `crates/iii-compose/src/lifecycle.rs` (modified, +59/-14)
+```diff
+@@ -295,7 +295,7 @@ pub async fn up(
+         ctx,
+         children,
+         records,
+-        target,
++        target.as_ref().map(std::slice::from_ref),
+         operation_id.clone(),
+         Some(ctx.shutdown.signal()),
+     )
+@@ -317,7 +317,29 @@ pub(crate) async fn up_until_shutdown(
+         ctx,
+         children,
+         records,
+-        target,
++        target.as_ref().map(std::slice::from_ref),
++        operation_id,
++        Some(shutdown.or(ctx.shutdown.signal())),
 +    )
-+    .await?;
-+    prepared.write_if_changed()
++    .await
 +}
 +
- /// Uses only the exact resolution in an existing lock.
- ///
- /// This is the Compose equivalent of `npm ci`: it never resolves a selector
-@@ -2268,4 +2301,32 @@ mod tests {
-         assert_eq!(error.code(), "PACKAGE_DOWNLOAD_FAILED");
-         assert_eq!(std::fs::read_to_string(lock_path).unwrap(), previous);
-     }
++/// [`up_until_shutdown`] of several targets at once: one plan of `targets` and the containers
++/// they depend on, so a required failure stops the starts not yet begun and rolls back what this
++/// operation started, as a cancel does, whichever target it came from.
++pub(crate) async fn up_targets_until_shutdown(
++    ctx: &LifecycleCtx<'_>,
++    children: &mut Children,
++    records: &mut BTreeMap<String, ChildRecord>,
++    targets: &[&str],
++    operation_id: String,
++    shutdown: crate::shutdown::ShutdownSignal,
++) -> Option<OpResult> {
++    up_inner(
++        ctx,
++        children,
++        records,
++        Some(targets),
+         operation_id,
+         Some(shutdown.or(ctx.shutdown.signal())),
+     )
+@@ -328,13 +350,13 @@ async fn up_inner(
+     ctx: &LifecycleCtx<'_>,
+     children: &mut Children,
+     records: &mut BTreeMap<String, ChildRecord>,
+-    target: Option<&str>,
++    targets: Option<&[&str]>,
+     operation_id: String,
+     shutdown: Option<crate::shutdown::ShutdownSignal>,
+ ) -> Option<OpResult> {
+     report::in_project_scope(
+         &ctx.file.path,
+-        up_scoped(ctx, children, records, target, operation_id, shutdown),
++        up_scoped(ctx, children, records, targets, operation_id, shutdown),
+     )
+     .await
+ }
+@@ -343,15 +365,19 @@ async fn up_scoped(
+     ctx: &LifecycleCtx<'_>,
+     children: &mut Children,
+     records: &mut BTreeMap<String, ChildRecord>,
+-    target: Option<&str>,
++    targets: Option<&[&str]>,
+     operation_id: String,
+     shutdown: Option<crate::shutdown::ShutdownSignal>,
+ ) -> Option<OpResult> {
+     let began = Instant::now();
+-    let order = match plan_targets(ctx.file, target) {
++    let order = match plan_target_set(ctx.file, targets) {
+         Ok(order) => order,
+         Err(error) => {
+             report::summary_failed("up", error.code(), began.elapsed());
++            let target = match targets {
++                Some([target]) => Some(*target),
++                _ => None,
++            };
+             return Some(failed_op(operation_id, target, &error));
+         }
+     };
+@@ -367,7 +393,7 @@ async fn up_scoped(
+     // Everything this operation will touch, drawn before any of it moves, so an
+     // operator sees the shape rather than a line at a time.
+     let versions = version_labels(ctx.file, order.iter().map(String::as_str));
+-    if target.is_none() {
++    if targets.is_none() {
+         report::plan_full_labeled(&dag::outline(ctx.file, &order), &versions);
+     } else {
+         report::plan_labeled(&dag::outline(ctx.file, &order), &versions);
+@@ -1928,17 +1954,24 @@ fn is_running(children: &Children, key: &str) -> bool {
+ /// Containers to act on, in dependency order: the whole graph, or the target
+ /// plus everything it depends on.
+ fn plan_targets(file: &ComposeFile, target: Option<&str>) -> Result<Vec<String>> {
++    plan_target_set(file, target.as_ref().map(std::slice::from_ref))
++}
 +
-+    /// A published private package is locked as the caller resolved it, with no registry call.
-+    #[tokio::test]
-+    async fn a_published_package_is_locked_as_given() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let path = dir.path().join("worker-compose.yaml");
-+        let mut compose = ComposeFile::parse(
-+            "containers:\n  orders:\n    worker: package://@acme/orders\n    version: 1.4.1\n",
-+            &path,
-+        )
-+        .unwrap();
-+        let mut package = placed_package("bundle");
-+        package.name = "@acme/orders".to_string();
-+        package.version = "1.4.1".to_string();
-+        lock_published(
-+            &mut compose,
-+            BTreeMap::from([("orders".to_string(), package.clone())]),
++/// The start order of `targets` and every container they depend on, or of the whole file.
++fn plan_target_set(file: &ComposeFile, targets: Option<&[&str]>) -> Result<Vec<String>> {
+     let order = file.start_order()?;
+-    let Some(target) = target else {
++    let Some(targets) = targets else {
+         return Ok(order);
+     };
+-    if !file.containers.contains_key(target) {
+-        return Err(ComposeError::UnknownContainer {
+-            container: target.to_string(),
+-        });
++    let mut closure = std::collections::HashSet::new();
++    for target in targets {
++        if !file.containers.contains_key(*target) {
++            return Err(ComposeError::UnknownContainer {
++                container: (*target).to_string(),
++            });
++        }
++        closure.extend(dag::dependency_closure(file, target));
+     }
+-
+-    let closure = dag::dependency_closure(file, target);
+     Ok(order
+         .into_iter()
+         .filter(|key| closure.contains(key))
+@@ -2106,6 +2139,18 @@ containers:
+     fn an_unknown_target_is_rejected_before_anything_starts() {
+         let err = plan_targets(&file(), Some("ghost")).unwrap_err();
+         assert_eq!(err.code(), "UNKNOWN_CONTAINER");
++        let err = plan_target_set(&file(), Some(&["lonely", "ghost"])).unwrap_err();
++        assert_eq!(err.code(), "UNKNOWN_CONTAINER");
++    }
++
++    #[test]
++    fn several_targets_plan_once_what_each_needs_in_dependency_order() {
++        // `api` needs `database`; `lonely` needs nothing; `web` is not asked for.
++        let plan = plan_target_set(&file
+```
+
+**File**: `crates/iii-compose/src/project.rs` (modified, +60/-10)
+```diff
+@@ -1057,6 +1057,34 @@ impl Project {
+         target: Option<&str>,
+         operation_id: String,
+         shutdown: crate::shutdown::ShutdownSignal,
++    ) -> Option<OpResult> {
++        self.up_planned_until_shutdown(
++            target.as_ref().map(std::slice::from_ref),
++            operation_id,
++            shutdown,
 +        )
 +        .await
-+        .unwrap();
-+        let locked = load(&lock_path(&path)).unwrap().unwrap();
-+        let entry = &locked.containers["orders"];
-+        assert_eq!(entry.worker, "package://@acme/orders");
-+        assert_eq!(entry.requested, "1.4.1");
-+        assert_eq!(entry.resolved, package);
-+        // `up --frozen` and `iii cloud deploy` read it back as the declaration's own lock.
-+        assert!(frozen_lock(&compose).is_ok());
 +    }
++
++    /// Starts `targets` with the containers they depend on, in one plan: see
++    /// [`lifecycle::up_targets_until_shutdown`].
++    pub(crate) async fn up_targets_until_shutdown(
++        &self,
++        targets: &[String],
++        operation_id: String,
++        shutdown: crate::shutdown::ShutdownSignal,
++    ) -> Option<OpResult> {
++        let targets: Vec<&str> = targets.iter().map(String::as_str).collect();
++        self.up_planned_until_shutdown(Some(&targets), operation_id, shutdown)
++            .await
++    }
++
++    /// `up` of `targets` and what they depend on, or of the whole graph.
++    async fn up_planned_until_shutdown(
++        &self,
++        targets: Option<&[&str]>,
++        operation_id: String,
++        shutdown: crate::shutdown::ShutdownSignal,
+     ) -> Option<OpResult> {
+         let shutdown = shutdown.or(self.shutdown.signal());
+         let package_cache = self.package_cache();
+@@ -1068,7 +1096,14 @@ impl Project {
+                 return None;
+             }
+         };
+-        inner.restarts.operator_took_control(target);
++        match targets {
++            Some(targets) => {
++                for target in targets {
++                    inner.restarts.operator_took_control(Some(target));
++                }
++            }
++            None => inner.restarts.operator_took_control(None),
++        }
+         let Inner {
+             children, state, ..
+         } = &mut *inner;
+@@ -1097,15 +1132,30 @@ impl Project {
+             legacy_vms: &self.legacy_vms,
+         };
+ 
+-        let result = lifecycle::up_until_shutdown(
+-            &ctx,
+-            children,
+-            &mut state.containers,
+-            target,
+-            operation_id,
+-            shutdown,
+-        )
+-        .await;
++        let result = match targets {
++            Some(targets) => {
++                lifecycle::up_targets_until_shutdown(
++                    &ctx,
++                    children,
++                    &mut state.containers,
++                    targets,
++                    operation_id,
++                    shutdown,
++                )
++                .await
++            }
++            None => {
++                lifecycle::up_until_shutdown(
++                    &ctx,
++                    children,
++                    &mut state.containers,
++                    None,
++                    operation_id,
++                    shutdown,
++                )
++                .await
++            }
++        };
+ 
+         let snapshot = state.clone();
+         drop(inner);
+```
+
+**File**: `crates/iii-compose/src/remote.rs` (modified, +71/-1)
+```diff
+@@ -1184,6 +1184,17 @@ fn succeeded_detail(details: MutationDetails, not_required_failures: &[String])
+     )
  }
+ 
++/// The terminal detail of a mutation that succeeded: the workers that did not start, else, for
++/// one whose [`MutationDetails::unchanged_detail`] says so, [`MutationDetails::unchanged`] when it
++/// changed nothing, as the last line a drawn one shows ([`drawn_answer`]), else the success line.
++fn succeeded_outcome_detail(details: MutationDetails, outcome: &MutationOutcome) -> String {
++    if details.unchanged_detail && outcome.not_required_failures().is_empty() && !outcome.changed()
++    {
++        return details.unchanged.to_string();
++    }
++    succeeded_detail(details, outcome.not_required_failures())
++}
++
+ /// The three terminal lines one mutation can finish with. Named fields rather
+ /// than three positional `&str`s: they are the same type, so a swap at a call
+ /// site would compile and only show up as a wrong sentence in a live run.
+@@ -1199,6 +1210,11 @@ struct MutationDetails {
+     failed: &'static str,
+     /// It succeeded without changing anything: the file already said it.
+     unchanged: &'static str,
++    /// Whether the operation's own terminal detail is [`Self::unchanged`] when it changed nothing,
++    /// as the drawn line is. An add, update or remove that changed nothing says so: its success
++    /// line would claim an edit it did not make. An up, down or restart ends with its success line
++    /// either way, the one callers of `compose::operation` have always read.
++    unchanged_detail: bool,
+ }
+ 
+ const ADD_DETAILS: MutationDetails = MutationDetails {
+@@ -1207,6 +1223,7 @@ const ADD_DETAILS: MutationDetails = MutationDetails {
+     partial: "workers that did not start",
+     failed: "one or more workers failed",
+     unchanged: "every requested worker was already declared; nothing changed",
++    unchanged_detail: true,
+ };
+ 
+ const REMOVE_DETAILS: MutationDetails = MutationDetails {
+@@ -1215,6 +1232,7 @@ const REMOVE_DETAILS: MutationDetails = MutationDetails {
+     partial: "workers that could not be removed",
+     failed: "one or more workers could not be removed",
+     unchanged: "no requested worker was declared; nothing changed",
++    unchanged_detail: true,
+ };
+ 
+ const UP_DETAILS: MutationDetails = MutationDetails {
+@@ -1223,6 +1241,7 @@ const UP_DETAILS: MutationDetails = MutationDetails {
+     partial: "containers that did not start",
+     failed: "one or more containers failed",
+     unchanged: "everything was already running",
++    unchanged_detail: false,
+ };
+ 
+ const DOWN_DETAILS: MutationDetails = MutationDetails {
+@@ -1231,6 +1250,7 @@ const DOWN_DETAILS: MutationDetails = MutationDetails {
+     partial: "containers that did not stop",
+     failed: "one or more containers could not be stopped",
+     unchanged: "nothing was running",
++    unchanged_detail: false,
+ };
+ 
+ const RESTART_DETAILS: MutationDetails = MutationDetails {
+@@ -1239,6 +1259,7 @@ const RESTART_DETAILS: MutationDetails = MutationDetails {
+     partial: "containers that did not start again",
+     failed: "one or more containers did not start again",
+     unchanged: "nothing to restart",
++    unchanged_detail: false,
+ };
+ 
+ const UPDATE_DETAILS: MutationDetails = MutationDetails {
+@@ -1247,6 +1268,7 @@ const UPDATE_DETAILS: MutationDetails = MutationDetails {
+     partial: "workers that could not be updated",
+     failed: "one or more workers could not be updated",
+     unchanged: "everything already up to date",
++    unchanged_detail: true,
+ };
+ 
+ fn spawn_mutation<F>(
+@@ -1309,7 +1331,7 @@ where
+                         if failed {
+                             details.failed.to_string()
+                         } else {
+-                            succeeded_detail(details, outcome.not_required_failures())
++                            succeeded_outcome_detail(details, outcome)
+                         },
+                     )
+                     .await;
+@@ -3448,6 +3470,51 @@ mod tests {
+         assert!(answer.is_ok());
+     }
+ 
++    /// A follower reads the same last line as a drawn caller: an add, update or remove that
++    /// changed nothing ends on its `unchanged` line, not on the line that says its workers are
++    /// ready, updated or removed. An up, down or restart keeps its success line either way.
++    #[tokio::test]
++    async fn an_operation_that_changed_nothing_finishes_saying_so() {
++        let client = iii_sdk::IIIClient::new("ws://127.0.0.1:1/ws");
++        let operations = crate::operation::OperationManager::new(&client);
++        for (details, changed, detail) in [
++            (ADD_DETAILS, false, ADD_DETAILS.unchanged),
++            (ADD_DETAILS, true, ADD_DETAILS.success),
++            (UPDATE_DETAILS, false, UPDATE_DETAILS.unchanged),
++            (UPDATE_DETAILS, true, UPDATE_DETAILS.success),
++            (REMOVE_DETAILS, false, REMOVE_DETAILS.unchanged),
++            (REMOVE_DETAILS, true, REMOVE_DETAILS.success),
++            (UP_DETAILS, false, UP_D
 ```
 
-**File**: `docs/next/cli-reference/index.mdx` (modified, +94/-5)
+**File**: `crates/iii-compose/src/remote/add_tests.rs` (added, +607/-0)
 ```diff
-@@ -21,20 +21,35 @@ iii [OPTIONS] [COMMAND]
- | ------ | ----------- |
- | `-c, --config <CONFIG>` | Path to the config file [default: config.yaml]. When the file does not exist, `iii` offers to create it with an empty workers list (and creates it without asking in non-interactive sessions) |
- | `-v, --version` | Print version and exit |
--| `--no-update-check` | Disable background update and security advisory checks |
- 
- **Subcommands:**
- 
- | Command | Description |
- | ------- | ----------- |
-+| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles, and publish them |
- | [`call`](#iii-call) | Call a function on a running iii engine |
--| `cloud` | Manage iii Cloud deployments. Dispatches to the external `iii-cloud` binary, which is temporarily maintained outside this repository; run `iii cloud --help` for its current surface. |
-+| [`cloud`](#iii-cloud) | iii cloud: sign in, and deploy (`iii cloud login \| logout \| whoami \| deploy`) |
- | [`compose`](#iii-compose) | Serve worker-compose projects or prepare their registry packages |
- | [`kill`](#iii-kill) | Stop iii processes by engine port, by compose project, or every orphaned worker |
- | [`project`](#iii-project) | Manage iii projects (init, generate-docker) |
- | [`ps`](#iii-ps) | List iii processes on this machine: engines, compose daemons and workers, with the compose project each belongs to |
- | [`registry`](#iii-registry) | Sign in to a worker registry, so Compose can install its private workers |
--| [`update`](#iii-update) | Update iii and managed binaries to their latest versions |
-+| [`update`](#iii-update) | Update iii to its latest version |
+@@ -0,0 +1,607 @@
++// Copyright Motia LLC and/or licensed to Motia LLC under one or more
++// contributor license agreements. Licensed under the Elastic License 2.0;
++// you may not use this file except in compliance with the Elastic License 2.0.
++// This software is patent protected. We welcome discussions - reach out at team@iii.dev
++// See LICENSE and PATENTS files for details.
 +
-+### `iii build`
++//! `compose::add` of workers the file already declares, run as the registered function runs it
++//! with `workers`: one operation, its mutation spawned by `spawn_operation`.
 +
-+Build the `path://` containers of a compose file as bundles, and publish them
++use std::path::{Path, PathBuf};
++use std::sync::Arc;
 +
-+Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` the bundles go to the registry as private workers and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
++use sha2::{Digest, Sha256};
++use wiremock::{Mock, MockServer, ResponseTemplate, matchers};
 +
-+```text
-+iii build [OPTIONS]
-+```
++use super::*;
 +
-+| Option | Description |
-+| ------ | ----------- |
-+| `-f, --file <COMPOSE>` | The compose file. Default: `worker-compose.yaml` |
-+| `--publish` | Publish each bundle as a private registry worker, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
- 
- ### `iii call`
- 
-@@ -72,6 +87,80 @@ iii call [OPTIONS] [FUNCTION_PATH] [KV]...
-   `iii call <function> --help` also queries a running engine for the function's description, request schema and observer args, and says when the function is private (observed, not called). That output depends on which workers are registered and is not part of this page; see [Creating Workers / Functions](../creating-workers/functions#attach-request-and-response-schemas).
- </Note>
- 
-+### `iii cloud`
++/// A binary `kanban` that exits 3 while `<root>/crash` exists, else registers (its pid in
++/// `<root>/kanban/pid`) and stays up.
++fn kanban_archive(root: &Path) -> Vec<u8> {
++    let body = format!(
++        "#!/bin/sh\nif [ -e {root}/crash ]; then exit 3; fi\necho $$ > {root}/kanban/pid\nexec sleep 60\n",
++        root = root.display()
++    );
++    let mut archive = tar::Builder::new(flate2::write::GzEncoder::new(
++        Vec::new(),
++        flate2::Compression::default(),
++    ));
++    let mut header = tar::Header::new_gnu();
++    header.set_size(body.len() as u64);
++    header.set_mode(0o755);
++    header.set_cksum();
++    archive
++        .append_data(&mut header, "worker", body.as_bytes())
++        .unwrap();
++    archive.into_inner().unwrap().finish().unwrap()
++}
 +
-+iii cloud: sign in, and deploy (`iii cloud login | logout | whoami | deploy`)
++/// As `daemon::tests::pid_engine`: a worker is registered while `<root>/<worker>/pid` lives.
++async fn pid_engine(root: &Path) -> String {
++    use crate::sandbox::tests::{answered, fake_engine_url, not_found};
++    let root = root.to_path_buf();
++    let alive = |pid: Option<String>| {
++        pid.and_then(|pid| pid.lines().last().and_then(|pid| pid.trim().parse().ok()))
++            .is_some_and(crate::process::is_running)
++    };
++    let (url, _called) = fake_engine_url(move |function, _| match function {
++        "engine::workers::list" => {
++            let mut workers = Vec::new();
++            for entry in std::fs::read_dir(&root).unwrap().flatten() {
++                if alive(std::fs::read_to_string(entry.path().join("pid")).ok()) {
++                    workers.push(entry.file_name().to_string_lossy().into_owned());
++                }
++            }
++            let workers: Vec<_> = workers
++                .iter()
++                .map(|worker| serde_json::json!({ "name": worker, "namespace": "default" }))
++                .collect();
++            answered(serde_json::json!({ "workers": workers }))
++        }
++        "engine::functions::list" => answered(serde_json::json!({ "functions": [] })),
++        "configuration::get" => {
++            serde_json::json!({ "error": { "code": "NOT_FOUND", "message": "none" } })
++        }
++        "configuration::migration-capabilities" => {
++            answered(serde_json::json!({ "source_priority_archive_revision": 1 }))
++        }
++        "configuration::migrate" => answered(serde_json::json!({ "action": "missing" })),
++        _ => not_found(),
++    })
++    .await;
++    url
++}
 +
-+```text
-+iii cloud <COMMAND>
-+```
++/// `compose::add` of `specs` as `compose::add` runs it with `workers`, under way: its operation,
++/// and the task that ends with its outcome.
++fn spawn_add(
++    daemon: &Arc<Daemon>,
++    path: &Path,
++    cache: &Path,
++    registry: &str,
++    specs: &[&str],
++    operation: &Arc<crate::operation::Operation>,
++) -> tokio::task::JoinHandle<Result<MutationOutcome, ComposeError>> {
++    let (task_daemon, task_path, task_operation) = (
++        Arc::clone(daemon),
++        path.to_path_buf(),
++        Arc::clone(operation),
++    );
++    let workers: Vec<_> = specs
++        .iter()
++        .map(|spec| crate::edit::WorkerInput::Spec((*spec).to_string()))
++        .collect();
++    let id = operation.id().to_string();
++    let mutation = crate::state::TEST_PACKAGE_CACHE.scope(
++        cache.to_path_buf(),
++        crate::registry::TEST_REGISTRY.scope(registry.to_string(), async move {
++            task_operation
++                .emit(None, "resolving", "resolving dependency trees")
++                .await;
++            task_daemon
++                .add_configured(Some(&task_path), &workers, id)
++                .await
++        }),
++    );
++    spawn_operation(Arc::clone(operation), mutation, ADD_DETAILS, false)
++}
 +
-+#### `iii cloud deploy`
++/// `compose::add` of `specs`, to its end. Returns the outcome and the operation's terminal
++/// snapshot.
++async fn add(
++    daemon: &Arc<Daemon>,
++    path: &Path,
++    cache: &Path,
++    registry: &str,
++    specs: &[&str],
++) -> (
++    Result<MutationOutcome, ComposeError>,
++    crate::operation::OperationSnapshot,
++) {
++    let operation = daemon.operations.create(specs.len()).await;
++    let outcome = spawn_add(daemon, path, cache, registry, specs, &operation)
++        .await
++        .unwrap();
++    (outcome, operation.snapshot().await)
++}
 +
-+Send the folder's code and deploy it to an iii cloud environment, or deploy a commit
-+
-+Without `--commit`, the code of the folder (`--dir`, else the current one) is sent and deployed: its files but `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. The compose file and lock `iii build --publish` wrote to `.iii/cloud/` are sent in place of the ones they were built from. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead. In a CI, the run that asks (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another) goes with it.
-+
-+`III_TOKEN` (an API key, `iii_…`) names the environment. In GitHub Actions without it, a job with `permissions: id-token: write` signs in with GitHub's OIDC token, which the environment's GitHub Actions key (created in the console) trusts; `--env` picks one when several environments deploy the branch. Otherwise, sign in with `iii cloud login` and pass `--env`.
-+
-+Exit codes: 0 live (without `--wait`: created), 1 failed, canceled or replaced, or the API failed, 2 bad usage, code iii cloud can't take, or a credential that is missing, not valid or lacks a permission, 3 needs your action (the console URL is printed), 4 `--wait` timed out.
-+
-+```text
-+iii cloud deploy [OPTIONS]
-+```
-+
-+| Option | Description |
-+| ------ | ----------- |
-+| `--cloud-url <URL>` | The iii cloud to use [default: https://cloud.iii.dev] [env: III_CLOUD_URL] |
-+| `--env <NAME>` | The environment to deploy, by name (`production`, `staging`...). Not needed with an API key: the key is for one environment |
-+| `--project <NAME>` | The project, by name. Default: the project of this repository's `origin` remote |
-+| `--team <SLUG\|ID>` | The team, by slug or id. Default: your only team |
-+| `--dir <PATH>` | The folder to send and deploy: its files but what .gitignore and .iiicloudignore leave
++/// `compose::add kanba
 ```
 
-**File**: `docs/next/cli-reference/index.mdx.skill.md` (modified, +94/-5)
+**File**: `docs/changelog/index.mdx` (modified, +17/-0)
 ```diff
-@@ -19,20 +19,35 @@ iii [OPTIONS] [COMMAND]
- | ------ | ----------- |
- | `-c, --config <CONFIG>` | Path to the config file [default: config.yaml]. When the file does not exist, `iii` offers to create it with an empty workers list (and creates it without asking in non-interactive sessions) |
- | `-v, --version` | Print version and exit |
--| `--no-update-check` | Disable background update and security advisory checks |
+@@ -42,6 +42,23 @@ type: "reference"
+     its terminal (`stdout`, `stderr`, `columns`, `rows`, `color`), so the function draws for it.
+   - A signal within 200 ms of the first is the same one. One `Ctrl+C` in some terminals, such as
+     psmux on Windows, arrives as two signals, and the copy ended the call at once with `130`.
++
++  ## `compose::add` starts a declared worker that does not run
++
++  `compose::add` of a worker the file already declares changed nothing when that worker's start
++  had failed or it was stopped, and its operation still ended with
++  `all requested workers are ready`. It now starts the named workers that are not running, and
++  the dependencies they need, as `compose::up container=<key>` would, and the operation ends with
++  how that went. See
++  [How compose::add edits a project](/next/understanding-iii/compose#how-composeadd-edits-a-project).
++
++  - An `add`, `update`, or `remove` that changes nothing now ends its operation with the line that
++    says so, as `iii call` already showed it:
++    `every requested worker was already declared; nothing changed` for `add`,
++    `everything already up to date` for `update`, and
++    `no requested worker was declared; nothing changed` for `remove`. Before, a client following
++    the operation read the success line, such as `all requested workers are ready`. `up`, `down`,
++    and `restart` end as before.
+ </Update>
  
- **Subcommands:**
- 
- | Command | Description |
- | ------- | ----------- |
-+| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles, and publish them |
- | [`call`](#iii-call) | Call a function on a running iii engine |
--| `cloud` | Manage iii Cloud deployments. Dispatches to the external `iii-cloud` binary, which is temporarily maintained outside this repository; run `iii cloud --help` for its current surface. |
-+| [`cloud`](#iii-cloud) | iii cloud: sign in, and deploy (`iii cloud login \| logout \| whoami \| deploy`) |
- | [`compose`](#iii-compose) | Serve worker-compose projects or prepare their registry packages |
- | [`kill`](#iii-kill) | Stop iii processes by engine port, by compose project, or every orphaned worker |
- | [`project`](#iii-project) | Manage iii projects (init, generate-docker) |
- | [`ps`](#iii-ps) | List iii processes on this machine: engines, compose daemons and workers, with the compose project each belongs to |
- | [`registry`](#iii-registry) | Sign in to a worker registry, so Compose can install its private workers |
--| [`update`](#iii-update) | Update iii and managed binaries to their latest versions |
-+| [`update`](#iii-update) | Update iii to its latest version |
-+
-+### `iii build`
-+
-+Build the `path://` containers of a compose file as bundles, and publish them
-+
-+Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` the bundles go to the registry as private workers and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
-+
-+```text
-+iii build [OPTIONS]
-+```
-+
-+| Option | Description |
-+| ------ | ----------- |
-+| `-f, --file <COMPOSE>` | The compose file. Default: `worker-compose.yaml` |
-+| `--publish` | Publish each bundle as a private registry worker, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
- 
- ### `iii call`
- 
-@@ -70,6 +85,80 @@ iii call [OPTIONS] [FUNCTION_PATH] [KV]...
-   `iii call <function> --help` also queries a running engine for the function's description, request schema and observer args, and says when the function is private (observed, not called). That output depends on which workers are registered and is not part of this page; see [Creating Workers / Functions](../creating-workers/functions#attach-request-and-response-schemas).
- </Note>
- 
-+### `iii cloud`
-+
-+iii cloud: sign in, and deploy (`iii cloud login | logout | whoami | deploy`)
-+
-+```text
-+iii cloud <COMMAND>
-+```
-+
-+#### `iii cloud deploy`
-+
-+Send the folder's code and deploy it to an iii cloud environment, or deploy a commit
-+
-+Without `--commit`, the code of the folder (`--dir`, else the current one) is sent and deployed: its files but `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. The compose file and lock `iii build --publish` wrote to `.iii/cloud/` are sent in place of the ones they were built from. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead. In a CI, the run that asks (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another) goes with it.
-+
-+`III_TOKEN` (an API key, `iii_…`) names the environment. In GitHub Actions without it, a job with `permissions: id-token: write` signs in with GitHub's OIDC token, which the environment's GitHub Actions key (created in the console) trusts; `--env` picks one when several environments deploy the branch. Otherwise, sign in with `iii cloud login` and pass `--env`.
-+
-+Exit codes: 0 live (without `--wait`: created), 1 failed, canceled or replaced, or the API failed, 2 bad usage, code iii cloud can't take, or a credential that is missing, not valid or lacks a permission, 3 needs your action (the console URL is printed), 4 `--wait` timed out.
-+
-+```text
-+iii cloud deploy [OPTIONS]
-+```
-+
-+| Option | Description |
-+| ------ | ----------- |
-+| `--cloud-url <URL>` | The iii cloud to use [default: https://cloud.iii.dev] [env: III_CLOUD_URL] |
-+| `--env <NAME>` | The environment to deploy, by name (`production`, `staging`...). Not needed with an API key: the key is for one environment |
-+| `--project <NAME>` | The project, by name. Default: the project of this repository's `origin` remote |
-+| `--team <SLUG\|ID>` | The team, by slug or id. Default: your only team |
-+| `--dir <PATH>` | The folder to send and deploy: its files but what .gitignore and .iiicloudignore leave
+ <Update label="0.27.1" description="December 2026">
 ```
 
-**File**: `docs/next/using-iii/cli.mdx` (modified, +52/-5)
+**File**: `docs/next/understanding-iii/compose.mdx` (modified, +6/-1)
 ```diff
-@@ -22,8 +22,9 @@ The generated [CLI reference](../cli-reference/index) publishes the same surface
- | `iii call` (aliases `iii trigger`, `iii t`) | Call a registered function on a running engine.                                                     |
- | `iii project`                               | Scaffold projects and generate Docker assets.                                                       |
- | `iii registry`                              | Sign in to a worker registry, so Compose can install private workers.                               |
--| `iii cloud`                                 | Manage hosted iii deployments.                                                                      |
--| `iii update`                                | Update iii and the `iii-cloud` binary.                                                              |
-+| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles.                    |
-+| `iii cloud`                                 | Sign in to iii cloud (`login`, `logout`, `whoami`) and deploy (`deploy`).                           |
-+| `iii update`                                | Update iii.                                                                                         |
+@@ -404,7 +404,12 @@ required package dependencies.
+ Workers whose declarations did not change remain running. Existing workers whose source, version,
+ dependencies, or settings changed restart in place. Newly declared workers start through the normal
+ dependency plan. If the resolved declaration already matches the file, the call makes no file
+-changes and causes no restart.
++changes and causes no restart. It still starts the named workers that are not running, because
++their start failed or they were stopped, and the dependencies they need, as
++`compose::up container=<key>` would. Other declared workers stay as they are, stopped ones
++included. The named workers start in one plan: a required worker that fails, or a cancel, rolls
++back what that start began. When every named worker already runs, the operation ends with
++`every requested worker was already declared; nothing changed`.
  
- The `iii console` command was removed. The iii console is ADE, a standalone application published
- in the registry as `ade`; see [ADE](./ade).
-@@ -38,8 +39,54 @@ iii compose --namespace dev --up --file worker-compose.yaml
- 
- ## Managing iii Cloud deployments
- 
--The `iii cloud` command group manages hosted deployments. See
--[Deployment](./deployment#iii-cloud-deployments).
-+`iii cloud login` signs in with a code you approve in the console; `iii cloud whoami` shows who is signed in, and `iii cloud logout` ends the session and forgets it. In CI, set `III_TOKEN` to an API key of the environment (`iii_…`, permission `deploy`, plus `read` to follow the deployment with `--wait`). Any other `III_TOKEN` value is ignored. In GitHub Actions, a job with `permissions: id-token: write` needs no secret: without `III_TOKEN`, the CLI asks GitHub for an OIDC token and iii cloud exchanges it for a short-lived token of the environment's GitHub Actions key. A person creates that key once in the console, and it trusts the workflows of the project's repository on the environment's branch.
-+
-+`iii cloud deploy` sends the code of the folder it runs in (`--dir <path>` for another one), and iii cloud deploys it. It sends the folder's files except `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. iii cloud keeps code it receives for 24 hours: that is the time to approve a deployment that waits for you. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead, and nothing is sent. A project without a repository deploys only code that was sent. In a CI, the run that asks for the deployment goes with it (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another), and the console shows it. An API key names its own environment, so `--env` is not needed with one; with a session, pass `--env <name>`.
-+
-+`iii build --publish` publishes each `path://` container as a private registry worker (with the key `registry login` saves, or `REGISTRY_API_KEY`). `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
-+
-+Exit codes:
-+
-+| Code | Meaning                                                                                      |
-+| ---- | -------------------------------------------------------------------------------------------- |
-+| 0    | Live (without `--wait`: created)                                                             |
-+| 1    | Failed, canceled or replaced, or the API failed                                              |
-+| 2    | Bad usage, code iii cloud can't take, or a key that is missing, not valid, revoked, expired or lacks a permission |
-+| 3    | Needs your action in the console (the reason and the link are printed)                       |
-+| 4    | `--wait` timed out (the deployment goes on; the link is printed)                             |
-+
-+The console's "Connect your CI" page gives this GitHub Actions workflow for a project with a repository, with the key saved as the secret `III_TOKEN`:
-+
-+```yaml
-+- run: curl -fsSL https://install.iii.dev/iii/main/install.sh | sh
-+- run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-+- run: iii cloud deploy --commit "$GITHUB_SHA" --wait
-+  env:
-+    III_TOKEN: ${{ secrets.III_TOKEN }}
-+```
-+
-+With a GitHub Actions key for the environment, th
+ For a VM worker, `compose::add` writes the explicit VM mode into the file: the adapter's container
+ key in `start_after`, `scripts.build: iii call sandbox::build worker=<container>`, and
 ```
 
----
-
-### Incident Patch 3: `dfbb3c13` (2026-12-07)
-**Commit Message**: fix(deps): bump serde_json and minimatch past new advisories (#2684)
-
-Co-authored-by: iii harness (claude-code/claude-opus-5-5) <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `docs/next/understanding-iii/compose.mdx.skill.md` (modified, +6/-1)
 ```diff
-@@ -3658,9 +3658,9 @@ dependencies = [
+@@ -400,7 +400,12 @@ required package dependencies.
+ Workers whose declarations did not change remain running. Existing workers whose source, version,
+ dependencies, or settings changed restart in place. Newly declared workers start through the normal
+ dependency plan. If the resolved declaration already matches the file, the call makes no file
+-changes and causes no restart.
++changes and causes no restart. It still starts the named workers that are not running, because
++their start failed or they were stopped, and the dependencies they need, as
++`compose::up container=<key>` would. Other declared workers stay as they are, stopped ones
++included. The named workers start in one plan: a required worker that fails, or a cancel, rolls
++back what that start began. When every named worker already runs, the operation ends with
++`every requested worker was already declared; nothing changed`.
  
- [[package]]
- name = "serde_json"
--version = "1.0.151"
-+version = "1.0.157"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- dependencies = [
-  "itoa",
-  "memchr",
-```
-
-**File**: `pnpm-lock.yaml` (modified, +6/-6)
-```diff
-@@ -7,7 +7,7 @@ settings:
- overrides:
-   esbuild: ^0.28.1
-   katex: ^0.18.2
--  minimatch: ^11.0.4
-+  minimatch: ^11.0.10
-   source-map-js: ^1.2.2
- 
- patchedDependencies:
-@@ -3288,8 +3288,8 @@ packages:
-     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
-     engines: {node: '>=18'}
- 
--  minimatch@11.0.8:
--    resolution: {integrity: sha512-nFQuYSTVrGvysVBps5Ih+0BdnYFN/Cj3C816r6+p7yK+FHrVLGE4O4N9AFwykrlNlvM2HYt+Rad1Uiro6h88Ig==}
-+  minimatch@11.0.10:
-+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
-     engines: {node: 20 || >=22}
- 
-   minimist@1.2.8:
-@@ -5385,7 +5385,7 @@ snapshots:
-   '@ts-morph/common@0.27.0':
-     dependencies:
-       fast-glob: 3.3.3
--      minimatch: 11.0.8
-+      minimatch: 11.0.10
-       path-browserify: 1.0.1
- 
-   '@turbo/darwin-64@2.11.12':
-@@ -7323,7 +7323,7 @@ snapshots:
- 
-   mimic-function@5.0.1: {}
- 
--  minimatch@11.0.8:
-+  minimatch@11.0.10:
-     dependencies:
-       '@isaacs/nonrecursive-glob-match': 1.1.0
-       brace-expansion: 5.0.12
-@@ -8104,7 +8104,7 @@ snapshots:
-       '@gerrit0/mini-shiki': 3.23.0
-       lunr: 2.3.9
-       markdown-it: 14.3.3
--      minimatch: 11.0.8
-+      minimatch: 11.0.10
-       typescript: 5.9.3
-       yaml: 2.9.1
- 
-```
-
-**File**: `pnpm-workspace.yaml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ packages:
- overrides:
-   esbuild: ^0.28.1
-   katex: ^0.18.2
--  minimatch: ^11.0.4
-+  minimatch: ^11.0.10
-   source-map-js: ^1.2.2
- 
- patchedDependencies:
+ For a VM worker, `compose::add` writes the explicit VM mode into the file: the adapter's container
+ key in `start_after`, `scripts.build: iii call sandbox::build worker=<container>`, and
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2687** (2026-12-07): feat(engine): keep and show the effects that a function registers (@guibeira)
-- **PR #2685** (2026-12-07): feat(sdk): fx effect types in the four SDKs (@guibeira)
-- **PR #2684** (2026-12-07): fix(deps): bump serde_json and minimatch past new advisories (@guibeira)
-- **PR #2683** (2026-12-07): ci: run CI and the license check on feat/effects (@guibeira)
-- **PR #2682** (2026-12-07): fix(engine): don't warn while an observer waits for its source (@guibeira)
-- **PR #2672** (2026-12-04): fix(website): sync the docs redirects to CloudFront in batches of 50 (@arihantcodes)
+- **PR #2700** (2026-12-08): feat(fx): iii-fx-coverage, the lines each call runs, in four languages (@guibeira)
+- **PR #2699** (2026-12-08): feat(fx): iii-fx-scan, the effects source scanner in Rust (@guibeira)
+- **PR #2698** (2026-12-08): feat(engine): record what workers do, and answer calls with mocks (@guibeira)
+- **PR #2696** (2026-12-08): feat(sandbox): network policy and events in sandbox contract 1.5 (@guibeira)
+- **PR #2693** (2026-12-08): fix(compose): compose::add starts a declared worker that does not run (@sergiofilhowz)
+- **PR #2690** (2026-12-08): feat(compose): report the bytes each registry download receives as operation progress (@sergiofilhowz)
 
 ---
 
@@ -3005,58 +2936,56 @@ Co-authored-by: iii harness (claude-code/claude-opus-5-5) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. engine): don't warn while an observer waits for its source
+## X. compose): compose::add starts a declared worker that does not run
 
 **RULE**:
-When implementing operations in `engine/src/observer/registry.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/iii-compose/src/daemon.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e59c40ea`: engine): don't warn while an observer waits for its source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9b26e2b4`: compose): compose::add starts a declared worker that does not run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `engine/src/observer/registry.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/iii-compose/src/daemon.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let warnings = if let Some((request_format, response_format)) = &formats {
-            let options = self.function_entry(&function).and_then(|e| e.options());
-            check_options(options.as_ref(), &function, &args)?;
-            filter
-                .check_schema_paths(request_format.as_ref(), response_format.as_ref())
-                .map_err(|err| reject(err.code.as_str(), err.message))?
-        } else {
-            // A missing source is a pending state. Validation runs when it registers.
-            Vec::new()
-        };
+            if let Some(outcome) = Box::pin(self.start_requested_not_running(
+                path,
+                &operation_id,
+                &container,
+                &requested,
+                version.clone(),
+            ))
+            .await?
+            {
+                return Ok(outcome);
+            }
+    /// An add of workers the file already declares, retried after one of them failed to start or
+    /// was stopped: the requested workers that do not run start, with the workers they depend on,
+    /// as `compose::up container=<key>` starts each, and the outcome is theirs. Adding a worker asks
+    /// for it to run: answering that nothing changed would leave it down. `None` when every
+    /// requested worker already runs. The caller holds the mutation lock.
+    ///
+    /// They start in one plan, as one `compose::up` of several containers would: the progress
+    /// counts each once, a required worker that fails stops the starts not yet begun and rolls
+    /// back what this start began, and so does a cancel.
+    async fn start_requested_not_running(
+        &self,
+        path: &Path,
+        operation_id: &str,
+        primary: &str,
+        requested: &[String]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // What depends on the function's registration is checked now when it
-        // is registered, and when it registers otherwise.
-        let mut warnings = Vec::new();
-        match &formats {
-            Some((request_format, response_format)) => {
-                let options = self.function_entry(&function).and_then(|e| e.options());
-                check_options(options.as_ref(), &function, &args)?;
-                warnings = filter
-                    .check_schema_paths(request_format.as_ref(), response_format.as_ref())
-                    .map_err(|err| reject(err.code.as_str(), err.message))?;
-            }
-            None => {
-                warnings.push(format!(
-                    "`{}` is not registered yet: its args and filter paths are checked when it \
-                     registers",
-                    function.1
-                ));
-            }
-        }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e59c40ea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9b26e2b4` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

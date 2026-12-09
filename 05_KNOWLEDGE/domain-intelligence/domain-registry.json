@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T05:19:18.101Z",
+  "last_updated": "2026-12-09T05:29:57.084Z",
   "total_records": 3658,
   "domains": {
     "A": {
@@ -19432,8 +19432,8 @@
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "repository": "iii-hq/iii",
-      "content_hash": "b8cf05f991f51f66b058b101587d83ad78f07b85f6bdaae3b18df90921a714de",
-      "created_at": "2026-12-07T16:45:26.212Z"
+      "content_hash": "8dcc09bd9ce6cbf40b63ef6b28d88df7b4d890af149594f9ebf668a92703333c",
+      "created_at": "2026-12-09T05:29:37.709Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants",
@@ -19441,8 +19441,8 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-learnings-architecture-intelligence-iii-hq-iii-learnings-core-invaria.md",
       "repository": "iii-hq-iii-learnings",
-      "content_hash": "3275e1b82684ff56a19a37be232d7dddb9ef1c38c71e48258b3424036996f0b9",
-      "created_at": "2026-12-07T16:45:43.895Z"
+      "content_hash": "873a2a54f998e640b152c38067257694dbcde13579533785f626f73d2750cd8d",
+      "created_at": "2026-12-09T05:29:55.015Z"
     },
     "DOM-D-73A9B4FE": {
       "record_id": "DOM-D-73A9B4FE",
@@ -28921,8 +28921,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image-PE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-pe-research-knowledge-intelligence-minimaxai-minim.md",
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
-      "content_hash": "347cb6b1cf2e492619e4c50991775291c17b887d8583d301396e470370e1ba38",
-      "created_at": "2026-12-04T16:06:24.487Z"
+      "content_hash": "f3b5e9238c4e5bc32888ecf04f57bc42ccb854d4b3f642f6927f6ccfe309414f",
+      "created_at": "2026-12-09T05:29:35.502Z"
     },
     "domain_intelligence-research-knowledge-intelligence-internlm-sage-s2-1-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-internlm-sage-s2-1-flash-core-invariants",
@@ -28990,8 +28990,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-pe-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-pe-learnings-research-knowledge-intelligence-hf-mi.md",
       "repository": "hf-minimaxai-minimax-h3-image-pe-learnings",
-      "content_hash": "563e13e78573c515eb910f53efe4702876fcd7cff0eea7b520ed6e41d2f7c55f",
-      "created_at": "2026-12-04T16:06:46.759Z"
+      "content_hash": "6dbd4f555a9cf75a2bfc6f6faf2f04c9104e25de3ff2263f9a35e1c1de319c3a",
+      "created_at": "2026-12-09T05:29:56.064Z"
     },
     "DOM-D-84284456": {
       "record_id": "DOM-D-84284456",
@@ -29209,8 +29209,8 @@
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "repository": "RediSearch/RediSearch",
-      "content_hash": "6bad6b0b2e27b33cabf1d63a08cde5bceb28660b41f6709e6847dc5fb0a24fa0",
-      "created_at": "2026-12-08T03:56:26.529Z"
+      "content_hash": "7449a329791a10024cf5d8410fa49d5ca1e87a0b558dc70b494eaa29fef62e82",
+      "created_at": "2026-12-09T05:29:50.961Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants",
@@ -37334,8 +37334,8 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-learnings-architecture-intelligence-redisearch-redisearch-.md",
       "repository": "redisearch-redisearch-learnings",
-      "content_hash": "39e486d520a09ada185f1abd62d5ec515b94922a486c71a89459209c964cdc27",
-      "created_at": "2026-12-06T23:34:04.745Z"
+      "content_hash": "ea747dc28299a3e65e2d3c8429ca38e8d617362b0cd559d686fc9b73326c1e2d",
+      "created_at": "2026-12-09T05:29:57.084Z"
     },
     "DOM-J-FBEC7580": {
       "record_id": "DOM-J-FBEC7580",
