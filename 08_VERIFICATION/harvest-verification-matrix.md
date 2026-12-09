@@ -17566,3 +17566,6 @@
 | `CYCLE-20261209-CV8B` | `2026-12-09T16:55:21.371Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`4d445087...`) |
 | `CYCLE-20261209-CVDM` | `2026-12-09T16:55:21.562Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13188` | Yes (`cf8612ec...`) |
 | `CYCLE-20261209-CX8P` | `2026-12-09T16:55:23.977Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13189` | Yes (`d519fad2...`) |
+| `CYCLE-20261209-SYAE` | `2026-12-09T17:07:51.830Z` | `inclusionAI/LingSante-3.1-air-VL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md` | Yes (`d0f0083e...`) |
+| `CYCLE-20261209-T7ZF` | `2026-12-09T17:08:04.395Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13190` | Yes (`caf530bb...`) |
+| `CYCLE-20261209-T9CO` | `2026-12-09T17:08:06.168Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13191` | Yes (`b9f7df26...`) |

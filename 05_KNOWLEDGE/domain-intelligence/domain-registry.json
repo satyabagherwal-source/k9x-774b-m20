@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T16:55:33.591Z",
+  "last_updated": "2026-12-09T17:08:16.382Z",
   "total_records": 3723,
   "domains": {
     "A": {
@@ -11089,8 +11089,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "8a3d3225a3a520fbf71c82b4ef0e907da6bb15813878d15354edff4ddfbd153f",
-      "created_at": "2026-12-09T10:42:49.964Z"
+      "content_hash": "989a632aa4b1b587ae1fbaf7cc7641462b8853dbd27905e61a71994b1e487958",
+      "created_at": "2026-12-09T17:08:06.944Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11167,8 +11167,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "35b3f8b5838b3180d7934942bb3411196aa323dcd8e0dc8847a200ffab56608d",
-      "created_at": "2026-12-08T17:06:38.908Z"
+      "content_hash": "b3fc249fd76a69097ab7da5391636a95fff9ec4f3c20f06d4149403b07957213",
+      "created_at": "2026-12-09T17:08:16.382Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -12322,8 +12322,8 @@
       "title": "Architecture Intelligence: k3s-io/k3s Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-architecture-intelligence-k3s-io-k3s-core-invariants.md",
       "repository": "k3s-io/k3s",
-      "content_hash": "b1f0a0aabc52b37da73ad72609af29d84714f326041eeb774d9f1d0ed5dfdb10",
-      "created_at": "2026-12-08T18:16:02.988Z"
+      "content_hash": "11663e3f18455bc625733f5a12c6b7373ae91c3308e72d4115b60b44f310695d",
+      "created_at": "2026-12-09T17:08:05.217Z"
     },
     "DOM-D-81EB8074": {
       "record_id": "DOM-D-81EB8074",
@@ -12433,8 +12433,8 @@
       "title": "Architecture Intelligence: k3s-io-k3s-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-learnings-architecture-intelligence-k3s-io-k3s-learnings-core-invaria.md",
       "repository": "k3s-io-k3s-learnings",
-      "content_hash": "1a931d5f63bafe631ffe52b4da4570257c61f5b06e5f350ecbcd10beb9f893db",
-      "created_at": "2026-12-08T18:16:08.194Z"
+      "content_hash": "5410cc8d9aa6c5ac0322fbfa39a99cdda920143b9a0044086b315e439a228090",
+      "created_at": "2026-12-09T17:08:14.585Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-m3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-m3-core-invariants",
@@ -45567,8 +45567,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/LingSante-3.1-air-VL Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-air-vl-research-knowledge-intelligence-inclusionai-.md",
       "repository": "inclusionAI/LingSante-3.1-air-VL",
-      "content_hash": "1dfe43870eb1c1801d9b5b9e2ad0328a665f42287331988c9d7fc70e4edbc933",
-      "created_at": "2026-12-05T01:17:34.239Z"
+      "content_hash": "7671a6b9645ca9930922613d36af752d02dee0dd14602a419d5f4ed1849fb5a3",
+      "created_at": "2026-12-09T17:07:52.226Z"
     },
     "DOM-D-51CE07E9": {
       "record_id": "DOM-D-51CE07E9",
@@ -45618,8 +45618,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-lingsante-3.1-air-vl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-air-vl-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-inclusionai-lingsante-3.1-air-vl-learnings",
-      "content_hash": "bcc6d75c1643ec00760d4bb68550a48c61384565138e9374170f43e33db23633",
-      "created_at": "2026-12-05T01:17:54.976Z"
+      "content_hash": "2cb31f4e2ac26e606236bcdd0f15b2e30c4523e4a9eb65e55262256cfba9ea94",
+      "created_at": "2026-12-09T17:08:10.943Z"
     },
     "domain_intelligence-technical-construction-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yugabyte-yugabyte-db-core-invariants",

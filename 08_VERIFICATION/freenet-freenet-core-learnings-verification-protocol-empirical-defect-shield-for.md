@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T17:06:38.347Z",
+  "timestamp": "2026-12-09T17:08:15.796Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T17:06:38.347Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T17:08:15.796Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `3c9e996f`  
+> **Source Version**: `f15a7e62`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T17:06:29.043Z  
+> **Timestamp**: 2026-12-09T17:08:04.143Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T17:06:29.035Z  
+> **Harvest Timestamp**: 2026-12-09T17:08:04.136Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3140 stars
+- **Stars / Engagement**: 3141 stars
 
 ---
 
@@ -1763,11 +1763,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6734** (2026-12-08): **ci(release): add standing workflow_dispatch cold-install E2E check**
-  *Symptoms*: Closes #6732.  ## Summary  Ports and hardens the macOS and Windows cold-install E2E workflow from closed draft #6706 into a standing `workflow_dispatch` workflow (`.github/workflows/install-e2e.yml`) and documents it in `docs/RELEASING.md` and `AGENTS.md`.  ### Changes  - **`.github/workflows/install-e2e.yml`**:   - `workflow_dispatch` inputs: `freenet_release_tag` (default `latest`, or a specific `vX.Y.Z` tag >= `v0.2.172`) and `river_desktop_version` (default `latest` resolved from `https://freenet.org/river/update/stable/manifest.json`, or an explicit `X.Y.Z`). Also triggers on `pull_request` touching `.github/workflows/install-e2e.yml`.   - Uses `permissions: contents: read`, `persist-credentials: false` on `actions/checkout@v7`, and per-run concurrency groups for manual dispatches.   - **macOS (`macos-install-e2e`)**: resolves `latest` once via redirect; downloads `Freenet.dmg` and `SHA256SUMS.txt{,.sig,.sigset}`; verifies Ed25519 `.sig` fail-closed with OpenSSL >= 3.0 against `docker/freenet-node/release-signing-key.der`, SHA-256, Apple notarization (`xcrun stapler validate`), `codesign` (pinned to Team ID `R55ZESJCXG` and `Developer ID Application: Ian CLARKE (R55ZESJCXG)`, plus hardened runtime on `.app`), and Gatekeeper `Notarized Developer ID` on both DMG and `Freenet.app`; verifies universal `x86_64` + `arm64` slices via `lipo -archs` for both `freenet-bin` and `fdev`, hybrid `.sigset` via `freenet-bin verify-release --expect release`, and exact `--version` match; 
+- **Issue #6753** (2026-12-09): **fix: bound the received packet tracker by count**
+  *Symptoms*: ## Problem  `ReceivedPacketTracker` remembers received packet ids for duplicate detection and drops them only by age (`RETAIN_TIME`, 60 s). The number of entries it holds therefore depends on the remote's packet rate, which the remote chooses. Nothing bounded the count.  ## Approach  - Hard cap of `MAX_TRACKED_PACKETS` (57,344) ids. At the cap the **oldest** entries are evicted, so a new id is always recorded and its receipt is never lost. The cost is a shorter duplicate window: a retransmission of an evicted id is processed once more, as a repeat after `RETAIN_TIME` already was. Stream fragments are idempotent in reassembly, and the receipt is queued again as for any duplicate. - The cap covers an honest sender's retransmit horizon (12 retransmits at the 500 ms `MIN_RTO` floor, about 6 s) up to ~9,500 pkt/s, several times default pacing. The value is half the usable capacity of a 131,072-bucket hashbrown table, so evict-and-insert churn never rehashes it into a larger one. The reasoning is in the constant's doc comment. - `cleanup` shrinks the storage once the tracker drains (only above `SHRINK_MIN_CAPACITY`, so small trackers don't churn allocations). - The first eviction on a connection is logged at `info!` with the remote address, then every 65,536th, so a cap hit is visible in release builds.  ## Testing  New unit tests in `received_packet_tracker.rs`: - `count_cap_bounds_both_structures`, `count_cap_evicts_oldest_keeps_newest`, `count_cap_boundary_and_age_cleanup_still_
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> I've finished reading the diff and the rule files. I'm writing up the review now.  ### Rule Review: No blocking issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md, transport.md **Files reviewed:** 4  The PR caps the received-packet tracker at `MAX_TRACKED_PACKETS` ids per connection and evicts the oldest ids when the cap is hit. It also shrinks storage after a drain and logs the first cap hit.  - **Regression tests (testing.md):** The `fix:` PR adds new `#[test]` functions. They cover:   - the cap bound   - oldest-evicted and newest-kept   - the exact-cap boundary   - age-out at the cap   - shrink after a drain   - churn at the cap   - refill after a partial shrink   - the once-only first-hit signal - **Edge cases (testing.md):** Zero, at-capacity, cap+1, a full drain and repeated calls are all covered. I found no gaps. - **Evict versus reject (code-style.md):** The tracker evicts the oldest entry instead of refusing new ids at the c
+  > ## ⚠️ Extended Benchmark Regressions Detected  Some extended benchmarks show performance regressions.  **Note**: Extended benchmarks include high-latency and packet-loss scenarios which have higher variance than standard CI benchmarks.  [View full results](https://github.com/freenet/freenet-core/actions/runs/48326583724)  [View full benchmark summary](https://github.com/freenet/freenet-core/actions/runs/48326583724)
 
-- **Issue #6732** (2026-12-08): **ci(release): add standing workflow_dispatch cold-install E2E check for macOS and Windows**
-  *Symptoms*: Add a standing `workflow_dispatch` GitHub Actions workflow (`.github/workflows/install-e2e.yml`), ported and hardened from closed draft #6706, so the release process can verify the cold new-user install paths on macOS and Windows on demand:  - **macOS**: `Freenet.dmg` (Ed25519 `SHA256SUMS.txt.sig`, SHA-256, hybrid `.sigset` via `freenet verify-release`, notarization staple, `codesign`, Gatekeeper `spctl`, cold node start, live network connection, River contract fetch, restart Peer ID persistence), `install.sh`, and River desktop DMG. - **Windows**: `freenet.exe` (SHA-256, Authenticode with timestamp and `CN=Freenet Project Inc`, hybrid `.sigset` via `freenet verify-release`, cold node start, live network connection, River contract fetch, restart Peer ID persistence), `install.ps1` + `service install/status/uninstall`, and River desktop installer + zip. - Document how and when to dispatch the workflow in `docs/RELEASING.md`.  [AI-assisted - Gemini]
+- **Issue #6751** (2026-12-09): **ci: assert shipped freenet binaries omit the testing feature**
+  *Symptoms*: ## Problem  Release CI relies on building `freenet` and `fdev` in separate Cargo invocations in `.github/workflows/cross-compile.yml` so Cargo resolver-v2 feature unification does not pull `fdev`'s `freenet/testing` dependency into the shipped `freenet` binary (the 0.2.81 telemetry blackout, #4606). Nothing verified the built binary itself, even though production code contains hundreds of `#[cfg(feature = "testing")]` / `cfg(any(test, feature = "testing"))` gates.  ## Approach  1. **Compile-time build info and static marker (`crates/core/src/lib.rs`, `crates/core/src/bin/freenet.rs`).**    - Export `TESTING_FEATURE` and `TESTING_FEATURE_MARKER` from `freenet` using mutually exclusive `#[cfg(feature = "testing")]` / `#[cfg(not(feature = "testing"))]` items (not runtime `cfg!()`) so only the active state's literal exists in the compiled binary: `FREENET_BUILD_FEATURE_TESTING=disabled` or `FREENET_BUILD_FEATURE_TESTING=enabled`.    - Add a hidden `freenet build-info` subcommand (same pattern as `verify-release` from #6564, leaving `freenet --version` and `format_version_output` untouched) that prints `version`, `git_commit`, `build_timestamp`, `testing=<bool>`, and `marker=<marker>`. Referencing the marker from `main()` keeps its bytes live across LTO, `--gc-sections`, and Mach-O `-dead_strip`.    - A compile-time `const _: () = assert!(...)` pins agreement between the `freenet` binary crate and library crate.  2. **Fail-closed checker script (`scripts/check-no-testing-feature.s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1784,1417 +1787,605 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d57d3fa5` (2026-12-08)
-**Commit Message**: fix: admit a subscribed contract before registering its downstream subscriber (#6725)
+### Incident Patch 1: `f15a7e62` (2026-12-09)
+**Commit Message**: fix(hosting): re-establish restored delegate subscriptions for hosted contracts locally (#6743)
 
-**File**: `.claude/rules/operations.md` (modified, +13/-0)
+**File**: `crates/core/src/contract/delegate_restore.rs` (modified, +368/-36)
 ```diff
-@@ -473,6 +473,19 @@ drivers. The source-scrape pin tests
- pin tests should be added if a relay driver in another op grows a
- post-forward contract-handling step.
- 
-+Exception: the SUBSCRIBE local hit (`drive_relay_subscribe`, a relay that
-+already holds the contract's state and code). It runs
-+`finalize_host_subscribe_local` BEFORE the `Subscribed` reply: one
-+contract-handler query on the relay lane, the hosting-cache admission, and,
-+for a new subscriber, the handler read in `flush_pending_broadcast_on_interest`.
-+A `Subscribed` reply must mean the requester is registered, and registration
-+requires the contract to be hosted, so admission and registration cannot
-+follow the reply. Everything else (the interest broadcast and the hosting
-+announcement, via `PendingFormation::complete`) still runs after the reply.
-+The forwarded and recovery SUBSCRIBE paths fetch, admit and register before
-+their reply for the same reason. Do not add other contract-handling work to
-+the pre-reply part of this arm.
-+
- The originator (`drive_client_get_inner`, `drive_client_put_inner`,
- etc.) and sub-op drivers must STILL cache before completing to the
- client — they validate the state for the local client, and skipping
+@@ -4,40 +4,60 @@
+ //! [`delegate_subscriptions::restore_from_storage`] puts each persisted
+ //! `(contract, delegate)` pair back into the in-memory registry, which is what
+ //! routes a contract's state changes to the delegate as `ContractNotification`s.
+-//! A LIVE subscribe also takes two more things, and a restored one must take
+-//! exactly the same two, no more:
++//! A restored pair must then take the demand a LIVE subscribe to the same
++//! contract takes. Which that is depends on whether this node already hosts
++//! the contract.
+ //!
+-//!  1. a network subscription, so updates to the contract reach this node;
+-//!  2. one `InterestManager::add_local_client` refcount, recorded in
+-//!     [`delegate_interest`] so the ordinary removal paths
+-//!     (`UnregisterDelegate`, contract removal) give it back.
++//! **Hosted with state.** The live delegate SUBSCRIBE arm (`contract.rs`, its
++//! `local_key` case) takes one `InterestManager::add_local_client` refcount
++//! and records the hold through `contract::record_delegate_demand`, with no
++//! network subscribe; the renewal sweep subscribes upstream later
++//! (`contracts_needing_renewal`, branch 2). Restore does the same, in
++//! [`establish_hosted_locally`], synchronously in [`spawn_reestablish`] before
++//! the event loop runs, so from the first eviction decision the contract
++//! ranks as local demand (#6733). Which pairs qualify, and where that test
++//! differs from the live arm's, is on [`establish_hosted_locally`]. Durable
++//! delegate subscriptions exist only on the redb backend, so nothing is
++//! restored on a sqlite-only build.
+ //!
+-//! Both come from `run_executor_subscribe`, the same entry point the live
+-//! network path uses (`contract::run_contract_op_off_loop`), which also covers
+-//! the local-hit case. The hold is recorded through
+-//! `contract::record_delegate_demand`, the same function the live paths use,
+-//! so a restored subscription also counts as local demand (`contract_in_use`,
+-//! the eviction ranking's local tier, #4669) exactly as a live one does.
+-//! Nothing here registers demand a live subscribe would not.
++//! Before #6733 every pair went through `run_executor_subscribe`, which
++//! completes locally only while the node has not joined; at the first attempt
++//! (15 s in) it has usually joined, so a hosted pair waited for a network
++//! subscribe a live one would not need, and its contract ranked as an
++//! unsubscribed copy meanwhile.
++//!
++//! **Everything else** goes through `run_executor_subscribe`, the entry point
++//! the live network path uses (`contract::run_contract_op_off_loop`), which
++//! takes the refcount, and on success records the hold through the same
++//! `record_delegate_demand`. Either way the ordinary removal paths
++//! (`UnregisterDelegate`, contract removal) give the demand back, and the
++//! contract counts as local demand (`contract_in_use`, the eviction ranking's
++//! local tier, #4669) exactly as after a live subscribe.
+ //!
+ //! # Pacing, and why there is no thundering herd
+ //!
+-//! One background task per node, and it re-establishes pairs ONE AT A TIME,
+-//! so a restart never has more than one restore subscribe in flight. It waits
+-//! [`FIRST_ATTEMPT_DELAY`] (jittered) before the first attempt so the node has
+-//! joined the ring, spaces attempts by [`BETWEEN_ATTEMPTS`], and re-establishes
+-//! at most [`MAX_REESTABLISH_PER_STARTUP`] pairs per boot, chosen round-robin
+-//! across delegates in a random order each boot (see [`select_for_reestablish`]),
+-//! so no one delegate can take the whole budget and no fixed tail is starved
+-//! boot after boot. Pairs that fail are
+-//! retried in later rounds with jittered exponential backoff, at most
+-//! [`MAX_ROUNDS`] rounds, and then left alone until the next boot. A failure
+-//! never removes the subscription: the registry entry and the persisted row
+-//! stay, so local commits still notify the delegate and the next boot tries
+-//! again.
++//! Hosted pairs take no network subscribe here, so they are all established at
++//! once and the pacing below does not apply to them. Their upstream
++//! subscriptions come from the renewal sweep at its own rate, the same budget
++//! a live local subscribe draws on (#5564).
++//!
++//! The remaining pairs go to one background task per node, which
++//! re-establishes them ONE AT A TIME, so a restart never has more than one
++//! restore subscribe in flight. It waits [`FIRST_ATTEMPT_DELAY`] (jittered)
++//! before the first attempt so the node has joined the ring, spaces attempts
++//! by [`BETWEEN_ATTEMPTS`], and re-establishes at most
++//! [`MAX_REESTABLISH_PER_STARTUP`] of them per boot, chosen round-robin across
++//! delegates in a random order each boot (see [`select_for_reestablish`]), so
++//! no one delegate can take the whole budget and no fixed tail is starved
++//! boot after boot. Pairs that fail are retried in later rounds with jittered
++//! exponential backoff, at most [`MAX_ROUNDS`] rounds, and then 
 ```
 
-**File**: `.claude/rules/ring.md` (modified, +20/-0)
+**File**: `crates/core/src/contract/handler.rs` (modified, +8/-3)
 ```diff
-@@ -601,6 +601,26 @@ shared handle_peer_interests_hashes helper):
-     downstream map is still load-bearing for UPDATE forwarding through chain
-     hops; the fix is fetch-then-register, not never-register and not
-     repair-or-drop.
-+  → admit-before-register: the downstream subscriber is registered only for a
-+    contract that is in the hosting cache. finalize_host_subscribe fetches,
-+    admits (ensure_subscribed_contract_hosted, which returns the pending
-+    formation or an UnadmittedCause: lane overload, cannot host, evicted),
-+    then registers; the registration itself re-checks hosting under the
-+    hosting-cache lock that eviction takes (add_downstream_subscriber_if_hosted),
-+    so a contract evicted since admission gains no subscriber. A refused
-+    admission registers nothing and the requester gets the fetch-failure
-+    answer, so its next renewal retries. A local-hit SUBSCRIBE requires state
-+    AND code (has_contract_for_relay treats state without code as Missing and
-+    the request routes onward). The relay GET paths register a subscribe=true
-+    requester through the same hosted-only call, after the hosting step; that
-+    check is on hosting, not code. Never add a downstream subscriber through
-+    ring.add_downstream_subscriber (test-only); pins in subscribe/tests.rs and
-+    the GET and subscribe drivers forbid it.
-+  → in_use_unhosted_contracts (router snapshot and OTLP) gauges contracts with a
-+    downstream subscriber that are not in the hosting cache, and
-+    subscribe_unadmitted_{lane_overload,cannot_host,evicted}_total count
-+    requests that ended unregistered. The gauge should read 0; a persistent
-+    non-zero value means a registration path bypassed admission.
- ```
- 
- ### Cleanup Exemptions Must Be Bounded
-```
-
-**File**: `crates/core/src/node/op_state_manager.rs` (modified, +3/-9)
-```diff
-@@ -4788,16 +4788,10 @@ mod tests {
-             holder.public().clone(),
-             false,
-         ));
--        crate::operations::subscribe::register_downstream_subscriber(
--            &op_manager,
-+        op_manager.ring.add_downstream_subscriber(
-             &key,
--            holder_addr,
--            Some(holder.public()),
--            None,
--            &crate::message::Transaction::new::<crate::operations::subscribe::SubscribeMsg>(),
--            "",
--        )
--        .await;
-+            crate::ring::interest::PeerKey::from(holder.public().clone()),
-+        );
-         assert!(
-             op_manager
-                 .build_reconcile_inputs(&key)
-```
-
-**File**: `crates/core/src/node/testing_impl.rs` (modified, +10/-0)
-```diff
-@@ -821,6 +821,16 @@ impl ControlledSimulationResult {
-             .unwrap_or(0)
-     }
- 
-+    /// Number of contracts `label`'s node had a downstream subscriber for while
-+    /// not hosting them, at the end of the run (0 is correct). `None` when the
-+    /// node never published its Ring. See
-+    /// [`Ring::in_use_unhosted_count`](crate::ring::Ring::in_use_unhosted_count).
-+    pub fn node_in_use_unhosted_count(&self, label: &NodeLabel) -> Option<u64> {
-+        self.node_rings
-+            .get(label)
-+            .map(|ring| ring.in_use_unhosted_count())
-+    }
-+
-     /// Number of active network subscription leases `label`'s node held at the
-     /// end of the run. Returns 0 if the node never published its Ring. See
-     /// [`Ring::active_subscription_count`](crate::ring::Ring::active_subscription_count).
-```
-
-**File**: `crates/core/src/operations.rs` (modified, +62/-15)
-```diff
-@@ -350,16 +350,57 @@ pub(crate) async fn admit_hosted_contract(
-     verify_code_on_rehost: bool,
-     is_relay: bool,
- ) -> AdmitHostedOutcome {
-+    let (outcome, pending) = admit_hosted_contract_deferred(
-+        op_manager,
-+        key,
-+        size_bytes,
-+        access_type,
-+        cause,
-+        origin,
-+        policy,
-+        mark_local_client,
-+        state_persisted_now,
-+        verify_code_on_rehost,
-+        is_relay,
-+    )
-+    .await;
-+    if let Some(removed) = pending {
-+        complete_host_formation(op_manager, key, removed).await;
-+    }
-+    outcome
-+}
-+
-+/// [`admit_hosted_contract`] without the final [`complete_host_formation`]:
-+/// the second value is `Some(removed)` when host formation is still to run
-+/// (the caller then calls [`complete_host_formation`] with `removed`), so a
-+/// caller that must reply first can do so before the network-bound announce.
-+#[allow(clippy::too_many_arguments)]
-+pub(crate) async fn admit_hosted_contract_deferred(
-+    op_manager: &OpManager,
-+    key: ContractKey,
-+    size_bytes: u64,
-+    access_type: crate::ring::AccessType,
-+    cause: crate::ring::HostingCause,
-+    origin: crate::ring::DemandOrigin,
-+    policy: crate::ring::AdmissionPolicy,
-+    mark_local_client: bool,
-+    state_persisted_now: bool,
-+    verify_code_on_rehost: bool,
-+    is_relay: bool,
-+) -> (AdmitHostedOutcome, Option<Vec<ContractKey>>) {
-     let access_result =
-         op_manager
-             .ring
-             .admit_contract(key, size_bytes, access_type, cause, origin, policy);
-     if !access_result.admitted {
--        return AdmitHostedOutcome {
--            admitted: false,
--            is_new: false,
--            forms_host: false,
--        };
-+        return (
-+            AdmitHostedOutcome {
-+                admitted: false,
-+                is_new: false,
-+                forms_host: false,
-+            },
-+            None,
-+        );
-     }
- 
-     if mark_local_client {
-@@ -410,17 +451,23 @@ pub(crate) async fn admit_hosted_contract(
-         && (state_persisted_now || rehost_has_code)
-         && op_manager.ring.is_hosting_contract(&key);
- 
--    if forms_host {
--        complete_host_formation(op_manager, key, removed_contracts).await;
--    } else if !removed_contracts.is_empty() {
--        broadcast_change_interests(op_manager, Vec::new(), removed_contracts).await;
--    }
-+    let pending = if forms_host {
-+        Some(removed_contracts)
-+    } else {
-+        if !removed_contracts.is_empty() {
-+            broadcast_change_interests(op_manager, Vec::new(), removed_contracts).await;
-+        }
-+        None
-+    };
- 
--    AdmitHostedOutcome {
--        admitted: true,
--        is_new: access_result.is_new,
--        forms_host,
--    }
-+    (
-+        AdmitHostedOutcome {
-+            admitted: true,
-+            is_new: access_result.is_new,
-+            forms_host,
-+        },
-+        pending,
-+    )
- }
- 
- /// Side effects of a contract becoming hosted with its state held locally
-```
-
-**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +162/-33)
-```diff
-@@ -6211,26 +6211,14 @@ where
-             );
-         }
- 
--        // Register interest for the requester (mirrors get.rs:1447-1476).
--        // register-after-state (step 10 §1a): safe to register BEFORE the cache
--        // call below because this is the local-hit arm — `local_value` is
--        // `Some`, so the contract's state is already present on disk. The
--        // phantom (contract_in_use && !state) is impossible here.
--        if subscribe {
--            crate::operations::subscribe::register_downstream_subscriber(
--                op_manager,
--                &key,
--                upstream_addr,
--                None,
--                None,
--                &incoming_tx,
--                " (relay loopback, piggybacked on GET)",
--            )
--            .await;
--        } else if let Some(pkl) = op_manager
--            .ring
--            .connection_manager
--            .get_peer_by_addr(upstream_addr)
-+        // Register interest for the requester (mirrors get.rs:1447-1476). A
-+        // `subscribe=true` requester is registered as a downstream subscriber
-+        // after the cache call below instead, only if the contract is hosted.
-+        if !subscribe
-+            && let Some(pkl) = op_manager
-+                .ring
-+                .connection_manager
-+                .get_peer_by_addr(upstream_addr)
-         {
-             let peer_key = crate::ring::interest::PeerKey::from(pkl.pub_key);
-             // Refresh-if-present, register-if-absent (#4672). A bare
-@@ -6334,6 +6322,19 @@ where
-             )
-             .await;
-         }
-+        // The subscriber is registered only for a contract this node hosts, so
-+        // it follows the cache call (which admits it).
-+        if subscribe {
-+            crate::operations::subscribe::register_downstream_subscriber_if_hosted(
-+                op_manager,
-+                &key,
-+                upstream_addr,
-+                None,
-+                &incoming_tx,
-+                " (relay loopback, piggybacked on GET)",
-+            )
-+            .await;
-+        }
-         send_result?;
-         return Ok(());
-     }
-@@ -7164,12 +7165,11 @@ where
-                 // On cache failure (put rejected / no contract code) we register
-                 // NOTHING; the chain hole heals on the requester's next renewal.
-                 if subscribe && state_present {
--                    crate::operations::subscribe::register_downstream_subscriber(
-+                    crate::operations::subscribe::register_downstream_subscriber_if_hosted(
-                         op_manager,
-                         &key,
-                         upstream_addr,
-                         None,
--                        None,
-                         &incoming_tx,
-                         " (relay, inline Found GET response)",
-                     )
-@@ -7579,12 +7579,11 @@ where
-                 //    assembly failure); the chain hole heals on the requester's
-                 //    next renewal — acceptable (D-CACHE-RET).
-                 if subscribe && state_present {
--                    crate::operations::subscribe::register_downstream_subscriber(
-+                    crate::operations::subscribe::register_downstream_subscriber_if_hosted(
-                         op_manager,
-                         &key,
-                         upstream_addr,
-                         None,
--                        None,
-                         &incoming_tx,
-                         " (relay, streamed GET response)",
-                     )
-@@ -9205,7 +9204,10 @@ mod tests {
-             "GET cache path must route admission through operations::admit_hosted_contract"
-         );
-         const OPS: &str = include_str!("../../operations.rs");
--        let admit_body = extract_fn_body(OPS, "pub(crate) async fn admit_hosted_contract(");
-+        let admit_body = code_only(extract_fn_body(
-+            OPS,
-+            "pub(crate) async fn admit_hosted_contract_deferred(",
-+        ));
-         assert!(
-             admit_body.contains("evicted_in_use_teardown"),
-             "shared admission chokepoint must consume access_result.evicted_in_use_teardown"
-@@ -9246,7 +9248,7 @@ mod tests {
-         const OPS: &str = include_str!("../../operations.rs");
-         let body = code_only(extract_fn_body(
-             OPS,
--            "pub(crate) async fn admit_hosted_contract(",
-+            "pub(crate) async fn admit_hosted_contract_deferred(",
-         ));
-         let gate = concat!(
-             "letforms_host=access_result.is_new&&(state_persisted_now||rehost_has_code)",
-@@ -9273,10 +9275,41 @@ mod tests {
-             body.contains(gate),
-             "forms_host must require is_new, held state and still hosted"
-         );
--        let call = concat!("ifforms_host{", "complete_host_formation(");
-+        // A forming host hands its formation back to the wrapper, which is the
-+        // only place that runs the shared host-formation helper.
-         assert!(
--            body
-```
-
-**File**: `crates/core/src/operations/subscribe.rs` (modified, +653/-58)
-```diff
-@@ -64,9 +64,82 @@ pub(super) const RETRY_BASE_DELAY: Duration = Duration::from_millis(50);
- /// Used when a subscription arrives before the contract has been propagated via PUT.
- pub(super) const CONTRACT_WAIT_TIMEOUT_MS: u64 = 2_000;
- 
-+/// Why a relayed SUBSCRIBE ended with no downstream subscriber registered
-+/// although this node held, or was handed, the contract. A refusal on the local
-+/// hit that the forwarded path later registers is not counted. Each cause has
-+/// its own remedy, so the router snapshot counts them separately.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub(crate) enum UnadmittedCause {
-+    /// The relay-lane contract-handler query was refused or timed out.
-+    LaneOverload,
-+    /// The stored state and code do not match, or the code is missing.
-+    CannotHost,
-+    /// The contract was evicted from the hosting cache before the
-+    /// registration completed.
-+    EvictedDuringRegistration,
-+}
-+
-+impl UnadmittedCause {
-+    /// Position in the per-cause counter arrays: `[lane overload, cannot
-+    /// host, evicted during registration]`.
-+    pub(crate) const fn index(self) -> usize {
-+        match self {
-+            Self::LaneOverload => 0,
-+            Self::CannotHost => 1,
-+            Self::EvictedDuringRegistration => 2,
-+        }
-+    }
-+}
-+
-+/// Result of [`finalize_host_subscribe`].
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub(super) enum HostFormation {
-+    /// The requester was registered and the node hosts the contract.
-+    Registered,
-+    /// The body did not arrive; nothing was registered.
-+    FetchFailed,
-+    /// The contract could not be admitted; nothing was registered.
-+    Unadmitted(UnadmittedCause),
-+}
-+
-+/// Records at most one unadmitted-subscribe cause per relayed request, when
-+/// dropped, so a request that fails on the local hit and again on the
-+/// forwarded path is counted once.
-+pub(super) struct UnadmittedRecorder<'a> {
-+    op_manager: &'a OpManager,
-+    cause: Option<UnadmittedCause>,
-+}
-+
-+impl<'a> UnadmittedRecorder<'a> {
-+    pub(super) fn new(op_manager: &'a OpManager) -> Self {
-+        Self {
-+            op_manager,
-+            cause: None,
-+        }
-+    }
-+
-+    /// Forget the noted cause: the request was registered after all.
-+    pub(super) fn clear(&mut self) {
-+        self.cause = None;
-+    }
-+
-+    /// Note the cause; the first one wins.
-+    pub(super) fn note(&mut self, cause: UnadmittedCause) {
-+        self.cause.get_or_insert(cause);
-+    }
-+}
-+
-+impl Drop for UnadmittedRecorder<'_> {
-+    fn drop(&mut self) {
-+        if let Some(cause) = self.cause {
-+            self.op_manager.ring.record_subscribe_unadmitted(cause);
-+        }
-+    }
-+}
-+
- /// Outcome of a local contract presence check in relay subscribe paths.
- pub(super) enum LocalContractWait {
--    /// Contract state is stored locally.
-+    /// Contract state and code are both stored locally.
-     Found(ContractKey),
-     /// Contract is not present locally.
-     Missing,
-@@ -75,14 +148,35 @@ pub(super) enum LocalContractWait {
-     HandlerOverloaded,
- }
- 
-+/// Whether this node holds the contract: its state AND its code. A copy
-+/// without code is not one this node can host, so it counts as `Missing`.
- pub(super) async fn has_contract_for_relay(
-     op_manager: &OpManager,
-     instance_id: ContractInstanceId,
-     originator_loopback: bool,
-+) -> Result<LocalContractWait, OpError> {
-+    local_contract_lookup(op_manager, instance_id, originator_loopback, true).await
-+}
-+
-+/// [`has_contract_for_relay`] for callers that only need the state (an inbound
-+/// `Unsubscribe` removes a registration whatever the node still stores).
-+async fn has_contract_state_for_relay(
-+    op_manager: &OpManager,
-+    instance_id: ContractInstanceId,
-+    originator_loopback: bool,
-+) -> Result<LocalContractWait, OpError> {
-+    local_contract_lookup(op_manager, instance_id, originator_loopback, false).await
-+}
-+
-+async fn local_contract_lookup(
-+    op_manager: &OpManager,
-+    instance_id: ContractInstanceId,
-+    originator_loopback: bool,
-+    require_code: bool,
- ) -> Result<LocalContractWait, OpError> {
-     let query = crate::contract::ContractHandlerEvent::GetQuery {
-         instance_id,
--        return_contract_code: false,
-+        return_contract_code: require_code,
-     };
-     let result = if originator_loopback {
-         op_manager
-@@ -103,8 +197,13 @@ pub(super) async fn has_contract_for_relay(
-     };
-     if let crate::contract::ContractHandlerEvent::GetResponse { key, response } = event {
-         match response {
--            Ok(crate::contract::StoreResponse { state: Some(_), .. }) => {
--                if let Some(key) = key {
-+            Ok(crate::contract::StoreResponse {
-+                state: Some(_),
-+                contract,
-+            }) => {
-+                if let Some(key) = key
-+                    && (contract.is_some() || !require_code)
-+                {
-                     return Ok(LocalContractWait::Found(key));
-  
-```
-
-**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +605/-97)
-```diff
-@@ -1813,6 +1813,8 @@ async fn drive_relay_subscribe(
-     // anything reads it, as the GET relay does (ANT-2026-QLQ8OSNJ). The visited
-     // bloom alone does not stop a long walk.
-     let htl = htl.min(op_manager.ring.max_hops_to_live);
-+    // Counts at most one unadmitted cause for this request when it ends.
-+    let mut unadmitted = super::UnadmittedRecorder::new(op_manager);
- 
-     tracing::info!(
-         tx = %incoming_tx,
-@@ -1840,45 +1842,71 @@ async fn drive_relay_subscribe(
-                 contract = %key,
-                 is_renewal,
-                 phase = "relay_subscribe_local_hit",
--                "SUBSCRIBE relay: fulfilled locally, sending Response"
-+                "SUBSCRIBE relay: local copy found, becoming host"
-             );
--            // Local-hit storer arm: this node hosts the contract.
--            // hop_count = max_htl - htl_we_received.
-+            // Local-hit storer arm: the node holds the state and the code, so
-+            // host formation is local. Admit and register FIRST and answer
-+            // `Subscribed` only if that succeeded, so the requester is never
-+            // told it is subscribed by a node that registered nothing; the
-+            // network-bound formation and announce run AFTER the reply (the
-+            // forward-before-handler-work rule; the work before the reply is
-+            // one contract-handler query, the local cache write, and the
-+            // handler read when the subscriber is new). A node that cannot
-+            // admit the contract treats the request as a local miss and routes
-+            // it onward below, except on lane overload, which answers
-+            // `NotFound` without forwarding like the overload arm below. The
-+            // relay driver path does not know the requester's
-+            // `TransportPublicKey`; the addr-based fallback in
-+            // `register_downstream_subscriber_if_hosted` is adequate for relay
-+            // hops.
-             let hop_count = op_manager.ring.max_hops_to_live.saturating_sub(htl);
--            // Forward-Upstream-Before-Contract-Handling-Work (Fix A / operations.md):
--            // send the Subscribed ACK upstream FIRST, THEN become a real subscribed
--            // host. `finalize_host_subscribe` registers the requester as our downstream,
--            // installs our own subscription lease, and announces hosting (register-
--            // after-state — it fetches first, a no-op here since state is present, so
--            // it can never leave a phantom). Deferring it past the send keeps any
--            // contract-handling work off the upstream critical path (uniform with the
--            // forwarded path, where the fetch can take up to CONTRACT_WAIT_TIMEOUT_MS
--            // and must not stack across a multi-hop chain). The relay driver path does
--            // not know the requester's `TransportPublicKey`; the addr-based fallback in
--            // `register_downstream_subscriber` is adequate for relay hops.
--            let send_result = relay_subscribe_send_response(
--                op_manager,
--                incoming_tx,
--                instance_id,
--                SubscribeMsgResult::Subscribed { key },
--                upstream_addr,
--                hop_count,
--            )
--            .await;
--            super::finalize_host_subscribe(
-+            let local = super::finalize_host_subscribe_local(
-                 op_manager,
-                 key,
-                 upstream_addr,
-                 Some(upstream_addr),
--                // Local hit: state is already present, so the fetch is a no-op — no
--                // directed holder needed.
--                None,
-                 originator_loopback,
-                 &incoming_tx,
-                 " (driver relay local hit)",
-             )
-             .await;
--            return send_result;
-+            match local {
-+                Ok(pending) => {
-+                    let send_result = relay_subscribe_send_response(
-+                        op_manager,
-+                        incoming_tx,
-+                        instance_id,
-+                        SubscribeMsgResult::Subscribed { key },
-+                        upstream_addr,
-+                        hop_count,
-+                    )
-+                    .await;
-+                    super::announce_local_host(op_manager, &key, pending).await;
-+                    return send_result;
-+                }
-+                Err(cause @ super::UnadmittedCause::LaneOverload) if !originator_loopback => {
-+                    unadmitted.note(cause);
-+                    return relay_subscribe_send_response(
-+                        op_manager,
-+                        incoming_tx,
-+                        instance_id,
-+                        SubscribeMsgResult::NotFound,
-+                        upstream_addr,
-+                        hop_count,
-+                    )
-+                    .await;
-+                }
-+                Err(ca
-```
-
----
-
-### Incident Patch 2: `2c6e0c20` (2026-12-08)
-**Commit Message**: fix: refuse an all-zero X25519 shared secret on intro decrypt (#6731)
-
-**File**: `.claude/rules/transport.md` (modified, +3/-0)
-```diff
-@@ -15,6 +15,9 @@ This file holds the rules, invariants and prohibitions, each with its reason. Th
- Handshake phase:
-   → USE: X25519 key exchange + ChaCha20Poly1305
-   → Keys: Ephemeral X25519 keypair per connection
-+  → Refuse a non-contributory (all-zero) X25519 shared secret when deriving
-+    a key from a peer's ephemeral key (crypto.rs `decrypt`,
-+    quic/hybrid_kx.rs), RFC 7748 6.1
- 
- Data phase:
-   → USE: AES-128-GCM for all data packets
-```
-
-**File**: `crates/core/src/transport/connection_handler/legacy_responder.rs` (modified, +21/-0)
-```diff
-@@ -242,6 +242,27 @@ mod tests {
-         ));
-     }
- 
-+    /// An intro whose ephemeral key is a small-order point gets no reply,
-+    /// even though its payload (a version and a key) is well formed.
-+    #[test]
-+    fn an_intro_with_a_small_order_ephemeral_key_gets_no_reply() {
-+        use crate::transport::crypto::contributory_tests::{
-+            intro_sealed_under_zero_key, small_order_encodings,
-+        };
-+        let gw = TransportKeypair::new();
-+        let mut plain = vec![7u8; 24];
-+        plain[..8].copy_from_slice(&version_cmp::PROTOC_VERSION);
-+        for (i, point) in small_order_encodings().iter().enumerate() {
-+            let vt = VirtualTime::new();
-+            let mut r = responder(&vt);
-+            let intro = intro_sealed_under_zero_key(point, &plain);
-+            assert!(
-+                matches!(r.respond(&gw.secret, &intro), Outcome::Invalid),
-+                "encoding {i} must get no reply"
-+            );
-+        }
-+    }
-+
-     /// Past 20 intros a second the responder drops without decrypting. A
-     /// garbage intro is `Invalid` when it reaches the decrypt and
-     /// `RateLimited` when it does not, so the outcome shows which.
-```
-
-**File**: `crates/core/src/transport/crypto.rs` (modified, +103/-1)
-```diff
-@@ -345,8 +345,12 @@ impl TransportSecretKey {
-             .copy_from_slice(&data[PACKET_TYPE_SIZE..PACKET_TYPE_SIZE + X25519_PUBLIC_KEY_SIZE]);
-         let ephemeral_public = PublicKey::from(ephemeral_bytes);
- 
--        // Compute shared secret
-+        // Compute shared secret, refusing an all-zero result (RFC 7748
-+        // section 6.1), as the QUIC key exchange does (quic/hybrid_kx.rs).
-         let shared_secret = self.0.diffie_hellman(&ephemeral_public);
-+        if !shared_secret.was_contributory() {
-+            return Err(DecryptionError::DecryptionFailed);
-+        }
- 
-         // Use shared secret as ChaCha20Poly1305 key
-         let cipher = ChaCha20Poly1305::new(shared_secret.as_bytes().into());
-@@ -751,3 +755,101 @@ mod packet_type_tests {
-         }
-     }
- }
-+
-+#[cfg(test)]
-+pub(crate) mod contributory_tests {
-+    use super::*;
-+
-+    /// The u-coordinate encodings below 2^255 of the small-order Curve25519
-+    /// points (the list libsodium blocks): 0, 1, the two points of order 8,
-+    /// p - 1, and p and p + 1 (non-canonical encodings of 0 and 1). With any
-+    /// of them as the ephemeral key X25519 yields the all-zero shared secret,
-+    /// which RFC 7748 section 6.1 says to refuse.
-+    const SMALL_ORDER_U: [[u8; 32]; 7] = {
-+        let mut p = [[0u8; 32]; 7];
-+        // 0, then 1
-+        p[1][0] = 1;
-+        // order 8
-+        p[2] = [
-+            0xe0, 0xeb, 0x7a, 0x7c, 0x3b, 0x41, 0xb8, 0xae, 0x16, 0x56, 0xe3, 0xfa, 0xf1, 0x9f,
-+            0xc4, 0x6a, 0xda, 0x09, 0x8d, 0xeb, 0x9c, 0x32, 0xb1, 0xfd, 0x86, 0x62, 0x05, 0x16,
-+            0x5f, 0x49, 0xb8, 0x00,
-+        ];
-+        p[3] = [
-+            0x5f, 0x9c, 0x95, 0xbc, 0xa3, 0x50, 0x8c, 0x24, 0xb1, 0xd0, 0xb1, 0x55, 0x9c, 0x83,
-+            0xef, 0x5b, 0x04, 0x44, 0x5c, 0xc4, 0x58, 0x1c, 0x8e, 0x86, 0xd8, 0x22, 0x4e, 0xdd,
-+            0xd0, 0x9f, 0x11, 0x57,
-+        ];
-+        // p - 1, p, p + 1
-+        let mut i = 0;
-+        while i < 3 {
-+            let mut v = [0xffu8; 32];
-+            v[0] = 0xec + i as u8;
-+            v[31] = 0x7f;
-+            p[4 + i] = v;
-+            i += 1;
-+        }
-+        p
-+    };
-+
-+    /// Every encoding of a small-order point: each u-coordinate with bit 255
-+    /// clear and set (X25519 ignores that bit, so both reach the same point).
-+    pub(crate) fn small_order_encodings() -> Vec<[u8; 32]> {
-+        SMALL_ORDER_U
-+            .iter()
-+            .flat_map(|u| {
-+                let mut high = *u;
-+                high[31] |= 0x80;
-+                [*u, high]
-+            })
-+            .collect()
-+    }
-+
-+    /// An intro whose ephemeral key is `point`, sealed under the all-zero key
-+    /// that a small-order point produces.
-+    pub(crate) fn intro_sealed_under_zero_key(point: &[u8; 32], payload: &[u8]) -> Vec<u8> {
-+        let cipher = ChaCha20Poly1305::new(&[0u8; 32].into());
-+        let ciphertext = cipher
-+            .encrypt(&Nonce::default(), payload)
-+            .expect("encryption");
-+        let mut packet = vec![PACKET_TYPE_INTRO];
-+        packet.extend_from_slice(point);
-+        packet.extend_from_slice(&ciphertext);
-+        packet
-+    }
-+
-+    #[test]
-+    fn an_intro_with_a_small_order_ephemeral_key_is_refused() {
-+        let keypair = TransportKeypair::new();
-+        let encodings = small_order_encodings();
-+        assert_eq!(encodings.len(), 14);
-+        for (i, point) in encodings.iter().enumerate() {
-+            // The fixture really is small order: without this, a mistyped
-+            // point would also fail to decrypt (under a non-zero key) and the
-+            // assertion below would pass without the refusal.
-+            assert!(
-+                !keypair
-+                    .secret
-+                    .0
-+                    .diffie_hellman(&PublicKey::from(*point))
-+                    .was_contributory(),
-+                "encoding {i} is not a small-order point"
-+            );
-+            let packet = intro_sealed_under_zero_key(point, b"intro payload");
-+            assert_eq!(
-+                keypair.secret.decrypt(&packet),
-+                Err(DecryptionError::DecryptionFailed),
-+                "encoding {i} must not yield a usable shared secret"
-+            );
-+        }
-+    }
-+
-+    #[test]
-+    fn an_intro_from_an_honest_ephemeral_key_still_decrypts() {
-+        let keypair = TransportKeypair::new();
-+        for _ in 0..64 {
-+            let packet = keypair.public.encrypt(b"intro payload");
-+            assert_eq!(keypair.secret.decrypt(&packet).unwrap(), b"intro payload");
-+        }
-+    }
-+}
-```
-
-**File**: `crates/core/src/transport/peer_connection.rs` (modified, +3/-1)
-```diff
-@@ -1828,7 +1828,9 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-                             match self.remote_conn.transport_secret_key.decrypt(packet_data.data()) {
-                                 Ok(_decrypted_intro) => {
-                                     // Authenticated by asymmetric decryption (peer
--                                    // restart-detection path). Meter as a normal
-+                                    // restart-detection path; success means the
-+                                    // sender encrypted to our public key, it does
-+                                    // not identify the sender). Meter as a normal
-                                     // received packet — bytes still represent real
-                                     // authenticated traffic on the wire (#3999).
-                                     super::TRANSPORT_METRICS.record_packet_received(
-```
-
-**File**: `docs/architecture/transport/security.md` (modified, +1/-1)
-```diff
-@@ -58,7 +58,7 @@ Alice                                                Bob
- 
- ✅ **Authentication**
- - AEAD tags on every packet (128-bit)
--- Intro packets prove possession of private key
-+- Intro packets decrypt only under the recipient's private key; a non-contributory X25519 shared secret is refused (RFC 7748 section 6.1)
- - Failed authentication → packet dropped
- 
- ✅ **Integrity**
-```
-
----
-
-### Incident Patch 3: `b2c0f239` (2026-12-08)
-**Commit Message**: fix(connect): probe gateway version via handshake-only transient dial and close promptly (#6727)
-
-**File**: `.claude/rules/operations.md` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@ Driver entry points:
- 
- | Op | Entry points |
- |----|--------------|
--| CONNECT | `connect/op_ctx_task.rs::start_client_connect` (`ClientConnectKind::{Standard, LatticeProbe, VersionProbe, Bootstrap}`), `start_client_connect_counted`, `start_relay_connect` |
-+| CONNECT | `connect/op_ctx_task.rs::start_client_connect` (`ClientConnectKind::{Standard, LatticeProbe, Bootstrap}`), `start_client_connect_counted`, `start_relay_connect`; `connect.rs::gateway_version_probe` uses `NodeEvent::ProbeGatewayVersion` (handshake-only transient dial) |
- | GET | `get/op_ctx_task.rs::start_client_get`, `start_relay_get`, `start_sub_op_get`, `start_delegate_sub_op_get`, `start_targeted_sub_op_get`, `start_pinned_sub_op_get` |
- | PUT | `put/op_ctx_task.rs::start_client_put`, `start_relay_put`, `start_relay_put_streaming` |
- | UPDATE | `update/op_ctx_task.rs::start_client_update`, `start_relay_request_update`, `start_relay_broadcast_to`, `start_relay_request_update_streaming`, `start_relay_broadcast_to_streaming` |
-```
-
-**File**: `.config/nextest.toml` (modified, +11/-0)
-```diff
-@@ -277,6 +277,17 @@ retries = 0
- [[profile.ci.overrides]]
- filter = "binary(quic_breaker_windows)"
- retries = 0
-+
-+# #6703 short-interval gateway version probe simulations on virtual time with
-+# fixed seeds: deterministic, so retries waste runner time on real failures or
-+# hide regressions. `native_gateway_version_probes_at_short_interval_bound_evictions`
-+# runs 24 joiners through saturation plus 120 s of 10 s probing (measured 104-159 s
-+# wall-clock locally in debug builds; `gateway_version_probes_do_not_promote_into_unsaturated_gateway_ring`
-+# measured 14 s), so a 300 s period gives headroom on contended CI runners.
-+[[profile.ci.overrides]]
-+filter = "test(native_gateway_version_probes_at_short_interval_bound_evictions) | test(gateway_version_probes_do_not_promote_into_unsaturated_gateway_ring)"
-+slow-timeout = { period = "300s", terminate-after = 2 }
-+retries = 0
- # #6138 the QUIC data ramp over a 26 h virtual day: 772 s alone on nova and
- # 1536 s beside other simulations, against the profile's 1800 s cap. The
- # nightly step runs one test at a time, but give it room.
-```
-
-**File**: `crates/core/src/message.rs` (modified, +25/-0)
-```diff
-@@ -959,6 +959,25 @@ pub(crate) enum NodeEvent {
-         addr: SocketAddr,
-         done: tokio::sync::mpsc::Sender<()>,
-     },
-+    /// Open a transient transport connection to `gateway` solely to learn its
-+    /// protocol version during the transport handshake (#3677, #6703), without
-+    /// sending a `ConnectMsg::Request` or promoting the link into the ring.
-+    /// Replies on `callback` once the handshake finishes (or `Err(None)` if
-+    /// skipped or failed).
-+    ProbeGatewayVersion {
-+        gateway: PeerKeyLocation,
-+        tx: Transaction,
-+        callback: tokio::sync::mpsc::Sender<ConnectResult>,
-+    },
-+    /// Drop a non-ring gateway link opened exclusively by a periodic version
-+    /// probe (#6703), unless another caller claimed or promoted it, the gateway
-+    /// is now in the ring or has a pending ring reservation, a native upgrade
-+    /// is held, or another caller is actively dialing or awaiting replies on
-+    /// it. `done` is signalled either way.
-+    DropProbeGatewayLink {
-+        addr: SocketAddr,
-+        done: tokio::sync::mpsc::Sender<()>,
-+    },
-     /// Drop all connections (ring + transient). Used after suspend/resume
-     /// to force fresh transport reconnection to gateways.
-     DropAllConnections,
-@@ -1131,6 +1150,12 @@ impl Display for NodeEvent {
-             NodeEvent::DropStaleGatewayLink { addr, .. } => {
-                 write!(f, "DropStaleGatewayLink (from {addr})")
-             }
-+            NodeEvent::ProbeGatewayVersion { gateway, .. } => {
-+                write!(f, "ProbeGatewayVersion (to {gateway})")
-+            }
-+            NodeEvent::DropProbeGatewayLink { addr, .. } => {
-+                write!(f, "DropProbeGatewayLink (from {addr})")
-+            }
-             NodeEvent::DropAllConnections => {
-                 write!(f, "DropAllConnections")
-             }
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +77/-0)
-```diff
-@@ -2388,6 +2388,9 @@ impl P2pConnManager {
- 
-                             match peer_connection {
-                                 Some(peer_connection) => {
-+                                    // Any outbound message sent over a connection claims it
-+                                    // away from version-probe-only ownership (#6703).
-+                                    state.claim_probe_only_link(target_addr);
-                                     // Short timeout avoids head-of-line blocking: if
-                                     // the channel doesn't drain within 500ms the peer
-                                     // is congested/dead, so we drop the message and
-@@ -2751,6 +2754,7 @@ impl P2pConnManager {
-                             const SEND_TIMEOUT: std::time::Duration =
-                                 std::time::Duration::from_millis(500);
-                             if let Some(peer_connection) = ctx.connections.get(&target_addr) {
-+                                state.claim_probe_only_link(target_addr);
-                                 match tokio::time::timeout(
-                                     SEND_TIMEOUT,
-                                     peer_connection.sender.reserve(),
-@@ -2831,6 +2835,7 @@ impl P2pConnManager {
-                             const SEND_TIMEOUT: std::time::Duration =
-                                 std::time::Duration::from_millis(500);
-                             if let Some(peer_connection) = ctx.connections.get(&target_addr) {
-+                                state.claim_probe_only_link(target_addr);
-                                 match tokio::time::timeout(
-                                     SEND_TIMEOUT,
-                                     peer_connection.sender.reserve(),
-@@ -3088,7 +3093,37 @@ impl P2pConnManager {
-                                     );
-                                 }
-                             }
-+                            NodeEvent::ProbeGatewayVersion {
-+                                gateway,
-+                                tx,
-+                                callback,
-+                            } => {
-+                                ctx.probe_gateway_version(
-+                                    gateway,
-+                                    tx,
-+                                    Box::new(callback),
-+                                    &handshake_cmd_sender,
-+                                    &mut state,
-+                                )
-+                                .await?;
-+                            }
-+                            NodeEvent::DropProbeGatewayLink { addr, done } => {
-+                                ctx.drop_probe_gateway_link(
-+                                    addr,
-+                                    &mut state,
-+                                    &handshake_cmd_sender,
-+                                )
-+                                .await;
-+                                // The sender waits on this with a timeout.
-+                                if done.try_send(()).is_err() {
-+                                    tracing::debug!(
-+                                        peer_addr = %addr,
-+                                        "Probe gateway link handled after its sender stopped waiting"
-+                                    );
-+                                }
-+                            }
-                             NodeEvent::DropAllConnections => {
-+                                state.clear_probe_only_links();
-                                 let all_addrs: Vec<SocketAddr> =
-                                     ctx.connections.keys().copied().collect();
-                                 tracing::warn!(
-@@ -3689,6 +3724,8 @@ trait ConnectResultSender: Send {
-         &mut self,
-         result: crate::message::ConnectResult,
-     ) -> Pin<Box<dyn Future<Output = Result<(), ()>> + Send + '_>>;
-+
-+    fn is_closed(&self) -> bool;
- }
- 
- impl ConnectResultSender for mpsc::Sender<crate::message::ConnectResult> {
-@@ -3698,6 +3735,10 @@ impl ConnectResultSender for mpsc::Sender<crate::message::ConnectResult> {
-     ) -> Pin<Box<dyn Future<Output = Result<(), ()>> + Send + '_>> {
-         async move { self.send(result).await.map_err(|_| ()) }.boxed()
-     }
-+
-+    fn is_closed(&self) -> bool {
-+        mpsc::Sender::is_closed(self)
-+    }
- }
- 
- /// End `tx`'s driver because the peer it waits on is gone (#4313) or its
-@@ -3849,6 +3890,8 @@ async fn fail_awaiting_connection(
- ) {
-     // (2) drain both maps in lock-step.
-     let pending_txs = state.awaiting_connection_txs.remove(&peer_addr);
-+    state.probe_only_dials.remove(&peer_addr);
-+    state.awaiting_promote.remove(&peer_addr);
- 
-     // (1) fail every awaiting callback — never leave one parked.
-     if let Some(callbacks) = state.awaiting_connection.remove(&peer_addr) {
-@@ -3896,6 +3939,25 @@ struct EventListenerState {
-     awaiting_connection:
-         crate::util::DecisionHashMap<SocketAddr, Vec<Box<dyn Connect
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +217/-1)
-```diff
-@@ -506,6 +506,165 @@ impl P2pConnManager {
-         true
-     }
- 
-+    /// Open a transient transport connection to `gateway` solely to learn its
-+    /// protocol version during the transport handshake (#3677, #6703), without
-+    /// sending a `ConnectMsg::Request` or promoting the connection into either
-+    /// peer's ring.
-+    ///
-+    /// Skips dialing (and replies `Err(None)` on `callback`) when `callback` is
-+    /// already closed (caller cancelled), this node is a gateway, `gateway` has
-+    /// no socket address, the gateway is already in the ring or has a pending
-+    /// ring reservation, an open transport already exists (by address or public
-+    /// key), a native upgrade is held (`held_native`), or a dial is already in
-+    /// flight (the existing dial will run the transport handshake on its own).
-+    pub(super) async fn probe_gateway_version(
-+        &mut self,
-+        gateway: PeerKeyLocation,
-+        tx: Transaction,
-+        mut callback: Box<dyn ConnectResultSender>,
-+        handshake_commands: &HandshakeCommandSender,
-+        state: &mut EventListenerState,
-+    ) -> anyhow::Result<()> {
-+        if callback.is_closed() {
-+            tracing::debug!(%tx, "probe_gateway_version: caller already cancelled; skipping");
-+            return Ok(());
-+        }
-+        let Some(addr) = gateway.socket_addr() else {
-+            // Fresh capacity-1 channel owned solely by this caller; single send cannot block.
-+            if callback.send_result(Err(None)).await.is_err() {
-+                tracing::debug!(%tx, "probe_gateway_version: callback dropped before skip reply");
-+            }
-+            return Ok(());
-+        };
-+        let cm = &self.bridge.op_manager.ring.connection_manager;
-+        if cm.is_gateway()
-+            || cm.has_connection_or_pending(addr)
-+            || self.connections.contains_key(&addr)
-+            || self
-+                .connection_entry_by_pub_key(gateway.pub_key())
-+                .is_some()
-+            || self.held_native.contains_key(&addr)
-+            || has_in_flight_dial(state, &addr)
-+            || state.awaiting_connection_txs.contains_key(&addr)
-+        {
-+            tracing::debug!(
-+                %tx,
-+                gateway = %addr,
-+                "probe_gateway_version: gateway already connected or dial in flight; skipping"
-+            );
-+            // Fresh capacity-1 channel owned solely by this caller; single send cannot block.
-+            if callback.send_result(Err(None)).await.is_err() {
-+                tracing::debug!(
-+                    %tx,
-+                    gateway = %addr,
-+                    "probe_gateway_version: callback dropped before skip reply"
-+                );
-+            }
-+            return Ok(());
-+        }
-+        self.handle_connect_peer(
-+            gateway,
-+            callback,
-+            tx,
-+            handshake_commands,
-+            state,
-+            true,
-+            crate::transport::NatAttemptOrigin::Gateway,
-+            crate::operations::connect::native::DialTransport::Udp,
-+        )
-+        .await?;
-+        if state.awaiting_connection.contains_key(&addr) {
-+            state.probe_only_dials.insert(addr);
-+        }
-+        Ok(())
-+    }
-+
-+    /// Drop a non-ring gateway connection opened exclusively by a version probe
-+    /// (#6703), unless another caller claimed or promoted it, the gateway has
-+    /// entered the ring or has a pending ring reservation, a native upgrade is
-+    /// held, or another caller is actively dialing or awaiting replies on it.
-+    pub(super) async fn drop_probe_gateway_link(
-+        &mut self,
-+        addr: SocketAddr,
-+        state: &mut EventListenerState,
-+        handshake_cmd_sender: &HandshakeCommandSender,
-+    ) -> bool {
-+        let Some(&owned_conn_id) = state.probe_only_links.get(&addr) else {
-+            tracing::debug!(
-+                peer_addr = %addr,
-+                "Probe gateway link is not owned by a version probe - keeping it"
-+            );
-+            return false;
-+        };
-+        if self
-+            .connections
-+            .get(&addr)
-+            .is_none_or(|entry| entry.connection_id != owned_conn_id)
-+        {
-+            state.probe_only_links.remove(&addr);
-+            tracing::debug!(
-+                peer_addr = %addr,
-+                "Probe gateway link already gone or replaced - ignoring"
-+            );
-+            return false;
-+        }
-+        let ring = &self.bridge.op_manager.ring;
-+        if ring.connection_manager.has_connection_or_pending(addr) {
-+            state.probe_only_links.remove(&addr);
-+            tracing::debug!(
-+                peer_addr = %addr,
-+                "Probe gateway link is in ring or has a pending reservation - keeping it"
-+            );
-+            return false;
-+        }
-+        if has_in_flight_dial(state, &addr)
-+            || state.awaiting_connection_txs.contains_key(&addr)
-+            || self.held_native.contains_key
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +1180/-8)
-```diff
-@@ -8392,9 +8392,7 @@ fn gateway_version_probes_run_at_the_production_interval_unless_set() {
-             .all(|(interval, _)| *interval == Duration::from_secs(10)),
-         "the interval set on the network reaches every peer (interval and probes per peer: {set:?})"
-     );
--    // Measured [1, 1, 1, 7]: the maintenance loop awaits each probe's
--    // CONNECT, so one slow probe holds a peer past the interval. Every peer
--    // probes, and the network more than once per peer.
-+    // At a 10 s interval, every peer probes repeatedly in 150 s.
-     assert!(
-         set.iter().all(|(_, probes)| *probes >= 1)
-             && set.iter().map(|(_, probes)| probes).sum::<u64>() > set.len() as u64,
-@@ -8521,11 +8519,12 @@ fn joiners_behind_one_address_recover_from_saturation(
- /// At the production probe interval seeds 1 to 5 join in 70, 35, 45, 65 and
- /// 35 s with 9 to 12 evictions and at most 1 of one joiner in the CI build,
- /// and in 65, 35, 45, 65 and 95 s with 9 to 12 and at most 1 in the other.
--/// Each run takes 16 to 53 s of wall time in the CI build. Putting the 10 s
--/// interval back fails seed 5 in the CI build (33 evictions); the other seeds
--/// then evict 9 to 14 times, so the eviction bound is a coarse guard, and
--/// `gateway_version_probes_run_at_the_production_interval_unless_set` is the
--/// one that pins the interval.
-+/// Each run takes 16 to 53 s of wall time in the CI build. Prior to #6703,
-+/// putting the 10 s interval back failed seed 5 in the CI build (33 evictions)
-+/// while the other seeds evicted 9 to 14 times; #6703 fixed probe link
-+/// retention and added `native_gateway_version_probes_at_short_interval_bound_evictions`
-+/// below, while `gateway_version_probes_run_at_the_production_interval_unless_set`
-+/// still pins the default interval.
- ///
- /// These runs end once every node has a ring connection. Run on for 900 s,
- /// with every joiner still below its connection threshold and dialing, seeds
-@@ -8609,6 +8608,1179 @@ fn joiners_behind_one_address_recover_from_saturation_on_udp_gateway_joins() {
-     );
- }
- 
-+/// Native gateway joins with a short gateway version probe interval (10 s)
-+/// against a saturated transient budget (8) and a gateway whose own ring is
-+/// held full (`max_connections = 2`), followed by 120 s of sustained probing
-+/// after every peer joins (#6703).
-+///
-+/// Without #6703's fix, every non-gateway peer without a gateway ring link
-+/// holds a gateway transient slot for ~2 minutes per probe, turning short
-+/// probes into the #6626 eviction chain. With the fix, each probe drops its
-+/// non-ring gateway link as soon as it completes, keeping transient evictions
-+/// bounded even when probes fire every 10 s.
-+#[test]
-+fn native_gateway_version_probes_at_short_interval_bound_evictions() {
-+    use crate::node::testing_impl::{NodeLabel, SimNetwork};
-+    use crate::ring::PeerConnectionBackoff;
-+
-+    const NAME: &str = "one-address-saturated-native-short-probe";
-+    const SEED: u64 = 5;
-+    const NODES: usize = 24;
-+    const BUDGET: usize = 8;
-+    let allowed = join_time_budget(NODES, BUDGET);
-+    let post_join = Duration::from_secs(120);
-+
-+    let rt = tokio::runtime::Builder::new_current_thread()
-+        .enable_all()
-+        .build()
-+        .unwrap();
-+    let mut sim = rt.block_on(SimNetwork::new(NAME, 1, NODES, 7, 3, 10, 2, SEED));
-+    sim.with_start_backoff(Duration::ZERO);
-+    sim.with_transient_budget(BUDGET);
-+    sim.with_gateway_max_connections(2);
-+    sim.with_gateway_version_probe_interval(Duration::from_secs(10));
-+    sim.with_connect_backoff_base(PeerConnectionBackoff::DEFAULT_BASE_INTERVAL);
-+    sim.wait_for_join_convergence_before_ops(1.0, allowed);
-+
-+    let result = sim.run_controlled_simulation(
-+        SEED,
-+        Vec::new(),
-+        allowed + post_join + Duration::from_secs(60),
-+        post_join,
-+    );
-+    assert!(
-+        result.turmoil_result.is_ok(),
-+        "[{NAME}] simulation must complete: {:?}",
-+        result.turmoil_result.err()
-+    );
-+    assert_eq!(
-+        result.node_rings.len(),
-+        NODES + 1,
-+        "[{NAME}] every node started"
-+    );
-+
-+    let gateway = NodeLabel::gateway(NAME, 0);
-+    let gw_cm = &result
-+        .node_rings
-+        .get(&gateway)
-+        .expect("the gateway started")
-+        .connection_manager;
-+    let gw_ring_conns = gw_cm.connection_count();
-+    assert!(
-+        (1..=2).contains(&gw_ring_conns),
-+        "[{NAME}] premise: gateway ring must stay capped at max_connections=2 \
-+         (observed {gw_ring_conns} ring connections)"
-+    );
-+    let evicted = gw_cm.transient_evictions();
-+    let evicted_by_all: u64 = result
-+        .node_rings
-+        .values()
-+        .map(|ring| ring.connection_manager.transient_evictions())
-+        .sum();
-+    let most_evictions_of_one_joiner = gw_cm.max_transient_evictions_of_one_victim();
-+    let probes_total: u64 = result
-+        .node_rings
-+        .iter()
-+        .filter(|(label, _)| !label.i
-```
-
-**File**: `crates/core/src/operations/connect.rs` (modified, +165/-22)
-```diff
-@@ -2895,33 +2895,176 @@ pub(crate) fn resolve_probe_gateway_addr(
-     })
- }
- 
--/// Initiate a CONNECT to a gateway for version discovery (#3677).
-+/// Maximum time a periodic gateway version probe waits for the transient
-+/// transport handshake to complete (#6703). Exceeds `GATEWAY_JOIN_BUDGET`
-+/// (16 s) so a native-first dial that falls back to UDP completes before the
-+/// probe times out.
-+pub(crate) const GATEWAY_VERSION_PROBE_TIMEOUT: Duration = Duration::from_secs(20);
-+
-+/// Bound on waiting for the event loop to drop a version probe's transient
-+/// gateway link (#6703).
-+const PROBE_LINK_DROP_WAIT: Duration = Duration::from_secs(2);
-+
-+/// RAII guard that queues a best-effort `NodeEvent::DropProbeGatewayLink` if
-+/// [`gateway_version_probe`] is cancelled while awaiting the dial callback.
-+struct ProbeLinkCleanupGuard<'a> {
-+    op_manager: &'a OpManager,
-+    gateway_addr: SocketAddr,
-+    armed: bool,
-+}
-+
-+impl Drop for ProbeLinkCleanupGuard<'_> {
-+    fn drop(&mut self) {
-+        if self.armed
-+            && !self
-+                .op_manager
-+                .ring
-+                .connection_manager
-+                .has_connection_or_pending(self.gateway_addr)
-+        {
-+            let (done, _rx) = tokio::sync::mpsc::channel(1);
-+            if let Err(e) = self
-+                .op_manager
-+                .try_notify_node_event(NodeEvent::DropProbeGatewayLink {
-+                    addr: self.gateway_addr,
-+                    done,
-+                })
-+            {
-+                tracing::debug!(
-+                    gateway = %self.gateway_addr,
-+                    error = %e,
-+                    "gateway version probe: could not queue link drop on cancellation"
-+                );
-+            }
-+        }
-+    }
-+}
-+
-+/// Release a non-ring gateway link opened for a periodic version probe (#6703),
-+/// so the gateway does not hold a transient slot until the zombie sweep. Never
-+/// drops a ring connection, a pending ring reservation, or a link with another
-+/// active dial or transaction (checked on the event loop).
-+async fn drop_probe_gateway_link(
-+    op_manager: &OpManager,
-+    tx: Transaction,
-+    gateway_addr: SocketAddr,
-+) {
-+    if op_manager
-+        .ring
-+        .connection_manager
-+        .has_connection_or_pending(gateway_addr)
-+    {
-+        return;
-+    }
-+    let (done, mut dropped) = tokio::sync::mpsc::channel(1);
-+    if let Err(e) = op_manager.try_notify_node_event(NodeEvent::DropProbeGatewayLink {
-+        addr: gateway_addr,
-+        done,
-+    }) {
-+        tracing::debug!(
-+            %tx,
-+            gateway = %gateway_addr,
-+            error = %e,
-+            "gateway version probe: could not queue drop of probe gateway link"
-+        );
-+        return;
-+    }
-+    if tokio::time::timeout(PROBE_LINK_DROP_WAIT, dropped.recv())
-+        .await
-+        .is_err()
-+    {
-+        tracing::debug!(
-+            %tx,
-+            gateway = %gateway_addr,
-+            "gateway version probe: probe gateway link drop not confirmed in time; continuing"
-+        );
-+    }
-+}
-+
-+/// Probe a gateway for its protocol version via a handshake-only transient
-+/// transport dial (#3677, #6703).
-+///
-+/// Both QUIC-native (`Hello` exchange, via `report_peer_version()` /
-+/// `signal_urgent_update()`, or `signal_version_mismatch()` on
-+/// `VersionIncompatible`) and legacy UDP (`AckConnectionV2` via
-+/// `report_peer_version()`, or `SymmetricMessage::ack_error` via
-+/// `signal_version_mismatch()`) exchange version info during the transport
-+/// handshake before any application message is sent. Probing at the transport
-+/// layer skips `ConnectMsg::Request` (so unsaturated or lattice-active gateways
-+/// never promote the prober into their ring) and closes the probe-only
-+/// transient link as soon as the handshake finishes, freeing the gateway's
-+/// transient slot in ~1 RTT over QUIC-native instead of holding it until the
-+/// zombie sweep.
-+///
-+/// Called periodically from `Ring::connection_maintenance`. Skips dialing when
-+/// the gateway is already connected or has a pending dial.
- ///
--/// Skips `should_accept()` so the probe runs even when the ring is full.
--/// The transport handshake exchanges version info via `report_peer_version()`
--/// / `signal_urgent_update()`. Called periodically from `connection_maintenance`.
-+/// # Cancellation safety
-+///
-+/// Cancellation-safe: `ProbeLinkCleanupGuard` is declared before the dial
-+/// callback receiver `rx`, so dropping the future closes `rx` before queuing
-+/// `NodeEvent::DropProbeGatewayLink`. If the dial is still in flight when
-+/// cancelled, `handle_successful_connection` sees the closed callback and
-+/// closes the probe-only link immediately on establishment.
- #[tracing::instrument(fields(peer = %op_manager.ring.connection_manager.pub_key), skip_all)]
- pub(crate) async fn gateway_version_probe(
-     gateway: &PeerKeyLocation,
-     op_manager: &OpManager,
- ) -> Result<(), OpError> {
-     let gate
-```
-
-**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +234/-14)
-```diff
-@@ -113,11 +113,6 @@ pub(crate) enum ClientConnectKind {
-     /// where the first hop may not be in `connection_manager` or
-     /// `configured_gateways` and must be registered for unconnected outbound dialing.
-     Bootstrap,
--    /// Periodic gateway version probe (#3677). Never treated as a bootstrap
--    /// join: it runs outside the bootstrap pacer (and is skipped while this
--    /// peer has no connection), so a probe that hears nothing does not count
--    /// toward redialling the gateway link.
--    VersionProbe,
-     /// Route-to-self nearest-neighbor lattice probe (`Ring::connection_maintenance`),
-     /// issued in scheduler `generation`: an acceptor that is not a lattice edge
-     /// is reported as a probe miss for that generation
-@@ -235,9 +230,8 @@ pub(crate) async fn start_client_connect_counted(
- ) -> Result<usize, OpError> {
-     // Count this CONNECT toward the connection_maintenance acquisition throttle.
-     // `start_client_connect` is the single entry for every *self-initiated*
--    // (originator) CONNECT — ring acquisition (`Ring::acquire_new`), gateway
--    // joins (`join_ring_request`), and version probes (`gateway_version_probe`)
--    // all route through here — so registering once here keeps the throttle's
-+    // (originator) CONNECT (ring acquisition `Ring::acquire_new` and gateway
-+    // joins `join_ring_request`), so registering once here keeps the throttle's
-     // storm-safety cap honest across all of them. Relayed CONNECTs go through
-     // `start_relay_connect` and are deliberately NOT counted (#4348). Registered
-     // before the first send below so it precedes any reply or completion.
-@@ -4119,20 +4113,246 @@ mod driver_timing_tests {
-         let gateway = peer(24868);
-         let gateway_addr = gateway.socket_addr().unwrap();
-         let script = scripted_gateway(op_execution, |_| None);
--        for kind in [
--            ClientConnectKind::VersionProbe,
--            ClientConnectKind::VersionProbe,
--            ClientConnectKind::Standard,
--        ] {
--            connect_once(&op_manager, &gateway, kind).await;
-+        for _ in 0..2 {
-+            super::super::gateway_version_probe(&gateway, &op_manager)
-+                .await
-+                .expect("silent version probe exits cleanly on timeout");
-         }
-+        connect_once(&op_manager, &gateway, ClientConnectKind::Standard).await;
-         assert!(
-             !drops_link(&mut events, gateway_addr),
-             "a probe's silence redialled the gateway link"
-         );
-         script.abort();
-     }
- 
-+    /// `gateway_version_probe` (#6703) probes via a handshake-only transient
-+    /// transport dial (`NodeEvent::ProbeGatewayVersion`) without issuing a
-+    /// `ConnectMsg::Request`, immediately drops the transient link via
-+    /// `NodeEvent::DropProbeGatewayLink` once the handshake completes, skips
-+    /// when the gateway is already in the ring or has a pending reservation,
-+    /// bounds an unresponsive gateway by `GATEWAY_VERSION_PROBE_TIMEOUT`, and
-+    /// triggers best-effort teardown if cancelled mid-flight.
-+    #[tokio::test(start_paused = true)]
-+    async fn gateway_version_probe_handshake_only_drop_timeout_and_cancel() {
-+        let (op_manager, mut events, mut op_execution) =
-+            unaddressed_op_manager("version-probe-handshake-only").await;
-+        let gateway = peer(24868);
-+        let gateway_addr = gateway.socket_addr().unwrap();
-+
-+        // Case 1: Successful handshake emits ProbeGatewayVersion (zero
-+        // ConnectMsg::Request on op_execution) followed by DropProbeGatewayLink.
-+        let probe_handle = tokio::spawn({
-+            let op_manager = op_manager.clone();
-+            let gateway = gateway.clone();
-+            async move { super::super::gateway_version_probe(&gateway, &op_manager).await }
+@@ -195,10 +195,15 @@ impl ContractHandler for NetworkContractHandler {
+         // hits a locally hosted contract sees it as local; BEFORE this
+         // function returns, which is before the event loop exists, so no
+         // delegate can run while its subscriptions are still missing. The
+-        // registry half is synchronous; the network half is paced in the
+-        // background (`delegate_restore`). Inert when nothing was persisted.
++        // registry half is synchronous, and so is the local demand for pairs
++        // whose contract this node hosts with state (#6733), which is why this
++        // must stay after the rehydrate above. The other pairs' network
++        // subscribes are paced in the background (`delegate_restore`). Inert
++        // when nothing was persisted.
+         let restored = crate::wasm_runtime::delegate_subscriptions::restore_from_storage(&storage);
+-        super::delegate_restore::spawn_reestablish(op_manager.clone(), restored);
++        super::delegate_restore::spawn_reestablish(op_manager.clone(), restored, |id| {
++            executor.code_hash_from_id(id)
 +        });
-+        let probe_ev = tokio::time::timeout(Duration::from_secs(1), events.recv())
-+            .await
-+            .expect("ProbeGatewayVersion emitted")
-+            .expect("channel open");
-+        let Either::Right(NodeEvent::ProbeGatewayVersion {
-+            gateway: ev_gw,
-+            callback,
-+            ..
-+        }) = probe_ev
-+        else {
-+            panic!("expected ProbeGatewayVersion, got {probe_ev:?}");
-+        };
-+        assert_eq!(ev_gw.socket_addr(), Some(gateway_addr));
-+        callback
-+            .send(Ok((gateway_addr, None)))
-+            .await
-+            .expect("deliver handshake success");
-+        let drop_ev = tokio::time::timeout(Duration::from_secs(1), events.recv())
-+            .await
-+            .expect("DropProbeGatewayLink emitted after handshake")
-+            .expect("channel open");
-+        let Either::Right(NodeEvent::DropProbeGatewayLink { addr, done }) = drop_ev else {
-+            panic!("expected DropProbeGatewayLink, got {drop_ev:?}");
-+        };
-+        assert_eq!(addr, gateway_addr);
-+        done.try_send(()).expect("signal drop done");
-+        probe_handle.await.expect
+ 
+         Ok(Self { executor, channel })
+     }
+```
+
+**File**: `crates/core/src/ring.rs` (modified, +7/-0)
+```diff
+@@ -4271,6 +4271,13 @@ impl Ring {
+         self.hosting_manager.subscribe_unadmitted_totals()
+     }
+ 
++    /// The eviction ranking's subscription counts for `key`, as
++    /// `(local, downstream)`.
++    #[cfg(test)]
++    pub(crate) fn local_and_downstream_counts(&self, key: &ContractKey) -> (usize, usize) {
++        self.hosting_manager.local_and_downstream_counts(key)
++    }
++
+     /// Whether this node is hosting this contract (has it in cache).
+     #[inline]
+     pub fn is_hosting_contract(&self, key: &ContractKey) -> bool {
+```
+
+**File**: `crates/core/src/ring/hosting.rs` (modified, +10/-8)
+```diff
+@@ -218,20 +218,22 @@ const NO_STARTUP_HOLD: u64 = u64::MAX;
+ 
+ /// How long a restored set is kept whole after startup before any paced
+ /// shrink starts: one subscription lease. Tier comes only from live
+-/// subscriptions, and none exist at restart, so without this the shrink would
+-/// rank the contracts the user was subscribed to as unsubscribed, often with
+-/// no recorded reads, and shed them among the first. Within a lease, the
+-/// user's client and downstream subscribers re-register.
++/// subscriptions. At restart the only ones are the delegate subscriptions
++/// restored for contracts this node hosts, which `contract::delegate_restore`
++/// re-registers before the event loop runs (#6733). Without this grace the
++/// shrink would rank every other contract the user was subscribed to as
++/// unsubscribed, often with no recorded reads, and shed them among the first.
++/// Within a lease, the user's client and downstream subscribers re-register.
+ ///
+ /// It applies to every restored set, not only one above its configured cap:
+ /// a set below the cap can still be above the state budget once code and the
+ /// compile cache are subtracted from the disk cap. A write during the grace
+ /// still evicts at the held budget (one contract per write at most, ranked
+-/// without subscription tiers); the grace defers the bulk shed, not that.
++/// by whatever subscriptions have re-registered so far); the grace defers the
++/// bulk shed, not that.
+ ///
+-/// One lease is a heuristic: subscriptions a delegate restores can take longer
+-/// to re-register, and until they do their contracts rank as unsubscribed
+-/// (#6733).
++/// One lease is a heuristic: a client that stays closed past it never
++/// re-registers, and its contracts then rank as unsubscribed.
+ pub(crate) const STARTUP_SHRINK_GRACE: Duration = SUBSCRIPTION_LEASE_DURATION;
+ 
+ /// Startup guard for a paced shrink: when the state restored from storage
+```
+
+**File**: `crates/core/src/wasm_runtime/delegate_subscriptions.rs` (modified, +3/-2)
+```diff
+@@ -55,8 +55,9 @@
+ //! [`restore_from_storage`] replays the durable set into memory at startup
+ //! (`NetworkContractHandler::build`), through the SAME admission path a live
+ //! subscribe uses, so the per-delegate cap applies on restore exactly as on
+-//! add. Re-establishing the interest and network subscription a live subscribe
+-//! takes is done off-loop by `contract::delegate_restore`.
++//! add. Re-establishing the demand a live subscribe takes is done by
++//! `contract::delegate_restore`: at once for contracts this node hosts with
++//! state, and through paced background network subscribes for the rest.
+ 
+ use std::collections::{HashMap, HashSet};
+ use std::sync::LazyLock;
+```
+
+---
+
+### Incident Patch 2: `c4636db0` (2026-12-09)
+**Commit Message**: fix: bound the received packet tracker by count (#6753)
+
+**File**: `.claude/rules/transport.md` (modified, +2/-1)
+```diff
+@@ -251,7 +251,8 @@ Keep-alive:
+ 
+ - Ping / Pong are never acked. `AckConnection*` is acked on every arrival but NOT recorded for dedup; `ack_ok` answered at most ONCE per connection (else loops).
+ - DO NOT start data at 0 again: data starts at `FIRST_DATA_PACKET_ID` (1) so an id-0 receipt is never credited to our first data packet.
+-- `ShortMessage` / `StreamFragment` / `Upgrade` are acked within `ACK_CHECK_INTERVAL` and RE-ACKED on duplicate; never delivered twice. DO NOT stop re-acking duplicates: the only recovery for a lost receipt.
++- `ShortMessage` / `StreamFragment` / `Upgrade` are acked within `ACK_CHECK_INTERVAL` and RE-ACKED on duplicate; never delivered twice inside the dedup window. DO NOT stop re-acking duplicates: the only recovery for a lost receipt.
++- The dedup window is `RETAIN_TIME` and at most `MAX_TRACKED_PACKETS` ids; at the cap EVICT the oldest, NEVER refuse new ids (their receipts would be lost). A repeat past the window is processed again (a `ShortMessage` is dispatched again).
+ - DO NOT make ack-only NoOps tracked again (`PeerConnection::noop`), and DO NOT ack NoOps from a remote at/above `UNTRACKED_ACK_NOOP_MIN_VERSION`: restores the ack-of-ack ping-pong.
+ - NoOp is acked ONLY for a remote below `UNTRACKED_ACK_NOOP_MIN_VERSION` or of unknown version. Receipts that do not fit beside a payload go in separate untracked NoOps with FRESH ids.
+ - `report_received_receipts` emits ack-info ONLY for ids still in `pending_receipts`, so receipts for untracked ids never touch flight size.
+```
+
+**File**: `crates/core/src/transport/peer_connection.rs` (modified, +20/-7)
+```diff
+@@ -2275,7 +2275,14 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
+                             self.received_tracker.requeue_receipt(packet_id)
+                         }
+                         ReceiptPolicy::Ack { .. } => {
+-                            self.received_tracker.report_received_packet(packet_id)
++                            let r = self.received_tracker.report_received_packet(packet_id);
++                            if self.received_tracker.take_first_cap_hit() {
++                                tracing::info!(
++                                    peer_addr = %self.remote_conn.remote_addr,
++                                    "received packet tracker reached its cap (expected under sustained load); evicting oldest entries"
++                                );
++                            }
++                            r
+                         }
+                     };
+                     let flush_receipts = match report_result {
+@@ -3523,12 +3530,18 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
+             AckConnection { result: Err(cause) } => {
+                 Err(TransportError::ConnectionEstablishmentFailure { cause })
+             }
+-            // QUIC upgrade control (#5940). Reached only once per packet id,
+-            // after dedup, so the count is of distinct messages. The global
+-            // counter is checked by
+-            // `upgrade_control_with_quic_off_is_counted_and_only_an_offer_is_answered` through
+-            // the delta of its never-reset twin. It never closes the
+-            // connection: the UDP session carries on whatever the message says.
++            // QUIC upgrade control (#5940). Reached once per packet id inside
++            // the dedup window; a retransmission arriving after its id left
++            // the window (past `RETAIN_TIME`, or evicted at the
++            // `ReceivedPacketTracker` cap) is processed again. That is safe:
++            // `pending_decline` is rate-limited by `decline_gate`, and with
++            // QUIC on the upgrade machine ignores a repeated message. The
++            // repeat is counted again by `record_upgrade_control_received`.
++            // That counter is checked by
++            // `upgrade_control_with_quic_off_is_counted_and_only_an_offer_is_answered`
++            // through the delta of its never-reset twin. This arm never
++            // closes the connection: the UDP session carries on whatever the
++            // message says.
+             Upgrade(control) => {
+                 super::TRANSPORT_METRICS.record_upgrade_control_received();
+                 #[cfg(any(test, feature = "testing"))]
+```
+
+**File**: `crates/core/src/transport/received_packet_tracker.rs` (modified, +407/-0)
+```diff
+@@ -8,6 +8,52 @@ use tokio::time::Instant;
+ /// How long to retain packets in case they need to be retransmitted
+ const RETAIN_TIME: Duration = Duration::from_secs(60);
+ 
++/// Hard cap on the number of packet ids remembered for duplicate detection.
++///
++/// Age-based cleanup alone bounds the window by `rate x RETAIN_TIME`, which a
++/// peer choosing its own packet rate controls. An honest sender stops
++/// retransmitting a packet after `MAX_PACKET_RETRANSMITS` (12) timeouts: at
++/// least ~6 s (12 x the 500 ms `MIN_RTO` floor, see `sent_packet_tracker.rs`),
++/// longer with a larger RTO or backoff. The window only has to outlast that.
++/// 57,344 ids cover 6 s up to ~9,500 pkt/s, about 9x the ~1,000 pkt/s of
++/// default FixedRate pacing (~10 Mbps of ~1.2 KB packets). A sustained
++/// transfer at default pacing fills the 60 s window past the cap (~60,000
++/// ids), so a busy connection can hit it; the remaining window is then still
++/// far above the retransmit horizon. In general the window is
++/// `57,344 / rate` and the horizon `12 x RTO`, so a fast sender with a large
++/// RTO (BBR startup, LEDBAT on a fast link) can have a window shorter than
++/// its own horizon. A retransmission that late needs many consecutive lost
++/// receipts, and is then processed once more (see below).
++///
++/// Why 57,344: hashbrown allows 7/8 load, so 131,072 buckets hold 114,688
++/// items. Under constant evict-and-insert, tombstones force a rehash, and a
++/// rehash of a table holding more than half its usable capacity (57,344)
++/// doubles it to 262,144 buckets (~8 MiB, ~11 MiB mid-resize). Capping at half
++/// keeps the table at 131,072 buckets.
++///
++/// Memory: 24 bytes per `VecDeque` entry (`PacketId` + `Instant`, padded) at
++/// 65,536 slots = 1.5 MiB, plus 131,072 map buckets x ~25 bytes (24 + 1
++/// control byte) = ~3.1 MiB: about 4.6 MiB per connection at the cap.
++/// `cleanup` returns the space as entries expire; it also runs on the
++/// connection's periodic timeout check, so an idle connection drains too.
++///
++/// At the cap the OLDEST entries are evicted rather than new ids refused, so
++/// receipts for new packets are never lost. The cost is a shorter duplicate
++/// window: a retransmission of an evicted id is processed once more, exactly
++/// as a repeat arriving after `RETAIN_TIME` already was. Stream fragments are
++/// idempotent in reassembly (`streaming_buffer::insert`) and Upgrade control
++/// messages are ignored by the upgrade machine when repeated; a
++/// `ShortMessage` is dispatched again. The receipt is queued again, as for
++/// any duplicate.
++pub(super) const MAX_TRACKED_PACKETS: usize = 57_344;
++
++/// Evictions between repeats of the cap log line, per tracker.
++const CAP_LOG_INTERVAL: u64 = 65_536;
++
++/// `cleanup` only shrinks storage larger than this many entries, so small
++/// trackers never churn their allocations.
++const SHRINK_MIN_CAPACITY: usize = 1024;
++
+ /// Maximum number of pending receipts before forcing an ACK send.
+ /// When this many packets have been received without sending ACKs,
+ /// the receiver will send a NOOP with all pending receipts.
+@@ -29,6 +75,10 @@ pub(super) struct ReceivedPacketTracker<T: TimeSource> {
+     packet_id_time: VecDeque<(PacketId, Instant)>,
+     time_by_packet_id: HashMap<PacketId, Instant>,
+     time_source: T,
++    /// Evictions forced by `MAX_TRACKED_PACKETS` on this tracker.
++    cap_evictions: u64,
++    /// Set by the first eviction; cleared by `take_first_cap_hit`.
++    first_cap_hit_unreported: bool,
+ }
+ 
+ impl ReceivedPacketTracker<InstantTimeSrc> {
+@@ -38,6 +88,8 @@ impl ReceivedPacketTracker<InstantTimeSrc> {
+             packet_id_time: VecDeque::new(),
+             time_by_packet_id: HashMap::new(),
+             time_source: InstantTimeSrc::new(),
++            cap_evictions: 0,
++            first_cap_hit_unreported: false,
+         }
+     }
+ }
+@@ -47,6 +99,13 @@ impl<T: TimeSource> ReceivedPacketTracker<T> {
+         self.cleanup();
+         let current_time = self.time_source.now();
+ 
++        // Make room before inserting so storage never grows past the cap.
++        if self.time_by_packet_id.len() >= MAX_TRACKED_PACKETS
++            && !self.time_by_packet_id.contains_key(&packet_id)
++        {
++            self.evict_over_cap();
++        }
++
+         match self.time_by_packet_id.entry(packet_id) {
+             std::collections::hash_map::Entry::Occupied(_) => ReportResult::AlreadyReceived,
+             std::collections::hash_map::Entry::Vacant(e) => {
+@@ -63,6 +122,37 @@ impl<T: TimeSource> ReceivedPacketTracker<T> {
+         }
+     }
+ 
++    /// Evict the oldest entries until there is room for one more id.
++    /// O(1) per evicted id, no allocation.
++    fn evict_over_cap(&mut self) {
++        // The caller checks the map's length and this loop the deque's; they
++        // are one count because every insert and removal touches both.
++        debug_assert_eq!(self.packet_id_time.len(), self.time_by_packet_id.len());
++        while sel
+```
+
+**File**: `docs/architecture/transport/rules-reference.md` (modified, +11/-3)
+```diff
+@@ -759,8 +759,15 @@ tracks for retransmission:
+     one loops forever between two peers.
+   → ShortMessage / StreamFragment / Upgrade: acked within
+     ACK_CHECK_INTERVAL (100 ms), and RE-ACKED when a duplicate arrives (a
+-    duplicate means our receipt was lost). A duplicate is never delivered
+-    (or, for Upgrade, processed) twice.
++    duplicate means our receipt was lost). A duplicate inside the dedup
++    window is never delivered (or, for Upgrade, processed) twice. The window
++    is RETAIN_TIME (60 s) and at most MAX_TRACKED_PACKETS ids per connection
++    (received_packet_tracker.rs); at that count the OLDEST ids are evicted,
++    so a busy connection's window is shorter than 60 s. A repeat past the
++    window is processed again: stream fragments and Upgrade are idempotent,
++    a ShortMessage is dispatched again. DO NOT refuse new ids at the cap
++    instead: their receipts would be lost and the sender would retransmit
++    them to the end of its budget.
+   → NoOp: acked only for a remote below UNTRACKED_ACK_NOOP_MIN_VERSION
+     or of unknown version (old releases track their ack-only NoOps).
+     From a remote at/above the floor it is fire-and-forget.
+@@ -1940,7 +1947,8 @@ quinn's endpoint-to-connection datagram queue, send-side packet records and
+ the buffers behind sent data, allocators other than jemalloc, CRYPTO-frame
+ reassembly (`crypto_buffer_size` 16 KiB, charged in the fixed charge). Some quinn terms depend on
+ traffic rate and time rather than configuration, as the UDP transport's
+-dedup window and sent-packet tracker do, so the per-path ceiling (memory
++dedup window (capped by count, `MAX_TRACKED_PACKETS`, but rate-dependent
++below the cap) and sent-packet tracker do, so the per-path ceiling (memory
+ gate M2, #5940) cannot be the sum of these measurements alone. The node
+ aggregate sums this memory as the fixed charge and floor grant per connection
+ at the QUIC connection cap, plus the buffer budget (above). Shadow paths carry no data, so
+```
+
+---
+
+### Incident Patch 3: `9881cecc` (2026-12-09)
+**Commit Message**: fix: keep waiting for the gateway ack past an undecryptable packet (#6750)
+
+**File**: `.claude/rules/transport.md` (modified, +1/-1)
+```diff
+@@ -227,7 +227,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § Shadow deman
+ - Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (no per-group pending limit: a per-group eviction lands after the ack went out). A refused intro uses no ramp slot; a handshake result is matched to its handshake by `seq`. Restart intros on a gateway, and intros from an address recently refused for its version that a gateway would admit as new (no state, or a closed one, at the address), take the same path after a 1/s per-IP:port limit, and are decrypted once there (any other intro from such an address is decrypted after the same limit and a decrypt token, and if compatible clears the entry and is routed as usual); a restart ends the old session only once admitted; an admitted handshake records the address's 1/s restart slot, so a late copy of the join intro goes to the new session. Gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
+ - Send multiple intro packets (`NAT_TRAVERSAL_MAX_ATTEMPTS`, 3 s overall deadline), backoff 50ms->300ms->1s->5s; the first relay observes our address (`ObservedAddress`).
+ - A failed intro `send_to` counts as a lost datagram, NOT an abort; one-shot acks fail via `SendFailed` (#5871). NEVER map a send error to `ChannelClosed`.
+-- Hole-punch completion (`traverse_nat` RemoteInbound) only on a packet under this attempt's inbound session key; drop others (`handshake_unauthenticated_dropped`) WITHOUT sending.
++- Hole-punch completion (`traverse_nat` RemoteInbound) only on a packet under this attempt's inbound session key; drop others (`handshake_unauthenticated_dropped`) WITHOUT sending. The ack wait after answering an intro (`gateway_connection`: a gateway admitting a joiner, or any peer accepting a restarted peer) follows the same rule: a 5 s deadline fixed once, other packets dropped and counted into the same counter, never extending it.
+ - Restart detection (all peers, not just gateways): an intro on an established connection is decrypted (1/sec per IP:port); if valid, tear down the stale session and accept a fresh handshake (#3671). On a gateway the decrypt and the teardown go through the gateway intro bounds above.
+ 
+ Mechanism detail: docs/architecture/transport/rules-reference.md § WHEN establishing connections
+```
+
+**File**: `crates/core/src/transport/connection_handler.rs` (modified, +304/-32)
+```diff
+@@ -195,6 +195,11 @@ const INITIAL_INTERVAL: Duration = Duration::from_millis(50);
+ /// of buffer headroom, up from ~1.1 seconds at capacity 1000.
+ const INBOUND_CHANNEL_CAPACITY: usize = 2048;
+ 
++/// Capacity of the channel the listener uses to forward a remote's packets to
++/// the handshake task waiting for its ack (`gateway_connection`: a gateway
++/// admitting a joiner, or any peer accepting a restarted peer).
++const GATEWAY_HANDSHAKE_CHANNEL_CAPACITY: usize = 100;
++
+ /// Minimum interval between asymmetric decryption attempts for the same address.
+ /// Prevents CPU exhaustion from attackers sending intro-sized packets.
+ /// Note: X25519 decryption is ~100x faster than RSA-2048, so this is very conservative.
+@@ -4171,7 +4176,7 @@ impl<S: Socket, T: TimeSource> UdpPacketsListener<S, T> {
+         let advertised_version = self.advertised_version;
+ 
+         let (inbound_from_remote, mut next_inbound) =
+-            mpsc::channel::<PacketData<UnknownEncryption>>(100);
++            mpsc::channel::<PacketData<UnknownEncryption>>(GATEWAY_HANDSHAKE_CHANNEL_CAPACITY);
+         let f = async move {
+             // Track per-peer stats once the intro packet is authenticated so
+             // failed/timed-out handshakes clean up on drop and established
+@@ -4264,38 +4269,53 @@ impl<S: Socket, T: TimeSource> UdpPacketsListener<S, T> {
+                 .await
+                 .map_err(|err| handshake_send_failed(remote_addr, "inbound", err))?;
+ 
+-            // wait until the remote sends the ack packet
+-            let timeout_result = crate::deterministic_select! {
+-                result = next_inbound.recv() => Some(result),
+-                _ = time_source.sleep(Duration::from_secs(5)) => None,
+-            };
+-            match timeout_result {
+-                Some(Some(packet)) => {
+-                    let _ = packet.try_decrypt_sym(&inbound_key).map_err(|_| {
+-                        tracing::debug!(
+-                            peer_addr = %remote_addr,
+-                            direction = "inbound",
+-                            packet_len = packet.data().len(),
+-                            "Failed to decrypt packet with inbound key"
+-                        );
+-                        TransportError::ConnectionEstablishmentFailure {
+-                            cause: "invalid symmetric key".into(),
++            // Wait until the remote sends the ack packet. The deadline is
++            // fixed once and the sleep is created once, so dropped packets do
++            // not extend the wait. Like `traverse_nat`'s RemoteInbound arm
++            // (#5977), a packet not encrypted under this attempt's inbound key
++            // is dropped and counted, and the wait continues until the
++            // deadline. An ack from an earlier attempt, under the old key, is
++            // dropped the same way. While this wait runs, further intros from
++            // the address are ignored as duplicates, so a joiner whose ack was
++            // lost or rejected can start a new handshake only after the
++            // deadline. The sleep is cancelable: a handshake that completes
++            // leaves no wakeup behind on a virtual clock.
++            let deadline_nanos = time_source.now_nanos() + Duration::from_secs(5).as_nanos() as u64;
++            let mut deadline_sleep = time_source.sleep_until_cancelable(deadline_nanos);
++            loop {
++                let timeout_result = crate::deterministic_select! {
++                    result = next_inbound.recv() => Some(result),
++                    _ = &mut deadline_sleep => None,
++                };
++                match timeout_result {
++                    Some(Some(packet)) => {
++                        if packet.try_decrypt_sym(&inbound_key).is_err() {
++                            tracing::debug!(
++                                peer_addr = %remote_addr,
++                                direction = "inbound",
++                                packet_len = packet.data().len(),
++                                "Dropped a packet not encrypted under the inbound key"
++                            );
++                            crate::transport::TRANSPORT_METRICS
++                                .record_handshake_unauthenticated_dropped(remote_addr);
++                            continue;
+                         }
+-                    })?;
+-                    // Authenticated handshake-completion ACK; meter it just
+-                    // like any other authenticated inbound packet (#3999).
+-                    crate::transport::TRANSPORT_METRICS
+-                        .record_packet_received(remote_addr, packet.data().len() as u64);
+-                }
+-                Some(None) => {
+-                    return Err(TransportError::ConnectionEstablishmentFailure {
+-                        cause: "connection closed".into(),
+-                    });
+-                }
+-                None => {
+-                    return Err(TransportError::ConnectionEstablish
+```
+
+**File**: `crates/core/src/transport/metrics.rs` (modified, +20/-11)
+```diff
+@@ -1189,11 +1189,15 @@ pub struct TransportMetrics {
+     /// Never-reset twin of `upgrade_decline_suppressed`.
+     cumulative_upgrade_decline_suppressed: AtomicU64,
+ 
+-    /// Packets that would have completed a hole-punch handshake on the
+-    /// side that answered the remote's intro, dropped because they were not
+-    /// encrypted under that attempt's inbound session key; one count per
+-    /// packet, not per attempt (reset each snapshot). The handshake stays
+-    /// pending, so a later packet under that key still completes it.
++    /// Packets that would have completed a handshake, dropped because they
++    /// were not encrypted under that attempt's inbound session key; one
++    /// count per packet, not per attempt (reset each snapshot). Two paths
++    /// count here, unlabelled: the hole-punch side that answered the
++    /// remote's intro, and the wait for the ack after answering an intro
++    /// with one (a gateway admitting a joiner, or any peer accepting a
++    /// restarted peer). Either way the drop does not end the handshake, so
++    /// a later packet under that key still completes it before its
++    /// deadline.
+     handshake_unauthenticated_dropped: AtomicU64,
+ 
+     /// Connection identity decisions this period, by [`ConnIdentity`]
+@@ -2416,8 +2420,9 @@ impl TransportMetrics {
+             .fetch_add(1, Ordering::Relaxed);
+     }
+ 
+-    /// A packet from `remote` that would have completed a hole-punch
+-    /// handshake was dropped because it was not encrypted under the
++    /// A packet from `remote` that would have completed a handshake (the
++    /// hole-punch ack, or the ack wait of a gateway or of a peer accepting
++    /// a restarted peer) was dropped because it was not encrypted under the
+     /// attempt's inbound session key (`remote` is never exported).
+     pub(crate) fn record_handshake_unauthenticated_dropped(&self, remote: SocketAddr) {
+         #[cfg(test)]
+@@ -4628,8 +4633,10 @@ pub struct TransportSnapshot {
+     pub upgrade_control_received: u64,
+     /// `Decline` replies to upgrade offers held back by the per-connection gate.
+     pub upgrade_decline_suppressed: u64,
+-    /// Hole-punch handshake packets dropped because they were not
+-    /// encrypted under the attempt's inbound session key (per packet).
++    /// Handshake-completion packets (hole-punch, or the ack wait of a
++    /// gateway or of a peer accepting a restarted peer) dropped because they
++    /// were not encrypted under the attempt's inbound session key (per
++    /// packet).
+     pub handshake_unauthenticated_dropped: u64,
+     /// Times the QUIC endpoint went down while the node held it; the node
+     /// then runs with QUIC off (#5940 e4).
+@@ -5610,8 +5617,10 @@ struct SnapshotExtras {
+     pub upgrade_control_received: u64,
+     /// `Decline` replies to upgrade offers held back by the per-connection gate.
+     pub upgrade_decline_suppressed: u64,
+-    /// Hole-punch handshake packets dropped because they were not
+-    /// encrypted under the attempt's inbound session key (per packet).
++    /// Handshake-completion packets (hole-punch, or the ack wait of a
++    /// gateway or of a peer accepting a restarted peer) dropped because they
++    /// were not encrypted under the attempt's inbound session key (per
++    /// packet).
+     pub handshake_unauthenticated_dropped: u64,
+     /// Times the QUIC endpoint went down while the node held it; the node
+     /// then runs with QUIC off (#5940 e4).
+```
+
+**File**: `docs/architecture/transport/rules-reference.md` (modified, +27/-3)
+```diff
+@@ -429,9 +429,11 @@ plus `egress_bytes`, `egress_bytes_waited`, `egress_wait_us_sum` / `_max`,
+ `egress_debt_forgiven_bytes`; all zero without
+ `total-bandwidth-limit`), QUIC upgrade control messages received
+ (`upgrade_control_received`), Decline replies held back
+-(`upgrade_decline_suppressed`) and hole-punch handshake packets dropped,
+-one count per packet, because they were not encrypted under the attempt's
+-inbound session key (`handshake_unauthenticated_dropped`), QUIC endpoint deaths
++(`upgrade_decline_suppressed`) and handshake-completion packets
++(hole-punch, or the ack wait after answering an intro: a gateway admitting a
++joiner, or a peer accepting a restarted peer) dropped, one count per
++packet, because they were not encrypted under the attempt's inbound
++session key (`handshake_unauthenticated_dropped`), QUIC endpoint deaths
+ (`quic_endpoint_down`), panics the QUIC socket adapter caught
+ (`quic_adapter_panicked`, once per endpoint; the process keeps running
+ and no breaker state is left), QUIC crash-loop breaker trips at startup
+@@ -701,6 +703,28 @@ answered the remote's intro):
+     even though this side is answering; the drop log adds
+     arm = "remote_inbound".
+ 
++Ack wait after answering an intro (gateway_connection: a gateway admitting
++a joiner, or any peer accepting a restarted peer via accept_restarted_peer):
++  → Same rule as the hole-punch arm: completes only on a packet under the
++    attempt's inbound key; any other packet is dropped and counted in
++    `handshake_unauthenticated_dropped` and the wait continues.
++  → The deadline (5 s) is fixed when the wait starts and the sleep is
++    created once, so dropped packets never extend it.
++  → While the wait runs the listener ignores further intros from the
++    address as duplicates (uncounted). Packets the listener drops because
++    the handshake's channel is full (GATEWAY_HANDSHAKE_CHANNEL_CAPACITY)
++    are not counted either.
++  → On a gateway, a joiner whose ack was lost or rejected starts a new
++    handshake only after the deadline, and an eviction at the
++    pending-handshake cap still ends the wait early.
++  → On the restart path (non-gateway) there is no pending cap: a restart
++    needs an established or recently closed connection at the address, so
++    there is at most one such wait per address. A failed wait clears the
++    address, so the remote reconnects through CONNECT rather than another
++    intro, as before. If the intro was a late copy rather than a real restart, the
++    remote's old-session packets during the wait are counted in
++    `handshake_unauthenticated_dropped` too.
++
+ Restart detection (all peers, not just gateways):
+   → If an intro packet arrives on an established connection, attempt
+     asymmetric decryption (at most once per second per IP:port; on a
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6734** (2026-12-08): ci(release): add standing workflow_dispatch cold-install E2E check (@sanity)
-- **PR #6731** (2026-12-08): fix: refuse an all-zero X25519 shared secret on intro decrypt (@sanity)
-- **PR #6730** (2026-12-08): test: pin connect backoff in the single-host GET sims (@sanity)
-- **PR #6727** (2026-12-08): fix(connect): probe gateway version via handshake-only transient dial and close promptly (@sanity)
-- **PR #6725** (2026-12-08): fix: admit a subscribed contract before registering its downstream subscriber (@sanity)
-- **PR #6724** (2026-12-08): fix(config): write only chosen settings to config.toml (@sanity)
+- **PR #6753** (2026-12-09): fix: bound the received packet tracker by count (@sanity)
+- **PR #6751** (2026-12-09): ci: assert shipped freenet binaries omit the testing feature (@sanity)
+- **PR #6750** (2026-12-09): fix: keep waiting for the gateway ack past an undecryptable packet (@sanity)
+- **PR #6749** (2026-12-09): fix: tolerate relayed applies that lose their contract to eviction (@sanity)
+- **PR #6747** (2026-12-09): fix(metrics): remove and fence per-peer transport stats on connection teardown (@sanity)
+- **PR #6746** (2026-12-09): fix: bound gateway work on legacy-UDP handshake intros (@sanity)
 
 ---
 
@@ -3214,43 +2405,65 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. admit a subscribed contract before registering its downstream subscriber
+## X. hosting): re-establish restored delegate subscriptions for hosted contracts loca
 
 **RULE**:
-When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/contract/delegate_restore.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d57d3fa5`: admit a subscribed contract before registering its downstream subscriber. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f15a7e62`: hosting): re-establish restored delegate subscriptions for hosted contracts locally. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/contract/delegate_restore.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Exception: the SUBSCRIBE local hit (`drive_relay_subscribe`, a relay that
-already holds the contract's state and code). It runs
-`finalize_host_subscribe_local` BEFORE the `Subscribed` reply: one
-contract-handler query on the relay lane, the hosting-cache admission, and,
-for a new subscriber, the handler read in `flush_pending_broadcast_on_interest`.
-A `Subscribed` reply must mean the requester is registered, and registration
-requires the contract to be hosted, so admission and registration cannot
-follow the reply. Everything else (the interest broadcast and the hosting
-announcement, via `PendingFormation::complete`) still runs after the reply.
-The forwarded and recovery SUBSCRIBE paths fetch, admit and register before
-their reply for the same reason. Do not add other contract-handling work to
-the pre-reply part of this arm.
-
+//! A restored pair must then take the demand a LIVE subscribe to the same
+//! contract takes. Which that is depends on whether this node already hosts
+//! the contract.
+//! **Hosted with state.** The live delegate SUBSCRIBE arm (`contract.rs`, its
+//! `local_key` case) takes one `InterestManager::add_local_client` refcount
+//! and records the hold through `contract::record_delegate_demand`, with no
+//! network subscribe; the renewal sweep subscribes upstream later
+//! (`contracts_needing_renewal`, branch 2). Restore does the same, in
+//! [`establish_hosted_locally`], synchronously in [`spawn_reestablish`] before
+//! the event loop runs, so from the first eviction decision the contract
+//! ranks as local demand (#6733). Which pairs qualify, and where that test
+//! differs from the live arm's, is on [`establish_hosted_locally`]. Durable
+//! delegate subscriptions exist only on the redb backend, so nothing is
+//! restored on a sqlite-only build.
+//! Before #6733 every pair went through `run_executor_subscribe`, which
+//! completes locally only while the node has not joined; at the first attempt
+//! (15 s in) it has usually joined, so a hosted pair waited for a network
+//! subscribe a
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+//! A LIVE subscribe also takes two more things, and a restored one must take
+//! exactly the same two, no more:
+//!  1. a network subscription, so updates to the contract reach this node;
+//!  2. one `InterestManager::add_local_client` refcount, recorded in
+//!     [`delegate_interest`] so the ordinary removal paths
+//!     (`UnregisterDelegate`, contract removal) give it back.
+//! Both come from `run_executor_subscribe`, the same entry point the live
+//! network path uses (`contract::run_contract_op_off_loop`), which also covers
+//! the local-hit case. The hold is recorded through
+//! `contract::record_delegate_demand`, the same function the live paths use,
+//! so a restored subscription also counts as local demand (`contract_in_use`,
+//! the eviction ranking's local tier, #4669) exactly as a live one does.
+//! Nothing here registers demand a live subscribe would not.
+//! One background task per node, and it re-establishes pairs ONE AT A TIME,
+//! so a restart never has more than one restore subscribe in flight. It waits
+//! [`FIRST_ATTEMPT_DELAY`] (jittered) before the first attempt so the node has
+//! joined the ring, spaces attempts by [`BETWEEN_ATTEMPTS`], and re-establishes
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d57d3fa5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f15a7e62` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

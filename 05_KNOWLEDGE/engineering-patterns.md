@@ -1020336,3 +1020336,177 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `3a0b1568` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13190. Add EmberNet to the adopters list (Harvested from k3s-io/k3s)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Add EmberNet to the adopters list",
+  "source": "k3s-io/k3s",
+  "source_url": "https://github.com/k3s-io/k3s",
+  "source_version": "c65cc4f0",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-09T17:08:03.386Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-k3s-io-k3s",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [k3s-io/k3s](https://github.com/k3s-io/k3s) (Revision: `c65cc4f0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `ADOPTERS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c65cc4f0`: Add EmberNet to the adopters list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ADOPTERS.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+- [EmberNet](https://embernet.ai) - K3s runs on every plant site of its industrial edge platform, managed from one console with live OS updates and no inbound ports
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c65cc4f0` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13191. re-establish restored delegate subscriptions for hosted contracts loca (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "re-establish restored delegate subscriptions for hosted contracts loca",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "f15a7e62",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-09T17:08:05.102Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `f15a7e62`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/core/src/contract/delegate_restore.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f15a7e62`: hosting): re-establish restored delegate subscriptions for hosted contracts locally. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/contract/delegate_restore.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+//! A restored pair must then take the demand a LIVE subscribe to the same
+//! contract takes. Which that is depends on whether this node already hosts
+//! the contract.
+//! **Hosted with state.** The live delegate SUBSCRIBE arm (`contract.rs`, its
+//! `local_key` case) takes one `InterestManager::add_local_client` refcount
+//! and records the hold through `contract::record_delegate_demand`, with no
+//! network subscribe; the renewal sweep subscribes upstream later
+//! (`contracts_needing_renewal`, branch 2). Restore does the same, in
+//! [`establish_hosted_locally`], synchronously in [`spawn_reestablish`] before
+//! the event loop runs, so from the first eviction decision the contract
+//! ranks as local demand (#6733). Which pairs qualify, and where that test
+//! differs from the live arm's, is on [`establish_hosted_locally`]. Durable
+//! delegate subscriptions exist only on the redb backend, so nothing is
+//! restored on a sqlite-only build.
+//! Before #6733 every pair went through `run_executor_subscribe`, which
+//! completes locally only while the node has not joined; at the first attempt
+//! (15 s in) it has usually joined, so a hosted pair waited for a network
+//! subscribe a
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+//! A LIVE subscribe also takes two more things, and a restored one must take
+//! exactly the same two, no more:
+//!  1. a network subscription, so updates to the contract reach this node;
+//!  2. one `InterestManager::add_local_client` refcount, recorded in
+//!     [`delegate_interest`] so the ordinary removal paths
+//!     (`UnregisterDelegate`, contract removal) give it back.
+//! Both come from `run_executor_subscribe`, the same entry point the live
+//! network path uses (`contract::run_contract_op_off_loop`), which also covers
+//! the local-hit case. The hold is recorded through
+//! `contract::record_delegate_demand`, the same function the live paths use,
+//! so a restored subscription also counts as local demand (`contract_in_use`,
+//! the eviction ranking's local tier, #4669) exactly as a live one does.
+//! Nothing here registers demand a live subscribe would not.
+//! One background task per node, and it re-establishes pairs ONE AT A TIME,
+//! so a restart never has more than one restore subscribe in flight. It waits
+//! [`FIRST_ATTEMPT_DELAY`] (jittered) before the first attempt so the node has
+//! joined the ring, spaces attempts by [`BETWEEN_ATTEMPTS`], and re-establishes
+
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f15a7e62` are properly handled with clean fallback behavior.

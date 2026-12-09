@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T16:55:34.423Z",
+  "last_updated": "2026-12-09T17:08:16.758Z",
   "total_verified_learnings": 9271,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33144,
+  "total_items": 33149,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "a089bd23",
-      "content_hash": "8a3d3225a3a520fbf71c82b4ef0e907da6bb15813878d15354edff4ddfbd153f",
+      "source_version": "f15a7e62",
+      "content_hash": "989a632aa4b1b587ae1fbaf7cc7641462b8853dbd27905e61a71994b1e487958",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T10:42:49.964Z"
+      "persisted_at": "2026-12-09T17:08:06.944Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "a089bd23",
-      "content_hash": "6b781751e52ec7fa4f55030820688011bef633c46a97d2393703d360e65d73c5",
+      "source_version": "f15a7e62",
+      "content_hash": "2ddb0fa290df4d610815ad76418a72e58053563d62cefa0cc2f029575a8ea47e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T10:42:50.531Z"
+      "persisted_at": "2026-12-09T17:08:07.363Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "35b3f8b5838b3180d7934942bb3411196aa323dcd8e0dc8847a200ffab56608d",
+      "content_hash": "b3fc249fd76a69097ab7da5391636a95fff9ec4f3c20f06d4149403b07957213",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T17:06:38.908Z"
+      "persisted_at": "2026-12-09T17:08:16.382Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a1d7ef5c03e2aa707da7a81e75cfd8a88edef52ad1da5a3838a51997a618ce9",
+      "content_hash": "cfdc3b17759783629a4580305fd18fa41593364b468574d5bb3ee21988869afd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T17:06:39.242Z"
+      "persisted_at": "2026-12-09T17:08:16.758Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -218046,8 +218046,8 @@
       "slug": "k3s-io-k3s",
       "platform": "github",
       "source_url": "https://github.com/k3s-io/k3s",
-      "source_version": "80ae3092",
-      "content_hash": "92e195c403a6e5c1c65a1b9877f7dca9aa01df0b2390096f88875e6a06d6ab78",
+      "source_version": "c65cc4f0",
+      "content_hash": "caf530bb1358e62d6f741f325a17c2f6c137099554c1f54b2b592b7940aa98a7",
       "dossier_path": "07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
       "promoted_rules": [
@@ -218100,6 +218100,11 @@
           "number": 12963,
           "title": "Add apiserver-lb-policy flag for weighted-random agent load balancer server sele",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13190,
+          "title": "Add EmberNet to the adopters list",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218107,7 +218112,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T18:16:01.936Z",
+      "verified_at": "2026-12-09T17:08:03.911Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218149,10 +218154,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-architecture-intelligence-k3s-io-k3s-core-invariants.md",
       "title": "Architecture Intelligence: k3s-io/k3s Core Invariants",
       "repository": "k3s-io/k3s",
-      "source_version": "80ae3092",
-      "content_hash": "b1f0a0aabc52b37da73ad72609af29d84714f326041eeb774d9f1d0ed5dfdb10",
+      "source_version": "c65cc4f0",
+      "content_hash": "11663e3f18455bc625733f5a12c6b7373ae91c3308e72d4115b60b44f310695d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T18:16:02.988Z"
+      "persisted_at": "2026-12-09T17:08:05.217Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s",
@@ -218234,9 +218239,9 @@
       "title": "Architecture Intelligence: k3s-io-k3s-learnings Core Invariants",
       "repository": "k3s-io-k3s-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a931d5f63bafe631ffe52b4da4570257c61f5b06e5f350ecbcd10beb9f893db",
+      "content_hash": "5410cc8d9aa6c5ac0322fbfa39a99cdda920143b9a0044086b315e439a228090",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T18:16:08.194Z"
+      "persisted_at": "2026-12-09T17:08:14.585Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s-learnings",
@@ -218246,9 +218251,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for k3s-io-k3s-learnings",
       "repository": "k3s-io-k3s-learnings",
       "source_version": "HEAD",
-      "content_hash": "d58a432eb0252171ea80692a275af837f0d6328432e532b135f4c6a23bd6d9fb",
+      "content_hash": "925385c22be4fcae2ddafd9cef3763b3f7f25ff6f937197eb6837b10488cfb07",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T18:16:08.499Z"
+      "persisted_at": "2026-12-09T17:08:14.958Z"
     },
     "learn-huggingface-baai-bge-m3": {
       "learning_id": "learn-huggingface-baai-bge-m3",
@@ -223437,8 +223442,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "a089bd23",
-      "content_hash": "48a8b6d37a5037a1cce0b9c1f532b9a58134a5691e304298d34510326778a4b1",
+      "source_version": "f15a7e62",
+      "content_hash": "b9f7df26a8c5726a425cd287a6d50b92a9ebcb540aa411e30bd3339670995d83",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223881,6 +223886,11 @@
           "number": 13135,
           "title": "bound gateway work on legacy-UDP handshake intros",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13191,
+          "title": "re-establish restored delegate subscriptions for hosted contracts loca",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223888,7 +223898,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T10:42:48.942Z",
+      "verified_at": "2026-12-09T17:08:05.653Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -359444,7 +359454,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL",
       "source_version": "hf-inclusionai-lingsante-3.1-air-vl",
-      "content_hash": "5db4f2e7f73fc292d158316ee51ca4f42e7511f7a849260a2954eddf46c67d99",
+      "content_hash": "d0f0083e2e4c2325865826c349cd7dbb8382ea52a1c223b66062daab7ece5489",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md",
       "promoted_rules": [],
@@ -359453,7 +359463,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T01:17:33.702Z",
+      "verified_at": "2026-12-09T17:07:51.334Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -359470,9 +359480,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/LingSante-3.1-air-VL Core Invariants",
       "repository": "inclusionAI/LingSante-3.1-air-VL",
       "source_version": "hf-inclusionai-lingsante-3.1-air-vl",
-      "content_hash": "1dfe43870eb1c1801d9b5b9e2ad0328a665f42287331988c9d7fc70e4edbc933",
+      "content_hash": "7671a6b9645ca9930922613d36af752d02dee0dd14602a419d5f4ed1849fb5a3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T01:17:34.239Z"
+      "persisted_at": "2026-12-09T17:07:52.226Z"
     },
     "rule-10493": {
       "learning_id": "rule-10493",
@@ -359508,9 +359518,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-lingsante-3.1-air-vl-learnings Core Invariants",
       "repository": "hf-inclusionai-lingsante-3.1-air-vl-learnings",
       "source_version": "HEAD",
-      "content_hash": "bcc6d75c1643ec00760d4bb68550a48c61384565138e9374170f43e33db23633",
+      "content_hash": "2cb31f4e2ac26e606236bcdd0f15b2e30c4523e4a9eb65e55262256cfba9ea94",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T01:17:54.976Z"
+      "persisted_at": "2026-12-09T17:08:10.943Z"
     },
     "candidate_directive-ddl-fix-hypothetical-expression-index-creation": {
       "item_id": "candidate_directive-ddl-fix-hypothetical-expression-index-creation",
@@ -461721,6 +461731,70 @@
       "content_hash": "3bb4e20817b4464097f2b428ac1b115861c60596d86678dd6c1c732fe1ffdaa3",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T16:55:34.141Z"
+    },
+    "rule-13190": {
+      "learning_id": "rule-13190",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13190,
+      "title": "Add EmberNet to the adopters list",
+      "source_url": "https://github.com/k3s-io/k3s",
+      "source_version": "c65cc4f0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T17:08:03.911Z"
+    },
+    "candidate_directive-add-embernet-to-the-adopters-list": {
+      "item_id": "candidate_directive-add-embernet-to-the-adopters-list",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TFJX-add-embernet-to-the-adopters-list.md",
+      "title": "Add EmberNet to the adopters list",
+      "repository": "k3s-io-k3s-learnings",
+      "source_version": "HEAD",
+      "content_hash": "82be9d9d6814d065c12456487381fbf6d60c8bb8191ea60dc3313b907bd8bd69",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T17:08:14.205Z"
+    },
+    "rule-13191": {
+      "learning_id": "rule-13191",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13191,
+      "title": "re-establish restored delegate subscriptions for hosted contracts loca",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "f15a7e62",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T17:08:05.653Z"
+    },
+    "candidate_directive-re-establish-restored-delegate-subscriptions-for-hosted-contracts-loca": {
+      "item_id": "candidate_directive-re-establish-restored-delegate-subscriptions-for-hosted-contracts-loca",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T9NY-re-establish-restored-delegate-subscriptions-for-hosted-contracts-loca.md",
+      "title": "re-establish restored delegate subscriptions for hosted contracts loca",
+      "repository": "freenet/freenet-core",
+      "source_version": "f15a7e62",
+      "content_hash": "8cda4dc9feb080a915351d90fe9b1e405cf264a9990f84a73b292850098c323a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T17:08:06.579Z"
+    },
+    "candidate_directive-hosting-re-establish-restored-delegate-subscriptions-for-hosted-contracts-loca": {
+      "item_id": "candidate_directive-hosting-re-establish-restored-delegate-subscriptions-for-hosted-contracts-loca",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TGX3-hosting-re-establish-restored-delegate-subscriptions-for-hosted-contracts-loca.md",
+      "title": "hosting): re-establish restored delegate subscriptions for hosted contracts loca",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7dcfd9fa2eff6645c8fbbf808f4f73facb61f7e82a9b1e18ba0b32f0d05a4bd2",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-09T17:08:15.980Z"
     }
   },
   "ai-builder-brain": {

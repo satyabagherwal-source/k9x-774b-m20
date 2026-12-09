@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "a089bd23",
+    "sourceVersion": "f15a7e62",
     "license": "NOASSERTION",
-    "contentHash": "48a8b6d37a5037a1cce0b9c1f532b9a58134a5691e304298d34510326778a4b1",
-    "lastHarvestedAt": "2026-12-09T10:42:49.309Z",
+    "contentHash": "b9f7df26a8c5726a425cd287a6d50b92a9ebcb540aa411e30bd3339670995d83",
+    "lastHarvestedAt": "2026-12-09T17:08:06.176Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -6313,10 +6313,10 @@
     "repository": "k3s-io/k3s",
     "platform": "github",
     "sourceUrl": "https://github.com/k3s-io/k3s",
-    "sourceVersion": "80ae3092",
+    "sourceVersion": "c65cc4f0",
     "license": "Apache-2.0",
-    "contentHash": "92e195c403a6e5c1c65a1b9877f7dca9aa01df0b2390096f88875e6a06d6ab78",
-    "lastHarvestedAt": "2026-12-08T18:16:02.322Z",
+    "contentHash": "caf530bb1358e62d6f741f325a17c2f6c137099554c1f54b2b592b7940aa98a7",
+    "lastHarvestedAt": "2026-12-09T17:08:04.402Z",
     "learningId": "learn-github-k3s-io-k3s"
   },
   "open-source-legal-opencontracts": {
@@ -13445,8 +13445,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL",
     "sourceVersion": "hf-inclusionai-lingsante-3.1-air-vl",
     "license": "Open-Source",
-    "contentHash": "5db4f2e7f73fc292d158316ee51ca4f42e7511f7a849260a2954eddf46c67d99",
-    "lastHarvestedAt": "2026-12-05T01:17:33.972Z",
+    "contentHash": "d0f0083e2e4c2325865826c349cd7dbb8382ea52a1c223b66062daab7ece5489",
+    "lastHarvestedAt": "2026-12-09T17:07:51.836Z",
     "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl"
   },
   "hf-thinkingmachines-tml-d24-varloop-research": {

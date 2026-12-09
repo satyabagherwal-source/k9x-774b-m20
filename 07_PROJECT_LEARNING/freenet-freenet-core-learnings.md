@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `a089bd23`  
+> **Source Version**: `f15a7e62`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T10:42:47.611Z  
+> **Timestamp**: 2026-12-09T17:08:04.143Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T10:42:47.605Z  
+> **Harvest Timestamp**: 2026-12-09T17:08:04.136Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1738,11 +1738,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6746** (2026-12-09): **fix: bound gateway work on legacy-UDP handshake intros**
-  *Symptoms*: ## Problem  A gateway does asymmetric (X25519) work for every legacy-UDP handshake intro from an address it holds no session with, and keeps state for every handshake it starts. Neither had a global bound, so the cost of serving joiners was set by how many intros arrive rather than by the gateway.  Bounding this naively is easy to get wrong for real users: many peers often share one public address (CGNAT, universities, hosted nodes), and after a gateway restart the whole network reconnects at once.  ## Approach  All bounds apply on the listener before any handshake task starts, and are keyed by address group (IPv4 address, IPv6 /64):  - **Global decrypt budget.** Intro decrypts take a token from one bucket (400/s, burst 100). Intros shorter than the smallest intro a released node sends (`GW_MIN_INTRO_LEN`) are dropped before any work. - **Demotion, not refusal.** A group that charges 32 decrypts in a 10 s window is demoted: it takes tokens only while the bucket is at least half full, or one per second otherwise, so other groups keep the budget and the group still joins. - **Restart ramp share.** During the existing restart ramp (5/s for 30 s, then 20/s to 2 min), one group takes at most half of each ramp window, and an intro that arrives once the window is full is refused before any decrypt and is not charged to its group. Without that check, intros the ramp would refuse were decrypted and charged first, so a large group behind one address was demoted during a restart and the
+- **Issue #6753** (2026-12-09): **fix: bound the received packet tracker by count**
+  *Symptoms*: ## Problem  `ReceivedPacketTracker` remembers received packet ids for duplicate detection and drops them only by age (`RETAIN_TIME`, 60 s). The number of entries it holds therefore depends on the remote's packet rate, which the remote chooses. Nothing bounded the count.  ## Approach  - Hard cap of `MAX_TRACKED_PACKETS` (57,344) ids. At the cap the **oldest** entries are evicted, so a new id is always recorded and its receipt is never lost. The cost is a shorter duplicate window: a retransmission of an evicted id is processed once more, as a repeat after `RETAIN_TIME` already was. Stream fragments are idempotent in reassembly, and the receipt is queued again as for any duplicate. - The cap covers an honest sender's retransmit horizon (12 retransmits at the 500 ms `MIN_RTO` floor, about 6 s) up to ~9,500 pkt/s, several times default pacing. The value is half the usable capacity of a 131,072-bucket hashbrown table, so evict-and-insert churn never rehashes it into a larger one. The reasoning is in the constant's doc comment. - `cleanup` shrinks the storage once the tracker drains (only above `SHRINK_MIN_CAPACITY`, so small trackers don't churn allocations). - The first eviction on a connection is logged at `info!` with the remote address, then every 65,536th, so a cap hit is visible in release builds.  ## Testing  New unit tests in `received_packet_tracker.rs`: - `count_cap_bounds_both_structures`, `count_cap_evicts_oldest_keeps_newest`, `count_cap_boundary_and_age_cleanup_still_
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> I've finished reading the diff and the rule files. I'm writing up the review now.  ### Rule Review: No blocking issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md, transport.md **Files reviewed:** 4  The PR caps the received-packet tracker at `MAX_TRACKED_PACKETS` ids per connection and evicts the oldest ids when the cap is hit. It also shrinks storage after a drain and logs the first cap hit.  - **Regression tests (testing.md):** The `fix:` PR adds new `#[test]` functions. They cover:   - the cap bound   - oldest-evicted and newest-kept   - the exact-cap boundary   - age-out at the cap   - shrink after a drain   - churn at the cap   - refill after a partial shrink   - the once-only first-hit signal - **Edge cases (testing.md):** Zero, at-capacity, cap+1, a full drain and repeated calls are all covered. I found no gaps. - **Evict versus reject (code-style.md):** The tracker evicts the oldest entry instead of refusing new ids at the c
+  > ## ⚠️ Extended Benchmark Regressions Detected  Some extended benchmarks show performance regressions.  **Note**: Extended benchmarks include high-latency and packet-loss scenarios which have higher variance than standard CI benchmarks.  [View full results](https://github.com/freenet/freenet-core/actions/runs/48326583724)  [View full benchmark summary](https://github.com/freenet/freenet-core/actions/runs/48326583724)
 
-- **Issue #6742** (2026-12-09): **fix(transport): charge flight bytes only after send_to succeeds**
-  *Symptoms*: Fixes #5852 (first noted by @onlyabrak in #5751).  ## Problem  `PeerConnection::outbound_short_message` (and the `#[cfg(test)]` `legacy_wire_behaviour` branch in `PeerConnection::noop`) called `congestion_controller.on_send_with_token(packet_size)` before calling `packet_sending`. Because `packet_sending_paced` only registers the packet in `SentPacketTracker` after `socket.send_to` succeeds, any serialization error, transient `send_to` error, or future cancellation left the charged bytes permanently in flight for the life of the connection, shrinking the usable congestion window.  A naive caller-side `release_flightsize` on `Err` would also double-release on the `Either::Right` split-receipts branch whenever the payload datagram succeeds (and is registered in `SentPacketTracker`) and the trailing `send_untracked_receipts` call then fails.  ## Solution  Move `congestion_controller.on_send_with_token(packet_size)` inside `packet_sending_paced`, immediately after `socket.send_to` / `send_to_paced` succeeds and right before `report_sent_tagged`, with no `.await` between them. This matches the existing cancellation-safe pattern in `UdpSender::send_tracked` and unifies all `packet_sending` / `packet_sending_paced` callers (`outbound_short_message`, legacy `noop`, `send_stream`, and `pipe_stream`):  - Serialization failures, socket send failures, and futures dropped mid-`send_to` never charge flight size and never mutate BBR's `delivery_sampler`. - On the `Either::Right` split-recei
+- **Issue #6751** (2026-12-09): **ci: assert shipped freenet binaries omit the testing feature**
+  *Symptoms*: ## Problem  Release CI relies on building `freenet` and `fdev` in separate Cargo invocations in `.github/workflows/cross-compile.yml` so Cargo resolver-v2 feature unification does not pull `fdev`'s `freenet/testing` dependency into the shipped `freenet` binary (the 0.2.81 telemetry blackout, #4606). Nothing verified the built binary itself, even though production code contains hundreds of `#[cfg(feature = "testing")]` / `cfg(any(test, feature = "testing"))` gates.  ## Approach  1. **Compile-time build info and static marker (`crates/core/src/lib.rs`, `crates/core/src/bin/freenet.rs`).**    - Export `TESTING_FEATURE` and `TESTING_FEATURE_MARKER` from `freenet` using mutually exclusive `#[cfg(feature = "testing")]` / `#[cfg(not(feature = "testing"))]` items (not runtime `cfg!()`) so only the active state's literal exists in the compiled binary: `FREENET_BUILD_FEATURE_TESTING=disabled` or `FREENET_BUILD_FEATURE_TESTING=enabled`.    - Add a hidden `freenet build-info` subcommand (same pattern as `verify-release` from #6564, leaving `freenet --version` and `format_version_output` untouched) that prints `version`, `git_commit`, `build_timestamp`, `testing=<bool>`, and `marker=<marker>`. Referencing the marker from `main()` keeps its bytes live across LTO, `--gc-sections`, and Mach-O `-dead_strip`.    - A compile-time `const _: () = assert!(...)` pins agreement between the `freenet` binary crate and library crate.  2. **Fail-closed checker script (`scripts/check-no-testing-feature.s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1759,1267 +1762,605 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a089bd23` (2026-12-09)
-**Commit Message**: fix: bound gateway work on legacy-UDP handshake intros (#6746)
+### Incident Patch 1: `f15a7e62` (2026-12-09)
+**Commit Message**: fix(hosting): re-establish restored delegate subscriptions for hosted contracts locally (#6743)
 
-**File**: `.claude/rules/transport.md` (modified, +8/-4)
+**File**: `crates/core/src/contract/delegate_restore.rs` (modified, +368/-36)
 ```diff
-@@ -224,11 +224,11 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § Shadow deman
+@@ -4,40 +4,60 @@
+ //! [`delegate_subscriptions::restore_from_storage`] puts each persisted
+ //! `(contract, delegate)` pair back into the in-memory registry, which is what
+ //! routes a contract's state changes to the delegate as `ContractNotification`s.
+-//! A LIVE subscribe also takes two more things, and a restored one must take
+-//! exactly the same two, no more:
++//! A restored pair must then take the demand a LIVE subscribe to the same
++//! contract takes. Which that is depends on whether this node already hosts
++//! the contract.
+ //!
+-//!  1. a network subscription, so updates to the contract reach this node;
+-//!  2. one `InterestManager::add_local_client` refcount, recorded in
+-//!     [`delegate_interest`] so the ordinary removal paths
+-//!     (`UnregisterDelegate`, contract removal) give it back.
++//! **Hosted with state.** The live delegate SUBSCRIBE arm (`contract.rs`, its
++//! `local_key` case) takes one `InterestManager::add_local_client` refcount
++//! and records the hold through `contract::record_delegate_demand`, with no
++//! network subscribe; the renewal sweep subscribes upstream later
++//! (`contracts_needing_renewal`, branch 2). Restore does the same, in
++//! [`establish_hosted_locally`], synchronously in [`spawn_reestablish`] before
++//! the event loop runs, so from the first eviction decision the contract
++//! ranks as local demand (#6733). Which pairs qualify, and where that test
++//! differs from the live arm's, is on [`establish_hosted_locally`]. Durable
++//! delegate subscriptions exist only on the redb backend, so nothing is
++//! restored on a sqlite-only build.
+ //!
+-//! Both come from `run_executor_subscribe`, the same entry point the live
+-//! network path uses (`contract::run_contract_op_off_loop`), which also covers
+-//! the local-hit case. The hold is recorded through
+-//! `contract::record_delegate_demand`, the same function the live paths use,
+-//! so a restored subscription also counts as local demand (`contract_in_use`,
+-//! the eviction ranking's local tier, #4669) exactly as a live one does.
+-//! Nothing here registers demand a live subscribe would not.
++//! Before #6733 every pair went through `run_executor_subscribe`, which
++//! completes locally only while the node has not joined; at the first attempt
++//! (15 s in) it has usually joined, so a hosted pair waited for a network
++//! subscribe a live one would not need, and its contract ranked as an
++//! unsubscribed copy meanwhile.
++//!
++//! **Everything else** goes through `run_executor_subscribe`, the entry point
++//! the live network path uses (`contract::run_contract_op_off_loop`), which
++//! takes the refcount, and on success records the hold through the same
++//! `record_delegate_demand`. Either way the ordinary removal paths
++//! (`UnregisterDelegate`, contract removal) give the demand back, and the
++//! contract counts as local demand (`contract_in_use`, the eviction ranking's
++//! local tier, #4669) exactly as after a live subscribe.
+ //!
+ //! # Pacing, and why there is no thundering herd
+ //!
+-//! One background task per node, and it re-establishes pairs ONE AT A TIME,
+-//! so a restart never has more than one restore subscribe in flight. It waits
+-//! [`FIRST_ATTEMPT_DELAY`] (jittered) before the first attempt so the node has
+-//! joined the ring, spaces attempts by [`BETWEEN_ATTEMPTS`], and re-establishes
+-//! at most [`MAX_REESTABLISH_PER_STARTUP`] pairs per boot, chosen round-robin
+-//! across delegates in a random order each boot (see [`select_for_reestablish`]),
+-//! so no one delegate can take the whole budget and no fixed tail is starved
+-//! boot after boot. Pairs that fail are
+-//! retried in later rounds with jittered exponential backoff, at most
+-//! [`MAX_ROUNDS`] rounds, and then left alone until the next boot. A failure
+-//! never removes the subscription: the registry entry and the persisted row
+-//! stay, so local commits still notify the delegate and the next boot tries
+-//! again.
++//! Hosted pairs take no network subscribe here, so they are all established at
++//! once and the pacing below does not apply to them. Their upstream
++//! subscriptions come from the renewal sweep at its own rate, the same budget
++//! a live local subscribe draws on (#5564).
++//!
++//! The remaining pairs go to one background task per node, which
++//! re-establishes them ONE AT A TIME, so a restart never has more than one
++//! restore subscribe in flight. It waits [`FIRST_ATTEMPT_DELAY`] (jittered)
++//! before the first attempt so the node has joined the ring, spaces attempts
++//! by [`BETWEEN_ATTEMPTS`], and re-establishes at most
++//! [`MAX_REESTABLISH_PER_STARTUP`] of them per boot, chosen round-robin across
++//! delegates in a random order each boot (see [`select_for_reestablish`]), so
++//! no one delegate can take the whole budget and no fixed tail is starved
++//! boot after boot. Pairs that fail are retried in later rounds with jittered
++//! exponential backoff, at most [`MAX_ROUNDS`] rounds, and then 
+```
+
+**File**: `crates/core/src/contract/handler.rs` (modified, +8/-3)
+```diff
+@@ -195,10 +195,15 @@ impl ContractHandler for NetworkContractHandler {
+         // hits a locally hosted contract sees it as local; BEFORE this
+         // function returns, which is before the event loop exists, so no
+         // delegate can run while its subscriptions are still missing. The
+-        // registry half is synchronous; the network half is paced in the
+-        // background (`delegate_restore`). Inert when nothing was persisted.
++        // registry half is synchronous, and so is the local demand for pairs
++        // whose contract this node hosts with state (#6733), which is why this
++        // must stay after the rehydrate above. The other pairs' network
++        // subscribes are paced in the background (`delegate_restore`). Inert
++        // when nothing was persisted.
+         let restored = crate::wasm_runtime::delegate_subscriptions::restore_from_storage(&storage);
+-        super::delegate_restore::spawn_reestablish(op_manager.clone(), restored);
++        super::delegate_restore::spawn_reestablish(op_manager.clone(), restored, |id| {
++            executor.code_hash_from_id(id)
++        });
  
- ### WHEN establishing connections
+         Ok(Self { executor, channel })
+     }
+```
+
+**File**: `crates/core/src/ring.rs` (modified, +7/-0)
+```diff
+@@ -4271,6 +4271,13 @@ impl Ring {
+         self.hosting_manager.subscribe_unadmitted_totals()
+     }
  
--- Intro rate limit 1 packet/second per source IP; gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
-+- Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (no per-group pending limit: a per-group eviction lands after the ack went out). A refused intro uses no ramp slot; a handshake result is matched to its handshake by `seq`. Restart intros on a gateway, and intros from an address recently refused for its version that a gateway would admit as new (no state, or a closed one, at the address), take the same path after a 1/s per-IP:port limit, and are decrypted once there (any other intro from such an address is decrypted after the same limit and a decrypt token, and if compatible clears the entry and is routed as usual); a restart ends the old session only once admitted; an admitted handshake records the address's 1/s restart slot, so a late copy of the join intro goes to the new session. Gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
++    /// The eviction ranking's subscription counts for `key`, as
++    /// `(local, downstream)`.
++    #[cfg(test)]
++    pub(crate) fn local_and_downstream_counts(&self, key: &ContractKey) -> (usize, usize) {
++        self.hosting_manager.local_and_downstream_counts(key)
++    }
++
+     /// Whether this node is hosting this contract (has it in cache).
+     #[inline]
+     pub fn is_hosting_contract(&self, key: &ContractKey) -> bool {
+```
+
+**File**: `crates/core/src/ring/hosting.rs` (modified, +10/-8)
+```diff
+@@ -218,20 +218,22 @@ const NO_STARTUP_HOLD: u64 = u64::MAX;
+ 
+ /// How long a restored set is kept whole after startup before any paced
+ /// shrink starts: one subscription lease. Tier comes only from live
+-/// subscriptions, and none exist at restart, so without this the shrink would
+-/// rank the contracts the user was subscribed to as unsubscribed, often with
+-/// no recorded reads, and shed them among the first. Within a lease, the
+-/// user's client and downstream subscribers re-register.
++/// subscriptions. At restart the only ones are the delegate subscriptions
++/// restored for contracts this node hosts, which `contract::delegate_restore`
++/// re-registers before the event loop runs (#6733). Without this grace the
++/// shrink would rank every other contract the user was subscribed to as
++/// unsubscribed, often with no recorded reads, and shed them among the first.
++/// Within a lease, the user's client and downstream subscribers re-register.
+ ///
+ /// It applies to every restored set, not only one above its configured cap:
+ /// a set below the cap can still be above the state budget once code and the
+ /// compile cache are subtracted from the disk cap. A write during the grace
+ /// still evicts at the held budget (one contract per write at most, ranked
+-/// without subscription tiers); the grace defers the bulk shed, not that.
++/// by whatever subscriptions have re-registered so far); the grace defers the
++/// bulk shed, not that.
+ ///
+-/// One lease is a heuristic: subscriptions a delegate restores can take longer
+-/// to re-register, and until they do their contracts rank as unsubscribed
+-/// (#6733).
++/// One lease is a heuristic: a client that stays closed past it never
++/// re-registers, and its contracts then rank as unsubscribed.
+ pub(crate) const STARTUP_SHRINK_GRACE: Duration = SUBSCRIPTION_LEASE_DURATION;
+ 
+ /// Startup guard for a paced shrink: when the state restored from storage
+```
+
+**File**: `crates/core/src/wasm_runtime/delegate_subscriptions.rs` (modified, +3/-2)
+```diff
+@@ -55,8 +55,9 @@
+ //! [`restore_from_storage`] replays the durable set into memory at startup
+ //! (`NetworkContractHandler::build`), through the SAME admission path a live
+ //! subscribe uses, so the per-delegate cap applies on restore exactly as on
+-//! add. Re-establishing the interest and network subscription a live subscribe
+-//! takes is done off-loop by `contract::delegate_restore`.
++//! add. Re-establishing the demand a live subscribe takes is done by
++//! `contract::delegate_restore`: at once for contracts this node hosts with
++//! state, and through paced background network subscribes for the rest.
+ 
+ use std::collections::{HashMap, HashSet};
+ use std::sync::LazyLock;
+```
+
+---
+
+### Incident Patch 2: `c4636db0` (2026-12-09)
+**Commit Message**: fix: bound the received packet tracker by count (#6753)
+
+**File**: `.claude/rules/transport.md` (modified, +2/-1)
+```diff
+@@ -251,7 +251,8 @@ Keep-alive:
+ 
+ - Ping / Pong are never acked. `AckConnection*` is acked on every arrival but NOT recorded for dedup; `ack_ok` answered at most ONCE per connection (else loops).
+ - DO NOT start data at 0 again: data starts at `FIRST_DATA_PACKET_ID` (1) so an id-0 receipt is never credited to our first data packet.
+-- `ShortMessage` / `StreamFragment` / `Upgrade` are acked within `ACK_CHECK_INTERVAL` and RE-ACKED on duplicate; never delivered twice. DO NOT stop re-acking duplicates: the only recovery for a lost receipt.
++- `ShortMessage` / `StreamFragment` / `Upgrade` are acked within `ACK_CHECK_INTERVAL` and RE-ACKED on duplicate; never delivered twice inside the dedup window. DO NOT stop re-acking duplicates: the only recovery for a lost receipt.
++- The dedup window is `RETAIN_TIME` and at most `MAX_TRACKED_PACKETS` ids; at the cap EVICT the oldest, NEVER refuse new ids (their receipts would be lost). A repeat past the window is processed again (a `ShortMessage` is dispatched again).
+ - DO NOT make ack-only NoOps tracked again (`PeerConnection::noop`), and DO NOT ack NoOps from a remote at/above `UNTRACKED_ACK_NOOP_MIN_VERSION`: restores the ack-of-ack ping-pong.
+ - NoOp is acked ONLY for a remote below `UNTRACKED_ACK_NOOP_MIN_VERSION` or of unknown version. Receipts that do not fit beside a payload go in separate untracked NoOps with FRESH ids.
+ - `report_received_receipts` emits ack-info ONLY for ids still in `pending_receipts`, so receipts for untracked ids never touch flight size.
+```
+
+**File**: `crates/core/src/transport/peer_connection.rs` (modified, +20/-7)
+```diff
+@@ -2275,7 +2275,14 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
+                             self.received_tracker.requeue_receipt(packet_id)
+                         }
+                         ReceiptPolicy::Ack { .. } => {
+-                            self.received_tracker.report_received_packet(packet_id)
++                            let r = self.received_tracker.report_received_packet(packet_id);
++                            if self.received_tracker.take_first_cap_hit() {
++                                tracing::info!(
++                                    peer_addr = %self.remote_conn.remote_addr,
++                                    "received packet tracker reached its cap (expected under sustained load); evicting oldest entries"
++                                );
++                            }
++                            r
+                         }
+                     };
+                     let flush_receipts = match report_result {
+@@ -3523,12 +3530,18 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
+             AckConnection { result: Err(cause) } => {
+                 Err(TransportError::ConnectionEstablishmentFailure { cause })
+             }
+-            // QUIC upgrade control (#5940). Reached only once per packet id,
+-            // after dedup, so the count is of distinct messages. The global
+-            // counter is checked by
+-            // `upgrade_control_with_quic_off_is_counted_and_only_an_offer_is_answered` through
+-            // the delta of its never-reset twin. It never closes the
+-            // connection: the UDP session carries on whatever the message says.
++            // QUIC upgrade control (#5940). Reached once per packet id inside
++            // the dedup window; a retransmission arriving after its id left
++            // the window (past `RETAIN_TIME`, or evicted at the
++            // `ReceivedPacketTracker` cap) is processed again. That is safe:
++            // `pending_decline` is rate-limited by `decline_gate`, and with
++            // QUIC on the upgrade machine ignores a repeated message. The
++            // repeat is counted again by `record_upgrade_control_received`.
++            // That counter is checked by
++            // `upgrade_control_with_quic_off_is_counted_and_only_an_offer_is_answered`
++            // through the delta of its never-reset twin. This arm never
++            // closes the connection: the UDP session carries on whatever the
++            // message says.
+             Upgrade(control) => {
+                 super::TRANSPORT_METRICS.record_upgrade_control_received();
+                 #[cfg(any(test, feature = "testing"))]
+```
+
+**File**: `crates/core/src/transport/received_packet_tracker.rs` (modified, +407/-0)
+```diff
+@@ -8,6 +8,52 @@ use tokio::time::Instant;
+ /// How long to retain packets in case they need to be retransmitted
+ const RETAIN_TIME: Duration = Duration::from_secs(60);
+ 
++/// Hard cap on the number of packet ids remembered for duplicate detection.
++///
++/// Age-based cleanup alone bounds the window by `rate x RETAIN_TIME`, which a
++/// peer choosing its own packet rate controls. An honest sender stops
++/// retransmitting a packet after `MAX_PACKET_RETRANSMITS` (12) timeouts: at
++/// least ~6 s (12 x the 500 ms `MIN_RTO` floor, see `sent_packet_tracker.rs`),
++/// longer with a larger RTO or backoff. The window only has to outlast that.
++/// 57,344 ids cover 6 s up to ~9,500 pkt/s, about 9x the ~1,000 pkt/s of
++/// default FixedRate pacing (~10 Mbps of ~1.2 KB packets). A sustained
++/// transfer at default pacing fills the 60 s window past the cap (~60,000
++/// ids), so a busy connection can hit it; the remaining window is then still
++/// far above the retransmit horizon. In general the window is
++/// `57,344 / rate` and the horizon `12 x RTO`, so a fast sender with a large
++/// RTO (BBR startup, LEDBAT on a fast link) can have a window shorter than
++/// its own horizon. A retransmission that late needs many consecutive lost
++/// receipts, and is then processed once more (see below).
++///
++/// Why 57,344: hashbrown allows 7/8 load, so 131,072 buckets hold 114,688
++/// items. Under constant evict-and-insert, tombstones force a rehash, and a
++/// rehash of a table holding more than half its usable capacity (57,344)
++/// doubles it to 262,144 buckets (~8 MiB, ~11 MiB mid-resize). Capping at half
++/// keeps the table at 131,072 buckets.
++///
++/// Memory: 24 bytes per `VecDeque` entry (`PacketId` + `Instant`, padded) at
++/// 65,536 slots = 1.5 MiB, plus 131,072 map buckets x ~25 bytes (24 + 1
++/// control byte) = ~3.1 MiB: about 4.6 MiB per connection at the cap.
++/// `cleanup` returns the space as entries expire; it also runs on the
++/// connection's periodic timeout check, so an idle connection drains too.
++///
++/// At the cap the OLDEST entries are evicted rather than new ids refused, so
++/// receipts for new packets are never lost. The cost is a shorter duplicate
++/// window: a retransmission of an evicted id is processed once more, exactly
++/// as a repeat arriving after `RETAIN_TIME` already was. Stream fragments are
++/// idempotent in reassembly (`streaming_buffer::insert`) and Upgrade control
++/// messages are ignored by the upgrade machine when repeated; a
++/// `ShortMessage` is dispatched again. The receipt is queued again, as for
++/// any duplicate.
++pub(super) const MAX_TRACKED_PACKETS: usize = 57_344;
++
++/// Evictions between repeats of the cap log line, per tracker.
++const CAP_LOG_INTERVAL: u64 = 65_536;
++
++/// `cleanup` only shrinks storage larger than this many entries, so small
++/// trackers never churn their allocations.
++const SHRINK_MIN_CAPACITY: usize = 1024;
++
+ /// Maximum number of pending receipts before forcing an ACK send.
+ /// When this many packets have been received without sending ACKs,
+ /// the receiver will send a NOOP with all pending receipts.
+@@ -29,6 +75,10 @@ pub(super) struct ReceivedPacketTracker<T: TimeSource> {
+     packet_id_time: VecDeque<(PacketId, Instant)>,
+     time_by_packet_id: HashMap<PacketId, Instant>,
+     time_source: T,
++    /// Evictions forced by `MAX_TRACKED_PACKETS` on this tracker.
++    cap_evictions: u64,
++    /// Set by the first eviction; cleared by `take_first_cap_hit`.
++    first_cap_hit_unreported: bool,
+ }
+ 
+ impl ReceivedPacketTracker<InstantTimeSrc> {
+@@ -38,6 +88,8 @@ impl ReceivedPacketTracker<InstantTimeSrc> {
+             packet_id_time: VecDeque::new(),
+             time_by_packet_id: HashMap::new(),
+             time_source: InstantTimeSrc::new(),
++            cap_evictions: 0,
++            first_cap_hit_unreported: false,
+         }
+     }
+ }
+@@ -47,6 +99,13 @@ impl<T: TimeSource> ReceivedPacketTracker<T> {
+         self.cleanup();
+         let current_time = self.time_source.now();
+ 
++        // Make room before inserting so storage never grows past the cap.
++        if self.time_by_packet_id.len() >= MAX_TRACKED_PACKETS
++            && !self.time_by_packet_id.contains_key(&packet_id)
++        {
++            self.evict_over_cap();
++        }
++
+         match self.time_by_packet_id.entry(packet_id) {
+             std::collections::hash_map::Entry::Occupied(_) => ReportResult::AlreadyReceived,
+             std::collections::hash_map::Entry::Vacant(e) => {
+@@ -63,6 +122,37 @@ impl<T: TimeSource> ReceivedPacketTracker<T> {
+         }
+     }
+ 
++    /// Evict the oldest entries until there is room for one more id.
++    /// O(1) per evicted id, no allocation.
++    fn evict_over_cap(&mut self) {
++        // The caller checks the map's length and this loop the deque's; they
++        // are one count because every insert and removal touches both.
++        debug_assert_eq!(self.packet_id_time.len(), self.time_by_packet_id.len());
++        while sel
+```
+
+**File**: `docs/architecture/transport/rules-reference.md` (modified, +11/-3)
+```diff
+@@ -759,8 +759,15 @@ tracks for retransmission:
+     one loops forever between two peers.
+   → ShortMessage / StreamFragment / Upgrade: acked within
+     ACK_CHECK_INTERVAL (100 ms), and RE-ACKED when a duplicate arrives (a
+-    duplicate means our receipt was lost). A duplicate is never delivered
+-    (or, for Upgrade, processed) twice.
++    duplicate means our receipt was lost). A duplicate inside the dedup
++    window is never delivered (or, for Upgrade, processed) twice. The window
++    is RETAIN_TIME (60 s) and at most MAX_TRACKED_PACKETS ids per connection
++    (received_packet_tracker.rs); at that count the OLDEST ids are evicted,
++    so a busy connection's window is shorter than 60 s. A repeat past the
++    window is processed again: stream fragments and Upgrade are idempotent,
++    a ShortMessage is dispatched again. DO NOT refuse new ids at the cap
++    instead: their receipts would be lost and the sender would retransmit
++    them to the end of its budget.
+   → NoOp: acked only for a remote below UNTRACKED_ACK_NOOP_MIN_VERSION
+     or of unknown version (old releases track their ack-only NoOps).
+     From a remote at/above the floor it is fire-and-forget.
+@@ -1940,7 +1947,8 @@ quinn's endpoint-to-connection datagram queue, send-side packet records and
+ the buffers behind sent data, allocators other than jemalloc, CRYPTO-frame
+ reassembly (`crypto_buffer_size` 16 KiB, charged in the fixed charge). Some quinn terms depend on
+ traffic rate and time rather than configuration, as the UDP transport's
+-dedup window and sent-packet tracker do, so the per-path ceiling (memory
++dedup window (capped by count, `MAX_TRACKED_PACKETS`, but rate-dependent
++below the cap) and sent-packet tracker do, so the per-path ceiling (memory
+ gate M2, #5940) cannot be the sum of these measurements alone. The node
+ aggregate sums this memory as the fixed charge and floor grant per connection
+ at the QUIC connection cap, plus the buffer budget (above). Shadow paths carry no data, so
+```
+
+---
+
+### Incident Patch 3: `9881cecc` (2026-12-09)
+**Commit Message**: fix: keep waiting for the gateway ack past an undecryptable packet (#6750)
+
+**File**: `.claude/rules/transport.md` (modified, +1/-1)
+```diff
+@@ -227,7 +227,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § Shadow deman
+ - Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (no per-group pending limit: a per-group eviction lands after the ack went out). A refused intro uses no ramp slot; a handshake result is matched to its handshake by `seq`. Restart intros on a gateway, and intros from an address recently refused for its version that a gateway would admit as new (no state, or a closed one, at the address), take the same path after a 1/s per-IP:port limit, and are decrypted once there (any other intro from such an address is decrypted after the same limit and a decrypt token, and if compatible clears the entry and is routed as usual); a restart ends the old session only once admitted; an admitted handshake records the address's 1/s restart slot, so a late copy of the join intro goes to the new session. Gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
  - Send multiple intro packets (`NAT_TRAVERSAL_MAX_ATTEMPTS`, 3 s overall deadline), backoff 50ms->300ms->1s->5s; the first relay observes our address (`ObservedAddress`).
  - A failed intro `send_to` counts as a lost datagram, NOT an abort; one-shot acks fail via `SendFailed` (#5871). NEVER map a send error to `ChannelClosed`.
- - Hole-punch completion (`traverse_nat` RemoteInbound) only on a packet under this attempt's inbound session key; drop others (`handshake_unauthenticated_dropped`) WITHOUT sending.
--- Restart detection (all peers, not just gateways): an intro on an established connection is decrypted (1/sec per IP); if valid, tear down the stale session and accept a fresh handshake (#3671).
-+- Restart detection (all peers, not just gateways): an intro on an established connection is decrypted (1/sec per IP:port); if valid, tear down the stale session and accept a fresh handshake (#3671). On a gateway the decrypt and the teardown go through the gateway intro bounds above.
+-- Hole-punch completion (`traverse_nat` RemoteInbound) only on a packet under this attempt's inbound session key; drop others (`handshake_unauthenticated_dropped`) WITHOUT sending.
++- Hole-punch completion (`traverse_nat` RemoteInbound) only on a packet under this attempt's inbound session key; drop others (`handshake_unauthenticated_dropped`) WITHOUT sending. The ack wait after answering an intro (`gateway_connection`: a gateway admitting a joiner, or any peer accepting a restarted peer) follows the same rule: a 5 s deadline fixed once, other packets dropped and counted into the same counter, never extending it.
+ - Restart detection (all peers, not just gateways): an intro on an established connection is decrypted (1/sec per IP:port); if valid, tear down the stale session and accept a fresh handshake (#3671). On a gateway the decrypt and the teardown go through the gateway intro bounds above.
  
  Mechanism detail: docs/architecture/transport/rules-reference.md § WHEN establishing connections
- 
-@@ -288,9 +288,13 @@ timeout to detect it. This is a known limitation (#3545).
- ### WHEN implementing DoS protection
- 
- ```
--Intro packet rate limiting:
--  → 1 second minimum between decryption attempts per IP
-+Gateway intros from unknown addresses:
-+  → No per-IP limit: the global decrypt bucket and group demotion bound
-+    the X25519 work (see "WHEN establishing connections")
-   → Why: X25519 operations are expensive
-+1 second minimum between decryption attempts per IP:port:
-+  → Only for restart intros on an established session and for intros
-+    from an address recently refused for its version
-   → Cleanup: Expire entries every 60 seconds
- ```
- 
 ```
 
-**File**: `.config/nextest.toml` (modified, +1/-2)
+**File**: `crates/core/src/transport/connection_handler.rs` (modified, +304/-32)
 ```diff
-@@ -242,8 +242,7 @@ slow-timeout = { period = "180s", terminate-after = 2 }
- retries = 0
+@@ -195,6 +195,11 @@ const INITIAL_INTERVAL: Duration = Duration::from_millis(50);
+ /// of buffer headroom, up from ~1.1 seconds at capacity 1000.
+ const INBOUND_CHANNEL_CAPACITY: usize = 2048;
  
- # Saturation on UDP gateway joins (#6492, connection_lifecycle tests): five
--# seeds in one test, because its premise is over the set (at least two seeds
--# must take longer than 75 s). Turmoil simulations on fixed seeds, so deterministic:
-+# seeds in one test. Turmoil simulations on fixed seeds, so deterministic:
- # retries = 0. It is a lib test, so in CI it runs only in the Unit & Integration
- # job, built with that job's features; the `simulation_tests,testing` build's
- # timings do not apply. Measured on nova in the CI unit build: 98 to 120 s alone
++/// Capacity of the channel the listener uses to forward a remote's packets to
++/// the handshake task waiting for its ack (`gateway_connection`: a gateway
++/// admitting a joiner, or any peer accepting a restarted peer).
++const GATEWAY_HANDSHAKE_CHANNEL_CAPACITY: usize = 100;
++
+ /// Minimum interval between asymmetric decryption attempts for the same address.
+ /// Prevents CPU exhaustion from attackers sending intro-sized packets.
+ /// Note: X25519 decryption is ~100x faster than RSA-2048, so this is very conservative.
+@@ -4171,7 +4176,7 @@ impl<S: Socket, T: TimeSource> UdpPacketsListener<S, T> {
+         let advertised_version = self.advertised_version;
+ 
+         let (inbound_from_remote, mut next_inbound) =
+-            mpsc::channel::<PacketData<UnknownEncryption>>(100);
++            mpsc::channel::<PacketData<UnknownEncryption>>(GATEWAY_HANDSHAKE_CHANNEL_CAPACITY);
+         let f = async move {
+             // Track per-peer stats once the intro packet is authenticated so
+             // failed/timed-out handshakes clean up on drop and established
+@@ -4264,38 +4269,53 @@ impl<S: Socket, T: TimeSource> UdpPacketsListener<S, T> {
+                 .await
+                 .map_err(|err| handshake_send_failed(remote_addr, "inbound", err))?;
+ 
+-            // wait until the remote sends the ack packet
+-            let timeout_result = crate::deterministic_select! {
+-                result = next_inbound.recv() => Some(result),
+-                _ = time_source.sleep(Duration::from_secs(5)) => None,
+-            };
+-            match timeout_result {
+-                Some(Some(packet)) => {
+-                    let _ = packet.try_decrypt_sym(&inbound_key).map_err(|_| {
+-                        tracing::debug!(
+-                            peer_addr = %remote_addr,
+-                            direction = "inbound",
+-                            packet_len = packet.data().len(),
+-                            "Failed to decrypt packet with inbound key"
+-                        );
+-                        TransportError::ConnectionEstablishmentFailure {
+-                            cause: "invalid symmetric key".into(),
++            // Wait until the remote sends the ack packet. The deadline is
++            // fixed once and the sleep is created once, so dropped packets do
++            // not extend the wait. Like `traverse_nat`'s RemoteInbound arm
++            // (#5977), a packet not encrypted under this attempt's inbound key
++            // is dropped and counted, and the wait continues until the
++            // deadline. An ack from an earlier attempt, under the old key, is
++            // dropped the same way. While this wait runs, further intros from
++            // the address are ignored as duplicates, so a joiner whose ack was
++            // lost or rejected can start a new handshake only after the
++            // deadline. The sleep is cancelable: a handshake that completes
++            // leaves no wakeup behind on a virtual clock.
++            let deadline_nanos = time_source.now_nanos() + Duration::from_secs(5).as_nanos() as u64;
++            let mut deadline_sleep = time_source.sleep_until_cancelable(deadline_nanos);
++            loop {
++                let timeout_result = crate::deterministic_select! {
++                    result = next_inbound.recv() => Some(result),
++                    _ = &mut deadline_sleep => None,
++                };
++                match timeout_result {
++                    Some(Some(packet)) => {
++                        if packet.try_decrypt_sym(&inbound_key).is_err() {
++                            tracing::debug!(
++                                peer_addr = %remote_addr,
++                                direction = "inbound",
++                                packet_len = packet.data().len(),
++                                "Dropped a packet not encrypted under the inbound key"
++                            );
++                            crate::transport::TRANSPORT_METRICS
++                                .record_handshake_unauthenticated_dropped(remote_addr);
++                            continue;
+                         }
+-                    })?;
+-                    // Authenticated handshake-completion ACK; meter it just
+-                    // like any other authenticated inbound packet (#3999).
+-                    crate::transport::TRANSPORT_METRICS
+-                        .record_packet_received(remote_addr, packet.data().len() as u64);
+-                }
+-                Some(None) => {
+-                    return Err(TransportError::ConnectionEstablishmentFailure {
+-                        cause: "connection closed".into(),
+-                    });
+-                }
+-                None => {
+-                    return Err(TransportError::ConnectionEstablish
 ```
 
-**File**: `crates/core/src/node/network_bridge/handshake.rs` (modified, +1/-2)
+**File**: `crates/core/src/transport/metrics.rs` (modified, +20/-11)
 ```diff
-@@ -289,8 +289,7 @@ struct ExpectedInbound {
- }
+@@ -1189,11 +1189,15 @@ pub struct TransportMetrics {
+     /// Never-reset twin of `upgrade_decline_suppressed`.
+     cumulative_upgrade_decline_suppressed: AtomicU64,
  
- /// Matches accepted connections to the connect operations that expect them,
--/// by socket address. Node-side bookkeeping, distinct from the transport's
--/// expected-IP set (`InboundExpectations`).
-+/// by socket address. Node-side bookkeeping.
- ///
- /// Bounded by time: a registration older than [`EXPECTED_INBOUND_WINDOW`]
- /// is swept on the next registration or match, and at the latest by the
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +17/-48)
-```diff
-@@ -31,10 +31,10 @@ use crate::ring::Location;
- #[cfg(feature = "simulation_tests")]
- use crate::ring::PeerKey;
- use crate::transport::{
--    CongestionControlConfig, InboundExpectations, ListenerExit, OutboundConnector,
--    PeerConnectionApi, Socket, StreamId, StreamSendOutcome, TransportError, TransportHandle,
--    TransportKeypair, TransportPublicKey, UdpTransportConfig, UdpTransportSocket,
--    global_bandwidth::GlobalBandwidthManager, open_udp_transport,
-+    CongestionControlConfig, ListenerExit, OutboundConnector, PeerConnectionApi, Socket, StreamId,
-+    StreamSendOutcome, TransportError, TransportHandle, TransportKeypair, TransportPublicKey,
-+    UdpTransportConfig, UdpTransportSocket, global_bandwidth::GlobalBandwidthManager,
-+    open_udp_transport,
- };
- use crate::util::time_source::{DynTimeSource, InstantTimeSrc};
- use crate::{
-@@ -1933,7 +1933,6 @@ impl P2pConnManager {
-         let TransportHandle {
-             connector,
-             acceptor,
--            expected_inbound,
-             listener: mut listener_liveness,
-             quic_endpoint: transport_has_quic,
-             quic_availability,
-@@ -1955,7 +1954,7 @@ impl P2pConnManager {
-             "Network listener opened - ready to receive connections"
-         );
+-    /// Packets that would have completed a hole-punch handshake on the
+-    /// side that answered the remote's intro, dropped because they were not
+-    /// encrypted under that attempt's inbound session key; one count per
+-    /// packet, not per attempt (reset each snapshot). The handshake stays
+-    /// pending, so a later packet under that key still completes it.
++    /// Packets that would have completed a handshake, dropped because they
++    /// were not encrypted under that attempt's inbound session key; one
++    /// count per packet, not per attempt (reset each snapshot). Two paths
++    /// count here, unlabelled: the hole-punch side that answered the
++    /// remote's intro, and the wait for the ack after answering an intro
++    /// with one (a gateway admitting a joiner, or any peer accepting a
++    /// restarted peer). Either way the drop does not end the handshake, so
++    /// a later packet under that key still completes it before its
++    /// deadline.
+     handshake_unauthenticated_dropped: AtomicU64,
  
--        let mut state = EventListenerState::new(expected_inbound);
-+        let mut state = EventListenerState::new();
-         state.peer_backoff =
-             PeerConnectionBackoff::with_optional_base(op_manager.connect_backoff_base);
- 
-@@ -3179,7 +3178,6 @@ impl P2pConnManager {
-                                 P2pConnManager::handle_expect_peer_connection(
-                                     addr,
-                                     peer_key,
--                                    &state,
-                                     &handshake_cmd_sender,
-                                 );
-                             }
-@@ -3930,7 +3928,6 @@ async fn fail_awaiting_connection(
- type BesideUdpRequester = (Transaction, Box<dyn ConnectResultSender>);
- 
- struct EventListenerState {
--    expected_inbound: Arc<dyn InboundExpectations>,
-     pending_from_executor: HashSet<Transaction>,
-     /// Maps transactions to the set of clients waiting for their results.
-     /// Cleaned up via `TransactionTimedOut` and `TransactionCompleted` handlers.
-@@ -4046,9 +4043,8 @@ impl EventListenerState {
-         self.probe_only_links.clear();
+     /// Connection identity decisions this period, by [`ConnIdentity`]
+@@ -2416,8 +2420,9 @@ impl TransportMetrics {
+             .fetch_add(1, Ordering::Relaxed);
      }
  
--    fn new(expected_inbound: Arc<dyn InboundExpectations>) -> Self {
-+    fn new() -> Self {
-         Self {
--            expected_inbound,
-             pending_from_executor: HashSet::new(),
-             tx_to_client: HashMap::new(),
-             client_waiting_transaction: Vec::new(),
-@@ -6844,12 +6840,10 @@ pub(crate) mod tests {
-     fn event_listener_state_drop_records_remaining_pending_op_removes() {
-         use crate::config::GlobalTestMetrics;
-         use crate::message::Transaction;
--        use crate::transport::ExpectedInboundTracker;
- 
-         let removes_before = GlobalTestMetrics::pending_op_removes();
- 
--        let mut state =
--            super::EventListenerState::new(Arc::new(ExpectedInboundTracker::empty_for_test()));
-+        let mut state = super::EventListenerState::new();
-         for _ in 0..3 {
-             let (callback, _rx) = mpsc::channel(1);
-             state
-@@ -6893,12 +6887,9 @@ pub(crate) mod tests {
-     #[test]
-     fn event_listener_state_drop_empty_records_nothing() {
-         use crate::config::GlobalTestMetrics;
--        use crate::transport::ExpectedInboundTracker;
- 
-         let removes_before = GlobalTestMetrics::pending_op_removes();
--        drop(super::EventListenerState::new(Arc::new(
--            ExpectedInboundTracker::empty_for_test(),
--        )));
-+        drop(super::EventListenerState::new());
-         assert_eq!(GlobalTestMetrics::pending_op_removes(), removes_before);
-     }
- 
-@@ -8916,11 +8907,9 @@ pub(crate) mod tests {
-     #[tokio::test]
-     async fn connect_command_drop_fails_callbacks_without_backoff() {
-         use crate::dev_tool::Transaction;
--        use crate::transport::ExpectedInboundTracker;
-         use std::net::{IpAddr, Ipv4Addr, SocketAddr};
- 
--        let mut state =
--            super::EventListenerState::new(Arc::new(ExpectedInboundTracker::empty_for_test()));
-+        let mut state = super::EventListenerState::new();
-         let peer_addr = SocketAddr::new(IpAddr::V4(Ipv4Addr::new(127, 0, 0, 1)), 45678);
-         let tx = Transaction::new::<crate::operations::connect::ConnectMsg>();
- 
-@@ -9128,11 +9117,9 @@ pub(crate) mod tests {
-         use super::dispatch::{
-             install_pending_op_callback, record_request_target, waiter_for_message,
-         };
--        use crate::transport::ExpectedInboundTracker;
-         use std::net::SocketAddr;
- 
--        let mut state =
--            super::EventListenerState::new(Arc::new(ExpectedInboundTracker::empty_for_test()));
-+        let mut state = super::EventListenerState::new();
-         let tx = crate::dev_tool::Tra
+-    /// A packet from `remote` that would have completed a hole-punch
+-    /// handshake was dropped because it was not encrypted under the
++    /// A packet from `remote` that would have completed a handshake (the
++    /// hole-punch ack, or the ack wait of a gateway or of a peer accepting
++    /// a restarted peer) was dropped because it was not encrypted under the
+     /// attempt's inbound session key (`remote` is never exported).
+     pub(crate) fn record_handshake_unauthenticated_dropped(&self, remote: SocketAddr) {
+         #[cfg(test)]
+@@ -4628,8 +4633,10 @@ pub struct TransportSnapshot {
+     pub upgrade_control_received: u64,
+     /// `Decline` replies to upgrade offers held back by the per-connection gate.
+     pub upgrade_decline_suppressed: u64,
+-    /// Hole-punch handshake packets dropped because they were not
+-    /// encrypted under the attempt's inbound session key (per packet).
++    /// Handshake-completion packets (hole-punch, or the ack wait of a
++    /// gateway or of a peer accepting a restarted peer) dropped because they
++    /// were not encrypted under the attempt's inbound session key (per
++    /// packet).
+     pub handshake_unauthenticated_dropped: u64,
+     /// Times the QUIC endpoint went down while the node held it; the node
+     /// then runs with QUIC off (#5940 e4).
+@@ -5610,8 +5617,10 @@ struct SnapshotExtras {
+     pub upgrade_control_received: u64,
+     /// `Decline` replies to upgrade offers held back by the per-connection gate.
+     pub upgrade_decline_suppressed: u64,
+-    /// Hole-punch handshake packets dropped because they were not
+-    /// encrypted under the attempt's inbound session key (per packet).
++    /// Handshake-completion packets (hole-punch, or the ack wait of a
++    /// gateway or of a peer accepting a restarted peer) dropped because they
++    /// were not encrypted under the attempt's inbound session key (per
++    /// packet).
+     pub handshake_unauthenticated_dropped: u64,
+     /// Times the QUIC endpoint went down while the node held it; the node
+     /// then runs with QUIC off (#5940 e4).
 ```
 
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +1/-6)
+**File**: `docs/architecture/transport/rules-reference.md` (modified, +27/-3)
 ```diff
-@@ -385,15 +385,14 @@ impl P2pConnManager {
+@@ -429,9 +429,11 @@ plus `egress_bytes`, `egress_bytes_waited`, `egress_wait_us_sum` / `_max`,
+ `egress_debt_forgiven_bytes`; all zero without
+ `total-bandwidth-limit`), QUIC upgrade control messages received
+ (`upgrade_control_received`), Decline replies held back
+-(`upgrade_decline_suppressed`) and hole-punch handshake packets dropped,
+-one count per packet, because they were not encrypted under the attempt's
+-inbound session key (`handshake_unauthenticated_dropped`), QUIC endpoint deaths
++(`upgrade_decline_suppressed`) and handshake-completion packets
++(hole-punch, or the ack wait after answering an intro: a gateway admitting a
++joiner, or a peer accepting a restarted peer) dropped, one count per
++packet, because they were not encrypted under the attempt's inbound
++session key (`handshake_unauthenticated_dropped`), QUIC endpoint deaths
+ (`quic_endpoint_down`), panics the QUIC socket adapter caught
+ (`quic_adapter_panicked`, once per endpoint; the process keeps running
+ and no breaker state is left), QUIC crash-loop breaker trips at startup
+@@ -701,6 +703,28 @@ answered the remote's intro):
+     even though this side is answering; the drop log adds
+     arm = "remote_inbound".
  
-     /// `NodeEvent::ExpectPeerConnection`: a connect op expects a connection
-     /// from `addr` and is dialling it under `peer_key`. Registers the address
--    /// with the transport and, with the key, with the handshake driver, so a
-+    /// and the key with the handshake driver, so a
-     /// matched inbound connection is bound to the key the connect op dialled
-     /// and promoted under it. The match is by address only, so that binding is
-     /// a claim: it is held back while another connection holds the key, and
-     /// the connection is closed if the peer later names another key.
-     pub(super) fn handle_expect_peer_connection(
-         addr: SocketAddr,
-         peer_key: TransportPublicKey,
--        state: &EventListenerState,
-         handshake_cmd_sender: &HandshakeCommandSender,
-     ) {
-         tracing::debug!(
-@@ -402,7 +401,6 @@ impl P2pConnManager {
-             phase = "connect",
-             "Expecting peer connection - registering with handshake handler"
-         );
--        state.expected_inbound.expect_incoming(addr);
-         // Non-blocking (#4145): this runs on the event-loop task, so a
-         // `.send().await` that back-pressures on the handshake command channel
-         // (cap 128) would stall the loop. Dropping the ExpectInbound
-@@ -1354,7 +1352,6 @@ impl P2pConnManager {
-                 state
-                     .udp_beside_native
-                     .insert(peer_addr, vec![(tx, callback)]);
--                state.expected_inbound.expect_incoming(peer_addr);
-                 let origin = dial_origin(origin, peer_addr, &self.gateways);
-                 if !handshake_commands.try_send(HandshakeCommand::Connect {
-                     peer: peer.clone(),
-@@ -1436,8 +1433,6 @@ impl P2pConnManager {
-                 // not this dial's.
-                 if transport.is_native() {
-                     state.native_pending.insert(peer_addr);
--                } else {
--                    state.expected_inbound.expect_incoming(peer_addr);
-                 }
-             }
-         }
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +22/-40)
-```diff
-@@ -12,7 +12,7 @@ use super::*;
- use crate::message::Transaction;
- use crate::operations::VisitedPeers;
- use crate::operations::connect::ConnectRequest;
--use crate::transport::{ExpectedInboundTracker, StreamId, TransportKeypair};
-+use crate::transport::{StreamId, TransportKeypair};
- use freenet_stdlib::prelude::ContractInstanceId;
- 
- /// A connection that never delivers anything and accepts every send.
-@@ -232,7 +232,7 @@ impl Harness {
-         Self {
-             token: NEXT_HARNESS.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
-             mgr,
--            state: EventListenerState::new(Arc::new(ExpectedInboundTracker::empty_for_test())),
-+            state: EventListenerState::new(),
-             handshake: HandshakeCommandSender::for_test(handshake_tx),
-             handshake_rx,
-             _conn_events_rx: conn_events_rx,
-@@ -1384,11 +1384,10 @@ impl DriverRig {
- 
-     /// The connect op expects the peer, through the event loop's handler,
-     /// and the driver has processed the registration when this returns.
--    async fn expect_peer(&self, h: &Harness) {
-+    async fn expect_peer(&self) {
-         P2pConnManager::handle_expect_peer_connection(
-             self.peer_addr,
-             self.peer_key.clone(),
--            &h.state,
-             &self.commands,
-         );
-         let (done, processed) = tokio::sync::oneshot::channel();
-@@ -1482,7 +1481,7 @@ async fn expected_inbound_matched_by_the_handshake_driver_gets_the_peer_key() {
-     let mut rig = DriverRig::new(&h).await;
-     h.watch(&[rig.peer_addr]);
- 
--    rig.expect_peer(&h).await;
-+    rig.expect_peer().await;
-     let dial = rig.peer_dials();
-     assert_eq!(rig.handle_next_event(&mut h).await, "inbound");
-     assert!(dial.await.expect("dial task"), "the peer's dial completes");
-@@ -1552,7 +1551,7 @@ async fn expected_inbound_after_a_failed_dial_is_promoted_under_the_dialled_key(
-         .remove(&peer_addr)
-         .expect("the peer is on the mock network");
- 
--    rig.expect_peer(&h).await;
-+    rig.expect_peer().await;
-     let mut result = rig.connect_peer(&mut h).await;
-     assert_eq!(rig.handle_next_event(&mut h).await, "outbound_failed");
-     assert!(
-@@ -1615,7 +1614,7 @@ async fn expected_inbound_after_the_window_is_not_bound_to_the_key() {
-     h.watch(&[rig.peer_addr]);
-     let peer_addr = rig.peer_addr;
- 
--    rig.expect_peer(&h).await;
-+    rig.expect_peer().await;
-     clock.advance_time(
-         crate::node::network_bridge::handshake::EXPECTED_INBOUND_WINDOW + Duration::from_secs(1),
-     );
-@@ -1666,7 +1665,7 @@ async fn driver_matched_claim_held_by_a_dial_is_bound_when_the_dial_closes() {
-     h.watch(&[peer_addr]);
- 
-     h.dial(dialled_at, &rig.peer_key).await;
--    rig.expect_peer(&h).await;
-+    rig.expect_peer().await;
-     let dial = rig.peer_dials();
-     assert_eq!(rig.handle_next_event(&mut h).await, "inbound");
-     assert!(dial.await.expect("dial task"), "the peer's dial completes");
-@@ -1698,7 +1697,7 @@ async fn inbound_after_a_successful_dial_is_unexpected() {
- 
-     h.watch(&[peer_addr]);
- 
--    rig.expect_peer(&h).await;
-+    rig.expect_peer().await;
-     let mut result = rig.connect_peer(&mut h).await;
-     assert_eq!(rig.handle_next_event(&mut h).await, "outbound_established");
-     assert!(matches!(result.try_recv(), Ok(Ok(_))), "the dial succeeded");
-@@ -2428,11 +2427,10 @@ impl RestartRig {
- 
-     /// A connect op expects the remote's address under `key`; the driver has
-     /// processed the registration when this returns.
--    async fn expect_remote(&self, h: &Harness, key: &TransportPublicKey) {
-+    async fn expect_remote(&self, key: &TransportPublicKey) {
-         P2pConnManager::handle_expect_peer_connection(
-             self.remote_addr,
-             key.clone(),
--            &h.state,
-             &self.commands,
-         );
-         let (done, processed) = tokio::sync::oneshot::channel();
-@@ -2512,7 +2510,7 @@ async fn restart_accept_with_a_live_expectation_binds_a_claim() {
- 
-     rig.dial_remote(&mut h, &remote_key).await;
-     assert_eq!(bound_source(&h, remote_addr), Some(IdentitySource::Dialled));
--    rig.expect_remote(&h, &remote_key).await;
-+    rig.expect_remote(&remote_key).await;
- 
-     let dial = rig.restart_remote(remote_keypair).await;
-     assert_eq!(
-@@ -2548,7 +2546,7 @@ async fn restart_accept_by_another_peer_is_closed_when_it_names_itself() {
-     h.watch(&[remote_addr]);
- 
-     rig.dial_remote(&mut h, &first_key).await;
--    rig.expect_remote(&h, &first_key).await;
-+    rig.expect_remote(&first_key).await;
- 
-     let other_keypair = TransportKeypair::new();
-     let other_key = other_keypair.public().clone();
-@@ -8471,7 +8469,7 @@ fn joiners_behind_one_address_recover_from_saturation(
-             let run = join_behind_one_address(name, seed, 24, 8, 10, unmarked, joined_within);
-             assert!(
-                 run.evicted > 0,
--                "[{name} seed {seed}] the budget was never reached; the run would be vacuous"
-+                "[{name}
-```
-
-**File**: `crates/core/src/tracing/telemetry.rs` (modified, +54/-0)
-```diff
-@@ -3365,6 +3365,34 @@ fn event_kind_to_json(kind: &EventKind) -> serde_json::Value {
-                 "inbound_queue_drops".into(),
-                 serde_json::json!(snapshot.inbound_queue_drops),
-             );
-+            m.insert(
-+                "gw_intro_bucket_drops".into(),
-+                serde_json::json!(snapshot.gw_intro_bucket_drops),
-+            );
-+            m.insert(
-+                "gw_intro_demotion_denials".into(),
-+                serde_json::json!(snapshot.gw_intro_demotion_denials),
-+            );
-+            m.insert(
-+                "gw_handshake_evictions".into(),
-+                serde_json::json!(snapshot.gw_handshake_evictions),
-+            );
-+            m.insert(
-+                "gw_ramp_window_full_refusals".into(),
-+                serde_json::json!(snapshot.gw_ramp_window_full_refusals),
-+            );
-+            m.insert(
-+                "gw_ramp_group_share_refusals".into(),
-+                serde_json::json!(snapshot.gw_ramp_group_share_refusals),
-+            );
-+            m.insert(
-+                "gw_ramp_refusals_after_decrypt".into(),
-+                serde_json::json!(snapshot.gw_ramp_refusals_after_decrypt),
-+            );
-+            m.insert(
-+                "gw_intro_no_session_key".into(),
-+                serde_json::json!(snapshot.gw_intro_no_session_key),
-+            );
-             m.insert(
-                 "upgrade_control_received".into(),
-                 serde_json::json!(snapshot.upgrade_control_received),
-@@ -9722,6 +9750,32 @@ mod tests {
-         }
-     }
- 
-+    /// The event-log JSON carries each gateway intro counter under its own
-+    /// key (distinct values, so a swapped key is caught).
-+    #[test]
-+    fn transport_snapshot_json_carries_gateway_intro_counters() {
-+        let snapshot = crate::transport::metrics::TransportSnapshot {
-+            gw_intro_bucket_drops: 2,
-+            gw_intro_demotion_denials: 3,
-+            gw_handshake_evictions: 5,
-+            gw_ramp_window_full_refusals: 7,
-+            gw_ramp_group_share_refusals: 11,
-+            gw_ramp_refusals_after_decrypt: 13,
-+            gw_intro_no_session_key: 17,
-+            ..Default::default()
-+        };
-+        let json = event_kind_to_json(&super::super::EventKind::TransportSnapshot(Box::new(
-+            snapshot,
-+        )));
-+        assert_eq!(json["gw_intro_bucket_drops"], 2);
-+        assert_eq!(json["gw_intro_demotion_denials"], 3);
-+        assert_eq!(json["gw_handshake_evictions"], 5);
-+        assert_eq!(json["gw_ramp_window_full_refusals"], 7);
-+        assert_eq!(json["gw_ramp_group_share_refusals"], 11);
-+        assert_eq!(json["gw_ramp_refusals_after_decrypt"], 13);
-+        assert_eq!(json["gw_intro_no_session_key"], 17);
-+    }
++Ack wait after answering an intro (gateway_connection: a gateway admitting
++a joiner, or any peer accepting a restarted peer via accept_restarted_peer):
++  → Same rule as the hole-punch arm: completes only on a packet under the
++    attempt's inbound key; any other packet is dropped and counted in
++    `handshake_unauthenticated_dropped` and the wait continues.
++  → The deadline (5 s) is fixed when the wait starts and the sleep is
++    created once, so dropped packets never extend it.
++  → While the wait runs the listener ignores further intros from the
++    address as duplicates (uncounted). Packets the listener drops because
++    the handshake's channel is full (GATEWAY_HANDSHAKE_CHANNEL_CAPACITY)
++    are not counted either.
++  → On a gateway, a joiner whose ack was lost or rejected starts a new
++    handshake only after the deadline, and an eviction at the
++    pending-handshake cap still ends the wait early.
++  → On the restart path (non-gateway) there is no pending cap: a restart
++    needs an established or recently closed connection at the address, so
++    there is at most one such wait per address. A failed wait clears the
++    address, so the remote reconnects through CONNECT rather than another
++    intro, as before. If the intro was a late copy rather than a real restart, the
++    remote's old-session packets during the wait are counted in
++    `handshake_unauthenticated_dropped` too.
 +
-     /// The event-log JSON carries the dropped-handshake-packet count.
-     #[test]
-     fn transport_snapshot_json_carries_handshake_unauthenticated_dropped() {
-```
-
-**File**: `crates/core/src/transport.rs` (modified, +3/-6)
-```diff
-@@ -389,14 +389,11 @@ pub(crate) use self::quic::{QuicAvailability, QuicAvailabilityWatch};
- // read by `DisconnectReason::is_peer_silence` (#6637).
- pub(crate) use self::boundary::QuicPathEnd;
- pub(crate) use self::boundary::{
--    CloseReason, GatewayQuicRestart, InboundAcceptor, InboundExpectations, InboundStreamRegistry,
--    ListenerExit, NextConnection, ObservedSend, OutboundConnector, PeerConnectionApi,
--    PendingConnection, ReceiptStamp, StreamDeliveryCallback, StreamProgressObserver,
--    StreamSendOutcome,
-+    CloseReason, GatewayQuicRestart, InboundAcceptor, InboundStreamRegistry, ListenerExit,
-+    NextConnection, ObservedSend, OutboundConnector, PeerConnectionApi, PendingConnection,
-+    ReceiptStamp, StreamDeliveryCallback, StreamProgressObserver, StreamSendOutcome,
- };
- pub use self::boundary::{IncomingChunks, IncomingStream, StreamIdentity};
--#[cfg(test)]
--pub(crate) use self::connection_handler::ExpectedInboundTracker;
- pub use self::connection_handler::create_connection_handler;
- pub(crate) use self::connection_handler::{UdpTransportConfig, open_udp_transport};
- pub use self::crypto::{TransportKeypair, TransportPublicKey};
-```
-
----
-
-### Incident Patch 2: `75418535` (2026-12-09)
-**Commit Message**: fix: refill the per-contract broadcast budget at 2% of the node's upload cap (#6628)
-
-**File**: `crates/core/src/node/network_bridge/broadcast_budget.rs` (modified, +380/-47)
-```diff
-@@ -47,11 +47,42 @@ use tokio::time::Instant;
- use crate::transport::global_bandwidth::GlobalBandwidthManager;
- use crate::util::time_source::DynTimeSource;
- 
--/// Default sustained per-contract broadcast ceiling: 4 KiB/s (~14.7 MB/h,
--/// ~350 MB/day per contract per node). Offline simulation over 51,791 live
--/// `(peer, contract)` series showed 0% throttling on active chat rooms while
--/// pacing runaway multi-MB contracts that accounted for >60% of broadcast bytes.
--pub(crate) const DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 4.0 * 1024.0;
-+/// Share of the node's configured upload cap (#6375 / #6465) that one
-+/// contract's sustained broadcast budget refills at (#6583). The rate is a
-+/// quantity the node controls, never one the contract can raise: a contract
-+/// choosing a larger state gets the same rate.
-+///
-+/// At the default 1 MB/s peer cap this is 20,000 B/s, so a relay that ends
-+/// 50 MiB in debt (one maximum-size leg) is clear again in about 44 minutes,
-+/// where the former flat 4 KiB/s took about 3.6 hours (#6592). The share
-+/// binds for caps between about 200 KiB/s and 1.6 MB/s; below that the 4 KiB/s
-+/// floor does, above it the 32 KiB/s ceiling. `NODE_CAP_SINGLE_CONTRACT_SHARE`
-+/// binds between about 2.5 KiB/s and 20 KiB/s, and
-+/// `MIN_CONTRACT_BUDGET_BYTES_PER_SEC` below that.
-+///
-+/// The bound is per contract, not per node: about 50 contracts paced at the
-+/// same time can claim a default peer's whole uplink (about 250 at the former
-+/// 4 KiB/s). The offline replay of live traffic behind this choice is in
-+/// PR #6628 (which implemented #6583).
-+pub(crate) const NODE_CAP_CONTRACT_RATE_SHARE: f64 = 0.02;
-+
-+/// Lower floor on the cap-derived rate: 4 KiB/s (~14.7 MB/h, ~350 MB/day per
-+/// contract per node), the flat rate #5057 shipped with. It applies to caps
-+/// below 200 KiB/s, except that `NODE_CAP_SINGLE_CONTRACT_SHARE` takes a cap
-+/// below about 20 KiB/s under it (`total-bandwidth-limit` has no minimum).
-+pub(crate) const CONTRACT_BUDGET_FLOOR_BYTES_PER_SEC: f64 = 4.0 * 1024.0;
-+
-+/// Sustained per-contract rate on a node WITHOUT an upload cap, and the
-+/// ceiling for a capped one: 32 KiB/s (~2.8 GB/day per contract per node).
-+/// Applying it to capped nodes too means that setting a cap never gives a
-+/// contract more than an uncapped node would.
-+///
-+/// "Without an upload cap" means no total cap: gateways, hosted-mode servers,
-+/// `total-bandwidth-limit = 0`, and a peer that set only the per-connection
-+/// `bandwidth-limit` (`NetworkApiConfig::effective_total_bandwidth_limit`).
-+/// A per-connection limit bounds each connection, not the node's total
-+/// uplink, so there is no total for the share to be taken from.
-+pub(crate) const UNCAPPED_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 32.0 * 1024.0;
- 
- /// Default per-contract burst capacity: 64 MiB, about 11 full-state legs of a
- /// 5.5 MB web container.
-@@ -60,11 +91,12 @@ pub(crate) const DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 4.0 * 1024.0;
- /// so one republish costs `state_size` per co-host. With the former 2 MiB
- /// burst a single 5.5 MB republish could reach one co-host per ~23 minutes
- /// per node, serially, so an update took hours to spread (#6574). 64 MiB lets
--/// an occasional republish reach every co-host immediately. The sustained
--/// rate is unchanged, so a contract republishing continuously is still paced
--/// to [`DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC`]: a full refill takes about
--/// 4.5 hours. The one-shot exposure grows from 2 MiB to 64 MiB per contract
--/// per node (plus one leg, which could already be up to `MAX_STATE_SIZE`).
-+/// an occasional republish reach every co-host immediately. A contract
-+/// republishing continuously is still paced to the sustained rate (see
-+/// [`NODE_CAP_CONTRACT_RATE_SHARE`]): a full refill takes about 56 minutes at
-+/// the default peer's 20,000 B/s and about 34 minutes uncapped. The one-shot
-+/// exposure grows from 2 MiB to 64 MiB per contract per node (plus one leg,
-+/// which could already be up to `MAX_STATE_SIZE`).
- /// This is the burst of a node WITHOUT an upload cap; a capped node's burst
- /// is sized from its uplink instead (see `BURST_UPLINK_SECONDS`).
- pub(crate) const DEFAULT_CONTRACT_BURST_BYTES: f64 = 64.0 * 1024.0 * 1024.0;
-@@ -77,21 +109,24 @@ pub(crate) const NODE_CAP_SINGLE_CONTRACT_SHARE: f64 = 0.20;
- /// cap can never divide by zero or freeze convergence.
- pub(crate) const MIN_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 512.0;
- 
--/// Ratio of burst capacity (in seconds of sustained rate) on a node with no
--/// upload cap: 16384s * 4 KiB/s = 64 MiB.
--const BURST_SECONDS: f64 = DEFAULT_CONTRACT_BURST_BYTES / DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC;
-+/// Burst capacity, in seconds of sustained rate, on a node with no upload cap:
-+/// 16384 s * 4 KiB/s = 64 MiB, so any uncapped rate of at least the floor gets
-+/// the full [`DEFAULT_CONTRACT_BURST_BYTES`]. Only a test budget built with a
-+/// smaller rate gets a proportionally smaller bu
-```
-
-**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +177/-34)
-```diff
-@@ -4036,6 +4036,149 @@ mod queue {
-             }
-         }
- 
-+        /// #6695 / #6592: after a relay commits a maximum-size leg into `-50 MiB`
-+        /// debt on a default 1 MB/s peer (20,000 B/s refill), a queued large-lane
-+        /// update is deferred, superseded in place by an 8-byte tombstone (re-laned
-+        /// to Small), and delivered via `drain_lane` once the debt clears at
-+        /// ~2,621.44 s (~44 min) instead of stalling for ~3.6 h at the old 4 KiB/s.
-+        /// FALSIFY: set `NODE_CAP_CONTRACT_RATE_SHARE` to `0.0001` and the
-+        /// tombstone stays deferred past 2,630 s.
-+        #[tokio::test(start_paused = true)]
-+        #[serial_test::serial(broadcast_queue_depth_gauge)]
-+        async fn tombstone_supersedes_queued_large_update_and_delivers_after_50mib_debt_clears() {
-+            use crate::node::network_bridge::broadcast_budget::DEFAULT_CONTRACT_BURST_BYTES;
-+            use crate::transport::global_bandwidth::GlobalBandwidthManager;
-+
-+            let spacing = test_spacing();
-+            let budget = Arc::new(BroadcastBudget::new(Arc::new(
-+                crate::util::time_source::InstantTimeSrc::new(),
-+            )));
-+            let mgr = Arc::new(GlobalBandwidthManager::new(
-+                crate::config::DEFAULT_PEER_TOTAL_BANDWIDTH_LIMIT,
-+                None,
-+            ));
-+            budget.attach_global_bandwidth(Arc::clone(&mgr));
-+            let queue =
-+                BroadcastQueue::with_spacing_and_budget(Arc::clone(&spacing), Arc::clone(&budget));
-+            let group = LaneGroup {
-+                small_pool: Arc::new(Semaphore::new(4)),
-+                large_pool: Arc::new(Semaphore::new(2)),
-+                upgrade_slots: Arc::new(Semaphore::new(super::super::MAX_PARKED_LANE_UPGRADES)),
-+                small_notify: queue.small_notify.clone(),
-+                large_notify: queue.large_notify.clone(),
-+                spacing,
-+                budget: Arc::clone(&budget),
-+                propagation_sink: None,
-+                max_queue_depth: DEFAULT_MAX_QUEUE_DEPTH,
-+            };
-+
-+            let cid_key = contract(0x95);
-+            let peer = PeerKeyLocation::new(
-+                crate::transport::TransportKeypair::new().public().clone(),
-+                std::net::SocketAddr::from(([127, 0, 0, 1], 47695)),
-+            );
-+
-+            // Spend the full 64 MiB burst plus a 50 MiB max-size leg so the
-+            // contract sits at the -50 MiB debt floor.
-+            let max_debt: usize = 50 * 1024 * 1024;
-+            match budget.try_acquire(
-+                cid_key.id(),
-+                max_debt,
-+                &group.small_notify,
-+                &group.large_notify,
-+            ) {
-+                BudgetDecision::Ready(claim) => {
-+                    claim.commit_wire_bytes(DEFAULT_CONTRACT_BURST_BYTES as usize + max_debt);
-+                }
-+                BudgetDecision::Deferred { .. } | BudgetDecision::InFlightSerialized => {
-+                    panic!("full bucket must admit initial max-size leg")
-+                }
-+            }
-+            assert!(budget.is_deferred(cid_key.id()));
-+
-+            let (tx, mut rx) =
-+                tokio::sync::mpsc::unbounded_channel::<(QueuedPayloadClass, usize)>();
-+            let tx_large = tx.clone();
-+            let w_large = tokio::spawn(drain_lane(
-+                QueuedPayloadClass::Large,
-+                queue.queue.clone(),
-+                group.clone(),
-+                move |entry: BroadcastEntry, scheduling: QueueScheduling| {
-+                    let tx = tx_large.clone();
-+                    async move {
-+                        scheduling.budget_claim.commit_wire_bytes(entry.state_size);
-+                        let _ignored = tx.send((QueuedPayloadClass::Large, entry.state_size));
-+                    }
-+                },
-+            ));
-+            let w_small = tokio::spawn(drain_lane(
-+                QueuedPayloadClass::Small,
-+                queue.queue.clone(),
-+                group.clone(),
-+                move |entry: BroadcastEntry, scheduling: QueueScheduling| {
-+                    let tx = tx.clone();
-+                    async move {
-+                        scheduling.budget_claim.commit_wire_bytes(entry.state_size);
-+                        let _ignored = tx.send((QueuedPayloadClass::Small, entry.state_size));
-+                    }
-+                },
-+            ));
-+
-+            // 1. Enqueue a Large-lane update while in -50 MiB debt and let the
-+            //    worker scan and defer it.
-+            let large_enq = queue
-+                .enqueue_in_lane(
-+                    QueuedPayloadClass::Large,
-+                    cid_key,
-+                    peer.clone(),
-+                    WrappedState::new(vec![1u8; 64 * 1024]),
-+                    super::super::no_fanout(),
-+                )
-+                .await;
-+            assert!(!large_enq.superseded);
-+            tokio::time::sleep(Duration::fro
-```
-
-**File**: `crates/core/src/ring/futile_repair.rs` (modified, +4/-2)
-```diff
-@@ -34,7 +34,8 @@
- //! * Emitting the heal only ENQUEUES it on the broadcast queue, and the queue
- //!   may hold it for a long time: once a contract has spent its byte-budget
- //!   burst (#5057) it gets one full-state leg every `state_size / rate`
--//!   (about 23 minutes for a 5.5 MB state at the default 4 KiB/s), a newer
-+//!   (about 5 minutes for a 5.5 MB state at a default peer's 20,000 B/s,
-+//!   about 23 minutes at the 4 KiB/s floor), a newer
- //!   heal for the same edge replaces the queued one in place, and a streamed
- //!   leg can still fail in transit. So an attempt is only judged once a leg
- //!   carrying our state has been DELIVERED to that peer
-@@ -249,7 +250,8 @@ pub(crate) const LONG_GAP_THRESHOLD: Duration = Duration::from_secs(60 * 60);
- /// what this counts. Time is the wrong measure for it: the byte budget is per
- /// contract, so after the burst the legs to a contract's co-hosts are paced
- /// one after another, and a multi-MB contract's last co-host can wait hours
--/// in the queue (about 2 h per co-host for a 31 MB state at 4 KiB/s). A
-+/// in the queue (about 26 minutes per co-host for a 31 MB state at a default
-+/// peer's 20,000 B/s, about 2 h at the 4 KiB/s floor). A
- /// paced leg spends nothing and must not count.
- pub(crate) const UNDELIVERED_FAILURE_LIMIT: u8 = 3;
- 
-```
-
----
-
-### Incident Patch 3: `57f59435` (2026-12-09)
-**Commit Message**: fix(transport): bound outbound connect enqueue when send queue is full (#5947) (#6741)
-
-**File**: `.claude/rules/transport.md` (modified, +2/-2)
-```diff
-@@ -324,7 +324,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § WHEN admitti
- ### WHEN a joiner dials a gateway natively (#5940, phase B; on since the floor release, `GATEWAY_NATIVE_JOIN_PERCENT`)
- 
- - The joiner alone decides, in the handshake driver (`plan_gateway_join`); not in the connect op or event loop.
--- Fallback and cooldown are gated on `breaker::udp_fallback()`: while `true`, a failed native join falls back immediately to the ordinary UDP dial and starts that gateway's own cooldown (`GATEWAY_NATIVE_FAILURE_COOLDOWN`, 600 s) ONLY when UDP fallback succeeds (if UDP also fails, no cooldown is recorded and any stale cooldown is cleared), and a failed UDP dial during `LegacyCoolingDown` clears the cooldown so the next join retries QUIC native immediately; when `breaker::udp_fallback()` is `false`, `plan_gateway_join` never returns `LegacyCoolingDown`, `record_gateway_join` (and `gateway_link_closed`) never enter cooldown, and a failed native gateway join fails directly without dialling UDP.
-+- Fallback and cooldown are gated on `breaker::udp_fallback()`: while `true`, a failed native join falls back immediately to the ordinary UDP dial and starts that gateway's own cooldown (`GATEWAY_NATIVE_FAILURE_COOLDOWN`, 600 s) ONLY when UDP fallback succeeds (if UDP also fails on the wire, no cooldown is recorded and any stale cooldown is cleared), and a failed wire-level UDP dial during `LegacyCoolingDown` clears the cooldown so the next join retries QUIC native immediately (local non-wire failures, `ConnectQueueFull` or an already-exhausted join budget, preserve any existing cooldown); when `breaker::udp_fallback()` is `false`, `plan_gateway_join` never returns `LegacyCoolingDown`, `record_gateway_join` (and `gateway_link_closed`) never enter cooldown, and a failed native gateway join fails directly without dialling UDP.
- - `setup::join_native` is always the client and never punches; count its ends as `gateway_native_join_*`, never `connect_native_setup_*`.
- - A gateway hands a completed native join to the node (`QuicUpgrades::hand_off_join`): a full queue or no node closes it (`quic_gateway_admission_handoff_full`), and so does a join that finished after an endpoint rebuild replaced its stack (`stack_gone`). Every stack the listener builds, the first and each rebuilt one, gets the same hand-off. The handed-over connection holds the joiner's charge until the node promotes it under the proven key (`set_peer_identity` calls `JoinerCharge::promote`) and drops it with the connection; never leak it. Do not mark a gateway in the index before it runs a release with this hand-off: an older gateway closes a completed join after the Hello, and a joiner whose setup succeeded has no fallback.
- - The zombie sweep keeps an unpromoted transport its remote still uses (a request within 90 s), up to `link_use_exempt_global_cap` = `max_connections / 2` across all remotes and 2 per IP. A transport whose remote sent a ConnectRequest in the last 120 s (`CONNECT_REQUEST_PROTECTION`) is spared from the global cap, bounded to half the cap so links in use keep the rest. The cap applies to every node, not only gateways. A cap eviction closes a native transport with CONNECTION_CLOSE; a legacy UDP transport has no close message.
-@@ -540,7 +540,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § QUIC identit
- - `promote_held_native` replaces only the transport and keeps identity, ring membership, ReadyState and health; `record_success` runs before any keep/swap/drop.
- - A native failure marks no failed address and records no peer backoff (a UDP backoff would refuse the native dial's own fallback); for an already-connected address it records nothing. A UDP dial that fails beside a pending native dial must not back off or mark anything; once the native dial ended without a connection it takes the ordinary failure path.
- - A RESCUE is a native setup that failed on the path (`timed_out`, `handshake_failed`, `hello_lost`: `says_native_failed_on_path`; a refusal by the node's own limits or a Hello the peer answered says nothing about the path) and then UDP to the same peer connected. It is only COUNTED (`connect_native_rescued_by_udp_{joiner,acceptor}`, `connect_native_fallback_connected_*`); nothing acts on it. Native-connect demotion (a per-role strike streak that turned a node's offer or decisions off for 6 h) was removed: a node with repeated native failures keeps offering its percent and keeps deciding Native, and each failed setup costs only its UDP fallback. Do NOT re-add per-node state that lowers the offer or the decision on failures: at 100% it demoted ~6% of acceptors for hours, and after phase D a demoted acceptor could not fall back to UDP. `connect_native_demotions` and `connect_native_acceptor_demotions` stay in the snapshot JSON as always 0 (the JSON is additive; older nodes still report them). Pinned by `no_native_demotion_state_remains_in_the_crate`. Known residuals of the rescue coun
-```
-
-**File**: `crates/core/src/node/network_bridge.rs` (modified, +47/-3)
-```diff
-@@ -133,6 +133,11 @@ pub(crate) enum ConnectionError {
-     IOError(String),
-     #[error("timeout error while waiting for a message")]
-     Timeout,
-+    /// Local transport connect queue remained full past the enqueue bound
-+    /// (#5947). Releases pending-connect bookkeeping without penalizing the
-+    /// remote peer with backoff or failed-address marks.
-+    #[error("outbound connection to {0} not queued: transport connection queue full")]
-+    ConnectQueueFull(SocketAddr),
- }
- 
- impl From<std::io::Error> for ConnectionError {
-@@ -143,7 +148,21 @@ impl From<std::io::Error> for ConnectionError {
- 
- impl From<crate::transport::TransportError> for ConnectionError {
-     fn from(err: crate::transport::TransportError) -> Self {
--        Self::TransportError(err.to_string())
-+        use crate::transport::TransportError;
-+        match err {
-+            TransportError::ConnectQueueFull(addr) => Self::ConnectQueueFull(addr),
-+            other @ (TransportError::ChannelClosed
-+            | TransportError::ConnectionClosed(_)
-+            | TransportError::ConnectionEstablishmentFailure { .. }
-+            | TransportError::ProtocolVersionMismatch { .. }
-+            | TransportError::PeerVersionOutdated { .. }
-+            | TransportError::OutboundStreamFailed(_)
-+            | TransportError::OutboundStreamInvalidLength(..)
-+            | TransportError::SendQueueFull(_)
-+            | TransportError::Other(_)
-+            | TransportError::Udp(_)
-+            | TransportError::Quic(_)) => Self::TransportError(other.to_string()),
-+        }
-     }
- }
- 
-@@ -155,6 +174,7 @@ impl Clone for ConnectionError {
-             Self::SendNotCompleted(addr) => Self::SendNotCompleted(*addr),
-             Self::IOError(err) => Self::IOError(err.clone()),
-             Self::Timeout => Self::Timeout,
-+            Self::ConnectQueueFull(addr) => Self::ConnectQueueFull(*addr),
-             Self::UnexpectedReq => Self::UnexpectedReq,
-             Self::TransportError(err) => Self::TransportError(err.clone()),
-             Self::FailedConnectOp => Self::FailedConnectOp,
-@@ -543,6 +563,7 @@ mod connection_error_tests {
-             ConnectionError::AddressBlocked("127.0.0.1:8080".parse().unwrap()),
-             ConnectionError::IOError("io error".to_string()),
-             ConnectionError::Timeout,
-+            ConnectionError::ConnectQueueFull("127.0.0.1:8080".parse().unwrap()),
-         ];
- 
-         for error in errors {
-@@ -569,7 +590,8 @@ mod connection_error_tests {
-             | ConnectionError::FailedConnectOp
-             | ConnectionError::UnwantedConnection
-             | ConnectionError::AddressBlocked(_)
--            | ConnectionError::Timeout => panic!("Expected IOError variant"),
-+            | ConnectionError::Timeout
-+            | ConnectionError::ConnectQueueFull(_) => panic!("Expected IOError variant"),
-         }
-     }
- 
-@@ -611,7 +633,10 @@ mod connection_error_tests {
-             | ConnectionError::UnwantedConnection
-             | ConnectionError::AddressBlocked(_)
-             | ConnectionError::IOError(_)
--            | ConnectionError::Timeout => panic!("Expected Serialization(None) after clone"),
-+            | ConnectionError::Timeout
-+            | ConnectionError::ConnectQueueFull(_) => {
-+                panic!("Expected Serialization(None) after clone")
-+            }
-         }
-     }
- 
-@@ -622,4 +647,23 @@ mod connection_error_tests {
-         assert!(!debug.is_empty());
-         assert!(debug.contains("FailedConnectOp"));
-     }
-+
-+    #[test]
-+    fn test_connection_error_from_transport_error() {
-+        use crate::transport::TransportError;
-+        let addr: SocketAddr = "192.0.2.50:31337".parse().unwrap();
-+
-+        let queue_full: ConnectionError = TransportError::ConnectQueueFull(addr).into();
-+        assert!(
-+            matches!(queue_full, ConnectionError::ConnectQueueFull(got) if got == addr),
-+            "ConnectQueueFull must preserve its typed variant: {queue_full:?}"
-+        );
-+        assert!(queue_full.to_string().contains("queue full"));
-+
-+        let closed: ConnectionError = TransportError::ChannelClosed.into();
-+        assert!(matches!(closed, ConnectionError::TransportError(_)));
-+
-+        let send_full: ConnectionError = TransportError::SendQueueFull(addr).into();
-+        assert!(matches!(send_full, ConnectionError::TransportError(_)));
-+    }
- }
-```
-
-**File**: `crates/core/src/node/network_bridge/handshake.rs` (modified, +388/-33)
-```diff
-@@ -254,19 +254,17 @@ impl Stream for HandshakeHandler {
- /// is honoured. An acceptor registers when it accepts a joiner; the joiner
- /// may still be collecting acceptors for up to `OPERATION_TTL` before it
- /// dials them, keeps finishing those dials for up to `DIAL_DRAIN_LIMIT` after
--/// it stops collecting, and each dial's handshake may take up to
--/// `OUTBOUND_CONNECT_TIMEOUT`. A connection from that address after this
--/// window is not bound to the registration's key (the address may since
--/// belong to someone else).
-+/// it stops collecting, and each dial may take up to
-+/// `OUTBOUND_CONNECT_TIMEOUT` across both stages. A connection from that
-+/// address after this window is not bound to the registration's key (the
-+/// address may since belong to someone else).
- ///
--/// No fixed window covers every honest case: the first stage of a dial
--/// (handing it to the transport) is not bounded (#5947). An inbound
--/// connection that arrives after the window starts without a key, as one
--/// did before matched connections were bound: a later ConnectRequest or
-+/// An inbound connection that arrives after the window starts without a key,
-+/// as one did before matched connections were bound: a later ConnectRequest or
- /// ConnectPeer names it, or the unpromoted-connection sweep removes it.
- pub(crate) const EXPECTED_INBOUND_WINDOW: Duration = Duration::from_secs(100);
- 
--// The window covers the joiner's collection, dial drain and one handshake.
-+// The window covers the joiner's collection, dial drain and one outbound dial.
- // Compared in milliseconds so a sub-second part is not truncated away.
- const _: () = assert!(
-     EXPECTED_INBOUND_WINDOW.as_millis()
-@@ -581,9 +579,8 @@ fn spawn_outbound(
-     });
- }
- 
--/// How long the handshake stage of an outbound connect may take. It does not
--/// cover handing the attempt to the transport, as before (see
--/// [`OutboundConnector`]); that unbounded stage is #5947.
-+/// How long an outbound UDP connect may take across both stages (handing the
-+/// attempt to the transport and completing the handshake; #5947).
- const OUTBOUND_CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
- 
- /// The longest a native gateway join may run: the native setup's own window
-@@ -698,10 +695,12 @@ async fn join_gateway_native(
- /// A UDP dial to a gateway may first try a native join
- /// ([`GatewayJoinPolicy`]). While `breaker::udp_fallback()` is true, a native
- /// failure runs the UDP dial at once and cools the gateway down only if that
--/// UDP fallback succeeds; a failed UDP dial during cooldown clears the stale
--/// cooldown. With `breaker::udp_fallback()` false, a failed native join fails
--/// directly without dialling UDP. The event names the transport that
--/// connected, so a native join reaches the event loop as a native connection.
-+/// UDP fallback succeeds; a failed wire-level UDP dial during cooldown clears
-+/// the stale cooldown (local `ConnectQueueFull` and an already-exhausted join
-+/// budget preserve any existing cooldown). With `breaker::udp_fallback()`
-+/// false, a failed native join fails directly without dialling UDP. The event
-+/// names the transport that connected, so a native join reaches the event loop
-+/// as a native connection.
- async fn connect_outbound(
-     outbound: &dyn OutboundConnector,
-     dial: OutboundDial,
-@@ -754,17 +753,33 @@ async fn connect_outbound(
-                     }
-                 }
-                 joined => {
--                    let connect_future = outbound.connect(peer.pub_key.clone(), addr, origin).await;
-                     // After a native attempt the fallback shares the join's
--                    // budget (`GATEWAY_JOIN_BUDGET`).
-+                    // budget (`GATEWAY_JOIN_BUDGET`). Cover both stages of
-+                    // `OutboundConnector::connect` (queueing the attempt on the
-+                    // transport and completing the handshake) under the same
-+                    // deadline (#5947).
-                     let connect_within = match joined {
-                         Some(_) => OUTBOUND_CONNECT_TIMEOUT
-                             .min(GATEWAY_JOIN_BUDGET.saturating_sub(started.elapsed())),
-                         None => OUTBOUND_CONNECT_TIMEOUT,
-                     };
--                    let result = match tokio::time::timeout(connect_within, connect_future).await {
--                        Ok(res) => res.map_err(|err| err.into()),
--                        Err(_) => Err(ConnectionError::Timeout),
-+                    // Short-circuit an already-exhausted join budget so
-+                    // `tokio::time::timeout(Duration::ZERO, ...)` does not
-+                    // poll stage 1 once and enqueue a doomed `ConnectionStart`.
-+                    let result = if connect_within.is_zero() {
-+                        Err(ConnectionError::Timeout)
-+                    } else {
-+                        match tokio::time::timeout(connect_within, async {
-+                            outboun
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +39/-24)
-```diff
-@@ -2062,6 +2062,13 @@ impl P2pConnManager {
-                 // working neighbour.
-                 let transport_live = self.connections.contains_key(&peer_addr);
-                 debug_assert!(!(native && transport_live));
-+                // Local transport queue contention (#5947) means no dial ever
-+                // reached the wire: release pending-connect bookkeeping and
-+                // notify awaiting callbacks, but do not blame the remote peer
-+                // with failed-address marks, gateway failure diagnostics,
-+                // backoff, or ghost eviction (same policy as
-+                // `handshake_commands.try_send` full in `connect_peer`).
-+                let local_queue_full = matches!(error, ConnectionError::ConnectQueueFull(_));
- 
-                 let failed_at = tokio::time::Instant::now();
-                 let mut ghost = false;
-@@ -2077,7 +2084,7 @@ impl P2pConnManager {
-                     // entry here with no transport (a ghost) is not dropped
-                     // with the bare in-transit prune, which skips the
-                     // disconnect cleanup: see `release_failed_dial` (#6666).
--                    if !native && !beside_udp_failed {
-+                    if !native && !beside_udp_failed && !local_queue_full {
-                         // A UDP dial that was not the one beside a native
-                         // dial: the owed fallback (if any) has now run.
-                         self.ghost_sweep.fallback_ran(peer_addr);
-@@ -2145,30 +2152,37 @@ impl P2pConnManager {
-                 }
- 
-                 // Record failure for the connecting page diagnostics
--                let failure_reason = match &error {
--                    ConnectionError::TransportError(msg) => {
--                        crate::node::network_status::classify_transport_error(msg)
--                    }
--                    ConnectionError::Timeout => crate::node::network_status::FailureReason::Timeout,
--                    ConnectionError::IOError(msg) => {
--                        crate::node::network_status::FailureReason::Other(msg.clone())
--                    }
--                    other @ ConnectionError::LocationUnknown
--                    | other @ ConnectionError::SendNotCompleted(_)
--                    | other @ ConnectionError::UnexpectedReq
--                    | other @ ConnectionError::Serialization(_)
--                    | other @ ConnectionError::FailedConnectOp
--                    | other @ ConnectionError::UnwantedConnection
--                    | other @ ConnectionError::AddressBlocked(_) => {
--                        crate::node::network_status::FailureReason::Other(other.to_string())
--                    }
--                };
--                if !transport_live {
-+                if !transport_live && !local_queue_full {
-+                    let failure_reason = match &error {
-+                        ConnectionError::TransportError(msg) => {
-+                            crate::node::network_status::classify_transport_error(msg)
-+                        }
-+                        ConnectionError::Timeout => {
-+                            crate::node::network_status::FailureReason::Timeout
-+                        }
-+                        ConnectionError::IOError(msg) => {
-+                            crate::node::network_status::FailureReason::Other(msg.clone())
-+                        }
-+                        other @ ConnectionError::LocationUnknown
-+                        | other @ ConnectionError::SendNotCompleted(_)
-+                        | other @ ConnectionError::UnexpectedReq
-+                        | other @ ConnectionError::Serialization(_)
-+                        | other @ ConnectionError::FailedConnectOp
-+                        | other @ ConnectionError::UnwantedConnection
-+                        | other @ ConnectionError::AddressBlocked(_)
-+                        | other @ ConnectionError::ConnectQueueFull(_) => {
-+                            crate::node::network_status::FailureReason::Other(other.to_string())
-+                        }
-+                    };
-                     crate::node::network_status::record_gateway_failure(peer_addr, failure_reason);
-                 }
- 
-                 // Record failure for exponential backoff to prevent rapid retries
--                if !native && !transport_live && !peer_addr.ip().is_unspecified() {
-+                if !native
-+                    && !transport_live
-+                    && !local_queue_full
-+                    && !peer_addr.ip().is_unspecified()
-+                {
-                     state.peer_backoff.record_failure(peer_addr);
-                 }
- 
-@@ -2222,9 +2236,10 @@ impl P2pConnManager {
- 
-                 // A UDP dial to a ghost failed: remove it now, through the
-                 // full disconnect cleanup, unless something still blocks it
--                // (a native dial's owed fallback, another dial). After the
--                // callbacks, so the dial s
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +131/-0)
-```diff
-@@ -10977,3 +10977,134 @@ fn the_router_snapshot_reports_ghost_totals_by_cause() {
-         "ring.rs fills the snapshot's ghost fields from the totals"
-     );
- }
-+
-+/// #5947: local transport connect-queue saturation (`ConnectQueueFull`)
-+/// releases pending-connect bookkeeping and fails awaiting callbacks, without
-+/// penalizing the remote peer with backoff, failed-address marks, gateway
-+/// failure diagnostics, or immediate ghost eviction (consistent with
-+/// `handshake_commands.try_send` full).
-+#[tokio::test]
-+async fn connect_queue_full_releases_bookkeeping_without_penalizing_peer() {
-+    use crate::operations::connect::native::DialTransport;
-+    let _scope = crate::node::network_status::ScopedStatus::new();
-+    crate::node::network_status::init(31337, Default::default(), "test".to_string());
-+    let (mut h, disconnects) = ghost_harness("connect-queue-full-no-penalty").await;
-+    let addr: SocketAddr = "100.64.66.99:6699".parse().unwrap();
-+    add_ghost(&h, addr);
-+    // Mark a UDP fallback as owed (as after a failed native dial): local
-+    // connect-queue saturation never ran a dial on the wire, so the owed
-+    // fallback must survive `OutboundFailed`.
-+    let now = Instant::now();
-+    h.mgr.ghost_sweep.owe_fallback(addr, now);
-+
-+    let (cb_tx, mut cb_rx) = tokio::sync::mpsc::channel(1);
-+    let tx = Transaction::new::<ConnectMsg>();
-+    h.state
-+        .awaiting_connection
-+        .entry(addr)
-+        .or_default()
-+        .push(Box::new(cb_tx));
-+    h.state
-+        .awaiting_connection_txs
-+        .entry(addr)
-+        .or_default()
-+        .push(tx);
-+
-+    h.handshake_event(HandshakeEvent::OutboundFailed {
-+        transaction: tx,
-+        peer: PeerKeyLocation::new(key(), addr),
-+        error: ConnectionError::ConnectQueueFull(addr),
-+        transient: false,
-+        transport: DialTransport::Udp,
-+        native_outcome: None,
-+        origin: crate::transport::NatAttemptOrigin::ConnectJoiner,
-+    })
-+    .await;
-+
-+    // Pending-connect bookkeeping is cleared and awaiting callers are notified.
-+    assert!(
-+        !h.state.awaiting_connection.contains_key(&addr),
-+        "awaiting_connection must be cleared"
-+    );
-+    assert!(
-+        !h.state.awaiting_connection_txs.contains_key(&addr),
-+        "awaiting_connection_txs must be cleared"
-+    );
-+    assert_eq!(
-+        cb_rx.try_recv().ok(),
-+        Some(Err(None)),
-+        "awaiting callback must be notified of the failed attempt"
-+    );
-+
-+    // Local contention must NOT penalize the remote peer, record gateway
-+    // failure diagnostics, clear an owed fallback, or evict its ghost.
-+    assert!(
-+        !h.state.peer_backoff.is_in_backoff(addr),
-+        "local queue full must not record peer backoff"
-+    );
-+    assert!(
-+        !failed_addrs(&h).contains(&addr),
-+        "local queue full must not blacklist remote addr"
-+    );
-+    assert!(
-+        gateway_failure_addrs().is_empty(),
-+        "local queue full must not record gateway failure diagnostics"
-+    );
-+    assert!(
-+        in_ring(&h, addr),
-+        "local queue full must leave ghost eviction to the ghost sweep"
-+    );
-+    assert!(
-+        disconnects.for_addr(addr).is_empty(),
-+        "no disconnect cleanup for an un-sent dial"
-+    );
-+    // Two ghost sweeps while the owed fallback window is still active must
-+    // keep the ghost, proving `ghost_sweep.fallback_ran` was NOT called.
-+    two_ghost_sweeps(&mut h, now).await;
-+    assert!(
-+        in_ring(&h, addr),
-+        "owed fallback must survive local ConnectQueueFull"
-+    );
-+
-+    // Also test an ordinary ghost WITH NO owed fallback (and with a pending
-+    // reservation): `ConnectQueueFull` must still release the pending
-+    // reservation without triggering immediate ghost eviction via
-+    // `remove_ghost_after_failed_dial` (guards `&& !local_queue_full` directly).
-+    let unowed_ghost: SocketAddr = "100.64.66.100:6700".parse().unwrap();
-+    add_ghost(&h, unowed_ghost);
-+    let cm = &h.mgr.bridge.op_manager.ring.connection_manager;
-+    cm.record_pending_location(
-+        unowed_ghost,
-+        crate::dev_tool::Location::from_address(&unowed_ghost),
-+    );
-+    h.handshake_event(HandshakeEvent::OutboundFailed {
-+        transaction: Transaction::new::<ConnectMsg>(),
-+        peer: PeerKeyLocation::new(key(), unowed_ghost),
-+        error: ConnectionError::ConnectQueueFull(unowed_ghost),
-+        transient: false,
-+        transport: DialTransport::Udp,
-+        native_outcome: None,
-+        origin: crate::transport::NatAttemptOrigin::ConnectJoiner,
-+    })
-+    .await;
-+    assert!(
-+        in_ring(&h, unowed_ghost),
-+        "ordinary ghost must NOT be evicted immediately on ConnectQueueFull"
-+    );
-+    assert!(
-+        disconnects.for_addr(unowed_ghost).is_empty(),
-+        "no disconnect cleanup for an ordinary ghost on ConnectQueueFull"
-+    );
-+    assert!(
-+        !h.state.peer_backoff.is_in_backoff(unowed_ghost),
-+        "no backoff 
-```
-
-**File**: `crates/core/src/transport.rs` (modified, +8/-0)
-```diff
-@@ -449,6 +449,11 @@ pub enum TransportError {
-     /// the operation layer retries or gives up as for a lost message.
-     #[error("message to {0} not sent: the connection's send queue is full")]
-     SendQueueFull(SocketAddr),
-+    /// An outbound connection attempt was not queued because the UDP
-+    /// listener's bounded connect queue stayed full past the enqueue timeout
-+    /// (#5947). Local backpressure rather than a remote peer failure.
-+    #[error("outbound connection to {0} not queued: transport connection queue full")]
-+    ConnectQueueFull(SocketAddr),
-     #[error(transparent)]
-     Other(#[from] anyhow::Error),
-     /// An error only the UDP transport produces (a socket send or I/O
-@@ -694,6 +699,7 @@ impl TransportError {
-         match self {
-             TransportError::OutboundStreamFailed(..)
-             | TransportError::SendQueueFull(..)
-+            | TransportError::ConnectQueueFull(..)
-             | TransportError::Udp(UdpError(UdpErrorKind::SendFailed(..))) => ErrorScope::Transient,
-             TransportError::Quic(QuicError(QuicErrorKind::Stopped { code }))
-                 if quic::error::stop_is_retryable(*code) =>
-@@ -1271,6 +1277,7 @@ mod tests {
-                 }
-                 TransportError::OutboundStreamFailed(_) => (ErrorScope::Transient, true, false),
-                 TransportError::SendQueueFull(_) => (ErrorScope::Transient, true, false),
-+                TransportError::ConnectQueueFull(_) => (ErrorScope::Transient, true, false),
-                 TransportError::OutboundStreamInvalidLength(..) => {
-                     (ErrorScope::Stream, false, false)
-                 }
-@@ -1325,6 +1332,7 @@ mod tests {
-             TransportError::send_failed(addr, io::ErrorKind::NetworkUnreachable),
-             TransportError::OutboundStreamFailed(addr),
-             TransportError::SendQueueFull(addr),
-+            TransportError::ConnectQueueFull(addr),
-             TransportError::OutboundStreamInvalidLength(addr, 0),
-             TransportError::from(io::Error::other("x")),
-             TransportError::Other(anyhow::anyhow!("x")),
-```
-
-**File**: `crates/core/src/transport/boundary.rs` (modified, +6/-8)
-```diff
-@@ -412,18 +412,16 @@ pub(crate) trait OutboundConnector: Send + Sync {
-     /// Ask the transport to connect to `remote_addr`, whose transport key is
-     /// `remote_public_key`. `origin` says why, for telemetry only.
-     ///
--    /// Contract: the first stage registers `remote_addr`'s IP as an expected
-+    /// Contract: once the attempt is accepted onto the transport's connect
-+    /// queue, the first stage registers `remote_addr`'s IP as an expected
-     /// handshake source, so the transport accepts the peer's reply; this
-     /// overlaps with registering an expected inbound connection.
-     ///
-     /// There are two stages. The returned future hands the attempt to the
--    /// transport, which may mean waiting for room in the UDP listener's
--    /// bounded queue. The [`PendingConnection`] it yields resolves when the
--    /// handshake completes or fails. The node's connect timeout covers only
--    /// the second stage; the enqueue stage is deliberately left unbounded to
--    /// match the behaviour before this trait existed. That is a known gap: a
--    /// stalled listener with a full queue makes the connect wait forever
--    /// (#5947).
-+    /// transport, waiting up to the transport's bounded enqueue timeout for
-+    /// room in the UDP listener's queue. The [`PendingConnection`] it yields
-+    /// resolves when the handshake completes or fails. Both stages are covered
-+    /// by the node's outbound connect timeout (#5947).
-     fn connect(
-         &self,
-         remote_public_key: TransportPublicKey,
-```
-
-**File**: `crates/core/src/transport/connection_handler.rs` (modified, +165/-49)
-```diff
-@@ -1292,10 +1292,23 @@ async fn next_of_two<U, N>(
-     }
- }
- 
-+/// Maximum time `OutboundConnectionHandler` waits for room in the UDP
-+/// listener's bounded `send_queue` (`mpsc::channel(100)`) before failing a
-+/// connect attempt (#5947). Long enough to ride out a brief connect burst when
-+/// the listener is healthy, short enough that neither the handshake driver nor
-+/// direct callers can hang forever if the listener stalls. Must stay well below
-+/// `OUTBOUND_CONNECT_TIMEOUT` (10 s) and the worst-case gateway fallback
-+/// remainder (7 s) so transient backpressure still leaves room for the 3 s
-+/// `NAT_TRAVERSAL_DEADLINE`.
-+pub(crate) const CONNECT_ENQUEUE_TIMEOUT: Duration = Duration::from_secs(2);
-+
- /// Requests a new outbound connection to a remote peer.
- pub struct OutboundConnectionHandler<S = UdpSocket, TS: TimeSource = RealTime> {
-     send_queue: mpsc::Sender<(SocketAddr, ConnectionEvent<S, TS>)>,
-     expected_non_gateway: Arc<crate::util::CompactDashSet<IpAddr>>,
-+    /// Clock used to bound waiting on `send_queue` (`CONNECT_ENQUEUE_TIMEOUT`),
-+    /// so `VirtualTime` tests and benchmarks stay deterministic.
-+    time_source: TS,
-     /// Whether this transport's QUIC endpoint is alive; `Disabled` when it
-     /// has none (`transport-quic` off).
-     quic_availability: super::quic::QuicAvailabilityWatch,
-@@ -1316,6 +1329,7 @@ impl<S, TS: TimeSource> Clone for OutboundConnectionHandler<S, TS> {
-         Self {
-             send_queue: self.send_queue.clone(),
-             expected_non_gateway: self.expected_non_gateway.clone(),
-+            time_source: self.time_source.clone(),
-             quic_availability: self.quic_availability.clone(),
-             upgrade_site: self.upgrade_site.clone(),
-             egress_cap: self.egress_cap.clone(),
-@@ -1328,6 +1342,76 @@ impl<S, TS: TimeSource> Clone for OutboundConnectionHandler<S, TS> {
- }
- 
- impl<S, TS: TimeSource> OutboundConnectionHandler<S, TS> {
-+    /// Reserve a slot in the listener's bounded `send_queue` within
-+    /// [`CONNECT_ENQUEUE_TIMEOUT`], register `remote_addr`'s IP as an expected
-+    /// handshake source, and enqueue `ConnectionStart`.
-+    ///
-+    /// Fast-paths with `try_reserve()` so uncontended connects allocate no
-+    /// timer. When the queue is full, waits on `self.time_source` (keeping
-+    /// `VirtualTime` deterministic) and returns
-+    /// [`TransportError::ConnectQueueFull`] on expiry so callers can release
-+    /// pending-connect bookkeeping without penalizing the remote peer.
-+    ///
-+    /// Reserving before updating `expected_non_gateway` keeps both failure and
-+    /// external cancellation (e.g. the handshake driver's outer timeout) clean:
-+    /// `mpsc::Sender::reserve` is cancel-safe, and an attempt that never gets a
-+    /// slot never inserts a stale IP.
-+    async fn enqueue_connection_start(
-+        &self,
-+        remote_public_key: TransportPublicKey,
-+        remote_addr: SocketAddr,
-+        origin: NatAttemptOrigin,
-+    ) -> Result<oneshot::Receiver<Result<RemoteConnection<S, TS>, TransportError>>, TransportError>
-+    {
-+        let permit = match self.send_queue.try_reserve() {
-+            Ok(permit) => permit,
-+            Err(mpsc::error::TrySendError::Closed(())) => {
-+                return Err(TransportError::ChannelClosed);
-+            }
-+            Err(mpsc::error::TrySendError::Full(())) => {
-+                let mut deadline = self.time_source.sleep_cancelable(CONNECT_ENQUEUE_TIMEOUT);
-+                // `biased;` arm order: poll `reserve()` before `deadline` so a
-+                // slot that opens on the same tick as expiry wins over
-+                // `ConnectQueueFull`. Nothing can starve because this select
-+                // runs once per call (not in a loop), and both arms
-+                // (`mpsc::Sender::reserve` and `sleep_cancelable`) are
-+                // cancellation-safe.
-+                tokio::select! {
-+                    biased;
-+                    reserved = self.send_queue.reserve() => match reserved {
-+                        Ok(permit) => permit,
-+                        Err(_) => return Err(TransportError::ChannelClosed),
-+                    },
-+                    () = &mut deadline => {
-+                        tracing::warn!(
-+                            peer_addr = %remote_addr,
-+                            timeout_secs = CONNECT_ENQUEUE_TIMEOUT.as_secs(),
-+                            "Outbound connection send queue full; failing connect attempt"
-+                        );
-+                        return Err(TransportError::ConnectQueueFull(remote_addr));
-+                    }
-+                }
-+            }
-+        };
-+        if self.expected_non_gateway.insert(remote_addr.ip()) {
-+            tracing::debug!(
-+                peer_addr = %remote_addr,
-+                direction = "outbound",
-+                "Awaiting outbound handshake response from remote IP"
-+            );
-+        }
-+        let (open_connection, recv_co
+ Restart detection (all peers, not just gateways):
+   → If an intro packet arrives on an established connection, attempt
+     asymmetric decryption (at most once per second per IP:port; on a
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6753** (2026-12-09): fix: bound the received packet tracker by count (@sanity)
+- **PR #6751** (2026-12-09): ci: assert shipped freenet binaries omit the testing feature (@sanity)
+- **PR #6750** (2026-12-09): fix: keep waiting for the gateway ack past an undecryptable packet (@sanity)
+- **PR #6749** (2026-12-09): fix: tolerate relayed applies that lose their contract to eviction (@sanity)
+- **PR #6747** (2026-12-09): fix(metrics): remove and fence per-peer transport stats on connection teardown (@sanity)
 - **PR #6746** (2026-12-09): fix: bound gateway work on legacy-UDP handshake intros (@sanity)
-- **PR #6742** (2026-12-09): fix(transport): charge flight bytes only after send_to succeeds (@sanity)
-- **PR #6741** (2026-12-09): fix(transport): bound outbound connect enqueue when send queue is full (#5947) (@sanity)
-- **PR #6740** (2026-12-09): fix: keep a probation marker installed after the committing process started (@sanity)
-- **PR #6738** (2026-12-09): fix(connect): accept joiner at first hop after repeated Rejected replies (@sanity)
-- **PR #6737** (2026-12-09): feat(hosting): add Tier-0 contract count bound and decision telemetry (@sanity)
 
 ---
 
@@ -3039,31 +2380,62 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bound gateway work on legacy-UDP handshake intros
+## X. hosting): re-establish restored delegate subscriptions for hosted contracts loca
 
 **RULE**:
-When implementing operations in `.claude/rules/transport.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/contract/delegate_restore.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a089bd23`: bound gateway work on legacy-UDP handshake intros. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f15a7e62`: hosting): re-establish restored delegate subscriptions for hosted contracts locally. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/transport.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/contract/delegate_restore.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (no per-group pending limit: a per-group eviction lands after the ack went out). A refused intro uses no ramp slot; a handshake result is matched to its handshake by `seq`. Restart intros on a gateway, and intros from an address recently refused for its version that a gateway wou
+//! A restored pair must then take the demand a LIVE subscribe to the same
+//! contract takes. Which that is depends on whether this node already hosts
+//! the contract.
+//! **Hosted with state.** The live delegate SUBSCRIBE arm (`contract.rs`, its
+//! `local_key` case) takes one `InterestManager::add_local_client` refcount
+//! and records the hold through `contract::record_delegate_demand`, with no
+//! network subscribe; the renewal sweep subscribes upstream later
+//! (`contracts_needing_renewal`, branch 2). Restore does the same, in
+//! [`establish_hosted_locally`], synchronously in [`spawn_reestablish`] before
+//! the event loop runs, so from the first eviction decision the contract
+//! ranks as local demand (#6733). Which pairs qualify, and where that test
+//! differs from the live arm's, is on [`establish_hosted_locally`]. Durable
+//! delegate subscriptions exist only on the redb backend, so nothing is
+//! restored on a sqlite-only build.
+//! Before #6733 every pair went through `run_executor_subscribe`, which
+//! completes locally only while the node has not joined; at the first attempt
+//! (15 s in) it has usually joined, so a hosted pair waited for a network
+//! subscribe a
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Intro rate limit 1 packet/second per source IP; gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
-- Restart detection (all peers, not just gateways): an intro on an established connection is decrypted (1/sec per IP); if valid, tear down the stale session and accept a fresh handshake (#3671).
-Intro packet rate limiting:
-  → 1 second minimum between decryption attempts per IP
+//! A LIVE subscribe also takes two more things, and a restored one must take
+//! exactly the same two, no more:
+//!  1. a network subscription, so updates to the contract reach this node;
+//!  2. one `InterestManager::add_local_client` refcount, recorded in
+//!     [`delegate_interest`] so the ordinary removal paths
+//!     (`UnregisterDelegate`, contract removal) give it back.
+//! Both come from `run_executor_subscribe`, the same entry point the live
+//! network path uses (`contract::run_contract_op_off_loop`), which also covers
+//! the local-hit case. The hold is recorded through
+//! `contract::record_delegate_demand`, the same function the live paths use,
+//! so a restored subscription also counts as local demand (`contract_in_use`,
+//! the eviction ranking's local tier, #4669) exactly as a live one does.
+//! Nothing here registers demand a live subscribe would not.
+//! One background task per node, and it re-establishes pairs ONE AT A TIME,
+//! so a restart never has more than one restore subscribe in flight. It waits
+//! [`FIRST_ATTEMPT_DELAY`] (jittered) before the first attempt so the node has
+//! joined the ring, spaces attempts by [`BETWEEN_ATTEMPTS`], and re-establishes
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a089bd23` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f15a7e62` are properly handled with clean fallback behavior.

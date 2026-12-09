@@ -17599,3 +17599,6 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `5a7717a9` | Multi-dimensional audit evidence | 2026-12-09T16:55:21.377Z |
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `f973f9df` | Multi-dimensional audit evidence | 2026-12-09T16:55:21.567Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `3a0b1568` | Multi-dimensional audit evidence | 2026-12-09T16:55:23.982Z |
+| `learn-huggingface-inclusionai-lingsante-3-1-air-vl` | `https://huggingface.co/inclusionAI/LingSante-3.1-air-VL` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-09T17:07:51.836Z |
+| `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `c65cc4f0` | Multi-dimensional audit evidence | 2026-12-09T17:08:04.402Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `f15a7e62` | Multi-dimensional audit evidence | 2026-12-09T17:08:06.176Z |

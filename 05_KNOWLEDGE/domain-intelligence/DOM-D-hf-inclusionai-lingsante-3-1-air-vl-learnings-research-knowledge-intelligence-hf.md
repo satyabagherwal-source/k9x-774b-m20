@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T01:17:54.869Z",
+  "timestamp": "2026-12-09T17:08:10.765Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-inclusionai-lingsante-3.1-air-vl-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-inclusionai-lingsante-3.1-air-vl-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T01:17:54.869Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T17:08:10.765Z`  
 > **Learning ID**: `LEARN-EVO-hf-inclusionai-lingsante-3.1-air-vl-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-inclusion`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T01:17:33.391Z  
+> **Timestamp**: 2026-12-09T17:07:50.833Z  
 > **Learning ID**: `learn-huggingface-inclusionai-lingsante-3-1-air-vl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/inclusionAI/LingSante-3.1-air-VL](https://huggingface.co/inclusionAI/LingSante-3.1-air-VL))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T01:17:33.220Z  
+> **Harvest Timestamp**: 2026-12-09T17:07:50.701Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 7019 downloads | 125 likes
+- **Stars / Engagement**: 7767 downloads | 138 likes
 
 ---
 
