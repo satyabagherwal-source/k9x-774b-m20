@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T02:45:49.715Z",
+  "timestamp": "2026-12-09T12:49:43.497Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-neuralnomadsai-codenomad-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [neuralnomadsai-codenomad-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T02:45:49.715Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T12:49:43.497Z`  
 > **Learning ID**: `LEARN-EVO-neuralnomadsai-codenomad-learnings`
 
 
 ## 1. Skill Overview & Purpose
 Procedural playbook defining verified operational and implementation patterns for **neuralnomadsai-codenomad-learnings**.
-- **Canonical Domain**: Domain G (Architecture Intelligence)
+- **Canonical Domain**: Domain K (Quality & Verification Intelligence)
 - **Model Independence**: Universal (Applies across Claude, Gemini, GPT, and Local agents)
 
 ## 2. Prerequisites & Technical Boundary
@@ -30,10 +30,10 @@ Procedural playbook defining verified operational and implementation patterns fo
 ## 3. Step-by-Step Procedural Workflow
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source**: github ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
-> **Source Version**: `4aa2f2d5`  
+> **Source Version**: `5520c789`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T02:45:30.294Z  
+> **Timestamp**: 2026-12-09T12:49:25.340Z  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -47,7 +47,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T02:45:30.286Z  
+> **Harvest Timestamp**: 2026-12-09T12:49:25.334Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -57,7 +57,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 - **Description**: CodeNomad: The command center that puts AI coding on steroids.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2685 stars
+- **Stars / Engagement**: 2686 stars
 
 ---
 
@@ -748,41 +748,6 @@ export async function engineCases() {
 
 ```
 
-### Core Architecture Module: `packages/opencode-plugins/src/automation/page/webkit/hook.ts`
-```
-/** Fixed weak capture bridge; identity, traversal and handles stay isolated. */
-export const CLOSED_SHADOW_HOOK = `(() => {
-  const original = Element.prototype.attachShadow;
-  const apply = Reflect.apply;
-  const setAttribute = Element.prototype.setAttribute;
-  const roots = new WeakMap();
-  const Reply = PointerEvent;
-  const dispatch = EventTarget.prototype.dispatchEvent;
-  const listen = EventTarget.prototype.addEventListener;
-  const reply = function (host) {
-    const root = roots.get(host);
-    if (root) {
-      // The nested carrier is never dispatched, preserving its native Node
-      // reference without shadow retargeting or cross-world JS serialization.
-      const carrier = new Reply("__codenomad_reference_v1", {relatedTarget:root});
-      apply(dispatch,host,[new Reply("__codenomad_shadow_v1",{predictedEvents:[carrier]})]);
-    }
-  };
-  const wrapped = function (options) {
-    const root = apply(original, this, [options]);
-    if (root.mode === "closed") {
-      const host = this;
-      roots.set(host, root);
-      apply(listen,host,["__codenomad_request_shadow_v1",()=>reply(host)]);
-      apply(setAttribute, this, ["data-codenomad-shadow-boundary", "closed"]);
-    }
-    return root;
-  };
-  Object.defineProperty(Element.prototype, "attachShadow", { ...Object.getOwnPropertyDescriptor(Element.prototype, "attachShadow"), value: wrapped });
-})()`
-
-```
-
 ### Core Architecture Module: `packages/opencode-plugins/src/missions/lifecycle-input.ts`
 ```
 
@@ -1270,6 +1235,151 @@ export const missionCalendarOwnerSchema = z.object({ version: z.literal(1),
 
 ```
 
+### Core Architecture Module: `packages/opencode-plugins/src/missions/mission-document-state.ts`
+```
+import { canonicalAuthority } from "./authority-protocol"
+import { stableToken } from "./receipt-identity"
+import { missionCoordinatorSessionID } from "./session-identity"
+import { documentID, documentTimestamp, missionConfigurationSchema, missionEventPrincipal, missionEventPrincipalSlot, missionLaunchLimit, missionLaunchModel,
+  missionPrincipalCount, missionSlotEndsAt, requiresMissionCalendar, type MissionCondition, type MissionConfiguration } from "./launch-policy"
+import { missionCheckpointsSchema, missionDocumentPassageID, missionSourceKey, missionWakeSchema, projectMissionDocument,
+  type MissionCalendar, type MissionDocument, type MissionDocumentPending, type MissionSourceCheckpoint, type MissionWake } from "./mission-document"
+import { missionDocumentDeletionIdentitySchema } from "./mission-document"
+
+const same = (a: unknown, b: unknown) => canonicalAuthority(a) === canonicalAuthority(b)
+function available(doc: MissionDocument) {
+  if (doc.deletion || doc.preparation?.pending || doc.synchronization || doc.calendarOwner?.operation.pending || doc.blocked || doc.state !== "running") throw new Error("Mission admission blocked")
+  const limit = missionLaunchLimit(doc.configuration.launch)
+  if (limit !== null && doc.launchedCount >= limit) throw new Error("Mission launch budget exhausted")
+}
+function oneShotAt(config: MissionConfiguration, now: number): number | null {
+  for (const timing of missionLaunchModel(config.launch).schedules) {
+    // One native clock tick gives a first "else" slot a nonempty arming period.
+    if (timing.kind === "now") return documentTimestamp.parse(now + 1)
+    if (timing.kind === "at") {
+      if (timing.at <= now) throw new Error("Mission date has passed")
+      return timing.at
+    }
+    if (timing.kind === "in") return documentTimestamp.parse(now + timing.delayMs)
+  }
+  return null
+}
+function baseline(config: MissionConfiguration, checkpoints: MissionSourceCheckpoint[]) {
+  for (const condition of missionLaunchModel(config.launch).events)
+    if (!checkpoints.some(item => item.kind === condition.kind && item.key === missionSourceKey(condition)))
+      throw new Error("Mission source baseline required")
+}
+/** Event changes since the last successful passage: trigger events and conditions, plus
+ * the keys of every changed event so each schedule group reads only its own conditions. */
+export type MissionEventNews = { triggers: boolean; conditions: boolean; changed?: readonly string[] }
+/** An "else" schedule's own period runs from its previous slot (or the arming of its
+ * calendar) to this slot. It is free when no passage launched by the criteria above its
+ * group, or by Run now, was admitted for a slot in that period, even one that failed later.
+ * Such a passage still awaiting admission is uncertain, so no fallback can be proven; so is
+ * a period whose origin is not before this slot. */
+export function missionFallbackClear(doc: MissionDocument, scheduleID: string, dueAt: number): boolean {
+  const launch = doc.configuration.launch, model = missionLaunchModel(launch), eventSlot = missionEventPrincipalSlot(launch)
+  const calendar = doc.calendars.find(item => item.scheduleID === scheduleID)
+  const group = calendar ? model.plans[calendar.slot]?.group ?? 0 : 0
+  const from = calendar?.lastDueAt ?? calendar?.armedAt ?? doc.firstPlayedAt ?? 0
+  if (from >= dueAt) return false
+  // A re-armed schedule answers for the calendars it replaced (`formerIDs`). A calendar no
+  // longer listed belonged to a schedule since removed or changed: its place in the list is
+  // unknown, so its passages count, which may skip a fallback slot but never doubles one.
+  const above = (id: string) => {
+    const item = doc.calendars.find(value => value.role === "principal" && (value.scheduleID === id || value.formerIDs?.includes(id)))
+    return !item || item.slot === eventSlot || (model.plans[item.slot]?.group ?? 0) < group
+  }
+  // Only the calendars that decided a fan-in passage launched it.
+  const deciders = (passage: Pick<MissionDocumentPending, "origin" | "launchedBy">) => passage.origin.kind === "wake"
+    ? passage.launchedBy ?? passage.origin.wakes.map(wake => wake.scheduleID)
+    : passage.origin.kind === "deferred" ? passage.origin.scheduleIDs : undefined
+  // A wake passage stands for the latest slot of its deciding wakes, never for a later grouped one.
+  const slot = (passage: Pick<MissionDocumentPending, "origin" | "launchedBy" | "dueAt">) => {
+    if (passage.origin.kind !== "wake") return passage.dueAt
+    const ids = deciders(passage)!
+    return Math.max(...passage.origin.wakes.filter(wake => ids.includes(wake.scheduleID)).map(wake => wake.dueAt))
+  }
+  return ![doc.pending, ...doc.history].some(passage => passage && slot(passage) > from && slot(passage) <= dueAt
+    && (passage.admittedAt !== null || passage === doc.pending)
+    && (deciders(passage)?.some(above) ?? true))
+}
+/** Whether any of these principal wakes launches. The event check launches on a changed
+ * trigger event; a schedule slot launches when one of its group's conditions changed ("if")
+ * and, for a fallback group, when its own period is free ("else"). */
+export function missionLaunches(doc: MissionDocument, wakes: readonly { scheduleID: string; dueAt: number }[], news: MissionEventNews): boolean {
+  const launch = doc.configuration.launch, model = missionLaunchModel(launch), eventSlot = missionEventPrincipalSlot(launch)
+  const changed = (conditions: readonly MissionCondition[]) => !conditions.length
+    || (news.changed ? conditions.some(item => news.changed!.includes(missionSourceKey(item))) : news.conditions)
+  return wakes.some(wake => {
+    const calendar = doc.calendars.find(item => item.scheduleID === wake.scheduleID && item.role === "principal")
+    if (!calendar) return false
+    if (calendar.slot === eventSlot) return news.triggers
+    // An unchanged one-shot may get a replacement native row after another timing
+    // is edited. Its processed slot stays consumed across that replacement.
+    if (model.schedules[calendar.slot]?.kind === "now" && calendar.lastDueAt !== undefined) return false
+    const plan = model.plans[calendar.slot]
+    return !!plan && changed(plan.conditions) && (!plan.fallback || missionFallbackClear(doc, wake.scheduleID, wake.dueAt))
+  })
+}
+/** Saved launch criteria never turn back into a stored legacy policy. Checked by
+ * `configure` and, before recording any intent, by one-time preparation. */
+export function assertMissionLaunchShape(doc: MissionDocument, config: MissionConfiguration) {
+  if ("when" in doc.configuration.launch && !("when" in config.launch)) throw new Error("Mission launch criteria cannot become a legacy policy")
+}
+/** Calendar-owned timing: schedules, the internal event check and end bounds. */
+export function missionTemporalPolicy(config: MissionConfiguration) {
+  const model = missionLaunchModel(config.launch)
+  return { schedules: model.schedules, eventCheck: missionEventPrincipal(config.launch), until: model.until, endAfterMs: model.endAfterMs }
+}
+
+/** Mutates a detached, validated document under the store's CAS. Native evidence
+ * and ownership are supplied by the caller's fresh synchronous commit guard. */
+export const missionDocumentChanges = {
+  configure(doc: MissionDocument, input: MissionConfiguration, now: number, checkpoints?: MissionSourceCheckpoint[]) {
+    const config = missionConfigurationSchema.parse(input), edit = projectMissionDocument(doc).edit
+    assertMissionLaunchShape(doc, config)
+    if (!edit.structural) {
+      const { objective: _oldObjective, notes: _oldNotes, coordinatorSelectionAuthor: _oldAuthor, ...oldStructure } = doc.configuration
+      const { objective: _objective, notes: _notes, coordinatorSelectionAuthor: _author, ...structure } = config
+      if (!["passage", "launched-once"].includes(edit.reason ?? "") || !same(oldStructure, structure)) throw new Error("Mission configuration locked")
+      // Keep the pending's frozen instructions/profile unchanged.
+      doc.configuration = config
+      return
+    }
+    if (doc.everCreatedTask && config.template !== doc.configuration.template) throw new Error("Mission template locked")
+    const temporal = missionTemporalPolicy
+    const changedTime = !same(temporal(config), temporal(doc.configuration))
+    const changedTiming = !same(temporal(config).schedules, temporal(doc.configuration).schedules)
+    const keepsNow = temporal(config).schedules.some(item => item.kind === "now")
+      && temporal(doc.configuration).schedules.some(item => item.kind === "now")
+    if (doc.firstPlayedAt !== null && !same(missionLaunchModel(config.launch).events, missionLaunchModel(doc.configuration.launch).events)) {
+      if (!checkpoints) throw new Error("Mission condition baseline reconciliation required")
+      baseline(config, checkpoints)
+    }
+    if (checkpoints) doc.checkpoints = [...new Map([...missionCheckpointsSchema.parse(checkpoints), ...doc.checkpoints].map(item => [item.key, item])).values()]
+    if (doc.calendars.some(item => item.pendingWake || item.wakePreparing)) throw new Error("Mission wake unresolved")
+    // A deferred launch belongs to the launch criteria it was triggered under; the end
+    // date is rechecked when it launches.
+    const criteria = (value: MissionConfiguration) => {
+      const model = missionLaunchModel(value.launch)
+      return { schedules: model.schedules, plans: model.plans, triggers: model.triggers }
+    }
+    if (!same(criteria(config), criteria(doc.configuration))) {
+      doc.deferred = null
+      // A kept calendar that never had a slot starts any "else" period at this activation.
+      for (const calendar of doc.calendars)
+        if (calendar.role === "principal" && calendar.armedAt === undefined && calendar.lastDueAt === undefined) calendar.armedAt = now
+    }
+    doc.configuration = config
+    doc.configurationGeneration++
+    if (changedTime) {
+      doc.fanIn = null
+      doc.timeGeneration++
+      if (doc.firstPlayedAt !== null) {
+       
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1299,580 +1409,885 @@ export const missionCalendarOwnerSchema = z.object({ version: z.literal(1),
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de10f1ed` (2026-12-07)
-**Commit Message**: fix(rune): build the browser hold loop without tokio::select! (#2061)
+### Incident Patch 1: `36925a8f` (2026-12-09)
+**Commit Message**: fix(rune): recover providers catalog and copy flight when reply channel closes (#2225)
 
-The dev prerelease failed to compile `native_browser_hold.rs` on Windows
-(`E0433: cannot find select in tokio`): rune-app's tokio dependency has
-no `macros` feature. The hold loop now polls the stop signal, status
-change and renewal timer in the same order with `std::future::poll_fn`,
-with unchanged behavior and no dependency or lockfile change.
+Handle `TryRecvError::Closed` explicitly when polling the Providers
+catalog load channel in `manager/poll.rs` and the `wasm32` `copy_flight`
+channel in `manager/auth_flow.rs`.
 
-Failed run:
-https://github.com/NeuralNomadsAI/CodeNomad/actions/runs/47915572636/job/146972273188.
-Blind review (Sol): no findings.
+Previously `try_recv().ok()` treated a closed channel as `Empty`,
+leaving `self.flight` permanently active and `location_stale()` true
+forever if a spawned catalog load dropped its sender without replying.
 
-**File**: `packages/rune-app/src/preview/native_browser_hold.rs` (modified, +17/-11)
+Verified with `rustfmt +1.99.1 --edition 2024 --check` and `cargo
++1.99.1 test -p codenomad-rune-app -- settings::providers status_usage`
+(32 passed; new
+`closed_catalog_flight_clears_loading_sets_error_and_allows_retry` test
+failed before the fix and passes after).
+
+**File**: `packages/rune-app/src/settings/providers/manager/auth_flow.rs` (modified, +17/-10)
 ```diff
-@@ -1,4 +1,6 @@
- //! Browser leases for connected project tabs, including their background conversations.
-+use std::future::Future;
-+use std::task::Poll;
- use std::time::{Duration, Instant};
- use tokio::sync::watch;
+@@ -193,17 +193,24 @@ impl Manager {
  
-@@ -153,19 +155,23 @@ async fn maintain(
-         }
-         let next = tokio::time::Instant::now() + hold_retry_delay(renew, consecutive_errors);
-         // Finish a sent PUT before DELETE so a slow renewal cannot resurrect a retired view.
--        tokio::select! {
--            biased;
--            _ = stopped.recv() => {
--                let _ = release_native_browser(backend, id).await;
--                return;
-+        // Polled in this order (stop, status, timer); rune-app's tokio has no `macros` feature.
-+        let mut stop = std::pin::pin!(stopped.recv());
-+        let mut changed = std::pin::pin!(status.changed());
-+        let mut sleep = std::pin::pin!(tokio::time::sleep_until(next));
-+        let release = std::future::poll_fn(|cx| {
-+            if stop.as_mut().poll(cx).is_ready() {
-+                return Poll::Ready(true);
+         #[cfg(target_arch = "wasm32")]
+         {
+-            if let Some((seq, rx)) = &self.copy_flight
+-                && let Ok(copied) = rx.try_recv()
+-            {
+-                let seq = *seq;
+-                self.copy_flight = None;
+-                if let Some(flow) = &mut self.connect
+-                    && flow.operation_seq == seq
+-                {
+-                    flow.link_copied = copied;
++            if let Some((seq, rx)) = &self.copy_flight {
++                match rx.try_recv() {
++                    Ok(copied) => {
++                        let seq = *seq;
++                        self.copy_flight = None;
++                        if let Some(flow) = &mut self.connect
++                            && flow.operation_seq == seq
++                        {
++                            flow.link_copied = copied;
++                        }
++                        changed = true;
++                    }
++                    Err(codenomad_client::TryRecvError::Closed) => {
++                        self.copy_flight = None;
++                        changed = true;
++                    }
++                    Err(codenomad_client::TryRecvError::Empty) => {}
+                 }
+-                changed = true;
              }
--            changed = status.changed() => {
--                if changed.is_err() {
--                    let _ = release_native_browser(backend, id).await;
--                    return;
--                }
-+            if let Poll::Ready(changed) = changed.as_mut().poll(cx) {
-+                return Poll::Ready(changed.is_err());
+             if let Some(url) = self.pending_copy.take()
+                 && let Some(flow) = &self.connect
+```
+
+**File**: `packages/rune-app/src/settings/providers/manager/poll.rs` (modified, +116/-3)
+```diff
+@@ -73,11 +73,15 @@ impl Manager {
              }
--            _ = tokio::time::sleep_until(next) => {}
-+            sleep.as_mut().poll(cx).map(|()| false)
-+        })
-+        .await;
-+        if release {
-+            let _ = release_native_browser(backend, id).await;
-+            return;
          }
+ 
+-        if let Some(result) = self
++        let flight_result = self
+             .flight
+             .as_ref()
+-            .and_then(|(_, reply)| reply.try_recv().ok())
+-        {
++            .and_then(|(_, reply)| match reply.try_recv() {
++                Ok(result) => Some(result),
++                Err(codenomad_client::TryRecvError::Closed) => Some(Err(AuthError::Failed)),
++                Err(codenomad_client::TryRecvError::Empty) => None,
++            });
++        if let Some(result) = flight_result {
+             self.flight = None;
+             let expected = target.revision().wrapping_add(self.refresh_nonce);
+             if self.seen == Some(expected) {
+@@ -217,3 +221,112 @@ fn load_error_copy(err: AuthError) -> ErrorCopy {
+         AuthError::Failed => ErrorCopy::Key("settings.providers.errors.loadFailed"),
      }
  }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::settings::providers::manager::AccountAction;
++    use codenomad_client::backend::Backend;
++    use std::sync::Arc;
++
++    fn test_target() -> Target {
++        let mut backend = Backend::unauthenticated("http://127.0.0.1:1/").unwrap();
++        backend.workspace = "ws1".into();
++        backend.session = "ses1".into();
++        Target {
++            backend,
++            workspace: "ws1".into(),
++            session: Some("ses1".into()),
++            owned_tab: false,
++            revision: 0,
++            mission_catalog: 0,
++            location_epoch: 0,
++            observed: None,
++            observed_location_revision: 0,
++            observed_upstream_healthy: true,
++            authority: 0,
++            native_authority: 0,
++            online: true,
++            native_online: true,
++            stats: [0; 2],
++            stats_status: None,
++            integrations: 0,
++            integrations_session: 0,
++        }
++    }
++
++    #[test]
++    fn closed_catalog_flight_clears_loading_sets_error_and_allows_retry() {
++        let target = test_target();
++        let wake: Waker = Arc::new(|| {});
++        let mut tx = Tx::default();
++
++        // Case 1: in-flight catalog load's sender drops while waiting on current revision.
++        let mut manager = Manager::default();
++        manager.expanded = true;
++        manager.scope = Some((
++            target.backend().client_id.clone(),
++            "ws1".into(),
++            Some("ses1".into()),
++        ));
++        manager.authority = target.provider_authority();
++        manager.seen_location = Some(target.location_epoch());
++        manager.seen = Some(0);
++        let (cancel, _cancelled) = bounded(1);
++        let (out, reply) = bounded(1);
++        drop(out);
++        manager.flight = Some((cancel, reply));
++        manager.pending_account = Some(AccountAction::AutoSelect {
++            integration_id: "openai".into(),
++            enabled: true,
++        });
++
++        let changed = manager.poll(
++            Some(&target),
++            1.0,
++            Some(&wake),
++            &mut tx,
++            true,
++            |c: &mut Catalog| c,
++        );
++        assert!(changed, "closed flight channel must trigger state update");
++        assert!(
++            manager.flight.is_none(),
++            "closed flight channel must not leave catalog stuck loading"
++        );
++        assert!(
++            manager.load_error.is_some(),
++            "closed flight channel on current revision must surface load_error"
++        );
++        assert!(
++            manager.pending_account.is_none(),
++            "closed flight channel must clear queued account actions"
++        );
++
++        // Case 2: a refresh bumped refresh_nonce before the old flight channel closed.
++        manager.load_error = None;
++        manager.refresh_nonce = 1;
++        let (cancel, _cancelled) = bounded(1);
++        let (out, reply) = bounded(1);
++        drop(out);
++        manager.flight = Some((cancel, reply));
++
++        let changed = manager.poll(
++            Some(&target),
++            2.0,
++            Some(&wake),
++            &mut tx,
++            false,
++            |c: &mut Catalog| c,
++        );
++        assert!(changed);
++        assert!(
++            manager.flight.is_none(),
++            "closed stale flight channel must clear flight"
++        );
++        assert!(
++            manager.load_error.is_none(),
++            "stale closed flight must not record load_error for a newer revision"
++        );
++    }
++}
 ```
 
 ---
 
-### Incident Patch 2: `de1118cc` (2026-12-08)
-**Commit Message**: fix(rune): run page operations on hidden session previews (#2064)
+### Incident Patch 2: `243c74ca` (2026-12-09)
+**Commit Message**: fix(server-rs): narrow TLS certificate classification and ignore unrelated cookies (#2239)
 
-Page operations now work on a session's parked (hidden) preview on
-Windows. Since #2059 a background agent could open a page in its hidden
-preview, but snapshot, input, form filling, uploads, evaluate and
-screenshots failed because the WebView2 adapter rejected any non-cleanup
-operation unless the controller was visible (`windows_impl.rs`), even
-though Rune had already resolved the owned renderer and revalidated its
-lease.
+Fixes two bugs in `packages/server-rs` uncovered while diagnosing #2044.
 
-The adapter now sends these CDP operations to the same owned target
-whether the controller is displayed or parked, without changing native
-visibility or focus. Ownership, stale-ref and platform checks are
-unchanged.
+1. Narrow `is_tls_error` and log TLS verification causes
+(`packages/server-rs/src/previews/backend/upstream.rs`): walk
+`std::io::Error::get_ref()` as well as `Error::source()`, inspect typed
+`rustls::Error` values first so only `InvalidCertificate(_)` and
+`InvalidCertRevocationList(_)` match while non-certificate variants such
+as `AlertReceived(UnrecognisedName)` return `false` immediately,
+restrict string fallback matching to certificate-specific phrases (never
+generic `tls` or `ssl`), and log a concise secret-free line (`code`,
+host without credentials/path/query/fragment, and leaf cause) via
+`host::log_file::info("remote-servers", ...)` when `transport_failure`
+returns `Certificate` or `PinMismatch`.
 
-Observed on prerelease v2.0.0-dev-20261207-de10f1ed: `tabs.open`
-succeeded on a hidden preview, then `snapshot`, `screenshot` and
-`evaluate` failed. Verified with rustfmt and `git diff --check`; hidden
-PNG capture depends on WebView2 supplying a composited frame.
+2. Ignore unrelated cookies before percent-decoding
+(`packages/server-rs/src/auth/mod.rs`): check whether a cookie belongs
+to `devices::COOKIE` or `session` before validating `%` escapes and
+calling `percent_decode_str`, so unrelated third-party cookies on shared
+parent domains (such as `.opentunnel.xyz`) with raw `%` 
 
-**File**: `crates/codenomad-desktop-webview/src/page.rs` (modified, +1/-0)
+**File**: `packages/server-rs/src/auth/cookie_tests.rs` (added, +75/-0)
 ```diff
-@@ -273,6 +273,7 @@ impl PageOp {
-         }
-     }
- 
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-     pub(crate) fn is_cleanup(&self) -> bool {
-         matches!(
-             self,
-```
-
-**File**: `crates/codenomad-desktop-webview/src/windows_impl.rs` (modified, +4/-13)
-```diff
-@@ -273,10 +273,8 @@ impl PlatformWebView {
-                 .inner
-                 .try_borrow()
-                 .map_err(|_| WebViewError::RuntimeInitFailed)?;
--            if state.disposed
--                || state.kind != ViewKind::WebPreview
--                || (!op.is_cleanup() && state.last_visible != Some(true))
--            {
-+            // CDP targets the retained guest even while its controller is hidden.
-+            if state.disposed || state.kind != ViewKind::WebPreview {
-                 return Err(WebViewError::RuntimeInitFailed);
-             }
-             state
-@@ -293,11 +291,7 @@ impl PlatformWebView {
-                 .inner
-                 .try_borrow()
-                 .map_err(|_| WebViewError::RuntimeInitFailed)?;
--            if state.disposed
--                || state.kind != ViewKind::WebPreview
--                || state.last_visible != Some(true)
--                || state.webview.is_none()
--            {
-+            if state.disposed || state.kind != ViewKind::WebPreview || state.webview.is_none() {
-                 return Err(WebViewError::RuntimeInitFailed);
-             }
-             state.diagnostics.clone()
-@@ -326,10 +320,7 @@ impl PlatformWebView {
-                 .inner
-                 .try_borrow()
-                 .map_err(|_| WebViewError::RuntimeInitFailed)?;
--            if state.disposed
--                || state.last_visible != Some(true)
--                || state.kind != ViewKind::WebPreview
--            {
-+            if state.disposed || state.kind != ViewKind::WebPreview {
-                 return Err(WebViewError::RuntimeInitFailed);
-             }
-             state
-```
-
----
-
-### Incident Patch 3: `809cd819` (2026-12-07)
-**Commit Message**: test: add a native fixture for the Rust server (#2036)
-
-Drive the Rust HTTP and SSE routes against an isolated OpenCode daemon
-and share the fixture across native contract tests. Port the goal
-lifecycle, workspace ownership and native refusals. Verified on Windows
-with a fresh Rust build, OpenCode 2.4.5, bundled plugin activation and
-cleanup on failure.
-
-**File**: `dev-docs/NATIVE_FIXTURES.md` (modified, +86/-5)
-```diff
-@@ -11,8 +11,89 @@ admitted Location (its active state, or its own status RPC) before their first R
- 
- - Package installs go to a loopback fake npm registry, `scripts/fixtures/fake-npm-registry.mjs`, passed as the
-   `registry` option (`npm_config_registry`); it serves what a test publishes and answers 404 for every other name.
--- The fake OpenCode integration, `scripts/fixtures/fake-integration/`, is an installable plugin package with the
--  integration marker, the native RPC contract on an injectable clock, a marker-mismatch mode and a fake host with
--  sentinel secrets; its Python driver runs the reference discovery client against the fixture's own service
--  registration (`writeFixtureServiceRegistration`). [OpenCode integrations](OPENCODE_INTEGRATIONS.md#test-fixtures)
--  describes their options and commands.
+@@ -0,0 +1,75 @@
++use axum::{
++    Json,
++    http::{HeaderMap, HeaderValue, StatusCode as Status, header},
++};
 +
-+## Rust server fixtures
++use super::{DEFAULT_COOKIE, cookies, devices};
 +
-+Fixture isolation protects the host from accidental access by our tests and launchers, including
-+inherited environment, host paths and normal operations such as cloning. The harness creates
-+the fixture inputs and trusts them; crafted profiles, port takeovers and forged proofs are outside
-+this guarantee.
-+
-+`withCodenomadRs({ cli, ...options }, async fixture => { ... })` in
-+`scripts/codenomad-rs-native.mjs` starts private OpenCode and `codenomad-rs` processes
-+with a synthetic provider. Allocate the root with `createFixtureRoot` or `temporaryFixtureRoot`
-+before preparing a launch. The daemon launcher takes the root explicitly; it and Rust require its `.codenomad-fixture-root`
-+marker before writing anything. Ordinary Rune and Chromium test profile directories can use
-+`privateEnvironment` without a marker. Positional launch preparation builds an allowlisted child
-+environment. Rust validates private paths, PATH and the Git discovery ceiling, and refuses
-+inherited credentials and HTTP proxy variables. The fixture environment allowlist captured
-+after validation is applied immediately before subprocess launch.
-+Fixture subprocesses use the system shell and a private Git config with an empty credential
-+helper and system config disabled. Git discovery stops at the private root's parent. Git SSH
-+transports, forge CLIs and saved-server SSH previews are unavailable in fixtures. Profile
-+environment overrides preserve fixture-controlled variables on session sends. OpenCode executable probes,
-+installation, and filesystem access to reported configuration and plugin paths stay inside the
-+fixture root. Fixture OpenCode selection skips PATH lookup. Login-start and CLI pairing are
-+unavailable under an injected daemon. Positional launches ignore `CLI_REMOTE_CONTROL`.
-+The optional fifth positional argument sets the private root when it differs from the workspace
-+root. `CNRS_FIXTURE_TOOL_DIRS` uses the platform's PATH-list syntax.
-+Resuming a saved Rune live profile adds the fixture marker under its lease after checking
-+the profile tree and its Rune ownership marker.
-+Positional launchers use the shared preparation to issue a private, one-use daemon challenge.
-+The server proves ownership through the fixture mock or PID-attested relay before sending credentials.
-+The fixture stops both processes and removes the private profile when the callback settles or
-+it receives SIGINT or SIGTERM. Shutdown gives preparation twelve seconds to settle before
-+discarding the profile and exiting.
-+
-+- `fixture.root` holds the test's project folders; `openWorkspace(directory = root)`
-+  opens one through HTTP and returns the workspace record.
-+- `fixture.fetch(path, init)` returns an authenticated HTTP response.
-+  `subscribeEvents(onEvent)` opens the CodeNomad SSE stream, handles pings and
-+  returns an async unsubscribe function. Event callbacks run in order, independently of
-+  heartbeat replies. `fixture.client` is the direct OpenCode
-+  Promise client; its transport admits directory selectors only inside the fixture root.
-+  `fixture.requests` records synthetic provider requests.
-+  `fixture.signal` cancels waits and native requests when teardown starts. The callback and any
-+  in-flight event handlers get a bounded wait before the profile is discarded. Handler errors
-+  can fail the fixture during that wait even if the main callback succeeded. An empty guard
-+  file blocks late writes until that work settles or the process exits. Cleanup retries transient
-+  locks and reports any profile it cannot remove.
-+- `prepare({ root, configDirectory, signal })` can create files and return OpenCode
-+  config. The `registry`, `respond`, `flags`, `service` and `projectConfig`
-+  options go to `withProductRuntime`. Rust's OpenCode installer uses the same loopback `registry`
-+  and requires it for update checks. Use `plugins: true` for the default bundled set,
-+  or pass a comma-separated selection (also accepted via `CNRS_PROVISION_PLUGINS`).
-+  Build those assets first with `npm run build --workspace @codenomad/opencode-plugins`.
-+
-+Use the checkout's Node version (`.node-version`) and Git on `
-```
-
-**File**: `packages/rune-app/fixtures/android-native-serve.mjs` (modified, +14/-6)
-```diff
-@@ -19,6 +19,8 @@ import path from 'node:path'
- import {setTimeout as delay} from 'node:timers/promises'
- import {fileURLToPath} from 'node:url'
- import {parseArgs} from 'node:util'
-+import {prepareRustFixtureLaunch} from '../../../scripts/native-fixture-environment.mjs'
-+import {createFixtureRoot} from '../../../scripts/native-fixture-root.mjs'
- import {
-   attestPeerWithRetry,
-   verifyLoopbackConnectionPeer,
-@@ -148,17 +150,23 @@ export async function runAndroidNativeServe({
-   assert(/^\d+$/.test(values.port)&&Number(values.port)>1024&&Number(values.port)<=65535,'Pass --port above 1024')
-   const artifacts=sourceEnv.RUNE_FIXTURE_ARTIFACTS??path.join(path.resolve(import.meta.dirname,'..'),'fixture-profile')
-   assert(path.isAbsolute(artifacts),'Fixture artifacts directory must be absolute')
--  const profile=path.join(artifacts,randomUUID()),project=path.join(profile,'projects','synthetic')
-+  await mkdir(artifacts,{recursive:true})
-+  const profile=createFixtureRoot(path.join(artifacts,randomUUID())),project=path.join(profile,'projects','synthetic')
-   await mkdir(project,{recursive:true})
-   // A password someone types on a phone may be given; the server still listens on loopback only.
-   assert(values.password===undefined||values.password.length>=8,'Pass --password of at least 8 characters')
-   const password=values.password??randomUUID(),nativePassword=randomUUID(),requests=path.join(profile,'native-requests.log')
-   const upstream=await syntheticOpenCode({project,password:nativePassword,requests})
--  const env={...await privateEnvironment(profile),CNRS_SERVER_PASSWORD:password,CNRS_FIXTURE_URL:upstream.origin,
--    CNRS_FIXTURE_PASSWORD:nativePassword,CNRS_FIXTURE_STDIN_STOP:'1',...(values.ui?{CNRS_FIXTURE_UI_DIR:path.resolve(values.ui)}:{})}
--  // The fourth argument names no executable: with the synthetic endpoint set, none is started.
--  const server=spawnChild(serverBinary,[path.dirname(project),path.join(profile,'identity.json'),values.port,'synthetic-only'],
--    {cwd:profile,env,windowsHide:true,stdio:['pipe','pipe','pipe']})
-+  let server
-+  try{
-+    const env={...await privateEnvironment(profile),CNRS_SERVER_PASSWORD:password,CNRS_FIXTURE_URL:upstream.origin,
-+      CNRS_FIXTURE_PASSWORD:nativePassword,CNRS_FIXTURE_STDIN_STOP:'1',...(values.ui?{CNRS_FIXTURE_UI_DIR:path.resolve(values.ui)}:{})}
-+    const launch=prepareRustFixtureLaunch([path.dirname(project),path.join(profile,'identity.json'),values.port,'synthetic-only'],env)
-+    server=spawnChild(serverBinary,launch.args,{cwd:profile,env:launch.env,windowsHide:true,stdio:['pipe','pipe','pipe']})
-+  }catch(error){
-+    await upstream.close()
-+    throw error
-+  }
-   let spawnError=null
-   server.once('error',error=>{spawnError=error})
-   server.stdin?.on('error',()=>{})
-```
-
-**File**: `packages/rune-app/fixtures/android-native-serve.test.mjs` (modified, +19/-1)
-```diff
-@@ -131,6 +131,23 @@ test('runAndroidNativeServe surfaces spawn errors cleanly without hanging',async
-   )
- })
- 
-+test('runAndroidNativeServe closes the synthetic listener if launch throws synchronously',async t=>{
-+  const dir=await tempDir(t)
-+  const fakeExe=path.join(dir,'codenomad-rs.fake')
-+  await writeFile(fakeExe,'placeholder')
-+  let upstream
-+  await assert.rejects(runAndroidNativeServe({
-+    argv:['--port',String(await freeLoopbackPort()),'--minutes','1'],
-+    env:{RUNE_SERVER_EXE:fakeExe,RUNE_FIXTURE_ARTIFACTS:dir},
-+    spawnChild:(_binary,_args,{env})=>{
-+      upstream=env.CNRS_FIXTURE_URL
-+      throw new Error('synchronous launch failure')
-+    },
-+  }),/synchronous launch failure/)
-+  assert(upstream)
-+  await assert.rejects(fetch(upstream,{signal:AbortSignal.timeout(1000)}),error=>error.cause?.code==='ECONNREFUSED')
-+})
-+
- test('runAndroidNativeServe reads origin from stdout only and rejects mismatched port before login',async t=>{
-   const dir=await tempDir(t)
-   const fakeExe=path.join(dir,'codenomad-rs.fake')
-@@ -302,6 +319,7 @@ test('runAndroidNativeServe kills child process on fatal uncaught error so no or
-   await writeFile(childScript,`
- import {writeFileSync} from 'node:fs'
- writeFileSync(${JSON.stringify(pidFile)}, String(process.pid))
-+console.log('child ready')
- setInterval(()=>{}, 1000)
- `)
-   await writeFile(runner,`
-@@ -312,7 +330,7 @@ await runAndroidNativeServe({
-   env:{RUNE_SERVER_EXE:process.execPath,RUNE_FIXTURE_ARTIFACTS:${JSON.stringify(dir)}},
-   spawnChild:(_bin,_args,opts)=>{
-     const child=spawn(process.execPath,[${JSON.stringify(childScript)}],opts)
--    setTimeout(()=>{throw new Error('simulated crash outside try')},150)
-+    child.stdout.once('data',()=>{throw new Error('simulated crash outside try')})
-     return child
-   },
-   startupTimeoutMs:5000,
-```
-
-**File**: `packages/rune-app/fixtures/controls-live.mjs` (modified, +2/-2)
-```diff
-@@ -5,7 +5,7 @@ import {writeFile} from 'node:fs/promises'
- import {setTimeout as delay} from 'node:timers/promises'
- import path from 'node:path'
- import {requirePrivateCli,withNative} from './live-access.mjs'
--import {launchFixture,rustOrigin} from './fixture-host.mjs'
-+import {launchFixture,launchRustFixture,rustOrigin} from './fixture-host.mjs'
- import {createAttestedFetch,createAttestedRelay,RELAY_PLACEHOLDER_PASSWORD,stripFixtureServerSecrets} from '../../../scripts/native-fixture-http.mjs'
- import {requireTestSupport,clientBinary,serverBinary} from './fixture-binaries.mjs'
- requirePrivateCli();requireTestSupport()
-@@ -21,7 +21,7 @@ assert(session?.id&&session.location.directory===project)
- assert.deepEqual(session.permissions,permissions,'session must enforce deny-all before launching Rune')
- const rustPassword=randomUUID()
- const env={...native.runtimeEnv,CNRS_FIXTURE_URL:native.relay,CNRS_FIXTURE_PASSWORD:native.relayPassword,CNRS_SERVER_PASSWORD:rustPassword,CNRS_FIXTURE_STDIN_STOP:'1',GIT_CEILING_DIRECTORIES:profile}
--const server=launchFixture(serverBinary,[project,path.join(profile,'identity.json'),'0','owned-real-controls'],{cwd:profile,env,shutdown:'shutdown\n',redact:[native.password,rustPassword]})
-+const server=launchRustFixture(serverBinary,[project,path.join(profile,'identity.json'),'0','owned-real-controls'],{cwd:profile,env,shutdown:'shutdown\n',redact:[native.password,rustPassword]})
- native.allowRelayClient(server.pid(),server.closed)
- let client,result=1,observer,stream,watch,watchError=null,events=[],cleaned=false,rustFetch,rustRelay
- try{
-```
-
-**File**: `packages/rune-app/fixtures/files-fixture.mjs` (modified, +8/-5)
-```diff
-@@ -6,7 +6,9 @@ import {createServer,request} from 'node:http'
- import os from 'node:os'
- import path from 'node:path'
- import {privateEnvironment} from './private-profile.mjs'
--import {spawnFixtureChild as spawn,stopFixtureChild} from '../../../scripts/native-fixture-guards.mjs'
-+import {spawnFixtureChild as spawn,spawnRustFixtureChild,stopFixtureChild} from '../../../scripts/native-fixture-guards.mjs'
-+import {fixtureEndpoint} from '../../../scripts/native-fixture-proof.mjs'
-+import {createFixtureRoot} from '../../../scripts/native-fixture-root.mjs'
- 
- const repository=path.resolve(import.meta.dirname,'../../..')
- const write=process.argv.includes('--write')
-@@ -17,8 +19,9 @@ const source=process.env.RUNE_SERVER_EXE,target=process.env.CARGO_TARGET_DIR
- for(const [name,value]of Object.entries({RUNE_SERVER_EXE:source,CARGO_TARGET_DIR:target}))assert(value&&path.isAbsolute(value),`${name} must be explicit and absolute`)
- assert((await stat(source)).isFile(),'Explicit Rust server is missing')
- assert((await stat(target)).isDirectory(),'Cargo target must already exist; the fixture never creates a new build cache')
--const root=path.join(repository,'target/rune-files-tests',`trial-${randomUUID()}`)
--await mkdir(root,{recursive:true})
-+const artifacts=path.join(repository,'target/rune-files-tests')
-+await mkdir(artifacts,{recursive:true})
-+const root=createFixtureRoot(path.join(artifacts,`trial-${randomUUID()}`))
- const directory=path.join(root,'project'),foreign=path.join(root,'foreign')
- await mkdir(path.join(directory,'empty'),{recursive:true});await mkdir(path.join(directory,'nested'));await mkdir(path.join(directory,'.git'));await mkdir(foreign)
- for(const [file,bytes]of [['été 日本語.txt',editor?'\ufeffété\r\n日本語🦀\r\n':'été\n日本語🦀\r\n'],['empty.txt',''],['binary.bin',Buffer.from([0,1,255,128,0,42])],
-@@ -34,7 +37,7 @@ await copyFile(source,binary);proof.serverSha256=createHash('sha256').update(awa
- const password=randomUUID(),nativePassword=randomUUID(),env=await privateEnvironment(root)
- let server,serverStopped,cargo,cargoStopped,proxy,failure,serverLog='',clientLog='',cookie,origin,workspace
- const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
--const fake=createServer((req,res)=>{
-+const fake=fixtureEndpoint((req,res)=>{
-   const url=new URL(req.url,'http://127.0.0.1');proof.nativeRequests.push({method:req.method,path:url.pathname})
-   res.setHeader('content-type','application/json')
-   if(req.method==='GET'&&url.pathname==='/api/location'&&url.searchParams.get('location[directory]')===directory)
-@@ -49,7 +52,7 @@ const call=async(route,method='GET',body)=>{
-   assert(response.ok,`Fixture setup ${method} ${route}: ${response.status}`);return response
- }
- try{
--  server=spawn(binary,[root,path.join(root,'identity.json'),'0','fixture-only'],{cwd:root,windowsHide:true,stdio:['pipe','pipe','pipe'],
-+  server=spawnRustFixtureChild(binary,[root,path.join(root,'identity.json'),'0','fixture-only'],{cwd:root,windowsHide:true,stdio:['pipe','pipe','pipe'],
-     env:{...env,CNRS_FIXTURE_URL:`http://127.0.0.1:${fake.address().port}/`,CNRS_FIXTURE_PASSWORD:nativePassword,
-       CNRS_SERVER_PASSWORD:password,CNRS_FIXTURE_STDIN_STOP:'1'}})
-   let spawnError
-```
-
-**File**: `packages/rune-app/fixtures/fixture-host.mjs` (modified, +36/-13)
-```diff
-@@ -2,22 +2,25 @@ import assert from 'node:assert/strict'
- import {writeFile} from 'node:fs/promises'
- import {setTimeout as delay} from 'node:timers/promises'
- import {fixtureChildPid,spawnFixtureChild,stopFixtureChild} from '../../../scripts/native-fixture-guards.mjs'
--import {createAttestedFetch,createStreamRedactor,redactSecrets,withoutFixtureProxy} from '../../../scripts/native-fixture-http.mjs'
-+import {createAttestedFetch,createStreamRedactor,fixtureTarget,redactSecrets,withoutFixtureProxy} from '../../../scripts/native-fixture-http.mjs'
-+import {prepareRustFixtureLaunch} from '../../../scripts/native-fixture-environment.mjs'
- 
- const activeChildren=new Set()
- const signalAborts=new Set()
- const signalPreCleanups=new Set()
- const signalCleanups=new Set()
-+const signalFinalizers=new Set()
- let cleaningSignals=false,signalHooked=false
- function updateSignalHooks(){
--  const active=activeChildren.size+signalAborts.size+signalPreCleanups.size+signalCleanups.size>0
-+  const active=activeChildren.size+signalAborts.size+signalPreCleanups.size+signalCleanups.size+signalFinalizers.size>0
-   if(active&&!signalHooked){signalHooked=true;process.on('SIGINT',onSignal);process.on('SIGTERM',onSignal)}
-   else if(!active&&signalHooked){signalHooked=false;process.off('SIGINT',onSignal);process.off('SIGTERM',onSignal)}
- }
- function onSignal(signal){
-   if(cleaningSignals)return
-   cleaningSignals=true
-   for(const abort of [...signalAborts])try{abort()}catch{}
-+  const finalizers=[...signalFinalizers]
-   const teardown=(async()=>{
-     await Promise.allSettled([...signalPreCleanups].map(cleanup=>cleanup()))
-     while(activeChildren.size>0){
-@@ -28,7 +31,15 @@ function onSignal(signal){
-     await Promise.allSettled([...signalCleanups].map(cleanup=>cleanup()))
-   })()
-   Promise.race([teardown,delay(10000,undefined,{ref:false})])
--    .finally(()=>process.exit(signal==='SIGINT'?130:143))
-+    .catch(()=>{})
-+    .then(()=>Promise.allSettled(finalizers.map(cleanup=>Promise.resolve().then(cleanup))))
-+    .then(results=>{
-+      for(const result of results){
-+        if(result.status==='rejected')console.error('Fixture cleanup failed:',result.reason)
-+        else if(typeof result.value==='function')try{result.value()}catch(error){console.error('Fixture cleanup failed:',error)}
-+      }
-+      process.exit(signal==='SIGINT'?130:143)
-+    })
- }
- export function fixtureShuttingDown(){return cleaningSignals}
- export function registerFixtureChild(stop){
-@@ -40,30 +51,31 @@ export function registerFixtureChild(stop){
-   updateSignalHooks()
-   return ()=>{activeChildren.delete(stop);updateSignalHooks()}
- }
--export function onFixtureSignal(cleanup,abort,{beforeChildren=false}={}){
-+export function onFixtureSignal(cleanup,abort,{beforeChildren=false,untilSettled=false}={}){
-   if(abort)signalAborts.add(abort)
--  const target=beforeChildren?signalPreCleanups:signalCleanups
-+  const target=untilSettled?signalFinalizers:beforeChildren?signalPreCleanups:signalCleanups
-   target.add(cleanup)
-   updateSignalHooks()
-   return ()=>{if(abort)signalAborts.delete(abort);target.delete(cleanup);updateSignalHooks()}
- }
- 
--export async function until(check,label,ms=20000){
-+export async function until(check,label,ms=20000,signal){
-   const end=Date.now()+ms
-   do{
-+    signal?.throwIfAborted()
-     const value=await check()
-     if(value)return value
--    await delay(50)
-+    await delay(50,undefined,{signal})
-   }while(Date.now()<end)
-   throw Error(`Timed out: ${label}`)
- }
- 
--export function launchFixture(binary,args,{cwd,env,shutdown,graceMs=3000,redact=[],gate=false}){
-+export function launchFixture(binary,args,{cwd,env,shutdown,graceMs=3000,redact=[],gate=false,fixtureRoot}){
-   assert(env,'An explicit fixture environment is required')
-   assert(!cleaningSignals,'Fixture shutting down')
-   assert(!(gate&&shutdown),'Fixture gate cannot be combined with stdin shutdown')
-   const group=process.platform!=='win32'
--  const child=spawnFixtureChild(binary,args,{cwd,env:withoutFixtureProxy(env),detached:group,graceMs,gate,windowsHide:true,stdio:[shutdown||gate?'pipe':'ignore','pipe','pipe']})
-+  const child=spawnFixtureChild(binary,args,{cwd,env:withoutFixtureProxy(env),fixtureRoot,detached:group,graceMs,gate,windowsHide:true,stdio:[shutdown||gate?'pipe':'ignore','pipe','pipe']})
-   const startedBy=new Date()
-   let output='',stdout='',error,stopping
-   const sanitize=text=>redactSecrets(text,redact)
-@@ -105,6 +117,11 @@ export function launchFixture(binary,args,{cwd,env,shutdown,graceMs=3000,redact=
- 
- export const rustOrigin=stdout=>stdout.match(/^(http:\/\/127\.0\.0\.1:\d+)\r?\n/m)?.[1]
- 
-+export function launchRustFixture(binary,args,options){
-+  const launch=prepareRustFixtureLaunch(args,options.env)
-+  return launchFixture(binary,launch.args,{...options,env:launch.env})
++fn assert_invalid_cookie(result: Result<(Option<String>, Option<String>), crate::Error>) {
++    let (status, Json(body)) = result.expect_err("expected 400 Invalid cookie");
++    assert_eq!(status, Status::BAD_REQUEST);
++    assert_eq!(body["error"], "Invalid cookie");
 +}
 +
- export async function signInFixture(origin,password,targetPid){
-   assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/)
-   assert(Number.isSafeInteger(targetPid)&&targe
-```
-
-**File**: `packages/rune-app/fixtures/fixture-http.test.mjs` (modified, +35/-3)
-```diff
-@@ -3,6 +3,7 @@ import {execFile,spawn} from 'node:child_process'
- import {Agent,createServer,request} from 'node:http'
- import net from 'node:net'
- import {test} from 'node:test'
-+import {setImmediate as nextTurn} from 'node:timers/promises'
- import {promisify} from 'node:util'
- import {createAttestedFetch,createAttestedHttpAgent,createAttestedRelay,createAttestedTcpRelay,createStreamRedactor,fixtureFetch,relayTarget,verifyLoopbackConnectionPeer,withoutFixtureProxy} from '../../../scripts/native-fixture-http.mjs'
- import {sseReader} from '../../../scripts/perf/lib.mjs'
-@@ -97,6 +98,24 @@ test('sseReader bounds silent opens and cancels an idle open SSE body cleanly',{
-   await Promise.race([closed,new Promise((_,reject)=>setTimeout(()=>reject(Error('SSE socket did not close on server')),3000))])
- })
- 
-+test('sseReader drops buffered frames when unsubscribing during an async handler',{timeout:8000},async()=>{
-+  const {promise:entered,resolve:enter}=Promise.withResolvers()
-+  const {promise:held,resolve:release}=Promise.withResolvers()
-+  const frames=[]
-+  const body=new TextEncoder().encode('data: first\n\ndata: second\n\n')
-+  const stop=await sseReader(async()=>new Response(body,{headers:{'content-type':'text/event-stream'}}),async frame=>{
-+    frames.push(frame)
-+    enter()
-+    await held
-+  })
-+  await entered
-+  // Keep the process alive while unsubscribe waits out its unref'ed timer.
-+  const keepAlive=setTimeout(()=>{},5000)
-+  try{await stop()}finally{clearTimeout(keepAlive);release()}
-+  await nextTurn()
-+  assert.deepEqual(frames,['first'])
-+})
++#[test]
++fn unrelated_cookies_with_raw_percent_or_invalid_utf8_do_not_break_requests() {
++    let mut headers = HeaderMap::new();
++    headers.append(
++        header::COOKIE,
++        HeaderValue::from_str(&format!(
++            "cf_clearance=100%; bad_pct=foo%ZZbar; bad_utf8=%FF%FE; trailing=abc%; {}=dev%2Btoken; {DEFAULT_COOKIE}=sess%2F1",
++            devices::COOKIE
++        ))
++        .unwrap(),
++    );
 +
- test('createAttestedFetch serves concurrent POST while an SSE stream stays open and closes immediately',{timeout:15000},async t=>{
-   let ownerChecks=0,peerChecks=0,markSseClosed
-   const sseClosedOnServer=new Promise(resolve=>{markSseClosed=resolve})
-@@ -486,6 +505,8 @@ test('createAttestedTcpRelay rotates between valid targets, parseWindowsCommandL
-   await mkdir(path.join(neighbor,'workspace'),{recursive:true})
-   const dummyScript=path.join(tmpRoot,'dummy-server.mjs')
-   await writeFile(dummyScript,'console.log("READY"); setInterval(() => {}, 1000)\n')
-+  // Node's entry operand occupies the workspace slot in these synthetic process rows.
-+  await writeFile(path.join(profile,'projects'),'console.log("READY"); setInterval(() => {}, 1000)\n')
-   const httpModUrl=new URL('../../../scripts/native-fixture-http.mjs',import.meta.url).href
-   const launcherScript=path.join(tmpRoot,'private-launcher.mjs')
-   const spoofLauncherScript=path.join(tmpRoot,'other-launcher.mjs')
-@@ -506,8 +527,8 @@ test('createAttestedTcpRelay rotates between valid targets, parseWindowsCommandL
-   const launcherBody=`
-     import {spawn} from 'node:child_process'
-     const [mode, dummyScript, runnerScript, profile, neighbor, allowedLauncher] = process.argv.slice(2)
--    const spawnDummy = args => new Promise((resolve, reject) => {
--      const child = spawn(process.execPath, [dummyScript, ...args], {stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true})
-+    const spawnDummy = (args, entry = dummyScript) => new Promise((resolve, reject) => {
-+      const child = spawn(process.execPath, [entry, ...args], {stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true})
-       child.once('error', reject)
-       child.stdout.once('data', () => resolve(child))
-     })
-@@ -535,10 +556,17 @@ test('createAttestedTcpRelay rotates between valid targets, parseWindowsCommandL
-         const badDupConfig = await spawnDummy(['--config', profile + '/config.yaml', '--config', neighbor + '/config.yaml', '--workspace-root', profile + '/workspace'])
-         const badNeighbor = await spawnDummy(['--config', neighbor + '/config.yaml', '--workspace-root', neighbor + '/workspace'])
-         const badUnrelated = await spawnDummy(['--note', profile])
--        children.push(badDupConfig, badNeighbor, badUnrelated)
-+        const positional = [profile + '/identity.json', '0', profile + '/disabled-opencode-cli.exe']
-+        const legacyPositional = await spawnDummy(positional, profile + '/projects')
-+        const rootedPositional = await spawnDummy([...positional, profile], profile + '/projects')
-+        const wrongRoot = await spawnDummy([...positional, neighbor], profile + '/projects')
-+        children.push(badDupConfig, badNeighbor, badUnrelated, legacyPositional, rootedPositional, wrongRoot)
-         const base = {launcherPid: process.pid, profile, root: process.cwd(), allowedLaunchers: [allowedLauncher], allowedServerExecutables: [process.execPath]}
-         const res = await runProbes({
-           good: {...base, targetPid: good.pid},
-+          legacyPositional: {...base, targetPid: legacyPositional.pid},
-+          rootedPositional: {...base, targetPid: rootedPositional.pid},
-+          wrongRoot: {...base, targetPid: wrongRoot.pid},
-           badDupConfig: {...base, targetPid: badDupConfig.pid},
-           badNeighbor: {...base, targetPid: badNeighbor.pid},
-           badUnrelated: {...base, target
++    let (session, device) = cookies(&headers, DEFAULT_COOKIE).expect("unrelated malformed cookies must be ignored");
++    assert_eq!(session.as_deref(), Some("sess/1"));
++    assert_eq!(device.as_deref(), Some("dev+token"));
++}
++
++#[test]
++fn unrelated_only_malformed_cookies_yield_none_without_error() {
++    let mut headers = HeaderMap::new();
++    headers.append(
++        header::COOKIE,
++        HeaderValue::from_static("third_party=50%off; other=%C0%AF; duplicate=1; duplicate=2; bare_flag"),
++    );
++
++    let (session, device) = cookies(&headers, DEFAULT_COOKIE).expect("unrelated cookies must be ignored");
++    assert_eq!(session, None);
++    assert_eq!(device, None);
++}
++
++#[test]
++fn malformed_codenomad_cookies_still_return_400_invalid_cookie() {
++    for raw in [
++        format!("{DEFAULT_COOKIE}=abc%2"),
++        format!("{DEFAULT_COOKIE}=abc%ZZ"),
++        format!("{DEFAULT_COOKIE}=%FF%FE"),
++        format!("{}=dev%1", devices::COOKIE),
++        format!("{}=dev%GG", devices::COOKIE),
++        format!("{}=%80", devices::COOKIE),
++        format!("good=1; {DEFAULT_COOKIE}=ok; {DEFAULT_COOKIE}=dup"),
++        format!("{}=one; {}=two", devices::COOKIE, devices::COOKIE),
++    ] {
++        let mut headers = HeaderMap::new();
++        headers.append(header::COOKIE, HeaderValue::from_str(&raw).unwrap());
++        assert_invalid_cookie(cookies(&headers, DEFAULT_COOKIE));
++    }
++}
++
++#[test]
++fn duplicate_codenomad_cookies_across_headers_return_400_invalid_cookie() {
++    let mut headers = HeaderMap::new();
++    headers.append(header::COOKIE, HeaderValue::from_str(&format!("{}=one", devices::COOKIE)).unwrap());
++    headers.append(header::COOKIE, HeaderValue::from_str(&format!("{}=two", devices::COOKIE)).unwrap());
++    assert_invalid_cookie(cookies(&headers, DEFAULT_COOKIE));
++}
++
++#[test]
++fn non_utf8_cookie_header_still_returns_400_invalid_cookie() {
++    let mut headers = HeaderMap::new();
++    headers.append(header::COOKIE, HeaderValue::from_bytes(b"other=\xff; codenomad_session=ok").unwrap());
++    assert_invalid_cookie(cookies(&headers, DEFAULT_COOKIE));
++}
 ```
 
-**File**: `packages/rune-app/fixtures/interactive-live.mjs` (modified, +2/-2)
+**File**: `packages/server-rs/src/auth/mod.rs` (modified, +9/-7)
 ```diff
-@@ -5,7 +5,7 @@ import {createHash,randomUUID} from 'node:crypto'
- import {setTimeout as delay} from 'node:timers/promises'
- import path from 'node:path'
- import {args,requirePrivateCli,withNative} from './live-access.mjs'
--import {launchFixture,rustOrigin} from './fixture-host.mjs'
-+import {launchFixture,launchRustFixture,rustOrigin} from './fixture-host.mjs'
- import {createAttestedFetch,createAttestedRelay,RELAY_PLACEHOLDER_PASSWORD} from '../../../scripts/native-fixture-http.mjs'
- import {prepareRealHistory} from './real-history-prepare.mjs'
- import {seedRealHistory} from './real-history-seed.mjs'
-@@ -27,7 +27,7 @@ const verified=(await native.read(`/api/session/${fork.id}`)).data;assert.deepEq
- const copied=await native.read(`/api/session/${fork.id}/message?limit=200`);assert.equal(copied.data.length,200);assert(copied.cursor?.next)
- const rustPassword=randomUUID()
- const env={...native.runtimeEnv,CNRS_FIXTURE_URL:native.relay,CNRS_FIXTURE_PASSWORD:native.relayPassword,CNRS_SERVER_PASSWORD:rustPassword,CNRS_FIXTURE_STDIN_STOP:'1'}
--const server=launchFixture(serverBinary,[directory,path.join(profile,'backend.json'),'0','existing-opencode'],{cwd:profile,env,shutdown:'shutdown\n',redact:[native.password,rustPassword]})
-+const server=launchRustFixture(serverBinary,[directory,path.join(profile,'backend.json'),'0','existing-opencode'],{cwd:profile,env,shutdown:'shutdown\n',redact:[native.password,rustPassword]})
- native.allowRelayClient(server.pid(),server.closed)
- let child,observer,stream,watchTask,guardTask,rustFetch,rustRelay,stopped=false,newID,guardError=null
- const guarded=new Set([source.id,fork.id])
+@@ -1,6 +1,8 @@
+ //! The local password session (`/api/auth/*`, `/login`, `/auth/token`; loopback only) with the
+ //! reference's `auth.json`, bootstrap token and named cookie, and the paired-device admission of
+ //! the HTTPS listener (`devices`, `remote`, `tls`).
++#[cfg(test)]
++mod cookie_tests;
+ pub mod devices;
+ #[cfg(test)]
+ mod logout_tests;
+@@ -401,20 +403,20 @@ pub fn cookies(headers: &HeaderMap, session: &str) -> Result<(Option<String>, Op
+         for field in value.to_str().map_err(|_| invalid_cookie())?.split(';') {
+             let Some((name, value)) = field.split_once('=') else { continue };
+             let name = name.trim();
+-            let value = value.trim();
+-            if value.as_bytes().iter().enumerate().any(|(i, b)| {
+-                *b == b'%' && !value.as_bytes().get(i + 1..i + 3).is_some_and(|s| s.iter().all(u8::is_ascii_hexdigit))
+-            }) {
+-                return Err(invalid_cookie());
+-            }
+-            let value = percent_encoding::percent_decode_str(value).decode_utf8().map_err(|_| invalid_cookie())?;
+             let slot = if name == devices::COOKIE {
+                 &mut device
+             } else if name == session {
+                 &mut key
+             } else {
+                 continue;
+             };
++            let value = value.trim();
++            if value.as_bytes().iter().enumerate().any(|(i, b)| {
++                *b == b'%' && !value.as_bytes().get(i + 1..i + 3).is_some_and(|s| s.iter().all(u8::is_ascii_hexdigit))
++            }) {
++                return Err(invalid_cookie());
++            }
++            let value = percent_encoding::percent_decode_str(value).decode_utf8().map_err(|_| invalid_cookie())?;
+             if slot.replace(value.into_owned()).is_some() {
+                 return Err(invalid_cookie());
+             }
+```
+
+**File**: `packages/server-rs/src/previews/backend/upstream.rs` (modified, +175/-10)
+```diff
+@@ -149,36 +149,88 @@ async fn upstream_request(
+     request.timeout(Duration::from_secs(8)).send().await.map_err(transport_failure)
+ }
+ 
+-pub(super) fn is_tls_error(err: &reqwest::Error) -> bool {
+-    // Walk `err.source()` rather than `err` itself so the request URL in `reqwest::Error`'s
+-    // display text (e.g. a hostname containing "tls" or "ssl") never triggers a false positive.
+-    let mut current = std::error::Error::source(err);
++fn next_error_source<'a>(
++    error: &'a (dyn std::error::Error + 'static),
++) -> Option<&'a (dyn std::error::Error + 'static)> {
++    // std::io::Error::source() skips its wrapped custom error; inspect get_ref() first.
++    error
++        .downcast_ref::<std::io::Error>()
++        .and_then(std::io::Error::get_ref)
++        .map(|inner| inner as &(dyn std::error::Error + 'static))
++        .or_else(|| error.source())
++}
++
++fn is_certificate_error_chain(start: Option<&(dyn std::error::Error + 'static)>) -> bool {
++    // Prefer typed rustls errors first so non-certificate alerts (e.g. UnrecognizedName or
++    // BadCertificate) never fall through to string matching on an outer std::io::Error.
++    let mut current = start;
+     while let Some(source) = current {
+-        if source.is::<rustls::Error>() {
+-            return true;
++        if let Some(tls) = source.downcast_ref::<rustls::Error>() {
++            return matches!(tls, rustls::Error::InvalidCertificate(_) | rustls::Error::InvalidCertRevocationList(_));
+         }
++        current = next_error_source(source);
++    }
++    let mut current = start;
++    while let Some(source) = current {
+         let msg = source.to_string().to_ascii_lowercase();
+         if msg.contains("certificate")
+-            || msg.contains("tls")
+-            || msg.contains("ssl")
+             || msg.contains("invalidpeer")
+             || msg.contains("unknownissuer")
++            || msg.contains("self signed")
++            || msg.contains("notvalidforname")
++            || msg.contains("expired")
+         {
+             return true;
+         }
+-        current = source.source();
++        current = next_error_source(source);
+     }
+     false
+ }
+ 
++pub(super) fn is_tls_error(err: &reqwest::Error) -> bool {
++    // Walk `err.source()` rather than `err` itself so the request URL in `reqwest::Error`'s
++    // display text never triggers a false positive.
++    is_certificate_error_chain(std::error::Error::source(err))
++}
++
++fn error_host(error: &reqwest::Error) -> String {
++    match error.url().and_then(|url| url.host_str().map(|host| (host, url.port()))) {
++        Some((host, Some(port))) => format!("{host}:{port}"),
++        Some((host, None)) => host.to_owned(),
++        None => "unknown".into(),
++    }
++}
++
++fn root_error_cause(error: &reqwest::Error) -> String {
++    let mut current = std::error::Error::source(error);
++    let mut deepest = current;
++    while let Some(source) = current {
++        deepest = Some(source);
++        current = next_error_source(source);
++    }
++    deepest.map(|source| source.to_string().replace(['\r', '\n'], " ")).unwrap_or_else(|| "unknown".into())
++}
++
+ pub(super) fn transport_failure(error: reqwest::Error) -> ssh::Error {
+-    if codenomad_tls_pin::is_pin_mismatch(&error) {
++    let classified = if codenomad_tls_pin::is_pin_mismatch(&error) {
+         ssh::Error::PinMismatch
+     } else if is_tls_error(&error) {
+         ssh::Error::Certificate
+     } else {
+         ssh::Error::Network
++    };
++    if matches!(classified, ssh::Error::Certificate | ssh::Error::PinMismatch) {
++        crate::host::log_file::info(
++            "remote-servers",
++            &format!(
++                "TLS verification failed: code={} host={} cause={}",
++                classified.code(),
++                error_host(&error),
++                root_error_cause(&error),
++            ),
++        );
+     }
++    classified
+ }
+ 
+ // hyper-util returns a drained HTTP/1.1 keep-alive connection to its idle pool asynchronously
+@@ -423,3 +475,116 @@ pub async fn control(
+         r = tokio::time::timeout(Duration::from_secs(10), call) => r.ok().flatten(),
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use std::io;
++
++    use tokio::io::{AsyncReadExt, AsyncWriteExt};
++
++    use super::*;
++
++    #[test]
++    fn certificate_error_chain_matches_only_certificate_failures() {
++        for cert_err in [
++            rustls::CertificateError::UnknownIssuer,
++            rustls::CertificateError::NotValidForName,
++            rustls::CertificateError::Expired,
++        ] {
++            let bare = rustls::Error::InvalidCertificate(cert_err.clone());
++            assert!(is_certificate_error_chain(Some(&bare)), "bare {cert_err:?}");
++            let wrapped = io::Error::new(io::ErrorKind::InvalidData, rustls::Error::InvalidCertificate(cert_err));
++            assert!(is_certificate_error_chain(Some(&wrapped)), "wrapped {wrapped}");
++        }
++
++        for non_cert in [
++            rustls::Error::AlertReceived(rustls::AlertDescription::Unrec
+```
+
+---
+
+### Incident Patch 3: `31d76915` (2026-12-09)
+**Commit Message**: build(ci): migrate all scripts and tests to OpenCode Bun and remove Node.js (#2230)
+
+Complete the migration to OpenCode's embedded Bun (.opencode-bun): fix
+all 57 plugin test failures under Bun (56 named-import mock bypasses in
+node:fs/promises and node:child_process + 1 SQLite defensive-mode test
+setup), remove tsx and .node-version, replace every actions/setup-node
+and node command across workflows and scripts with bun, add the bundled
+plugins CI job (typecheck, build, 158-file test suite, runtime glob
+checks) on Ubuntu and Windows, and update docs and all 10 help locales.
+Verified under pinned OpenCode 2.4.6 Bun 1.4.4 with zero Node: clean bun
+install --frozen-lockfile --ignore-scripts (0 esbuild, 0 tsx), bun run
+typecheck, bun run --cwd packages/opencode-plugins build, bun run
+test:plugins (1505/1505 pass, 2 skip), bun run test:help (31/31), bun
+scripts/test-release-workspace-version.mjs, 26 script/fixture test files
+(141/141 pass, 2 skip), and end-to-end bun
+scripts/test-plugin-runtime-native.mjs.
+
+**File**: `.github/actions/download-cache/action.yml` (modified, +2/-2)
+```diff
+@@ -34,7 +34,7 @@ runs:
+       shell: bash
+       env:
+         GH_TOKEN: ${{ github.token }}
+-      run: node "$GITHUB_ACTION_PATH/../../scripts/download-cache.cjs" spec "${{ inputs.kind }}" >> "$GITHUB_OUTPUT"
++      run: bun "$GITHUB_ACTION_PATH/../../scripts/download-cache.cjs" spec "${{ inputs.kind }}" >> "$GITHUB_OUTPUT"
+ 
+     - name: Restore ${{ inputs.kind }} cache
+       id: restore
+@@ -51,4 +51,4 @@ runs:
+       env:
+         CACHE_KEY: ${{ steps.spec.outputs.key }}
+         CACHE_PATH: ${{ steps.spec.outputs.path }}
+-      run: node "$GITHUB_ACTION_PATH/../../scripts/download-cache.cjs" verify "${{ inputs.kind }}"
++      run: bun "$GITHUB_ACTION_PATH/../../scripts/download-cache.cjs" verify "${{ inputs.kind }}"
+```
+
+**File**: `.github/scripts/release-pr-notes.cjs` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ // Prints the description of the pull request whose merge produced a release commit.
+ // Usage: gh api "repos/<repo>/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=50" \
+-//   | node .github/scripts/release-pr-notes.cjs <merge commit sha>
++//   | bun .github/scripts/release-pr-notes.cjs <merge commit sha>
+ // The PR is matched by merge_commit_sha: commits/<sha>/pulls returned no PR for a fresh
+ // release merge commit, which exists only on main while the default branch is dev.
+ 
+```
+
+**File**: `.github/scripts/release-pr-notes.test.cjs` (modified, +1/-1)
+```diff
+@@ -32,6 +32,6 @@ test("the command prints the body unchanged, including Unicode and line breaks",
+ 
+ test("the release workflow uses this lookup, not the default-branch-only commit association", () => {
+   const workflow = fs.readFileSync(path.join(__dirname, "../workflows/reusable-release.yml"), "utf8")
+-  assert.match(workflow, /pulls\?state=closed&base=main[^\n]*\n[^\n]*node \.github\/scripts\/release-pr-notes\.cjs "\$\{GITHUB_SHA\}"/)
++  assert.match(workflow, /pulls\?state=closed&base=main[^\n]*\n[^\n]*bun \.github\/scripts\/release-pr-notes\.cjs "\$\{GITHUB_SHA\}"/)
+   assert.doesNotMatch(workflow, /commits\/\$\{GITHUB_SHA\}\/pulls/)
+ })
+```
+
+**File**: `.github/workflows/download-cache.yml` (modified, +0/-4)
+```diff
+@@ -44,10 +44,6 @@ jobs:
+         with:
+           persist-credentials: false
+ 
+-      - uses: actions/setup-node@v7.1.0
+-        with:
+-          node-version-file: .node-version
+-
+       - id: bun
+         uses: ./.github/actions/setup-opencode-bun
+         with:
+```
+
+**File**: `.github/workflows/help-pages.yml` (modified, +3/-8)
+```diff
+@@ -16,7 +16,6 @@ on:
+       - '.opencode-bun'
+       - '.github/actions/setup-opencode-bun/**'
+       - 'scripts/setup-opencode-bun.sh'
+-      - '.node-version'
+       - '.github/workflows/help-pages.yml'
+   pull_request:
+     paths:
+@@ -32,7 +31,6 @@ on:
+       - '.opencode-bun'
+       - '.github/actions/setup-opencode-bun/**'
+       - 'scripts/setup-opencode-bun.sh'
+-      - '.node-version'
+       - '.github/workflows/help-pages.yml'
+   workflow_dispatch:
+   # Stable releases upload binaries from Release Binaries (main) or Rune Stable Release (rust/dev/main);
+@@ -71,23 +69,20 @@ jobs:
+         with:
+           ref: ${{ github.event_name == 'workflow_run' && 'main' || '' }}
+           persist-credentials: false
+-      - uses: actions/setup-node@v7.1.0
+-        with:
+-          node-version-file: .node-version
+       - uses: ./.github/actions/setup-opencode-bun
+       - run: bun install --frozen-lockfile --ignore-scripts
+       - run: bun run test:help
+       - name: Resolve the latest complete stable release
+         if: github.event_name != 'pull_request'
+         env:
+           GH_TOKEN: ${{ github.token }}
+-        run: node scripts/resolve-help-release.mjs "$RUNNER_TEMP/help-release.json"
++        run: bun scripts/resolve-help-release.mjs "$RUNNER_TEMP/help-release.json"
+       - name: Build help with release downloads
+         if: github.event_name != 'pull_request'
+-        run: node scripts/build-help.mjs --release "$RUNNER_TEMP/help-release.json"
++        run: bun scripts/build-help.mjs --release "$RUNNER_TEMP/help-release.json"
+       - name: Build help without release data
+         if: github.event_name == 'pull_request'
+-        run: node scripts/build-help.mjs
++        run: bun scripts/build-help.mjs
+       - uses: actions/upload-pages-artifact@v5.0.0
+         with:
+           path: dist/help
+```
+
+**File**: `.github/workflows/reusable-release.yml` (modified, +5/-5)
+```diff
+@@ -49,18 +49,18 @@ jobs:
+         with:
+           ref: ${{ inputs.ref || github.ref }}
+ 
+-      - name: Setup Node
+-        uses: actions/setup-node@v7.1.0
++      - name: Setup pinned OpenCode Bun
++        uses: ./.github/actions/setup-opencode-bun
+         with:
+-          node-version-file: .node-version
++          cache: "false"
+ 
+       - name: Compute release versions
+         id: versions
+         env:
+           BASE_VERSION_INPUT: ${{ inputs.base_version }}
+           VERSION_SUFFIX: ${{ inputs.version_suffix }}
+         run: |
+-          BASE_VERSION=${BASE_VERSION_INPUT:-$(node -p "require('./package.json').version")}
++          BASE_VERSION=${BASE_VERSION_INPUT:-$(bun -e "console.log(require('./package.json').version)")}
+           VERSION="${BASE_VERSION}${VERSION_SUFFIX}"
+           TAG="v${VERSION}"
+           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+@@ -95,7 +95,7 @@ jobs:
+             else
+               payload_args+=(-F prerelease=false)
+               pr_body="$(gh api "repos/${GITHUB_REPOSITORY}/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=50" \
+-                | node .github/scripts/release-pr-notes.cjs "${GITHUB_SHA}")"
++                | bun .github/scripts/release-pr-notes.cjs "${GITHUB_SHA}")"
+               if [ -n "$pr_body" ]; then
+                 payload_args+=(-f body="$pr_body")
+               fi
+```
+
+**File**: `.github/workflows/reusable-rune-release.yml` (modified, +46/-43)
+```diff
+@@ -1019,11 +1019,6 @@ jobs:
+           ref: ${{ needs.gate.outputs.sha }}
+           persist-credentials: false
+ 
+-      - name: Setup Node
+-        uses: actions/setup-node@v7.1.0
+-        with:
+-          node-version-file: .node-version
+-
+       - name: Setup pinned OpenCode Bun
+         uses: ./.github/actions/setup-opencode-bun
+ 
+@@ -1063,7 +1058,7 @@ jobs:
+           VER=$(awk '/name = "wasm-bindgen"/{getline; gsub(/"/, "", $3); print $3; exit}' Cargo.lock)
+           cargo install --locked wasm-bindgen-cli --version "$VER"
+           cargo build --locked --target wasm32-unknown-unknown --profile wasm-dist --no-default-features -p codenomad-rune-app
+-          node scripts/rune/bundle-web.mjs \
++          bun scripts/rune/bundle-web.mjs \
+             --wasm "${CARGO_TARGET_DIR}/wasm32-unknown-unknown/wasm-dist/codenomad-rune.wasm" --brotli-only-wasm \
+             --out target/rune-web
+           tar -cf "$RUNNER_TEMP/rune-web.tar" target/rune-web packages/opencode-plugins/dist/plugins
+@@ -1104,10 +1099,10 @@ jobs:
+           ref: ${{ needs.gate.outputs.sha }}
+           persist-credentials: false
+ 
+-      - name: Setup Node
+-        uses: actions/setup-node@v7.1.0
++      - name: Setup pinned OpenCode Bun
++        uses: ./.github/actions/setup-opencode-bun
+         with:
+-          node-version-file: .node-version
++          cache: "false"
+ 
+       - name: Setup Rust 1.99.1
+         uses: dtolnay/rust-toolchain@master
+@@ -1242,7 +1237,7 @@ jobs:
+           $outDir = Join-Path $env:GITHUB_WORKSPACE "target\rune-release"
+           New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+           $setupOut = Join-Path $outDir "CodeNomad-Rune-windows-x64-$env:VERSION-setup.exe"
+-          node scripts/rune/package-windows-installer.mjs `
++          bun scripts/rune/package-windows-installer.mjs `
+             --rune-exe target/dist/codenomad-rune.exe `
+             --server-exe packages/server-rs/target/dist/codenomad-rs.exe `
+             --plugins-dir packages/opencode-plugins/dist/plugins `
+@@ -1271,7 +1266,7 @@ jobs:
+         run: |
+           $ErrorActionPreference = "Stop"
+           $out = Join-Path $env:GITHUB_WORKSPACE "target\rune-release\CodeNomad-Server-windows-x64-$env:VERSION.zip"
+-          node scripts/rune/package-server.mjs `
++          bun scripts/rune/package-server.mjs `
+             --server-exe packages/server-rs/target/dist/codenomad-rs.exe `
+             --public-dir target/rune-web `
+             --plugins-dir packages/opencode-plugins/dist/plugins `
+@@ -1570,10 +1565,10 @@ jobs:
+             fi
+           done
+ 
+-      - name: Setup Node
+-        uses: actions/setup-node@v7.1.0
++      - name: Setup pinned OpenCode Bun
++        uses: ./.github/actions/setup-opencode-bun
+         with:
+-          node-version-file: .node-version
++          cache: "false"
+ 
+       - name: Setup Rust 1.99.1
+         uses: dtolnay/rust-toolchain@master
+@@ -1770,10 +1765,10 @@ jobs:
+             fi
+           done
+ 
+-      - name: Setup Node
+-        uses: actions/setup-node@v7.1.0
++      - name: Setup pinned OpenCode Bun
++        uses: ./.github/actions/setup-opencode-bun
+         with:
+-          node-version-file: .node-version
++          cache: "false"
+ 
+       - name: Setup Rust 1.99.1
+         uses: dtolnay/rust-toolchain@master
+@@ -2224,10 +2219,10 @@ jobs:
+           ref: ${{ needs.gate.outputs.sha }}
+           persist-credentials: false
+ 
+-      - name: Setup Node
+-        uses: actions/setup-node@v7.1.0
++      - name: Setup pinned OpenCode Bun
++        uses: ./.github/actions/setup-opencode-bun
+         with:
+-          node-version-file: .node-version
++          cache: "false"
+ 
+       - name: Setup Rust 1.99.1
+         uses: dtolnay/rust-toolchain@master
+@@ -2405,7 +2400,7 @@ jobs:
+         run: |
+           set -Eeuo pipefail
+           OUT="target/rune-release/CodeNomad-Server-linux-x64-${VERSION}.tar.gz"
+-          node scripts/rune/package-server.mjs \
++          bun scripts/rune/package-server.mjs \
+             --server-exe packages/server-rs/target/dist/codenomad-rs \
+             --public-dir target/rune-web \
+             --plugins-dir packages/opencode-plugins/dist/plugins \
+@@ -2507,10 +2502,10 @@ jobs:
+           ref: ${{ needs.gate.outputs.sha }}
+           persist-credentials: false
+ 
+-      - name: Setup Node
+-        uses: actions/setup-node@v7.1.0
++      - name: Setup pinned OpenCode Bun
++        uses: ./.github/actions/setup-opencode-bun
+         with:
+-          node-version-file: .node-version
++          cache: "false"
+ 
+       - name: Setup Rust 1.99.1
+         uses: dtolnay/rust-toolchain@master
+@@ -2688,7 +2683,7 @@ jobs:
+         run: |
+           set -Eeuo pipefail
+           OUT="target/rune-release/CodeNomad-Server-linux-arm64-${VERSION}.tar.gz"
+-          node scripts/rune/package-server.mjs \
++          bun scripts/rune/package-server.mjs \
+             --server-exe packages/server-rs/target/dist/codenomad-rs \
+             --public-dir target/rune-we
+```
+
+**File**: `.github/workflows/rune-native.yml` (modified, +54/-27)
+```diff
+@@ -8,14 +8,16 @@ on:
+       - 'Cargo.*'
+       - 'packages/rune-app/**'
+       - 'packages/server-rs/**'
+-      - 'packages/opencode-plugins/src/automation/page/**'
++      - 'packages/opencode-plugins/**'
+       - 'crates/**'
+       - 'scripts/rune/**'
+       - 'scripts/native-fixture-*'
+       - 'scripts/native-product-fixture.mjs'
+       - 'scripts/perf/**'
++      - 'scripts/test-runtime-globs.cjs'
+       - 'scripts/vendored-patches.test.mjs'
+       - 'vendor/**'
++      - '.github/scripts/**'
+       - '.github/workflows/rune-native.yml'
+       - '.github/workflows/rune-alpha-release.yml'
+       - 'package.json'
+@@ -36,6 +38,34 @@ concurrency:
+   cancel-in-progress: ${{ github.ref != 'refs/heads/dev' }}
+ 
+ jobs:
++  plugins:
++    name: Bundled plugins (${{ matrix.os }})
++    # Team pull requests are verified once after merge, by the push run on dev.
++    if: ${{ github.event_name != 'pull_request' || !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) }}
++    runs-on: ${{ matrix.os }}
++    timeout-minutes: 25
++    strategy:
++      fail-fast: false
++      matrix:
++        os: [ubuntu-latest, windows-latest]
++    defaults:
++      run:
++        shell: bash
++    steps:
++      - uses: actions/checkout@v7.0.1
++        with:
++          persist-credentials: false
++      - uses: ./.github/actions/setup-opencode-bun
++      - run: bun install --frozen-lockfile --ignore-scripts
++      - name: Typecheck and build bundled OpenCode plugins
++        run: |
++          bun run typecheck
++          bun run --cwd packages/opencode-plugins build
++      - name: Run OpenCode plugin unit tests and runtime dependency checks
++        run: |
++          bun run test:plugins
++          bun test --timeout 60000 ./scripts/test-runtime-globs.cjs ./.github/scripts/
++
+   headless:
+     name: Headless Rune (${{ matrix.os }})
+     # Team pull requests are verified once after merge, by the push run on dev.
+@@ -58,9 +88,6 @@ jobs:
+       - uses: actions/checkout@v7.0.1
+         with:
+           persist-credentials: false
+-      - uses: actions/setup-node@v7.1.0
+-        with:
+-          node-version-file: .node-version
+       - uses: ./.github/actions/setup-opencode-bun
+       - uses: dtolnay/rust-toolchain@master
+         with:
+@@ -97,9 +124,9 @@ jobs:
+           kind: cargo
+       - name: Run script tests
+         run: |
+-          node --test scripts/rune/*.test.mjs
+-          node --test scripts/perf/*.test.mjs
+-          node --test scripts/vendored-patches.test.mjs
++          bun test --timeout 60000 ./scripts/rune/
++          bun test --timeout 60000 ./scripts/perf/
++          bun test --timeout 60000 ./scripts/vendored-patches.test.mjs
+       - name: Check Rust formatting, lints and style policy
+         if: ${{ !cancelled() && steps.setup_env.outcome == 'success' && steps.cargo_cache.outcome != 'failure' }}
+         run: |
+@@ -118,13 +145,13 @@ jobs:
+         run: |
+           cargo build --locked -p codenomad-rune-app --bin codenomad-rune
+           cargo build --locked -p codenomad-host-process --bin codenomad-fixture-job
+-      - name: Run Node fixture guard and diagnostic tests
++      - name: Run fixture guard and diagnostic tests
+         if: ${{ !cancelled() && steps.build_native.outcome == 'success' }}
+         run: |
+-          node --test scripts/native-fixture-guards.test.mjs
+-          node --test scripts/native-fixture-environment.test.mjs
+-          if [[ "$RUNNER_OS" == Windows ]]; then node --test scripts/native-fixture-windows-attestation.test.mjs; fi
+-          node --test packages/rune-app/fixtures/*.test.mjs
++          bun test --timeout 60000 ./scripts/native-fixture-guards.test.mjs
++          bun test --timeout 60000 ./scripts/native-fixture-environment.test.mjs
++          if [[ "$RUNNER_OS" == Windows ]]; then bun test --timeout 60000 ./scripts/native-fixture-windows-attestation.test.mjs; fi
++          bun test --timeout 60000 ./packages/rune-app/fixtures/
+       - name: Build shared client, state and views for WebAssembly
+         id: build_wasm
+         if: ${{ !cancelled() && steps.setup_env.outcome == 'success' && steps.cargo_cache.outcome != 'failure' }}
+@@ -147,7 +174,7 @@ jobs:
+         run: |
+           suffix=''
+           if [[ "$RUNNER_OS" == Windows ]]; then suffix='.exe'; fi
+-          node scripts/rune/check-production.mjs --binary "$CARGO_TARGET_DIR/debug/codenomad-rune$suffix" --wasm "$CARGO_TARGET_DIR/wasm32-unknown-unknown/debug/codenomad-rune.wasm" --out "target/rune-evidence/$RUNNER_OS/production"
++          bun scripts/rune/check-production.mjs --binary "$CARGO_TARGET_DIR/debug/codenomad-rune$suffix" --wasm "$CARGO_TARGET_DIR/wasm32-unknown-unknown/debug/codenomad-rune.wasm" --out "target/rune-evidence/$RUNNER_OS/production"
+       - name: Build explicit qualification support
+         if: ${{ !cancelled() && steps.build_native.outcome == 'success' }}
+         run: |
+@@ -160,10 +187,10 @@ jobs:
+         run: |
+           suffix=''
+           i
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2064** (2026-12-08): fix(rune): run page operations on hidden session previews (@pascalandr)
-- **PR #2062** (2026-12-08): fix(server-rs): report only a refused code as an invalid pairing link (@pascalandr)
-- **PR #2061** (2026-12-07): fix(rune): build the browser hold loop without tokio::select! (@pascalandr)
-- **PR #2060** (2026-12-07): fix: await panel image Location readiness (@pascalandr)
-- **PR #2059** (2026-12-07): fix(browser): keep browser tools for conversations that are not on screen (@pascalandr)
-- **PR #2058** (2026-12-08): fix(memory): deliver context on the first child prompt (@pascalandr)
+- **PR #2240** (2026-12-09): chore(opencode-plugins): remove unused fastify/pino deps and dead files (@pascalandr)
+- **PR #2239** (2026-12-09): fix(server-rs): narrow TLS certificate classification and ignore unrelated cookies (@pascalandr)
+- **PR #2238** (2026-12-09): perf(rune-app): avoid redundant fresh worktree scans on WorktreesChanged (@pascalandr)
+- **PR #2237** (2026-12-09): refactor(rune): adopt Rune forward_wheel_to and release_wheel_owner in timeline rail (@pascalandr)
+- **PR #2236** (2026-12-09): fix(rune): scope command palette action busy state and guard undo prefill (@pascalandr)
+- **PR #2235** (2026-12-09): fix(rune): clear stale recall cursor and slash notice when loading edited drafts (@pascalandr)
 
 ---
 
@@ -1892,57 +2307,56 @@ cleanup on failure.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rune): build the browser hold loop without tokio::select!
+## X. rune): recover providers catalog and copy flight when reply channel closes
 
 **RULE**:
-When implementing operations in `packages/rune-app/src/preview/native_browser_hold.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/rune-app/src/settings/providers/manager/auth_flow.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de10f1ed`: rune): build the browser hold loop without tokio::select!. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `36925a8f`: rune): recover providers catalog and copy flight when reply channel closes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/preview/native_browser_hold.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/settings/providers/manager/auth_flow.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::future::Future;
-use std::task::Poll;
-        // Polled in this order (stop, status, timer); rune-app's tokio has no `macros` feature.
-        let mut stop = std::pin::pin!(stopped.recv());
-        let mut changed = std::pin::pin!(status.changed());
-        let mut sleep = std::pin::pin!(tokio::time::sleep_until(next));
-        let release = std::future::poll_fn(|cx| {
-            if stop.as_mut().poll(cx).is_ready() {
-                return Poll::Ready(true);
-            if let Poll::Ready(changed) = changed.as_mut().poll(cx) {
-                return Poll::Ready(changed.is_err());
-            sleep.as_mut().poll(cx).map(|()| false)
-        })
-        .await;
-        if release {
-            let _ = release_native_browser(backend, id).await;
-            return;
+            if let Some((seq, rx)) = &self.copy_flight {
+                match rx.try_recv() {
+                    Ok(copied) => {
+                        let seq = *seq;
+                        self.copy_flight = None;
+                        if let Some(flow) = &mut self.connect
+                            && flow.operation_seq == seq
+                        {
+                            flow.link_copied = copied;
+                        }
+                        changed = true;
+                    }
+                    Err(codenomad_client::TryRecvError::Closed) => {
+                        self.copy_flight = None;
+                        changed = true;
+                    }
+                    Err(codenomad_client::TryRecvError::Empty) => {}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        tokio::select! {
-            biased;
-            _ = stopped.recv() => {
-                let _ = release_native_browser(backend, id).await;
-                return;
-            changed = status.changed() => {
-                if changed.is_err() {
-                    let _ = release_native_browser(backend, id).await;
-                    return;
-                }
-            _ = tokio::time::sleep_until(next) => {}
+            if let Some((seq, rx)) = &self.copy_flight
+                && let Ok(copied) = rx.try_recv()
+            {
+                let seq = *seq;
+                self.copy_flight = None;
+                if let Some(flow) = &mut self.connect
+                    && flow.operation_seq == seq
+                {
+                    flow.link_copied = copied;
+                changed = true;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de10f1ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `36925a8f` are properly handled with clean fallback behavior.
 
 
 ## 4. Empirical Verification & Quality Gate

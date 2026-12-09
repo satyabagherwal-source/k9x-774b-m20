@@ -2553,10 +2553,10 @@
     "repository": "maotoumao/MusicFree",
     "platform": "github",
     "sourceUrl": "https://github.com/maotoumao/MusicFree",
-    "sourceVersion": "1726da1e",
+    "sourceVersion": "723c61bf",
     "license": "AGPL-3.0",
-    "contentHash": "9fd881befc911b379848832325014afbfa3744079be53bd619b01866af31f941",
-    "lastHarvestedAt": "2026-12-06T11:25:29.090Z",
+    "contentHash": "911949825ef039a9ea45125d0110309717be66d2fb2cec48f54a8d3e561524c4",
+    "lastHarvestedAt": "2026-12-09T12:49:30.316Z",
     "learningId": "learn-github-maotoumao-musicfree"
   },
   "nats-io-nats.go": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "f6f749f4",
+    "sourceVersion": "fff1fbae",
     "license": "Apache-2.0",
-    "contentHash": "64bfda2c40e08907152819858cfc1b8377cde3702aa632f549e9b8235d5338dd",
-    "lastHarvestedAt": "2026-12-09T05:52:06.197Z",
+    "contentHash": "b17fc168015ad6b6c09101cce58d40715eaeafa7f1bde35c19d5635afe0f5c1a",
+    "lastHarvestedAt": "2026-12-09T12:49:36.020Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "ab458123",
+    "sourceVersion": "fcd145bc",
     "license": "MIT",
-    "contentHash": "e86ae9b25ec51e20b02b210bddf9c5ef741695cf78c05e07c8b9dca0f80ec08e",
-    "lastHarvestedAt": "2026-12-08T12:08:27.846Z",
+    "contentHash": "cc715df8050b9b3c109c1b7dec9240d44170034520ed1a948d554f6b1eb28f76",
+    "lastHarvestedAt": "2026-12-09T12:49:38.821Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -13115,8 +13115,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
     "sourceVersion": "hf-unsloth-inkling-2-mini-gguf",
     "license": "Open-Source",
-    "contentHash": "e55fba81e66a05500fa36ac2cb1d75ae64a89827e1a23515cd50ef64cd30accd",
-    "lastHarvestedAt": "2026-12-04T22:12:41.355Z",
+    "contentHash": "a0c86a20aee255a9623bf5d28afb8d3ee83878ddfcd143e92820b79c8e4b2f5b",
+    "lastHarvestedAt": "2026-12-09T12:49:23.539Z",
     "learningId": "learn-huggingface-unsloth-inkling-2-mini-gguf"
   },
   "dosco-deeporg": {
@@ -14203,10 +14203,10 @@
     "repository": "NeuralNomadsAI/CodeNomad",
     "platform": "github",
     "sourceUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
-    "sourceVersion": "4aa2f2d5",
+    "sourceVersion": "5520c789",
     "license": "MIT",
-    "contentHash": "90be7a75d4f54702e012c38fc46faa1b0b8ad1c056621431758d564d9023aacb",
-    "lastHarvestedAt": "2026-12-08T02:45:32.269Z",
+    "contentHash": "ddeb08fbf357c53497940dd827a63d4676ca6c70e82a592f337e2ae59566f427",
+    "lastHarvestedAt": "2026-12-09T12:49:26.954Z",
     "learningId": "learn-github-neuralnomadsai-codenomad"
   },
   "hf-black-forest-labs-flung-8b": {

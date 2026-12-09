@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T12:38:35.636Z",
+  "last_updated": "2026-12-09T12:49:38.832Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3966,14 +3966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-maotoumao-musicfree",
-      "content_hash": "9fd881befc911b379848832325014afbfa3744079be53bd619b01866af31f941",
-      "verified_at": "2026-12-06T11:25:29.100Z",
+      "content_hash": "911949825ef039a9ea45125d0110309717be66d2fb2cec48f54a8d3e561524c4",
+      "verified_at": "2026-12-09T12:49:30.326Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T11:25:29.100Z"
+      "last_updated": "2026-12-09T12:49:30.326Z"
     },
     "nats-io/nats.go": {
       "repository": "nats-io/nats.go",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "64bfda2c40e08907152819858cfc1b8377cde3702aa632f549e9b8235d5338dd",
-      "verified_at": "2026-12-09T05:52:06.205Z",
+      "content_hash": "b17fc168015ad6b6c09101cce58d40715eaeafa7f1bde35c19d5635afe0f5c1a",
+      "verified_at": "2026-12-09T12:49:36.030Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T05:52:06.205Z"
+      "last_updated": "2026-12-09T12:49:36.030Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "7547f8010f8fc6c29d7b8f71c1e66a44e1d4cde49318144620c2739a4d6a2228",
-      "verified_at": "2026-12-09T06:26:21.619Z",
+      "content_hash": "cc715df8050b9b3c109c1b7dec9240d44170034520ed1a948d554f6b1eb28f76",
+      "verified_at": "2026-12-09T12:49:38.831Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:26:21.619Z"
+      "last_updated": "2026-12-09T12:49:38.831Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -19761,14 +19761,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-inkling-2-mini-gguf",
-      "content_hash": "e55fba81e66a05500fa36ac2cb1d75ae64a89827e1a23515cd50ef64cd30accd",
-      "verified_at": "2026-12-04T22:12:41.367Z",
+      "content_hash": "a0c86a20aee255a9623bf5d28afb8d3ee83878ddfcd143e92820b79c8e4b2f5b",
+      "verified_at": "2026-12-09T12:49:23.549Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T22:12:41.367Z"
+      "last_updated": "2026-12-09T12:49:23.549Z"
     },
     "dosco/deeporg": {
       "repository": "dosco/deeporg",
@@ -21486,14 +21486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-neuralnomadsai-codenomad",
-      "content_hash": "90be7a75d4f54702e012c38fc46faa1b0b8ad1c056621431758d564d9023aacb",
-      "verified_at": "2026-12-08T02:45:32.281Z",
+      "content_hash": "ddeb08fbf357c53497940dd827a63d4676ca6c70e82a592f337e2ae59566f427",
+      "verified_at": "2026-12-09T12:49:26.964Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T02:45:32.281Z"
+      "last_updated": "2026-12-09T12:49:26.964Z"
     },
     "black-forest-labs/flung-8b": {
       "repository": "black-forest-labs/flung-8b",

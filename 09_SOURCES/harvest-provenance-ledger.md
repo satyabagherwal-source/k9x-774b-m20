@@ -17532,3 +17532,8 @@ Every entry in this ledger must capture:
 | `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `7e5d87b0` | Multi-dimensional audit evidence | 2026-12-09T12:38:27.577Z |
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `fa9d8eda` | Multi-dimensional audit evidence | 2026-12-09T12:38:30.818Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `ee46ac0a` | Multi-dimensional audit evidence | 2026-12-09T12:38:35.627Z |
+| `learn-huggingface-unsloth-inkling-2-mini-gguf` | `https://huggingface.co/unsloth/Inkling-2-Mini-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-09T12:49:23.539Z |
+| `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `5520c789` | Multi-dimensional audit evidence | 2026-12-09T12:49:26.954Z |
+| `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `723c61bf` | Multi-dimensional audit evidence | 2026-12-09T12:49:30.316Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `fff1fbae` | Multi-dimensional audit evidence | 2026-12-09T12:49:36.020Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `fcd145bc` | Multi-dimensional audit evidence | 2026-12-09T12:49:38.821Z |

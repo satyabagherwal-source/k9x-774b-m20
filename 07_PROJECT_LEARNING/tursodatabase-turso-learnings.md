@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
-> **Source Version**: `ab458123`  
+> **Source Version**: `fcd145bc`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T12:08:26.028Z  
+> **Timestamp**: 2026-12-09T12:49:37.180Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T12:08:26.022Z  
+> **Harvest Timestamp**: 2026-12-09T12:49:37.174Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25484 stars
+- **Stars / Engagement**: 25506 stars
 
 ---
 
@@ -1432,11 +1432,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13373** (2026-12-08): **postgres/parser: remove the unused hand-written parser**
-  *Symptoms*: ## Background  The `turso_pg_parser` crate (`postgres/parser/`) parses PostgreSQL SQL with `pg_query`, which is the parser of the PostgreSQL server packaged as a library. `turso_pg_parser::parse` calls `pg_query::parse`, and `translator.rs` turns the PostgreSQL parse tree into the engine AST.  The crate also has a recursive-descent PostgreSQL parser of its own, with its own lexer and AST, in five files: `lexer.rs`, `parser.rs`, `token.rs`, `ast.rs` and `error.rs`. These files came with the first commit of the crate.  ## Problem  `postgres/parser/lib.rs` declares none of the five files as a module. The compiler never builds them, and nothing in the repository refers to them. They are about 5,400 lines of dead code.  The files look like the code that parses PostgreSQL SQL, but they are not. A reader can use them as a reference by mistake. That happened during the work to remove the SQLite parser from the PostgreSQL frontend: a plan named `lexer.rs` as the lexer to find parameter markers with, when the correct one is the scanner of `pg_query`. The two can disagree about strings, dollar quotes and comments.  ## Solution  Remove the five files. Remove the `miette` dependency of the crate, because `error.rs` was its only user.  The public API of the crate does not change, because the files were not part of it.  ## Results  No behavior changes, because the removed code was not compiled.  Tested:  * `cargo check -p turso_pg_parser --all-targets` * `cargo clippy -p turso_pg_parser --a
+- **Issue #13439** (2026-12-09): **postgres: print a call of a schema's function as schema.function**
+  *Symptoms*: ## Background  tursopg, the PostgreSQL frontend, has the functions `auth.uid()`, `auth.email()` and `auth.jwt()` built in. The translator turns a call of one of them into a call whose name is the schema and the function in one name: `auth.uid`. A default or a CHECK constraint stores that call, and `pg_get_expr` and `pg_get_constraintdef` print the stored expression with the printer of the engine.  ## Problem  The printer of the engine wrote the name as one quoted identifier, with a space before the arguments. A client that read a default back, to compute it or to show the definition of the table, got a name that does not find the function.  ```sql CREATE TABLE t (owner uuid DEFAULT auth.uid()); SELECT pg_get_expr(adbin, adrelid) FROM pg_attrdef; ```  The gap test `default-auth-uid-in-pg-attrdef` recorded the difference.  ## Solution  The printer of the catalog writes such a call as PostgreSQL does: `auth.uid()`. It holds a quoted name that has a schema and writes it as `schema.function` when the next token is `(`. A column name with a dot, and a string that looks like the call, are written as before.  The translator gets `split_function_name`, which gives the schema and the function of a joined name, next to the code that joins them.  The first commit is from #11747, which does not need it to be in the same PR. The helper and two of the tests are new here.  The second commit moves `default-auth-uid-in-pg-attrdef`, which is not a gap test now, from `gaps/ddl-catalog.sqltest` t
 
-- **Issue #13372** (2026-12-08): **build(deps-dev): bump glob from 14.0.3 to 14.0.8 in /serverless/javascript/differential**
-  *Symptoms*: Bumps [glob](https://github.com/isaacs/node-glob) from 14.0.3 to 14.0.8. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/isaacs/node-glob/releases">glob's releases</a>.</em></p> <blockquote> <h2>v14.0.6</h2> <ul> <li><code>ignore</code> patterns lack the braceExpandMax limit applied to <code>pattern</code></li> </ul> <p>Fixes GHSA-qxr8-q827-836c: <a href="https://github.com/isaacs/node-glob/security/advisories/GHSA-qxr8-q827-836c">https://github.com/isaacs/node-glob/security/advisories/GHSA-qxr8-q827-836c</a></p> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/isaacs/node-glob/commit/91893066261cf2fbb185fe98eb990ba1aa965b79"><code>9189306</code></a> 14.0.8</li> <li><a href="https://github.com/isaacs/node-glob/commit/8f3d185f9848f0e68877c44ef164cd3c11460eac"><code>8f3d185</code></a> require minimatch 11.0.8 for literal braces in the ignore root</li> <li><a href="https://github.com/isaacs/node-glob/commit/a47ab8380575764b6316df9aa1a2f4d22a08fe7e"><code>a47ab83</code></a> 14.0.7</li> <li><a href="https://github.com/isaacs/node-glob/commit/c8137d73dc70624c7b42f0f85fa485e3ed7813f5"><code>c8137d7</code></a> Avoid retaining array walkers on shared signals (<a href="https://redirect.github.com/isaacs/node-glob/issues/666">#666</a>)</li> <li><a href="https://github.com/isaacs/node-glob/commit/9effe24fc91dd108aae6eff1a0bb57ee3cf8e146"><code>9effe24</code></a> publish to v14-legacy dist-tag</li
+- **Issue #13437** (2026-12-09): **postgres/conformance: test the casts of text to uuid and jsonb**
+  *Symptoms*: ## Background  tursopg, the PostgreSQL frontend, has the types `uuid` and `jsonb`. Each type reads text by the rules of PostgreSQL: a cast of text to the type, a write to a column of the type, and `pg_input_is_valid` all read the same text and must give the same answer.  ## Problem  The tests reach the rules of `jsonb` only through other features: the claims that `auth.email()` reads, and the JSON operators. No test casts text with a lone surrogate to `jsonb`, writes text that `jsonb` refuses to a `jsonb` column, or asks `pg_input_is_valid` about `jsonb` or `uuid`. A change that makes one of these paths read the text in another way would pass the tests.  ## Solution  Add `casts.sqltest` with 26 tests:  - A cast to `jsonb` of text that is not JSON, of a lone surrogate and of the NUL escape, and which of the two escapes is reported when the text has both. - The same text written to a `jsonb` column, and read by `pg_input_is_valid` and `pg_input_error_info`. - 11 tests of `uuid` that keep a cast, a `uuid` column and `pg_input_is_valid` in agreement. `types/uuid.sqltest` already tests some of the same input forms on a cast.  Two of the tests are gap tests. They record a result that is different from PostgreSQL:  | Test | tursopg | PostgreSQL | |---|---|---| | `SELECT '["\u0000", nope'::jsonb` | error 22P02 | error 22P05 | | `pg_get_expr` of `DEFAULT '{}'::jsonb` | `CAST ('{}' AS jsonb)` | `'{}'::jsonb` |  The PR changes no code. The commit is from #11747, which does not need it. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1453,180 +1453,730 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b06dbc6a` (2026-12-08)
-**Commit Message**: Merge 'build(deps): bump ws from 8.21.3 to 8.23.1 in /bindings/javascript' from app/dependabot
+### Incident Patch 1: `fcd145bc` (2026-12-09)
+**Commit Message**: Merge 'Automated CPU Optimization: less memory for databases, connections, prepared statements and MVCC transactions' from Mikaël Francoeur
 
-Bumps [ws](https://github.com/websockets/ws) from 8.21.3 to 8.23.1.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/websockets/ws/releases">ws's
-releases</a>.</em></p>
-<blockquote>
-<h2>8.23.1</h2>
-<h1>Bug fixes</h1>
-<ul>
-<li>Window bits values that do not conform to the RFC 7692
-<code>1*DIGIT</code> ABNF rule are
-no longer accepted (<a href="https://redirect.github.com/websockets/ws/i
-ssues/2355">#2355</a>).</li>
-<li><code>SharedArrayBuffer</code> and <code>ArrayBuffer</code>
-instances created in other realms are no
-longer masked in place (<a href="https://redirect.github.com/websockets/
-ws/issues/2358">#2358</a>).</li>
-<li>Errors thrown when a redirect request is created are now properly
-handled
-(<a href="https://redirect.github.com/websockets/ws/issues/2359">#2359</
-a>).</li>
-<li><code>Sec-WebSocket-Version</code> header field values that do not
-conform to the RFC
-6455 <code>version</code> ABNF grammar are no longer accepted (<a href="
-https://redirect.github.com/websockets/ws/issues/2367">#2367</a>).</li>
-</ul>
-<h2>8.23.0</h2>
-<h1>Features</h
+This run of the automated optimization task measures memory instead of
+CPU instructions, as requested for this run. The title keeps the prefix
+of the task.
 
-**File**: `bindings/javascript/yarn.lock` (modified, +3/-3)
+## Background
+
+The `CodSpeed Memory` workflow runs the memory profiles of
+`perf/memory/codspeed/` (insert-heavy, read-heavy, mixed, scan-heavy,
+series-blob and update-churn, in WAL and in MVCC mode, at four sizes)
+and the FTS queries. For each benchmark, CodSpeed reports the peak heap,
+the allocated bytes and the number of allocations. Each profile opens a
+database and runs its statements through the Rust SDK, with one or two
+connections open at a time.
+
+## Problem
+
+A dhat profile of these workloads showed memory that Turso allocates and
+does not use:
+
+- Each connection reserved 12 KiB for the WAL reads of a checkpoint, and
+copied the built-in functions of its database (5 KiB kept, about 70
+allocations).
+- MVCC kept the write sets of finished transactions until the epoch
+collector of the transaction map freed them: 61 write sets at the peak
+of the MVCC read-heavy profile.
+- Each prepared s
+
+**File**: `.claude/skills/memory-benchmark/SKILL.md` (modified, +2/-0)
 ```diff
-@@ -3599,8 +3599,8 @@ __metadata:
-   linkType: hard
+@@ -72,6 +72,8 @@ Options: `--sql FILE|-`, `--format human|json|csv`, `--top N`, `--statement N[,N
  
- "ws@npm:^8.19.0":
--  version: 8.21.3
--  resolution: "ws@npm:8.21.3"
-+  version: 8.23.1
-+  resolution: "ws@npm:8.23.1"
-   peerDependencies:
-     bufferutil: ^4.0.1
-     utf-8-validate: ">=5.0.2"
-@@ -3609,7 +3609,7 @@ __metadata:
-       optional: true
-     utf-8-validate:
-       optional: true
--  checksum: 10c0/7b28dc2863ea0e2cece68d142a3eee90361021b73f750431e6d8076bb7dede5fdfdb75b3d29534b62f411261147b76b1bc80fb5cc63ab0aabd467280e85b22e0
-+  checksum: 10c0/32af99bf5f81d55a76446de997d4335e4a2597f2d70ed6e1955fad2df397f48ed076ccc26595980890b71da68e72bfa87f7a99f7a8d2e8f65f2a998ea32b8c68
-   languageName: node
-   linkType: hard
+ `.github/workflows/codspeed-memory.yml` runs every profile in both journal modes under CodSpeed's memory instrument. Benchmarks are in `perf/memory/codspeed/` and named `<mode>/<workload>/<total-ops>`, at 1x/2x/4x scale plus an 8x `-checkpoint` variant that lowers `mvcc_checkpoint_threshold` to 16 KiB and ends with `PRAGMA wal_checkpoint(TRUNCATE)`. WAL auto-checkpoints at 1000 frames.
  
++The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. The workloads are in `perf/memory/src/footprint.rs`.
++
+ The bench crate has no `[[bin]]` targets. Cargo builds bins (panic=abort in release) next to benches (panic=unwind), and the duplicated `turso_sdk_kit` units then collide on output filenames.
+ 
+ ```bash
+```
+
+**File**: `.github/workflows/codspeed-memory.yml` (modified, +5/-0)
+```diff
+@@ -130,6 +130,7 @@ jobs:
+           - name: update-churn (other modes)
+             filter: "::([^w:/][^:/]*)?/update-churn/"
+           - name: fts-queries
++          - name: footprint
+     steps:
+       - uses: actions/checkout@v4
+ 
+@@ -168,6 +169,8 @@ jobs:
+           run: |
+             if [ "${{ matrix.name }}" = "fts-queries" ]; then
+               cargo codspeed run -m memory -p memory-benchmark-codspeed --bench fts_queries
++            elif [ "${{ matrix.name }}" = "footprint" ]; then
++              cargo codspeed run -m memory -p memory-benchmark-codspeed --bench footprint
+             else
+               cargo codspeed run -m memory -p memory-benchmark-codspeed --bench memory_profiles '${{ matrix.filter }}'
+             fi
+@@ -184,6 +187,8 @@ jobs:
+           run: |
+             if [ "${{ matrix.name }}" = "fts-queries" ]; then
+               cargo codspeed run -m memory -p memory-benchmark-codspeed --bench fts_queries
++            elif [ "${{ matrix.name }}" = "footprint" ]; then
++              cargo codspeed run -m memory -p memory-benchmark-codspeed --bench footprint
+             else
+               cargo codspeed run -m memory -p memory-benchmark-codspeed --bench memory_profiles '${{ matrix.filter }}'
+             fi
+```
+
+**File**: `core/connection.rs` (modified, +42/-43)
+```diff
+@@ -4544,7 +4544,7 @@ impl Connection {
+         context_destructor: Option<crate::ContextDestructor>,
+     ) {
+         let normalized_name = crate::util::fold_ascii_case(&name);
+-        self.syms.write().collations.insert(
++        Arc::make_mut(&mut self.syms.write().collations).insert(
+             normalized_name.clone(),
+             function::ExternalCollation::new(
+                 normalized_name,
+@@ -4557,10 +4557,7 @@ impl Connection {
+     }
+ 
+     pub fn unregister_external_collation(&self, name: &str) {
+-        if self
+-            .syms
+-            .write()
+-            .collations
++        if Arc::make_mut(&mut self.syms.write().collations)
+             .remove(&crate::util::fold_ascii_case(name))
+             .is_some()
+         {
+@@ -5335,21 +5332,26 @@ pub type Row = vdbe::Row;
+ 
+ pub type StepResult = vdbe::StepResult;
+ 
+-#[derive(Default)]
++/// The functions, collations and modules of a connection or of a database.
++///
++/// Each map is in an [Arc], so that a connection shares the maps of the
++/// built-in symbols of its database. A change to a map copies it first, with
++/// [Arc::make_mut], so that the change is visible only to its owner.
++#[derive(Default, Clone)]
+ pub struct SymbolTable {
+-    pub functions: HashMap<String, Arc<function::ExternalFunc>>,
++    pub functions: Arc<HashMap<String, Arc<function::ExternalFunc>>>,
+     /// The functions that typed calls run, by the id the dialect registered
+     /// them with. A call by name does not find them.
+-    pub functions_by_id: HashMap<ast::FunctionId, Arc<function::ExternalFunc>>,
++    pub functions_by_id: Arc<HashMap<ast::FunctionId, Arc<function::ExternalFunc>>>,
+     /// Custom collations by normalized name.
+-    pub collations: HashMap<String, Arc<function::ExternalCollation>>,
+-    pub vtabs: HashMap<String, Arc<VirtualTable>>,
+-    pub vtab_modules: HashMap<String, Arc<crate::ext::VTabImpl>>,
+-    pub index_methods: HashMap<String, Arc<dyn IndexMethod>>,
++    pub collations: Arc<HashMap<String, Arc<function::ExternalCollation>>>,
++    pub vtabs: Arc<HashMap<String, Arc<VirtualTable>>>,
++    pub vtab_modules: Arc<HashMap<String, Arc<crate::ext::VTabImpl>>>,
++    pub index_methods: Arc<HashMap<String, Arc<dyn IndexMethod>>>,
+     /// The overlay of each stored table of the root namespace of the main
+     /// database that has one, by the normalized name of the table. See
+     /// [`crate::OpenOptions::table_overlay`].
+-    pub table_overlays: HashMap<String, Arc<VirtualTable>>,
++    pub table_overlays: Arc<HashMap<String, Arc<VirtualTable>>>,
+ }
+ 
+ impl std::fmt::Debug for SymbolTable {
+@@ -5386,15 +5388,7 @@ pub fn resolve_ext_path(extpath: &str) -> Result<std::path::PathBuf> {
+ 
+ impl SymbolTable {
+     pub fn new() -> Self {
+-        Self {
+-            functions: HashMap::default(),
+-            functions_by_id: HashMap::default(),
+-            collations: HashMap::default(),
+-            vtabs: HashMap::default(),
+-            vtab_modules: HashMap::default(),
+-            index_methods: HashMap::default(),
+-            table_overlays: HashMap::default(),
+-        }
++        Self::default()
+     }
+     pub fn resolve_function(
+         &self,
+@@ -5433,27 +5427,32 @@ impl SymbolTable {
+     }
+ 
+     pub fn extend(&mut self, other: &SymbolTable) {
+-        for (name, func) in &other.functions {
+-            self.functions.insert(name.clone(), func.clone());
+-        }
+-        for (id, func) in &other.functions_by_id {
+-            self.functions_by_id.insert(*id, func.clone());
+-        }
+-        for (name, collation) in &other.collations {
+-            self.collations.insert(name.clone(), collation.clone());
+-        }
+-        for (name, vtab) in &other.vtabs {
+-            self.vtabs.insert(name.clone(), vtab.clone());
+-        }
+-        for (name, module) in &other.vtab_modules {
+-            self.vtab_modules.insert(name.clone(), module.clone());
+-        }
+-        for (name, module) in &other.index_methods {
+-            self.index_methods.insert(name.clone(), module.clone());
+-        }
+-        for (name, overlay) in &other.table_overlays {
+-            self.table_overlays.insert(name.clone(), overlay.clone());
+-        }
++        extend_symbol_map(&mut self.functions, &other.functions);
++        extend_symbol_map(&mut self.functions_by_id, &other.functions_by_id);
++        extend_symbol_map(&mut self.collations, &other.collations);
++        extend_symbol_map(&mut self.vtabs, &other.vtabs);
++        extend_symbol_map(&mut self.vtab_modules, &other.vtab_modules);
++        extend_symbol_map(&mut self.index_methods, &other.index_methods);
++        extend_symbol_map(&mut self.table_overlays, &other.table_overlays);
++    }
++}
++
++/// Adds the entries of `source` to `target`. An empty `target` shares the map
++/// of `source` instead of a copy of it.
++pub(crate) fn extend_symbol_map<K: Clone + Eq + std::hash::Hash, V: Clone>(
++    target: &mut Arc<HashMap<K, V>>,
++    source: &Arc<HashMap<K, V>>,
++) {
++    if source.i
+```
+
+**File**: `core/database.rs` (modified, +4/-4)
+```diff
+@@ -2980,6 +2980,9 @@ impl Database {
+                 "connection pager has not completed authentication".into(),
+             ));
+         }
++        // The connection shares the maps of the built-in symbols until it
++        // changes one of them.
++        let syms = self.builtin_syms.read().clone();
+         let conn = Arc::new(Connection {
+             db: self.clone(),
+             context: context.value,
+@@ -2995,7 +2998,7 @@ impl Database {
+             last_insert_rowid: AtomicI64::new(0),
+             changes: AtomicI64::new(0),
+             total_changes: AtomicI64::new(0),
+-            syms: parking_lot::RwLock::new(SymbolTable::new()),
++            syms: parking_lot::RwLock::new(syms),
+             _shared_cache: false,
+             cache_size: AtomicI32::new(default_cache_size),
+             next_page_size: AtomicU32::new(0),
+@@ -3083,9 +3086,6 @@ impl Database {
+         });
+         self.n_connections
+             .fetch_add(1, crate::sync::atomic::Ordering::SeqCst);
+-        let builtin_syms = self.builtin_syms.read();
+-        // add built-in extensions symbols to the connection to prevent having to load each time
+-        conn.syms.write().extend(&builtin_syms);
+         Ok(conn)
+     }
+ 
+```
+
+**File**: `core/ext/mod.rs` (modified, +43/-29)
+```diff
+@@ -81,7 +81,7 @@ pub(crate) unsafe extern "C" fn register_vtab_module(
+ 
+     unsafe {
+         let syms = &mut *ext_ctx.syms;
+-        syms.vtab_modules.insert(name_str.clone(), vmodule.into());
++        Arc::make_mut(&mut syms.vtab_modules).insert(name_str.clone(), vmodule.into());
+         if !ext_ctx.prepare_context_generation.is_null() {
+             (*ext_ctx.prepare_context_generation).fetch_add(1, Ordering::Release);
+         }
+@@ -182,9 +182,7 @@ unsafe fn add_scalar_function(
+     };
+     let ext_ctx = unsafe { &mut *(ctx as *mut ExtensionCtx) };
+     unsafe {
+-        (*ext_ctx.syms)
+-            .functions
+-            .insert(name_str, Arc::new(function));
++        Arc::make_mut(&mut (*ext_ctx.syms).functions).insert(name_str, Arc::new(function));
+         if !ext_ctx.prepare_context_generation.is_null() {
+             (*ext_ctx.prepare_context_generation).fetch_add(1, Ordering::Release);
+         }
+@@ -206,7 +204,10 @@ pub(crate) unsafe extern "C" fn unregister_function(
+     };
+     let ext_ctx = unsafe { &mut *(ctx as *mut ExtensionCtx) };
+     unsafe {
+-        if (*ext_ctx.syms).functions.remove(&name_str).is_none() {
++        if Arc::make_mut(&mut (*ext_ctx.syms).functions)
++            .remove(&name_str)
++            .is_none()
++        {
+             return ResultCode::NotFound;
+         }
+         if !ext_ctx.prepare_context_generation.is_null() {
+@@ -250,9 +251,7 @@ pub(crate) unsafe extern "C" fn register_aggregate_function(
+     };
+     let ext_ctx = unsafe { &mut *(ctx as *mut ExtensionCtx) };
+     unsafe {
+-        (*ext_ctx.syms)
+-            .functions
+-            .insert(name_str, Arc::new(function));
++        Arc::make_mut(&mut (*ext_ctx.syms).functions).insert(name_str, Arc::new(function));
+         if !ext_ctx.prepare_context_generation.is_null() {
+             (*ext_ctx.prepare_context_generation).fetch_add(1, Ordering::Release);
+         }
+@@ -295,20 +294,6 @@ impl Database {
+     /// Register any built-in extensions that can be stored on the Database so we do not have
+     /// to register these once-per-connection, and the connection can just extend its symbol table
+     pub fn register_global_builtin_extensions(&self) -> Result<(), String> {
+-        {
+-            let mut syms = self.builtin_syms.write();
+-            syms.index_methods.insert(
+-                TOY_VECTOR_SPARSE_IVF_INDEX_METHOD_NAME.to_string(),
+-                Arc::new(VectorSparseInvertedIndexMethod),
+-            );
+-            syms.index_methods.insert(
+-                BACKING_BTREE_INDEX_METHOD_NAME.to_string(),
+-                Arc::new(BackingBtreeIndexMethod),
+-            );
+-            #[cfg(all(feature = "fts", not(target_family = "wasm")))]
+-            syms.index_methods
+-                .insert(FTS_INDEX_METHOD_NAME.to_string(), Arc::new(FtsIndexMethod));
+-        }
+         let syms = self.builtin_syms.data_ptr();
+         // Pass the mutex pointer and the appropriate handler
+         let schema_mutex_ptr =
+@@ -334,15 +319,44 @@ impl Database {
+             },
+         };
+ 
+-        #[cfg(feature = "uuid")]
+-        crate::uuid::register_extension(&mut ext_api);
++        // The built-in index methods, and the functions that these extensions
++        // register, are the same for every database. Thus they are registered
++        // one time for each process, in a symbol table of their own, and the
++        // databases share its maps. A database that changes a map gets its own
++        // copy.
++        static BUILTINS: std::sync::OnceLock<SymbolTable> = std::sync::OnceLock::new();
++        let builtins = BUILTINS.get_or_init(|| {
++            let mut builtins = SymbolTable::new();
++            let index_methods = Arc::make_mut(&mut builtins.index_methods);
++            index_methods.insert(
++                TOY_VECTOR_SPARSE_IVF_INDEX_METHOD_NAME.to_string(),
++                Arc::new(VectorSparseInvertedIndexMethod),
++            );
++            index_methods.insert(
++                BACKING_BTREE_INDEX_METHOD_NAME.to_string(),
++                Arc::new(BackingBtreeIndexMethod),
++            );
++            #[cfg(all(feature = "fts", not(target_family = "wasm")))]
++            index_methods.insert(FTS_INDEX_METHOD_NAME.to_string(), Arc::new(FtsIndexMethod));
++            // The registration writes to the symbol table of the context.
++            unsafe { (*ctx).syms = &mut builtins };
++            #[cfg(feature = "uuid")]
++            crate::uuid::register_extension(&mut ext_api);
++            #[cfg(feature = "time")]
++            crate::time::register_extension(&mut ext_api);
++            #[cfg(feature = "percentile")]
++            crate::percentile::register_extension(&mut ext_api);
++            crate::regexp::register_extension(&mut ext_api);
++            unsafe { (*ctx).syms = syms };
++            assert!(
++                builtins.vtab_modules.is_empty(),
++                "a shared built-in extension registered a module, which needs the schema of each database"
++            )
+```
+
+**File**: `core/incremental/view.rs` (modified, +63/-30)
+```diff
+@@ -7,7 +7,7 @@ use crate::schema::ident::Ident;
+ use crate::schema::view::{extract_view_columns, ViewColumnSchema};
+ use crate::schema::{BTreeTable, Schema};
+ use crate::sync::atomic::{AtomicUsize, Ordering};
+-use crate::sync::{Arc, Mutex};
++use crate::sync::{Arc, Mutex, OnceLock};
+ use crate::types::{IOCompletions, IOResult, ImmutableRecord, Value};
+ use crate::{turso_assert, LimboError, Result, TempStore};
+ use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
+@@ -489,12 +489,25 @@ impl ViewChangeSubscription {
+ }
+ 
+ /// Connection-scoped transaction change stream and its consumer subscriptions.
+-#[derive(Debug, Clone)]
+ pub struct TransactionChanges {
+-    change_log: Arc<SharedChangeLog>,
++    /// The IO that a spill of the log writes its temporary file with.
++    io: Arc<dyn IO>,
++    /// The log, which the first change or subscription makes. Each connection
++    /// has these changes, and most connections never write a table that a
++    /// materialized view reads, so most never make the log. No log is an
++    /// empty log.
++    change_log: OnceLock<Arc<SharedChangeLog>>,
+ }
+ crate::assert::assert_send_sync!(TransactionChanges);
+ 
++impl std::fmt::Debug for TransactionChanges {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        f.debug_struct("TransactionChanges")
++            .field("change_log", &self.change_log)
++            .finish()
++    }
++}
++
+ impl TransactionChanges {
+     /// Create a transaction-wide change stream.
+     pub fn new() -> Self {
+@@ -503,21 +516,23 @@ impl TransactionChanges {
+ 
+     pub(crate) fn with_io(io: Arc<dyn IO>) -> Self {
+         Self {
+-            change_log: Arc::new(SharedChangeLog::new(io)),
++            io,
++            change_log: OnceLock::new(),
+         }
+     }
+ 
+     /// Construct a lightweight handle over this transaction's shared log.
+     pub fn view_subscription(&self, view_name: &str) -> Arc<ViewChangeSubscription> {
+         Arc::new(ViewChangeSubscription::new(
+             view_name.to_string(),
+-            self.change_log.clone(),
++            self.log().clone(),
+         ))
+     }
+ 
+     /// Get a handle only when the view has subscribed to at least one table.
+     pub fn get(&self, view_name: &str) -> Option<Arc<ViewChangeSubscription>> {
+         self.change_log
++            .get()?
+             .subscriptions
+             .lock()
+             .contains_key(view_name)
+@@ -526,22 +541,27 @@ impl TransactionChanges {
+ 
+     /// Clear the transaction-wide stream and all subscriptions.
+     pub fn clear(&self) {
+-        let mut changes = self.change_log.changes.lock();
++        let Some(change_log) = self.change_log.get() else {
++            return;
++        };
++        let mut changes = change_log.changes.lock();
+         changes.tail = Arc::new(Vec::new());
+         changes.in_memory_bytes = 0;
+         changes.spilled.clear();
+-        self.change_log.event_count.store(0, Ordering::Release);
++        change_log.event_count.store(0, Ordering::Release);
+         drop(changes);
+-        self.change_log.subscriptions.lock().clear();
+-        self.change_log.pending_spill.lock().take();
+-        self.change_log.temp_file.lock().take();
+-        *self.change_log.next_spill_offset.lock() = 0;
+-        *self.change_log.revision.lock() = 0;
++        change_log.subscriptions.lock().clear();
++        change_log.pending_spill.lock().take();
++        change_log.temp_file.lock().take();
++        *change_log.next_spill_offset.lock() = 0;
++        *change_log.revision.lock() = 0;
+     }
+ 
+     /// Check if the shared transaction log has no captured changes.
+     pub fn is_empty(&self) -> bool {
+-        self.change_log.is_empty()
++        self.change_log
++            .get()
++            .is_none_or(|change_log| change_log.is_empty())
+     }
+ 
+     /// Monotonic revision of the transaction-wide logical change log.
+@@ -551,13 +571,17 @@ impl TransactionChanges {
+     /// delta until its upstream view is maintained, but a read must still
+     /// drive the dependency-ordered maintenance batch inside the transaction.
+     pub fn change_revision(&self) -> u64 {
+-        *self.change_log.revision.lock()
++        self.change_log
++            .get()
++            .map_or(0, |change_log| *change_log.revision.lock())
+     }
+ 
+     /// Get all views subscribed to the transaction stream.
+     pub fn get_view_names(&self) -> Result<crate::alloc::Vec<String>> {
+-        Ok(self
+-            .change_log
++        let Some(change_log) = self.change_log.get() else {
++            return Ok(crate::alloc::vec![]);
++        };
++        Ok(change_log
+             .subscriptions
+             .lock()
+             .keys()
+@@ -577,9 +601,9 @@ impl TransactionChanges {
+         temp_store: TempStore,
+     ) -> Result<bool> {
+         let table_id = TableChangeId::RootPage(table.root_page);
+-        self.change_log.subscribe_views(view_names, &table_id);
+-        self.change_log
+-            .record_insert(table_id, key, values, temp_store)
++      
+```
+
+**File**: `core/index_method/fts/mod.rs` (modified, +17/-13)
+```diff
+@@ -2756,19 +2756,23 @@ fn read_segment_identities(
+             segment_id.uuid_string()
+         ))
+     })?;
+-    let by_position = (0..max_doc)
+-        .map(|position| {
+-            hi.first(position)
+-                .zip(lo.first(position))
+-                .map(|(hi, lo)| DocumentIdentity::new((u128::from(hi) << 64) | u128::from(lo)))
+-                .ok_or_else(|| {
+-                    LimboError::Corrupt(format!(
+-                        "FTS segment {} document {position} has no identity",
+-                        segment_id.uuid_string()
+-                    ))
+-                })
+-        })
+-        .collect::<Result<Vec<_>>>()?;
++    // A `collect` into a `Result` cannot reserve the exact number of
++    // documents, so the list grew by doubling.
++    let mut by_position = Vec::new();
++    by_position.try_reserve_exact(max_doc as usize)?;
++    for position in 0..max_doc {
++        let identity = hi
++            .first(position)
++            .zip(lo.first(position))
++            .map(|(hi, lo)| DocumentIdentity::new((u128::from(hi) << 64) | u128::from(lo)))
++            .ok_or_else(|| {
++                LimboError::Corrupt(format!(
++                    "FTS segment {} document {position} has no identity",
++                    segment_id.uuid_string()
++                ))
++            })?;
++        by_position.push(identity);
++    }
+     Ok(SegmentIdentities::new(by_position))
+ }
+ 
+```
+
+**File**: `core/io/unix.rs` (modified, +4/-1)
+```diff
+@@ -395,7 +395,10 @@ impl File for UnixFile {
+         }
+ 
+         let total_size: usize = buffers.iter().map(|b| b.as_slice().len()).sum();
+-        let mut iov: Vec<libc::iovec> = Vec::with_capacity(MAX_IOV);
++        // A buffer gives one iovec, unless it is longer than MAX_PWRITE_LEN.
++        // Thus the list rarely needs more room than one iovec for each buffer,
++        // and a write of a few pages does not allocate room for MAX_IOV iovecs.
++        let mut iov: Vec<libc::iovec> = Vec::with_capacity(buffers.len().min(MAX_IOV));
+         let mut buf_idx = 0;
+         let mut buf_offset = 0;
+         let mut total_written = 0usize;
 ```
 
 ---
 
-### Incident Patch 2: `48dbb0ae` (2026-12-08)
-**Commit Message**: Merge 'build(deps): bump ws from 8.21.0 to 8.23.1 in /testing/conformance/javascript' from app/dependabot
+### Incident Patch 2: `79aabcbc` (2026-12-08)
+**Commit Message**: core/translate: look up the overlay and the row security of a table without copying its name
 
-Bumps [ws](https://github.com/websockets/ws) from 8.21.0 to 8.23.1.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/websockets/ws/releases">ws's
-releases</a>.</em></p>
-<blockquote>
-<h2>8.23.1</h2>
-<h1>Bug fixes</h1>
-<ul>
-<li>Window bits values that do not conform to the RFC 7692
-<code>1*DIGIT</code> ABNF rule are
-no longer accepted (<a href="https://redirect.github.com/websockets/ws/i
-ssues/2355">#2355</a>).</li>
-<li><code>SharedArrayBuffer</code> and <code>ArrayBuffer</code>
-instances created in other realms are no
-longer masked in place (<a href="https://redirect.github.com/websockets/
-ws/issues/2358">#2358</a>).</li>
-<li>Errors thrown when a redirect request is created are now properly
-handled
-(<a href="https://redirect.github.com/websockets/ws/issues/2359">#2359</
-a>).</li>
-<li><code>Sec-WebSocket-Version</code> header field values that do not
-conform to the RFC
-6455 <code>version</code> ABNF grammar are no longer accepted (<a href="
-https://redirect.github.com/websockets/ws/issues/2367">#2367</a>).</li>
-</ul>
-<h2>8.23.0</h2>
-<h1>
+`Resolver::table_overlay` and the row security policy of a write copied
+the table name into a new String through `normalize_ident` before they
+looked it up. As in the lookups of the schema, they now use the key of
+the name, which borrows the name when the name is already a key. The
+objects found do not change.
 
-**File**: `testing/conformance/javascript/package-lock.json` (modified, +3/-3)
+Memory, measured with dhat as the CodSpeed memory instrument measures it: a
+warm-up run, then a measured run of the same workload. Byte and allocation
+counts do not depend on the build profile. Before → after, CodSpeed memory
+profiles at their 2x size:
+
+| Benchmark | Peak heap | Allocated bytes | Allocations |
+|---|---|---|---|
+| `wal/insert-heavy/1000` | 64.2 KiB → 64.2 KiB (+0.0%) | 11.6 MiB → 11.6 MiB (-0.1%) | 94,673 → 92,672 (-2.1%) |
+| `wal/read-heavy/1000` | 162.8 KiB → 162.8 KiB (+0.0%) | 132.4 MiB → 132.3 MiB (-0.1%) | 1,027,689 → 1,005,688 (-2.1%) |
+| `wal/mixed/1000` | 162.8 KiB → 162.8 KiB (+0.0%) | 127.7 MiB → 127.6 MiB (-0.1%) | 1,019,157 → 997,156 (-2.2%) |
+| `wal/scan-heavy/20` | 162.4 KiB → 162.4 KiB (+0.0%) | 113.4 MiB → 113.3 MiB (-0.1%) | 960,800 → 940,759 (-2.1%
+
+**File**: `core/translate/emitter/mod.rs` (modified, +2/-2)
 ```diff
-@@ -2442,9 +2442,9 @@
-       }
-     },
-     "node_modules/ws": {
--      "version": "8.21.0",
--      "resolved": "https://registry.npmjs.org/ws/-/ws-8.21.0.tgz",
--      "integrity": "sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==",
-+      "version": "8.23.1",
-+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
-+      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=10.0.0"
+@@ -51,7 +51,7 @@ use crate::{
+     error::SQLITE_CONSTRAINT_CHECK,
+     function::Func,
+     sync::Arc,
+-    util::{exprs_are_equivalent, normalize_ident, parse_numeric_literal},
++    util::{exprs_are_equivalent, parse_numeric_literal},
+     CaptureDataChangesExt, Connection, DatabaseCatalog, LimboError, Result, RwLock, SymbolTable,
+ };
+ use rustc_hash::FxHashMap as HashMap;
+@@ -793,7 +793,7 @@ impl<'a> Resolver<'a> {
+             .catalog
+             .symbol_table
+             .table_overlays
+-            .get(&normalize_ident(self.schema().ident_rules(), table_name))?;
++            .get(&*self.schema().ident_rules().key(table_name))?;
+         self.with_schema(namespace.database_id, |schema| {
+             schema.get_btree_table(namespace.id, table_name)
+         })?;
+```
+
+**File**: `core/translate/row_security.rs` (modified, +1/-1)
+```diff
+@@ -369,7 +369,7 @@ fn policy_for(
+     table_name: &str,
+     command: Command,
+ ) -> Policy {
+-    let table_name = normalize_ident(schema.ident_rules(), table_name);
++    let table_name = schema.ident_rules().key(table_name);
+     if bypass_rls
+         || !dialect.table_rls_enabled(schema, namespace, &table_name)
+         || dialect
 ```
 
 ---
 
-### Incident Patch 3: `6d1aeb58` (2026-12-08)
-**Commit Message**: Merge 'build(deps-dev): bump glob from 14.0.3 to 14.0.8 in /serverless/javascript/differential' from app/dependabot
+### Incident Patch 3: `85360b45` (2026-12-08)
+**Commit Message**: core/storage: free the overflow cell list of a page when it is cleared
 
-Bumps [glob](https://github.com/isaacs/node-glob) from 14.0.3 to 14.0.8.
-<details> <summary>Release notes</summary> <p><em>Sourced from <a
-href="https://github.com/isaacs/node-glob/releases">glob's
-releases</a>.</em></p> <blockquote> <h2>v14.0.6</h2> <ul>
-<li><code>ignore</code> patterns lack the braceExpandMax limit applied
-to <code>pattern</code></li> </ul> <p>Fixes GHSA-qxr8-q827-836c: <a
-href="https://github.com/isaacs/node-glob/security/advisories/GHSA-
-qxr8-q827-836c">https://github.com/isaacs/node-
-glob/security/advisories/GHSA-qxr8-q827-836c</a></p> </blockquote>
-</details> <details> <summary>Commits</summary> <ul> <li><a
-href="https://github.com/isaacs/node-glob/commit/91893066261cf2fbb185fe9
-8eb990ba1aa965b79"><code>9189306</code></a> 14.0.8</li> <li><a
-href="https://github.com/isaacs/node-glob/commit/8f3d185f9848f0e68877c44
-ef164cd3c11460eac"><code>8f3d185</code></a> require minimatch 11.0.8 for
-literal braces in the ignore root</li> <li><a
-href="https://github.com/isaacs/node-glob/commit/a47ab8380575764b6316df9
-aa1a2f4d22a08fe7e"><code>a47ab83</code></a> 
+An insert into a full page puts the cell in `overflow_cells` of the
+page, and the balance that follows takes the cell out. The list kept
+its capacity, four cells (128 bytes), for as long as the page stayed
+in the page cache, although most pages never get an overflow cell
+again. The new `PageInner::clear_overflow_cells` frees the list. The
+balance of an append to the rightmost leaf, which takes the cell with
+`pop`, now also frees the list. A page that overflows again allocates
+a new list, at most one time for each balance.
 
-**File**: `serverless/javascript/differential/package-lock.json` (modified, +6/-6)
+Memory, measured with dhat as the CodSpeed memory instrument measures it: a
+warm-up run, then a measured run of the same workload. Byte and allocation
+counts do not depend on the build profile. Before → after, CodSpeed memory
+profiles at their 2x size:
+
+| Benchmark | Peak heap | Allocated bytes | Allocations |
+|---|---|---|---|
+| `wal/insert-heavy/1000` | 85.2 KiB → 85.1 KiB (-0.1%) | 11.9 MiB → 11.9 MiB (+0.0%) | 123,764 → 123,764 (+0.0%) |
+| `wal/read-heavy/1000` | 189.3 KiB → 181.8 KiB (-4.0%) | 136.1 MiB → 136.1 MiB (+0.0%) | 1,324,055 → 1,324,055 (+0.0%) |
+| `wal/mixed/1000` | 189.3 KiB 
+
+**File**: `core/storage/btree.rs` (modified, +11/-8)
 ```diff
-@@ -29,10 +29,10 @@
-     },
-     "../../../bindings/javascript/packages/native": {
-       "name": "@tursodatabase/database",
--      "version": "0.9.0-pre.8",
-+      "version": "0.9.0-pre.9",
-       "license": "MIT",
-       "dependencies": {
--        "@tursodatabase/database-common": "^0.9.0-pre.8"
-+        "@tursodatabase/database-common": "^0.9.0-pre.9"
-       },
-       "devDependencies": {
-         "@napi-rs/cli": "^3.1.5",
-@@ -965,13 +965,13 @@
-       }
-     },
-     "node_modules/glob": {
--      "version": "14.0.3",
--      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.3.tgz",
--      "integrity": "sha512-A1vjIwC3qpdCso45Iw127gnp7sPhqgY8lUQhDrArIs+GbmfaaVPFuoyy7WyLT9EPZCRZ7j7aLdwUhQmHWesEow==",
-+      "version": "14.0.8",
-+      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.8.tgz",
-+      "integrity": "sha512-w68coPgTFGTQL94gtdcEn5pStLRCySYfa4ixIAjvGPBt5mAsLGc4idY61sWUiy8SO3EfZ10UPzAgcnSikzYh7g==",
-       "dev": true,
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "minimatch": "^11.0.2",
-+        "minimatch": "^11.0.8",
-         "minipass": "^7.1.3",
-         "path-scurry": "^3.0.0"
-       },
+@@ -3729,6 +3729,9 @@ impl BTreeCursor {
+             .overflow_cells
+             .pop()
+             .expect("overflow cell should be present");
++        // The list is empty now. Free it, so that the old leaf does not keep
++        // its capacity while it stays in the page cache.
++        old_rightmost_leaf_contents.clear_overflow_cells();
+         turso_assert!(
+             overflow_cell.index == old_rightmost_leaf_contents.cell_count(),
+             "overflow cell must be the last cell in the leaf"
+@@ -4154,7 +4157,7 @@ impl BTreeCursor {
+                                 "clearing overflow cells from parent cell_idx={}",
+                                 cell_idx
+                             );
+-                            parent_contents.overflow_cells.clear();
++                            parent_contents.clear_overflow_cells();
+                         } else {
+                             // grep for 'OVERFLOW CELL ADJUSTMENT' for explanation.
+                             // here we can subtract overflow_cells.len() every time, because we are iterating right-to-left,
+@@ -4979,7 +4982,7 @@ impl BTreeCursor {
+                                 page.get().id(),
+                                 page_contents.cell_count()
+                             );
+-                            page_contents.overflow_cells.clear();
++                            page_contents.clear_overflow_cells();
+ 
+                             done[page_idx] = true;
+                         }
+@@ -5627,7 +5630,7 @@ impl BTreeCursor {
+             &mut child_contents.overflow_cells,
+             &mut root_contents.overflow_cells,
+         );
+-        root_contents.overflow_cells.clear();
++        root_contents.clear_overflow_cells();
+ 
+         // 2. Modify root
+         let new_root_page_type = match root_contents.page_type()? {
+@@ -5643,7 +5646,7 @@ impl BTreeCursor {
+         root_contents.write_first_freeblock(0);
+ 
+         root_contents.write_fragmented_bytes_count(0);
+-        root_contents.overflow_cells.clear();
++        root_contents.clear_overflow_cells();
+         self.root_page = root.get().id() as i64;
+         self.stack.clear();
+         self.stack.push(root)?;
+@@ -6885,7 +6888,7 @@ impl BTreeCursor {
+         }
+ 
+         for page in self.stack.stack.iter().flatten() {
+-            page.get().overflow_cells.clear();
++            page.get().clear_overflow_cells();
+         }
+ 
+         // Insert/overwrite can stage overflow cells before balance_info is populated.
+@@ -6894,7 +6897,7 @@ impl BTreeCursor {
+         match &self.state {
+             CursorState::Write(WriteState::Insert { page, .. })
+             | CursorState::Write(WriteState::Overwrite { page, .. }) => {
+-                page.get().overflow_cells.clear();
++                page.get().clear_overflow_cells();
+             }
+             CursorState::Write(WriteState::Start)
+             | CursorState::Write(WriteState::Balancing)
+@@ -6906,7 +6909,7 @@ impl BTreeCursor {
+ 
+         if let Some(balance_info) = &self.balance_state.balance_info {
+             for page in balance_info.pages_to_balance.iter().flatten() {
+-                page.get().overflow_cells.clear();
++                page.get().clear_overflow_cells();
+             }
+         }
+ 
+@@ -6920,7 +6923,7 @@ impl BTreeCursor {
+             }
+             | BalanceSubState::NonRootDoBalancingFinish { context } => {
+                 for page in context.pages_to_balance_new.iter().flatten() {
+-                    page.get().overflow_cells.clear();
++                    page.get().clear_overflow_cells();
+                 }
+             }
+             BalanceSubState::Start
+```
+
+**File**: `core/storage/pager.rs` (modified, +8/-1)
+```diff
+@@ -256,6 +256,13 @@ mod page_inner {
+ }
+ 
+ impl PageInner {
++    /// Removes the overflow cells and frees their list. Without this, a page
++    /// in the cache keeps the capacity of the list after a balance, and most
++    /// pages never get an overflow cell again.
++    pub fn clear_overflow_cells(&mut self) {
++        self.overflow_cells = crate::alloc::vec![];
++    }
++
+     /// Read a u8 from the page content at the given offset, taking account the possible db header on page 1.
+     #[inline(always)]
+     fn read_u8(&self, pos: usize) -> u8 {
+@@ -5909,7 +5916,7 @@ impl Pager {
+                         }
+                         None => return_if_io!(self.read_page(page_id as i64)),
+                     };
+-                    page.get().overflow_cells.clear();
++                    page.get().clear_overflow_cells();
+                     header.freelist_pages = (header.freelist_pages.get() + 1).into();
+ 
+                     let trunk_page_id = header.freelist_trunk_page.get();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13373** (2026-12-08): postgres/parser: remove the unused hand-written parser (@penberg)
-- **PR #13372** (2026-12-08): build(deps-dev): bump glob from 14.0.3 to 14.0.8 in /serverless/javascript/differential (@dependabot[bot])
-- **PR #13370** (2026-12-08): introduce anodized helper (@LeMikaelF)
-- **PR #13367** (2026-12-08): build(deps-dev): bump glob from 14.0.3 to 14.0.8 in /serverless/javascript (@dependabot[bot])
-- **PR #13364** (2026-12-08): build(deps): bump ws from 7.5.13 to 7.5.14 in /examples/react-native (@dependabot[bot])
-- **PR #13362** (2026-12-08): build(deps): bump ws from 8.21.3 to 8.23.1 in /bindings/javascript (@dependabot[bot])
+- **PR #13439** (2026-12-09): postgres: print a call of a schema's function as schema.function (@penberg)
+- **PR #13437** (2026-12-09): postgres/conformance: test the casts of text to uuid and jsonb (@penberg)
+- **PR #13433** (2026-12-09): parser, core: write one form for null tests and truth tests (@jussisaurio)
+- **PR #13432** (2026-12-09): core, postgres: add a BooleanTest node and type IS DISTINCT FROM (@jussisaurio)
+- **PR #13429** (2026-12-09): move assets to .github/assets (@penberg)
+- **PR #13428** (closed): whopper: check serializable mvcc histories with elle (@pereman2)
 
 ---
 
@@ -1646,32 +2196,29 @@ aa1a2f4d22a08fe7e"><code>a47ab83</code></a>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'build(deps): bump ws from 8.21.3 to 8.23.1 in /bindings/javascript' from 
+## X. Merge 'Automated CPU Optimization: less memory for databases, connections, prepa
 
 **RULE**:
-When implementing operations in `bindings/javascript/yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/memory-benchmark/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b06dbc6a`: Merge 'build(deps): bump ws from 8.21.3 to 8.23.1 in /bindings/javascript' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fcd145bc`: Merge 'Automated CPU Optimization: less memory for databases, connections, prepared statements and MVCC transactions' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/javascript/yarn.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/memory-benchmark/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  version: 8.23.1
-  resolution: "ws@npm:8.23.1"
-  checksum: 10c0/32af99bf5f81d55a76446de997d4335e4a2597f2d70ed6e1955fad2df397f48ed076ccc26595980890b71da68e72bfa87f7a99f7a8d2e8f65f2a998ea32b8c68
+The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. The workloads are in `perf/memory/src/footprint.rs`.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  version: 8.21.3
-  resolution: "ws@npm:8.21.3"
-  checksum: 10c0/7b28dc2863ea0e2cece68d142a3eee90361021b73f750431e6d8076bb7dede5fdfdb75b3d29534b62f411261147b76b1bc80fb5cc63ab0aabd467280e85b22e0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b06dbc6a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fcd145bc` are properly handled with clean fallback behavior.

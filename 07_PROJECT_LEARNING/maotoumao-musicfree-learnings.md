@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md`  
 > **Source**: github ([https://github.com/maotoumao/MusicFree](https://github.com/maotoumao/MusicFree))  
-> **Source Version**: `1726da1e`  
+> **Source Version**: `723c61bf`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T11:25:27.451Z  
+> **Timestamp**: 2026-12-09T12:49:28.627Z  
 > **Learning ID**: `learn-github-maotoumao-musicfree`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/maotoumao/MusicFree](https://github.com/maotoumao/MusicFree))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T11:25:27.316Z  
+> **Harvest Timestamp**: 2026-12-09T12:49:28.621Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 插件化、定制化、无广告的免费音乐播放器
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 29239 stars
+- **Stars / Engagement**: 29461 stars
 
 ---
 
@@ -1833,11 +1833,11 @@ NS_ASSUME_NONNULL_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #726** (2026-12-05): **安卓更新1.0.0版本之后坚果云webdev 连不上**
-  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.0  ### 系统与设备 / OS and device  android17 小米15  ### 问题描述 / What happened  安卓更新1.0.0版本之后坚果云webdev 连不上，windows 无问题  ### 复现步骤 / Steps to reproduce  webdev连接坚果云点击测试连接  ### 错误报告 / Error report  ```text MusicFree 错误报告 版本 1.0.0 (400011) · android 17 · 24129PN74C 设备标识 a0a187f7-ca98-4462-8ec2-13b0a646a160 时间 2026-12-05T14:23:53.848Z 页面 BackupRestore 来源 未捕获异常 · 发生 5 次  Error: WebDAV connection: other  --- 调用栈（请保持原样，改动会导致无法定位）--- Error: WebDAV connection: other     at ?anon_0_ (address at index.android.bundle:1:4240493)     at throw (native)     at asyncGeneratorStep (address at index.android.bundle:1:1399868)     at _throw (address at index.android.bundle:1:4103124)     at tryCallOne (address at InternalBytecode.js:1:27784)     at anonymous (address at InternalBytecode.js:1:37199)  --- 已启用插件 --- 小蜗音乐 0.0.3 小蜜音乐 0.0.3 小秋音乐 0.0.3 种子 0.1.0 小芸音乐 0.0.3 udio 0.0.0 书音FM 0.3.6 歌词网 0.0.0 bilibili 0.2.3 爱听 0.1.0 网易云电台 0.0.2 快手 0.0.2 歌曲宝 0.0.5 酷狗 0.1.3 WebDAV 0.0.2 果核音乐 0.0.1 音悦台 0.0.1 小枸音乐 0.0.3 猫耳FM 0.1.4 网易云 2025.01.22 Audiomack 0.0.2 Navidrome 0.0.0 歌词千寻 0.0.0 元力WY 0.1 元力QQ 0.1.0 好听轻音乐 0.1.0 6yueting 0.1.5 元力MG 0.1.0 元力KW 0.1.0 5sing 0.0.3 Youtube 0.0.1 suno 0.0.0 元力KG 0.1.0 ```  ### 截图或录屏 / Screenshots or recording
+- **Issue #740** (2026-12-07): **雷电模拟器14安装完成x86_64最新版，启动错误**
+  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.1  ### 系统与设备 / OS and device  雷电模拟器 Android14  ### 问题描述 / What happened  雷电模拟器14安装完成x86_64最新版，启动错误  ### 复现步骤 / Steps to reproduce  雷电模拟器14安装完成x86_64最新版，打开就提示错误，无法启动  ### 错误报告 / Error report  ```text MusicFree 错误报告 版本 1.0.1 (400011) · android 14 · BKQ-AN10 设备标识 未知 时间 2026-12-07T01:31:56.373Z 页面 未知 来源 渲染异常  TypeError: Cannot read property 'checkIfDue' of undefined  --- 调用栈（请保持原样，改动会导致无法定位）--- TypeError: Cannot read property 'checkIfDue' of undefined     at anonymous (address at index.android.bundle:1:3703480)     at commitHookEffectListMount (address at index.android.bundle:1:1206569)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219650)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219677)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219625)     at recursivelyTraversePassiveMountEffects (address at index.android.bundle:1:1218621)     at commitPassiveMountOnFiber (address at index.android.bundle:1:1219677)     at recursivelyTraversePassiveMountEffects (a
 
-- **Issue #713** (2026-12-05): **手机端1.0.0版本的WebDav同步有问题**
-  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.0  ### 系统与设备 / OS and device  miui14  ### 问题描述 / What happened  手机端1.0.0版本的WebDav同步有问题，同样是1.0.0版本的电脑端WebDav连接成功，手机端就失败了，提示“连接失败：other。仍可保存配置，是用WebDav时将再次尝试连接”。然后我把手机端回退到1.0.0-beta.4版本，你猜怎么着？嘿，连接成功了。  ### 复现步骤 / Steps to reproduce  1、打开1.0.0版本手机端软件 2、打开备份与恢复 3、WebDAV连接，输入服务器地址、账号、密码（我用的坚果云） 4、点击测试连接  ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  <img width="437" height="975" alt="手机" src="https://github.com/user-attachments/assets/cfdfccf3-f64d-4a30-a0ea-49519f090972" />  <img width="911" height="651" alt="电脑" src="https://github.com/user-attachments/assets/e722a271-9f75-4091-ad86-f0f87bcc2a01" />
+- **Issue #729** (2026-12-06): **Table format in markdown is broken in plugin usage page**
+  *Symptoms*: ### 提交前确认 / Before submitting  - [x] 已阅读 Q&A / I have read the FAQ (https://musicfree.catcat.work/qa/mobile.html) - [x] 问题与具体插件无关 / The problem is not caused by a specific plugin - [x] 已搜索过现有 issue，没有重复 / I searched existing issues and found no duplicate  ### 软件版本 / App version  1.0.0  ### 系统与设备 / OS and device  Android 15  ### 问题描述 / What happened  Table format in markdown of plugin usage page for individual plugins in broken.  ### 复现步骤 / Steps to reproduce  1. Install any plugin which has module description in markdown and has table ([example](https://gist.github.com/HemanthJabalpuri/79a05fbbdee5be2a1760977b5f18ea95)) 2. Try to view "Usage guide" or click "?" for that plugin 3. Check if table is properly displayed   ### 错误报告 / Error report  ```text  ```  ### 截图或录屏 / Screenshots or recordings  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1854,1326 +1854,368 @@ NS_ASSUME_NONNULL_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `69b3b51b` (2026-12-06)
-**Commit Message**: fix: 修复旧版下载播放与插件说明并支持双语更新 (#734)
+### Incident Patch 1: `723c61bf` (2026-12-08)
+**Commit Message**: fix: 放宽插件源码与订阅请求超时 (#745)
 
-* fix(player): 0.x 下载歌的 file:// 锚点先剥前缀再编码 (#727)
+* fix(plugin): 插件源码 / 订阅清单的请求超时放宽到 30 秒
 
-* fix(markdown): 插件说明支持 GFM 表格 (#729)
-
-* feat(update): 更新说明中英双语，按界面语言显示
-
-* chore(release): 同步桌面清单契约，收录 macOS 旧版安装包
-
-* fix(markdown): 行内样式嵌套设上限，修复深层嵌套导致的崩溃
+* docs(changelog): 补上逐字歌词空行错位修复的英文条目，中文条目按规则改写
 
 ---------
 
 Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
-**File**: `AGENTS.md` (modified, +2/-2)
+**File**: `changelog.md` (modified, +4/-1)
 ```diff
-@@ -74,11 +74,11 @@
+@@ -13,7 +13,8 @@
+ ### 修复
  
- ## Changelog
+ - 修复部分模拟器上全新安装 1.0.1 后应用无法启动的问题（#740）
+-- 修复移动端逐字歌词中无时间戳的译文或音译遇到空行时错位的问题。
++- 修复逐字歌词中无时间戳的译文或音译遇到空行时错位的问题
++- 修复网络慢时安装插件或同步订阅失败、重试也失败的问题（#731）
  
--根目录 `changelog.md`，Keep a Changelog + 语义化版本，中文书写。
-+根目录 `changelog.md`，Keep a Changelog + 语义化版本，每个版本先中文小节、后英文小节，两边条目一一对应。英文可选：正式版缺英文时发版只提示，英文界面的更新弹窗回退显示中文。
+ ### 开发者
  
- - **记什么**：① 用户能感知的变更（新功能、行为变化、Bug 修复、破坏性变更）；② 关键技术变更（架构迭代、打包 / 构建链路切换、核心依赖大版本迁移等影响贡献者与后续维护的），写进 `### 变更`。日常重构、测试、小的依赖升级不记。
- - **不重复**：同一个 `[Unreleased]` 周期里，后一次提交改动了前一次已记录的内容（再调整、修复刚引入的问题、改回），就改写原条目、只描述最终结果，不追加新条目；修复未发布改动自己引入的问题不单独记。
--- **写到哪**：顶部 `## [Unreleased]`，条目跟对应改动放在同一个提交；已发布的版本节只读。小节用 `### 新增 / 变更 / 修复 / 移除 / 破坏性变更`。
-+- **写到哪**：顶部 `## [Unreleased]`，条目跟对应改动放在同一个提交；已发布的版本节只读。中文小节用 `### 新增 / 变更 / 修复 / 移除 / 破坏性变更`，英文小节用 `### Added / Changed / Fixed / Removed / Breaking Changes`（发布脚本按这些标题区分语言）。
+@@ -28,6 +29,8 @@
+ ### Fixed
  
- ## 代码审查
+ - The app failed to launch after a fresh install of 1.0.1 on some emulators (#740)
++- Untimed translations or romanizations became misaligned at blank lines in word-by-word lyrics
++- Plugin installs or subscription syncs failed on slow connections, even after retrying (#731)
+ 
+ ### Developers
  
 ```
 
-**File**: `changelog.md` (modified, +33/-0)
+**File**: `src/core/plugin/index.ts` (modified, +5/-2)
 ```diff
-@@ -21,6 +21,7 @@
- - 输入版本号后，可一键整理更新日志、更新项目版本号，并构建和发布新版本。
- - Issue 连续 60 天无活动时会被标记为 stale，再过 14 天仍无活动则自动关闭。
- - JS 打包从 React Native CLI 改为 Expo CLI，Android 和 iOS 构建均使用 `expo export:embed`。本地调试先运行 `npm start`（`expo start`），再另开终端运行 `npm run android` 或 `npm run ios`。
-+- 应用更新弹窗按界面语言显示更新说明：简体中文和繁体中文界面显示中文，其他语言界面显示英文。该版本没有英文说明时，显示中文。
+@@ -50,8 +50,11 @@ const CLEANUP_DELAY_MS = 3000;
+ /** 批量安装插件时，CDN 请求的最大并发数 */
+ const FETCH_CONCURRENCY = 6;
+ 
+-/** 单次插件源码或订阅清单请求的超时时间（ms），避免单个请求阻塞整批任务并长期保持 busy 状态 */
+-const FETCH_TIMEOUT_MS = 15000;
++/**
++ * 单次插件源码或订阅清单请求的超时时间（ms），避免单个请求阻塞整批任务并长期保持 busy 状态
++ * Android 上含下载正文（OkHttp callTimeout），iOS 按空闲计时；批量时多个请求分带宽，取 30 秒给慢网留出下完的时间
++ */
++const FETCH_TIMEOUT_MS = 30000;
+ 
+ /** 自动更新的最小间隔：每天最多一轮 */
+ const AUTO_UPDATE_INTERVAL_MS = 24 * 60 * 60 * 1000;
+```
+
+---
+
+### Incident Patch 2: `edc78352` (2026-12-07)
+**Commit Message**: fix(storage): 外部私有目录写不进时改用内部目录，修复部分模拟器启动即崩溃 (#740) (#743)
+
+Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
+
+**File**: `changelog.md` (modified, +5/-0)
+```diff
+@@ -12,6 +12,7 @@
  
  ### 修复
  
-@@ -36,6 +37,38 @@
- - 修复下一首歌曲的音源预先获取失败后无法播放的问题，点击「下一首」或当前歌曲播完自动切歌时，现会重新获取一次音源。
- - 修复从 0.6.x 升级到 1.0.0 后部分歌词无法显示的问题，现在会优先显示旧版上传的歌词和翻译，沿用旧版歌词关联并支持清除；插件未提供歌词时，也能读取已下载歌曲的同名 .lrc 文件或内嵌歌词。
- - 修复歌词很长（数千行）时歌词页打开缓慢、播放时卡顿甚至闪退的问题。
-+- 修复 0.x 下载的歌曲中，文件名含 `#` 或 `%` 的歌曲在 1.0.0 中无法播放的问题。现在这些歌曲可以正常播放，同名 .lrc 文件和内嵌歌词也能照常读取（[#727](https://github.com/maotoumao/MusicFree/issues/727)）。
-+- 修复自 1.0.0 起插件详情页「使用说明」中粗体、斜体等文字样式嵌套过深可能导致报错或崩溃的问题，常见嵌套照常显示，过深处保留全部文字和外层样式，省略图片。
-+- 修复插件详情页「使用说明」中的 Markdown 表格在 1.0.0 中被挤成一行带 `|` 的文字的问题（0.x 中可正常显示）。现在表格有表头底色，列按分隔行指定的方式对齐，宽表可横向滚动（[#729](https://github.com/maotoumao/MusicFree/issues/729)）。
-+
-+### Added
-+
-+- Add support for installing plugins from a `musicfree://install` link or by opening a `.js` file with MusicFree. The app asks for confirmation before installing.
-+- When you choose "Add to playlist" from a song's "More" menu, playlists that already contain the song are checked and grayed out. Tapping one shows "Already in this playlist".
-+
-+### Changed
-+
-+- Enter a version number to update the changelog and project version, then build and publish the release, all in one step.
-+- Issues are marked stale after 60 days of inactivity and automatically closed after another 14 days of inactivity.
-+- Switch JS bundling from React Native CLI to Expo CLI. Android and iOS builds now use `expo export:embed`. For local debugging, run `npm start` (`expo start`), then run `npm run android` or `npm run ios` in a separate terminal.
-+- The app update dialog now shows release notes in Chinese when the interface is set to Simplified or Traditional Chinese, and in English for all other languages. If a release has no English notes, the dialog shows the Chinese notes.
-+
++- 修复部分模拟器上全新安装 1.0.1 后应用无法启动的问题（#740）
+ - 修复移动端逐字歌词中无时间戳的译文或音译遇到空行时错位的问题。
+ 
+ ### 开发者
+@@ -24,6 +25,10 @@
+ 
+ - Update notes show category tags on the left and leave more space between entries.
+ 
 +### Fixed
 +
-+- Fix plugins written for 0.6.x failing to load or losing some functionality in 1.0.0. Playlist search, lyrics, recommended playlists and playlist details now work.
-+- Fix songs downloaded in 0.x showing their full filenames and missing the "Downloaded" label after upgrading. The app now migrates older downloads at startup.
-+- Fix "Test connection" reporting "Connection failed: other" even with the correct WebDAV username and password. Connection tests, backup uploads and restores from WebDAV now work.
-+- Fix TalkBack and VoiceOver focusing switches twice in Settings, on "Filter audio shorter than 60 seconds" under "Manage scan range", and in Floating Lyrics settings. Each row now receives focus once. The screen reader announces the switch and whether it's on or off, and you can double-tap to toggle it.
-+- Fix playback failures in Local Music going unreported. The app now explains the likely cause and suggests rescanning when the file can't be found.
-+- Fix taps having no effect after upgrading from 0.6.x to 1.0.0 on local songs that were added to playlists via "Local Music → Import" in the old version and had never been played. These songs now play, and their lyrics and cover art load as usual.
-+- Restore batch actions on the artist detail page. Tap "Batch manage" in the upper-right corner of the song list to select multiple loaded songs and add them to a playlist, queue them to play next, and more.
-+- Fix downloads ignoring the configured fallback plugin. Downloads now also use it to get an audio source.
-+- Fix Android download notifications showing only two lines of "MusicFree". They now show a progress bar, percentage, and downloaded and total sizes. Simultaneous downloads show combined progress. When the total size is unknown, the notification shows an indeterminate progress bar and the amount downloaded.
-+- Fix the next song failing to play if its audio source couldn't be fetched in advance. The app now retries once when you tap "Next" or when the current song ends and playback advances automatically.
-+- Fix some lyrics missing after upgrading from 0.6.x to 1.0.0. Lyrics and translations uploaded in the old version now take priority, and existing lyric associations are preserved and can be cleared. When a plugin provides no lyrics, the app can also read matching .lrc files or embedded lyrics from downloaded songs.
-+- Fix songs downloaded in 0.x with `#` or `%` in their filenames failing to play in 1.0.0. These songs now play normally, and their matching .lrc files and embedded lyrics load as usual ([#727](https://github.com/maotoumao/MusicFree/issues/727)).
-+- Fix errors or crashes since 1.0.0 when text styles like bold and italics are nested too deeply in a plugin's "Usage guide," with ordinary nesting keeping its formatting and deeper levels showing all text in the outer style and omitting images.
-+- Fix Markdown tables in the plugin detail page's "Usage guide" collapsing into a single line of
-```
-
-**File**: `jest.config.js` (modified, +2/-1)
-```diff
-@@ -6,7 +6,8 @@ module.exports = {
-     // react-native-url-polyfill：utils/url 的 WHATWG 解析器；uuid：备份临时文件名；jotai：3.x 起只发 ESM
-     // @react-navigation/routers：离页用例用真实 StackRouter 落栈状态
-     // webdav：插件沙箱契约测试加载其 react-native 入口（ESM 构建）
-+    // markdown-it-cjk-friendly 及其依赖 get-east-asian-width：Markdown 解析层（只发 ESM）
-     transformIgnorePatterns: [
--        'node_modules/(?!((jest-)?react-native|@react-native(-community)?|@react-navigation/routers|react-native-url-polyfill|uuid|jotai|webdav)/)',
-+        'node_modules/(?!((jest-)?react-native|@react-native(-community)?|@react-navigation/routers|react-native-url-polyfill|uuid|jotai|webdav|markdown-it-cjk-friendly|get-east-asian-width)/)',
-     ],
- };
-```
-
-**File**: `scripts/release/DISTRIBUTION.md` (modified, +15/-4)
-```diff
-@@ -21,6 +21,8 @@ Release New Version（输入版本号；仅仓库拥有者，不审批）
-                    5. 清理旧版本（失败只告警）
- ```
- 
-+- changelog 中英双语：同一版本先写中文小节（新增 / 变更 / 修复 / 移除 / 破坏性变更），再写对应的英文小节
-+  （Added / Changed / Fixed / Removed / Breaking Changes）。英文可选，正式版缺英文条目时 Release New Version 只提示（`::warning::`），不拦。
- - 正式版要求 changelog 的 Unreleased 至少有一条列表条目；版本号带 `-` 的预发布可以没有（Release 说明用 GitHub 自动生成的）。
-   预发布也会把 Unreleased 的条目挪到预发布标题下，所以发正式版前要把这些条目合并写回 Unreleased。
-   手机版保留空的 `## [Unreleased]`、在下面插入 `## [x.y.z] - 日期`；桌面版把 `## Unreleased` 原地改成 `## x.y.z - 日期`。
-@@ -160,20 +162,29 @@ Build、Publish Release、Sync R2 的 shell 正则与脚本的 `versionFromTag`
- | desktop | `MusicFree-<ver>-win32-x64-legacy-portable.zip` | windows | x64 | legacy-portable |
- | desktop | `MusicFree-<ver>-darwin-x64.dmg` | macos | x64 | dmg |
- | desktop | `MusicFree-<ver>-darwin-arm64.dmg` | macos | arm64 | dmg |
-+| desktop | `MusicFree-<ver>-darwin-x64-legacy.dmg` | macos | x64 | legacy-dmg |
- | desktop | `MusicFree-<ver>-linux-amd64.deb` | linux | x64 | deb |
- | desktop | `MusicFree-<ver>-linux-arm64.deb` | linux | arm64 | deb |
- | desktop | `MusicFree-<ver>-linux-amd64.rpm` | linux | x64 | rpm |
- | desktop | `MusicFree-<ver>-linux-arm64.rpm` | linux | arm64 | rpm |
- 
- 不匹配上表的附件（如 `SHA256SUMS.txt`）照常上传到 R2，但不写进 `files`。
--`legacy-*` 是给 Windows 7 / 8 / 8.1 用的旧版 Electron 构建。
-+`legacy-*` 是旧版 Electron（22）构建：Windows 的给 Windows 7 / 8 / 8.1，macOS 的给 macOS 10.13～12（只有 x64）。
- 
- ## 读取方
- 
-+新增 kind（文件名模式）时，官网下载页要先上线识别它的版本：下载页逐个校验 `files`，不认识的文件名会让整份清单作废、退回 GitHub 兜底。
-+Build 每次都会产出全部安装包，所以第一个带新安装包的预发布同步到 R2 时就会触发，不用等正式版。
++- The app failed to launch after a fresh install of 1.0.1 on some emulators (#740)
 +
- - 官网下载页在浏览器里读 `https://dl.catcat.work/musicfree/<product>/latest.json`（R2 已为 `https://musicfree.catcat.work` 配 CORS）；读不到时改读 GitHub API 的 latest release，再不行给 Releases 页链接。
--- App 的更新检查读仓库 master 上的 `release/version.json`（经 raw / jsDelivr 等镜像），其 `download[0]` 为下载页
--  （仓库变量 `DOWNLOAD_PAGE_URL`，默认 `https://musicfree.catcat.work/download`），之后是手动填的额外地址，最后是 Release 页。
--  App 会直接打开 `download[0]`，所以 Publish Release 与 Sync R2 都会先确认它可达；下载页上线前不要发正式版。
-+- App 的更新检查读仓库 master 上的 `release/version.json`（经 raw / jsDelivr 等镜像）。字段：
-+  - `version`：正式版版本号（不带 v）；
-+  - `changeLog`：中文更新说明（string[]，按所在小节加【新增】等前缀（条目已以该词开头时不重复加），最多 30 条、每条 200 字）。所有版本的 App 都读它，类型不能改；
-+  - `changeLogEn`（可选）：英文更新说明，前缀为 [New] / [Improved] / [Fixed] 等，最多 30 条、每条 400 字（英文比中文长），取自 Release 说明里的英文小节，没有英文小节时不写。
-+    新版 App 在界面语言不是中文（zh-CN / zh-TW）时显示它，缺失或为空时回退 `changeLog`；旧版 App 忽略它；
-+  - `download`：下载地址，`download[0]` 为下载页
-+    （仓库变量 `DOWNLOAD_PAGE_URL`，默认 `https://musicfree.catcat.work/download`），之后是手动填的额外地址，最后是 Release 页。
-+    App 会直接打开 `download[0]`，所以 Publish Release 与 Sync R2 都会先确认它可达；下载页上线前不要发正式版。
- - gitee 镜像由 gitee 自动同步 master，不归本流程更新，同步前的短时间里会报告上一版。
- - 桌面 App 的更新源里排在最前的拥有者服务器（musicfree.v1v.fun）也不归本流程更新。
-   桌面 App 采用第一个报告「比当前版本新」的源：它若报告一个比用户当前版本新、但比 master 旧的版本，
+ ### Developers
+ 
+ - Tag every entry, dedupe type words, and drop trailing issue refs from in-app notes.
 ```
 
-**File**: `scripts/release/build-latest-manifest.mjs` (modified, +5/-0)
+**File**: `src/infra/paths.test.ts` (added, +64/-0)
 ```diff
-@@ -114,6 +114,10 @@ const DESKTOP_PATTERNS = [
-         re: new RegExp(`^MusicFree-${VERSION_GROUP}-darwin-(x64|arm64)\\.dmg$`),
-         to: m => ({ os: 'macos', arch: m[2], kind: 'dmg' }),
-     },
-+    {
-+        re: new RegExp(`^MusicFree-${VERSION_GROUP}-darwin-x64-legacy\\.dmg$`),
-+        to: () => ({ os: 'macos', arch: 'x64', kind: 'legacy-dmg' }),
-+    },
-     {
-         re: new RegExp(`^MusicFree-${VERSION_GROUP}-linux-(amd64|arm64)\\.(deb|rpm)$`),
-         to: m => ({ os: 'linux', arch: m[2] === 'amd64' ? 'x64' : 'arm64', kind: m[3] }),
-@@ -164,6 +168,7 @@ export const REQUIRED_STABLE = {
-         'windows-x64-legacy-portable',
-         'macos-x64-dmg',
-         'macos-arm64-dmg',
-+        'macos-x64-legacy-dmg',
-         'linux-x64-deb',
-         'linux-x64-rpm',
-         'linux-arm64-deb',
+@@ -0,0 +1,64 @@
++/** basePath 选目录：外部私有目录能写 MMKV 才用，否则退到内部文件目录（#740） */
++
++const EXTERNAL = '/storage/emulated/0/Android/data/app/files';
++const DOCUMENT = '/data/user/0/app/files';
++
++function loadBasePath(options: {
++    os?: string;
++    external?: string | null;
++    setFails?: boolean;
++}): { basePath: string; createMMKV: jest.Mock; set: jest.Mock } {
++    const set = jest.fn(() => {
++        if (options.setFails) {
++            throw new Error('MMKV.set(...): Failed to set value for key "ok"!');
++        }
++    });
++    const createMMKV = jest.fn(() => ({ set }));
++    let basePath = '';
++    jest.isolateModules(() => {
++        jest.doMock('@dr.pogodin/react-native-fs', () => ({
++            DocumentDirectoryPath: DOCUMENT,
++            ExternalDirectoryPath: options.external,
++        }));
++        jest.doMock('react-native-mmkv', () => ({ createMMKV }));
++        jest.doMock('@/infra/device', () => ({ os: options.os ?? 'android' }));
++        ({ basePath } = require('./paths'));
++    });
++    return { basePath, createMMKV, set };
++}
++
++describe('basePath', () => {
++    it('外部私有目录可写时沿用它（与 0.x 同路径）', () => {
++        const { basePath, createMMKV, set } = loadBasePath({
++            external: EXTERNAL,
++        });
++        expect(basePath).toBe(EXTERNAL);
++        // 空键会被原生 MMKV 拒绝，可写的设备也会误退到内部目录
++        expect(set).toHaveBeenCalledWith('ok', true);
++        expect(createMMKV).toHaveBeenCalledWith({
++            id: 'App.storageProbe',
++            path: `${EXTERNAL}/mmkv`,
++        });
++    });
++
++    it('外部目录写不进 MMKV 时退到内部文件目录', () => {
++        expect(
++            loadBasePath({ external: EXTERNAL, setFails: true }).basePath,
++        ).toBe(DOCUMENT);
++    });
++
++    it('外部目录不可用（为 null）时退到内部文件目录，不建探针', () => {
++        const { basePath, createMMKV } = loadBasePath({ external: null });
++        expect(basePath).toBe(DOCUMENT);
++        expect(createMMKV).not.toHaveBeenCalled();
++    });
++
++    it('iOS 走文档目录，不建探针', () => {
++        const { basePath, createMMKV } = loadBasePath({
++            os: 'ios',
++            external: EXTERNAL,
++        });
++        expect(basePath).toBe(DOCUMENT);
++        expect(createMMKV).not.toHaveBeenCalled();
++    });
++});
 ```
 
-**File**: `scripts/release/build-version-manifest.mjs` (modified, +66/-18)
+**File**: `src/infra/paths.ts` (modified, +28/-2)
 ```diff
-@@ -12,6 +12,8 @@ import { pathToFileURL } from 'node:url';
- const MAX_VERSION_LENGTH = 64;
- const MAX_CHANGELOG_LINES = 30;
- const MAX_CHANGELOG_LINE_LENGTH = 200;
-+// 同样的内容英文约为中文的两倍长；changeLogEn 只有新版 App 读，单条上限单独放宽
-+const MAX_CHANGELOG_EN_LINE_LENGTH = 400;
- const MAX_DOWNLOAD_URLS = 5;
- const MAX_URL_LENGTH = 2048;
- export const EXIT_NOT_NEWER = 3;
-@@ -25,9 +27,18 @@ const SECTION_TAGS = new Map([
-     ['移除', '移除'],
-     ['安全', '安全'],
-     ['弃用', '弃用'],
-+    ['破坏性变更', '破坏性变更'],
-+]);
-+// 中英双语 changelog：中文小节之后的英文小节是同一批条目的译文。中文清单不收它们，英文清单只收它们
-+const ENGLISH_SECTION_TAGS = new Map([
-+    ['Added', 'New'],
-+    ['Changed', 'Improved'],
-+    ['Fixed', 'Fixed'],
-+    ['Removed', 'Removed'],
-+    ['Security', 'Security'],
-+    ['Deprecated', 'Deprecated'],
-+    ['Breaking Changes', 'Breaking'],
- ]);
--// 桌面版 CHANGELOG 中英双语：中文小节之后的英文小节是同一批条目的译文，不重复收
--const ENGLISH_SECTIONS = new Set(['Added', 'Changed', 'Deprecated', 'Fixed', 'Removed', 'Security']);
+@@ -1,18 +1,44 @@
+ /**
+  * app 私有文件路径布局
+  * basePath = app 私有外部根目录（Android 外部私有目录 / iOS 文档目录）：免权限、文件管理器可见、= legacy 原路径
++ * （Android 外部私有目录不可写时退到内部文件目录，见 basePath）
+  * 持久化 MMKV、插件源码、下载等「用户可见 / 需升级延续」的文件都挂在此根下
+  */
+ import {
+     DocumentDirectoryPath,
+     ExternalDirectoryPath,
+ } from '@dr.pogodin/react-native-fs';
++import { createMMKV } from 'react-native-mmkv';
  
- class InputError extends Error {}
+ import { os } from '@/infra/device';
  
-@@ -91,24 +102,42 @@ function plainText(line) {
- }
- 
- /** 按 UTF-16 码元截断（与 App 的 slice 口径一致），不切开代理对 */
--function truncate(line) {
--    if (line.length <= MAX_CHANGELOG_LINE_LENGTH) {
-+function truncate(line, max) {
-+    if (line.length <= max) {
-         return line;
-     }
--    let end = MAX_CHANGELOG_LINE_LENGTH - 1;
-+    let end = max - 1;
-     const code = line.charCodeAt(end - 1);
-     if (code >= 0xd800 && code <= 0xdbff) {
-         end -= 1;
-     }
-     return `${line.slice(0, end)}…`;
- }
- 
--/** 更新说明 → changeLog：顶层列表项（含续行），按所在小节加【新增】等前缀，跳过代码块与中文之后的英文译文小节 */
--export function changeLogFromNotes(notes) {
-+/** 加小节前缀：中文【修复】，英文 [Fixed]；正文已以该词开头时不重复加 */
-+function withTag(tag, text, english) {
-+    if (!tag) {
-+        return text;
+-/** ExternalDirectoryPath 在 iOS 为空串，故 iOS 走文档目录 */
++/**
++ * 外部私有目录能否放 MMKV：部分模拟器（如雷电）上它可能为 null 或无法 mmap，
++ * MMKV 照样建出实例、写入时才抛错，启动装配随之中断（#740）。故先建个探针写一次
++ */
++function canStoreIn(dir: string | null | undefined): dir is string {
++    if (!dir) {
++        return false;
 +    }
-+    if (english) {
-+        // 按词判断：「Fixed …」不重复加，「Newly …」仍要加 [New]（tag 都是字母，无需转义）
-+        return new RegExp(`^${tag}\\b`, 'i').test(text) ? text : `[${tag}] ${text}`;
++    try {
++        createMMKV({ id: 'App.storageProbe', path: `${dir}/mmkv` }).set(
++            'ok',
++            true,
++        );
++        return true;
++    } catch {
++        return false;
 +    }
-+    return text.startsWith(tag) ? text : `【${tag}】${text}`;
 +}
 +
 +/**
-+ * 更新说明 → 清单条目：顶层列表项（含续行），跳过代码块
-+ * - lang 'zh'（changeLog）：按所在小节加【新增】等前缀，跳过中文之后的英文译文小节；没有中文小节时照收（无前缀）
-+ * - lang 'en'（changeLogEn）：只收英文小节（Added / Fixed …），加 [New] 等前缀；没有英文小节时为空
++ * ExternalDirectoryPath 在 iOS 为空串，故 iOS 走文档目录；
++ * Android 外部私有目录不可写时退到内部文件目录（文件管理器看不到，但 App 能用）
 + */
-+export function changeLogFromNotes(notes, lang = 'zh') {
-+    const english = lang === 'en';
-     const items = [];
-     let tag = '';
-     let seenChinese = false;
--    let skip = false;
-+    // 英文清单在遇到英文小节之前一律不收
-+    let skip = english;
-     /** 当前小节标题的级别；更深的子标题（如 #### Windows）沿用小节的前缀与跳过状态 */
-     let sectionLevel = 0;
-     let fence = null;
-@@ -117,11 +146,12 @@ export function changeLogFromNotes(notes) {
-         if (current && !skip) {
-             const text = plainText(current.text);
-             if (text) {
--                const prefixed =
--                    current.tag && !text.startsWith(current.tag)
--                        ? `【${current.tag}】${text}`
--                        : text;
--                items.push(truncate(prefixed));
-+                items.push(
-+                    truncate(
-+                        withTag(current.tag, text, english),
-+                        english ? MAX_CHANGELOG_EN_LINE_LENGTH : MAX_CHANGELOG_LINE_LENGTH,
-+                    ),
-+                );
-             }
-         }
-         current = null;
-@@ -153,10 +183,17 @@ export function changeLogFromNotes(notes) {
-                 continue;
-             }
-             const title = plainText(heading[2]);
--            tag = SECTION_TAGS.get(title) ?? '';
--            seenChinese ||= Boolean(tag);
--            skip = seenChinese && ENGLISH_SECTIONS.has(title);
--            sectionLevel = tag || skip ? level : 0;
-+            const chineseTag = SECTION_TAGS.get(title) ?? '';
-+            const englishTag = ENGLISH_SECTION_TAGS.get(title) ?? '';
-+            seenChinese ||= Boolean(chineseTag);
-+            if (english) {
-+                tag = englishTag;
-+                skip = !englishTag;
-+            } else {
-+                tag = chineseTag;
-+                skip = seenChinese && Boolean(englishTag);
-+            }
-+            sectionLevel = chineseTag || englishTag ? level : 0;
-             continue;
-         }
-         const item = raw.match(/^(?:[-*+]|\d+[.)])\s+(.+)$/);
-@@ -255,7 +292,8 @@ function main() {
-         );
-         process.exit(EXIT_NOT_NEWER);
-     }
--    const allItems = changeLogFromNotes(readFileSync(args.notes, 'utf8'));
-+    const notes = readFileSync(args.notes, 'utf8');
-+    const allItems = changeLogFromNotes(notes);
-     if (allItems.length === 0) {
-         throw new InputError('更新说明里没有可用的列表项');
-     }
-@@ -264,9 +302,19 @@ function main() {
-             `更新说明共 ${allItems.length} 条，清单只保留前 ${MAX_CHANGELOG_LINES} 条\n`,
-         );
-     }
-+    // 英文更新说明可选：没有英文小节就不写这个字段，App 回退显示 changeLog
-+    const englishItems = changeLogFromNotes(notes, 'en');
-+    if (englishItems.length > MAX_CHANGELOG_LINES) {
-+        process.stderr.write(
-+            `英文更新说明共 ${englishItems.length} 条，清单只保留前 ${MAX_CHANGELOG_LINES} 条\n`,
-+        );
-+    }
-     const manif
-```
-
-**File**: `scripts/release/prepare-release.mjs` (modified, +25/-5)
-```diff
-@@ -1,6 +1,7 @@
- #!/usr/bin/env node
- // 发布新版本：校验版本号，把 changelog 里 Unreleased 的内容归到新版本标题下。版本号由工作流用 npm version 改。
- // 用法：node scripts/release/prepare-release.mjs --version 1.0.2 --changelog changelog.md --package package.json --date 2026-12-05
-+// 正式版的 Unreleased 没有英文小节时只输出 ::warning::，不拦（App 对英文用户回退显示中文）。
- // 退出码：0 已改写 changelog；4 package.json 已是这个版本（上次已准备好，直接沿用）；1 输入不合法。
- // 两种标题写法都认，按仓库原有习惯改写：
- //   "## [Unreleased]"（手机版）：保留空的 Unreleased，在它下面插入 "## [1.0.2] - 日期"；
-@@ -30,6 +31,23 @@ export function hasSection(text, version) {
-     });
- }
+ export const basePath =
+-    os === 'ios' ? DocumentDirectoryPath : ExternalDirectoryPath;
++    os !== 'ios' && canStoreIn(ExternalDirectoryPath)
++        ? ExternalDirectoryPath
++        : DocumentDirectoryPath;
  
-+/** Unreleased 小节在行数组里的范围：标题行 start（没有为 -1），正文到 end（不含）为止 */
-+function unreleasedRange(lines) {
-+    const start = lines.findIndex(line => UNRELEASED.test(line.replace(/\r$/, '')));
-+    let end = start + 1;
-+    while (start !== -1 && end < lines.length && !lines[end].startsWith('## ')) {
-+        end += 1;
-+    }
-+    return { start, end };
-+}
-+
-+/** Unreleased 里有没有英文条目（与 build-version-manifest.mjs 的 changeLogEn 同一口径）；没有 Unreleased 时为 false */
-+export function hasEnglishEntries(text) {
-+    const lines = text.split('\n');
-+    const { start, end } = unreleasedRange(lines);
-+    return start !== -1 && changeLogFromNotes(lines.slice(start + 1, end).join('\n'), 'en').length > 0;
-+}
-+
  /**
-  * 把 Unreleased 的内容归到新版本下，返回新的 changelog 文本。
-  * 正式版要求 Unreleased 至少有一条能写进更新清单的条目（与 build-version-manifest.mjs 同一口径）；
-@@ -40,17 +58,13 @@ export function releaseChangelog(text, version, date) {
-         throw new InputError(`changelog 已有 ${version} 的小节`);
-     }
-     const lines = text.split('\n');
--    const start = lines.findIndex(line => UNRELEASED.test(line.replace(/\r$/, '')));
-+    const { start, end } = unreleasedRange(lines);
-     if (start === -1) {
-         if (isPrereleaseVersion(version)) {
-             return text;
-         }
-         throw new InputError('changelog 里没有 "## [Unreleased]" 或 "## Unreleased" 标题');
-     }
--    let end = start + 1;
--    while (end < lines.length && !lines[end].startsWith('## ')) {
--        end += 1;
--    }
-     if (changeLogFromNotes(lines.slice(start + 1, end).join('\n')).length === 0) {
-         if (isPrereleaseVersion(version)) {
-             return text;
-@@ -101,6 +115,12 @@ function run(args) {
-         return EXIT_ALREADY_PREPARED;
-     }
-     writeFileSync(args.changelog, releaseChangelog(changelog, version, args.date));
-+    // 英文更新说明可选：缺了只提示，App 对英文用户回退显示中文
-+    if (!isPrereleaseVersion(version) && !hasEnglishEntries(changelog)) {
-+        process.stdout.write(
-+            '::warning::changelog 的 Unreleased 没有英文条目（Added / Changed / Fixed …），英文界面的用户将看到中文更新说明\n',
-+        );
-+    }
-     return 0;
- }
- 
-```
-
-**File**: `scripts/release/test/build-latest-manifest.test.mjs` (modified, +9/-2)
-```diff
-@@ -110,6 +110,7 @@ test('classifyAsset 覆盖契约表的全部手机版与桌面版文件名', ()
-         ['desktop', `MusicFree-${v}-win32-x64-legacy-portable.zip`, 'windows', 'x64', 'legacy-portable'],
-         ['desktop', `MusicFree-${v}-darwin-x64.dmg`, 'macos', 'x64', 'dmg'],
-         ['desktop', `MusicFree-${v}-darwin-arm64.dmg`, 'macos', 'arm64', 'dmg'],
-+        ['desktop', `MusicFree-${v}-darwin-x64-legacy.dmg`, 'macos', 'x64', 'legacy-dmg'],
-         ['desktop', `MusicFree-${v}-linux-amd64.deb`, 'linux', 'x64', 'deb'],
-         ['desktop', `MusicFree-${v}-linux-arm64.deb`, 'linux', 'arm64', 'deb'],
-         ['desktop', `MusicFree-${v}-linux-amd64.rpm`, 'linux', 'x64', 'rpm'],
-@@ -130,6 +131,7 @@ test('classifyAsset：契约外的附件返回 null，扩展名与种类不配
-         ['desktop', 'MusicFree-1.0.0-win32-x64-setup.zip'],
-         ['desktop', 'MusicFree-1.0.0-win32-x64-portable.exe'],
-         ['desktop', 'MusicFree-1.0.0-darwin-arm64.zip'],
-+        ['desktop', 'MusicFree-1.0.0-darwin-arm64-legacy.dmg'],
-     ]) {
-         assert.equal(classifyAsset(product, name, '1.0.0'), null, name);
-     }
-@@ -258,20 +260,25 @@ test('buildRelease：正式版缺任何一种安装包都拒绝，预发布可
-             return `MusicFree-1.0.0-win32-x64-${k}.${k.endsWith('setup') ? 'exe' : 'zip'}`;
-         }
-         if (os === 'macos') {
--            return `MusicFree-1.0.0-darwin-${arch}.dmg`;
-+            return `MusicFree-1.0.0-darwin-${arch}${k === 'legacy-dmg' ? '-legacy' : ''}.dmg`;
-         }
-         return `MusicFree-1.0.0-linux-${arch === 'x64' ? 'amd64' : arch}.${k}`;
-     });
-     const desktop = release({ assets: desktopNames.map(n => asset(n)) });
-     assert.equal(
-         buildRelease({ product: 'desktop', release: desktop, digests: digestsFor(desktop), dlBase: DL }).files.length,
--        10,
-+        11,
-     );
-     const desktopMissing = release({ assets: desktopNames.slice(1).map(n => asset(n)) });
-     assert.throws(
-         () => buildRelease({ product: 'desktop', release: desktopMissing, digests: digestsFor(desktopMissing), dlBase: DL }),
-         /windows-x64-setup/,
-     );
-+    const noMacLegacy = release({ assets: desktopNames.filter(n => !n.endsWith('-legacy.dmg')).map(n => asset(n)) });
-+    assert.throws(
-+        () => buildRelease({ product: 'desktop', release: noMacLegacy, digests: digestsFor(noMacLegacy), dlBase: DL }),
-+        /macos-x64-legacy-dmg/,
-+    );
- });
- 
- test('parsePrevious：不存在给空清单，内容不合契约报错', () => {
+  * **默认**下载目录（app 私有根下的 download/）：免权限、卸载即删
 ```
 
 ---
 
-### Incident Patch 2: `6c7a5294` (2026-12-06)
-**Commit Message**: fix: 修复同时开始的歌词行显示 (#735)
-
-* fix(musicDetail): 同时开始、未填 end 的歌词行也能高亮
-
-* fix(lyric): 同时开始的背景行挂在对应主行下面，而不是上一句
-
----------
+### Incident Patch 3: `dea690cf` (2026-12-07)
+**Commit Message**: fix(lyric): 结构化歌词的纯文本顶层译文 / 音译里，空行也占一行 (#739)
 
 Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
-**File**: `src/core/lyric/structured.backgroundOrder.test.ts` (added, +116/-0)
+**File**: `changelog.md` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,116 @@
-+/**
-+ * 背景行与主行同时开始时的先后：数组顺序不承载信息，归一后主行在前、背景行在后，
-+ * 背景行才会挂在同时开始的主行下面，而不是上一句下面
-+ */
-+import { findActiveLine } from './parser';
-+import { normalizeRawLyric, parseRawLyric } from './structured';
+@@ -10,6 +10,10 @@
+ 
+ - 更新说明在条目左侧显示分类标签，条目间距也加大了。
+ 
++### 修复
 +
-+/** 归一后各行的 [start, 原文, 是否背景行] */
-+function order(lines: unknown[]) {
-+    return normalizeRawLyric({ lines }).lines?.map(line => [
-+        line.start,
-+        line.original,
-+        line.isBackground === true,
-+    ]);
-+}
++- 修复移动端逐字歌词中无时间戳的译文或音译遇到空行时错位的问题。
 +
-+describe('同 start 的主行排在背景行前面', () => {
-+    it('背景行在数组里排在主行前面：归一后挪到主行后面', () => {
-+        expect(
-+            order([
-+                { start: 1000, original: '上一句' },
-+                { start: 2000, original: '和声', isBackground: true },
-+                { start: 2000, original: '主唱' },
-+            ]),
-+        ).toEqual([
-+            [1000, '上一句', false],
-+            [2000, '主唱', false],
-+            [2000, '和声', true],
+ ### 开发者
+ 
+ - 补全类型前缀并去重，应用内说明不再带末尾 issue 号。
+```
+
+**File**: `src/core/lyric/structured.merge.test.ts` (modified, +38/-3)
+```diff
+@@ -275,18 +275,53 @@ describe('顶层带时间轴：按开始时刻最近匹配', () => {
+ });
+ 
+ describe('顶层是纯文本：按行序号逐行配', () => {
+-    it('第 k 个非空文本行配给第 k 个非背景结构化行，空行不占号', () => {
++    it('第 k 个文本行配给第 k 个非背景结构化行，空行也占号', () => {
+         const raw: RawLyric = {
+             translation: '甲\n\n乙\n丙',
+             lines: [
+                 line(1000, 'a'),
+                 line(1500, '(bg)', { isBackground: true }),
+                 line(2000, 'b'),
++                line(3000, 'c'),
+             ],
+         };
+ 
+-        // 背景行跳过；多出来的「丙」没有行可配
+-        expect(column(raw, 'translation')).toEqual(['甲', undefined, '乙']);
++        // 背景行跳过；空行让 b 没有译文；多出来的「丙」没有行可配
++        expect(column(raw, 'translation')).toEqual([
++            '甲',
++            undefined,
++            undefined,
++            '乙',
 +        ]);
 +    });
 +
-+    it('主行之间、背景行之间保持插件给的先后', () => {
-+        expect(
-+            order([
-+                { start: 2000, original: '和1', isBackground: true },
-+                { start: 2000, original: '甲' },
-+                { start: 2000, original: '和2', isBackground: true },
-+                { start: 2000, original: '乙' },
-+                { start: 1000, original: '前' },
-+            ]),
-+        ).toEqual([
-+            [1000, '前', false],
-+            [2000, '甲', false],
-+            [2000, '乙', false],
-+            [2000, '和1', true],
-+            [2000, '和2', true],
-+        ]);
-+    });
-+
-+    it('start 不同时仍只按 start 排：更早的背景行不会被挪到更晚的主行后面', () => {
-+        expect(
-+            order([
-+                { start: 2000, original: '主' },
-+                { start: 1500, original: '和', isBackground: true },
-+                { start: 1000, original: '前' },
-+            ]),
-+        ).toEqual([
-+            [1000, '前', false],
-+            [1500, '和', true],
-+            [2000, '主', false],
-+        ]);
-+    });
-+
-+    it('isBackground 不是 true（非布尔、字符串）：按主行处理，不影响排序', () => {
-+        expect(
-+            order([
-+                { start: 2000, original: '甲', isBackground: 'yes' },
-+                { start: 2000, original: '和', isBackground: true },
-+                { start: 2000, original: '乙', isBackground: 1 },
-+            ]),
-+        ).toEqual([
-+            [2000, '甲', false],
-+            [2000, '乙', false],
-+            [2000, '和', true],
-+        ]);
-+    });
-+
-+    it('已归一的对象（缓存读回）再归一一次：旧顺序被纠正，结果稳定', () => {
-+        const cachedInOldOrder = {
++    it('插件按行拼接、没有译文的行留空：逐行对上，首尾空行不算', () => {
++        const raw: RawLyric = {
++            translation: ['', '乙', '', '丁'].join('\n'),
 +            lines: [
-+                { start: 1000, original: '上一句' },
-+                { start: 2000, original: '和声', isBackground: true },
-+                { start: 2000, original: '主唱' },
++                line(1000, 'a'),
++                line(2000, 'b'),
++                line(3000, 'c'),
++                line(4000, 'd'),
 +            ],
 +        };
-+        const once = normalizeRawLyric(cachedInOldOrder);
-+        expect(once.lines?.map(line => line.original)).toEqual([
-+            '上一句',
-+            '主唱',
-+            '和声',
-+        ]);
-+        expect(normalizeRawLyric(once)).toEqual(once);
-+    });
 +
-+    it('当前行仍是同 start 里排在最后的主行，背景行不抢当前行', () => {
-+        const { lines } = parseRawLyric({
-+            lines: [
-+                { start: 1000, original: '上一句' },
-+                { start: 2000, original: '和声', isBackground: true },
-+                { start: 2000, original: '甲' },
-+                { start: 2000, original: '乙' },
-+                { start: 3000, original: '下一句' },
-+            ],
-+        });
-+        expect(lines.map(line => line.text)).toEqual([
-+            '上一句',
-+            '甲',
++        // 整段先去掉首尾空白：开头的空行不占号，与桌面端一致
++        expect(column(raw, 'translation')).toEqual([
 +            '乙',
-+            '和声',
-+            '下一句',
++            undefined,
++            '丁',
++            undefined,
 +        ]);
-+        expect(findActiveLine(lines, 2.5).line?.text).toBe('乙');
-+        expect(findActiveLine(lines, 2.5, 1).line?.text).toBe('乙');
-+        expect(findActiveLine(lines, 2.5, 3).line?.text).toBe('乙');
-+    });
-+});
-```
-
-**File**: `src/core/lyric/structured.mergeScale.test.ts` (modified, +6/-1)
-```diff
-@@ -12,7 +12,12 @@ function referenceMatch(
-     lines: RawLyricLine[],
-     topLevel: string,
- ): (string | undefined)[] {
--    const sorted = [...lines].sort((a, b) => a.start - b.start);
-+    // 与归一一致：按 start 排，同 start 时主行在背景行前面
-+    const sorted = [...lines].sort(
-+        (a, b) =>
-+            a.start - b.start ||
-+            (a.isBackground ? 1 : 0) - (b.isBackground ? 1 : 0),
-+    );
-     const targets = sorted
-         .map((line, index) => ({ index, line }))
-         .filter(target => !target.line.isBackground);
-```
-
-**File**: `src/core/lyric/structured/validation.ts` (modified, +9/-2)
-```diff
-@@ -106,8 +106,15 @@ function validateLineItems(value: unknown): RawLyricLine[] | undefined {
-             delete line.isBackground;
-         }
-     }
--    // 引擎的 sort 是稳定的：start 相同的行（对唱、叠句）保持插件给的先后
--    return lines.sort((a, b) => a.start - b.start);
-+    // start 相同时主行排在背景行前面：数组顺序不承载信息，背景行要挂在同时开始的主行下面显示，
-+    // 而不是挂到上一句。同 start 有多条主行时挂在最后一条（即当前行）下面。
-+    // 引擎的 sort 是稳定的：同 start 的主行之间、背景行之间保持插件给的先后。
-+    // isBackground 经 validateLine 归一后只会是 true 或缺省
-+    return lines.sort(
-+        (a, b) =>
-+            a.start - b.start ||
-+            (a.isBackground ? 1 : 0) - (b.isBackground ? 1 : 0),
-+    );
- }
- 
- /**
-```
-
-**File**: `src/pages/musicDetail/lib/lyricTiming.sameStart.test.ts` (added, +150/-0)
-```diff
-@@ -0,0 +1,150 @@
-+/**
-+ * 同一时刻开始的行（对唱、叠句、与主行同起的背景人声）：
-+ * 前一条不填 end 时，上界要取后面第一条「开始得更晚」的主行，而不是紧挨着的同 start 行
-+ */
-+import {
-+    linePhase,
-+    nextMainTime,
-+    OPEN_END,
-+    planClockedWindow,
-+    resolveLineSpan,
-+    resolveSegmentEnds,
-+} from './lyricTiming';
-+
-+import type { LyricLine } from '@/types';
-+
-+function main(time: number, extra?: Partial<LyricLine>): LyricLine {
-+    return { time, text: `主${time}`, ...extra };
-+}
-+
-+function background(time: number, extra?: Partial<LyricLine>): LyricLine {
-+    return { time, text: `和${time}`, isBackground: true, ...extra };
-+}
-+
-+describe('nextMainTime：跳过同时开始的主行', () => {
-+    it('取第一条开始得更晚的主行', () => {
-+        const lines = [main(5), main(5), main(5), main(11)];
-+        expect(nextMainTime(lines, 0)).toBe(11);
-+        expect(nextMainTime(lines, 1)).toBe(11);
-+        expect(nextMainTime(lines, 2)).toBe(11);
 +    });
 +
-+    it('背景行后面紧跟同 start 的主行：同样跳过', () => {
-+        const lines = [background(17), main(17), main(23)];
-+        expect(nextMainTime(lines, 0)).toBe(23);
-+    });
++    it('中间的空行占号、CRLF 换行同样切分', () => {
++        const raw: RawLyric = {
++            translation: '甲\r\n\r\n丙',
++            lines: [line(1000, 'a'), line(2000, 'b'), line(3000, 'c')],
++        };
 +
-+    it('同 start 的行排到曲末：与末行一样没有上界', () => {
-+        expect(nextMainTime([main(5), main(5)], 0)).toBeUndefined();
-+        expect(
-+            nextMainTime([main(5), background(6), main(5)], 0),
-+        ).toBeUndefined();
-+    });
-+
-+    it('扫描窗口内只有同 start 的主行：回退到本行开始，不变成没有上界', () => {
-+        const lines = [...Array.from({ length: 40 }, () => main(5)), main(9)];
-+        expect(nextMainTime(lines, 0)).toBe(5);
-+        // 窗口内全是背景行（没见到同 start 的主行）：仍按原口径返回 undefined
-+        expect(
-+            nextMainTime(
-+                [
-+                    main(5),
-+                    ...Array.from({ length: 40 }, () => background(5)),
-+                    main(9),
-+                ],
-+                0,
-+            ),
-+        ).toBeUndefined();
-+        // 离更晚的那行在窗口内时照常取到
-+        expect(nextMainTime(lines, 30)).toBe(9);
-+    });
-+
-+    it('未排序输入里更早开始的主行：跳过，不算同时开始', () => {
-+        expect(nextMainTime([main(5), main(4), main(11)], 0)).toBe(11);
-+        expect(
-+            resolveLineSpan([main(5, { end: 6 }), main(4), main(11)], 0)
-+                ?.liveEnd,
-+        ).toBe(11);
-+    });
-+
-+    it('本行时间不可用：不抛错', () => {
-+        expect(
-+            nextMainTime([{ time: 'x' } as unknown as LyricLine, main(1)], 0),
-+        ).toBeUndefined();
-+        expect(nextMainTime([main(1)], 3)).toBeUndefined();
-+    });
-+});
-+
-+describe('resolveLineSpan：同 start、不填 end 的行能亮', () => {
-+    it('两条主行同时开始：前一条唱到下一条更晚的主行开始', () => {
-+        const lines = [main(5), main(5), main(11)];
-+        expect(resolveLineSpan(lines, 0)).toEqual({
-+            start: 5,
-+            liveEnd: 11,
-+            textEnd: 11,
-+        });
-+        expect(resolveLineSpan(lines, 1)).toEqual({
-+            start: 5,
-+            liveEnd: 11,
-+            textEnd: 11,
-+        });
-+        const span = resolveLineSpan(lines, 0);
-+        expect(span && linePhase(5, span.start, span.liveEnd)).toBe(1);
-+        expect(span && linePhase(10.9, span.start, span.liveEnd)).toBe(1);
-+        expect(span && linePhase(11, span.start, span.liveEnd)).toBe(2);
-+    });
-+
-+    it('背景行与主行同时开始：背景行唱到下一条更晚的主行开始', () => {
-+        const lines = [main(11), background(17), main(17), main(23)];
-+        expect(resolveLineSpan(lines, 1)).toEqual({
-+            start: 17,
-+            liveEnd: 23,
-+            textEnd: 23,
-+        });
-+    });
-+
-+    it('曲末两条主行同时开始：两条都没有上界，前一条也会亮', () => {
-+        const lines = [main(1), main(5), main(5)];
-+        expect(resolveLineSpan(lines, 1)?.liveEnd).toBe(OPEN_END);
-+        expect(resolveLineSpan(lines, 2)?.liveEnd).toBe(OPEN_END);
-+    });
-+
-+    it('逐字片段的末段结束在下一条更晚的主行开始，而不是与行首重合', () => {
-+        const lines = [main(5), main(5), main(11)];
-+        const span = resolveLineSpan(lines, 0);
-+        const ends = resolveSegmentEnds(
-+            [
-+                { time: 5, text: '甲' },
-+                { time: 6, text: '唱' },
-+            ],
-+            span?.textEnd,
-+        );
-+        expect(ends).toEqual([6, 11]);
-+    });
-+
-+    it('同 start 的前一条自己给了 end：只亮到自身结束，不被延长', () => {
-+        // 后面还有更晚的主行
-+        expect(
-+            resolveLineSpan([main(5, { end: 6 }), main(5), main(11)], 0),
-+        ).toEqual({ start: 5, liveEnd: 6, textEnd: 6 });
-+        // 同 start 的两条在曲末
-+        expect(
-+            resolveLineSpan([main(1), main(5, { end: 6 }), main(5)], 1),
-+        ).toEqual({ start: 5, liveEnd: 6, textEnd: 6 });
-+        // 同 start 里排在最后的那条（当前行）照旧：亮到下一行开始，被叠上时按自身与下一行取晚者
-+        expect(
-+            resolveLineSpan([main(5), main(5, { end: 8 }), main(11)], 1),
-+        ).toEqual({ start: 5, liveEnd: 11, textEnd: 8 });
-+        expect(
-+            resolveLineSpan([main(5), main(5, { end: 13 }), main(11)], 1)
-+                ?.liveEnd,
-+        ).toBe(13);
-+    });
-+
-+    it('时钟窗口里同 start 的前一条也拿到正确的上界', () => {
-+        const lines = [main(1, { end: 4 }), main(5), main(5), main(11)];
-+        const window = planClockedWindow(lines, 2, false);
-+        expect(window.lines[1
-```
-
-**File**: `src/pages/musicDetail/lib/lyricTiming.ts` (modified, +49/-8)
-```diff
-@@ -44,7 +44,7 @@ const OPEN_END = Number.MAX_SAFE_INTEGER;
- const WINDOW_BEFORE = 3;
- const WINDOW_AFTER = 4;
- 
--/** 往后找下一条主行最多看几行：中间夹的都是背景行，正常不过一两条 */
-+/** 往后找下一条主行最多看几行：中间夹的是背景行或同时开始的主行，正常不过一两条 */
- const NEXT_MAIN_SCAN = 16;
- 
- /** 单段文本的片段数上限，与数据层的校验一致；超过的不逐字渲染 */
-@@ -74,26 +74,64 @@ function isStructuredLyric(lines: readonly LyricLine[]): boolean {
-     );
- }
- 
--/** 第 index 行之后最近一条主行的开始时刻；有限步内找不到返回 undefined */
-+/** 第 index 行之后、开始得比它晚的最近一条主行的开始时刻（规则见 scanNextMain） */
- function nextMainTime(
-     lines: readonly LyricLine[],
-     index: number,
- ): number | undefined {
-+    return scanNextMain(lines, index).time;
-+}
-+
-+/**
-+ * 从第 index 行往后找开始得比它晚的最近一条主行，顺带报告途中是否见到与本行同时开始的主行（sameStart）
-+ *
-+ * 同时开始的主行（对唱、叠句）要跳过：拿它当上界，这一行一到点就算唱完，永远不亮。
-+ * time 的取值：
-+ * - 找到更晚的主行：它的开始时刻；
-+ * - 一直扫到曲末都没有：undefined（与末行一样没有上界）；
-+ * - 扫描窗口在曲末之前就用完、窗口里见过同时开始的主行：本行的开始。没填 end 的本行因此到点即结束、
-+ *   不与别的行同亮，不会因为没看完就变成没有上界一直亮；
-+ * - 窗口里只有背景行，或遇到时间不可用的主行：undefined（原口径）
-+ * 更早开始的主行只会出现在未排序的输入里，直接跳过、不算同时开始
-+ */
-+function scanNextMain(
-+    lines: readonly LyricLine[],
-+    index: number,
-+): { time: number | undefined; sameStart: boolean } {
-+    const start = lines[index]?.time;
-+    if (!isTime(start)) {
-+        return { time: undefined, sameStart: false };
-+    }
-+    let sawSameStart = false;
-     const stop = Math.min(lines.length, index + 1 + NEXT_MAIN_SCAN);
-     for (let i = index + 1; i < stop; i += 1) {
-         const line = lines[i];
--        if (line && !line.isBackground) {
--            return isTime(line.time) ? line.time : undefined;
-+        if (!line || line.isBackground) {
-+            continue;
-+        }
-+        if (!isTime(line.time)) {
-+            return { time: undefined, sameStart: sawSameStart };
-+        }
-+        if (line.time > start) {
-+            return { time: line.time, sameStart: sawSameStart };
-+        }
-+        if (line.time === start) {
-+            sawSameStart = true;
-         }
-     }
--    return undefined;
-+    return {
-+        time: sawSameStart && stop < lines.length ? start : undefined,
-+        sameStart: sawSameStart,
-+    };
- }
- 
- /**
-  * 一行的起止
-  *
-- * 主行：唱到下一条主行开始为止（与「当前行」的判定同一口径）；自身结束得更晚就以自身为准——
-- * 被下一行叠上去的那段时间里它还在唱。背景行：只看自身的结束时刻，没给就到下一条主行开始
-+ * 主行：唱到下一条更晚开始的主行为止；自身结束得更晚就以自身为准——被下一行叠上去的那段时间里它还在唱。
-+ * 后面紧跟着同时开始的主行时，它不是当前行（当前行是同 start 里排在最后的那条），
-+ * 没有「亮到下一行接替」这回事：给了结束就只亮到自身结束，没给才亮到下一条更晚开始的主行。
-+ * 背景行：只看自身的结束时刻，没给就到下一条更晚开始的主行
-  */
- function resolveLineSpan(
-     lines: readonly LyricLine[],
-@@ -105,11 +143,14 @@ function resolveLineSpan(
-     }
-     const start = line.time;
-     const ownEnd = isTime(line.end) && line.end >= start ? line.end : undefined;
--    const next = nextMainTime(lines, index);
-+    const { time: next, sameStart } = scanNextMain(lines, index);
-     const textEnd = ownEnd ?? next;
-     if (line.isBackground) {
-         return { start, liveEnd: textEnd ?? OPEN_END, textEnd };
-     }
-+    if (sameStart && ownEnd !== undefined) {
-+        return { start, liveEnd: ownEnd, textEnd };
-+    }
-     if (next === undefined) {
-         return { start, liveEnd: OPEN_END, textEnd };
-     }
-```
-
----
-
-### Incident Patch 3: `12ef7862` (2026-12-06)
-**Commit Message**: fix(lyric): 修复时间标签与逐字高亮边界问题
-
-**File**: `src/core/lyric/fileStore.cache.test.ts` (modified, +20/-0)
-```diff
-@@ -215,6 +215,26 @@ describe('淘汰：总字节数预算（64 MB）', () => {
-         expect(deleted).toEqual([1, 2]);
++        expect(column(raw, 'translation')).toEqual(['甲', undefined, '丙']);
      });
  
-+    it('单条自身就超过预算：只删它，不连累其他条目（哪怕它是最新的）', async () => {
-+        expect(
-+            await pruned([
-+                entry(1, 10 * MB),
-+                entry(2, 10 * MB),
-+                entry(3, 65 * MB),
-+            ]),
-+        ).toEqual([3]);
-+        mockUnlink.mockClear();
-+        // 夹在中间的超大条目不占预算：30 + 30 留下，再往旧的才超
-+        expect(
-+            await pruned([
-+                entry(1, 30 * MB),
-+                entry(2, 30 * MB),
-+                entry(3, 100 * MB),
-+                entry(4, 30 * MB),
-+            ]),
-+        ).toEqual([1, 3]);
-+    });
-+
-     it('大小读不到 / 不是正数的条目按 0 字节算，不会因此被删', async () => {
-         const deleted = await pruned([
-             entry(1, undefined),
+     it('顶层行数不够时，后面的行没有这个角色', () => {
 ```
 
-**File**: `src/core/lyric/fileStore.ts` (modified, +17/-5)
+**File**: `src/core/lyric/structured.mergeScale.test.ts` (modified, +7/-2)
 ```diff
-@@ -274,7 +274,8 @@ export async function pruneCustomLyricTemps(): Promise<void> {
- /**
-  * 淘汰超出上限的缓存条目，按 mtime 最旧优先；上限有两道，哪道先到按哪道
-  * - 条数：超过 CACHE_MAX_ENTRIES 时一次清到它的 CACHE_PRUNE_TARGET_RATIO，留出余量避免刚清完又超限
-- * - 字节：从最新的往旧的累加文件大小，加上某一条就超过 CACHE_MAX_BYTES 时，它和比它更旧的都删
-+ * - 字节：从最新的往旧的累加文件大小，加上某一条就超过 CACHE_MAX_BYTES 时，它和比它更旧的都删；
-+ *   单条自身就超过 CACHE_MAX_BYTES 的只删它自己、不参与累加
-  * 由 core/lyric 在启动时调一次即可：单次会话新增的条目远到不了上限
-  */
- export async function pruneLyricCache(): Promise<void> {
-@@ -287,11 +288,14 @@ export async function pruneLyricCache(): Promise<void> {
-         return;
-     }
-     // 必须先要求 isFile：RNFS 的 unlink 对目录是递归删除，名字碰巧匹配就会整棵删掉
--    const managed = entries.filter(
-+    const files = entries.filter(
-         entry =>
-             entry.isFile() &&
-             (TEXT_NAME.test(entry.name) || MARKER_NAME.test(entry.name)),
-     );
-+    // 单条自身就超过字节预算的单独挑出来删：留在下面的累加里，最新的一条超限会把整个目录都带走
-+    const oversized = files.filter(entry => sizeOf(entry) > CACHE_MAX_BYTES);
-+    const managed = files.filter(entry => sizeOf(entry) <= CACHE_MAX_BYTES);
-     // mtime 缺失的排最前优先淘汰：读不到时间的条目没有「热」的证据
-     managed.sort(
-         (a, b) => (a.mtime?.getTime() ?? 0) - (b.mtime?.getTime() ?? 0),
-@@ -303,21 +307,29 @@ export async function pruneLyricCache(): Promise<void> {
-     let keep = 0;
-     let bytes = 0;
-     while (keep < keepLimit) {
--        const size = managed[managed.length - 1 - keep]?.size;
--        bytes += typeof size === 'number' && size > 0 ? size : 0;
-+        bytes += sizeOf(managed[managed.length - 1 - keep]);
-         if (bytes > CACHE_MAX_BYTES) {
-             break;
-         }
-         keep += 1;
-     }
--    for (const entry of managed.slice(0, managed.length - keep)) {
-+    for (const entry of [
-+        ...managed.slice(0, managed.length - keep),
-+        ...oversized,
-+    ]) {
-         // 条目刚从 readDir 拿到，直接删不必再 exists 一次（省掉一半过桥调用）
-         await unlink(`${CACHE_DIR}/${entry.name}`).catch(() => undefined);
-     }
- }
+@@ -179,17 +179,22 @@ describe('顶层文本里的大段空白 / 空行 / 长数字：判别是否带
+         ]);
+     });
  
- // —— 内部 ——
++    // 空行占号：中间隔着空行的「乙」排到了第二行之后，没有行可配
+     it('一百万个空行', () => {
+         expect(translations(`甲${'\n'.repeat(1_000_000)}乙`)).toEqual([
+             '甲',
+-            '乙',
++            undefined,
+         ]);
+     });
  
-+/** 缓存条目的字节数；读不到、不是正数的按 0 算 */
-+function sizeOf(entry: { size: unknown } | undefined): number {
-+    const size = entry?.size;
-+    return typeof size === 'number' && size > 0 ? size : 0;
-+}
-+
- /** 读取结果，含义见 readStored */
- type ReadResult<T = LyricText> =
-     | { status: 'ok'; value: T }
-```
-
-**File**: `src/core/lyric/structured.mergeScale.test.ts` (modified, +2/-2)
-```diff
-@@ -188,10 +188,10 @@ describe('顶层文本里的大段空白 / 空行 / 长数字：判别是否带
+     it('一千行、每行一千个制表符', () => {
+         const blank = `${'\t'.repeat(1000)}\n`.repeat(1000);
+ 
+-        expect(translations(`${blank}甲\n${blank}乙`)).toEqual(['甲', '乙']);
++        // 开头的空白行随整段去首尾空白一起去掉，中间的占号
++        expect(translations(`${blank}甲\n${blank}乙`)).toEqual([
++            '甲',
++            undefined,
++        ]);
      });
  
      it('行首是没闭合的超长数字标签：不算时间标签，按纯文本配', () => {
--        // 20 万字：再长就超出整首的字数预算，配不进去了
-+        // 这一行本身超过单行字数上限，配不上；但仍按纯文本走，下一行照常按序号配
-         const unclosed = `[${'1'.repeat(200_000)}`;
- 
--        expect(translations(`${unclosed}\n乙`)).toEqual([unclosed, '乙']);
-+        expect(translations(`${unclosed}\n乙`)).toEqual([undefined, '乙']);
-     });
- 
-     it('每行都是「空白 + 没闭合的标签」', () => {
 ```
 
-**File**: `src/core/lyric/structured.topLevelLimits.test.ts` (added, +134/-0)
+**File**: `src/core/lyric/structured/topLevelMerge.ts` (modified, +8/-4)
 ```diff
-@@ -0,0 +1,134 @@
-+/**
-+ * 顶层译文 / 音译合进结构化行时的两道闸：
-+ * 判别「是否带时间标签」对行分隔符 U+2028 / U+2029 也是线性的；单行超过 1000 字的不合入
-+ */
-+import { parseRawLyric } from './structured';
-+
-+import type { RawLyric } from '@/types';
-+
-+/** U+2028 / U+2029：正则的多行模式把它们当行首，同时它们又算空白 */
-+const LINE_SEPARATOR = String.fromCharCode(0x2028);
-+const PARAGRAPH_SEPARATOR = String.fromCharCode(0x2029);
-+
-+const LINES = [
-+    { start: 0, original: 'a' },
-+    { start: 1000, original: 'b' },
-+    { start: 2000, original: 'c' },
-+];
-+
-+function column(raw: RawLyric, role: 'translation' | 'romanization') {
-+    return parseRawLyric(raw).lines.map(line => line[role]);
-+}
-+
-+describe('判别顶层文本是否带时间标签：行分隔符不引发平方级扫描', () => {
-+    it.each([
-+        ['U+2028', LINE_SEPARATOR],
-+        ['U+2029', PARAGRAPH_SEPARATOR],
-+    ])('8 万个 %s 夹在两个字之间：200 ms 内判完', (_name, separator) => {
-+        const translation = `甲${separator.repeat(80_000)}乙`;
-+
-+        const startedAt = performance.now();
-+        const translated = column({ lines: LINES, translation }, 'translation');
-+        const elapsed = performance.now() - startedAt;
-+
-+        expect(elapsed).toBeLessThan(200);
-+        // 没有 CR / LF，整段是一行纯文本；它超过单行字数上限，配不上
-+        expect(translated).toEqual([undefined, undefined, undefined]);
-+    });
-+
-+    it('判定口径不变：U+2028 / U+2029 之后的时间标签仍算「行首有标签」', () => {
-+        // 解析器只按 CR / LF 分行，这两份都解析不出带时间的行；
-+        // 但行分隔符后面跟着时间标签，本意是带时间轴，不按纯文本的行序号配
-+        for (const separator of [LINE_SEPARATOR, PARAGRAPH_SEPARATOR]) {
-+            expect(
-+                column(
-+                    {
-+                        lines: LINES,
-+                        translation: `甲${separator} [00:01.00]乙`,
-+                    },
-+                    'translation',
-+                ),
-+            ).toEqual([undefined, undefined, undefined]);
-+        }
-+    });
-+
-+    it('判定口径不变：标签不在行首、或标签没写对，仍是纯文本', () => {
-+        expect(
-+            column(
-+                { lines: LINES, translation: '甲 [00:01.00]\n[00:xx]乙\n丙' },
-+                'translation',
-+            ),
-+        ).toEqual(['甲 [00:01.00]', '[00:xx]乙', '丙']);
-+    });
-+
-+    it('判定口径不变：行首标签数值溢出，按带时间轴处理（一行都配不上）', () => {
-+        const overflow = `[${'9'.repeat(400)}:00.00]`;
-+
-+        expect(
-+            column(
-+                { lines: LINES, translation: `  ${overflow}甲\n乙` },
-+                'translation',
-+            ),
-+        ).toEqual([undefined, undefined, undefined]);
-+    });
-+});
-+
-+describe('顶层单行超过 1000 字：这一行配不上，其余照常', () => {
-+    const tooLong = '长'.repeat(1200);
-+    const longest = '满'.repeat(1000);
-+
-+    it('带时间轴：超长的那一行不合入，前后的行照配；正好 1000 字的合入', () => {
-+        expect(
-+            column(
-+                {
-+                    lines: LINES,
-+                    translation: `[00:00.00]甲\n[00:01.00]${tooLong}\n[00:02.00]${longest}`,
-+                },
-+                'translation',
-+            ),
-+        ).toEqual(['甲', undefined, longest]);
-+    });
-+
-+    it('纯文本：超长的那一行仍占它的行序号，后面的行不前移', () => {
-+        expect(
-+            column(
-+                { lines: LINES, romanization: `jia\n${tooLong}\n${longest}` },
-+                'romanization',
-+            ),
-+        ).toEqual(['jia', undefined, longest]);
-+    });
-+
-+    it.each([
-+        ['带时间轴', `[00:00.00]${tooLong}\n[00:01.00]乙\n[00:02.00]丙`],
-+        ['纯文本', `${tooLong}\n乙\n丙`],
-+    ])(
-+        '%s：超长的行不占整首的字数预算，也不让这一类停止合并',
-+        (_name, translation) => {
-+            // 原文占掉 298,799 字，整首预算（30 万）剩 1201 字：
-+            // 超长行（1200 字）要是记了账，后两行就只放得下一行
-+            const filler = Array.from({ length: 299 }, (_line, i) => ({
-+                start: 10_000 + i,
-+                original: '字'.repeat(i === 0 ? 796 : 1000),
-+            }));
-+
-+            const translated = column(
-+                { lines: [...LINES, ...filler], translation },
-+                'translation',
-+            );
-+
-+            expect(translated.slice(0, 3)).toEqual([undefined, '乙', '丙']);
-+            // 预算确实只剩这么多：再多一个字就放不下
-+            expect(
-+                column(
-+                    {
-+                        lines: [...LINES, ...filler],
-+                        translation: `${'满'.repeat(1000)}\n${'满'.repeat(
-+                            202,
-+                        )}`,
-+                    },
-+                    'translation',
-+                ).slice(0, 3),
-+            ).toEqual(['满'.repeat(1000), undefined, undefined]);
-+        },
-+    );
-+});
-```
-
-**File**: `src/core/lyric/structured/topLevelMerge.ts` (modified, +30/-7)
-```diff
-@@ -4,18 +4,29 @@
-  */
- import { decodeLyric } from '../parser';
+@@ -14,6 +14,8 @@ const TOP_LEVEL_MATCH_TOLERANCE_MS = 300;
  
-+import { MAX_TEXT_LENGTH } from './validation';
-+
- import type { CompanionRole } from '../types';
- import type { LyricLine, RawLyricLine } from '@/types';
+ /** 行分隔符：CR / LF，以及 U+2028 / U+2029（它们同样算一行的开头） */
+ const LINE_TERMINATOR = /[\r\n\u2028\u2029]/;
++/** 纯文本顶层按行切分用的换行，与桌面端一致 */
++const PLAIN_ROW_BREAK = /\r?\n/;
+ /** 一行开头的时间标签（只看写法，不管数值）；只用在切好的单行上，不带多行标志 */
+ const LEADING_TIME_TAG = /^\s*\[\d+:\d+(?::\d+)?(?:\.\d+)?\]/;
  
- /** 顶层带时间轴的译文 / 音译配到结构化行上时，两边开始时刻最多差这么多 */
- const TOP_LEVEL_MATCH_TOLERANCE_MS = 300;
- 
-+/** 行分隔符：CR / LF，以及 U+2028 / U+2029（它们同样算一行的开头） */
-+const LINE_TERMINATOR = /[\r\n\u2028\u2029]/;
-+/** 一行开头的时间标签（只看写法，不管数值）；只用在切好的单行上，不带多行标志 */
-+const LEADING_TIME_TAG = /^\s*\[\d+:\d+(?::\d+)?(?:\.\d+)?\]/;
-+
- /**
-- * 行首的时间标签（只看写法，不管数值）。顶层文本解析不出任何带时间的行、却有这种标签时，
-+ * 有没有哪一行以时间标签开头。顶层文本解析不出任何带时间的行、却有这种标签时，
-  * 说明标签的数值溢出了：这份文本本意是带时间轴的，不能当纯文本按行序号配
-- * 空白只匹配行内的（不跨行），每个行首最多扫一遍本行的前导空白，整体是线性的
-+ *
-+ * 先按行分隔符切开再逐行判，每个字符只看一遍。不能写成一条多行正则：
-+ * U+2028 / U+2029 既是行首又是空白，一长串这种字符会让每个行首都把后面的空白重扫一遍（平方级）
-  */
--const LEADING_TIME_TAG = /^[^\S\r\n]*\[\d+:\d+(?::\d+)?(?:\.\d+)?\]/m;
-+function hasLeadingTimeTag(text: string): boolean {
-+    return text.split(LINE_TERMINATOR).some(row => LEADING_TIME_TAG.test(row));
-+}
- 
- /**
-  * 把顶层的译文 / 音译字符串配到结构化行上（背景行不参与）
-@@ -27,6 +38,9 @@ const LEADING_TIME_TAG = /^[^\S\r\n]*\[\d+:\d+(?::\d+)?(?:\.\d+)?\]/m;
+@@ -33,7 +35,8 @@ function hasLeadingTimeTag(text: string): boolean {
+  *
+  * 顶层有时间轴：每个结构化行取开始时刻最接近的顶层行，差值不超过容差；一个顶层行最多用一次，
+  * 按差值从小到大贪心分配，差值相同时排在前面的结构化行先挑，配不上的行就没有这类文本。
+- * 顶层是纯文本：按行序号逐行配，与行级路径的纯文本配对规则一致
++ * 顶层是纯文本：按行序号逐行配。空行也占一个序号，对应的那一行没有这类文本——
++ * 插件把每行的译文按行拼起来、没有译文的留空，就能逐行对上。整段首尾的空行不算，规则与桌面端一致
+  *
   * 配进来的文字记在整首的字数预算上（budget.remaining，两类文本共用）：
   * 按分配的先后累计，遇到第一条放不下的，这一类就此停止合并。一行多时间戳会把同一句展开成很多行，
-  * 不设这道闸，一小段顶层文本就能被放大成几百万字
-+ *
-+ * 单行超过 MAX_TEXT_LENGTH 的顶层文本与行内文本同一个上限：这一行当作配不上，
-+ * 不占预算、也不让这一类停止合并
-  */
- function mergeTopLevelText(
-     lines: LyricLine[],
-@@ -55,26 +69,35 @@ function mergeTopLevelText(
-     const decoded = decodeLyric(topLevel);
+@@ -70,13 +73,14 @@ function mergeTopLevelText(
      // 没解析出带时间的行、行首也没有时间标签，才是纯文本；
      // 有标签而数值全部溢出的，本意是带时间轴，按下面的时间匹配走（结果是一行都配不上）
--    if (!decoded.timed && !LEADING_TIME_TAG.test(topLevel)) {
-+    if (!decoded.timed && !hasLeadingTimeTag(topLevel)) {
-         for (let ordinal = 0; ordinal < decoded.lines.length; ordinal += 1) {
+     if (!decoded.timed && !hasLeadingTimeTag(topLevel)) {
+-        for (let ordinal = 0; ordinal < decoded.lines.length; ordinal += 1) {
++        const rows = topLevel.trim().split(PLAIN_ROW_BREAK);
++        for (let ordinal = 0; ordinal < rows.length; ordinal += 1) {
              const target = targets[ordinal];
-             const text = decoded.lines[ordinal]?.text;
+-            const text = decoded.lines[ordinal]?.text;
++            const text = rows[ordinal]?.trim();
              if (!target) {
                  return;
              }
--            if (text && !assign(target.line, text)) {
-+            // 超长的一行照样占着它的行序号：对应的结构化行没有这类文本，后面的行不前移
-+            if (
-+                text &&
-+                text.length <= MAX_TEXT_LENGTH &&
-+                !assign(target.line, text)
-+            ) {
-                 return;
-             }
-         }
-         return;
-     }
-     // 顶层行按开始时刻（整数毫秒）归组：同一时刻的多行按原先后排队，用掉队头就往后挪。
--    // 不进队的：没解析出时间的（标签溢出）、时间超出安全整数的、只有时间戳没有文字的
-+    // 不进队的：没解析出时间的（标签溢出）、时间超出安全整数的、只有时间戳没有文字的、文字超长的
-     const queues = new Map<number, { texts: string[]; next: number }>();
-     let unused = 0;
-     for (const source of decoded.timed ? decoded.lines : []) {
-         const start = Math.round(source.time * 1000);
--        if (source.text === '' || !Number.isSafeInteger(start)) {
-+        if (
-+            source.text === '' ||
-+            source.text.length > MAX_TEXT_LENGTH ||
-+            !Number.isSafeInteger(start)
-+        ) {
-             continue;
-         }
-         const queue = queues.get(start);
-```
-
-**File**: `src/core/lyric/structured/validation.ts` (modified, +5/-1)
-```diff
-@@ -42,7 +42,10 @@ const MAX_TOTAL_SEGMENTS = 20_000;
-  * 空片段不留、也不占上面的预算，但扫它们同样花时间；这道闸封住「塞满空片段」的输入
-  */
- const MAX_SCANNED_SEGMENTS = 60_000;
--/** 单段文本的字数上限（UTF-16 码元）：超过即去掉这段文本。一句歌词到不了这么长 */
-+/**
-+ * 单段文本的字数上限（UTF-16 码元）：超过即去掉这段文本。一句歌词到不了这么长
-+ * 顶层译文 / 音译合进来的单行也按它拦（见 topLevelMerge）
-+ */
- const MAX_TEXT_LENGTH = 1000;
- /**
-  * 整首的字数总预算（三类文本合计）：行内文本超过即放弃 lines；
-@@ -341,6 +344,7 @@ function roundEnd(
- export {
-     asRecord,
-     COMPANION_ROLES,
-+    MAX_TEXT_LENGTH,
-     MAX_TOTAL_TEXT_LENGTH,
-     readField,
-     validateLines,
-```
-
-**File**: `src/pages/musicDetail/components/LyricLineView.tsx` (modified, +2/-2)
-```diff
-@@ -23,7 +23,7 @@ import Animated, {
- import { duration, easing, fontWeight, space } from '@/design';
- 
- import {
--    clampTime,
-+    lineClock,
-     linePhase,
-     resolveSegmentEnds,
-     segmentProgress,
-@@ -277,7 +277,7 @@ const ClockedLyricLineBase = memo(function ClockedLyricLineInner({
-         withTiming(phase.value === 2 ? 0 : 1, HIGHLIGHT_TIMING),
-     );
-     const lineTime = useDerivedValue(() =>
--        clampTime(clock.value, start, segmentsEnd),
-+        lineClock(clock.value, start, segmentsEnd),
-     );
- 
-     // 放大仍跟「是否当前行」走，与整行渲染一致；颜色改由时钟按本行起止驱动
-```
-
-**File**: `src/pages/musicDetail/lib/lyricTiming.test.ts` (modified, +56/-0)
-```diff
-@@ -1,6 +1,7 @@
- import {
-     clampTime,
-     isStructuredLyric,
-+    lineClock,
-     linePhase,
-     MAX_LINE_SEGMENTS,
-     MAX_WINDOW_SEGMENTS,
-@@ -314,3 +315,58 @@ describe('逐帧用的三个函数', () => {
-         expect(segmentProgress(1.1, 1, 1)).toBe(1);
-     });
- });
-+
-+describe('lineClock：片段读的行内时刻', () => {
-+    it('行开始前恒为 -1，开始后钳在 [start, segmentsEnd]，NaN 当作没开始', () => {
-+        expect(lineClock(0, 5, 8)).toBe(-1);
-+        expect(lineClock(4.99, 5, 8)).toBe(-1);
-+        expect(lineClock(NaN, 5, 8)).toBe(-1);
-+        expect(lineClock(5, 5, 8)).toBe(5);
-+        expect(lineClock(6, 5, 8)).toBe(6);
-+        expect(lineClock(99, 5, 8)).toBe(8);
-+    });
-+
-+    /** 时钟走到 clock 时，各片段的进度（与界面的算法一致） */
-+    function progressAt(
-+        clock: number,
-+        start: number,
-+        parts: LyricSegment[],
-+        textEnd: number | undefined,
-+    ): number[] {
-+        const ends = resolveSegmentEnds(parts, textEnd);
-+        const lineTime = lineClock(clock, start, Math.max(start, ...ends));
-+        return parts.map((part, i) =>
-+            segmentProgress(lineTime, part.time, ends[i] ?? part.time),
-+        );
-+    }
-+
-+    it('行首时长为 0 的片段：行开始前不亮，到点才亮；往回拖到行前也不亮', () => {
-+        const parts: LyricSegment[] = [
-+            { time: 5, end: 5, text: '啊' },
-+            { time: 5, end: 7, text: '字' },
-+        ];
-+
-+        expect(progressAt(0, 5, parts, 8)).toEqual([0, 0]);
-+        expect(progressAt(4.99, 5, parts, 8)).toEqual([0, 0]);
-+        expect(progressAt(5, 5, parts, 8)).toEqual([1, 0]);
-+        expect(progressAt(6, 5, parts, 8)).toEqual([1, 0.5]);
-+        expect(progressAt(4, 5, parts, 8)).toEqual([0, 0]);
-+    });
-+
-+    it('前两个片段同起点、首个没给结束：同样到点才亮', () => {
-+        const parts: LyricSegment[] = [
-+            { time: 5, text: '啊' },
-+            { time: 5, end: 7, text: '字' },
-+        ];
-+
-+        expect(progressAt(4.99, 5, parts, 8)).toEqual([0, 0]);
-+        expect(progressAt(5, 5, parts, 8)).toEqual([1, 0]);
-+    });
-+
-+    it('从 0 秒开始的行：时钟还没读到有效时刻时不亮', () => {
-+        const parts: LyricSegment[] = [{ time: 0, end: 0, text: '啊' }];
-+
-+        expect(progressAt(NaN, 0, parts, 3)).toEqual([0]);
-+        expect(progressAt(0, 0, parts, 3)).toEqual([1]);
-+    });
-+});
+-            // 超长的一行照样占着它的行序号：对应的结构化行没有这类文本，后面的行不前移
++            // 空行、超长的一行照样占着它的行序号：对应的结构化行没有这类文本，后面的行不前移
+             if (
+                 text &&
+                 text.length <= MAX_TEXT_LENGTH &&
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #745** (2026-12-08): fix: 放宽插件源码与订阅请求超时 (@maotoumao[bot])
+- **PR #743** (2026-12-07): fix: 外部存储不可写时回退内部目录 (@maotoumao[bot])
+- **PR #741** (2026-12-07): docs(agents): changelog 条目沿用 0.x 更新日志的口吻 (@maotoumao[bot])
+- **PR #739** (2026-12-07): fix(lyric): 结构化歌词的纯文本顶层译文 / 音译里，空行也占一行 (@maotoumao[bot])
+- **PR #738** (2026-12-06): feat: 规范更新说明与弹窗标签 (@maotoumao[bot])
 - **PR #737** (2026-12-06): release: 更新清单指向 v1.0.1 (@maotoumao[bot])
-- **PR #736** (2026-12-06): chore(release): 发布 v1.0.1 (@maotoumao[bot])
-- **PR #735** (2026-12-06): fix: 修复同时开始的歌词行显示 (@maotoumao[bot])
-- **PR #734** (2026-12-06): fix: 修复旧版下载播放与插件说明并支持双语更新 (@maotoumao[bot])
-- **PR #730** (2026-12-06): feat: 移动端支持结构化与逐字歌词 (@maotoumao[bot])
-- **PR #725** (2026-12-05): fix: 修复下载通知、切歌与旧版歌词 (@maotoumao[bot])
 
 ---
 
@@ -3193,30 +2235,31 @@ Co-authored-by: maotoumao[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 修复旧版下载播放与插件说明并支持双语更新
+## X. 放宽插件源码与订阅请求超时
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maotoumao/MusicFree. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maotoumao/MusicFree. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `69b3b51b`: 修复旧版下载播放与插件说明并支持双语更新. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `723c61bf`: 放宽插件源码与订阅请求超时. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-根目录 `changelog.md`，Keep a Changelog + 语义化版本，每个版本先中文小节、后英文小节，两边条目一一对应。英文可选：正式版缺英文时发版只提示，英文界面的更新弹窗回退显示中文。
-- **写到哪**：顶部 `## [Unreleased]`，条目跟对应改动放在同一个提交；已发布的版本节只读。中文小节用 `### 新增 / 变更 / 修复 / 移除 / 破坏性变更`，英文小节用 `### Added / Changed / Fixed / Removed / Breaking Changes`（发布脚本按这些标题区分语言）。
+- 修复逐字歌词中无时间戳的译文或音译遇到空行时错位的问题
+- 修复网络慢时安装插件或同步订阅失败、重试也失败的问题（#731）
+- Untimed translations or romanizations became misaligned at blank lines in word-by-word lyrics
+- Plugin installs or subscription syncs failed on slow connections, even after retrying (#731)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-根目录 `changelog.md`，Keep a Changelog + 语义化版本，中文书写。
-- **写到哪**：顶部 `## [Unreleased]`，条目跟对应改动放在同一个提交；已发布的版本节只读。小节用 `### 新增 / 变更 / 修复 / 移除 / 破坏性变更`。
+- 修复移动端逐字歌词中无时间戳的译文或音译遇到空行时错位的问题。
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `69b3b51b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `723c61bf` are properly handled with clean fallback behavior.

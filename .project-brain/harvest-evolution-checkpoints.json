@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T12:38:43.234Z",
+  "last_updated": "2026-12-09T12:49:47.331Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -3633,7 +3633,7 @@
       "staged_for_review": 1
     },
     "hf-unsloth-inkling-2-mini-gguf-learnings.md": {
-      "processed_at": "2026-12-04T22:13:02.224Z",
+      "processed_at": "2026-12-09T12:49:44.932Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4318,7 +4318,7 @@
       "staged_for_review": 0
     },
     "maotoumao-musicfree-learnings.md": {
-      "processed_at": "2026-12-06T11:28:52.711Z",
+      "processed_at": "2026-12-09T12:49:45.763Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4418,7 +4418,7 @@
       "staged_for_review": 1
     },
     "neuralnomadsai-codenomad-learnings.md": {
-      "processed_at": "2026-12-08T02:45:48.637Z",
+      "processed_at": "2026-12-09T12:49:42.946Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4648,7 +4648,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9228,
+  "total_dossiers_evaluated": 9231,
   "total_canonical_promoted": 846,
-  "total_staged_for_review": 6922
+  "total_staged_for_review": 6924
 }

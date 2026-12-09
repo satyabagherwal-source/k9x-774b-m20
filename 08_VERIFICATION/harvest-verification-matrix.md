@@ -17499,3 +17499,8 @@
 | `CYCLE-20261209-6HV8` | `2026-12-09T12:38:27.572Z` | `karakeep-app/karakeep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13149` | Yes (`bbed116b...`) |
 | `CYCLE-20261209-6KD9` | `2026-12-09T12:38:30.813Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13150` | Yes (`18d9587d...`) |
 | `CYCLE-20261209-6O2T` | `2026-12-09T12:38:35.621Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13151` | Yes (`27c23a07...`) |
+| `CYCLE-20261209-KK0D` | `2026-12-09T12:49:23.533Z` | `unsloth/Inkling-2-Mini-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-inkling-2-mini-gguf-learnings.md` | Yes (`a0c86a20...`) |
+| `CYCLE-20261209-KMN9` | `2026-12-09T12:49:26.949Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13152` | Yes (`ddeb08fb...`) |
+| `CYCLE-20261209-KP8M` | `2026-12-09T12:49:30.310Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13153` | Yes (`91194982...`) |
+| `CYCLE-20261209-KTN3` | `2026-12-09T12:49:36.015Z` | `cilium/cilium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/cilium-cilium-learnings.md` | Yes (`b17fc168...`) |
+| `CYCLE-20261209-KVSW` | `2026-12-09T12:49:38.816Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13154` | Yes (`cc715df8...`) |

@@ -4,24 +4,24 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "f6f749f4",
+  "source_version": "fff1fbae",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T05:52:06.509Z",
+  "timestamp": "2026-12-09T12:49:36.402Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `f6f749f4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T05:52:06.509Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `fff1fbae`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T12:49:36.402Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium/cilium:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T05:52:04.647Z  
+> **Harvest Timestamp**: 2026-12-09T12:49:35.202Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25974 stars
+- **Stars / Engagement**: 25977 stars
 
 ---
 
@@ -1271,17 +1271,14 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50571** (2026-12-09): **bpf: nodeport: reuse AUX storage for IPv4 FIB parameters**
-  *Symptoms*: Use the existing `nodeport_fib_params` AUX scratch area in `nodeport_rev_dnat_ipv4()` and `tail_nodeport_nat_egress_ipv4()` instead of allocating on the stack. This reduces stack use by 60 bytes in both paths.  AIL: 1 
+- **Issue #50583** (2026-12-09): **Revert "envoy/xds: Wait for stream shutdown before checking NACK count"**
+  *Symptoms*: This reverts commit a7b422ea6fcdf0d72666dfd6ea061663def23ce9. (https://github.com/cilium/cilium/pull/50496)  Merge race with https://github.com/cilium/cilium/pull/50432 that changed this area
   **Post-Mortem & Fix Analysis**:
-  > /ci-verifier
+  > /test
   > /test
 
-- **Issue #50563** (2026-12-08): **envoy: Fix error matching in unit test**
-  *Symptoms*: Fix error matching to use the new `xds.ErrNackReceived` so that test pass again. 
-  **Post-Mortem & Fix Analysis**:
-  > /test
-  > needed a rebase on top of `main` to to include formatter go tool changes (https://github.com/cilium/cilium/pull/50555)
+- **Issue #50581** (2026-12-09): **[TEST][v1.20] Update runtime image with pciutils**
+  *Symptoms*: -- PREVIEW ONLY --
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1298,103 +1295,132 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f6f749f4` (2026-12-08)
-**Commit Message**: bpf: nodeport: reuse AUX storage for IPv4 FIB parameters
+### Incident Patch 1: `fff1fbae` (2026-12-09)
+**Commit Message**: Revert "envoy/xds: Wait for stream shutdown before checking NACK count"
 
-Use the existing nodeport_fib_params AUX scratch area in
-nodeport_rev_dnat_ipv4() and tail_nodeport_nat_egress_ipv4() instead of
-allocating on the stack.  This reduces stack use by 60 bytes in both
-paths.
+This reverts commit a7b422ea6fcdf0d72666dfd6ea061663def23ce9.
 
-AIL: 1
-Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
+Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
 
-**File**: `bpf/lib/nodeport.h` (modified, +14/-20)
+**File**: `pkg/envoy/xds/server_e2e_test.go` (modified, +0/-2)
 ```diff
-@@ -2347,12 +2347,7 @@ static __always_inline int
- nodeport_rev_dnat_ipv4(struct __ctx_buff *ctx, struct trace_ctx *trace,
- 		       __s8 *ext_err)
- {
--	struct bpf_fib_lookup_padded fib_params = {
--		.l = {
--			.family		= AF_INET,
--			.ifindex	= ctx_get_ifindex(ctx),
--		},
--	};
-+	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
- 	const struct remote_endpoint_info *info __maybe_unused = NULL;
- 	int ifindex = 0, ret, l3_off = ETH_HLEN, l4_off;
- 	struct ipv4_ct_tuple tuple = {};
-@@ -2460,8 +2455,10 @@ nodeport_rev_dnat_ipv4(struct __ctx_buff *ctx, struct trace_ctx *trace,
+@@ -1957,8 +1957,6 @@ func TestDeltaAckObserverUsesOutstandingResponseResourceNamesBeforeQueuedFollowU
+ 	case <-ctx.Done():
+ 		t.Errorf("HandleDeltaRequestStream(%v, %v, %v) took too long to return after stream was closed", "ctx", "stream", AnyTypeURL)
+ 	case <-streamDone:
+-		// The server increments the NACK counter after notifying the observer.
+-		require.Equal(t, 1, metrics.nack[typeURL])
  	}
- #endif /* IS_BPF_LXC */
- 
--	fib_params.l.ipv4_src = ip4->saddr;
--	fib_params.l.ipv4_dst = ip4->daddr;
-+	fib_params->l.family = AF_INET;
-+	fib_params->l.ifindex = ctx_get_ifindex(ctx);
-+	fib_params->l.ipv4_src = ip4->saddr;
-+	fib_params->l.ipv4_dst = ip4->daddr;
- 
- 	ret = ipv4_l3(ctx, l3_off, NULL, NULL, ip4);
- 	if (unlikely(ret != CTX_ACT_OK))
-@@ -2487,14 +2484,14 @@ nodeport_rev_dnat_ipv4(struct __ctx_buff *ctx, struct trace_ctx *trace,
- 		if (ret == CTX_ACT_REDIRECT && ifindex)
- 			return ctx_redirect(ctx, ifindex, 0);
- 
--		fib_params.l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
--		fib_params.l.ipv4_dst = tunnel_endpoint;
-+		fib_params->l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
-+		fib_params->l.ipv4_dst = tunnel_endpoint;
- 
- 		/* neigh map doesn't contain DMACs for other nodes */
- 		allow_neigh_map = false;
- 	}
- 
--	return fib_redirect(ctx, true, &fib_params, allow_neigh_map, ext_err, &ifindex);
-+	return fib_redirect(ctx, true, fib_params, allow_neigh_map, ext_err, &ifindex);
  }
  
- #ifndef SKIP_NODEPORT_PROGS
-@@ -2628,12 +2625,7 @@ __declare_tail(CILIUM_CALL_IPV4_NODEPORT_NAT_EGRESS)
- static __always_inline
- int tail_nodeport_nat_egress_ipv4(struct __ctx_buff *ctx)
+```
+
+---
+
+### Incident Patch 2: `efde8350` (2026-12-09)
+**Commit Message**: policy/test: Disable periodic endpoint regeneration in the fixture
+
+Previously, the fixture's hive included endpointmanager.TestCell, which
+registers the periodic endpoint regeneration controller with the default
+2m interval. In CI, this could be flaky due to slow runners and
+nondeterministic scheduling of goroutines.
+
+```
+regeneration_test.go:43:
+    Error:      Should be zero, but was 1
+    Test:       TestFirstRegenerationFetchesPolicyOnce/importing=false
+    Messages:   first regeneration fetched the policy again
+```
+
+This commit sets EndpointRegenInterval to 0 in the fixture so the
+controller is never registered.
+
+Fixes: 02e3cfc8891f ("endpoint: Wait for the policy revision requested at trigger time")
+Signed-off-by: Chris Tarazi <[REDACTED_EMAIL]>
+
+**File**: `pkg/policy/test/helpers_test.go` (modified, +7/-0)
+```diff
+@@ -198,6 +198,13 @@ func newTestFixture(t testing.TB, log *slog.Logger, certMgr certificatemanager.C
+ 		cell.ProvidePrivate(compute.NewPolicyComputationTable),
+ 	)
+ 
++	// Disable periodic regeneration runs so assertions that use this test cell
++	// on regeneration counts or similar don't cause flakes due to
++	// nondeterministic timing of the controller execution.
++	hive.AddConfigOverride(f.hive, func(cfg *endpointmanager.EndpointManagerConfig) {
++		cfg.EndpointRegenInterval = 0
++	})
++
+ 	require.NoError(t, f.hive.Start(log, context.Background()))
+ 	t.Cleanup(func() {
+ 		for _, ep := range f.epm.GetEndpoints() {
+```
+
+---
+
+### Incident Patch 3: `1ef47448` (2026-12-08)
+**Commit Message**: images: update cilium-{runtime,builder}
+
+Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
+
+**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
  {
--	struct bpf_fib_lookup_padded fib_params = {
--		.l = {
--			.family		= AF_INET,
--			.ifindex	= ctx_get_ifindex(ctx),
--		},
--	};
-+	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
- 	struct ipv4_nat_target target = {
- 		.addr = CONFIG(ipv4_direct_routing).be32,
- 	};
-@@ -2756,10 +2748,12 @@ int tail_nodeport_nat_egress_ipv4(struct __ctx_buff *ctx)
- 		goto drop_err;
- 	}
+   "name": "Cilium",
+-  "image": "quay.io/cilium/cilium-builder:95671f3112688eea47c83370526fc8ee6f4a8b89@sha256:b8fea68d2d75469a4d6e0a051f90178618064b01ffdc5eeaafc27533f79796e6",
++  "image": "quay.io/cilium/cilium-builder:49e43455ad8e6d502fb5dbad65c142c25c0c541b@sha256:496a780335482e779277f16f85d80e746d6a9d2a6d2e5e91e89d0a18869a1bfe",
+   "workspaceFolder": "/go/src/github.com/cilium/cilium",
+   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
+   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
+```
+
+**File**: `images/cilium/Dockerfile` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@
+ # Copyright Authors of Cilium
+ # SPDX-License-Identifier: Apache-2.0
  
--	fib_params.l.ipv4_src = ip4->saddr;
--	fib_params.l.ipv4_dst = ip4->daddr;
-+	fib_params->l.family = AF_INET;
-+	fib_params->l.ifindex = ctx_get_ifindex(ctx);
-+	fib_params->l.ipv4_src = ip4->saddr;
-+	fib_params->l.ipv4_dst = ip4->daddr;
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:95671f3112688eea47c83370526fc8ee6f4a8b89@sha256:b8fea68d2d75469a4d6e0a051f90178618064b01ffdc5eeaafc27533f79796e6
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:49e43455ad8e6d502fb5dbad65c142c25c0c541b@sha256:496a780335482e779277f16f85d80e746d6a9d2a6d2e5e91e89d0a18869a1bfe
+ ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:f08b59c74247becbdc9c9c6e3d60a38d5dc9e86f@sha256:23bdf30ff4c885913c0440e42b1df430a0ae974d8c1f5ef864663c6da3268689
+ #
+ # cilium-envoy from github.com/cilium/proxy
+```
+
+**File**: `images/hubble-relay/Dockerfile` (modified, +1/-1)
+```diff
+@@ -7,7 +7,7 @@
+ # $ cosign verify $IMAGE_NAME --certificate-oidc-issuer https://accounts.google.com --certificate-identity keyless@distroless.iam.gserviceaccount.com
+ ARG BASE_IMAGE=gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
+ ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:95671f3112688eea47c83370526fc8ee6f4a8b89@sha256:b8fea68d2d75469a4d6e0a051f90178618064b01ffdc5eeaafc27533f79796e6
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:49e43455ad8e6d502fb5dbad65c142c25c0c541b@sha256:496a780335482e779277f16f85d80e746d6a9d2a6d2e5e91e89d0a18869a1bfe
  
--	ret = fib_redirect(ctx, true, &fib_params, false, &ext_err, &oif);
-+	ret = fib_redirect(ctx, true, fib_params, false, &ext_err, &oif);
- 	if (fib_ok(ret))
- 		return ret;
- drop_err:
+ # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
+ # Represents the plataform where the build is happening, do not mix with
+```
+
+**File**: `images/operator/Dockerfile` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@
+ ARG BASE_IMAGE=scratch
+ ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
+ ARG ALPINE_IMAGE=docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:95671f3112688eea47c83370526fc8ee6f4a8b89@sha256:b8fea68d2d75469a4d6e0a051f90178618064b01ffdc5eeaafc27533f79796e6
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:49e43455ad8e6d502fb5dbad65c142c25c0c541b@sha256:496a780335482e779277f16f85d80e746d6a9d2a6d2e5e91e89d0a18869a1bfe
+ 
+ # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
+ # Represents the plataform where the build is happening, do not mix with
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50583** (2026-12-09): Revert "envoy/xds: Wait for stream shutdown before checking NACK count" (@mhofstetter)
+- **PR #50581** (closed): [TEST][v1.20] Update runtime image with pciutils (@pippolo84)
+- **PR #50578** (2026-12-09): docs, test: clean up legacy Ginkgo integration docs (@tklauser)
+- **PR #50577** (2026-12-09): policy/test: Disable periodic endpoint regeneration in the fixture (@christarazi)
+- **PR #50574** (2026-12-09): ipcache: Check for cancellation before waiting for a revision (@mhofstetter)
 - **PR #50571** (2026-12-09): bpf: nodeport: reuse AUX storage for IPv4 FIB parameters (@tklauser)
-- **PR #50563** (2026-12-08): envoy: Fix error matching in unit test (@jrajahalme)
-- **PR #50562** (2026-12-08): v1.20 Backports 2026-12-08 (@kaworu)
-- **PR #50561** (closed): bpf: allow to prune disabled overlay VTEP state (@tklauser)
-- **PR #50560** (closed): [draft] gateway api ingestion extensions (@asauber)
-- **PR #50555** (2026-12-08): ci: Run test formatters as Go tools (@mhofstetter)
 
 ---
 
@@ -1408,69 +1434,6 @@ Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. bpf: nodeport: reuse AUX storage for IPv4 FIB parameters
-
-**RULE**:
-When implementing operations in `bpf/lib/nodeport.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `f6f749f4`: bpf: nodeport: reuse AUX storage for IPv4 FIB parameters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `bpf/lib/nodeport.h`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
-	fib_params->l.family = AF_INET;
-	fib_params->l.ifindex = ctx_get_ifindex(ctx);
-	fib_params->l.ipv4_src = ip4->saddr;
-	fib_params->l.ipv4_dst = ip4->daddr;
-		fib_params->l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
-		fib_params->l.ipv4_dst = tunnel_endpoint;
-	return fib_redirect(ctx, true, fib_params, allow_neigh_map, ext_err, &ifindex);
-	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
-	fib_params->l.family = AF_INET;
-	fib_params->l.ifindex = ctx_get_ifindex(ctx);
-	fib_params->l.ipv4_src = ip4->saddr;
-	fib_params->l.ipv4_dst = ip4->daddr;
-	ret = fib_redirect(ctx, true, fib_params, false, &ext_err, &oif);
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-	struct bpf_fib_lookup_padded fib_params = {
-		.l = {
-			.family		= AF_INET,
-			.ifindex	= ctx_get_ifindex(ctx),
-		},
-	};
-	fib_params.l.ipv4_src = ip4->saddr;
-	fib_params.l.ipv4_dst = ip4->daddr;
-		fib_params.l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
-		fib_params.l.ipv4_dst = tunnel_endpoint;
-	return fib_redirect(ctx, true, &fib_params, allow_neigh_map, ext_err, &ifindex);
-	struct bpf_fib_lookup_padded fib_params = {
-		.l = {
-			.family		= AF_INET,
-			.ifindex	= ctx_get_ifindex(ctx),
-		},
-	};
-	fib_params.l.ipv4_src = ip4->saddr;
-	fib_params.l.ipv4_dst = ip4->daddr;
-	ret = fib_redirect(ctx, true, &fib_params, false, &ext_err, &oif);
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f6f749f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

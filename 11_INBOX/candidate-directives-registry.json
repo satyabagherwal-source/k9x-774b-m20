@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T12:38:42.465Z",
+  "last_updated": "2026-12-09T12:49:46.391Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127234,6 +127234,59 @@
       "source_repo": "karakeep-app-karakeep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C95D7B-release-mobile-prepare-1-17-0.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-KMY5",
+      "directive_title": "recover providers catalog and copy flight when reply channel closes",
+      "source_repo": "NeuralNomadsAI/CodeNomad",
+      "source_commit": "5520c789",
+      "staged_file": "11_INBOX/candidate-directives/CD-KMY5-recover-providers-catalog-and-copy-flight-when-reply-channel-closes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-L1N4",
+      "directive_title": "放宽插件源码与订阅请求超时",
+      "source_repo": "maotoumao-musicfree-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L1N4-.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-KW3C",
+      "directive_title": "Merge 'Automated CPU Optimization: less memory for databases, connections, prepa",
+      "source_repo": "tursodatabase/turso",
+      "source_commit": "fcd145bc",
+      "staged_file": "11_INBOX/candidate-directives/CD-KW3C-merge-automated-cpu-optimization-less-memory-for-databases-connections-prepa.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KZJG",
+      "directive_title": "rune): recover providers catalog and copy flight when reply channel closes",
+      "source_repo": "neuralnomadsai-codenomad-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KZJG-rune-recover-providers-catalog-and-copy-flight-when-reply-channel-closes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-72A424",
+      "directive_title": "放宽插件源码与订阅请求超时",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "maotoumao-musicfree",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-72A424--.md",
       "staged_date": "2026-12-09"
     }
   ]
