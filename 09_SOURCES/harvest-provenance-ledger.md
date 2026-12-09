@@ -17577,3 +17577,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-1905d6b9` | `project://hf-llamaindex-ocria-nano-1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md` | 2026-12-09T14:58:07.765Z |
 | `learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf` | `https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF` | `hf-nari-la` | Multi-dimensional audit evidence | 2026-12-09T15:16:34.543Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `70540da0` | Multi-dimensional audit evidence | 2026-12-09T15:16:44.579Z |
+| `learn-huggingface-aleph-alpha-kolibri-1-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1.1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2026-12-09T15:29:14.828Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `c7a07f47` | Multi-dimensional audit evidence | 2026-12-09T15:29:31.321Z |

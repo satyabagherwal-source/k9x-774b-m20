@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "1c7feb4c",
+    "sourceVersion": "c7a07f47",
     "license": "Apache-2.0",
-    "contentHash": "bb54257b8b70f73daa782157e136ab62378ea2746731fbeca1c1d0fc9aaf9006",
-    "lastHarvestedAt": "2026-12-08T14:57:45.047Z",
+    "contentHash": "2fa778ee9aeb30f89cdb79116d1eb28d956c46c304a6f8ec74ef2f10a5a24546",
+    "lastHarvestedAt": "2026-12-09T15:29:31.321Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -13365,8 +13365,8 @@
     "sourceUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1",
     "sourceVersion": "hf-aleph-alpha-kolibri-1.1",
     "license": "Open-Source",
-    "contentHash": "11ec1ef29be7586579439c4258c0e888a54e61405996f050afdaf9384720aad6",
-    "lastHarvestedAt": "2026-12-05T00:14:33.677Z",
+    "contentHash": "b53a46f61ec9985f1f9bf484cd372404047e987d462a73b0f68ab439edc30406",
+    "lastHarvestedAt": "2026-12-09T15:29:14.828Z",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1"
   },
   "hf-baidu-ernie-5.5-flash-preview": {

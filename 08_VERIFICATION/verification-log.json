@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-4E37",
-    "timestamp": "2026-12-08T02:33:17.395Z",
-    "repository": "autogluon/chronos-2",
-    "learningId": "learn-huggingface-autogluon-chronos-2",
-    "contentHash": "2f0060ab2d3352a19055a27e000490a4857bda7e0f71cd810b0539877bf64b95",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-4GEY",
-    "timestamp": "2026-12-08T02:33:20.410Z",
-    "repository": "Orange-OpenSource/hurl",
-    "learningId": "learn-github-orange-opensource-hurl",
-    "contentHash": "3d541ff5ffa7f446b23e3b11a9eb7738a4aa5fc95df2f8d6f7296772bbbc5043",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-4NG9",
     "timestamp": "2026-12-08T02:33:29.529Z",
     "repository": "beclab/Olares",
@@ -7490,6 +7460,36 @@
     "repository": "rook/rook",
     "learningId": "learn-github-rook-rook",
     "contentHash": "2076af28012febc3a90c3ecfb41a914eea5b24659aca8a381b5c086e744360e8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-A4P3",
+    "timestamp": "2026-12-09T15:29:14.823Z",
+    "repository": "Aleph-Alpha/Bienenelfe-1.1",
+    "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
+    "contentHash": "b53a46f61ec9985f1f9bf484cd372404047e987d462a73b0f68ab439edc30406",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-AHF9",
+    "timestamp": "2026-12-09T15:29:31.317Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "2fa778ee9aeb30f89cdb79116d1eb28d956c46c304a6f8ec74ef2f10a5a24546",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

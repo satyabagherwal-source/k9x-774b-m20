@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T15:16:51.993Z",
+  "last_updated": "2026-12-09T15:29:38.181Z",
   "total_records": 3720,
   "domains": {
     "A": {
@@ -16511,8 +16511,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "aafdd87d620fc5903ec2e1ba5cc7ac30226ea6a3876836a9bb50ca7171f3c7cc",
-      "created_at": "2026-12-09T15:16:51.993Z"
+      "content_hash": "2a6bb2ff574360adca5ee26bb4127303728dbf3f20287a1eb3a6d10f524c3dc0",
+      "created_at": "2026-12-09T15:29:38.181Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -26290,8 +26290,8 @@
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "repository": "databendlabs/databend",
-      "content_hash": "40c869dc9ce28064e69a6a2b4ee4c2c3f438303e5be1996acbd6ce72f7a307f6",
-      "created_at": "2026-12-07T07:50:51.447Z"
+      "content_hash": "b283344fb37cc31762dda1eaab05e08fd342aad8d2a1e5b848b61846fbcfc0c5",
+      "created_at": "2026-12-09T15:29:31.930Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants",
@@ -26299,8 +26299,8 @@
       "title": "Architecture Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-learnings-architecture-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "37d985fa194217f0918a962ec2b6b8a0414c7f144b3bdab8b488faeeaeb320cb",
-      "created_at": "2026-12-02T11:19:24.278Z"
+      "content_hash": "224bec49aedcd30a1b2e5ffb81c0740588ee92e26952cd306429ce3d8a7c8991",
+      "created_at": "2026-12-09T15:29:36.734Z"
     },
     "domain_intelligence-architecture-intelligence-paradedb-paradedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-paradedb-paradedb-learnings-core-invariants",
@@ -44024,8 +44024,8 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-1-learnings-research-knowledge-intelligence-hf-aleph-al.md",
       "repository": "hf-aleph-alpha-kolibri-1.1-learnings",
-      "content_hash": "ac5c863b0a840dffedb10a1cbfeeb4cf775a7f51ed532009ac2eff12dddcacdf",
-      "created_at": "2026-12-05T00:15:20.039Z"
+      "content_hash": "72afda7f2ca171bfa9084c7b7304f239aeb6e75087bd9ba16bf0150dadf10d25",
+      "created_at": "2026-12-09T15:29:35.639Z"
     },
     "domain_intelligence-search-distribution-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-kubeedge-kubeedge-core-invariants",
@@ -58517,8 +58517,8 @@
       "title": "Research & Knowledge Intelligence: Aleph-Alpha/Bienenelfe-1.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-1-research-knowledge-intelligence-aleph-alpha-bienenelf.md",
       "repository": "Aleph-Alpha/Bienenelfe-1.1",
-      "content_hash": "89f478ee3a013d16db9b5bd1d0ae5137a2c4455aa97cb368c31c482827fcbdf2",
-      "created_at": "2026-12-05T00:14:33.936Z"
+      "content_hash": "b20e28ff3dacf8ac6f13aec0d2e829b1a8f71c8ef67751ff8a0d8f62bcb66339",
+      "created_at": "2026-12-09T15:29:15.150Z"
     },
     "DOM-D-3283F486": {
       "record_id": "DOM-D-3283F486",

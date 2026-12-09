@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T15:16:48.478Z",
-    "lastVerified": "2026-12-09T15:16:48.478Z",
+    "lastChecked": "2026-12-09T15:29:35.071Z",
+    "lastVerified": "2026-12-09T15:29:35.071Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -325,8 +325,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T14:33:24.466Z",
-    "lastVerified": "2026-12-09T14:33:24.466Z",
+    "lastChecked": "2026-12-09T15:29:25.826Z",
+    "lastVerified": "2026-12-09T15:29:25.826Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -671,9 +671,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-09T08:13:05.242Z",
+    "lastChecked": "2026-12-09T15:29:20.930Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-09T08:13:05.242Z"
+    "lastVerified": "2026-12-09T15:29:20.930Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -2273,9 +2273,9 @@
   "expo-create-react-native-app": {
     "name": "create-react-native-app",
     "officialUrl": "https://github.com/expo/create-react-native-app",
-    "lastChecked": "2026-12-06T15:31:21.536Z",
+    "lastChecked": "2026-12-09T15:29:16.097Z",
     "revisionIdentifier": "3a7b11ee",
-    "lastVerified": "2026-12-06T15:31:21.536Z"
+    "lastVerified": "2026-12-09T15:29:16.097Z"
   },
   "kubeedge-kubeedge": {
     "name": "kubeedge",
@@ -2307,14 +2307,14 @@
     "officialUrl": "https://github.com/databendlabs/databend",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T14:57:43.668Z",
-    "lastVerified": "2026-12-08T14:57:43.668Z",
+    "lastChecked": "2026-12-09T15:29:29.848Z",
+    "lastVerified": "2026-12-09T15:29:29.848Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "bb54257b8b70f73daa782157e136ab62378ea2746731fbeca1c1d0fc9aaf9006",
+    "contentHash": "2fa778ee9aeb30f89cdb79116d1eb28d956c46c304a6f8ec74ef2f10a5a24546",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3745,9 +3745,9 @@
   "kuberwastaken-claurst": {
     "name": "claurst",
     "officialUrl": "https://github.com/Kuberwastaken/claurst",
-    "lastChecked": "2026-12-08T04:38:14.298Z",
+    "lastChecked": "2026-12-09T15:29:10.848Z",
     "revisionIdentifier": "62b1b79f",
-    "lastVerified": "2026-12-08T04:38:14.298Z"
+    "lastVerified": "2026-12-09T15:29:10.848Z"
   },
   "hf-google-bert-bert-base-uncased": {
     "name": "google-bert/bert-base-uncased",
@@ -6758,9 +6758,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-08T16:54:20.239Z",
+    "lastChecked": "2026-12-09T15:29:18.316Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-08T16:54:20.239Z"
+    "lastVerified": "2026-12-09T15:29:18.316Z"
   },
   "mariadb-server": {
     "name": "MariaDB/server",
@@ -15744,12 +15744,12 @@
     "officialUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T00:14:32.979Z",
-    "lastVerified": "2026-12-05T00:14:32.979Z",
+    "lastChecked": "2026-12-09T15:29:13.843Z",
+    "lastVerified": "2026-12-09T15:29:13.843Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
-    "contentHash": "11ec1ef29be7586579439c4258c0e888a54e61405996f050afdaf9384720aad6",
+    "contentHash": "b53a46f61ec9985f1f9bf484cd372404047e987d462a73b0f68ab439edc30406",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
