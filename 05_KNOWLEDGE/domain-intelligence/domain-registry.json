@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T16:44:22.383Z",
+  "last_updated": "2026-12-09T16:55:33.591Z",
   "total_records": 3723,
   "domains": {
     "A": {
@@ -9827,10 +9827,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "6c980489d05406a2a246ee30e8d647b4bd785e6a9d11c86c2475e7758a16303d",
-      "created_at": "2026-12-09T06:49:10.111Z"
+      "content_hash": "87dd392ba84dc03d333fb4378f4767cc596b06ba63476ca07fdbe3b2158cb1f4",
+      "created_at": "2026-12-09T16:55:22.155Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -12175,8 +12175,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "60bd0e9ad6e6b89931ee9967f7ec741b781e11644a7700834eabfa9ca4410b07",
-      "created_at": "2026-12-08T18:05:11.170Z"
+      "content_hash": "8af2fe6410f010a28a020725e52faedb585d38174093b731b4526f94c8564fb2",
+      "created_at": "2026-12-09T16:55:22.433Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -13237,8 +13237,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "91c77dae8fefd419bf592812ffb10842abe59bd3692d5b56ecdd2230a2e3402b",
-      "created_at": "2026-12-08T16:15:14.058Z"
+      "content_hash": "cf327dea82b769a9fac4b2eb6b8723d3ca22b5ee1c9ee71e593c15248ae69768",
+      "created_at": "2026-12-09T16:55:24.725Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -13512,8 +13512,8 @@
       "title": "Technical Construction Intelligence: invertase/react-native-firebase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-technical-construction-intelligence-invertase-re.md",
       "repository": "invertase/react-native-firebase",
-      "content_hash": "e086adea125710149229c09a9c9f62d6a14d9fba4c69a84d7d7522b9612300f7",
-      "created_at": "2026-12-06T17:17:04.712Z"
+      "content_hash": "6acdaba00859c22f73dc8dac971a9f65c722c4ca9ce8dcea8d7b57d72d7cf53a",
+      "created_at": "2026-12-09T16:55:16.572Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -13615,8 +13615,8 @@
       "title": "Technical Construction Intelligence: invertase-react-native-firebase-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-learnings-technical-construction-intelligence-in.md",
       "repository": "invertase-react-native-firebase-learnings",
-      "content_hash": "080c5bf1ec8f00a05a59e988b7f6c0d611f60e67b71009a69640ac6b3975dd3b",
-      "created_at": "2026-12-06T17:18:22.936Z"
+      "content_hash": "1aa33ee2aa8f9e5449349ef0dfa14608d5449d5e9c1ed94afdc21ef026026138",
+      "created_at": "2026-12-09T16:55:33.591Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-schnell-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-schnell-core-invariants",
@@ -22815,8 +22815,8 @@
       "title": "Quality & Verification Intelligence: fujiapple852/trippy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fujiapple852-trippy-quality-verification-intelligence-fujiapple852-trippy-core-i.md",
       "repository": "fujiapple852/trippy",
-      "content_hash": "b87e501edc9b24a5620abf352985d530ae21aaa2551b63bb5b8f2dd8e55a525a",
-      "created_at": "2026-11-23T05:59:45.976Z"
+      "content_hash": "9d443a857aa8e5145f95771fe2ba11df72b3fc4b4a2daba75222c63f26b4d438",
+      "created_at": "2026-12-09T16:55:10.759Z"
     },
     "domain_intelligence-quality-verification-intelligence-fujiapple852-trippy-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-fujiapple852-trippy-learnings-core-invariants",
@@ -22824,8 +22824,8 @@
       "title": "Quality & Verification Intelligence: fujiapple852-trippy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fujiapple852-trippy-learnings-quality-verification-intelligence-fujiapple852-tri.md",
       "repository": "fujiapple852-trippy-learnings",
-      "content_hash": "c0f2ab4ae4e986ae2c8a3cab803b9500d764d3ed4f83d4e10361542788b5f79d",
-      "created_at": "2026-11-23T05:59:55.827Z"
+      "content_hash": "8b9cc0ce726516e2f9f2f785670f36bb5a82b0b3bee350a86830dbc9f8ffca19",
+      "created_at": "2026-12-09T16:55:30.041Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-vl-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-vl-2b-core-invariants",
@@ -45069,8 +45069,8 @@
       "title": "Research & Knowledge Intelligence: MemTensor/MemT-1.0-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-memtensor-memt-1-0-pro-research-knowledge-intelligence-memtensor-memt-1-0-pro.md",
       "repository": "MemTensor/MemT-1.0-Pro",
-      "content_hash": "92fe1ab8d0a6c58f2b1d7b686e87e28818001a3d9618bb580a5258d4ce1325b2",
-      "created_at": "2026-12-05T01:08:05.075Z"
+      "content_hash": "b189216bce992bca2e7b110403c684f3f50e1b45780fd9bfb7a8ff42cf7b7e47",
+      "created_at": "2026-12-09T16:55:07.991Z"
     },
     "domain_intelligence-search-distribution-intelligence-msasikanth-twine-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-msasikanth-twine-core-invariants",
@@ -45129,8 +45129,8 @@
       "title": "Research & Knowledge Intelligence: hf-memtensor-memt-1.0-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-memtensor-memt-1-0-pro-learnings-research-knowledge-intelligence-hf-memtensor.md",
       "repository": "hf-memtensor-memt-1.0-pro-learnings",
-      "content_hash": "016a6eced190848ca61d6e977375eafd49485f0f99a1aa0405dcef2f68c60459",
-      "created_at": "2026-12-05T01:08:26.564Z"
+      "content_hash": "61fd066ec31e923ac713377230df8a6b990dc8ef18e30abf358e992898fcdbef",
+      "created_at": "2026-12-09T16:55:31.072Z"
     },
     "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants",

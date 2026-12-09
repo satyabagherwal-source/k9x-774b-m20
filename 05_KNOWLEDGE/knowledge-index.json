@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T16:44:22.745Z",
+  "last_updated": "2026-12-09T16:55:34.423Z",
   "total_verified_learnings": 9271,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33135,
+  "total_items": 33144,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "4e608a01",
-      "content_hash": "6c980489d05406a2a246ee30e8d647b4bd785e6a9d11c86c2475e7758a16303d",
+      "source_version": "5a7717a9",
+      "content_hash": "87dd392ba84dc03d333fb4378f4767cc596b06ba63476ca07fdbe3b2158cb1f4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T06:49:10.111Z"
+      "persisted_at": "2026-12-09T16:55:22.155Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "4e608a01",
-      "content_hash": "4d7afbbf92d4500122d97e2f8d2a5eedcbf96eed4e7c6ecfc27ec5f7aa461940",
+      "source_version": "5a7717a9",
+      "content_hash": "ead5867dec328dff32c85472010cd3c33ef88e02102b489ecc51b1c6be2b0b92",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T06:49:10.458Z"
+      "persisted_at": "2026-12-09T16:55:22.487Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -217174,8 +217174,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "fd6e8821",
-      "content_hash": "a24af8dbbf2e4b3f5ce9ebc6b6e87ba781dc66b46b2c98c32e0515034d17d384",
+      "source_version": "f973f9df",
+      "content_hash": "cf8612ecacd2d134f53778d922688e3718f11e9f49f17f46f00562c5773c4407",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -217298,6 +217298,11 @@
           "number": 12962,
           "title": "enable stack-clash protection on linux",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13188,
+          "title": "deflake reverse tunnel HotRestartParentDrainPreservesIdleTunnelGrace",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217305,7 +217310,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T18:05:10.314Z",
+      "verified_at": "2026-12-09T16:55:21.188Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217359,10 +217364,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "fd6e8821",
-      "content_hash": "b475f6f4aab9cdd37399d447102ae714202c6dda7b575702f4a5c7f71ebe2ab5",
+      "source_version": "f973f9df",
+      "content_hash": "2418e2ab711543e469c5b377c1ab97421a00b4704426df80562abf1be3f729ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T18:05:11.409Z"
+      "persisted_at": "2026-12-09T16:55:22.925Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -221976,8 +221981,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "870cbdbc",
-      "content_hash": "e4cd4d67ff382a6be248d856247b808a9157bfa0e3eae13eb9a8662ae6d07baf",
+      "source_version": "3a0b1568",
+      "content_hash": "d519fad269f60f97177a9c6aade7bcabd52816c122ea7828af327ea527a791d3",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -222060,6 +222065,11 @@
           "number": 12948,
           "title": "Empirical Invariant Guard in scope_refinement.py",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13189,
+          "title": "Empirical Invariant Guard in retrieval.py",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222067,7 +222077,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T16:15:12.827Z",
+      "verified_at": "2026-12-09T16:55:23.567Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222109,10 +222119,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "870cbdbc",
-      "content_hash": "91c77dae8fefd419bf592812ffb10842abe59bd3692d5b56ecdd2230a2e3402b",
+      "source_version": "3a0b1568",
+      "content_hash": "cf327dea82b769a9fac4b2eb6b8723d3ca22b5ee1c9ee71e593c15248ae69768",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:15:14.058Z"
+      "persisted_at": "2026-12-09T16:55:24.725Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere",
@@ -222121,10 +222131,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "870cbdbc",
-      "content_hash": "0d176ba5d4879d70eda8d2ffa3079240e067ded4a7ff0385650eaf3ab66b1b2f",
+      "source_version": "3a0b1568",
+      "content_hash": "7350b66fd9f882a0f6f70cc2a30601d95d1882da3f10ad395899c08131c08bdc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T16:15:14.392Z"
+      "persisted_at": "2026-12-09T16:55:25.015Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -223304,8 +223314,8 @@
       "slug": "invertase-react-native-firebase",
       "platform": "github",
       "source_url": "https://github.com/invertase/react-native-firebase",
-      "source_version": "a7d90e4d",
-      "content_hash": "dd5bf44aa81464f74d4d720fe7c9f3c27eec94ce8d1f9d78592ce82b03a2963d",
+      "source_version": "db84c9a7",
+      "content_hash": "8c8067aa01e202f622c9faeb7b1f416b714d403b0f7ae0ccba781345e773dd58",
       "dossier_path": "07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
       "promoted_rules": [
@@ -223348,6 +223358,11 @@
           "number": 12644,
           "title": "Dynamic Class Verification for ProGuard / R8 Obfuscation Defense",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13187,
+          "title": "ci(ios): fix rn-bare launch smoke log gaps and iOS debug e2e timeouts on hosted",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223355,7 +223370,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T17:17:03.101Z",
+      "verified_at": "2026-12-09T16:55:15.467Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223397,10 +223412,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-invertase-react-native-firebase-technical-construction-intelligence-invertase-re.md",
       "title": "Technical Construction Intelligence: invertase/react-native-firebase Core Invariants",
       "repository": "invertase/react-native-firebase",
-      "source_version": "a7d90e4d",
-      "content_hash": "e086adea125710149229c09a9c9f62d6a14d9fba4c69a84d7d7522b9612300f7",
+      "source_version": "db84c9a7",
+      "content_hash": "6acdaba00859c22f73dc8dac971a9f65c722c4ca9ce8dcea8d7b57d72d7cf53a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T17:17:04.712Z"
+      "persisted_at": "2026-12-09T16:55:16.572Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-invertase-react-native-firebas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-invertase-react-native-firebas",
@@ -223410,9 +223425,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for invertase-react-native-firebase-learnings",
       "repository": "invertase-react-native-firebase-learnings",
       "source_version": "HEAD",
-      "content_hash": "c79d95f2d386e0b70742c0c0fb6f03280c6ba7a4da3d40d06c28cc756afe5a82",
+      "content_hash": "3023ba15f6ade281c5fb87cbdb85231a57f467cb6c8b9882a43fb725911fd46f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T17:18:23.333Z"
+      "persisted_at": "2026-12-09T16:55:34.423Z"
     },
     "learn-github-freenet-freenet-core": {
       "learning_id": "learn-github-freenet-freenet-core",
@@ -223964,9 +223979,9 @@
       "title": "Technical Construction Intelligence: invertase-react-native-firebase-learnings Core Invariants",
       "repository": "invertase-react-native-firebase-learnings",
       "source_version": "HEAD",
-      "content_hash": "080c5bf1ec8f00a05a59e988b7f6c0d611f60e67b71009a69640ac6b3975dd3b",
+      "content_hash": "1aa33ee2aa8f9e5449349ef0dfa14608d5449d5e9c1ed94afdc21ef026026138",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T17:18:22.936Z"
+      "persisted_at": "2026-12-09T16:55:33.591Z"
     },
     "learn-huggingface-black-forest-labs-flux-1-schnell": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-schnell",
@@ -258206,8 +258221,8 @@
       "slug": "fujiapple852-trippy",
       "platform": "github",
       "source_url": "https://github.com/fujiapple852/trippy",
-      "source_version": "938605ba",
-      "content_hash": "47c4ffc0efaff74df53fb5ebb7c99b38b1bd7ef11a726d4b9998f65799a148d9",
+      "source_version": "837bb77a",
+      "content_hash": "11ae4e02fc4d340464caea422f2cbd35c0bd86671ab7763fccd07c4707e21421",
       "dossier_path": "07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
       "promoted_rules": [
@@ -258220,6 +258235,11 @@
           "number": 10029,
           "title": "bump rand from 0.10.3 to 0.10.4",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13186,
+          "title": "bump serde_with from 3.24.0 to 3.25.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258227,7 +258247,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-23T05:59:45.308Z",
+      "verified_at": "2026-12-09T16:55:09.626Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258269,10 +258289,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fujiapple852-trippy-quality-verification-intelligence-fujiapple852-trippy-core-i.md",
       "title": "Quality & Verification Intelligence: fujiapple852/trippy Core Invariants",
       "repository": "fujiapple852/trippy",
-      "source_version": "938605ba",
-      "content_hash": "b87e501edc9b24a5620abf352985d530ae21aaa2551b63bb5b8f2dd8e55a525a",
+      "source_version": "837bb77a",
+      "content_hash": "9d443a857aa8e5145f95771fe2ba11df72b3fc4b4a2daba75222c63f26b4d438",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T05:59:45.976Z"
+      "persisted_at": "2026-12-09T16:55:10.759Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fujiapple852-trippy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fujiapple852-trippy",
@@ -258281,10 +258301,10 @@
       "relative_path": "08_VERIFICATION/fujiapple852-trippy-verification-protocol-empirical-defect-shield-for-fujiapple8.md",
       "title": "Verification Protocol: Empirical Defect Shield for fujiapple852/trippy",
       "repository": "fujiapple852/trippy",
-      "source_version": "938605ba",
-      "content_hash": "7b565b4948ac287d16496225420ecf8e880317ba26f4a04b05d4420b299ff9ad",
+      "source_version": "837bb77a",
+      "content_hash": "fe30d71cd9815bf3bb2b5a6dbe60b58691e0611b0efe80cf661d46038f2256d9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T05:59:46.165Z"
+      "persisted_at": "2026-12-09T16:55:11.063Z"
     },
     "rule-8616": {
       "learning_id": "rule-8616",
@@ -258346,9 +258366,9 @@
       "title": "Quality & Verification Intelligence: fujiapple852-trippy-learnings Core Invariants",
       "repository": "fujiapple852-trippy-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0f2ab4ae4e986ae2c8a3cab803b9500d764d3ed4f83d4e10361542788b5f79d",
+      "content_hash": "8b9cc0ce726516e2f9f2f785670f36bb5a82b0b3bee350a86830dbc9f8ffca19",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T05:59:55.827Z"
+      "persisted_at": "2026-12-09T16:55:30.041Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fujiapple852-trippy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fujiapple852-trippy-learnings",
@@ -258358,9 +258378,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fujiapple852-trippy-learnings",
       "repository": "fujiapple852-trippy-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d19fef95475e9c290481dd505e8882738e944fdc02082edc72de3241a61ee54",
+      "content_hash": "ce10177d937caa5a4c1fe10fa7dd8593f8d3c9e983385ac3f58bd8a3e5ea11fd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T05:59:56.016Z"
+      "persisted_at": "2026-12-09T16:55:30.367Z"
     },
     "candidate_directive-statistics-keep-same-upper-groups-together-at-global-histogram-cuts": {
       "item_id": "candidate_directive-statistics-keep-same-upper-groups-together-at-global-histogram-cuts",
@@ -289337,10 +289357,10 @@
       "relative_path": "12_DECISIONS/ADR-invertase-react-native-firebase-adr-subsystem-boundary-modular-decoupling-in-inv.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in invertase/react-native-firebase",
       "repository": "invertase/react-native-firebase",
-      "source_version": "0d426fe3",
-      "content_hash": "a57c8fd6c7d200d90f702cafc68308d804242e62da4f365e21efc13b6973b865",
+      "source_version": "db84c9a7",
+      "content_hash": "463e003117b3bd52903b198b1ca530ba6937687742516b6a0976303361479aa4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-17T15:06:21.675Z"
+      "persisted_at": "2026-12-09T16:55:16.878Z"
     },
     "rule-8983": {
       "learning_id": "rule-8983",
@@ -289388,9 +289408,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in invertase-react-native-firebase-learnings",
       "repository": "invertase-react-native-firebase-learnings",
       "source_version": "HEAD",
-      "content_hash": "d494254e41943917bd890193fcbca20e6685500a4a37ba7cb93e15042667bb7d",
+      "content_hash": "f8c5393c661e114a793900fe4831a081a43a211aa27049133f1d3472df59df1f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-17T15:06:28.389Z"
+      "persisted_at": "2026-12-09T16:55:33.882Z"
     },
     "candidate_directive-docs-document-argo_artifact_gc_enabled-artifact-security-headers-and-tls_min_v": {
       "item_id": "candidate_directive-docs-document-argo_artifact_gc_enabled-artifact-security-headers-and-tls_min_v",
@@ -340358,13 +340378,13 @@
       "item_id": "candidate_directive-bump-crates-with-security-advisories",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-L23Q-bump-crates-with-security-advisories.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CVJW-bump-crates-with-security-advisories.md",
       "title": "Bump crates with security advisories",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "5ae00f47",
-      "content_hash": "8249c8cba7168561cfc70bd43286157046a1551fd6a9cd711a9adf155960989d",
+      "source_version": "5a7717a9",
+      "content_hash": "39ef1191a0e759a3b785f38ab95decbbb5c14b71808c7531c5a7628e4e520d33",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T20:02:00.810Z"
+      "persisted_at": "2026-12-09T16:55:21.795Z"
     },
     "rule-10034": {
       "learning_id": "rule-10034",
@@ -357006,7 +357026,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MemTensor/MemT-1.0-Pro",
       "source_version": "hf-memtensor-memt-1.0-pro",
-      "content_hash": "1524310e09d5d28fa34eaedf7a1b3ac00e788d751b5946f5c831cc16ae64af5f",
+      "content_hash": "6892ee4aaf9eef6df03849ab7311396b77e68ba136c06d010f67e0121fe42def",
       "dossier_path": "07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md",
       "promoted_rules": [],
@@ -357015,7 +357035,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T01:08:04.239Z",
+      "verified_at": "2026-12-09T16:55:07.120Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -357032,9 +357052,9 @@
       "title": "Research & Knowledge Intelligence: MemTensor/MemT-1.0-Pro Core Invariants",
       "repository": "MemTensor/MemT-1.0-Pro",
       "source_version": "hf-memtensor-memt-1.0-pro",
-      "content_hash": "92fe1ab8d0a6c58f2b1d7b686e87e28818001a3d9618bb580a5258d4ce1325b2",
+      "content_hash": "b189216bce992bca2e7b110403c684f3f50e1b45780fd9bfb7a8ff42cf7b7e47",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T01:08:05.075Z"
+      "persisted_at": "2026-12-09T16:55:07.991Z"
     },
     "rule-10432": {
       "learning_id": "rule-10432",
@@ -357134,9 +357154,9 @@
       "title": "Research & Knowledge Intelligence: hf-memtensor-memt-1.0-pro-learnings Core Invariants",
       "repository": "hf-memtensor-memt-1.0-pro-learnings",
       "source_version": "HEAD",
-      "content_hash": "016a6eced190848ca61d6e977375eafd49485f0f99a1aa0405dcef2f68c60459",
+      "content_hash": "61fd066ec31e923ac713377230df8a6b990dc8ef18e30abf358e992898fcdbef",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T01:08:26.564Z"
+      "persisted_at": "2026-12-09T16:55:31.072Z"
     },
     "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-msasikanth-twine-learnings-core-invariants",
@@ -461585,6 +461605,122 @@
       "content_hash": "4442eda3c4bcf5fc7090cc7bd2bbba2dda0843eeb112259589a41796b656412d",
       "domain_letter": "K",
       "persisted_at": "2026-12-09T16:44:22.022Z"
+    },
+    "rule-13186": {
+      "learning_id": "rule-13186",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13186,
+      "title": "bump serde_with from 3.24.0 to 3.25.0",
+      "source_url": "https://github.com/fujiapple852/trippy",
+      "source_version": "837bb77a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T16:55:09.626Z"
+    },
+    "candidate_directive-bump-serde_with-from-3-24-0-to-3-25-0": {
+      "item_id": "candidate_directive-bump-serde_with-from-3-24-0-to-3-25-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D1MJ-bump-serde_with-from-3-24-0-to-3-25-0.md",
+      "title": "bump serde_with from 3.24.0 to 3.25.0",
+      "repository": "fujiapple852-trippy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4e834359ed2ba0d7fb4c6ec001313d331c95fad23d6fe3ec6f52a222731f023b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T16:55:29.660Z"
+    },
+    "rule-13187": {
+      "learning_id": "rule-13187",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13187,
+      "title": "ci(ios): fix rn-bare launch smoke log gaps and iOS debug e2e timeouts on hosted",
+      "source_url": "https://github.com/invertase/react-native-firebase",
+      "source_version": "db84c9a7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T16:55:15.467Z"
+    },
+    "candidate_directive-ci-ios-fix-rn-bare-launch-smoke-log-gaps-and-ios-debug-e2e-timeouts-on-hosted": {
+      "item_id": "candidate_directive-ci-ios-fix-rn-bare-launch-smoke-log-gaps-and-ios-debug-e2e-timeouts-on-hosted",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D4CU-ci-ios-fix-rn-bare-launch-smoke-log-gaps-and-ios-debug-e2e-timeouts-on-hosted.md",
+      "title": "ci(ios): fix rn-bare launch smoke log gaps and iOS debug e2e timeouts on hosted",
+      "repository": "invertase-react-native-firebase-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ef662ea4ad224ebad2232802cb315ef7f565437f8d43235a4a58f6ed9c4b0944",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T16:55:33.206Z"
+    },
+    "agent_contract-agent-contract-invertase-react-native-firebase-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-invertase-react-native-firebase-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/invertase-react-native-firebase-agent-contract-invertase-react-native-firebase-a.md",
+      "title": "Agent Contract: invertase/react-native-firebase Autonomous Specialist Persona",
+      "repository": "invertase/react-native-firebase",
+      "source_version": "db84c9a7",
+      "content_hash": "9fc9c140afa50bdf811e5697aaf8801c64124b16cb2863a57e3fef1b881d0e04",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T16:55:17.193Z"
+    },
+    "rule-13188": {
+      "learning_id": "rule-13188",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13188,
+      "title": "deflake reverse tunnel HotRestartParentDrainPreservesIdleTunnelGrace",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "f973f9df",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T16:55:21.188Z"
+    },
+    "rule-13189": {
+      "learning_id": "rule-13189",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13189,
+      "title": "Empirical Invariant Guard in retrieval.py",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "3a0b1568",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T16:55:23.567Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-retrieval-py": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-retrieval-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CXJA-empirical-invariant-guard-in-retrieval-py.md",
+      "title": "Empirical Invariant Guard in retrieval.py",
+      "repository": "Ontos-AI/knowhere",
+      "source_version": "3a0b1568",
+      "content_hash": "c153c2b4e1624e9dcbdbff272b73dd6bfb94f73c3c210b158a2fa75574041af8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T16:55:24.359Z"
+    },
+    "agent_contract-agent-contract-invertase-react-native-firebase-learnings-autonomous-specialist-p": {
+      "item_id": "agent_contract-agent-contract-invertase-react-native-firebase-learnings-autonomous-specialist-p",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/invertase-react-native-firebase-learnings-agent-contract-invertase-react-native-.md",
+      "title": "Agent Contract: invertase-react-native-firebase-learnings Autonomous Specialist Persona",
+      "repository": "invertase-react-native-firebase-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3bb4e20817b4464097f2b428ac1b115861c60596d86678dd6c1c732fe1ffdaa3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T16:55:34.141Z"
     }
   },
   "ai-builder-brain": {

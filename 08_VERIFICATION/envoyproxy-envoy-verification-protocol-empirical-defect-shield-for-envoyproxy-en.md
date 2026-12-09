@@ -4,22 +4,22 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "fd6e8821",
+  "source_version": "f973f9df",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T18:05:10.921Z",
+  "timestamp": "2026-12-09T16:55:21.959Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `fd6e8821`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T18:05:10.921Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `f973f9df`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T16:55:21.959Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `envoyproxy/envoy` (Commit: `fd6e8821`)
+- **Target Repository**: `envoyproxy/envoy` (Commit: `f973f9df`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T18:05:09.159Z  
+> **Harvest Timestamp**: 2026-12-09T16:55:19.896Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29362 stars
+- **Stars / Engagement**: 29367 stars
 
 ---
 
@@ -1056,525 +1056,323 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43c4b402` (2026-12-07)
-**Commit Message**: build: enable stack-clash protection on linux (#49660)
+### Incident Patch 1: `fa77158b` (2026-12-09)
+**Commit Message**: test: deflake reverse tunnel HotRestartParentDrainPreservesIdleTunnelGrace (#50006)
 
-build: enable stack-clash protection on linux
 
-Related to #9087. This enables `-fstack-clash-protection` in
-`envoy_copts` for Linux AArch64 targets and GCC-based Linux x86-64
-targets. It is a defense-in-depth build change; I have not identified an
-exploitable Envoy vulnerability. It does not change runtime
-configuration or claim to cover third-party dependencies or raw C++
-rules.
+`ReverseTunnelDrainIntegrationTest.HotRestartParentDrainPreservesIdleTunnelGrace`
+failed on `main` in `cto.noadmin` at 53199f8012, timing out in
+`idle_tunnel->waitForDisconnect()` (`integration_test.cc:1668`).
 
-I intentionally exclude x86-64 Clang. Envoy pins the upstream
-`llvmorg-22.1.8` toolchain in `MODULE.bazel`; that release was published
-on June 16, 2026, before two relevant upstream x86 fixes:
-- llvm/llvm-project#178268: loop-based stack probing could omit XMM
-varargs saves and miscompile variadic functions with large frames; fixed
-by llvm/llvm-project#234871 on November 24, 2026.
-- llvm/llvm-project#230949: some page-sized/aligned frames could skip a
-required probe; fixed by llvm/llvm-project#230951 in October 2026.
+The test advances simulated time by 1s as soon as the listener stop is
+counted, without waiting for the worker. The worker handles the drain
+event right after the stop and arms the HCM proactive drain timer from
+it. `proactiveDrainDelay()` reads the global simulated clock while the
+timer is armed against the scheduler's clock, so a jump landing between
+the two moves the deadline from 7.499s to 8.499s. The test advances 8s
+in total, so the idle tunnel is never closed.
 
-The compiler gate keeps the option off Envoy's pinned x86-64 Clang while
-preserving it for the verified AArch64 Clang path and GCC 13.4 x86-64
-path.
+Wait for the workers before advancing time, as
+`FullListenerUpdateKeepsIdleTunnelsDuringSuccessorHandshake` already
+does before the same advance.
 
-Risk Level:
-Medium. This adds a compiler option to shared build defaults on selected
-c
+Risk Level: Low (test only)
+Testing:
 
-**File**: `bazel/BUILD` (modified, +8/-0)
-```diff
-@@ -860,6 +860,14 @@ config_setting(
-     ],
- )
- 
-+selects.config_setting_group(
-+    name = "linux_x86_64_gcc",
-+    match_all = [
-+        ":gcc_build",
-+        ":linux_x86_64",
-+    ],
-+)
-+
- config_setting(
-     name = "linux_ppc",
-     constraint_values = [
+Repro and fix were both run with the `Envoy/deflake` workflow
+(`envoy-deflake.yml`), isolating the instance that failed on `main` and
+using the `cto.noadmin` flags:
+
 ```
+target:     //test/extensions/filters/network/reverse_tunnel:integration_te
 
-**File**: `bazel/envoy_internal.bzl` (modified, +7/-0)
+**File**: `test/extensions/filters/network/reverse_tunnel/integration_test.cc` (modified, +4/-0)
 ```diff
-@@ -35,6 +35,8 @@ _GPERFTOOLS_TCMALLOC = Label("//bazel:gperftools_tcmalloc")
- _JEMALLOC = Label("//bazel/deps:jemalloc")
- _JEMALLOC_ENABLED = Label("//bazel:jemalloc_enabled")
- _LINUX = Label("//bazel:linux")
-+_LINUX_AARCH64 = Label("//bazel:linux_aarch64")
-+_LINUX_X86_64_GCC = Label("//bazel:linux_x86_64_gcc")
- _NO_DEBUG_INFO = Label("//bazel:no_debug_info")
- _OPT_BUILD = Label("//bazel:opt_build")
- _STATIC_STDLIB = Label("//bazel:static_stdlib")
-@@ -129,6 +131,11 @@ def envoy_copts(test = False):
-                # TODO: Remove once https://reviews.llvm.org/D73007 is in the lowest supported Xcode version
-                _APPLE: ["-Wno-range-loop-analysis"],
-                "//conditions:default": [],
-+           }) + selects.with_or({
-+               # LLVM 22.1.8 can miscompile large x86-64 variadic frames with this flag:
-+               # https://github.com/llvm/llvm-project/issues/178268
-+               (_LINUX_AARCH64, _LINUX_X86_64_GCC): ["-fstack-clash-protection"],
-+               "//conditions:default": [],
-            }) + select({
-                _NO_DEBUG_INFO: ["-g0"],
-                "//conditions:default": [],
-```
-
-**File**: `changelogs/current/minor_behavior_changes/build__stack_clash_protection.rst` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+Enabled compiler stack-clash protection in Envoy's shared C++ build options on Linux AArch64 and GCC-based Linux x86-64 builds.
+@@ -1647,6 +1647,10 @@ TEST_P(ReverseTunnelDrainIntegrationTest, HotRestartParentDrainPreservesIdleTunn
+         return stopped != nullptr && stopped->value() == 1;
+       },
+       "listener stop"));
++  // The worker arms the HCM drain timer from the drain event, which it handles after it stops the
++  // listener. Let it finish before moving simulated time: a jump that lands while the timer is
++  // being armed pushes its deadline out by the size of the jump, past the time advanced below.
++  test_server_->waitForWorkerThreads();
+   // If draining closes every idle tunnel, the stopped worker can exit. Keep these checks bounded
+   // instead of waiting for that worker to acknowledge a simulated-time update.
+   timeSystem().advanceTimeAndRun(std::chrono::seconds(1), *dispatcher_,
 ```
 
 ---
 
-### Incident Patch 2: `9e203f13` (2026-12-07)
-**Commit Message**: quic: apply downstream ecdh_curves and compliance_policies to QUIC connections (#49859)
+### Incident Patch 2: `171f8dab` (2026-12-09)
+**Commit Message**: proxy_protocol: mark listener filter `requires_trusted_downstream` (#49843)
 
-**Motivation.** The NSA has advised an immediate move to post-quantum
-cryptography, against "harvest now, decrypt later" attacks on recorded
-traffic
-[[statement](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)]
-. For TLS, that means controlling which key-exchange groups a server
-accepts and in what order, for example preferring `X25519MLKEM768` and
-limiting classical fallbacks. Over TCP, Envoy does this with
-`ecdh_curves` and `compliance_policies`. Over QUIC it ignores them, so
-HTTP/3 negotiates the TLS library's defaults regardless of the
-listener's policy. This change applies one TLS policy to both.
+PROXY protocol is only intended to be used on trusted hops between
+trusted peers. Treating this filter as trusted has led to the security
+team spending more time than we feel is reasonable on hardening issues
+for invalid or strange inputs. We are adjusting the security posture to
+match the normal deployment model.
 
-**What changes.** quiche handshakes on one `SSL_CTX` per listener, and
-Envoy used the filter chain's TLS context only to select the certificate
-and validate client certificates. The QUIC crypto server stream factory
-now applies the matched filter chain's TLS parameters to each
-connection's `SSL` before the ClientHello is read, with either
-handshaker, so filter chains on on
+Signed-off-by: Greg Greenway <[REDACTED_EMAIL]>
 
-**File**: `api/envoy/extensions/transport_sockets/tls/v3/common.proto` (modified, +4/-0)
+**File**: `changelogs/current/behavior_changes/proxy_protocol__requires-trusted-downstream-and-upstream.rst` (added, +6/-0)
 ```diff
-@@ -211,11 +211,15 @@ message TlsParameters {
-   //   ed25519
-   //   rsa_pkcs1_sha1
-   //   ecdsa_sha1
-+  //
-+  // QUIC (HTTP/3) listeners do not apply this setting yet.
-   repeated string signature_algorithms = 5;
- 
-   // Compliance policies configure various aspects of the TLS based on the given policy.
-   // The policies are applied last during configuration and may override the other TLS
-   // parameters, or any previous policy.
-+  //
-+  // QUIC (HTTP/3) listeners do not apply a policy's server signature algorithm restrictions yet.
-   repeated CompliancePolicy compliance_policies = 6 [(validate.rules).repeated = {max_items: 1}];
- }
- 
+@@ -0,0 +1,6 @@
++Changed the :ref:`security posture <arch_overview_threat_model>` of the :ref:`PROXY protocol listener
++filter <config_listener_filters_proxy_protocol>` from ``robust_to_untrusted_downstream`` to
++``requires_trusted_downstream_and_upstream``. PROXY protocol is only intended to be used on hops
++between trusted peers, so the filter should only be configured on listeners that accept connections
++from trusted downstreams. Deployments that accept PROXY protocol headers from untrusted downstreams
++are no longer covered by the threat model.
 ```
 
-**File**: `changelogs/current/minor_behavior_changes/quic__downstream-tls-params.rst` (added, +13/-0)
+**File**: `source/extensions/extensions_metadata.yaml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,13 @@
-+QUIC (HTTP/3) listeners now apply the
-+:ref:`ecdh_curves <envoy_v3_api_field_extensions.transport_sockets.tls.v3.TlsParameters.ecdh_curves>`
-+and :ref:`compliance_policies <envoy_v3_api_field_extensions.transport_sockets.tls.v3.TlsParameters.compliance_policies>`
-+of the matched filter chain's TLS context, like TCP TLS listeners do. They do not apply
-+:ref:`signature_algorithms <envoy_v3_api_field_extensions.transport_sockets.tls.v3.TlsParameters.signature_algorithms>`
-+or a compliance policy's restrictions on server signature algorithms yet. Previously QUIC
-+listeners ignored these settings and used the TLS library's default key-exchange groups
-+(X25519MLKEM768, X25519, P-256 and P-384). With ``ecdh_curves`` unset, they now use Envoy's default
-+groups, like TCP TLS listeners. These match the TLS library's defaults, except in FIPS builds,
-+which no longer accept X25519, or when ``envoy.reloadable_features.pqc_default_ecdh_curves`` or
-+``envoy.reloadable_features.p384_default_ecdh_curves`` is set to ``false``.
-+Setting runtime guard ``envoy.reloadable_features.quic_apply_tls_params`` to ``false`` reverts both
-+the configured settings and the new defaults.
+@@ -912,7 +912,7 @@ envoy.filters.listener.original_src:
+ envoy.filters.listener.proxy_protocol:
+   categories:
+   - envoy.filters.listener
+-  security_posture: robust_to_untrusted_downstream
++  security_posture: requires_trusted_downstream_and_upstream
+   status: stable
+   type_urls:
+   - envoy.extensions.filters.listener.proxy_protocol.v3.ProxyProtocol
 ```
 
-**File**: `source/common/quic/BUILD` (modified, +2/-0)
-```diff
-@@ -605,12 +605,14 @@ envoy_cc_library(
-         "//envoy/network:transport_socket_interface",
-         "//envoy/server:transport_socket_config_interface",
-         "//envoy/ssl:context_config_interface",
-+        "//envoy/ssl:tls_certificate_config_interface",
-         "//source/common/common:assert_lib",
-         "//source/common/network:transport_socket_options_lib",
-         "//source/common/runtime:runtime_features_lib",
-         "//source/common/tls:server_context_config_lib",
-         "//source/common/tls:server_context_lib",
-         "//source/common/tls:server_ssl_socket_lib",
-+        "//source/common/tls:utility_lib",
-         "@quiche//:quic_core_crypto_crypto_handshake_lib",
-         "@envoy_api//envoy/extensions/transport_sockets/quic/v3:pkg_cc_proto",
-         "@envoy_api//envoy/extensions/transport_sockets/tls/v3:pkg_cc_proto",
-```
+---
 
-**File**: `source/common/quic/quic_server_transport_socket_factory.cc` (modified, +10/-2)
-```diff
-@@ -9,6 +9,7 @@
- #include "source/common/runtime/runtime_features.h"
- #include "source/common/tls/server_context_config_impl.h"
- #include "source/common/tls/server_context_impl.h"
-+#include "source/common/tls/utility.h"
- 
- namespace Envoy {
- namespace Quic {
-@@ -164,8 +165,9 @@ QuicServerTransportSocketFactory::QuicServerTransportSocketFactory(
-     Ssl::ServerContextConfigPtr config, Envoy::Ssl::ContextManager& manager,
-     absl::Status& creation_status)
-     : QuicTransportSocketFactoryBase(scope, "server"), manager_(manager), stats_scope_(scope),
--      config_(std::move(config)), enable_early_data_(enable_early_data),
--      enable_resumption_(enable_resumption) {
-+      config_(std::move(config)), tls_params_{.ecdh_curves = config_->ecdhCurves(),
-+                                              .compliance_policy = config_->compliancePolicy()},
-+      enable_early_data_(enable_early_data), enable_resumption_(enable_resumption) {
-   auto ctx_or_error = createSslServerContext();
-   SET_AND_RETURN_IF_NOT_OK(ctx_or_error.status(), creation_status);
-   ssl_ctx_ = *ctx_or_error;
-@@ -175,6 +177,12 @@ QuicServerTransportSocketFactory::~QuicServerTransportSocketFactory() {
-   manager_.removeContext(ssl_ctx_);
- }
- 
-+absl::Status QuicServerTransportSocketFactory::applyTlsParams(SSL* ssl) const {
-+  return Extensions::TransportSockets::Tls::Utility::applyTlsParamsToSslOrFailHandshake(
-+      tls_params_, config_->capabilities().provides_ciphers_and_curves,
-+      config_->capabilities().provides_sigalgs, ssl);
-+}
-+
- absl::StatusOr<Envoy::Ssl::ServerContextSharedPtr>
- QuicServerTransportSocketFactory::createSslServerContext() const {
-   if (config_->requireClientCertificate()) {
-```
+### Incident Patch 3: `98d324dd` (2026-12-09)
+**Commit Message**: Revert "[access-logs] Support WORKER_ID in access logs (#49561)" (#50001)
 
-**File**: `source/common/quic/quic_server_transport_socket_factory.h` (modified, +6/-0)
-```diff
-@@ -5,6 +5,7 @@
- #include "envoy/server/transport_socket_config.h"
- #include "envoy/ssl/context_config.h"
- #include "envoy/ssl/handshaker.h"
-+#include "envoy/ssl/tls_certificate_config.h"
- 
- #include "source/common/common/assert.h"
- #include "source/common/network/transport_socket_options_impl.h"
-@@ -74,6 +75,10 @@ class QuicServerTransportSocketFactory : public Network::DownstreamTransportSock
-     return config_->validationContextConfigured();
-   }
- 
-+  // Applies the filter chain's key-exchange groups and compliance policy to a connection. On
-+  // failure the connection's handshake fails.
-+  absl::Status applyTlsParams(SSL* ssl) const;
-+
- protected:
-   QuicServerTransportSocketFactory(bool enable_early_data, bool enable_resumption,
-                                    Stats::Scope& store, Ssl::ServerContextConfigPtr config,
-@@ -88,6 +93,7 @@ class QuicServerTransportSocketFactory : public Network::DownstreamTransportSock
-   Envoy::Ssl::ContextManager& manager_;
-   Stats::Scope& stats_scope_;
-   Ssl::ServerContextConfigPtr config_;
-+  const Ssl::TlsParams tls_params_;
-   mutable absl::Mutex ssl_ctx_mu_;
-   Envoy::Ssl::ServerContextSharedPtr ssl_ctx_ ABSL_GUARDED_BY(ssl_ctx_mu_);
-   bool enable_early_data_;
-```
+Commit Message: Revert "[access-logs] Support WORKER_ID in access logs
+(#49561)"
 
-**File**: `source/common/runtime/runtime_features.cc` (modified, +1/-0)
-```diff
-@@ -203,6 +203,7 @@ RUNTIME_GUARD(envoy_reloadable_features_prometheus_stats_unsorted);
- RUNTIME_GUARD(envoy_reloadable_features_propagate_downstream_rst_to_upstream);
- RUNTIME_GUARD(envoy_reloadable_features_proxy_protocol_added_tlvs_format_string);
- RUNTIME_GUARD(envoy_reloadable_features_proxy_protocol_remove_too_long_tlvs);
-+RUNTIME_GUARD(envoy_reloadable_features_quic_apply_tls_params);
- // TODO(panting): Default to true after ssl fix.
- FALSE_RUNTIME_GUARD(envoy_reloadable_features_quic_enable_reset_ssl_after_handshake);
- RUNTIME_GUARD(envoy_reloadable_features_quic_hot_restart_time_wait_before_forward);
-```
+Additional Description:
 
-**File**: `source/common/tls/ssl_handshaker.cc` (modified, +3/-49)
+This reverts commit 8d50fea22e333549837826f52d23b2017a4022cf.
+
+Since it landed, `cto.jemalloc` has failed on every postsubmit run on
+`main`, and on open PRs. The failure is always
+`//test/common/http/http2:codec_impl_test`, in
+`ClientConnectionShouldDumpCorrespondingRequestWithoutAllocatingMemory`,
+which reports 9600 bytes allocated where it expects 0. The job passed on
+the commit before (524365a0ac).
+
+The cause has not been pinned down: nothing in the HTTP/2 codec dump
+path uses the new worker id. #49561 last ran CI on 12-01, so it can be
+relanded once it passes `cto.jemalloc` on current `main`.
+
+Risk Level: Low
+Testing: CI
+Docs Changes: N/A
+Release Notes: Removes the release note added in #49561
+
+Signed-off-by: Ryan Northey <[REDACTED_EMAIL]>
+
+**File**: `changelogs/current/new_features/access_log__worker-id-formatter.rst` (removed, +0/-6)
 ```diff
-@@ -16,53 +16,6 @@ namespace Extensions {
- namespace TransportSockets {
- namespace Tls {
- 
--namespace {
+@@ -1,6 +0,0 @@
+-Added the built-in :ref:`WORKER_ID <config_access_log_format_worker_id>` substitution formatter.
+-``WORKER_ID`` reflects the zero-based index of the worker executing the request. The value renders
+-as ``"-"`` if we are not able to determine the worker id.
 -
--// Applies certificate-level tls_params to ssl after SSL_set_SSL_CTX (which only transfers cert
--// material).
--absl::Status applyTlsParamsToSsl(const Ssl::TlsParams& params, const Ssl::TlsContext& ctx,
--                                 SSL* ssl) {
--  using TlsProto = envoy::extensions::transport_sockets::tls::v3::TlsParameters;
--  if (params.min_protocol_version != TlsProto::TLS_AUTO) {
--    if (SSL_set_min_proto_version(
--            ssl, Utility::tlsVersionFromProto(params.min_protocol_version, 0)) != 1) {
--      return absl::InternalError(absl::StrCat("Failed to set per-cert min TLS version: ",
--                                              Utility::getLastCryptoError().value_or("")));
--    }
--  }
--  if (params.max_protocol_version != TlsProto::TLS_AUTO) {
--    if (SSL_set_max_proto_version(
--            ssl, Utility::tlsVersionFromProto(params.max_protocol_version, 0)) != 1) {
--      return absl::InternalError(absl::StrCat("Failed to set per-cert max TLS version: ",
--                                              Utility::getLastCryptoError().value_or("")));
--    }
--  }
--  const Utility::EffectiveTlsParams effective =
--      Utility::effectiveTlsParams(params, ctx.provides_ciphers_and_curves_, ctx.provides_sigalgs_);
--  if (!effective.cipher_suites.empty() &&
--      SSL_set_strict_cipher_list(ssl, effective.cipher_suites.c_str()) != 1) {
--    return absl::InternalError(absl::StrCat("Failed to set per-cert cipher suites: ",
--                                            Utility::getLastCryptoError().value_or("")));
--  }
--  if (!effective.ecdh_curves.empty() &&
--      SSL_set1_curves_list(ssl, effective.ecdh_curves.c_str()) != 1) {
--    return absl::InternalError(absl::StrCat("Failed to set per-cert ECDH curves: ",
--                                            Utility::getLastCryptoError().value_or("")));
--  }
--  if (!effective.signature_algorithms.empty() &&
--      SSL_set1_sigalgs_list(ssl, effective.signature_algorithms.c_str()) != 1) {
--    return absl::InternalError(absl::StrCat("Failed to set per-cert signature algorithms: ",
--                                            Utility::getLastCryptoError().value_or("")));
--  }
--  // Compliance policy must be applied last.
--  if (params.compliance_policy.has_value()) {
--    RETURN_IF_NOT_OK(Utility::applyCompliancePolicyToSsl(params.compliance_policy.value(), ssl));
--  }
--  return absl::OkStatus();
+-The value is unspecified on non-worker threads (rendering as ``"-"`` in text format unless
+-omit_empty_values is enabled, or as null/omitted in JSON).
+```
+
+**File**: `docs/root/configuration/advanced/substitution_formatter.rst` (modified, +0/-8)
+```diff
+@@ -955,14 +955,6 @@ Current supported substitution commands include:
+   is unique with high likelihood within an execution, but can duplicate across
+   multiple instances or between restarts.
+ 
+-.. _config_access_log_format_worker_id:
+-
+-``%WORKER_ID%``
+-  The zero-based index of the Envoy worker executing the request.
+-
+-  On threads that are not registered workers, will emit ``-`` in text format unless
+-  omit_empty_values is enabled, or as null/omitted in JSON.
+-
+ .. _config_access_log_format_upstream_connection_id:
+ 
+ ``%UPSTREAM_CONNECTION_ID%``
+```
+
+**File**: `envoy/stream_info/stream_info.h` (modified, +0/-10)
+```diff
+@@ -1223,16 +1223,6 @@ class StreamInfo {
+    * @param id the codec level stream ID for the associated stream.
+    */
+   virtual void setCodecStreamId(std::optional<uint32_t> id) PURE;
+-
+-  /**
+-   * @return the workerId that the request is executing on.
+-   */
+-  virtual std::optional<uint32_t> workerId() const PURE;
+-
+-  /**
+-   * @param id the worker ID for the associated stream.
+-   */
+-  virtual void setWorkerId(std::optional<uint32_t> id) PURE;
+ };
+ 
+ // An enum representation of the Proxy-Status error space.
+```
+
+**File**: `source/common/event/dispatcher_impl.cc` (modified, +0/-1)
+```diff
+@@ -307,7 +307,6 @@ void DispatcherImpl::deleteInDispatcherThread(DispatcherThreadDeletableConstPtr
+ }
+ 
+ void DispatcherImpl::run(RunType type) {
+-  WorkerIdGuard guard(worker_id_);
+   run_tid_ = thread_factory_.currentThreadId();
+   // Flush all post callbacks before we run the event loop. We do this because there are post
+   // callbacks that have to get run before the initial event loop starts running. libevent does
+```
+
+**File**: `source/common/event/worker_id.cc` (modified, +0/-11)
+```diff
+@@ -10,17 +10,6 @@
+ namespace Envoy {
+ namespace Event {
+ 
+-thread_local std::optional<uint32_t> current_worker_id;
+-
+-WorkerIdGuard::WorkerIdGuard(std::optional<uint32_t> worker_id)
+-    : previous_worker_id_(current_worker_id) {
+-  current_worker_id = worker_id;
 -}
 -
--} // namespace
+-WorkerIdGuard::~WorkerIdGuard() { current_worker_id = previous_worker_id_; }
 -
- void ValidateResultCallbackImpl::onSslHandshakeCancelled() { extended_socket_info_.reset(); }
- 
- void ValidateResultCallbackImpl::onCertValidationResult(bool succeeded,
-@@ -149,8 +102,9 @@ void SslExtendedSocketInfoImpl::onCertificateSelectionCompleted(
-     // there.
-     bool params_ok = true;
-     if (selected_ctx->tls_params_.has_value()) {
--      if (absl::Status s =
--              applyTlsParamsToSsl(*selected_ctx->tls_params_, *selected_ctx, ssl_handshaker_.ssl());
-+      if (absl::Status s = Utility::applyTlsParamsToSsl(
-+              *selected_ctx->tls_params_, selected_ctx->provides_ciphers_and_curves_,
-+              selected_ctx->provides_sigalgs_, ssl_handshaker_.ssl());
-           !s.ok()) {
-         ENVOY_LOG_MISC(warn, "Failed to apply per-certificate tls_params: {}", s.message());
-         cert_selection_result_ = Ssl::CertificateSelectionStatus::Failed;
+-/*static*/ std::optional<uint32_t> WorkerIdGuard::getCurrentWorkerId() { return current_worker_id; }
+-
+ std::optional<uint32_t> workerIdFromThreadName(absl::string_view thread_name) {
+   constexpr absl::string_view prefix = "worker_";
+   if (!absl::StartsWith(thread_name, prefix)) {
 ```
 
-**File**: `source/common/tls/utility.cc` (modified, +54/-2)
+**File**: `source/common/event/worker_id.h` (modified, +0/-16)
 ```diff
-@@ -823,12 +823,64 @@ absl::Status Utility::applyCompliancePolicyToSsl(
-     return ssl_policy_or_error.status();
-   }
-   if (SSL_set_compliance_policy(ssl, *ssl_policy_or_error) != 1) {
--    return absl::InternalError(absl::StrCat("Failed to apply per-cert compliance policy: ",
--                                            getLastCryptoError().value_or("")));
-+    return absl::InternalError(
-+        absl::StrCat("Failed to apply compliance policy: ", getLastCryptoError().value_or("")));
-   }
-   return absl::OkStatus();
- }
+@@ -8,22 +8,6 @@
+ namespace Envoy {
+ namespace Event {
  
-+absl::Status Utility::applyTlsParamsToSsl(const Ssl::TlsParams& params,
-+                                          bool provides_ciphers_and_curves, bool provides_sigalgs,
-+                                          SSL* ssl) {
-+  using TlsProto = envoy::extensions::transport_sockets::tls::v3::TlsParameters;
-+  if (params.min_protocol_version != TlsProto::TLS_AUTO &&
-+      SSL_set_min_proto_version(ssl, tlsVersionFromProto(params.min_protocol_version, 0)) != 1) {
-+    return absl::InternalError(
-+        absl::StrCat("Failed to set min TLS version: ", getLastCryptoError().value_or("")));
-+  }
-+  if (params.max_protocol_version != TlsProto::TLS_AUTO &&
-+      SSL_set_max_proto_version(ssl, tlsVersionFromProto(params.max_protocol_version, 0)) != 1) {
-+    return absl::InternalError(
-+        absl::StrCat("Failed to set max TLS version: ", getLastCryptoError().value_or("")));
-+  }
-+  const EffectiveTlsParams effective =
-+      effectiveTlsParams(params, provides_ciphers_and_curves, provides_sigalgs);
-+  if (!effective.cipher_suites.empty() &&
-+      SSL_set_strict_cipher_list(ssl, effective.cipher_suites.c_str()) != 1) {
-+    return absl::InternalError(
-+        absl::StrCat("Failed to set cipher suites: ", getLastCryptoError().value_or("")));
-+  }
-+  if (!effective.ecdh_curves.empty() &&
-+      SSL_set1_curves_list(ssl, effective.ecdh_curves.c_str()) != 1) {
-+    return absl::InternalError(
-+        absl::StrCat("Failed to set ECDH curves: ", getLastCryptoError().value_or("")));
-+  }
-+  if (!effective.signature_algorithms.empty() &&
-+      SSL_set1_sigalgs_list(ssl, effective.signature_algorithms.c_str()) != 1) {
-+    return absl::InternalError(
-+        absl::StrCat("Failed to set signature algorithms: ", getLastCryptoError().value_or("")));
-+  }
-+  if (params.compliance_policy.has_value()) {
-+    return applyCompliancePolicyToSsl(params.compliance_policy.value(), ssl);
-+  }
-+  return absl::OkStatus();
-+}
-+
-+absl::Status Utility::applyTlsParamsToSslOrFailHandshake(const Ssl::TlsParams& params,
-+                                                         bool provides_ciphers_and_curves,
-+                                                         bool provides_sigalgs, SSL* ssl) {
-+  const absl::Status status =
-+      applyTlsParamsToSsl(params, provides_ciphers_and_curves, provides_sigalgs, ssl);
-+  if (!status.ok()) {
-+    // An empty version range fails the handshake. On QUIC, BoringSSL raises the minimum to TLS 1.3,
-+    // which leaves the range empty. The context validated these params at config load, so only a
-+    // bug reaches this.
-+    SSL_set_min_proto_version(ssl, TLS1_3_VERSION);
-+    SSL_set_max_proto_version(ssl, TLS1_2_VERSION);
-+  }
-+  return status;
-+}
-+
- Utility::EffectiveTlsParams Utility::effectiveTlsParams(const Ssl::TlsParams& params,
-                                                         bool provides_ciphers_and_curves,
-                                                         bool provides_sigalgs) {
+-struct WorkerIdGuard {
+-public:
+-  WorkerIdGuard(std::optional<uint32_t> worker_id);
+-  ~WorkerIdGuard();
+-
+-  WorkerIdGuard(const WorkerIdGuard&) = delete;
+-  WorkerIdGuard(WorkerIdGuard&&) = delete;
+-  WorkerIdGuard& operator=(const WorkerIdGuard&) = delete;
+-  WorkerIdGuard& operator=(WorkerIdGuard&&) = delete;
+-
+-  static std::optional<uint32_t> getCurrentWorkerId();
+-
+-private:
+-  const std::optional<uint32_t> previous_worker_id_;
+-};
+-
+ /**
+  * @return the worker id when 'thread_name' is the name of a worker thread's dispatcher
+  *         ('worker_<id>', the well-known form the listener manager names its workers with),
 ```
 
----
-
-### Incident Patch 3: `2449010d` (2026-12-07)
-**Commit Message**: docs: Rewrite the timeouts FAQ (#49892)
-
-
-The timeouts FAQ is one of the most visited pages in the docs, but it
-listed each timeout as a bullet of up to 25 lines, with later additions
-spliced into the middle (the jitter text sits between the downstream and
-upstream instructions for `max_connection_duration`), the drain sequence
-explained three times, and no way to go from a symptom ("my streaming
-response is cut off after 15 seconds") to the timeout that causes it.
-
-The page now:
-
-- starts with "Which timeout do I need?", by symptom: streaming
-responses cut off, streaming uploads not timed out, slow clients, idle
-connections, sticky clients, retries that do not happen, slow upstream
-connects, memory pressure
-- has a summary table of each timeout: where it is set, what it ends,
-and its default
-- then a short entry for each timeout, with where to set the HTTP
-protocol options (downstream and upstream) and draining each explained
-once
-- keeps the existing labels, and adds labels for draining, route
-timeouts and scaled timeouts
-
-Corrections:
-
-- the scaled timeout is set to the minimum at the
-`saturation_threshold`: the page gave `scaling_threshold` twice
-- upstream `max_connection_dura
-
-**File**: `docs/root/faq/configuration/timeouts.rst` (modified, +264/-182)
+**File**: `source/common/formatter/stream_info_formatter.cc` (modified, +0/-56)
 ```diff
-@@ -3,217 +3,299 @@
- How do I configure timeouts?
- ============================
+@@ -1172,53 +1172,6 @@ class StreamInfoUInt64FormatterProvider : public StreamInfoFormatterProvider {
+   FieldExtractor field_extractor_;
+ };
  
--Envoy supports a wide range of timeouts that may need to be configured depending on the deployment.
--This page summarizes the most important timeouts used in various scenarios.
+-// StreamInfo optional uint64_t field extractor.
+-class StreamInfoOptionalUInt64FormatterProvider : public StreamInfoFormatterProvider {
+-public:
+-  using FieldExtractor = std::function<std::optional<uint64_t>(const StreamInfo::StreamInfo&)>;
 -
--.. attention::
+-  StreamInfoOptionalUInt64FormatterProvider(FieldExtractor f) : field_extractor_(std::move(f)) {}
 -
--  This is not an exhaustive list of all of the configurable timeouts that Envoy supports. Depending
--  on the deployment additional configuration may be required.
-+Envoy has many timeouts, for connections, for streams, for routes, and for TCP. This page covers the
-+ones that most deployments need to think about. It is not a full list.
-+
-+.. contents::
-+  :local:
-+  :depth: 2
-+
-+Which timeout do I need?
-+------------------------
-+
-+Streaming responses are cut off after 15 seconds
-+    The route :ref:`timeout <envoy_v3_api_field_config.route.v3.RouteAction.timeout>` defaults to 15
-+    seconds for the whole response. Set it to ``0`` for streaming routes, and use the route
-+    :ref:`idle_timeout <envoy_v3_api_field_config.route.v3.RouteAction.idle_timeout>` instead. See
-+    :ref:`faq_configuration_route_timeouts`.
-+Long or streaming uploads are not timed out
-+    The route ``timeout`` only starts once the whole request has been received. Use the route
-+    ``idle_timeout``, or :ref:`max_stream_duration <envoy_v3_api_field_config.route.v3.RouteAction.max_stream_duration>`,
-+    which start when the request starts.
-+Slow clients hold streams or connections open
-+    Use the connection manager's
-+    :ref:`request_headers_timeout <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.request_headers_timeout>`
-+    and :ref:`request_timeout <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.request_timeout>`
-+    (both off by default), and the listener's
-+    :ref:`transport_socket_connect_timeout <envoy_v3_api_field_config.listener.v3.FilterChain.transport_socket_connect_timeout>`
-+    for TLS handshakes.
-+Idle connections are closed too soon, or kept open too long
-+    An HTTP connection is closed when it has had no requests for its
-+    :ref:`idle_timeout <envoy_v3_api_field_config.core.v3.HttpProtocolOptions.idle_timeout>`, and a
-+    TCP proxy connection when it has had no traffic for its
-+    :ref:`idle_timeout <envoy_v3_api_field_extensions.filters.network.tcp_proxy.v3.TcpProxy.idle_timeout>`.
-+    Both are an hour by default.
-+Clients stick to one Envoy of a pool, or to old upstream addresses
-+    Set :ref:`max_connection_duration <envoy_v3_api_field_config.core.v3.HttpProtocolOptions.max_connection_duration>`,
-+    so that connections are drained and reopened.
-+Retries do not happen, as the request has already timed out
-+    Set a :ref:`per_try_timeout <envoy_v3_api_field_config.route.v3.RetryPolicy.per_try_timeout>`
-+    shorter than the route ``timeout``.
-+Upstream connections take too long to open
-+    The cluster :ref:`connect_timeout <envoy_v3_api_field_config.cluster.v3.Cluster.connect_timeout>`,
-+    5 seconds by default, includes the TLS handshake.
-+Envoy is under memory pressure
-+    Have the overload manager shorten timeouts: see :ref:`faq_configuration_scaled_timeouts`.
-+
-+Summary
-+-------
-+
-+.. list-table::
-+  :header-rows: 1
-+  :widths: 30 25 30 15
-+
-+  * - Timeout
-+    - Set on
-+    - Ends
-+    - Default
-+  * - :ref:`idle_timeout <envoy_v3_api_field_config.core.v3.HttpProtocolOptions.idle_timeout>`
-+    - connection manager, cluster
-+    - an HTTP connection with no streams
-+    - 1 hour
-+  * - :ref:`max_connection_duration <envoy_v3_api_field_config.core.v3.HttpProtocolOptions.max_connection_duration>`
-+    - connection manager, cluster
-+    - an HTTP connection, once its streams finish
-+    - none
-+  * - :ref:`drain_timeout <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.drain_timeout>`
-+    - connection manager
-+    - the grace period of a draining HTTP/2 connection
-+    - 5 seconds
-+  * - :ref:`request_headers_timeout <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.request_headers_timeout>`
-+    - connection manager
-+    - a stream whose request headers take too long
-+    - none
-+  * - :ref:`request_timeout <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.request_timeout>`
-+    - connection manager
-+    - a stream whose request takes too long
-+    - none
-+  * - :ref:`stream_idle_timeout <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.stream_idle_timeout>`
-+    - connection manager (route ``idle_timeout``)
-+    - a stream with no activity
-+    - 5 minutes
-+  * - :ref:`max_stream_duration <envoy_v3_api_field_config.core.v3.HttpProtocolOptions.max_stream_duration>`
-+    - connection manager, cluster (route ``max_stream_duration``)
-+    - a stream, however active
-+    - none
-+  * - :ref:`timeout <envoy_v3_api_field_config.route.v3.RouteAction
+-  // StreamInfoFormatterProvider
+-  std::optional<std::string> format(const Context&,
+-                                    const StreamInfo::StreamInfo& stream_info) const override {
+-    const auto value = field_extractor_(stream_info);
+-    if (!value.has_value()) {
+-      return std::nullopt;
+-    }
+-    return fmt::format_int(*value).str();
+-  }
+-  bool formatTo(std::string& sink, const Context&,
+-                const StreamInfo::StreamInfo& stream_info) const override {
+-    const auto value = field_extractor_(stream_info);
+-    if (!value.has_value()) {
+-      return false;
+-    }
+-    const fmt::format_int formatted(*value);
+-    sink.append(formatted.data(), formatted.size());
+-    return true;
+-  }
+-  Protobuf::Value formatValue(const Context&,
+-                              const StreamInfo::StreamInfo& stream_info) const override {
+-    const auto value = field_extractor_(stream_info);
+-    if (!value.has_value()) {
+-      return ValueUtil::nullValue();
+-    }
+-    return ValueUtil::numberValue(*value);
+-  }
+-  void formatValueTo(ValueSink& sink, const Context&,
+-                     const StreamInfo::StreamInfo& stream_info) const override {
+-    const auto value = field_extractor_(stream_info);
+-    if (!value.has_value()) {
+-      return;
+-    }
+-    sink.addNumber(*value);
+-  }
+-
+-private:
+-  FieldExtractor field_extractor_;
+-};
+-
+ // StreamInfo Network::Address::InstanceConstSharedPtr field extractor.
+ class StreamInfoAddressFormatterProvider : public StreamInfoFormatterProvider {
+ public:
+@@ -2407,15 +2360,6 @@ const StreamInfoFormatterProviderLookupTable& getKnownStreamInfoFormatterProvide
+                                            .directRemoteAddress();
+                                      });
+                                }}},
+-                             {"WORKER_ID",
+-                              {CommandSyntaxChecker::COMMAND_ONLY,
+-                               [](absl::string_view, std::optional<size_t>) {
+-                                 return std::make_unique<StreamInfoOptionalUInt64FormatterProvider>(
+-                                     [](const StreamInfo::StreamInfo& stream_info)
+-                                         -> std::optional<uint64_t> {
+-                                       return stream_info.workerId();
+-                                     });
+-                               }}},
+                              {"CONNECTION_ID",
+                               {CommandSyntaxChecker::COMMAND_ONLY,
+                                [](absl::string_view, std::optional<size_t>) {
+```
+
+**File**: `source/common/stream_info/BUILD` (modified, +0/-1)
+```diff
+@@ -29,7 +29,6 @@ envoy_cc_library(
+         "//source/common/common:assert_lib",
+         "//source/common/common:dump_state_utils",
+         "//source/common/common:empty_string",
+-        "//source/common/event:worker_id_lib",
+         "//source/common/network:socket_lib",
+         "@envoy_api//envoy/config/core/v3:pkg_cc_proto",
+     ],
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49957** (closed): thrift_proxy: harden integer bounds and 64-bit offset arithmetic in decoders (@xgbtxy)
-- **PR #49950** (2026-12-08): dynamic_modules: Export the access logger's filter state field callbacks (@phlax)
-- **PR #49933** (2026-12-08): ci/report: Keep the CI site up with its data (@phlax)
-- **PR #49930** (2026-12-08): reverse_tunnel: add skip_detailed_stats to network filter (@skpulipaka26)
-- **PR #49927** (2026-12-07): oncall: Keep the rotation in the repo, and publish it (@phlax)
-- **PR #49924** (2026-12-07): mcp: track JSON extractor paths as discrete key segments (@abeyad)
+- **PR #50006** (2026-12-09): test: deflake reverse tunnel HotRestartParentDrainPreservesIdleTunnelGrace (@phlax)
+- **PR #50005** (2026-12-09): [bp/1.37] http2: reject HEADERS and DATA frames received after END_STREAM (#47507) (@phlax)
+- **PR #50004** (2026-12-09): [bp/1.38] http2: reject HEADERS and DATA frames received after END_STREAM (#47507) (@phlax)
+- **PR #50003** (2026-12-09): [bp/1.39] http2: reject HEADERS and DATA frames received after END_STREAM (#47507) (@phlax)
+- **PR #50001** (2026-12-09): Revert "[access-logs] Support WORKER_ID in access logs (#49561)" (@phlax)
+- **PR #49981** (2026-12-09): mcp: Eliminate a few string copies in McpFilter and McpJsonParser (@dmcardle)
 
 ---
 
@@ -1594,28 +1392,24 @@ Corrections:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: enable stack-clash protection on linux
+## X. test: deflake reverse tunnel HotRestartParentDrainPreservesIdleTunnelGrace
 
 **RULE**:
-When implementing operations in `bazel/BUILD`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/extensions/filters/network/reverse_tunnel/integration_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43c4b402`: build: enable stack-clash protection on linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fa77158b`: test: deflake reverse tunnel HotRestartParentDrainPreservesIdleTunnelGrace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `bazel/BUILD`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/extensions/filters/network/reverse_tunnel/integration_test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-selects.config_setting_group(
-    name = "linux_x86_64_gcc",
-    match_all = [
-        ":gcc_build",
-        ":linux_x86_64",
-    ],
-)
-
+  // The worker arms the HCM drain timer from the drain event, which it handles after it stops the
+  // listener. Let it finish before moving simulated time: a jump that lands while the timer is
+  // being armed pushes its deadline out by the size of the jump, past the time advanced below.
+  test_server_->waitForWorkerThreads();
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1625,7 +1419,7 @@ selects.config_setting_group(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43c4b402` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fa77158b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

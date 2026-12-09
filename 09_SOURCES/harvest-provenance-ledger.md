@@ -17593,3 +17593,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-09T16:43:59.625Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `06c567ee` | Multi-dimensional audit evidence | 2026-12-09T16:44:09.785Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `5238c289` | Multi-dimensional audit evidence | 2026-12-09T16:44:14.115Z |
+| `learn-huggingface-memtensor-memt-1-0-pro` | `https://huggingface.co/MemTensor/MemT-1.0-Pro` | `hf-memtens` | Multi-dimensional audit evidence | 2026-12-09T16:55:07.607Z |
+| `learn-github-fujiapple852-trippy` | `https://github.com/fujiapple852/trippy` | `837bb77a` | Multi-dimensional audit evidence | 2026-12-09T16:55:09.979Z |
+| `learn-github-invertase-react-native-firebase` | `https://github.com/invertase/react-native-firebase` | `db84c9a7` | Multi-dimensional audit evidence | 2026-12-09T16:55:15.822Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `5a7717a9` | Multi-dimensional audit evidence | 2026-12-09T16:55:21.377Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `f973f9df` | Multi-dimensional audit evidence | 2026-12-09T16:55:21.567Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `3a0b1568` | Multi-dimensional audit evidence | 2026-12-09T16:55:23.982Z |

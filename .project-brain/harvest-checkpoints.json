@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T16:44:14.128Z",
+  "last_updated": "2026-12-09T16:55:23.993Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "98991ec6e6d74f2fc672c811154434a1bc26a563adcd4bf83649fb827aa16b75",
-      "verified_at": "2026-12-09T06:49:09.318Z",
+      "content_hash": "4d445087df111bfecbe4e26e593ff573f65db3e2382fb4a6ce2de18cccae3e87",
+      "verified_at": "2026-12-09T16:55:21.387Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:49:09.318Z"
+      "last_updated": "2026-12-09T16:55:21.387Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3576,14 +3576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ontos-ai-knowhere",
-      "content_hash": "e4cd4d67ff382a6be248d856247b808a9157bfa0e3eae13eb9a8662ae6d07baf",
-      "verified_at": "2026-12-08T16:15:13.240Z",
+      "content_hash": "d519fad269f60f97177a9c6aade7bcabd52816c122ea7828af327ea527a791d3",
+      "verified_at": "2026-12-09T16:55:23.992Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T16:15:13.240Z"
+      "last_updated": "2026-12-09T16:55:23.992Z"
     },
     "Bitterbot-AI/bitterbot-desktop": {
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -5466,14 +5466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-invertase-react-native-firebase",
-      "content_hash": "dd5bf44aa81464f74d4d720fe7c9f3c27eec94ce8d1f9d78592ce82b03a2963d",
-      "verified_at": "2026-12-06T17:17:03.502Z",
+      "content_hash": "8c8067aa01e202f622c9faeb7b1f416b714d403b0f7ae0ccba781345e773dd58",
+      "verified_at": "2026-12-09T16:55:15.833Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T17:17:03.502Z"
+      "last_updated": "2026-12-09T16:55:15.833Z"
     },
     "PeerDB-io/peerdb": {
       "repository": "PeerDB-io/peerdb",
@@ -6861,14 +6861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fujiapple852-trippy",
-      "content_hash": "47c4ffc0efaff74df53fb5ebb7c99b38b1bd7ef11a726d4b9998f65799a148d9",
-      "verified_at": "2026-11-23T05:59:45.560Z",
+      "content_hash": "11ae4e02fc4d340464caea422f2cbd35c0bd86671ab7763fccd07c4707e21421",
+      "verified_at": "2026-12-09T16:55:09.990Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-23T05:59:45.560Z"
+      "last_updated": "2026-12-09T16:55:09.990Z"
     },
     "BuilderIO/builder": {
       "repository": "BuilderIO/builder",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "a24af8dbbf2e4b3f5ce9ebc6b6e87ba781dc66b46b2c98c32e0515034d17d384",
-      "verified_at": "2026-12-08T18:05:10.629Z",
+      "content_hash": "cf8612ecacd2d134f53778d922688e3718f11e9f49f17f46f00562c5773c4407",
+      "verified_at": "2026-12-09T16:55:21.577Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T18:05:10.629Z"
+      "last_updated": "2026-12-09T16:55:21.577Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -20256,14 +20256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-memtensor-memt-1-0-pro",
-      "content_hash": "1524310e09d5d28fa34eaedf7a1b3ac00e788d751b5946f5c831cc16ae64af5f",
-      "verified_at": "2026-12-05T01:08:04.685Z",
+      "content_hash": "6892ee4aaf9eef6df03849ab7311396b77e68ba136c06d010f67e0121fe42def",
+      "verified_at": "2026-12-09T16:55:07.618Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T01:08:04.685Z"
+      "last_updated": "2026-12-09T16:55:07.618Z"
     },
     "alejandrobujan/tendedero": {
       "repository": "alejandrobujan/tendedero",

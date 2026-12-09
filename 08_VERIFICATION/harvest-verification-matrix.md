@@ -17560,3 +17560,9 @@
 | `CYCLE-20261209-Y96R` | `2026-12-09T16:43:59.619Z` | `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2.5-27b-gguf-learnings.md` | Yes (`ded28b94...`) |
 | `CYCLE-20261209-YH0Z` | `2026-12-09T16:44:09.779Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13184` | Yes (`9c139d83...`) |
 | `CYCLE-20261209-YKD9` | `2026-12-09T16:44:14.109Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13185` | Yes (`09bd5cfb...`) |
+| `CYCLE-20261209-CKLU` | `2026-12-09T16:55:07.602Z` | `MemTensor/MemT-1.0-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-memtensor-memt-1.0-pro-learnings.md` | Yes (`6892ee4a...`) |
+| `CYCLE-20261209-CMFQ` | `2026-12-09T16:55:09.974Z` | `fujiapple852/trippy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13186` | Yes (`11ae4e02...`) |
+| `CYCLE-20261209-CQY1` | `2026-12-09T16:55:15.817Z` | `invertase/react-native-firebase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13187` | Yes (`8c8067aa...`) |
+| `CYCLE-20261209-CV8B` | `2026-12-09T16:55:21.371Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`4d445087...`) |
+| `CYCLE-20261209-CVDM` | `2026-12-09T16:55:21.562Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13188` | Yes (`cf8612ec...`) |
+| `CYCLE-20261209-CX8P` | `2026-12-09T16:55:23.977Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13189` | Yes (`d519fad2...`) |

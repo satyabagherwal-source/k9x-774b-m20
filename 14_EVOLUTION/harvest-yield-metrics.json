@@ -1,52 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T16:44:14.123Z",
-  "total_cycles_completed": 16583,
-  "total_learnings_persisted": 16583,
-  "total_rules_promoted": 14276,
+  "last_updated": "2026-12-09T16:55:23.989Z",
+  "total_cycles_completed": 16589,
+  "total_learnings_persisted": 16589,
+  "total_rules_promoted": 14281,
   "history": [
-    {
-      "timestamp": "2026-12-09T02:44:43.444Z",
-      "repository": "software-mansion/react-native-screens",
-      "learningId": "learn-github-software-mansion-react-native-screens",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T02:44:52.155Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T02:55:39.326Z",
-      "repository": "laion/clap-htsat-fused",
-      "learningId": "learn-huggingface-laion-clap-htsat-fused",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T02:55:46.514Z",
-      "repository": "tauri-apps/tauri",
-      "learningId": "learn-github-tauri-apps-tauri",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T02:55:55.325Z",
-      "repository": "GreptimeTeam/greptimedb",
-      "learningId": "learn-github-greptimeteam-greptimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T03:07:58.655Z",
-      "repository": "adventists-ai/Sophon-Realtime-v1",
-      "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T03:08:03.996Z",
       "repository": "tuist/tuist",
@@ -1402,6 +1360,48 @@
       "timestamp": "2026-12-09T16:44:14.123Z",
       "repository": "crate/crate",
       "learningId": "learn-github-crate-crate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:55:07.614Z",
+      "repository": "MemTensor/MemT-1.0-Pro",
+      "learningId": "learn-huggingface-memtensor-memt-1-0-pro",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:55:09.986Z",
+      "repository": "fujiapple852/trippy",
+      "learningId": "learn-github-fujiapple852-trippy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:55:15.829Z",
+      "repository": "invertase/react-native-firebase",
+      "learningId": "learn-github-invertase-react-native-firebase",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:55:21.384Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:55:21.574Z",
+      "repository": "envoyproxy/envoy",
+      "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:55:23.989Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

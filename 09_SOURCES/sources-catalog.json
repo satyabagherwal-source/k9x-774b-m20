@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "870cbdbc",
+    "sourceVersion": "3a0b1568",
     "license": "Apache-2.0",
-    "contentHash": "e4cd4d67ff382a6be248d856247b808a9157bfa0e3eae13eb9a8662ae6d07baf",
-    "lastHarvestedAt": "2026-12-08T16:15:13.229Z",
+    "contentHash": "d519fad269f60f97177a9c6aade7bcabd52816c122ea7828af327ea527a791d3",
+    "lastHarvestedAt": "2026-12-09T16:55:23.982Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "4e608a01",
+    "sourceVersion": "5a7717a9",
     "license": "Apache-2.0",
-    "contentHash": "eeafa68cf8874fe5591a47504213718871b565a58c8f1d9f18b12d91707ed978",
-    "lastHarvestedAt": "2026-12-09T03:58:41.319Z",
+    "contentHash": "4d445087df111bfecbe4e26e593ff573f65db3e2382fb4a6ce2de18cccae3e87",
+    "lastHarvestedAt": "2026-12-09T16:55:21.377Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -3563,10 +3563,10 @@
     "repository": "invertase/react-native-firebase",
     "platform": "github",
     "sourceUrl": "https://github.com/invertase/react-native-firebase",
-    "sourceVersion": "a7d90e4d",
+    "sourceVersion": "db84c9a7",
     "license": "NOASSERTION",
-    "contentHash": "dd5bf44aa81464f74d4d720fe7c9f3c27eec94ce8d1f9d78592ce82b03a2963d",
-    "lastHarvestedAt": "2026-12-06T17:17:03.493Z",
+    "contentHash": "8c8067aa01e202f622c9faeb7b1f416b714d403b0f7ae0ccba781345e773dd58",
+    "lastHarvestedAt": "2026-12-09T16:55:15.822Z",
     "learningId": "learn-github-invertase-react-native-firebase"
   },
   "peerdb-io-peerdb": {
@@ -4493,10 +4493,10 @@
     "repository": "fujiapple852/trippy",
     "platform": "github",
     "sourceUrl": "https://github.com/fujiapple852/trippy",
-    "sourceVersion": "938605ba",
+    "sourceVersion": "837bb77a",
     "license": "Apache-2.0",
-    "contentHash": "47c4ffc0efaff74df53fb5ebb7c99b38b1bd7ef11a726d4b9998f65799a148d9",
-    "lastHarvestedAt": "2026-11-23T05:59:45.551Z",
+    "contentHash": "11ae4e02fc4d340464caea422f2cbd35c0bd86671ab7763fccd07c4707e21421",
+    "lastHarvestedAt": "2026-12-09T16:55:09.979Z",
     "learningId": "learn-github-fujiapple852-trippy"
   },
   "builderio-builder": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "fd6e8821",
+    "sourceVersion": "f973f9df",
     "license": "Apache-2.0",
-    "contentHash": "a24af8dbbf2e4b3f5ce9ebc6b6e87ba781dc66b46b2c98c32e0515034d17d384",
-    "lastHarvestedAt": "2026-12-08T18:05:10.621Z",
+    "contentHash": "cf8612ecacd2d134f53778d922688e3718f11e9f49f17f46f00562c5773c4407",
+    "lastHarvestedAt": "2026-12-09T16:55:21.567Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -13425,8 +13425,8 @@
     "sourceUrl": "https://huggingface.co/MemTensor/MemT-1.0-Pro",
     "sourceVersion": "hf-memtensor-memt-1.0-pro",
     "license": "Open-Source",
-    "contentHash": "1524310e09d5d28fa34eaedf7a1b3ac00e788d751b5946f5c831cc16ae64af5f",
-    "lastHarvestedAt": "2026-12-05T01:08:04.668Z",
+    "contentHash": "6892ee4aaf9eef6df03849ab7311396b77e68ba136c06d010f67e0121fe42def",
+    "lastHarvestedAt": "2026-12-09T16:55:07.607Z",
     "learningId": "learn-huggingface-memtensor-memt-1-0-pro"
   },
   "alejandrobujan-tendedero": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-17T15:06:28.033Z",
+  "timestamp": "2026-12-09T16:55:33.035Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-invertase-react-native-firebase-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [invertase-react-native-firebase-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-17T15:06:28.033Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T16:55:33.035Z`  
 > **Learning ID**: `LEARN-EVO-invertase-react-native-firebase-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of invertase-react-native-firebase-learnings, modular bou
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md`  
 > **Source**: github ([https://github.com/invertase/react-native-firebase](https://github.com/invertase/react-native-firebase))  
-> **Source Version**: `0d426fe3`  
+> **Source Version**: `db84c9a7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-17T15:06:20.332Z  
+> **Timestamp**: 2026-12-09T16:55:14.195Z  
 > **Learning ID**: `learn-github-invertase-react-native-firebase`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of invertase-react-native-firebase-learnings, modular bou
 > **Canonical Artifact**: `07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/invertase/react-native-firebase](https://github.com/invertase/react-native-firebase))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-17T15:06:20.326Z  
+> **Harvest Timestamp**: 2026-12-09T16:55:14.188Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of invertase-react-native-firebase-learnings, modular bou
 - **Description**: 🔥 A well-tested feature-rich modular Firebase implementation for React Native. Supports both iOS & Android platforms for all Firebase services.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 12326 stars
+- **Stars / Engagement**: 12333 stars
 
 ---
 
@@ -1596,13 +1596,11 @@ extern NSString *const DEFAULT_APP_NAME;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9492** (2026-11-16): **fix(android): tolerate deprecated JNI invokeJavaMethod on RN 0.89+**
-  *Symptoms*: ## Summary  - Durable CMake `-Wno-error=deprecated-declarations` on all **16** library JNI codegen targets so React Native 0.89+ (`-Werror` via `target_compile_reactnative_options`) does not fail builds on the deprecated `JavaTurboModule::invokeJavaMethod` cached-method-ID overload still used by checked-in codegen. - Post-processing lives in `scripts/codegen-package.mjs` after wipe-then-regen so `yarn codegen:verify` stays green (NewArch-AD-22 / AD-5 / **NewArch-AD-24**). - Call-site migration to the new overload from [facebook/react-native#59619](https://github.com/facebook/react-native/pull/59619) stays deferred until the minimum / `tests/` React Native pin is ≥ 0.89; that bump **is** the exit criterion and should delete this CMake patch in the same change.  This Invertase-owned change **supersedes** [#9437](https://github.com/invertase/react-native-firebase/pull/9437). Sincere thanks to [@cortinico](https://github.com/cortinico) for catching this early against the community nightly matrix and for the clear App-target CMake shape — Mastersam07’s review on that PR correctly required all packages plus a regeneration-safe injection point.  ## Test plan  - [x] `yarn codegen:verify` (exit 0 post-commit) - [x] `yarn tests:android:build` (restored RN 0.88.0-rc.3 pin) - [x] `yarn tests:android:test-cover` (1563 passing, slot 1) - [x] `yarn tests:ios:test-cover` (1550 passing, slot 1) - [ ] Ad-hoc local `tests/` pin to RN 0.89-rc was **not** a successful native compile proof (failed
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/invertase/react-native-firebase/pull/9492?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 75.28%. Comparing base ([`461659e`](https://app.codecov.io/gh/invertase/react-native-firebase/commit/461659ea81edffdfc24414f243863a01f7524bbf?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase)) to head ([`aa37e27`](https://app.codecov.io/gh/invertase/react-native-firebase/commit/aa37e272ad91e061c2bc074aed867a06f22ef288?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=invertase)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff            @@ ##             
+- **Issue #9567** (2026-12-09): **test(firestore): tolerate UNAVAILABLE in the deeply nested pipeline e2e**
+  *Symptoms*: ### Description  `FirestorePipeline › pathological subqueries and recursion › evaluates a deeply nested arithmetic expression without hanging analysis` has started failing on Android, iOS and macOS e2e across many unrelated open PRs. The backend answers the 30-deep `add()` chain with `firestore/unavailable` ("The service is currently unavailable…"). The test itself has not changed since it was added, so the failure comes from the service, not the SDK.  When `execute()` fails with `firestore/unavailable`, the test rethrows so the suite-level `this.retries(4)` (`tests/app.js`) still retries it with its 5–20s backoff. Only on the final retry does it log a `console.warn` and call `this.skip()` instead of failing. Any other error still fails the test, and a successful run still asserts the exact sum.  ### Related issues  None.  ### Release Summary  Test-only change; no changelog entry.  ### Checklist  - I read the [Contributor Guide](https://github.com/invertase/react-native-firebase/blob/main/CONTRIBUTING.md) and followed the process outlined there for submitting PRs.   - [x] Yes - My change supports the following platforms;   - [x] `Android`   - [x] `iOS`   - [x] `Other` (macOS, web) - My change includes tests;   - [x] `e2e` tests added or updated in `packages/\*\*/e2e`   - [ ] `jest` tests added or updated in `packages/\*\*/__tests__` - [ ] I have updated TypeScript types that are affected by my change. - This is a breaking change;   - [ ] Yes   - [x] No  ### Test Plan  - `yarn
 
-- **Issue #9491** (2026-11-16): **build(deps): bump addressable from 2.9.0 to 2.9.1**
-  *Symptoms*: Bumps [addressable](https://github.com/sporkmonger/addressable) from 2.9.0 to 2.9.1. <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/sporkmonger/addressable/blob/main/CHANGELOG.md">addressable's changelog</a>.</em></p> <blockquote> <h2>Addressable 2.9.1 <!-- raw HTML omitted --></h2> <h3><code>Addressable::URI</code></h3> <ul> <li>fixes denial of service in <code>Addressable::URI.normalize_path</code>, which took quadratic time on paths with many dot segments; <code>URI#normalize</code>, <code>#join</code>, <code>#==</code> and <code>#===</code> were affected ([GHSA-qq38-m9mg-xjj5])</li> <li>fixes <code>Addressable::URI.normalize_path</code> keeping segments that a <code>..</code> should have removed after a <code>..</code> above the root, e.g. <code>/../../public/x/../../secret</code> normalized to <code>/public/x/secret</code> instead of <code>/secret</code> ([GHSA-8gmh-2hhj-2hv9])</li> <li>fixes <code>Addressable::URI.normalize_path</code> treating a raw line feed as a segment boundary, e.g. joining <code>..\n/secret</code> onto <code>/public/</code> gave <code>/\n/secret</code></li> <li>deprecates <code>Addressable::URI::RULE_2A</code>, <code>RULE_2B_2C</code>, <code>RULE_2D</code> and <code>RULE_PREFIXED_PARENT</code>, which are no longer used; they will be removed in 2.10.0</li> <li>fixes <code>Addressable::URI#route_from</code> and <code>#route_to</code> raising <code>InvalidURIError</code> when the route's first segment contains 
+- **Issue #9563** (2026-12-09): **build(deps): bump the github-actions-minor-patch group with 2 updates**
+  *Symptoms*: Bumps the github-actions-minor-patch group with 2 updates: [amannn/action-semantic-pull-request](https://github.com/amannn/action-semantic-pull-request) and [ruby/setup-ruby](https://github.com/ruby/setup-ruby).  Updates `amannn/action-semantic-pull-request` from 6.1.3 to 6.1.4 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/amannn/action-semantic-pull-request/releases">amannn/action-semantic-pull-request's releases</a>.</em></p> <blockquote> <h2>v6.1.4</h2> <h2><a href="https://github.com/amannn/action-semantic-pull-request/compare/v6.1.3...v6.1.4">6.1.4</a> (2026-11-24)</h2> <h3>Bug Fixes</h3> <ul> <li>populate <code>error_message</code> output for all failures (<a href="https://redirect.github.com/amannn/action-semantic-pull-request/issues/329">#329</a>) (<a href="https://github.com/amannn/action-semantic-pull-request/commit/9cfbcc4b892a031870d25405d265c94cf480136c">9cfbcc4</a>)</li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/amannn/action-semantic-pull-request/blob/main/CHANGELOG.md">amannn/action-semantic-pull-request's changelog</a>.</em></p> <blockquote> <h1>Changelog</h1> <h2><a href="https://github.com/amannn/action-semantic-pull-request/compare/v6.1.3...v6.1.4">6.1.4</a> (2026-11-24)</h2> <h3>Bug Fixes</h3> <ul> <li>populate <code>error_message</code> output for all failures (<a href="https://redirect.github.com/amannn/action-semantic-pull-request/is
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1619,1193 +1617,1130 @@ extern NSString *const DEFAULT_APP_NAME;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d426fe3` (2026-11-17)
-**Commit Message**: fix(app, ios): share GoogleUtilities when only Messaging or Analytics is installed under SPM (#9451)
+### Incident Patch 1: `109ff195` (2026-12-07)
+**Commit Message**: ci(ios): fix rn-bare launch smoke log gaps and iOS debug e2e timeouts on hosted runners (#9541)
 
-Co-authored-by: Mike Hardy <[REDACTED_EMAIL]>
-Co-authored-by: russellwheatley <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/scripts/check-duplicate-objc-classes.sh` (modified, +110/-9)
+**File**: `.github/workflows/scripts/lib/rn-bare-probe-launch-assertions.sh` (modified, +28/-13)
 ```diff
-@@ -4,11 +4,25 @@
- # Frameworks/*.dylib, app-root *.dylib).
- #
- # Usage: check-duplicate-objc-classes.sh <path/to/App.app>
-+#          [--expect-duplicates N | --report-only] [--canary-hint TEXT]
- #
- # The ObjC runtime registers every class in a loaded binary's
- # __objc_classlist, whatever its symbol visibility (pure-Swift and hidden
- # classes included), so compare classlists of every Mach-O the .app loads.
- #
-+# --expect-duplicates N passes only when exactly N classes are duplicated
-+# (default 0). Every other guard still applies, so a control run cannot pass
-+# on an empty or unreadable scan. GULNetwork is a canary for the
-+# GoogleUtilities sharing graph this check exists for: with 0 expected
-+# duplicates it must be defined by exactly one binary; with N > 0 it must be
-+# one of the duplicated classes, so a control run proves it hit that graph.
-+#
-+# --report-only lists every duplicate, the GULNetwork and FIRApp owners, and
-+# exits 0 unless a scan guard (dyld_info, missing binary, empty scan) fails.
-+#
-+# --canary-hint TEXT is appended to the error when GULNetwork is missing.
-+# Usage and flag errors exit 2.
-+#
- # RNFB_DYLD_INFO overrides the dyld_info path (used by the Jest harness).
- set -euo pipefail
- 
-@@ -22,12 +36,54 @@ dup_check_fail() {
-   exit 1
+@@ -16,10 +16,11 @@
+ #     facade is what calls configure (proves the app compiled the probe
+ #     AppClient import; the breadcrumb below is probe-owned after that path)
+ #   - RNFBFirebase.framework is mapped into the running app process (dyld loaded it)
+-#   - the app logged the probe-owned RNFB_PROBE_CONFIGURE_OK breadcrumb (NSLog
+-#     right after RNFBFirebaseAppClient.configure() under
+-#     RNFB_DYNAMIC_FIREBASE_PROBE). That is the primary configure proof: default
+-#     log level, no GUL/FIR debug mode required.
++#   - the app recorded the probe-owned RNFB_PROBE_CONFIGURE_OK breadcrumb right
++#     after RNFBFirebaseAppClient.configure() under RNFB_DYNAMIC_FIREBASE_PROBE.
++#     That is the primary configure proof. The app writes it to its smoke report
++#     file (the unified log does not always keep the NSLog copy), and the app log
++#     is checked as a fallback.
+ #   - FirebaseCore's "Configuring the default app." / I-COR000001 is secondary
+ #     and soft: warn + diagnostics if the breadcrumb is present but I-COR is
+ #     missing (debug logging/capture flake). Missing breadcrumb fails hard.
+@@ -127,10 +128,19 @@ rnfb_probe_launch_assert_framework_loaded() {
+   log "dyld: RNFBFirebase.framework is mapped into the running app"
  }
  
-+USAGE="usage: $0 <path/to/App.app> [--expect-duplicates N | --report-only] [--canary-hint TEXT]"
+-# rnfb_probe_launch_dump_configure_diagnostics <app-log>
++# rnfb_probe_launch_dump_configure_diagnostics <app-log> [app-report]
+ # Shared diagnostics for breadcrumb hard-fail and soft I-COR miss.
+ rnfb_probe_launch_dump_configure_diagnostics() {
+   local app_log="$1"
++  local app_report="${2:-}"
 +
-+usage_error() {
-+  log "ERROR: $*"
-+  log "$USAGE"
-+  exit 2
-+}
-+
- log "--- duplicate Objective-C class check ---"
- 
--if [[ $# -ne 1 ]]; then
--  dup_check_fail "usage: $0 <path/to/App.app>"
-+if [[ $# -lt 1 ]]; then
-+  usage_error "missing app bundle path"
- fi
- APP_DIR="${1%/}"
-+shift
-+EXPECT_DUPLICATES=0
-+EXPECT_SET=0
-+REPORT_ONLY=0
-+CANARY_HINT=""
-+while [[ $# -gt 0 ]]; do
-+  case "$1" in
-+    --expect-duplicates)
-+      [[ $# -ge 2 ]] || usage_error "$1 needs a value"
-+      EXPECT_DUPLICATES="$2"
-+      EXPECT_SET=1
-+      shift 2
-+      ;;
-+    --report-only)
-+      REPORT_ONLY=1
-+      shift
-+      ;;
-+    --canary-hint)
-+      [[ $# -ge 2 ]] || usage_error "$1 needs a value"
-+      CANARY_HINT="$2"
-+      shift 2
-+      ;;
-+    *)
-+      usage_error "unknown argument: $1"
-+      ;;
-+  esac
-+done
-+if [[ ! "$EXPECT_DUPLICATES" =~ ^(0|[1-9][0-9]*)$ ]]; then
-+  usage_error "--expect-duplicates must be a non-negative integer, got '${EXPECT_DUPLICATES}'"
-+fi
-+if [[ "$REPORT_ONLY" -eq 1 && "$EXPECT_SET" -eq 1 ]]; then
-+  usage_error "--report-only and --expect-duplicates are mutually exclusive"
-+fi
-+
- if [[ ! -d "$APP_DIR" ]]; then
-   dup_check_fail "app bundle not found: ${APP_DIR}"
- fi
-@@ -115,21 +171,66 @@ log "scanned ${binary_count} binaries in ${APP_DIR}: ${class_count} distinct cla
- if [[ "$class_count" -eq 0 || "$rnfb_class_count" -eq 0 ]]; then
-   dup_check_fail "found no classes overall or in any RNFB* framework; the scan is not trustworthy"
- fi
-+dup_level="ERROR"
-+if [[ "$REPORT_ONLY" -eq 1 ]]; then
-+  dup_level="report-only"
-+elif [[ "$EXPECT_DUPLICATES" -ne 0 ]]; then
-+  dup_level="expected-mode"
-+fi
- if [[ "$duplicate_count" -ne 0 ]]; then
-   while IFS= read -r line; do
--    log "ERROR: duplicate class ${line}"
-+    log "${dup_level}: duplicate class ${line}"
-   done <<<"$duplicates"
--  log "NOTE: a reused DerivedData can embed frameworks left over from an earlier build ([RNFB] Embed Firebase SPM Frameworks copies every dynamic framework in PackageFrameworks); re-check a local failure from an empty DerivedData"
-+fi
-+
-+class_owner_list() {
-+  awk -F'\t' -v cls="$1" '$1 == cls { print $2 }' "$class_owners_file"
-+}
-+
-+if [[ "$REPORT_ONLY" -eq 1 ]]; then
-+  for cls in GULNetwork FIRApp; do
-+    owners="$(class_owner_list "$cls")"
-+    if [[ -z "$owners" ]]; then
-+      log "report-only: ${cls} absent"
++  if [[ -n "$app_report" ]]; then
++    if [[ -f "$app_report" ]]; then
++      log "  app report ${app_report}: $(tr '\n' '|' <"$app_report")"
 +    else
-+      log "report-only: ${cls} defined in $(wc -l <<<"$owners" | tr -d ' ') binaries: $(paste -sd ',' - <<<"$owners")"
++      log "  app report ${app_report}: missing"
 +    fi
-+  done
-+  log "--- end duplicate Objective-C class check ---"
-+  log "REPORT: ${duplicate_count} Objective-C classes are defined in more than one binary (report-only, not enforced)"
-+  exit 0
-+fi
-+
-+if [[ "$duplicate_count" -ne "$EXPECT_DUPLICATES" ]]; then
-+  log "NOTE: when a direct caller reuses a DerivedData, it can embed frameworks left over from an earlier build ([RNFB] Embed Firebase SPM Frameworks copies every dynamic framework in PackageFrameworks); re-check such a failure from an empty DerivedData"
-+  if [[ "$EXPECT_DUPLICATES" -ne 0 ]]; then
-+    dup_check_fail "expected exactly ${EXPECT_DUPLICATES} duplicated Objective-C classes, found ${duplicate_count}"
 +  fi
-   if [[ "$duplicate_count" -eq 1 ]]; then
-     dup_check_fail "1 Objective-C class is defined in more than one binary"
-   fi
-   dup_check_fail "${duplicate_count} Objective-C classes are defined in more than one binary"
- fi
--canary_owner="$(awk -F'\t' '$1 == "GULNetwork" { print $2 }' "$class_owners_file")"
--if [[ -z "$canary_owner" ]]; then
--  dup_check_fail "GoogleUtilities canary GULNetwork not found in any scanned binary; test-expo/
-```
-
-**File**: `.github/workflows/scripts/lib/derived-data-path.sh` (added, +69/-0)
-```diff
-@@ -0,0 +1,69 @@
-+#!/bin/bash
-+# Sourced by build scripts that wipe a DerivedData path before xcodebuild.
-+#
-+# wipeable_derived_data_path <path> <repo-root> prints the physical path, or
-+# prints why it refuses and returns 2. The basename must contain
-+# "derived-data" or "DerivedData", the path must not contain a ".." component,
-+# and it must not be /, $HOME, the repo root, or an ancestor of either.
-+#
-+# repo_path_tag <repo-root> prints the first 8 hex characters of the SHA-1 of
-+# the physical repo root path, so /tmp defaults differ between worktrees.
-+
-+repo_path_tag() {
-+  (cd "$1" && pwd -P) | tr -d '\n' | shasum | cut -c1-8
-+}
-+
-+wipeable_derived_data_path() {
-+  local path="$1" repo_root="$2" parent rest="" resolved forbidden
-+  if [[ -z "$path" ]]; then
-+    echo "refusing to wipe an empty DerivedData path" >&2
-+    return 2
-+  fi
-+  case "/${path}/" in
-+    */../*)
-+      echo "refusing to wipe DerivedData path '${path}': it contains a '..' component" >&2
-+      return 2
-+      ;;
-+  esac
-+  if [[ "${#path}" -gt 1 ]]; then
-+    path="${path%/}"
-+  fi
-+  if [[ "$path" == "/" ]]; then
-+    echo "refusing to wipe DerivedData path '/'" >&2
-+    return 2
-+  fi
-+  parent="$path"
-+  while [[ ! -d "$parent" ]]; do
-+    rest="/$(basename "$parent")${rest}"
-+    parent="$(dirname "$parent")"
-+  done
-+  resolved="$(cd "$parent" && pwd -P)${rest}"
-+  while [[ "$resolved" == *//* ]]; do
-+    resolved="${resolved//\/\//\/}"
-+  done
-+  while [[ "${#resolved}" -gt 1 && "$resolved" == */ ]]; do
-+    resolved="${resolved%/}"
-+  done
-+  if [[ "$resolved" == "/" || -z "$resolved" ]]; then
-+    echo "refusing to wipe DerivedData path '${path}' (resolves to '${resolved}')" >&2
-+    return 2
-+  fi
-+  case "$(basename "$resolved")" in
-+    *derived-data* | *DerivedData*) ;;
-+    *)
-+      echo "refusing to wipe DerivedData path '${path}' (resolves to '${resolved}'): its basename must contain 'derived-data'" >&2
-+      return 2
-+      ;;
-+  esac
-+  for forbidden in "$HOME" "$repo_root"; do
-+    [[ -n "$forbidden" && -d "$forbidden" ]] || continue
-+    forbidden="$(cd "$forbidden" && pwd -P)"
-+    case "${forbidden}/" in
-+      "${resolved}"/*)
-+        echo "refusing to wipe DerivedData path '${path}' (resolves to '${resolved}'): it is or contains ${forbidden}" >&2
-+        return 2
-+        ;;
-+    esac
-+  done
-+  echo "$resolved"
-+}
-```
-
-**File**: `.github/workflows/scripts/lib/make-expo-fixture.sh` (added, +190/-0)
-```diff
-@@ -0,0 +1,190 @@
-+#!/bin/bash
-+# Generates a blank Expo app that depends on @react-native-firebase/app plus
-+# the requested RNFB modules, with SPM on and useFrameworks: "dynamic".
-+#
-+# Usage: make-expo-fixture.sh --modules messaging[,analytics...] --out <dir>
-+#        (--modules "" or --modules app generates an app-only fixture)
-+#        make-expo-fixture.sh --modules <m>[,<m>...] --check-modules
-+#        (validates the modules, prints them space-separated, writes nothing)
-+#
-+# Invalid, duplicate or unpinned module names exit 2.
-+#
-+# Versions come from test-expo/package.json so the fixture never drifts from
-+# the documented-path example. Nothing is installed: the fixture must live
-+# under test-expo/ so Node resolution walks up to test-expo/node_modules
-+# (.yarnrc.yml sets nmHoistingLimits: workspaces, so the repo root
-+# node_modules does not hold `expo` or the RNFB symlinks, and its
-+# `react-native` is a different version).
-+set -euo pipefail
-+
-+REPO_ROOT="$(cd "$(dirname "$0")/../../../.." && pwd)"
-+TEST_EXPO="${REPO_ROOT}/test-expo"
-+
-+log() {
-+  echo "[make-expo-fixture] $*"
-+}
-+fail() {
-+  log "ERROR: $*" >&2
-+  exit 1
-+}
-+usage_error() {
-+  log "ERROR: $*" >&2
-+  log "usage: $0 --modules <m>[,<m>...] (--out <dir under test-expo/> | --check-modules)" >&2
-+  exit 2
-+}
-+
-+MODULES=""
-+OUT=""
-+CHECK_ONLY=0
-+while [[ $# -gt 0 ]]; do
-+  case "$1" in
-+    --modules)
-+      [[ $# -ge 2 ]] || usage_error "$1 needs a value"
-+      MODULES="$2"
-+      shift 2
-+      ;;
-+    --out)
-+      [[ $# -ge 2 ]] || usage_error "$1 needs a value"
-+      OUT="$2"
-+      shift 2
-+      ;;
-+    --check-modules)
-+      CHECK_ONLY=1
-+      shift
-+      ;;
-+    *)
-+      usage_error "unknown argument: $1"
-+      ;;
-+  esac
-+done
-+
-+modules=()
-+IFS=',' read -r -a requested <<<"$MODULES"
-+for module in ${requested[@]+"${requested[@]}"}; do
-+  module="${module// /}"
-+  [[ -z "$module" || "$module" == "app" ]] && continue
-+  [[ "$module" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || usage_error "invalid module name '${module}'"
-+  for seen in ${modules[@]+"${modules[@]}"}; do
-+    [[ "$seen" == "$module" ]] && usage_error "module '${module}' requested twice"
-+  done
-+  modules+=("$module")
-+done
-+
-+RNFB_MODULES="${modules[*]+"${modules[*]}"}" TEST_EXPO="$TEST_EXPO" node -e '
-+const pkg = require(`${process.env.TEST_EXPO}/package.json`);
-+const missing = (process.env.RNFB_MODULES || "").split(" ").filter(Boolean)
-+  .map(m => `@react-native-firebase/${m}`)
-+  .filter(name => !(pkg.dependencies || {})[name]);
-+if (missing.length) {
-+  console.error(`[make-expo-fixture] ERROR: test-expo/package.json has no dependency pin for ${missing.join(", ")}`);
-+  process.exit(2);
-+}
-+' || exit 2
-+
-+if [[ "$CHECK_ONLY" -eq 1 ]]; then
-+  [[ -z "$OUT" ]] || usage_error "--check-modules and --out are mutually exclusive"
-+  echo "${modules[*]+"${modules[*]}"}"
-+  exit 0
-+fi
-+[[ -n "$OUT" ]] || usage_error "--out <dir> is required"
-+
-+case "/${OUT}/" in
-+  */../*) usage_error "--out must not contain a '..' component (got ${OUT})" ;;
-+esac
-+OUT="${OUT%/}"
-+out_parent="$OUT"
-+out_rest=""
-+while [[ ! -d "$out_parent" ]]; do
-+  out_rest="/$(basename "$out_parent")${out_rest}"
-+  out_parent="$(dirname "$out_parent")"
-+done
-+OUT="$(cd "$out_parent" && pwd -P)${out_rest}"
-+case "$OUT/" in
-+  "$(cd "$TEST_EXPO" && pwd -P)"/*/) ;;
-+  *) usage_error "--out must be inside ${TEST_EXPO} so packages resolve from test-expo/node_modules (got ${OUT})" ;;
-+esac
-+mkdir -p "$OUT"
-+if [[ -n "$(ls -A "$OUT")" ]]; then
-+  fail "--out ${OUT} is not empty"
-+fi
-+
-+cp "${TEST_EXPO}/GoogleService-Info.plist" "${OUT}/GoogleService-Info.plist"
-+
-+RNFB_MODULES="${modules[*]+"${modules[*]}"}" \
-+  TEST_EXPO="$TEST_EXPO" OUT="$OUT" node <<'NODE'
-+const fs = require('fs');
-+const path = require('path');
-+
-+const testExpo = process.env.TEST_EXPO;
-+const out = process.env.OUT;
-+const modules = (process.env.RNFB_MODULES || '').split(' ').filter(Boolean);
-+const source = JSON.parse(fs.readFileSync(path.join(testExpo, 'package.json'), 'utf8'));
-+
-+function die(message) {
-+  console.error(`[make-expo-fixture] ERROR: ${message}`);
-+  process.exit(1);
-+}
-+
-+function pin(name) {
-+  const version = source.dependencies[name];
-+  if (!version) die(`test-expo/package.json has no dependency pin for ${name}`);
-+  return version;
-+}
-+
-+const rnfbPackages = ['app', ...modules].map(m => `@react-native-firebase/${m}`);
-+const names = ['expo', 'react', 'react-native', 'expo-build-properties', ...rnfbPackages];
-+const dependencies = {};
-+for (const name of names) dependencies[name] = pin(name);
-+
-+for (const name of names) {
-+  let resolved;
-+  try {
-+    resolved = require.resolve(`${name}/package.json`, { paths: [out] });
-+  } catch {
-+    die(`${name} does not resolve from ${out}; run root yarn first`);
-+  }
-+  const installed = JSON.parse(fs.readFileSync(resolved, 'utf8')).version;
-+  const wanted = dependencies[name];
-+  if (/^\d/.test(wanted) && installed !== wanted) {
-+    die(`${name} resolves to ${
-```
-
-**File**: `.github/workflows/scripts/test-expo-fixture-ios-dupes.sh` (added, +141/-0)
-```diff
-@@ -0,0 +1,141 @@
-+#!/bin/bash
-+# Builds a generated blank Expo app (app + the requested RNFB modules) the same
-+# way test-expo-ios-link.sh builds test-expo, then runs the shared duplicate
-+# Objective-C class scan on it. Isolates which RNFB module combination
-+# duplicates a class, which the all-modules test-expo graph cannot show.
-+#
-+# Usage: test-expo-fixture-ios-dupes.sh --modules messaging[,analytics...]
-+#          [--expect-duplicates N | --report-only]
-+#
-+# --modules is required; --modules "" builds app only.
-+#
-+# --expect-duplicates N asserts an exact duplicate count instead of zero, for
-+# control runs against a graph that is known to duplicate classes.
-+# --report-only lists duplicates and the GULNetwork/FIRApp owners without
-+# failing on them; scan guards still apply.
-+set -euo pipefail
-+
-+REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
-+SCRIPTS="${REPO_ROOT}/.github/workflows/scripts"
-+# shellcheck source=lib/derived-data-path.sh
-+source "${SCRIPTS}/lib/derived-data-path.sh"
-+
-+log() {
-+  echo "[test-expo-fixture-ios-dupes] $*"
-+}
-+
-+usage_error() {
-+  log "ERROR: $*"
-+  log "usage: $0 --modules <m>[,<m>...] [--expect-duplicates N | --report-only]"
-+  exit 2
-+}
-+
-+MODULES=""
-+MODULES_SET=0
-+REPORT_ONLY=0
-+scan_mode_args=()
-+while [[ $# -gt 0 ]]; do
-+  case "$1" in
-+    --modules)
-+      [[ $# -ge 2 ]] || usage_error "$1 needs a value"
-+      MODULES="$2"
-+      MODULES_SET=1
-+      shift 2
-+      ;;
-+    --expect-duplicates)
-+      [[ $# -ge 2 ]] || usage_error "$1 needs a value"
-+      [[ "$2" =~ ^(0|[1-9][0-9]*)$ ]] || usage_error "--expect-duplicates must be a non-negative integer, got '$2'"
-+      [[ "$REPORT_ONLY" -eq 0 ]] || usage_error "--report-only and --expect-duplicates are mutually exclusive"
-+      scan_mode_args=(--expect-duplicates "$2")
-+      shift 2
-+      ;;
-+    --report-only)
-+      [[ "${#scan_mode_args[@]}" -eq 0 || "$REPORT_ONLY" -eq 1 ]] || usage_error "--report-only and --expect-duplicates are mutually exclusive"
-+      REPORT_ONLY=1
-+      scan_mode_args=(--report-only)
-+      shift
-+      ;;
-+    *)
-+      usage_error "unknown argument: $1"
-+      ;;
-+  esac
-+done
-+
-+[[ "$MODULES_SET" -eq 1 ]] || usage_error "--modules is required (use --modules \"\" for app only)"
-+checked_modules="$(bash "${SCRIPTS}/lib/make-expo-fixture.sh" --modules "$MODULES" --check-modules)" ||
-+  usage_error "invalid --modules '${MODULES}'"
-+suffix="${checked_modules// /-}"
-+suffix="${suffix:-app}"
-+
-+FIXTURE_DIR="${REPO_ROOT}/test-expo/.fixtures/${suffix}"
-+REPO_TAG="$(repo_path_tag "$REPO_ROOT")"
-+DERIVED_DATA="$(wipeable_derived_data_path "${RNFB_TEST_EXPO_FIXTURE_DERIVED_DATA-/tmp/test-expo-fixture-derived-data-${REPO_TAG}-${suffix}}" "$REPO_ROOT")" || exit 2
-+SPM_PACKAGES="${RNFB_TEST_EXPO_SPM_PACKAGES:-/tmp/test-expo-spm-packages-${REPO_TAG}}"
-+PREBUILD_LOG="${RNFB_TEST_EXPO_FIXTURE_PREBUILD_LOG:-/tmp/test-expo-fixture-${REPO_TAG}-${suffix}-prebuild.log}"
-+XCODEBUILD_LOG="${RNFB_TEST_EXPO_FIXTURE_XCODEBUILD_LOG:-/tmp/test-expo-fixture-${REPO_TAG}-${suffix}-xcodebuild.log}"
-+SCHEME="rnfbfixture"
-+
-+rm -rf "$FIXTURE_DIR"
-+bash "${SCRIPTS}/lib/make-expo-fixture.sh" --modules "$MODULES" --out "$FIXTURE_DIR"
-+cd "$FIXTURE_DIR"
-+
-+# Expo silences `pod install` unless EXPO_DEBUG or CI is set.
-+log "expo prebuild --platform ios --clean (log: ${PREBUILD_LOG})"
-+set +e
-+EXPO_DEBUG=1 npx expo prebuild --platform ios --clean 2>&1 | tee "$PREBUILD_LOG"
-+prebuild_status=${PIPESTATUS[0]}
-+set -e
-+if [[ "$prebuild_status" -ne 0 ]]; then
-+  log "ERROR: expo prebuild failed (exit ${prebuild_status}); inspect ${PREBUILD_LOG}"
-+  exit "$prebuild_status"
-+fi
-+
-+WORKSPACE="ios/${SCHEME}.xcworkspace"
-+if [[ ! -d "$WORKSPACE" ]]; then
-+  log "ERROR: expected workspace not found at ${WORKSPACE}"
-+  ls -la ios || true
-+  exit 1
-+fi
-+
-+export SKIP_BUNDLING=1
-+export RCT_NO_LAUNCH_PACKAGER=1
-+
-+# A reused DerivedData can embed frameworks from an earlier graph, so every
-+# build starts empty.
-+rm -rf "$DERIVED_DATA"
-+HOST_ARCH="$(uname -m)"
-+log "xcodebuild build (iOS Simulator, unsigned, Release, arch=${HOST_ARCH}, DerivedData=${DERIVED_DATA}, SPM packages=${SPM_PACKAGES}) (log: ${XCODEBUILD_LOG})"
-+xcodebuild_args=(
-+  ARCHS="${HOST_ARCH}"
-+  VALID_ARCHS="${HOST_ARCH}"
-+  ONLY_ACTIVE_ARCH=YES
-+  CC=clang CPLUSPLUS=clang++
-+  -workspace "$WORKSPACE"
-+  -scheme "$SCHEME"
-+  -configuration Release
-+  -destination 'generic/platform=iOS Simulator'
-+  -derivedDataPath "$DERIVED_DATA"
-+  -clonedSourcePackagesDirPath "$SPM_PACKAGES"
-+  CODE_SIGNING_ALLOWED=NO
-+  CODE_SIGNING_REQUIRED=NO
-+  CODE_SIGN_IDENTITY=""
-+  build
-+)
-+set +e
-+if command -v xcbeautify >/dev/null 2>&1; then
-+  xcodebuild "${xcodebuild_args[@]}" 2>&1 | tee "$XCODEBUILD_LOG" | xcbeautify
-+  xcodebuild_status=${PIPESTATUS[0]}
-+else
-+  xcodebuild "${xcodebuild_args[@]}" 2>&1 | tee "$XCODEBUILD_LOG"
-+  xcodebuild_status=${PIPESTATUS[0]}
-+fi
-+set -e
-+if [[ "$xcodebuild_status" -ne 0 ]]; then
-+  log "ERROR: xcodebuild failed (exit ${xcodebuild_stat
-```
-
-**File**: `.github/workflows/scripts/test-expo-ios-launch-smoke.sh` (modified, +18/-10)
-```diff
-@@ -4,10 +4,16 @@
- # simctl-only — no Simulator.app / Device Hub.
- set -euo pipefail
  
--cd "$(dirname "$0")/../../.."
-+REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
-+# shellcheck source=lib/derived-data-path.sh
-+source "${REPO_ROOT}/.github/workflows/scripts/lib/derived-data-path.sh"
- # shellcheck source=../../../scripts/e2e/lib/e2e-run-record.sh
--source "$(pwd)/scripts/e2e/lib/e2e-run-record.sh"
--cd test-expo
-+source "${REPO_ROOT}/scripts/e2e/lib/e2e-run-record.sh"
-+REPO_TAG="$(repo_path_tag "$REPO_ROOT")"
-+TMP_ROOT="${TMPDIR:-/tmp}"
-+TMP_ROOT="${TMP_ROOT%/}"
-+TMP_ROOT="${TMP_ROOT:-/tmp}"
-+cd "${REPO_ROOT}/test-expo"
- 
- log() {
-   echo "[test-expo-ios-launch-smoke] $*"
-@@ -49,12 +55,10 @@ XCODE_SCHEME="${RNFB_TEST_EXPO_XCODE_SCHEME:-testexpo}"
- SIM_NAME="${RNFB_TEST_EXPO_IOS27_DEVICE:-iPhone 18 Pro}"
- SIM_RUNTIME="${RNFB_TEST_EXPO_IOS27_RUNTIME:-iOS 27.0}"
- METRO_PORT="${RNFB_TEST_EXPO_METRO_PORT:-8081}"
--TMP_ROOT="${TMPDIR:-/tmp}"
--TMP_ROOT="${TMP_ROOT%/}"
--TMP_ROOT="${TMP_ROOT:-/tmp}"
--METRO_LOG="${RNFB_TEST_EXPO_METRO_LOG:-${TMP_ROOT}/test-expo-launch-smoke-metro.log}"
--APP_LOG="${RNFB_TEST_EXPO_LAUNCH_LOG:-${TMP_ROOT}/test-expo-launch-smoke.log}"
--XCODEBUILD_LOG="${RNFB_TEST_EXPO_LAUNCH_XCODEBUILD_LOG:-${TMP_ROOT}/test-expo-launch-smoke-xcodebuild.log}"
-+METRO_LOG="${RNFB_TEST_EXPO_METRO_LOG:-${TMP_ROOT}/test-expo-launch-smoke-${REPO_TAG}-metro.log}"
-+APP_LOG="${RNFB_TEST_EXPO_LAUNCH_LOG:-${TMP_ROOT}/test-expo-launch-smoke-${REPO_TAG}.log}"
-+XCODEBUILD_LOG="${RNFB_TEST_EXPO_LAUNCH_XCODEBUILD_LOG:-${TMP_ROOT}/test-expo-launch-smoke-${REPO_TAG}-xcodebuild.log}"
-+SPM_PACKAGES="${RNFB_TEST_EXPO_SPM_PACKAGES:-${TMP_ROOT}/test-expo-spm-packages-${REPO_TAG}}"
- # Cap for key-window + sceneOfRecord poll after launch (replaces fixed sleep 10).
- KEY_WINDOW_WAIT_SEC="${RNFB_TEST_EXPO_KEY_WINDOW_WAIT_SEC:-60}"
- 
-@@ -136,7 +140,7 @@ HOST_ARCH="$(uname -m)"
- xcrun simctl boot "$UDID" 2>/dev/null || true
- xcrun simctl bootstatus "$UDID" -b >/dev/null
- 
--log "xcodebuild Debug (simulator ${UDID}, log: ${XCODEBUILD_LOG})"
-+log "xcodebuild Debug (simulator ${UDID}, SPM packages=${SPM_PACKAGES}, log: ${XCODEBUILD_LOG})"
- # Cap compile time: prior CI run sat silent after ~18m of xcodebuild env spam until the
- # 60m job timeout. Prefer GNU timeout when present; otherwise perl alarm.
- XCODEBUILD_TIMEOUT_SEC="${RNFB_TEST_EXPO_XCODEBUILD_TIMEOUT_SEC:-2400}"
-@@ -150,6 +154,7 @@ if command -v gtimeout >/dev/null 2>&1; then
-     -scheme "$XCODE_SCHEME" \
-     -configuration Debug \
-     -destination "id=${UDID}" \
-+    -clonedSourcePackagesDirPath "$SPM_PACKAGES" \
-     CODE_SIGNING_ALLOWED=NO \
-     CODE_SIGNING_REQUIRED=NO \
-     CODE_SIGN_IDENTITY="" \
-@@ -164,6 +169,7 @@ elif command -v timeout >/dev/null 2>&1; then
-     -scheme "$XCODE_SCHEME" \
-     -configuration Debug \
-     -destination "id=${UDID}" \
-+    -clonedSourcePackagesDirPath "$SPM_PACKAGES" \
-     CODE_SIGNING_ALLOWED=NO \
-     CODE_SIGNING_REQUIRED=NO \
-     CODE_SIGN_IDENTITY="" \
-@@ -179,6 +185,7 @@ else
-     -scheme "$XCODE_SCHEME" \
-     -configuration Debug \
-     -destination "id=${UDID}" \
-+    -clonedSourcePackagesDirPath "$SPM_PACKAGES" \
-     CODE_SIGNING_ALLOWED=NO \
-     CODE_SIGNING_REQUIRED=NO \
-     CODE_SIGN_IDENTITY="" \
-@@ -211,6 +218,7 @@ settings_out="$(
-     -scheme "$XCODE_SCHEME" \
-     -configuration Debug \
-     -destination "id=${UDID}" \
-+    -clonedSourcePackagesDirPath "$SPM_PACKAGES" \
-     -showBuildSettings 2>"$settings_err"
- )"
- settings_status=$?
-```
-
-**File**: `.github/workflows/scripts/test-expo-ios-link.sh` (modified, +26/-12)
-```diff
-@@ -24,18 +24,26 @@
- set -euo pipefail
- 
- SCRIPTS_DIR="$(cd "$(dirname "$0")" && pwd)"
--cd "$(dirname "$0")/../../.."
--cd test-expo
-+REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
-+# shellcheck source=lib/derived-data-path.sh
-+source "${REPO_ROOT}/.github/workflows/scripts/lib/derived-data-path.sh"
-+REPO_TAG="$(repo_path_tag "$REPO_ROOT")"
-+TMP_ROOT="${TMPDIR:-/tmp}"
-+TMP_ROOT="${TMP_ROOT%/}"
-+TMP_ROOT="${TMP_ROOT:-/tmp}"
-+DERIVED_DATA="$(wipeable_derived_data_path "${RNFB_TEST_EXPO_DERIVED_DATA-${TMP_ROOT}/test-expo-derived-data-${REPO_TAG}}" "$REPO_ROOT")" || exit 2
-+# Shared with test-expo-ios-launch-smoke.sh so its Debug build reuses these
-+# Swift package checkouts; never wiped with DerivedData.
-+SPM_PACKAGES="${RNFB_TEST_EXPO_SPM_PACKAGES:-${TMP_ROOT}/test-expo-spm-packages-${REPO_TAG}}"
-+
-+cd "${REPO_ROOT}/test-expo"
- 
- log() {
-   echo "[test-expo-ios-link] $*"
+   log "  bytes=$(wc -c <"$app_log" | tr -d ' ') lines=$(wc -l <"$app_log" | tr -d ' ')"
+   log "  firebase-ish lines:"
+@@ -140,21 +150,26 @@ rnfb_probe_launch_dump_configure_diagnostics() {
+     || log "  (none)"
  }
  
--TMP_ROOT="${TMPDIR:-/tmp}"
--TMP_ROOT="${TMP_ROOT%/}"
--TMP_ROOT="${TMP_ROOT:-/tmp}"
--PREBUILD_LOG="${RNFB_TEST_EXPO_PREBUILD_LOG:-${TMP_ROOT}/test-expo-prebuild.log}"
--XCODEBUILD_LOG="${RNFB_TEST_EXPO_XCODEBUILD_LOG:-${TMP_ROOT}/test-expo-xcodebuild.log}"
-+PREBUILD_LOG="${RNFB_TEST_EXPO_PREBUILD_LOG:-${TMP_ROOT}/test-expo-${REPO_TAG}-prebuild.log}"
-+XCODEBUILD_LOG="${RNFB_TEST_EXPO_XCODEBUILD_LOG:-${TMP_ROOT}/test-expo-${REPO_TAG}-xcodebuild.log}"
- PBXPROJ="ios/testexpo.xcodeproj/project.pbxproj"
- PODS_PBXPROJ="ios/Pods/Pods.xcodeproj/project.pbxproj"
- PODS_XCCONFIG="ios/Pods/Target Support Files/Pods-testexpo/Pods-testexpo.release.xcconfig"
-@@ -309,8 +317,11 @@ export RCT_NO_LAUNCH_PACKAGER=1
- # Release reaches the #9202 duplicate `_FIRFirebaseVersion` graph.
- # Prefer a simulator destination over bare -sdk iphonesimulator so xcodebuild
- # does not default to a foreign arch (x86_64 on Apple Silicon).
-+# A reused DerivedData can embed frameworks from an earlier graph, so every
-+# build starts empty.
-+rm -rf "$DERIVED_DATA"
- HOST_ARCH="$(uname -m)"
--log "xcodebuild build (iOS Simulator, unsigned, Release, arch=${HOST_ARCH}) (log: ${XCODEBUILD_LOG})"
-+log "xcodebuild build (iOS Simulator, unsigned, Release, arch=${HOST_ARCH}, DerivedData=${DERIVED_DATA}, SPM packages=${SPM_PACKAGES}) (log: ${XCODEBUILD_LOG})"
- xcodebuild_args=(
-   ARCHS="${HOST_ARCH}"
-   VALID_ARCHS="${HOST_ARCH}"
-@@ -320,6 +331,8 @@ xcodebuild_args=(
-   -scheme "$SCHEME"
-   -configuration Release
-   -destination 'generic/platform=iOS Simulator'
-+  -derivedDataPath "$DERIVED_DATA"
-+  -clonedSourcePackagesDirPath "$SPM_PACKAGES"
-   CODE_SIGNING_ALLOWED=NO
-   CODE_SIGNING_REQUIRED=NO
-   CODE_SIGN_IDENTITY=""
-@@ -362,9 +375,9 @@ fi
+-# rnfb_probe_launch_assert_configure_logged <app-log>
+-# Primary: hard-assert RNFB_PROBE_CONFIGURE_OK (probe-owned NSLog after configure).
++# rnfb_probe_launch_assert_configure_logged <app-log> [app-report]
++# Primary: hard-assert RNFB_PROBE_CONFIGURE_OK (probe-owned, written after
++# configure) in the app report file, or in the app log as a fallback.
+ # Secondary: soft-check FirebaseCore I-COR000001 dual-substring — warn + diagnostics
+ # when the breadcrumb is present but I-COR is missing; do not fail the job.
+ rnfb_probe_launch_assert_configure_logged() {
+   local app_log="$1"
++  local app_report="${2:-}"
+   local matches
+   local breadcrumb_ok=0
+   local icor_ok=0
  
- log "PASS: Expo documented path links RNFBApp/RNFBMessaging as frameworks without duplicate Firebase symbols"
+   [[ -f "$app_log" ]] || fail "app log was not found: ${app_log}"
  
--BUILT_PRODUCTS_DIR="$(grep -oE '/[^ ]*/Build/Products/[A-Za-z0-9_.-]+' "$XCODEBUILD_LOG" | head -1 || true)"
--if [[ -z "$BUILT_PRODUCTS_DIR" || ! -d "$BUILT_PRODUCTS_DIR" ]]; then
--  log "ERROR: could not determine BUILT_PRODUCTS_DIR from xcodebuild log"
-+BUILT_PRODUCTS_DIR="${DERIVED_DATA}/Build/Products/Release-iphonesimulator"
-+if [[ ! -d "$BUILT_PRODUCTS_DIR" ]]; then
-+  log "ERROR: built products directory not found at ${BUILT_PRODUCTS_DIR}"
-   exit 1
- fi
- APP_DIR="${BUILT_PRODUCTS_DIR}/${SCHEME}.app"
-@@ -377,4 +390,5 @@ if [[ ! -d "$APP_DIR" ]]; then
-   APP_DIR="$app_candidates"
- fi
+-  if grep -Fq "$RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUMB" "$app_log"; then
++  if [[ -n "$app_report" ]] && grep -Fq "$RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUMB" "$app_report" 2>/dev/null; then
++    breadcrumb_ok=1
++    log "probe configure breadcrumb observed in the app report: ${RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUMB}"
++  elif grep -Fq "$RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUMB" "$app_log"; then
+     breadcrumb_ok=1
+-    log "probe configure breadcrumb observed: ${RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUMB}"
++    log "probe configure breadcrumb observed in the app log: ${RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUMB}"
+   fi
  
--"${SCRIPTS_DIR}/check-duplicate-objc-classes.sh" "$APP_DIR"
-+"${SCRIPTS_DIR}/check-duplicate-objc-classes.sh" "$APP_DIR" \
-+  --canary-hint "test-expo/package.json must keep @react-native-firebase/analytics alongside messaging so the GoogleUtilities sharing graph is exercised"
+   if matches="$(grep -F "$RNFB_PROBE_LAUNCH_CONFIGURE_CODE" "$app_log" | grep -F "$RNFB_PROBE_LAUNCH_CONFIGURE_MARKER")"; then
+@@ -170,12 +185,12 @@ rnfb_probe_launch_assert_configure_logged() {
+   if [[ "$breadcrumb_ok" -eq 1 ]]; then
+     # Configure ran (probe breadcrumb); missing I-COR is a debug-log/capture flake.
+     log "WARN: FirebaseCore marker '${RNFB_PROBE_LAUNCH_CONFIGURE_MARKER}' (${RNFB_PROBE_LAUNCH_CONFIGURE_CODE}) missing in ${app_log}, but probe breadcrumb is present — soft (debug logging/capture); see diagnostics:"
+-    rnfb_probe_launch_dump_configure_diagnostics "$app_log"
++    rnfb_probe_launch_dump_configure_diagnostics "$app_log" "$app_report"
+     return 0
+   fi
+ 
+   # Breadcrumb missing: hard fail whether or not I-COR appeared.
+-  log "configure breadcrumb miss — log diagnostics for ${app_log}:"
+-  rnfb_probe_launch_dump_configure_diagnostics "$app_log"
+-  fail "probe configure breadcrumb '${RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUMB}' missing in ${app_log}. RNFBFirebaseAppClient.configure() did not run (or NSLog was not captured); see diagnostics above and uploaded artifact."
++  log "configure breadcrumb miss — diagnostics for ${app_log}:"
++  rnfb_probe_launch_dump_configure_diagnostics "$app_log" "$app_report"
++  fail "probe configure breadcrumb '${RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUMB}' missing in ${app_report:-the app report} and ${app_log}. RNFBFirebaseAppClient.configure() did not run; see diagnostics above and uploaded artifact."
+ }
 ```
 
-**File**: `.github/workflows/test_expo_fixture_ios_dupes.yml` (added, +182/-0)
+**File**: `.github/workflows/scripts/test-rn-bare-ios-launch-smoke.sh` (modified, +121/-28)
 ```diff
-@@ -0,0 +1,182 @@
-+name: Test Expo Fixture iOS Duplicate Classes
+@@ -52,6 +52,16 @@ APP_LOG="${RNFB_TEST_RN_BARE_LAUNCH_LOG:-${TMP_ROOT}/test-rn-bare-launch-smoke.l
+ # Same stem as APP_LOG so a TMP/env override and the CI artifact path stay aligned.
+ SCREENSHOT="${APP_LOG%.log}.png"
+ XCODEBUILD_LOG="${RNFB_TEST_RN_BARE_LAUNCH_XCODEBUILD_LOG:-${TMP_ROOT}/test-rn-bare-launch-smoke-xcodebuild.log}"
++# SceneDelegate appends RNFB_SMOKE_* lines to tmp/rnfb-smoke-report.txt in the
++# app's data container once its scene is active and its window is key. Unlike
++# UIKit's own log lines (or simctl launch --stderr, which some CI hosts never
++# create) it does not depend on anything outside the app. A copy is kept next to
++# APP_LOG for the CI artifact.
++APP_REPORT_COPY="${APP_LOG}.report.txt"
++APP_REPORT_FILE=""
++# UIKit's key-window/sceneOfRecord lines can land just before the scene
++# activates and the app writes its report, so wait this long for it.
++APP_REPORT_GRACE_SEC="${RNFB_TEST_RN_BARE_APP_REPORT_GRACE_SEC:-10}"
+ # Cap for key-window + sceneOfRecord poll after launch (replaces fixed sleep 10).
+ KEY_WINDOW_WAIT_SEC="${RNFB_TEST_RN_BARE_KEY_WINDOW_WAIT_SEC:-60}"
+ PODS_PBXPROJ="test-rn-bare/ios/Pods/Pods.xcodeproj/project.pbxproj"
+@@ -208,22 +218,56 @@ else
+ fi
+ 
+ xcrun simctl terminate "$UDID" "$BUNDLE_ID" 2>/dev/null || true
+-APP_PID=""
++rm -f "$APP_REPORT_COPY"
++if app_data_dir="$(xcrun simctl get_app_container "$UDID" "$BUNDLE_ID" data 2>/dev/null)" && [[ -d "$app_data_dir" ]]; then
++  APP_REPORT_FILE="${app_data_dir}/tmp/rnfb-smoke-report.txt"
++  rm -f "$APP_REPORT_FILE"
++else
++  log "WARN: simctl get_app_container ${BUNDLE_ID} data failed; the app report cannot be read"
++fi
++# simctl prints "<bundle id>: <pid>". Simulator apps are host processes, so the
++# pid also works with kill -0 and lsof on the runner.
+ if [[ "$PROBE_DYNAMIC_FIREBASE" == "1" ]]; then
+   # -FIRDebugEnabled turns on FirebaseCore debug logging (soft I-COR check).
+   # Pass args after `--` so simctl delivers them as process argv (not as simctl flags).
+-  # simctl prints "<bundle id>: <pid>".
+   launch_output="$(xcrun simctl launch "$UDID" "$BUNDLE_ID" -- -FIRDebugEnabled)"
+-  APP_PID="${launch_output##*: }"
+ else
+-  xcrun simctl launch "$UDID" "$BUNDLE_ID" >/dev/null
++  launch_output="$(xcrun simctl launch "$UDID" "$BUNDLE_ID")"
+ fi
++APP_PID="${launch_output##*: }"
++LAUNCHED_AT=$SECONDS
 +
-+# Per-module Expo fixtures (GitHub #9408 / #9419): GoogleUtilities classes must
-+# have exactly one owner whether messaging, analytics, or both are installed.
++app_alive() {
++  [[ "$APP_PID" =~ ^[0-9]+$ ]] && kill -0 "$APP_PID" 2>/dev/null
++}
 +
-+on:
-+  pull_request:
-+    branches:
-+      - '**'
-+    paths:
-+      - 'packages/app/package.json'
-+      - 'packages/app/RNFBApp.podspec'
-+      - 'packages/app/firebase_spm.rb'
-+      - 'packages/app/firebase_json.rb'
-+      - 'packages/app/app.plugin.js'
-+      - 'packages/app/ios/**'
-+      - 'packages/app/plugin/**'
-+      - 'packages/messaging/package.json'
-+      - 'packages/messaging/app.plugin.js'
-+      - 'packages/messaging/RNFBMessaging.podspec'
-+      - 'packages/messaging/ios/**'
-+      - 'packages/messaging/plugin/**'
-+      - 'packages/analytics/package.json'
-+      - 'packages/analytics/app.plugin.js'
-+      - 'packages/analytics/RNFBAnalytics.podspec'
-+      - 'packages/analytics/ios/**'
-+      - 'packages/analytics/plugin/**'
-+      - 'packages/auth/package.json'
-+      - 'packages/auth/app.plugin.js'
-+      - 'packages/auth/RNFBAuth.podspec'
-+      - 'packages/auth/ios/**'
-+      - 'packages/auth/plugin/**'
-+      - 'test-expo/package.json'
-+      - 'yarn.lock'
-+      - '.github/workflows/test_expo_fixture_ios_dupes.yml'
-+      - '.github/workflows/scripts/test-expo-fixture-ios-dupes.sh'
-+      - '.github/workflows/scripts/lib/make-expo-fixture.sh'
-+      - '.github/workflows/scripts/check-duplicate-objc-classes.sh'
-+      - '.github/workflows/scripts/lib/derived-data-path.sh'
-+      - '.github/workflows/scripts/configure-apple-ci.sh'
-+  push:
-+    branches:
-+      - main
-+      - release-v*
-+    paths:
-+      - 'packages/app/package.json'
-+      - 'packages/app/RNFBApp.podspec'
-+      - 'packages/app/firebase_spm.rb'
-+      - 'packages/app/firebase_json.rb'
-+      - 'packages/app/app.plugin.js'
-+      - 'packages/app/ios/**'
-+      - 'packages/app/plugin/**'
-+      - 'packages/messaging/package.json'
-+      - 'packages/messaging/app.plugin.js'
-+      - 'packages/messaging/RNFBMessaging.podspec'
-+      - 'packages/messaging/ios/**'
-+      - 'packages/messaging/plugin/**'
-+      - 'packages/analytics/package.json'
-+      - 'packages/analytics/app.plugin.js'
-+      - 'packages/analytics/RNFBAnalytics.podspec'
-+      - 'packages/analytics/ios/**'
-+      - 'packages/analytics/plugin/**'
-+      - 'packages/auth/package.json'
-+      - 'packages/auth/app.plugin.js'
-+      - 'packages/auth/RNFBAuth.podspec'
-+      - 'packages/auth/ios/**'
-+      - 'packages/auth/plugin/**'
-+      - 'test-expo/package.json'
-+      - 'yarn.lock'
-+      - '.github/workflows/test_expo_fixture_ios_dupes.yml'
-+      - '.github/workflows/scripts/test-expo-fixture-ios-dupes.sh'
-+      - '.github/workflows/scripts/lib/make-expo-fixture.sh'
-+      - '.github/workflows/scripts/check-duplicate-objc-classes.sh'
-+      - '.github/workflows/scripts/lib/derived-data-path.sh'
-+      - '.github/workflows/scripts/configure-apple-ci.sh'
-+
-+permissions:
-+  contents: read
-+  actions: write
-+
-+concurrency:
-+  group: ${{ github.workflow }}-${{ github.ref }}
-+  cancel-in-progress: true
-+
-+jobs:
-+  test-expo-fixture-ios-dupes:
-+    name: Expo fixture iOS duplicate classes (${{ matrix.modules }})
-+    runs-on: xcode-27
-+    timeout-minutes: 90
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        include:
-+          - slug: messaging-auth
-+            modules: messaging,auth
-+          - slug: analytics-auth
-+            modules: analytics,auth
-+          - slug: messaging-analytics-auth
-+            modules: messaging,analytics,auth
-+    env:
-+      XCODE_VERSION: '27.0'
-+      RNFB_IOS_SIM_RUNTIME: iOS 27.0
-+      CCACHE_SLOPPINESS: clang_index_store,file_stat_matches,include_file_ctime,include_file_mtime,ivfsoverlay,pch_defines,modules,system_headers,time_macros
-+      CCACHE_FILECLONE: true
-+      CCACHE_DEPEND: true
-+      CCACHE_INODECACHE: true
-+      CCACHE_LIMIT_MULTIPLE: 0.95
-+      # Prefer PATH ccache wrappers from ccache-action (create-symlink). Do not set LD/LDPLUSPLUS (Xcode 27 trap).
-+      CC: clang
-+      CPLUSPLUS: clang++
-+    steps:
-+      - name: Check matrix slug matches modules
-+        env:
-+          MATRIX_SLUG: ${{ matrix.slug }}
-+          MATRIX_MODULES: ${{ matrix.modules }}
-+        run: |
-+          expected="${MATRIX_MODULES//,/-}"
-+          if [[ "$MATRIX_SLUG" != "$expected" ]]; then
-+            echo "matrix.slug '${MATRIX_SLUG}' does not match matrix.modules '${MATRIX_MODULES}' (expected '${expected}')" >&2
-+            exit 1
-+          fi
-+
-+      # https://github.com/actions/checkout/releases
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+
-+      # https://github.com/actions/setup-node/releases
-+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+        with:
-+          node-version: 22
-+
-+      # https://github.com/maxim-lobanov/setup-xcode/releases
-+      - uses: maxim-lobanov/setup-xcode@ed7a
++# On some self-hosted runners `log stream` attaches late or drops the launch
++# burst: the app runs, but the stream holds none of its UIKit lines. Markers are
++# looked up in the stream and, once written, in a retrospective log show.
++RETRO_SHOW_LOG="${APP_LOG}.show.txt"
++rm -f "$RETRO_SHOW_LOG"
++launch_logs() {
++  cat "$APP_LOG" "$RETRO_SHOW_LOG" 2>/dev/null | grep -Ev '^Filtering the log data using' || true
++}
+ 
+ # Poll for key-window + sceneOfRecord instead of a fixed sleep 10 — cold sims
+ # often need longer; warm ones finish early.
+ SCENE_OF_RECORD="sceneOfRecord: sceneID: sceneID:${BUNDLE_ID}-default"
++SCENE_IPS_PATTERN='UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption|NoSceneLifecycleAdoption'
++APP_REPORT_PREFIX='RNFB_SMOKE_KEY_WINDOW '
++app_report_seen() {
++  [[ -n "$APP_REPORT_FILE" ]] && grep -Fq "$APP_REPORT_PREFIX" "$APP_REPORT_FILE" 2>/dev/null
++}
++app_report_state() {
++  if [[ -n "$APP_REPORT_FILE" && -f "$APP_REPORT_FILE" ]]; then
++    printf '%s bytes: %s' "$(wc -c <"$APP_REPORT_FILE" | tr -d ' ')" "$(head -5 "$APP_REPORT_FILE" | tr '\n' '|')"
++  else
++    printf 'missing'
++  fi
++}
+ key_window_seen=0
+ scene_seen=0
++app_exited=0
+ poll_deadline=$((SECONDS + KEY_WINDOW_WAIT_SEC))
+ while (( SECONDS < poll_deadline )); do
+   if grep -Fq 'Window did become application key' "$APP_LOG"; then
+@@ -235,52 +279,101 @@ while (( SECONDS < poll_deadline )); do
+   if [[ "$key_window_seen" -eq 1 && "$scene_seen" -eq 1 ]]; then
+     break
+   fi
+-  scene_ips_early="$(
+-    grep -Ei 'UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption|NoSceneLifecycleAdoption' "$APP_LOG" \
+-      | grep -Ev '^Filtering the log data using' \
+-      || true
+-  )"
+-  if [[ -n "$scene_ips_early" ]]; then
++  # Leave a moment for a runtime-issue line that lands right after activation.
++  if app_report_seen && (( SECONDS - LAUNCHED_AT >= 3 )); then
++    break
++  fi
++  if grep -Eiq "$SCENE_IPS_PATTERN" <<<"$(launch_logs)"; then
++    break
++  fi
++  if [[ "$APP_PID" =~ ^[0-9]+$ ]] && ! app_alive; then
++    app_exited=1
+     break
+   fi
+   sleep 0.5
+ done
++if ! app_report_seen && [[ "$app_exited" -eq 0 ]] && app_alive; then
++  report_deadline=$((SECONDS + APP_REPORT_GRACE_SEC))
++  while (( SECONDS < report_deadline )) && ! app_report_seen && app_alive; do
++    sleep 0.5
++  done
++fi
++log "app report file (${APP_REPORT_FILE:-unknown}): $(app_report_state)"
++if [[ -n "$APP_REPORT_FILE" && -f "$APP_REPORT_FILE" ]]; then
++  cp "$APP_REPORT_FILE" "$APP_REPORT_COPY" || true
++fi
+ if [[ "$PROBE_DYNAMIC_FIREBASE" == "1" ]]; then
+   # Map the images while
 ```
 
-**File**: `.github/workflows/test_expo_ios_link.yml` (modified, +5/-3)
+**File**: `.github/workflows/test_rn_bare_ios_build.yml` (modified, +8/-4)
 ```diff
-@@ -21,6 +21,8 @@ on:
-       - '.github/workflows/test_expo_ios_link.yml'
-       - '.github/workflows/scripts/test-expo-ios-link.sh'
-       - '.github/workflows/scripts/test-expo-ios-launch-smoke.sh'
-+      - '.github/workflows/scripts/check-duplicate-objc-classes.sh'
-+      - '.github/workflows/scripts/lib/derived-data-path.sh'
-       - '.github/workflows/scripts/configure-apple-ci.sh'
-   push:
-     branches:
-@@ -40,6 +42,8 @@ on:
-       - '.github/workflows/test_expo_ios_link.yml'
-       - '.github/workflows/scripts/test-expo-ios-link.sh'
-       - '.github/workflows/scripts/test-expo-ios-launch-smoke.sh'
-+      - '.github/workflows/scripts/check-duplicate-objc-classes.sh'
-+      - '.github/workflows/scripts/lib/derived-data-path.sh'
-       - '.github/workflows/scripts/configure-apple-ci.sh'
+@@ -143,18 +143,20 @@ jobs:
+       - name: test-rn-bare iOS launch smoke
+         run: yarn test-rn-bare:ios:launch-smoke
  
- permissions:
-@@ -130,7 +134,5 @@ jobs:
+-      # Paths match job env above (launch / metro / xcodebuild logs, key-window screenshot, optional *.retro.txt).
++      # Paths match job env above (launch / metro / xcodebuild logs, key-window screenshot, optional *.retro.txt / *.show.txt, app report *.report.txt).
+       - name: Upload launch-smoke logs
+         # https://github.com/actions/upload-artifact/releases
+         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+         continue-on-error: true
+-        if: failure()
++        if: always()
          with:
-           name: test-expo-ios-launch-smoke-logs
+           name: rn-bare-launch-smoke-logs
            path: |
--            /tmp/test-expo-launch-smoke.log
--            /tmp/test-expo-launch-smoke-metro.log
--            /tmp/test-expo-launch-smoke-xcodebuild.log
-+            /tmp/test-expo-launch-smoke-*.log
-           if-no-files-found: ignore
+             /tmp/test-rn-bare-launch-smoke.log
+             /tmp/test-rn-bare-launch-smoke.png
+             /tmp/test-rn-bare-launch-smoke.log.retro.txt
++            /tmp/test-rn-bare-launch-smoke.log.show.txt
++            /tmp/test-rn-bare-launch-smoke.log.report.txt
+             /tmp/test-rn-bare-launch-smoke-metro.log
+             /tmp/test-rn-bare-launch-smoke-xcodebuild.log
+           if-no-files-found: warn
+@@ -251,18 +253,20 @@ jobs:
+       - name: test-rn-bare iOS launch smoke (dynamic Firebase probe)
+         run: yarn test-rn-bare:ios:launch-smoke
+ 
+-      # Paths match dynfb env above (probe launch / metro / xcodebuild logs, key-window screenshot, optional *.retro.txt).
++      # Paths match dynfb env above (probe launch / metro / xcodebuild logs, key-window screenshot, optional *.retro.txt / *.show.txt, app report *.report.txt).
+       - name: Upload dynfb launch-smoke logs
+         # https://github.com/actions/upload-artifact/releases
+         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+         continue-on-error: true
+-        if: failure()
++        if: always()
+         with:
+           name: rn-bare-dynfb-launch-smoke-logs
+           path: |
+             /tmp/test-rn-bare-launch-smoke-probe.log
+             /tmp/test-rn-bare-launch-smoke-probe.png
+             /tmp/test-rn-bare-launch-smoke-probe.log.retro.txt
++            /tmp/test-rn-bare-launch-smoke-probe.log.show.txt
++            /tmp/test-rn-bare-launch-smoke-probe.log.report.txt
+             /tmp/test-rn-bare-launch-smoke-metro-probe.log
+             /tmp/test-rn-bare-launch-smoke-xcodebuild-probe.log
+           if-no-files-found: warn
 ```
 
----
-
-### Incident Patch 2: `6e1921b8` (2026-11-16)
-**Commit Message**: build(deps): dependency updates 20261113 (#9490)
-
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/pr_title.yml` (modified, +1/-1)
+**File**: `.github/workflows/tests_e2e_ios.yml` (modified, +9/-0)
 ```diff
-@@ -22,7 +22,7 @@ jobs:
-         with:
-           node-version: 24
-       # https://github.com/amannn/action-semantic-pull-request/releases
--      - uses: amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50 # v6.1.1
-+      - uses: amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6 # v6.1.2
-         with:
-           validateSingleCommit: true
-           validateSingleCommitMatchesPrTitle: true
-```
-
-**File**: `.github/workflows/publish.yml` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ jobs:
- 
-       - name: Setup Ruby
-         # https://github.com/ruby/setup-ruby/releases
--        uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
-+        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
-         with:
-           ruby-version: 3
-       # Pinned cocoapods/xcodeproj from the root Gemfile. yarn tests:ios:pod:install
-```
-
-**File**: `.github/workflows/tests_e2e_ios.yml` (modified, +2/-2)
-```diff
-@@ -222,7 +222,7 @@ jobs:
- 
-       - name: Setup Ruby
-         # https://github.com/ruby/setup-ruby/releases
--        uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
-+        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
-         with:
-           ruby-version: 3
- 
-@@ -665,7 +665,7 @@ jobs:
-           max-size: 1500M
- 
-       - name: Setup Ruby
--        uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
-+        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
-         with:
-           ruby-version: 3
- 
-```
-
-**File**: `.github/workflows/tests_e2e_other.yml` (modified, +1/-1)
-```diff
-@@ -194,7 +194,7 @@ jobs:
-           restore-keys: ${{ runner.os }}-nx-v1
-       - name: Setup Ruby
-         # https://github.com/ruby/setup-ruby/releases
--        uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
-+        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
-         with:
-           ruby-version: 3
- 
-```
-
-**File**: `Gemfile.lock` (modified, +2/-2)
-```diff
-@@ -14,7 +14,7 @@ GEM
-       minitest (>= 5.1, < 6)
-       securerandom (>= 0.3)
-       tzinfo (~> 2.0, >= 2.0.5)
--    addressable (2.9.0)
-+    addressable (2.9.1)
-       public_suffix (>= 2.0.2, < 8.0)
-     algoliasearch (1.27.5)
-       httpclient (~> 2.8, >= 2.8.3)
-@@ -167,7 +167,7 @@ DEPENDENCIES
- CHECKSUMS
-   CFPropertyList (3.0.8) sha256=2c99d0d980536d3d7ab252f7bd59ac8be50fbdd1ff487c98c949bb66bb114261
-   activesupport (7.2.3.2) sha256=ddc90d11dd88086d78ace03407fe3c2a3f5c8853c3c3046313db5ed823ef3312
--  addressable (2.9.0) sha256=7fdf6ac3660f7f4e867a0838be3f6cf722ace541dd97767fa42bc6cfa980c7af
-+  addressable (2.9.1) sha256=f1212365945455c84e8d031eea40fc6bedf0c663a78d95b3ab93591040bc5c35
-   algoliasearch (1.27.5) sha256=26c1cddf3c2ec4bd60c148389e42702c98fdac862881dc6b07a4c0b89ffec853
-   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
-   atomos (0.1.3) sha256=7d43b22f2454a36bace5532d30785b06de3711399cb1c6bf932573eda536789f
-```
-
-**File**: `yarn.lock` (modified, +26/-42)
-```diff
-@@ -9894,13 +9894,14 @@ __metadata:
-   linkType: hard
- 
- "axios@npm:^1.15.2":
--  version: 1.15.2
--  resolution: "axios@npm:1.15.2"
-+  version: 1.21.1
-+  resolution: "axios@npm:1.21.1"
-   dependencies:
--    follow-redirects: "npm:^1.15.11"
--    form-data: "npm:^4.0.5"
-+    follow-redirects: "npm:^1.16.2"
-+    form-data: "npm:^4.0.6"
-+    https-proxy-agent: "npm:^5.0.1"
-     proxy-from-env: "npm:^2.1.0"
--  checksum: 10/eebbd8cb777316d4252cd994a06ec9fb956ef519214a62dab6c5443ae8b753b5116e9a770502316789e6cdef1101e6aae53b6936d6a3791b2d66d75f4d7d2462
-+  checksum: 10/9018790ab5f07a48a73979e5ca420140873b50ea470cf1fdeaabc662533518f3f313ff1bb3107b7fd3f062b0bffffad6600ecb9096e9577182ed4db8fbc2575b
-   languageName: node
-   linkType: hard
- 
-@@ -10571,7 +10572,7 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"brace-expansion@npm:5.0.8":
-+"brace-expansion@npm:5.0.8, brace-expansion@npm:^5.0.2, brace-expansion@npm:^5.0.5":
-   version: 5.0.8
-   resolution: "brace-expansion@npm:5.0.8"
-   dependencies:
-@@ -10581,25 +10582,16 @@ __metadata:
-   linkType: hard
- 
- "brace-expansion@npm:^1.1.7":
--  version: 1.1.12
--  resolution: "brace-expansion@npm:1.1.12"
-+  version: 1.1.21
-+  resolution: "brace-expansion@npm:1.1.21"
-   dependencies:
-     balanced-match: "npm:^1.0.0"
-     concat-map: "npm:0.0.1"
--  checksum: 10/12cb6d6310629e3048cadb003e1aca4d8c9bb5c67c3c321bafdd7e7a50155de081f78ea3e0ed92ecc75a9015e784f301efc8132383132f4f7904ad1ac529c562
-+  checksum: 10/6c0ed34107cb3bd3f44c01d90ec8c01baa3ed75b7755617e2e5797b5908bbf20b313edf575612b200a783b84c7d1826aec2f7a2f03de9905bbfae5dc3dea6a95
-   languageName: node
-   linkType: hard
- 
--"brace-expansion@npm:^2.0.1":
--  version: 2.0.2
--  resolution: "brace-expansion@npm:2.0.2"
--  dependencies:
--    balanced-match: "npm:^1.0.0"
--  checksum: 10/01dff195e3646bc4b0d27b63d9bab84d2ebc06121ff5013ad6e5356daa5a9d6b60fa26cf73c74797f2dc3fbec112af13578d51f75228c1112b26c790a87b0488
--  languageName: node
--  linkType: hard
--
--"brace-expansion@npm:^2.0.2":
-+"brace-expansion@npm:^2.0.1, brace-expansion@npm:^2.0.2":
-   version: 2.1.0
-   resolution: "brace-expansion@npm:2.1.0"
-   dependencies:
-@@ -10608,24 +10600,6 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"brace-expansion@npm:^5.0.2":
--  version: 5.0.4
--  resolution: "brace-expansion@npm:5.0.4"
--  dependencies:
--    balanced-match: "npm:^4.0.2"
--  checksum: 10/cfd57e20d8ded9578149e47ae4d3fff2b2f78d06b54a32a73057bddff65c8e9b930613f0cbcfefedf12dd117151e19d4da16367d5127c54f3bff02d8a4479bb2
--  languageName: node
--  linkType: hard
--
--"brace-expansion@npm:^5.0.5":
--  version: 5.0.5
--  resolution: "brace-expansion@npm:5.0.5"
--  dependencies:
--    balanced-match: "npm:^4.0.2"
--  checksum: 10/f259b2ddf04489da9512ad637ba6b4ef2d77abd4445d20f7f1714585f153435200a53fa6a2e4a5ee974df14ddad4cd16421f6f803e96e8b452bd48598878d0ee
--  languageName: node
--  linkType: hard
--
- "braces@npm:^3.0.3, braces@npm:~3.0.2":
-   version: 3.0.3
-   resolution: "braces@npm:3.0.3"
-@@ -15153,7 +15127,7 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"follow-redirects@npm:1.16.0, follow-redirects@npm:^1.15.11, follow-redirects@npm:^1.16.0":
-+"follow-redirects@npm:1.16.0, follow-redirects@npm:^1.16.0":
-   version: 1.16.0
-   resolution: "follow-redirects@npm:1.16.0"
-   peerDependenciesMeta:
-@@ -15163,6 +15137,16 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
-+"follow-redirects@npm:^1.16.2":
-+  version: 1.16.3
-+  resolution: "follow-redirects@npm:1.16.3"
-+  peerDependenciesMeta:
-+    debug:
-+      optional: true
-+  checksum: 10/ac3b15f7d18c26be8b38fb314d271b8def49f710388eea76079721792ef1b828fdb6696cacc92962f54bcd2462479fdcf33497502dc20ed0a5a8be1afb092215
-+  languageName: node
-+  linkType: hard
+@@ -135,6 +135,15 @@ jobs:
+       fail-fast: false
+       matrix: ${{fromJson(needs.matrix_prep.outputs.matrix)}}
+     steps:
++      # Spotlight (mdworker_shared/mds_stores) is the top CPU consumer on GitHub-hosted
++      # macOS runners during build and simulator boot, starving Metro at app launch.
++      - name: Disable Spotlight indexing
++        if: runner.environment == 'github-hosted'
++        continue-on-error: true
++        run: |
++          sudo mdutil -a -i off
++          sudo mdutil -a -s || true
 +
- "fontfaceobserver@npm:^2.1.0":
-   version: 2.3.0
-   resolution: "fontfaceobserver@npm:2.3.0"
-@@ -15199,7 +15183,7 @@ __metadata:
-   languageName: node
-   linkType: hard
+       - name: Setup Environment for Screen Recording
+         # https://github.com/guidepup/setup-action/releases
+         uses: guidepup/setup-action@5d19b1151e972898cae0f0cc44e239127953bd90 # v0.21.0
+```
+
+**File**: `okf-bundle/testing/commands/fixtures.md` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ Rows of the canonical registry that this file owns. Other rows: [registry index]
  
--"form-data@npm:4.0.6":
-+"form-data@npm:4.0.6, form-data@npm:^4.0.6":
-   version: 4.0.6
-   resolution: "form-data@npm:4.0.6"
-   dependencies:
-@@ -21536,9 +21520,9 @@ __metadata:
-   linkType: hard
+ - fails if the Pods project is not a probe install;
+ - builds Debug into its own DerivedData (`RNFB_TEST_RN_BARE_LAUNCH_DERIVED_DATA`, default `${TMPDIR:-/tmp}/test-rn-bare-launch-derived-data-dynamic-firebase`), deleted first, and launches only from there;
+-- fails unless `RNFBFirebase.framework` is embedded in the app, the app binary (`testrnbare` or `testrnbare.debug.dylib`) has an undefined `RNFBFirebase` `AppClient` symbol (`nm -u`, so the facade is what calls configure), `RNFBFirebase.framework/RNFBFirebase` is mapped into the running process (`lsof`), and the probe-owned `RNFB_PROBE_CONFIGURE_OK` breadcrumb appears in the app log (NSLog after `RNFBFirebaseAppClient.configure()`; primary configure proof at default log level). FirebaseCore's `I-COR000001` / `Configuring the default app.` is soft-only: missing I-COR with a present breadcrumb (and passing dyld/scene checks) is insufficient to conclude configure was skipped — treat as debug-logging/capture flake (warn + diagnostics). The app is still launched with `-- -FIRDebugEnabled` after the log stream reports ready so I-COR can be observed when available.
++- fails unless `RNFBFirebase.framework` is embedded in the app, the app binary (`testrnbare` or `testrnbare.debug.dylib`) has an undefined `RNFBFirebase` `AppClient` symbol (`nm -u`, so the facade is what calls configure), `RNFBFirebase.framework/RNFBFirebase` is mapped into the running process (`lsof`), and the probe-owned `RNFB_PROBE_CONFIGURE_OK` breadcrumb, written right after `RNFBFirebaseAppClient.configure()`, appears in the app's `tmp/rnfb-smoke-report.txt` report file (primary configure proof; the app log's NSLog copy is a fallback, because the unified log does not always keep it). FirebaseCore's `I-COR000001` / `Configuring the default app.` is soft-only: missing I-COR with a present breadcrumb (and passing dyld/scene checks) is insufficient to conclude configure was skipped — treat as debug-logging/capture flake (warn + diagnostics). The app is still launched with `-- -FIRDebugEnabled` after the log stream reports ready so I-COR can be observed when available.
+ - On CI (`test-rn-bare-ios-build-dynamic-firebase`), a failed job uploads probe launch / metro / xcodebuild logs (and optional `${APP_LOG}.retro.txt` from a retrospective `simctl … log show`) as artifact `rn-bare-dynfb-launch-smoke-logs`.
  
- "moment@npm:^2.19.3":
--  version: 2.30.1
--  resolution: "moment@npm:2.30.1"
--  checksum: 10/ae42d876d4ec831ef66110bdc302c0657c664991e45cf2afffc4b0f6cd6d251dde11375c982a5c0564ccc0fa593fc564576ddceb8c8845e87c15f58aa6baca69
-+  version: 2.31.0
-+  resolution: "moment@npm:2.31.0"
-+  checksum: 10/fd3708d46f820c64fe1e064a60747533a55ee0aefd944490e18f08b2a83a5b6418bb4f42e1de47ef1f1a29f450c7ac41edd1fa6f940db30ded247c9717301b9f
-   languageName: node
-   linkType: hard
+ The probe install sets the Swift compilation condition `RNFB_DYNAMIC_FIREBASE_PROBE` (next to the `RNFB_DYNAMIC_FIREBASE_PROBE=1` preprocessor define) on the `RNFBApp` pod and on the app's native targets. The undefined-symbol check above doubles as proof the condition reached the app target: if `AppDelegate.swift` compiled its `#else` branch, the binary would not reference the facade. A flag-off `pod install` removes the condition from the app project again.
+```
+
+**File**: `okf-bundle/testing/e2e/run-loop.md` (modified, +1/-1)
+```diff
+@@ -50,7 +50,7 @@ macOS: `yarn tests:macos:test-cover` only — same `:8090` transport, no Detox.
+ 3. Host `POST`s **`/orchestrate-state`** (`{ "phase": "launch-pending" | "launch-ok" | … }`) to the control port (best-effort diagnostics).
+ 4. After `launchApp` succeeds, host `POST`s **`/launch-ready`** → test runner calls `server.run()` and the app may receive the mocha-remote `run` action.
+ 5. Mocha tests must not start during a stuck or retried `launchApp`; on inner launch retry the host may kill and respawn the test runner before `terminateApp`/simulator reboot.
+-6. After `launch-ready`, `awaitJetExitWithStallGuard` aborts if Jet has not exited within `RNFB_JET_AWAIT_EXIT_STALL_MS` (default 20m). That stall is **retryable once** via Jet attempt 2 (iOS sim reboot); orchestrate state `stall-kill-jet`.
++6. After `launch-ready`, `awaitJetExitWithStallGuard` aborts if Jet has not exited within `RNFB_JET_AWAIT_EXIT_STALL_MS` (default 20m), or, on iOS only, earlier if Jet prints no test output (no `Jet tests on ios` title) within `RNFB_JET_FIRST_PROGRESS_MS` (default 5m): the app's JS never loaded, typically because the first Metro bundle request hit the 60s iOS request timeout on a saturated host. That stall is **retryable once** via Jet attempt 2 (iOS sim reboot); orchestrate state `stall-kill-jet`.
  
+ **Log markers** — `[rnfb-e2e] orchestrate-state=…`, `[jet-control] deferring server.run until POST /launch-ready`, `[jet-control] launch-ready received`, `[jet-control] server.run starting`, `[jet-control] listening on http://…:8091`, `[jet-coverage] …`, `Jet client connected`, `orchestrate-state=stall-kill-jet`.
+ 
+```
+
+**File**: `okf-bundle/testing/e2e/slot-env-variables.md` (modified, +1/-0)
+```diff
+@@ -23,6 +23,7 @@ Part of [Running e2e tests](../running-e2e.md), split so a task loads only the s
+ | `RNFB_DETOX_STATUS_QUERY_TIMEOUT_MS`, `RNFB_DETOX_LOGIN_TIMEOUT_MS`, `RNFB_DETOX_DEBUG_SYNCHRONIZATION_MS`, `RNFB_LAUNCH_APP_TIMEOUT_MS`, `RNFB_LAUNCH_APP_RELEASE_TIMEOUT_MS`, `RNFB_LAUNCH_APP_MAX_ATTEMPTS` | Load-latency knobs. **Defaults live in** [`tests/e2e/detoxLatencyPolicy.js`](../../../tests/e2e/detoxLatencyPolicy.js). Detox Login / CurrentStatus floors also require the yarn patch ([detox-patches](../../ci-workflows/detox-patches.md)). Do not copy timeout numbers elsewhere |
+ | `RNFB_ANDROID_ADB_INSTALL_TIMEOUT_MS` | Android Detox `pm install` spawn timeout (policy default **300000ms**). **Defaults live in** [`tests/e2e/detoxLatencyPolicy.js`](../../../tests/e2e/detoxLatencyPolicy.js). Detox `ADB.js` patch hardcodes the same value at yarn apply time — env override does not reach Detox without patch regen ([detox-patches](../../ci-workflows/detox-patches.md)) |
+ | `RNFB_JET_AWAIT_EXIT_STALL_MS` | After `launch-ready`, abort if Jet has not exited within this window (policy default **1200000ms**). Stall sets `retryableAtJetLevel` so Jet **attempt 2** (+ iOS sim reboot) runs once. Log state `stall-kill-jet`. **Defaults live in** [`tests/e2e/detoxLatencyPolicy.js`](../../../tests/e2e/detoxLatencyPolicy.js) |
++| `RNFB_JET_FIRST_PROGRESS_MS` | iOS only (off on Android and macOS). After `launch-ready`, abort if Jet output has no test progress (`Jet tests on ios` title or a numbered failure) within this window (policy default **300000ms**; healthy cells print the title within seconds). Same retryable stall as `RNFB_JET_AWAIT_EXIT_STALL_MS`. **Defaults live in** [`tests/e2e/detoxLatencyPolicy.js`](../../../tests/e2e/detoxLatencyPolicy.js) |
+ | `RNFB_E2E_SLOT` | Slot index for orchestration / AVD / sim naming. Set by `export-slot-env` — [slot index](environment.md#e2e-slot-index) |
+ | `GRADLE_USER_HOME` | Optional host setup only. Leave unset for the Gradle default (`~/.gradle`); slotted `export-slot-env` does not set or isolate it. If the host does not default to `$HOME/.gradle`, you may set `GRADLE_USER_HOME=$HOME/.gradle` — not a per-slot override |
+ | `RNFB_E2E_PLATFORM` | Optional orchestration label only — **not** used for port selection (prefer unset in slotted multi-platform launches) |
+```
+
+**File**: `packages/app/__tests__/detoxLatencyPolicy.test.js` (modified, +26/-2)
+```diff
+@@ -10,6 +10,7 @@ const {
+   androidAdbSerialAppearTimeoutMs,
+   androidAdbInstallTimeoutMs,
+   jetAwaitExitStallTimeoutMs,
++  jetFirstProgressTimeoutMs,
+ } = require('../../../tests/e2e/detoxLatencyPolicy');
+ 
+ const repoRoot = path.resolve(__dirname, '../../..');
+@@ -45,6 +46,7 @@ describe('detoxLatencyPolicy (UNI-9way-latency)', function () {
+     delete process.env.RNFB_ANDROID_ADB_SERIAL_APPEAR_TIMEOUT_MS;
+     delete process.env.RNFB_ANDROID_ADB_INSTALL_TIMEOUT_MS;
+     delete process.env.RNFB_JET_AWAIT_EXIT_STALL_MS;
++    delete process.env.RNFB_JET_FIRST_PROGRESS_MS;
+     expect(statusQueryTimeoutMs()).toBe(30000);
+     expect(loginTimeoutMs()).toBe(15000);
+     expect(debugSynchronizationMs()).toBe(30000);
+@@ -54,6 +56,21 @@ describe('detoxLatencyPolicy (UNI-9way-latency)', function () {
+     expect(androidAdbSerialAppearTimeoutMs()).toBe(90000);
+     expect(androidAdbInstallTimeoutMs()).toBe(300000);
+     expect(jetAwaitExitStallTimeoutMs()).toBe(1200000);
++    expect(jetFirstProgressTimeoutMs('ios')).toBe(300000);
++    expect(jetFirstProgressTimeoutMs('android')).toBe(0);
++    expect(jetFirstProgressTimeoutMs('macos')).toBe(0);
++  });
++
++  it('NEGATIVE: RNFB_JET_FIRST_PROGRESS_MS does not turn the watch on for Android', function () {
++    process.env.RNFB_JET_FIRST_PROGRESS_MS = '120000';
++    expect(jetFirstProgressTimeoutMs('ios')).toBe(120000);
++    expect(jetFirstProgressTimeoutMs('android')).toBe(0);
++  });
++
++  it('negative: first-progress window stays well under the await-exit stall window', function () {
++    delete process.env.RNFB_JET_AWAIT_EXIT_STALL_MS;
++    delete process.env.RNFB_JET_FIRST_PROGRESS_MS;
++    expect(jetFirstProgressTimeoutMs('ios')).toBeLessThan(jetAwaitExitStallTimeoutMs() / 2);
+   });
+ 
+   it('negative: jest testTimeout 3600000 is not our Jet-await stall floor', function () {
+@@ -75,8 +92,15 @@ describe('detoxLatencyPolicy (UNI-9way-latency)', function () {
+     expect(firebase).toMatch(/LAUNCH_APP_RELEASE_TIMEOUT_MS = launchAppReleaseTimeoutMs\(\)/);
+     expect(firebase).toMatch(/awaitJetExitWithStallGuard/);
+     expect(firebase).toMatch(/stall-diagnostics/);
+-    expect(firebase).toMatch(/console\.error\(err\.message\)/);
+-    expect(firebase).toMatch(/err\.retryableAtJetLevel\s*=\s*true/);
++    const stallGuard = fs.readFileSync(
++      path.join(repoRoot, 'tests/e2e/jetExitStallGuard.js'),
++      'utf8',
++    );
++    expect(firebase).toMatch(/require\('\.\/jetExitStallGuard'\)/);
++    expect(firebase).toMatch(/stallMs: jetAwaitExitStallTimeoutMs\(\)/);
++    expect(firebase).toMatch(/firstProgressMs: jetFirstProgressTimeoutMs\(platform\)/);
++    expect(stallGuard).toMatch(/console\.error\(err\.message\)/);
++    expect(stallGuard).toMatch(/err\.retryableAtJetLevel\s*=\s*true/);
+     expect(firebase).toMatch(/stall-kill-jet/);
+     expect(detoxrc).toMatch(/debugSynchronization:\s*30000/);
+   });
 ```
 
 ---
 
-### Incident Patch 3: `4aa429a1` (2026-11-16)
-**Commit Message**: fix(android): tolerate deprecated JNI invokeJavaMethod on RN 0.89+ (#9492)
+### Incident Patch 2: `db84c9a7` (2026-12-09)
+**Commit Message**: fix(firestore, pipelines): send Bytes and VectorValue constants as bytes and vectors (#9531)
 
-**File**: `okf-bundle/new-architecture/architecture-decisions.md` (modified, +14/-0)
+**File**: `okf-bundle/packages/firestore/pipeline-platform-parity.md` (modified, +1/-1)
 ```diff
-@@ -407,6 +407,20 @@ ResultT inject ([NewArch-AD-21](#newarch-ad-21--interim-ios-resultt-alias-withou
+@@ -45,7 +45,7 @@ No permanent `Platform.android` / `Platform.ios` e2e workaround without registry
+ | **P-013** | iOS extended aggregate accumulators | `first`/`last`/`minimum`/`maximum` with expression args skipped on iOS only (L3740) | **Likely iOS SDK** — functions not in unsupported list; needs SDK repro; document until confirmed | L3740–3790 |
+ | **P-014** | Execute `indexMode` / `rawOptions` on iOS | iOS parser rejects at native boundary | iOS SDK gap | L3796–3798 skip (iOS + macOS) |
+ | **P-015** | Source `rawOptions` on iOS | iOS parser rejects `pipeline.source.rawOptions` | iOS SDK gap; Android applies `CollectionHints` | L3795–3845 (Android-only execute) |
+-| **P-038** | `rawStage` timestamp **option** values on Android | `Timestamp` / `Date` passed as a `rawStage(name, params, options)` option value is rejected on Android with a validation error ("does not support timestamp raw stage option values on Android", `ReactNativeFirebaseFirestorePipelineExecutor.java` `applyPrimitiveRawStageOptions`); timestamp **params** work on all platforms | **Android SDK gap** — `firebase-firestore` 27.0.1 (BoM pinned in `packages/app/package.json` `sdkVersions.android.firebase`): public `Stage.withOption` overloads only take `String` / `boolean` / `long` / `double` / `pipeline.Field`; the `Value` overload is `protected` and `RawStage` is `final`. iOS (`Helper.sendableToExpr` → `Constant`) and firebase-js-sdk (`parseData` → `timestampValue`) accept it at the API level only — not runtime-covered: every `rawStage`-with-options e2e skips iOS/macOS (`Platform.ios || Platform.other`) under the **P-031** exception. **Theoretical today:** no documented Firestore pipeline stage takes a timestamp-valued option — firebase-js-sdk's known stage options (`force_index`, `limit`, `distance_field`, `index_field`, the search options, `index_mode`) are none timestamp-typed, the Firestore stage reference lists no timestamp option, and the only pipeline timestamp setting is request-level `read_time` (an execute option, not a stage option). Only matters if a stage gains a timestamp option; then it needs a public Timestamp-capable `withOption` in the Android SDK; no RNFB-side fix | — |
++| **P-038** | `rawStage` timestamp, bytes and vector **option** values on Android | `Timestamp` / `Date` / `Bytes` / `VectorValue` passed as a `rawStage(name, params, options)` option value is rejected on Android with a validation error ("does not support timestamp, bytes or vector raw stage option values on Android", `ReactNativeFirebaseFirestorePipelineExecutor.java` `applyPrimitiveRawStageOptions`); timestamp **params** work on all platforms | **Android SDK gap** — `firebase-firestore` 27.0.1 (BoM pinned in `packages/app/package.json` `sdkVersions.android.firebase`): public `Stage.withOption` overloads only take `String` / `boolean` / `long` / `double` / `pipeline.Field`; the `Value` overload is `protected` and `RawStage` is `final`. iOS (`Helper.sendableToExpr` → `Constant`) and firebase-js-sdk (`parseData` → `timestampValue`) accept it at the API level only — not runtime-covered: every `rawStage`-with-options e2e skips iOS/macOS (`Platform.ios || Platform.other`) under the **P-031** exception. **Theoretical today:** no documented Firestore pipeline stage takes a timestamp-valued option — firebase-js-sdk's known stage options (`force_index`, `limit`, `distance_field`, `index_field`, the search options, `index_mode`) are none timestamp-typed, the Firestore stage reference lists no timestamp option, and the only pipeline timestamp setting is request-level `read_time` (an execute option, not a stage option). No documented stage takes a bytes- or vector-valued option either: `findNearest` takes its query vector as a stage argument, not through `withOption`. Only matters if a stage gains a timestamp, bytes or vector option; then it needs a public `withOption` overload for that type in the Android SDK; no RNFB-side fix | — |
  
  ---
  
-+## NewArch-AD-24 — JNI deprecation CMake patch until min RN ≥ 0.89 — **Accepted**
-+
-+**Context:** React Native **0.89+** deprecates the `JavaTurboModule::invokeJavaMethod` overload that takes a cached `jmethodID` ([facebook/react-native#59619](https://github.com/facebook/react-native/pull/59619)). RNFB still commits library JNI under each package's `generated/jni/` for TurboModules ([NewArch-AD-5](#newarch-ad-5--commit-generated-code--accepted)). Stock codegen continues to emit the legacy call shape so builds keep working on React Native versions **before** 0.89. On 0.89+, `target_compile_reactnative_options` turns deprecation warnings into errors (`-Werror`), breaking all library codegen CMake targets.
-+
-+**Decision:** After each successful **library** Android wipe-then-regen ([NewArch-AD-22](#newarch-ad-22--codegen-is-wipe-then-regen-on-the-configured-outputpath--accepted)), [`scripts/codegen-package.mjs`](../../../scripts/codegen-package.mjs) post-processes `jni/CMakeLists.txt` to append `target_compile_options(<react_codegen_* target> PRIVATE -Wno-error=deprecated-declarations)` with a stable `# RNFB:` marker comment. Scope: **16** library packages (not `testing` app codegen). Idempotent on re-run.
-+
-+**Why not regenerate call sites now:** The replacement `invokeJavaMethod` overload exists only from RN **0.89**; rewriting committed `.cpp` output would break the documented compatibility window for older React Native lines still supported alongside the mobile test app pin.
-+
-+**Exit criterion:** When RNFB's minimum supported React Native is **≥ 0.89**, run `yarn codegen:all` with a 0.89+ toolchain so upstream templates emit the new overload, commit regenerated JNI, and **remove** this CMake post-process (delete `patchAndroidJniDeprecationCMake` and the marker block from committed `CMakeLists.txt` files).
-+
-+**Related:** [NewArch-AD-5](#newarch-ad-5--commit-generated-code--accepted), [NewArch-AD-22](#newarch-ad-22--codegen-is-wipe-then-regen-on-the-configured-outputpath--accepted), [agent-command-policy § TurboModule codegen](../testing/agent-command-policy.md#turbomodule-codegen).
-+
-+---
-+
- ## Related docs
- 
- | Topic | Document |
 ```
 
-**File**: `packages/analytics/android/src/reactnative/java/io/invertase/firebase/analytics/generated/jni/CMakeLists.txt` (modified, +4/-0)
+**File**: `okf-bundle/packages/firestore/pipelines.md` (modified, +4/-3)
 ```diff
-@@ -26,3 +26,7 @@ target_link_libraries(
- )
+@@ -73,11 +73,12 @@ Vector indexes live in **`firestore.pipelines-e2e.indexes.json`** only. Do **not
  
- target_compile_reactnative_options(react_codegen_RNFBAnalyticsTurboModules PRIVATE)
-+# RNFB: JNI deprecated invokeJavaMethod (RN <0.89 compat)
-+# React Native 0.89+ deprecates the cached-method-ID overload used by this
-+# checked-in codegen output; older React Native versions still need it.
-+target_compile_options(react_codegen_RNFBAnalyticsTurboModules PRIVATE -Wno-error=deprecated-declarations)
+ **Recognise it:** Jest passes (single copy) but e2e fails; the value reaches native as a plain record of private fields (e.g. `{ _seconds, _nanoseconds }`) instead of the typed bridge shape.
+ 
+-## Timestamp / `Date` wire shape
++## Timestamp / `Date` / `Bytes` / `VectorValue` wire shape
+ 
+ * `serializeValue` (`lib/pipelines/pipeline_runtime.ts`, via `serializeTimestamp`) sends pipeline `Timestamp` values (detected per the [`instanceof` gotcha](#gotcha-no-instanceof-on-firestore-value-classes-in-pipeline-js)) and JS `Date` values as `{ __kind: 'timestamp', seconds, nanoseconds }`, with nanoseconds truncated to microseconds to match firebase-js-sdk `constant()`. Non-integer or out-of-range seconds (year 1–9999), out-of-range nanoseconds, and invalid `Date`s throw in JS before execute.
+-* The iOS/Android parsers (`serializedTimestamp`, plus `reviveSerializedTimestamps` for values that bypass the expression parser such as `rawStage` params) and the web builder (`reviveSerializedTimestamp` in `lib/web/pipelines/pipeline_node_builder.ts`) rebuild the SDK `Timestamp`, re-validating the same bounds.
+-* **Consequence:** the tag is not escaped. A user constant map that is itself shaped `{ __kind: 'timestamp', … }` is treated as a timestamp; with invalid `seconds`/`nanoseconds` it is rejected at execute.
++* `Bytes` is sent as `{ __kind: 'bytes', base64 }` and `VectorValue` as `{ __kind: 'vector', values }` (both detected structurally, like `Timestamp`). The `values` key is also what the native vector paths (`findNearest`, `cosineDistance`, …) read.
++* The iOS/Android parsers (`serializedTaggedValue` over `serializedTimestamp` / `serializedBytes` / `serializedVector`, plus `reviveSerializedTaggedValues` for values that bypass the expression parser such as `rawStage` params) and the web builder (`reviveSerializedTaggedValue` in `lib/web/pipelines/pipeline_node_builder.ts`) rebuild the SDK `Timestamp`, `Data` / `Blob` / `Bytes` and `VectorValue`, re-validating the timestamp bounds, the base64 string and finite vector numbers.
++* **Consequence:** the tags are not escaped. A user constant map that is itself shaped `{ __kind: 'timestamp' | 'bytes' | 'vector', … }` is treated as that type; with invalid fields it is rejected at execute.
+ 
+ # Native layer
+ 
 ```
 
-**File**: `packages/app-check/android/src/main/java/io/invertase/firebase/appcheck/generated/jni/CMakeLists.txt` (modified, +4/-0)
+**File**: `packages/firestore/__tests__/pipelines-serialization-matrix.test.ts` (modified, +71/-1)
 ```diff
-@@ -26,3 +26,7 @@ target_link_libraries(
- )
- 
- target_compile_reactnative_options(react_codegen_RNFBAppCheckTurboModules PRIVATE)
-+# RNFB: JNI deprecated invokeJavaMethod (RN <0.89 compat)
-+# React Native 0.89+ deprecates the cached-method-ID overload used by this
-+# checked-in codegen output; older React Native versions still need it.
-+target_compile_options(react_codegen_RNFBAppCheckTurboModules PRIVATE -Wno-error=deprecated-declarations)
+@@ -1,5 +1,6 @@
+ import { describe, expect, it } from '@jest/globals';
+-import { getFirestore, Timestamp } from '../lib';
++import { Bytes, getFirestore, Timestamp, VectorValue } from '../lib';
++import { vector } from '../lib/modular/VectorValue';
+ import {
+   constant,
+   field,
+@@ -412,4 +413,73 @@ describe('pipelines serialization matrix', function () {
+       expect(fields[1].expr.value).toEqual(dateWire);
+     });
+   });
++  describe('Bytes and VectorValue constants', function () {
++    const db: any = getFirestore();
++    const typed = (value: unknown) => constant(value) as ConstantExpression;
++    const bytesWire = { __kind: 'bytes', base64: 'aGVsbG8=' };
++    const vectorWire = { __kind: 'vector', values: [0.1, 0.2, 0.3] };
++
++    it('serializes constant(Bytes) as tagged bytes', function () {
++      expect(selectExpr(db, typed(Bytes.fromBase64String('aGVsbG8=')).as('payload'))).toEqual({
++        __kind: 'expression',
++        exprType: 'Constant',
++        value: bytesWire,
++      });
++    });
++
++    it('serializes constant(VectorValue) as a tagged vector', function () {
++      expect(selectExpr(db, typed(vector([0.1, 0.2, 0.3])).as('embedding'))).toEqual({
++        __kind: 'expression',
++        exprType: 'Constant',
++        value: vectorWire,
++      });
++      expect(selectExpr(db, typed(new VectorValue([0.1, 0.2, 0.3])).as('e')).value).toEqual(
++        vectorWire,
++      );
++    });
++
++    it('serializes empty Bytes and VectorValue', function () {
++      expect(selectExpr(db, typed(Bytes.fromUint8Array(new Uint8Array())).as('b')).value).toEqual({
++        __kind: 'bytes',
++        base64: '',
++      });
++      expect(selectExpr(db, typed(vector([])).as('v')).value).toEqual({
++        __kind: 'vector',
++        values: [],
++      });
++    });
++
++    it('serializes Bytes and VectorValue nested in arrays and maps', function () {
++      const value = {
++        list: [Bytes.fromBase64String('aGVsbG8='), vector([0.1, 0.2, 0.3])],
++        nested: { payload: Bytes.fromBase64String('aGVsbG8=') },
++      };
++      expect(selectExpr(db, typed(value).as('m')).value).toEqual({
++        list: [bytesWire, vectorWire],
++        nested: { payload: bytesWire },
++      });
++    });
++
++    it('serializes Bytes and VectorValue from another copy of the package', function () {
++      const foreignBytes = {
++        _binaryString: 'hello',
++        toBase64: () => 'aGVsbG8=',
++        toUint8Array: () => new Uint8Array(),
++      };
++      const foreignVector = {
++        _values: [0.1, 0.2, 0.3],
++        toArray: () => [0.1, 0.2, 0.3],
++        isEqual: () => false,
++      };
++      expect(selectExpr(db, typed(foreignBytes).as('b')).value).toEqual(bytesWire);
++      expect(selectExpr(db, typed(foreignVector).as('v')).value).toEqual(vectorWire);
++    });
++
++    it('leaves plain maps with the same field names untagged', function () {
++      expect(selectExpr(db, typed({ _binaryString: 'x' }).as('b')).value).toEqual({
++        _binaryString: 'x',
++      });
++      expect(selectExpr(db, typed({ values: [1, 2] }).as('v')).value).toEqual({ values: [1, 2] });
++    });
++  });
+ });
 ```
 
-**File**: `packages/app-distribution/android/src/main/java/io/invertase/firebase/appdistribution/generated/jni/CMakeLists.txt` (modified, +4/-0)
+**File**: `packages/firestore/__tests__/pipelines-web.test.ts` (modified, +121/-1)
 ```diff
-@@ -26,3 +26,7 @@ target_link_libraries(
- )
+@@ -1,7 +1,11 @@
+ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+ import { execute } from '@react-native-firebase/app/dist/module/internal/web/firebaseFirestorePipelines';
+ import * as firebaseFirestorePipelines from '@react-native-firebase/app/dist/module/internal/web/firebaseFirestorePipelines';
+-import { Timestamp as WebTimestamp } from '@react-native-firebase/app/dist/module/internal/web/firebaseFirestore';
++import {
++  Bytes as WebBytes,
++  Timestamp as WebTimestamp,
++  VectorValue as WebVectorValue,
++} from '@react-native-firebase/app/dist/module/internal/web/firebaseFirestore';
+ import { executeWebSdkPipeline } from '../lib/web/pipelines/pipeline';
  
- target_compile_reactnative_options(react_codegen_RNFBAppDistributionTurboModules PRIVATE)
-+# RNFB: JNI deprecated invokeJavaMethod (RN <0.89 compat)
-+# React Native 0.89+ deprecates the cached-method-ID overload used by this
-+# checked-in codegen output; older React Native versions still need it.
-+target_compile_options(react_codegen_RNFBAppDistributionTurboModules PRIVATE -Wno-error=deprecated-declarations)
+ jest.mock('@react-native-firebase/app/dist/module/internal/web/firebaseFirestorePipelines', () => {
+@@ -706,6 +710,122 @@ describe('Firestore web pipeline bridge', function () {
+     }
+   });
+ 
++  it('revives serialized bytes and vectors as web SDK Bytes and VectorValues', async function () {
++    const pipelineInstance: any = {};
++    pipelineInstance.select = jest.fn(() => pipelineInstance);
++    pipelineInstance.rawStage = jest.fn(() => pipelineInstance);
++    const firestore = {
++      pipeline: jest.fn(() => ({
++        collection: jest.fn(() => pipelineInstance),
++      })),
++    } as any;
++
++    const constantMock = firebaseFirestorePipelines.constant as jest.Mock;
++    constantMock.mockClear();
++
++    (execute as jest.Mock).mockImplementation(async () => ({
++      executionTime: { seconds: 9, nanoseconds: 0 },
++      results: [],
++    }));
++
++    const bytesWire = { __kind: 'bytes', base64: 'aGVsbG8=' };
++    const vectorWire = { __kind: 'vector', values: [0.1, 0.2] };
++
++    await executeWebSdkPipeline(
++      firestore,
++      {
++        source: { source: 'collection', path: 'docs' },
++        stages: [
++          {
++            stage: 'select',
++            options: {
++              selections: [
++                {
++                  alias: 'payload',
++                  as: 'payload',
++                  expr: { __kind: 'expression', exprType: 'Constant', value: bytesWire },
++                },
++                {
++                  alias: 'embedding',
++                  as: 'embedding',
++                  expr: { __kind: 'expression', exprType: 'Constant', value: vectorWire },
++                },
++              ],
++            },
++          },
++          {
++            stage: 'rawStage',
++            options: { name: 'custom', params: [bytesWire, { nested: [vectorWire] }], options: {} },
++          },
++        ],
++      },
++      undefined,
++    );
++
++    const expectBytes = (value: unknown) => {
++      expect(value).toBeInstanceOf(WebBytes);
++      expect((value as WebBytes).toBase64()).toBe('aGVsbG8=');
++    };
++    const expectVector = (value: unknown) => {
++      expect(value).toBeInstanceOf(WebVectorValue);
++      expect((value as WebVectorValue).toArray()).toEqual([0.1, 0.2]);
++    };
++
++    const constantArgs = constantMock.mock.calls.map(call => call[0]);
++    expect(constantArgs).toHaveLength(2);
++    expectBytes(constantArgs[0]);
++    expectVector(constantArgs[1]);
++
++    const [, params] = (pipelineInstance.rawStage as jest.Mock).mock.calls[0] as any[];
++    expectBytes(params[0]);
++    expectVector(params[1].nested[0]);
++  });
++
++  it('rejects malformed serialized bytes and vectors', async function () {
++    const pipelineInstance: any = {};
++    pipelineInstance.select = jest.fn(() => pipelineInstance);
++    const firestore = {
++      pipeline: jest.fn(() => ({
++        collection: jest.fn(() => pipelineInstance),
++      })),
++    } as any;
++
++    for (const [bad, message] of [
++      [{ __kind: 'bytes', base64: 42 }, 'to be bytes with a base64 string.'],
++      [{ __kind: 'bytes' }, 'to be bytes with a base64 string.'],
++      [{ __kind: 'bytes', base64: 'not base64!' }, 'to be bytes with a base64 string.'],
++      [{ __kind: 'vector', values: [1, '2'] }, 'to be a vector of finite numbers.'],
++      [{ __kind: 'vector', values: [1, Number.NaN] }, 'to be a vector of finite numbers.'],
++      [{ __kind: 'vector' }, 'to be a vector of finite numbers.'],
++    ] as Array<[any, string]>) {
++      await expect(
++        executeWebSdkPipeline(
++          firestore,
++          {
++            source: { source: 'collection', path: 'docs' },
++            stages: [
++              {
++                stage: 'select',
++                options: {
++                  selections: [
++                    {
++                      alias: 'v',
++                      as: 'v',
++                      expr: { __kind: 'expression', exprType: 'Constant', value: bad },
++                    },
++                  ],
++                },
++              },
++            ],
++          },
++          undefined,
++        ),
++      ).rejects.toThrow(
++        `pipelineExecute() expected stage.options.selections[0].expr.value ${message}`,
++      );
++    }
++  });
++
+   it('preserves helper-specific shapes for conditional and array builders', async fu
 ```
 
-**File**: `packages/app/android/src/reactnative/java/io/invertase/firebase/app/generated/jni/CMakeLists.txt` (modified, +4/-0)
+**File**: `packages/firestore/android/src/reactnative/java/io/invertase/firebase/firestore/ReactNativeFirebaseFirestorePipelineExecutor.java` (modified, +5/-4)
 ```diff
-@@ -26,3 +26,7 @@ target_link_libraries(
- )
+@@ -740,7 +740,7 @@ private Pipeline applyRawStage(
  
- target_compile_reactnative_options(react_codegen_RNFBAppTurboModules PRIVATE)
-+# RNFB: JNI deprecated invokeJavaMethod (RN <0.89 compat)
-+# React Native 0.89+ deprecates the cached-method-ID overload used by this
-+# checked-in codegen output; older React Native versions still need it.
-+target_compile_options(react_codegen_RNFBAppTurboModules PRIVATE -Wno-error=deprecated-declarations)
+     if (stage.params != null) {
+       Object paramsValue =
+-          ReactNativeFirebaseFirestorePipelineParser.reviveSerializedTimestamps(
++          ReactNativeFirebaseFirestorePipelineParser.reviveSerializedTaggedValues(
+               stage.params, "stage.options.params");
+       if (paramsValue instanceof List) {
+         Object[] args = ((List<?>) paramsValue).toArray();
+@@ -893,12 +893,13 @@ private RawStage applyPrimitiveRawStageOptions(RawStage rawStage, Map<String, Ob
+         continue;
+       }
+       if (rawValue instanceof Map
+-          && ReactNativeFirebaseFirestorePipelineParser.serializedTimestamp(
++          && ReactNativeFirebaseFirestorePipelineParser.serializedTaggedValue(
+                   (Map<?, ?>) rawValue, "stage.options.options." + key)
+               != null) {
+-        // The Android SDK has no Timestamp Stage.withOption overload.
++        // The Android SDK has no Timestamp, Blob or VectorValue Stage.withOption overload.
+         throw new PipelineValidationException(
+-            "pipelineExecute() does not support timestamp raw stage option values on Android: "
++            "pipelineExecute() does not support timestamp, bytes or vector raw stage option values"
++                + " on Android: "
+                 + key
+                 + ".");
+       }
 ```
 
-**File**: `packages/auth/android/src/main/java/io/invertase/firebase/auth/generated/jni/CMakeLists.txt` (modified, +4/-0)
+**File**: `packages/firestore/android/src/reactnative/java/io/invertase/firebase/firestore/ReactNativeFirebaseFirestorePipelineNodeBuilder.java` (modified, +1/-0)
 ```diff
-@@ -26,3 +26,7 @@ target_link_libraries(
- )
- 
- target_compile_reactnative_options(react_codegen_RNFBAuthTurboModules PRIVATE)
-+# RNFB: JNI deprecated invokeJavaMethod (RN <0.89 compat)
-+# React Native 0.89+ deprecates the cached-method-ID overload used by this
-+# checked-in codegen output; older React Native versions still need it.
-+target_compile_options(react_codegen_RNFBAuthTurboModules PRIVATE -Wno-error=deprecated-declarations)
+@@ -3520,6 +3520,7 @@ private static boolean isImmediateExpressionConstant(Object value) {
+         || value instanceof java.util.Date
+         || value instanceof Timestamp
+         || value instanceof com.google.firebase.firestore.GeoPoint
++        || value instanceof com.google.firebase.firestore.Blob
+         || value instanceof DocumentReference
+         || value instanceof com.google.firebase.firestore.VectorValue;
+   }
 ```
 
-**File**: `packages/crashlytics/android/src/main/java/io/invertase/firebase/crashlytics/generated/jni/CMakeLists.txt` (modified, +4/-0)
+**File**: `packages/firestore/android/src/reactnative/java/io/invertase/firebase/firestore/ReactNativeFirebaseFirestorePipelineParser.java` (modified, +75/-14)
 ```diff
-@@ -26,3 +26,7 @@ target_link_libraries(
- )
+@@ -1,10 +1,14 @@
+ package io.invertase.firebase.firestore;
  
- target_compile_reactnative_options(react_codegen_RNFBCrashlyticsTurboModules PRIVATE)
-+# RNFB: JNI deprecated invokeJavaMethod (RN <0.89 compat)
-+# React Native 0.89+ deprecates the cached-method-ID overload used by this
-+# checked-in codegen output; older React Native versions still need it.
-+target_compile_options(react_codegen_RNFBCrashlyticsTurboModules PRIVATE -Wno-error=deprecated-declarations)
++import android.util.Base64;
+ import com.facebook.react.bridge.ReadableArray;
+ import com.facebook.react.bridge.ReadableMap;
+ import com.facebook.react.bridge.ReadableMapKeySetIterator;
+ import com.facebook.react.bridge.ReadableType;
+ import com.google.firebase.Timestamp;
++import com.google.firebase.firestore.Blob;
++import com.google.firebase.firestore.FieldValue;
++import com.google.firebase.firestore.VectorValue;
+ import java.util.ArrayDeque;
+ import java.util.Arrays;
+ import java.util.HashMap;
+@@ -908,6 +912,63 @@ static Timestamp serializedTimestamp(Map<?, ?> map, String fieldName)
+     return new Timestamp(((Number) seconds).longValue(), ((Number) nanoseconds).intValue());
+   }
+ 
++  // JS sends Bytes constants as { __kind: "bytes", base64 }.
++  static Blob serializedBytes(Map<?, ?> map, String fieldName)
++      throws ReactNativeFirebaseFirestorePipelineExecutor.PipelineValidationException {
++    if (!"bytes".equals(map.get("__kind"))) {
++      return null;
++    }
++    Object base64 = map.get("base64");
++    if (base64 instanceof String) {
++      try {
++        return Blob.fromBytes(Base64.decode((String) base64, Base64.DEFAULT));
++      } catch (IllegalArgumentException ignored) {
++      }
++    }
++    throw new ReactNativeFirebaseFirestorePipelineExecutor.PipelineValidationException(
++        "pipelineExecute() expected " + fieldName + " to be bytes with a base64 string.");
++  }
++
++  // JS sends VectorValue constants as { __kind: "vector", values }.
++  static VectorValue serializedVector(Map<?, ?> map, String fieldName)
++      throws ReactNativeFirebaseFirestorePipelineExecutor.PipelineValidationException {
++    if (!"vector".equals(map.get("__kind"))) {
++      return null;
++    }
++    Object values = map.get("values");
++    if (values instanceof List) {
++      List<?> list = (List<?>) values;
++      double[] vector = new double[list.size()];
++      boolean valid = true;
++      for (int i = 0; i < list.size() && valid; i++) {
++        Object entry = list.get(i);
++        valid = entry instanceof Number && Double.isFinite(((Number) entry).doubleValue());
++        if (valid) {
++          vector[i] = ((Number) entry).doubleValue();
++        }
++      }
++      if (valid) {
++        return FieldValue.vector(vector);
++      }
++    }
++    throw new ReactNativeFirebaseFirestorePipelineExecutor.PipelineValidationException(
++        "pipelineExecute() expected " + fieldName + " to be a vector of finite numbers.");
++  }
++
++  // Timestamp, Blob or VectorValue for a tagged map, null for any other map.
++  static Object serializedTaggedValue(Map<?, ?> map, String fieldName)
++      throws ReactNativeFirebaseFirestorePipelineExecutor.PipelineValidationException {
++    Timestamp timestamp = serializedTimestamp(map, fieldName);
++    if (timestamp != null) {
++      return timestamp;
++    }
++    Blob bytes = serializedBytes(map, fieldName);
++    if (bytes != null) {
++      return bytes;
++    }
++    return serializedVector(map, fieldName);
++  }
++
+   private static boolean isWholeNumberInRange(Object value, long min, long max) {
+     if (!(value instanceof Number)) {
+       return false;
+@@ -916,12 +977,12 @@ private static boolean isWholeNumberInRange(Object value, long min, long max) {
+     return number == Math.rint(number) && number >= min && number <= max;
+   }
+ 
+-  // Values that skip the expression parser (rawStage params) still carry tagged timestamps.
++  // Values that skip the expression parser (rawStage params) still carry tagged values.
+   @SuppressWarnings("unchecked")
+-  static Object reviveSerializedTimestamps(Object value, String fieldName)
++  static Object reviveSerializedTaggedValues(Object value, String fieldName)
+       throws ReactNativeFirebaseFirestorePipelineExecutor.PipelineValidationException {
+     if (value instanceof Map) {
+-      Timestamp root = serializedTimestamp((Map<?, ?>) value, fieldName);
++      Object root = serializedTaggedValue((Map<?, ?>) value, fieldName);
+       if (root != null) {
+         return root;
+       }
+@@ -937,10 +998,10 @@ static Object reviveSerializedTimestamps(Object value, String fieldName)
+         for (Map.Entry<Object, Object> entry : ((Map<Object, Object>) container).entrySet()) {
+           String childField = containerField + "." + entry.getKey();
+           Object child = entry.getValue();
+-          Timestamp timestamp =
+-              child instanceof Map ? serializedTimestamp((Map<?, ?>) child, childField) : null;
+-          if (timestamp != null) {
+-            entry.setValue(timestamp);
++          Object taggedValue =
++              child instanceof Map ? serializedTaggedValue((Map<?, ?>) child, childField) : null;
++          if (taggedValue != null) {
++            entry.setValue(taggedValue);
+           } else if (child instanceof Map || child instanceof List) {
+             stack.push(new java.util.AbstractMap.SimpleEntry<>(child, childField));
+           }
+@@ -950,10 +1011,10 @@ static Object
 ```
 
-**File**: `packages/database/android/src/reactnative/java/io/invertase/firebase/database/generated/jni/CMakeLists.txt` (modified, +4/-0)
+**File**: `packages/firestore/e2e/Pipeline.e2e.js` (modified, +111/-0)
 ```diff
-@@ -26,3 +26,7 @@ target_link_libraries(
- )
+@@ -303,6 +303,64 @@ describe('FirestorePipeline', function () {
+       data.n.should.equal(7);
+     });
  
- target_compile_reactnative_options(react_codegen_RNFBDatabaseTurboModules PRIVATE)
-+# RNFB: JNI deprecated invokeJavaMethod (RN <0.89 compat)
-+# React Native 0.89+ deprecates the cached-method-ID overload used by this
-+# checked-in codegen output; older React Native versions still need it.
-+target_compile_options(react_codegen_RNFBDatabaseTurboModules PRIVATE -Wno-error=deprecated-declarations)
++    it('reads back Bytes and VectorValue constants as bytes and vectors', async function () {
++      const { execute, constant } = firestorePipelinesModular;
++      const { getFirestore, doc, setDoc, Bytes, vector } = firestoreModular;
++
++      const db = getFirestore(DATABASE_ID);
++      const docPath = `${COLLECTION}/${Utils.randString(12, '#aA')}`;
++      const bytes = Bytes.fromBase64String(PIPELINE_TEST_BASE64);
++      const embedding = vector([0.12, 0.34, 0.56]);
++
++      await setDoc(doc(db, docPath), { marker: true });
++
++      const snapshot = await execute(
++        db
++          .pipeline()
++          .documents([docPath])
++          .select(
++            constant(bytes).as('payload'),
++            constant(embedding).as('embedding'),
++            constant({ payload: bytes, history: [embedding] }).as('nested'),
++          ),
++      );
++
++      snapshot.results.should.have.length(1);
++      const data = snapshot.results[0].data();
++
++      data.payload.toBase64().should.equal(PIPELINE_TEST_BASE64);
++      data.embedding.toArray().should.eql([0.12, 0.34, 0.56]);
++      data.nested.payload.toBase64().should.equal(PIPELINE_TEST_BASE64);
++      data.nested.history[0].toArray().should.eql([0.12, 0.34, 0.56]);
++    });
++
++    it('compares stored bytes against a Bytes constant', async function () {
++      const { execute, constant, field } = firestorePipelinesModular;
++      const { getFirestore, doc, setDoc, Bytes } = firestoreModular;
++
++      const db = getFirestore(DATABASE_ID);
++      const docPath = `${COLLECTION}/${Utils.randString(12, '#aA')}`;
++
++      await setDoc(doc(db, docPath), { payload: Bytes.fromBase64String(PIPELINE_TEST_BASE64) });
++
++      const snapshot = await execute(
++        db
++          .pipeline()
++          .documents([docPath])
++          .select(
++            field('payload')
++              .equal(constant(Bytes.fromBase64String(PIPELINE_TEST_BASE64)))
++              .as('eq'),
++            field('payload')
++              .equal(constant(Bytes.fromBase64String('aGVsbG8=')))
++              .as('ne'),
++          ),
++      );
++
++      snapshot.results.should.have.length(1);
++      snapshot.results[0].data().should.eql({ eq: true, ne: false });
++    });
++
+     it('rejects constant maps shaped like a malformed timestamp at execute', async function () {
+       const { execute, constant } = firestorePipelinesModular;
+       const { getFirestore, doc, setDoc } = firestoreModular;
+@@ -2914,6 +2972,59 @@ describe('FirestorePipeline', function () {
+         should(data.euclidDist).be.approximately(Math.sqrt(2), 0.0001);
+       });
+ 
++      it('accepts VectorValue arguments in distance functions and findNearest', async function () {
++        const { execute, field, cosineDistance, dotProduct, euclideanDistance } =
++          firestorePipelinesModular;
++        const { getFirestore, collection, doc, setDoc, vector } = firestoreModular;
++        const db = getFirestore(DATABASE_ID);
++        const coll = collection(
++          db,
++          `${COLLECTION}/${Utils.randString(12, '#aA')}/vector-value-args`,
++        );
++
++        await Promise.all([
++          setDoc(doc(coll, 'near'), { name: 'near', embedding: vector([1.0, 0.0]) }),
++          setDoc(doc(coll, 'far'), { name: 'far', embedding: vector([0.0, 1.0]) }),
++        ]);
++
++        const distances = await execute(
++          db
++            .pipeline()
++            .documents([`${coll.path}/near`])
++            .select(
++              cosineDistance(field('embedding'), vector([0.0, 1.0])).as('cosDist'),
++              dotProduct(field('embedding'), vector([0.0, 1.0])).as('dotDist'),
++              euclideanDistance(field('embedding'), vector([0.0, 1.0])).as('euclidDist'),
++              field('embedding')
++                .cosineDistance(vector([1.0, 0.0]))
++                .as('fluentCosDist'),
++            ),
++        );
++
++        distances.results.should.have.length(1);
++        const data = distances.results[0].data();
++        should(data.cosDist).be.approximately(1, 0.0001);
++        should(data.dotDist).be.approximately(0, 0.0001);
++        should(data.euclidDist).be.approximately(Math.sqrt(2), 0.0001);
++        should(data.fluentCosDist).be.approximately(0, 0.0001);
++
++        const nearest = await execute(
++          db
++            .pipeline()
++            .collection(coll)
++            .findNearest({
++              field: 'embedding',
++              vectorValue: vector([1.0, 0.0]),
++              distanceMeasure: 'euclidean',
++              limit: 1,
++            })
++            .select('name'),
++        );
++
++        nearest.results.should.have.length(1);
++        nearest.results[0].data().name.should.equal('near');
++      });
++
+       it('executes findNearest vector search stage', async function () {
+         const { execute } = firestorePipelinesModular;
+         const { getFirestore, collection, doc, setDoc
+```
+
+---
+
+### Incident Patch 3: `915e32b5` (2026-12-07)
+**Commit Message**: fix(app, ios): sign existing frameworks in the SPM embed phase (#9540)
+
+Co-authored-by: Ceyda Akın <[REDACTED_EMAIL]>
+
+**File**: `okf-bundle/ios-spm-native-imports.md` (modified, +8/-1)
+```diff
+@@ -517,7 +517,14 @@ The phase:
+ - copies missing frameworks from `$(BUILT_PRODUCTS_DIR)/PackageFrameworks` to
+   `$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)`;
+ - does not overwrite frameworks already embedded by CocoaPods;
+-- removes headers/modules from copied bundles and signs them when required.
++- removes headers/modules from copied bundles;
++- signs every dynamic framework it handles when signing is enabled, whether it
++  was just copied or was already in the bundle. Signing an existing
++  destination keeps an earlier unsigned copy from failing device installs with
++  "No code signature found". The phase is always out of date, so this
++  `codesign --force` runs on every signed build and also re-signs a
++  same-named framework another phase embedded. Static frameworks are skipped
++  before both copy and sign.
+ 
+ The hook is guarded and idempotent. If CocoaPods changes the integration point,
+ `pod install` warns with the explicit
+```
+
+**File**: `packages/app/__tests__/firebase_spm_embed_script_test.rb` (modified, +153/-2)
+```diff
+@@ -129,6 +129,134 @@ def test_leaves_existing_destination_framework_untouched
+       end
+     end
+ 
++    def test_signs_existing_unsigned_destination_framework_when_signing_enabled
++      Dir.mktmpdir('rnfb-spm-embed-') do |root|
++        source_dir = File.join(root, 'source')
++        dest_dir = File.join(root, 'Frameworks')
++        FileUtils.mkdir_p(source_dir)
++
++        build_dynamic_framework(File.join(source_dir, 'AlreadyThere.framework'), 'AlreadyThere')
++        dest_framework = File.join(dest_dir, 'AlreadyThere.framework')
++        build_dynamic_framework(dest_framework, 'AlreadyThere')
++        remove_signature!(File.join(dest_framework, 'AlreadyThere'))
++        refute codesign_valid?(dest_framework), 'fixture destination must start unsigned'
++
++        run_embed_frameworks_from!(source_dir, dest_dir, signing_env)
++
++        assert codesign_valid?(dest_framework),
++               'an existing destination framework must still be signed when signing is enabled (GitHub #9443); ' \
++               'device install fails with "No code signature found" otherwise'
++      end
++    end
++
++    def test_does_not_sign_existing_destination_framework_when_signing_not_allowed
++      Dir.mktmpdir('rnfb-spm-embed-') do |root|
++        source_dir = File.join(root, 'source')
++        dest_dir = File.join(root, 'Frameworks')
++        FileUtils.mkdir_p(source_dir)
++
++        build_dynamic_framework(File.join(source_dir, 'AlreadyThere.framework'), 'AlreadyThere')
++        dest_framework = File.join(dest_dir, 'AlreadyThere.framework')
++        build_dynamic_framework(dest_framework, 'AlreadyThere')
++        remove_signature!(File.join(dest_framework, 'AlreadyThere'))
++
++        run_embed_frameworks_from!(source_dir, dest_dir, signing_env.merge('CODE_SIGNING_ALLOWED' => 'NO'))
++
++        refute codesign_valid?(dest_framework),
++               'CODE_SIGNING_ALLOWED=NO must leave an existing destination unsigned'
++      end
++    end
++
++    def test_does_not_sign_existing_destination_when_source_is_static
++      Dir.mktmpdir('rnfb-spm-embed-') do |root|
++        source_dir = File.join(root, 'source')
++        dest_dir = File.join(root, 'Frameworks')
++        FileUtils.mkdir_p(source_dir)
++
++        build_static_framework(File.join(source_dir, 'StaticPod.framework'), 'StaticPod')
++        dest_framework = File.join(dest_dir, 'StaticPod.framework')
++        FileUtils.mkdir_p(dest_framework)
++        marker_path = File.join(dest_framework, 'StaticPod')
++        File.write(marker_path, 'pre-existing-static-marker')
++
++        stdout, _stderr = run_embed_frameworks_from!(source_dir, dest_dir, signing_env)
++
++        assert_includes stdout, 'Skipping StaticPod.framework: binary missing or not dynamically linked'
++        assert_equal 'pre-existing-static-marker', File.read(marker_path),
++                     'static frameworks must never be overwritten, even when the destination exists'
++        # codesign succeeds on a non-Mach-O bundle and only adds _CodeSignature/, so check for it directly.
++        refute File.exist?(File.join(dest_framework, '_CodeSignature')),
++               'static frameworks must never reach codesign, even when the destination exists'
++      end
++    end
++
++    def test_resigns_existing_signed_destination_framework_preserving_identifier
++      Dir.mktmpdir('rnfb-spm-embed-') do |root|
++        source_dir = File.join(root, 'source')
++        dest_dir = File.join(root, 'Frameworks')
++        FileUtils.mkdir_p(source_dir)
++
++        build_dynamic_framework(File.join(source_dir, 'AlreadySigned.framework'), 'AlreadySigned')
++        dest_framework = File.join(dest_dir, 'AlreadySigned.framework')
++        build_dynamic_framework(dest_framework, 'AlreadySigned')
++        ok = system('/usr/bin/codesign', '--force', '--sign', '-', '-i', 'com.example.custom', dest_framework,
++                    out: File::NULL, err: File::NULL)
++        assert ok, 'fixture destination must be pre-signed'
++
++        run_embed_frameworks_from!(source_dir, dest_dir, signing_env)
++
++        assert codesign_valid?(dest_framework),
++               'an already-signed destination must still verify after the embed phase re-signs it'
++        assert_equal 'com.example.custom', codesign_identifier(dest_framework),
++                     're-signing must preserve the existing signing identifier'
++      end
++    end
++
++    def test_signs_newly_copied_framework_when_signing_enabled
++      Dir.mktmpdir('rnfb-spm-embed-') do |root|
++        source_dir = File.join(root, 'source')
++        dest_dir = File.join(root, 'Frameworks')
++        FileUtils.mkdir_p(source_dir)
++
++        source_framework = File.join(source_dir, 'FreshCopy.framework')
++        build_dynamic_framework(source_framework, 'FreshCopy')
++        # The arm64 linker ad-hoc signs by default; strip it so only the embed phase can sign.
++        remove_signature!(File.join(source_framework, 'FreshCopy'))
++        refute codesign_valid?(source_framework), 'fixture source must start uns
+```
+
+**File**: `packages/app/firebase_spm.rb` (modified, +14/-11)
+```diff
+@@ -441,10 +441,6 @@ def rnfirebase_spm_embed_script
+         framework_name="$(basename "${framework}")"
+         destination="${app_frameworks_dir}/${framework_name}"
+ 
+-        if [ -e "${destination}" ]; then
+-          continue
+-        fi
+-
+         # Xcode's Archive action writes EVERY SKIP_INSTALL=YES product into
+         # ${OBJROOT}/UninstalledProducts/${PLATFORM_NAME} -- not just Swift
+         # Package products. With CocoaPods + `use_frameworks!` (required for
+@@ -474,13 +470,20 @@ def rnfirebase_spm_embed_script
+           continue
+         fi
+ 
+-        echo "Embedding Firebase SPM framework ${framework_name} (from ${source_dir})"
+-        rsync -av --delete \
+-          --filter "- Headers" \
+-          --filter "- PrivateHeaders" \
+-          --filter "- Modules" \
+-          "${framework}" \
+-          "${app_frameworks_dir}"
++        # Never overwrite a framework that is already in the bundle, but do
++        # not skip signing it either: an unsigned existing destination makes
++        # device installs fail with "No code signature found" (#9443).
++        if [ -e "${destination}" ]; then
++          echo "Keeping existing ${framework_name} in ${app_frameworks_dir}"
++        else
++          echo "Embedding Firebase SPM framework ${framework_name} (from ${source_dir})"
++          rsync -av --delete \
++            --filter "- Headers" \
++            --filter "- PrivateHeaders" \
++            --filter "- Modules" \
++            "${framework}" \
++            "${app_frameworks_dir}"
++        fi
+ 
+         if [ -n "${EXPANDED_CODE_SIGN_IDENTITY:-}" ] && [ "${CODE_SIGNING_REQUIRED:-}" != "NO" ] && [ "${CODE_SIGNING_ALLOWED:-}" != "NO" ]; then
+           /usr/bin/codesign --force --sign "${EXPANDED_CODE_SIGN_IDENTITY}" ${OTHER_CODE_SIGN_FLAGS:-} --preserve-metadata=identifier,entitlements "${destination}"
+```
+
+**File**: `test-rn-bare/ios/testrnbare.xcodeproj/project.pbxproj` (modified, +1/-1)
+```diff
+@@ -291,7 +291,7 @@
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 			shellPath = /bin/bash;
+-			shellScript = "set -euo pipefail\n\napp_frameworks_dir=\"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}\"\nmkdir -p \"${app_frameworks_dir}\"\n\nembed_frameworks_from() {\n  local source_dir=\"$1\"\n  [ -d \"${source_dir}\" ] || return 0\n\n  find \"${source_dir}\" -maxdepth 1 -type d -name \"*.framework\" -print0 | while IFS= read -r -d '' framework; do\n    framework_name=\"$(basename \"${framework}\")\"\n    destination=\"${app_frameworks_dir}/${framework_name}\"\n\n    if [ -e \"${destination}\" ]; then\n      continue\n    fi\n\n    # Xcode's Archive action writes EVERY SKIP_INSTALL=YES product into\n    # ${OBJROOT}/UninstalledProducts/${PLATFORM_NAME} -- not just Swift\n    # Package products. With CocoaPods + `use_frameworks!` (required for\n    # SPM mode), that folder also contains every pod's .framework,\n    # including STATIC ones (Expo modules, the Pods_<target> umbrella,\n    # ...). Embedding a static framework into the app bundle makes App\n    # Store validation fail with \"Invalid bundle structure ... binary\n    # file is not permitted\". Only ever embed real dynamic libraries.\n    #\n    # Internal binary name matches the .framework folder name minus the\n    # extension for every CocoaPods/SPM-built framework (all this script\n    # handles).\n    binary_name=\"${framework_name%.framework}\"\n    # Deliberate tradeoff: match `file -b` prose for \"dynamically linked\"\n    # rather than inspecting Mach-O magic bytes. Locale-independent in\n    # practice on Apple's `file`, but still a CLI string match.\n    file_description=\"\"\n    if [ -f \"${framework}/${binary_name}\" ]; then\n      file_description=\"$(file -b \"${framework}/${binary_name}\")\"\n    fi\n    # Do not use `file ... | grep -q` here. Under this script's\n    # `set -o pipefail`, `grep -q` exits after the first matching line of\n    # a multi-line universal-binary description, `file` receives SIGPIPE,\n    # and the otherwise-successful pipeline becomes false.\n    if [[ \"${file_description}\" != *\"dynamically linked\"* ]]; then\n      echo \"Skipping ${framework_name}: binary missing or not dynamically linked\"\n      continue\n    fi\n\n    echo \"Embedding Firebase SPM framework ${framework_name} (from ${source_dir})\"\n    rsync -av --delete \\\n      --filter \"- Headers\" \\\n      --filter \"- PrivateHeaders\" \\\n      --filter \"- Modules\" \\\n      \"${framework}\" \\\n      \"${app_frameworks_dir}\"\n\n    if [ -n \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ] && [ \"${CODE_SIGNING_REQUIRED:-}\" != \"NO\" ] && [ \"${CODE_SIGNING_ALLOWED:-}\" != \"NO\" ]; then\n      /usr/bin/codesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY}\" ${OTHER_CODE_SIGN_FLAGS:-} --preserve-metadata=identifier,entitlements \"${destination}\"\n    fi\n  done\n}\n\n# Regular (simulator/device) builds put every Swift Package product for\n# the whole scheme's dependency graph into one shared folder.\nembed_frameworks_from \"${BUILT_PRODUCTS_DIR}/PackageFrameworks\"\n\n# Xcode's Archive action (ONLY_ACTIVE_ARCH=NO, DEPLOYMENT_POSTPROCESSING=YES)\n# never populates PackageFrameworks. It stages build products under\n# ${OBJROOT}/UninstalledProducts/${PLATFORM_NAME} instead -- and that\n# folder is NOT SPM-only: Archive writes every SKIP_INSTALL=YES product\n# there, which under CocoaPods + use_frameworks! (required for SPM mode)\n# includes every pod .framework (dynamic Firebase SPM products and static\n# pods alike). Without this fallback, Archive embeds zero Firebase SPM\n# frameworks and the app crashes at launch (missing-library dyld). The\n# filter inside embed_frameworks_from keeps only dynamically linked\n# binaries so static CocoaPods frameworks are not copied into the app\n# bundle (App Store \"Invalid bundle structure\").\nembed_frameworks_from \"${OBJROOT}/UninstalledProducts/${PLATFORM_NAME}\"\n";
++			shellScript = "set -euo pipefail\n\napp_frameworks_dir=\"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}\"\nmkdir -p \"${app_frameworks_dir}\"\n\nembed_frameworks_from() {\n  local source_dir=\"$1\"\n  [ -d \"${source_dir}\" ] || return 0\n\n  find \"${source_dir}\" -maxdepth 1 -type d -name \"*.framework\" -print0 | while IFS= read -r -d '' framework; do\n    framework_name=\"$(basename \"${framework}\")\"\n    destination=\"${app_frameworks_dir}/${framework_name}\"\n\n    # Xcode's Archive action writes EVERY SKIP_INSTALL=YES product into\n    # ${OBJROOT}/UninstalledProducts/${PLATFORM_NAME} -- not just Swift\n    # Package products. With CocoaPods + `use_frameworks!` (required for\n    # SPM mode), that folder also contains every pod's .framework,\n    # including STATIC ones (Expo modules, the Pods_<target> umbrella,\n    # ...). Embedding a static framework into the app bundle makes App\n    # Store validation fail with \"Invalid bundle structure ... binary\n    # file is not permitted\". Only ever embed real dynamic libraries.
+```
+
+**File**: `tests/ios/testing.xcodeproj/project.pbxproj` (modified, +1/-1)
+```diff
+@@ -402,7 +402,7 @@
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 			shellPath = /bin/bash;
+-			shellScript = "set -euo pipefail\n\napp_frameworks_dir=\"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}\"\nmkdir -p \"${app_frameworks_dir}\"\n\nembed_frameworks_from() {\n  local source_dir=\"$1\"\n  [ -d \"${source_dir}\" ] || return 0\n\n  find \"${source_dir}\" -maxdepth 1 -type d -name \"*.framework\" -print0 | while IFS= read -r -d '' framework; do\n    framework_name=\"$(basename \"${framework}\")\"\n    destination=\"${app_frameworks_dir}/${framework_name}\"\n\n    if [ -e \"${destination}\" ]; then\n      continue\n    fi\n\n    # Xcode's Archive action writes EVERY SKIP_INSTALL=YES product into\n    # ${OBJROOT}/UninstalledProducts/${PLATFORM_NAME} -- not just Swift\n    # Package products. With CocoaPods + `use_frameworks!` (required for\n    # SPM mode), that folder also contains every pod's .framework,\n    # including STATIC ones (Expo modules, the Pods_<target> umbrella,\n    # ...). Embedding a static framework into the app bundle makes App\n    # Store validation fail with \"Invalid bundle structure ... binary\n    # file is not permitted\". Only ever embed real dynamic libraries.\n    #\n    # Internal binary name matches the .framework folder name minus the\n    # extension for every CocoaPods/SPM-built framework (all this script\n    # handles).\n    binary_name=\"${framework_name%.framework}\"\n    # Deliberate tradeoff: match `file -b` prose for \"dynamically linked\"\n    # rather than inspecting Mach-O magic bytes. Locale-independent in\n    # practice on Apple's `file`, but still a CLI string match.\n    file_description=\"\"\n    if [ -f \"${framework}/${binary_name}\" ]; then\n      file_description=\"$(file -b \"${framework}/${binary_name}\")\"\n    fi\n    # Do not use `file ... | grep -q` here. Under this script's\n    # `set -o pipefail`, `grep -q` exits after the first matching line of\n    # a multi-line universal-binary description, `file` receives SIGPIPE,\n    # and the otherwise-successful pipeline becomes false.\n    if [[ \"${file_description}\" != *\"dynamically linked\"* ]]; then\n      echo \"Skipping ${framework_name}: binary missing or not dynamically linked\"\n      continue\n    fi\n\n    echo \"Embedding Firebase SPM framework ${framework_name} (from ${source_dir})\"\n    rsync -av --delete \\\n      --filter \"- Headers\" \\\n      --filter \"- PrivateHeaders\" \\\n      --filter \"- Modules\" \\\n      \"${framework}\" \\\n      \"${app_frameworks_dir}\"\n\n    if [ -n \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ] && [ \"${CODE_SIGNING_REQUIRED:-}\" != \"NO\" ] && [ \"${CODE_SIGNING_ALLOWED:-}\" != \"NO\" ]; then\n      /usr/bin/codesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY}\" ${OTHER_CODE_SIGN_FLAGS:-} --preserve-metadata=identifier,entitlements \"${destination}\"\n    fi\n  done\n}\n\n# Regular (simulator/device) builds put every Swift Package product for\n# the whole scheme's dependency graph into one shared folder.\nembed_frameworks_from \"${BUILT_PRODUCTS_DIR}/PackageFrameworks\"\n\n# Xcode's Archive action (ONLY_ACTIVE_ARCH=NO, DEPLOYMENT_POSTPROCESSING=YES)\n# never populates PackageFrameworks. It stages build products under\n# ${OBJROOT}/UninstalledProducts/${PLATFORM_NAME} instead -- and that\n# folder is NOT SPM-only: Archive writes every SKIP_INSTALL=YES product\n# there, which under CocoaPods + use_frameworks! (required for SPM mode)\n# includes every pod .framework (dynamic Firebase SPM products and static\n# pods alike). Without this fallback, Archive embeds zero Firebase SPM\n# frameworks and the app crashes at launch (missing-library dyld). The\n# filter inside embed_frameworks_from keeps only dynamically linked\n# binaries so static CocoaPods frameworks are not copied into the app\n# bundle (App Store \"Invalid bundle structure\").\nembed_frameworks_from \"${OBJROOT}/UninstalledProducts/${PLATFORM_NAME}\"\n";
++			shellScript = "set -euo pipefail\n\napp_frameworks_dir=\"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}\"\nmkdir -p \"${app_frameworks_dir}\"\n\nembed_frameworks_from() {\n  local source_dir=\"$1\"\n  [ -d \"${source_dir}\" ] || return 0\n\n  find \"${source_dir}\" -maxdepth 1 -type d -name \"*.framework\" -print0 | while IFS= read -r -d '' framework; do\n    framework_name=\"$(basename \"${framework}\")\"\n    destination=\"${app_frameworks_dir}/${framework_name}\"\n\n    # Xcode's Archive action writes EVERY SKIP_INSTALL=YES product into\n    # ${OBJROOT}/UninstalledProducts/${PLATFORM_NAME} -- not just Swift\n    # Package products. With CocoaPods + `use_frameworks!` (required for\n    # SPM mode), that folder also contains every pod's .framework,\n    # including STATIC ones (Expo modules, the Pods_<target> umbrella,\n    # ...). Embedding a static framework into the app bundle makes App\n    # Store validation fail with \"Invalid bundle structure ... binary\n    # file is not permitted\". Only ever embed real dynamic libraries.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9492** (2026-11-16): fix(android): tolerate deprecated JNI invokeJavaMethod on RN 0.89+ (@mikehardy)
-- **PR #9491** (closed): build(deps): bump addressable from 2.9.0 to 2.9.1 (@dependabot[bot])
-- **PR #9490** (2026-11-16): build(deps): dependency updates 20261113 (@russellwheatley)
-- **PR #9489** (2026-11-16): feat(app, sdk): bump Firebase JS SDK to 13.3.0 (@SelaseKay)
-- **PR #9488** (2026-11-16): feat(app, sdk): bump Firebase Android SDK to 35.2.0 (@SelaseKay)
-- **PR #9487** (closed): build(deps): bump the github-actions-minor-patch group across 1 directory with 2 updates (@dependabot[bot])
+- **PR #9567** (closed): test(firestore): tolerate UNAVAILABLE in the deeply nested pipeline e2e (@Mastersam07)
+- **PR #9563** (closed): build(deps): bump the github-actions-minor-patch group with 2 updates (@dependabot[bot])
+- **PR #9554** (2026-12-07): chore: add reeval sessions telemetry spec for agent sessions (@russellwheatley)
+- **PR #9553** (2026-12-04): test(app): read the split e2e OKF docs in the startup fail-fast test (@Mastersam07)
+- **PR #9552** (2026-12-04): docs(okf): restructure okf-bundle for per-change loading (@russellwheatley)
+- **PR #9551** (closed): build(deps-dev): bump axios from 1.21.1 to 1.22.0 (@dependabot[bot])
 
 ---
 
@@ -2825,70 +2760,65 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. app, ios): share GoogleUtilities when only Messaging or Analytics is installed u
+## X. ci(ios): fix rn-bare launch smoke log gaps and iOS debug e2e timeouts on hosted 
 
 **RULE**:
-When implementing operations in `.github/workflows/scripts/check-duplicate-objc-classes.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in invertase/react-native-firebase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/scripts/lib/rn-bare-probe-launch-assertions.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in invertase/react-native-firebase. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d426fe3`: app, ios): share GoogleUtilities when only Messaging or Analytics is installed under SPM. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `109ff195`: ci(ios): fix rn-bare launch smoke log gaps and iOS debug e2e timeouts on hosted runners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/scripts/check-duplicate-objc-classes.sh`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/scripts/lib/rn-bare-probe-launch-assertions.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-#          [--expect-duplicates N | --report-only] [--canary-hint TEXT]
-# --expect-duplicates N passes only when exactly N classes are duplicated
-# (default 0). Every other guard still applies, so a control run cannot pass
-# on an empty or unreadable scan. GULNetwork is a canary for the
-# GoogleUtilities sharing graph this check exists for: with 0 expected
-# duplicates it must be defined by exactly one binary; with N > 0 it must be
-# one of the duplicated classes, so a control run proves it hit that graph.
-#
-# --report-only lists every duplicate, the GULNetwork and FIRApp owners, and
-# exits 0 unless a scan guard (dyld_info, missing binary, empty scan) fails.
-#
-# --canary-hint TEXT is appended to the error when GULNetwork is missing.
-# Usage and flag errors exit 2.
-#
-USAGE="usage: $0 <path/to/App.app> [--expect-duplicates N | --report-only] [--canary-hint TEXT]"
+#   - the app recorded the probe-owned RNFB_PROBE_CONFIGURE_OK breadcrumb right
+#     after RNFBFirebaseAppClient.configure() under RNFB_DYNAMIC_FIREBASE_PROBE.
+#     That is the primary configure proof. The app writes it to its smoke report
+#     file (the unified log does not always keep the NSLog copy), and the app log
+#     is checked as a fallback.
+# rnfb_probe_launch_dump_configure_diagnostics <app-log> [app-report]
+  local app_report="${2:-}"
 
-usage_error() {
-  log "ERROR: $*"
-  log "$USAGE"
-  exit 2
-}
-
-if [[ $# -lt 1 ]]; then
-  usage_error "missing app bundle path"
-shift
-EXPECT_DUPLICATES=0
-EXPECT_SET=0
-REPORT_ONLY=0
-CANARY_HINT=""
-while [[ $# -gt 0 ]]; do
-  case "$1" in
-    --expect-duplicates)
-      [[ $# -ge 2 ]] || usage_error "$1 needs a value"
-      EXPEC
+  if [[ -n "$app_report" ]]; then
+    if [[ -f "$app_report" ]]; then
+      log "  app report ${app_report}: $(tr '\n' '|' <"$app_report")"
+    else
+      log "  app report ${app_report}: missing"
+    fi
+  fi
+# rnfb_probe_launch_assert_configure_logged <app-log> [app-report]
+# Primary: hard-assert RNFB_PROBE_CONFIGURE_OK (probe-owned, written after
+# configure) in the app report file, or in the app log as a fallback.
+  local app_report="${2:-}"
+  if [[ -n "$app_report" ]] && grep -Fq "$RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUMB" "$app_report" 2>/dev/null; then
+    breadcrumb_ok=1
+    log "probe configure breadcrumb observed in the app report: ${RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUMB}"
+  elif grep -Fq "$RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUM
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-if [[ $# -ne 1 ]]; then
-  dup_check_fail "usage: $0 <path/to/App.app>"
-    log "ERROR: duplicate class ${line}"
-  log "NOTE: a reused DerivedData can embed frameworks left over from an earlier build ([RNFB] Embed Firebase SPM Frameworks copies every dynamic framework in PackageFrameworks); re-check a local failure from an empty DerivedData"
-canary_owner="$(awk -F'\t' '$1 == "GULNetwork" { print $2 }' "$class_owners_file")"
-if [[ -z "$canary_owner" ]]; then
-  dup_check_fail "GoogleUtilities canary GULNetwork not found in any scanned binary; test-expo/
+#   - the app logged the probe-owned RNFB_PROBE_CONFIGURE_OK breadcrumb (NSLog
+#     right after RNFBFirebaseAppClient.configure() under
+#     RNFB_DYNAMIC_FIREBASE_PROBE). That is the primary configure proof: default
+#     log level, no GUL/FIR debug mode required.
+# rnfb_probe_launch_dump_configure_diagnostics <app-log>
+# rnfb_probe_launch_assert_configure_logged <app-log>
+# Primary: hard-assert RNFB_PROBE_CONFIGURE_OK (probe-owned NSLog after configure).
+  if grep -Fq "$RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUMB" "$app_log"; then
+    log "probe configure breadcrumb observed: ${RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUMB}"
+    rnfb_probe_launch_dump_configure_diagnostics "$app_log"
+  log "configure breadcrumb miss — log diagnostics for ${app_log}:"
+  rnfb_probe_launch_dump_configure_diagnostics "$app_log"
+  fail "probe configure breadcrumb '${RNFB_PROBE_LAUNCH_CONFIGURE_BREADCRUMB}' missing in ${app_log}. RNFBFirebaseAppClient.configure() did not run (or NSLog was not captured); see diagnostics above and uploaded artifact."
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d426fe3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `109ff195` are properly handled with clean fallback behavior.
 
 
 ## Consequences

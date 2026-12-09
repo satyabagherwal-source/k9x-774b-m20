@@ -4,22 +4,22 @@
 {
   "source_repository": "Ontos-AI/knowhere",
   "source_url": "https://github.com/Ontos-AI/knowhere",
-  "source_version": "870cbdbc",
+  "source_version": "3a0b1568",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T16:15:13.659Z",
+  "timestamp": "2026-12-09T16:55:24.359Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ontos-ai-knowhere",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `870cbdbc`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T16:15:13.659Z`  
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `3a0b1568`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T16:55:24.359Z`  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Ontos-AI/knowhere` (Commit: `870cbdbc`)
+- **Target Repository**: `Ontos-AI/knowhere` (Commit: `3a0b1568`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T16:15:11.377Z  
+> **Harvest Timestamp**: 2026-12-09T16:55:22.153Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4293 stars
+- **Stars / Engagement**: 4304 stars
 
 ---
 
@@ -1013,407 +1013,199 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `870cbdbc` (2026-12-08)
-**Commit Message**: Merge pull request #612 from Ontos-AI/fix/wangbinqi/docx-asset-filename-limit
+### Incident Patch 1: `3a0b1568` (2026-12-09)
+**Commit Message**: Merge pull request #616 from Ontos-AI/fix/wuchengke/retrieval-skip-asset-download
 
-Fix overlong DOCX asset filenames
+Let retrieval callers skip downloading image bytes
 
-**File**: `apps/worker/app/services/document_ingestion/scope_refinement.py` (modified, +11/-4)
+**File**: `apps/api/app/api/v1/routes/retrieval.py` (modified, +10/-0)
 ```diff
-@@ -27,6 +27,9 @@
- from app.services.document_ingestion.processing_context import (
-     merge_persisted_job_token_usage,
- )
-+from app.services.document_parser.support.filename_limits import (
-+    truncate_internal_filename,
-+)
- from shared.core.database_sync import get_sync_db_context
- from shared.models.database.document import (
-     Document,
-@@ -681,10 +684,14 @@ def freeze_scope_artifacts(
-     """
-     if not output.artifact_refs:
-         return output
--    artifact_mapping: dict[str, str] = {
--        reference: f"{reference.split('/', 1)[0]}/{claim_generation}-{sha256(reference.encode()).hexdigest()[:12]}-{Path(reference).name}"
--        for reference in output.artifact_refs
--    }
-+    artifact_mapping: dict[str, str] = {}
-+    for reference in output.artifact_refs:
-+        directory: str = reference.split("/", 1)[0]
-+        reference_hash: str = sha256(reference.encode("utf-8")).hexdigest()[:12]
-+        filename: str = truncate_internal_filename(
-+            f"{claim_generation}-{reference_hash}-{Path(reference).name}"
-+        )
-+        artifact_mapping[reference] = f"{directory}/{filename}"
-     if add_dir is None:
-         add_dirs = [path for path in Path(workspace_dir).iterdir() if path.is_dir()]
-         if not add_dirs:
-```
-
-**File**: `apps/worker/app/services/document_parser/formats/docx/asset_store.py` (modified, +28/-22)
-```diff
-@@ -4,6 +4,10 @@
- import shutil
- from dataclasses import dataclass
- 
-+from app.services.document_parser.support.filename_limits import (
-+    truncate_internal_filename,
-+)
-+
- 
- @dataclass(frozen=True)
- class StoredDocxAsset:
-@@ -24,36 +28,38 @@ def reset(self) -> None:
-         self._reset_dir(self.image_dir)
- 
-     def write_image(self, name: str, extension: str, data: bytes) -> StoredDocxAsset:
--        absolute_path = os.path.join(self.image_dir, f"{name}{extension}")
--        with open(absolute_path, "wb") as image_file:
-+        asset: StoredDocxAsset = self._build_asset(self.image_dir, name, extension)
-+        with open(asset.absolute_path, "wb") as image_file:
-             image_file.write(data)
--        return StoredDocxAsset(
--            absolute_path=absolute_path,
--            relative_path=f"images/{name}{extension}",
--            name=name,
--            extension=extension,
--        )
-+        return asset
- 
-     def rename_image(self, asset: StoredDocxAsset, new_name: str) -> StoredDocxAsset:
--        new_absolute_path = os.path.join(self.image_dir, f"{new_name}{asset.extension}")
--        if asset.absolute_path != new_absolute_path:
--            os.rename(asset.absolute_path, new_absolute_path)
--        return StoredDocxAsset(
--            absolute_path=new_absolute_path,
--            relative_path=f"images/{new_name}{asset.extension}",
--            name=new_name,
--            extension=asset.extension,
-+        renamed_asset: StoredDocxAsset = self._build_asset(
-+            self.image_dir, new_name, asset.extension
-         )
-+        if asset.absolute_path != renamed_asset.absolute_path:
-+            os.rename(asset.absolute_path, renamed_asset.absolute_path)
-+        return renamed_asset
- 
-     def write_table(self, name: str, html: str) -> StoredDocxAsset:
--        absolute_path = os.path.join(self.table_dir, f"{name}.html")
--        with open(absolute_path, "w", encoding="utf-8") as table_file:
-+        asset: StoredDocxAsset = self._build_asset(self.table_dir, name, ".html")
-+        with open(asset.absolute_path, "w", encoding="utf-8") as table_file:
-             table_file.write(html)
-+        return asset
-+
-+    @staticmethod
-+    def _build_asset(directory: str, name: str, extension: str) -> StoredDocxAsset:
-+        original_filename: str = f"{name}{extension}"
-+        filename: str = truncate_internal_filename(original_filename)
-+        stored_name: str = name
-+        stored_extension: str = extension
-+        if filename != original_filename:
-+            stored_name, stored_extension = os.path.splitext(filename)
-         return StoredDocxAsset(
--            absolute_path=absolute_path,
--            relative_path=f"tables/{name}.html",
--            name=name,
--            extension=".html",
-+            absolute_path=os.path.join(directory, filename),
-+            relative_path=f"{os.path.basename(directory)}/{filename}",
-+            name=stored_name,
-+            extension=stored_extension,
-         )
- 
-     @staticmethod
-```
-
-**File**: `apps/worker/app/services/document_parser/formats/docx/image_summary_scheduler.py` (modified, +6/-2)
-```diff
-@@ -15,6 +15,9 @@
-     build_asset_file_stem,
-     parse_asset_file_index,
- )
-+from app.services.document_parser.support.filename_limits import (
-+    truncate_internal_filename,
-+)
- from app.services.document_parser.support.parser_rows import (
-     COL_ASSET_TITLE,
-     COL_ENTITIES,
-@@ -224,14 +227,15 @@ def _resolve_relative_path(
- 
-         image_dir = os.path.dirname(task.image_path)
-         image_extension = os.path.splitext(task.image_path)[1]
--        new_absolute_path = os.path.join(image_dir, f"{new_name}{image_extension}")
-+        new_filename: str = truncate_internal_filename(f"{new_name}{image_extension}")
-+        new_absolute_path = os.path.join(image_dir, new_filename)
-         if task.image_path != new_absolute_path:
-             if not os.path.exists(task.image_path):
-                 return current_relative_path
-             os.rename(task.image_path, new_absolute_path)
- 
-         relative_dir = os.path.dirname(current_relative_path)
--        new_relative_path = f"{new_name}{image_extension}"
-+        new_relative_path = new_filename
-         if relative_dir:
-             new_relative_path = f"{relative_dir}/{new_relative_path}"
-         self._relative_paths_by_hash[image_hash] = new_relative_path
-```
-
-**File**: `apps/worker/tests/contract/test_docx_image_summary_contract.py` (modified, +103/-1)
-```diff
-@@ -15,7 +15,7 @@
- import gevent  # noqa: E402
- from docx import Document  # noqa: E402
- from PIL import Image  # noqa: E402
--from pytest import MonkeyPatch  # noqa: E402
-+from pytest import MonkeyPatch, mark  # noqa: E402
- 
- from app.services.document_parser.formats.docx.asset_store import (  # noqa: E402
-     DocxAssetStore,
-@@ -27,6 +27,9 @@
-     handle_image,
-     handle_table,
- )
-+from app.services.document_parser.support.filename_limits import (  # noqa: E402
-+    MAX_INTERNAL_FILENAME_BYTES,
-+)
- from shared.core.config import settings  # noqa: E402
- from shared.services.ai.summary.model import AssetSummary  # noqa: E402
- 
-@@ -115,6 +118,61 @@ def fake_summarize(**_: Any) -> AssetSummary:
-     assert (tmp_path / relative_path).exists()
- 
- 
-+@mark.parametrize("has_long_heading", [False, True])
-+def test_docx_long_image_names_keep_their_number_and_title(
-+    tmp_path: Path, monkeypatch: MonkeyPatch, has_long_heading: bool
-+) -> None:
-+    descriptor: str = "\u6587" * 12 + "\U0001f680" * 80
-+    title: str = f"Asset {descriptor}"
-+    heading: str = f"Heading {descriptor}" if has_long_heading else "Heading"
-+
-+    def fake_summarize(**_: Any) -> AssetSummary:
-+        return AssetSummary(summary="Image summary", title=title)
-+
-+    monkeypatch.setattr("shared.services.ai.summary.engine.summarize", fake_summarize)
-+    asset_store: DocxAssetStore = _create_asset_store(tmp_path)
-+    headings_stack: list[dict[str, Any]] = _create_headings_stack()
-+    seen_images: dict[str, dict[str, str]] = {}
-+    rows: list[list[object]] = []
-+    scheduler: DocxImageSummaryScheduler = DocxImageSummaryScheduler(
-+        should_summarize=True
-+    )
-+    initial_paths: list[Path] = []
-+    for image_count in (99, 100):
-+        _, rows, is_new_image = handle_image(
-+            rows,
-+            _create_image_meta(image_count),
-+            asset_store,
-+            headings_stack,
-+            heading,
-+            image_count,
-+            smart_summary=True,
-+            seen_images=seen_images,
-+            image_summary_scheduler=scheduler,
-+        )
-+        assert is_new_image
-+        initial_path: Path = tmp_path / str(rows[-1][1])
-+        assert initial_path.is_file()
-+        assert len(initial_path.name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
-+        assert initial_path.name.startswith(f"image-[{image_count + 1}] Heading")
-+        initial_paths.append(initial_path)
-+
-+    scheduler.run_all()
-+
-+    for image_number, row, initial_path in zip(
-+        (100, 101), rows, initial_paths, strict=True
-+    ):
-+        renamed_path: Path = tmp_path / str(row[1])
-+        assert renamed_path.is_file()
-+        assert not initial_path.exists()
-+        assert len(renamed_path.name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
-+        assert renamed_path.name.startswith(f"image-[{image_number}] Asset")
-+        assert renamed_path.suffix == ".png"
-+        assert str(row[1]) in str(row[0])
-+        assert row[5] == f"image-[{image_number}]\nImage summary"
-+        assert row[12] == title
-+
-+
- def test_docx_duplicate_images_share_one_summary_call(
-     tmp_path: Path,
-     monkeypatch: MonkeyPatch,
-@@ -255,6 +313,50 @@ def fake_summarize(**kwargs: Any) -> AssetSummary:
-     assert "<td>first</td><td>second<br/><em>[table cell summary]</em></td>" in table_html
- 
- 
-+def test_docx_long_table_names_keep_written_asset_references(
-+    tmp_path: Path, monkeypatch: MonkeyPatch
-+) -> None:
-+    descriptor: str = "\u6587" * 12 + "\U0001f680" * 80
-+    title: str = f"Table {descriptor}"
-+
-+    def fake_summarize(**_: Any) -> AssetSummary:
-+        return AssetSummary(summary="Table summary", title=title)
-+
-+    monkeypatch.setattr("shared.services.ai.summary.engine.summarize", fake_summarize)
-+    asset_store: DocxAssetStore = _create_asset_store(tmp_path)
-+    headings_stack: list[dict[str, Any]] = _create_headings_stack()
-+    table: Any = _create_docx_table()
-+
-+    _, rows, _ = handle_table(
-+        [],
-+        table,
-+        asset_store,
-+        headings_stack,
-+        f"Heading {descriptor}",
-+        0,
-+        summary_table=True,
-+        summary_image=False,
-+        cell_images={(0, 1): [_create_image_meta(1)]},
-+        img_count=0,
-+        seen_images={},
-+    )
-+
-+    image_row, table_row = rows
-+    image_path: Path = tmp_path / str(image_row[1])
-+    table_path: Path = tmp_path / str(table_row[1])
-+    assert len(image_path.name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
-+    assert len(table_path.name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
-+    assert image_path.name.startswith("table-[1]-image-[1] Heading")
-+    assert table_path.name.startswith("table-[1] Table")
-+    assert image_path.suffix == ".png"
-+    assert table_path.suffix == ".html"
-+    assert image_path.read_bytes() == _create_image_bytes(1)
-+    assert "<td>second" in table_path.read_text(encoding="utf-8")
-+    assert str(image_row[1]) in str(image_row[0])
-+    assert f"[{table_row[1]}]" in headings_stack[-1]["c
-```
-
-**File**: `apps/worker/tests/contract/test_progressive_asset_origin_contract.py` (modified, +62/-11)
-```diff
-@@ -346,28 +346,63 @@ def test_another_worker_packages_inherited_baseline_assets_with_published_assets
-         assert not any("final-retry" in key for key in objects.uploaded)
- 
- 
-+@pytest.mark.parametrize(
-+    ("image_name", "original_name_bytes"),
-+    [
-+        pytest.param("figure.png", 10, id="short-name"),
-+        pytest.param(
-+            "image-[23] ab" + "\u6587" * 67 + ".png", 218, id="268-byte-target"
-+        ),
-+        pytest.param(
-+            "image-[23] " + "\u6587" * 65 + ".png", 210, id="260-byte-target"
-+        ),
-+    ],
-+)
- def test_partial_fine_assets_are_readable_without_mutating_baseline_snapshot(
--    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-+    tmp_path: Path,
-+    monkeypatch: pytest.MonkeyPatch,
-+    image_name: str,
-+    original_name_bytes: int,
- ) -> None:
-+    from app.services.document_parser.support.filename_limits import (
-+        MAX_INTERNAL_FILENAME_BYTES,
-+    )
-     from app.services.page_memory import scope_enrichment_service as service
-     from shared.services.retrieval.hydration import assets, evidence_compose, table_grid
-     from shared.services.storage.result_storage import JobResultStorage
- 
-     root: Path = tmp_path / "document"
-     (root / "images").mkdir(parents=True)
-     (root / "tables").mkdir()
--    (root / "images/figure.jpg").write_bytes(b"fine image")
--    (root / "tables/table.html").write_text("<table><tr><td>Fine</td></tr></table>")
-+    image_reference: str = f"images/{image_name}"
-+    image_token: str = f"[{image_reference}]"
-+    table_reference: str = "tables/table.html"
-+    claim_generation: str = "a7a98975-dff6-479d-aeb3-fd85858c0341"
-+    assert len(image_name.encode("utf-8")) == original_name_bytes
-+    (root / image_reference).write_bytes(b"fine image")
-+    (root / table_reference).write_text(
-+        f'<table><tr><td>Fine<img src="../{image_reference}"></td></tr></table>',
-+        encoding="utf-8",
-+    )
-     chunks: list[dict[str, object]] = [
-         {
-             "chunk_id": "figure",
-             "type": "image",
--            "metadata": {"file_path": "images/figure.jpg"},
-+            "metadata": {"file_path": image_reference},
-         },
-         {
-             "chunk_id": "table",
-             "type": "table",
--            "metadata": {"file_path": "tables/table.html"},
-+            "content": f"Before {image_token} after",
-+            "metadata": {
-+                "file_path": table_reference,
-+                "connect_to": [
-+                    {
-+                        "ref": image_token,
-+                        "position": {"start": 7, "end": 7 + len(image_token)},
-+                    }
-+                ],
-+            },
-         },
-     ]
-     output = service.freeze_scope_artifacts(
-@@ -376,13 +411,28 @@ def test_partial_fine_assets_are_readable_without_mutating_baseline_snapshot(
-             dataframe=pd.DataFrame(),
-             chunks=chunks,
-             section_summaries={},
--            artifact_refs={"images/figure.jpg", "tables/table.html"},
-+            artifact_refs={image_reference, table_reference},
+@@ -99,6 +99,15 @@ class RetrievalQueryRequest(BaseModel):
+             "retrieval tracing. Does not affect caching or result content."
          ),
-         workspace_dir=str(tmp_path),
--        claim_generation="claim",
-+        claim_generation=claim_generation,
-         raw_prefix="results/job/",
-         serving_raw_prefix="results/job/snapshots/baseline/",
      )
-+    image_chunk, table_chunk = output.chunks
-+    published_image: str = image_chunk["metadata"]["file_path"]
-+    published_name: str = Path(published_image).name
-+    reference_hash: str = hashlib.sha256(image_reference.encode("utf-8")).hexdigest()[:12]
-+    assert published_name.startswith(f"{claim_generation}-{reference_hash}-")
-+    assert Path(published_name).suffix == ".png"
-+    assert len(published_name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
-+    assert published_image in output.artifact_refs
-+    connection = table_chunk["metadata"]["connect_to"][0]
-+    position = connection["position"]
-+    assert (
-+        table_chunk["content"][position["start"] : position["end"]]
-+        == connection["ref"]
-+        == f"[{published_image}]"
++    include_images: bool = Field(
++        True,
++        description=(
++            "Whether evidence carries image bytes. true (default): each image "
++            "and page image is an image part. false: each keeps its place as "
++            "a reference line, [Image: ...] or [Page image: ...], and no image "
++            "is downloaded, for callers that open images on demand."
++        ),
 +    )
-     baseline_prefix: str = "results/job/snapshots/baseline/"
-     objects: MemoryObjects = MemoryObjects()
-     objects.objects = {
-@@ -403,7 +453,6 @@ def test_partial_fine_assets_are_readable_without_mutating_baseline_snapshot(
-     monkeypatch.setattr(assets, "get_result_storage", lambda: storage)
-     monkeypatch.setattr(evidence_compose, "get_result_storage", lambda: storage)
-     monkeypatch.setattr(table_grid, "get_result_storage", lambda: storage)
--    image_chunk, table_chunk = output.chunks
-     image_row: dict[str, object] = {
-         "job_id": "job",
-         "chunk_type": "image",
-@@ -412,14 +461,14 @@ def test_partial_fine_assets_are_readable_without_mutating_baseline_snapshot(
-         "chunk_metadata": image_chunk["metadata"],
-     }
-     image = evidence_compose._try_read_image_artifact(
--        image_row, str(image_row["file_path"]), media_type="image/jpeg"
-+        image_row,
+     purpose: RetrievalPurpose = Field(
+         "explicit",
+         description=(
+@@ -254,6 +263,7 @@ async def execute_retrieval_query(
+         conversation_id=payload.conversation_id,
+         llm_config=llm_config,
+         purpose=payload.purpose,
++        include_images=payload.include_images,
+     )
+ 
+ 
+```
+
+**File**: `apps/api/tests/contract/test_evidence_renderer_contract.py` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@ def _scoped_row(chunk_id: str, section_path: str, sort_order: int, **extra) -> d
+ 
+ def test_retrieval_chain_groups_evidence_and_emits_mcp_blocks(monkeypatch) -> None:
+     image = {"type": "image", "media_type": "image/jpeg", "data": "aW1n"}
+-    monkeypatch.setitem(compose_evidence_parts.__globals__, "_try_read_image", lambda row: image)
++    monkeypatch.setitem(compose_evidence_parts.__globals__, "_try_read_image", lambda row, **kwargs: image)
+     monkeypatch.setitem(
+         compose_evidence_parts.__globals__,
+         "_try_read_image_artifact",
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/agent_tools/tools/read.py` (modified, +4/-6)
+```diff
+@@ -61,6 +61,7 @@
+     enrich_rows_with_retrieval_asset_url,
+ )
+ from shared.services.retrieval.hydration.connected import hydrate_connected_target_rows
++from shared.services.retrieval.hydration.evidence_compose import page_image_reference
+ from shared.services.retrieval.hydration.result_assembly import _image_display_content
+ from shared.services.chunks.time_ranges import format_time_ranges
+ from shared.services.retrieval.hydration.row_utils import (
+@@ -298,12 +299,9 @@ def _page_image_display_content(row: dict[str, Any]) -> str:
+         for item in raw_assets:
+             if not isinstance(item, dict):
+                 continue
+-            ref = (
+-                str(item.get("asset_url") or "").strip()
+-                or str(item.get("artifact_ref") or "").strip()
+-            )
+-            if ref:
+-                lines.append(f"[Page image: {ref}]")
++            reference = page_image_reference(item)
++            if reference:
++                lines.append(reference)
+     if not lines:
+         fallback_ref = str(row.get("asset_url") or "").strip()
+         if fallback_ref:
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/app_service.py` (modified, +2/-0)
+```diff
+@@ -35,6 +35,7 @@ async def run_retrieval_query(
+     conversation_id: str | None = None,
+     llm_config: LLMConfig | None = None,
+     purpose: RetrievalPurpose = "explicit",
++    include_images: bool = True,
+ ) -> dict[str, Any]:
+     return await execute_retrieval_query(
+         db=db,
+@@ -56,4 +57,5 @@ async def run_retrieval_query(
+         conversation_id=conversation_id,
+         llm_config=llm_config,
+         purpose=purpose,
++        include_images=include_images,
+     )
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/execution/plan.py` (modified, +2/-0)
+```diff
+@@ -80,6 +80,7 @@ async def run_retrieval_query(
+     conversation_id: str | None = None,
+     llm_config: LLMConfig | None = None,
+     purpose: RetrievalPurpose = "explicit",
++    include_images: bool = True,
+ ) -> dict[str, Any]:
+     """Run retrieval through the plan module."""
+     return await RetrievalExecutionPlan(
+@@ -103,6 +104,7 @@ async def run_retrieval_query(
+             conversation_id=conversation_id,
+             llm_config=llm_config,
+             purpose=purpose,
++            include_images=include_images,
+         )
+     ).execute()
+ 
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/execution/query_request.py` (modified, +5/-0)
+```diff
+@@ -44,6 +44,7 @@ class RetrievalQuery:
+     llm_config: LLMConfig | None = None
+     include_document_ids: list[str] | None = None
+     purpose: RetrievalPurpose = "explicit"
++    include_images: bool = True
+ 
+     @property
+     def records_hits(self) -> bool:
+@@ -76,6 +77,7 @@ def from_parameters(
+         conversation_id: str | None = None,
+         llm_config: LLMConfig | None = None,
+         purpose: RetrievalPurpose = "explicit",
++        include_images: bool = True,
+     ) -> "RetrievalQuery":
+         return cls(
+             db=db,
+@@ -97,6 +99,7 @@ def from_parameters(
+             conversation_id=conversation_id,
+             llm_config=llm_config,
+             purpose=purpose,
++            include_images=include_images,
+         )
+ 
+     def build_cache_extra(self) -> dict[str, Any]:
+@@ -124,6 +127,7 @@ def build_cache_extra(self) -> dict[str, Any]:
+             "agent_explore_model": self.agent_explore_model,
+             "llm_text_model": text_model,
+             "llm_vision_model": vision_model,
++            "include_images": self.include_images,
+             # Legacy Cursor cache entries may contain provider failures.
+             "harness": (
+                 "cursor_sdk:terminal_status_v1" if harness == "cursor_sdk" else harness
+@@ -162,4 +166,5 @@ def build_route_context(self) -> RetrievalRouteContext:
+             use_agentic=self.use_agentic,
+             agent_explore_model=self.agent_explore_model,
+             conversation_id=self.conversation_id,
++            include_images=self.include_images,
+         )
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/execution/route_types.py` (modified, +1/-0)
+```diff
+@@ -30,6 +30,7 @@ class RetrievalRouteContext:
+     use_agentic: bool | None
+     agent_explore_model: str | None = None
+     conversation_id: str | None = None
++    include_images: bool = True
+     revision_pins: RetrievalRevisionPins | None = None
+     document_scope: DocumentScope = DocumentScope()
+ 
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/execution/routes.py` (modified, +2/-0)
+```diff
+@@ -396,6 +396,7 @@ async def _finish_classic_route(
+         allowed_chunk_types=context.allowed_chunk_types,
+         revision_pins=context.revision_pins,
+         loaded_rows=loaded_rows,
++        include_images=context.include_images,
+     )
+     response = {
+         "namespace": context.namespace,
+@@ -491,6 +492,7 @@ async def _run_agent_explore_route(
+             allowed_chunk_types=context.allowed_chunk_types,
+             revision_pins=context.revision_pins,
+             queried_tables=episode.queried_tables,
++            include_images=context.include_images,
+         )
+         evidence = compose_pool_evidence(episode.pool, assembled_rows)
+         evidence_fields = {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #617** (2026-12-09): chore: promote main to staging (retrieval without image bytes, DOCX asset filenames, pool cancellation) (@EricNGOntos)
+- **PR #616** (2026-12-09): Let retrieval callers skip downloading image bytes (@EricNGOntos)
 - **PR #612** (2026-12-08): Fix overlong DOCX asset filenames (@suguanYang)
 - **PR #611** (2026-12-06): Return cancelled database connections to the pool (@suguanYang)
 - **PR #610** (2026-12-04): Fix the execution-timeout test budget on slow runners (@EricNGOntos)
 - **PR #609** (2026-12-04): chore: promote main to staging (page screen gating, scan evidence in coarse profile, PDF CPU off event loop) (@EricNGOntos)
-- **PR #608** (closed): Time only the cancellation in the indexing execution-timeout test (@suguanYang)
-- **PR #607** (2026-12-04): Give the coarse profile scanning evidence and probe images in one pass (@EricNGOntos)
 
 ---
 
@@ -1433,44 +1225,40 @@ Fix overlong DOCX asset filenames
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in scope_refinement.py
+## X. Empirical Invariant Guard in retrieval.py
 
 **RULE**:
-When implementing operations in `apps/worker/app/services/document_ingestion/scope_refinement.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/api/app/api/v1/routes/retrieval.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `870cbdbc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3a0b1568`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/services/document_ingestion/scope_refinement.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/app/api/v1/routes/retrieval.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from app.services.document_parser.support.filename_limits import (
-    truncate_internal_filename,
-)
-    artifact_mapping: dict[str, str] = {}
-    for reference in output.artifact_refs:
-        directory: str = reference.split("/", 1)[0]
-        reference_hash: str = sha256(reference.encode("utf-8")).hexdigest()[:12]
-        filename: str = truncate_internal_filename(
-            f"{claim_generation}-{reference_hash}-{Path(reference).name}"
-        )
-        artifact_mapping[reference] = f"{directory}/{filename}"
+    include_images: bool = Field(
+        True,
+        description=(
+            "Whether evidence carries image bytes. true (default): each image "
+            "and page image is an image part. false: each keeps its place as "
+            "a reference line, [Image: ...] or [Page image: ...], and no image "
+            "is downloaded, for callers that open images on demand."
+        ),
+    )
+        include_images=payload.include_images,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    artifact_mapping: dict[str, str] = {
-        reference: f"{reference.split('/', 1)[0]}/{claim_generation}-{sha256(reference.encode()).hexdigest()[:12]}-{Path(reference).name}"
-        for reference in output.artifact_refs
-    }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `870cbdbc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3a0b1568` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

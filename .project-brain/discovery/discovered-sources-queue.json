@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T16:44:21.535Z",
+  "updated_at": "2026-12-09T16:55:32.762Z",
   "stats": {
-    "total_discovered": 16339,
-    "approved_pending_harvest": 15526,
+    "total_discovered": 16347,
+    "approved_pending_harvest": 15533,
     "harvested_count": 0,
-    "rejected_count": 813,
+    "rejected_count": 814,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15535,
+      "COMMUNITY_AND_EXPERT": 15543,
       "OFFICIAL_DOCUMENTATION": 459,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -353797,6 +353797,175 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
         "fileName": "crate-crate-learnings.md"
+      }
+    },
+    "SRC-4CBEEC248DB0": {
+      "id": "SRC-4CBEEC248DB0",
+      "url": "https://github.com/jonasbb/serde_with",
+      "title": "https://github.com/jonasbb/serde_with",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T16:55:28.582Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
+        "fileName": "fujiapple852-trippy-learnings.md"
+      }
+    },
+    "SRC-7F731D9F6D37": {
+      "id": "SRC-7F731D9F6D37",
+      "url": "https://github.com/jonasbb/serde_with/releases",
+      "title": "https://github.com/jonasbb/serde_with/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T16:55:28.755Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
+        "fileName": "fujiapple852-trippy-learnings.md"
+      }
+    },
+    "SRC-49AF3DEC6B46": {
+      "id": "SRC-49AF3DEC6B46",
+      "url": "https://github.com/jonasbb/serde_with/compare/v3.24.0...v3.25.0",
+      "title": "https://github.com/jonasbb/serde_with/compare/v3.24.0...v3.25.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T16:55:28.923Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
+        "fileName": "fujiapple852-trippy-learnings.md"
+      }
+    },
+    "SRC-C1F39C79027C": {
+      "id": "SRC-C1F39C79027C",
+      "url": "https://github.com/toml-rs/toml/compare/toml-v1.2.1...toml-v1.2.3",
+      "title": "https://github.com/toml-rs/toml/compare/toml-v1.2.1...toml-v1.2.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T16:55:29.204Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
+        "fileName": "fujiapple852-trippy-learnings.md"
+      }
+    },
+    "SRC-FC3A6C77F604": {
+      "id": "SRC-FC3A6C77F604",
+      "url": "https://redirect.github.com/amannn/action-semantic-pull-request/is",
+      "title": "https://redirect.github.com/amannn/action-semantic-pull-request/is",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T16:55:32.324Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
+        "fileName": "invertase-react-native-firebase-learnings.md"
+      }
+    },
+    "SRC-DB160F2880CA": {
+      "id": "SRC-DB160F2880CA",
+      "url": "https://github.com/actions/upload-artifact/releases",
+      "title": "https://github.com/actions/upload-artifact/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T16:55:32.468Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
+        "fileName": "invertase-react-native-firebase-learnings.md"
+      }
+    },
+    "SRC-D900D43026CB": {
+      "id": "SRC-D900D43026CB",
+      "url": "https://github.com/guidepup/setup-action/releases",
+      "title": "https://github.com/guidepup/setup-action/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T16:55:32.624Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
+        "fileName": "invertase-react-native-firebase-learnings.md"
+      }
+    },
+    "SRC-F182FBBF1366": {
+      "id": "SRC-F182FBBF1366",
+      "url": "http://…:8091`",
+      "title": "http://…:8091`",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-09T16:55:32.762Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/invertase-react-native-firebase-learnings.md",
+        "fileName": "invertase-react-native-firebase-learnings.md"
       }
     }
   }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T16:44:23.049Z",
+  "last_updated": "2026-12-09T16:55:34.683Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T14:00:06.441Z",
@@ -2278,9 +2278,9 @@
       "staged_for_review": 0
     },
     "invertase-react-native-firebase-learnings.md": {
-      "processed_at": "2026-12-06T17:18:21.284Z",
-      "promoted_canonical": 2,
-      "staged_for_review": 0
+      "processed_at": "2026-12-09T16:55:31.468Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-black-forest-labs-flux.1-schnell-learnings.md": {
       "processed_at": "2026-12-05T18:09:07.686Z",
@@ -2978,7 +2978,7 @@
       "staged_for_review": 1
     },
     "fujiapple852-trippy-learnings.md": {
-      "processed_at": "2026-11-23T05:59:55.096Z",
+      "processed_at": "2026-12-09T16:55:28.119Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3893,7 +3893,7 @@
       "staged_for_review": 1
     },
     "hf-memtensor-memt-1.0-pro-learnings.md": {
-      "processed_at": "2026-12-05T01:08:26.106Z",
+      "processed_at": "2026-12-09T16:55:30.651Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4663,7 +4663,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9282,
+  "total_dossiers_evaluated": 9285,
   "total_canonical_promoted": 851,
-  "total_staged_for_review": 6954
+  "total_staged_for_review": 6956
 }
