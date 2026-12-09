@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-09T01:29:36.017Z",
+    "lastChecked": "2026-12-09T02:12:04.570Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-09T01:29:36.017Z"
+    "lastVerified": "2026-12-09T02:12:04.570Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T02:01:14.900Z",
-    "lastVerified": "2026-12-09T02:01:14.900Z",
+    "lastChecked": "2026-12-09T02:12:04.583Z",
+    "lastVerified": "2026-12-09T02:12:04.583Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -400,9 +400,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-08T20:52:49.077Z",
+    "lastChecked": "2026-12-09T02:11:59.393Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-08T20:52:49.077Z"
+    "lastVerified": "2026-12-09T02:11:59.393Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -2997,9 +2997,9 @@
   "openkruise-kruise": {
     "name": "kruise",
     "officialUrl": "https://github.com/openkruise/kruise",
-    "lastChecked": "2026-12-08T02:22:48.790Z",
+    "lastChecked": "2026-12-09T02:11:56.992Z",
     "revisionIdentifier": "4a40f56a",
-    "lastVerified": "2026-12-08T02:22:48.790Z"
+    "lastVerified": "2026-12-09T02:11:56.992Z"
   },
   "pingcap-autoflow": {
     "name": "autoflow",
@@ -5944,8 +5944,8 @@
     "officialUrl": "https://github.com/citusdata/citus",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-08T00:44:26.458Z",
-    "lastVerified": "2026-12-08T00:44:26.458Z",
+    "lastChecked": "2026-12-09T02:12:01.950Z",
+    "lastVerified": "2026-12-09T02:12:01.950Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-citusdata-citus",
@@ -8917,12 +8917,12 @@
     "lastVerified": "2026-12-07T16:32:12.247Z"
   },
   "tw93-pake": {
-    "name": "tw93/Pake",
+    "name": "Pake",
     "officialUrl": "https://github.com/tw93/Pake",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T13:20:15.158Z",
-    "lastVerified": "2026-12-07T13:20:15.158Z",
+    "lastChecked": "2026-12-09T02:11:49.399Z",
+    "lastVerified": "2026-12-09T02:11:49.399Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tw93-pake",
@@ -8931,7 +8931,8 @@
     "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "3819cd03"
   },
   "hf-black-forest-labs-flux-3-image-klein-comfy": {
     "name": "black-forest-labs/flux-3-image-klein-comfy",
@@ -12060,12 +12061,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sweetpad-dev-sweetpad": {
-    "name": "sweetpad-dev/sweetpad",
+    "name": "sweetpad",
     "officialUrl": "https://github.com/sweetpad-dev/sweetpad",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T01:07:40.697Z",
-    "lastVerified": "2026-12-06T01:07:40.697Z",
+    "lastChecked": "2026-12-09T02:11:54.713Z",
+    "lastVerified": "2026-12-09T02:11:54.713Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sweetpad-dev-sweetpad",
@@ -12074,7 +12075,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0e0ea1ff"
   },
   "goodnight000-api-anything": {
     "name": "goodnight000/api-anything",
@@ -14674,12 +14676,12 @@
     "officialUrl": "https://huggingface.co/meituan-longcat/LongCat-2.5",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T10:18:37.585Z",
-    "lastVerified": "2026-12-04T10:18:37.585Z",
+    "lastChecked": "2026-12-09T02:11:52.399Z",
+    "lastVerified": "2026-12-09T02:11:52.399Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
-    "contentHash": "5e282f390d910528360066db370d5b98713fc332b3867c47e4bfbe26eb193fd8",
+    "contentHash": "5e89ea96c03f680a6a781d946e64ac55bd49b3404db2379c887758ad7df0010a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-P73A",
-    "timestamp": "2026-12-07T04:53:46.150Z",
-    "repository": "scrapy/scrapy",
-    "learningId": "learn-github-scrapy-scrapy",
-    "contentHash": "bcffd758d51f0ac4371cb27e5fe0d2f482c91084e6a1a084b57d6775a89df103",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-PAQA",
     "timestamp": "2026-12-07T04:53:50.866Z",
     "repository": "clastix/kamaji",
@@ -7490,6 +7475,21 @@
     "repository": "thinkingmachines/Inkling-2-Small",
     "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
     "contentHash": "9ba557ba18a60a4091bb153ef6968a3222246384fa08954b496bb82b30da1339",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-SQ09",
+    "timestamp": "2026-12-09T02:11:53.385Z",
+    "repository": "meituan-longcat/LongCat-2.5",
+    "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
+    "contentHash": "5e89ea96c03f680a6a781d946e64ac55bd49b3404db2379c887758ad7df0010a",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

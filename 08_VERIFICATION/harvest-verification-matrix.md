@@ -17327,3 +17327,4 @@
 | `CYCLE-20261209-0O7V` | `2026-12-09T01:50:04.699Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13025` | Yes (`5c3edde0...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T01:50:39.894Z` | `kgateway-dev-kgateway` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-20DCE393` [Domain D] | Yes (`fa57cf60...`) |
 | `CYCLE-20261209-ESRK` | `2026-12-09T02:01:03.776Z` | `thinkingmachines/Inkling-2-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md` | Yes (`9ba557ba...`) |
+| `CYCLE-20261209-SQ09` | `2026-12-09T02:11:53.385Z` | `meituan-longcat/LongCat-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md` | Yes (`5e89ea96...`) |

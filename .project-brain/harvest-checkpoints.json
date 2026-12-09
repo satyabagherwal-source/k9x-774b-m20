@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T02:01:03.791Z",
+  "last_updated": "2026-12-09T02:11:53.400Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18786,14 +18786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meituan-longcat-longcat-2-5",
-      "content_hash": "5e282f390d910528360066db370d5b98713fc332b3867c47e4bfbe26eb193fd8",
-      "verified_at": "2026-12-04T10:18:38.360Z",
+      "content_hash": "5e89ea96c03f680a6a781d946e64ac55bd49b3404db2379c887758ad7df0010a",
+      "verified_at": "2026-12-09T02:11:53.400Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T10:18:38.360Z"
+      "last_updated": "2026-12-09T02:11:53.400Z"
     },
     "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized": {
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",

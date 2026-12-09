@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T02:01:19.272Z",
+  "last_updated": "2026-12-09T02:12:08.089Z",
   "total_records": 3654,
   "domains": {
     "A": {
@@ -9469,8 +9469,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "90384d56ef14cb50270f25ac60feaac237534db78a0c1c66872d48056a86c332",
-      "created_at": "2026-12-08T14:47:15.403Z"
+      "content_hash": "06c8baf1bd07f13aee17252a743df5d06317f8748850899d5e552760c15f00ba",
+      "created_at": "2026-12-09T02:12:08.089Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10387,8 +10387,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c5189f1bd902d5cde8b8528d803eb2e8412fb0acfa963b8b0e6681d1033aa14e",
-      "created_at": "2026-12-08T23:43:04.177Z"
+      "content_hash": "02f3cfc9b6b438db5ff2a80ca7690c4a526a3847d2fc9d94a281c5122de30f3a",
+      "created_at": "2026-12-09T02:12:06.530Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -14050,8 +14050,8 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-2.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-2-5-research-knowledge-intelligence-meituan-longcat-l.md",
       "repository": "meituan-longcat/LongCat-2.5",
-      "content_hash": "0ab1b51fc0a11a21c42d8dfd0c4dea0a1013d5c856eaa48c5eaf1076ddf3100b",
-      "created_at": "2026-12-04T10:18:38.614Z"
+      "content_hash": "1847a54c76b2a1b1a45a98977da9d4c826fd358d8be7e371a47324ad322354e9",
+      "created_at": "2026-12-09T02:11:53.759Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-gpt-oss-120b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-gpt-oss-120b-core-invariants",
@@ -14119,8 +14119,8 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-2.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-2-5-learnings-research-knowledge-intelligence-hf-meit.md",
       "repository": "hf-meituan-longcat-longcat-2.5-learnings",
-      "content_hash": "eef3efcd856f3d7cba9f1b463ef203ea2a27f6f96242e9d486affd4eaa31f408",
-      "created_at": "2026-12-04T10:18:50.275Z"
+      "content_hash": "a5ccb51ef675372c7efb810f2b7f7138ba8dd2a2611aa80acb22e53a2714b73a",
+      "created_at": "2026-12-09T02:12:05.217Z"
     },
     "DOM-D-0D55DB0B": {
       "record_id": "DOM-D-0D55DB0B",

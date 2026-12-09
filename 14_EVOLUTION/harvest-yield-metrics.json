@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T02:01:03.788Z",
-  "total_cycles_completed": 16374,
-  "total_learnings_persisted": 16374,
+  "last_updated": "2026-12-09T02:11:53.397Z",
+  "total_cycles_completed": 16375,
+  "total_learnings_persisted": 16375,
   "total_rules_promoted": 14108,
   "history": [
-    {
-      "timestamp": "2026-12-08T11:45:24.693Z",
-      "repository": "clockworklabs/SpacetimeDB",
-      "learningId": "learn-github-clockworklabs-spacetimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T11:47:20.299Z",
       "repository": "CohereLabs/cohere-transcribe-2.0-nano",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-09T02:01:03.788Z",
       "repository": "thinkingmachines/Inkling-2-Small",
       "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T02:11:53.397Z",
+      "repository": "meituan-longcat/LongCat-2.5",
+      "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

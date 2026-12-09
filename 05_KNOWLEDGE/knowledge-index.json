@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T02:01:19.272Z",
+  "last_updated": "2026-12-09T02:12:08.390Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "90384d56ef14cb50270f25ac60feaac237534db78a0c1c66872d48056a86c332",
+      "content_hash": "06c8baf1bd07f13aee17252a743df5d06317f8748850899d5e552760c15f00ba",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T14:47:15.403Z"
+      "persisted_at": "2026-12-09T02:12:08.089Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3554d7bed64d47165b62c72df1ca77d6f961ba5711c1351973001e6343e28680",
+      "content_hash": "1cf22aa15690e2fff678cf4c40c166866aaaf57d75407b4763515eedcd985999",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T14:47:15.765Z"
+      "persisted_at": "2026-12-09T02:12:08.390Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5189f1bd902d5cde8b8528d803eb2e8412fb0acfa963b8b0e6681d1033aa14e",
+      "content_hash": "02f3cfc9b6b438db5ff2a80ca7690c4a526a3847d2fc9d94a281c5122de30f3a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T23:43:04.177Z"
+      "persisted_at": "2026-12-09T02:12:06.530Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "94cc2c550d0b431b8f894f5cc3f4d459d39a192eb6c7081bc3c3f0be97277786",
+      "content_hash": "e9dddb005bc2555d88621fe00ceff9b73ea489c8d17253919a840694f9832aee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T23:43:04.539Z"
+      "persisted_at": "2026-12-09T02:12:06.859Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -225384,7 +225384,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meituan-longcat/LongCat-2.5",
       "source_version": "hf-meituan-longcat-longcat-2.5",
-      "content_hash": "5e282f390d910528360066db370d5b98713fc332b3867c47e4bfbe26eb193fd8",
+      "content_hash": "5e89ea96c03f680a6a781d946e64ac55bd49b3404db2379c887758ad7df0010a",
       "dossier_path": "07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md",
       "promoted_rules": [
@@ -225409,7 +225409,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T10:18:38.057Z",
+      "verified_at": "2026-12-09T02:11:53.002Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225426,9 +225426,9 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-2.5 Core Invariants",
       "repository": "meituan-longcat/LongCat-2.5",
       "source_version": "hf-meituan-longcat-longcat-2.5",
-      "content_hash": "0ab1b51fc0a11a21c42d8dfd0c4dea0a1013d5c856eaa48c5eaf1076ddf3100b",
+      "content_hash": "1847a54c76b2a1b1a45a98977da9d4c826fd358d8be7e371a47324ad322354e9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T10:18:38.614Z"
+      "persisted_at": "2026-12-09T02:11:53.759Z"
     },
     "learn-huggingface-openai-gpt-oss-120b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-120b",
@@ -225635,9 +225635,9 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-2.5-learnings Core Invariants",
       "repository": "hf-meituan-longcat-longcat-2.5-learnings",
       "source_version": "HEAD",
-      "content_hash": "eef3efcd856f3d7cba9f1b463ef203ea2a27f6f96242e9d486affd4eaa31f408",
+      "content_hash": "a5ccb51ef675372c7efb810f2b7f7138ba8dd2a2611aa80acb22e53a2714b73a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T10:18:50.275Z"
+      "persisted_at": "2026-12-09T02:12:05.217Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-gpt-oss-120b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-gpt-oss-120b-learnings-core-invariants",
@@ -371367,13 +371367,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HBX3-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SZVJ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e0a646461f793e65f8022e7f06f58c2b85b684c1a94b6bc1dd532686644e098",
+      "content_hash": "bd3a416531afb2feb6beb031bc4a7415bff598ee06815862b8a187ee0f303e37",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T23:43:03.835Z"
+      "persisted_at": "2026-12-09T02:12:06.181Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -438896,13 +438896,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C9RF-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T135-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "93550901d889fbc9306cb27b13eb13afd5de698a1bd45fa44600227dd271f471",
+      "content_hash": "6df86c803c23c3fbdf3b2796846a9e81a77f88fb86f6930a704b101d8556dab9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T14:47:15.052Z"
+      "persisted_at": "2026-12-09T02:12:07.745Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
