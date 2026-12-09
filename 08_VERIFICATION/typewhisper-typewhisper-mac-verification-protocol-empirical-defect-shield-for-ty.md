@@ -4,22 +4,22 @@
 {
   "source_repository": "TypeWhisper/typewhisper-mac",
   "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
-  "source_version": "a3afa010",
+  "source_version": "913aec00",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-06T00:14:13.703Z",
+  "timestamp": "2026-12-09T01:18:29.510Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-typewhisper-typewhisper-mac",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac) (Revision: `a3afa010`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-06T00:14:13.703Z`  
+> **Provenance**: Harvested from [TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac) (Revision: `913aec00`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-09T01:18:29.510Z`  
 > **Learning ID**: `learn-github-typewhisper-typewhisper-mac`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `TypeWhisper/typewhisper-mac` (Commit: `a3afa010`)
+- **Target Repository**: `TypeWhisper/typewhisper-mac` (Commit: `913aec00`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T00:14:11.727Z  
+> **Harvest Timestamp**: 2026-12-09T01:18:27.628Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Local speech-to-text for macOS  on-device AI, fully private, optional cloud
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1960 stars
+- **Stars / Engagement**: 1969 stars
 
 ---
 
@@ -1915,11 +1915,11 @@ final class ExampleWebhookS
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2108** (2026-12-05): **Clipboard stays overwritten for ~1.5s after synthetic paste in terminals (double-paste on user Cmd+V)**
-  *Symptoms*: ### Platform  macOS  ### Description  With **Preserve Clipboard** enabled, dictating into a terminal (e.g. Ghostty `com.mitchellh.ghostty`) writes the dictation to `NSPasteboard.general`, sends synthetic `Cmd+V`, and puts the dictated text on screen. However, TypeWhisper keeps holding the dictated text on the clipboard for **~1.54 s** (`1,426–1,726 ms`, `n=60` in Ghostty) after `Cmd+V` lands.  When I see the dictated text appear and immediately hit `Cmd+V` to paste whatever I had copied beforehand, TypeWhisper hasn't restored my clipboard yet — so `Cmd+V` **pastes the dictated text a second time**.  ### Why it holds the clipboard for ~1.54 s  1. **Double-wait in [`schedulePendingClipboardRestore`](https://github.com/TypeWhisper/typewhisper-mac/blob/5ec36df5/TypeWhisper/Services/TextInsertionService.swift#L1176-L1192):**    PR #678 intentionally uses `terminalPasteFallbackRestoreDelay` (`900 ms`) for terminals (over `verifiedRestoreGraceDelay = 150 ms`) to prevent #677's premature-restore race when AX changes before the terminal reads `NSPasteboard`.    However, `schedulePendingClipboardRestore` awaits `verification.value` first (`~529 ms` median in Ghostty; `min 499.6 ms`, `max 570.1 ms`), then sleeps a fresh `900 ms` without subtracting elapsed time since `pastedAt` — even though `pastedAt` is passed in and `flushPendingClipboardRestore()` (line 1050) already uses `ContinuousClock.now.duration(to: pending.pastedAt + ...)`.    With ~100 ms `@MainActor` jitter, Ghostty takes `
+- **Issue #2145** (2026-12-08): **OpenAI plugin: GPT-6 models fail with HTTP 400 and get no reasoning effort**
+  *Symptoms*: ## Problem  The OpenAI plugin (1.5.0, `main` at 43ca4e75) does not know any GPT-6 model. With an API key, the catalog offers `gpt-6-astra`, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6.2-astra` and `gpt-6.2-sol` (plus `-healthcare` variants), and text processing fails on every one of them:  - `usesResponsesAPI(for:)` matches only `gpt-5`, so GPT-6 goes through Chat Completions. - `outputTokenParameter(for:)` returns `max_tokens` for them. Every GPT-6 model rejects it: `400 Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.` - `supportedReasoningEfforts(for:)` returns `[]`, so the Reasoning Effort setting is hidden and no effort is sent. - `chatCompletionTemperature(for:reasoningEffort:)` returns 0.3 for every model that is not GPT-5. With a custom temperature, GPT-6 rejects it unless the reasoning effort is `none`: `400 Unsupported value: 'temperature' does not support 0.3 with this model. Only the default (1) value is supported.`  The Windows plugin had the same gap for GPT-6 Luna and fixes it in TypeWhisper/typewhisper-win#854 (OpenAI / ChatGPT 1.2.1).  ## Checked against the API (8 December 2026)  Chat Completions requests as the plugin builds them today:  | Request | Result | |---|---| | `gpt-6-astra`, `max_tokens`, no effort | 400 `max_tokens` not supported | | `gpt-6.2-sol`, `max_tokens`, no effort | 400 `max_tokens` not supported | | `gpt-6-luna`, `max_completion_tokens`, `temperature: 0.3`, n
 
-- **Issue #2071** (2026-12-02): **Cloud folder sync: editing a snippet on the Mac removes its Windows tags**
-  *Symptoms*: Snippets on Windows can have tags, and cloud folder sync carries them in the `tags` field of each snippet operation. The Mac has no tags on snippets. `SnippetService.userDataSyncSnippets()` builds `UserDataSyncSnippet` values without tags, so every snippet operation the Mac writes contains `tags: []`, and tags that arrive from Windows are not stored.  When a snippet is edited on the Mac, its new operation has the newer `updatedAt` and wins on Windows. Windows then replaces the snippet's tags with the empty list.  **Steps** 1. Sync a Mac and a Windows PC through the same cloud folder. 2. On Windows, add tags to a snippet and wait for the sync. 3. On the Mac, change the snippet's replacement text and wait for the sync. 4. On Windows, the snippet has no tags any more.  **Expected** The Mac stores the tags it receives, even without showing them, and writes them back unchanged. 
+- **Issue #2144** (2026-12-08): **Simultaneously dictate and transcribe a meeting**
+  *Symptoms*: ### Platform  macOS  ### Description  While a meeting transcript is being processed, you can’t use the dictation feature. For longer meetings, this may prevent you from dictating for several minutes, depending on the transcription model you use, which is inconvenient.  ### Steps to Reproduce  1. Record a meeting  2. Stop the meeting recording  3. Start dictation 4. End dictation 5. Notice the spinner 6. An error message appears  ### Expected Behavior  Being able to dictate some text while in the background a meeting is being transcribed.  ### OS Version  macOS  latest  ### TypeWhisper Version  Daily reminder 08-12-2026  ### Diagnostics / Logs  ```shell  ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1936,1247 +1936,775 @@ final class ExampleWebhookS
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ff68479` (2026-12-04)
-**Commit Message**: (bug) Restart the Recorder microphone when it freezes or stops mid-recording (#1864)
+### Incident Patch 1: `85c75159` (2026-12-08)
+**Commit Message**: (bug) Run OpenAI prompts on GPT-6 models (#2146)
 
-* (bug) Restart the Recorder microphone when it freezes or stops mid-recording
+* (bug) Run OpenAI prompts on GPT-6 models
 
-The Recorder never watched its microphone capture. When a capture froze into
-a looping buffer or stopped delivering audio, the recording kept running and
-the rest of the mic track was lost without a warning (#1863).
+GPT-6 models went through Chat Completions with max_tokens, which they
+reject with HTTP 400, and got no reasoning effort. They now use the
+Responses API like GPT-5, offer the reasoning levels each model accepts
+(none only on GPT-6 Luna, GPT-6 Sol and GPT-6.1 Terra) and keep the
+provider default temperature. Chat Completions sends max_tokens only to
+GPT-3.5, GPT-4, ChatGPT-4o and fine-tuned models.
 
-A watchdog checks the microphone every second while it records. No audio for
-3 s (6 s for a capture's first buffer) means the capture stopped. Audio that
-repeats earlier samples almost bit for bit for 15 s means it froze; speech,
-room noise and sound replayed through loudspeakers never repeat that exactly.
+OpenAI / ChatGPT 1.5.1.
 
-The Recorder then restarts only the microphone capture, into the same file.
-The time without audio is filled with silence so the track stays in step with
-the recording, and the repeated stretch is silenced in the finished recording
-and in the audio the transcript is made from. The Recorder page and VoiceOver
-say where the track stopped updating and where it records again, and a
-notification tells users who are in their meeting app.
+Closes #2145
 
-Debug builds can break the first capture on purpose
-(debugRecorderMicro
+* End OpenAI Responses prompts at the first timeout and reject incomplete replies
 
-**File**: `TypeWhisper.xcodeproj/project.pbxproj` (modified, +8/-0)
+GPT-6 now takes the Responses path, which GPT-5 already used. A request
+that timed out there was sent again at once by PluginHTTPClient, so a
+stalled connection held a dictation for two full timeouts before the
+next provider or the raw transcript took over (#1769). The SDK's variant
+without that retry is internal and newer than the hosts this plugin
+supports, so the client now cancels the request and its retry once the
+request timeout has passed and throws URLError(.timedOut).
+
+A reply with status "incomplete" is no longer returned as the finished
+text; it fails like a Chat C
+
+**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Localizable.xcstrings` (modified, +5/-5)
 ```diff
-@@ -108,6 +108,7 @@
- 		E8FB3269B522A8923134AD9A /* TranscriptionNormalizationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16CD1A34084E0761A8659612 /* TranscriptionNormalizationServiceTests.swift */; };
- 		D4A100000000000000000001 /* RecorderTranscriptionBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A100000000000000000002 /* RecorderTranscriptionBuffer.swift */; };
- 		D4A100000000000000000003 /* RecorderTranscriptionBufferTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A100000000000000000004 /* RecorderTranscriptionBufferTests.swift */; };
-+		4212C7A7DA155D77AFA82B5D /* RecorderMicrophoneWatchdogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9F29F454C5C27E8F47FD18E /* RecorderMicrophoneWatchdogTests.swift */; };
- 		F0A1B2C3D4E5F60718293A4B /* GeminiPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000141 /* GeminiPlugin.swift */; };
- 		4D49535452414C0000000001 /* MistralAIPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D49535452414C0000000002 /* MistralAIPlugin.swift */; };
- 		4D49535452414C0000000012 /* MistralModelCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D49535452414C0000000013 /* MistralModelCatalog.swift */; };
-@@ -689,6 +690,7 @@
- 		AA00000000000000000339 /* it.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000339 /* it.json */; };
- 		AA00000000000000000341 /* ja.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000341 /* ja.json */; };
- 		AA00000000000000000250 /* AudioRecorderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000238 /* AudioRecorderService.swift */; };
-+		D54100AAE7639F94B5DF8733 /* RecorderMicrophoneWatchdog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC0A01453559BC187745C43 /* RecorderMicrophoneWatchdog.swift */; };
- 		50FAD27F3F99E35C5420D277 /* RecorderFolderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 547CC3BB35A0FA398552A1BC /* RecorderFolderStore.swift */; };
- 		AA00000000000000000251 /* AudioRecorderViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000239 /* AudioRecorderViewModel.swift */; };
- 		AA00000000000000000252 /* AudioRecorderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000240 /* AudioRecorderView.swift */; };
-@@ -1514,6 +1516,7 @@
- 		206526FD5E41E23B077E3499 /* TranscriptionNormalizationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptionNormalizationService.swift; sourceTree = "<group>"; };
- 		D4A100000000000000000002 /* RecorderTranscriptionBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecorderTranscriptionBuffer.swift; sourceTree = "<group>"; };
- 		BB00000000000000000238 /* AudioRecorderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorderService.swift; sourceTree = "<group>"; };
-+		CBC0A01453559BC187745C43 /* RecorderMicrophoneWatchdog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecorderMicrophoneWatchdog.swift; sourceTree = "<group>"; };
- 		547CC3BB35A0FA398552A1BC /* RecorderFolderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecorderFolderStore.swift; sourceTree = "<group>"; };
- 		BB00000000000000000239 /* AudioRecorderViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorderViewModel.swift; sourceTree = "<group>"; };
- 		BB00000000000000000240 /* AudioRecorderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorderView.swift; sourceTree = "<group>"; };
-@@ -1562,6 +1565,7 @@
- 		C10400000000000000000004 /* PermissionGuidePlacementTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PermissionGuidePlacementTests.swift; sourceTree = "<group>"; };
- 		BB00000000000000000368 /* SelectableTextAccessibilityTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SelectableTextAccessibilityTests.swift; sourceTree = "<group>"; };
- 		D4A100000000000000000004 /* RecorderTranscriptionBufferTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecorderTranscriptionBufferTests.swift; sourceTree = "<group>"; };
-+		D9F29F454C5C27E8F47FD18E /* RecorderMicrophoneWatchdogTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecorderMicrophoneWatchdogTests.swift; sourceTree = "<group>"; };
- 		91B4D7E2C5A809F1632E4B7F /* StreamingHandlerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StreamingHandlerTests.swift; sourceTree = "<group>"; };
- 		9A584149706C7567496E0101 /* XAIPluginTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnow
+@@ -365,30 +365,30 @@
+         }
+       }
+     },
+-    "Custom temperature is ignored for the selected GPT-5 reasoning configuration.": {
++    "Custom temperature is ignored for the selected model and reasoning effort.": {
+       "localizations": {
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "La temperatura personalizada se ignora con la configuración de razonamiento de GPT-5 seleccionada."
++            "value": "La temperatura personalizada se ignora con el modelo y el esfuerzo de razonamiento seleccionados."
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "選択したGPT-5の推論設定では、カスタム温度は無視されます。"
++            "value": "選択したモデルと思考負荷では、カスタム温度は無視されます。"
+           }
+         },
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Die benutzerdefinierte Temperatur wird für die gewählte GPT-5-Denkkonfiguration ignoriert."
++            "value": "Die benutzerdefinierte Temperatur wird für das gewählte Modell und den gewählten Denkaufwand ignoriert."
+           }
+         },
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "所选的 GPT-5 推理配置不使用自定义温度。"
++            "value": "所选的模型和推理力度不使用自定义温度。"
+           }
+         }
+       }
 ```
 
-**File**: `TypeWhisper/Services/AudioDeviceService.swift` (modified, +60/-4)
+**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/OpenAIPlugin.swift` (modified, +78/-11)
 ```diff
-@@ -3890,6 +3890,9 @@ func settledInputFormat(
- protocol AudioInputDeviceDefaultControlling: AnyObject {
-     func defaultInputDeviceID() -> AudioDeviceID?
-     func setDefaultInputDeviceID(_ deviceID: AudioDeviceID) -> Bool
-+    /// A device's UID, which unlike its ID survives a restart of `coreaudiod` (#2094).
-+    func deviceUID(of deviceID: AudioDeviceID) -> String?
-+    func deviceID(ofUID uid: String) -> AudioDeviceID?
- }
+@@ -510,6 +510,9 @@ private func extractOAuthMetadata(from tokens: OpenAIOAuthTokenResponse) -> Open
+ // MARK: - Responses API
  
- final class CoreAudioInputDeviceDefaultController: AudioInputDeviceDefaultControlling {
-@@ -3934,11 +3937,22 @@ final class CoreAudioInputDeviceDefaultController: AudioInputDeviceDefaultContro
+ struct OpenAIResponsesClient: Sendable {
++    /// How long a prompt waits for OpenAI's reply before the caller falls back.
++    static let requestTimeout: TimeInterval = 120
++
+     private let apiKey: String
+ 
+     init(apiKey: String) {
+@@ -531,7 +534,7 @@ struct OpenAIResponsesClient: Sendable {
+         request.httpMethod = "POST"
+         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
+         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+-        request.timeoutInterval = 120
++        request.timeoutInterval = Self.requestTimeout
+         request.httpBody = try JSONSerialization.data(
+             withJSONObject: Self.requestBody(
+                 model: model,
+@@ -542,7 +545,12 @@ struct OpenAIResponsesClient: Sendable {
+             )
+         )
+ 
+-        let (data, response) = try await PluginHTTPClient.data(for: request)
++        // A dictation waits on this reply and falls back to the next LLM provider
++        // or to its raw text, so the first timeout ends the attempt (#1769).
++        let (data, response) = try await Self.data(
++            for: request,
++            endingAfter: .seconds(Self.requestTimeout + 2)
++        )
+         guard let httpResponse = response as? HTTPURLResponse else {
+             throw PluginChatError.networkError("Invalid response")
          }
-         return status == noErr
-     }
-+
-+    func deviceUID(of deviceID: AudioDeviceID) -> String? {
-+        AudioDeviceService.deviceUID(for: deviceID)
-+    }
-+
-+    func deviceID(ofUID uid: String) -> AudioDeviceID? {
-+        AudioDeviceService.audioDeviceID(fromUID: uid)
-+    }
- }
- 
- protocol AudioInputDeviceActivating: AnyObject {
-     @discardableResult
-     func activate(deviceID: AudioDeviceID, reason: String) -> Bool
-+    /// Makes a held activation's input the default again after macOS moved the default
-+    /// elsewhere or the input came back under a new ID. The last `restore` still undoes it.
-+    func reactivate(deviceID: AudioDeviceID, reason: String) -> Bool
-     func restore(reason: String)
- }
- 
-@@ -3957,8 +3971,10 @@ extension AudioInputDeviceActivating {
- 
- final class AudioInputDeviceActivationGuard: AudioInputDeviceActivating, @unchecked Sendable {
-     private struct Activation {
--        let deviceID: AudioDeviceID
--        let previousDeviceID: AudioDeviceID?
-+        var deviceID: AudioDeviceID
-+        var previousDeviceID: AudioDeviceID?
-+        /// Finds the previous input again when it is listed under a new ID by the time of the restore.
-+        var previousDeviceUID: String?
-         var retainCount: Int
+@@ -599,11 +607,43 @@ struct OpenAIResponsesClient: Sendable {
+         return body
      }
  
-@@ -3999,13 +4015,45 @@ final class AudioInputDeviceActivationGuard: AudioInputDeviceActivating, @unchec
-             return false
++    /// `PluginHTTPClient` sends a request that timed out once more at once,
++    /// which doubles the wait. The SDK's variant without that retry is internal,
++    /// and this plugin also runs on hosts that predate it, so the wait ends here:
++    /// after `limit`, the request and its retry are cancelled and the call
++    /// throws `URLError(.timedOut)`.
++    static func data(
++        for request: URLRequest,
++        endingAfter limit: Duration
++    ) async throws -> (Data, URLResponse) {
++        try await withThrowingTaskGroup(of: (Data, URLResponse)?.self) { group in
++            group.addTask { try await PluginHTTPClient.data(for: request) }
++            group.addTask {
++                try await Task.sleep(for: limit)
++                return nil
++            }
++            let first = try await group.next() ?? nil
++            group.cancelAll()
++            guard let first else { throw URLError(.timedOut) }
++            return first
++        }
++    }
++
+     static func parseResponse(_ data: Data) throws -> String {
+         guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+             throw PluginChatError.apiError("Failed to parse response")
          }
  
-+        let previousDeviceUID = previousDeviceID.flatMap { controller.deviceUID(of: $0) }
-         lock.withLock {
--            activation = Activation(deviceID: deviceID, previousDeviceID: previousDeviceID, retainCount: 1)
-+            activation = Activation(
-+                deviceID: deviceID,
-+                previousDeviceID: previousDeviceID,
-+                previousDeviceUID: previousDeviceUID,
-+                retainCount: 1
-+            )
-         }
-         deviceHelperLogger.info("Temporarily activated input device \(deviceID) for \(reason, privacy: .public)")
++        // A reply the model stopped early is not the finished text. Failing here
++        // lets the caller fall back instead of pasting a partial result.
++        if (json["status"] as? String) == "incomplete" {
++            let reason = (json["incomplete_details"] as? [String: Any])?["reason"] as? String
++            if reason == "max_output_tokens" {
++                throw PluginChatError.apiError("The reply was cut off at the output token limit, so the text is incomplete.")
++            }
++            throw PluginChatError.apiError("OpenAI stopped the reply early (\(reason ?? "unknown reason")), so the text is incomplete.")
++        }
++
+         if let outputText = json["output_text"] as? String {
+             let trimmed = outputText.trimmingCharacters(in: .whitespacesAndNewlines)
+             if !trimmed.isEmpty {
+@@ -3607,15 +3647,24 @@ final class OpenAIPlugin: NSObject,
          return true
      }
  
-+    func reactivate(deviceID: AudioDeviceID, reason: String) -> Bool {
-+        guard lock.withLock({ activation != nil }) else {
-+            return activate(deviceID: deviceID, reason: reason)
-+        }
-+
-+        let replacedDeviceID = controller.defaultInputDeviceID()
-+        var replacedDeviceUID: String?
-+        if replacedDeviceID != deviceID {
-+            replacedDeviceUID = replacedDeviceID.flatMap { controller.deviceUID(of: $0) }
-+            guard controller.setDefaultInputDeviceID(deviceID) else { return false }
-+            deviceHelperLogger.info("Activated input device \(deviceID) again for \(reason, privacy: .public)")
-+        }
-+        lock.withLock {
-+            guard var currentActivation = activation else { return }
-+            currentActivation.deviceID = deviceID
-+            // The default was the input already when the activation began. Restoring now undoes
-+            // this change instead.
-+            if currentActivation.previousDeviceID == nil, replacedDeviceID != deviceID {
-+                currentActivation.previousDeviceID = replacedDeviceID
-+                currentActivation.previousDeviceUID = replacedDeviceUID
-+            }
-+            activation = currentActivation
-+        }
-+        return true
++    /// Chat Completions deprecated `max_tokens`, and reasoning models reject it
++    /// with HTTP 400. Only GPT-3.5, GPT-4, ChatGPT-4o and fine-tuned models keep
++    /// the parameter they were always sent, so a model family the plugin does
++    /// not know yet gets the one every current model accepts.
+     nonisolated static func outputTokenParameter(for modelID: String) -> String {
+         let lowered = modelID.lowercased()
+-        if lowered.hasPrefix("gpt-5")
+-            || lowered.hasPrefix("o1")
+-            || lowered.hasPrefix("o3")
+-            || lowered.hasPrefix("o4") {
+-            return "max_completion_tokens"
+-        }
+-        return "max_tokens"
++        let legacyPrefixes = ["gpt-3.5", "gpt-4", "chatgpt-", "ft:"]
++        return legacyPrefixes.contains(where: { lowered.hasPrefix($0) })
++            ? "max_tokens"
++            : "max_completion_tokens"
 +    }
 +
-     func restore(reason: String) {
-         lock.lock()
-         guard var currentActivation = activation else {
-@@ -4029,7 +4077,15 @@ final class AudioInputDeviceActivationGuard: AudioInputDeviceActivating, @unchec
-             return
-         }
- 
--        if controller.setDefaultInputDeviceID(previousDeviceID) {
-+        var restoredDeviceID = previousDeviceID
-+        if let previousDeviceUID = currentActivation.previousDeviceUID {
-+            guard let currentDeviceID = controller.deviceID(ofUID: previousDeviceUID) else {
-+                deviceHelperLogger.info("Leaving default input unchanged after \(reason, privacy: .public) because the previous input is gone")
-+                return
-+            }
-+            restoredDeviceID = currentDeviceID
-+        }
-+        if controller.setDefaultInputDeviceID(restoredDeviceID) {
-             deviceHelperLogger.info("Restored default input device after \(reason, privacy: .public)")
-         }
-     }
++    /// GPT-6 Astra, Luna and Sol, GPT-6.1 Sol and Terra, GPT-6.2 Astra and Sol,
++    /// their snapshots and `-healthcare` variants, and the GPT-6 models that
++    /// follow them. They are reasoning models like GPT-5 and take the same path.
++    nonisolated static func isGPT6Model(_ modelID: String) -> Bool {
++        let lowered = modelID.lowercased()
++        r
 ```
 
-**File**: `TypeWhisper/Services/AudioRecorderService.swift` (modified, +1074/-149)
+**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Tests/OpenAIPluginTests.swift` (modified, +134/-2)
 ```diff
-@@ -627,13 +627,18 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
-         /// When the microphone carried the user's own speech; empty unless
-         /// microphone and system audio were both captured.
-         var ownSpeech: [ClosedRange<TimeInterval>] = []
-+        /// Frames of the mic file that repeated the audio of a frozen capture; the finished
-+        /// recording has silence there.
-+        var micSilencedFrameRanges: [Range<AVAudioFramePosition>] = []
-     }
- 
-     @Published private(set) var isRecording = false
-     @Published private(set) var duration: TimeInterval = 0
-     @Published private(set) var micLevel: Float = 0
-     @Published private(set) var systemLevel: Float = 0
-     @Published private(set) var systemAudioWarningMessage: String?
-+    /// The latest time the microphone track stopped updating in this recording.
-+    @Published private(set) var microphoneIncident: RecorderMicrophoneIncident?
- 
-     /// Caps how often `micLevel`/`systemLevel` are actually published while
-     /// recording. Audio buffers can arrive tens of times per second (mic
-@@ -658,15 +663,37 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
-     var stopRecordingOverride: ((_ outputURL: URL) async throws -> URL?)?
-     var currentBufferOverride: (() -> [Float])?
-     var hasMicrophonePermissionOverride: Bool?
--
--    private var audioEngine: AVAudioEngine?
--    private var micInputCaptureSession: AudioInputCaptureSession?
-+    /// The clock of the microphone watchdog, in uptime nanoseconds, which stops while the Mac
-+    /// sleeps. Tests move it by hand.
-+    var microphoneWatchdogUptime: @Sendable () -> UInt64 = { DispatchTime.now().uptimeNanoseconds }
-+    /// Looks up the current CoreAudio ID of an input by its UID.
-+    var microphoneDeviceIDResolver: @Sendable (String) -> AudioDeviceID? = {
-+        AudioDeviceService.audioDeviceID(fromUID: $0)
-+    }
-+    /// Tests run the watchdog's checks themselves.
-+    var runsMicrophoneWatchdogTimer = true
-+#if DEBUG
-+    /// Runs between a buffer's mic file write and its transcription audio, so tests can restart
-+    /// the capture in between.
-+    var microphoneFileWriteHook: (@Sendable () -> Void)?
-+#endif
-+    /// Writes audio and silence into the mic file. Tests make it fail.
-+    var microphoneFileWriter: @Sendable (_ buffer: AVAudioPCMBuffer, _ file: AVAudioFile) throws -> Void = {
-+        try $1.write(from: $0)
-+    }
-+    /// Stands in for the frames a frozen capture's repeats left silenced when tests own the
-+    /// capture through the overrides above.
-+    var micSilencedFrameRangesOverride: [Range<AVAudioFramePosition>] = []
-+
-+    /// The running microphone capture, which the watchdog replaces when it stops updating.
-+    private let micCaptureLock = OSAllocatedUnfairLock(uncheckedState: MicrophoneCaptureState())
-+    private let micWatchdogQueue = DispatchQueue(label: "com.typewhisper.recorder-mic-watchdog", qos: .utility)
-     private let micDefaultInputController: AudioInputDeviceDefaultControlling = CoreAudioInputDeviceDefaultController()
-     private let micTransportResolver: AudioDeviceTransportResolving = CoreAudioDeviceTransportResolver()
-     private let micBluetoothInputRouteStabilizer: BluetoothInputRouteStabilizing
-     private let micInputCaptureFactory: AudioInputCaptureFactory
-     private let micInputActivationGuard: AudioInputDeviceActivating
--    private let micFileLock = OSAllocatedUnfairLock<AVAudioFile?>(uncheckedState: nil)
-+    private let micFileLock = OSAllocatedUnfairLock(uncheckedState: MicrophoneFileState())
-     private var scStream: SCStream?
-     private var streamOutput: SystemAudioStreamOutput?
-     private var systemLevelSetter: SystemLevelSetter?
-@@ -878,6 +905,9 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
-         microphoneStartDate = nil
-         systemAudioStartDate = nil
-         resetSystemAudioMonitoring(systemAudioEnabled: systemAudioEnabled)
-+        DispatchQueue.main.async { [weak self] in
-+            self?.microphoneIncident = nil
-+        }
- 
-         // Clear transcription buffer
-         transcriptionBufferLock.withLock { $0.reset() }
-@@ -940,6 +970,10 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
-                 await rollbackFailedStart()
-                 throw error
-             }
-+
-+            if micEnabled {
-+                startMicrophoneWatchdog()
-+            }
-         }
- 
-         // Start duration timer
-@@ -983,15 +1017,14 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
- 
-         // Test overrides own their capture lifecycle. Production capture must be fully
-         // stopped before any live-session or file finalization work begins.
--        if !usesFinalizationOverride, stoppedMicEnabled {
--            audioEngine?.inputNode.removeTap(onBus: 0)
--            audioEngine?.stop()
--            audioEngine = nil
--            // The HAL sess
-```
-
-**File**: `TypeWhisper/Services/RecorderMicrophoneWatchdog.swift` (added, +488/-0)
-```diff
-@@ -0,0 +1,488 @@
-+import Accelerate
-+@preconcurrency import AVFoundation
-+import Foundation
-+import UserNotifications
-+import os
-+
-+private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "typewhisper-mac", category: "RecorderMicrophoneWatchdog")
-+
-+/// The Recorder's microphone track stopped updating during a recording (#1863).
-+struct RecorderMicrophoneIncident: Equatable, Sendable {
-+    enum Cause: Equatable, Sendable {
-+        /// The capture kept delivering the same short piece of audio, as a frozen looping buffer does.
-+        case repeatedAudio
-+        /// The capture stopped delivering audio.
-+        case noAudio
-+    }
-+
-+    /// Counts the incidents of one recording, starting at 1.
-+    let number: Int
-+    let cause: Cause
-+    /// Where the microphone track stopped updating, in seconds from the start of the recording.
-+    let stoppedAt: TimeInterval
-+    /// Where the restarted microphone records again; nil until it delivers audio.
-+    var resumedAt: TimeInterval?
-+    /// Restart attempts that failed so far; the Recorder keeps trying.
-+    var failedRestarts = 0
-+    /// The recording stopped before the microphone recorded again.
-+    var recordingEnded = false
-+
-+    var warningMessage: String {
-+        let stopped = Self.formattedPosition(stoppedAt)
-+        let whatHappened: String = switch cause {
-+        case .repeatedAudio:
-+            localizedAppText(
-+                "At \(stopped) in the recording, the microphone started repeating the same audio.",
-+                de: "Ab \(stopped) in der Aufnahme hat das Mikrofon immer wieder dasselbe Audio geliefert.",
-+                ja: "録音の\(stopped)の時点で、マイクが同じ音声を繰り返し始めました。",
-+                zh: "录音进行到 \(stopped) 时，麦克风开始重复同一段音频。",
-+                es: "En \(stopped) de la grabación, el micrófono empezó a repetir el mismo audio."
-+            )
-+        case .noAudio:
-+            localizedAppText(
-+                "At \(stopped) in the recording, the microphone stopped delivering audio.",
-+                de: "Ab \(stopped) in der Aufnahme hat das Mikrofon kein Audio mehr geliefert.",
-+                ja: "録音の\(stopped)の時点で、マイクから音声が届かなくなりました。",
-+                zh: "录音进行到 \(stopped) 时，麦克风停止传送音频。",
-+                es: "En \(stopped) de la grabación, el micrófono dejó de enviar audio."
-+            )
-+        }
-+
-+        let outcome: String
-+        if let resumedAt {
-+            let resumed = Self.formattedPosition(resumedAt)
-+            outcome = localizedAppText(
-+                "TypeWhisper restarted it at \(resumed); the microphone track is silent in between.",
-+                de: "TypeWhisper hat es bei \(resumed) neu gestartet; dazwischen ist die Mikrofonspur still.",
-+                ja: "TypeWhisperが\(resumed)にマイクを再起動しました。その間のマイクトラックは無音です。",
-+                zh: "TypeWhisper 已在 \(resumed) 重新启动麦克风，其间的麦克风音轨为静音。",
-+                es: "TypeWhisper lo reinició en \(resumed); la pista del micrófono queda en silencio entre ambos momentos."
-+            )
-+        } else if recordingEnded {
-+            outcome = localizedAppText(
-+                "The recording ended before TypeWhisper could restart it; the microphone track is silent from there.",
-+                de: "Die Aufnahme endete, bevor TypeWhisper es neu starten konnte; ab dort ist die Mikrofonspur still.",
-+                ja: "TypeWhisperがマイクを再起動する前に録音が終了しました。その時点以降のマイクトラックは無音です。",
-+                zh: "录音在 TypeWhisper 重新启动麦克风之前结束，此后的麦克风音轨为静音。",
-+                es: "La grabación terminó antes de que TypeWhisper pudiera reiniciarlo; desde ahí la pista del micrófono queda en silencio."
-+            )
-+        } else if failedRestarts > 0 {
-+            outcome = localizedAppText(
-+                "TypeWhisper could not restart it yet and keeps trying. Check the microphone.",
-+                de: "TypeWhisper konnte es noch nicht neu starten und versucht es weiter. Prüfe das Mikrofon.",
-+                ja: "TypeWhisperはまだマイクを再起動できず、再試行を続けています。マイクを確認してください。",
-+                zh: "TypeWhisper 尚未能重新启动麦克风，正在继续尝试。请检查麦克风。",
-+                es: "TypeWhisper todavía no pudo reiniciarlo y sigue intentándolo. Revisa el micrófono."
-+            )
-+        } else {
-+            outcome = localizedAppText(
-+                "TypeWhisper is restarting the microphone.",
-+                de: "TypeWhisper startet das Mikrofon neu.",
-+                ja: "TypeWhisperがマイクを再起動しています。",
-+                zh: "TypeWhisper 正在重新启动麦克风。",
-+                es: "TypeWhisper está reiniciando el micrófono."
-+            )
-+        }
-+
-+        var sentences = [whatHappened, outcome]
-+        if number > 1 {
-+            sentences.append(localizedAppText(
-+                "This happened \(number) times in this recording.",
-+                de: "In dieser Aufnahme ist das \(number)-mal passiert.",
-+                ja: "この録音では\(number)回発生しました。",
-+                zh: "此录音中已发生 \(number) 次。",
-+                es: "Esto ha ocurrido \(number) veces en esta grabación."
-+            ))
-+  
-```
-
-**File**: `TypeWhisper/Services/RecorderTranscriptionBuffer.swift` (modified, +15/-0)
-```diff
-@@ -137,6 +137,21 @@ struct RecorderTranscriptionBuffer {
-         systemSamples.append(contentsOf: samples)
-     }
- 
-+    /// Stands in for the time a restarted microphone delivered nothing.
-+    mutating func appendMicSilence(count: Int) {
-+        guard count > 0 else { return }
-+        micSamples.append(contentsOf: repeatElement(0, count: count))
-+    }
-+
-+    /// Silences the microphone samples from `index` on, which repeated audio of a frozen capture.
-+    mutating func silenceMic(from index: Int) {
-+        let start = max(0, index)
-+        guard start < micSamples.count else { return }
-+        micSamples.withUnsafeMutableBufferPointer { samples in
-+            UnsafeMutableBufferPointer(rebasing: samples[start...]).update(repeating: 0)
-+        }
-+    }
-+
-     func currentBuffer(
-         micEnabled: Bool,
-         systemAudioEnabled: Bool,
-```
-
-**File**: `TypeWhisper/ViewModels/AudioRecorderViewModel.swift` (modified, +51/-4)
-```diff
-@@ -490,6 +490,8 @@ final class AudioRecorderViewModel: ObservableObject {
-     @Published var recordings: [RecordingItem] = []
-     @Published var errorMessage: String?
-     @Published var systemAudioWarningMessage: String?
-+    /// Says where the microphone track stopped updating and whether it was restarted.
-+    @Published var microphoneWarningMessage: String?
-     @Published var partialText: String = ""
-     /// The live preview runs, or a stopped recording's transcript is not saved yet.
-     @Published var isTranscribing: Bool = false
-@@ -609,6 +611,10 @@ final class AudioRecorderViewModel: ObservableObject {
-     private let streamingHandler: StreamingHandler
-     private let livePreviewStartObserver: (() -> Void)?
-     private let accessibilityAnnouncementService: AccessibilityAnnouncementService?
-+    private let microphoneIncidentNotifier: RecorderMicrophoneIncidentNotifying
-+    /// The incident of this recording that was notified last, and whether it had been restarted
-+    /// or the recording had ended by then.
-+    private var notifiedMicrophoneIncident: (number: Int, settled: Bool)?
-     private var cancellables = Set<AnyCancellable>()
-     private var currentOutputURL: URL?
-     private var activeCalendarMeetingHandle: CalendarMeetingRecordingHandle?
-@@ -652,9 +658,11 @@ final class AudioRecorderViewModel: ObservableObject {
-         recorderCompletionsLoader: RecorderCompletionsLoader? = nil,
-         recordingFileTrasher: RecordingFileTrasher? = nil,
-         livePreviewStartObserver: (() -> Void)? = nil,
--        accessibilityAnnouncementService: AccessibilityAnnouncementService? = nil
-+        accessibilityAnnouncementService: AccessibilityAnnouncementService? = nil,
-+        microphoneIncidentNotifier: RecorderMicrophoneIncidentNotifying? = nil
-     ) {
-         self.recorderService = recorderService
-+        self.microphoneIncidentNotifier = microphoneIncidentNotifier ?? RecorderMicrophoneIncidentNotifier()
-         self.audioDeviceService = audioDeviceService
-         self.modelManager = modelManager
-         self.dictionaryService = dictionaryService
-@@ -807,6 +815,11 @@ final class AudioRecorderViewModel: ObservableObject {
-             .sink { [weak self] value in self?.systemAudioWarningMessage = value }
-             .store(in: &cancellables)
- 
-+        recorderService.$microphoneIncident
-+            .receive(on: DispatchQueue.main)
-+            .sink { [weak self] incident in self?.showMicrophoneIncident(incident) }
-+            .store(in: &cancellables)
-+
-         // Recorder errors and warnings appear on the Recorder page, which VoiceOver
-         // users rarely have in front of them while a recording runs. Duplicates are
-         // removed before nil is dropped, so a message that was cleared in between
-@@ -827,6 +840,14 @@ final class AudioRecorderViewModel: ObservableObject {
-             }
-             .store(in: &cancellables)
- 
-+        $microphoneWarningMessage
-+            .removeDuplicates()
-+            .compactMap { $0 }
-+            .sink { [weak self] message in
-+                self?.accessibilityAnnouncementService?.announceWarning(message, isUrgent: true)
-+            }
-+            .store(in: &cancellables)
-+
-         modelManager.objectWillChange
-             .receive(on: DispatchQueue.main)
-             .sink { [weak self] _ in
-@@ -838,6 +859,25 @@ final class AudioRecorderViewModel: ObservableObject {
-             .store(in: &cancellables)
-     }
- 
-+    /// Shows where the microphone track stopped updating. The notification comes once the
-+    /// restart worked or failed, and again when a failed restart works later or the recording
-+    /// ends first.
-+    func showMicrophoneIncident(_ incident: RecorderMicrophoneIncident?) {
-+        // A new recording clears the warning itself.
-+        guard let incident else { return }
-+        microphoneWarningMessage = incident.warningMessage
-+
-+        let settled = incident.resumedAt != nil || incident.recordingEnded
-+        guard settled || incident.failedRestarts > 0 else { return }
-+        if let notified = notifiedMicrophoneIncident,
-+           notified.number == incident.number,
-+           notified.settled || !settled {
-+            return
-+        }
-+        notifiedMicrophoneIncident = (incident.number, settled)
-+        microphoneIncidentNotifier.notify(incident)
-+    }
-+
-     func observePluginManager() {
-         guard let pluginManager = PluginManager.shared else { return }
-         pluginManager.objectWillChange
-@@ -971,6 +1011,8 @@ final class AudioRecorderViewModel: ObservableObject {
- 
-         errorMessage = nil
-         systemAudioWarningMessage = nil
-+        microphoneWarningMessage = nil
-+        notifiedMicrophoneIncident = nil
-         partialText = ""
-         // The preview is this recording's now, also while an earlier transcript is pending.
-         recordingGeneration += 1
-@@ -1141,8 +1183,11 @@ final class AudioRecorderViewModel: ObservableObject {
-                 let engine = st
-```
-
-**File**: `TypeWhisper/Views/AudioRecorderView.swift` (modified, +20/-12)
-```diff
-@@ -120,18 +120,11 @@ struct AudioRecorderView: View {
-                 }
- 
-                 if let warning = viewModel.systemAudioWarningMessage {
--                    Label(warning, systemImage: "speaker.slash")
--                        .foregroundStyle(.orange)
--                        .font(.callout)
--                        .accessibilityElement(children: .ignore)
--                        .accessibilityAddTraits(.isStaticText)
--                        .accessibilityLabel(localizedAppText(
--                            "Warning: \(warning)",
--                            de: "Warnung: \(warning)",
--                            ja: "警告: \(warning)",
--                            zh: "警告：\(warning)",
--                            es: "Advertencia: \(warning)"
--                        ))
-+                    warningLabel(warning, systemImage: "speaker.slash")
-+                }
-+
-+                if let warning = viewModel.microphoneWarningMessage {
-+                    warningLabel(warning, systemImage: "mic.slash")
-                 }
-             }
- 
-@@ -422,6 +415,21 @@ struct AudioRecorderView: View {
-         pluginManager.loadedPlugins.contains { $0.manifest.id == "com.typewhisper.livetranscript" && $0.isEnabled }
-     }
- 
-+    private func warningLabel(_ warning: String, systemImage: String) -> some View {
-+        Label(warning, systemImage: systemImage)
-+            .foregroundStyle(.orange)
-+            .font(.callout)
-+            .accessibilityElement(children: .ignore)
-+            .accessibilityAddTraits(.isStaticText)
-+            .accessibilityLabel(localizedAppText(
-+                "Warning: \(warning)",
-+                de: "Warnung: \(warning)",
-+                ja: "警告: \(warning)",
-+                zh: "警告：\(warning)",
-+                es: "Advertencia: \(warning)"
-+            ))
-+    }
-+
-     private func recorderSummaryRow(title: String, value: String) -> some View {
-         HStack(spacing: 8) {
-             Text(title)
-```
-
-**File**: `TypeWhisperTests/AudioEngineRecoverySupportTests.swift` (modified, +713/-1)
-```diff
-@@ -4,6 +4,7 @@ import AudioUnit
- import Combine
- import os
+@@ -1,5 +1,5 @@
  import XCTest
-+import os
- @testable import TypeWhisper
- 
- private final class TestClock: @unchecked Sendable {
-@@ -6303,6 +6304,677 @@ final class AudioRecorderServiceInputOnlyCaptureTests: XCTestCase {
-         let micFile = try AVAudioFile(forReading: micURL)
-         XCTAssertEqual(micFile.length, AVAudioFramePosition(frameCounts.reduce(0) { $0 + Int($1) }))
+-import TypeWhisperPluginSDK
++@_spi(Testing) import TypeWhisperPluginSDK
+ @_spi(Testing) import TypeWhisperPluginSDKTesting
+ @testable import OpenAIPlugin
+ import os
+@@ -731,12 +731,26 @@ final class OpenAIPluginTests: XCTestCase {
+         XCTAssertFalse(plugin.authStatus(for: .tts).isAvailable)
      }
-+
-+    /// #1863: a microphone that stops delivering is restarted, and the time it delivered nothing
-+    /// stays in the mic track as silence, so the track keeps in step with the recording. The
-+    /// restart finds the input under its new ID, as after a `coreaudiod` restart (#2094). Audio
-+    /// the stalled capture hands over only when it stops was captured earlier, so the silence
-+    /// runs from its end, not from when it arrived.
-+    func testStalledMicrophoneIsRestartedAndItsGapIsSilent() async throws {
-+        let format = try XCTUnwrap(AVAudioFormat(
-+            commonFormat: .pcmFormatFloat32,
-+            sampleRate: 48_000,
-+            channels: 1,
-+            interleaved: false
-+        ))
-+        let factory = HALBackedAudioInputCaptureFactory(format: format)
-+        let recordingsDirectory = FileManager.default.temporaryDirectory
-+            .appendingPathComponent("AudioRecorderServiceInputOnlyCaptureTests-\(UUID().uuidString)", isDirectory: true)
-+        addTeardownBlock {
-+            try? FileManager.default.removeItem(at: recordingsDirectory)
+ 
+-    func testOpenAIUsesResponsesAPIForGPT5ModelsOnly() {
++    func testOpenAIUsesResponsesAPIForGPT5AndGPT6ModelsOnly() {
+         XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-5.5"))
+         XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-5.4-mini"))
++        XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-6"))
++        XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-6-luna"))
++        XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-6.2-sol"))
++        XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-6-astra-healthcare"))
+         XCTAssertFalse(OpenAIPlugin.usesResponsesAPI(for: "gpt-4o"))
+     }
+ 
++    func testOpenAIChatCompletionsSendMaxTokensOnlyToLegacyChatModels() {
++        for model in ["gpt-4o", "gpt-4.1-mini", "gpt-3.5-turbo", "chatgpt-4o-latest", "ft:gpt-4o-mini:org::abc"] {
++            XCTAssertEqual(OpenAIPlugin.outputTokenParameter(for: model), "max_tokens", model)
 +        }
-+        let service = AudioRecorderService(
-+            inputActivationGuard: FakeAudioInputDeviceActivator(),
-+            inputCaptureFactory: factory
-+        )
-+        service.recordingsDirectoryOverride = recordingsDirectory
-+        service.hasMicrophonePermissionOverride = true
-+        service.runsMicrophoneWatchdogTimer = false
-+        let uptime = OSAllocatedUnfairLock<UInt64>(initialState: 1_000_000_000)
-+        service.microphoneWatchdogUptime = { uptime.withLock { $0 } }
++        // Reasoning models, GPT-6 and families the plugin does not know yet reject max_tokens.
++        for model in ["o3", "o4-mini", "gpt-5.5", "gpt-6-astra", "gpt-7"] {
++            XCTAssertEqual(OpenAIPlugin.outputTokenParameter(for: model), "max_completion_tokens", model)
++        }
++    }
 +
-+        _ = try await service.startRecording(
-+            micEnabled: true,
-+            systemAudioEnabled: false,
-+            format: .wav,
-+            microphoneSelection: ResolvedRecordingInputSelection(
-+                deviceUID: "usb-mic",
-+                deviceID: AudioDeviceID(950),
-+                deviceName: "USB Mic",
-+                usesBluetoothTransport: false
+     func testOpenAIReasoningEffortsMatchModelCapabilities() {
+         XCTAssertEqual(
+             OpenAIPlugin.supportedReasoningEfforts(for: "gpt-5.6-sol"),
+@@ -770,6 +784,68 @@ final class OpenAIPluginTests: XCTestCase {
+         XCTAssertEqual(OpenAIPlugin.supportedReasoningEfforts(for: "gpt-4.1"), [])
+     }
+ 
++    func testOpenAIGPT6ReasoningEffortsMatchTheLevelsTheAPIAccepts() {
++        for model in ["gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra"] {
++            XCTAssertEqual(
++                OpenAIPlugin.supportedReasoningEfforts(for: model),
++                [.none, .low, .medium, .high, .xhigh, .max],
++                model
 +            )
++        }
++        for model in ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-sol-healthcare", "gpt-6"] {
++            XCTAssertEqual(
++                OpenAIPlugin.supportedReasoningEfforts(for: model),
++                [.low, .medium, .high, .xhigh, .max],
++                model
++            )
++        }
++
++        // A saved "none" falls back to Medium where the model rejects it.
++        XCTAssertEqual(
++            OpenAIPlugin.effectiveReasoningEffort(.none, for: "gpt-6-luna"),
++            OpenAIReasoningEffort.none
 +        )
-+        factory.operations.renderDataHook = { buffers, frameCount in
-+            fillRenderedChannels(buffers, with: [[Float](repeating: 0.25, count: Int(frameCount))])
-+        }
-+        for _ in 0..<4 {
-+            XCTAssertEqual(factory.operations.invokeStoredCallback(frameCount: 480), noErr)
-+        }
-+
-+        // Periodic delivery is disabled, so the capture looks as if it never delivered.
-+        uptime.withLock { $0 += 7_000_000_000 }
-+        service.microphoneDeviceIDResolver = { $0 == "usb-mic" ? AudioDeviceID(951) : nil }
-+        service.testingCheckMicrophoneHealth()
-+        XCTAssertEqual(factory.sessionCount, 2)
-+        XCTAssertEqual(factory.deviceIDs, [950, 951])
-+
-+        // The restarted capture's audio arrives two seconds after the restart, 9 s into the
-+        // recording. The first capture's 1,920 frames reached the file only at the restart, but
-+        // were captured at the start.
-+        uptime.withLock { $0 += 2_000_000_000 }
-+        for _ in 0..<4 {
-+            XCTAssertEqual(factory.operations.invokeStoredCallback(frameCount: 480), noErr)
-+        }
-+        let stopped = await service.stopCapture()
-+        let micURL = try XCTUnwrap(stopped.micTempURL)
-+        addTeardownBlock {
-+            try? FileManager.default.removeItem(at: micURL)
-+        }
-+
-+        let gapFrames = 9 * 48_000 - 1_920 - 480
-+        let micFile = try AVAudioFile(forReading: micURL)
-+        XCTAssertEqual(micFile.length, AVAudioFramePosition(1_920 + gapFrames + 1_920))
-+        let buffer = try XCTUnwrap(AVAudioPCMBuffer(
-+            pcmFormat: micFile.processingFormat,
-+            frameCapacity: AVAudioFrameCount(micFile.length)
-+        ))
-+        try micFile.read(into: buffer)
-+        guard buffer.frameLength == AVAudioFrameCount(1_920 + gapFrames + 1_920) else {
-+            XCTFail("The mic file has \(buffer.frameLength) frames")
-+            return
-+        }
-+        let samples = try XCTUnwrap(buffer.floatChannelData?[0])
-+        XCTAssertEqual(samples[1_919], 0.25, accuracy: 0.001)
-+        XCTAssertEqual(samples[1_920], 0)
-+        XCTAssertEqual(samples[1_920 + gapFrames - 1], 0)
-+        XCTAssertEqual(samples[1_920 + gapFrames], 0.25, accuracy: 0.001)
-+
-+        let incident = await MainActor.run { service.microphoneIncident }
-+        XCTAssertEqual(incident?.cause, .noAudio)
-+        XCTAssertEqual(incident?.stoppedAt, 0)
-+        XCTAssertEqual(incident?.resumedAt ?? 0, Double(1_920 + gapFrames) / 48_000, accuracy: 0.001)
++        XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.none, for: "gpt-6-astra"), .medium)
++        XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.none, for: "gpt-6.2-sol"), .medium)
++        XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.minimal, for: "gpt-6-luna"), .medium)
 +    }
 +
-+    /// #1863: a capture that froze i
++    func testOpenAIGPT6RequestUsesResponsesAPIWithAcceptedEffortAndNoTemperature() async throws {
++        let catalog = try JSONEncoder().encode([
++            OpenAIFetchedModel(id: "gpt-6-astra", owned_by: "system"),
++            OpenAIFetchedModel(id: "gpt-6-luna", owned_by: "system"),
++        ])
++        let plugin = try Self.activatedPlugin(defaults: [
++            "fetchedLLMModels": catalog,
++            "selectedLLMModel": "gpt-6-astra",
++            "reasoningEffort": "none",
++            "llmTemperatureMode": PluginLLMTemperatureMode.custom.rawValue,
++            "llmTemperatureValue": 0.3,
++        ])
++
++        let astra = try await processedRequest(
++            plugin: plugin,
++            model: nil,
++            effort: nil,
++            responseURL: "https://api.openai.com/v1/responses"
++        )
++        let luna = try await processedRequest(
++            plugin: plugin,
++            model: "gpt-6-luna",
++            effort: nil,
++            responseURL: "https://api.openai.com/v1/responses"
++        )
++
++        XCTAssertEqual(astra.url?.path, "/v1/responses")
++        XCTAssertEqual(astra.body["model"] as? String, "gpt-6-astra")
++        XCTAssertEqual(Self.reasoningEffort(in: astra.body), "medium")
++        XCTAssertNil(astra.body["temperature"])
++        XCTAssertNil(astra.body["max_tokens"])
++        XCTAssertEqual(luna.url?.path, "/v1/responses")
++        XCTAssertEqual(Self.reasoningEffort(in: luna.body), "none")
++        XCTAssertNil(luna.body["temperature"])
++    }
++
+     func testOpenAIReasoningEffortFallsBackToModelDefault() {
+         XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.max, for: "gpt-5.6-luna"), .max)
+         XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.max, for: "gpt-5.5"), .medium)
+@@ -1586,6 +1662,39 @@ final class OpenAIPluginTests: XCTestCase {
+         XCTAssertEqual(try OpenAIRespo
 ```
 
----
-
-### Incident Patch 2: `d53bd06a` (2026-12-04)
-**Commit Message**: (bug) Let a dictation fall back after a stalled LLM request times out instead of sending it again (#2099)
-
-Context
-Issue #1769: with Groq as the cleanup provider and Gemini as its fallback, a
-dictation on a weak connection waited up to 54 s on the LLM step although the
-transcript was ready after 1 s. The workflow request went out on a pooled
-connection idle for 40 s, got a 200 header and no body, timed out after 30.5 s
-(-1001), was sent again at once and finished 22.5 s later. Gemini, next in the
-fallback list, never ran. That day's 28 dictations: LLM step p50 0.95 s,
-p90 15 s, max 52.7 s.
-
-The wait doubles in PluginHTTPClient: after any transient error on the shared
-session it resets the session and sends the request once more, timeouts
-included. PluginOpenAIChatHelper sends every chat completion through that path,
-so the second attempt held the dictation for another full timeout before
-PromptProcessingService could try the next provider or the post-processing
-pipeline could insert the raw transcript.
-
-Change
-- PluginHTTPClient.dataFailingOverAfterTimeout (internal): like
-  data(for:resourceTimeout:), but a request that timed out is not sent again.
-  The stalled shared session is 
-
-**File**: `TypeWhisperPluginSDK/Sources/TypeWhisperPluginSDK/HostServices.swift` (modified, +33/-2)
+**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/manifest.json` (modified, +1/-1)
 ```diff
-@@ -266,6 +266,26 @@ public enum PluginHTTPClient {
-         )
-     }
- 
-+    /// Like `data(for:resourceTimeout:)`, for a request the user waits on while the
-+    /// caller has a fallback, such as the chat completion that cleans up a dictation.
-+    /// After a timeout it is not sent again: the immediate retry doubled a wait that
-+    /// had already reached the request's timeout, and the caller's next provider or
-+    /// the unprocessed text answers sooner (#1769). The stalled pooled connection is
-+    /// still dropped, and every other transient failure, such as a stale connection
-+    /// lost at once, keeps the one immediate retry.
-+    static func dataFailingOverAfterTimeout(
-+        for request: URLRequest,
-+        resourceTimeout: TimeInterval?
-+    ) async throws -> (Data, URLResponse) {
-+        try ensureNetworkAccessIsAllowed()
-+        return try await dataWithRetries(
-+            for: request,
-+            policy: .default,
-+            dedicatedConfiguration: dedicatedConfiguration(forResourceTimeout: resourceTimeout),
-+            retriesAfterTimeout: false
-+        )
-+    }
-+
-     /// Uploads that may take longer than the shared session's 600 s get their own session.
-     private static func dedicatedConfiguration(forResourceTimeout resourceTimeout: TimeInterval?) -> URLSessionConfiguration? {
-         guard let resourceTimeout, resourceTimeout > longRunningResourceTimeout else { return nil }
-@@ -396,7 +416,8 @@ public enum PluginHTTPClient {
-         for request: URLRequest,
-         policy: PluginHTTPRetryPolicy,
-         dedicatedConfiguration: URLSessionConfiguration? = nil,
--        sendsOnce: Bool = false
-+        sendsOnce: Bool = false,
-+        retriesAfterTimeout: Bool = true
-     ) async throws -> (Data, URLResponse) {
-         let deadline = ContinuousClock.now + retrySchedulingBudget
-         let method = request.httpMethod ?? "GET"
-@@ -523,6 +544,11 @@ public enum PluginHTTPClient {
-                     throw describingRejectedLargeUpload(error, request: request)
-                 }
- 
-+                if !retriesAfterTimeout && code == .timedOut {
-+                    logger.error("\(method) \(url) timed out after \(elapsed), not retrying so the caller can fall back: \(error.localizedDescription)")
-+                    throw error
-+                }
-+
-                 // Compatibility, and it applies under BOTH policies: one immediate
-                 // retry after the reset, for ANY transient error. This is exactly what
-                 // this client did before the ladder existed, and narrowing it would be
-@@ -1920,7 +1946,12 @@ public struct PluginOpenAIChatHelper: Sendable {
-         request.timeoutInterval = requestTimeout
-         request.httpBody = try JSONSerialization.data(withJSONObject: requestBody)
- 
--        let (data, response) = try await PluginHTTPClient.data(for: request, resourceTimeout: requestTimeout)
-+        // A dictation waits on this reply and falls back to the next LLM provider or
-+        // to its raw text, so a timeout ends the attempt instead of sending again.
-+        let (data, response) = try await PluginHTTPClient.dataFailingOverAfterTimeout(
-+            for: request,
-+            resourceTimeout: requestTimeout
-+        )
- 
-         guard let httpResponse = response as? HTTPURLResponse else {
-             throw PluginChatError.networkError("Invalid response")
+@@ -1,7 +1,7 @@
+ {
+     "id": "com.typewhisper.openai",
+     "name": "OpenAI / ChatGPT",
+-    "version": "1.5.0",
++    "version": "1.5.1",
+     "minHostVersion": "1.8.3",
+     "sdkCompatibilityVersion": "v1",
+     "minOSVersion": "14.0",
 ```
 
-**File**: `TypeWhisperPluginSDK/Tests/TypeWhisperPluginSDKTests/PluginHTTPClientTests.swift` (modified, +58/-0)
+**File**: `TypeWhisperTests/PluginManifestValidationTests.swift` (modified, +2/-2)
 ```diff
-@@ -442,6 +442,64 @@ final class PluginHTTPClientTests: XCTestCase {
-         XCTAssertEqual(store.sessions.flatMap(\.requestedPaths), ["/transcribe", "/transcribe"])
+@@ -236,12 +236,12 @@ final class PluginManifestValidationTests: XCTestCase {
+         XCTAssertEqual(manifest.sdkCompatibilityVersion, PluginSDKCompatibility.currentVersion)
      }
  
-+    func testFailingOverAfterTimeoutDoesNotSendAgainAndDropsTheStalledSession() async throws {
-+        // #1769: a cleanup request on a stalled connection timed out after 30 s and was
-+        // sent again at once, so the dictation waited 54 s and the next provider never ran.
-+        let store = MockHTTPSessionStore()
-+        PluginHTTPClient.configureForTesting { _ in
-+            if store.sessions.isEmpty {
-+                return store.makeSession(outcomes: [.failure(URLError(.timedOut))])
-+            }
-+            return store.makeSession(outcomes: [.success(Self.okResponse())])
-+        }
-+        PluginHTTPClient.configureRetryForTesting(sleeper: { _ in })
-+
-+        do {
-+            _ = try await PluginHTTPClient.dataFailingOverAfterTimeout(for: Self.request(path: "/chat"), resourceTimeout: 30)
-+            XCTFail("a request that fails over must not be sent again after a timeout")
-+        } catch {
-+            XCTAssertEqual((error as? URLError)?.code, .timedOut)
-+        }
-+        XCTAssertEqual(store.sessions.flatMap(\.requestedPaths), ["/chat"])
-+        XCTAssertTrue(store.sessions[0].didInvalidate, "the next request must not reuse the stalled connection")
-+    }
-+
-+    func testFailingOverAfterTimeoutStillRetriesAStaleConnection() async throws {
-+        let store = MockHTTPSessionStore()
-+        PluginHTTPClient.configureForTesting { _ in
-+            if store.sessions.isEmpty {
-+                return store.makeSession(outcomes: [.failure(URLError(.networkConnectionLost))])
-+            }
-+            return store.makeSession(outcomes: [.success(Self.okResponse())])
-+        }
-+        PluginHTTPClient.configureRetryForTesting(sleeper: { _ in })
-+
-+        let (_, response) = try await PluginHTTPClient.dataFailingOverAfterTimeout(for: Self.request(path: "/chat"), resourceTimeout: 30)
-+
-+        XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 200)
-+        XCTAssertEqual(store.sessions.flatMap(\.requestedPaths), ["/chat", "/chat"])
-+    }
-+
-+    func testChatHelperDoesNotSendAgainAfterATimeout() async throws {
-+        let store = MockHTTPSessionStore()
-+        PluginHTTPClient.configureForTesting { _ in
-+            if store.sessions.isEmpty {
-+                return store.makeSession(outcomes: [.failure(URLError(.timedOut))])
-+            }
-+            return store.makeSession(outcomes: [.success(Self.okResponse())])
-+        }
-+        PluginHTTPClient.configureRetryForTesting(sleeper: { _ in })
-+        let helper = PluginOpenAIChatHelper(baseURL: "https://example.test")
-+
-+        do {
-+            _ = try await helper.process(apiKey: "test-key", model: "m", systemPrompt: "s", userText: "u")
-+            XCTFail("a timed-out chat request must reach the caller's fallback, not be sent again")
-+        } catch {
-+            XCTAssertEqual((error as? URLError)?.code, .timedOut)
-+        }
-+        XCTAssertEqual(store.sessions.flatMap(\.requestedPaths), ["/v1/chat/completions"])
-+    }
-+
-     func testTimeoutStillGetsTheCompatibilityImmediateRetry() async throws {
-         // This asserted the OPPOSITE until CodeRabbit caught it. Narrowing the
-         // immediate retry to stale-pool codes ALTERED pre-existing behaviour rather
-```
-
-**File**: `TypeWhisperTests/TypeWhisperIntegrationTests.swift` (modified, +33/-0)
-```diff
-@@ -339,6 +339,7 @@ final class TypeWhisperIntegrationTests: XCTestCase {
-             case delayedResponse(String, milliseconds: Int)
-             case rateLimit
-             case networkFailure
-+            case timedOut
-             case apiFailure(String)
-             case waitForCancellation
-         }
-@@ -462,6 +463,8 @@ final class TypeWhisperIntegrationTests: XCTestCase {
-                 throw LLMError.providerError("HTTP 429 Too Many Requests")
-             case .networkFailure:
-                 throw URLError(.notConnectedToInternet)
-+            case .timedOut:
-+                throw URLError(.timedOut)
-             case .apiFailure(let message):
-                 throw LLMError.providerError(message)
-             case .waitForCancellation:
-@@ -18161,6 +18164,36 @@ final class TypeWhisperIntegrationTests: XCTestCase {
-         XCTAssertEqual(fallback.processCallCount, 0)
-     }
+-    func testOpenAIPlugin150RequiresHost183AndDeclaresCloudHosting() throws {
++    func testOpenAIPlugin151RequiresHost183AndDeclaresCloudHosting() throws {
+         let manifestURL = TestSupport.repoRoot.appendingPathComponent("TypeWhisperPluginSDK/Plugins/OpenAIPlugin/manifest.json")
+         let data = try Data(contentsOf: manifestURL)
+         let manifest = try JSONDecoder().decode(PluginManifest.self, from: data)
  
-+    @MainActor
-+    func testWorkflowWithoutProviderMovesToNextFallbackAfterTimeout() async throws {
-+        let appSupportDirectory = try TestSupport.makeTemporaryDirectory()
-+        defer { TestSupport.remove(appSupportDirectory) }
-+        let isolatedDefaults = Self.makeEmptyLLMFallbackDefaults()
-+        defer { isolatedDefaults.defaults.removePersistentDomain(forName: isolatedDefaults.suiteName) }
-+
-+        let stalled = MockLLMProviderPlugin()
-+        stalled.configuredProviderId = "stalled-provider"
-+        stalled.queuedProcessOutcomes = [.timedOut]
-+        let next = MockLLMProviderPlugin()
-+        next.configuredProviderId = "next-provider"
-+        next.queuedProcessOutcomes = [.response("cleaned by next provider")]
-+
-+        Self.installLLMFallbackTestProviders([stalled, next], appSupportDirectory: appSupportDirectory)
-+        let service = PromptProcessingService(userDefaults: isolatedDefaults.defaults)
-+        service.addLLMFallback(providerId: stalled.providerId)
-+        service.addLLMFallback(providerId: next.providerId)
-+
-+        let result = try await service.processWorkflow(
-+            prompt: "Fix grammar",
-+            text: "hello world",
-+            behavior: WorkflowBehavior()
-+        )
-+
-+        XCTAssertEqual(result, "cleaned by next provider")
-+        XCTAssertEqual(stalled.processCallCount, 1)
-+        XCTAssertEqual(next.processCallCount, 1)
-+    }
-+
-     @MainActor
-     func testPromptProcessingCancellationDoesNotStartNextFallbackAttempt() async throws {
-         let appSupportDirectory = try TestSupport.makeTemporaryDirectory()
+-        XCTAssertEqual(manifest.version, "1.5.0")
++        XCTAssertEqual(manifest.version, "1.5.1")
+         XCTAssertEqual(manifest.minHostVersion, "1.8.3")
+         XCTAssertEqual(manifest.sdkCompatibilityVersion, PluginSDKCompatibility.currentVersion)
+         XCTAssertEqual(manifest.hosting, .cloud)
 ```
 
 **File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
 ```diff
-@@ -9,6 +9,7 @@
- - Cerebras 1.1.0: A new Reasoning Effort setting picks how long a reasoning model thinks before it answers: Low, Medium or High for GPT-OSS 120B, and the levels Cerebras offers for Qwen 3.8, Kimi K3, Kimi K3.1 Pro, ZAI GLM 5.3 Flash and Gemma 4. Low answers faster and uses fewer tokens, which suits cleaning up dictations. Until a level is picked, requests keep Cerebras' default, Medium for GPT-OSS 120B. Workflows can pick their own level. Without a fetched model list, the model picker offers only GPT-OSS 120B. Cerebras deprecated Llama 3.1 8B, Qwen 3 235B Instruct and ZAI GLM 4.7: a model picked in the add-on settings switches from them to GPT-OSS 120B, and a model list fetched earlier no longer offers them. A workflow set to one of them reports the model as unavailable, so pick another model there.
- - Qwen3 ASR 1.3.0: **Import Model…** accepts Qwen3-ASR checkpoints in the native Transformers layout, such as the official `Qwen/Qwen3-ASR-1.7B-hf`. Importing one failed before, so these models had to be converted to MLX first. MLX conversions and Qwen's original checkpoints import as before.
- - OpenAI 1.5.0: Text-to-speech now runs through OpenAI's Realtime API with `gpt-realtime-2.1-mini`, because OpenAI shuts down `gpt-4o-mini-tts` and the other speech models on January 6, 2027. The model is told to read the text aloud word for word, and the voice instructions change only how it speaks. The Realtime API does not offer Fable, Nova and Onyx, so 10 voices remain. A saved one stays selected, shows as not available in the plugin settings and fails with a message to choose another voice instead of switching to one on its own. Without a fetched model list, prompts no longer offer GPT-4.1 Nano and o4-mini, which OpenAI shut down on October 23, 2026. From February 26, 2027, when OpenAI shuts them down, Whisper 1, GPT-4o Transcribe and GPT-4o Mini Transcribe leave the transcription model list and translation is no longer offered. A saved one then transcribes with GPT Transcribe, also in workflows saved with one, which show GPT Transcribe.
-+- Workflows: When a cloud LLM provider stalls, a dictation no longer waits for the same request to be sent a second time. A request to Groq, Gemini, Cerebras, Fireworks, Vercel AI Gateway or an OpenAI Chat Completions model that timed out was sent again at once, so one stalled connection held the text for up to a minute and the next provider in the fallback list never ran. Now a workflow without a provider of its own, which uses the LLM fallback list, moves to the next provider after the first timeout. A workflow set to one provider has no next provider: it now inserts the unprocessed transcript after the first timeout, about 30 seconds, instead of waiting for the second attempt, which sometimes still returned cleaned text. With no provider left, the dictation inserts the unprocessed transcript as it does for other LLM errors. Providers that answer in time and connections that drop at once behave as before. (#1769)
- - Dictating into the agterm terminal no longer ends with "No text field detected" while the text arrives, and with **Preserve clipboard content** on, the text is no longer inserted twice. agterm now gets the paste that Terminal, iTerm2, Ghostty and the other built-in terminals get, and a terminal that shows the pasted text only once the shell echoes it no longer counts as a missed text field. A new **Terminal Apps** section in the Dictation settings adds other terminals, picked like the apps of a workflow.
- - Qwen3 ASR 1.2.0: The model list offers Rumble-2-Flash (8-bit), Reson8's open speech model in the Qwen3-ASR architecture, as a 0.7 GB download that runs on Macs with 8 GB of memory. In the TypeWhisper benchmark it made fewer errors than Qwen3 0.6B (6.8 % against 10.1 % WER on 38 suites), about as few as Qwen3 1.7B, and transcribed at 94 times real time, against 61 for Qwen3 0.6B and 30 for Qwen3 1.7B. It covers the same 30 languages and detects the language itself when none is set.
- - AssemblyAI 1.4.0 (requires TypeWhisper 1.9.0): AssemblyAI-STT-3.7 replaces Universal-3.5 Pro, which AssemblyAI deprecated when it released the new model on November 17, 2026. A saved Universal-3.5 Pro or Universal-3 Pro selection switches to it. The async API transcribes 32 languages with it instead of 18, at the same $0.21/h, and sends a language it does not support to Universal-2. Filler words stay out of the transcript, as with Universal-3.5 Pro; AssemblyAI-STT-3.7 would keep them by default. Live dictations stream to AssemblyAI-STT-3.7-Realtime-Agent at $0.45/h, the price of the Universal-3.5 Pro realtime model, which AssemblyAI retires on February 1, 2027. A new Live model setting offers AssemblyAI-STT-3.7-Realtime at $0.30/h instead: in our tests both wrote the same final text, but its live preview changed more while speaking and showed half words in German. Live dictations can be steered to all 32 languages. The Sync API runs Universal-3.6 Pro, to which AssemblyA
+@@ -1,5 +1,6 @@
+ # Unreleased
+ 
++- OpenAI 1.5.1: Prompts now run on GPT-6 Astra, Luna and Sol, GPT-6.1 Sol and Terra, GPT-6.2 Astra and Sol and their healthcare variants. Until now they failed with HTTP 400 because the plugin sent `max_tokens`, which these models reject. The Reasoning Effort setting offers the levels each model accepts: Low to Maximum on all of them, and also None on GPT-6 Luna, GPT-6 Sol and GPT-6.1 Terra. On the other GPT-6 models a saved None becomes Medium. GPT-6 models use OpenAI's default temperature, so a custom temperature does not apply to them. Chat models of a family the plugin does not know yet get `max_completion_tokens` instead of `max_tokens`. On GPT-5 and GPT-6, a prompt whose request stalls now ends after the first 2-minute timeout instead of being sent again, so the dictation falls back to the next LLM provider or inserts the unprocessed transcript sooner. A reply that OpenAI stopped early is no longer inserted as if it were complete.
+ - Claude 1.2.0 (requires TypeWhisper 1.8.1): An API key that the Claude Console created at organization level and that belongs to no workspace now shows "This API key isn't assigned to a workspace. In the Claude Console, create a key in a workspace such as Default." instead of "Claude rejected the request". Anthropic rejects every request made with such a key.
+ - OpenRouter 1.3.1 and Vercel AI Gateway 1.0.6: Transcripts from Fish Audio's Pro models no longer start with a speaker tag such as `<|speaker:0|>` or contain sound cues in square brackets such as `[typing sound]`.
+ - Cohere 1.2.0: Cohere Transcribe 2 is the default model, and Transcribe 2 Nano is new. A model picker in the plugin settings offers both next to Cohere Transcribe 03-2026. The two new models detect the spoken language themselves, so with automatic detection the recording goes to Cohere without a language, and they leave out fillers such as "um". They also return word times, which speaker detection and the HTTP API use. In the TypeWhisper benchmark, on 4,985 clips in English, German, French, Spanish, Italian, Portuguese and Dutch, Transcribe 2 had 4.96 % WER, Nano 5.97 % and 03-2026 6.23 %. Version 1.1.0 saved no model, so existing setups switch to Transcribe 2. To keep 03-2026, pick it in the plugin settings; it still needs a dictation language.
 ```
 
 ---
 
-### Incident Patch 3: `8dae3562` (2026-12-04)
-**Commit Message**: (bug) Find the selected microphone under its new device ID after coreaudiod restarts (#2095)
+### Incident Patch 2: `15878986` (2026-12-07)
+**Commit Message**: (bug) Retry Qwen3 ASR parts that stop after the first word and drop a trailing "Ah." (#2129)
 
-* (bug) Find the selected microphone under its new device ID after coreaudiod restarts
+* (bug) Retry Qwen3 ASR parts that stop after the first word and drop a trailing "Ah."
 
-A coreaudiod restart gives every audio device a new ID. The recording
-service now keeps the selected input's UID, translates it again when the
-input can't be opened, and retries once under the new ID before anything
-is reported or marked as not compatible. The device service listens for
-kAudioHardwarePropertyServiceRestarted, registers its listeners again,
-drops marks recorded under the old IDs and reads the devices again; the
-dictation view model then releases inputs prepared on the old daemon.
+Qwen3 ASR sometimes ends a 30-second part of a recording after its first
+word, so a long dictation came back as one word (#2127). The plugin now
+estimates the seconds of speech in each part from frame energy above the
+part's noise floor. With at least 5 s of speech and fewer than 2 letters
+per speech second, it transcribes the part again in 15-second pieces and
+keeps that text only if it is clearly longer.
 
-Closes #2094
+A part that holds only a hesitation sound such as "Ah." is dropped when
+another part has text, and a hesitation sound standing alone as the last
+sentence is removed. Qwen3 ASR 1.3.1.
 
-* (bug) Clear the Not compatible mark of a device listed under a new ID
+* Count hesitation sounds that are words elsewhere only for their own language
 
-handleDeviceChange applied the cached marks to the fresh device list before it removed the mark of a device listed under a new ID, so that device stayed "Not compatible" until the next refresh. It now filters the cache against the raw list first and applies the remaining marks once.
+Portuguese "um" means one, so "Quantos arquivos faltam? Um." lost its
+answer. "ah", "hm", "hmm" and "mmh" stay hesitations in every language;
+"uh" and "um" count only for English, "euh", "heu" and "hum" for French,
+"äh" and "ähm" for German.
 
-* (bug) Start the microphone test again once devices return after a coreaudiod restart
+* Pick trailing hesitation sounds by the last chunk's language and keep hesitation-only text
 
-Right after a restart CoreAudio can list no devices, so 
+An Eng
 
-**File**: `TypeWhisper/Services/AudioDeviceService.swift` (modified, +194/-9)
+**File**: `TypeWhisperPluginSDK/Plugins/Qwen3Plugin/Qwen3Plugin.swift` (modified, +248/-39)
 ```diff
-@@ -288,6 +288,8 @@ final class AudioDeviceService: ObservableObject, @unchecked Sendable {
+@@ -320,24 +320,20 @@ final class Qwen3Plugin: NSObject, TranscriptionEnginePlugin, TranscriptionModel
+             // mlx-audio-swift treats maxTokens as one shared budget across every
+             // internally generated chunk. Split here so long files receive a fresh
+             // generation budget per chunk instead of silently stopping at the cap.
+-            let primaryChunks = splitAudioIntoChunks(
+-                audioArray,
+-                sampleRate: Self.sampleRate,
+-                chunkDuration: Self.primaryParams.chunkDuration,
+-                minChunkDuration: Self.primaryParams.minChunkDuration
+-            ).map(\.0)
++            let primaryChunks = Self.transcriptionChunks(audioArray, params: Self.primaryParams)
  
-     var hasMicrophonePermissionOverride: Bool?
-     var audioDeviceIDResolverOverride: ((String) -> AudioDeviceID?)?
-+    /// Replaces reading the input devices from CoreAudio, so tests never touch real hardware.
-+    var inputDeviceListOverride: (() -> [AudioInputDevice])?
-     var selectionValidationOverride: ((AudioDeviceID?) throws -> Void)?
-     var startPreviewOverride: ((AudioDeviceID?) throws -> Void)?
-     private let inputActivationGuard: AudioInputDeviceActivating
-@@ -319,13 +321,28 @@ final class AudioDeviceService: ObservableObject, @unchecked Sendable {
+             let transcript = try QwenChunkTranscriber.transcribe(
+                 primaryChunks: primaryChunks,
+                 primaryTokenLimit: Self.primaryParams.maxTokens,
+                 fallbackTokenLimit: Self.fallbackParams.maxTokens,
+                 makeFallbackChunks: { chunk in
+-                    splitAudioIntoChunks(
+-                        chunk,
+-                        sampleRate: Self.sampleRate,
+-                        chunkDuration: Self.fallbackParams.chunkDuration,
+-                        minChunkDuration: Self.fallbackParams.minChunkDuration
+-                    ).map(\.0)
++                    Self.transcriptionChunks(chunk, params: Self.fallbackParams)
++                },
++                speechSeconds: { chunk in
++                    QwenSpeechActivity.speechSeconds(
++                        in: chunk.asArray(Float.self),
++                        sampleRate: Self.sampleRate
++                    )
+                 },
+                 generatePrimary: { chunk in
+                     Self.generateSingleChunk(
+@@ -360,9 +356,11 @@ final class Qwen3Plugin: NSObject, TranscriptionEnginePlugin, TranscriptionModel
+             )
  
-     private var listenerBlock: AudioObjectPropertyListenerBlock?
-     private var defaultInputListenerBlock: AudioObjectPropertyListenerBlock?
-+    private var serviceRestartListenerBlock: AudioObjectPropertyListenerBlock?
-     private var previewEngine: AVAudioEngine?
-     private var previewInputCaptureSession: AudioInputCaptureSession?
-     private var previewConfigChangeObserver: NSObjectProtocol?
-     private let deviceChangeSubject = PassthroughSubject<Void, Never>()
-     private let defaultInputChangeSubject = PassthroughSubject<Void, Never>()
-+    private let audioServiceRestartSubject = PassthroughSubject<Void, Never>()
-     private var cancellables = Set<AnyCancellable>()
-     private var disconnectVerificationTask: Task<Void, Never>?
-+    private var audioServiceRestartRefreshTask: Task<Void, Never>?
-+    /// CoreAudio can list no devices for a few seconds after a restart, so the list is read
-+    /// once more after this delay in case no device change notification follows. With nil,
-+    /// only an explicit `handleAudioServiceRestartSettled()` call runs it (tests).
-+    var audioServiceRestartSettleDelay: Duration? = .seconds(3)
-+    /// Set when the microphone test was running at a restart. The delayed refresh then makes
-+    /// sure it runs on the input that's selected once the device list is complete.
-+    private var resumesPreviewAfterAudioServiceRestart = false
-+    /// The input the last microphone test start used.
-+    private var previewInputSelection: ResolvedRecordingInputSelection?
-+    /// How often the delayed refresh runs again while a microphone test resumes after a restart.
-+    private var audioServiceRestartSettleRetriesLeft = 0
-+    private static let audioServiceRestartSettleRetries = 2
-     private let previewLock = NSLock()
-     private let previewRecoveryQueue = DispatchQueue(label: "com.typewhisper.preview-recovery", qos: .userInitiated)
-     private let previewRecoveryCoordinator = AudioEngineRecoveryCoordinator()
-@@ -465,6 +482,7 @@ final class AudioDeviceService: ObservableObject, @unchecked Sendable {
-         if monitorDeviceChanges {
-             installDeviceListener()
-             installDefaultInputListener()
-+            installServiceRestartListener()
-         }
-         if probeCompatibilities, let selectedDeviceUID {
-             compatibilityCache[selectedDeviceUID] = .unknown
-@@ -489,11 +507,18 @@ final class AudioDeviceService: ObservableObject, @unchecked Sendable {
+             let resultLanguageName = transcript.language ?? languageName
++            // The last chunk's language decides which hesitation sounds can end the text, so an
++            // English chunk does not remove a Portuguese "Um." (one) at the end.
+             let cleanedText = QwenTranscriptGuard.removingLikelyTrailingArtifact(
+                 from: transcript.text,
+-                languageName: resultLanguageName
++                languageName: transcript.finalLanguage ?? languageName
+             )
+             let detectedLanguage = Self.languageCode(forQwenLanguageName: resultLanguageName) ?? language
  
-     deinit {
-         disconnectVerificationTask?.cancel()
-+        audioServiceRestartRefreshTask?.cancel()
-         removeDeviceListener()
-         removeDefaultInputListener()
-+        removeServiceRestartListener()
-         stopPreview()
-     }
+@@ -937,6 +935,27 @@ final class Qwen3Plugin: NSObject, TranscriptionEnginePlugin, TranscriptionModel
  
-+    /// Emits on the main queue after `coreaudiod` restarted and the input devices were read again.
-+    var audioServiceRestarts: AnyPublisher<Void, Never> {
-+        audioServiceRestartSubject.eraseToAnyPublisher()
-+    }
-+
-     var inputDevicePriorityCandidates: [AudioInputDevice] {
-         let prioritizedUIDs = Set(inputDevicePriorityList.map(\.uid))
-         return inputDevices.filter { !prioritizedUIDs.contains($0.uid) }
-@@ -744,6 +769,7 @@ final class AudioDeviceService: ObservableObject, @unchecked Sendable {
-         }
+     private static let sampleRate = 16_000
  
-         let resolvedInputSelection = resolvedRecordingInputSelection()
-+        previewInputSelection = resolvedInputSelection
-         let preferredDeviceID = resolvedInputSelection.deviceID
-         if let selectionError = selectedInputDeviceError(for: resolvedInputSelection) {
-             previewError = selectionError
-@@ -890,6 +916,15 @@ final class AudioDeviceService: ObservableObject, @unchecked Sendable {
-     }
- 
-     func stopPreview() {
-+        stopPreview(keepingRestartResume: false)
-+    }
-+
-+    /// An automatic teardown keeps a microphone test that a `coreaudiod` restart interrupted
-+    /// scheduled for the delayed refresh. Only a stop by the user cancels it.
-+    private func stopPreview(keepingRestartResume: Bool) {
-+        if !keepingRestartResume {
-+            resumesPreviewAfterAudioServiceRestart = false
-+        }
-         previewRecoveryCoordinator.transitionToIdle()
-         removePreviewConfigurationObserver()
-         let engine: AVAudioEngine? = previewLock.withLock {
-@@ -1046,6 +1081,12 @@ final class AudioDeviceService: 
-```
-
-**File**: `TypeWhisper/Services/AudioRecordingService.swift` (modified, +77/-11)
-```diff
-@@ -667,6 +667,10 @@ final class AudioRecordingService: ObservableObject, @unchecked Sendable {
-     var engineTeardownOverride: ((AVAudioEngine) -> Void)?
-     /// Replaces binding an idle engine to its input device, so tests never touch real hardware.
-     var pinnedInputDeviceBindingOverride: ((AudioDeviceID) throws -> Void)?
-+    /// Looks up the current CoreAudio ID of an input by its UID.
-+    var selectedInputDeviceIDResolver: (String) -> AudioDeviceID? = {
-+        AudioDeviceService.audioDeviceID(fromUID: $0)
-+    }
-     /// Called on the main queue with the uptime at which the first audio buffer arrived.
-     var onFirstRecordingAudioBuffer: ((UInt64) -> Void)?
- 
-@@ -677,6 +681,7 @@ final class AudioRecordingService: ObservableObject, @unchecked Sendable {
-             let changed = configLock.withLock { () -> Bool in
-                 guard _selectedDeviceID != newValue else { return false }
-                 _selectedDeviceID = newValue
-+                _selectedDeviceUID = nil
-                 _selectedInputDeviceName = nil
-                 return true
-             }
-@@ -710,6 +715,9 @@ final class AudioRecordingService: ObservableObject, @unchecked Sendable {
-         set { microphoneGainLock.withLock { $0 = newValue } }
-     }
-     private var _selectedDeviceID: AudioDeviceID?
-+    /// UID of the explicitly selected input, used to find its current ID when the configured
-+    /// one stopped working, for example after a `coreaudiod` restart (#2094).
-+    private var _selectedDeviceUID: String?
-     private var _hasExplicitDeviceSelection = false
-     private var _selectedInputDeviceUsesBluetoothTransport = false
-     private var _selectedInputDeviceName: String?
-@@ -1009,16 +1017,19 @@ final class AudioRecordingService: ObservableObject, @unchecked Sendable {
- 
-     func configureInputSelection(
-         deviceID: AudioDeviceID?,
-+        deviceUID: String? = nil,
-         hasExplicitDeviceSelection: Bool,
-         usesBluetoothTransport: Bool,
-         deviceName: String? = nil
-     ) {
-         let changed = configLock.withLock { () -> Bool in
-             let changed = _selectedDeviceID != deviceID
-+                || _selectedDeviceUID != deviceUID
-                 || _hasExplicitDeviceSelection != hasExplicitDeviceSelection
-                 || _selectedInputDeviceUsesBluetoothTransport != usesBluetoothTransport
-                 || _selectedInputDeviceName != deviceName
-             _selectedDeviceID = deviceID
-+            _selectedDeviceUID = deviceUID
-             _hasExplicitDeviceSelection = hasExplicitDeviceSelection
-             _selectedInputDeviceUsesBluetoothTransport = usesBluetoothTransport
-             _selectedInputDeviceName = deviceName
-@@ -1105,6 +1116,43 @@ final class AudioRecordingService: ObservableObject, @unchecked Sendable {
-         }
-     }
- 
-+    /// After a `coreaudiod` restart, prepared and armed inputs belong to the old daemon.
-+    /// Releases them and prepares the input again (#2094).
-+    func handleAudioServiceRestart() {
-+        recordingStartQueue.async { [weak self] in
-+            guard let self else { return }
-+            self.prerollLifecycle.withLock { $0.resetFailures() }
-+            self.invalidatePreparedRecordingInputs(reason: "audio-service-restarted")
-+            self.performRecordingInputPreparationIfEligible()
-+        }
-+    }
-+
-+    /// Looks the explicitly selected input up by its UID again after `failedDeviceID` could
-+    /// not be opened. A `coreaudiod` restart gives every device a new ID, and with the old one
-+    /// the selected input failed until relaunch and was marked as not compatible (#2094).
-+    /// Adopts and returns the new ID, or nil when the input still has the failed one.
-+    private func adoptRefreshedSelectedInputDeviceID(afterFailureOf failedDeviceID: AudioDeviceID) -> AudioDeviceID? {
-+        let selectedUID = configLock.withLock { () -> String? in
-+            guard _hasExplicitDeviceSelection, _selectedDeviceID == failedDeviceID else { return nil }
-+            return _selectedDeviceUID
-+        }
-+        guard let selectedUID,
-+              let refreshedDeviceID = selectedInputDeviceIDResolver(selectedUID),
-+              refreshedDeviceID != failedDeviceID else {
-+            return nil
-+        }
-+        let adopted = configLock.withLock { () -> Bool in
-+            guard _selectedDeviceUID == selectedUID, _selectedDeviceID == failedDeviceID else { return false }
-+            _selectedDeviceID = refreshedDeviceID
-+            return true
-+        }
-+        guard adopted else { return nil }
-+        logger.warning(
-+            "Selected input device \(failedDeviceID, privacy: .public) could not be opened; CoreAudio now lists it as device \(refreshedDeviceID, privacy: .public), retrying with that ID"
++    /// The chunks Qwen3 transcribes one by one, from mlx-audio-swift's splitter, with a short
++    /// last piece kept in the chunk before it.
++    private static func transcriptionChunks(_ audio: MLXArray, params: STTGenerateParameters) -> [MLXArray] {
++        let chunks = splitAudioIntoChunks(
++            audio,
++            sampleRate: sampleRate,
++            chunkDuration: params.chunkDuration,
++            minChunkDuration: params.minChunkDuration
 +        )
-+        return refreshedDeviceID
++        let totalSamples = audio.dim(0)
++        let starts = QwenChunkLayout.chunkStarts(
++            splitterStarts: chunks.map { Int(($0.1 * Float(sampleRate)).rounded()) },
++            totalSamples: totalSamples,
++            sampleRate: sampleRate
++        )
++        guard starts.count < chunks.count, let lastStart = starts.last else {
++            return chunks.map(\.0)
++        }
++        return chunks.prefix(starts.count - 1).map(\.0) + [audio[lastStart..<totalSamples]]
 +    }
 +
-     func handleSystemWake() {
-         // Clears only the sleep reason: the screen may still be locked after waking, and the
-         // unlock notific
+     private static func generateSingleChunk(
+         model: Qwen3ASRModel,
+         audio: MLXArray,
+@@ -978,6 +997,8 @@ struct QwenChunkGeneration: Equatable {
+ struct QwenChunkTranscript: Equatable {
+     let text: String
+     let language: String?
++    /// The language of the chunk that ends the text.
++    let finalLanguage: String?
+ }
+ 
+ enum QwenChunkTranscriptionError: LocalizedError, Equatable {
+@@ -988,26 +1009,54 @@ enum QwenChunkTranscriptionError: LocalizedError, Equatable {
+     }
+ }
+ 
++enum QwenChunkLayout {
++    /// mlx-audio-swift's splitter cuts at the quietest point within this distance of each
++    /// chunk boundary, so a chunk can already be this much longer than its nominal length.
++    static let maximumMergedTailDuration = 5.0
++
++    /// The start sample of each chunk to transcribe: the splitter's starts, without the last
++    /// one when less than `maximumMergedTailDuration` of audio follows it.
++    ///
++    /// When the audio ends within reach of a cut, the quietest point is usually the silence
++    /// TypeWhisper appends to a recording, which left a last chunk of a fraction of a second
++    /// without speech. Qwen3 wrote "Ah." or "Oui." for it at the end of 30 to 35 second French
++    /// dictations (#2127). Keeping the piece in the chunk before it loses no audio, and that
++    /// c
 ```
 
-**File**: `TypeWhisper/ViewModels/DictationViewModel.swift` (modified, +10/-0)
+**File**: `TypeWhisperPluginSDK/Plugins/Qwen3Plugin/Tests/Qwen3PluginTests.swift` (modified, +253/-0)
 ```diff
-@@ -1889,6 +1889,14 @@ final class DictationViewModel: ObservableObject {
+@@ -119,6 +119,259 @@ final class Qwen3PluginTests: XCTestCase {
          }
-         .store(in: &cancellables)
+     }
  
-+        audioDeviceService.audioServiceRestarts
-+            .sink { [weak self] in
-+                guard let self else { return }
-+                self.audioRecordingService.handleAudioServiceRestart()
-+                self.refreshRecordingInputConfiguration()
++    func testChunkTranscriberRetriesChunkCutShortAfterItsFirstWordAndDropsTrailingAh() throws {
++        // #2127: a 35 s French dictation came back as "j'aimerais Ah.", the first word of the
++        // 30 s chunk plus a hesitation sound for the 5 s rest.
++        var fallbackChunks: [Int] = []
++
++        let result = try QwenChunkTranscriber.transcribe(
++            primaryChunks: [1, 2],
++            primaryTokenLimit: 2_048,
++            fallbackTokenLimit: 1_536,
++            makeFallbackChunks: { chunk in [chunk * 10, chunk * 10 + 1] },
++            speechSeconds: { chunk in chunk == 1 ? 24 : 1.5 },
++            generatePrimary: { chunk in
++                QwenChunkGeneration(
++                    text: chunk == 1 ? "j'aimerais" : "Ah.",
++                    language: "French",
++                    generatedTokenCount: 4
++                )
++            },
++            generateFallback: { chunk in
++                fallbackChunks.append(chunk)
++                return QwenChunkGeneration(
++                    text: "j'aimerais que la partie \(chunk) soit transcrite en entier.",
++                    language: "French",
++                    generatedTokenCount: 20
++                )
 +            }
-+            .store(in: &cancellables)
++        )
 +
-         modelManager.$isDictationModelLoading
-             .removeDuplicates()
-             .sink { [weak self] isLoading in
-@@ -2023,6 +2031,7 @@ final class DictationViewModel: ObservableObject {
-         let resolvedInputSelection = audioDeviceService.resolvedRecordingInputSelection()
-         audioRecordingService.configureInputSelection(
-             deviceID: resolvedInputSelection.deviceID,
-+            deviceUID: resolvedInputSelection.deviceUID,
-             hasExplicitDeviceSelection: resolvedInputSelection.hasExplicitDeviceSelection,
-             usesBluetoothTransport: resolvedInputSelection.usesBluetoothTransport,
-             deviceName: resolvedInputSelection.deviceName
-@@ -2285,6 +2294,7 @@ final class DictationViewModel: ObservableObject {
-         let selectedInputUsesBluetooth = resolvedInputSelection.usesBluetoothTransport
-         audioRecordingService.configureInputSelection(
-             deviceID: resolvedInputSelection.deviceID,
-+            deviceUID: resolvedInputSelection.deviceUID,
-             hasExplicitDeviceSelection: resolvedInputSelection.hasExplicitDeviceSelection,
-             usesBluetoothTransport: selectedInputUsesBluetooth,
-             deviceName: resolvedInputSelection.deviceName
++        XCTAssertEqual(fallbackChunks, [10, 11])
++        XCTAssertEqual(
++            result.text,
++            "j'aimerais que la partie 10 soit transcrite en entier. j'aimerais que la partie 11 soit transcrite en entier."
++        )
++    }
++
++    func testChunkTranscriberKeepsShortTranscriptWithoutMuchSpeechOrABetterRetry() throws {
++        var fallbackCount = 0
++        let mostlySilent = try QwenChunkTranscriber.transcribe(
++            primaryChunks: [1],
++            primaryTokenLimit: 2_048,
++            fallbackTokenLimit: 1_536,
++            makeFallbackChunks: { _ in [10] },
++            speechSeconds: { _ in 3 },
++            generatePrimary: { _ in QwenChunkGeneration(text: "Oui.", language: "French", generatedTokenCount: 2) },
++            generateFallback: { _ in
++                fallbackCount += 1
++                return QwenChunkGeneration(text: "", language: nil, generatedTokenCount: 0)
++            }
++        )
++        XCTAssertEqual(mostlySilent.text, "Oui.")
++        XCTAssertEqual(fallbackCount, 0)
++
++        let noBetterRetry = try QwenChunkTranscriber.transcribe(
++            primaryChunks: [1],
++            primaryTokenLimit: 2_048,
++            fallbackTokenLimit: 1_536,
++            makeFallbackChunks: { _ in [10] },
++            speechSeconds: { _ in 20 },
++            generatePrimary: { _ in QwenChunkGeneration(text: "Bonjour.", language: "French", generatedTokenCount: 3) },
++            generateFallback: { _ in QwenChunkGeneration(text: "Bonjour à toi.", language: "French", generatedTokenCount: 5) }
++        )
++        XCTAssertEqual(noBetterRetry.text, "Bonjour.")
++    }
++
++    func testChunkTranscriberReportsTheLanguageOfTheChunkThatEndsTheText() throws {
++        // Only the last chunk's language decides which hesitation sounds can end the text.
++        let result = try QwenChunkTranscriber.transcribe(
++            primaryChunks: [1, 2],
++            primaryTokenLimit: 2_048,
++            fallbackTokenLimit: 1_536,
++            makeFallbackChunks: { _ in [] },
++            generatePrimary: { chunk in
++                chunk == 1
++                    ? QwenChunkGeneration(text: "Let me check.", language: "English", generatedTokenCount: 4)
++                    : QwenChunkGeneration(text: "Quantos arquivos faltam? Um.", language: "Portuguese", generatedTokenCount: 8)
++            },
++            generateFallback: { _ in QwenChunkGeneration(text: "", language: nil, generatedTokenCount: 0) }
++        )
++
++        XCTAssertEqual(result.language, "English,Portuguese")
++        XCTAssertEqual(result.finalLanguage, "Portuguese")
++        XCTAssertEqual(result.text, "Let me check. Quantos arquivos faltam? Um.")
++    }
++
++    func testChunkTranscriberTakesTheLanguageOfALoopedFallbackItKeeps() throws {
++        // Both runs loop; the less repetitive Portuguese fallback wins, so its language must too.
++        let englishLoop = Array(repeating: "check", count: 16).joined(separator: " ")
++        let portugueseLoop = "Quantos arquivos faltam? " + Array(repeating: "um dois", count: 8).joined(separator: " ")
++        XCTAssertTrue(QwenTranscriptGuard.isLikelyLooped(englishLoop))
++        XCTAssertTrue(QwenTranscriptGuard.isLikelyLooped(portugueseLoop))
++
++        let result = try QwenChunkTranscriber.transcribe(
++            primaryChunks: [1],
++            primaryTokenLimit: 2_048,
++            fallbackTokenLimit: 1_536,
++            makeFallbackChunks: { _ in [10] },
++            generatePrimary: { _ in
++                QwenChunkGeneration(text: englishLoop, language: "English", generatedTokenCount: 20)
++            },
++            generateFallback: { _ in
++                QwenChunkGeneration(t
 ```
 
-**File**: `TypeWhisperTests/AudioEngineRecoverySupportTests.swift` (modified, +541/-2)
+**File**: `TypeWhisperPluginSDK/Plugins/Qwen3Plugin/manifest.json` (modified, +1/-1)
 ```diff
-@@ -1897,6 +1897,468 @@ final class AudioDeviceServiceCompatibilityTests: XCTestCase {
-         XCTAssertFalse(selection.usesBluetoothTransport)
+@@ -1,7 +1,7 @@
+ {
+     "id": "com.typewhisper.qwen3",
+     "name": "Qwen3 ASR",
+-    "version": "1.3.0",
++    "version": "1.3.1",
+     "minHostVersion": "1.8.0",
+     "sdkCompatibilityVersion": "v1-model-import",
+     "minOSVersion": "14.0",
+```
+
+**File**: `TypeWhisperTests/PluginManifestValidationTests.swift` (modified, +1/-1)
+```diff
+@@ -195,7 +195,7 @@ final class PluginManifestValidationTests: XCTestCase {
+ 
+     func testMLXStoragePluginReleasesRequireCompatibleHost() throws {
+         let manifestExpectations = [
+-            ("TypeWhisperPluginSDK/Plugins/Qwen3Plugin/manifest.json", "1.3.0", "1.8.0"),
++            ("TypeWhisperPluginSDK/Plugins/Qwen3Plugin/manifest.json", "1.3.1", "1.8.0"),
+             ("TypeWhisperPluginSDK/Plugins/CanaryPlugin/manifest.json", "1.1.2", "1.8.1"),
+             ("TypeWhisperPluginSDK/Plugins/VoxtralPlugin/manifest.json", "1.0.21", "1.8.0"),
+             ("TypeWhisperPluginSDK/Plugins/GranitePlugin/manifest.json", "1.2.2", "1.8.0"),
+```
+
+**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
+```diff
+@@ -1,5 +1,6 @@
+ # Unreleased
+ 
++- Qwen3 ASR 1.3.1: Dictations of 30 to 35 seconds no longer end with an "Ah." or "Oui." that nobody said. Qwen3 transcribes recordings longer than 30 seconds in parts, and for such a dictation the cut fell into the short silence TypeWhisper adds at the end, so the last part held only a fraction of a second of silence and Qwen3 wrote a word for it. A last part shorter than five seconds now stays with the part before it. In a test with 210 French dictations of 17 to 57 seconds, 53 ended with such a word before and none after. Qwen3 ASR also sometimes stops writing after the first word of a 30-second part of a recording, so a long dictation came back as a single word. When the text is far too short for the speech in that part, TypeWhisper now transcribes the part again in 15-second pieces and keeps the new text if it is clearly longer. A lone "Ah.", "Euh." or "Hmm." that the model writes for a breath or the silence at the end of a recording is no longer added after the dictated text. A dictation that consists only of such a sound stays as it is. (#2127)
+ - Local LLM (llama.cpp) 1.1.0: The model list offers Qwen4 35B-A3B (Q4_K_M), Qwen's new mixture-of-experts model, as an experimental 36 GB download for Macs with 48 GB of memory or more. On a Mac mini with 48 GB it cleaned up, translated and rewrote dictations in under a second to three seconds, without thinking first. The plugin now uses llama.cpp 1.1.1, which Qwen4 needs. It downloads the new runtime with the next model load and then deletes the old one.
+ - Meeting automation: When a meeting seems to have ended, the auto-stop countdown now opens in the indicator the recording already shows, in the Notch, Overlay or Minimal style and at the position you chose. It used to move to an overlay at the bottom of the screen, so the warning appeared somewhere else just when it asked you to act. The indicator widens until "Meeting seems to have ended", the countdown and **Continue Recording** fit, so neither line ends in "…" anymore. The countdown before a meeting recording starts stays at the bottom of the screen. (#2102)
+ - Microsoft AI 1.2.0: MAI-Transcribe-2.5 is the default model. It transcribes 65 languages, five more than MAI-Transcribe-2: Welsh, Croatian, Javanese, Burmese and Serbian, and the language picker offers them while 2.5 is selected. Microsoft charges the same $0.10 per hour of audio as for MAI-Transcribe-2. A model picked in the plugin settings stays selected, so pick MAI Transcribe 2.5 there to switch. The settings and error messages no longer call centralus, swedencentral and westeurope unsupported, because Azure now offers MAI Transcribe in these regions.
+```
+
+---
+
+### Incident Patch 3: `79a6b46a` (2026-12-06)
+**Commit Message**: (bug) Keep the topic of "And what about last week?" without word classes (#2114)
+
+Without the language data of a question, NLTagger tags every word as
+OtherWord, and the planner then counts every word of four letters or
+more as a word of the question. "what" and "about" made "And what about
+last week?" more than a period, so the follow-up read all of last week
+instead of continuing the conversation's topic. The planner is shared
+with the iOS app, where German has no word classes and a new simulator
+has no language data; on the Mac it affects languages without word
+classes.
+
+The stop word lists already ended with these function words. They are
+now a list of their own, and without word classes a listed function
+word no longer counts. The stop words are the same as before, so the
+keywords do not change. usesLanguageData lets a test read a question
+as a device without the language data does.
+
+**File**: `TypeWhisper/Services/HistoryAsk/AskHistoryPlanner.swift` (modified, +71/-34)
+```diff
+@@ -42,6 +42,10 @@ struct AskHistoryPlanner: Sendable {
+     var vocabulary = HistorySearchVocabulary()
+     var now = Date()
+     var calendar = Calendar.current
++    /// The tagger's word classes and lemmas. A device without the language
++    /// data of a question has neither; tests turn them off to read a question
++    /// as such a device does.
++    var usesLanguageData = true
+ 
+     func plan(for question: String) -> HistorySearchPlan {
+         let recognizer = NLLanguageRecognizer()
+@@ -53,7 +57,7 @@ struct AskHistoryPlanner: Sendable {
+            recognizer.languageHypotheses(withMaximum: 1)[dominant, default: 0] >= Self.languageConfidence {
+             plan.language = language
+         }
+-        var words = Self.words(of: question, language: language)
++        var words = Self.words(of: question, language: language, usesLanguageData: usesLanguageData)
+ 
+         // The words of a period, a domain, an app or a device are not searched for.
+         var domains: [(domain: String, ranges: [Range<Int>], isPlaced: Bool)] = []
+@@ -214,7 +218,7 @@ struct AskHistoryPlanner: Sendable {
+         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
      }
  
-+    func testCoreAudioRestartClearsNotCompatibleMarkAndPicksUpNewDeviceIDs() {
-+        let staleDeviceID = AudioDeviceID(403)
-+        let currentDeviceID = AudioDeviceID(139)
-+        var listedDevices = [AudioInputDevice(deviceID: staleDeviceID, name: "Wave XLR", uid: "wave-xlr")]
-+        let service = AudioDeviceService(
-+            initialInputDevices: listedDevices,
-+            monitorDeviceChanges: false,
-+            probeCompatibilities: false,
-+            transportResolver: FakeAudioDeviceTransportResolver(
-+                transports: [
-+                    staleDeviceID: kAudioDeviceTransportTypeUSB,
-+                    currentDeviceID: kAudioDeviceTransportTypeUSB
-+                ]
-+            ),
-+            defaultInputDeviceController: FakeAudioInputDeviceDefaultController(defaultInputDeviceID: nil)
+-    private static func words(of question: String, language: String?) -> [Word] {
++    private static func words(of question: String, language: String?, usesLanguageData: Bool) -> [Word] {
+         let tagger = NLTagger(tagSchemes: [.lexicalClass, .lemma])
+         tagger.string = question
+         let whole = question.startIndex..<question.endIndex
+@@ -229,24 +233,28 @@ struct AskHistoryPlanner: Sendable {
+             guard text.contains(where: { $0.isLetter || $0.isNumber }) else { return true }
+             // iOS has no German or French lemmas, and the Mac lacks some
+             // words, so a common ending comes off instead: "Plakaten", "Plakat".
+-            let tagged = tagger.tag(at: range.lowerBound, unit: .word, scheme: .lemma).0.map { folded($0.rawValue) }
++            let tagged = usesLanguageData
++                ? tagger.tag(at: range.lowerBound, unit: .word, scheme: .lemma).0.map { folded($0.rawValue) }
++                : nil
+             let lemma = tagged ?? stem(of: folded(text), language: language)
+             let utf16 = NSRange(range, in: question)
+             words.append(Word(
+                 text: text, folded: folded(text), lemma: lemma, isStem: tagged == nil && lemma != nil,
+                 range: utf16.location..<NSMaxRange(utf16), isContent: false
+             ))
+-            classes.append(tag)
++            classes.append(usesLanguageData ? tag : nil)
+             return true
+         }
+ 
+-        // Without word classes, as in a language the tagger does not know,
+-        // words of four letters and more count, which leaves most function words out.
++        // Without word classes, as in a language the tagger does not know or
++        // on a device without the language's data, words of four letters and
++        // more count, except the listed function words such as "what" and "about".
+         let hasClasses = classes.contains { $0 != nil && $0 != .otherWord }
++        let functionWords = listed(for: language, in: functionWordsByLanguage)
+         for index in words.indices {
+             let length = words[index].text.count
+             guard hasClasses, let tag = classes[index] else {
+-                words[index].isContent = length >= 4
++                words[index].isContent = length >= 4 && !functionWords.contains(words[index].folded)
+                 continue
+             }
+             switch tag {
+@@ -304,10 +312,6 @@ struct AskHistoryPlanner: Sendable {
+         "derniere fois", "ultima vez", "ultima volta",
+     ]
+ 
+-    /// Words that frame a question about recordings and name no topic: forms of
+-    /// "be" and "have", "say", "recording", "summarize". The tagger already
+-    /// leaves out articles, pronouns and prepositions; the longer ones are also
+-    /// listed for a Mac whose tagger has no word classes for the language.
+     /// Words that point back at what the conversation was about, folded. Words
+     /// of a period ("this week") are gone before these are looked for.
+     private static let referenceWords: Set<String> = [
+@@ -318,25 +322,35 @@ struct AskHistoryPlanner: Sendable {
+         "cio", "questo", "quello",
+     ]
+ 
+-    private static func stopWords(for language: String?) -> Set<String> {
+-        guard let language, let words = stopWordsByLanguage[language] else {
+-            return stopWordsByLanguage.values.reduce(into: Set()) { $0.formUnion($1) }
++    /// The words of a language in one of the lists below, or the words of
++    /// all languages when the language is unknown.
++    private static func listed(for language: String?, in lists: [String: Set<String>]) -> Set<String> {
++        guard let language, let words = lists[language] else {
++            return lists.values.reduce(into: Set()) { $0.formUnion($1) }
+         }
+         return words
+     }
+ 
+
+```
+
+**File**: `TypeWhisperTests/AskHistoryOverviewTests.swift` (modified, +25/-0)
+```diff
+@@ -81,6 +81,31 @@ final class AskHistoryFollowUpPlanTests: XCTestCase {
+         XCTAssertEqual(plan.scope.period, own.scope.period)
+         XCTAssertEqual(plan.question, question)
+     }
++
++    func testAFollowUpIsReadTheSameWithoutTheLanguageData() {
++        // Without the language data of a question, as on a new iOS simulator or
++        // for German on iOS, the tagger has no word classes and no lemmas.
++        let planner = AskHistoryPlanner(
++            vocabulary: HistorySearchVocabulary(speakers: ["Ben"]), now: day(12), calendar: Calendar(identifier: .gregorian),
++            usesLanguageData: false
 +        )
-+        service.inputDeviceListOverride = { listedDevices }
-+        service.audioDeviceIDResolverOverride = { uid in listedDevices.first { $0.uid == uid }?.deviceID }
-+        service.replaceInputDevicePriorityList([AudioInputDevicePriorityItem(uid: "wave-xlr", name: "Wave XLR")])
-+        service.markRecordingInputSelectionCompatibility(
-+            .incompatible(.engineStartFailed),
-+            selection: service.resolvedRecordingInputSelection()
-+        )
-+        XCTAssertEqual(service.inputDevices.first?.compatibility, .incompatible(.engineStartFailed))
++        let history = [
++            AskHistoryTurn(role: .user, text: "Was wurde zu den Plakaten beschlossen?"),
++            AskHistoryTurn(role: .assistant, text: "Anna bestellt 200 Plakate [1]."),
++        ]
++        func needsFollowUpPlan(_ question: String) -> Bool {
++            AskHistoryPlanner.needsFollowUpPlan(planner.plan(for: question), history: history)
++        }
 +
-+        var restartNotifications = 0
-+        let subscription = service.audioServiceRestarts.sink { restartNotifications += 1 }
-+        defer { subscription.cancel() }
-+        listedDevices = [AudioInputDevice(deviceID: currentDeviceID, name: "Wave XLR", uid: "wave-xlr")]
-+
-+        service.handleAudioServiceRestart()
-+
-+        XCTAssertEqual(restartNotifications, 1)
-+        XCTAssertEqual(service.inputDevices, listedDevices)
-+        XCTAssertEqual(service.resolvedRecordingInputSelection().deviceID, currentDeviceID)
++        // Question words and prepositions are no words besides the period.
++        XCTAssertTrue(needsFollowUpPlan("And what about last week?"))
++        XCTAssertTrue(needsFollowUpPlan("Und auch letzte Woche?"))
++        XCTAssertTrue(needsFollowUpPlan("Und letzte Woche?"))
++        // A word that frames the question still asks for an overview of the period.
++        XCTAssertFalse(needsFollowUpPlan("What did I record last week?"))
++        XCTAssertFalse(needsFollowUpPlan("Was habe ich letzte Woche aufgenommen?"))
++        XCTAssertFalse(needsFollowUpPlan("Was kostet die Druckerei für die Plakate?"))
 +    }
-+
-+    func testDeviceListedUnderNewIDLosesItsNotCompatibleMark() {
-+        let oldDeviceID = AudioDeviceID(404)
-+        let newDeviceID = AudioDeviceID(140)
-+        var listedDevices = [AudioInputDevice(deviceID: oldDeviceID, name: "Wave XLR", uid: "wave-xlr")]
-+        let service = AudioDeviceService(
-+            initialInputDevices: listedDevices,
-+            monitorDeviceChanges: false,
-+            probeCompatibilities: false,
-+            transportResolver: FakeAudioDeviceTransportResolver(
-+                transports: [
-+                    oldDeviceID: kAudioDeviceTransportTypeUSB,
-+                    newDeviceID: kAudioDeviceTransportTypeUSB
-+                ]
-+            ),
-+            defaultInputDeviceController: FakeAudioInputDeviceDefaultController(defaultInputDeviceID: nil)
-+        )
-+        service.inputDeviceListOverride = { listedDevices }
-+        service.audioDeviceIDResolverOverride = { uid in listedDevices.first { $0.uid == uid }?.deviceID }
-+        service.replaceInputDevicePriorityList([AudioInputDevicePriorityItem(uid: "wave-xlr", name: "Wave XLR")])
-+        service.markRecordingInputSelectionCompatibility(
-+            .incompatible(.engineStartFailed),
-+            selection: service.resolvedRecordingInputSelection()
-+        )
-+        XCTAssertEqual(service.inputDevices.first?.compatibility, .incompatible(.engineStartFailed))
-+
-+        // Replugged: the device list shows the microphone under a new ID, without a restart.
-+        listedDevices[0] = AudioInputDevice(deviceID: newDeviceID, name: "Wave XLR", uid: "wave-xlr")
-+        service.handleDeviceChange()
-+
-+        XCTAssertEqual(service.inputDevices.first?.deviceID, newDeviceID)
-+        XCTAssertNotEqual(service.inputDevices.first?.compatibility, .incompatible(.engineStartFailed))
-+    }
-+
-+    func testStartFailureUnderReplacedDeviceIDDoesNotMarkTheDevice() {
-+        let staleDeviceID = AudioDeviceID(406)
-+        let currentDeviceID = AudioDeviceID(142)
-+        var listedDevices = [AudioInputDevice(deviceID: staleDeviceID, name: "Wave XLR", uid: "wave-xlr")]
-+        let service = AudioDeviceService(
-+            initialInputDevices: listedDevices,
-+            monitorDeviceChanges: false,
-+            probeCompatibilities: false,
-+            transportResolver: FakeAudioDeviceTransportResolver(
-+                transports: [
-+                    staleDeviceID: kAudioDeviceTransportTypeUSB,
-+                    currentDeviceID: kAudioDeviceTransportTypeUSB
-+                ]
-+            ),
-+            defaultInputDeviceController: FakeAudioInputDeviceDefaultController(defaultInputDeviceID: nil)
-+        )
-+        service.inputDeviceListOverride = { listedDevices }
-+        service.audioDeviceIDResolverOverride = { uid in listedDevices.first { $0.uid == uid }?.deviceID }
-+        service.replaceInputDevicePriorityList([AudioInputDeviceP
+ }
+ 
+ @MainActor
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2112** (2026-12-05): (bug) Wait for a reloading model before the transcription deadline starts (@SeoFood)
-- **PR #2109** (2026-12-05): (bug) Restore the clipboard 900 ms after a terminal paste instead of 900 ms after its verification (@SeoFood)
-- **PR #2107** (2026-12-04): (feature) Add Qwen4 35B-A3B to the llama.cpp plugin (@SeoFood)
-- **PR #2105** (2026-12-04): (bug) Show the auto-stop countdown in the chosen indicator instead of a bottom overlay (@SeoFood)
-- **PR #2104** (2026-12-04): (feature) Show the Recorder's Stop button for the whole recording (@SeoFood)
-- **PR #2099** (2026-12-04): (bug) Let a dictation fall back after a stalled LLM request times out instead of sending it again (@assanskiy)
+- **PR #2150** (2026-12-08): (bug) Keep the comma before a hyphenated initial that starts a sentence (@SeoFood)
+- **PR #2149** (2026-12-08): (chore) Add the dictation after a meeting fix to the 1.9.0 RC1 notes (@SeoFood)
+- **PR #2148** (2026-12-08): (feature) Remove the comma between a greeting and a name in dictation (@SeoFood)
+- **PR #2147** (2026-12-08): (bug) Let a dictation go first while the Recorder transcribes a meeting on the same local engine (@SeoFood)
+- **PR #2146** (2026-12-08): (bug) Run OpenAI prompts on GPT-6 models (@SeoFood)
+- **PR #2143** (2026-12-08): (chore) Add spoken email addresses to the 1.9.0 RC1 notes (@SeoFood)
 
 ---
 
@@ -3196,34 +2724,39 @@ Right after a restart CoreAudio can list no devices, so
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. (bug) Restart the Recorder microphone when it freezes or stops mid-recording
+## X. (bug) Run OpenAI prompts on GPT-6 models
 
 **RULE**:
-When implementing operations in `TypeWhisper.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Localizable.xcstrings`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ff68479`: (bug) Restart the Recorder microphone when it freezes or stops mid-recording. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `85c75159`: (bug) Run OpenAI prompts on GPT-6 models. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisper.xcodeproj/project.pbxproj`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Localizable.xcstrings`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-		4212C7A7DA155D77AFA82B5D /* RecorderMicrophoneWatchdogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9F29F454C5C27E8F47FD18E /* RecorderMicrophoneWatchdogTests.swift */; };
-		D54100AAE7639F94B5DF8733 /* RecorderMicrophoneWatchdog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC0A01453559BC187745C43 /* RecorderMicrophoneWatchdog.swift */; };
-		CBC0A01453559BC187745C43 /* RecorderMicrophoneWatchdog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecorderMicrophoneWatchdog.swift; sourceTree = "<group>"; };
-		D9F29F454C5C27E8F47FD18E /* RecorderMicrophoneWatchdogTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecorderMicrophoneWatchdogTests.swift; sourceTree = "<group>"; };
+    "Custom temperature is ignored for the selected model and reasoning effort.": {
+            "value": "La temperatura personalizada se ignora con el modelo y el esfuerzo de razonamiento seleccionados."
+            "value": "選択したモデルと思考負荷では、カスタム温度は無視されます。"
+            "value": "Die benutzerdefinierte Temperatur wird für das gewählte Modell und den gewählten Denkaufwand ignoriert."
+            "value": "所选的模型和推理力度不使用自定义温度。"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "Custom temperature is ignored for the selected GPT-5 reasoning configuration.": {
+            "value": "La temperatura personalizada se ignora con la configuración de razonamiento de GPT-5 seleccionada."
+            "value": "選択したGPT-5の推論設定では、カスタム温度は無視されます。"
+            "value": "Die benutzerdefinierte Temperatur wird für die gewählte GPT-5-Denkkonfiguration ignoriert."
+            "value": "所选的 GPT-5 推理配置不使用自定义温度。"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ff68479` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `85c75159` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

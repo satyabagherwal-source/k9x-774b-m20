@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T01:08:08.154Z",
+  "last_updated": "2026-12-09T01:18:42.492Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,14 +3678,14 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-VZAH",
+      "id": "CD-W7GC",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "yvgude-lean-ctx-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VZAH-empirical-invariant-guard-in-changelog-md.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-08",
+      "source_repo": "rqlite/rqlite",
+      "source_commit": "6b97a981",
+      "staged_file": "11_INBOX/candidate-directives/CD-W7GC-empirical-invariant-guard-in-changelog-md.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
       "domain_letter": "D"
     },
     {
@@ -124735,6 +124735,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-WAHU",
+      "directive_title": "Fix cmp typo in `impl TotalOrd` for `Option<T>`",
+      "source_repo": "pola-rs-polars-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WAHU-fix-cmp-typo-in-impl-totalord-for-option-t.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-WBW7",
+      "directive_title": "(bug) Run OpenAI prompts on GPT-6 models",
+      "source_repo": "typewhisper-typewhisper-mac-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WBW7-bug-run-openai-prompts-on-gpt-6-models.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-W3H8",
+      "directive_title": "bound recursion in Expand and LookupSubject",
+      "source_repo": "Permify/permify",
+      "source_commit": "19612685",
+      "staged_file": "11_INBOX/candidate-directives/CD-W3H8-bound-recursion-in-expand-and-lookupsubject.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence (LOCAL_MACHINE_PATH_DETECTED: Contains local workstation or hardcoded developer path)",
+      "date_staged": "2026-12-09",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-F346D7",
+      "directive_title": "Fix cmp typo in `impl TotalOrd` for `Option<T>`",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pola-rs-polars",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F346D7-fix-cmp-typo-in-impl-totalord-for-option.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-904309",
+      "directive_title": "(bug) Run OpenAI prompts on GPT-6 models",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "typewhisper-typewhisper-mac",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-904309--bug-run-openai-prompts-on-gpt-6-models.md",
+      "staged_date": "2026-12-09"
     }
   ]
 }

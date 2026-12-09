@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T01:07:59.682Z",
+  "last_updated": "2026-12-09T01:18:36.429Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4161,14 +4161,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-permify-permify",
-      "content_hash": "16129d411d857e6ad120ed3090e2be0c95ba5bb9172f58f4e6fd2eb02ff152f9",
-      "verified_at": "2026-12-04T01:18:23.543Z",
+      "content_hash": "ec83b1abb126eb93bf0e372131aa819ab34e74037ea1e2ed673590198f6255ff",
+      "verified_at": "2026-12-09T01:18:31.250Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T01:18:23.543Z"
+      "last_updated": "2026-12-09T01:18:31.250Z"
     },
     "rustls/rustls": {
       "repository": "rustls/rustls",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "957693829c5d6ec59f8b31771a8522aba657f2c19998af17130b5b7893220717",
-      "verified_at": "2026-12-07T23:43:10.693Z",
+      "content_hash": "141253f51490cef28d54650558f9aaf6af1698e34790d80b4411badf608a53e6",
+      "verified_at": "2026-12-09T01:18:36.428Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T23:43:10.693Z"
+      "last_updated": "2026-12-09T01:18:36.428Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -11661,14 +11661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pola-rs-polars",
-      "content_hash": "b192a45ebf77e58b68e72d1d82f4826ff6435037f9d579a40e98101e9030870b",
-      "verified_at": "2026-12-07T12:03:17.967Z",
+      "content_hash": "272075058d669177fa2457f825b247539742658315b94fa58a230537547dea1a",
+      "verified_at": "2026-12-09T01:18:24.278Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T12:03:17.967Z"
+      "last_updated": "2026-12-09T01:18:24.278Z"
     },
     "mrkai77/Loop": {
       "repository": "mrkai77/Loop",
@@ -15201,14 +15201,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-typewhisper-typewhisper-mac",
-      "content_hash": "71a4462bb8667b8a607e614f68985783630c0e182d43024ae2a5f6fc8cef0380",
-      "verified_at": "2026-12-06T00:14:13.369Z",
+      "content_hash": "ec65d16c3ef3ea2c654097eaf9cfa826554790c93343f951ac503870fded4aed",
+      "verified_at": "2026-12-09T01:18:29.191Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T00:14:13.369Z"
+      "last_updated": "2026-12-09T01:18:29.191Z"
     },
     "vitest-dev/vitest": {
       "repository": "vitest-dev/vitest",
@@ -18621,14 +18621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zyphra-zonos3-mini",
-      "content_hash": "ac638935539779571ae03e08ffdd88fce47d97ee4c7265c45588e4d0bd703b6c",
-      "verified_at": "2026-12-04T08:26:35.461Z",
+      "content_hash": "7467e3832b99b8917dd4cd48b352005164886c2bff2c87c4f8903b997124bd26",
+      "verified_at": "2026-12-09T01:18:22.326Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T08:26:35.461Z"
+      "last_updated": "2026-12-09T01:18:22.326Z"
     },
     "unovue/reka-ui": {
       "repository": "unovue/reka-ui",

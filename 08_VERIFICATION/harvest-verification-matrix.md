@@ -17308,3 +17308,8 @@
 | `CYCLE-20261209-IBPL` | `2026-12-09T01:07:49.065Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13014` | Yes (`b70d55b7...`) |
 | `CYCLE-20261209-IIC9` | `2026-12-09T01:07:57.657Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13015` | Yes (`a87dbcac...`) |
 | `CYCLE-20261209-IJW3` | `2026-12-09T01:07:59.667Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13016` | Yes (`5c9ccad7...`) |
+| `CYCLE-20261209-VWBS` | `2026-12-09T01:18:22.312Z` | `Zyphra/ZONOS3-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md` | Yes (`7467e383...`) |
+| `CYCLE-20261209-VXU0` | `2026-12-09T01:18:24.264Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13017` | Yes (`27207505...`) |
+| `CYCLE-20261209-W1MH` | `2026-12-09T01:18:29.177Z` | `TypeWhisper/typewhisper-mac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13018` | Yes (`ec65d16c...`) |
+| `CYCLE-20261209-W37N` | `2026-12-09T01:18:31.235Z` | `Permify/permify` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13019` | Yes (`ec83b1ab...`) |
+| `CYCLE-20261209-W77I` | `2026-12-09T01:18:36.414Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`141253f5...`) |

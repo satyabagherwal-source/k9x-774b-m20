@@ -2683,10 +2683,10 @@
     "repository": "Permify/permify",
     "platform": "github",
     "sourceUrl": "https://github.com/Permify/permify",
-    "sourceVersion": "27b5f792",
+    "sourceVersion": "19612685",
     "license": "AGPL-3.0",
-    "contentHash": "16129d411d857e6ad120ed3090e2be0c95ba5bb9172f58f4e6fd2eb02ff152f9",
-    "lastHarvestedAt": "2026-12-04T01:18:23.535Z",
+    "contentHash": "ec83b1abb126eb93bf0e372131aa819ab34e74037ea1e2ed673590198f6255ff",
+    "lastHarvestedAt": "2026-12-09T01:18:31.241Z",
     "learningId": "learn-github-permify-permify"
   },
   "rustls-rustls": {
@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "070160c7",
+    "sourceVersion": "6b97a981",
     "license": "MIT",
-    "contentHash": "957693829c5d6ec59f8b31771a8522aba657f2c19998af17130b5b7893220717",
-    "lastHarvestedAt": "2026-12-07T23:43:10.686Z",
+    "contentHash": "141253f51490cef28d54650558f9aaf6af1698e34790d80b4411badf608a53e6",
+    "lastHarvestedAt": "2026-12-09T01:18:36.419Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "0606143a",
+    "sourceVersion": "85ea93a8",
     "license": "MIT",
-    "contentHash": "b192a45ebf77e58b68e72d1d82f4826ff6435037f9d579a40e98101e9030870b",
-    "lastHarvestedAt": "2026-12-07T12:03:17.955Z",
+    "contentHash": "272075058d669177fa2457f825b247539742658315b94fa58a230537547dea1a",
+    "lastHarvestedAt": "2026-12-09T01:18:24.270Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {
@@ -10103,10 +10103,10 @@
     "repository": "TypeWhisper/typewhisper-mac",
     "platform": "github",
     "sourceUrl": "https://github.com/TypeWhisper/typewhisper-mac",
-    "sourceVersion": "a3afa010",
+    "sourceVersion": "913aec00",
     "license": "GPL-3.0",
-    "contentHash": "71a4462bb8667b8a607e614f68985783630c0e182d43024ae2a5f6fc8cef0380",
-    "lastHarvestedAt": "2026-12-06T00:14:13.360Z",
+    "contentHash": "ec65d16c3ef3ea2c654097eaf9cfa826554790c93343f951ac503870fded4aed",
+    "lastHarvestedAt": "2026-12-09T01:18:29.182Z",
     "learningId": "learn-github-typewhisper-typewhisper-mac"
   },
   "vitest-dev-vitest": {
@@ -12375,8 +12375,8 @@
     "sourceUrl": "https://huggingface.co/Zyphra/ZONOS3-Mini",
     "sourceVersion": "hf-zyphra-zonos3-mini",
     "license": "Open-Source",
-    "contentHash": "ac638935539779571ae03e08ffdd88fce47d97ee4c7265c45588e4d0bd703b6c",
-    "lastHarvestedAt": "2026-12-04T08:26:35.453Z",
+    "contentHash": "7467e3832b99b8917dd4cd48b352005164886c2bff2c87c4f8903b997124bd26",
+    "lastHarvestedAt": "2026-12-09T01:18:22.317Z",
     "learningId": "learn-huggingface-zyphra-zonos3-mini"
   },
   "unovue-reka-ui": {

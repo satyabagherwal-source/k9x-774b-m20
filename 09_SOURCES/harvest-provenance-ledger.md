@@ -17341,3 +17341,8 @@ Every entry in this ledger must capture:
 | `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `bb710c9b` | Multi-dimensional audit evidence | 2026-12-09T01:07:49.070Z |
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `0c37a4fb` | Multi-dimensional audit evidence | 2026-12-09T01:07:57.662Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `3f13cf79` | Multi-dimensional audit evidence | 2026-12-09T01:07:59.672Z |
+| `learn-huggingface-zyphra-zonos3-mini` | `https://huggingface.co/Zyphra/ZONOS3-Mini` | `hf-zyphra-` | Multi-dimensional audit evidence | 2026-12-09T01:18:22.317Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `85ea93a8` | Multi-dimensional audit evidence | 2026-12-09T01:18:24.270Z |
+| `learn-github-typewhisper-typewhisper-mac` | `https://github.com/TypeWhisper/typewhisper-mac` | `913aec00` | Multi-dimensional audit evidence | 2026-12-09T01:18:29.182Z |
+| `learn-github-permify-permify` | `https://github.com/Permify/permify` | `19612685` | Multi-dimensional audit evidence | 2026-12-09T01:18:31.241Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `6b97a981` | Multi-dimensional audit evidence | 2026-12-09T01:18:36.419Z |

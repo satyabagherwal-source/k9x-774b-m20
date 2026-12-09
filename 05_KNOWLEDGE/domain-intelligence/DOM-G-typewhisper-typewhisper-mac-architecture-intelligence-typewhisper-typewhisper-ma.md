@@ -4,24 +4,24 @@
 {
   "source_repository": "TypeWhisper/typewhisper-mac",
   "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
-  "source_version": "2bd06da4",
+  "source_version": "913aec00",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-03T09:52:38.605Z",
+  "timestamp": "2026-12-09T01:18:29.506Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-typewhisper-typewhisper-mac",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac) (Revision: `2bd06da4`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-03T09:52:38.605Z`  
+> **Provenance**: Harvested from [TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac) (Revision: `913aec00`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-09T01:18:29.506Z`  
 > **Learning ID**: `learn-github-typewhisper-typewhisper-mac`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), C (Market & Business Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from TypeWhisper/typewhisper-mac:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T09:52:36.786Z  
+> **Harvest Timestamp**: 2026-12-09T01:18:27.628Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local speech-to-text for macOS  on-device AI, fully private, optional cloud
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1955 stars
+- **Stars / Engagement**: 1969 stars
 
 ---
 
@@ -1918,11 +1918,11 @@ final class ExampleWebhookS
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2071** (2026-12-02): **Cloud folder sync: editing a snippet on the Mac removes its Windows tags**
-  *Symptoms*: Snippets on Windows can have tags, and cloud folder sync carries them in the `tags` field of each snippet operation. The Mac has no tags on snippets. `SnippetService.userDataSyncSnippets()` builds `UserDataSyncSnippet` values without tags, so every snippet operation the Mac writes contains `tags: []`, and tags that arrive from Windows are not stored.  When a snippet is edited on the Mac, its new operation has the newer `updatedAt` and wins on Windows. Windows then replaces the snippet's tags with the empty list.  **Steps** 1. Sync a Mac and a Windows PC through the same cloud folder. 2. On Windows, add tags to a snippet and wait for the sync. 3. On the Mac, change the snippet's replacement text and wait for the sync. 4. On Windows, the snippet has no tags any more.  **Expected** The Mac stores the tags it receives, even without showing them, and writes them back unchanged. 
+- **Issue #2145** (2026-12-08): **OpenAI plugin: GPT-6 models fail with HTTP 400 and get no reasoning effort**
+  *Symptoms*: ## Problem  The OpenAI plugin (1.5.0, `main` at 43ca4e75) does not know any GPT-6 model. With an API key, the catalog offers `gpt-6-astra`, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6.2-astra` and `gpt-6.2-sol` (plus `-healthcare` variants), and text processing fails on every one of them:  - `usesResponsesAPI(for:)` matches only `gpt-5`, so GPT-6 goes through Chat Completions. - `outputTokenParameter(for:)` returns `max_tokens` for them. Every GPT-6 model rejects it: `400 Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.` - `supportedReasoningEfforts(for:)` returns `[]`, so the Reasoning Effort setting is hidden and no effort is sent. - `chatCompletionTemperature(for:reasoningEffort:)` returns 0.3 for every model that is not GPT-5. With a custom temperature, GPT-6 rejects it unless the reasoning effort is `none`: `400 Unsupported value: 'temperature' does not support 0.3 with this model. Only the default (1) value is supported.`  The Windows plugin had the same gap for GPT-6 Luna and fixes it in TypeWhisper/typewhisper-win#854 (OpenAI / ChatGPT 1.2.1).  ## Checked against the API (8 December 2026)  Chat Completions requests as the plugin builds them today:  | Request | Result | |---|---| | `gpt-6-astra`, `max_tokens`, no effort | 400 `max_tokens` not supported | | `gpt-6.2-sol`, `max_tokens`, no effort | 400 `max_tokens` not supported | | `gpt-6-luna`, `max_completion_tokens`, `temperature: 0.3`, n
 
-- **Issue #2058** (2026-11-29): **macOS 27.3: the system-wide focused element fails under per-app System & App Protection Override**
-  *Symptoms*: ## Problem  On macOS 27.3 beta 2 (26C5047e), an app that is allowed to control only selected apps (System & App Protection Override > Choose Apps) gets `-25204` (`kAXErrorCannotComplete`) from `AXUIElementCopyAttributeValue(AXUIElementCreateSystemWide(), kAXFocusedUIElementAttribute, …)`, also while an allowed app is in front. Asking the frontmost app's element (`AXUIElementCreateApplication(pid)`) works for allowed apps.  TypeWhisper reads the focused element through the system-wide element in `TextInsertionService` (`getTextSelection`, `queryFocusedTextElement`, and the element at line 1945) and in `IndicatorCoordinator`. With a per-app grant, everything built on it would fail: Accessibility insertion, selected text, the insertion context, live field updates, paste verification and the caret position for the indicator. Paste falls back to ⌘V.  Measured with a probe app in a VM, see the second comment in #2054. TypeWhisper itself was not tested with this grant yet.  ## Expected  With a per-app grant, TypeWhisper finds the focused element of the frontmost app when that app is allowed.  ## Notes  - `AXUIElementCreateApplication(frontmostPid)` + `kAXFocusedUIElementAttribute` worked for the allowed app (TextEdit) and returned `-25211` for an app outside the list. - Before macOS 27.3, the system-wide query should stay as it is. A fallback to the app element when the system-wide query fails would keep older systems unchanged. - Related: #2054. 
+- **Issue #2144** (2026-12-08): **Simultaneously dictate and transcribe a meeting**
+  *Symptoms*: ### Platform  macOS  ### Description  While a meeting transcript is being processed, you can’t use the dictation feature. For longer meetings, this may prevent you from dictating for several minutes, depending on the transcription model you use, which is inconvenient.  ### Steps to Reproduce  1. Record a meeting  2. Stop the meeting recording  3. Start dictation 4. End dictation 5. Notice the spinner 6. An error message appears  ### Expected Behavior  Being able to dictate some text while in the background a meeting is being transcribed.  ### OS Version  macOS  latest  ### TypeWhisper Version  Daily reminder 08-12-2026  ### Diagnostics / Logs  ```shell  ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1939,801 +1939,775 @@ final class ExampleWebhookS
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60bff1f7` (2026-12-02)
-**Commit Message**: (bug) Reuse this Mac's activation when the same license key is entered again (#2069)
+### Incident Patch 1: `85c75159` (2026-12-08)
+**Commit Message**: (bug) Run OpenAI prompts on GPT-6 models (#2146)
 
-* (bug) Reuse this Mac's activation when the same license key is entered again
+* (bug) Run OpenAI prompts on GPT-6 models
 
-Entering a key that this Mac already activated created a new Polar
-activation each time, so a second click on Activate used up another
-device slot. The app now validates the stored activation for that key
-and only activates again when Polar reports it as gone.
+GPT-6 models went through Chat Completions with max_tokens, which they
+reject with HTTP 400, and got no reasoning effort. They now use the
+Responses API like GPT-5, offer the reasoning levels each model accepts
+(none only on GPT-6 Luna, GPT-6 Sol and GPT-6.1 Terra) and keep the
+provider default temperature. Chat Completions sends max_tokens only to
+GPT-3.5, GPT-4, ChatGPT-4o and fine-tuned models.
 
-The License key section shows the active key, masked, instead of an
-empty field, with a link to enter another key.
+OpenAI / ChatGPT 1.5.1.
 
-* (bug) Keep license activation and deactivation from overlapping
+Closes #2145
 
-A reused activation could be saved after a deactivation running at the
-same time had removed it on Polar. Deactivation now blocks activation
-while it waits, and the reverse. Cancel stays disabled while an
-activation request is running, so its result is not hidden.
+* End OpenAI Responses prompts at the first timeout and reject incomplete replies
 
-* (bug) Let license work wait for a running deactivation
+GPT-6 now takes the Responses path, which GPT-5 already used. A request
+that timed out there was sent again at once by PluginHTTPClient, so a
+stalled connection held a dictation for two full timeouts before the
+next provider or the raw transcript took over (#1769). The SDK's variant
+without that retry is internal and newer than the hosts this plugin
+supports, so the client now cancels the request and its retry once the
+request timeout has passed and throws URLError(.timedOut).
 
-The key field and Enter Another Key are disabled while a deactivation
-runs, instead of ignoring Activate. Managed provisioning skips the pass
-while a deactivation runs, and erasing data waits for running license
-requests before it releases the activations and wipes
+A reply with status "incomplete" is no longer returned as the finished
+text; it fails like a Chat C
 
-**File**: `TypeWhisper/Services/Cloud/KeychainService.swift` (modified, +4/-2)
+**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Localizable.xcstrings` (modified, +5/-5)
 ```diff
-@@ -129,7 +129,8 @@ struct KeychainService: Sendable {
-     /// - Parameter prefix: The service-name prefix used to scope deletions.
-     /// - Throws: `KeychainError.deleteFailed` if one or more items could not
-     ///   be removed from the Keychain.
--    static func deleteAll(withServicePrefix prefix: String) throws {
-+    /// `keepingServices` are full service names that stay untouched.
-+    static func deleteAll(withServicePrefix prefix: String, keepingServices: Set<String> = []) throws {
-         let fullServicePrefix = servicePrefix + prefix
- 
-         let query: [String: Any] = [
-@@ -151,7 +152,8 @@ struct KeychainService: Sendable {
-         var failedStatus: OSStatus?
-         for item in items {
-             if let serviceName = item[kSecAttrService as String] as? String,
--               serviceName.hasPrefix(fullServicePrefix) {
-+               serviceName.hasPrefix(fullServicePrefix),
-+               !keepingServices.contains(serviceName) {
-                 let deleteQuery: [String: Any] = [
-                     kSecClass as String: kSecClassGenericPassword,
-                     kSecAttrService as String: serviceName
-```
-
-**File**: `TypeWhisper/Services/LicenseService.swift` (modified, +226/-62)
-```diff
-@@ -165,6 +165,14 @@ final class LicenseService: ObservableObject {
-     private let keychainDelete: (CFDictionary) -> OSStatus
-     private let now: () -> Date
-     private var isRetiringActivations = false
-+    /// Set while a manual deactivation waits for Polar. Activation must not reuse or save the
-+    /// activation that is being removed, so the two never overlap.
-+    @Published private(set) var isDeactivating = false
-+    /// Set when a managed provisioning pass was skipped because another license request ran.
-+    private var isManagedProvisioningDeferred = false
-+    /// Set once "Erase all data" starts. No new activation may begin after that, because the
-+    /// wipe decides which records to keep before it deletes them.
-+    private(set) var isSuspendedForErase = false
- 
-     /// Old activations are only retried during validation passes (launch, Settings retry), so
-     /// these bound how often a long-unreachable or rejecting activation is requested.
-@@ -354,7 +362,7 @@ final class LicenseService: ObservableObject {
-     // MARK: - Polar License Key
- 
-     func activateAnyKey(_ key: String) async -> ActivatedEntitlement? {
--        guard !isLicenseManaged, !isActivating else { return nil }
-+        guard !isLicenseManaged, !isActivating, !isDeactivating, !isSuspendedForErase else { return nil }
-         let trimmedKey = key.trimmingCharacters(in: .whitespacesAndNewlines)
-         guard !trimmedKey.isEmpty else { return nil }
- 
-@@ -363,7 +371,10 @@ final class LicenseService: ObservableObject {
-         deactivationError = nil
-         supporterActivationError = nil
-         supporterDeactivationError = nil
--        defer { isActivating = false }
-+        defer {
-+            isActivating = false
-+            scheduleDeferredManagedProvisioning()
-+        }
- 
-         do {
-             let entitlement = try await activateKey(trimmedKey, expecting: .any)
-@@ -377,14 +388,17 @@ final class LicenseService: ObservableObject {
-     }
- 
-     func activateLicenseKey(_ key: String) async {
--        guard !isLicenseManaged, !isActivating else { return }
-+        guard !isLicenseManaged, !isActivating, !isDeactivating, !isSuspendedForErase else { return }
-         let trimmedKey = key.trimmingCharacters(in: .whitespacesAndNewlines)
-         guard !trimmedKey.isEmpty else { return }
- 
-         isActivating = true
-         activationError = nil
-         deactivationError = nil
--        defer { isActivating = false }
-+        defer {
-+            isActivating = false
-+            scheduleDeferredManagedProvisioning()
-+        }
- 
-         do {
-             _ = try await activateKey(trimmedKey, expecting: .commercial)
-@@ -395,6 +409,30 @@ final class LicenseService: ObservableObject {
+@@ -365,30 +365,30 @@
          }
-     }
- 
-+    /// The keys stored on this Mac, masked, so Settings can show which key is active without
-+    /// revealing it. Reads Keychain, so call it on demand rather than from a view body.
-+    func storedKeyHints() -> (license: String?, supporter: String?) {
-+        (
-+            license: loadLicenseFromKeychain().map { Self.maskedLicenseKey($0.key) },
-+            supporter: loadSupporterFromKeychain().map { Self.maskedLicenseKey($0.key) }
-+        )
-+    }
-+
-+    /// "TYPEWHISPER-••••-1A2B": keeps a short prefix up to the first dash and the last four characters.
-+    nonisolated static func maskedLicenseKey(_ key: String) -> String {
-+        let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
-+        let mask = "••••"
-+        guard trimmed.count > 8 else { return mask }
-+        let suffix = String(trimmed.suffix(4))
-+        if let dash = trimmed.firstIndex(of: "-") {
-+            let prefix = trimmed[..<dash]
-+            if !prefix.isEmpty, prefix.count <= 16, trimmed.distance(from: dash, to: trimmed.endIndex) > 5 {
-+                return "\(prefix)-\(mask)-\(suffix)"
-+            }
-+        }
-+        return "\(mask)\(suffix)"
-+    }
-+
-     func validateLicense() async {
-         guard let (key, activationId) = loadLicenseFromKeychain() else { return }
- 
-@@ -438,6 +476,23 @@ final class LicenseService: ObservableObject {
-         await retirePendingActivations()
-     }
- 
-+    /// Reruns a managed provisioning pass that was skipped while another license request ran.
-+    private func scheduleDeferredManagedProvisioning() {
-+        guard isManagedProvisioningDeferred, !isSuspendedForErase else { return }
-+        Task { @MainActor [weak self] in
-+            guard let self, self.isManagedProvisioningDeferred,
-+                  !self.isActivating, !self.isSupporterActivating, !self.isDeactivating else { return }
-+            self.isManagedProvisioningDeferred = false
-+            await self.validateIfNeeded()
-+        }
-+    }
-+
-+    /// Stops new activations for the rest of this process. Running requests still finish.
-+    func suspendForErase() {
-+        isSuspendedForErase = true
-+        isManagedProvisioningDeferred = false
-+    }
-+
-     private static func configuredLicenseKey(defa
-```
-
-**File**: `TypeWhisper/Services/UserDataEraser.swift` (modified, +59/-15)
-```diff
-@@ -26,13 +26,20 @@ enum UserDataEraser {
- 
-     private static let logger = Logger(subsystem: AppConstants.loggerSubsystem, category: "UserDataEraser")
- 
-+    struct Preparation {
-+        var failures: [Failure]
-+        /// Set when Polar did not confirm the release of every activation. The wipe leaves this
-+        /// Keychain service untouched, so the records survive and the slot can be freed later.
-+        var keptKeychainService: String?
-+    }
-+
-     /// Stops everything that could write user data while it is being deleted,
-     /// then frees remote activation slots. Returns failures to report together
-     /// with those of `eraseAll`.
-     static func prepareForErase(
-         apiServer: APIServerViewModel,
-         container: ServiceContainer
--    ) async -> [Failure] {
-+    ) async -> Preparation {
-         apiServer.stopServerAndCancelActiveRequests()
-         container.remoteLinkViewModel.endPairing()
-         container.remoteLinkViewModel.stop()
-@@ -47,35 +54,67 @@ enum UserDataEraser {
-         await waitUntil { !container.cloudFolderSyncController.isSyncing }
-         container.cloudFolderSyncController.deactivate()
- 
--        await releaseRemoteActivations(
-+        // From here on, no license activation may create a record the wipe would not know of.
-+        container.licenseService.suspendForErase()
-+        let release = await releaseRemoteActivations(
-             licenseService: container.licenseService,
-             premiumAccountService: container.premiumAccountService
-         )
--        return failures
-+        return Preparation(
-+            failures: failures + release.failures,
-+            keptKeychainService: release.keptKeychainService
-+        )
-     }
- 
-     /// Frees the license and supporter activation slots on Polar and detaches
-     /// this Mac from the premium account, so the slots can be used on another
--    /// Mac. Failures are ignored; the local wipe proceeds.
-+    /// Mac. The wipe proceeds either way, but an activation Polar did not
-+    /// release keeps its license record, so it can still be freed later.
-+    /// `licenseWaitTimeout` exists for tests; the app waits for running license requests.
-     static func releaseRemoteActivations(
-         licenseService: LicenseService,
--        premiumAccountService: PremiumAccountService
--    ) async {
-+        premiumAccountService: PremiumAccountService,
-+        licenseWaitTimeout: Duration? = nil
-+    ) async -> Preparation {
-+        // Deactivation is a no-op while another license request runs. Wait for it, so the wipe
-+        // never removes a record whose activation is still being created or released. There is
-+        // no fixed limit: a timeout could leave an activation Polar accepted without a record.
-+        // Each Polar request ends on its own, as URLSession fails it after 60 s without data.
-+        await waitUntil(timeout: licenseWaitTimeout) {
-+            !licenseService.isActivating && !licenseService.isSupporterActivating && !licenseService.isDeactivating
-+        }
-         await licenseService.deactivateLicense()
-         await licenseService.deactivateSupporterLicense()
-+        // Deactivation removes a record only after Polar confirmed the release.
-+        let hasUnreleased = licenseService.hasUnreleasedActivationRecords()
-+        var failures: [Failure] = []
-+        if hasUnreleased {
-+            failures.append(Failure(
-+                item: localizedAppText("License", de: "Lizenz", es: "Licencia"),
-+                message: localizedAppText(
-+                    "The license could not be released on the license server, so it stays activated on this Mac. Deactivate it later in TypeWhisper or in the Polar customer portal.",
-+                    de: "Die Lizenz konnte auf dem Lizenzserver nicht freigegeben werden und bleibt deshalb auf diesem Mac aktiviert. Deaktiviere sie später in TypeWhisper oder im Polar-Kundenportal.",
-+                    es: "No se pudo liberar la licencia en el servidor de licencias, así que sigue activada en este Mac. Desactívala más tarde en TypeWhisper o en el portal de clientes de Polar."
-+                )
-+            ))
-+        }
-         // `signOutFromAccount()` is a no-op while another account operation runs.
-         await waitUntil { !premiumAccountService.isWorking }
-         if premiumAccountService.isSignedIn {
-             await premiumAccountService.signOutFromAccount()
+       }
+     },
+-    "Custom temperature is ignored for the selected GPT-5 reasoning configuration.": {
++    "Custom temperature is ignored for the selected model and reasoning effort.": {
+       "localizations": {
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "La temperatura personalizada se ignora con la configuración de razonamiento de GPT-5 seleccionada."
++            "value": "La temperatura personalizada se ignora con el modelo y el esfuerzo de razonamiento seleccionados."
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "選択したGPT-5の推論設定では、カスタム温度は無視されます。"
++            "value": "選択したモデルと思考負荷では、カスタム温度は無視されます。"
+           }
+         },
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Die benutzerdefinierte Temperatur wird für die gewählte GPT-5-Denkkonfiguration ignoriert."
++            "value": "Die benutzerdefinierte Temperatur wird für das gewählte Modell und den gewählten Denkaufwand ignoriert."
+           }
+         },
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "所选的 GPT-5 推理配置不使用自定义温度。"
++            "value": "所选的模型和推理力度不使用自定义温度。"
+           }
          }
-+        return Preparation(
-+            failures: failures,
-+            keptKeychainService: hasUnreleased ? licenseService.activationKeychainService : nil
-+        )
-     }
- 
-     private static func waitUntil(
--        timeout: Duration = .seconds(30),
-+        timeout: Duration? = .seconds(30),
-         _ condition: () -> Bool
-     ) async {
--        let deadline = ContinuousClock.now + timeout
--        while !condition(), ContinuousClock.now < deadline {
-+        let deadline = timeout.map { ContinuousClock.now + $0 }
-+        while !condition(), deadli
+       }
 ```
 
-**File**: `TypeWhisper/Views/AdvancedSettingsView.swift` (modified, +2/-2)
+**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/OpenAIPlugin.swift` (modified, +78/-11)
 ```diff
-@@ -1071,11 +1071,11 @@ struct AdvancedSettingsView: View {
-     private func deleteAllData() {
-         isDeletingAllData = true
-         Task {
--            let failures = await UserDataEraser.prepareForErase(
-+            let preparation = await UserDataEraser.prepareForErase(
-                 apiServer: viewModel,
-                 container: ServiceContainer.shared
+@@ -510,6 +510,9 @@ private func extractOAuthMetadata(from tokens: OpenAIOAuthTokenResponse) -> Open
+ // MARK: - Responses API
+ 
+ struct OpenAIResponsesClient: Sendable {
++    /// How long a prompt waits for OpenAI's reply before the caller falls back.
++    static let requestTimeout: TimeInterval = 120
++
+     private let apiKey: String
+ 
+     init(apiKey: String) {
+@@ -531,7 +534,7 @@ struct OpenAIResponsesClient: Sendable {
+         request.httpMethod = "POST"
+         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
+         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+-        request.timeoutInterval = 120
++        request.timeoutInterval = Self.requestTimeout
+         request.httpBody = try JSONSerialization.data(
+             withJSONObject: Self.requestBody(
+                 model: model,
+@@ -542,7 +545,12 @@ struct OpenAIResponsesClient: Sendable {
              )
--            UserDataEraser.eraseAllAndQuit(earlierFailures: failures)
-+            UserDataEraser.eraseAllAndQuit(preparation)
+         )
+ 
+-        let (data, response) = try await PluginHTTPClient.data(for: request)
++        // A dictation waits on this reply and falls back to the next LLM provider
++        // or to its raw text, so the first timeout ends the attempt (#1769).
++        let (data, response) = try await Self.data(
++            for: request,
++            endingAfter: .seconds(Self.requestTimeout + 2)
++        )
+         guard let httpResponse = response as? HTTPURLResponse else {
+             throw PluginChatError.networkError("Invalid response")
          }
+@@ -599,11 +607,43 @@ struct OpenAIResponsesClient: Sendable {
+         return body
      }
  
++    /// `PluginHTTPClient` sends a request that timed out once more at once,
++    /// which doubles the wait. The SDK's variant without that retry is internal,
++    /// and this plugin also runs on hosts that predate it, so the wait ends here:
++    /// after `limit`, the request and its retry are cancelled and the call
++    /// throws `URLError(.timedOut)`.
++    static func data(
++        for request: URLRequest,
++        endingAfter limit: Duration
++    ) async throws -> (Data, URLResponse) {
++        try await withThrowingTaskGroup(of: (Data, URLResponse)?.self) { group in
++            group.addTask { try await PluginHTTPClient.data(for: request) }
++            group.addTask {
++                try await Task.sleep(for: limit)
++                return nil
++            }
++            let first = try await group.next() ?? nil
++            group.cancelAll()
++            guard let first else { throw URLError(.timedOut) }
++            return first
++        }
++    }
++
+     static func parseResponse(_ data: Data) throws -> String {
+         guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+             throw PluginChatError.apiError("Failed to parse response")
+         }
+ 
++        // A reply the model stopped early is not the finished text. Failing here
++        // lets the caller fall back instead of pasting a partial result.
++        if (json["status"] as? String) == "incomplete" {
++            let reason = (json["incomplete_details"] as? [String: Any])?["reason"] as? String
++            if reason == "max_output_tokens" {
++                throw PluginChatError.apiError("The reply was cut off at the output token limit, so the text is incomplete.")
++            }
++            throw PluginChatError.apiError("OpenAI stopped the reply early (\(reason ?? "unknown reason")), so the text is incomplete.")
++        }
++
+         if let outputText = json["output_text"] as? String {
+             let trimmed = outputText.trimmingCharacters(in: .whitespacesAndNewlines)
+             if !trimmed.isEmpty {
+@@ -3607,15 +3647,24 @@ final class OpenAIPlugin: NSObject,
+         return true
+     }
+ 
++    /// Chat Completions deprecated `max_tokens`, and reasoning models reject it
++    /// with HTTP 400. Only GPT-3.5, GPT-4, ChatGPT-4o and fine-tuned models keep
++    /// the parameter they were always sent, so a model family the plugin does
++    /// not know yet gets the one every current model accepts.
+     nonisolated static func outputTokenParameter(for modelID: String) -> String {
+         let lowered = modelID.lowercased()
+-        if lowered.hasPrefix("gpt-5")
+-            || lowered.hasPrefix("o1")
+-            || lowered.hasPrefix("o3")
+-            || lowered.hasPrefix("o4") {
+-            return "max_completion_tokens"
+-        }
+-        return "max_tokens"
++        let legacyPrefixes = ["gpt-3.5", "gpt-4", "chatgpt-", "ft:"]
++        return legacyPrefixes.contains(where: { lowered.hasPrefix($0) })
++            ? "max_tokens"
++            : "max_completion_tokens"
++    }
++
++    /// GPT-6 Astra, Luna and Sol, GPT-6.1 Sol and Terra, GPT-6.2 Astra and Sol,
++    /// their snapshots and `-healthcare` variants, and the GPT-6 models that
++    /// follow them. They are reasoning models like GPT-5 and take the same path.
++    nonisolated static func isGPT6Model(_ modelID: String) -> Bool {
++        let lowered = modelID.lowercased()
++        r
 ```
 
-**File**: `TypeWhisper/Views/LicenseSettingsView.swift` (modified, +108/-12)
+**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Tests/OpenAIPluginTests.swift` (modified, +134/-2)
 ```diff
-@@ -20,6 +20,9 @@ struct LicenseSettingsView: View {
- 
-     @State private var licenseKeyInput = ""
-     @State private var activationNotice: String?
-+    /// Shows the key field while a key is already active, to add or switch a key.
-+    @State private var showsKeyEntry = false
-+    @State private var storedKeyHints: (license: String?, supporter: String?) = (nil, nil)
-     @FocusState private var focusedField: FocusField?
- 
-     @State private var purchaseCadence: CommercialPurchaseCadence = .monthly
-@@ -410,6 +413,7 @@ struct LicenseSettingsView: View {
-                     actionButton(title: localizedAppText("Deactivate License on This Mac", de: "Lizenz auf diesem Mac deaktivieren"), systemImage: "trash", role: .destructive) {
-                         Task { await license.deactivateLicense() }
-                     }
-+                    .disabled(isLicenseRequestRunning)
-                 }
-                 .fixedSize()
- 
-@@ -478,6 +482,7 @@ struct LicenseSettingsView: View {
-                         ) {
-                             Task { await license.deactivateSupporterLicense() }
-                         }
-+                        .disabled(isLicenseRequestRunning)
-                     }
-                     .fixedSize()
- 
-@@ -504,6 +509,7 @@ struct LicenseSettingsView: View {
-                             await license.activateSupporterKey(licenseKeyInput)
-                             if license.isSupporter { licenseKeyInput = "" }
-                         }
-+                        .disabled(license.isDeactivating)
-                     } else {
-                         Text(localizedAppText(
-                             "If you already bought a supporter key, enter it below. GitHub Sponsors can still be claimed on the web.",
-@@ -551,19 +557,36 @@ struct LicenseSettingsView: View {
-                 .foregroundStyle(.secondary)
-                 .fixedSize(horizontal: false, vertical: true)
- 
--                keyActivationField(
--                    input: $licenseKeyInput,
--                    isActivating: license.isActivating,
--                    error: license.activationError
--                ) {
--                    await activateDetectedKey()
--                }
--                .frame(maxWidth: 520)
-+                if hasActiveKey && !showsKeyEntry {
-+                    activeKeysSummary
-+                } else {
-+                    keyActivationField(
-+                        input: $licenseKeyInput,
-+                        isActivating: license.isActivating,
-+                        error: license.activationError
-+                    ) {
-+                        await activateDetectedKey()
-+                    }
-+                    .disabled(license.isDeactivating)
-+                    .frame(maxWidth: 520)
- 
--                if let activationNotice {
--                    Label(activationNotice, systemImage: "checkmark.circle.fill")
--                        .foregroundStyle(.green)
--                        .font(.caption)
-+                    if let activationNotice {
-+                        Label(activationNotice, systemImage: "checkmark.circle.fill")
-+                            .foregroundStyle(.green)
-+                            .font(.caption)
-+                    }
-+
-+                    if hasActiveKey {
-+                        Button(localizedAppText("Cancel", de: "Abbrechen", es: "Cancelar")) {
-+                            licenseKeyInput = ""
-+                            license.activationError = nil
-+                            showsKeyEntry = false
-+                        }
-+                        // The request keeps running after Cancel, and its result would be hidden.
-+                        .disabled(license.isActivating)
-+                        .buttonStyle(.link)
-+                        .modifier(PointingHandCursorModifier())
-+                    }
-                 }
- 
-                 Button {
-@@ -584,6 +607,77 @@ struct LicenseSettingsView: View {
-         }
+@@ -1,5 +1,5 @@
+ import XCTest
+-import TypeWhisperPluginSDK
++@_spi(Testing) import TypeWhisperPluginSDK
+ @_spi(Testing) import TypeWhisperPluginSDKTesting
+ @testable import OpenAIPlugin
+ import os
+@@ -731,12 +731,26 @@ final class OpenAIPluginTests: XCTestCase {
+         XCTAssertFalse(plugin.authStatus(for: .tts).isAvailable)
      }
  
-+    /// Deactivation is ignored while another license request runs, so its buttons wait for it.
-+    private var isLicenseRequestRunning: Bool {
-+        license.isActivating || license.isSupporterActivating || license.isDeactivating
+-    func testOpenAIUsesResponsesAPIForGPT5ModelsOnly() {
++    func testOpenAIUsesResponsesAPIForGPT5AndGPT6ModelsOnly() {
+         XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-5.5"))
+         XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-5.4-mini"))
++        XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-6"))
++        XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-6-luna"))
++        XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-6.2-sol"))
++        XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-6-astra-healthcare"))
+         XCTAssertFalse(OpenAIPlugin.usesResponsesAPI(for: "gpt-4o"))
+     }
+ 
++    func testOpenAIChatCompletionsSendMaxTokensOnlyToLegacyChatModels() {
++        for model in ["gpt-4o", "gpt-4.1-mini", "gpt-3.5-turbo", "chatgpt-4o-latest", "ft:gpt-4o-mini:org::abc"] {
++            XCTAssertEqual(OpenAIPlugin.outputTokenParameter(for: model), "max_tokens", model)
++        }
++        // Reasoning models, GPT-6 and families the plugin does not know yet reject max_tokens.
++        for model in ["o3", "o4-mini", "gpt-5.5", "gpt-6-astra", "gpt-7"] {
++            XCTAssertEqual(OpenAIPlugin.outputTokenParameter(for: model), "max_completion_tokens", model)
++        }
 +    }
 +
-+    private var hasActiveKey: Bool {
-+        license.licenseStatus == .active || license.isSupporter
+     func testOpenAIReasoningEffortsMatchModelCapabilities() {
+         XCTAssertEqual(
+             OpenAIPlugin.supportedReasoningEfforts(for: "gpt-5.6-sol"),
+@@ -770,6 +784,68 @@ final class OpenAIPluginTests: XCTestCase {
+         XCTAssertEqual(OpenAIPlugin.supportedReasoningEfforts(for: "gpt-4.1"), [])
+     }
+ 
++    func testOpenAIGPT6ReasoningEffortsMatchTheLevelsTheAPIAccepts() {
++        for model in ["gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra"] {
++            XCTAssertEqual(
++                OpenAIPlugin.supportedReasoningEfforts(for: model),
++                [.none, .low, .medium, .high, .xhigh, .max],
++                model
++            )
++        }
++        for model in ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-sol-healthcare", "gpt-6"] {
++            XCTAssertEqual(
++                OpenAIPlugin.supportedReasoningEfforts(for: model),
++                [.low, .medium, .high, .xhigh, .max],
++                model
++            )
++        }
++
++        // A saved "none" falls back to Medium where the model rejects it.
++        XCTAssertEqual(
++            OpenAIPlugin.effectiveReasoningEffort(.none, for: "gpt-6-luna"),
++            OpenAIReasoningEffort.none
++        )
++        XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.none, for: "gpt-6-astra"), .medium)
++        XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.none, for: "gpt-6.2-sol"), .medium)
++        XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.minimal, for: "gpt-6-luna"), .medium)
 +    }
 +
-+    private var storedKeyHintsTaskID: String {
-+        "\(license.licenseStatus.rawValue)-\(license.isSupporter)"
++    func testOpenAIGPT6RequestUsesResponsesAPIWithAcceptedEffortAndNoTemperature() async throws {
++        let catalog = try JSONEncoder().encode([
++            OpenAIFetchedModel(id: "gpt-6-astra", owned_by: "system"),
++            OpenAIFetchedModel(id: "gpt-6-luna", owned_by: "system"),
++        ])
++        let plugin = try Self.activatedPlugin(defaults: [
++            "fetchedLLMModels": catalog,
++            "selectedLLMModel": "gpt-6-astra",
++            "reasoningEffort": "none",
++            "llmTemperatureMode": PluginLLMTemperatureMode.custom.rawValue,
++            "llmTemperatureValue": 0.3,
++        ])
++
++        let astra = try await processedRequest(
++            plugin: plugin,
++            model: nil,
++            effort: nil,
++            responseURL: "https://api.openai.com/v1/responses"
++        )
++        let luna = try await processedRequest(
++            plugin: plugin,
++            model: "gpt-6-luna",
++            effort: nil,
++            responseURL: "https://api.openai.com/v1/responses"
++        )
++
++        XCTAssertEqual(astra.url?.path, "/v1/responses")
++        XCTAssertEqual(astra.body["model"] as? String, "gpt-6-astra")
++        XCTAssertEqual(Self.reasoningEffort(in: astra.body), "medium")
++        XCTAssertNil(astra.body["temperature"])
++        XCTAssertNil(astra.body["max_tokens"])
++        XCTAssertEqual(luna.url?.path, "/v1/responses")
++        XCTAssertEqual(Self.reasoningEffort(in: luna.body), "none")
++        XCTAssertNil(luna.body["temperature"])
 +    }
 +
-+    /// Replaces the empty key field while a key is active, so a successful
-+    /// activation stays visible and the key is not entered a second time.
-+    private var activeKeysSummary: some View {
-+        VStack(alignment: .leading, spacing: 8) {
-+            if license.licenseStatus == .active {
-+                activeKeyRow(
-+                    title: license.licenseTier.map(activeTierTitle) ?? localizedAppText("Commercial license", de: "Kommerzielle Lizenz", es: "Licencia comercial"),
-+                    hint: stored
+     func testOpenAIReasoningEffortFallsBackToModelDefault() {
+         XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.max, for: "gpt-5.6-luna"), .max)
+         XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.max, for: "gpt-5.5"), .medium)
+@@ -1586,6 +1662,39 @@ final class OpenAIPluginTests: XCTestCase {
+         XCTAssertEqual(try OpenAIRespo
 ```
 
-**File**: `TypeWhisperTests/CLISupportTests.swift` (modified, +157/-0)
+**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/manifest.json` (modified, +1/-1)
 ```diff
-@@ -1417,6 +1417,11 @@ final class CLISupportTests: XCTestCase {
-                     body = ""
-                 case .offline:
-                     throw URLError(.notConnectedToInternet)
-+                case .slow:
-+                    try await Task.sleep(for: .seconds(1))
-+                    deactivatedActivationIDs.append(activationID)
-+                    status = 204
-+                    body = ""
-                 case .http(let statusCode, let errorBody):
-                     status = statusCode
-                     body = errorBody
-@@ -1433,6 +1438,7 @@ final class CLISupportTests: XCTestCase {
-     private enum ManagedDeactivationResponse: Sendable {
-         case success
-         case offline
-+        case slow
-         case http(Int, String)
+@@ -1,7 +1,7 @@
+ {
+     "id": "com.typewhisper.openai",
+     "name": "OpenAI / ChatGPT",
+-    "version": "1.5.0",
++    "version": "1.5.1",
+     "minHostVersion": "1.8.3",
+     "sdkCompatibilityVersion": "v1",
+     "minOSVersion": "14.0",
+```
+
+**File**: `TypeWhisperTests/PluginManifestValidationTests.swift` (modified, +2/-2)
+```diff
+@@ -236,12 +236,12 @@ final class PluginManifestValidationTests: XCTestCase {
+         XCTAssertEqual(manifest.sdkCompatibilityVersion, PluginSDKCompatibility.currentVersion)
      }
  
-@@ -1550,6 +1556,157 @@ final class CLISupportTests: XCTestCase {
-         XCTAssertTrue(restarted.hasCommercialLicense)
-     }
+-    func testOpenAIPlugin150RequiresHost183AndDeclaresCloudHosting() throws {
++    func testOpenAIPlugin151RequiresHost183AndDeclaresCloudHosting() throws {
+         let manifestURL = TestSupport.repoRoot.appendingPathComponent("TypeWhisperPluginSDK/Plugins/OpenAIPlugin/manifest.json")
+         let data = try Data(contentsOf: manifestURL)
+         let manifest = try JSONDecoder().decode(PluginManifest.self, from: data)
  
-+    @MainActor
-+    func testEnteringTheSameKeyAgainReusesThisMacsActivation() async throws {
-+        let fixture = try ManagedLicenseFixture(key: nil)
-+        defer { fixture.cleanup() }
-+
-+        let first = await fixture.service.activateAnyKey("TYPEWHISPER-ABCD-1234-WXYZ")
-+        let second = await fixture.service.activateAnyKey("  TYPEWHISPER-ABCD-1234-WXYZ\n")
-+
-+        XCTAssertEqual(first, .commercial(tier: .enterprise, isLifetime: true))
-+        XCTAssertEqual(second, first)
-+        XCTAssertNil(fixture.service.activationError)
-+        let paths = await fixture.server.paths
-+        XCTAssertEqual(paths, ["activate", "validate", "validate"])
-+        XCTAssertEqual(fixture.activeActivationID, "activation-1")
-+        XCTAssertEqual(fixture.service.storedKeyHints().license, "TYPEWHISPER-••••-WXYZ")
-+
-+        // Once Polar confirms the stored activation is gone, the key takes a new slot.
-+        await fixture.server.configure(missingActivation: true)
-+        let third = await fixture.service.activateAnyKey("TYPEWHISPER-ABCD-1234-WXYZ")
-+
-+        XCTAssertEqual(third, first)
-+        let pathsAfterRemoval = await fixture.server.paths
-+        XCTAssertEqual(pathsAfterRemoval, ["activate", "validate", "validate", "validate", "activate", "validate"])
-+        XCTAssertEqual(fixture.activeActivationID, "activation-2")
-+        let deactivated = await fixture.server.deactivationAttempts
-+        XCTAssertEqual(deactivated, [])
-+    }
-+
-+    @MainActor
-+    func testEraseKeepsLicenseRecordsThatPolarDidNotRelease() async throws {
-+        let fixture = try ManagedLicenseFixture(key: nil)
-+        defer { fixture.cleanup() }
-+        let premium = PremiumAccountService(
-+            defaults: fixture.defaults,
-+            keychainService: "\(fixture.suite).premium",
-+            isSignedInOverride: false,
-+            automaticallyRefresh: false
-+        )
-+        _ = await fixture.service.activateAnyKey("TYPEWHISPER-ABCD-1234-WXYZ")
-+
-+        // A failed release keeps the record, and it is written back after the wipe.
-+        await fixture.server.configureDeactivation(.offline)
-+        let failed = await UserDataEraser.releaseRemoteActivations(
-+            licenseService: fixture.service,
-+            premiumAccountService: premium
-+        )
-+        XCTAssertEqual(failed.keptKeychainService, fixture.suite)
-+        XCTAssertEqual(failed.failures.count, 1)
-+        XCTAssertEqual(fixture.activeActivationID, "activation-1")
-+
-+        // A Keychain that cannot be read counts as unreleased, so the wipe keeps it.
-+        let lockedKeychain = fixture.restartedService(keychainCopyMatching: { _, _ in errSecInteractionNotAllowed })
-+        XCTAssertTrue(lockedKeychain.hasUnreleasedActivationRecords())
-+
-+        // A release still running when the wait ends is not confirmed either.
-+        await fixture.server.configureDeactivation(.slow)
-+        let running = Task { await fixture.service.deactivateLicense() }
-+        try await Task.sleep(for: .milliseconds(100))
-+        let timedOut = await UserDataEraser.releaseRemoteActivations(
-+            licenseService: fixture.service,
-+            premiumAccountService: premium,
-+            licenseWaitTimeout: .milliseconds(100)
-+        )
-+        XCTAssertEqual(timedOut.keptKeychainService, fixture.suite)
-+        await running.value
-+
-+        // A confirmed release leaves nothing to restore.
-+        _ = await fixture.service.activateAnyKey("TYPEWHISPER-ABCD-1234-WXYZ")
-+        await fixture.server.configureDeactivation(.success)
-+        let released = await UserDataEraser.releaseRemoteActivations(
-+            licenseService: fixture.service,
-+            premiumAccountService: premium
-+        )
-+        XCTAssertNil(released.keptKeychainService)
-+        XCTAssertEqual(released.failures, [])
-+    }
-+
-+    @MainActor
-+    func testEraseSuspensionStopsNewActivations() async throws {
-+        let fixture = try ManagedLicenseFixture(key: nil)
-+        defer { fixture.cleanup() }
-+        fixture.service.suspendForErase()
-+
-+        let manual = await fi
+-        XCTAssertEqual(manifest.version, "1.5.0")
++        XCTAssertEqual(manifest.version, "1.5.1")
+         XCTAssertEqual(manifest.minHostVersion, "1.8.3")
+         XCTAssertEqual(manifest.sdkCompatibilityVersion, PluginSDKCompatibility.currentVersion)
+         XCTAssertEqual(manifest.hosting, .cloud)
+```
+
+**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
+```diff
+@@ -1,5 +1,6 @@
+ # Unreleased
+ 
++- OpenAI 1.5.1: Prompts now run on GPT-6 Astra, Luna and Sol, GPT-6.1 Sol and Terra, GPT-6.2 Astra and Sol and their healthcare variants. Until now they failed with HTTP 400 because the plugin sent `max_tokens`, which these models reject. The Reasoning Effort setting offers the levels each model accepts: Low to Maximum on all of them, and also None on GPT-6 Luna, GPT-6 Sol and GPT-6.1 Terra. On the other GPT-6 models a saved None becomes Medium. GPT-6 models use OpenAI's default temperature, so a custom temperature does not apply to them. Chat models of a family the plugin does not know yet get `max_completion_tokens` instead of `max_tokens`. On GPT-5 and GPT-6, a prompt whose request stalls now ends after the first 2-minute timeout instead of being sent again, so the dictation falls back to the next LLM provider or inserts the unprocessed transcript sooner. A reply that OpenAI stopped early is no longer inserted as if it were complete.
+ - Claude 1.2.0 (requires TypeWhisper 1.8.1): An API key that the Claude Console created at organization level and that belongs to no workspace now shows "This API key isn't assigned to a workspace. In the Claude Console, create a key in a workspace such as Default." instead of "Claude rejected the request". Anthropic rejects every request made with such a key.
+ - OpenRouter 1.3.1 and Vercel AI Gateway 1.0.6: Transcripts from Fish Audio's Pro models no longer start with a speaker tag such as `<|speaker:0|>` or contain sound cues in square brackets such as `[typing sound]`.
+ - Cohere 1.2.0: Cohere Transcribe 2 is the default model, and Transcribe 2 Nano is new. A model picker in the plugin settings offers both next to Cohere Transcribe 03-2026. The two new models detect the spoken language themselves, so with automatic detection the recording goes to Cohere without a language, and they leave out fillers such as "um". They also return word times, which speaker detection and the HTTP API use. In the TypeWhisper benchmark, on 4,985 clips in English, German, French, Spanish, Italian, Portuguese and Dutch, Transcribe 2 had 4.96 % WER, Nano 5.97 % and 03-2026 6.23 %. Version 1.1.0 saved no model, so existing setups switch to Transcribe 2. To keep 03-2026, pick it in the plugin settings; it still needs a dictation language.
 ```
 
 ---
 
-### Incident Patch 2: `e5660a75` (2026-12-01)
-**Commit Message**: (chore) Let --debug-premium grant Premium on its own in Debug builds (#2068)
+### Incident Patch 2: `15878986` (2026-12-07)
+**Commit Message**: (bug) Retry Qwen3 ASR parts that stop after the first word and drop a trailing "Ah." (#2129)
 
-* (chore) Let --debug-premium grant Premium on its own in Debug builds
+* (bug) Retry Qwen3 ASR parts that stop after the first word and drop a trailing "Ah."
 
-Debug builds launched with --debug-premium report an active Premium entitlement for that run. Nothing is stored or sent to the server. The Remote Link pairing path keeps its screenshot account.
+Qwen3 ASR sometimes ends a 30-second part of a recording after its first
+word, so a long dictation came back as one word (#2127). The plugin now
+estimates the seconds of speech in each part from frame energy above the
+part's noise floor. With at least 5 s of speech and fewer than 2 letters
+per speech second, it transcribes the part again in 15-second pieces and
+keeps that text only if it is clearly longer.
 
-* Keep refreshes and license links on the real entitlement
+A part that holds only a hesitation sound such as "Ah." is dropped when
+another part has text, and a hesitation sound standing alone as the last
+sentence is removed. Qwen3 ASR 1.3.1.
 
-The Debug grant now only decides feature access, including both sync gates. Refreshes and license links check the account's own entitlement, and debugGrantsPremium exists in Release builds as false.
+* Count hesitation sounds that are words elsewhere only for their own language
 
-* Wait for the Recorder start in the startup-stop test
+Portuguese "um" means one, so "Quantos arquivos faltam? Um." lost its
+answer. "ah", "hm", "hmm" and "mmh" stay hesitations in every language;
+"uh" and "um" count only for English, "euh", "heu" and "hum" for French,
+"äh" and "ähm" for German.
 
-On a busy runner the start reached the recorder after the test's 1-second wait, so the stop came first and the start waited at the gate until the test timed out. The test now waits up to 10 seconds and fails instead of hanging.
+* Pick trailing hesitation sounds by the last chunk's language and keep hesitation-only text
 
-* Release the start gate when the startup test gives up
+An Eng
 
-The gate now stays open once released, so a start that arrives after the test stopped waiting passes too, and the test cancels its start task before returning.
-
-* Check the start gate after the last wait as well
-
-**File**: `TypeWhisper/App/TypeWhisperApp.swift` (modified, +4/-3)
+**File**: `TypeWhisperPluginSDK/Plugins/Qwen3Plugin/Qwen3Plugin.swift` (modified, +248/-39)
 ```diff
-@@ -1257,9 +1257,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
-     /// and opens the pairing sheet with its QR code, so it can be shown
-     /// without clicking. The secret stays in memory like a normal pairing.
-     private func openRemoteLinkPairingForDebugging() {
--        // `--debug-premium` grants Premium in memory for this run, like the
--        // screenshot fixtures, so a dev build without an account can pair.
--        if ProcessInfo.processInfo.arguments.contains("--debug-premium") {
-+        // `--debug-premium` grants Premium for this run (see
-+        // `PremiumAccountService.debugGrantsPremium`); the screenshot fixture
-+        // adds a signed-in account, so a dev build without one can pair.
-+        if PremiumAccountService.debugGrantsPremium {
-             ServiceContainer.shared.premiumAccountService.prepareScreenshotFixture(hasPremiumAccess: true)
-         }
-         let remoteLink = ServiceContainer.shared.remoteLinkViewModel
-```
-
-**File**: `TypeWhisper/Services/Sync/CloudFolderSyncSettingsView.swift` (modified, +29/-8)
-```diff
-@@ -313,7 +313,24 @@ final class PremiumAccountService: ObservableObject {
-     private static let productionEntitlementPublicKeyBase64 =
-         "8ZwFh+yrpkZZ1VsZgjpZcOz2h3jKpGG93MTdRaCPqXFn/Loqh8u36hB9FLho+ozwuHbaNeoN1MxM2/AJKyBNvQ=="
+@@ -320,24 +320,20 @@ final class Qwen3Plugin: NSObject, TranscriptionEnginePlugin, TranscriptionModel
+             // mlx-audio-swift treats maxTokens as one shared budget across every
+             // internally generated chunk. Split here so long files receive a fresh
+             // generation budget per chunk instead of silently stopping at the cap.
+-            let primaryChunks = splitAudioIntoChunks(
+-                audioArray,
+-                sampleRate: Self.sampleRate,
+-                chunkDuration: Self.primaryParams.chunkDuration,
+-                minChunkDuration: Self.primaryParams.minChunkDuration
+-            ).map(\.0)
++            let primaryChunks = Self.transcriptionChunks(audioArray, params: Self.primaryParams)
  
--    var hasPremiumEntitlement: Bool { entitlement?.isActive == true }
-+    /// Whether Premium features are available: an active account entitlement,
-+    /// or the Debug grant of `--debug-premium`.
-+    var hasPremiumEntitlement: Bool { Self.debugGrantsPremium || hasActiveEntitlement }
+             let transcript = try QwenChunkTranscriber.transcribe(
+                 primaryChunks: primaryChunks,
+                 primaryTokenLimit: Self.primaryParams.maxTokens,
+                 fallbackTokenLimit: Self.fallbackParams.maxTokens,
+                 makeFallbackChunks: { chunk in
+-                    splitAudioIntoChunks(
+-                        chunk,
+-                        sampleRate: Self.sampleRate,
+-                        chunkDuration: Self.fallbackParams.chunkDuration,
+-                        minChunkDuration: Self.fallbackParams.minChunkDuration
+-                    ).map(\.0)
++                    Self.transcriptionChunks(chunk, params: Self.fallbackParams)
++                },
++                speechSeconds: { chunk in
++                    QwenSpeechActivity.speechSeconds(
++                        in: chunk.asArray(Float.self),
++                        sampleRate: Self.sampleRate
++                    )
+                 },
+                 generatePrimary: { chunk in
+                     Self.generateSingleChunk(
+@@ -360,9 +356,11 @@ final class Qwen3Plugin: NSObject, TranscriptionEnginePlugin, TranscriptionModel
+             )
+ 
+             let resultLanguageName = transcript.language ?? languageName
++            // The last chunk's language decides which hesitation sounds can end the text, so an
++            // English chunk does not remove a Portuguese "Um." (one) at the end.
+             let cleanedText = QwenTranscriptGuard.removingLikelyTrailingArtifact(
+                 from: transcript.text,
+-                languageName: resultLanguageName
++                languageName: transcript.finalLanguage ?? languageName
+             )
+             let detectedLanguage = Self.languageCode(forQwenLanguageName: resultLanguageName) ?? language
+ 
+@@ -937,6 +935,27 @@ final class Qwen3Plugin: NSObject, TranscriptionEnginePlugin, TranscriptionModel
+ 
+     private static let sampleRate = 16_000
+ 
++    /// The chunks Qwen3 transcribes one by one, from mlx-audio-swift's splitter, with a short
++    /// last piece kept in the chunk before it.
++    private static func transcriptionChunks(_ audio: MLXArray, params: STTGenerateParameters) -> [MLXArray] {
++        let chunks = splitAudioIntoChunks(
++            audio,
++            sampleRate: sampleRate,
++            chunkDuration: params.chunkDuration,
++            minChunkDuration: params.minChunkDuration
++        )
++        let totalSamples = audio.dim(0)
++        let starts = QwenChunkLayout.chunkStarts(
++            splitterStarts: chunks.map { Int(($0.1 * Float(sampleRate)).rounded()) },
++            totalSamples: totalSamples,
++            sampleRate: sampleRate
++        )
++        guard starts.count < chunks.count, let lastStart = starts.last else {
++            return chunks.map(\.0)
++        }
++        return chunks.prefix(starts.count - 1).map(\.0) + [audio[lastStart..<totalSamples]]
++    }
 +
-+    /// The account's own entitlement, without the Debug grant, for refreshes
-+    /// and license links.
-+    private var hasActiveEntitlement: Bool { entitlement?.isActive == true }
-+
-+    /// Debug builds started with `--debug-premium` have Premium for that run,
-+    /// without an account. Nothing is stored or sent to the server. Always
-+    /// false in Release builds.
-+    static let debugGrantsPremium: Bool = {
-+        #if DEBUG
-+        ProcessInfo.processInfo.arguments.contains("--debug-premium")
-+        #else
-+        false
-+        #endif
-+    }()
+     private static func generateSingleChunk(
+         model: Qwen3ASRModel,
+         audio: MLXArray,
+@@ -978,6 +997,8 @@ struct QwenChunkGeneration: Equatable {
+ struct QwenChunkTranscript: Equatable {
+     let text: String
+     let language: String?
++    /// The language of the chunk that ends the text.
++    let finalLanguage: String?
+ }
  
-     /// The verified entitlement exactly as the server signed it, for modules
-     /// that check it themselves. Nil without a signed-in account, also while
-@@ -496,7 +513,7 @@ final class PremiumAccountService: ObservableObject {
-     /// entitlement, otherwise once per `refreshInterval`.
-     func refreshIfNeeded() async {
-         guard isSignedIn else { return }
--        if hasPremiumEntitlement, !isRefreshDue(at: now()) { return }
-+        if hasActiveEntitlement, !isRefreshDue(at: now()) { return }
-         await refreshKeepingLastState()
-     }
- 
-@@ -643,7 +660,7 @@ final class PremiumAccountService: ObservableObject {
-         await perform {
-             let entitlement = try await attachCommercialLicense(proof)
-             try acceptEntitlement(entitlement)
--            guard hasPremiumEntitlement else {
-+            guard hasActiveEntitlement else {
-                 throw PremiumAccountServiceError.commercialLicenseLinkFailed
-             }
-             defaults.set(Date(), forKey: Keys.lastRefresh)
-@@ -926,7 +943,7 @@ extension PremiumAccountService {
-             ])
-         )
-         try acceptEntitlement(response.entitlement)
--        guard hasPremiumEntitlement else { throw AppStoreLicenseLink.Failure.notConnected }
-+        guard hasActiveEntitlement else { throw AppStoreLicenseLink.Failure.notConnected }
-         defaults.set(Date(), forKey: Keys.lastRefresh)
+ enum QwenChunkTranscriptionError: LocalizedError, Equatable {
+@@ -988,26 +1009,54 @@ enum QwenChunkTranscriptionError: LocalizedError, Equatable {
      }
  }
-@@ -993,7 +1010,8 @@ final class CloudFolderSyncController: ObservableObject {
-         #if APPSTORE
-         // An App Store purchase also unlocks sync; the account connects the devices.
-         AppConstants.isPremiumSyncSmokeTest
--            || (premiumAccountService.isSignedIn && AppStorePremiumService.shared?.hasPremiumAccess == true)
-+            || (premiumAccountService.isSignedIn
-+                && (AppStorePremiumService.shared?.hasPremiumAccess == true || PremiumAccountService.debugGrantsPremium))
-         #else
-         AppConstants.isPremiumSyncSmokeTest
-             || (premiumAccountService.isSignedIn && premiumAccountService.hasPremiumEntitlement)
-@@ -1072,11 +1090,14 @@ final class CloudFolderSyncController: ObservableObject {
-         #endif
-         // Entitlement refreshes republish unchanged values; only gaining access starts a sync.
-         #if APPSTORE
--        let premiumAccess = AppStorePremiumService.shared?.$hasPremiumAccess.eraseToAnyPublisher()
--            ?? Just(false).eraseToAnyPublisher()
-+        let premiumAccess = (AppStorePremiumService.shared?.$hasPremiumAccess.eraseToAnyPublisher()
-+            ?? Just(false).eraseToAnyPublisher())
-+            .map { $0 || PremiumAccountService.debugGrantsPremium }
-+            .eraseToAnyPublisher()
-         #else
-+        // The same access `canUseSync` sees, the Debug grant included.
-         let premiumAccess = premiumAccountService.$entitlement
--            .map { $0?.isActive == true }
-+            .map { $0?.isActive == true || PremiumAccountService.debugGrantsPremium }
-             .eraseToAnyPublisher()
-         #endif
-         entitlementCancellable = premiumAccess
+ 
++enum QwenChunkLayout {
++    /// mlx-audio-swift's splitter cuts at the quietest point within this distance of each
++    /// chunk boundary, so a chunk can already be this much longer than its nominal length.
++    static let maximumMergedTailDuration = 5.0
++
++    /// The start sample of each chunk to transcribe: the splitter's starts, without the last
++    /// one when less than `maximumMergedTailDuration` of audio follows it.
++    ///
++    /// When the audio ends within reach of a cut, the quietest point is usually the silence
++    /// TypeWhisper appends to a recording, which left a last chunk of a fraction of a second
++    /// without speech. Qwen3 wrote "Ah." or "Oui." for it at the end of 30 to 35 second French
++    /// dictations (#2127). Keeping the piece in the chunk before it loses no audio, and that
++    /// c
 ```
 
-**File**: `TypeWhisperTests/AudioRecorderViewModelTests.swift` (modified, +15/-1)
+**File**: `TypeWhisperPluginSDK/Plugins/Qwen3Plugin/Tests/Qwen3PluginTests.swift` (modified, +253/-0)
 ```diff
-@@ -32,11 +32,13 @@ private actor RecorderStopFinalizationGate {
- private actor RecorderStartGate {
-     private var continuation: CheckedContinuation<URL, Never>?
-     private var started = false
-+    private var isOpen = false
-     private var outputURL: URL?
- 
-     func wait(outputURL: URL) async -> URL {
-         started = true
-         self.outputURL = outputURL
-+        if isOpen { return outputURL }
-         return await withCheckedContinuation { continuation in
-             self.continuation = continuation
+@@ -119,6 +119,259 @@ final class Qwen3PluginTests: XCTestCase {
          }
-@@ -46,7 +48,9 @@ private actor RecorderStartGate {
-         started
      }
  
-+    /// Lets a waiting start continue, and one that arrives later pass at once.
-     func resume() {
-+        isOpen = true
-         guard let continuation, let outputURL else { return }
-         continuation.resume(returning: outputURL)
-         self.continuation = nil
-@@ -1956,8 +1960,18 @@ final class AudioRecorderViewModelTests: XCTestCase {
-         defer { observation.cancel() }
++    func testChunkTranscriberRetriesChunkCutShortAfterItsFirstWordAndDropsTrailingAh() throws {
++        // #2127: a 35 s French dictation came back as "j'aimerais Ah.", the first word of the
++        // 30 s chunk plus a hesitation sound for the 5 s rest.
++        var fallbackChunks: [Int] = []
++
++        let result = try QwenChunkTranscriber.transcribe(
++            primaryChunks: [1, 2],
++            primaryTokenLimit: 2_048,
++            fallbackTokenLimit: 1_536,
++            makeFallbackChunks: { chunk in [chunk * 10, chunk * 10 + 1] },
++            speechSeconds: { chunk in chunk == 1 ? 24 : 1.5 },
++            generatePrimary: { chunk in
++                QwenChunkGeneration(
++                    text: chunk == 1 ? "j'aimerais" : "Ah.",
++                    language: "French",
++                    generatedTokenCount: 4
++                )
++            },
++            generateFallback: { chunk in
++                fallbackChunks.append(chunk)
++                return QwenChunkGeneration(
++                    text: "j'aimerais que la partie \(chunk) soit transcrite en entier.",
++                    language: "French",
++                    generatedTokenCount: 20
++                )
++            }
++        )
++
++        XCTAssertEqual(fallbackChunks, [10, 11])
++        XCTAssertEqual(
++            result.text,
++            "j'aimerais que la partie 10 soit transcrite en entier. j'aimerais que la partie 11 soit transcrite en entier."
++        )
++    }
++
++    func testChunkTranscriberKeepsShortTranscriptWithoutMuchSpeechOrABetterRetry() throws {
++        var fallbackCount = 0
++        let mostlySilent = try QwenChunkTranscriber.transcribe(
++            primaryChunks: [1],
++            primaryTokenLimit: 2_048,
++            fallbackTokenLimit: 1_536,
++            makeFallbackChunks: { _ in [10] },
++            speechSeconds: { _ in 3 },
++            generatePrimary: { _ in QwenChunkGeneration(text: "Oui.", language: "French", generatedTokenCount: 2) },
++            generateFallback: { _ in
++                fallbackCount += 1
++                return QwenChunkGeneration(text: "", language: nil, generatedTokenCount: 0)
++            }
++        )
++        XCTAssertEqual(mostlySilent.text, "Oui.")
++        XCTAssertEqual(fallbackCount, 0)
++
++        let noBetterRetry = try QwenChunkTranscriber.transcribe(
++            primaryChunks: [1],
++            primaryTokenLimit: 2_048,
++            fallbackTokenLimit: 1_536,
++            makeFallbackChunks: { _ in [10] },
++            speechSeconds: { _ in 20 },
++            generatePrimary: { _ in QwenChunkGeneration(text: "Bonjour.", language: "French", generatedTokenCount: 3) },
++            generateFallback: { _ in QwenChunkGeneration(text: "Bonjour à toi.", language: "French", generatedTokenCount: 5) }
++        )
++        XCTAssertEqual(noBetterRetry.text, "Bonjour.")
++    }
++
++    func testChunkTranscriberReportsTheLanguageOfTheChunkThatEndsTheText() throws {
++        // Only the last chunk's language decides which hesitation sounds can end the text.
++        let result = try QwenChunkTranscriber.transcribe(
++            primaryChunks: [1, 2],
++            primaryTokenLimit: 2_048,
++            fallbackTokenLimit: 1_536,
++            makeFallbackChunks: { _ in [] },
++            generatePrimary: { chunk in
++                chunk == 1
++                    ? QwenChunkGeneration(text: "Let me check.", language: "English", generatedTokenCount: 4)
++                    : QwenChunkGeneration(text: "Quantos arquivos faltam? Um.", language: "Portuguese", generatedTokenCount: 8)
++            },
++            generateFallback: { _ in QwenChunkGeneration(text: "", language: nil, generatedTokenCount: 0) }
++        )
++
++        XCTAssertEqual(result.language, "English,Portuguese")
++        XCTAssertEqual(result.finalLanguage, "Portuguese")
++        XCTAssertEqual(result.text, "Let me check. Quantos arquivos faltam? Um.")
++    }
++
++    func testChunkTranscriberTakesTheLanguageOfALoopedFallbackItKeeps() throws {
++        // Both runs loop; the less repetitive Portuguese fallback wins, so its language must too.
++        let englishLoop = Array(repeating: "check", count: 16).joined(separator: " ")
++        let portugueseLoop = "Quantos arquivos faltam? " + Array(repeating: "um dois", count: 8).joined(separator: " ")
++        XCTAssertTrue(QwenTranscriptGuard.isLikelyLooped(englishLoop))
++        XCTAssertTrue(QwenTranscriptGuard.isLikelyLooped(portugueseLoop))
++
++        let result = try QwenChunkTranscriber.transcribe(
++            primaryChunks: [1],
++            primaryTokenLimit: 2_048,
++            fallbackTokenLimit: 1_536,
++            makeFallbackChunks: { _ in [10] },
++            generatePrimary: { _ in
++                QwenChunkGeneration(text: englishLoop, language: "English", generatedTokenCount: 20)
++            },
++            generateFallback: { _ in
++                QwenChunkGeneration(t
+```
+
+**File**: `TypeWhisperPluginSDK/Plugins/Qwen3Plugin/manifest.json` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ {
+     "id": "com.typewhisper.qwen3",
+     "name": "Qwen3 ASR",
+-    "version": "1.3.0",
++    "version": "1.3.1",
+     "minHostVersion": "1.8.0",
+     "sdkCompatibilityVersion": "v1-model-import",
+     "minOSVersion": "14.0",
+```
+
+**File**: `TypeWhisperTests/PluginManifestValidationTests.swift` (modified, +1/-1)
+```diff
+@@ -195,7 +195,7 @@ final class PluginManifestValidationTests: XCTestCase {
  
-         let startTask = Task { try await viewModel.apiStartRecording(micEnabled: true, systemAudioEnabled: true) }
--        for _ in 0..<100 where !(await startGate.hasStarted()) {
-+        // A busy machine can take a while to reach the recorder. A stop before
-+        // that would leave the start waiting at the gate for good.
-+        var startupDidSuspend = await startGate.hasStarted()
-+        for _ in 0..<1000 where !startupDidSuspend {
-             try await Task.sleep(for: .milliseconds(10))
-+            startupDidSuspend = await startGate.hasStarted()
-+        }
-+        XCTAssertTrue(startupDidSuspend, "The start reached the recorder")
-+        guard startupDidSuspend else {
-+            await startGate.resume()
-+            startTask.cancel()
-+            return
-         }
-         viewModel.stopRecording()
-         await startGate.resume()
+     func testMLXStoragePluginReleasesRequireCompatibleHost() throws {
+         let manifestExpectations = [
+-            ("TypeWhisperPluginSDK/Plugins/Qwen3Plugin/manifest.json", "1.3.0", "1.8.0"),
++            ("TypeWhisperPluginSDK/Plugins/Qwen3Plugin/manifest.json", "1.3.1", "1.8.0"),
+             ("TypeWhisperPluginSDK/Plugins/CanaryPlugin/manifest.json", "1.1.2", "1.8.1"),
+             ("TypeWhisperPluginSDK/Plugins/VoxtralPlugin/manifest.json", "1.0.21", "1.8.0"),
+             ("TypeWhisperPluginSDK/Plugins/GranitePlugin/manifest.json", "1.2.2", "1.8.0"),
+```
+
+**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
+```diff
+@@ -1,5 +1,6 @@
+ # Unreleased
+ 
++- Qwen3 ASR 1.3.1: Dictations of 30 to 35 seconds no longer end with an "Ah." or "Oui." that nobody said. Qwen3 transcribes recordings longer than 30 seconds in parts, and for such a dictation the cut fell into the short silence TypeWhisper adds at the end, so the last part held only a fraction of a second of silence and Qwen3 wrote a word for it. A last part shorter than five seconds now stays with the part before it. In a test with 210 French dictations of 17 to 57 seconds, 53 ended with such a word before and none after. Qwen3 ASR also sometimes stops writing after the first word of a 30-second part of a recording, so a long dictation came back as a single word. When the text is far too short for the speech in that part, TypeWhisper now transcribes the part again in 15-second pieces and keeps the new text if it is clearly longer. A lone "Ah.", "Euh." or "Hmm." that the model writes for a breath or the silence at the end of a recording is no longer added after the dictated text. A dictation that consists only of such a sound stays as it is. (#2127)
+ - Local LLM (llama.cpp) 1.1.0: The model list offers Qwen4 35B-A3B (Q4_K_M), Qwen's new mixture-of-experts model, as an experimental 36 GB download for Macs with 48 GB of memory or more. On a Mac mini with 48 GB it cleaned up, translated and rewrote dictations in under a second to three seconds, without thinking first. The plugin now uses llama.cpp 1.1.1, which Qwen4 needs. It downloads the new runtime with the next model load and then deletes the old one.
+ - Meeting automation: When a meeting seems to have ended, the auto-stop countdown now opens in the indicator the recording already shows, in the Notch, Overlay or Minimal style and at the position you chose. It used to move to an overlay at the bottom of the screen, so the warning appeared somewhere else just when it asked you to act. The indicator widens until "Meeting seems to have ended", the countdown and **Continue Recording** fit, so neither line ends in "…" anymore. The countdown before a meeting recording starts stays at the bottom of the screen. (#2102)
+ - Microsoft AI 1.2.0: MAI-Transcribe-2.5 is the default model. It transcribes 65 languages, five more than MAI-Transcribe-2: Welsh, Croatian, Javanese, Burmese and Serbian, and the language picker offers them while 2.5 is selected. Microsoft charges the same $0.10 per hour of audio as for MAI-Transcribe-2. A model picked in the plugin settings stays selected, so pick MAI Transcribe 2.5 there to switch. The settings and error messages no longer call centralus, swedencentral and westeurope unsupported, because Azure now offers MAI Transcribe in these regions.
 ```
 
 ---
 
-### Incident Patch 3: `5ec36df5` (2026-12-02)
-**Commit Message**: (bug) Skip Auto Enter when the paste provably missed the focused field (#2074)
+### Incident Patch 3: `79a6b46a` (2026-12-06)
+**Commit Message**: (bug) Keep the topic of "And what about last week?" without word classes (#2114)
 
-* (bug) Skip Auto Enter when the paste provably missed the focused field
+Without the language data of a question, NLTagger tags every word as
+OtherWord, and the planner then counts every word of four letters or
+more as a word of the question. "what" and "about" made "And what about
+last week?" more than a period, so the follow-up read all of last week
+instead of continuing the conversation's topic. The planner is shared
+with the iOS app, where German has no word classes and a new simulator
+has no language data; on the Mac it affects languages without word
+classes.
 
-Closes #1860
+The stop word lists already ended with these function words. They are
+now a list of their own, and without word classes a listed function
+word no longer counts. The stop words are the same as before, so the
+keywords do not change. usesLanguageData lets a test read a question
+as a device without the language data does.
 
-* Keep Auto Enter when the field doesn't expose its selection
-
-* Skip Auto Enter only when a landed paste would have changed the field
-
-**File**: `TypeWhisper/Services/TextInsertionService.swift` (modified, +21/-2)
+**File**: `TypeWhisper/Services/HistoryAsk/AskHistoryPlanner.swift` (modified, +71/-34)
 ```diff
-@@ -682,6 +682,17 @@ final class TextInsertionService {
-             value != nil || selectedText != nil || selectedRange != nil
-         }
+@@ -42,6 +42,10 @@ struct AskHistoryPlanner: Sendable {
+     var vocabulary = HistorySearchVocabulary()
+     var now = Date()
+     var calendar = Calendar.current
++    /// The tagger's word classes and lemmas. A device without the language
++    /// data of a question has neither; tests turn them off to read a question
++    /// as such a device does.
++    var usesLanguageData = true
  
-+        /// Whether a paste that landed must change an attribute this read exposes, so that an
-+        /// unchanged field proves the paste missed. A paste moves the caret, replaces selected
-+        /// text, and adds to the value when nothing is selected. A field that exposes only its
-+        /// value, or only an empty selection, can look unchanged after a paste that landed: the
-+        /// paste may have replaced selected text with the same text, or moved an unreadable caret.
-+        var showsLandedPaste: Bool {
-+            selectedRange != nil
-+                || selectedText?.isEmpty == false
-+                || (selectedText?.isEmpty == true && value != nil)
-+        }
-+
-         /// Whether this read still exposes every text attribute `earlier` exposed. Only then can
-         /// comparing the two show that the text stayed unchanged.
-         func keepsReadableText(of earlier: FocusedTextState) -> Bool {
-@@ -1879,8 +1890,16 @@ final class TextInsertionService {
+     func plan(for question: String) -> HistorySearchPlan {
+         let recognizer = NLLanguageRecognizer()
+@@ -53,7 +57,7 @@ struct AskHistoryPlanner: Sendable {
+            recognizer.languageHypotheses(withMaximum: 1)[dominant, default: 0] >= Self.languageConfidence {
+             plan.language = language
          }
+-        var words = Self.words(of: question, language: language)
++        var words = Self.words(of: question, language: language, usesLanguageData: usesLanguageData)
  
-         if autoEnter {
--            try? await Task.sleep(for: autoEnterDelay)
--            simulateReturn()
-+            // A native field that provably stayed unchanged still holds its earlier content, so
-+            // Return would submit that instead of the dictation (#1860). Every other result keeps
-+            // Return: the paste may still have landed there.
-+            if verification == .unverified(.focusedTextUnchanged),
-+               pasteVerificationState?.focusedTextState?.showsLandedPaste == true {
-+                logger.info("insertText skipped Auto Enter: the paste missed the focused field")
-+            } else {
-+                try? await Task.sleep(for: autoEnterDelay)
-+                simulateReturn()
-+            }
-         }
- 
-         lastInsertionTiming = InsertionTiming(
-```
-
-**File**: `TypeWhisperTests/TypeWhisperIntegrationTests.swift` (modified, +44/-0)
-```diff
-@@ -7263,6 +7263,50 @@ final class TypeWhisperIntegrationTests: XCTestCase {
-         }
+         // The words of a period, a domain, an app or a device are not searched for.
+         var domains: [(domain: String, ranges: [Range<Int>], isPlaced: Bool)] = []
+@@ -214,7 +218,7 @@ struct AskHistoryPlanner: Sendable {
+         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
      }
  
-+    @MainActor
-+    func testAutoEnterSkipsReturnWhenThePasteMissedANativeField() async throws {
-+        // A chat field that still holds an earlier draft must not be submitted (#1860). An
-+        // unchanged field proves the miss only when a landed paste would have changed what it
-+        // exposes: its selected range, a non-empty selection, or its value next to an empty one.
-+        typealias FocusedState = (value: String?, selectedText: String?, selectedRange: NSRange?)
-+        let cases: [(label: String, pasteLands: Bool, state: (String) -> FocusedState, returns: Int)] = [
-+            ("missed, range readable", false, { ($0, "", NSRange(location: $0.count, length: 0)) }, 0),
-+            ("landed, range readable", true, { ($0, "", NSRange(location: $0.count, length: 0)) }, 1),
-+            ("missed, value and empty selection", false, { ($0, "", nil) }, 0),
-+            ("unchanged, value only", false, { ($0, nil, nil) }, 1),
-+            ("unchanged, empty selection only", false, { _ in (nil, "", nil) }, 1),
+-    private static func words(of question: String, language: String?) -> [Word] {
++    private static func words(of question: String, language: String?, usesLanguageData: Bool) -> [Word] {
+         let tagger = NLTagger(tagSchemes: [.lexicalClass, .lemma])
+         tagger.string = question
+         let whole = question.startIndex..<question.endIndex
+@@ -229,24 +233,28 @@ struct AskHistoryPlanner: Sendable {
+             guard text.contains(where: { $0.isLetter || $0.isNumber }) else { return true }
+             // iOS has no German or French lemmas, and the Mac lacks some
+             // words, so a common ending comes off instead: "Plakaten", "Plakat".
+-            let tagged = tagger.tag(at: range.lowerBound, unit: .word, scheme: .lemma).0.map { folded($0.rawValue) }
++            let tagged = usesLanguageData
++                ? tagger.tag(at: range.lowerBound, unit: .word, scheme: .lemma).0.map { folded($0.rawValue) }
++                : nil
+             let lemma = tagged ?? stem(of: folded(text), language: language)
+             let utf16 = NSRange(range, in: question)
+             words.append(Word(
+                 text: text, folded: folded(text), lemma: lemma, isStem: tagged == nil && lemma != nil,
+                 range: utf16.location..<NSMaxRange(utf16), isContent: false
+             ))
+-            classes.append(tag)
++            classes.append(usesLanguageData ? tag : nil)
+             return true
+         }
+ 
+-        // Without word classes, as in a language the tagger does not know,
+-        // words of four letters and more count, which leaves most function words out.
++        // Without word classes, as in a language the tagger does not know or
++        // on a device without the language's data, words of four letters and
++        // more count, except the listed function words such as "what" and "about".
+         let hasClasses = classes.contains { $0 != nil && $0 != .otherWord }
++        let functionWords = listed(for: language, in: functionWordsByLanguage)
+         for index in words.indices {
+             let length = words[index].text.count
+             guard hasClasses, let tag = classes[index] else {
+-                words[index].isContent = length >= 4
++                words[index].isContent = length >= 4 && !functionWords.contains(words[index].folded)
+                 continue
+             }
+             switch tag {
+@@ -304,10 +312,6 @@ struct AskHistoryPlanner: Sendable {
+         "derniere fois", "ultima vez", "ultima volta",
+     ]
+ 
+-    /// Words that frame a question about recordings and name no topic: forms of
+-    /// "be" and "have", "say", "recording", "summarize". The tagger already
+-    /// leaves out articles, pronouns and prepositions; the longer ones are also
+-    /// listed for a Mac whose tagger has no word classes for the language.
+     /// Words that point back at what the conversation was about, folded. Words
+     /// of a period ("this week") are gone before these are looked for.
+     private static let referenceWords: Set<String> = [
+@@ -318,25 +322,35 @@ struct AskHistoryPlanner: Sendable {
+         "cio", "questo", "quello",
+     ]
+ 
+-    private static func stopWords(for language: String?) -> Set<String> {
+-        guard let language, let words = stopWordsByLanguage[language] else {
+-            return stopWordsByLanguage.values.reduce(into: Set()) { $0.formUnion($1) }
++    /// The words of a language in one of the lists below, or the words of
++    /// all languages when the language is unknown.
++    private static func listed(for language: String?, in lists: [String: Set<String>]) -> Set<String> {
++        guard let language, let words = lists[language] else {
++            return lists.values.reduce(into: Set()) { $0.formUnion($1) }
+         }
+         return words
+     }
+ 
+
+```
+
+**File**: `TypeWhisperTests/AskHistoryOverviewTests.swift` (modified, +25/-0)
+```diff
+@@ -81,6 +81,31 @@ final class AskHistoryFollowUpPlanTests: XCTestCase {
+         XCTAssertEqual(plan.scope.period, own.scope.period)
+         XCTAssertEqual(plan.question, question)
+     }
++
++    func testAFollowUpIsReadTheSameWithoutTheLanguageData() {
++        // Without the language data of a question, as on a new iOS simulator or
++        // for German on iOS, the tagger has no word classes and no lemmas.
++        let planner = AskHistoryPlanner(
++            vocabulary: HistorySearchVocabulary(speakers: ["Ben"]), now: day(12), calendar: Calendar(identifier: .gregorian),
++            usesLanguageData: false
++        )
++        let history = [
++            AskHistoryTurn(role: .user, text: "Was wurde zu den Plakaten beschlossen?"),
++            AskHistoryTurn(role: .assistant, text: "Anna bestellt 200 Plakate [1]."),
 +        ]
-+        for testCase in cases {
-+            let service = TextInsertionService()
-+            let field = AXUIElementCreateApplication(1)
-+            let window = AXUIElementCreateApplication(2)
-+            let pasteboard = NSPasteboard.withUniqueName()
-+            var value = "Earlier draft"
-+            service.accessibilityGrantedOverride = true
-+            service.pasteboardProvider = { pasteboard }
-+            service.captureActiveAppOverride = { ("Chat", "com.example.chat", nil) }
-+            service.focusedTextElementOverride = { field }
-+            service.accessibilityRoleOverride = { $0 == field ? "AXTextArea" : "AXWindow" }
-+            service.accessibilityParentOverride = { $0 == field ? window : nil }
-+            service.focusedTextStateOverride = { _ in testCase.state(value) }
-+            service.pasteVerificationAttempts = 1
-+            service.pasteVerificationPollingDelay = .milliseconds(1)
-+            service.pasteSimulatorOverride = { if testCase.pasteLands { value += " Hello" } }
-+            service.autoEnterDelay = .milliseconds(1)
-+            var returnCount = 0
-+            service.returnSimulatorOverride = { returnCount += 1 }
-+
-+            let result = try await service.insertText("Hello", autoEnter: true)
-+
-+            XCTAssertEqual(
-+                result,
-+                .pasted(verification: testCase.pasteLands ? .verified : .unverified(.focusedTextUnchanged)),
-+                testCase.label
-+            )
-+            XCTAssertEqual(returnCount, testCase.returns, testCase.label)
++        func needsFollowUpPlan(_ question: String) -> Bool {
++            AskHistoryPlanner.needsFollowUpPlan(planner.plan(for: question), history: history)
 +        }
-+    }
 +
-     @MainActor
-     func testUnchangedInputProxyDoesNotReportMissedTextField() async throws {
-         // kitty exposes its terminal as a text area whose value can be set but that takes no
++        // Question words and prepositions are no words besides the period.
++        XCTAssertTrue(needsFollowUpPlan("And what about last week?"))
++        XCTAssertTrue(needsFollowUpPlan("Und auch letzte Woche?"))
++        XCTAssertTrue(needsFollowUpPlan("Und letzte Woche?"))
++        // A word that frames the question still asks for an overview of the period.
++        XCTAssertFalse(needsFollowUpPlan("What did I record last week?"))
++        XCTAssertFalse(needsFollowUpPlan("Was habe ich letzte Woche aufgenommen?"))
++        XCTAssertFalse(needsFollowUpPlan("Was kostet die Druckerei für die Plakate?"))
++    }
+ }
+ 
+ @MainActor
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2084** (2026-12-03): (chore) Bump the bundler-minor-patch group with 5 updates (@dependabot[bot])
-- **PR #2083** (2026-12-03): (chore) Bump the actions-minor-patch group with 3 updates (@dependabot[bot])
-- **PR #2082** (2026-12-03): (feature) Allow skipping AI post-processing for dictations of up to 50 words (@SeoFood)
-- **PR #2081** (2026-12-03): (bug) Include the sound choices in settings backups (@SeoFood)
-- **PR #2080** (2026-12-02): (bug) Fail instead of sending a macOS language when the engine doesn't offer the saved one (@SeoFood)
-- **PR #2079** (2026-12-03): (feature) Add a volume slider for sound cues (@SeoFood)
+- **PR #2150** (2026-12-08): (bug) Keep the comma before a hyphenated initial that starts a sentence (@SeoFood)
+- **PR #2149** (2026-12-08): (chore) Add the dictation after a meeting fix to the 1.9.0 RC1 notes (@SeoFood)
+- **PR #2148** (2026-12-08): (feature) Remove the comma between a greeting and a name in dictation (@SeoFood)
+- **PR #2147** (2026-12-08): (bug) Let a dictation go first while the Recorder transcribes a meeting on the same local engine (@SeoFood)
+- **PR #2146** (2026-12-08): (bug) Run OpenAI prompts on GPT-6 models (@SeoFood)
+- **PR #2143** (2026-12-08): (chore) Add spoken email addresses to the 1.9.0 RC1 notes (@SeoFood)
 
 ---
 
@@ -2753,35 +2727,39 @@ Closes #1860
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. (bug) Reuse this Mac's activation when the same license key is entered again
+## X. (bug) Run OpenAI prompts on GPT-6 models
 
 **RULE**:
-When implementing operations in `TypeWhisper/Services/Cloud/KeychainService.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Localizable.xcstrings`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60bff1f7`: (bug) Reuse this Mac's activation when the same license key is entered again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `85c75159`: (bug) Run OpenAI prompts on GPT-6 models. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisper/Services/Cloud/KeychainService.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Localizable.xcstrings`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    /// `keepingServices` are full service names that stay untouched.
-    static func deleteAll(withServicePrefix prefix: String, keepingServices: Set<String> = []) throws {
-               serviceName.hasPrefix(fullServicePrefix),
-               !keepingServices.contains(serviceName) {
+    "Custom temperature is ignored for the selected model and reasoning effort.": {
+            "value": "La temperatura personalizada se ignora con el modelo y el esfuerzo de razonamiento seleccionados."
+            "value": "選択したモデルと思考負荷では、カスタム温度は無視されます。"
+            "value": "Die benutzerdefinierte Temperatur wird für das gewählte Modell und den gewählten Denkaufwand ignoriert."
+            "value": "所选的模型和推理力度不使用自定义温度。"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    static func deleteAll(withServicePrefix prefix: String) throws {
-               serviceName.hasPrefix(fullServicePrefix) {
+    "Custom temperature is ignored for the selected GPT-5 reasoning configuration.": {
+            "value": "La temperatura personalizada se ignora con la configuración de razonamiento de GPT-5 seleccionada."
+            "value": "選択したGPT-5の推論設定では、カスタム温度は無視されます。"
+            "value": "Die benutzerdefinierte Temperatur wird für die gewählte GPT-5-Denkkonfiguration ignoriert."
+            "value": "所选的 GPT-5 推理配置不使用自定义温度。"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60bff1f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `85c75159` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

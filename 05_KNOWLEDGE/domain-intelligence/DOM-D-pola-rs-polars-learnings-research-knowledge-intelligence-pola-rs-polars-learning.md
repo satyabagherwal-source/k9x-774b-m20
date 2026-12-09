@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T12:43:55.564Z",
+  "timestamp": "2026-12-09T01:18:40.505Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pola-rs-polars-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pola-rs-polars-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T12:43:55.564Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T01:18:40.505Z`  
 > **Learning ID**: `LEARN-EVO-pola-rs-polars-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source**: github ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
-> **Source Version**: `ce55dc88`  
+> **Source Version**: `85ea93a8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T12:43:50.326Z  
+> **Timestamp**: 2026-12-09T01:18:22.744Z  
 > **Learning ID**: `learn-github-pola-rs-polars`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T12:43:09.224Z  
+> **Harvest Timestamp**: 2026-12-09T01:18:22.737Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40684 stars
+- **Stars / Engagement**: 40797 stars
 
 ---
 
@@ -1725,11 +1725,13 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31300** (2026-12-02): **The supertype of UInt64 and a negative dynamic integer literal is Int64**
-  *Symptoms*: The supertype of a `UInt64` column and a negative dynamic integer literal is `Int64`, so values above `Int64::MAX` become null or raise:  ```python lf = pl.LazyFrame({"x": pl.Series([2**64 - 1], dtype=pl.UInt64)}) lf.select(pl.col("x") + pl.lit(-1)).collect()                       # Int64 [None] lf.select(pl.coalesce("x", pl.lit(-1))).collect()                   # InvalidOperationError ```  Expected: `Int128`, as for a `UInt64` column and an `Int64` column (#28257): `18446744073709551614`. 
+- **Issue #31346** (2026-12-04): **Building a Series from a list of Series panics or loses values when their dtypes differ**
+  *Symptoms*: Building a Series from a list of Series takes the dtype of the first Series and fails on, or silently loses, later ones:  ```python pl.Series([pl.Series([1]), pl.Series([2.5])]) # PanicException: cannot build list with different dtypes (named_from.rs:175)  pl.Series([pl.Series([None]), pl.Series(["a"])]) # List(Null) [[None], [None]] ```  Expected: the same dtype as `pl.Series([[1], [2.5]])` and `pl.Series([[None], ["a"]])` give, or an error, never a panic or a lost value. 
 
-- **Issue #31299** (2026-12-02): **strict=True is ignored for nested values when building a DataFrame from rows**
-  *Symptoms*: `from_dicts`, `from_records` and row-oriented `DataFrame` construction ignore `strict=True` for nested values, so a value that doesn't fit becomes null:  ```python pl.from_dicts([{"a": ["x", "y"]}], schema={"a": pl.Array(pl.Int64, 2)}, strict=True) # [{'a': [None, None]}] ```  Expected: raises, as `pl.Series([["x", "y"]], dtype=pl.Array(pl.Int64, 2), strict=True)` does. 
+- **Issue #31345** (2026-12-04): **Nested values that don't fit the dtype are silently converted or nulled when building a Series**
+  *Symptoms*: Nested values that don't match the inferred or given dtype are converted or nulled without an error, while the same values at the top level raise:  ```python pl.Series([1, 2.5])                        # TypeError pl.Series([[1], [2.5]])                    # List(Int64) [[1], [2]]  pl.Series([{"a": 1}, {"a": "x"}])          # TypeError pl.Series([[{"a": 1}], [{"a": "x"}]])      # [[{'a': 1}], [{'a': None}]]  pl.Series([[1]], dtype=pl.List(pl.String))                          # TypeError pl.from_dicts([{"a": [1]}], schema={"a": pl.List(pl.String)})       # [['1']] ```  Expected: the nested cases raise like the top-level ones. 
+  **Post-Mortem & Fix Analysis**:
+  > Hi @dancsi — I'd like to work on this one if you're not already planning to, since I see #31345/#31346 are the items on #31301 without a PR yet.  My plan would be to stop `pl.Series([pl.Series(...), ...])` from taking the dtype of the first inner Series. Instead it would compute the supertype across the inner Series (matching what `pl.Series([[1], [2.5]])` and `pl.Series([[None], ["a"]])` return), and raise a normal error instead of panicking when no supertype exists. I'd add Python tests covering both examples in the issue plus the no-supertype error case.  Happy to leave it if you already have a fix in progress, or adjust if you'd rather it error instead of upcasting.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1746,162 +1748,269 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ba4141d5` (2026-12-02)
-**Commit Message**: fix: Parquet `is_in` with a null needle panics on pages without validity (#31280)
+### Incident Patch 1: `b3f30372` (2026-12-08)
+**Commit Message**: fix: Fix cmp typo in `impl TotalOrd` for `Option<T>` (#31475)
 
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/polars-parquet/src/arrow/read/deserialize/binview/mod.rs` (modified, +2/-0)
+**File**: `crates/polars-utils/src/total_ord.rs` (modified, +1/-1)
 ```diff
-@@ -102,6 +102,8 @@ impl BinViewDecoder {
+@@ -452,7 +452,7 @@ impl<T: TotalOrd> TotalOrd for Option<T> {
+     fn tot_le(&self, other: &Self) -> bool {
+         match (self, other) {
+             (Some(_), None) => false,
+-            (Some(a), Some(b)) => a.tot_lt(b),
++            (Some(a), Some(b)) => a.tot_le(b),
+             _ => true,
+         }
+     }
+```
+
+---
+
+### Incident Patch 2: `e3596e4f` (2026-12-08)
+**Commit Message**: fix: Use `TotalOrd` for `get_merge_indicator` (#31474)
+
+**File**: `crates/polars-ops/src/frame/join/merge_sorted.rs` (modified, +6/-5)
+```diff
+@@ -5,6 +5,7 @@ use polars_core::prelude::*;
+ #[cfg(feature = "dtype-categorical")]
+ use polars_core::with_match_categorical_physical_type;
+ use polars_core::with_match_physical_numeric_polars_type;
++use polars_utils::total_ord::TotalOrd;
  
-     fn initialize_predicate_equals_one_of(&mut self, needles: &[ParquetScalar]) -> &EqualsOneOf {
-         self.equals_one_of.get_or_insert_with(|| {
-+            // Only called for pages without validity, where a null needle never matches.
-+            let needles: Vec<&ParquetScalar> = needles.iter().filter(|n| !n.is_null()).collect();
-             if needles.is_empty() {
-                 return Box::new(EqualsOneOf::Empty);
-             }
-```
-
-**File**: `crates/polars-parquet/src/arrow/read/deserialize/primitive/integer.rs` (modified, +11/-7)
-```diff
-@@ -1,4 +1,3 @@
--use bytemuck::Zeroable;
- use polars_arrow::array::PrimitiveArray;
- use polars_arrow::bitmap::{Bitmap, BitmapBuilder};
- use polars_arrow::datatypes::ArrowDataType;
-@@ -274,14 +273,19 @@ where
-                 );
-             },
-             (StateTranslation::Plain(values), S::EqualOneOf(needles))
--                if (1..=8).contains(&needles.len()) =>
-+                if needles.iter().filter(|n| !n.is_null()).count() <= 8 =>
-             {
-                 let values = ArrayChunks::new(values).unwrap();
--                let mut needles_array = [<T::AlignedBytes>::zeroed(); 8];
--                for i in 0..8 {
--                    needles_array[i] = needles[i.min(needles.len() - 1)]
--                        .to_aligned_bytes::<T::AlignedBytes>()
--                        .unwrap();
-+                // This page has no validity, so a null needle can never match.
-+                let mut needles = needles.iter().filter(|n| !n.is_null());
-+                let Some(first) = needles.next() else {
-+                    pred_true_mask.extend_constant(values.len(), false);
-+                    return Ok(true);
-+                };
-+                let first = first.to_aligned_bytes::<T::AlignedBytes>().unwrap();
-+                let mut needles_array = [first; 8];
-+                for (slot, needle) in needles_array[1..].iter_mut().zip(needles) {
-+                    *slot = needle.to_aligned_bytes::<T::AlignedBytes>().unwrap();
+ pub fn _merge_sorted_dfs(
+     left: &DataFrame,
+@@ -252,7 +253,7 @@ fn get_merge_indicator<T>(
+     mut b_iter: impl ExactSizeIterator<Item = T>,
+ ) -> Vec<bool>
+ where
+-    T: PartialOrd + Default + Copy,
++    T: TotalOrd + Default + Copy,
+ {
+     const A_INDICATOR: bool = true;
+     const B_INDICATOR: bool = false;
+@@ -274,7 +275,7 @@ where
+ 
+     for a in &mut a_iter {
+         current_a = a;
+-        if a <= current_b {
++        if TotalOrd::tot_le(&a, &current_b) {
+             out.push(A_INDICATOR);
+             continue;
+         }
+@@ -283,7 +284,7 @@ where
+         loop {
+             if let Some(b) = b_iter.next() {
+                 current_b = b;
+-                if b >= a {
++                if TotalOrd::tot_ge(&b, &a) {
+                     out.push(A_INDICATOR);
+                     break;
                  }
-                 super::plain::predicate::decode_is_in(values, &needles_array, pred_true_mask);
-             },
-```
-
-**File**: `py-polars/tests/unit/io/test_parquet.py` (modified, +33/-0)
-```diff
-@@ -7367,3 +7367,36 @@ def test_dict_strings_selected_nulls_do_not_keep_dictionary(tmp_path: Path) -> N
-     assert_frame_equal(out, df.filter(pl.col("a") == 51))
-     arr = out["s"].to_arrow(compat_level=pl.CompatLevel.newest())
-     assert sum(b.size for b in arr.buffers()[2:] if b is not None) < 1000
-+
-+
-+@pytest.mark.parametrize("version", ["1.0", "2.0"])
-+@pytest.mark.parametrize("required", [False, True])
-+@pytest.mark.parametrize("dtype", [pa.int64(), pa.string()])
-+def test_is_in_null_needle_page_without_validity(
-+    tmp_path: Path, version: str, required: bool, dtype: pa.DataType
-+) -> None:
-+    # A nullable column whose pages hold no nulls has no validity bitmap, where the
-+    # null needle must be ignored rather than unwrapped.
-+    values = [1, 2, 3, 4, 5] if dtype == pa.int64() else ["a", "b", "c", "d", "e"]
-+    needles: list[int | str | None] = [1, None] if dtype == pa.int64() else ["a", None]
-+    path = tmp_path / "t.parquet"
-+    pq.write_table(
-+        pa.table(
-+            {"v": values},
-+            schema=pa.schema([pa.field("v", dtype, nullable=not required)]),
-+        ),
-+        path,
-+        data_page_version=version,
-+        use_dictionary=False,
-+    )
-+    pred = pl.col("v").is_in(needles, nulls_equal=True)
-+    expected = pl.read_parquet(path).filter(pred)
-+    assert expected.height == 1
-+    assert_frame_equal(
-+        pl.scan_parquet(path).filter(pred).collect(engine="streaming"), expected
-+    )
-+    # Only null needles.
-+    only_null = pl.col("v").is_in([None], nulls_equal=True)
-+    assert (
-+        pl.scan_parquet(path).filter(only_null).collect(engine="streaming").height == 0
-+    )
+@@ -296,7 +297,7 @@ where
+             return out;
+         }
+     }
+-    if current_a < current_b {
++    if TotalOrd::tot_lt(&current_a, &current_b) {
+         out.push(B_INDICATOR);
+     }
+     // check if current value already is added
+@@ -312,7 +313,7 @@ where
+ 
+ #[test]
+ fn test_merge_sorted() {
+-    fn get_merge_indicator_sliced<T: PartialOrd + Default + Copy>(a: &[T], b: &[T]) -> Vec<bool> {
++    fn get_merge_indicator_sliced<T: TotalOrd + Default + Copy>(a: &[T], b: &[T]) -> Vec<bool> {
+         get_merge_indicator(a.iter().copied(), b.iter().copied())
+     }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `ce55dc88` (2026-12-03)
-**Commit Message**: chore(python): Minor typing fix for `mypy` error coming from the latest `pandas-stubs` (#31327)
+### Incident Patch 3: `811c4bcf` (2026-12-08)
+**Commit Message**: fix: Raise `OutOfBoundsError` for an out-of-bounds `get` index (#31371)
 
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-
----
-
-### Incident Patch 3: `12b99352` (2026-12-03)
-**Commit Message**: fix: Fix evaluation of `str.json_decode` in `scan_parquet` filters on columns with nulls (#31266)
-
-**File**: `crates/polars-plan/src/plans/aexpr/mod.rs` (modified, +4/-0)
+**File**: `crates/polars-compute/src/gather/sublist/fixed_size_list.rs` (modified, +2/-2)
 ```diff
-@@ -368,6 +368,10 @@ impl AExpr {
-                     },
-                     #[cfg(feature = "string_to_integer")]
-                     IRStringFunction::ToInteger { strict: true, .. } => true,
-+                    #[cfg(feature = "extract_jsonpath")]
-+                    IRStringFunction::JsonDecode(_) => {
-+                        !matches!(arena.get(input[0].node()), AExpr::Literal(_))
-+                    },
-                     _ => false,
-                 },
-                 _ => false,
+@@ -49,7 +49,7 @@ pub fn sub_fixed_size_list_get_literal(
+ ) -> PolarsResult<ArrayRef> {
+     let take_by = sub_fixed_size_list_get_indexes_literal(arr.size(), arr.len(), index);
+     if !null_on_oob && take_by.null_count() > 0 {
+-        polars_bail!(ComputeError: "get index is out of bounds");
++        polars_bail!(OutOfBounds: "get index is out of bounds");
+     }
+     // Null rows may store any values, so don't read them.
+     let validity = combine_validities_and(take_by.validity(), arr.validity());
+@@ -68,7 +68,7 @@ pub fn sub_fixed_size_list_get(
+ ) -> PolarsResult<ArrayRef> {
+     let take_by = sub_fixed_size_list_get_indexes(arr.size(), index);
+     if !null_on_oob && take_by.null_count() > 0 {
+-        polars_bail!(ComputeError: "get index is out of bounds");
++        polars_bail!(OutOfBounds: "get index is out of bounds");
+     }
+     // Null rows may store any values, so don't read them.
+     let validity = combine_validities_and(take_by.validity(), arr.validity());
 ```
 
-**File**: `py-polars/tests/unit/functions/test_when_then.py` (modified, +8/-0)
+**File**: `crates/polars-ops/src/chunked_array/binary/get.rs` (modified, +1/-1)
 ```diff
-@@ -1169,3 +1169,11 @@ def test_when_then_guards_fallible_arm_on_dense_condition(engine: EngineType) ->
-     q = lf.select(pl.when("m").then(pl.col("s").cast(pl.Int64)))
-     expected = pl.DataFrame({"s": [1, None] * 4})
-     assert_frame_equal(q.collect(engine=engine), expected)
-+
-+
-+@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
-+def test_when_then_guards_json_decode_arm_31239(engine: EngineType) -> None:
-+    lf = pl.LazyFrame({"m": [True, False] * 4, "s": ["1", "bad"] * 4})
-+    q = lf.select(pl.when("m").then(pl.col("s").str.json_decode(pl.Int64)))
-+    expected = pl.DataFrame({"s": [1, None] * 4})
-+    assert_frame_equal(q.collect(engine=engine), expected)
+@@ -13,7 +13,7 @@ fn get_byte(bytes: Option<&[u8]>, idx: Option<i64>, null_on_oob: bool) -> Polars
+         if null_on_oob {
+             Ok(None)
+         } else {
+-            polars_bail!(ComputeError: "get index is out of bounds")
++            polars_bail!(OutOfBounds: "get index is out of bounds")
+         }
+     } else {
+         Ok(Some(bytes[idx as usize]))
 ```
 
-**File**: `py-polars/tests/unit/io/test_parquet.py` (modified, +1/-0)
+**File**: `crates/polars-ops/src/chunked_array/list/get.rs` (modified, +2/-2)
 ```diff
-@@ -4440,6 +4440,7 @@ def test_prefiltering_fallible_predicate_skips_null_slots_28521(
-         pl.col("d").str.to_date("%Y-%m-%d") > date(2021, 1, 1),
-         pl.col("n").str.to_integer() > 5,
-         pl.col("n").cast(pl.Int64) > 5,
-+        pl.col("n").str.json_decode(pl.Int64) > 5,
-     ]:
-         f.seek(0)
-         q = pl.scan_parquet(f, parallel="prefiltered", use_statistics=False)
+@@ -42,7 +42,7 @@ pub fn lst_get(ca: &ListChunked, index: &Int64Chunked, null_on_oob: bool) -> Pol
+                                 if null_on_oob {
+                                     Ok(None)
+                                 } else {
+-                                    polars_bail!(ComputeError: "get index is out of bounds");
++                                    polars_bail!(OutOfBounds: "get index is out of bounds");
+                                 }
+                             } else {
+                                 Ok(Some(offset as IdxSize))
+@@ -70,7 +70,7 @@ pub fn lst_get(ca: &ListChunked, index: &Int64Chunked, null_on_oob: bool) -> Pol
+                                 if null_on_oob {
+                                     Ok(None)
+                                 } else {
+-                                    polars_bail!(ComputeError: "get index is out of bounds");
++                                    polars_bail!(OutOfBounds: "get index is out of bounds");
+                                 }
+                             } else {
+                                 Ok(Some(offset as IdxSize))
+```
+
+**File**: `crates/polars-ops/src/chunked_array/list/namespace.rs` (modified, +1/-1)
+```diff
+@@ -312,7 +312,7 @@ pub trait ListNameSpaceImpl: AsList {
+     fn lst_get(&self, idx: i64, null_on_oob: bool) -> PolarsResult<Series> {
+         let ca = self.as_list();
+         if !null_on_oob && ca.downcast_iter().any(|arr| index_is_oob(arr, idx)) {
+-            polars_bail!(ComputeError: "get index is out of bounds");
++            polars_bail!(OutOfBounds: "get index is out of bounds");
+         }
+ 
+         let chunks = ca
+```
+
+**File**: `crates/polars-plan/src/plans/aexpr/schema.rs` (modified, +1/-1)
+```diff
+@@ -379,7 +379,7 @@ impl AExpr {
+                         ctx.arena.get(input[1].node())
+                 {
+                     polars_ensure!(*index < *width as i128 && *index >= -(*width as i128),
+-                        ComputeError: "get index {index:?} is out of bounds for array of width {width:?}"
++                        OutOfBounds: "get index {index:?} is out of bounds for array of width {width:?}"
+                     )
+                 }
+ 
+```
+
+**File**: `py-polars/tests/unit/lazyframe/test_collect_schema.py` (modified, +2/-2)
+```diff
+@@ -55,10 +55,10 @@ def test_collect_schema_unpivot_duplicate() -> None:
+ def test_arr_get_oob_errors_at_schema_26088() -> None:
+     lf = pl.LazyFrame({"arr": [[1, 2, 3]]}).cast({"arr": pl.Array(pl.Int64, shape=3)})
+ 
+-    with pytest.raises(pl.exceptions.ComputeError):
++    with pytest.raises(pl.exceptions.OutOfBoundsError):
+         lf.select(pl.col("arr").arr.get(5)).collect_schema()
+ 
+-    with pytest.raises(pl.exceptions.ComputeError):
++    with pytest.raises(pl.exceptions.OutOfBoundsError):
+         lf.select(pl.col("arr").arr.get(-4)).collect_schema()
+ 
+     lf.select(pl.col("arr").arr.get(2)).collect_schema()
+```
+
+**File**: `py-polars/tests/unit/lazyframe/test_predicates.py` (modified, +3/-3)
+```diff
+@@ -9,7 +9,7 @@
+ import pytest
+ 
+ import polars as pl
+-from polars.exceptions import ComputeError, InvalidOperationError
++from polars.exceptions import InvalidOperationError, OutOfBoundsError
+ from polars.io.plugins import register_io_source
+ from polars.testing import assert_frame_equal
+ from polars.testing.asserts.series import assert_series_equal
+@@ -988,7 +988,7 @@ def test_predicate_pushdown_pushes_past_fallible(
+     base_query: pl.LazyFrame, plmonkeypatch: PlMonkeyPatch
+ ) -> None:
+     # Ensure baseline fails
+-    with pytest.raises(ComputeError, match="index is out of bounds"):
++    with pytest.raises(OutOfBoundsError, match="index is out of bounds"):
+         base_query.collect()
+ 
+     q = base_query.filter(pl.col("a").list.len() > 1)
+@@ -1001,7 +1001,7 @@ def test_predicate_pushdown_pushes_past_fallible(
+ 
+     plmonkeypatch.setenv("POLARS_PUSHDOWN_OPT_MAINTAIN_ERRORS", "1")
+ 
+-    with pytest.raises(ComputeError, match="index is out of bounds"):
++    with pytest.raises(OutOfBoundsError, match="index is out of bounds"):
+         q.collect()
+ 
+ 
+```
+
+**File**: `py-polars/tests/unit/operations/namespaces/array/test_array.py` (modified, +4/-4)
+```diff
+@@ -9,7 +9,7 @@
+ 
+ import polars as pl
+ import polars.selectors as cs
+-from polars.exceptions import ComputeError, InvalidOperationError, ShapeError
++from polars.exceptions import InvalidOperationError, OutOfBoundsError, ShapeError
+ from polars.testing import assert_frame_equal, assert_series_equal
+ from tests.unit.conftest import INTEGER_DTYPES
+ 
+@@ -724,7 +724,7 @@ def test_array_get() -> None:
+ 
+     # Out-of-bounds index literal.
+     with pytest.raises(
+-        ComputeError,
++        OutOfBoundsError,
+         match="get index 100 is out of bounds for array of width 4",
+     ):
+         s.to_frame().lazy().select(
+@@ -737,7 +737,7 @@ def test_array_get() -> None:
+     assert_series_equal(out, expected)
+ 
+     # Test index expr.
+-    with pytest.raises(ComputeError, match="get index is out of bounds"):
++    with pytest.raises(OutOfBoundsError, match="get index is out of bounds"):
+         out = s.arr.get(pl.Series([1, -2, 100]), null_on_oob=False)
+ 
+     out = s.arr.get(pl.Series([1, -2, 0]), null_on_oob=False)
+@@ -754,7 +754,7 @@ def test_array_get() -> None:
+         ],
+         dtype=pl.Array(pl.Date, 2),
+     )
+-    with pytest.raises(ComputeError, match="get index is out of bounds"):
++    with pytest.raises(OutOfBoundsError, match="get index is out of bounds"):
+         out = s.arr.get(pl.Series([1, -2, 4]), null_on_oob=False)
+ 
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31329** (2026-12-03): chore: Update pin-project-lite (@orlp)
-- **PR #31328** (2026-12-03): test(rust): Remove a stray debug file-write from the Parquet `round_trip` test (@alexander-beedie)
-- **PR #31327** (2026-12-03): chore(python): Minor typing fix for `mypy` error coming from the latest `pandas-stubs` (@alexander-beedie)
-- **PR #31313** (closed): fix: make scan_parquet integer/float upcast independent of file order (@ArjunPakhan)
-- **PR #31312** (2026-12-02): fix: Raise on SQL `CREATE TABLE` of an existing table, and support `CREATE OR REPLACE TABLE` (@kdn36)
-- **PR #31311** (2026-12-02): fix: End the `polars` CLI by SIGPIPE when the reader closes its output (@kdn36)
+- **PR #31504** (2026-12-08): ci: Remove unnecessary flaky test (@orlp)
+- **PR #31475** (2026-12-08): fix: Fix cmp typo in `impl TotalOrd` for `Option<T>` (@dsprenkels)
+- **PR #31474** (2026-12-08): fix: Use `TotalOrd` for `get_merge_indicator` (@dsprenkels)
+- **PR #31470** (closed): fix: Fix deadlock with streaming collect inside map_batches from multiple thread (@orlp)
+- **PR #31453** (2026-12-07): feat: Add approx_quantile rank estimation (@dsprenkels)
+- **PR #31447** (closed): fix: Do not drop UDF values when the inferred output dtype is Null (@hsuxu929)
 
 ---
 
@@ -1921,32 +2030,31 @@ Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Parquet `is_in` with a null needle panics on pages without validity
+## X. Fix cmp typo in `impl TotalOrd` for `Option<T>`
 
 **RULE**:
-When implementing operations in `crates/polars-parquet/src/arrow/read/deserialize/binview/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-utils/src/total_ord.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ba4141d5`: Parquet `is_in` with a null needle panics on pages without validity. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b3f30372`: Fix cmp typo in `impl TotalOrd` for `Option<T>`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-parquet/src/arrow/read/deserialize/binview/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-utils/src/total_ord.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // Only called for pages without validity, where a null needle never matches.
-            let needles: Vec<&ParquetScalar> = needles.iter().filter(|n| !n.is_null()).collect();
+            (Some(a), Some(b)) => a.tot_le(b),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            (Some(a), Some(b)) => a.tot_lt(b),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ba4141d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b3f30372` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

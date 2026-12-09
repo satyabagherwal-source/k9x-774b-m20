@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T01:08:08.513Z",
+  "last_updated": "2026-12-09T01:18:42.758Z",
   "total_records": 3653,
   "domains": {
     "A": {
@@ -17530,8 +17530,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "2471434bca5c13848e021dbf34c34d34c6a5108e45d828058ef06d95741461a0",
-      "created_at": "2026-12-07T23:43:11.211Z"
+      "content_hash": "91c362da36cf2bc09cfd12e6769a3b6e1e8f672c3f3e14df66c4c47379a3ce0e",
+      "created_at": "2026-12-09T01:18:36.998Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -25689,8 +25689,8 @@
       "title": "Research & Knowledge Intelligence: Zyphra/ZONOS3-Mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-mini-research-knowledge-intelligence-zyphra-zonos3-mini-core-in.md",
       "repository": "Zyphra/ZONOS3-Mini",
-      "content_hash": "203862de44a8e29179e05414cd959bfaf188802e9c16a99b176abe6da57e0a00",
-      "created_at": "2026-12-04T08:26:35.709Z"
+      "content_hash": "b279a8e099bd25bad658088a9856c79cc78ec2b19ff8ea9e3d5f07f03a8ef592",
+      "created_at": "2026-12-09T01:18:22.626Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants",
@@ -25698,8 +25698,8 @@
       "title": "Research & Knowledge Intelligence: hf-zyphra-zonos3-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-mini-learnings-research-knowledge-intelligence-hf-zyphra-zonos3.md",
       "repository": "hf-zyphra-zonos3-mini-learnings",
-      "content_hash": "f2811bbb804ba82dbb8cbfdc93072a2e251281f5de880d805f13f826b2fbecd6",
-      "created_at": "2026-12-04T08:26:38.896Z"
+      "content_hash": "c6ecfeb22ec94529ff927bdb33b159b3f672d6e3427fddcdbf41a2ea1e070b88",
+      "created_at": "2026-12-09T01:18:41.782Z"
     },
     "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants",
@@ -26682,8 +26682,8 @@
       "title": "Content & Information Intelligence: Permify/permify Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-permify-permify-content-information-intelligence-permify-permify-core-invariants.md",
       "repository": "Permify/permify",
-      "content_hash": "e1a545fae64277e7990b26c6ecc24e955207a6a07c05b1aa5521110802bd4c4c",
-      "created_at": "2026-12-04T01:18:24.090Z"
+      "content_hash": "f1b32909daecce1e59bd2a9fb87df6d9ddcf49cee7c12cc1254f8fc109d93ad7",
+      "created_at": "2026-12-09T01:18:31.875Z"
     },
     "DOM-D-C8024830": {
       "record_id": "DOM-D-C8024830",
@@ -26901,8 +26901,8 @@
       "title": "Architecture Intelligence: TypeWhisper/typewhisper-mac Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-architecture-intelligence-typewhisper-typewhisper-ma.md",
       "repository": "TypeWhisper/typewhisper-mac",
-      "content_hash": "779aadc235fb27f78225c6ae360ef6a8329174afe1bcf608075db4048d5f75c7",
-      "created_at": "2026-12-03T09:52:38.855Z"
+      "content_hash": "36bad84a9beaa0e3dc2c717457e90c968b164fa8435a7c4135e2a579802e737c",
+      "created_at": "2026-12-09T01:18:29.785Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-viggle-remake-learnings-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-viggle-remake-learnings-core-invariant",
@@ -26919,8 +26919,8 @@
       "title": "Architecture Intelligence: typewhisper-typewhisper-mac-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-learnings-architecture-intelligence-typewhisper-type.md",
       "repository": "typewhisper-typewhisper-mac-learnings",
-      "content_hash": "72a7be33d54529e901a83ba4841cef48afc38abfa5225fd80bf1244a85a2d1f8",
-      "created_at": "2026-12-03T09:57:38.266Z"
+      "content_hash": "eb5f9ac424968d42cb15e2528ba76e9af801d6b06d52ebc58bc4a8d5bf550912",
+      "created_at": "2026-12-09T01:18:42.758Z"
     },
     "domain_intelligence-technical-construction-intelligence-gitoxidelabs-gitoxide-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gitoxidelabs-gitoxide-core-invariants",
@@ -52724,8 +52724,8 @@
       "title": "Research & Knowledge Intelligence: pola-rs/polars Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-pola-rs-polars-research-knowledge-intelligence-pola-rs-polars-core-invariants.md",
       "repository": "pola-rs/polars",
-      "content_hash": "ba4f1552af2f41e787feff35e6678b10cb84a7b296c041e90053984116f85d70",
-      "created_at": "2026-12-03T12:43:52.196Z"
+      "content_hash": "0185ea9971ed72cc84487a4279e3032fbf47a28372986fc5f9292e87452da7b3",
+      "created_at": "2026-12-09T01:18:24.886Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -52733,8 +52733,8 @@
       "title": "Research & Knowledge Intelligence: pola-rs-polars-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-pola-rs-polars-learnings-research-knowledge-intelligence-pola-rs-polars-learning.md",
       "repository": "pola-rs-polars-learnings",
-      "content_hash": "75780323cbe58512b66350537c12c68c812b4a59ddae88027d93f1ba01f09f04",
-      "created_at": "2026-12-03T12:43:55.937Z"
+      "content_hash": "2fbe6044deeb98b57fd61a73cc4cbc165318f8552d2268c4f86ca12d9b4acb52",
+      "created_at": "2026-12-09T01:18:40.940Z"
     },
     "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-core-invariants",

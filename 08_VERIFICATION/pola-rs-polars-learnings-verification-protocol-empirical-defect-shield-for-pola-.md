@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T12:03:33.280Z",
+  "timestamp": "2026-12-09T01:18:40.505Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pola-rs-polars-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pola-rs-polars-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T12:03:33.280Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T01:18:40.505Z`  
 > **Learning ID**: `LEARN-EVO-pola-rs-polars-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source**: github ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
-> **Source Version**: `0606143a`  
+> **Source Version**: `85ea93a8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T12:03:16.023Z  
+> **Timestamp**: 2026-12-09T01:18:22.744Z  
 > **Learning ID**: `learn-github-pola-rs-polars`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:03:15.777Z  
+> **Harvest Timestamp**: 2026-12-09T01:18:22.737Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40779 stars
+- **Stars / Engagement**: 40797 stars
 
 ---
 
@@ -1745,530 +1745,269 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b19b8de8` (2026-12-07)
-**Commit Message**: fix: Read Parquet files with unknown `LogicalType` instead of erroring (#31365)
+### Incident Patch 1: `b3f30372` (2026-12-08)
+**Commit Message**: fix: Fix cmp typo in `impl TotalOrd` for `Option<T>` (#31475)
 
-**File**: `crates/polars-parquet/src/arrow/read/schema/convert.rs` (modified, +17/-13)
+**File**: `crates/polars-utils/src/total_ord.rs` (modified, +1/-1)
 ```diff
-@@ -217,25 +217,22 @@ fn to_primitive_type_inner(
-     primitive_type: &PrimitiveType,
-     options: &SchemaInferenceOptions,
- ) -> ArrowDataType {
-+    let (logical_type, converted_type) = match primitive_type.logical_type {
-+        // a logical type this reader doesn't know leaves only the physical type
-+        Some(PrimitiveLogicalType::Unrecognized) => (None, None),
-+        logical_type => (logical_type, primitive_type.converted_type),
-+    };
-     match primitive_type.physical_type {
-         PhysicalType::Boolean => ArrowDataType::Boolean,
--        PhysicalType::Int32 => {
--            from_int32(primitive_type.logical_type, primitive_type.converted_type)
--        },
--        PhysicalType::Int64 => {
--            from_int64(primitive_type.logical_type, primitive_type.converted_type)
--        },
-+        PhysicalType::Int32 => from_int32(logical_type, converted_type),
-+        PhysicalType::Int64 => from_int64(logical_type, converted_type),
-         PhysicalType::Int96 => ArrowDataType::Timestamp(options.int96_coerce_to_timeunit, None),
-         PhysicalType::Float => ArrowDataType::Float32,
-         PhysicalType::Double => ArrowDataType::Float64,
--        PhysicalType::ByteArray => {
--            from_byte_array(&primitive_type.logical_type, &primitive_type.converted_type)
-+        PhysicalType::ByteArray => from_byte_array(&logical_type, &converted_type),
-+        PhysicalType::FixedLenByteArray(length) => {
-+            from_fixed_len_byte_array(length, logical_type, converted_type)
-         },
--        PhysicalType::FixedLenByteArray(length) => from_fixed_len_byte_array(
--            length,
--            primitive_type.logical_type,
--            primitive_type.converted_type,
--        ),
+@@ -452,7 +452,7 @@ impl<T: TotalOrd> TotalOrd for Option<T> {
+     fn tot_le(&self, other: &Self) -> bool {
+         match (self, other) {
+             (Some(_), None) => false,
+-            (Some(a), Some(b)) => a.tot_lt(b),
++            (Some(a), Some(b)) => a.tot_le(b),
+             _ => true,
+         }
      }
- }
- 
-@@ -275,6 +272,13 @@ fn apply_leaf_arrow_hint(
-                 ..(**ext).clone()
-             }))
-         },
-+        // A logical type this reader doesn't know leaves only the physical type (so an
-+        // extension type, above, is kept only if its storage is that physical type)
-+        (hint, _) if primitive_type.logical_type == Some(PrimitiveLogicalType::Unrecognized) => {
-+            let is_physical = hint == dtype
-+                || (is_byte_array && matches!(hint, D::Binary | D::LargeBinary | D::BinaryView));
-+            return is_physical.then(|| dtype.clone());
-+        },
-         (D::Dictionary(key, value, ordered), _) => match value.as_ref() {
-             D::Utf8 | D::LargeUtf8 | D::Utf8View if is_byte_array => {
-                 D::Dictionary(*key, Box::new(D::Utf8View), *ordered)
 ```
 
-**File**: `crates/polars-parquet/src/parquet/handwritten_thrift/file_metadata_thrift.rs` (modified, +42/-12)
+---
+
+### Incident Patch 2: `e3596e4f` (2026-12-08)
+**Commit Message**: fix: Use `TotalOrd` for `get_merge_indicator` (#31474)
+
+**File**: `crates/polars-ops/src/frame/join/merge_sorted.rs` (modified, +6/-5)
 ```diff
-@@ -64,21 +64,25 @@ fn read_list<T>(
+@@ -5,6 +5,7 @@ use polars_core::prelude::*;
+ #[cfg(feature = "dtype-categorical")]
+ use polars_core::with_match_categorical_physical_type;
+ use polars_core::with_match_physical_numeric_polars_type;
++use polars_utils::total_ord::TotalOrd;
  
- /// Walk a Thrift struct's fields, dispatching on id; unmatched ids skip.
- /// `$f` exposes `f.id`, `f.field_type`, `f.bool_val` inside each arm.
-+/// Evaluates to whether the struct had any field (for a union: a variant).
- macro_rules! read_struct_fields {
--    ($prot:ident, |$f:ident| { $($id:literal => $arm:expr),* $(,)? }) => {
-+    ($prot:ident, |$f:ident| { $($id:literal => $arm:expr),* $(,)? }) => {{
-         let mut last_field_id = 0i16;
-+        let mut has_fields = false;
+ pub fn _merge_sorted_dfs(
+     left: &DataFrame,
+@@ -252,7 +253,7 @@ fn get_merge_indicator<T>(
+     mut b_iter: impl ExactSizeIterator<Item = T>,
+ ) -> Vec<bool>
+ where
+-    T: PartialOrd + Default + Copy,
++    T: TotalOrd + Default + Copy,
+ {
+     const A_INDICATOR: bool = true;
+     const B_INDICATOR: bool = false;
+@@ -274,7 +275,7 @@ where
+ 
+     for a in &mut a_iter {
+         current_a = a;
+-        if a <= current_b {
++        if TotalOrd::tot_le(&a, &current_b) {
+             out.push(A_INDICATOR);
+             continue;
+         }
+@@ -283,7 +284,7 @@ where
          loop {
-             let $f = $prot.read_field_begin(last_field_id)?;
-             if $f.field_type == FieldType::Stop {
-                 break;
-             }
-+            has_fields = true;
-             match $f.id {
-                 $($id => { $arm; },)*
-                 _ => $prot.skip($f.field_type)?,
-             }
-             last_field_id = $f.id;
-         }
--    };
-+        has_fields
-+    }};
- }
- 
- /// Decode a Parquet `FileMetaData` footer into [`CompactFileMetaData`].
-@@ -139,10 +143,23 @@ fn read_file_metadata(
-     let mut column_orders: Option<Vec<ColumnOrderTag>> = None;
-     let mut encryption_algorithm: Option<EncryptionAlgorithm> = None;
-     let mut footer_signing_key_metadata: Option<Vec<u8>> = None;
-+    let mut unrecognized: Vec<usize> = Vec::new();
- 
-     read_struct_fields!(prot, |f| {
-         1 => version = Some(prot.read_i32()?),
--        2 => schema = Some(read_list(prot, read_schema_element)?),
-+        2 => {
-+            // a repeated `schema` replaces the earlier one, and so do its unrecognized indices
-+            unrecognized.clear();
-+            let mut index = 0;
-+            schema = Some(read_list(prot, |p| {
-+                let (element, is_unrecognized) = read_schema_element(p)?;
-+                if is_unrecognized {
-+                    unrecognized.push(index);
-+                }
-+                index += 1;
-+                Ok(element)
-+            })?);
-+        },
-         3 => num_rows = Some(prot.read_i64()?),
-         4 => row_groups = Some(read_list(prot, |p| read_row_group(p, origin_ptr))?),
-         5 => key_value_metadata = Some(read_list(prot, read_key_value)?),
-@@ -155,6 +172,7 @@ fn read_file_metadata(
-     Ok(CompactFileMetaData {
-         version: version.require("FileMetaData.version")?,
-         schema: schema.require("FileMetaData.schema")?,
-+        unrecognized,
-         num_rows: num_rows.require("FileMetaData.num_rows")?,
-         row_groups: row_groups.require("FileMetaData.row_groups")?,
-         key_value_metadata,
-@@ -228,12 +246,15 @@ fn read_aes_gcm_v1(prot: &mut ThriftSliceInputProtocol<'_>) -> ParquetResult<Aes
-     })
- }
- 
--/// Decode a `SchemaElement`.
-+/// Decode a `SchemaElement`, and whether its `logical_type` holds a variant this
-+/// reader doesn't know (which `polars_parquet_format::LogicalType` can't hold).
- ///
- /// Same shape as `polars_parquet_format::SchemaElement`. We keep the format
- /// type because polars's `SchemaDescriptor::try_from_thrift` consumes it
- /// directly and refactoring that crosses the format-crate boundary.
--fn read_schema_element(prot: &mut ThriftSliceInputProtocol<'_>) -> ParquetResult<SchemaElement> {
-+fn read_schema_element(
-+    prot: &mut ThriftSliceInputProtocol<'_>,
-+) -> ParquetResult<(SchemaElement, bool)> {
-     use polars_parquet_format::{ConvertedType, FieldRepetitionType, LogicalType, Type};
- 
-     let mut type_: Option<Type> = None;
-@@ -246,6 +267,7 @@ fn read_schema_element(prot: &mut ThriftSliceInputProtocol<'_>) -> ParquetResult
-     let mut precision: Option<i32> = None;
-     let mut field_id: Option<i32> = None;
-     let mut logical_type: Option<LogicalType> = None;
-+    let mut unrecognized_logical_type = false;
- 
-     read_struct_fields!(prot, |f| {
-         1 => type_ = Some(Type(prot.read_i32()?)),
-@@ -257,10 +279,13 @@ fn read_schema_element(prot: &mut ThriftSliceInputProtocol<'_>) -> ParquetResult
-         7 => scale = Some(prot.read_i32()?),
-         8 => precision = Some(prot.read_i32()?),
-         9 => field_id = Some(prot.read_i32()?),
--        10 => logical_type = Some(read_logical_type(prot)?),
-+        10 => {
-+            logical_type = read_logical_type(prot)?;
-+            unrecognized_logical_type = logical_type.is_none();
-+        },
-     });
- 
--    Ok(SchemaElement {
-+    let element = SchemaElement {
-         type_,
-         type_length,
-         repetition_type,
-@@ -271,7 +296,8 @@ fn read_schema_element(prot: &mut ThriftSliceInputProtocol<'_>) -> ParquetResult
-         precision,
-         field_id,
-         logical_type,
--    })
-+    };
-+    Ok((element, unrecognized_logical_type))
- }
- 
- /// Decode a `RowGroup` into a [`CompactRowGroup`].
-@@ -643,17 +669,18 @@ fn read_column_order(prot: &mut ThriftSliceInputProtocol<'_>) -> ParquetResult<C
- ///
- /// Kept as `polars_parquet_format::LogicalType` so polars's `SchemaElement`
- /// consumer (`SchemaDescriptor::try_from_thrift`) sees the same shape it
--/// always has.
-+/// always has. A vari
-```
-
-**File**: `crates/polars-parquet/src/parquet/metadata/compact.rs` (modified, +3/-0)
-```diff
-@@ -145,6 +145,9 @@ pub(crate) struct CompactRowGroup {
- pub(crate) struct CompactFileMetaData {
-     pub version: i32,
-     pub schema: Vec<SchemaElement>,
-+    /// Ascending `schema` indices whose `logical_type` holds a variant
-+    /// this reader doesn't know (so it decoded as `None`).
-+    pub unrecognized: Vec<usize>,
-     pub num_rows: i64,
-     pub row_groups: Vec<CompactRowGroup>,
-     pub key_value_metadata: Option<Vec<KeyValue>>,
-```
-
-**File**: `crates/polars-parquet/src/parquet/metadata/file_metadata.rs` (modified, +37/-2)
-```diff
-@@ -10,7 +10,7 @@ use super::schema_descriptor::SchemaDescriptor;
- use crate::parquet::encryption::decrypt::{FileDecryptor, decrypt_column_metadata};
- use crate::parquet::error::ParquetResult;
- use crate::parquet::metadata::get_sort_order;
--use crate::parquet::schema::types::ParquetType;
-+use crate::parquet::schema::types::{ParquetType, PrimitiveLogicalType};
- pub use crate::parquet::thrift_format::KeyValue;
- 
- /// Metadata for a Parquet file.
-@@ -218,6 +218,7 @@ impl FileMetadata {
-         let CompactFileMetaData {
-             version,
-             schema,
-+            unrecognized,
-             num_rows,
-             mut row_groups,
-             key_value_metadata,
-@@ -229,7 +230,7 @@ impl FileMetadata {
-             mut footer_buf,
-         } = compact;
- 
--        let schema_descr = SchemaDescriptor::try_from_thrift(&schema)?;
-+        let schema_descr = SchemaDescriptor::try_from_thrift(&schema, &unrecognized)?;
- 
-         if let Some(decryptor) = &decryptor
-             && let Some(buf) =
-@@ -240,6 +241,10 @@ impl FileMetadata {
-             footer_buf = buf;
-         }
- 
-+        if !unrecognized.is_empty() {
-+            ignore_unrecognized_bounds(&mut row_groups, &schema_descr);
-+        }
-+
-         let mut max_row_group_height = 0;
-         let row_groups = row_groups
-             .into_iter()
-@@ -269,6 +274,36 @@ impl FileMetadata {
-     }
- }
- 
-+/// Drops the min/max statistics of the leaves whose logical type this reader doesn't
-+/// recognise, and truncates each row group's sorting columns at the first such leaf: they
-+/// need not hold for the values it reads, which are only those of the physical type.
-+fn ignore_unrecognized_bounds(row_groups: &mut [CompactRowGroup], schema_descr: &SchemaDescriptor) {
-+    let is_unrecognized = |leaf: usize| {
-+        schema_descr.columns().get(leaf).is_some_and(|column| {
-+            column.descriptor.primitive_type.logical_type
-+                == Some(PrimitiveLogicalType::Unrecognized)
-+        })
-+    };
-+    for rg in row_groups {
-+        for (leaf, chunk) in rg.columns.iter_mut().enumerate() {
-+            if is_unrecognized(leaf)
-+                && let Some(stats) = chunk.meta_data.as_mut().and_then(|m| m.statistics.as_mut())
-+            {
-+                stats.min_value = None;
-+                stats.max_value = None;
-+            }
-+        }
-+        // later sorting columns only order the ties of an earlier one
-+        if let Some(sorting_columns) = &mut rg.sorting_columns
-+            && let Some(end) = sorting_columns
-+                .iter()
-+                .position(|sorting| is_unrecognized(sorting.column_idx as usize))
-+        {
-+            sorting_columns.truncate(end);
-+        }
-+    }
-+}
-+
- /// Parses [`ColumnOrder`] from Thrift definition. The list must hold one order
- /// per leaf column; any other length says nothing about the leaves.
- fn parse_column_orders(
-```
-
-**File**: `crates/polars-parquet/src/parquet/metadata/schema_descriptor.rs` (modified, +15/-3)
-```diff
-@@ -100,7 +100,16 @@ impl SchemaDescriptor {
-         &self.fields
-     }
- 
--    pub(crate) fn into_thrift(self) -> Vec<SchemaElement> {
-+    /// Errors where [`Self::into_thrift`] would (e.g. on a logical type the reader didn't
-+    /// recognise), without cloning the schema.
-+    pub(crate) fn check_writable(&self) -> ParquetResult<()> {
-+        // the root element that `into_thrift` adds can't fail
-+        self.fields
-+            .iter()
-+            .try_for_each(|field| field.to_thrift().map(drop))
-+    }
-+
-+    pub(crate) fn into_thrift(self) -> ParquetResult<Vec<SchemaElement>> {
-         ParquetType::GroupType {
-             field_info: FieldInfo {
-                 name: self.name,
-@@ -123,8 +132,11 @@ impl SchemaDescriptor {
+             if let Some(b) = b_iter.next() {
+                 current_b = b;
+-                if b >= a {
++                if TotalOrd::tot_ge(&b, &a) {
+                     out.push(A_INDICATOR);
+                     break;
+                 }
+@@ -296,7 +297,7 @@ where
+             return out;
          }
      }
+-    if current_a < current_b {
++    if TotalOrd::tot_lt(&current_a, &current_b) {
+         out.push(B_INDICATOR);
+     }
+     // check if current value already is added
+@@ -312,7 +313,7 @@ where
  
--    pub(crate) fn try_from_thrift(elements: &[SchemaElement]) -> ParquetResult<Self> {
--        let schema = ParquetType::try_from_thrift(elements)?;
-+    pub(crate) fn try_from_thrift(
-+        elements: &[SchemaElement],
-+        unrecognized: &[usize],
-+    ) -> ParquetResult<Self> {
-+        let schema = ParquetType::try_from_thrift(elements, unrecognized)?;
-         Self::try_from_type(schema)
+ #[test]
+ fn test_merge_sorted() {
+-    fn get_merge_indicator_sliced<T: PartialOrd + Default + Copy>(a: &[T], b: &[T]) -> Vec<bool> {
++    fn get_merge_indicator_sliced<T: TotalOrd + Default + Copy>(a: &[T], b: &[T]) -> Vec<bool> {
+         get_merge_indicator(a.iter().copied(), b.iter().copied())
      }
  
 ```
 
-**File**: `crates/polars-parquet/src/parquet/metadata/sort.rs` (modified, +1/-1)
+---
+
+### Incident Patch 3: `811c4bcf` (2026-12-08)
+**Commit Message**: fix: Raise `OutOfBoundsError` for an out-of-bounds `get` index (#31371)
+
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `crates/polars-compute/src/gather/sublist/fixed_size_list.rs` (modified, +2/-2)
 ```diff
-@@ -56,7 +56,7 @@ fn get_logical_sort_order(logical_type: &PrimitiveLogicalType) -> SortOrder {
-         Date => SortOrder::Signed,
-         Time { .. } => SortOrder::Signed,
-         Timestamp { .. } => SortOrder::Signed,
--        Unknown => SortOrder::Undefined,
-+        Unknown | Unrecognized => SortOrder::Undefined,
-         Uuid => SortOrder::Unsigned,
-         Float16 => SortOrder::Signed,
+@@ -49,7 +49,7 @@ pub fn sub_fixed_size_list_get_literal(
+ ) -> PolarsResult<ArrayRef> {
+     let take_by = sub_fixed_size_list_get_indexes_literal(arr.size(), arr.len(), index);
+     if !null_on_oob && take_by.null_count() > 0 {
+-        polars_bail!(ComputeError: "get index is out of bounds");
++        polars_bail!(OutOfBounds: "get index is out of bounds");
      }
+     // Null rows may store any values, so don't read them.
+     let validity = combine_validities_and(take_by.validity(), arr.validity());
+@@ -68,7 +68,7 @@ pub fn sub_fixed_size_list_get(
+ ) -> PolarsResult<ArrayRef> {
+     let take_by = sub_fixed_size_list_get_indexes(arr.size(), index);
+     if !null_on_oob && take_by.null_count() > 0 {
+-        polars_bail!(ComputeError: "get index is out of bounds");
++        polars_bail!(OutOfBounds: "get index is out of bounds");
+     }
+     // Null rows may store any values, so don't read them.
+     let validity = combine_validities_and(take_by.validity(), arr.validity());
 ```
 
-**File**: `crates/polars-parquet/src/parquet/parquet_bridge.rs` (modified, +29/-9)
+**File**: `crates/polars-ops/src/chunked_array/binary/get.rs` (modified, +1/-1)
 ```diff
-@@ -370,26 +370,39 @@ pub enum PrimitiveLogicalType {
-         is_adjusted_to_utc: bool,
-     },
-     Integer(IntegerType),
-+    /// Parquet's `UNKNOWN` logical type: a column whose values are always `Null`.
-     Unknown,
-     Json,
-     Bson,
-     Uuid,
-     Float16,
-+    /// An unrecognised logical type (not the always-null `Unknown`);
-+    /// the leaf is read as its physical type.
-+    Unrecognized,
- }
- 
- #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
- #[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
- pub enum GroupLogicalType {
-     Map,
-     List,
-+    /// An unrecognised logical type; the group is read as a plain struct.
-+    Unrecognized,
- }
- 
--impl From<GroupLogicalType> for ParquetLogicalType {
--    fn from(type_: GroupLogicalType) -> Self {
--        match type_ {
-+impl TryFrom<GroupLogicalType> for ParquetLogicalType {
-+    type Error = ParquetError;
-+
-+    fn try_from(type_: GroupLogicalType) -> Result<Self, Self::Error> {
-+        Ok(match type_ {
-             GroupLogicalType::Map => ParquetLogicalType::MAP(Default::default()),
-             GroupLogicalType::List => ParquetLogicalType::LIST(Default::default()),
--        }
-+            GroupLogicalType::Unrecognized => {
-+                return Err(ParquetError::not_supported(
-+                    "Cannot write an unrecognized logical type",
-+                ));
-+            },
-+        })
-     }
- }
- 
-@@ -471,9 +484,11 @@ impl TryFrom<ParquetLogicalType> for GroupLogicalType {
-     }
- }
- 
--impl From<PrimitiveLogicalType> for ParquetLogicalType {
--    fn from(type_: PrimitiveLogicalType) -> Self {
--        match type_ {
-+impl TryFrom<PrimitiveLogicalType> for ParquetLogicalType {
-+    type Error = ParquetError;
-+
-+    fn try_from(type_: PrimitiveLogicalType) -> Result<Self, Self::Error> {
-+        Ok(match type_ {
-             PrimitiveLogicalType::String => ParquetLogicalType::STRING(Default::default()),
-             PrimitiveLogicalType::Enum => ParquetLogicalType::ENUM(Default::default()),
-             PrimitiveLogicalType::Decimal(precision, scale) => {
-@@ -509,7 +524,12 @@ impl From<PrimitiveLogicalType> for ParquetLogicalType {
-             PrimitiveLogicalType::Bson => ParquetLogicalType::BSON(Default::default()),
-             PrimitiveLogicalType::Uuid => ParquetLogicalType::UUID(Default::default()),
-             PrimitiveLogicalType::Float16 => ParquetLogicalType::FLOAT16(Default::default()),
--        }
-+            PrimitiveLogicalType::Unrecognized => {
-+                return Err(ParquetError::not_supported(
-+                    "Cannot write an unrecognized logical type",
-+                ));
-+            },
-+        })
-     }
- }
- 
-@@ -540,7 +560,7 @@ mod tests {
-             Uuid,
-         ];
-         for a in a {
--            let c: ParquetLogicalType = a.into();
-+            let c: ParquetLogicalType = a.try_into()?;
-             let e: PrimitiveLogicalType = c.try_into()?;
-             assert_eq!(e, a);
+@@ -13,7 +13,7 @@ fn get_byte(bytes: Option<&[u8]>, idx: Option<i64>, null_on_oob: bool) -> Polars
+         if null_on_oob {
+             Ok(None)
+         } else {
+-            polars_bail!(ComputeError: "get index is out of bounds")
++            polars_bail!(OutOfBounds: "get index is out of bounds")
          }
+     } else {
+         Ok(Some(bytes[idx as usize]))
 ```
 
-**File**: `crates/polars-parquet/src/parquet/schema/io_thrift/from_thrift.rs` (modified, +41/-17)
+**File**: `crates/polars-ops/src/chunked_array/list/get.rs` (modified, +2/-2)
 ```diff
-@@ -3,15 +3,26 @@ use polars_utils::pl_str::PlSmallStr;
- 
- use super::super::types::ParquetType;
- use crate::parquet::error::{ParquetError, ParquetResult};
--use crate::parquet::schema::types::FieldInfo;
-+use crate::parquet::schema::types::{FieldInfo, GroupLogicalType, PrimitiveLogicalType};
- 
- impl ParquetType {
--    /// Method to convert from Thrift.
--    pub fn try_from_thrift(elements: &[SchemaElement]) -> ParquetResult<ParquetType> {
-+    /// Method to convert from Thrift. `unrecognized` holds the ascending `elements`
-+    /// indices whose logical type the footer reader didn't recognise; it errors if
-+    /// they aren't ascending.
-+    pub fn try_from_thrift(
-+        elements: &[SchemaElement],
-+        unrecognized: &[usize],
-+    ) -> ParquetResult<ParquetType> {
-+        // looked up by binary search, which misses indices that are out of order
-+        if !unrecognized.is_sorted() {
-+            return Err(ParquetError::InvalidParameter(
-+                "unrecognized logical type indices must be ascending".to_string(),
-+            ));
-+        }
-         let mut index = 0;
-         let mut schema_nodes = Vec::new();
-         while index < elements.len() {
--            let t = from_thrift_helper(elements, index)?;
-+            let t = from_thrift_helper(elements, index, unrecognized)?;
-             index = t.0;
-             schema_nodes.push(t.1);
+@@ -42,7 +42,7 @@ pub fn lst_get(ca: &ListChunked, index: &Int64Chunked, null_on_oob: bool) -> Pol
+                                 if null_on_oob {
+                                     Ok(None)
+                                 } else {
+-                                    polars_bail!(ComputeError: "get index is out of bounds");
++                                    polars_bail!(OutOfBounds: "get index is out of bounds");
+                                 }
+                             } else {
+                                 Ok(Some(offset as IdxSize))
+@@ -70,7 +70,7 @@ pub fn lst_get(ca: &ListChunked, index: &Int64Chunked, null_on_oob: bool) -> Pol
+                                 if null_on_oob {
+                                     Ok(None)
+                                 } else {
+-                                    polars_bail!(ComputeError: "get index is out of bounds");
++                                    polars_bail!(OutOfBounds: "get index is out of bounds");
+                                 }
+                             } else {
+                                 Ok(Some(offset as IdxSize))
+```
+
+**File**: `crates/polars-ops/src/chunked_array/list/namespace.rs` (modified, +1/-1)
+```diff
+@@ -312,7 +312,7 @@ pub trait ListNameSpaceImpl: AsList {
+     fn lst_get(&self, idx: i64, null_on_oob: bool) -> PolarsResult<Series> {
+         let ca = self.as_list();
+         if !null_on_oob && ca.downcast_iter().any(|arr| index_is_oob(arr, idx)) {
+-            polars_bail!(ComputeError: "get index is out of bounds");
++            polars_bail!(OutOfBounds: "get index is out of bounds");
          }
-@@ -33,6 +44,7 @@ impl ParquetType {
- fn from_thrift_helper(
-     elements: &[SchemaElement],
-     index: usize,
-+    unrecognized: &[usize],
- ) -> ParquetResult<(usize, ParquetType)> {
-     // Whether or not the current node is root (message type).
-     // There is only one message type node in the schema tree.
-@@ -41,9 +53,13 @@ fn from_thrift_helper(
-     let element = elements
-         .get(index)
-         .ok_or_else(|| ParquetError::oos(format!("index {index} on SchemaElement is not valid")))?;
--    let name = PlSmallStr::from_str(element.name.as_str());
--    let converted_type = element.converted_type;
  
-+    // A logical type this reader doesn't know voids the converted type too;
-+    // a leaf is read by its physical type alone, a group as a plain struct
-+    let is_unrecognized = unrecognized.binary_search(&index).is_ok();
-+    let converted_type = element.converted_type.filter(|_| !is_unrecognized);
-+
-+    let name = PlSmallStr::from_str(element.name.as_str());
-     let id = element.field_id;
-     match element.num_children {
-         // empty root
-@@ -85,11 +101,15 @@ fn from_thrift_helper(
-                 })
-                 .transpose()?;
+         let chunks = ca
+```
+
+**File**: `crates/polars-plan/src/plans/aexpr/schema.rs` (modified, +1/-1)
+```diff
+@@ -379,7 +379,7 @@ impl AExpr {
+                         ctx.arena.get(input[1].node())
+                 {
+                     polars_ensure!(*index < *width as i128 && *index >= -(*width as i128),
+-                        ComputeError: "get index {index:?} is out of bounds for array of width {width:?}"
++                        OutOfBounds: "get index {index:?} is out of bounds for array of width {width:?}"
+                     )
+                 }
  
--            let logical_type = element
--                .logical_type
--                .clone()
--                .map(|x| x.try_into())
--                .transpose()?;
-+            let logical_type = if is_unrecognized {
-+                Some(PrimitiveLogicalType::Unrecognized)
-+            } else {
-+                element
-+                    .logical_type
-+                    .clone()
-+                    .map(|x| x.try_into())
-+                    .transpose()?
-+            };
+```
+
+**File**: `py-polars/tests/unit/lazyframe/test_collect_schema.py` (modified, +2/-2)
+```diff
+@@ -55,10 +55,10 @@ def test_collect_schema_unpivot_duplicate() -> None:
+ def test_arr_get_oob_errors_at_schema_26088() -> None:
+     lf = pl.LazyFrame({"arr": [[1, 2, 3]]}).cast({"arr": pl.Array(pl.Int64, shape=3)})
  
-             let tp = ParquetType::try_from_primitive(
-                 name,
-@@ -106,7 +126,7 @@ fn from_thrift_helper(
-             let mut fields = vec![];
-             let mut next_index = index + 1;
-             for _ in 0..n {
--                let child_result = from_thrift_helper(elements, next_index)?;
-+                let child_result = from_thrift_helper(elements, next_index, unrecognized)?;
-                 next_index = child_result.0;
-                 fields.push(child_result.1);
-             }
-@@ -124,11 +144,15 @@ fn from_thrift_helper(
+-    with pytest.raises(pl.exceptions.ComputeError):
++    with pytest.raises(pl.exceptions.OutOfBoundsError):
+         lf.select(pl.col("arr").arr.get(5)).collect_schema()
  
-                 let converted_type = converted_type.map(|x| x.try_into()).transpose()?;
+-    with pytest.raises(pl.exceptions.ComputeError):
++    with pytest.raises(pl.exceptions.OutOfBoundsError):
+         lf.select(pl.col("arr").arr.get(-4)).collect_schema()
  
--                let logical_type = element
--                    .logical_type
--                    .clone()
--                    .map(|x| x.try_into())
--                    .transpose()?;
-+                let logical_type = if is_unrecognized {
-+                    Some(GroupLogicalType::Unrecognized)
-+                } else {
-+                    element
-+                        .logical_type
-+                        .clone()
-+                        .map(|x| x.try_into())
-+                        .transpose()?
-+                };
+     lf.select(pl.col("arr").arr.get(2)).collect_schema()
+```
+
+**File**: `py-polars/tests/unit/lazyframe/test_predicates.py` (modified, +3/-3)
+```diff
+@@ -9,7 +9,7 @@
+ import pytest
  
-                 ParquetType::GroupType {
-                     field_info: FieldInfo {
+ import polars as pl
+-from polars.exceptions import ComputeError, InvalidOperationError
++from polars.exceptions import InvalidOperationError, OutOfBoundsError
+ from polars.io.plugins import register_io_source
+ from polars.testing import assert_frame_equal
+ from polars.testing.asserts.series import assert_series_equal
+@@ -988,7 +988,7 @@ def test_predicate_pushdown_pushes_past_fallible(
+     base_query: pl.LazyFrame, plmonkeypatch: PlMonkeyPatch
+ ) -> None:
+     # Ensure baseline fails
+-    with pytest.raises(ComputeError, match="index is out of bounds"):
++    with pytest.raises(OutOfBoundsError, match="index is out of bounds"):
+         base_query.collect()
+ 
+     q = base_query.filter(pl.col("a").list.len() > 1)
+@@ -1001,7 +1001,7 @@ def test_predicate_pushdown_pushes_past_fallible(
+ 
+     plmonkeypatch.setenv("POLARS_PUSHDOWN_OPT_MAINTAIN_ERRORS", "1")
+ 
+-    with pytest.raises(ComputeError, match="index is out of bounds"):
++    with pytest.raises(OutOfBoundsError, match="index is out of bounds"):
+         q.collect()
+ 
+ 
+```
+
+**File**: `py-polars/tests/unit/operations/namespaces/array/test_array.py` (modified, +4/-4)
+```diff
+@@ -9,7 +9,7 @@
+ 
+ import polars as pl
+ import polars.selectors as cs
+-from polars.exceptions import ComputeError, InvalidOperationError, ShapeError
++from polars.exceptions import InvalidOperationError, OutOfBoundsError, ShapeError
+ from polars.testing import assert_frame_equal, assert_series_equal
+ from tests.unit.conftest import INTEGER_DTYPES
+ 
+@@ -724,7 +724,7 @@ def test_array_get() -> None:
+ 
+     # Out-of-bounds index literal.
+     with pytest.raises(
+-        ComputeError,
++        OutOfBoundsError,
+         match="get index 100 is out of bounds for array of width 4",
+     ):
+         s.to_frame().lazy().select(
+@@ -737,7 +737,7 @@ def test_array_get() -> None:
+     assert_series_equal(out, expected)
+ 
+     # Test index expr.
+-    with pytest.raises(ComputeError, match="get index is out of bounds"):
++    with pytest.raises(OutOfBoundsError, match="get index is out of bounds"):
+         out = s.arr.get(pl.Series([1, -2, 100]), null_on_oob=False)
+ 
+     out = s.arr.get(pl.Series([1, -2, 0]), null_on_oob=False)
+@@ -754,7 +754,7 @@ def test_array_get() -> None:
+         ],
+         dtype=pl.Array(pl.Date, 2),
+     )
+-    with pytest.raises(ComputeError, match="get index is out of bounds"):
++    with pytest.raises(OutOfBoundsError, match="get index is out of bounds"):
+         out = s.arr.get(pl.Series([1, -2, 4]), null_on_oob=False)
+ 
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #31504** (2026-12-08): ci: Remove unnecessary flaky test (@orlp)
+- **PR #31475** (2026-12-08): fix: Fix cmp typo in `impl TotalOrd` for `Option<T>` (@dsprenkels)
+- **PR #31474** (2026-12-08): fix: Use `TotalOrd` for `get_merge_indicator` (@dsprenkels)
+- **PR #31470** (closed): fix: Fix deadlock with streaming collect inside map_batches from multiple thread (@orlp)
+- **PR #31453** (2026-12-07): feat: Add approx_quantile rank estimation (@dsprenkels)
 - **PR #31447** (closed): fix: Do not drop UDF values when the inferred output dtype is Null (@hsuxu929)
-- **PR #31446** (2026-12-07): deps: Bump serde-json (@dsprenkels)
-- **PR #31380** (2026-12-04): fix: Store the resolved output dtype of anonymous functions on the IR node (@ritchie46)
-- **PR #31379** (closed): fix(rust): round ties half away from zero when casting to Decimal (@mia03ther)
-- **PR #31375** (2026-12-04): perf: Probe all in-memory semi/anti join partitions in one pass (@ritchie46)
-- **PR #31374** (2026-12-04): refactor: Share nested query scope tracking between SQL outer column visitors (@ritchie46)
 
 ---
 
@@ -2288,59 +2027,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Read Parquet files with unknown `LogicalType` instead of erroring
+## X. Fix cmp typo in `impl TotalOrd` for `Option<T>`
 
 **RULE**:
-When implementing operations in `crates/polars-parquet/src/arrow/read/schema/convert.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-utils/src/total_ord.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b19b8de8`: Read Parquet files with unknown `LogicalType` instead of erroring. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b3f30372`: Fix cmp typo in `impl TotalOrd` for `Option<T>`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-parquet/src/arrow/read/schema/convert.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-utils/src/total_ord.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let (logical_type, converted_type) = match primitive_type.logical_type {
-        // a logical type this reader doesn't know leaves only the physical type
-        Some(PrimitiveLogicalType::Unrecognized) => (None, None),
-        logical_type => (logical_type, primitive_type.converted_type),
-    };
-        PhysicalType::Int32 => from_int32(logical_type, converted_type),
-        PhysicalType::Int64 => from_int64(logical_type, converted_type),
-        PhysicalType::ByteArray => from_byte_array(&logical_type, &converted_type),
-        PhysicalType::FixedLenByteArray(length) => {
-            from_fixed_len_byte_array(length, logical_type, converted_type)
-        // A logical type this reader doesn't know leaves only the physical type (so an
-        // extension type, above, is kept only if its storage is that physical type)
-        (hint, _) if primitive_type.logical_type == Some(PrimitiveLogicalType::Unrecognized) => {
-            let is_physical = hint == dtype
-                || (is_byte_array && matches!(hint, D::Binary | D::LargeBinary | D::BinaryView));
-            return is_physical.then(|| dtype.clone());
-        },
+            (Some(a), Some(b)) => a.tot_le(b),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        PhysicalType::Int32 => {
-            from_int32(primitive_type.logical_type, primitive_type.converted_type)
-        },
-        PhysicalType::Int64 => {
-            from_int64(primitive_type.logical_type, primitive_type.converted_type)
-        },
-        PhysicalType::ByteArray => {
-            from_byte_array(&primitive_type.logical_type, &primitive_type.converted_type)
-        PhysicalType::FixedLenByteArray(length) => from_fixed_len_byte_array(
-            length,
-            primitive_type.logical_type,
-            primitive_type.converted_type,
-        ),
+            (Some(a), Some(b)) => a.tot_lt(b),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b19b8de8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b3f30372` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
