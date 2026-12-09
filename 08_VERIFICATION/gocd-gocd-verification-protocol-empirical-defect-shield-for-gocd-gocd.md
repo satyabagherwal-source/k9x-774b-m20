@@ -4,22 +4,22 @@
 {
   "source_repository": "gocd/gocd",
   "source_url": "https://github.com/gocd/gocd",
-  "source_version": "89bde418",
+  "source_version": "b308b292",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T13:06:54.314Z",
+  "timestamp": "2026-12-09T11:33:50.597Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gocd-gocd",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `89bde418`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T13:06:54.314Z`  
+> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `b308b292`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T11:33:50.597Z`  
 > **Learning ID**: `learn-github-gocd-gocd`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gocd/gocd` (Commit: `89bde418`)
+- **Target Repository**: `gocd/gocd` (Commit: `b308b292`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:06:52.117Z  
+> **Harvest Timestamp**: 2026-12-09T11:33:48.784Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: GoCD - Continuous Delivery server main repository
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7439 stars
+- **Stars / Engagement**: 7440 stars
 
 ---
 
@@ -891,183 +891,12 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a7b316f5` (2026-12-08)
-**Commit Message**: fix(ui): stop `href="#"` links from navigating alongside their click handlers (#14789)
+### Incident Patch 1: `4b47bb09` (2026-12-08)
+**Commit Message**: fix: prevent race condition between two slow-opening modal clicks (#14792)
 
-- Materials modification and compare timeline modals: pagination links now prevent the
-  default `#` navigation, which appended `#` to the URL and jumped to the top of the page.
-- Elastic agent plugin deprecation warning: link directly to the cluster profile docs
-  rather than calling window.open() from a `#` link (which also jumped the page).
-- Pipeline config navigation: link the template name to the template edit page. Its `#`
-  href changed the Mithril route to the default route, which redirects to the General tab
-  and reloads the pipeline config; after choosing to stay on the page at the browser's
-  unsaved-changes prompt, unsaved edits were silently discarded.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/widgets/navigation_widget.tsx` (modified, +6/-2)
+**File**: `server/src/main/webapp/WEB-INF/rails/spec/webpack/views/dashboard/model/stage_overview_state_spec.js` (added, +74/-0)
 ```diff
-@@ -102,7 +102,7 @@ export class NavigationWidget extends MithrilViewComponent<Attrs> {
-   template(templateConfig: TemplateConfig) {
-     const datum = (<div class={styles.templateNameWrapper}>
-       <div class={styles.templateText}>TEMPLATE: </div>
--      <a data-test-id="template-name" href="#">{templateConfig.name()}</a>
-+      <a data-test-id="template-name" href={templateEditPath(templateConfig.name())}>{templateConfig.name()}</a>
-       <Icons.Search iconOnly={true} title={"view template configuration"}
-                     onclick={this.onTemplateViewClick.bind(this, templateConfig.name())}/>
-     </div>);
-@@ -126,7 +126,7 @@ export class NavigationWidget extends MithrilViewComponent<Attrs> {
-   }
- 
-   onTemplateEditClick(templateName: string) {
--    window.location.href = `/go/admin/templates/${templateName}/general`;
-+    window.location.href = templateEditPath(templateName);
-   }
- 
-   treeStage(vnode: m.Vnode<Attrs>, entityName: string) {
-@@ -137,3 +137,7 @@ export class NavigationWidget extends MithrilViewComponent<Attrs> {
-     return s.slugify(`nav-${parts.join("-").trim().toLowerCase()}`);
-   }
- }
-+
-+function templateEditPath(templateName: string) {
-+  return `/go/admin/templates/${templateName}/general`;
-+}
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/compare/timeline_modal.tsx` (modified, +2/-0)
-```diff
-@@ -66,12 +66,14 @@ export class TimelineModal extends Modal {
-     const hasNextPage     = this.history().nextLink !== undefined;
-     const onPreviousClick = (e: MouseEvent) => {
-       e.stopPropagation();
-+      e.preventDefault(); // don't follow the `#` href
-       if (hasPreviousPage) {
-         this.fetchHistory(this.history().previousLink);
-       }
-     };
-     const onNextClick     = (e: MouseEvent) => {
-       e.stopPropagation();
-+      e.preventDefault(); // don't follow the `#` href
-       if (hasNextPage) {
-         this.fetchHistory(this.history().nextLink);
-       }
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/materials/modal.tsx` (modified, +2/-0)
-```diff
-@@ -170,12 +170,14 @@ class PaginationWidget extends MithrilViewComponent<PaginationAttrs> {
-     const hasNextPage     = vnode.attrs.nextLink !== undefined;
-     const onPreviousClick = (e: MouseEvent) => {
-       e.stopPropagation();
-+      e.preventDefault(); // don't follow the `#` href
-       if (hasPreviousPage) {
-         vnode.attrs.onPageChange(vnode.attrs.previousLink!);
-       }
-     };
-     const onNextClick     = (e: MouseEvent) => {
-       e.stopPropagation();
-+      e.preventDefault(); // don't follow the `#` href
-       if (hasNextPage) {
-         vnode.attrs.onPageChange(vnode.attrs.nextLink!);
-       }
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/new_plugins/plugin_widget.tsx` (modified, +2/-6)
-```diff
-@@ -89,7 +89,8 @@ export class PluginWidget extends MithrilViewComponent<Attrs> {
- 
-     if (this.deprecatedPluginInfo(pluginInfo)) {
-       const content            = <p>Version {pluginInfo.about.version} of plugin is deprecated as it does not support <a
--        onclick={(e: MouseEvent) => this.goToClusterProfileDocs(e)} href={"#"}>ClusterProfiles</a>. This version of plugin will stop
-+        href={docsUrl("configuration/elastic_agents.html")} target="_blank" rel="noopener noreferrer"
-+        onclick={(e: MouseEvent) => e.stopPropagation()}>ClusterProfiles</a>. This version of plugin will stop
-         working in upcoming release of GoCD, update to latest version of the plugin.</p>;
-       deprecationWarningButton = <PluginDeprecationWarning content={content}/>;
-     }
-@@ -141,11 +142,6 @@ export class PluginWidget extends MithrilViewComponent<Attrs> {
-     return elasticAgentExtension && !elasticAgentExtension.supportsClusterProfiles;
-   }
- 
--  private goToClusterProfileDocs(event: Event): void {
--    event.stopPropagation();
--    window.open(docsUrl("configuration/elastic_agents.html"), "_blank");
--  }
--
-   private hasWarnings(pluginInfo: PluginInfo): boolean {
-     return this.deprecatedPluginInfo(pluginInfo);
-   }
-```
-
----
-
-### Incident Patch 2: `5e84d506` (2026-12-08)
-**Commit Message**: build(deps): replace tslint with typescript-eslint and stylistic
-
-**File**: `build-bootstrap-utils.gradle` (modified, +0/-1)
-```diff
-@@ -68,7 +68,6 @@ tasks.register('newSPA') {
-             }
-           }
- 
--          //tslint:disable-next-line
-           new ${entityName}SPA();
-         """
-       out.println(javaOrJavaScriptLicenseHeader + contents.stripIndent().trim() + "\n")
-```
-
-**File**: `server/lint.gradle` (modified, +2/-14)
-```diff
-@@ -28,7 +28,7 @@ tasks.register('stylelintold', YarnRunTask) {
- }
- 
- tasks.register('eslint', YarnRunTask) {
--  description = "Run ESLint across all JS"
-+  description = "Run ESLint across all JS/TS"
-   dependsOn 'yarnInstall'
- 
-   workingDir = project.railsRoot
-@@ -41,21 +41,9 @@ tasks.register('eslint', YarnRunTask) {
-   source("${project.railsRoot}/spec/javascripts")
- }
- 
--tasks.register('tslint', YarnRunTask) {
--  description = "Run TSLint"
--  dependsOn 'yarnInstall'
--
--  workingDir = project.railsRoot
--
--  yarnCommand = ['tslint']
--  source("${project.railsRoot}/tslint.json")
--  source(fileTree("${project.railsRoot}/webpack", { exclude '**/gen/**' }))
--  source("${project.railsRoot}/spec/webpack")
--}
--
- tasks.register('lintNew') {
-   description = 'Run lint tools on newer js/scss'
--  dependsOn eslint, tslint
-+  dependsOn eslint
- }
- 
- tasks.register('lintOld') {
-```
-
-**File**: `server/rails.gradle` (modified, +1/-1)
-```diff
-@@ -168,7 +168,7 @@ def generateVersionsJs = tasks.register('generateVersionsJs') {
-         out.write(
-           """
-           // This file is automatically generated by `generateVersionsJs` task. Any changes will be lost"
--          /* tslint:disable */
-+          /* eslint-disable */
-           export const GoCDVersion = {
-             "version"         : "${goVersions.goVersion}",
-             "distVersion"     : "${goVersions.distVersion}",
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/eslint-typescript.config.mjs` (added, +122/-0)
-```diff
-@@ -0,0 +1,122 @@
+@@ -0,0 +1,74 @@
 +/*
 + * Copyright Thoughtworks, Inc.
 + *
@@ -1083,513 +912,265 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 + * See the License for the specific language governing permissions and
 + * limitations under the License.
 + */
++import state from "views/dashboard/models/stage_overview_state";
 +
-+import eslintReact from "@eslint-react/eslint-plugin";
-+import js from "@eslint/js";
-+import stylistic from "@stylistic/eslint-plugin";
-+import importX from "eslint-plugin-import-x";
-+import tseslint from "typescript-eslint";
-+import {mithrilJsxParserOptions, mithrilJsxRuleOverrides} from "./eslint-webpacked.config.mjs";
++describe("Stage Overview State", () => {
++  const StageOverviewState = state.StageOverviewState;
 +
-+export const typescriptConfig = {
-+  files: ["webpack/**/*.{ts,tsx}", "spec/webpack/**/*.{ts,tsx}"],
++  afterEach(() => StageOverviewState.hide());
 +
-+  extends: [js.configs.recommended, tseslint.configs.recommended, eslintReact.configs["recommended-typescript"]],
++  function fakeModel(name) {
++    return {name, stopRepeater: jasmine.createSpy(`stopRepeater-${name}`)};
++  }
 +
-+  plugins: {
-+    "@stylistic": stylistic,
-+    "import-x": importX,
++  it("should accept a model loaded for the currently open stage overview", () => {
++    const id = StageOverviewState.show("pipeline", 1, "stage", 1);
++    const model = fakeModel("current");
++
++    StageOverviewState.setModelIfCurrent(id, model);
++
++    expect(StageOverviewState.model()).toBe(model);
++    expect(model.stopRepeater).not.toHaveBeenCalled();
++  });
++
++  it("should discard a model that arrives after a different stage overview was opened", () => {
++    const firstId = StageOverviewState.show("Security-Checks", 1, "check", 1);
++    const secondId = StageOverviewState.show("build-windows", 8760, "build-non-server", 1);
++    const first = fakeModel("first");
++    const second = fakeModel("second");
++
++    // responses arrive out of order
++    StageOverviewState.setModelIfCurrent(secondId, second);
++    StageOverviewState.setModelIfCurrent(firstId, first);
++
++    expect(StageOverviewState.model()).toBe(second);
++    expect(StageOverviewState.isOpen("build-windows", 8760, "build-non-server", 1)).toBe(true);
++    expect(first.stopRepeater).toHaveBeenCalled();
++    expect(second.stopRepeater).not.toHaveBeenCalled();
++  });
++
++  it("should discard a model for a previous stage overview even before the current one has loaded", () => {
++    const firstId = StageOverviewState.show("Security-Checks", 1, "check", 1);
++    StageOverviewState.show("build-windows", 8760, "build-non-server", 1);
++    const first = fakeModel("first");
++
++    StageOverviewState.setModelIfCurrent(firstId, first);
++
++    expect(StageOverviewState.model()).toBeUndefined();
++    expect(first.stopRepeater).toHaveBeenCalled();
++  });
++
++  it("should discard a model that arrives after the stage overview was closed", () => {
++    const id = StageOverviewState.show("pipeline", 1, "stage", 1);
++    StageOverviewState.hide();
++    const model = fakeModel("closed");
++
++    StageOverviewState.setModelIfCurrent(id, model);
++
++    expect(StageOverviewState.model()).toBeUndefined();
++    expect(model.stopRepeater).toHaveBeenCalled();
++  });
++});
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/single_page_apps/stage_overview_shim_for_vsm.tsx` (modified, +2/-2)
+```diff
+@@ -44,9 +44,9 @@ $(() => {
+     const refreshEnabled = false;
+ 
+     // @ts-ignore
+-    window.stageOverviewStateForVSM.show(pipelineName, pipelineCounter, stageName, stageCounter);
++    const id = window.stageOverviewStateForVSM.show(pipelineName, pipelineCounter, stageName, stageCounter);
+     // @ts-ignore
+-    StageOverviewViewModel.initialize(pipelineName, pipelineCounter, stageName, stageCounter, status, refreshEnabled).then((result) => window.stageOverviewStateForVSM.model(result));
++    StageOverviewViewModel.initialize(pipelineName, pipelineCounter, stageName, stageCounter, status, refreshEnabled).then((result) => window.stageOverviewStateForVSM.setModelIfCurrent(id, result));
+ 
+     // Has to match div ID in Graph_Renderer.renderPipelineInstance
+     const stageOverviewContainer = document.getElementById(`stage-overview-container-for-pipeline-${pipelineName}-${pipelineCounter}-stage-${stageName}-${stageCounter}`)!;
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/models/stage_overview_state.js` (modified, +14/-1)
+```diff
+@@ -33,7 +33,20 @@ const StageOverviewState = {
+     stageOverviewPipelineCounter = pCounter;
+     stageOverviewStageName = stage;
+     stageOverviewStageCounter = sCounter;
+-    StageOverviewState.modelId(uuid());
++    const id = uuid();
++    StageOverviewState.modelId(id);
++    return id;
 +  },
 +
-+  languageOptions: {
-+    parserOptions: mithrilJsxParserOptions,
-+  },
-+
-+  rules: {
-+    ...mithrilJsxRuleOverrides,
-+
-+    // Equivalents of tslint:recommended rules which the presets above do not cover
-+    "@typescript-eslint/adjacent-overload-signatures": "error",
-+    "@typescript-eslint/consistent-type-assertions": ["error", {assertionStyle: "as"}],
-+    "@typescript-eslint/no-empty-function": "error", // tslint's no-empty also covered empty functions
-+    // Like tslint's no-empty-interface, except empty interfaces extending a single type, used for typing mixins
-+    "@typescript-eslint/no-empty-object-type": ["error", {allowObjectTypes: "always", allowInterfaces: "with-single-extends"}],
-+    "@typescript-eslint/prefer-for-of": "error",
-+    "@typescript-eslint/prefer-function-type": "error",
-+    "@typescript-eslint/unified-signatures": "error",
-+    "dot-notation": "error",
-+    "eqeqeq": ["error", "always", {null: "ignore"}],
-+    "guard-for-in": "error",
-+    "no-bitwise": "error",
-+    "no-caller": "error",
-+    "no-cond-assign": ["error", "always"],
-+    "no-console": "error",
-+    "no-eval": "error",
-+    "no-labels": ["error", {allowLoop: true, allowSwitch: true}],
-+    "no-new-wrappers": "error",
-+    "no-throw-literal": "error",
-+    "no-undef-init": "error",
-+    "no-var": "error",
-+    "object-shorthand": "error",
-+    "prefer-arrow-callback": ["error", {allowNamedFunctions: true}],
-+    "prefer-const": "error",
-+    "radix": "error",
-+
-+    // Previously customised in tslint.json
-+    "@typescript-eslint/array-type": ["error", {default: "array-simple"}],
-+    "@typescript-eslint/naming-convention": ["error",
-+      {selector: "interface", format: null, custom: {regex: "^I[A-Z]", match: false}},
-+      {selector: "class", format: ["PascalCase"]},
-+    ],
-+    "@typescript-eslint/member-ordering": ["error", {
-+      default: [
-+        "public-static-field",
-+        "private-static-field",
-+
-+        "public-instance-field",
-+        "private-instance-field",
-+
-+        "public-constructor",
-+        "private-constructor",
-+
-+        "public-static-method",
-+        "public-instance-method",
-+        "protected-instance-method",
-+
-+        "private-static-method",
-+        "private-instance-method",
-+      ],
-+    }],
-+    "import-x/order": ["error", {
-+      groups: [["builtin", "external", "internal", "unknown", "type"], ["parent", "sibling", "index"], "object"], // object = TS import aliases
-+      "newlines-between": "ignore",
-+      alphabetize: {order: "asc", caseInsensitive: true},
-+      named: {enabled: true, types: "mixed"},
-+    }],
-+
-+    // formatting, previously in tslint.json
-+    "@stylistic/new-parens": "error",
-+    "@stylistic/no-multiple-empty-lines": ["error", {max: 1}],
-+    "@stylistic/no-trailing-spaces": "error",
-+    // tslint's object-literal-key-quotes has no equivalent: @stylistic/quote-props also applies to interface/type members
-+    "@stylistic/semi": ["error", "always"],
-+    "@stylistic/type-annotation-spacing": "error", // defaults match tslint's typedef-whitespace "nospace" before colons
-+
-+    // typescript-eslint recommended rules which tslint did not enforce here
-+    "@typescript-eslint/ban-ts-comment": "off",
-+    "@typescript-eslint/no-explicit-any": "off",
-+    "@typescript-eslint/no-namespace": "off",
-+    "@typescript-eslint/no-require-imports": "off",             // TODO: convert remaining require() calls, then remove
-+    "@typescript-eslint/no-this-alias": "off",
-+    "@typescript-eslint/no-unsafe-declaration-merging": "off",  // used deliberately for typing mixins (see applyMixins)
-+    "@typescript-eslint/no-unused-expressions": ["error", {allowShortCircuit: true, allowTernary: true}],
-+    "@typescript
++  // Models are loaded asynchronously, so by the time one arrives the user may have opened a different stage overview,
++  // or closed it. Only accept the model if it is for the overview that is still open; otherwise discard it, so we don't
++  // render one stage's jobs under another and leave its poller running.
++  setModelIfCurrent: (id, model) => {
++    if (id !== undefined && StageOverviewState.modelId() === id) {
++      StageOverviewState.model(model);
++    } else {
++      model.stopRepeater();
++    }
+   },
+ 
+   hide: () => {
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/eslint-webpacked.config.mjs` (modified, +37/-35)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/dashboard/stages_instance_widget.js.msx` (modified, +2/-2)
 ```diff
-@@ -14,18 +14,34 @@
-  * limitations under the License.
-  */
+@@ -65,8 +65,8 @@ export const StagesInstanceWidget = {
+     };
  
--import react from "eslint-plugin-react";
--import globals from "globals";
-+import eslintReact from "@eslint-react/eslint-plugin";
- import js from "@eslint/js";
--import babelParser from "@babel/eslint-parser";
-+import stylistic from "@stylistic/eslint-plugin";
-+import globals from "globals";
-+import tseslint from "typescript-eslint";
-+
-+// typescript-eslint's parser also handles plain JS/JSX. Unlike other parsers, its scope analysis tracks JSX references,
-+// including the Mithril `m` pragma, so core no-unused-vars and no-undef understand JSX.
-+export const mithrilJsxParserOptions = {
-+  ecmaFeatures: {jsx: true},
-+  jsxPragma: "m",
-+  jsxFragmentName: null,
-+};
-+
-+// @eslint-react rules which assume React semantics that do not apply to Mithril
-+export const mithrilJsxRuleOverrides = {
-+  "@eslint-react/no-missing-key": "off",           // Mithril does not need keys for static arrays of children
-+  "@eslint-react/jsx-no-key-after-spread": "off",  // `key` is a regular attribute in Mithril
-+  "@eslint-react/dom-no-script-url": "off",        // TODO: replace remaining `javascript:` hrefs, then remove
-+};
- 
- export const webpackedConfig = {
-   files: ["webpack/**/*.{js,mjs,msx}", "spec/webpack/**/*.{js,mjs,msx}"],
- 
--  extends: [js.configs.recommended, react.configs.flat.recommended],
-+  extends: [js.configs.recommended, eslintReact.configs.recommended],
- 
-   plugins: {
--    react,
-+    "@stylistic": stylistic,
+     vnode.state.showStageOverview = function (pipelineName, pipelineCounter, stageName, stageCounter, stageStatus, stageOverview, e) {
+-      stageOverview.show(pipelineName, pipelineCounter, stageName, stageCounter);
+-      StageOverviewViewModel.initialize(pipelineName, pipelineCounter, stageName, stageCounter, stageStatus).then((result) => stageOverview.model(result));
++      const id = stageOverview.show(pipelineName, pipelineCounter, stageName, stageCounter);
++      StageOverviewViewModel.initialize(pipelineName, pipelineCounter, stageName, stageCounter, stageStatus).then((result) => stageOverview.setModelIfCurrent(id, result));
+       e.stopPropagation();
+     };
    },
- 
-   languageOptions: {
-@@ -36,43 +52,23 @@ export const webpackedConfig = {
-       module: true,
-     },
- 
--    parser: babelParser,
-+    parser: tseslint.parser,
-     ecmaVersion: "latest",
-     sourceType: "module",
--
--    parserOptions: {
--      ecmaFeatures: {
--        jsx: true,
--      },
--    },
--  },
--
--  settings: {
--    react: {
--      "createClass": "createClass",
--      "pragma": "m",
--      "version": "15",
--    }
-+    parserOptions: mithrilJsxParserOptions,
-   },
- 
-   rules: {
--    "arrow-parens": ["error"],
--    "arrow-spacing": ["error"],
--    "template-curly-spacing": ["error", "never"],
-+    ...mithrilJsxRuleOverrides,
-     "no-const-assign": ["error"],
-     "no-var": ["error"],
-     "object-shorthand": ["error"],
-     "prefer-arrow-callback": ["error"],
-     "prefer-const": ["error"],
-     "prefer-template": ["error"],
-     "block-scoped-var": ["error"],
--    "eol-last": ["error"],
--    "indent-legacy": ["error", 2],
-     eqeqeq: ["error", "always"],
-     camelcase: ["error"],
--    "linebreak-style": ["error", "unix"],
--    quotes: ["off"],
--    semi: ["error", "always"],
- 
-     "no-unused-vars": ["error", {
-       args: "all",
-@@ -82,11 +78,17 @@ export const webpackedConfig = {
- 
-     "no-empty": ["error"],
-     curly: ["error"],
--    "react/react-in-jsx-scope": ["off"],
--    "react/display-name": ["off"],
--    "react/no-unknown-property": ["off"],
--    "react/jsx-key": ["off"],
--    "react/jsx-no-target-blank": ["off"],
--    "react/no-unescaped-entities": ["off"],
-+
-+    // formatting
-+    "@stylistic/arrow-parens": ["error"],
-+    "@stylistic/arrow-spacing": ["error"],
-+    "@stylistic/template-curly-spacing": ["error", "never"],
-+    "@stylistic/eol-last": ["error"],
-+    // Like the previous indent-legacy rule, ignore JSX, where attributes are typically aligned with the element name
-+    "@stylistic/indent": ["error", 2, {ignoredNodes: ["JSXElement", "JSXElement > *", "JSXAttribute", "JSXIdentifier", "JSXNamespacedName",
-+      "JSXMemberExpression", "JSXSpreadAttribute", "JSXExpressionContainer", "JSXOpeningElement", "JSXClosingElement", "JSXFragment",
-+      "JSXOpeningFragment", "JSXClosingFragment", "JSXText", "JSXEmptyExpression", "JSXSpreadChild"]}],
-+    "@stylistic/linebreak-style": ["error", "unix"],
-+    "@stylistic/semi": ["error", "always"],
-   },
--};
-\ No newline at end of file
-+};
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/eslint.config.mjs` (modified, +4/-2)
+**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/pipeline_activity.tsx` (modified, +2/-2)
 ```diff
-@@ -18,6 +18,7 @@ import {defineConfig, globalIgnores} from "eslint/config";
- import globals from "globals";
- import js from "@eslint/js";
- import {nonWebPackedLegacyConfig} from "./eslint-old.config.mjs";
-+import {typescriptConfig} from "./eslint-typescript.config.mjs";
- import {webpackedConfig} from "./eslint-webpacked.config.mjs";
+@@ -79,8 +79,8 @@ export class PipelineActivityPage extends Page<null, State> implements ResultAwa
+     this.startPolling();
  
- const globalIgnoreConfig = globalIgnores([
-@@ -35,8 +36,8 @@ const buildScriptingConfig = {
-   files: ["*.{js,mjs,ts}"],
-   ignores: [
-     "app/**/*",     // Non-webpacked JS
--    "webpack/**/*", // Webpacked JS linted separately
--    "spec/**/*",    // Webpacked JS linted separately
-+    "webpack/**/*", // Webpacked JS/TS linted separately
-+    "spec/**/*",    // Webpacked JS/TS linted separately
-   ],
-   extends: [js.configs.recommended],
-   languageOptions: {
-@@ -53,5 +54,6 @@ export default defineConfig([
-   globalIgnoreConfig,
-   buildScriptingConfig,
-   webpackedConfig,
-+  typescriptConfig,
-   nonWebPackedLegacyConfig
- ]);
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +5/-7)
-```diff
-@@ -24,10 +24,7 @@
-     "stylelintold": "stylelint --color app/assets/new_stylesheets",
-     "stylelintold:fix": "yarn run stylelintold --fix",
-     "eslint": "eslint --color",
--    "tslint": "yarn run tslint:prod && yarn run tslint:spec",
--    "tslint:prod": "tslint --format stylish --project webpack/tsconfig.json --config tslint.json",
--    "tslint:spec": "tslint --format stylish --project spec/tsconfig.json --config tslint.json",
--    "tslint:fix": "yarn run tslint:prod --fix && yarn run tslint:spec --fix"
-+    "eslint:fix": "eslint --color --fix"
-   },
-   "dependencies": {
-     "@fortawesome/fontawesome-free": "^6.7.2",
-@@ -59,10 +56,11 @@
-   },
-   "devDependencies": {
-     "@babel/core": "^8.1.5",
--    "@babel/eslint-parser": "^8.1.5",
-     "@babel/preset-env": "^8.1.5",
-     "@babel/preset-react": "^8.1.5",
-+    "@eslint-react/eslint-plugin": "^5.30.8",
-     "@eslint/js": "^10.0.1",
-+    "@stylistic/eslint-plugin": "^5.10.0",
-     "@types/awesomplete": "^1.1.16",
-     "@types/fs-extra": "^11.0.4",
-     "@types/jasmine": "^7.0.0",
-@@ -81,7 +79,7 @@
-     "cross-env": "^10.1.0",
-     "css-loader": "^7.1.5",
-     "eslint": "^10.16.0",
--    "eslint-plugin-react": "^7.37.5",
-+    "eslint-plugin-import-x": "^4.19.0",
-     "eslint-webpack-plugin": "^6.0.0",
-     "file-loader": "^6.2.0",
-     "fork-ts-checker-webpack-plugin": "^9.2.4",
-@@ -113,8 +111,8 @@
-     "thread-loader": "^4.0.4",
-     "ts-loader": "^9.6.2",
-     "ts-node": "^10.9.2",
--    "tslint": "^6.1.3",
-     "typescript": "^6.0.3",
-+    "typescript-eslint": "^8.75.0",
-     "upath": "^3.0.8",
-     "url-loader": "^4.1.1",
-     "webpack": "^5.113.0",
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/spec/webpack/views/shared/angular_plugin_new_spec.js` (modified, +2/-2)
-```diff
-@@ -86,7 +86,7 @@ describe("Angular Plugin View", () => {
+     vnode.state.showStageOverview = (pipelineName, pipelineCounter, stageName, stageCounter, stageStatus, e) => {
+-      this.stageOverviewState.show(pipelineName, pipelineCounter, stageName, stageCounter);
+-      StageOverviewViewModel.initialize(pipelineName, pipelineCounter, stageName, stageCounter, stageStatus).then((result) => this.stageOverviewState.model(result));
++      const id = this.stageOverviewState.show(pipelineName, pipelineCounter, stageName, stageCounter);
++      StageOverviewViewModel.initialize(pipelineName, pipelineCounter, stageName, stageCounter, stageStatus).then((result) => this.stageOverviewState.setModelIfCurrent(id, result));
+       e.stopPropagation();
+     };
  
-   function mount(pluginSettings, configurations, disabled) {
-     helper.mount(() => <AngularPluginNew pluginInfoSettings={Stream(pluginSettings)}
--                                         disabled={disabled}
--                                         configuration={configurations}/>);
-+      disabled={disabled}
-+      configuration={configurations}/>);
-   }
- });
 ```
 
 ---
 
-### Incident Patch 3: `87e8011e` (2026-12-08)
-**Commit Message**: build(deps): bump eslint to 10.x
+### Incident Patch 2: `c501b221` (2026-12-08)
+**Commit Message**: build(deps): bump com.github.oshi:oshi-core from 7.8.1 to 7.8.2 (#14795)
 
-Replace the FlatCompat shim (which relied on an undeclared transitive @eslint/eslintrc)
-with native flat configs. eslint-plugin-react does not yet declare ESLint 10 support,
-however works for the rules we use since we set an explicit react version rather than
-relying on version detection.
+Bumps [com.github.oshi:oshi-core](https://github.com/oshi/oshi) from 7.8.1 to 7.8.2.
+- [Release notes](https://github.com/oshi/oshi/releases)
+- [Changelog](https://github.com/oshi/oshi/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/oshi/oshi/compare/oshi-parent-7.8.1...oshi-parent-7.8.2)
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+---
+updated-dependencies:
+- dependency-name: com.github.oshi:oshi-core
+  dependency-version: 7.8.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-**File**: `server/src/main/webapp/WEB-INF/rails/eslint-webpacked.config.mjs` (modified, +1/-6)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `build.gradle` (modified, +1/-1)
 ```diff
-@@ -17,17 +17,12 @@
- import react from "eslint-plugin-react";
- import globals from "globals";
- import js from "@eslint/js";
--import {FlatCompat} from "@eslint/eslintrc";
- import babelParser from "@babel/eslint-parser";
- 
--const compat = new FlatCompat({
--  recommendedConfig: js.configs.recommended,
--});
--
- export const webpackedConfig = {
-   files: ["webpack/**/*.{js,mjs,msx}", "spec/webpack/**/*.{js,mjs,msx}"],
- 
--  extends: compat.extends("eslint:recommended", "plugin:react/recommended"),
-+  extends: [js.configs.recommended, react.configs.flat.recommended],
- 
-   plugins: {
-     react,
+@@ -131,7 +131,7 @@ def libraries = [
+   mybatisSpring       : 'org.mybatis:mybatis-spring:2.1.2',
+   mysql               : 'com.mysql:mysql-connector-j:26.10.0',
+   objenesis           : 'org.objenesis:objenesis:3.6',
+-  oshi                : 'com.github.oshi:oshi-core:7.8.1',
++  oshi                : 'com.github.oshi:oshi-core:7.8.2',
+   plexusUtils         : 'org.codehaus.plexus:plexus-utils:4.2.0',
+   postgresql          : 'org.postgresql:postgresql:42.7.15',
+   quartz              : 'org.quartz-scheduler:quartz:2.5.2',
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +2/-2)
+---
+
+### Incident Patch 3: `d426daea` (2026-12-08)
+**Commit Message**: fix: correct stage/job details error page when pipeline group/pipeline cannot be found (#14790)
+
+Fixes a regression in 26.1.0 when a pipeline or its group has been deleted.
+
+**File**: `server/src/main/webapp/WEB-INF/rails/app/controllers/stages_controller.rb` (modified, +5/-3)
 ```diff
-@@ -62,7 +62,7 @@
-     "@babel/eslint-parser": "^8.1.5",
-     "@babel/preset-env": "^8.1.5",
-     "@babel/preset-react": "^8.1.5",
--    "@eslint/js": "^9.39.5",
-+    "@eslint/js": "^10.0.1",
-     "@types/awesomplete": "^1.1.16",
-     "@types/fs-extra": "^11.0.4",
-     "@types/jasmine": "^7.0.0",
-@@ -80,7 +80,7 @@
-     "babel-plugin-polyfill-corejs3": "^1.0.0",
-     "cross-env": "^10.1.0",
-     "css-loader": "^7.1.5",
--    "eslint": "^9.39.5",
-+    "eslint": "^10.16.0",
-     "eslint-plugin-react": "^7.37.5",
-     "eslint-webpack-plugin": "^6.0.0",
-     "file-loader": "^6.2.0",
+@@ -165,10 +165,11 @@ def load_stage_details
+     pipeline_name = params[:pipeline_name]
+     stage_identifier = StageIdentifier.new(pipeline_name, params[:pipeline_counter].to_i, params[:stage_name], params[:stage_counter])
+ 
+-    @can_user_view_settings = can_view_settings?
+     pipeline_history_service.validate(pipeline_name, current_user, result = HttpOperationResult.new)
+     return unless can_continue result
+ 
++    @can_user_view_settings = can_view_settings?
++
+     @stage = stage_service.findStageSummaryByIdentifier(stage_identifier, current_user, stage_result = HttpLocalizedOperationResult.new)
+     unless stage_result.isSuccessful()
+       render_localized_operation_result(stage_result)
+@@ -184,7 +185,8 @@ def date_range(stage_summary_models)
+   end
+ 
+   def can_view_settings?
+-    group_name = go_config_service.findGroupNameByPipeline(CaseInsensitiveString.new(params[:pipeline_name]))
+-    !group_name.blank? && security_service.isUserAdminOfGroup(current_user.getUsername, group_name)
++    go_config_service.findGroupNameByPipelineOptional(CaseInsensitiveString.new(params[:pipeline_name]))
++      .map { |group_name| security_service.isUserAdminOfGroup(current_user.getUsername, group_name) }
++      .orElse(false)
+   end
+ end
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +188/-145)
+**File**: `server/src/main/webapp/WEB-INF/rails/spec/controllers/stages_controller_spec.rb` (modified, +18/-3)
 ```diff
-@@ -1187,6 +1187,28 @@ __metadata:
-   languageName: node
-   linkType: hard
+@@ -45,7 +45,7 @@ def stub_current_config
+     allow(controller).to receive(:go_config_service).and_return(@go_config_service)
+     allow(controller).to receive(:system_environment).and_return(@system_environment)
  
-+"@cacheable/memory@npm:^2.2.0":
-+  version: 2.2.0
-+  resolution: "@cacheable/memory@npm:2.2.0"
-+  dependencies:
-+    "@cacheable/utils": "npm:^2.5.0"
-+    "@keyv/bigmap": "npm:^1.3.1"
-+    hookified: "npm:^1.15.1"
-+    keyv: "npm:^5.6.0"
-+  checksum: 10c0/c74889eb09871be0696065778fff013a498ddc73b538d113c2cb6ece361746f2959fbddfa4ce03ce53c9259998be05949e393212e72413dbd07616744eabd261
-+  languageName: node
-+  linkType: hard
+-    allow(@go_config_service).to receive(:findGroupNameByPipeline).and_return(nil)
++    allow(@go_config_service).to receive(:findGroupNameByPipelineOptional).and_return(java.util.Optional.empty)
+     allow(@go_config_service).to receive(:isPipelineEditable)
+ 
+     @pim = PipelineHistoryMother.singlePipeline("pipeline-name", StageInstanceModels.new)
+@@ -155,6 +155,7 @@ def stub_current_config
+       expect(@status).to receive(:canContinue).and_return(false)
+       expect(@status).to receive(:detailedMessage).and_return("Not Found")
+       expect(@status).to receive(:httpCode).and_return(404)
++      expect(@go_config_service).not_to receive(:findGroupNameByPipelineOptional)
+ 
+       get :overview, params:{:pipeline_name => "pipeline", :pipeline_counter => "2", :stage_name => "stage", :stage_counter => "3"}
+       expect(response.status).to eq 404
+@@ -536,12 +537,26 @@ def setup_stubs(*stage_summary_models)
+       expect(@pipeline_history_service).to receive(:validate).and_return(nil)
+       @security_service = double('stage service')
+       allow(controller).to receive(:security_service).and_return(@security_service)
+-      allow(controller).to receive(:can_continue).and_return(nil)
++      allow(controller).to receive(:can_continue).and_return(true)
+       allow(controller).to receive(:load_stage_history).and_return(nil)
+       allow(controller).to receive(:load_current_config_version).and_return(nil)
++      allow(@stage_service).to receive(:findStageSummaryByIdentifier).and_return(double('stage summary', getPipelineId: 100))
++      allow(@pipeline_history_service).to receive(:findPipelineInstance).and_return(:pim)
++      allow(@pipeline_lock_service).to receive(:lockedPipeline).and_return(nil)
+       allow(@go_config_service).to receive(:isPipelineEditable).and_return(true)
+-      expect(@go_config_service).to receive(:findGroupNameByPipeline).and_return('group')
++      allow(@go_config_service).to receive(:findGroupNameByPipelineOptional).and_return(java.util.Optional.of('group'))
+     end
 +
-+"@cacheable/utils@npm:^2.5.0":
-+  version: 2.5.0
-+  resolution: "@cacheable/utils@npm:2.5.0"
-+  dependencies:
-+    hashery: "npm:^1.5.1"
-+    keyv: "npm:^5.6.0"
-+  checksum: 10c0/99e901accd71eeb0bce91484d6c66d7ef2c731b541561eb5dc9ea7fed78bdc0b65e5dd2a80edde50191143bcfc5f238fc4742475b32e82d43b43eea224038e35
-+  languageName: node
-+  linkType: hard
++    it 'should return false if pipeline group cannot be found' do
++      login_as_admin
++      expect(@go_config_service).to receive(:findGroupNameByPipelineOptional).and_return(java.util.Optional.empty)
++      expect(@security_service).not_to receive(:isUserAdminOfGroup)
 +
- "@colors/colors@npm:1.5.0":
-   version: 1.5.0
-   resolution: "@colors/colors@npm:1.5.0"
-@@ -1294,80 +1316,68 @@ __metadata:
-   languageName: node
-   linkType: hard
++      get :overview, params:{pipeline_name: "pipeline", pipeline_counter: "2", stage_name: "stage", stage_counter: "3"}
++
++      expect(controller.instance_variable_get(:@can_user_view_settings)).to eq(false)
++    end
++
+     it 'should return false for normal users' do
+       login_as_user
  
--"@eslint-community/regexpp@npm:^4.12.1":
-+"@eslint-community/regexpp@npm:^4.12.2":
-   version: 4.12.4
-   resolution: "@eslint-community/regexpp@npm:4.12.4"
-   checksum: 10c0/bcb40b5f30777fccd452f2b2e47135de4cc955f23e656415c827ef0d48c8441affbb7ade58f34a5a222707b1f948cb16c635b59ca6f5b697ea66bc90c5992581
-   languageName: node
-   linkType: hard
- 
--"@eslint/config-array@npm:^0.21.2":
--  version: 0.21.2
--  resolution: "@eslint/config-array@npm:0.21.2"
-+"@eslint/config-array@npm:^0.23.7":
-+  version: 0.23.7
-+  resolution: "@eslint/config-array@npm:0.23.7"
-   dependencies:
--    "@eslint/object-schema": "npm:^2.1.7"
-+    "@eslint/object-schema": "npm:^3.0.5"
-     debug: "npm:^4.3.1"
--    minimatch: "npm:^3.1.5"
--  checksum: 10c0/89dfe815d18456177c0a1f238daf4593107fd20298b3598e0103054360d3b8d09d967defd8318f031185d68df1f95cfa68becf1390a9c5c6887665f1475142e3
-+    minimatch: "npm:^11.0.5"
-+  checksum: 10c0/56e601428716fd32f74b5e32c41eaa5264cab013fadbf679bbae55b954bb1b58f7c2f0c552eeccfca4bcb4de6e458e65fa1325ef8c7e59f857b095893c56da80
-   languageName: node
-   linkType: hard
- 
--"@eslint/config-helpers@npm:^0.4.2":
--  version: 0.4.2
--  resolution: "@eslint/config-helpers@npm:0.4.2"
-+"@eslint/config-helpers@npm:^0.7.0":
-+  version: 0.7.0
-+  resolution: "@eslint/config-helpers@npm:0.7.0"
-   dependencies:
--    "@eslint/core": "npm:^0.17.0"
--  checksum: 10c0/92efd7a527b2d17eb1a148409d71d80f9ac160b565ac73ee092252e8bf08ecd08670699f46b306b94f13d22e88ac88a612120e7847570dd7cdc72f234d50dcb4
-+    "@eslint/core": "npm:^1.2.1"
-+  checksum: 10c0/fd40d57d6f1db49f7b647048b88a433dc7f6522ef3edf855a43cb526ef4fc40622ceed0dc8de2e03d254f30f8e035370570de1d4bd8e7c2b1200131451e0d331
-   languageName: node
-   linkType: hard
- 
--"@eslint/core@npm:^0.17.0":
--  version: 0.17.0
--  resolution: "@eslint/core@npm:0.17.0"
-+"@eslint/core@npm:^1.2.1":
-+  version: 1.2.1
-+  resolution: "@eslint/core@npm:1.2.1"
-   dependencies:
-     "@types/json-schema": "npm:^7.0.15"
--  checksum: 10c0/9a580f2246633bc752298e7440dd942ec421860d1946d0801f0423830e67887e4aeba10ab9a23d281727a978eb93d053d1922a587d502942a713607f40ed704e
-+  checksum: 10c0/10979b40588ecfef771fcb5013a542a35fb30692cc95a65f3481b0b36fbd89f5679efeb30d57f4eed35203d859aabace2a620177d6c536f71b299a1af2f3398f
-   languageName: node
-   linkType: hard
- 
--"@eslint/eslintrc@npm:^3.3.6":
--  version: 3.3.7
--  resolution: "@eslint/eslintrc@npm:3.3.7"
--  dependencies:
--    ajv: "npm:^6.14.0"
--    debug: "npm:^4.3.2"
--    espree: "npm:^10.0.1"
--    globals: "npm:^14.0.0"
--    ignore: "npm:^5.2.0"
--    import-fresh: "npm:^3.2.1"
--    js-yaml: "npm:^4.3.2"
--    minimatch: "npm:^3.1.5"
--    strip-json-comments: "npm:^3.1.1"
--  checksum: 10c0/010fca3403489ff109cfb5b9996142a2a4b4be28bbb233eda3c30ed004826aeab84d6914d0c5c4b1cd80add7051525adb7818268e0fb4775ddb6dbc620f00c72
--  languageName: node
--  linkType: hard
--
--"@eslint/js@npm:9.39.5, @eslint/js@npm:^9.39.5":
--  version: 9.39.5
--  resolution: "@eslint/js@npm:9.39.5"
--  checksum: 10c0/49894e98ba313a7d3bfb1b20d55c0f9826be45a7db876fd84e533ac7f101b1d95b51cd22c6a6db3a45066b9c0d068c31b4a22fa0db8a6cc8744a25540efdb824
-+"@eslint/js@npm:^10.0.1":
-+  version: 10.0.1
-+  resolution: "@eslint/js@npm:10.0.1"
-+  peerDependencies:
-+    eslint: ^10.0.0
-+  peerDependenciesMeta:
-+    eslint:
-+      optional: true
-+  checksum: 10c0/9f3fcaf71ba7fdf65d82e8faad6ecfe97e11801cc3c362b306a88ea1ed1344ae0d35330dddb0e8ad18f010f6687a70b75491b9e01c8af57acd7987cee6b3ec6c
-   languageName: node
-   linkType: hard
- 
--"@eslint/object-schema@npm:^2.1.7":
--  version: 2.1.7
--  resolution: "@eslint/object-schema@npm:2.1.7"
--  checksum: 10c0/936b6e499853d1335803f556d526c86f5fe2259ed241bc665000e1d6353828edd913feed43120d150adb75570cae162cf000b5b0dfc9596726761c36b82f4e87
-+"@eslint/object-schema@npm:^3.0.5":
-+  version: 3.0.5
-+  resolution: "@eslint/object-schema@npm:3.0.5"
-+  checksum: 10c0/1db337431f520b99e9edda64ef5fafd7ec6a029843eeb608753025125b6649d861d843cffafafd3c4e37926d7d5f9ec0c6a8e3665c13c3da2144e8132892e92e
-   la
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14789** (2026-12-08): fix(ui): correct incorrect navigation from pipeline config & timeline modals (@chadlwilson)
-- **PR #14788** (2026-12-08): build: modernize typescript and eslint setup for bundling efficiency (@chadlwilson)
-- **PR #14787** (closed): build(deps-ui-dev): bump the babel group in /server/src/main/webapp/WEB-INF/rails with 4 updates (@dependabot[bot])
-- **PR #14786** (2026-12-06): build(deps-dev): bump aquasec/trivy from 0.76.2 to 0.77.0 in /docker (@dependabot[bot])
-- **PR #14783** (2026-12-05): build(deps-ui-dev): bump crass from 1.0.8 to 1.0.9 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14782** (2026-12-04): build(deps): bump jaxen:jaxen from 2.0.6 to 2.1.0 (@dependabot[bot])
+- **PR #14797** (2026-12-09): build(deps): bump org.codehaus.plexus:plexus-utils from 4.2.0 to 4.3.0 (@dependabot[bot])
+- **PR #14796** (2026-12-08): build(deps-ui-dev): bump @stylistic/eslint-plugin from 5.10.0 to 6.0.1 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14795** (2026-12-08): build(deps): bump com.github.oshi:oshi-core from 7.8.1 to 7.8.2 (@dependabot[bot])
+- **PR #14794** (2026-12-08): fix: avoid manual trigger server health status getting stuck with misleading state (@chadlwilson)
+- **PR #14793** (2026-12-08): fix: avoid native browser prompt on job details for sibling resoures attempted load from test reports (@chadlwilson)
+- **PR #14792** (2026-12-08): fix(dashboard): prevent race condition between two slow-opening stage overview modal clicks (@chadlwilson)
 
 ---
 
@@ -1609,37 +1190,63 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): stop `href="#"` links from navigating alongside their click handlers
+## X. prevent race condition between two slow-opening modal clicks
 
 **RULE**:
-When implementing operations in `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/widgets/navigation_widget.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/spec/webpack/views/dashboard/model/stage_overview_state_spec.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a7b316f5`: ui): stop `href="#"` links from navigating alongside their click handlers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b47bb09`: prevent race condition between two slow-opening modal clicks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/clicky_pipeline_config/widgets/navigation_widget.tsx`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/spec/webpack/views/dashboard/model/stage_overview_state_spec.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-      <a data-test-id="template-name" href={templateEditPath(templateConfig.name())}>{templateConfig.name()}</a>
-    window.location.href = templateEditPath(templateName);
+/*
+ * Copyright Thoughtworks, Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+import state from "views/dashboard/models/stage_overview_state";
 
-function templateEditPath(templateName: string) {
-  return `/go/admin/templates/${templateName}/general`;
-}
+describe("Stage Overview State", () => {
+  const StageOverviewState = state.StageOverviewState;
+
+  afterEach(() => StageOverviewState.hide());
+
+  function fakeModel(name) {
+    return {name, stopRepeater: jasmine.createSpy(`stopRepeater-${name}`)};
+  }
+
+  it("should accept a model loaded for the currently open stage overview", () => {
+    const id = StageOverviewState.show("pipeline", 1, "stage", 1);
+    const model = fakeModel("current");
+
+    StageOverviewState.setModelIfCurrent(id, model);
+
+    expect(StageOverviewState.model())
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-      <a data-test-id="template-name" href="#">{templateConfig.name()}</a>
-    window.location.href = `/go/admin/templates/${templateName}/general`;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a7b316f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b47bb09` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

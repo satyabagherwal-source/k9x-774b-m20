@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T11:02:19.012Z",
+  "updated_at": "2026-12-09T11:34:26.557Z",
   "statistics": {
-    "total_nodes": 847,
+    "total_nodes": 848,
     "total_edges": 311,
     "domain_distribution": {
       "D": 461,
       "M": 1,
-      "H": 188,
+      "H": 189,
       "J": 27,
       "K": 70,
       "L": 16,
@@ -18891,6 +18891,28 @@
       ],
       "created_at": "2026-12-09T11:02:19.011Z",
       "updated_at": "2026-12-09T11:02:19.011Z"
+    },
+    "DOM-H-D46FE13E": {
+      "id": "DOM-H-D46FE13E",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "🐞 fix(validate): keep isValid checks from discarding a form-level validate resu",
+      "summary": "Prevents defects observed in production commit `76ab8d78`: 🐞 fix(validate): keep isValid checks from discarding a form-level validate resul -> When implementing operations in `src/__tests__/useForm.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transition",
+      "confidence": 0.69,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "76ab8d78",
+        "observed_at": "2026-12-09T11:33:45.483Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-09T11:34:26.557Z",
+      "updated_at": "2026-12-09T11:34:26.557Z"
     }
   },
   "edges": [

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T11:19:27.845Z",
+  "last_updated": "2026-12-09T11:33:50.295Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3426,14 +3426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-hook-form-react-hook-form",
-      "content_hash": "e11208e6eb92a7f205600c4290734f952f1979694ffd701fc48c705e2b64a901",
-      "verified_at": "2026-12-06T09:04:52.693Z",
+      "content_hash": "070f4dccaffceac0eac3df2d2df47c84754690ac3ec43189d06077e9fe8acc18",
+      "verified_at": "2026-12-09T11:33:46.994Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T09:04:52.694Z"
+      "last_updated": "2026-12-09T11:33:46.994Z"
     },
     "higress-group/higress": {
       "repository": "higress-group/higress",
@@ -5271,14 +5271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeronsh-zeron",
-      "content_hash": "48e0a7ab09372cf5361e83822ebd39ff37a4736d8f9ada259909a3a6b7680fc8",
-      "verified_at": "2026-12-08T01:41:03.002Z",
+      "content_hash": "38137fbd8c39d280bfc88e3ab81d702d113c92dd734e2d0fbd3d05ba2046d481",
+      "verified_at": "2026-12-09T11:33:42.994Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T01:41:03.002Z"
+      "last_updated": "2026-12-09T11:33:42.994Z"
     },
     "welldone-software/why-did-you-render": {
       "repository": "welldone-software/why-did-you-render",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "50870bcf36c22a57925a32139058f0e19661a55d56886cec58bb0a535cb9df7a",
-      "verified_at": "2026-12-08T13:06:53.933Z",
+      "content_hash": "874182e88adbc9cd537a911dadb52dd34edf5b57f98fb8e4890b95b916cf0869",
+      "verified_at": "2026-12-09T11:33:50.295Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T13:06:53.933Z"
+      "last_updated": "2026-12-09T11:33:50.295Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",
@@ -19671,14 +19671,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b",
-      "content_hash": "f828d869150beaffad266523f2612e7aefac632af01b2cfe7c0e014f75cf0192",
-      "verified_at": "2026-12-04T20:57:05.309Z",
+      "content_hash": "625a3160836be738e8044a73e2399da9ce9ab7226c7dc476a721c3514bdfe46f",
+      "verified_at": "2026-12-09T11:33:40.138Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T20:57:05.309Z"
+      "last_updated": "2026-12-09T11:33:40.138Z"
     },
     "Sentinel7/h3": {
       "repository": "Sentinel7/h3",

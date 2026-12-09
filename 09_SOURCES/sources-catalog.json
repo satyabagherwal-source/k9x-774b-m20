@@ -2193,10 +2193,10 @@
     "repository": "react-hook-form/react-hook-form",
     "platform": "github",
     "sourceUrl": "https://github.com/react-hook-form/react-hook-form",
-    "sourceVersion": "a85d86e5",
+    "sourceVersion": "76ab8d78",
     "license": "MIT",
-    "contentHash": "e11208e6eb92a7f205600c4290734f952f1979694ffd701fc48c705e2b64a901",
-    "lastHarvestedAt": "2026-12-06T09:04:52.682Z",
+    "contentHash": "070f4dccaffceac0eac3df2d2df47c84754690ac3ec43189d06077e9fe8acc18",
+    "lastHarvestedAt": "2026-12-09T11:33:46.986Z",
     "learningId": "learn-github-react-hook-form-react-hook-form"
   },
   "higress-group-higress": {
@@ -3433,10 +3433,10 @@
     "repository": "zeronsh/zeron",
     "platform": "github",
     "sourceUrl": "https://github.com/zeronsh/zeron",
-    "sourceVersion": "3c858810",
+    "sourceVersion": "ce699da6",
     "license": "MIT",
-    "contentHash": "48e0a7ab09372cf5361e83822ebd39ff37a4736d8f9ada259909a3a6b7680fc8",
-    "lastHarvestedAt": "2026-12-08T01:41:02.990Z",
+    "contentHash": "38137fbd8c39d280bfc88e3ab81d702d113c92dd734e2d0fbd3d05ba2046d481",
+    "lastHarvestedAt": "2026-12-09T11:33:42.985Z",
     "learningId": "learn-github-zeronsh-zeron"
   },
   "welldone-software-why-did-you-render": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "89bde418",
+    "sourceVersion": "b308b292",
     "license": "Apache-2.0",
-    "contentHash": "50870bcf36c22a57925a32139058f0e19661a55d56886cec58bb0a535cb9df7a",
-    "lastHarvestedAt": "2026-12-08T13:06:53.922Z",
+    "contentHash": "874182e88adbc9cd537a911dadb52dd34edf5b57f98fb8e4890b95b916cf0869",
+    "lastHarvestedAt": "2026-12-09T11:33:50.286Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -13055,8 +13055,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
     "sourceVersion": "hf-microsoft-aion-1.0-instruct-2.3b",
     "license": "Open-Source",
-    "contentHash": "f828d869150beaffad266523f2612e7aefac632af01b2cfe7c0e014f75cf0192",
-    "lastHarvestedAt": "2026-12-04T20:57:05.299Z",
+    "contentHash": "625a3160836be738e8044a73e2399da9ce9ab7226c7dc476a721c3514bdfe46f",
+    "lastHarvestedAt": "2026-12-09T11:33:40.128Z",
     "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b"
   },
   "hf-sentinel7-h3": {

@@ -17476,3 +17476,8 @@
 | `CYCLE-20261209-CQVJ` | `2026-12-09T11:19:20.335Z` | `PaddlePaddle/PaddleOCR-VL-1.8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md` | Yes (`344497cf...`) |
 | `CYCLE-20261209-CSS8` | `2026-12-09T11:19:22.808Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13138` | Yes (`b8de476b...`) |
 | `CYCLE-20261209-CWNO` | `2026-12-09T11:19:27.828Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12727` | Yes (`90d8e065...`) |
+| `CYCLE-20261209-V6AI` | `2026-12-09T11:33:40.122Z` | `microsoft/Aion-1.0-Instruct-2.3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-aion-1.0-instruct-2.3b-learnings.md` | Yes (`625a3160...`) |
+| `CYCLE-20261209-V8HV` | `2026-12-09T11:33:42.979Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13139` | Yes (`38137fbd...`) |
+| `CYCLE-20261209-VBL0` | `2026-12-09T11:33:46.980Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13140` | Yes (`070f4dcc...`) |
+| `CYCLE-20261209-VE4P` | `2026-12-09T11:33:50.281Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13141` | Yes (`874182e8...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T11:34:26.561Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D46FE13E` [Domain H] | Yes (`15e5aa20...`) |

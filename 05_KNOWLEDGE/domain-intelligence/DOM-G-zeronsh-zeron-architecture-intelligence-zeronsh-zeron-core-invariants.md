@@ -4,24 +4,24 @@
 {
   "source_repository": "zeronsh/zeron",
   "source_url": "https://github.com/zeronsh/zeron",
-  "source_version": "9d1c0fc3",
+  "source_version": "ce699da6",
   "license": "MIT",
-  "timestamp": "2026-11-27T17:41:49.572Z",
+  "timestamp": "2026-12-09T11:33:43.310Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zeronsh-zeron",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zeronsh/zeron](https://github.com/zeronsh/zeron) (Revision: `9d1c0fc3`).  
-> **License**: MIT | **Timestamp**: `2026-11-27T17:41:49.572Z`  
+> **Provenance**: Harvested from [zeronsh/zeron](https://github.com/zeronsh/zeron) (Revision: `ce699da6`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T11:33:43.310Z`  
 > **Learning ID**: `learn-github-zeronsh-zeron`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), E (Creative Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zeronsh/zeron:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T17:41:47.972Z  
+> **Harvest Timestamp**: 2026-12-09T11:33:41.416Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3771 stars
+- **Stars / Engagement**: 3899 stars
 
 ---
 
@@ -112,7 +112,6 @@ import uniffi.zeron_core.workosAuthorizeUrl
 import java.io.File
 import java.util.UUID
 
-/** How the app was launched (adb extras mirror the iOS launch arguments). */
 data class LaunchOptions(
     val demo: Boolean = false,
     val fast: Boolean = false,
@@ -122,44 +121,27 @@ data class LaunchOptions(
     val noProjects: Boolean = false,
     val signedOut: Boolean = false,
     val route: String? = null,
-    /** `--es companion companions|terminal|side-chat:<id>|subagent:<tool id>`: open it over the routed chat (screenshots). */
     val companion: String? = null,
-    /** `--ez terminal-demo true`: the opened terminal types a short script. */
     val terminalDemo: Boolean = false,
-    /** `--ez cloud true`: offer Cloud in the demo (its pages read the demo's Cloud). */
     val cloud: Boolean = false,
     val wallpaper: String? = null,
     val wallpaperEffect: String? = null,
-    /** `--ez voice-preview true`: the scripted call (debuggable builds). */
     val voicePreview: Boolean = false,
-    /** `--ez voice-stage true`: open the call stage at launch (with the preview). */
     val voiceStage: Boolean = false,
-    /** `--ez remote-voice true`: offer voice before any host advertises it. */
     val remoteVoice: Boolean = false,
-    /** `--ez voice-selftest true`: log a host-less WebRTC offer (debuggable builds). */
     val voiceSelfTest: Boolean = false,
-    /** `--es dev-user <id> --es dev-org <id>`: a dev bearer for an `AUTH_MODE=dev` edge, not persisted (debuggable builds). */
     val dev: Pair<String, String>? = null,
-    /** `--es edge <url>`: a local edge in place of production (debuggable builds). */
     val edge: String? = null,
-    /** `--ez no-relay-layer true`: behave as a build without the relay layer does, an old phone in an account of new devices (debuggable builds). */
     val noRelayLayer: Boolean = false,
-    /** `--es send-on-open <text>`: with `route chat:<id>`, send this once the session is open, for rigs (debuggable builds). */
     val sendOnOpen: String? = null,
 )
 
-/**
- * App-wide state owner: holds the Rust [CoreClient], republishes its
- * snapshots as flows, and fans session events out to screens. Core events
- * arrive on Rust threads and hop to the main thread here.
- */
 class AppModel(private val app: Application) {
     private val scope = MainScope()
     private val main = Handler(Looper.getMainLooper())
     val credentials = CredentialStore(app)
     val wallpaper = WallpaperStore(app)
 
-    /** The app-wide voice call (one at a time, outlives screens). */
     val voice: sh.zeron.android.voice.VoiceController by lazy {
         sh.zeron.android.voice.VoiceController(app, client, workspace)
     }
@@ -173,15 +155,12 @@ class AppModel(private val app: Application) {
     private val _connectivity = MutableStateFlow<Connectivity?>(null)
     val connectivity: StateFlow<Connectivity?> = _connectivity.asStateFlow()
 
-    /** Chat ids whose session or composer changed. */
     private val _sessionEvents = MutableSharedFlow<String>(extraBufferCapacity = 256)
     val sessionEvents: SharedFlow<String> = _sessionEvents
 
-    /** Organizations to pick from mid sign-in (more than one). */
     val orgChoice = MutableStateFlow<Pair<List<AuthOrg>, CompletableDeferred<AuthOrg?>>?>(null)
     val signInError = MutableStateFlow<String?>(null)
 
-    /** App-wide snackbars ("Archived · Undo", open failures) shown by the shell. */
     val toasts = MutableSharedFlow<Toast>(extraBufferCapacity = 8)
 
     fun toast(message: String, action: String? = null, run: (() -> Unit)? = null) {
@@ -202,7 +181,6 @@ class AppModel(private val app: Application) {
         settings.edit().putString("theme", value.mode.name).putBoolean("dynamicColor", value.dynamicColor).apply()
     }
 
-    /** Sessions grouped by project in place of the flat Recent list. */
     private val _groupByProject = MutableStateFlow(settings.getBoolean("groupByProject", false))
     val groupByProject: StateFlow<Boolean> = _groupByProject.asStateFlow()
 
@@ -211,7 +189,6 @@ class AppModel(private val app: Application) {
         settings.edit().putBoolean("groupByProject", on).apply()
     }
 
-    /** Folded sidebar groups (pinned, recent, project groups), kept on this device. */
     private val _collapsed = MutableStateFlow(settings.getStringSet("collapsedGroups", emptySet())!!.toSet())
     val collapsed: StateFlow<Set<String>> = _collapsed.asStateFlow()
 
@@ -220,24 +197,19 @@ class AppModel(private val app: Application) {
         settings.edit().putStringSet("collapsedGroups", _collapsed.value).apply()
     }
 
-    /** Unsent composer text per chat (and the new-session page), kept across launches. */
     val drafts = Drafts(app)
 
-    /** The demo keeps the new-session page in memory only: one run's leftovers must not seed the next. */
     private val persistsNewSession get() = !launch.demo
     private var volatileNewSessionText = ""
 
-    /** What was typed on the new-session page when it was closed unsent. */
     var newSessionText: String
         get() = if (persistsNewSession) drafts.load(Drafts.NEW_SESSION) else volatileNewSessionText
         set(value) {
             if (persistsNewSession) drafts.save(Drafts.NEW_SESSION, value) else volatileNewSessionText = value
         }
 
-    /** Images staged there (this launch only). */
     var newSessionImages: List<sh.zeron.android.ui.StagedImage> = emptyList()
 
-    /** The new-session page's options (project, host, branch, model, effort), kept across launches. */
     var lastDraft: NewSessionDraft = storedDraft()
         set(value) {
             field = value
@@ -267,7 +239,6 @@ class AppModel(private val app: Application) {
 
     val isDemo: Boolean get() = _client.value?.isDemo() == true
     private var refreshScheduled = false
-    /** The pending sign-in's OAuth `state` (persisted: the process may die while the browser is up). */
     private var authState: String?
         get() = settings.getString("authState", null)
         set(value) = settings.edit().putString("authState", value).apply()
@@ -281,7 +252,63 @@ class AppModel(private val app: Application) {
     fun boot(options: LaunchOptions) {
         launch = options
         if (_client.value != null) return
-        if (opti
+        if (options.signedOut) credentials.clear()
+        if (options.demo) lastDraft = NewSessionDraft()
+        watchNetwork()
+        options.wallpaper?.let { path ->
+            if (path == "none") wallpaper.remove() else scope.launch { wallpaper.set(File(path)) }
+        }
+        options.wallpaperEffect?.let { name ->
+            WallpaperStore.effects.firstOrNull { it.name.equals(name, ignoreCase = true) }?.let(wallpaper::setEffect)
+        }
+        if (options.remoteVoice) voice.forced = true
+        if (options.voicePreview && voice.preview() && options.voiceStage) voice.requestStage()
+        if (options.voiceSelfTest) voice.selfTest()
+        val stored = credentials.stored()
+        when {
+            options.dev != null -> start(Credentials.Dev(options.dev.first, options.dev.second))
+            options.demo || options.route != null && stored == null -> start(Credentials.Demo(demoOptions()))
+            stored != null -> start(stored)
+        }
+        scope.launch {
+            while (true) {
+                delay(30_000)
+                if (inForeground) refreshWorkspace()
+            }
+        }
+    }
+
+    fun demoOptions() = DemoOptions(
+        fixture = if (launch.noProjects) DemoFixture.NO_PROJECTS else DemoFixture.STANDARD,
+        transcriptScale = when {
+            launch.huge -> TranscriptScale.Huge
+            launch.big -> TranscriptScale.Big
+            else -> TranscriptScale.Normal
+        },
+        streamSpeed = if (launch.fast) StreamSpeed.FAST else StreamSpeed.REALISTIC,
+        longReply = launch.longReply,
+    )
+
+    private val coreDir get() = File(app.filesDir, "core")
+
+    private fun claimCoreDir(credentials: Credentials) {
+        val owner = when (credentials) {
+            is Credentials.WorkOs -> "${credentials.userId}/${credentials.orgId}"
+            is Credentials.Dev -> "${credentials.userId}/${credentials.orgId}"
+            is Credentials.Demo -> return
+        }
+        val marker = File(coreDir, ".owner")
+        if (runCatching { marker.readText() }.getOrNull() != owner) coreDir.deleteRecursively()
+        coreDir.mkdirs()
+        marker.writeText(owner)
+    }
+
+    private fun start(credentials: Credentials): Boolean {
+        val demo = credentials is Credentials.Demo
+        val dir = if (demo) File(app.filesDir, "demo") else coreDir
+        if (!demo) claimCoreDir(credentials)
+        dir.mkdirs()
+    
 ```
 
 ### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/core/Cloud.kt`
@@ -321,50 +348,34 @@ import java.util.Locale
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.floor
 
-/**
- * Cloud for this account (iOS `CloudStore`): status and credits, GitHub, the
- * agents' logins, billing. Every screen reads it; reads are cached so a page
- * paints at once and revalidates. Snapshot state, main thread only.
- */
 @Stable
 class CloudStore(private val scope: CoroutineScope, private val client: () -> CoreClient?, private val workspaceChanged: () -> Unit) {
-    /** The agents Cloud runs, with the vault providers behind them. */
     data class Agent(
         val harness: String,
         val name: String,
-        /** Subscription sign-in provider (`claude` · `codex`). */
         val login: String,
-        /** API key provider (`anthropic-key` · `openai-key`). */
         val key: String,
-        /** What signing in is called ("Sign in with Claude"). */
         val signInTitle: String,
         val keyName: String,
     )
 
-    /** What's wrong with Cloud as a whole, for the top of its page. */
-    data class Problem(val title: String, val detail: String, /** Credits fix it: the row leads to Billing. */ val billing: Boolean)
+    data class Problem(val title: String, val detail: String, val billing: Boolean)
 
     var info by mutableStateOf<CloudInfo?>(null); private set
     var vault by mutableStateOf<VaultInfo?>(null); private set
     var repos by mutableStateOf<List<GithubRepoInfo>?>(null); private set
     var accounts by mutableStateOf<Map<String, List<CloudAccountInfo>>>(emptyMap()); private set
-    /** Each Cloud login's plan usage by `provider:slot` (read by the vault), and why it couldn't be read. */
     var usage by mutableStateOf<Map<String, CloudUsageInfo>>(emptyMap()); private set
     var usageErrors by mutableStateOf<Map<String, String>>(emptyMap()); private set
     var billing by mutableStateOf<BillingInfo?>(null); private set
-    /** Why the last billing read failed (shown with Retry until one succeeds). */
     var billingError by mutableStateOf<String?>(null); private set
-    /** The account's session machines (read when a Cloud chat needs them). */
     var sessions by mutableStateOf<List<CloudSessionInfo>>(emptyList()); private set
     var loading by mutableStateOf(false); private set
     var error by mutableStateOf<String?>(null); private set
 
-    // ── reading ───────────────────────────────────────────────────────────
-
     val available: Boolean get() = info?.available == true
     val credits: Double? get() = billing?.creditsTotal ?: info?.credits
 
-    /** Cloud can't start or wake a machine (the desktop's rule). */
     val outOfCredits: Boolean get() = (info?.credits ?: billing?.creditsTotal)?.let { it <= 0 } == true
 
     val problem: Problem?
@@ -376,7 +387,6 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
             return null
         }
 
-    /** Why a Cloud chat's machine isn't running, when the edge said. */
     fun sessionError(chatId: String, device: String?): String? {
         val s = sessions.firstOrNull { it.chatId == chatId } ?: sessions.firstOrNull { it.deviceId == device } ?: return null
         return if (s.state == "error") s.error ?: "Its machine failed to start." else null
@@ -385,7 +395,6 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
     val githubAccount: String? get() = vault?.connections?.firstOrNull { it.provider == "github" && !it.needsReconnect }?.account
     val githubConnected: Boolean get() = vault?.connections?.any { it.provider == "github" && !it.needsReconnect } == true
 
-    /** The active login (or key) Cloud uses for `agent`. */
     fun activeAccount(agent: Agent): CloudAccountInfo? =
         accounts[agent.login]?.firstOrNull { it.active } ?: accounts[agent.key]?.firstOrNull { it.active }
 
@@ -393,20 +402,15 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
         !accounts[agent.login].isNullOrEmpty() || !accounts[agent.key].isNullOrEmpty() ||
             vault?.connections?.any { (it.provider == agent.login || it.provider == agent.key) && it.accounts > 0u } == true
 
-    /** Cloud reaches `repo` (`owner/name`): its sessions can run there. */
     fun reaches(repo: String?): Boolean {
         if (!available || repo == null) return false
         return repos?.any { it.fullName.equals(repo, ignoreCase = true) } == true
     }
 
-    // ── loading ───────────────────────────────────────────────────────────
-
     private var refreshJob: Job? = null
-    /** How long until a failed status read is tried again (30 s, doubling to 5 min). */
     private var retryDelayMs = 30_000L
     private var sessionsReadAt = 0L
 
-    /** Re-read everything (status first: the rest needs Cloud set up). */
     fun refresh() {
         val c = client() ?: return
         if (refreshJob?.isActive == true) return
@@ -414,7 +418,6 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
         refreshJob = scope.launch {
             try {
                 var status = c.cloudStatus()
-                // Cloud is part of every signed-in account: set it up.
                 if (status.available && status.state == "off") status = runCatching { c.cloudEnable() }.getOrDefault(status)
                 if (client() !== c) return@launch
                 info = status
@@ -438,7 +441,6 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
             } catch (e: Exception) {
                 if (client() !== c) return@launch
                 error = message(e)
-                // Until a read answers, Cloud reads as not offered: ask again rather than hide it for good.
                 val wait = retryDelayMs
                 retryDelayMs = minOf(wait * 2, 300_000L)
                 scope.launch {
@@ -458,7 +460,6 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
             .toMap()
     }
 
-    /** Re-read the session machines (at most every few seconds). */
     fun refreshSessions() {
         val c = client() ?: return
         if (!available && info != null) return
@@ -486,7 +487,6 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
         }
     }
 
-    /** Re-read every Cloud login's plan usage (keys have none). */
     fun refreshUsage() {
         val c = client() ?: return
         val logins = agents.flatMap { agent -> accounts[agent.login].orEmpty().map { agent.login to it.slot } }
@@ -507,7 +507,65 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
 
     suspend fun refreshGitHub() {
         val c = client() ?: return
-        val v = runCatchin
+        val v = runCatching { c.vaultStatus() }.getOrNull()
+        val r = runCatching { c.githubRepos(null) }.getOrNull()
+        if (client() !== c) return
+        v?.let { vault = it }
+        r?.let { repos = it }
+    }
+
+    suspend fun refreshBilling() {
+        val c = client() ?: return
+        val read = runCatching { c.billingStatus() }
+        val status = runCatching { c.cloudStatus() }.getOrNull()
+        if (client() !== c) return
+        read.onSuccess { billing = it; billingError = null }.onFailure { billingError = message(it) }
+        status?.let { info = it }
+    }
+
+    fun reset() {
+        refreshJob?.cancel()
+        refreshJob = null
+        info = null
+        vault = null
+        repos = null
+        accounts = emptyMap()
+        usage = emptyMap()
+        usageErrors = emptyMap()
+        billing = null
+        billingError = null
+        retryDelayMs = 30_000L
+        sessions = emptyList()
+        sessionsReadAt = 0L
+        error = null
+        loading = false
+    }
+
+    suspend fun activate(account: CloudAccountInfo, provider: String) {
+        val c = client() ?: return
+        accounts = accounts + (provider to c.vaultActivate(provider, account.slot))
+    }
+
+    suspend fun remove(account: CloudAccountInfo, provider: String) {
+        val c = client() ?: return
+        accounts = accounts + (provider to c.vaultForget(provider, account.slot))
+        refreshAccounts()
+    }
+
+    suspend fun saveKey(key: String, agent: Agent) {
+        val c = client() ?: return
+        c.vaultPutApiKey(agent.key, key)
+        refreshAccounts()
+    }
+
+    suspend fun createProject(repo: String): String {
+        val c = client() ?: throw CoreException.Closed()
+        return c.createCloudProject(repo).also { workspaceChanged() }
+    }
+
+    companion object {
+        val agents = listOf(
+            
 ```
 
 ### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/core/CredentialStore.kt`
@@ -527,12 +585,6 @@ import org.json.JSONObject
 import uniffi.zeron_core.AuthTokens
 import uniffi.zeron_core.Credentials
 
-/**
- * Credentials and the signed-in account's display identity, in app-private
- * storage (the client itself only knows ids). Tokens are sealed with an
- * Android Keystore key (the iOS Keychain's counterpart): the key never
- * leaves the keystore, so a copied preferences file can't be replayed.
- */
 class CredentialStore(context: Context) {
     private val prefs = context.getSharedPreferences("credentials", Context.MODE_PRIVATE)
 
@@ -564,7 +616,6 @@ class CredentialStore(context: Context) {
 
     private fun storedJson(): String? {
         prefs.getString("sealed", null)?.let { return open(it) }
-        // Builds before the keystore stored plain JSON: seal it on first read.
         val legacy = prefs.getString("credentials", null) ?: return null
         prefs.edit().putString("sealed", seal(legacy)).remove("credentials").apply()
         return legacy
@@ -642,13 +693,6 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import sh.zeron.android.R
 
-/**
- * Keeps the process running for a few seconds after the user leaves, so a
- * message sent just before can reach the edge (iOS `beginBackgroundTask`).
- * The core does the work on its own threads; this only holds the process
- * out of the cached (frozen) state. Started from the activity's onStop,
- * inside the platform's foreground-to-background grace window.
- */
 class DeliveryService : Service() {
     private val main = Handler(Looper.getMainLooper())
     private val stop = Runnable { stopSelf() }
@@ -660,7 +704,6 @@ class DeliveryService : Service() {
         try {
             ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(), type)
         } catch (e: Exception) {
-            // Too late to start from the background: delivery resumes next launch.
             Log.w("Zeron", "delivery hold refused", e)
             stopSelf()
             return START_NOT_STICKY
@@ -671,7 +714,6 @@ class DeliveryService : Service() {
         return START_NOT_STICKY
     }
 
-    /** Android 14+ short services must stop when their time is up. */
     override fun onTimeout(startId: Int) = stopSelf()
 
     override fun onDestroy() {
@@ -705,7 +747,6 @@ class DeliveryService : Service() {
         private const val EXTRA_MS = "ms"
         private const val DEFAULT_MS = 25_000L
 
-        /** In the foreground state (stopping one that hasn't got there yet is an error). */
         @Volatile private var running = false
 
         fun hold(context: Context, ms: Long) {
@@ -731,7 +772,6 @@ package sh.zeron.android.core
 
 import android.content.Context
 
-/** Unsent composer text per chat (iOS `Drafts`): blank drafts are forgotten. */
 class Drafts(context: Context) {
     private val prefs = context.getSharedPreferences("drafts", Context.MODE_PRIVATE)
 
@@ -762,11 +802,6 @@ import uniffi.zeron_core.FaceRole
 import uniffi.zeron_core.PlatformMeasurer
 import uniffi.zeron_core.TextSystem
 
-/**
- * The bundled faces. Rust measures the exact bytes Skia draws with (the same
- * files the iOS app registers with CoreText), so measurement and rendering
- * share one source of truth.
- */
 object Fonts {
     val files: List<Pair<FaceRole, String>> = listOf(
         FaceRole.SANS to "Geist.ttf",
@@ -801,7 +836,6 @@ object Fonts {
 
     fun typeface(face: FaceRole): Typeface = typefaces[face] ?: typefaces[FaceRole.SANS] ?: Typeface.DEFAULT
 
-    /** A paint for `face` at `size` px. Linear metrics: advances match Rust's unhinted ones. */
     fun paint(face: FaceRole, size: Float, ligatures: Boolean): Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = typeface(face)
         textSize = size
@@ -811,11 +845,9 @@ object Fonts {
     }
 }
 
-/** Skia (via Minikin) as ground truth for glyphs the bundled faces don't cover. */
 class AndroidMeasurer : PlatformMeasurer {
     private data class Key(val face: FaceRole, val centi: Int, val ligatures: Boolean)
 
-    // Called on the Rust layout thread; Paint isn't thread-safe.
     private val paints = ThreadLocal.withInitial { HashMap<Key, Paint>() }
 
     private fun paint(face: FaceRole, size: Float, ligatures: Boolean): Paint =
@@ -824,7 +856,6 @@ class AndroidMeasurer : PlatformMeasurer {
     override fun measure(face: FaceRole, size: Float, ligatures: Boolean, text: String): Float =
         paint(face, size, ligatures).measureText(text)
 
-    /** Per-scalar advances of `text` laid out as one run, folded from UTF-16 units. */
     override fun measureRun(face: FaceRole, size: Float, ligatures: Boolean, text: String): List<Float> {
         val n = text.length
         if (n == 0) return emptyList()
@@ -843,7 +874,6 @@ class AndroidMeasurer : PlatformMeasurer {
     }
 }
 
-/** One process-wide text system shared by every transcript. */
 object TextEngine {
     val shared: TextSystem by lazy { TextSystem(Fonts.faceData, AndroidMeasurer()) }
 }
@@ -857,30 +887,14 @@ package sh.zeron.android.core
 import android.net.Network
 import android.net.NetworkCapabilities
 
-/**
- * What a direct connection's path depends on: which network, over what, and whether it's metered.
- * Signal strength and bandwidth change all the time and leave this alone, so a re-delivered
- * network doesn't tear down a healthy direct link.
- */
 fun networkShape(network: Network, capabilities: NetworkCapabilities): String {
     val transports = (0..TRANSPORT_MAX).filter(capabilities::hasTransport).joinToString(",")
     val metered = !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
     return "$network/$transports" + if (metered) "!" else ""
 }
 
-/** Past the highest transport the platform defines today. An unknown value just reads as absent. */
 private const val TRANSPORT_MAX = 15
 
-/**
- * Turns what the OS says about the default network into the core's two calls, each only when it
- * means something. Main thread only.
- *
- * Android says less than iOS's path monitor does, which is why this exists:
- * - With no network at launch it says nothing at all, so [seed] reads the state first.
- * - Moving between networks needn't pass through "lost".
- * - In Doze, or with background data restricted, the network stays up and only this app is cut off.
- *   Dials can't succeed then, so that counts as no path: they park instead of retrying.
- */
 class NetworkPathTracker(
     private val setOnline: (Boolean) -> Unit,
     private val pathChanged: () -> Unit,
@@ -888,15 +902,12 @@ class NetworkPathTracker(
     private var shape: String? = null
     private var blocked = false
 
-    /** Whether this app can use a network right now. */
     val online: Boolean get() = shape != null && !blocked
 
-    /** The state before the first callback. Reports nothing: a new client is told with [online]. */
     fun seed(shape: String?) {
         this.shape = shape
     }
 
-    /** The default network's capabilities, or null when there's no default network any more. */
     fun update(next: String?) {
         val was = online
         val last = shape
@@ -913,7 +924,6 @@ class NetworkPathTracker(
 
     private fun report(was: Boolean, moved: Boolean) {
         val now = online
-        // Coming back online already counts as a path change in the core.
         if (now != was) setOnline(now) else if (now && moved) pathChanged()
     }
 }
@@ -944,19 +954,12 @@ import uniffi.zeron_core.TerminalSession
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.atomic.AtomicBoolean
 
-/**
- * One terminal on a chat's host. The Rust session keeps the emulator and the
- * output stream alive while no screen shows it, so coming back is instant
- * and the session knows what's still running.
- */
 class TerminalTab(val chatId: String, val session: TerminalSession, ordinal: Int) : TerminalListener {
     private val main = Handler(Looper.getMainLooper())
     private val scheduled = AtomicBoolean(false)
     private val observers = CopyOnWriteArraySet<() -> Unit>()
 
-    /** Position among the chat's terminals ("zsh", "zsh 2", …). */
     var ordinal by mutableIntStateOf(ordinal)
-    /** The phase as last seen on main (drives the session's chips). */
     var phase by mutableStateOf<TerminalPhase>(TerminalPhase.Connecting)
         private set
     var title by mutableStateOf<String?>(null)
@@ -966,7 +969,6 @@ class TerminalTab(val chatId: String, val session: TerminalSession, ordinal: Int
 
     val ref: TerminalRef get() = session.info()
 
-    /** "zsh", or what the running program calls itself. */
     val name: String
         get() {
             title?.takeIf { it.isNotEmpty() }?.let { return it }
@@ -974,18 +976,15 @@ class TerminalTab(val chatId: String, val session: TerminalSession, ordinal: Int
             return if (ordinal > 1) "$shell $ordinal" else shell
         }
 
-    /** The folder it started in, home-abbreviated. */
     val folder: String get() = abbreviateHome(ref.cwd)
 
     val isLive: Boolean get() = phase !is TerminalPhase.Exited && phase !is TerminalPhase.Gone
 
-    /** Called on main after each coalesced change; returns the unsubscribe. */
     fun observe(handler: () -> Unit): () -> Unit {
         observers.add(handler)
         return { observers.remove(handler) }
     }
 
-    // TerminalListener: client threads. Bursts coalesce into one pull per loop turn.
     override fun changed() {
         if (!scheduled.compareAndSet(false, true)) return
         main.post {
@@ -1017,16 +1016,11 @@ fun abbreviateHome(cwd: String): String {
     return if (cwd == "/root") "~" else cwd
 }
 
-/**
- * Every chat's terminals. Their refs persist, so a relaunch reattaches to
- * shells still running on their hosts (their output replays).
- */
 class TerminalStore(context: Context, private val client: () -> CoreClient?) {
     private val prefs = context.getSharedPreferences("terminals", 0)
     private val tabs = HashMap<String, MutableList<TerminalTab>>()
     private val restored = HashSet<String>()
     private val _changes = MutableSharedFlow<String>(extraBufferCapacity = 64)
-    /** Chat ids whose terminals came, went, or changed phase. */
     val changes: SharedFlow<String> = _changes
     var dark = false
         set(value) {
@@ -1039,7 +1033,6 @@ class TerminalStore(context: Context, private val client: () -> CoreClient?) {
         return tabs[chatId].orEmpty().toList()
     }
 
-    /** Open a shell on the chat's host. */
     suspend fun open(chatId: String, cols: Int, rows: Int): TerminalTab {
         val client = client() ?: throw CoreException.Closed()
         restore(chatId)
@@ -1052,13 +1045,11 @@ class TerminalStore(context: Context, private val client: () -> CoreClient?) {
         return tab
     }
 
-    /** End the shell on its host and forget it. */
     fun close(tab: TerminalTab) {
         tab.session.end()
         forget(tab)
     }
 
-    /** Forget a tab whose shell already ended. */
     fun forget(tab: TerminalTab) {
         tab.session.detach()
         tabs[tab.chatId]?.remove(tab)
@@ -1070,7 +1061,6 @@ class TerminalStore(context: Context, private val client: () -> CoreClient?) {
         val tab = TerminalTab(chatId, session, ordinal)
         relay.target = tab
         tab.onPhaseChange = {
-            // A terminal its host forgot can't come back.
             if (tab.phase is TerminalPhase.Gone) forget(tab) else _changes.tryEmit(chatId)
         }
         session.setDark(dark)
@@ -1118,7 +1108,6 @@ class TerminalStore(context: Context, private val client: () -> CoreClient?) {
         prefs.edit().clear().apply()
     }
 
-    /** The session exists before its tab (the listener is a constructor argument): this forwards once it does. */
     private class ListenerRelay : TerminalListener {
         @Volatile var target: TerminalTab? = null
         override fun changed() { target?.changed() }
@@ -1153,16 +1142,9 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/**
- * The chat wallpaper (desktop "new thread background"): one image plus an
- * effect, stored locally. Effects and the contrast guard run in the Rust
- * core (`wallpaper.rs`) off the main thread; renders are cached per
- * appearance — the same pipeline as iOS.
- */
 class WallpaperStore(private val context: Context) {
     data class State(val set: Boolean, val name: String?, val effect: WallpaperEffect, val generation: Int)
 
-    /** A rendered wallpaper and the highest opacity that keeps text readable. */
     class Render(val image: ImageBitmap, val opacity: Float)
 
     private val prefs = context.getSharedPreferences("wallpaper", 0)
@@ -1185,7 +1167,6 @@ class WallpaperStore(private val context: Context) {
         _state.value = read(_state.value.generation + 1)
     }
 
-    /** Store a picked image (long side ≤ 1600 px, decoded downsampled). */
     suspend fun set(uri: Uri, name: String) = withContext(Dispatchers.IO) {
         runCatching {
             val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
@@ -1197,7 +1178,6 @@ class WallpaperStore(private val context: Context) {
         }
     }
 
-    /** Store an image file (launch extra `wallpaper` for screenshots and tests). */
     suspend fun set(path: File) = withContext(Dispatchers.IO) {
         runCatching {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -1226,7 +1206,6 @@ class WallpaperStore(private val context: Context) {
         changed()
     }
 
-    /** Render for an appearance (null when no wallpaper is set). */
     suspend fun render(dark: Boolean): Render? {
         val s = _state.value
         if (!s.set) return null
@@ -1242,8 +1221,6 @@ class WallpaperStore(private val context: Context) {
                 val buffer = ByteBuffer.allocate(w * h * 4)
                 sized.copyPixelsToBuffer(buffer)
                 val out = wallpaperRender(buffer.array(), w.toUInt(), h.toUInt(), s.effect, !dark)
-                // Text sits over the top of the artwork: primary text keeps
-                // 4.5:1, secondary 3:1 against its worst pixels there.
                 val text = (if (dark) 0xE8E8EA else 0x27272C).toUInt()
                 val secondary = (if (dark) 0xA9A9AE else 0x62626A).toUInt()
                 val background = (if (dark) 0x060606 else 0xF3F3F5).toUInt()
@@ -1298,19 +1275,12 @@ import uniffi.zeron_core.TranscriptView
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.max
 
-/**
- * One transcript's layout engine plus the viewport over it. Rust owns
- * geometry: each [LayoutFrame] gives exact row offsets, so this only tracks
- * the scroll offset (dp) and keeps the user's place across frames — anchored
- * to a row, or following the tail.
- */
 @Stable
 class TranscriptState {
     private val main = Handler(Looper.getMainLooper())
     private val pending = AtomicBoolean(false)
 
     val engine: TranscriptView = TranscriptView(TextEngine.shared, object : LayoutListener {
-        // Layout thread: coalesce to one pull per main-loop turn.
         override fun frameReady(revision: ULong) {
             if (pending.compareAndSet(false, true)) main.post {
                 pending.set(false)
@@ -1321,15 +1291,12 @@ class TranscriptState {
 
     var frame by mutableStateOf<LayoutFrame?>(null)
         private set
-    /** Scroll offset in dp (0 = top of the content). */
     var offset by mutableFloatStateOf(0f)
     var viewport by mutableFloatStateOf(0f)
-    /** Breathing room below the last row, on top of the frame's own (dp). */
     var bottomInset by mutableFloatStateOf(12f)
     var following by mutableStateOf(true)
     var dragging by mutableStateOf(false)
     val fonts = StyleFonts()
-    /** Rows present before a frame arrived don't fade in. */
     internal val knownKeys = HashSet<ULong>()
     internal var settled = false
 
@@ -1341,34 +1308,23 @@ class TranscriptState {
     private var width = 0f
     private var scale = 0f
 
-    /** Attachment upload progress (rings on `pending://` thumbnails). */
     var uploadProgress by mutableStateOf<Double?>(null)
 
-    // ── Runway (desktop transcript.rs `OwnTurnAnchor`) ─────────────────────
-    //
-    // On an immediate send the prompt glides to the top of the viewport and
-    // the content is held at least one viewport tall below it, so the reply
-    // streams into reserved space without the view moving on every token.
-    // Once the reply fills it, the runway retires and the ordinary follow
-    // takes over; a drag releases the hold (the space stays as scroll room).
     private class OwnTurn(val key: ULong?, val before: Set<ULong>)
     private var ownTurn by mutableStateOf<OwnTurn?>(null)
     private var queuedTurn: Set<ULong>? = null
 
-    /** Reserve the reply's space below the prompt about to be sent. */
     fun beginOwnTurn() {
         queuedTurn = null
         ownTurn = OwnTurn(null, recentUserKeys())
         following = true
     }
 
-    /** A message queued behind the live turn takes the runway once its bubble lands. */
     fun expectQueuedTurn() {
         if (queuedTurn == null) queuedTurn = recentUserKeys()
         following = true
     }
 
-    /** The newest user row not in `before`, near the tail. */
     private fun newUserRow(f: LayoutFrame, before: Set<ULong>): ULong? {
         val n = f.rowCount().toInt()
         for (i in (n - 1) downTo max(0, n - 12)) {
@@ -1378,7 +1334,6 @@ class TranscriptState {
         return null
     }
 
-    /** Content height the runway holds, or null when it isn't holding. */
     private val runwayHeight: Float?
         get() {
             val turn = ownTurn ?: return null
@@ -1390,7 +1345,6 @@ class TranscriptState {
             return if (natural >= minimum - 0.5f) null else minimum
         }
 
-    /** The runway is gliding the prompt up (ease-out instead of the settle spring). */
     val runwayActive: Boolean get() = runwayHeight != null
 
     val contentHeight: Float get() = max((frame?.totalHeight() ?: 0f) + bottomInset, runwayHeight ?: 0f)
@@ -1436,12 +1390,6 @@ class TranscriptState {
         }
     }
 
-    // ── Row motion ────────────────────────────────────────────────────────
-    //
-    // Fold toggles tween 140 ms ease-out; a visible tool group that grew (a
-    // new call arrived) reveals over 360 ms expo — the desktop timings. Rows
-    // interpolate from where the previous frame placed them.
-
     class Motion(val id: Int, val from: Map<ULong, Pair<Float, Float>>, val durationMs: Int, val expo: Boolean)
 
     var motion by mutableStateOf<Motion?>(null)
@@ -1465,7 +1413,6 @@ class TranscriptState {
         return Motion(++motionId, band.associate { it.key to (it.y to it.height) }, kind.first, kind.second)
     }
 
-    /** The display model for a row at the frame's width (cached per version). */
     fun model(frame: LayoutFrame, index: UInt, key: ULong, version: ULong): RowModel? {
         val k = Triple(key, version, frame.width())
         cache[k]?.let { return it }
@@ -1473,11 +1420,9 @@ class TranscriptState {
         return RowModel(display).also { cache[k] = it }
     }
 
-    /** User scroll by `delta` dp (positive = toward the tail). Returns the consumed amount. */
     fun scrollBy(delta: Float): Float {
         val before = offset
         offset = (offset + delta).coerceIn(0f, maxOffset)
-        // Momentum carrying the list back into the last 70dp re-latches follow.
         if (!following && !dragging && delta > 0 && distanceFromBottom < 70f) following = true
         return offset - before
     }
@@ -1486,7 +1431,6 @@ class TranscriptState {
         following = true
     }
 
-    /** A drag hands control to the user (the runway's space stays as scroll room). */
     fun released() {
         following = false
     }
@@ -1501,7 +1445,6 @@ class TranscriptState {
         engine.toggleDetail(row, detail, open)
     }
 
-    /** Newest user row keys (the runway looks for a new one after a send). */
     fun recentUserKeys(): Set<ULong> {
         val f = frame ?: return emptySet()
         val n = f.rowCount().toInt()
@@ -1510,7 +1453,6 @@ class TranscriptState {
         return out
     }
 
-    /** Where this transcript's visuals load their scripts (the chat's host) and the frames' pixel density. */
     fun setVisualSource(client: uniffi.zeron_core.CoreClient, deviceId: String, pixelScale: Float) =
         engine.setVisualSource(client, deviceId, pixelScale)
 
@@ -1547,363 +1489,1785 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a04a322e` (2026-11-14)
-**Commit Message**: zgx dictation: a processor without AVX2 is told so, not crashed
+### Incident Patch 1: `e86b4b07` (2026-12-09)
+**Commit Message**: fix(edge): harden DeviceRoom DO load, CF internal DO errors, and error fingerprinting (#1790)
 
-zeron_voice::cpu_supported checks AVX2, FMA, F16C and BMI2 at run time (the
-models are built for them); without, no model loads, start and download
-refuse with why, and Settings → Voice says so in place of a Download.
+* fix(edge): harden DeviceRoom load, CF DO internal errors, and error fingerprinting
 
-**File**: `apps/zgx/src/dictation.rs` (modified, +7/-1)
+1. DeviceRoom & DO overload hardening (err_d218d14190dd8d0b):
+   - Match Cloudflare's account-level DO overload message ("too much load on
+     Durable Objects") in isOverloadedDurableObjectError even when `.overloaded`
+     is absent, and exclude all overload errors from transient retries.
+   - Cut hot-path DO storage & alarm writes in DeviceRoom with zero idle cost:
+     move `nudgeInflight` out of WebSocket hibernation attachments (eliminating
+     per-ack attachment writes and avoiding the 2KB attachment cap), cache
+     `owner`/`purged` in memory, skip unconditional `UPDATE pending_nudges` on
+     wake, index `(queued_at, chat_id)`, coalesce nudge retry `setAlarm` calls
+     behind an epoch-fenced chain, cancel alarms when drained or when the last
+     host disconnects/purges, and stop scheduling spurious 5s alarms for legacy
+     hosts when all nudges were already delivered and acknowledged.
+   - Ensure remaining DO boundaries (Cloud `plan-usage`, Vault runner GitHub
+     `CLOUD_ACCOUNTS` lookups, 
+
+**File**: `edge/migrations/0011_reclassify_cf_do_internal_warnings.sql` (added, +80/-0)
 ```diff
-@@ -176,10 +176,13 @@ impl Service {
-                     "slow":m.cpu_slow && cfg!(not(target_os = "macos"))})
-             })
-             .collect();
--        Ok(json!({ "models": list }))
-+        Ok(json!({ "models": list, "supported": zeron_voice::cpu_supported() }))
-     }
-     fn start(&mut self, args: &Json) -> Result<Json, String> {
-         let dir = self.dir(args)?;
-+        if !zeron_voice::cpu_supported() {
-+            return Err(zeron_voice::CPU_UNSUPPORTED.into());
-+        }
-         self.idle()?;
-         // (The page says what to do about it: no words for the composer.)
-         if !zeron_voice::installed(&dir) {
-@@ -199,6 +202,9 @@ impl Service {
-     }
-     fn download(&mut self, args: &Json) -> Result<Json, String> {
-         let dir = self.dir(args)?;
-+        if !zeron_voice::cpu_supported() {
-+            return Err(zeron_voice::CPU_UNSUPPORTED.into());
-+        }
-         let total = zeron_voice::model_for(&dir).map_or(0, |m| m.size());
-         self.idle()?;
-         if DOWNLOADING.swap(true, Ordering::AcqRel) {
-```
-
-**File**: `apps/zgx/ui/locales/en.json` (modified, +1/-0)
-```diff
-@@ -2414,6 +2414,7 @@
-       "model": {
-         "title": "Speech models",
-         "about": "{size} · {n, plural, one {# language} other {# languages}}",
-+        "unsupported": "This computer's processor can't run speech models (they need AVX2).",
-         "about_slow": "{size} · {n, plural, one {# language} other {# languages}} · Slower on this computer",
-         "mb": "{n} MB",
-         "gb": "{n} GB",
-```
-
-**File**: `apps/zgx/ui/locales/zh-Hans.json` (modified, +1/-0)
-```diff
-@@ -2414,6 +2414,7 @@
-       "model": {
-         "title": "语音模型",
-         "about": "{size} · {n} 种语言",
-+        "unsupported": "这台电脑的处理器无法运行语音模型（需要 AVX2）。",
-         "about_slow": "{size} · {n} 种语言 · 在这台电脑上较慢",
-         "mb": "{n} MB",
-         "gb": "{n} GB",
-```
-
-**File**: `apps/zgx/ui/screens/settings/voice.luau` (modified, +12/-2)
-```diff
-@@ -28,6 +28,8 @@ search.index(M.ID, ui.t("settings.voice.title"), ui.t("settings.voice.terms"), {
- -- The models on offer, as the host lists them: { id, name, size,
- -- languages, installed }, the default first.
- local models = ui.state("settings_voice_models", {} :: { any })
-+-- This computer's processor runs them (x86-64 without AVX2 doesn't).
-+local supported = ui.state("settings_voice_supported", true)
- -- The chosen one (its first when the saved one isn't offered).
- local function chosen(): any?
- 	local list, want = models:get(), prefs.dictation_model:get()
-@@ -49,7 +51,10 @@ local on = ui.state("settings_voice_on", false)
- 
- local function refresh()
- 	host.call("dictation.call", { op = "status" }):after(function(s: any)
--		models:set(s.models or {})
-+		ui.batch(function()
-+			models:set(s.models or {})
-+			supported:set(s.supported ~= false)
-+		end)
- 	end, function() end)
- 	host.call("dictation.call", { op = "inputs" }):after(function(list: any)
- 		inputs:set(list)
-@@ -167,6 +172,9 @@ end
- -- A model's line: its size, how many languages it speaks, and whether it's
- -- slow here (on the CPU).
- local function about(m: any): string
-+	if not supported:get() then
-+		return ui.t("settings.voice.model.unsupported"):get()
-+	end
- 	return ui.t(if m.slow then "settings.voice.model.about_slow" else "settings.voice.model.about", { size = weight(m.size), n = #(m.languages or {}) }):get()
- end
- -- Download or Remove `m` (a function: the model as it is now).
-@@ -180,7 +188,7 @@ local function model_action(m: () -> any?): Node
- 			ui.t("settings.voice.model.remove"), tone = "secondary", size = "sm",
- 			on_click = function() remove(m().id) end,
- 		}),
--		ui.show(function(): boolean return m() ~= nil and not here() end, ds.Button {
-+		ui.show(function(): boolean return m() ~= nil and not here() and supported:get() end, ds.Button {
- 			ui.t("settings.voice.model.download"), tone = "secondary", size = "sm", disabled = downloading,
- 			on_click = function() download(m().id) end,
- 		}),
-@@ -271,6 +279,8 @@ function M.view(): Node
- 						local s = dictation.state:get()
- 						if s.phase == "downloading" then
- 							return ui.t("settings.voice.dictation.downloading", { done = weight(s.bytes or 0), total = weight(s.total or 0) }):get()
-+						elseif not supported:get() then
-+							return ui.t("settings.voice.model.unsupported"):get()
- 						elseif not installed:get() then
- 							return ui.t("settings.voice.dictation.needs_download", { total = weight(size:get()) }):get()
- 						end
-```
-
-**File**: `apps/zgx/ui/settings_stub.luau` (modified, +8/-2)
-```diff
-@@ -23,6 +23,7 @@ local auth = require("@account/auth")
- local M = {}
- 
- local calls = ui.state("settings_stub_calls", {} :: { string })
-+local voice = ui.state("settings_stub_voice", { cohere = "absent", supported = true } :: any)
- local refuse = ui.state("settings_stub_refuse", false)
- local role = ui.state("settings_stub_role", "admin")
- local about_next = ui.state("settings_stub_about_next", "ok")
-@@ -144,12 +145,17 @@ local answers: { [string]: (arg: any) -> any } = {
- 	["account.me"] = function()
- 		return settled(table.clone(me))
- 	end,
-+	-- Settings → Voice: Ultra downloaded; Cohere as `settings_stub_voice`
-+	-- says ("absent", "partial": some files, "installed"), and whether this
-+	-- processor runs them (`supported`).
- 	["dictation.call"] = function(arg: any)
-+		local v = voice:peek()
- 		return settled(if arg.op == "status"
- 			then {
-+				supported = v.supported,
- 				models = {
--					{ id = "parakeet-ultra-q8", name = "Parakeet Ultra", size = 740363168, memory = 1150000000, installed = true, languages = table.create(25, "") },
--					{ id = "cohere-transcribe-q5", name = "Cohere Transcribe", size = 1796963840, memory = 2800000000, installed = false, slow = true, languages = table.create(14, "") },
-+					{ id = "parakeet-ultra-q8", name = "Parakeet Ultra", size = 740363168, memory = 1150000000, installed = true, present = true, languages = table.create(25, "") },
-+					{ id = "cohere-transcribe-q5", name = "Cohere Transcribe", size = 1796963840, memory = 2800000000, installed = v.cohere == "installed", present = v.cohere ~= "absent", slow = true, languages = table.create(14, "") },
- 				},
- 			}
- 			elseif arg.op == "inputs" then {}
-```
-
-**File**: `apps/zgx/ui/tests/voice_models.test.luau` (modified, +9/-1)
-```diff
-@@ -6,10 +6,11 @@
- 
- local PAGE = "#settings-page"
- 
--local function voice(): any
-+local function voice(stub: any?): any
- 	local app = mount("shell_fixture.luau")
- 	app:resize(1200, 900)
- 	app:frames(30)
-+	if stub then app:set_state("settings_stub_voice", stub) end
- 	app:set_state("settings_dictation", true)
- 	app:command("shell.settings")
- 	app:frames(20)
-@@ -45,3 +46,10 @@ test("removing the model in use turns dictation off, nothing in use", function()
- 	expect(app:count(`{PAGE} >> role:button "Download"`)).to_be(2)
- 	expect(app:error()).to_be(nil)
- end)
+@@ -0,0 +1,80 @@
++-- Reclassify existing Edge Durable Object opaque Cloudflare internal error
++-- issues (`Error: internal error; reference = <ref>`) from `error` to `warning`
++-- for strictly DO-only routes (excluding Vault service bindings and
++-- mixed-binding routes such as `/auth/me*`, `/auth/orgs*`, `/cards/:username`,
++-- `/c/:username*`, and `/@:username*` that also call R2, Cache API, WorkOS,
++-- Browser Rendering, or D1). Historical `error_events` rows remain unchanged.
++--
++-- Rollout note: `edge/scripts/card-assets.mjs` applies pending D1 migrations
++-- before `wrangler deploy`. Post-deploy classified DO errors use the distinct
++-- `CloudflareInternalDurableObjectError` message prefix (so they never collide
++-- with unclassified non-DO errors on mixed-binding routes). `error_backfills`
++-- tracks a single bounded, PK-cursored post-cutover pass in
++-- `runErrorRetentionCron` (`ready_after` starts NULL at migration time and is
++-- armed to cutover observation + 1 hour only once the newly deployed Worker is
++-- executing scheduled triggers, so a failed or delayed deploy never consumes
++-- the grace period; once eligible, <= 500 rows are examined per invocation and
++-- the backfill stops permanently once `done_at` is set) so any pure-DO issue
++-- recorded by an older Worker during the deploy window is repaired
++-- automatically with zero recurring scan cost afterward.
++CREATE TABLE IF NOT EXISTS error_backfills (
++  name TEXT PRIMARY KEY,
++  cursor_id TEXT NOT NULL DEFAULT '',
++  ready_after INTEGER,
++  done_at INTEGER
++);
 +
-+test("a processor that can't run them says so and offers no download", function()
-+	local app = voice({ cohere = "absent", supported = false })
-+	expect(shows(app, "can't run speech models")).to_be(true)
-+	expect(app:has(`{PAGE} >> role:button "Download"`)).to_be(false)
-+	expect(app:error()).to_be(nil)
-+end)
++INSERT INTO error_backfills (name, cursor_id, ready_after, done_at)
++VALUES ('cf_do_internal_warnings_v1', '', NULL, NULL)
++ON CONFLICT(name) DO NOTHING;
++
++UPDATE error_issues
++SET severity = 'warning'
++WHERE id IN (
++  SELECT id FROM (
++    SELECT
++      id,
++      substr(fingerprint, 19, length(fingerprint) - 59) AS loc
++    FROM error_issues
++    WHERE kind = 'worker_error'
++      AND source = 'edge'
++      AND severity = 'error'
++      AND length(fingerprint) > 59
++      AND substr(fingerprint, 1, 18) = 'worker_error|edge|'
++      AND substr(fingerprint, -41) = '|Error: internal error; reference = <ref>'
++  )
++  WHERE instr(loc, ' ') > 0
++    AND (
++      loc IN (
++        'GET /admin/users',
++        'GET /admin/organizations',
++        'GET /admin/badges',
++        'POST /admin/badges',
++        'POST /admin/badges/grant',
++        'POST /admin/badges/revoke',
++        'GET /username',
++        'GET /username/check',
++        'POST /stripe/webhook'
++      )
++      OR substr(loc, instr(loc, ' ') + 1) IN (
++        '/plugin-keys',
++        '/plugin-keys/:key',
++        '/onboarding',
++        '/tail/:id',
++        '/stats/:id',
++        '/diff/:id',
++        '/snapshot/:id',
++        '/append/:id',
++        '/cloud/:orgId'
++      )
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/chat2/:id/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/device/:id/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/device/cloud-:id/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/registry/:orgId/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/session/:id/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/workspace/:orgId/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/preview/:orgId/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/cloud/:orgId/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/runner/*'
++    )
++);
 ```
 
-**File**: `crates/voice/src/lib.rs` (modified, +21/-0)
+**File**: `edge/src/auth-routes.ts` (modified, +10/-2)
 ```diff
-@@ -77,6 +77,24 @@ pub fn download(dir: &Path, cancel: &AtomicBool, progress: impl FnMut(u64)) -> R
-         .download(dir, cancel, progress)
- }
- 
-+/// Whether this computer's processor runs the models: on x86-64 they're
-+/// built for AVX2, FMA, F16C and BMI2 (most since 2013, not every Celeron or
-+/// Pentium: Gemini Lake and Jasper Lake have none of them), and would crash
-+/// the app without them.
-+pub fn cpu_supported() -> bool {
-+    #[cfg(target_arch = "x86_64")]
-+    {
-+        std::arch::is_x86_feature_detected!("avx2")
-+            && std::arch::is_x86_feature_detected!("fma")
-+            && std::arch::is_x86_feature_detected!("f16c")
-+            && std::arch::is_x86_feature_detected!("bmi2")
+@@ -1,7 +1,13 @@
+ import { bearerFromRequest, verifyToken } from "./auth";
+ import { forgetCard } from "./card-cache";
+ import type { Env } from "./env";
+-import { captureWorkerError, OverloadedDurableObjectError, purgeUserErrors, TransientDurableObjectError } from "./errors";
++import {
++  captureWorkerError,
++  CloudflareInternalDurableObjectError,
++  OverloadedDurableObjectError,
++  purgeUserErrors,
++  TransientDurableObjectError
++} from "./errors";
+ import { cleanImage } from "./image-check";
+ import { nameProblem, orgNameProblem } from "./names";
+ import { MAX_LIVE_STEP_UPS, STEP_UP_TTL_MS, newStepUpToken, stepUpHash, stepUpRequired } from "./step-up";
+@@ -393,7 +399,9 @@ const putImage = async (
+             path: url.pathname,
+             host: url.hostname,
+             severity:
+-              rollbackErr instanceof TransientDurableObjectError || rollbackErr instanceof OverloadedDurableObjectError
++              rollbackErr instanceof TransientDurableObjectError ||
++              rollbackErr instanceof OverloadedDurableObjectError ||
++              rollbackErr instanceof CloudflareInternalDurableObjectError
+                 ? "warning"
+                 : "error"
+           })
+```
+
+**File**: `edge/src/cloud/routes.ts` (modified, +38/-2)
+```diff
+@@ -1,5 +1,13 @@
+ import type { Verified } from "../auth";
+ import type { Env } from "../env";
++import {
++  CloudflareInternalDurableObjectError,
++  isCloudflareInternalDurableObjectError,
++  isOverloadedDurableObjectError,
++  OverloadedDurableObjectError,
++  TransientDurableObjectError
++} from "../errors";
++import { callDurableObjectRpc } from "../forward";
+ import { json, jsonError, readJsonBody } from "../http";
+ import { isRunnerReach } from "../registry-runner";
+ import type { CloudResult, RepoInput } from "./cloud-account";
+@@ -97,6 +105,12 @@ const rpc = async <T>(run: () => Promise<CloudResult<T>>): Promise<Response> =>
+   try {
+     return reply(await run());
+   } catch (e) {
++    if (isOverloadedDurableObjectError(e)) {
++      throw new OverloadedDurableObjectError(e);
 +    }
-+    #[cfg(not(target_arch = "x86_64"))]
-+    true
-+}
-+pub const CPU_UNSUPPORTED: &str =
-+    "This computer's processor can't run speech models (they need AVX2).";
-+
- /// Models Zeron no longer offers, by folder.
- const RETIRED: &[&str] = &["parakeet-tdt-0.6b-v3-int8"];
- /// Frees what retired models take in `models` (Parakeet v3: 670 MB). Whoever
-@@ -155,6 +173,9 @@ pub struct Recognizer {
++    if (isCloudflareInternalDurableObjectError(e)) {
++      throw new CloudflareInternalDurableObjectError(e, { safeToRetry: false, afterRetry: false });
++    }
+     console.error("cloud rpc failed", String(e));
+     return jsonError(503, "unavailable", "Cloud is temporarily unavailable; try again.");
+   }
+@@ -133,6 +147,12 @@ export const handleBillingPublicRoute = async (
+     const result = await accountStub(env.CLOUD_ACCOUNTS, event.account.orgId, event.account.userId).applyBillingEvent(event);
+     return json({ received: true, applied: result.applied });
+   } catch (e) {
++    if (isOverloadedDurableObjectError(e)) {
++      throw new OverloadedDurableObjectError(e);
++    }
++    if (isCloudflareInternalDurableObjectError(e)) {
++      throw new CloudflareInternalDurableObjectError(e, { safeToRetry: false, afterRetry: false });
++    }
+     console.error("billing: applying a webhook failed", event.eventId, String(e));
+     return jsonError(503, "unavailable", "Try again.");
+   }
+@@ -367,15 +387,31 @@ export const handleCloudRoute = async (
+     if (!ns) return json({ models: cloudModels({}), catalogs: {} });
+     let published: PublishedCatalogs = { latest: {}, byAccount: {} };
+     try {
+-      published = await accountStub(ns, orgId, auth.userId).publishedModels(caller);
++      published = await callDurableObjectRpc(
++        () => accountStub(ns, orgId, auth.userId),
++        (s) => s.publishedModels(caller),
++        { safeToRetry: true }
++      );
+     } catch (e) {
++      if (
++        e instanceof OverloadedDurableObjectError ||
++        e instanceof CloudflareInternalDurableObjectError ||
++        e instanceof TransientDurableObjectError
++      ) {
++        throw e;
++      }
+       console.error("cloud models: published catalogs unreadable", String(e));
+     }
+     return json({ models: cloudModels(published.latest), catalogs: accountCatalogs(published.byAccount) });
+   }
+   if (rest.length === 1 && rest[0] === "plan-usage" && request.method === "GET") {
+     if (!ns) return json({ usage: {} });
+-    return json({ usage: await accountStub(ns, orgId, auth.userId).reportedUsage(caller) });
++    const usage = await callDurableObjectRpc(
++      () => accountStub(ns, orgId, auth.userId),
++      (s) => s.reportedUsage(caller),
++      { safeToRetry: true }
++    );
++    return json({ usage });
+   }
+   if (rest.length === 1 && rest[0] === "models" && request.method === "POST") {
+     if (!ns) return unavailable();
+```
+
+**File**: `edge/src/device-link.ts` (modified, +2/-1)
+```diff
+@@ -49,14 +49,15 @@ export const dialDeviceRoom = async (
+ ): Promise<Response> => {
+   const role = url.searchParams.get("role") === "host" ? "host" : "client";
+   const connId = url.searchParams.get("connId") ?? crypto.randomUUID();
++  const nudgeAck = role === "host" && url.searchParams.get("nudgeAck") === "1" ? "&nudgeAck=1" : "";
+   const caller = role === "client" ? await callerDevice(env, auth, url, deviceId, connId) : undefined;
+   return forward(
+     env.DEVICE_ROOMS,
+     `d2/${deviceId}`,
+     request,
+     auth,
+     "/ws",
+-    `?role=${role}&connId=${encodeURIComponent(connId)}`,
++    `?role=${role}&connId=${encodeURIComponent(connId)}${nudgeAck}`,
+     undefined,
+     caller,
+     runnerEpoch
+```
+
+**File**: `edge/src/device-nudges.ts` (modified, +54/-14)
+```diff
+@@ -1,36 +1,76 @@
+ export const NUDGE_PAGE = 64;
+ export const NUDGE_CAP = 4096;
+-export type PendingNudge = { chat_id: string; token: string };
++export type PendingNudge = { chat_id: string; token: string; queued_at?: number };
+ 
+ export function ensureNudges(sql: SqlStorage): void {
+-  sql.exec("CREATE TABLE IF NOT EXISTS pending_nudges (chat_id TEXT PRIMARY KEY, queued_at INTEGER NOT NULL)");
++  sql.exec(
++    "CREATE TABLE IF NOT EXISTS pending_nudges (chat_id TEXT PRIMARY KEY, queued_at INTEGER NOT NULL, token TEXT NOT NULL DEFAULT '')"
++  );
+   const columns = [...sql.exec("PRAGMA table_info(pending_nudges)")];
+   if (!columns.some((c) => c.name === "token")) {
+     sql.exec("ALTER TABLE pending_nudges ADD COLUMN token TEXT NOT NULL DEFAULT ''");
++    sql.exec("UPDATE pending_nudges SET token=lower(hex(randomblob(16))) WHERE token=''");
+   }
+-  sql.exec("UPDATE pending_nudges SET token=lower(hex(randomblob(16))) WHERE token=''");
++  sql.exec("CREATE INDEX IF NOT EXISTS pending_nudges_order ON pending_nudges (queued_at, chat_id)");
+   sql.exec("CREATE TABLE IF NOT EXISTS nudge_reconcile (id INTEGER PRIMARY KEY CHECK(id=1), token TEXT NOT NULL)");
  }
- impl Recognizer {
-     pub fn load(dir: &Path) -> Result<Self> {
-+        if !cpu_supported() {
-+            bail!(CPU_UNSUPPORTED)
-+        }
-         let m = model_for(dir).context("No such speech model")?;
-         // Hashed once, at download: a load reads only what it needs.
-         if !m.installed(dir) {
+ 
+-export function enqueueNudge(sql: SqlStorage, chatId: string): boolean {
++export function enqueueNudge(sql: SqlStorage, chatId: string, token = crypto.randomUUID()): boolean {
+   const exists = [...sql.exec("SELECT 1 FROM pending_nudges WHERE chat_id=?", chatId)].length > 0;
+-  const count = [...sql.exec("SELECT count(*) AS n FROM pending_nudges")][0].n as number;
+-  if (!exists && count >= NUDGE_CAP) {
+-    sql.exec("INSERT INTO nudge_reconcile VALUES (1,?) ON CONFLICT(id) DO UPDATE SET token=excluded.token", crypto.randomUUID());
+-    return false;
++  if (!exists) {
++    const count = [...sql.exec("SELECT count(*) AS n FROM pending_nudges")][0].n as number;
++    if (count >= NUDGE_CAP) {
++      sql.exec("INSERT INTO nudge_reconcile VALUES (1,?) ON CONFLICT(id) DO UPDATE SET token=excluded.token", token);
++      return false;
++    }
+   }
+-  sql.exec("INSERT INTO pending_nudges(chat_id,queued_at,token) VALUES (?,?,?) ON CONFLICT(chat_id) DO UPDATE SET queued_at=excluded.queued_at,token=excluded.token",
+-    chatId, Date.now(), crypto.randomUUID());
++  sql.exec(
++    "INSERT INTO pending_nudges(chat_id,queued_at,token) VALUES (?,?,?) ON CONFLICT(chat_id) DO UPDATE SET queued_at=excluded.queued_at,token=excluded.token",
++    chatId,
++    Date.now(),
++    token
++  );
+   return true;
+ }
+ 
+ export function pendingNudges(sql: SqlStorage): PendingNudge[] {
+   const reconcile = [...sql.exec("SELECT '*' AS chat_id,token FROM nudge_reconcile")];
+-  const rows = [...sql.exec("SELECT chat_id,token FROM pending_nudges ORDER BY queued_at,chat_id LIMIT ?", NUDGE_PAGE * 2)];
++  const rows = [
++    ...sql.exec("SELECT chat_id,token,queued_at FROM pending_nudges ORDER BY queued_at,chat_id LIMIT ?", NUDGE_PAGE * 2)
++  ];
+   return [...reconcile, ...rows] as PendingNudge[];
+ }
+ 
+-export function acknowledgeNudge(sql: SqlStorage, chatId: string, token: string): void {
+-  if (chatId === "*") sql.exec("DELETE FROM nudge_reconcile WHERE id=1 AND token=?", token);
+-  else sql.exec("DELETE FROM pending_nudges WHERE chat_id=? AND token=?", chatId, token);
++export function pendingNudgeForChat(sql: SqlStorage, chatId: string): PendingNudge | undefined {
++  const rows =
++    chatId === "*"
++      ? [...sql.exec("SELECT '*' AS chat_id,token FROM nudge_reconcile")]
++      : [...sql.exec("SELECT chat_id,token,queued_at FROM pending_nudges WHERE chat_id=?", chatId)];
++  return rows[0] as PendingNudge | undefined;
++}
++
++export function pendingTailNudgesAfter(
++  sql: SqlStorage,
++  queuedAt: number,
++  chatId: string,
++  limit: number
++): Array<{ chat_id: string; token: string; queued_at: number }> {
++  if (limit <= 0) return [];
++  return [
++    ...sql.exec(
++      "SELECT chat_id,token,queued_at FROM pending_nudges WHERE queued_at > ? OR (queued_at = ? AND chat_id > ?) ORDER BY queued_at,chat_id LIMIT ?",
++      queuedAt,
++      queuedAt,
++      chatId,
++      limit
++    )
++  ] as Array<{ chat_id: string; token: string; queued_at: number }>;
++}
++
++export function acknowledgeNudge(sql: SqlStorage, chatId: string, token: string): boolean {
++  const cursor =
++    chatId === "*"
++      ? sql.exec("DELETE FROM nudge_reconcile WHERE id=1 AND token=? RETURNING 1", token)
++      : sql.exec("DELETE FROM pending_nudges WHERE chat_id=? AND token=? RETURNING 1", chatId, token);
++  return [...cursor].length > 0;
+ }
+```
+
+**File**: `edge/src/device-room.ts` (modified, +622/-46)
+```diff
+@@ -1,8 +1,17 @@
+-import { ensureNudges, enqueueNudge, pendingNudges, acknowledgeNudge, NUDGE_PAGE } from "./device-nudges";
++import {
++  ensureNudges,
++  enqueueNudge,
++  pendingNudges,
++  pendingNudgeForChat,
++  pendingTailNudgesAfter,
++  acknowledgeNudge,
++  NUDGE_PAGE,
++  type PendingNudge
++} from "./device-nudges";
+ import { BytesReader, BytesWriter } from "loro-protocol";
+ import { createBlobStore, getJsonBlob, putJsonBlob, type BlobStore } from "./blobs";
+ import { AUTH_USER_HEADER, CALLER_DEVICE_HEADER, type Env } from "./env";
+-import { isPurged, PURGE_PATH, purgedResponse, wipeRoom } from "./room-purge";
++import { isPurged, PURGE_PATH, PURGED_CLOSE_CODE, purgedResponse, wipeRoom } from "./room-purge";
+ import { RUNNER_DROP_PATH, admittedRunner, applyDrop, parseDrop, revoked, runnerDroppedKey, type RunnerDrop } from "./runner-revocation";
+ 
+ export interface DeviceFrameHeader {
+@@ -33,13 +42,15 @@ interface SocketState {
+   userId: string;
+   role: "host" | "client";
+   connId: string;
++  socketId?: string;
+   callerDevice?: string;
+   runner?: RunnerDrop;
+   joinedAt?: number;
+   nudgeAck?: boolean;
+-  nudgeInflight?: string[];
+ }
+ 
++const socketKey = (state: SocketState): string => state.socketId ?? state.connId;
++
+ const HOST_TAG = "host";
+ const clientTag = (connId: string) => `client:${connId}`;
+ 
+@@ -49,11 +60,53 @@ const RELAY_KIND = " relay";
+ 
+ export const NUDGE_KIND = "nudge";
+ const NUDGE_ACK_KIND = "nudgeAck";
++const NUDGE_RETRY_MS = 5000;
++export const FRESH_NUDGE_RESERVE = 8;
++export const MAX_FAST_NUDGE_RETRIES = 6;
++export const NUDGE_SLOW_BACKOFF_BASE_MS = 30_000;
++export const NUDGE_MAX_BACKOFF_MS = 15 * 60_000;
++const MAX_STORED_NUDGE_RETRIES = 12;
++const NUDGE_RETRIES_META_KEY = "nudge_retries";
++const NUDGE_TAIL_CURSOR_META_KEY = "nudge_tail_cursor";
+ const CHAT_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+ 
++interface RetryTailCursor {
++  queuedAt: number;
++  chatId: string;
++}
++
++interface InflightNudge {
++  token: string;
++  sentAt: number;
++}
++
++const compareTailCursor = (a: RetryTailCursor, b: RetryTailCursor): number =>
++  a.queuedAt !== b.queuedAt ? a.queuedAt - b.queuedAt : a.chatId < b.chatId ? -1 : a.chatId > b.chatId ? 1 : 0;
++
++/** Retry interval for unacknowledged nudges: 5s for the first
++ * `MAX_FAST_NUDGE_RETRIES` attempts, then exponential backoff starting at 30s
++ * and capped at 15 minutes so a stalled host never sustains a hot 5s loop while
++ * durable wakes can still recover automatically once host admission recovers. */
++export const nudgeRetryDelayMs = (retries: number): number => {
++  if (retries < MAX_FAST_NUDGE_RETRIES) return NUDGE_RETRY_MS;
++  const step = Math.min(retries - MAX_FAST_NUDGE_RETRIES, 6);
++  return Math.min(NUDGE_SLOW_BACKOFF_BASE_MS * 2 ** step, NUDGE_MAX_BACKOFF_MS);
++};
++
+ export class DeviceRoom implements DurableObject {
+   private readonly ctx: DurableObjectState;
+   private readonly blobs: BlobStore;
++  private readonly nudgeInflight = new Map<string, Map<string, InflightNudge>>();
++  private readonly hostLastSeenAt = new Map<string, number>();
++  private currentHostSocketId?: string;
++  private owner?: string | null;
++  private purged?: boolean;
++  private purgeFlight?: Promise<void>;
++  private alarmAt?: number | null;
++  private alarmEpoch = 0;
++  private alarmChain?: Promise<void>;
++  private nudgeRetries?: number;
++  private retryTailCursor?: RetryTailCursor | null;
+ 
+   constructor(ctx: DurableObjectState, env: Env) {
+     this.ctx = ctx;
+@@ -79,37 +132,279 @@ export class DeviceRoom implements DurableObject {
+     );
+   }
+ 
++  private checkPurged(): boolean {
++    if (this.purged === undefined) {
++      this.purged = isPurged(this.ctx.storage.sql);
++    }
++    return this.purged;
++  }
++
++  private getOwner(): string | undefined {
++    if (this.owner === undefined) {
++      this.owner = this.getMeta("owner") ?? null;
++    }
++    return this.owner ?? undefined;
++  }
++
++  private setOwner(userId: string): void {
++    this.setMeta("owner", userId);
++    this.owner = userId;
++  }
++
++  private enqueueAlarmOp(
++    target: number | null,
++    opts?: { preserveEarlier?: boolean; propagateError?: boolean }
++  ): Promise<void> {
++    if (this.purged || this.purgeFlight) return Promise.resolve();
++    const epoch = ++this.alarmEpoch;
++    const preserveEarlier = Boolean(opts?.preserveEarlier);
++    const propagateError = Boolean(opts?.propagateError);
++    // On a cold room (`this.alarmAt === undefined`), leave `this.alarmAt`
++    // undefined until `run()` reads `storage.getAlarm()` inside the serialized
++    // chain so concurrent callers cannot mistake an unverified optimistic
++    // deadline for a known persisted alarm.
++    if (target === null || !preserveEarlier || this.alarmAt !== undefined) {
++      this.alarmAt = target;
++    }
++    let opErr: unknown;
++    const run = async (): Promise<void> => {
++      if (this.alarmEpoch !== epoch || this.purged || this.purgeFlight) return;
++      try {
++        if (target === null) {
++          aw
+```
+
+**File**: `edge/src/errors.test.ts` (modified, +563/-1)
+```diff
+@@ -1,18 +1,26 @@
++import { readFileSync } from "node:fs";
++import { dirname, join } from "node:path";
++import { fileURLToPath } from "node:url";
+ import { describe, expect, it } from "vitest";
+ import { isAdminAllowed, isSuperadmin, signCookiePayload, verifyCookiePayload } from "./admin-auth";
+ import {
+   buildFtsQuery,
++  CloudflareInternalDurableObjectError,
+   computeFingerprint,
++  isCloudflareInternalDurableObjectError,
+   isOverloadedDurableObjectError,
++  isPureDurableObjectOpaqueIssue,
+   isTransientDurableObjectError,
++  normalizeEvent,
+   normalizeLocationForFingerprint,
+   normalizeMessageForFingerprint,
+   OverloadedDurableObjectError,
+   primaryLocationFromStack,
++  RECLASSIFY_CF_DO_INTERNAL_SQL,
+   scrubText,
+   TransientDurableObjectError
+ } from "./errors";
+-import { callDurableObjectRpc, forward } from "./forward";
++import { callDurableObjectRpc, fetchDurableObject, forward } from "./forward";
+ 
+ describe("error scrubbing & fingerprinting", () => {
+   it("scrubs home directory usernames and bearer/api tokens", () => {
+@@ -42,9 +50,79 @@ describe("error scrubbing & fingerprinting", () => {
+ 
+     const refA = normalizeMessageForFingerprint("Error: internal error; reference = 9f8e7d6c5b4a3210");
+     const refB = normalizeMessageForFingerprint("Error: internal error; reference = 1122334455667788");
++    const refBase36A = normalizeMessageForFingerprint("Error: internal error; reference = 5gv4ugs0g21fothdr04lt3ll");
++    const refBase36B = normalizeMessageForFingerprint("Error: internal error; reference = lur0uquc26t47jp96fnqec4j");
++    const refBase36C = normalizeMessageForFingerprint("Error: internal error; reference = fsm4902qo7ine53f5pq3kg4t");
+     expect(refA).toBe(refB);
++    expect(refA).toBe(refBase36A);
++    expect(refA).toBe(refBase36B);
++    expect(refA).toBe(refBase36C);
+     expect(refA).toBe("Error: internal error; reference = <ref>");
+ 
++    // Subagent composite chat IDs (<uuid>--sub--<toolCallId>) collapse with root UUIDs in messages:
++    const subA = normalizeMessageForFingerprint(
++      "chat2: durable outbox write failed (chat=c0efd061-f914-4c73-a10d-fcdda477f1d5--sub--toolu_01VrpPLgNfXkppgphT1Q3Ffp, err=sqlite: database is locked)"
++    );
++    const subB = normalizeMessageForFingerprint(
++      "chat2: durable outbox write failed (chat=b28c8740-aa09-48c1-b506-3a602cc3bdda--sub--toolu_012NRN7xLg97Kj9CYMRNGbm6, err=sqlite: database is locked)"
++    );
++    const subRoot = normalizeMessageForFingerprint(
++      "chat2: durable outbox write failed (chat=4478a633-c924-478f-8629-17254dc659d6, err=sqlite: database is locked)"
++    );
++    expect(subA).toBe(subB);
++    expect(subA).toBe(subRoot);
++    expect(subA).toBe("chat2: durable outbox write failed (chat=<uuid>, err=sqlite: database is locked)");
++
++    // 64-pass layout oscillation node ID lists collapse into ONE issue while distinct causes remain separate:
++    const layoutA = normalizeMessageForFingerprint(
++      "layout allocation did not settle after 64 passes; check size-dependent view mutations (still moving: @163 @256 @298 @433 @441 @575 @859 @968); the layout stays as it is until something changes it"
++    );
++    const layoutB = normalizeMessageForFingerprint(
++      "layout allocation did not settle after 64 passes; check size-dependent view mutations (still moving: @340 @1765 @3855 @3869 @3876 @4574); the layout stays as it is until something changes it"
++    );
++    const layoutOther = normalizeMessageForFingerprint(
++      "layout allocation did not settle after 64 passes; check size-dependent view mutations (layout callbacks kept asking for more layout); the layout stays as it is until something changes it"
++    );
++    expect(layoutA).toBe(layoutB);
++    expect(layoutA).toBe(
++      "layout allocation did not settle after 64 passes; check size-dependent view mutations (still moving: <nodes>); the layout stays as it is until something changes it"
++    );
++    expect(layoutOther).not.toBe(layoutA);
++
++    // Malformed unterminated "(still moving: ..." diagnostic stays bounded in linear time (no ReDoS backtracking):
++    const malformedStillMoving = `layout allocation did not settle after 64 passes (still moving:${" ".repeat(3500)}@123 @456`;
++    const started = performance.now();
++    const malformedNorm = normalizeMessageForFingerprint(malformedStillMoving);
++    expect(performance.now() - started).toBeLessThan(100);
++    expect(malformedNorm).toContain("(still moving:");
++
++    // Plugin .loaded/<plugin>/<hex-hash>/ paths normalize across Unix and Windows (including all-digit hex hashes):
++    const pluginUnixA = normalizeMessageForFingerprint(
++      "/home/<redacted>/.zeron/plugins/.loaded/greenlight/9c46d4d7adcf05ba/init.luau: No such file or directory (os error 2)"
++    );
++    const pluginUnixB = normalizeMessageForFingerprint(
++      "/home/<redacted>/.zeron/plugins/.loaded/greenlight/1234567890123456/init.luau: No such file or directory (os error 2)"
++    );
++    const pluginOther = normalizeM
+```
+
+**File**: `edge/src/errors.ts` (modified, +457/-90)
+```diff
+@@ -126,14 +126,23 @@ export const scrubText = (input: string): string =>
+     .replace(/\b(sk_(?:live|test)_[A-Za-z0-9]{12,}|gh[pousr]_[A-Za-z0-9]{12,}|eyJ[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{10,})\b/g, "<redacted>");
+ 
+ const UUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
++const SUBAGENT_UUID_RE =
++  /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:--sub--[A-Za-z0-9_-]+)+/gi;
++const STILL_MOVING_NODES_RE = /\(still moving:[ \t]*@\d+(?:[ \t]+@\d+)*[ \t]*\)/gi;
++const LOADED_PLUGIN_HASH_RE =
++  /((?:^|[/\\])\.loaded[/\\][^/\\\s:"'`<>]+[/\\])[0-9a-f]{8,64}(?=[/\\:\s"'`<>)]|$)/gi;
+ 
+-/** Normalize volatile tokens (UUIDs, hex pointers, timestamps, Cloudflare
+- * reference ids, large ints, temp paths) so recurring instances of the same
+- * crash group into one issue. */
++/** Normalize volatile tokens (UUIDs, subagent chat IDs, hex pointers,
++ * timestamps, Cloudflare reference ids, plugin snapshot hashes, layout node
++ * lists, large ints, temp paths) so recurring instances of the same crash
++ * group into one issue. */
+ export const normalizeMessageForFingerprint = (message: string): string => {
+   const firstLine = message.split(/\r?\n/, 1)[0] ?? "";
+   return firstLine
+     .replace(/;\s*reference\s*=\s*[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*/gi, "; reference = <ref>")
++    .replace(STILL_MOVING_NODES_RE, "(still moving: <nodes>)")
++    .replace(LOADED_PLUGIN_HASH_RE, "$1<hash>")
++    .replace(SUBAGENT_UUID_RE, "<uuid>")
+     .replace(UUID_RE, "<uuid>")
+     .replace(/\b0x[0-9a-f]+\b/gi, "<hex>")
+     .replace(/\b\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?Z?\b/g, "<ts>")
+@@ -176,14 +185,15 @@ const ROUTE_PATTERNS: ReadonlyArray<readonly [RegExp, string]> = [
+  * errors on `/device/cloud-<uuid>/status`, `/preview/<orgId>/ws`, etc. group
+  * into a single issue per route template. */
+ export const normalizeRoutePathForFingerprint = (path: string): string => {
+-  const segments = path.split("/").filter(Boolean);
++  const clean = path.split(/[?#]/, 1)[0] ?? "";
++  const segments = clean.split("/").filter(Boolean);
+   const canonical = segments.length === 0 ? "/" : `/${segments.join("/")}`;
+   for (const [pattern, replacement] of ROUTE_PATTERNS) {
+     if (pattern.test(canonical)) {
+-      return canonical.replace(pattern, replacement).replace(UUID_RE, "<uuid>");
++      return canonical.replace(pattern, replacement).replace(SUBAGENT_UUID_RE, "<uuid>").replace(UUID_RE, "<uuid>");
+     }
+   }
+-  return canonical.replace(UUID_RE, "<uuid>");
++  return canonical.replace(SUBAGENT_UUID_RE, "<uuid>").replace(UUID_RE, "<uuid>");
+ };
+ 
+ /** Normalize a source frame or HTTP route location for issue fingerprinting. */
+@@ -194,14 +204,26 @@ export const normalizeLocationForFingerprint = (location: string): string => {
+   if (methodPath) {
+     return `${methodPath[1]!.toUpperCase()} ${normalizeRoutePathForFingerprint(methodPath[2]!)}`;
+   }
++  const loadedIdx = trimmed.search(/(?:^|[/\\])\.loaded[/\\]/i);
++  if (loadedIdx !== -1) {
++    const fromLoaded = trimmed.slice(loadedIdx).replace(/^[/\\]+/, "").replace(/\\/g, "/");
++    return fromLoaded
++      .replace(LOADED_PLUGIN_HASH_RE, "$1<hash>")
++      .replace(/:\d+:\d+$/, (m) => m.replace(/:\d+$/, ""))
++      .replace(SUBAGENT_UUID_RE, "<uuid>")
++      .replace(UUID_RE, "<uuid>")
++      .trim();
++  }
+   const looksLikeSourceFrame =
+-    /^.*\/(apps|crates|ui|edge)\//.test(trimmed) || /\.(?:rs|luau|[cm]?[jt]sx?):\d+(?::\d+)?$/.test(trimmed);
++    /^.*\/(apps|crates|ui|edge)\//.test(trimmed) ||
++    /\.(?:rs|luau|[cm]?[jt]sx?)(?::\d+(?::\d+)?)?$/.test(trimmed);
+   if (!looksLikeSourceFrame && /^\/\S*$/.test(trimmed)) {
+     return normalizeRoutePathForFingerprint(trimmed);
+   }
+   return trimmed
+     .replace(/^.*\/(apps|crates|ui|edge)\//, "$1/")
+     .replace(/:\d+:\d+$/, (m) => m.replace(/:\d+$/, ""))
++    .replace(SUBAGENT_UUID_RE, "<uuid>")
+     .replace(UUID_RE, "<uuid>")
+     .trim();
+ };
+@@ -212,7 +234,7 @@ export const normalizeLocationForFingerprint = (location: string): string => {
+  * only be consulted at a Durable Object call boundary (never as a blanket
+  * top-level router catch). */
+ export const isTransientDurableObjectError = (err: unknown): boolean => {
+-  if (err && typeof err === "object" && (err as { overloaded?: unknown }).overloaded === true) {
++  if (isOverloadedDurableObjectError(err)) {
+     return false;
+   }
+   const raw = err instanceof Error ? err.message : typeof err === "string" ? err : "";
+@@ -229,18 +251,32 @@ export const isTransientDurableObjectError = (err: unknown): boolean => {
+ };
+ 
+ /** Tagged error thrown strictly at a Durable Object call boundary when a
+- * Cloudflare DO disconnect / deploy reset occurs. `safeToRetry` is true ONLY
+- * for operations with defined idempotent replay semantics (e.g. GET/HEAD),
+- * never for writes whose commit state is unknown. `afterRetry` is true when
+- * our own fresh-stub retry also failed (indicating a prolonged outage). */
++ * Cloudflar
 ```
 
 ---
 
-### Incident Patch 2: `f2b36135` (2026-11-14)
-**Commit Message**: zeron-voice: a folder is its model's or none, and every build is portable
+### Incident Patch 2: `6fcf8547` (2026-12-08)
+**Commit Message**: Fix ChatRoom DO overload and SQLite outbox lock starvation (#1780)
 
-The old app keeps Ultra in Ultra's folder (models/<id>), as zgx does: no
-more downloading it into v3's, which zgx clears at launch. An unknown
-folder or model id is an error, never the default's (Remove could have
-deleted Ultra). TRANSCRIBE_CMAKE_ARGS moves to the repository's own cargo
-config, so a build from the root is as portable as apps/zgx's.
+* Fix ChatRoom DO overload and SQLite outbox lock starvation
 
-**File**: `.cargo/config.toml` (added, +9/-0)
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+* Address sync review: separate ws/http backoff, atomic sync slot, and sleep-flush gate
+
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+* Drain incremental_vacuum pragma rows and fence pre-reset R2 backups
+
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+---------
+
+Co-authored-by: Wing <[REDACTED_EMAIL]>
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+**File**: `crates/client/src/live/room.rs` (modified, +84/-24)
 ```diff
-@@ -0,0 +1,9 @@
-+# Read by every build in this repository, apps/zgx's included (Cargo reads the
-+# parents' config too).
-+[env]
-+# transcribe.cpp (dictation, crates/voice) built for x86-64 CPUs with AVX2 and
-+# FMA, never for the machine that builds it (ggml's default, `-march=native`).
-+# 2.8× faster than its plain-SSE floor; CPUs without them are told so before
-+# a model loads (`zeron_voice::cpu_supported`). Apple silicon and arm64 Linux
-+# ignore these.
-+TRANSCRIBE_CMAKE_ARGS = "-DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_BMI2=ON"
-```
-
-**File**: `apps/zgx/.cargo/config.toml` (modified, +0/-4)
-```diff
-@@ -13,7 +13,3 @@ LUAU_CXXFLAGS = "-DNDEBUG"
- # sizes all its own, so one block of 50 KiB left in such a page holds up to a
- # megabyte. Each now has a page of its own, freed with it.
- CFLAGS_aarch64_apple_darwin = "-DMI_ARENA_SLICE_SHIFT=14 -DMI_ENABLE_LARGE_PAGES=0"
--# transcribe.cpp (dictation) for any x86-64 since 2013 (AVX2, FMA), not for the
--# machine that builds it: 2.8× faster than its plain-SSE floor. Apple silicon
--# and arm64 Linux ignore these.
--TRANSCRIBE_CMAKE_ARGS = "-DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_BMI2=ON"
-```
-
-**File**: `apps/zgx/src/dictation.rs` (modified, +12/-5)
-```diff
-@@ -144,12 +144,19 @@ impl Service {
-             self.state["phase"] = json!("finalizing");
-         }
+@@ -1316,16 +1316,43 @@ impl ChatHttp {
+                 .await
+                 .map_err(http_err)?;
+             if !response.status().is_success() {
+-                return Err(SyncError::Protocol(format!(
+-                    "chat pull http {}",
+-                    response.status()
+-                )));
++                return Err(zeron_sync::http_status_error(
++                    "chat pull",
++                    response.status(),
++                    response.headers(),
++                ));
+             }
+             Ok(response.bytes().await.map_err(http_err)?.to_vec())
+         })
      }
--    /// The folder of the model `args` names (`model`, an id), else the default's.
-+    /// The folder of the model `args` names (`model`, an id; none or empty:
-+    /// the default). One it doesn't offer is an error, never another's folder.
-     fn dir(&self, args: &Json) -> Result<PathBuf, String> {
--        let models = zeron_voice::models();
--        let id = args["model"].as_str().filter(|id| models.iter().any(|m| m.id == *id));
-         let models_dir = self.models.as_ref().ok_or("Zeron's data folder isn't known")?;
--        Ok(models_dir.join(id.unwrap_or(&models[0].id)))
-+        let id = match args["model"].as_str().filter(|id| !id.is_empty()) {
-+            Some(id) => zeron_voice::models()
-+                .into_iter()
-+                .find(|m| m.id == id)
-+                .ok_or("No such speech model")?
-+                .id,
-+            None => zeron_voice::manifest().id,
-+        };
-+        Ok(models_dir.join(id))
-     }
-     fn idle(&self) -> Result<(), String> {
-         if self.needs_poll() || zeron_voice::busy() || DOWNLOADING.load(Ordering::Acquire) {
-@@ -192,7 +199,7 @@ impl Service {
-     }
-     fn download(&mut self, args: &Json) -> Result<Json, String> {
-         let dir = self.dir(args)?;
--        let total = zeron_voice::model_for(&dir).size();
-+        let total = zeron_voice::model_for(&dir).map_or(0, |m| m.size());
-         self.idle()?;
-         if DOWNLOADING.swap(true, Ordering::AcqRel) {
-             return Err("Another window is downloading the model".into());
-```
-
-**File**: `crates/voice/src/lib.rs` (modified, +13/-18)
-```diff
-@@ -60,24 +60,21 @@ pub fn manifest() -> Manifest {
-     models().swap_remove(0)
- }
- /// The model a folder holds: the one its name is the id of (each lives in
--/// `<data>/models/<id>`), else the default.
--pub fn model_for(dir: &Path) -> Manifest {
--    let id = dir.file_name().and_then(|n| n.to_str());
--    let mut all = models();
--    let at = all
--        .iter()
--        .position(|m| Some(m.id.as_str()) == id)
--        .unwrap_or(0);
--    all.swap_remove(at)
-+/// `<data>/models/<id>`). None for any other folder.
-+pub fn model_for(dir: &Path) -> Option<Manifest> {
-+    let id = dir.file_name().and_then(|n| n.to_str())?;
-+    models().into_iter().find(|m| m.id == id)
- }
- pub fn download_size() -> u64 {
-     manifest().size()
- }
- pub fn installed(dir: &Path) -> bool {
--    model_for(dir).installed(dir)
-+    model_for(dir).is_some_and(|m| m.installed(dir))
- }
- pub fn download(dir: &Path, cancel: &AtomicBool, progress: impl FnMut(u64)) -> Result<()> {
--    model_for(dir).download(dir, cancel, progress)
-+    model_for(dir)
-+        .context("No such speech model")?
-+        .download(dir, cancel, progress)
  }
  
- /// Models Zeron no longer offers, by folder.
-@@ -158,7 +155,7 @@ pub struct Recognizer {
++async fn push_row_http<F, Fut>(url: &str, bytes: Vec<u8>, get_token: F) -> Result<String, SyncError>
++where
++    F: FnOnce() -> Fut,
++    Fut: std::future::Future<Output = Result<String, SyncError>>,
++{
++    let _permit = zeron_sync::budget::shared()
++        .http(zeron_sync::budget::Priority::Interactive)
++        .await?;
++    let token = get_token().await?;
++    let response = crate::auth::http()
++        .post(url)
++        .bearer_auth(token)
++        .body(bytes)
++        .send()
++        .await
++        .map_err(http_err)?;
++    if !response.status().is_success() {
++        return Err(zeron_sync::http_status_error(
++            "chat push",
++            response.status(),
++            response.headers(),
++        ));
++    }
++    response.text().await.map_err(http_err)
++}
++
+ impl ChatTransport for ChatHttp {
+     fn fetch_rows(&self, after: u64) -> BoxFuture<'static, Result<Vec<u8>, SyncError>> {
+         let reader = if self.relay { PullReader::Relay } else { PullReader::Stored };
+@@ -1348,26 +1375,9 @@ impl ChatTransport for ChatHttp {
+             urls::chat_push(&self.edge, &self.chat_id, &batch_id, &self.device_id),
+             urls::encode(&lock(&self.host))
+         );
+-        Box::pin(async move {
+-            let _permit = zeron_sync::budget::shared()
+-                .http(zeron_sync::budget::Priority::Interactive)
+-                .await?;
+-            let token = bearer.get().await?;
+-            let response = crate::auth::http()
+-                .post(url)
+-                .bearer_auth(token)
+-                .body(bytes)
+-                .send()
+-                .await
+-                .map_err(http_err)?;
+-            if !response.status().is_success() {
+-                return Err(SyncError::Protocol(format!(
+-                    "chat push http {}",
+-                    response.status()
+-                )));
+-            }
+-            response.text().await.map_err(http_err)
+-        })
++        Box::pin(
++            async move { push_row_http(&url, bytes, || async move { bearer.get().await }).await },
++        )
+     }
  }
- impl Recognizer {
-     pub fn load(dir: &Path) -> Result<Self> {
--        let m = model_for(dir);
-+        let m = model_for(dir).context("No such speech model")?;
-         // Hashed once, at download: a load reads only what it needs.
-         if !m.installed(dir) {
-             bail!("Model is damaged. Remove it in Settings and download again.")
-@@ -894,13 +891,11 @@ mod tests {
-         assert_eq!(manifest().name, "Parakeet Ultra");
-         assert_eq!(download_size(), 740363168);
-         let dir = Path::new("models/cohere-transcribe-q5");
--        assert_eq!(model_for(dir).name, "Cohere Transcribe");
--        assert_eq!(
--            model_for(Path::new("models/elsewhere")).name,
--            "Parakeet Ultra"
--        );
-+        assert_eq!(model_for(dir).unwrap().name, "Cohere Transcribe");
-+        // Any other folder is no model's, not the default's.
-+        assert!(model_for(Path::new("models/parakeet-tdt-0.6b-v3-int8")).is_none());
-         // A model that can't tell the language hears the person's own.
--        let cohere = model_for(dir).languages;
-+        let cohere = model_for(dir).unwrap().languages;
-         let locales = ["fr-FR", "en_GB.UTF-8", "fr-CA", "uk-UA"].map(String::from);
-         assert_eq!(spoken(locales, &cohere), ["fr", "en"]);
-         assert_eq!(spoken(["uk-UA".to_string()], &cohere), ["en"]);
+ 
+@@ -3838,4 +3848,54 @@ mod tests {
+         assert_eq!(fetched, replacement);
+         assert_eq!(seen_ranges.lock().unwrap().as_slice(), &[None, None]);
+     }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn chat_http_push_maps_overloaded_503_and_429_retry_after_to_throttled() {
++        use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
++
++        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let addr = listener.local_addr().unwrap();
++        let server = tokio::spawn(async move {
++            let replies = [
++                "HTTP/1.1 503 Service Unavailable\r\ncontent-type: application/json\r\nretry-after: 5\r\ncontent-length: 22\r\nconnection: close\r\n\r\n{\"error\":\"overloaded\"}",
++                "HTTP/1.1 429 Too Many Requests\r\ncontent-type: application/json\r\nretry-after: 7\r\ncontent-length: 17\r\nconnection: close\r\n\r\n{\"error\":\"quota\"}",
++            ];
++            for reply in replies {
++                let (mut stream, _) = listener.accept().await.unwrap();
++                let mut buf = vec![0u8; 4096];
++                let _ = stream.read(&mut buf).await;
++                let _ = stream.write_all(reply.as_bytes()).await;
++                let _ = stream.shutdown().await;
++            }
++        });
++
++        let url = format!("http://{addr}/chat2/chat-overload/rows?batchId=b1&device=dev-1");
++        let err503 = push_row_http(&url, vec![1, 2, 3], || async {
++            Ok("test-token".to_owned())
++        })
++        .await
++        .unwrap_err();
++        assert!(matches!(
++            err503,
++            SyncError::Throttled {
++                retry_after: Some(d),
++                ..
++            } if d == Duration::from_secs(5)
++        ));
++
++        let err429 = push_row_http(&url, vec![4, 5, 6], || async {
++            Ok("test-token".to_owned())
++        })
++        .await
++        .unwrap_err();
++        assert!(matches!(
++            err429,
++            SyncError::Throttled {
++                retry_after: Some(d),
++                ..
++            } if d == Duration::from_secs(7)
++        ));
++
++        server.await.unwrap();
++    }
+ }
+```
+
+**File**: `crates/engine/src/chat2_host.rs` (modified, +10/-8)
+```diff
+@@ -542,10 +542,11 @@ impl EdgeChatTransport {
+                 .await
+                 .map_err(|e| SyncError::WebSocket(describe_http_error(e)))?;
+             if !res.status().is_success() {
+-                return Err(SyncError::Protocol(format!(
+-                    "chat pull http {}",
+-                    res.status()
+-                )));
++                return Err(zeron_sync::http_status_error(
++                    "chat pull",
++                    res.status(),
++                    res.headers(),
++                ));
+             }
+             let bytes = res
+                 .bytes()
+@@ -592,10 +593,11 @@ impl zeron_sync::chat_client::ChatTransport for EdgeChatTransport {
+                 .await
+                 .map_err(|e| SyncError::WebSocket(describe_http_error(e)))?;
+             if !res.status().is_success() {
+-                return Err(SyncError::Protocol(format!(
+-                    "chat push http {}",
+-                    res.status()
+-                )));
++                return Err(zeron_sync::http_status_error(
++                    "chat push",
++                    res.status(),
++                    res.headers(),
++                ));
+             }
+             res.text()
+                 .await
+```
+
+**File**: `crates/sync/src/chat_client.rs` (modified, +137/-19)
+```diff
+@@ -20,6 +20,9 @@ const OFFLINE_PARK_RECHECK: Duration = Duration::from_secs(30);
+ const PROBE_QUIET_DEFAULT: Duration = Duration::from_secs(900);
+ const CHECKPOINT_FETCH_DEADLINE: Duration = Duration::from_secs(300);
+ const QUOTA_RETRY: Duration = Duration::from_secs(5);
++const HTTP_THROTTLE_BASE: Duration = Duration::from_secs(5);
++const HTTP_THROTTLE_MIN: Duration = Duration::from_secs(1);
++const HTTP_THROTTLE_CAP: Duration = Duration::from_secs(60);
+ pub const MAX_PUSH_BYTES: usize = 1024 * 1024 - 4096;
+ 
+ #[derive(Clone, Copy, Debug)]
+@@ -174,6 +177,20 @@ impl BinConnector for WsBinConnector {
+             tracing::debug!("chat2 dial: connecting");
+             let ws = crate::dial::connect_ws(&url).await.map_err(|e| {
+                 crate::budget::shared().observe_error(&e);
++                if let tokio_tungstenite::tungstenite::Error::Http(resp) = &e {
++                    let code = resp.status().as_u16();
++                    if code == 429 || code == 503 {
++                        let retry_after = resp
++                            .headers()
++                            .get("retry-after")
++                            .and_then(|v| v.to_str().ok())
++                            .and_then(crate::types::parse_retry_after);
++                        return SyncError::Throttled {
++                            message: format!("ws http {code}"),
++                            retry_after,
++                        };
++                    }
++                }
+                 SyncError::WebSocket(e.to_string())
+             })?;
+             drop(dial_permit);
+@@ -480,6 +497,20 @@ pub struct ChatClient {
+     relay: Option<crate::chat_relay::RelayHandle>,
+ }
+ 
++#[derive(Default)]
++struct ThrottleBackoff {
++    until: Option<tokio::time::Instant>,
++    streak: u32,
++}
++
++struct SyncBusyGuard(Arc<std::sync::atomic::AtomicBool>);
++
++impl Drop for SyncBusyGuard {
++    fn drop(&mut self) {
++        self.0.store(false, std::sync::atomic::Ordering::Release);
++    }
++}
++
+ #[derive(Default)]
+ struct Flags {
+     connected: std::sync::atomic::AtomicBool,
+@@ -490,11 +521,56 @@ struct Flags {
+     dial_seq: std::sync::atomic::AtomicU64,
+     failed_dials: std::sync::atomic::AtomicU64,
+     failing_since: Mutex<Option<tokio::time::Instant>>,
++    ws_backoff: Mutex<ThrottleBackoff>,
++    http_backoff: Mutex<ThrottleBackoff>,
+     room_answer: std::sync::atomic::AtomicU8,
+     socketless: std::sync::atomic::AtomicBool,
+     room_relay_dirty: std::sync::atomic::AtomicBool,
+ }
+ 
++fn note_throttle(backoff: &Mutex<ThrottleBackoff>, retry_after: Option<Duration>) -> Duration {
++    let mut state = lock(backoff);
++    let base = retry_after
++        .map(|d| d.clamp(HTTP_THROTTLE_MIN, HTTP_THROTTLE_CAP))
++        .unwrap_or(HTTP_THROTTLE_BASE);
++    let factor = 1u32.checked_shl(state.streak.min(4)).unwrap_or(u32::MAX);
++    let wait = base
++        .checked_mul(factor)
++        .unwrap_or(HTTP_THROTTLE_CAP)
++        .min(HTTP_THROTTLE_CAP);
++    state.streak = state.streak.saturating_add(1);
++    state.until = Some(tokio::time::Instant::now() + wait);
++    wait
++}
++
++fn clear_throttle(backoff: &Mutex<ThrottleBackoff>) {
++    let mut state = lock(backoff);
++    state.streak = 0;
++    state.until = None;
++}
++
++fn throttle_remaining(backoff: &Mutex<ThrottleBackoff>) -> Duration {
++    lock(backoff)
++        .until
++        .map(|until| until.saturating_duration_since(tokio::time::Instant::now()))
++        .unwrap_or(Duration::ZERO)
++}
++
++fn try_claim_offline_sync(
++    sync_busy: &Arc<std::sync::atomic::AtomicBool>,
++    flags: &Flags,
++) -> Option<SyncBusyGuard> {
++    use std::sync::atomic::Ordering::AcqRel;
++    if sync_busy.swap(true, AcqRel) {
++        return None;
++    }
++    let guard = SyncBusyGuard(sync_busy.clone());
++    if throttle_remaining(&flags.http_backoff) > Duration::ZERO {
++        return None;
++    }
++    Some(guard)
++}
++
+ const FALLBACK_AFTER_FAILED_DIALS: u64 = 3;
+ const FALLBACK_AFTER_FAILING_FOR: Duration = Duration::from_secs(30);
+ const QUEUE_HOLD_WHILE_DIALING: Duration = Duration::from_secs(5);
+@@ -1138,7 +1214,17 @@ impl Actor {
+                         let _ = ready.send(Err(err));
+                         return;
+                     }
+-                    tracing::warn!(error = %err, attempt, "chat2 dial failed; backing off");
++                    if let SyncError::Throttled { retry_after, .. } = &err {
++                        let wait = note_throttle(&self.flags.ws_backoff, *retry_after);
++                        tracing::warn!(
++                            error = %err,
++                            wait_ms = wait.as_millis() as u64,
++                            attempt,
++                            "chat2 dial throttled; backing off"
++                        );
++                    } else {
++                        tracing::warn!(error = %err, attempt, "chat2 dial failed; backing off");
++                    }
+                     self.flags.failed_dials.fetch_add(1, std::sync::atomic::Orderin
+```
+
+**File**: `crates/sync/src/chat_client/tests.rs` (modified, +415/-0)
+```diff
+@@ -3768,3 +3768,418 @@ async fn take_undurable_on_teardown_waits_for_in_flight_rejection_handoff() {
+         client.shutdown().await;
+     }
+ }
++
++#[test]
++fn http_status_error_classifies_overload_and_rate_limit_with_retry_after() {
++    let mut headers = reqwest::header::HeaderMap::new();
++    headers.insert(reqwest::header::RETRY_AFTER, "5".parse().unwrap());
++    let err = crate::http_status_error(
++        "chat push",
++        reqwest::StatusCode::SERVICE_UNAVAILABLE,
++        &headers,
++    );
++    assert!(matches!(
++        err,
++        SyncError::Throttled {
++            retry_after: Some(d),
++            ..
++        } if d == Duration::from_secs(5)
++    ));
++
++    headers.insert(reqwest::header::RETRY_AFTER, " 12 ".parse().unwrap());
++    let rate = crate::http_status_error(
++        "chat push",
++        reqwest::StatusCode::TOO_MANY_REQUESTS,
++        &headers,
++    );
++    assert!(matches!(
++        rate,
++        SyncError::Throttled {
++            retry_after: Some(d),
++            ..
++        } if d == Duration::from_secs(12)
++    ));
++
++    let empty = reqwest::header::HeaderMap::new();
++    let no_header = crate::http_status_error(
++        "chat push",
++        reqwest::StatusCode::SERVICE_UNAVAILABLE,
++        &empty,
++    );
++    assert!(matches!(
++        no_header,
++        SyncError::Throttled {
++            retry_after: None,
++            ..
++        }
++    ));
++
++    let internal = crate::http_status_error(
++        "chat push",
++        reqwest::StatusCode::INTERNAL_SERVER_ERROR,
++        &headers,
++    );
++    assert!(matches!(internal, SyncError::Protocol(_)));
++}
++
++struct ThrottledPushTransport {
++    pushes: Arc<std::sync::atomic::AtomicUsize>,
++    pulls: Arc<std::sync::atomic::AtomicUsize>,
++    fail_times: usize,
++    retry_after: Option<Duration>,
++}
++
++impl ChatTransport for ThrottledPushTransport {
++    fn fetch_rows(&self, _after: u64) -> BoxFuture<'static, Result<Vec<u8>, SyncError>> {
++        self.pulls.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
++        Box::pin(async { Ok(Vec::new()) })
++    }
++
++    fn push(
++        &self,
++        batch_id: String,
++        _bytes: Vec<u8>,
++    ) -> BoxFuture<'static, Result<String, SyncError>> {
++        let attempt = self
++            .pushes
++            .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
++        let fail = attempt < self.fail_times;
++        let retry_after = self.retry_after;
++        Box::pin(async move {
++            if fail {
++                Err(SyncError::Throttled {
++                    message: "chat push http 503 Service Unavailable".into(),
++                    retry_after,
++                })
++            } else {
++                Ok(serde_json::json!({ "batchId": batch_id, "seq": 1, "dup": false }).to_string())
++            }
++        })
++    }
++}
++
++struct SeededPushSink(Vec<(String, Vec<u8>)>);
++
++impl ChatDocSink for SeededPushSink {
++    fn pending_updates(&self) -> Result<Vec<(String, Vec<u8>)>, String> {
++        Ok(self.0.clone())
++    }
++    fn apply_row(&self, _bytes: &[u8], _cursor: u64) -> RowImportOutcome {
++        RowImportOutcome::Applied
++    }
++    fn apply_checkpoint(&self, _bytes: &[u8], _cursor: u64) -> Result<(), String> {
++        Ok(())
++    }
++    fn contains_frontier(&self, _frontier: &[u8]) -> bool {
++        true
++    }
++    fn advance_cursor(&self, _cursor: u64) {}
++}
++
++#[tokio::test(start_paused = true)]
++async fn throttled_http_push_backs_off_exponentially_respecting_retry_after_and_skips_pull() {
++    use std::sync::atomic::Ordering::SeqCst;
++
++    let sink = Arc::new(SeededPushSink(vec![("b1".into(), vec![1, 2, 3])]));
++    let (fetch, _) = fetcher(b"");
++    let pushes = Arc::new(std::sync::atomic::AtomicUsize::new(0));
++    let pulls = Arc::new(std::sync::atomic::AtomicUsize::new(0));
++    let transport = Arc::new(ThrottledPushTransport {
++        pushes: pushes.clone(),
++        pulls: pulls.clone(),
++        fail_times: 2,
++        retry_after: Some(Duration::from_secs(5)),
++    });
++    let client = ChatClient::connect_full(
++        connector(Vec::new()),
++        sink,
++        fetch,
++        "dev-a",
++        0,
++        ChatTuning::default(),
++        Some(transport),
++        None,
++    )
++    .await
++    .unwrap();
++
++    tokio::time::sleep(Duration::from_secs(4)).await;
++    assert_eq!(pushes.load(SeqCst), 1);
++    assert_eq!(pulls.load(SeqCst), 0);
++
++    tokio::time::sleep(Duration::from_secs(12)).await;
++    assert_eq!(pushes.load(SeqCst), 2);
++    assert_eq!(pulls.load(SeqCst), 0);
++
++    tokio::time::sleep(Duration::from_secs(24)).await;
++    assert_eq!(pushes.load(SeqCst), 3);
++    assert!(pulls.load(SeqCst) >= 1);
++    assert_eq!(client.stats().pending_pushes, 0);
++
++    client.shutdown().await;
++}
++
++struct ThrottledConnector {
++    dials: Arc<std::sync::atomic::AtomicUsize>,
++    retry_after: Option<Duration>,
++}
++
++impl BinConnector for ThrottledConnector {
++    fn connect(&self) -> BoxFuture<'static, Result<BinPipe, SyncError>>
+```
+
+**File**: `crates/sync/src/lib.rs` (modified, +3/-1)
+```diff
+@@ -23,4 +23,6 @@ pub use registry::{
+ };
+ pub use store::{DocsStore, PendingSidecarCorrection, StoreError};
+ pub use store_recovery::{Recovery as StoreRecovery, corruption_seen, marker_path as store_check_marker, request_check as request_store_check};
+-pub use types::{RoomStatsSnapshot, StaticUrl, SyncError, UrlProvider};
++pub use types::{
++    RoomStatsSnapshot, StaticUrl, SyncError, UrlProvider, http_status_error, parse_retry_after,
++};
+```
+
+**File**: `crates/sync/src/store.rs` (modified, +502/-63)
+```diff
+@@ -135,6 +135,9 @@ const VACUUM_MIN_FREE_BYTES: i64 = 32 * 1024 * 1024;
+ const VACUUM_MIN_FREE_DENOMINATOR: i64 = 4;
+ 
+ const MAINTENANCE_BUSY_TIMEOUT: Duration = Duration::from_millis(250);
++const MAINTENANCE_YIELD_BUSY_TIMEOUT: Duration = Duration::from_millis(50);
++const SLEEP_FLUSH_MAINTENANCE_WAIT: Duration = Duration::from_secs(5);
++const INCREMENTAL_VACUUM_PAGES: i64 = 256;
+ 
+ fn is_sqlite_busy(err: &rusqlite::Error) -> bool {
+     matches!(
+@@ -238,25 +241,38 @@ fn sqlite_busy_err() -> rusqlite::Error {
+ fn retry_locked_conn<T>(
+     mutex: &TimedMutex<Connection>,
+     deadline: Duration,
++    before_lock: impl Fn(),
++    after_lock_yield: impl Fn() -> bool,
++    busy_cap: impl Fn() -> Option<Duration>,
++    on_busy: impl Fn(),
+     op: &mut impl FnMut(&mut Connection) -> rusqlite::Result<T>,
+ ) -> Result<T, StoreError> {
+     let deadline_at = Instant::now() + deadline;
+     let mut backoff = BUSY_RETRY_INITIAL_BACKOFF;
+     let mut last_busy: Option<rusqlite::Error> = None;
++    let mut yielded = false;
+     loop {
++        before_lock();
+         let Some(mut conn) = mutex.try_lock_until(deadline_at) else {
+             return Err(last_busy.unwrap_or_else(sqlite_busy_err).into());
+         };
++        if !yielded && after_lock_yield() {
++            yielded = true;
++            drop(conn);
++            continue;
++        }
+         let remaining = deadline_at.saturating_duration_since(Instant::now());
+         if remaining.is_zero() {
+             return Err(last_busy.unwrap_or_else(sqlite_busy_err).into());
+         }
+-        let guard = BusyTimeoutRestore::bounded(&mut conn, remaining);
++        let attempt_cap = busy_cap().map_or(remaining, |cap| remaining.min(cap));
++        let guard = BusyTimeoutRestore::bounded(&mut conn, attempt_cap);
+         match op(guard.conn) {
+             Ok(value) => return Ok(value),
+             Err(err) if is_sqlite_busy(&err) => {
+                 drop(guard);
+                 drop(conn);
++                on_busy();
+                 let left = deadline_at.saturating_duration_since(Instant::now());
+                 if left <= backoff {
+                     return Err(err.into());
+@@ -279,13 +295,6 @@ struct BusyTimeoutRestore<'a> {
+ }
+ 
+ impl<'a> BusyTimeoutRestore<'a> {
+-    fn always(conn: &'a mut Connection) -> Self {
+-        Self {
+-            conn,
+-            restore_to: Some(STORE_BUSY_TIMEOUT),
+-        }
+-    }
+-
+     fn bounded(conn: &'a mut Connection, remaining: Duration) -> Self {
+         if remaining >= STORE_BUSY_TIMEOUT {
+             return Self {
+@@ -322,21 +331,86 @@ impl Drop for BusyTimeoutRestore<'_> {
+     }
+ }
+ 
+-struct OutboxWaiterGuard<'a>(&'a (Mutex<usize>, Condvar));
++struct OutboxGate {
++    waiters: usize,
++    sleep_flushes: usize,
++    maintenance: Option<rusqlite::InterruptHandle>,
++}
++
++struct OutboxWaiterGuard<'a>(&'a (Mutex<OutboxGate>, Condvar));
+ 
+ impl<'a> OutboxWaiterGuard<'a> {
+-    fn enter(gate: &'a (Mutex<usize>, Condvar)) -> Self {
+-        let mut count = gate.0.lock().unwrap_or_else(PoisonError::into_inner);
+-        *count += 1;
++    fn enter(gate: &'a (Mutex<OutboxGate>, Condvar)) -> Self {
++        let mut state = gate.0.lock().unwrap_or_else(PoisonError::into_inner);
++        state.waiters += 1;
++        if let Some(handle) = &state.maintenance {
++            handle.interrupt();
++        }
+         Self(gate)
+     }
+ }
+ 
+ impl Drop for OutboxWaiterGuard<'_> {
+     fn drop(&mut self) {
+-        let mut count = self.0.0.lock().unwrap_or_else(PoisonError::into_inner);
+-        *count = count.saturating_sub(1);
+-        if *count == 0 {
++        let mut state = self.0.0.lock().unwrap_or_else(PoisonError::into_inner);
++        state.waiters = state.waiters.saturating_sub(1);
++        if state.waiters == 0 {
++            self.0.1.notify_all();
++        }
++    }
++}
++
++struct MaintenanceGuard<'a>(&'a (Mutex<OutboxGate>, Condvar));
++
++impl<'a> MaintenanceGuard<'a> {
++    fn try_enter(gate: &'a (Mutex<OutboxGate>, Condvar), conn: &Connection) -> Option<Self> {
++        let mut state = gate.0.lock().unwrap_or_else(PoisonError::into_inner);
++        if state.waiters > 0 || state.sleep_flushes > 0 || state.maintenance.is_some() {
++            return None;
++        }
++        state.maintenance = Some(conn.get_interrupt_handle());
++        Some(Self(gate))
++    }
++}
++
++impl Drop for MaintenanceGuard<'_> {
++    fn drop(&mut self) {
++        let mut state = self.0.0.lock().unwrap_or_else(PoisonError::into_inner);
++        state.maintenance = None;
++        self.0.1.notify_all();
++    }
++}
++
++struct SleepFlushGuard<'a>(&'a (Mutex<OutboxGate>, Condvar));
++
++impl<'a> SleepFlushGuard<'a> {
++    fn enter(gate: &'a (Mutex<OutboxGate>, Condvar)) -> Self {
++        let mut state = gate.0.lock().unwrap_or_else(PoisonError::into_inner);
++        state.sleep_flushes += 1;
++        let deadline = Instant::now() + SLEEP_FLUSH_MAINTENANCE_WAIT;
++        while let Some(handle) = &state.maintenance {
++            handle.interrupt();
++  
+```
+
+**File**: `crates/sync/src/types.rs` (modified, +34/-0)
+```diff
+@@ -14,6 +14,11 @@ pub enum SyncError {
+     Auth(String),
+     #[error("temporarily unavailable: {0}")]
+     TemporarilyUnavailable(String),
++    #[error("throttled: {message}")]
++    Throttled {
++        message: String,
++        retry_after: Option<std::time::Duration>,
++    },
+     /// The server read the request and refused what it carries (HTTP 400
+     /// or 413): sending the same thing again gets the same answer. Holds
+     /// the response body.
+@@ -23,6 +28,35 @@ pub enum SyncError {
+     Closed,
+ }
+ 
++pub fn parse_retry_after(raw: &str) -> Option<std::time::Duration> {
++    raw.trim()
++        .parse::<u64>()
++        .ok()
++        .map(std::time::Duration::from_secs)
++}
++
++pub fn http_status_error(
++    label: &str,
++    status: reqwest::StatusCode,
++    headers: &reqwest::header::HeaderMap,
++) -> SyncError {
++    let message = format!("{label} http {status}");
++    if status == reqwest::StatusCode::TOO_MANY_REQUESTS
++        || status == reqwest::StatusCode::SERVICE_UNAVAILABLE
++    {
++        let retry_after = headers
++            .get(reqwest::header::RETRY_AFTER)
++            .and_then(|v| v.to_str().ok())
++            .and_then(parse_retry_after);
++        SyncError::Throttled {
++            message,
++            retry_after,
++        }
++    } else {
++        SyncError::Protocol(message)
++    }
++}
++
+ pub trait UrlProvider: Send + Sync + 'static {
+     fn url(&self) -> BoxFuture<'static, Result<String, SyncError>>;
+ }
+```
+
+**File**: `edge/src/auth-routes.ts` (modified, +5/-2)
+```diff
+@@ -1,7 +1,7 @@
+ import { bearerFromRequest, verifyToken } from "./auth";
+ import { forgetCard } from "./card-cache";
+ import type { Env } from "./env";
+-import { captureWorkerError, purgeUserErrors, TransientDurableObjectError } from "./errors";
++import { captureWorkerError, OverloadedDurableObjectError, purgeUserErrors, TransientDurableObjectError } from "./errors";
+ import { cleanImage } from "./image-check";
+ import { nameProblem, orgNameProblem } from "./names";
+ import { MAX_LIVE_STEP_UPS, STEP_UP_TTL_MS, newStepUpToken, stepUpHash, stepUpRequired } from "./step-up";
+@@ -392,7 +392,10 @@ const putImage = async (
+             method: request.method,
+             path: url.pathname,
+             host: url.hostname,
+-            severity: rollbackErr instanceof TransientDurableObjectError ? "warning" : "error"
++            severity:
++              rollbackErr instanceof TransientDurableObjectError || rollbackErr instanceof OverloadedDurableObjectError
++                ? "warning"
++                : "error"
+           })
+         );
+       }
+```
+
+---
+
+### Incident Patch 3: `2b7044f8` (2026-12-09)
+**Commit Message**: fix(zgx): resolve v0.3.27 Desktop Luau UI crashes and 64-pass layout oscillations (#1793)
+
+* fix(zgx): resolve v0.3.27 Luau UI stability bugs (literal braces, userdata state, tooltips, file tree, layout oscillation)
+
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+* fix(zgx): normalize Dropdown MessageUd before search/keying and strengthen resize/fold regressions
+
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+* fix(zgx): re-evaluate latched visibility chunks/runs on scroll or viewport change and test Transcript run virtualization
+
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+* fix(zgx): recheck latched chunks after resize during reset window and exclude detached FileTree nodes from drag exports
+
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+---------
+
+Co-authored-by: Wing <[REDACTED_EMAIL]>
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+**File**: `apps/zgx/tests/v0327_luau_stability.rs` (added, +220/-0)
+```diff
+@@ -0,0 +1,220 @@
++use std::path::PathBuf;
++
++use zgx_script::{ScriptHost, Value, testing::TestApp};
++
++fn ui_dir() -> PathBuf {
++    std::env::var_os("ZERON_ZGX_TEST_UI")
++        .map(PathBuf::from)
++        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("ui"))
++}
++
++fn mount_fixture() -> TestApp {
++    let app = TestApp::new(|runtime| {
++        let host = ScriptHost::new(runtime, ui_dir().join("v0327_luau_stability_fixture.luau"));
++        host.window_size(runtime.signal((1000., 1200.)));
++        host
++    });
++    app.ui.scene.borrow_mut().resize(1000., 1200.);
++    app.frames(30);
++    assert_eq!(app.error(), None, "v0327_luau_stability_fixture failed on mount");
++    app
++}
++
++#[test]
++fn literal_braces_and_long_roll_text_never_crash() {
++    let mut app = mount_fixture();
++
++    // Exact telemetry payload pattern from err_14c0f558f51680d1
++    let python_cmd = "Working 1m 11s: Ran cd /repo && python -c \"mod+=f'\\t{k} = {art[k]},\\n'\"";
++    app.host.set_state("v0327_roll_text", Value::from(python_cmd)).unwrap();
++    app.frames(20);
++    assert_eq!(app.error(), None, "RollText crashed on Python f-string braces");
++
++    let json_braces = r#"JSON {"user": "{uid}", "fmt": "{:?}"} and ${SHELL_VAR}"#;
++    app.host.set_state("v0327_brace_text", Value::from(json_braces)).unwrap();
++    app.host.set_state("v0327_roll_text", Value::from(json_braces)).unwrap();
++    app.frames(25);
++    assert_eq!(app.error(), None, "dynamic text components crashed on JSON/shell braces");
++
++    let tree = app.tree();
++    assert!(
++        tree.contains(r#"JSON {\"user\": \"{uid}\", \"fmt\": \"{:?}\"} and ${SHELL_VAR}"#),
++        "literal brace text was missing or mangled in tree:\n{tree}"
++    );
++    assert!(
++        tree.contains("Body with {unknown_var} and {:?}"),
++        "Banner body literal brace text missing:\n{tree}"
++    );
++    assert!(
++        tree.contains("Static tip with {k} and {art[k]}"),
++        "Tooltip literal brace text missing:\n{tree}"
++    );
++
++    // 1,500-char transition should bypass per-glyph roll animation cleanly (no time budget crash)
++    let long_cmd = format!(
++        "Working 2m 05s: --format '{{k}}={{art[k]}}' {}",
++        "echo segment_payload ".repeat(70)
++    );
++    assert!(long_cmd.len() > 1400);
++    app.host.set_state("v0327_roll_text", Value::from(long_cmd.as_str())).unwrap();
++    app.frames(20);
++    assert_eq!(app.error(), None, "long RollText transition exceeded budget or errored");
++    assert!(
++        app.tree().contains("--format '{k}={art[k]}'"),
++        "long RollText did not settle to final literal string"
++    );
++}
++
++#[test]
++fn userdata_messages_and_function_tooltips_mount_cleanly() {
++    let mut app = mount_fixture();
++
++    // Open Dropdown containing MessageUd fields in items computed state and search it
++    app.host.set_state("v0327_dropdown_open", Value::Num(1.)).unwrap();
++    app.frames(20);
++    assert_eq!(app.error(), None, "Dropdown with MessageUd item fields errored");
++    let tree = app.tree();
++    assert!(tree.contains("English"), "Dropdown localized label missing:\n{tree}");
++    assert!(tree.contains("Choice {k}"), "Dropdown literal brace item missing:\n{tree}");
++    assert!(tree.contains("Desc ${var}"), "Dropdown literal brace description missing:\n{tree}");
++
++    // Typing a query must normalize localized items before string.lower / key generation
++    app.type_text(r#"role:textbox "Filter messages…""#, "eng");
++    app.frames(20);
++    assert_eq!(app.error(), None, "searching Dropdown with MessageUd items errored");
++    let filtered = app.tree();
++    assert!(filtered.contains("English"), "filtered Dropdown should keep matching localized item:\n{filtered}");
++    assert!(!filtered.contains("Choice {k}"), "filtered Dropdown should exclude non-matching item:\n{filtered}");
++    app.keys("Escape");
++    app.frames(15);
++
++    // Open CommandPalette with MessageUd title in breadcrumb computed state
++    app.host.set_state("v0327_palette_open", Value::Bool(true)).unwrap();
++    app.frames(20);
++    assert_eq!(app.error(), None, "CommandPalette with MessageUd title errored");
++    let tree = app.tree();
++    assert!(tree.contains("Command {k}"), "CommandPalette literal brace item missing:\n{tree}");
++}
++
++#[test]
++fn file_tree_survives_deleted_and_detached_nodes() {
++    let app = mount_fixture();
++
++    for action in ["delete_alpha", "detach_parent_mid_render", "delete_nested"] {
++        app.host.set_state("v0327_tree_action", Value::from(action)).unwrap();
++        app.frames(20);
++        assert_eq!(app.error(), None, "FileTree errored after {action}");
++    }
++}
++
++#[test]
++fn composer_transcript_and_markdown_do_not_oscillate_across_resizes() {
++    let mut app = mount_fixture();
++
++    // Verify Composer starts unfolded at wide width
++    let wide_access_w = app.bounds(r#"#sec-composer >> role:button "Access""#).width;
++    assert!(
++        wide_access_w > 60.0,
++        "Composer Access chip should start u
+```
+
+**File**: `apps/zgx/ui/ds/badge.luau` (modified, +5/-3)
+```diff
+@@ -2,6 +2,7 @@ local Icon = require("@self/icon")
+ local control = require("@self/control")
+ local locale = require("@self/locale")
+ local FadeText = require("@self/fade_text")
++local Tooltip = require("@self/tooltip")
+ 
+ local M = {}
+ 
+@@ -20,7 +21,7 @@ export type Props = {
+ 	dot: boolean?,
+ 	tabular: boolean?,
+ 	mono: boolean?,
+-	tooltip: string?,
++	tooltip: (string | Message | Node | (() -> string) | false)?,
+ 	class: string?,
+ 	tooltip_delay: number?,
+ 	max_w: number?,
+@@ -110,6 +111,7 @@ function M.Badge(props: Props): Node
+ 		else
+ 			table.insert(children, ui.text {
+ 				text,
++				literal = true,
+ 				text_size = size.text,
+ 				weight = "$font.weight.medium",
+ 				tabular = props.tabular,
+@@ -139,7 +141,7 @@ function M.Badge(props: Props): Node
+ 		border_color = if look == "outline" then ink else nil,
+ 		class = props.class,
+ 		max_w = props.max_w,
+-		tooltip = props.tooltip,
++		tooltip = Tooltip.of(props.tooltip),
+ 		tooltip_delay = props.tooltip_delay,
+ 		label = props.label,
+ 		table.unpack(children),
+@@ -219,7 +221,7 @@ function M.Tag(props: TagProps): Node
+ 		end,
+ 		if props.hue then ui.div { w = 8, h = 8, rounded = "$radius.full", shrink = 0, bg = `$palette.{props.hue}.500` } else nil,
+ 		if props.icon then ui.div { shrink = 0, y = -0.5, Icon { name = props.icon, size = if sm then 12 else 14 } } else nil,
+-		ui.text { props[1], text_size = if sm then "$font.size.xs" else "$font.size.sm", weight = "$font.weight.medium" },
++		ui.text { props[1], literal = true, text_size = if sm then "$font.size.xs" else "$font.size.sm", weight = "$font.weight.medium" },
+ 		remove,
+ 	}
+ end
+```
+
+**File**: `apps/zgx/ui/ds/banner.luau` (modified, +3/-1)
+```diff
+@@ -79,6 +79,7 @@ function M.Callout(props: Props): Node
+ 		gap = "$zeron.space.hair",
+ 		ui.text {
+ 			props.title,
++			literal = true,
+ 			text_size = "$font.size.md",
+ 			line_height = "$font.line.md",
+ 			weight = "$font.weight.medium",
+@@ -88,6 +89,7 @@ function M.Callout(props: Props): Node
+ 		if props.body
+ 			then ui.text {
+ 				props.body,
++				literal = true,
+ 				text_size = "$font.size.md",
+ 				line_height = "$font.line.md",
+ 				color = "$text.secondary",
+@@ -140,7 +142,7 @@ function M.Banner(props: Props): Node
+ 			min_w = 0,
+ 			gap = "$space.2",
+ 			items = "center",
+-			ui.text { props.title, shrink = 0, text_size = "$font.size.md", weight = "$font.weight.medium", color = "$text.primary" },
++			ui.text { props.title, literal = true, shrink = 0, text_size = "$font.size.md", weight = "$font.weight.medium", color = "$text.primary" },
+ 			if props.body
+ 				then FadeText { props.body, grow = 1, text_size = "$font.size.md", color = "$text.secondary" }
+ 				else nil,
+```
+
+**File**: `apps/zgx/ui/ds/button.luau` (modified, +9/-1)
+```diff
+@@ -82,11 +82,19 @@ local INK: { [string]: string } = {
+ local SPIN: { [string]: number } = { sm = 12, md = 14, lg = 16 }
+ 
+ local status = require("@self/status")
++local Tooltip = require("@self/tooltip")
++local icon_button = require("@self/icon_button")
+ 
+ return function(props: Props): Node
+ 	local p = table.clone(props) :: any
+ 	p.variants = recipe { tone = props.tone, size = props.size, shape = props.shape, icon = props.icon }
+-	p.tone, p.size, p.shape, p.icon, p.busy = nil, nil, nil, nil, nil
++	p.tone, p.size, p.shape, p.icon, p.busy, p.tooltip_side = nil, nil, nil, nil, nil, nil
++	if props.tooltip ~= nil then
++		p.tooltip = Tooltip.of(props.tooltip)
++	end
++	if p.tooltip and (props :: any).tooltip_side ~= nil and p.tooltip_placement == nil then
++		p.tooltip_placement = icon_button.placement((props :: any).tooltip_side)
++	end
+ 	local given = props.busy
+ 	if given == nil then
+ 		return ui.button(p)
+```
+
+**File**: `apps/zgx/ui/ds/chart.luau` (modified, +1/-1)
+```diff
+@@ -311,7 +311,7 @@ return ui.component(function(props: Props): Node
+ 					return if hovered:get() > 0 and h > 0 then h else nil
+ 				end,
+ 				on_resize = function(size: { w: number, h: number })
+-					if hovered:peek() == 0 then
++					if hovered:peek() == 0 and math.abs(resting:peek() - size.h) >= 0.5 then
+ 						resting:set(size.h)
+ 					end
+ 				end,
+```
+
+**File**: `apps/zgx/ui/ds/checkbox.luau` (modified, +2/-0)
+```diff
+@@ -115,6 +115,7 @@ local Checkbox = ui.component(function(props: Props): Node
+ 			grow = 1,
+ 			ui.text {
+ 				label,
++				literal = true,
+ 				text_size = "$font.size.md",
+ 				line_height = "$font.line.md",
+ 				color = "$text.primary",
+@@ -123,6 +124,7 @@ local Checkbox = ui.component(function(props: Props): Node
+ 			if props.description
+ 				then ui.text {
+ 					props.description,
++					literal = true,
+ 					text_size = "$font.size.sm",
+ 					line_height = "$font.line.sm",
+ 					color = "$text.tertiary",
+```
+
+**File**: `apps/zgx/ui/ds/code_editor.luau` (modified, +5/-2)
+```diff
+@@ -2676,10 +2676,13 @@ return ui.component(function(props: Props): Node
+ 			w_full = true,
+ 			h_full = true,
+ 			on_resize = function(size, el)
+-				if size.h ~= room:peek().h then
++				local prev = room:peek()
++				if math.abs(size.h - prev.h) >= 0.5 then
+ 					point_at(nil)
+ 				end
+-				room:set({ w = size.w, h = size.h })
++				if math.abs(size.w - prev.w) >= 0.5 or math.abs(size.h - prev.h) >= 0.5 then
++					room:set({ w = size.w, h = size.h })
++				end
+ 				viewport_el = el
+ 			end,
+ 			ui.div {
+```
+
+**File**: `apps/zgx/ui/ds/command_palette.luau` (modified, +11/-10)
+```diff
+@@ -1254,7 +1254,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 			end,
+ 			ui.text {
+ 				function(): string
+-					return props.root.title or ""
++					return control.text(props.root.title) or ""
+ 				end,
+ 				literal = true,
+ 				pl = "$zeron.space.tight",
+@@ -1269,7 +1269,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 			local d = depth:get()
+ 			if scoped or d > 1 then
+ 				for i = if scoped then 2 else 1, d do
+-					table.insert(out, stack[i].page.title)
++					table.insert(out, control.text(stack[i].page.title) or "")
+ 				end
+ 			end
+ 			return out
+@@ -1323,7 +1323,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 			label = locale.t("ds.command_palette.search"),
+ 			placeholder = function(): string
+ 				depth:get()
+-				return page().placeholder or locale.s("ds.command_palette.placeholder")
++				return control.text(page().placeholder) or locale.s("ds.command_palette.placeholder")
+ 			end,
+ 			placeholder_color = "$text.tertiary",
+ 			grow = 1,
+@@ -1450,7 +1450,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 		if not said then
+ 			return nil
+ 		end
+-		return ui.text { said, shrink = 0, text_size = "$font.size.xs", color = "$text.tertiary", tabular = true }
++		return ui.text { said, literal = true, shrink = 0, text_size = "$font.size.xs", color = "$text.tertiary", tabular = true }
+ 	end
+ 	local function tag(text: string): Node
+ 		return ui.row {
+@@ -1460,7 +1460,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 			items = "center",
+ 			rounded = "$radius.sm",
+ 			bg = "$zeron.secondary.bg",
+-			ui.text { text, text_size = "$font.size.xs", color = "$text.tertiary" },
++			ui.text { text, literal = true, text_size = "$font.size.xs", color = "$text.tertiary" },
+ 		}
+ 	end
+ 	local function live(id: string, key: string, text: string, style: TextStyle): Node
+@@ -1610,7 +1610,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 				table.insert(content, glyph(item))
+ 				table.insert(content, live(item.id, "label", item.label, { text_size = "$font.size.md", color = "$text.primary", grow = 1 }))
+ 				if item.hint then
+-					table.insert(content, ui.text { item.hint, shrink = 0, text_size = "$font.size.sm", color = "$text.tertiary" })
++					table.insert(content, ui.text { item.hint, literal = true, shrink = 0, text_size = "$font.size.sm", color = "$text.tertiary" })
+ 				end
+ 				if item.shortcut then
+ 					table.insert(content, Kbd { keys = item.shortcut, tone = "quiet" })
+@@ -1718,7 +1718,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 		elseif d > 1 then
+ 			return {
+ 				title = locale.s("ds.command_palette.empty.no_matches"),
+-				hint = locale.s("ds.command_palette.empty.nothing_in_page", { title = p.title, q = q }),
++				hint = locale.s("ds.command_palette.empty.nothing_in_page", { title = control.text(p.title) or "", q = q }),
+ 			}
+ 		end
+ 		return {
+@@ -1749,8 +1749,9 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 		},
+ 		ui.text {
+ 			function(): string
+-				return string.upper(note().title)
++				return string.upper(control.text(note().title) or "")
+ 			end,
++			literal = true,
+ 			font = "$font.mono",
+ 			text_size = "$font.size.xs",
+ 			letter_spacing = 1,
+@@ -1760,7 +1761,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 			return note().hint ~= nil
+ 		end, Text {
+ 			function(): string
+-				return note().hint or ""
++				return control.text(note().hint) or ""
+ 			end,
+ 			style = "caption",
+ 			tone = "tertiary",
+@@ -1806,7 +1807,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 			items = "center",
+ 			shrink = 0,
+ 			keys,
+-			ui.text { what, text_size = "$font.size.xs", color = if strong then "$text.secondary" else "$text.tertiary" },
++			ui.text { what, literal = true, text_size = "$font.size.xs", color = if strong then "$text.secondary" else "$text.tertiary" },
+ 		}
+ 	end
+ 	local footer = ui.row {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1630** (closed): omp harness: merge main, and work with omp 19 (catalog keyed by login) (@andreiverdes)
-- **PR #1627** (closed): Add provider-native cloud execution (@Yorizel)
-- **PR #1618** (2026-11-27): iOS: one … on iPhone Duo's vertical bar (@zeronsh[bot])
-- **PR #1617** (2026-11-25): Landing: the Pixel Walker walks the hero window's top bar, and the hero drops its "What's new" badge (@SinaKhalili)
-- **PR #1616** (2026-11-25): Zeron v2: closed sidebar leaves no 5pt sliver on the new chat page (@zeronsh[bot])
-- **PR #1615** (2026-11-25): Landing: the working ring turns on the compositor, and the glass drops its blur (@SinaKhalili)
+- **PR #1805** (2026-12-09): fix(zgx): stop markdown tables from getting extra blank vertical space (zeronsh/zgx#2667) (@zeronsh[bot])
+- **PR #1803** (2026-12-09): engine: allow remote AddAgentApiKey from peers without a registered signing key (@wingleeio)
+- **PR #1801** (2026-12-09): Edge tests: the large-checkpoint backup test gets 120 s (@wingleeio)
+- **PR #1798** (2026-12-09): Zeron 0.3.28 (@wingleeio)
+- **PR #1795** (2026-12-09): Pin zgx with high-refresh smooth scrolling fixes (zeronsh/zgx#2644) (@wingleeio)
+- **PR #1793** (2026-12-09): fix(zgx): resolve v0.3.27 Desktop Luau UI crashes and 64-pass layout oscillations (@zeronsh[bot])
 
 ---
 
@@ -1923,37 +3287,47 @@ config, so a build from the root is as portable as apps/zgx's.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. zgx dictation: a processor without AVX2 is told so, not crashed
+## X. edge): harden DeviceRoom DO load, CF internal DO errors, and error fingerprintin
 
 **RULE**:
-When implementing operations in `apps/zgx/src/dictation.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `edge/migrations/0011_reclassify_cf_do_internal_warnings.sql`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a04a322e`: zgx dictation: a processor without AVX2 is told so, not crashed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e86b4b07`: edge): harden DeviceRoom DO load, CF internal DO errors, and error fingerprinting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zgx/src/dictation.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `edge/migrations/0011_reclassify_cf_do_internal_warnings.sql`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        Ok(json!({ "models": list, "supported": zeron_voice::cpu_supported() }))
-        if !zeron_voice::cpu_supported() {
-            return Err(zeron_voice::CPU_UNSUPPORTED.into());
-        }
-        if !zeron_voice::cpu_supported() {
-            return Err(zeron_voice::CPU_UNSUPPORTED.into());
-        }
+-- Reclassify existing Edge Durable Object opaque Cloudflare internal error
+-- issues (`Error: internal error; reference = <ref>`) from `error` to `warning`
+-- for strictly DO-only routes (excluding Vault service bindings and
+-- mixed-binding routes such as `/auth/me*`, `/auth/orgs*`, `/cards/:username`,
+-- `/c/:username*`, and `/@:username*` that also call R2, Cache API, WorkOS,
+-- Browser Rendering, or D1). Historical `error_events` rows remain unchanged.
+--
+-- Rollout note: `edge/scripts/card-assets.mjs` applies pending D1 migrations
+-- before `wrangler deploy`. Post-deploy classified DO errors use the distinct
+-- `CloudflareInternalDurableObjectError` message prefix (so they never collide
+-- with unclassified non-DO errors on mixed-binding routes). `error_backfills`
+-- tracks a single bounded, PK-cursored post-cutover pass in
+-- `runErrorRetentionCron` (`ready_after` starts NULL at migration time and is
+-- armed to cutover observation + 1 hour only once the newly deployed Worker is
+-- executing scheduled triggers, so a failed or delayed deploy never consumes
+-- the grace period; once eligible, <= 500 rows are examined per invocation and
+-- the backfill stops permanently once `d
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        Ok(json!({ "models": list }))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a04a322e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e86b4b07` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

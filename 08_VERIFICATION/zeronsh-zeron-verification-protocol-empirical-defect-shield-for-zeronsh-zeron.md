@@ -4,22 +4,22 @@
 {
   "source_repository": "zeronsh/zeron",
   "source_url": "https://github.com/zeronsh/zeron",
-  "source_version": "3c858810",
+  "source_version": "ce699da6",
   "license": "MIT",
-  "timestamp": "2026-12-08T01:41:03.427Z",
+  "timestamp": "2026-12-09T11:33:43.314Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zeronsh-zeron",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zeronsh/zeron](https://github.com/zeronsh/zeron) (Revision: `3c858810`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T01:41:03.427Z`  
+> **Provenance**: Harvested from [zeronsh/zeron](https://github.com/zeronsh/zeron) (Revision: `ce699da6`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T11:33:43.314Z`  
 > **Learning ID**: `learn-github-zeronsh-zeron`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zeronsh/zeron` (Commit: `3c858810`)
+- **Target Repository**: `zeronsh/zeron` (Commit: `ce699da6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T01:41:00.960Z  
+> **Harvest Timestamp**: 2026-12-09T11:33:41.416Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3889 stars
+- **Stars / Engagement**: 3899 stars
 
 ---
 
@@ -1486,1703 +1486,1785 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f83adc17` (2026-12-07)
-**Commit Message**: fix(engine,preview,sync): harden shutdown, chat2 outbox/row cap, fff-search lifecycle, and WebRTC telemetry (#1704)
+### Incident Patch 1: `e86b4b07` (2026-12-09)
+**Commit Message**: fix(edge): harden DeviceRoom DO load, CF internal DO errors, and error fingerprinting (#1790)
 
-* fix(engine,preview,sync): harden shutdown, chat2 outbox/row cap, fff-search lifecycle, and WebRTC telemetry
+* fix(edge): harden DeviceRoom load, CF DO internal errors, and error fingerprinting
 
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+1. DeviceRoom & DO overload hardening (err_d218d14190dd8d0b):
+   - Match Cloudflare's account-level DO overload message ("too much load on
+     Durable Objects") in isOverloadedDurableObjectError even when `.overloaded`
+     is absent, and exclude all overload errors from transient retries.
+   - Cut hot-path DO storage & alarm writes in DeviceRoom with zero idle cost:
+     move `nudgeInflight` out of WebSocket hibernation attachments (eliminating
+     per-ack attachment writes and avoiding the 2KB attachment cap), cache
+     `owner`/`purged` in memory, skip unconditional `UPDATE pending_nudges` on
+     wake, index `(queued_at, chat_id)`, coalesce nudge retry `setAlarm` calls
+     behind an epoch-fenced chain, cancel alarms when drained or when the last
+     host disconnects/purges, and stop scheduling spurious 5s alarms for legacy
+     hosts when all nudges were already delivered and acknowledged.
+   - Ensure remaining DO boundaries (Cloud `plan-usage`, Vault runner GitHub
+     `CLOUD_ACCOUNTS` lookups, 
 
-* fix(review): address all 5 concurrency and checkpoint-routing findings from PR #1704 review
-
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
-
-* fix(review): preserve checkpoint obligations across relay retirement/retries and claim rescan cooldown atomically
-
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
-
-* fix(review): share checkpoint-obligation retry helper, bound SQLite retry deadline, gate mux::local on task registry, and serialize rescan submission
-
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
-
-* fix(review): recheck SQLite retry deadline after lock, serialize preview started state, and track throttled rescan watermark
-
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
-
-* fix(review): persist multi-chunk chat2 commits atomically before publishing a
-
-**File**: `apps/zeron/src/crash.rs` (modified, +19/-0)
+**File**: `edge/migrations/0011_reclassify_cf_do_internal_warnings.sql` (added, +80/-0)
 ```diff
-@@ -140,6 +140,9 @@ pub fn install_panic_hook() {
- }
- 
- fn on_tracing_error(record: &ErrorLogRecord<'_>) {
-+    if !zeron_cli::should_capture_error_log(record.target) {
-+        return;
-+    }
-     if IN_PANIC_HOOK.with(Cell::get) {
-         return;
-     }
-@@ -604,4 +607,20 @@ mod tests {
-             "https://edge-staging.zeron.sh"
-         );
-     }
+@@ -0,0 +1,80 @@
++-- Reclassify existing Edge Durable Object opaque Cloudflare internal error
++-- issues (`Error: internal error; reference = <ref>`) from `error` to `warning`
++-- for strictly DO-only routes (excluding Vault service bindings and
++-- mixed-binding routes such as `/auth/me*`, `/auth/orgs*`, `/cards/:username`,
++-- `/c/:username*`, and `/@:username*` that also call R2, Cache API, WorkOS,
++-- Browser Rendering, or D1). Historical `error_events` rows remain unchanged.
++--
++-- Rollout note: `edge/scripts/card-assets.mjs` applies pending D1 migrations
++-- before `wrangler deploy`. Post-deploy classified DO errors use the distinct
++-- `CloudflareInternalDurableObjectError` message prefix (so they never collide
++-- with unclassified non-DO errors on mixed-binding routes). `error_backfills`
++-- tracks a single bounded, PK-cursored post-cutover pass in
++-- `runErrorRetentionCron` (`ready_after` starts NULL at migration time and is
++-- armed to cutover observation + 1 hour only once the newly deployed Worker is
++-- executing scheduled triggers, so a failed or delayed deploy never consumes
++-- the grace period; once eligible, <= 500 rows are examined per invocation and
++-- the backfill stops permanently once `done_at` is set) so any pure-DO issue
++-- recorded by an older Worker during the deploy window is repaired
++-- automatically with zero recurring scan cost afterward.
++CREATE TABLE IF NOT EXISTS error_backfills (
++  name TEXT PRIMARY KEY,
++  cursor_id TEXT NOT NULL DEFAULT '',
++  ready_after INTEGER,
++  done_at INTEGER
++);
 +
-+    #[test]
-+    fn filters_webrtc_ice_probe_errors_while_keeping_engine_errors() {
-+        assert!(!zeron_cli::should_capture_error_log(
-+            "webrtc::peer_connection::driver"
-+        ));
-+        assert!(!zeron_cli::should_capture_error_log(
-+            "webrtc::peer_connection::transports::stun_gatherer"
-+        ));
-+        assert!(!zeron_cli::should_capture_error_log(
-+            "rtc_sctp::association"
-+        ));
-+        assert!(zeron_cli::should_capture_error_log(
-+            "zeron_engine::doc_host"
-+        ));
-+    }
- }
-```
-
-**File**: `crates/cli/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ pub use env::{
- };
- pub use logging::{
-     ErrorLogRecord, RotatingLog, init_logging, long_running_setup, open_log_file,
--    set_error_log_sink,
-+    set_error_log_sink, should_capture_error_log,
- };
- 
- #[derive(Parser)]
-```
-
-**File**: `crates/cli/src/logging.rs` (modified, +219/-24)
-```diff
-@@ -38,8 +38,13 @@ pub fn set_error_log_sink(sink: ErrorLogSink) {
- struct ErrorCaptureLayer;
- 
- struct ErrorFieldVisitor {
-+    is_log: bool,
-     message: String,
-     extra: String,
-+    log_target: Option<String>,
-+    log_module_path: Option<String>,
-+    log_file: Option<String>,
-+    log_line: Option<u32>,
- }
- 
- impl ErrorFieldVisitor {
-@@ -56,10 +61,28 @@ impl ErrorFieldVisitor {
- }
- 
- impl tracing::field::Visit for ErrorFieldVisitor {
-+    fn record_u64(&mut self, field: &tracing::field::Field, value: u64) {
-+        if self.is_log && field.name() == "log.line" {
-+            self.log_line = u32::try_from(value).ok();
-+        } else {
-+            self.push_extra(field.name(), format_args!("{value}"));
-+        }
-+    }
++INSERT INTO error_backfills (name, cursor_id, ready_after, done_at)
++VALUES ('cf_do_internal_warnings_v1', '', NULL, NULL)
++ON CONFLICT(name) DO NOTHING;
 +
-     fn record_debug(&mut self, field: &tracing::field::Field, value: &dyn std::fmt::Debug) {
-         if field.name() == "message" {
-             use std::fmt::Write as _;
-             let _ = write!(self.message, "{value:?}");
-+        } else if self.is_log && matches!(field.name(), "log.target" | "log.module_path" | "log.file" | "log.line") {
-+            let formatted = format!("{value:?}");
-+            let unquoted = formatted.trim_matches('"').to_string();
-+            match field.name() {
-+                "log.target" => self.log_target = Some(unquoted),
-+                "log.module_path" => self.log_module_path = Some(unquoted),
-+                "log.file" => self.log_file = Some(unquoted),
-+                "log.line" => self.log_line = unquoted.parse().ok(),
-+                _ => {}
-+            }
-         } else {
-             self.push_extra(field.name(), format_args!("{value:?}"));
-         }
-@@ -68,6 +91,12 @@ impl tracing::field::Visit for ErrorFieldVisitor {
-     fn record_str(&mut self, field: &tracing::field::Field, value: &str) {
-         if field.name() == "message" {
-             self.message.push_str(value);
-+        } else if self.is_log && field.name() == "log.target" {
-+            self.log_target = Some(value.to_string());
-+        } else if self.is_log && field.name() == "log.module_path" {
-+            self.log_module_path = Some(value.to_string());
-+        } else if self.is_log && field.name() == "log.file" {
-+            self.log_file = Some(value.to_string());
-         } else {
-             self.push_extra(field.name(), format_args!("{value}"));
-         }
-@@ -82,39 +111,82 @@ impl tracing::field::Visit for ErrorFieldVisitor {
-     }
- }
- 
-+fn matches_target_prefix(target: &str, prefix: &str) -> bool {
-+    target == prefix
-+        || target
-+            .strip_prefix(prefix)
-+            .is_some_and(|rest| rest.starts_with("::"))
-+}
-+
-+pub fn should_capture_error_log(target: &str) -> bool {
-+    if matches_target_prefix(target, "zeron_cli::logging") {
-+        return false;
-+    }
-+    if matches_target_prefix(target, "webrtc::peer_connection")
-+        || matches_target_prefix(target, "rtc::peer_connection")
-+        || matches_target_prefix(target, "rtc_ice")
-+        || matches_target_prefix(target, "rtc_sctp")
-+        || matches_target_prefix(target, "rtc_mdns")
-+        || matches_target_prefix(target, "rtc_dtls")
-+        || matches_target_prefix(target, "rtc_stun")
-+        || matches_target_prefix(target, "rtc_turn")
-+    {
-+        return false;
-+    }
-+    true
-+}
-+
-+fn capture_error_event(event: &tracing::Event<'_>, sink: impl FnOnce(&ErrorLogRecord<'_>)) {
-+    let meta = event.metadata();
-+    if *meta.level() != tracing::Level::ERROR {
-+        return;
-+    }
-+    let is_log = meta.target() == "log";
-+    if !is_log && !should_capture_error_log(meta.target()) {
-+        return;
-+    }
-+    let mut visitor = ErrorFieldVisitor {
-+        is_log,
-+        message: String::new(),
-+        extra: String::new(),
-+        log_target: None,
-+        log_module_path: None,
-+        log_file: None,
-+        log_line: None,
-+    };
-+    event.record(&mut visitor);
-+    let target = visitor
-+        .log_target
-+        .as_deref()
-+        .or(visitor.log_module_path.as_deref())
-+        .unwrap_or_else(|| meta.target());
-+    if !should_capture_error_log(target) {
-+        return;
-+    }
-+    let combined = match (visitor.message.trim(), visitor.extra.trim()) {
-+        ("", "") => return,
-+        (msg, "") => msg.to_string(),
-+        ("", extra) => extra.to_string(),
-+        (msg, extra) => format!("{msg} ({extra})"),
-+    };
-+    sink(&ErrorLogRecord {
-+        target,
-+        file: visitor.log_file.as_deref().or_else(|| meta.file()),
-+        line: visitor.log_line.or_else(|| meta.line()),
-+        message: &combined,
-+    });
-+}
-+
- impl<S: tracing::Subscriber> tracing_subscriber::Layer<S> for ErrorCaptureLayer {
-     fn on_event(
-         &self,
-         event: &tracing::Event<'_>,
-         _ctx: tracing_subscriber::layer::Context<'_, S>,
-     ) {
--        let meta = event.metadata();
--        if *meta.level() != tracing::Level::ERROR {
--            return;
--        }
-         let Some(sink) = ERROR_LOG_SINK.get() else {
-            
-```
-
-**File**: `crates/client/src/live/urls.rs` (modified, +16/-0)
-```diff
-@@ -91,6 +91,22 @@ pub(crate) fn chat_checkpoint(edge: &str, chat_id: &str) -> String {
-     )
- }
- 
-+pub(crate) fn chat_checkpoint_upload_part(edge: &str, chat_id: &str) -> String {
-+    format!(
-+        "{}/chat2/{}/checkpoint-upload-part",
-+        edge.trim_end_matches('/'),
-+        encode(chat_id)
++UPDATE error_issues
++SET severity = 'warning'
++WHERE id IN (
++  SELECT id FROM (
++    SELECT
++      id,
++      substr(fingerprint, 19, length(fingerprint) - 59) AS loc
++    FROM error_issues
++    WHERE kind = 'worker_error'
++      AND source = 'edge'
++      AND severity = 'error'
++      AND length(fingerprint) > 59
++      AND substr(fingerprint, 1, 18) = 'worker_error|edge|'
++      AND substr(fingerprint, -41) = '|Error: internal error; reference = <ref>'
++  )
++  WHERE instr(loc, ' ') > 0
++    AND (
++      loc IN (
++        'GET /admin/users',
++        'GET /admin/organizations',
++        'GET /admin/badges',
++        'POST /admin/badges',
++        'POST /admin/badges/grant',
++        'POST /admin/badges/revoke',
++        'GET /username',
++        'GET /username/check',
++        'POST /stripe/webhook'
++      )
++      OR substr(loc, instr(loc, ' ') + 1) IN (
++        '/plugin-keys',
++        '/plugin-keys/:key',
++        '/onboarding',
++        '/tail/:id',
++        '/stats/:id',
++        '/diff/:id',
++        '/snapshot/:id',
++        '/append/:id',
++        '/cloud/:orgId'
++      )
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/chat2/:id/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/device/:id/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/device/cloud-:id/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/registry/:orgId/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/session/:id/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/workspace/:orgId/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/preview/:orgId/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/cloud/:orgId/*'
++      OR substr(loc, instr(loc, ' ') + 1) GLOB '/runner/*'
 +    )
++);
+```
+
+**File**: `edge/src/auth-routes.ts` (modified, +10/-2)
+```diff
+@@ -1,7 +1,13 @@
+ import { bearerFromRequest, verifyToken } from "./auth";
+ import { forgetCard } from "./card-cache";
+ import type { Env } from "./env";
+-import { captureWorkerError, OverloadedDurableObjectError, purgeUserErrors, TransientDurableObjectError } from "./errors";
++import {
++  captureWorkerError,
++  CloudflareInternalDurableObjectError,
++  OverloadedDurableObjectError,
++  purgeUserErrors,
++  TransientDurableObjectError
++} from "./errors";
+ import { cleanImage } from "./image-check";
+ import { nameProblem, orgNameProblem } from "./names";
+ import { MAX_LIVE_STEP_UPS, STEP_UP_TTL_MS, newStepUpToken, stepUpHash, stepUpRequired } from "./step-up";
+@@ -393,7 +399,9 @@ const putImage = async (
+             path: url.pathname,
+             host: url.hostname,
+             severity:
+-              rollbackErr instanceof TransientDurableObjectError || rollbackErr instanceof OverloadedDurableObjectError
++              rollbackErr instanceof TransientDurableObjectError ||
++              rollbackErr instanceof OverloadedDurableObjectError ||
++              rollbackErr instanceof CloudflareInternalDurableObjectError
+                 ? "warning"
+                 : "error"
+           })
+```
+
+**File**: `edge/src/cloud/routes.ts` (modified, +38/-2)
+```diff
+@@ -1,5 +1,13 @@
+ import type { Verified } from "../auth";
+ import type { Env } from "../env";
++import {
++  CloudflareInternalDurableObjectError,
++  isCloudflareInternalDurableObjectError,
++  isOverloadedDurableObjectError,
++  OverloadedDurableObjectError,
++  TransientDurableObjectError
++} from "../errors";
++import { callDurableObjectRpc } from "../forward";
+ import { json, jsonError, readJsonBody } from "../http";
+ import { isRunnerReach } from "../registry-runner";
+ import type { CloudResult, RepoInput } from "./cloud-account";
+@@ -97,6 +105,12 @@ const rpc = async <T>(run: () => Promise<CloudResult<T>>): Promise<Response> =>
+   try {
+     return reply(await run());
+   } catch (e) {
++    if (isOverloadedDurableObjectError(e)) {
++      throw new OverloadedDurableObjectError(e);
++    }
++    if (isCloudflareInternalDurableObjectError(e)) {
++      throw new CloudflareInternalDurableObjectError(e, { safeToRetry: false, afterRetry: false });
++    }
+     console.error("cloud rpc failed", String(e));
+     return jsonError(503, "unavailable", "Cloud is temporarily unavailable; try again.");
+   }
+@@ -133,6 +147,12 @@ export const handleBillingPublicRoute = async (
+     const result = await accountStub(env.CLOUD_ACCOUNTS, event.account.orgId, event.account.userId).applyBillingEvent(event);
+     return json({ received: true, applied: result.applied });
+   } catch (e) {
++    if (isOverloadedDurableObjectError(e)) {
++      throw new OverloadedDurableObjectError(e);
++    }
++    if (isCloudflareInternalDurableObjectError(e)) {
++      throw new CloudflareInternalDurableObjectError(e, { safeToRetry: false, afterRetry: false });
++    }
+     console.error("billing: applying a webhook failed", event.eventId, String(e));
+     return jsonError(503, "unavailable", "Try again.");
+   }
+@@ -367,15 +387,31 @@ export const handleCloudRoute = async (
+     if (!ns) return json({ models: cloudModels({}), catalogs: {} });
+     let published: PublishedCatalogs = { latest: {}, byAccount: {} };
+     try {
+-      published = await accountStub(ns, orgId, auth.userId).publishedModels(caller);
++      published = await callDurableObjectRpc(
++        () => accountStub(ns, orgId, auth.userId),
++        (s) => s.publishedModels(caller),
++        { safeToRetry: true }
++      );
+     } catch (e) {
++      if (
++        e instanceof OverloadedDurableObjectError ||
++        e instanceof CloudflareInternalDurableObjectError ||
++        e instanceof TransientDurableObjectError
++      ) {
++        throw e;
++      }
+       console.error("cloud models: published catalogs unreadable", String(e));
+     }
+     return json({ models: cloudModels(published.latest), catalogs: accountCatalogs(published.byAccount) });
+   }
+   if (rest.length === 1 && rest[0] === "plan-usage" && request.method === "GET") {
+     if (!ns) return json({ usage: {} });
+-    return json({ usage: await accountStub(ns, orgId, auth.userId).reportedUsage(caller) });
++    const usage = await callDurableObjectRpc(
++      () => accountStub(ns, orgId, auth.userId),
++      (s) => s.reportedUsage(caller),
++      { safeToRetry: true }
++    );
++    return json({ usage });
+   }
+   if (rest.length === 1 && rest[0] === "models" && request.method === "POST") {
+     if (!ns) return unavailable();
+```
+
+**File**: `edge/src/device-link.ts` (modified, +2/-1)
+```diff
+@@ -49,14 +49,15 @@ export const dialDeviceRoom = async (
+ ): Promise<Response> => {
+   const role = url.searchParams.get("role") === "host" ? "host" : "client";
+   const connId = url.searchParams.get("connId") ?? crypto.randomUUID();
++  const nudgeAck = role === "host" && url.searchParams.get("nudgeAck") === "1" ? "&nudgeAck=1" : "";
+   const caller = role === "client" ? await callerDevice(env, auth, url, deviceId, connId) : undefined;
+   return forward(
+     env.DEVICE_ROOMS,
+     `d2/${deviceId}`,
+     request,
+     auth,
+     "/ws",
+-    `?role=${role}&connId=${encodeURIComponent(connId)}`,
++    `?role=${role}&connId=${encodeURIComponent(connId)}${nudgeAck}`,
+     undefined,
+     caller,
+     runnerEpoch
+```
+
+**File**: `edge/src/device-nudges.ts` (modified, +54/-14)
+```diff
+@@ -1,36 +1,76 @@
+ export const NUDGE_PAGE = 64;
+ export const NUDGE_CAP = 4096;
+-export type PendingNudge = { chat_id: string; token: string };
++export type PendingNudge = { chat_id: string; token: string; queued_at?: number };
+ 
+ export function ensureNudges(sql: SqlStorage): void {
+-  sql.exec("CREATE TABLE IF NOT EXISTS pending_nudges (chat_id TEXT PRIMARY KEY, queued_at INTEGER NOT NULL)");
++  sql.exec(
++    "CREATE TABLE IF NOT EXISTS pending_nudges (chat_id TEXT PRIMARY KEY, queued_at INTEGER NOT NULL, token TEXT NOT NULL DEFAULT '')"
++  );
+   const columns = [...sql.exec("PRAGMA table_info(pending_nudges)")];
+   if (!columns.some((c) => c.name === "token")) {
+     sql.exec("ALTER TABLE pending_nudges ADD COLUMN token TEXT NOT NULL DEFAULT ''");
++    sql.exec("UPDATE pending_nudges SET token=lower(hex(randomblob(16))) WHERE token=''");
+   }
+-  sql.exec("UPDATE pending_nudges SET token=lower(hex(randomblob(16))) WHERE token=''");
++  sql.exec("CREATE INDEX IF NOT EXISTS pending_nudges_order ON pending_nudges (queued_at, chat_id)");
+   sql.exec("CREATE TABLE IF NOT EXISTS nudge_reconcile (id INTEGER PRIMARY KEY CHECK(id=1), token TEXT NOT NULL)");
+ }
+ 
+-export function enqueueNudge(sql: SqlStorage, chatId: string): boolean {
++export function enqueueNudge(sql: SqlStorage, chatId: string, token = crypto.randomUUID()): boolean {
+   const exists = [...sql.exec("SELECT 1 FROM pending_nudges WHERE chat_id=?", chatId)].length > 0;
+-  const count = [...sql.exec("SELECT count(*) AS n FROM pending_nudges")][0].n as number;
+-  if (!exists && count >= NUDGE_CAP) {
+-    sql.exec("INSERT INTO nudge_reconcile VALUES (1,?) ON CONFLICT(id) DO UPDATE SET token=excluded.token", crypto.randomUUID());
+-    return false;
++  if (!exists) {
++    const count = [...sql.exec("SELECT count(*) AS n FROM pending_nudges")][0].n as number;
++    if (count >= NUDGE_CAP) {
++      sql.exec("INSERT INTO nudge_reconcile VALUES (1,?) ON CONFLICT(id) DO UPDATE SET token=excluded.token", token);
++      return false;
++    }
+   }
+-  sql.exec("INSERT INTO pending_nudges(chat_id,queued_at,token) VALUES (?,?,?) ON CONFLICT(chat_id) DO UPDATE SET queued_at=excluded.queued_at,token=excluded.token",
+-    chatId, Date.now(), crypto.randomUUID());
++  sql.exec(
++    "INSERT INTO pending_nudges(chat_id,queued_at,token) VALUES (?,?,?) ON CONFLICT(chat_id) DO UPDATE SET queued_at=excluded.queued_at,token=excluded.token",
++    chatId,
++    Date.now(),
++    token
++  );
+   return true;
+ }
+ 
+ export function pendingNudges(sql: SqlStorage): PendingNudge[] {
+   const reconcile = [...sql.exec("SELECT '*' AS chat_id,token FROM nudge_reconcile")];
+-  const rows = [...sql.exec("SELECT chat_id,token FROM pending_nudges ORDER BY queued_at,chat_id LIMIT ?", NUDGE_PAGE * 2)];
++  const rows = [
++    ...sql.exec("SELECT chat_id,token,queued_at FROM pending_nudges ORDER BY queued_at,chat_id LIMIT ?", NUDGE_PAGE * 2)
++  ];
+   return [...reconcile, ...rows] as PendingNudge[];
+ }
+ 
+-export function acknowledgeNudge(sql: SqlStorage, chatId: string, token: string): void {
+-  if (chatId === "*") sql.exec("DELETE FROM nudge_reconcile WHERE id=1 AND token=?", token);
+-  else sql.exec("DELETE FROM pending_nudges WHERE chat_id=? AND token=?", chatId, token);
++export function pendingNudgeForChat(sql: SqlStorage, chatId: string): PendingNudge | undefined {
++  const rows =
++    chatId === "*"
++      ? [...sql.exec("SELECT '*' AS chat_id,token FROM nudge_reconcile")]
++      : [...sql.exec("SELECT chat_id,token,queued_at FROM pending_nudges WHERE chat_id=?", chatId)];
++  return rows[0] as PendingNudge | undefined;
 +}
 +
-+pub(crate) fn chat_checkpoint_upload_commit(edge: &str, chat_id: &str) -> String {
-+    format!(
-+        "{}/chat2/{}/checkpoint-upload-commit",
-+        edge.trim_end_matches('/'),
-+        encode(chat_id)
++export function pendingTailNudgesAfter(
++  sql: SqlStorage,
++  queuedAt: number,
++  chatId: string,
++  limit: number
++): Array<{ chat_id: string; token: string; queued_at: number }> {
++  if (limit <= 0) return [];
++  return [
++    ...sql.exec(
++      "SELECT chat_id,token,queued_at FROM pending_nudges WHERE queued_at > ? OR (queued_at = ? AND chat_id > ?) ORDER BY queued_at,chat_id LIMIT ?",
++      queuedAt,
++      queuedAt,
++      chatId,
++      limit
 +    )
++  ] as Array<{ chat_id: string; token: string; queued_at: number }>;
 +}
 +
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub(crate) enum PullReader {
-     Stored,
++export function acknowledgeNudge(sql: SqlStorage, chatId: string, token: string): boolean {
++  const cursor =
++    chatId === "*"
++      ? sql.exec("DELETE FROM nudge_reconcile WHERE id=1 AND token=? RETURNING 1", token)
++      : sql.exec("DELETE FROM pending_nudges WHERE chat_id=? AND token=? RETURNING 1", chatId, token);
++  return [...cursor].length > 0;
+ }
 ```
 
-**File**: `crates/doc/src/parts.rs` (modified, +105/-19)
+**File**: `edge/src/device-room.ts` (modified, +622/-46)
 ```diff
-@@ -8,6 +8,27 @@ use zeron_proto::{
- use crate::constants::MSG_INLINE_MAX;
+@@ -1,8 +1,17 @@
+-import { ensureNudges, enqueueNudge, pendingNudges, acknowledgeNudge, NUDGE_PAGE } from "./device-nudges";
++import {
++  ensureNudges,
++  enqueueNudge,
++  pendingNudges,
++  pendingNudgeForChat,
++  pendingTailNudgesAfter,
++  acknowledgeNudge,
++  NUDGE_PAGE,
++  type PendingNudge
++} from "./device-nudges";
+ import { BytesReader, BytesWriter } from "loro-protocol";
+ import { createBlobStore, getJsonBlob, putJsonBlob, type BlobStore } from "./blobs";
+ import { AUTH_USER_HEADER, CALLER_DEVICE_HEADER, type Env } from "./env";
+-import { isPurged, PURGE_PATH, purgedResponse, wipeRoom } from "./room-purge";
++import { isPurged, PURGE_PATH, PURGED_CLOSE_CODE, purgedResponse, wipeRoom } from "./room-purge";
+ import { RUNNER_DROP_PATH, admittedRunner, applyDrop, parseDrop, revoked, runnerDroppedKey, type RunnerDrop } from "./runner-revocation";
  
- pub const TOOL_OUTPUT_SUMMARY_MAX: usize = 160;
-+pub const TOOL_CALL_FIELD_MAX_BYTES: usize = 16 * 1024;
-+pub const TOOL_TODO_MAX_ITEMS: usize = 200;
-+pub const TOOL_TODO_TEXT_MAX_BYTES: usize = 1024;
-+pub const ERROR_MESSAGE_MAX_BYTES: usize = 32 * 1024;
+ export interface DeviceFrameHeader {
+@@ -33,13 +42,15 @@ interface SocketState {
+   userId: string;
+   role: "host" | "client";
+   connId: string;
++  socketId?: string;
+   callerDevice?: string;
+   runner?: RunnerDrop;
+   joinedAt?: number;
+   nudgeAck?: boolean;
+-  nudgeInflight?: string[];
+ }
+ 
++const socketKey = (state: SocketState): string => state.socketId ?? state.connId;
 +
-+pub fn cap_utf8_bytes(text: &str, max_bytes: usize) -> String {
-+    if text.len() <= max_bytes {
-+        return text.to_owned();
-+    }
-+    let ellipsis = '…';
-+    let budget = max_bytes.saturating_sub(ellipsis.len_utf8());
-+    let mut end = budget.min(text.len());
-+    while end > 0 && !text.is_char_boundary(end) {
-+        end -= 1;
-+    }
-+    let mut out = text[..end].to_owned();
-+    if max_bytes >= ellipsis.len_utf8() {
-+        out.push(ellipsis);
-+    }
-+    out
-+}
+ const HOST_TAG = "host";
+ const clientTag = (connId: string) => `client:${connId}`;
  
- pub fn summarize_tool_output(text: &str) -> Option<String> {
-     let kept: Vec<&str> = text
-@@ -593,15 +614,15 @@ pub fn fold_event_into_parts(out: &mut Vec<MessagePart>, event: &AgentEvent) {
-             let id = format!("e{}", out.len());
-             out.push(MessagePart::Error {
-                 id,
--                message: message.clone(),
-+                message: cap_utf8_bytes(message, ERROR_MESSAGE_MAX_BYTES),
-             });
-         }
-         AgentEvent::Done { error, .. } => {
-             if let Some(message) = error {
-                 let id = format!("e{}", out.len());
-                 out.push(MessagePart::Error {
-                     id,
--                    message: message.clone(),
-+                    message: cap_utf8_bytes(message, ERROR_MESSAGE_MAX_BYTES),
-                 });
-             }
-         }
-@@ -707,8 +728,8 @@ pub fn sanitize_tool_call(call: &ToolCall) -> ToolCall {
-             None
-         };
-         return ToolCall::Mcp {
--            server,
--            tool,
-+            server: cap_utf8_bytes(&server, TOOL_CALL_FIELD_MAX_BYTES),
-+            tool: cap_utf8_bytes(&tool, TOOL_CALL_FIELD_MAX_BYTES),
-             input,
-         };
+@@ -49,11 +60,53 @@ const RELAY_KIND = " relay";
+ 
+ export const NUDGE_KIND = "nudge";
+ const NUDGE_ACK_KIND = "nudgeAck";
++const NUDGE_RETRY_MS = 5000;
++export const FRESH_NUDGE_RESERVE = 8;
++export const MAX_FAST_NUDGE_RETRIES = 6;
++export const NUDGE_SLOW_BACKOFF_BASE_MS = 30_000;
++export const NUDGE_MAX_BACKOFF_MS = 15 * 60_000;
++const MAX_STORED_NUDGE_RETRIES = 12;
++const NUDGE_RETRIES_META_KEY = "nudge_retries";
++const NUDGE_TAIL_CURSOR_META_KEY = "nudge_tail_cursor";
+ const CHAT_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+ 
++interface RetryTailCursor {
++  queuedAt: number;
++  chatId: string;
++}
++
++interface InflightNudge {
++  token: string;
++  sentAt: number;
++}
++
++const compareTailCursor = (a: RetryTailCursor, b: RetryTailCursor): number =>
++  a.queuedAt !== b.queuedAt ? a.queuedAt - b.queuedAt : a.chatId < b.chatId ? -1 : a.chatId > b.chatId ? 1 : 0;
++
++/** Retry interval for unacknowledged nudges: 5s for the first
++ * `MAX_FAST_NUDGE_RETRIES` attempts, then exponential backoff starting at 30s
++ * and capped at 15 minutes so a stalled host never sustains a hot 5s loop while
++ * durable wakes can still recover automatically once host admission recovers. */
++export const nudgeRetryDelayMs = (retries: number): number => {
++  if (retries < MAX_FAST_NUDGE_RETRIES) return NUDGE_RETRY_MS;
++  const step = Math.min(retries - MAX_FAST_NUDGE_RETRIES, 6);
++  return Math.min(NUDGE_SLOW_BACKOFF_BASE_MS * 2 ** step, NUDGE_MAX_BACKOFF_MS);
++};
++
+ export class DeviceRoom implements DurableObject {
+   private readonly ctx: DurableObjectState;
+   private readonly blobs: BlobStore;
++  private readonly nudgeInflight = new Map<string, Map<string, InflightNudge>>();
++  private readonly hostLastSeenAt = new Map<string, number>();
++  private currentHostSocketId?: string;
++  private owner?: string | null;
++  private purged?: boolean;
++  private purgeFlight?: Promise<void>;
++  private alarmAt?: number | null;
++  private alarmEpoch = 0;
++  private alarmChain?: Promise<void>;
++  private nudgeRetries?: number;
++  private retryTailCursor?: RetryTailCursor | null;
+ 
+   constructor(ctx: DurableObjectState, env: Env) {
+     this.ctx = ctx;
+@@ -79,37 +132,279 @@ export class DeviceRoom implements DurableObject {
+     );
+   }
+ 
++  private checkPurged(): boolean {
++    if (this.purged === undefined) {
++      this.purged = isPurged(this.ctx.storage.sql);
++    }
++    return this.purged;
++  }
++
++  private getOwner(): string | undefined {
++    if (this.owner === undefined) {
++      this.owner = this.getMeta("owner") ?? null;
++    }
++    return this.owner ?? undefined;
++  }
++
++  private setOwner(userId: string): void {
++    this.setMeta("owner", userId);
++    this.owner = userId;
++  }
++
++  private enqueueAlarmOp(
++    target: number | null,
++    opts?: { preserveEarlier?: boolean; propagateError?: boolean }
++  ): Promise<void> {
++    if (this.purged || this.purgeFlight) return Promise.resolve();
++    const epoch = ++this.alarmEpoch;
++    const preserveEarlier = Boolean(opts?.preserveEarlier);
++    const propagateError = Boolean(opts?.propagateError);
++    // On a cold room (`this.alarmAt === undefined`), leave `this.alarmAt`
++    // undefined until `run()` reads `storage.getAlarm()` inside the serialized
++    // chain so concurrent callers cannot mistake an unverified optimistic
++    // deadline for a known persisted alarm.
++    if (target === null || !preserveEarlier || this.alarmAt !== undefined) {
++      this.alarmAt = target;
++    }
++    let opErr: unknown;
++    const run = async (): Promise<void> => {
++      if (this.alarmEpoch !== epoch || this.purged || this.purgeFlight) return;
++      try {
++        if (target === null) {
++          aw
+```
+
+**File**: `edge/src/errors.test.ts` (modified, +563/-1)
+```diff
+@@ -1,18 +1,26 @@
++import { readFileSync } from "node:fs";
++import { dirname, join } from "node:path";
++import { fileURLToPath } from "node:url";
+ import { describe, expect, it } from "vitest";
+ import { isAdminAllowed, isSuperadmin, signCookiePayload, verifyCookiePayload } from "./admin-auth";
+ import {
+   buildFtsQuery,
++  CloudflareInternalDurableObjectError,
+   computeFingerprint,
++  isCloudflareInternalDurableObjectError,
+   isOverloadedDurableObjectError,
++  isPureDurableObjectOpaqueIssue,
+   isTransientDurableObjectError,
++  normalizeEvent,
+   normalizeLocationForFingerprint,
+   normalizeMessageForFingerprint,
+   OverloadedDurableObjectError,
+   primaryLocationFromStack,
++  RECLASSIFY_CF_DO_INTERNAL_SQL,
+   scrubText,
+   TransientDurableObjectError
+ } from "./errors";
+-import { callDurableObjectRpc, forward } from "./forward";
++import { callDurableObjectRpc, fetchDurableObject, forward } from "./forward";
+ 
+ describe("error scrubbing & fingerprinting", () => {
+   it("scrubs home directory usernames and bearer/api tokens", () => {
+@@ -42,9 +50,79 @@ describe("error scrubbing & fingerprinting", () => {
+ 
+     const refA = normalizeMessageForFingerprint("Error: internal error; reference = 9f8e7d6c5b4a3210");
+     const refB = normalizeMessageForFingerprint("Error: internal error; reference = 1122334455667788");
++    const refBase36A = normalizeMessageForFingerprint("Error: internal error; reference = 5gv4ugs0g21fothdr04lt3ll");
++    const refBase36B = normalizeMessageForFingerprint("Error: internal error; reference = lur0uquc26t47jp96fnqec4j");
++    const refBase36C = normalizeMessageForFingerprint("Error: internal error; reference = fsm4902qo7ine53f5pq3kg4t");
+     expect(refA).toBe(refB);
++    expect(refA).toBe(refBase36A);
++    expect(refA).toBe(refBase36B);
++    expect(refA).toBe(refBase36C);
+     expect(refA).toBe("Error: internal error; reference = <ref>");
+ 
++    // Subagent composite chat IDs (<uuid>--sub--<toolCallId>) collapse with root UUIDs in messages:
++    const subA = normalizeMessageForFingerprint(
++      "chat2: durable outbox write failed (chat=c0efd061-f914-4c73-a10d-fcdda477f1d5--sub--toolu_01VrpPLgNfXkppgphT1Q3Ffp, err=sqlite: database is locked)"
++    );
++    const subB = normalizeMessageForFingerprint(
++      "chat2: durable outbox write failed (chat=b28c8740-aa09-48c1-b506-3a602cc3bdda--sub--toolu_012NRN7xLg97Kj9CYMRNGbm6, err=sqlite: database is locked)"
++    );
++    const subRoot = normalizeMessageForFingerprint(
++      "chat2: durable outbox write failed (chat=4478a633-c924-478f-8629-17254dc659d6, err=sqlite: database is locked)"
++    );
++    expect(subA).toBe(subB);
++    expect(subA).toBe(subRoot);
++    expect(subA).toBe("chat2: durable outbox write failed (chat=<uuid>, err=sqlite: database is locked)");
++
++    // 64-pass layout oscillation node ID lists collapse into ONE issue while distinct causes remain separate:
++    const layoutA = normalizeMessageForFingerprint(
++      "layout allocation did not settle after 64 passes; check size-dependent view mutations (still moving: @163 @256 @298 @433 @441 @575 @859 @968); the layout stays as it is until something changes it"
++    );
++    const layoutB = normalizeMessageForFingerprint(
++      "layout allocation did not settle after 64 passes; check size-dependent view mutations (still moving: @340 @1765 @3855 @3869 @3876 @4574); the layout stays as it is until something changes it"
++    );
++    const layoutOther = normalizeMessageForFingerprint(
++      "layout allocation did not settle after 64 passes; check size-dependent view mutations (layout callbacks kept asking for more layout); the layout stays as it is until something changes it"
++    );
++    expect(layoutA).toBe(layoutB);
++    expect(layoutA).toBe(
++      "layout allocation did not settle after 64 passes; check size-dependent view mutations (still moving: <nodes>); the layout stays as it is until something changes it"
++    );
++    expect(layoutOther).not.toBe(layoutA);
++
++    // Malformed unterminated "(still moving: ..." diagnostic stays bounded in linear time (no ReDoS backtracking):
++    const malformedStillMoving = `layout allocation did not settle after 64 passes (still moving:${" ".repeat(3500)}@123 @456`;
++    const started = performance.now();
++    const malformedNorm = normalizeMessageForFingerprint(malformedStillMoving);
++    expect(performance.now() - started).toBeLessThan(100);
++    expect(malformedNorm).toContain("(still moving:");
++
++    // Plugin .loaded/<plugin>/<hex-hash>/ paths normalize across Unix and Windows (including all-digit hex hashes):
++    const pluginUnixA = normalizeMessageForFingerprint(
++      "/home/<redacted>/.zeron/plugins/.loaded/greenlight/9c46d4d7adcf05ba/init.luau: No such file or directory (os error 2)"
++    );
++    const pluginUnixB = normalizeMessageForFingerprint(
++      "/home/<redacted>/.zeron/plugins/.loaded/greenlight/1234567890123456/init.luau: No such file or directory (os error 2)"
++    );
++    const pluginOther = normalizeM
+```
+
+**File**: `edge/src/errors.ts` (modified, +457/-90)
+```diff
+@@ -126,14 +126,23 @@ export const scrubText = (input: string): string =>
+     .replace(/\b(sk_(?:live|test)_[A-Za-z0-9]{12,}|gh[pousr]_[A-Za-z0-9]{12,}|eyJ[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{10,})\b/g, "<redacted>");
+ 
+ const UUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
++const SUBAGENT_UUID_RE =
++  /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:--sub--[A-Za-z0-9_-]+)+/gi;
++const STILL_MOVING_NODES_RE = /\(still moving:[ \t]*@\d+(?:[ \t]+@\d+)*[ \t]*\)/gi;
++const LOADED_PLUGIN_HASH_RE =
++  /((?:^|[/\\])\.loaded[/\\][^/\\\s:"'`<>]+[/\\])[0-9a-f]{8,64}(?=[/\\:\s"'`<>)]|$)/gi;
+ 
+-/** Normalize volatile tokens (UUIDs, hex pointers, timestamps, Cloudflare
+- * reference ids, large ints, temp paths) so recurring instances of the same
+- * crash group into one issue. */
++/** Normalize volatile tokens (UUIDs, subagent chat IDs, hex pointers,
++ * timestamps, Cloudflare reference ids, plugin snapshot hashes, layout node
++ * lists, large ints, temp paths) so recurring instances of the same crash
++ * group into one issue. */
+ export const normalizeMessageForFingerprint = (message: string): string => {
+   const firstLine = message.split(/\r?\n/, 1)[0] ?? "";
+   return firstLine
+     .replace(/;\s*reference\s*=\s*[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*/gi, "; reference = <ref>")
++    .replace(STILL_MOVING_NODES_RE, "(still moving: <nodes>)")
++    .replace(LOADED_PLUGIN_HASH_RE, "$1<hash>")
++    .replace(SUBAGENT_UUID_RE, "<uuid>")
+     .replace(UUID_RE, "<uuid>")
+     .replace(/\b0x[0-9a-f]+\b/gi, "<hex>")
+     .replace(/\b\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?Z?\b/g, "<ts>")
+@@ -176,14 +185,15 @@ const ROUTE_PATTERNS: ReadonlyArray<readonly [RegExp, string]> = [
+  * errors on `/device/cloud-<uuid>/status`, `/preview/<orgId>/ws`, etc. group
+  * into a single issue per route template. */
+ export const normalizeRoutePathForFingerprint = (path: string): string => {
+-  const segments = path.split("/").filter(Boolean);
++  const clean = path.split(/[?#]/, 1)[0] ?? "";
++  const segments = clean.split("/").filter(Boolean);
+   const canonical = segments.length === 0 ? "/" : `/${segments.join("/")}`;
+   for (const [pattern, replacement] of ROUTE_PATTERNS) {
+     if (pattern.test(canonical)) {
+-      return canonical.replace(pattern, replacement).replace(UUID_RE, "<uuid>");
++      return canonical.replace(pattern, replacement).replace(SUBAGENT_UUID_RE, "<uuid>").replace(UUID_RE, "<uuid>");
      }
-@@ -720,28 +741,28 @@ pub fn sanitize_tool_call(call: &ToolCall) -> ToolCall {
-                 zeron_proto::delegation::ZeronCliInvocation::ToolCall { tool, .. } => {
-                     ToolCall::Mcp {
-                         server: "zeron".into(),
--                        tool,
-+                        tool: cap_utf8_bytes(&tool, TOOL_CALL_FIELD_MAX_BYTES),
-                         input: zeron_proto::delegation::badge(call),
-                     }
-                 }
-                 zeron_proto::delegation::ZeronCliInvocation::ToolOther { subcommand } => {
-                     ToolCall::Mcp {
-                         server: "zeron".into(),
--                        tool: format!("tool.{subcommand}"),
-+                        tool: cap_utf8_bytes(&format!("tool.{subcommand}"), TOOL_CALL_FIELD_MAX_BYTES),
-                         input: None,
-                     }
-                 }
-                 zeron_proto::delegation::ZeronCliInvocation::McpCall { server, tool } => {
-                     ToolCall::Mcp {
--                        server,
--                        tool,
-+                        server: cap_utf8_bytes(&server, TOOL_CALL_FIELD_MAX_BYTES),
-+                        tool: cap_utf8_bytes(&tool, TOOL_CALL_FIELD_MAX_BYTES),
-                         input: None,
-                     }
-                 }
-                 zeron_proto::delegation::ZeronCliInvocation::McpOther { subcommand } => {
-                     ToolCall::Mcp {
-                         server: "mcp".into(),
--                        tool: subcommand,
-+                        tool: cap_utf8_bytes(&subcommand, TOOL_CALL_FIELD_MAX_BYTES),
-                         input: None,
-                     }
-                 }
-@@ -750,35 +771,68 @@ pub fn sanitize_tool_call(call: &ToolCall) -> ToolCall {
-                 },
-             },
-             Some(zeron_proto::delegation::ZeronCliCommand::Embedded(invs)) => ToolCall::Exec {
--                command: zeron_proto::delegation::redact_zeron_cli_command(&invs),
-+                command: cap_utf8_bytes(
-+                    &zeron_proto::delegation::redact_zeron_cli_command(&invs),
-+                    TOOL_CALL_FIELD_MAX_BYTES,
-+                ),
-             },
-             None => ToolCall::Exec {
--                command: command.clone(),
-+                command: cap_utf8_bytes(command, TOOL_CALL_FIELD_MAX_BYTES),
-             },
-         },
-+        ToolCall::ReadFile { path } => ToolCall::ReadFile {
-+            path: cap_utf8_bytes(path, TOOL_CALL_FIELD_MAX_BYTES),
-+        },
-         ToolCall::WriteFile { path, .. } => ToolCall::WriteFile {
--            path: path.clone(),
-+            path: cap_utf8_bytes(path, TOOL_CALL_FIELD_MAX_BYTES),
-             content: None,
-         },
-         ToolCall::EditFile { path, .. } => ToolCall::EditFile {
--            path: path.clone(),
-+            path: cap_utf8_bytes(path, TOOL_CALL_FIELD_MAX_BYTES),
-             old_string: None,
-             ne
-```
-
-**File**: `crates/doc/src/rebuild.rs` (modified, +65/-1)
-```diff
-@@ -1,6 +1,7 @@
- use crate::SessionCommandStatus;
- use crate::parts::{
--    MessagePart, SidecarPayload, diff_stat, sanitize_tool_call, summarize_tool_output,
-+    COMMAND_TAIL_MAX_BYTES, ERROR_MESSAGE_MAX_BYTES, MessagePart, SidecarPayload, cap_utf8_bytes,
-+    diff_stat, sanitize_tool_call, summarize_tool_output,
+   }
+-  return canonical.replace(UUID_RE, "<uuid>");
++  return canonical.replace(SUBAGENT_UUID_RE, "<uuid>").replace(UUID_RE, "<uuid>");
  };
- use crate::schema::{DocError, SessionDoc};
  
-@@ -62,6 +63,12 @@ pub fn rebuild_thin_doc(source: &SessionDoc) -> Result<ThinRebuild, DocError> {
- }
+ /** Normalize a source frame or HTTP route location for issue fingerprinting. */
+@@ -194,14 +204,26 @@ export const normalizeLocationForFingerprint = (location: string): string => {
+   if (methodPath) {
+     return `${methodPath[1]!.toUpperCase()} ${normalizeRoutePathForFingerprint(methodPath[2]!)}`;
+   }
++  const loadedIdx = trimmed.search(/(?:^|[/\\])\.loaded[/\\]/i);
++  if (loadedIdx !== -1) {
++    const fromLoaded = trimmed.slice(loadedIdx).replace(/^[/\\]+/, "").replace(/\\/g, "/");
++    return fromLoaded
++      .replace(LOADED_PLUGIN_HASH_RE, "$1<hash>")
++      .replace(/:\d+:\d+$/, (m) => m.replace(/:\d+$/, ""))
++      .replace(SUBAGENT_UUID_RE, "<uuid>")
++      .replace(UUID_RE, "<uuid>")
++      .trim();
++  }
+   const looksLikeSourceFrame =
+-    /^.*\/(apps|crates|ui|edge)\//.test(trimmed) || /\.(?:rs|luau|[cm]?[jt]sx?):\d+(?::\d+)?$/.test(trimmed);
++    /^.*\/(apps|crates|ui|edge)\//.test(trimmed) ||
++    /\.(?:rs|luau|[cm]?[jt]sx?)(?::\d+(?::\d+)?)?$/.test(trimmed);
+   if (!looksLikeSourceFrame && /^\/\S*$/.test(trimmed)) {
+     return normalizeRoutePathForFingerprint(trimmed);
+   }
+   return trimmed
+     .replace(/^.*\/(apps|crates|ui|edge)\//, "$1/")
+     .replace(/:\d+:\d+$/, (m) => m.replace(/:\d+$/, ""))
++    .replace(SUBAGENT_UUID_RE, "<uuid>")
+     .replace(UUID_RE, "<uuid>")
+     .trim();
+ };
+@@ -212,7 +234,7 @@ export const normalizeLocationForFingerprint = (location: string): string => {
+  * only be consulted at a Durable Object call boundary (never as a blanket
+  * top-level router catch). */
+ export const isTransientDurableObjectError = (err: unknown): boolean => {
+-  if (err && typeof err === "object" && (err as { overloaded?: unknown }).overloaded === true) {
++  if (isOverloadedDurableObjectError(err)) {
+     return false;
+   }
+   const raw = err instanceof Error ? err.message : typeof err === "string" ? err : "";
+@@ -229,18 +251,32 @@ export const isTransientDurableObjectError = (err: unknown): boolean => {
+ };
  
- fn strip_part(chat_id: &str, part: &mut MessagePart) -> Option<SidecarPayload> {
-+    if let MessagePart::Error { message, .. } = part {
-+        if message.len() > ERROR_MESSAGE_MAX_BYTES {
-+            *message = cap_utf8_bytes(message, ERROR_MESSAGE_MAX_BYTES);
-+        }
-+        return None;
-+    }
-     let MessagePart::Tool {
-         id,
-         call,
-@@ -107,6 +114,7 @@ fn strip_part(chat_id: &str, part: &mut MessagePart) -> Option<SidecarPayload> {
-         *diff_stats = None;
-         return None;
-     }
-+    *call = sanitize_tool_call(call);
-     let mut payload = SidecarPayload {
-         part_id: id.clone(),
-         output: None,
-@@ -123,6 +131,10 @@ fn strip_part(chat_id: &str, part: &mut MessagePart) -> Option<SidecarPayload> {
-             *output_ref = Some(format!("{chat_id}/{id}"));
-             payload.output = Some(full);
-         }
-+    } else if let Some(existing) = output.as_deref()
-+        && existing.len() > COMMAND_TAIL_MAX_BYTES
-+    {
-+        *output = summarize_tool_output(existing);
-     }
-     if let Some(full) = diff.take() {
-         *diff_stats = Some(vec![diff_stat(&full)]);
-@@ -295,6 +307,58 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn rebuild_sanitizes_heavy_non_private_tool_calls() {
-+        let source = SessionDoc::init("chat-heavy").unwrap();
-+        source
-+            .push_message(&SessionMessageEntry {
-+                id: "m1".into(),
-+                role: MessageRole::Assistant,
-+                parts: vec![MessagePart::Tool {
-+                    id: "t1".into(),
-+                    call: ToolCall::WriteFile {
-+                        path: "/w/big.bin".into(),
-+                        content: Some("a".repeat(2 * 1024 * 1024)),
-+                    },
-+                    is_error: false,
-+                    resolved: true,
-+                    output: None,
-+                    diff: None,
-+                    output_ref: None,
-+                    output_bytes: None,
-+                    diff_ref: None,
-+                    diff_stats: None,
-+                    subagent_ref: None,
-+                    subagent_status: None,
-+                    subagent_tail: None,
-+                    preview_paths: Vec::new(),
-+                    exit_code: None,
-+                    output_truncated: false,
-+                    output_lines: None,
-+                    review: None,
-+                    chats: Vec::new(),
-+                    privacy_suppressed: false,
-+                    execution_key: None,
-+                }],
-+                created_at: 10,
-+                device_id: "dev-1".into(),
-+                status: Some(MessageStatus::Complete),
-+                continuation_of: None,
-+                duration_ms: None,
-+            })
-+            .unwrap();
-+        let rebuilt = rebuild_thin_doc(&source).unwrap();
-+        let entries = rebuilt.doc.read_entries().unwrap();
-+        assert!(matches!(
-+            &entries[0].parts[0],
-+            MessagePart::Tool {
-+                call: ToolCall::WriteFile { content: None, .. },
-+                ..
-+            }
-+        ));
-+        assert!(rebuilt.doc.export_snapshot().unwrap().len() < 4096);
-+    }
-+
-     #[test]
-     fn rebuild_sanitizes_wrapped_zeron_cli_calls_and_drops_their_output() {
-         let source = SessionDoc::init("chat-priv").unwrap();
-```
-
-**File**: `crates/doc/src/schema.rs` (modified, +4/-1)
-```diff
-@@ -1190,7 +1190,10 @@ impl SessionDoc {
-                 &parts,
-                 &MessagePart::Error {
-                     id: part_id.to_string(),
--                    message: message.to_string(),
-+                    message: crate::parts::cap_utf8_bytes(
-+                        message,
-+                        crate::parts::ERROR_MESSAGE_MAX_BYTES,
-+                    ),
-                 },
-             )?;
-             self.commit();
-```
-
-**File**: `crates/engine/src/chat2_checkpoint.rs` (modified, +194/-18)
-```diff
-@@ -15,6 +15,13 @@ pub(crate) enum CheckpointPost {
-     Failed(String),
- }
- 
-+fn acked_upload_id(body: &str, expected: &str) -> bool {
-+    serde_json::from_str::<serde_json::Value>(body)
-+        .ok()
-+        .and_then(|v| v.get("upload").and_then(|u| u.as_str()).map(|s| s == expected))
-+        .unwrap_or(false)
-+}
-+
- #[allow(clippy::too_many_arguments)]
- pub(crate) async fn post_chat2_checkpoint(
-     http: &reqwest::Client,
-@@ -30,7 +37,7 @@ pub(crate) async fn post_chat2_checkpoint(
-     let frontier = base64::engine::general_purpose::STANDARD.encode(frontier);
-     let send = |request: reqwest::RequestBuilder| async move {
-         match request.timeout(std::time::Duration::from_secs(300)).bearer_auth(bearer).send().await {
--            Ok(res) if res.status().is_success() => Ok(()),
-+            Ok(res) if res.status().is_success() => Ok(res.text().await.unwrap_or_default()),
-             Ok(res) => {
-                 let status = res.status().as_u16();
-                 Err(CheckpointPost::Rejected(status, res.text().await.unwrap_or_default()))
-@@ -41,15 +48,31 @@ pub(crate) async fn post_chat2_checkpoint(
-     let len = snapshot.len();
-     if chat2_checkpoint_parts(len) == 1 {
-         let url = format!("{base}/checkpoint?seqCovered={seq_covered}{commit_flags}");
--        return send(http.post(url).header("x-chat2-frontier", frontier).body(snapshot)).await;
-+        send(http.post(url).header("x-chat2-frontier", frontier).body(snapshot)).await?;
-+        return Ok(());
-     }
-+    let upload = uuid::Uuid::new_v4().to_string();
-     let snapshot = bytes::Bytes::from(snapshot);
-     for offset in (0..len).step_by(CHAT2_CHECKPOINT_PART_BYTES) {
-         let part = snapshot.slice(offset..(offset + CHAT2_CHECKPOINT_PART_BYTES).min(len));
--        send(http.post(format!("{base}/checkpoint-part?offset={offset}")).body(part)).await?;
-+        let body = send(
-+            http.post(format!(
-+                "{base}/checkpoint-upload-part?offset={offset}&upload={upload}"
-+            ))
-+            .body(part),
-+        )
-+        .await?;
-+        if !acked_upload_id(&body, &upload) {
-+            return Err(CheckpointPost::Failed(
-+                "edge did not acknowledge multipart upload id".into(),
-+            ));
-+        }
-     }
--    let url = format!("{base}/checkpoint?seqCovered={seq_covered}&staged={len}{commit_flags}");
--    send(http.post(url).header("x-chat2-frontier", frontier)).await
-+    let url = format!(
-+        "{base}/checkpoint-upload-commit?seqCovered={seq_covered}&staged={len}&upload={upload}{commit_flags}"
-+    );
-+    send(http.post(url).header("x-chat2-frontier", frontier)).await?;
-+    Ok(())
- }
- 
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-@@ -82,6 +105,43 @@ pub(crate) async fn post_heal_claim(
-     }
- }
- 
-+pub(crate) async fn fetch_chat2_checkpoint_frontier(
-+    http: &reqwest::Client,
-+    edge_url: &str,
-+    chat_id: &str,
-+    bearer: &str,
-+    after: u64,
-+) -> Option<Vec<u8>> {
-+    let url = format!(
-+        "{}/chat2/{}/rows?after={after}&relay=1",
-+        edge_url.trim_end_matches('/'),
-+        chat_id
-+    );
-+    let res = http
-+        .get(url)
-+        .timeout(std::time::Duration::from_secs(15))
-+        .bearer_auth(bearer)
-+        .send()
-+        .await
-+        .ok()?;
-+    if !res.status().is_success() {
-+        return None;
-+    }
-+    let body = res.bytes().await.ok()?;
-+    if body.len() < 4 {
-+        return None;
-+    }
-+    let len = u32::from_le_bytes([body[0], body[1], body[2], body[3]]) as usize;
-+    if 4 + len > body.len() {
-+        return None;
-+    }
-+    let frame = zeron_sync::chat_frames::decode(&body[4..4 + len])?;
-+    if frame.kind != zeron_sync::chat_frames::frame_type::STATE || frame.payload.is_empty() {
-+        return None;
-+    }
-+    Some(frame.payload)
-+}
-+
- #[cfg(test)]
- mod tests {
-     use super::*;
-@@ -94,7 +154,14 @@ mod tests {
- 
-     type Heard = Arc<Mutex<Vec<(String, Vec<u8>)>>>;
- 
--    async fn fake_edge(old: bool) -> (String, Heard) {
-+    #[derive(Clone, Copy)]
-+    enum EdgeMode {
-+        Current,
-+        NoParts,
-+        LegacySharedSlot,
-+    }
-+
-+    async fn fake_edge(mode: EdgeMode) -> (String, Heard) {
-         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-         let url = format!("http://{}", listener.local_addr().unwrap());
-         let heard: Heard = Arc::default();
-@@ -117,7 +184,9 @@ mod tests {
-                             }
-                         };
-                         let head = String::from_utf8_lossy(&buf[..head_end]).to_string();
--                        let target = head.split_whitespace().nth(1).unwrap_or_default().to_owned();
-+                        let mut first_line = head.split_whitespace();
-+                        let method = first_line.next().unwrap_or_default().to_owned();
-+                        let target = first_line.next().unwrap_or_default().to_owned();
-                         let len: usize = head
-                            
+ /** Tagged error thrown strictly at a Durable Object call boundary when a
+- * Cloudflare DO disconnect / deploy reset occurs. `safeToRetry` is true ONLY
+- * for operations with defined idempotent replay semantics (e.g. GET/HEAD),
+- * never for writes whose commit state is unknown. `afterRetry` is true when
+- * our own fresh-stub retry also failed (indicating a prolonged outage). */
++ * Cloudflar
 ```
 
 ---
 
-### Incident Patch 2: `d5a0eba1` (2026-12-07)
-**Commit Message**: Fix Claude subscription disappearing randomly on app startup (#1702)
+### Incident Patch 2: `6fcf8547` (2026-12-08)
+**Commit Message**: Fix ChatRoom DO overload and SQLite outbox lock starvation (#1780)
 
-* Fix Claude subscription disappearing randomly on app startup
-
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
-
-* Address PR review findings for startup discovery, Keychain targeting, and shell capture
+* Fix ChatRoom DO overload and SQLite outbox lock starvation
 
 Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
-* Harden Keychain store matching, single-probe descriptors, and inconclusive catalog preservation
+* Address sync review: separate ws/http backoff, atomic sync slot, and sleep-flush gate
 
 Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
-* Address remaining startup recovery, credential safety, and alias reload review findings
+* Drain incremental_vacuum pragma rows and fence pre-reset R2 backups
 
 Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
-* Verify Claude credential ownership, atomic create-new commit, recovery revision guard, EOF timeout cleanup, and Keychain rediscovery
+---------
 
+Co-authored-by: Wing <[REDACTED_EMAIL]>
 Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
-* Use create-only Keychain writes, recheck adoption eligibility on store change, carry revision in deferred recovery, and isolate inconclusive harness retries
-
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
-
-* Guard c
-
-**File**: `apps/zeron/src/bin/zeron-engine.rs` (modified, +4/-0)
+**File**: `crates/client/src/live/room.rs` (modified, +84/-24)
 ```diff
-@@ -3,6 +3,10 @@
- use zeron_cli::{Engines, Launch};
- 
- fn main() -> anyhow::Result<()> {
-+    #[cfg(target_os = "macos")]
-+    if std::env::args().nth(1).as_deref() == Some("--keychain-update-helper") {
-+        std::process::exit(zeron_engine::agent_accounts::run_keychain_update_helper());
-+    }
-     if let Some(result) = zeron_mcp::cli::try_fast_path() {
-         return result;
+@@ -1316,16 +1316,43 @@ impl ChatHttp {
+                 .await
+                 .map_err(http_err)?;
+             if !response.status().is_success() {
+-                return Err(SyncError::Protocol(format!(
+-                    "chat pull http {}",
+-                    response.status()
+-                )));
++                return Err(zeron_sync::http_status_error(
++                    "chat pull",
++                    response.status(),
++                    response.headers(),
++                ));
+             }
+             Ok(response.bytes().await.map_err(http_err)?.to_vec())
+         })
      }
-```
-
-**File**: `apps/zeron/src/main.rs` (modified, +4/-0)
-```diff
-@@ -1,6 +1,10 @@
- use zeron_cli::{Engines, Launch};
- 
- fn main() -> anyhow::Result<()> {
-+    #[cfg(target_os = "macos")]
-+    if std::env::args().nth(1).as_deref() == Some("--keychain-update-helper") {
-+        std::process::exit(zeron_engine::agent_accounts::run_keychain_update_helper());
-+    }
-     if std::env::args().nth(1).as_deref() == Some("--builtin-plugins-digest") {
-         println!("{}", zeron_engine::builtin_plugins_digest());
-         return Ok(());
-```
-
-**File**: `apps/zgx/src/agents.rs` (modified, +838/-79)
-```diff
-@@ -59,6 +59,7 @@ struct Agents {
-     update_status: RefCell<HashMap<String, Update>>,
-     target: RefCell<Option<String>>,
-     device_accounts: RefCell<BTreeMap<String, DeviceAccounts>>,
-+    switch_locks: RefCell<HashMap<String, std::sync::Arc<tokio::sync::Semaphore>>>,
-     device_shared: RefCell<Vec<Shared>>,
-     installing: RefCell<Vec<String>>,
-     logins: RefCell<HashMap<String, Login>>,
-@@ -70,7 +71,6 @@ struct Agents {
-     reset_keys: RefCell<HashMap<(String, String), String>>,
-     reset_generation: Cell<u64>,
-     changes: RefCell<HashMap<String, u64>>,
--    visits: Cell<u64>,
  }
  
- const RESET_SHOWN: Duration = Duration::from_secs(5 * 60);
-@@ -178,13 +178,18 @@ pub fn install(host: &ScriptHost) {
-         });
-         let weak = Rc::downgrade(&agents);
-         engine::get().on_connect(move |rpc| {
-+            let closed = rpc.is_closed();
-             engine::get().spawn(learn_icons());
-             let Some(agents) = weak.upgrade() else { return };
-             agents.watch_updates(rpc);
-+            if closed {
-+                return;
-+            }
-             if agents.wanted.get() {
-                 let agents = agents.clone();
-                 engine::get().spawn(async move { agents.load().await });
-             }
-+            agents.reload_watched_devices();
-         });
-     }
- 
-@@ -555,6 +560,7 @@ impl Agents {
-             update_status: RefCell::default(),
-             target: RefCell::default(),
-             device_accounts: RefCell::default(),
-+            switch_locks: RefCell::default(),
-             device_shared: RefCell::default(),
-             installing: RefCell::default(),
-             logins: RefCell::default(),
-@@ -566,7 +572,6 @@ impl Agents {
-             reset_keys: RefCell::default(),
-             reset_generation: Cell::new(0),
-             changes: RefCell::default(),
--            visits: Cell::new(0),
-         }
-     }
- 
-@@ -765,7 +770,6 @@ impl Agents {
-             return;
-         }
-         *self.target.borrow_mut() = target;
--        self.visits.set(self.visits.get() + 1);
-         let leaving: Vec<(Option<String>, String)> = self
-             .logins
-             .borrow()
-@@ -812,7 +816,10 @@ impl Agents {
-             self.publish();
-         }
-         match engine::get()
--            .call("ListHarnesses", self.addressed(json!({ "includeRegistry": true })))
-+            .call(
-+                "ListHarnesses",
-+                self.addressed(json!({ "includeRegistry": true, "refresh": true })),
-+            )
-             .await
-         {
-             Ok(Json::Array(list)) if self.loading.get() == run => {
-@@ -913,34 +920,55 @@ impl Agents {
- 
-     async fn load_accounts(&self, fresh_usage: bool) {
-         let params = self.addressed(json!({ "forceUsage": fresh_usage }));
--        let asked_of = self.target.borrow().clone();
--        let key = asked_of.clone().unwrap_or_default();
--        let (visit, change) = (self.visits.get(), self.change_of(&key));
-+        let key = self.target.borrow().clone().unwrap_or_default();
-+        let generation = self.start_device_load(&key);
-         match engine::get().call("ListAgentAccounts", params).await {
--            Ok(_) if *self.target.borrow() != asked_of || self.visits.get() != visit || self.change_of(&key) != change => {}
--            Ok(snapshot) => self.take_accounts(&snapshot),
-+            Ok(snapshot) => {
-+                self.keep_device_if_current(key, generation, &snapshot);
-+            }
-             Err(error) => eprintln!("zeron-zgx: agents: accounts unavailable: {error}"),
-         }
-     }
- 
--    fn take_accounts(&self, snapshot: &Json) {
-+    fn take_accounts_for(&self, key: String, snapshot: &Json) {
-+        self.changed(&key);
-+        self.invalidate_device_loads(&key);
-+        if self.target.borrow().as_deref().unwrap_or_default() == key {
-+            self.apply_accounts_snapshot(key, snapshot);
-+        } else {
-+            self.keep_device(key, snapshot);
-+        }
++async fn push_row_http<F, Fut>(url: &str, bytes: Vec<u8>, get_token: F) -> Result<String, SyncError>
++where
++    F: FnOnce() -> Fut,
++    Fut: std::future::Future<Output = Result<String, SyncError>>,
++{
++    let _permit = zeron_sync::budget::shared()
++        .http(zeron_sync::budget::Priority::Interactive)
++        .await?;
++    let token = get_token().await?;
++    let response = crate::auth::http()
++        .post(url)
++        .bearer_auth(token)
++        .body(bytes)
++        .send()
++        .await
++        .map_err(http_err)?;
++    if !response.status().is_success() {
++        return Err(zeron_sync::http_status_error(
++            "chat push",
++            response.status(),
++            response.headers(),
++        ));
 +    }
++    response.text().await.map_err(http_err)
++}
 +
-+    fn apply_accounts_snapshot(&self, key: String, snapshot: &Json) {
-+        let Some(accounts) = snapshot["accounts"].as_array() else { return };
-         let mut by: BTreeMap<String, Vec<Json>> = BTreeMap::new();
--        for account in snapshot["accounts"].as_array().into_iter().flatten() {
-+        for account in accounts {
-             if let Some(harness) = account["harness"].as_str() {
-                 by.entry(harness.into()).or_default().push(account.clone());
-             }
-         }
-         *self.accounts.borrow_mut() = by;
-         self.publish();
--        let key = self.target.borrow().clone().unwrap_or_default();
-         self.keep_device(key, snapshot);
+ impl ChatTransport for ChatHttp {
+     fn fetch_rows(&self, after: u64) -> BoxFuture<'static, Result<Vec<u8>, SyncError>> {
+         let reader = if self.relay { PullReader::Relay } else { PullReader::Stored };
+@@ -1348,26 +1375,9 @@ impl ChatTransport for ChatHttp {
+             urls::chat_push(&self.edge, &self.chat_id, &batch_id, &self.device_id),
+             urls::encode(&lock(&self.host))
+         );
+-        Box::pin(async move {
+-            let _permit = zeron_sync::budget::shared()
+-                .http(zeron_sync::budget::Priority::Interactive)
+-                .await?;
+-            let token = bearer.get().await?;
+-            let response = crate::auth::http()
+-                .post(url)
+-                .bearer_auth(token)
+-                .body(bytes)
+-                .send()
+-                .await
+-                .map_err(http_err)?;
+-            if !response.status().is_success() {
+-                return Err(SyncError::Protocol(format!(
+-                    "chat push http {}",
+-                    response.status()
+-                )));
+-            }
+-            response.text().await.map_err(http_err)
+-        })
++        Box::pin(
++            async move { push_row_http(&url, bytes, || async move { bearer.get().await }).await },
++        )
      }
- 
-+    fn displayed_device_accounts(device: &DeviceAccounts) -> Vec<Json> {
-+        let mut rows = device.accounts.clone();
-+        for pending in &device.pending_switches {
-+            if pending.base_version == device.rows_version {
-+                mark_switched(&mut rows, &pending.harness, &pending.account);
-+         
-```
-
-**File**: `apps/zgx/src/chat.rs` (modified, +1825/-78)
-```diff
-@@ -24,6 +24,12 @@ thread_local! {
-     static CHATS: Rc<Chats> = Rc::new(Chats::default());
  }
  
-+#[derive(Clone, Copy, Default)]
-+struct HarnessRevision {
-+    rev: u64,
-+    account_refresh: bool,
+@@ -3838,4 +3848,54 @@ mod tests {
+         assert_eq!(fetched, replacement);
+         assert_eq!(seen_ranges.lock().unwrap().as_slice(), &[None, None]);
+     }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn chat_http_push_maps_overloaded_503_and_429_retry_after_to_throttled() {
++        use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
++
++        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let addr = listener.local_addr().unwrap();
++        let server = tokio::spawn(async move {
++            let replies = [
++                "HTTP/1.1 503 Service Unavailable\r\ncontent-type: application/json\r\nretry-after: 5\r\ncontent-length: 22\r\nconnection: close\r\n\r\n{\"error\":\"overloaded\"}",
++                "HTTP/1.1 429 Too Many Requests\r\ncontent-type: application/json\r\nretry-after: 7\r\ncontent-length: 17\r\nconnection: close\r\n\r\n{\"error\":\"quota\"}",
++            ];
++            for reply in replies {
++                let (mut stream, _) = listener.accept().await.unwrap();
++                let mut buf = vec![0u8; 4096];
++                let _ = stream.read(&mut buf).await;
++                let _ = stream.write_all(reply.as_bytes()).await;
++                let _ = stream.shutdown().await;
++            }
++        });
++
++        let url = format!("http://{addr}/chat2/chat-overload/rows?batchId=b1&device=dev-1");
++        let err503 = push_row_http(&url, vec![1, 2, 3], || async {
++            Ok("test-token".to_owned())
++        })
++        .await
++        .unwrap_err();
++        assert!(matches!(
++            err503,
++            SyncError::Throttled {
++                retry_after: Some(d),
++                ..
++            } if d == Duration::from_secs(5)
++        ));
++
++        let err429 = push_row_http(&url, vec![4, 5, 6], || async {
++            Ok("test-token".to_owned())
++        })
++        .await
++        .unwrap_err();
++        assert!(matches!(
++            err429,
++            SyncError::Throttled {
++                retry_after: Some(d),
++                ..
++            } if d == Duration::from_secs(7)
++        ));
++
++        server.await.unwrap();
++    }
+ }
+```
+
+**File**: `crates/engine/src/chat2_host.rs` (modified, +10/-8)
+```diff
+@@ -542,10 +542,11 @@ impl EdgeChatTransport {
+                 .await
+                 .map_err(|e| SyncError::WebSocket(describe_http_error(e)))?;
+             if !res.status().is_success() {
+-                return Err(SyncError::Protocol(format!(
+-                    "chat pull http {}",
+-                    res.status()
+-                )));
++                return Err(zeron_sync::http_status_error(
++                    "chat pull",
++                    res.status(),
++                    res.headers(),
++                ));
+             }
+             let bytes = res
+                 .bytes()
+@@ -592,10 +593,11 @@ impl zeron_sync::chat_client::ChatTransport for EdgeChatTransport {
+                 .await
+                 .map_err(|e| SyncError::WebSocket(describe_http_error(e)))?;
+             if !res.status().is_success() {
+-                return Err(SyncError::Protocol(format!(
+-                    "chat push http {}",
+-                    res.status()
+-                )));
++                return Err(zeron_sync::http_status_error(
++                    "chat push",
++                    res.status(),
++                    res.headers(),
++                ));
+             }
+             res.text()
+                 .await
+```
+
+**File**: `crates/sync/src/chat_client.rs` (modified, +137/-19)
+```diff
+@@ -20,6 +20,9 @@ const OFFLINE_PARK_RECHECK: Duration = Duration::from_secs(30);
+ const PROBE_QUIET_DEFAULT: Duration = Duration::from_secs(900);
+ const CHECKPOINT_FETCH_DEADLINE: Duration = Duration::from_secs(300);
+ const QUOTA_RETRY: Duration = Duration::from_secs(5);
++const HTTP_THROTTLE_BASE: Duration = Duration::from_secs(5);
++const HTTP_THROTTLE_MIN: Duration = Duration::from_secs(1);
++const HTTP_THROTTLE_CAP: Duration = Duration::from_secs(60);
+ pub const MAX_PUSH_BYTES: usize = 1024 * 1024 - 4096;
+ 
+ #[derive(Clone, Copy, Debug)]
+@@ -174,6 +177,20 @@ impl BinConnector for WsBinConnector {
+             tracing::debug!("chat2 dial: connecting");
+             let ws = crate::dial::connect_ws(&url).await.map_err(|e| {
+                 crate::budget::shared().observe_error(&e);
++                if let tokio_tungstenite::tungstenite::Error::Http(resp) = &e {
++                    let code = resp.status().as_u16();
++                    if code == 429 || code == 503 {
++                        let retry_after = resp
++                            .headers()
++                            .get("retry-after")
++                            .and_then(|v| v.to_str().ok())
++                            .and_then(crate::types::parse_retry_after);
++                        return SyncError::Throttled {
++                            message: format!("ws http {code}"),
++                            retry_after,
++                        };
++                    }
++                }
+                 SyncError::WebSocket(e.to_string())
+             })?;
+             drop(dial_permit);
+@@ -480,6 +497,20 @@ pub struct ChatClient {
+     relay: Option<crate::chat_relay::RelayHandle>,
+ }
+ 
++#[derive(Default)]
++struct ThrottleBackoff {
++    until: Option<tokio::time::Instant>,
++    streak: u32,
++}
++
++struct SyncBusyGuard(Arc<std::sync::atomic::AtomicBool>);
++
++impl Drop for SyncBusyGuard {
++    fn drop(&mut self) {
++        self.0.store(false, std::sync::atomic::Ordering::Release);
++    }
 +}
 +
  #[derive(Default)]
- struct Chats {
-     held: RefCell<Vec<Json>>,
-@@ -33,8 +39,12 @@ struct Chats {
-     here: RefCell<Option<String>>,
-     harnesses: RefCell<Vec<Json>>,
-     models: RefCell<HashMap<String, Vec<Json>>>,
-+    harness_revisions: RefCell<HashMap<String, HarnessRevision>>,
-+    preserved_inconclusive: RefCell<std::collections::HashSet<String>>,
-     catalog: RefCell<Vec<Shared>>,
-     catalog_state: Cell<CatalogState>,
-+    catalog_turn: Cell<u64>,
-+    connect_turn: Cell<u64>,
-     views: RefCell<Vec<Weak<View>>>,
-     listening: RefCell<Vec<engine::lists::Listening>>,
-     held_watch: RefCell<Option<Watch>>,
-@@ -55,6 +65,11 @@ struct Chats {
-     ask_looks: RefCell<HashMap<String, Watch>>,
-     remote: RefCell<Option<Remote>>,
-     known_remotes: RefCell<HashMap<String, Remote>>,
-+    remote_generations: RefCell<HashMap<String, u64>>,
-+    remote_preserved_inconclusive: RefCell<std::collections::HashSet<String>>,
-+    remote_inconclusive_pending: Cell<bool>,
-+    remote_harness_revisions: RefCell<HashMap<String, u64>>,
-+    remote_probe_seq: Cell<u64>,
-     remote_turn: Cell<u64>,
-     remote_settled: Cell<u64>,
-     let_go: RefCell<Vec<LetGo>>,
-@@ -1026,7 +1041,10 @@ pub fn install(_cx: &mut WindowContext, host: &ScriptHost) {
-     let c = chats.clone();
-     host.action("chat.catalog", move |_| {
-         let c = c.clone();
--        engine::get().spawn(async move { c.load_catalog(true).await });
-+        engine::get().spawn(async move {
-+            let refresh = c.catalog_state.get() == CatalogState::Ready;
-+            c.load_catalog(refresh, refresh).await;
-+        });
-     });
-     let c = chats.clone();
-     host.action("chat.catalog_on", move |arg| {
-@@ -1186,8 +1204,6 @@ fn refs_value(found: &Json) -> Value {
- 
- impl Chats {
-     fn connected(self: &Rc<Self>, rpc: &Rpc) {
--        let me = self.clone();
--        engine::get().spawn(async move { me.look_ahead().await });
-         let mut listening = Vec::new();
-         let weak = Rc::downgrade(self);
-         listening.push(engine::lists::listen(rpc, "WatchSessions", move |frame| {
-@@ -1247,15 +1263,28 @@ impl Chats {
-             }
-         }));
-         *self.rpc.borrow_mut() = Some(rpc.clone());
-+        let conn_turn = self.advance_connect_turn();
-+        let turn = self.advance_catalog_turn();
-+        self.catalog_state.set(CatalogState::Looking);
-         self.ask_looks.borrow_mut().clear();
-+        let prefetch = self.clone();
-+        engine::get().spawn(async move { prefetch.look_ahead(conn_turn).await });
-         let me = self.clone();
-         let rpc = rpc.clone();
-         engine::get().spawn(async move {
-             if let Some(here) = engine::local_device(&rpc).await {
-+                if rpc.is_closed() || me.connect_turn.get() != conn_turn {
-+                    return;
-+                }
-                 *me.here.borrow_mut() = Some(here);
-             }
-+            if rpc.is_closed() || me.connect_turn.get() != conn_turn {
-+                return;
-+            }
-             me.reload_remote();
--            me.load_catalog(false).await;
-+            if me.catalog_turn.get() == turn {
-+                me.load_catalog_on(rpc, turn, false).await;
-+            }
-         });
-     }
- 
-@@ -1482,63 +1511,250 @@ impl Chats {
-         }
-     }
- 
--    async fn load_catalog(self: &Rc<Self>, again: bool) {
--        if self.catalog_state.get() == CatalogState::Loading {
-+    fn advance_connect_turn(&self) -> u64 {
-+        let conn = self.connect_turn.get().wrapping_add(1);
-+        self.connect_turn.set(conn);
-+        for state in self.harness_revisions.borrow_mut().values_mut() {
-+            state.rev = state.rev.wrapping_add(1);
-+            state.account_refresh = false;
-+        }
-+        self.preserved_inconclusive.borrow_mut().clear();
-+        self.remote_turn.set(self.remote_turn.get().wrapping_add(1));
-+        self.remote_harness_revisions.borrow_mut().clear();
-+        self.remote_preserved_inconclusive.borrow_mut().clear();
-+        self.remote_inconclusive_pending.set(false);
-+        conn
-+    }
-+
-+    fn advance_catalog_turn(&self) -> u64 {
-+        let turn = self.catalog_turn.get().wrapping_add(1);
-+        self.catalog_turn.set(turn);
-+        turn
-+    }
-+
-+    fn retain_harnesses(&self, keep_ids: &[String]) {
-+        self.models.borrow_mut().retain(|id, _| keep_ids.contains(id));
-+        for (id, state) in self.harness_revisions.borrow_mut().iter_mut() {
-+            if !keep_ids.contains(id) {
-+                state.rev = state.rev.wrapping_add(1);
-+                state.account_refresh = false;
-+            }
-+        }
-+    }
-+
-+    fn harness_revision_state(&self, id: &str) -> HarnessRevision {
-+        self.harness_revisions
-+            .borrow()
-+            .get(id)
-+            .cop
-```
-
-**File**: `crates/engine/src/agent_accounts/muse.rs` (modified, +1/-0)
-```diff
-@@ -344,6 +344,7 @@ impl AgentAccounts {
-             saved_at: now_ms(),
-             created_at: None,
-             store_key: None,
-+            credentials_verified: false,
-             source_fingerprint: None,
-         })?;
-         if self.muse_active().is_none() {
-```
-
-**File**: `crates/engine/src/agent_accounts/pins/tests.rs` (modified, +2/-0)
-```diff
-@@ -58,6 +58,7 @@ fn claude_slot(uuid: &str, email: &str, access: &str, expires_at: i64) -> Slot {
-         saved_at: now_ms(),
-         created_at: None,
-         store_key: None,
-+        credentials_verified: true,
-         source_fingerprint: None,
-     }
- }
-@@ -314,6 +315,7 @@ async fn a_pinned_muse_chat_runs_on_its_accounts_own_config_root() {
-         saved_at: now_ms(),
-         created_at: None,
-         store_key: None,
-+        credentials_verified: false,
-         source_fingerprint: None,
-     };
-     accounts.write_slot(&slot).unwrap();
-```
-
-**File**: `crates/engine/src/agent_accounts/provider_tests.rs` (modified, +3/-0)
-```diff
-@@ -453,6 +453,7 @@ async fn a_rejected_saved_grok_token_refreshes_once_against_its_issuer() {
-         saved_at: 1,
-         created_at: None,
-         store_key: detected.store_key,
-+        credentials_verified: false,
-         source_fingerprint: None,
-     };
-     accounts.write_slot(&slot).unwrap();
-@@ -530,6 +531,7 @@ async fn antigravity_usage_is_its_projects_limits_and_its_paid_plan() {
-         saved_at: 1,
-         created_at: None,
-         store_key: None,
-+        credentials_verified: false,
-         source_fingerprint: None,
-     };
-     let filed = slot(
-@@ -1811,6 +1813,7 @@ async fn keyed_logins_probe_the_vendor_behind_them() {
-         saved_at: 1,
-         created_at: None,
-         store_key: Some("github-copilot".into()),
-+        credentials_verified: false,
-         source_fingerprint: None,
-     };
-     let usage = accounts.keyed_usage(HarnessId::Pi, &copilot).await.unwrap();
-```
-
-**File**: `crates/engine/src/agent_accounts/stores.rs` (modified, +18/-2)
-```diff
-@@ -359,6 +359,7 @@ fn unresolved(store_key: &str, upstream: Upstream) -> Detected {
-         claude_config: None,
-         store_key: Some(store_key.to_string()),
-         identity_known: false,
-+        credentials_verified: false,
-     }
+ struct Flags {
+     connected: std::sync::atomic::AtomicBool,
+@@ -490,11 +521,56 @@ struct Flags {
+     dial_seq: std::sync::atomic::AtomicU64,
+     failed_dials: std::sync::atomic::AtomicU64,
+     failing_since: Mutex<Option<tokio::time::Instant>>,
++    ws_backoff: Mutex<ThrottleBackoff>,
++    http_backoff: Mutex<ThrottleBackoff>,
+     room_answer: std::sync::atomic::AtomicU8,
+     socketless: std::sync::atomic::AtomicBool,
+     room_relay_dirty: std::sync::atomic::AtomicBool,
  }
  
-@@ -809,7 +810,7 @@ impl AgentAccounts {
-         let fingerprint = format!("{store_key}:{}", hashed_key(&secret));
-         let cached = lock(&self.inner.identities).get(&fingerprint).cloned();
-         let (account_key, profile) = match cached {
--            Some(IdentityLookup::Known(key, profile)) => (key, profile),
-+            Some(IdentityLookup::Known(key, profile, _)) => (key, profile),
-             Some(IdentityLookup::Failed(at)) if at.elapsed() < IDENTITY_RETRY => return None,
-             _ => {
-                 let known = match upstream {
-@@ -821,7 +822,9 @@ impl AgentAccounts {
-                     Upstream::OpenAi => None,
-                 };
-                 let lookup = match &known {
--                    Some((key, profile)) => IdentityLookup::Known(key.clone(), profile.clone()),
-+                    Some((key, profile)) => {
-+                        IdentityLookup::Known(key.clone(), profile.clone(), None)
++fn note_throttle(backoff: &Mutex<ThrottleBackoff>, retry_after: Option<Duration>) -> Duration {
++    let mut state = lock(backoff);
++    let base = retry_after
++        .map(|d| d.clamp(HTTP_THROTTLE_MIN, HTTP_THROTTLE_CAP))
++        .unwrap_or(HTTP_THROTTLE_BASE);
++    let factor = 1u32.checked_shl(state.streak.min(4)).unwrap_or(u32::MAX);
++    let wait = base
++        .checked_mul(factor)
++        .unwrap_or(HTTP_THROTTLE_CAP)
++        .min(HTTP_THROTTLE_CAP);
++    state.streak = state.streak.saturating_add(1);
++    state.until = Some(tokio::time::Instant::now() + wait);
++    wait
++}
++
++fn clear_throttle(backoff: &Mutex<ThrottleBackoff>) {
++    let mut state = lock(backoff);
++    state.streak = 0;
++    state.until = None;
++}
++
++fn throttle_remaining(backoff: &Mutex<ThrottleBackoff>) -> Duration {
++    lock(backoff)
++        .until
++        .map(|until| until.saturating_duration_since(tokio::time::Instant::now()))
++        .unwrap_or(Duration::ZERO)
++}
++
++fn try_claim_offline_sync(
++    sync_busy: &Arc<std::sync::atomic::AtomicBool>,
++    flags: &Flags,
++) -> Option<SyncBusyGuard> {
++    use std::sync::atomic::Ordering::AcqRel;
++    if sync_busy.swap(true, AcqRel) {
++        return None;
++    }
++    let guard = SyncBusyGuard(sync_busy.clone());
++    if throttle_remaining(&flags.http_backoff) > Duration::ZERO {
++        return None;
++    }
++    Some(guard)
++}
++
+ const FALLBACK_AFTER_FAILED_DIALS: u64 = 3;
+ const FALLBACK_AFTER_FAILING_FOR: Duration = Duration::from_secs(30);
+ const QUEUE_HOLD_WHILE_DIALING: Duration = Duration::from_secs(5);
+@@ -1138,7 +1214,17 @@ impl Actor {
+                         let _ = ready.send(Err(err));
+                         return;
+                     }
+-                    tracing::warn!(error = %err, attempt, "chat2 dial failed; backing off");
++                    if let SyncError::Throttled { retry_after, .. } = &err {
++                        let wait = note_throttle(&self.flags.ws_backoff, *retry_after);
++                        tracing::warn!(
++                            error = %err,
++                            wait_ms = wait.as_millis() as u64,
++                            attempt,
++                            "chat2 dial throttled; backing off"
++                        );
++                    } else {
++                        tracing::warn!(error = %err, attempt, "chat2 dial failed; backing off");
 +                    }
-                     None => IdentityLookup::Failed(Instant::now()),
-                 };
-                 lock(&self.inner.identities).insert(fingerprint, lookup);
-@@ -836,6 +839,16 @@ impl AgentAccounts {
-         store_key: &str,
-         access_token: &str,
-     ) -> Option<(String, SlotProfile)> {
-+        self.anthropic_identity_with_org(store_key, access_token)
-+            .await
-+            .map(|(key, profile, _)| (key, profile))
+                     self.flags.failed_dials.fetch_add(1, std::sync::atomic::Orderin
+```
+
+**File**: `crates/sync/src/chat_client/tests.rs` (modified, +415/-0)
+```diff
+@@ -3768,3 +3768,418 @@ async fn take_undurable_on_teardown_waits_for_in_flight_rejection_handoff() {
+         client.shutdown().await;
+     }
+ }
++
++#[test]
++fn http_status_error_classifies_overload_and_rate_limit_with_retry_after() {
++    let mut headers = reqwest::header::HeaderMap::new();
++    headers.insert(reqwest::header::RETRY_AFTER, "5".parse().unwrap());
++    let err = crate::http_status_error(
++        "chat push",
++        reqwest::StatusCode::SERVICE_UNAVAILABLE,
++        &headers,
++    );
++    assert!(matches!(
++        err,
++        SyncError::Throttled {
++            retry_after: Some(d),
++            ..
++        } if d == Duration::from_secs(5)
++    ));
++
++    headers.insert(reqwest::header::RETRY_AFTER, " 12 ".parse().unwrap());
++    let rate = crate::http_status_error(
++        "chat push",
++        reqwest::StatusCode::TOO_MANY_REQUESTS,
++        &headers,
++    );
++    assert!(matches!(
++        rate,
++        SyncError::Throttled {
++            retry_after: Some(d),
++            ..
++        } if d == Duration::from_secs(12)
++    ));
++
++    let empty = reqwest::header::HeaderMap::new();
++    let no_header = crate::http_status_error(
++        "chat push",
++        reqwest::StatusCode::SERVICE_UNAVAILABLE,
++        &empty,
++    );
++    assert!(matches!(
++        no_header,
++        SyncError::Throttled {
++            retry_after: None,
++            ..
++        }
++    ));
++
++    let internal = crate::http_status_error(
++        "chat push",
++        reqwest::StatusCode::INTERNAL_SERVER_ERROR,
++        &headers,
++    );
++    assert!(matches!(internal, SyncError::Protocol(_)));
++}
++
++struct ThrottledPushTransport {
++    pushes: Arc<std::sync::atomic::AtomicUsize>,
++    pulls: Arc<std::sync::atomic::AtomicUsize>,
++    fail_times: usize,
++    retry_after: Option<Duration>,
++}
++
++impl ChatTransport for ThrottledPushTransport {
++    fn fetch_rows(&self, _after: u64) -> BoxFuture<'static, Result<Vec<u8>, SyncError>> {
++        self.pulls.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
++        Box::pin(async { Ok(Vec::new()) })
 +    }
 +
-+    pub(super) async fn anthropic_identity_with_org(
++    fn push(
 +        &self,
-+        store_key: &str,
-+        access_token: &str,
-+    ) -> Option<(String, SlotProfile, Option<String>)> {
-         let response = self
-             .inner
-             .http
-@@ -860,6 +873,7 @@ impl AgentAccounts {
-         let org = profile.get("organization").cloned().unwrap_or_default();
-         let email = str_field(account, "email_address")?;
-         let uuid = str_field(account, "uuid").unwrap_or_else(|| email.clone());
-+        let org_uuid = str_field(&org, "uuid");
-         Some((
-             format!("{store_key}:{uuid}"),
-             SlotProfile {
-@@ -875,6 +889,7 @@ impl AgentAccounts {
-                 .or_else(|| Some("Claude".to_string())),
-                 auth_kind: AgentAuthKind::Oauth,
-             },
-+            org_uuid,
-         ))
-     }
++        batch_id: String,
++        _bytes: Vec<u8>,
++    ) -> BoxFuture<'static, Result<String, SyncError>> {
++        let attempt = self
++            .pushes
++            .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
++        let fail = attempt < self.fail_times;
++        let retry_after = self.retry_after;
++        Box::pin(async move {
++            if fail {
++                Err(SyncError::Throttled {
++                    message: "chat push http 503 Service Unavailable".into(),
++                    retry_after,
++                })
++            } else {
++                Ok(serde_json::json!({ "batchId": batch_id, "seq": 1, "dup": false }).to_string())
++            }
++        })
++    }
++}
++
++struct SeededPushSink(Vec<(String, Vec<u8>)>);
++
++impl ChatDocSink for SeededPushSink {
++    fn pending_updates(&self) -> Result<Vec<(String, Vec<u8>)>, String> {
++        Ok(self.0.clone())
++    }
++    fn apply_row(&self, _bytes: &[u8], _cursor: u64) -> RowImportOutcome {
++        RowImportOutcome::Applied
++    }
++    fn apply_checkpoint(&self, _bytes: &[u8], _cursor: u64) -> Result<(), String> {
++        Ok(())
++    }
++    fn contains_frontier(&self, _frontier: &[u8]) -> bool {
++        true
++    }
++    fn advance_cursor(&self, _cursor: u64) {}
++}
++
++#[tokio::test(start_paused = true)]
++async fn throttled_http_push_backs_off_exponentially_respecting_retry_after_and_skips_pull() {
++    use std::sync::atomic::Ordering::SeqCst;
++
++    let sink = Arc::new(SeededPushSink(vec![("b1".into(), vec![1, 2, 3])]));
++    let (fetch, _) = fetcher(b"");
++    let pushes = Arc::new(std::sync::atomic::AtomicUsize::new(0));
++    let pulls = Arc::new(std::sync::atomic::AtomicUsize::new(0));
++    let transport = Arc::new(ThrottledPushTransport {
++        pushes: pushes.clone(),
++        pulls: pulls.clone(),
++        fail_times: 2,
++        retry_after: Some(Duration::from_secs(5)),
++    });
++    let client = ChatClient::connect_full(
++        connector(Vec::new()),
++        sink,
++        fetch,
++        "dev-a",
++        0,
++        ChatTuning::default(),
++        Some(transport),
++        None,
++    )
++    .await
++    .unwrap();
++
++    tokio::time::sleep(Duration::from_secs(4)).await;
++    assert_eq!(pushes.load(SeqCst), 1);
++    assert_eq!(pulls.load(SeqCst), 0);
++
++    tokio::time::sleep(Duration::from_secs(12)).await;
++    assert_eq!(pushes.load(SeqCst), 2);
++    assert_eq!(pulls.load(SeqCst), 0);
++
++    tokio::time::sleep(Duration::from_secs(24)).await;
++    assert_eq!(pushes.load(SeqCst), 3);
++    assert!(pulls.load(SeqCst) >= 1);
++    assert_eq!(client.stats().pending_pushes, 0);
++
++    client.shutdown().await;
++}
++
++struct ThrottledConnector {
++    dials: Arc<std::sync::atomic::AtomicUsize>,
++    retry_after: Option<Duration>,
++}
++
++impl BinConnector for ThrottledConnector {
++    fn connect(&self) -> BoxFuture<'static, Result<BinPipe, SyncError>>
+```
+
+**File**: `crates/sync/src/lib.rs` (modified, +3/-1)
+```diff
+@@ -23,4 +23,6 @@ pub use registry::{
+ };
+ pub use store::{DocsStore, PendingSidecarCorrection, StoreError};
+ pub use store_recovery::{Recovery as StoreRecovery, corruption_seen, marker_path as store_check_marker, request_check as request_store_check};
+-pub use types::{RoomStatsSnapshot, StaticUrl, SyncError, UrlProvider};
++pub use types::{
++    RoomStatsSnapshot, StaticUrl, SyncError, UrlProvider, http_status_error, parse_retry_after,
++};
+```
+
+**File**: `crates/sync/src/store.rs` (modified, +502/-63)
+```diff
+@@ -135,6 +135,9 @@ const VACUUM_MIN_FREE_BYTES: i64 = 32 * 1024 * 1024;
+ const VACUUM_MIN_FREE_DENOMINATOR: i64 = 4;
  
-@@ -986,6 +1001,7 @@ impl AgentAccounts {
-                     saved_at: 0,
-                     created_at: None,
-                     store_key: Some(provider.clone()),
-+                    credentials_verified: false,
-                     source_fingerprint: None,
-                 });
-             }
+ const MAINTENANCE_BUSY_TIMEOUT: Duration = Duration::from_millis(250);
++const MAINTENANCE_YIELD_BUSY_TIMEOUT: Duration = Duration::from_millis(50);
++const SLEEP_FLUSH_MAINTENANCE_WAIT: Duration = Duration::from_secs(5);
++const INCREMENTAL_VACUUM_PAGES: i64 = 256;
+ 
+ fn is_sqlite_busy(err: &rusqlite::Error) -> bool {
+     matches!(
+@@ -238,25 +241,38 @@ fn sqlite_busy_err() -> rusqlite::Error {
+ fn retry_locked_conn<T>(
+     mutex: &TimedMutex<Connection>,
+     deadline: Duration,
++    before_lock: impl Fn(),
++    after_lock_yield: impl Fn() -> bool,
++    busy_cap: impl Fn() -> Option<Duration>,
++    on_busy: impl Fn(),
+     op: &mut impl FnMut(&mut Connection) -> rusqlite::Result<T>,
+ ) -> Result<T, StoreError> {
+     let deadline_at = Instant::now() + deadline;
+     let mut backoff = BUSY_RETRY_INITIAL_BACKOFF;
+     let mut last_busy: Option<rusqlite::Error> = None;
++    let mut yielded = false;
+     loop {
++        before_lock();
+         let Some(mut conn) = mutex.try_lock_until(deadline_at) else {
+             return Err(last_busy.unwrap_or_else(sqlite_busy_err).into());
+         };
++        if !yielded && after_lock_yield() {
++            yielded = true;
++            drop(conn);
++            continue;
++        }
+         let remaining = deadline_at.saturating_duration_since(Instant::now());
+         if remaining.is_zero() {
+             return Err(last_busy.unwrap_or_else(sqlite_busy_err).into());
+         }
+-        let guard = BusyTimeoutRestore::bounded(&mut conn, remaining);
++        let attempt_cap = busy_cap().map_or(remaining, |cap| remaining.min(cap));
++        let guard = BusyTimeoutRestore::bounded(&mut conn, attempt_cap);
+         match op(guard.conn) {
+             Ok(value) => return Ok(value),
+             Err(err) if is_sqlite_busy(&err) => {
+                 drop(guard);
+                 drop(conn);
++                on_busy();
+                 let left = deadline_at.saturating_duration_since(Instant::now());
+                 if left <= backoff {
+                     return Err(err.into());
+@@ -279,13 +295,6 @@ struct BusyTimeoutRestore<'a> {
+ }
+ 
+ impl<'a> BusyTimeoutRestore<'a> {
+-    fn always(conn: &'a mut Connection) -> Self {
+-        Self {
+-            conn,
+-            restore_to: Some(STORE_BUSY_TIMEOUT),
+-        }
+-    }
+-
+     fn bounded(conn: &'a mut Connection, remaining: Duration) -> Self {
+         if remaining >= STORE_BUSY_TIMEOUT {
+             return Self {
+@@ -322,21 +331,86 @@ impl Drop for BusyTimeoutRestore<'_> {
+     }
+ }
+ 
+-struct OutboxWaiterGuard<'a>(&'a (Mutex<usize>, Condvar));
++struct OutboxGate {
++    waiters: usize,
++    sleep_flushes: usize,
++    maintenance: Option<rusqlite::InterruptHandle>,
++}
++
++struct OutboxWaiterGuard<'a>(&'a (Mutex<OutboxGate>, Condvar));
+ 
+ impl<'a> OutboxWaiterGuard<'a> {
+-    fn enter(gate: &'a (Mutex<usize>, Condvar)) -> Self {
+-        let mut count = gate.0.lock().unwrap_or_else(PoisonError::into_inner);
+-        *count += 1;
++    fn enter(gate: &'a (Mutex<OutboxGate>, Condvar)) -> Self {
++        let mut state = gate.0.lock().unwrap_or_else(PoisonError::into_inner);
++        state.waiters += 1;
++        if let Some(handle) = &state.maintenance {
++            handle.interrupt();
++        }
+         Self(gate)
+     }
+ }
+ 
+ impl Drop for OutboxWaiterGuard<'_> {
+     fn drop(&mut self) {
+-        let mut count = self.0.0.lock().unwrap_or_else(PoisonError::into_inner);
+-        *count = count.saturating_sub(1);
+-        if *count == 0 {
++        let mut state = self.0.0.lock().unwrap_or_else(PoisonError::into_inner);
++        state.waiters = state.waiters.saturating_sub(1);
++        if state.waiters == 0 {
++            self.0.1.notify_all();
++        }
++    }
++}
++
++struct MaintenanceGuard<'a>(&'a (Mutex<OutboxGate>, Condvar));
++
++impl<'a> MaintenanceGuard<'a> {
++    fn try_enter(gate: &'a (Mutex<OutboxGate>, Condvar), conn: &Connection) -> Option<Self> {
++        let mut state = gate.0.lock().unwrap_or_else(PoisonError::into_inner);
++        if state.waiters > 0 || state.sleep_flushes > 0 || state.maintenance.is_some() {
++            return None;
++        }
++        state.maintenance = Some(conn.get_interrupt_handle());
++        Some(Self(gate))
++    }
++}
++
++impl Drop for MaintenanceGuard<'_> {
++    fn drop(&mut self) {
++        let mut state = self.0.0.lock().unwrap_or_else(PoisonError::into_inner);
++        state.maintenance = None;
++        self.0.1.notify_all();
++    }
++}
++
++struct SleepFlushGuard<'a>(&'a (Mutex<OutboxGate>, Condvar));
++
++impl<'a> SleepFlushGuard<'a> {
++    fn enter(gate: &'a (Mutex<OutboxGate>, Condvar)) -> Self {
++        let mut state = gate.0.lock().unwrap_or_else(PoisonError::into_inner);
++        state.sleep_flushes += 1;
++        let deadline = Instant::now() + SLEEP_FLUSH_MAINTENANCE_WAIT;
++        while let Some(handle) = &state.maintenance {
++            handle.interrupt();
++  
+```
+
+**File**: `crates/sync/src/types.rs` (modified, +34/-0)
+```diff
+@@ -14,6 +14,11 @@ pub enum SyncError {
+     Auth(String),
+     #[error("temporarily unavailable: {0}")]
+     TemporarilyUnavailable(String),
++    #[error("throttled: {message}")]
++    Throttled {
++        message: String,
++        retry_after: Option<std::time::Duration>,
++    },
+     /// The server read the request and refused what it carries (HTTP 400
+     /// or 413): sending the same thing again gets the same answer. Holds
+     /// the response body.
+@@ -23,6 +28,35 @@ pub enum SyncError {
+     Closed,
+ }
+ 
++pub fn parse_retry_after(raw: &str) -> Option<std::time::Duration> {
++    raw.trim()
++        .parse::<u64>()
++        .ok()
++        .map(std::time::Duration::from_secs)
++}
++
++pub fn http_status_error(
++    label: &str,
++    status: reqwest::StatusCode,
++    headers: &reqwest::header::HeaderMap,
++) -> SyncError {
++    let message = format!("{label} http {status}");
++    if status == reqwest::StatusCode::TOO_MANY_REQUESTS
++        || status == reqwest::StatusCode::SERVICE_UNAVAILABLE
++    {
++        let retry_after = headers
++            .get(reqwest::header::RETRY_AFTER)
++            .and_then(|v| v.to_str().ok())
++            .and_then(parse_retry_after);
++        SyncError::Throttled {
++            message,
++            retry_after,
++        }
++    } else {
++        SyncError::Protocol(message)
++    }
++}
++
+ pub trait UrlProvider: Send + Sync + 'static {
+     fn url(&self) -> BoxFuture<'static, Result<String, SyncError>>;
+ }
+```
+
+**File**: `edge/src/auth-routes.ts` (modified, +5/-2)
+```diff
+@@ -1,7 +1,7 @@
+ import { bearerFromRequest, verifyToken } from "./auth";
+ import { forgetCard } from "./card-cache";
+ import type { Env } from "./env";
+-import { captureWorkerError, purgeUserErrors, TransientDurableObjectError } from "./errors";
++import { captureWorkerError, OverloadedDurableObjectError, purgeUserErrors, TransientDurableObjectError } from "./errors";
+ import { cleanImage } from "./image-check";
+ import { nameProblem, orgNameProblem } from "./names";
+ import { MAX_LIVE_STEP_UPS, STEP_UP_TTL_MS, newStepUpToken, stepUpHash, stepUpRequired } from "./step-up";
+@@ -392,7 +392,10 @@ const putImage = async (
+             method: request.method,
+             path: url.pathname,
+             host: url.hostname,
+-            severity: rollbackErr instanceof TransientDurableObjectError ? "warning" : "error"
++            severity:
++              rollbackErr instanceof TransientDurableObjectError || rollbackErr instanceof OverloadedDurableObjectError
++                ? "warning"
++                : "error"
+           })
+         );
+       }
 ```
 
 ---
 
-### Incident Patch 3: `f8c35513` (2026-12-07)
-**Commit Message**: fix: Windows UI/plugin paths, transcript turn_line scope, and edge DO error dedup (#1671)
+### Incident Patch 3: `2b7044f8` (2026-12-09)
+**Commit Message**: fix(zgx): resolve v0.3.27 Desktop Luau UI crashes and 64-pass layout oscillations (#1793)
 
-* fix: Windows UI/plugin paths, transcript turn_line scope, and edge DO error dedup
+* fix(zgx): resolve v0.3.27 Luau UI stability bugs (literal braces, userdata state, tooltips, file tree, layout oscillation)
 
-Fixes top issues triaged from admin.zeron.sh (0.3.23):
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
-1. Windows packaged UI resolution (err_a58eb8d0316356d1):
-   - Honor ZERON_INSTALLED_AT, canonicalized symlinks, and sibling ui/
-     when resolving bundled_ui() on Windows; match zeron.exe/engine/beta
-     case-insensitively in zeron-update.
-   - Never fall back to build-time CARGO_MANIFEST_DIR in packaged builds;
-     fail cleanly with a native Windows dialog when packaged UI files are
-     missing (e.g. standalone .exe or unextracted ZIP launch).
+* fix(zgx): normalize Dropdown MessageUd before search/keying and strengthen resize/fold regressions
 
-2. Windows plugin .loaded snapshot race after sign-in (err_d2c6c80c0e05a5e4):
-   - Discover packaged plugins-builtin/ beside the engine binary at startup
-     and seed snapshot Retention from existing .loaded/ snapshots for the
-     KEEP_PREVIOUS grace period so an engine restart after sign-in never
-     deletes active snapshots out from under a running desktop window
-     before SetBuiltinPlugins arrives.
-   - Preserve built-in off decisions during startup before SetBuiltinPlugins
-     and match Windows \.l
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
-**File**: `apps/zeron/src/bin/zeron-engine.rs` (modified, +4/-0)
+* fix(zgx): re-evaluate latched visibility chunks/runs on scroll or viewport change and test Transcript run virtualization
+
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+* fix(zgx): recheck latched chunks after resize during reset window and exclude detached FileTree nodes from drag exports
+
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+---------
+
+Co-authored-by: Wing <[REDACTED_EMAIL]>
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+**File**: `apps/zgx/tests/v0327_luau_stability.rs` (added, +220/-0)
 ```diff
-@@ -17,6 +17,10 @@ fn main() -> anyhow::Result<()> {
-             println!("{}", zeron_engine::build_id());
-             Ok(())
-         }
-+        Some("--builtin-plugins-digest") => {
-+            println!("{}", zeron_engine::builtin_plugins_digest());
-+            Ok(())
-+        }
-         None => zeron_app::background::run(),
-         Some(_) => match zeron_cli::run(zeron_update::current_version(), Engines::InProcess) {
-             Launch::Done(result) => result,
-```
-
-**File**: `apps/zeron/src/main.rs` (modified, +4/-0)
-```diff
-@@ -1,6 +1,10 @@
- use zeron_cli::{Engines, Launch};
- 
- fn main() -> anyhow::Result<()> {
-+    if std::env::args().nth(1).as_deref() == Some("--builtin-plugins-digest") {
-+        println!("{}", zeron_engine::builtin_plugins_digest());
-+        return Ok(());
-+    }
-     if std::env::args().nth(1).as_deref() == Some("mcp-proxy") {
-         return zeron_mcp::proxy::run();
-     }
-```
-
-**File**: `apps/zgx/src/engine/manager.rs` (modified, +55/-3)
-```diff
-@@ -150,8 +150,11 @@ impl Config {
-             }
-         }
-         let bin = var("ZERON_ZGX_ENGINE_BIN").map(|p| expand(&p, home)).or_else(|| {
--            let built = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/debug/zeron-engine");
--            built.exists().then_some(built)
-+            find_checkout_engine_in(
-+                &Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."),
-+                cfg!(debug_assertions),
-+                std::env::consts::EXE_SUFFIX,
-+            )
-         });
-         Ok(Self {
-             port,
-@@ -171,6 +174,19 @@ impl Config {
-     }
- }
- 
-+fn find_checkout_engine_in(repo_root: &Path, prefer_debug: bool, exe_suffix: &str) -> Option<PathBuf> {
-+    let filename = format!("zeron-engine{exe_suffix}");
-+    let profiles = if prefer_debug {
-+        ["debug", "release"]
-+    } else {
-+        ["release", "debug"]
-+    };
-+    profiles
-+        .into_iter()
-+        .map(|profile| repo_root.join("target").join(profile).join(&filename))
-+        .find(|built| built.exists())
+@@ -0,0 +1,220 @@
++use std::path::PathBuf;
++
++use zgx_script::{ScriptHost, Value, testing::TestApp};
++
++fn ui_dir() -> PathBuf {
++    std::env::var_os("ZERON_ZGX_TEST_UI")
++        .map(PathBuf::from)
++        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("ui"))
 +}
 +
- fn expand(path: &str, home: &Path) -> PathBuf {
-     match path.strip_prefix("~/") {
-         Some(rest) => home.join(rest),
-@@ -280,7 +296,17 @@ fn spawn(config: &Config, bin: &Path) -> std::io::Result<()> {
-         .env_remove("ZERON_ORIGIN")
-         .env_remove("ZERON_EDGE_TOKEN")
-         .env_remove("ZERON_IPC_TOKEN")
--        .env_remove("ZERON_IPC_TOKEN_FILE")
-+        .env_remove("ZERON_IPC_TOKEN_FILE");
-+    // Unpackaged non-beta checkout builds (both debug and `--release`) opt the
-+    // spawned development engine into checkout built-in plugin registration so
-+    // `SetBuiltinPlugins { dev: true }` works across build profiles while
-+    // packaged beta builds stay strictly verified-only.
-+    if !BETA && crate::is_dev_builtin_root() {
-+        command.env("ZERON_DEV_BUILTIN_PLUGINS", "1");
-+    } else {
-+        command.env_remove("ZERON_DEV_BUILTIN_PLUGINS");
-+    }
-+    command
-         .stdin(std::process::Stdio::null())
-         .stdout(std::process::Stdio::null())
-         .stderr(std::process::Stdio::null());
-@@ -453,6 +479,32 @@ mod tests {
-         assert!(!Spawner::new().start_if_due(&never));
-     }
- 
-+    #[test]
-+    fn checkout_engine_discovery_uses_platform_exe_suffix_and_profile_preference() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let dbg_dir = dir.path().join("target/debug");
-+        let rel_dir = dir.path().join("target/release");
-+        std::fs::create_dir_all(&dbg_dir).unwrap();
-+        std::fs::create_dir_all(&rel_dir).unwrap();
-+
-+        // Windows `.exe` discovery in both debug and release profiles.
-+        let win_rel = rel_dir.join("zeron-engine.exe");
-+        std::fs::write(&win_rel, "").unwrap();
-+        assert_eq!(find_checkout_engine_in(dir.path(), true, ".exe"), Some(win_rel.clone()));
-+        assert_eq!(find_checkout_engine_in(dir.path(), false, ".exe"), Some(win_rel.clone()));
-+        assert_eq!(find_checkout_engine_in(dir.path(), true, ""), None);
-+
-+        let win_dbg = dbg_dir.join("zeron-engine.exe");
-+        std::fs::write(&win_dbg, "").unwrap();
-+        assert_eq!(find_checkout_engine_in(dir.path(), true, ".exe"), Some(win_dbg));
-+        assert_eq!(find_checkout_engine_in(dir.path(), false, ".exe"), Some(win_rel));
-+
-+        // Unix extensionless discovery.
-+        let unix_rel = rel_dir.join("zeron-engine");
-+        std::fs::write(&unix_rel, "").unwrap();
-+        assert_eq!(find_checkout_engine_in(dir.path(), false, ""), Some(unix_rel));
-+    }
-+
-     #[test]
-     fn home_relative_paths_expand() {
-         let home = Path::new("/Users/someone");
-```
-
-**File**: `apps/zgx/src/main.rs` (modified, +1018/-20)
-```diff
-@@ -178,13 +178,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
-     zeron_update::set_app_version(about::APP_VERSION);
-     #[cfg(feature = "beta")]
-     zeron_update::set_app_follows_channels();
-+    if is_verify_package_command(&argv) {
-+        return verify_packaged_resources();
-+    }
-+    // On Windows this app's engine is a whole Zeron `zeron.exe`, in this
-+    // version's folder (scripts/package-windows.ps1), which an older updater
-+    // may not have brought: bring it in first (src/windows_install.rs), then
-+    // cache the single verified version directory for both engine and UI,
-+    // skipping verification altogether for metadata-only CLI invocations.
-     #[cfg(all(windows, feature = "beta"))]
-     {
--        windows_install::complete_if_needed(&argv)?;
--        if let Some(dir) = std::env::current_exe().ok().as_deref().and_then(zeron_update::windows::install_directory) {
--            zeron_launch::set_full_app_engine(
--                zeron_update::windows::version_files(&dir, about::APP_VERSION).join("engine").join("zeron.exe"),
--            );
-+        let verified_version_dir = windows_install::complete_if_needed(&argv)?;
-+        if !is_metadata_cli_command(&argv) {
-+            cache_windows_verified_version_dir(verified_version_dir);
-+            if let Some(engine) = windows_engine_path() {
-+                zeron_launch::set_full_app_engine(engine);
-+            }
-         }
-     }
-     if cfg!(feature = "beta") || !dev_launch(&argv[1..]) {
-@@ -203,6 +212,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
-             zeron_cli::Launch::Appshot => return Err("Appshots from the command line aren't in this app yet".into()),
-         }
-     }
-+    // A packaged release runs from its bundled `ui/` folder (never the build
-+    // runner's `CARGO_MANIFEST_DIR`). If the folder is missing — e.g. a
-+    // standalone Windows `.exe` or `zeron.exe` launched straight from inside
-+    // an unextracted ZIP — stop cleanly instead of opening a broken window on
-+    // a non-existent CI path.
-+    #[cfg(all(feature = "beta", not(test)))]
-+    if bundled_ui().is_none() {
-+        let message = missing_bundled_ui_message();
-+        #[cfg(windows)]
-+        windows_install::show_missing_files(&message);
-+        return Err(message.into());
-+    }
-     errors::init();
-     let mut screen = Screen::Intro;
-     let mut asked_for_intro = false;
-@@ -1007,35 +1028,536 @@ fn gallery_window() -> WindowOptions {
- fn ui_dir() -> PathBuf {
-     match dev::smoke_switch("ZERON_ZGX_UI") {
-         Some(dir) if !dir.is_empty() => PathBuf::from(dir),
--        _ => bundled_ui().unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("ui")),
-+        _ => bundled_ui().unwrap_or_else(fallback_ui_dir),
-     }
- }
- 
-+fn fallback_ui_dir() -> PathBuf {
-+    // Packaged release builds never fall back to the build machine's
-+    // `CARGO_MANIFEST_DIR` (e.g. `D:\a\zeron\zeron\apps\zgx\ui`).
-+    #[cfg(all(feature = "beta", not(test)))]
-+    {
-+        #[cfg(windows)]
-+        if let Some(root) = windows_install_root() {
-+            return root.join("beta").join(about::APP_VERSION).join("ui");
-+        }
-+        #[cfg(not(windows))]
-+        if let Ok(exe) = std::env::current_exe() {
-+            let canonical = std::fs::canonicalize(&exe)
-+                .ok()
-+                .map(zeron_update::strip_verbatim_prefix);
-+            let installed_at = windows_installed_at_env();
-+            if let Some(first) = bundled_ui_candidates(
-+                Platform::CURRENT,
-+                &exe,
-+                canonical.as_deref(),
-+                installed_at.as_deref(),
-+                about::APP_VERSION,
-+            )
-+            .into_iter()
-+            .next()
-+            {
-+                return first;
-+            }
-+        }
-+        PathBuf::from("ui")
-+    }
-+    #[cfg(not(all(feature = "beta", not(test))))]
-+    {
-+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("ui")
-+    }
-+}
-+
-+/// Whether `plugins::builtin_dir()` points to a development source checkout
-+/// rather than a packaged desktop resource root (always `false` in shipped
-+/// `--features beta` builds).
-+pub(crate) fn is_dev_builtin_root() -> bool {
-+    !cfg!(feature = "beta")
-+        && (dev::smoke_switch("ZERON_ZGX_UI").is_some() || bundled_ui().is_none())
-+}
-+
-+#[cfg(any(not(all(windows, feature = "beta")), test))]
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+enum Platform {
-+    MacOs,
-+    Windows,
-+    Other,
-+}
-+
-+#[cfg(any(not(all(windows, feature = "beta")), test))]
-+impl Platform {
-+    const CURRENT: Self = if cfg!(target_os = "macos") {
-+        Self::MacOs
-+    } else if cfg!(windows) {
-+        Self::Windows
-+    } else {
-+        Self::Other
-+    };
-+}
-+
-+/// Resolve the single Windows install root for `exe` (preferring
-+/// `canonical_exe` and validating `ZERON_INSTALLED_AT` for staged update
-+/// trials) so repair, engine selection, and UI discovery always agree on one
-+/// installation.
-
-```
-
-**File**: `apps/zgx/src/plugins/mod.rs` (modified, +1638/-41)
-```diff
-@@ -84,6 +84,9 @@ impl Item {
-     pub fn hash(&self) -> &str {
-         self.str("hash")
-     }
-+    pub fn builtin(&self) -> bool {
-+        self.json["builtin"].as_bool().unwrap_or(false)
-+    }
-     fn list(&self, at: &Json) -> Vec<String> {
-         at.as_array()
-             .into_iter()
-@@ -184,6 +187,13 @@ pub struct Bridge {
-     fallbacks: RefCell<HashMap<String, usize>>,
-     templates_page: Shared,
-     failed_plugins: RefCell<recovery::Failures>,
-+    list_version: RefCell<Option<(String, u64)>>,
-+    connection_gen: Cell<u64>,
-+    plugins_watch_gen: Cell<u64>,
-+    builtin_registered: Cell<bool>,
-+    saw_explicit_builtin_readiness: Cell<bool>,
-+    user_root_confirmed: Cell<bool>,
-+    reconcile_state: RefCell<ReconcileState>,
-     ui: zgx::widgets::WeakUi,
-     looks: looks::Cache,
-     records: RefCell<HashMap<String, Shared>>,
-@@ -201,6 +211,7 @@ pub struct Bridge {
-     costs: RefCell<HashMap<String, Json>>,
-     rewatch: RefCell<Option<zgx::task::LatestSender<()>>>,
-     tasks: TaskSpawner,
-+    plugins_watch: RefCell<Option<crate::engine::rpc::SetUpWatch>>,
-     watches: RefCell<Vec<crate::engine::rpc::SetUpWatch>>,
-     pub(crate) consent: RefCell<Option<consent::Consent>>,
-     reviewed: Cell<bool>,
-@@ -253,19 +264,103 @@ fn preload(b: &Rc<Bridge>) {
-     }
- }
- 
-+fn accept_plugins_watch_generation(
-+    active_gen: u64,
-+    callback_gen: u64,
-+    mark_builtin_registered: bool,
-+    builtin_registered: &Cell<bool>,
-+) -> bool {
-+    if active_gen != callback_gen {
-+        return false;
-+    }
-+    if mark_builtin_registered {
-+        builtin_registered.set(true);
-+    }
-+    true
-+}
-+
-+fn start_plugins_watch(b: &Rc<Bridge>, rpc: &Rpc, mark_builtin_registered: bool) {
-+    let watch_gen = b.plugins_watch_gen.get().wrapping_add(1);
-+    b.plugins_watch_gen.set(watch_gen);
-+    let me = Rc::downgrade(b);
-+    let wait_me = Rc::downgrade(b);
-+    let watch = rpc.watch_set_up(
-+        "WatchPlugins",
-+        json!({}),
-+        move |item| {
-+            if let Some(b) = me.upgrade() {
-+                if !accept_plugins_watch_generation(
-+                    b.plugins_watch_gen.get(),
-+                    watch_gen,
-+                    mark_builtin_registered,
-+                    &b.builtin_registered,
-+                ) {
-+                    return;
-+                }
-+                b.heard(&item);
-+            }
-+        },
-+        move |again| {
-+            if let Some(b) = wait_me.upgrade() {
-+                b.wait_for_setup(again);
-+            }
-+        },
-+    );
-+    *b.plugins_watch.borrow_mut() = Some(watch);
-+}
-+
- fn connect(b: &Rc<Bridge>, rpc: &Rpc) {
-+    let next_gen = b.connection_gen.get().wrapping_add(1);
-+    b.connection_gen.set(next_gen);
-+    b.user_root_confirmed.set(false);
-+    b.saw_explicit_builtin_readiness.set(false);
-+    if withhold_unconfirmed_user_items(&mut b.items.borrow_mut()) {
-+        b.apply();
-+    }
-     let builtin = builtin_dir();
-     if builtin.is_dir() {
-+        b.builtin_registered.set(false);
-+        let dev = crate::is_dev_builtin_root();
-+        let me = Rc::downgrade(b);
-+        let rpc_for_builtin = rpc.clone();
-         b.tasks.spawn(async move {
-             let asked = crate::auth::after_setup(|| {
-                 let builtin = builtin.clone();
--                async move { call("SetBuiltinPlugins", json!({ "dir": builtin })).await }
-+                let params = if dev {
-+                    json!({ "dir": builtin, "dev": true })
-+                } else {
-+                    json!({ "dir": builtin })
-+                };
-+                async move { call("SetBuiltinPlugins", params).await }
-             });
--            if let Err(error) = asked.await {
--                eprintln!("zeron-zgx: Zeron's own plugins weren't loaded: {error}");
-+            match asked.await {
-+                Ok(reply) => {
-+                    if let Some(b) = me.upgrade()
-+                        && b.connection_gen.get() == next_gen
-+                    {
-+                        if reply["roots"]["builtin"].as_bool().is_some()
-+                            || b.saw_explicit_builtin_readiness.get()
-+                        {
-+                            b.saw_explicit_builtin_readiness.set(true);
-+                            b.builtin_registered.set(true);
-+                        } else {
-+                            // Legacy engines omit `roots.builtin` and frame revisions:
-+                            // replace the pre-registration watch and retire its
-+                            // generation so a delayed pre-registration frame can never
-+                            // erase built-ins after registration succeeds.
-+                            start_plugins_watch(&b, &rpc_for_builtin, true);
-+                        }
-+                    }
-+                }
-+                Err(error) => {
-+                    eprintln!("zeron-zgx: Zeron's own plugins weren't loaded: {error}");
-+                }
-             }
-         });
-+
-```
-
-**File**: `apps/zgx/src/plugins/recovery.rs` (modified, +142/-3)
-```diff
-@@ -1,12 +1,88 @@
--use std::collections::HashMap;
-+//! When a plugin fails, Zeron goes on as if it weren't there, at once and
-+//! with the window's state kept: no placeholder, no broken screen. (A
-+//! template's files are blamed in `live`, where it's known which of the
-+//! window's files are the template's.)
-+//!
-+//! Every script error reaches the host (`ScriptHost::on_error`), and says
-+//! where it came from: a plugin's own VM's errors are named for it (`<id>:
-+//! runtime error: …`: its init, a contribution's build, a filter, an
-+//! effect), and a module it replaced, run as the app's, names a file in its
-+//! snapshot. The plugin is withdrawn, its contributions, filters and
-+//! replacements with it, until a new version or an edit of it arrives.
-+//!
-+//! Each failure is told once (`Failures::fail` answers whether it's new).
-+
-+use std::collections::{HashMap, HashSet};
-+use std::path::{Path, PathBuf};
- 
- use zgx_script::Plugin;
- 
-+/// Normalize a path string for exact entry-path comparison across macOS
-+/// `/private` aliases and Windows/Unix path separators.
-+fn normalized_entry_key(path: &str) -> String {
-+    let slashes = path.replace('\\', "/");
-+    slashes.strip_prefix("/private").unwrap_or(&slashes).to_owned()
-+}
-+
-+/// Match a direct file-open error line emitted by zgx-script's loader
-+/// (`<exact plugin.entry>: <OS error>`), returning `(plugin_id, entry_path)`.
-+/// Matches ONLY at column 0 against a loaded plugin's exact entry path so one
-+/// plugin can never frame another by mentioning its path inside an error
-+/// message (R26).
-+fn direct_entry_match(line: &str, plugins: &[Plugin]) -> Option<(String, PathBuf)> {
-+    let line_norm = normalized_entry_key(line);
-+    for plugin in plugins {
-+        let entry_norm = normalized_entry_key(&plugin.entry.to_string_lossy());
-+        if !entry_norm.is_empty()
-+            && line_norm
-+                .strip_prefix(&entry_norm)
-+                .is_some_and(|rest| rest.starts_with(": "))
-+        {
-+            return Some((plugin.name.clone(), plugin.entry.clone()));
-+        }
-+    }
-+    None
-+}
-+
-+/// All plugins blamed by a contiguous leading block of direct loader
-+/// entry-open diagnostics (`<entry>: <os error>`, possibly multiline when
-+/// several plugins failed to open in the same load pass, e.g. localized
-+/// Windows `os error 3` after an engine restart).
-+///
-+/// Stops at the first non-matching line so a mixed report containing a VM or
-+/// app runtime error whose body/traceback happens to mention another plugin's
-+/// entry path can never withdraw an unrelated plugin (R26).
-+pub fn missing_entry_failures(error: &str, plugins: &[Plugin]) -> Vec<(String, PathBuf)> {
-+    let mut seen = HashSet::new();
-+    let mut out = Vec::new();
-+    for line in error.lines().map(str::trim).filter(|l| !l.is_empty()) {
-+        let Some((id, entry)) = direct_entry_match(line, plugins) else {
-+            break;
-+        };
-+        if seen.insert(id.clone()) {
-+            out.push((id, entry));
-+        }
-+    }
-+    out
-+}
-+
-+/// The plugin `error` is on, of those loaded, if any: the VM it names
-+/// first (a plugin's own), else a direct loader entry-open failure
-+/// (`<plugin.entry>: <os error>`), else the file it's at, exactly (a module a
-+/// plugin replaced, run as the app's), never words anywhere in it (one
-+/// plugin's message naming another's snapshot once had that one withdrawn).
- pub fn blame(error: &str, plugins: &[Plugin]) -> Option<String> {
-     if let Some(plugin) = plugins.iter().find(|p| error.starts_with(&format!("{}: ", p.name))) {
-         return Some(plugin.name.clone());
-     }
--    let at = std::path::Path::new(located(error)?);
-+    // Direct entry-open error from zgx-script (no VM prefix, no `:line:`).
-+    if let Some(first) = error.lines().map(str::trim).find(|l| !l.is_empty())
-+        && let Some((id, _)) = direct_entry_match(first, plugins)
-+    {
-+        return Some(id);
-+    }
-+    // A file of its snapshot, run as the app's: where the error is.
-+    let at = Path::new(located(error)?);
-     plugins
-         .iter()
-         .find(|p| p.entry.parent().is_some_and(|dir| within(at, dir)))
-@@ -21,6 +97,9 @@ fn located(error: &str) -> Option<&str> {
- }
- 
- fn within(file: &std::path::Path, dir: &std::path::Path) -> bool {
-+    if dir.as_os_str().is_empty() {
-+        return false;
-+    }
-     let bare = |p: &std::path::Path| p.strip_prefix("/private").map(|rest| std::path::Path::new("/").join(rest)).unwrap_or_else(|_| p.to_path_buf());
-     bare(file).starts_with(bare(dir))
- }
-@@ -67,6 +146,8 @@ impl Failures {
-     }
- }
- 
-+/// Why a plugin failed, as its row in Settings → Plugins says it: zgx's rules
-+/// for plugins in words its author can act on, any other error as it is.
- pub fn reason(error: &str) -> String {
-     let line = first_line(error);
-     rule_broken(&line).unwrap_or(line)
-@@ -104,9 +185,10 @@ fn rule_broken(line: &str) -> Option<String> {
- pub fn first_line(error: &str) -> String {
-     let line
-```
-
-**File**: `apps/zgx/src/plugins/remote.rs` (modified, +6/-1)
-```diff
-@@ -56,7 +56,12 @@ impl Remote {
-         if self.target.borrow().as_deref() != Some(device) {
-             return None;
-         }
--        self.items.borrow().iter().find(|i| i.id() == id).cloned()
-+        let items = self.items.borrow();
-+        items
-+            .iter()
-+            .find(|i| i.id() == id && i.builtin())
-+            .or_else(|| items.iter().find(|i| i.id() == id))
-+            .cloned()
-     }
- 
-     fn publish(&self) {
-```
-
-**File**: `apps/zgx/src/transcript_scroll_tests.rs` (modified, +63/-0)
-```diff
-@@ -245,3 +245,66 @@ fn a_synced_chat_scrolled_up_from_its_end_passes_through_every_message() {
-         scroll_up_through(24., meanwhile);
-     }
- }
-+
-+/// Regression for err_abee9da546272ba1: `waiting_line` in `ds/transcript.luau`
-+/// called `turn_line(said)` before `local function turn_line` was in lexical
-+/// scope, throwing `attempt to call a nil value` whenever `turn_state` returned
-+/// a non-step `TurnLine` under a waiting prompt (e.g. host offline / signed out).
-+#[test]
-+fn waiting_prompt_renders_plain_turn_state_line_without_error() {
-+    const SCRIPT: &str = r#"
-+local ds = require("@ds")
-+ds.setup()
-+local T = require("@ds/transcript")
-+local messages = ui.state("messages", {
-+	{ id = "u1", role = "user", text = "Hello", waiting = true },
-+})
-+local View = ui.component(function()
-+	return ui.column {
-+		w_full = true,
-+		h_full = true,
-+		T.Transcript {
-+			messages = messages,
-+			turn_state = function(_m, _sending)
-+				return { text = "Can't reach desktop", spinner = false }
-+			end,
-+		},
-+	}
-+end)
-+return View {}
-+"#;
-+    let ui_path = ui();
-+    let dir = std::env::temp_dir().join(format!(
-+        "zeron-waiting-turn-state-{}-{}",
-+        std::process::id(),
-+        std::time::SystemTime::now()
-+            .duration_since(std::time::UNIX_EPOCH)
-+            .map(|d| d.as_nanos())
-+            .unwrap_or(0)
-+    ));
-+    std::fs::create_dir_all(dir.join("ds").join("themes")).unwrap();
-+    for theme in ["zeron-dark.json", "zeron-light.json"] {
-+        std::fs::copy(
-+            ui_path.join("ds").join("themes").join(theme),
-+            dir.join("ds").join("themes").join(theme),
-+        )
-+        .unwrap();
-+    }
-+    let entry = dir.join("app.luau");
-+    std::fs::write(&entry, SCRIPT).unwrap();
-+    let mut app = TestApp::new(move |runtime| {
-+        ScriptHost::new(runtime, entry)
-+            .package("ds", ui_path.join("ds"))
-+            .i18n(ui_path.join("locales"), "en")
++fn mount_fixture() -> TestApp {
++    let app = TestApp::new(|runtime| {
++        let host = ScriptHost::new(runtime, ui_dir().join("v0327_luau_stability_fixture.luau"));
++        host.window_size(runtime.signal((1000., 1200.)));
++        host
 +    });
-+    app.frame();
-+    app.frame();
-+    let error = app.error();
++    app.ui.scene.borrow_mut().resize(1000., 1200.);
++    app.frames(30);
++    assert_eq!(app.error(), None, "v0327_luau_stability_fixture failed on mount");
++    app
++}
++
++#[test]
++fn literal_braces_and_long_roll_text_never_crash() {
++    let mut app = mount_fixture();
++
++    // Exact telemetry payload pattern from err_14c0f558f51680d1
++    let python_cmd = "Working 1m 11s: Ran cd /repo && python -c \"mod+=f'\\t{k} = {art[k]},\\n'\"";
++    app.host.set_state("v0327_roll_text", Value::from(python_cmd)).unwrap();
++    app.frames(20);
++    assert_eq!(app.error(), None, "RollText crashed on Python f-string braces");
++
++    let json_braces = r#"JSON {"user": "{uid}", "fmt": "{:?}"} and ${SHELL_VAR}"#;
++    app.host.set_state("v0327_brace_text", Value::from(json_braces)).unwrap();
++    app.host.set_state("v0327_roll_text", Value::from(json_braces)).unwrap();
++    app.frames(25);
++    assert_eq!(app.error(), None, "dynamic text components crashed on JSON/shell braces");
++
 +    let tree = app.tree();
-+    let _ = std::fs::remove_dir_all(&dir);
-+    assert_eq!(error, None);
 +    assert!(
-+        tree.contains("Can't reach desktop"),
-+        "expected turn_state status line in tree:\n{tree}"
++        tree.contains(r#"JSON {\"user\": \"{uid}\", \"fmt\": \"{:?}\"} and ${SHELL_VAR}"#),
++        "literal brace text was missing or mangled in tree:\n{tree}"
++    );
++    assert!(
++        tree.contains("Body with {unknown_var} and {:?}"),
++        "Banner body literal brace text missing:\n{tree}"
++    );
++    assert!(
++        tree.contains("Static tip with {k} and {art[k]}"),
++        "Tooltip literal brace text missing:\n{tree}"
++    );
++
++    // 1,500-char transition should bypass per-glyph roll animation cleanly (no time budget crash)
++    let long_cmd = format!(
++        "Working 2m 05s: --format '{{k}}={{art[k]}}' {}",
++        "echo segment_payload ".repeat(70)
++    );
++    assert!(long_cmd.len() > 1400);
++    app.host.set_state("v0327_roll_text", Value::from(long_cmd.as_str())).unwrap();
++    app.frames(20);
++    assert_eq!(app.error(), None, "long RollText transition exceeded budget or errored");
++    assert!(
++        app.tree().contains("--format '{k}={art[k]}'"),
++        "long RollText did not settle to final literal string"
 +    );
 +}
++
++#[test]
++fn userdata_messages_and_function_tooltips_mount_cleanly() {
++    let mut app = mount_fixture();
++
++    // Open Dropdown containing MessageUd fields in items computed state and search it
++    app.host.set_state("v0327_dropdown_open", Value::Num(1.)).unwrap();
++    app.frames(20);
++    assert_eq!(app.error(), None, "Dropdown with MessageUd item fields errored");
++    let tree = app.tree();
++    assert!(tree.contains("English"), "Dropdown localized label missing:\n{tree}");
++    assert!(tree.contains("Choice {k}"), "Dropdown literal brace item missing:\n{tree}");
++    assert!(tree.contains("Desc ${var}"), "Dropdown literal brace description missing:\n{tree}");
++
++    // Typing a query must normalize localized items before string.lower / key generation
++    app.type_text(r#"role:textbox "Filter messages…""#, "eng");
++    app.frames(20);
++    assert_eq!(app.error(), None, "searching Dropdown with MessageUd items errored");
++    let filtered = app.tree();
++    assert!(filtered.contains("English"), "filtered Dropdown should keep matching localized item:\n{filtered}");
++    assert!(!filtered.contains("Choice {k}"), "filtered Dropdown should exclude non-matching item:\n{filtered}");
++    app.keys("Escape");
++    app.frames(15);
++
++    // Open CommandPalette with MessageUd title in breadcrumb computed state
++    app.host.set_state("v0327_palette_open", Value::Bool(true)).unwrap();
++    app.frames(20);
++    assert_eq!(app.error(), None, "CommandPalette with MessageUd title errored");
++    let tree = app.tree();
++    assert!(tree.contains("Command {k}"), "CommandPalette literal brace item missing:\n{tree}");
++}
++
++#[test]
++fn file_tree_survives_deleted_and_detached_nodes() {
++    let app = mount_fixture();
++
++    for action in ["delete_alpha", "detach_parent_mid_render", "delete_nested"] {
++        app.host.set_state("v0327_tree_action", Value::from(action)).unwrap();
++        app.frames(20);
++        assert_eq!(app.error(), None, "FileTree errored after {action}");
++    }
++}
++
++#[test]
++fn composer_transcript_and_markdown_do_not_oscillate_across_resizes() {
++    let mut app = mount_fixture();
++
++    // Verify Composer starts unfolded at wide width
++    let wide_access_w = app.bounds(r#"#sec-composer >> role:button "Access""#).width;
++    assert!(
++        wide_access_w > 60.0,
++        "Composer Access chip should start u
+```
+
+**File**: `apps/zgx/ui/ds/badge.luau` (modified, +5/-3)
+```diff
+@@ -2,6 +2,7 @@ local Icon = require("@self/icon")
+ local control = require("@self/control")
+ local locale = require("@self/locale")
+ local FadeText = require("@self/fade_text")
++local Tooltip = require("@self/tooltip")
+ 
+ local M = {}
+ 
+@@ -20,7 +21,7 @@ export type Props = {
+ 	dot: boolean?,
+ 	tabular: boolean?,
+ 	mono: boolean?,
+-	tooltip: string?,
++	tooltip: (string | Message | Node | (() -> string) | false)?,
+ 	class: string?,
+ 	tooltip_delay: number?,
+ 	max_w: number?,
+@@ -110,6 +111,7 @@ function M.Badge(props: Props): Node
+ 		else
+ 			table.insert(children, ui.text {
+ 				text,
++				literal = true,
+ 				text_size = size.text,
+ 				weight = "$font.weight.medium",
+ 				tabular = props.tabular,
+@@ -139,7 +141,7 @@ function M.Badge(props: Props): Node
+ 		border_color = if look == "outline" then ink else nil,
+ 		class = props.class,
+ 		max_w = props.max_w,
+-		tooltip = props.tooltip,
++		tooltip = Tooltip.of(props.tooltip),
+ 		tooltip_delay = props.tooltip_delay,
+ 		label = props.label,
+ 		table.unpack(children),
+@@ -219,7 +221,7 @@ function M.Tag(props: TagProps): Node
+ 		end,
+ 		if props.hue then ui.div { w = 8, h = 8, rounded = "$radius.full", shrink = 0, bg = `$palette.{props.hue}.500` } else nil,
+ 		if props.icon then ui.div { shrink = 0, y = -0.5, Icon { name = props.icon, size = if sm then 12 else 14 } } else nil,
+-		ui.text { props[1], text_size = if sm then "$font.size.xs" else "$font.size.sm", weight = "$font.weight.medium" },
++		ui.text { props[1], literal = true, text_size = if sm then "$font.size.xs" else "$font.size.sm", weight = "$font.weight.medium" },
+ 		remove,
+ 	}
+ end
+```
+
+**File**: `apps/zgx/ui/ds/banner.luau` (modified, +3/-1)
+```diff
+@@ -79,6 +79,7 @@ function M.Callout(props: Props): Node
+ 		gap = "$zeron.space.hair",
+ 		ui.text {
+ 			props.title,
++			literal = true,
+ 			text_size = "$font.size.md",
+ 			line_height = "$font.line.md",
+ 			weight = "$font.weight.medium",
+@@ -88,6 +89,7 @@ function M.Callout(props: Props): Node
+ 		if props.body
+ 			then ui.text {
+ 				props.body,
++				literal = true,
+ 				text_size = "$font.size.md",
+ 				line_height = "$font.line.md",
+ 				color = "$text.secondary",
+@@ -140,7 +142,7 @@ function M.Banner(props: Props): Node
+ 			min_w = 0,
+ 			gap = "$space.2",
+ 			items = "center",
+-			ui.text { props.title, shrink = 0, text_size = "$font.size.md", weight = "$font.weight.medium", color = "$text.primary" },
++			ui.text { props.title, literal = true, shrink = 0, text_size = "$font.size.md", weight = "$font.weight.medium", color = "$text.primary" },
+ 			if props.body
+ 				then FadeText { props.body, grow = 1, text_size = "$font.size.md", color = "$text.secondary" }
+ 				else nil,
+```
+
+**File**: `apps/zgx/ui/ds/button.luau` (modified, +9/-1)
+```diff
+@@ -82,11 +82,19 @@ local INK: { [string]: string } = {
+ local SPIN: { [string]: number } = { sm = 12, md = 14, lg = 16 }
+ 
+ local status = require("@self/status")
++local Tooltip = require("@self/tooltip")
++local icon_button = require("@self/icon_button")
+ 
+ return function(props: Props): Node
+ 	local p = table.clone(props) :: any
+ 	p.variants = recipe { tone = props.tone, size = props.size, shape = props.shape, icon = props.icon }
+-	p.tone, p.size, p.shape, p.icon, p.busy = nil, nil, nil, nil, nil
++	p.tone, p.size, p.shape, p.icon, p.busy, p.tooltip_side = nil, nil, nil, nil, nil, nil
++	if props.tooltip ~= nil then
++		p.tooltip = Tooltip.of(props.tooltip)
++	end
++	if p.tooltip and (props :: any).tooltip_side ~= nil and p.tooltip_placement == nil then
++		p.tooltip_placement = icon_button.placement((props :: any).tooltip_side)
++	end
+ 	local given = props.busy
+ 	if given == nil then
+ 		return ui.button(p)
+```
+
+**File**: `apps/zgx/ui/ds/chart.luau` (modified, +1/-1)
+```diff
+@@ -311,7 +311,7 @@ return ui.component(function(props: Props): Node
+ 					return if hovered:get() > 0 and h > 0 then h else nil
+ 				end,
+ 				on_resize = function(size: { w: number, h: number })
+-					if hovered:peek() == 0 then
++					if hovered:peek() == 0 and math.abs(resting:peek() - size.h) >= 0.5 then
+ 						resting:set(size.h)
+ 					end
+ 				end,
+```
+
+**File**: `apps/zgx/ui/ds/checkbox.luau` (modified, +2/-0)
+```diff
+@@ -115,6 +115,7 @@ local Checkbox = ui.component(function(props: Props): Node
+ 			grow = 1,
+ 			ui.text {
+ 				label,
++				literal = true,
+ 				text_size = "$font.size.md",
+ 				line_height = "$font.line.md",
+ 				color = "$text.primary",
+@@ -123,6 +124,7 @@ local Checkbox = ui.component(function(props: Props): Node
+ 			if props.description
+ 				then ui.text {
+ 					props.description,
++					literal = true,
+ 					text_size = "$font.size.sm",
+ 					line_height = "$font.line.sm",
+ 					color = "$text.tertiary",
+```
+
+**File**: `apps/zgx/ui/ds/code_editor.luau` (modified, +5/-2)
+```diff
+@@ -2676,10 +2676,13 @@ return ui.component(function(props: Props): Node
+ 			w_full = true,
+ 			h_full = true,
+ 			on_resize = function(size, el)
+-				if size.h ~= room:peek().h then
++				local prev = room:peek()
++				if math.abs(size.h - prev.h) >= 0.5 then
+ 					point_at(nil)
+ 				end
+-				room:set({ w = size.w, h = size.h })
++				if math.abs(size.w - prev.w) >= 0.5 or math.abs(size.h - prev.h) >= 0.5 then
++					room:set({ w = size.w, h = size.h })
++				end
+ 				viewport_el = el
+ 			end,
+ 			ui.div {
+```
+
+**File**: `apps/zgx/ui/ds/command_palette.luau` (modified, +11/-10)
+```diff
+@@ -1254,7 +1254,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 			end,
+ 			ui.text {
+ 				function(): string
+-					return props.root.title or ""
++					return control.text(props.root.title) or ""
+ 				end,
+ 				literal = true,
+ 				pl = "$zeron.space.tight",
+@@ -1269,7 +1269,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 			local d = depth:get()
+ 			if scoped or d > 1 then
+ 				for i = if scoped then 2 else 1, d do
+-					table.insert(out, stack[i].page.title)
++					table.insert(out, control.text(stack[i].page.title) or "")
+ 				end
+ 			end
+ 			return out
+@@ -1323,7 +1323,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 			label = locale.t("ds.command_palette.search"),
+ 			placeholder = function(): string
+ 				depth:get()
+-				return page().placeholder or locale.s("ds.command_palette.placeholder")
++				return control.text(page().placeholder) or locale.s("ds.command_palette.placeholder")
+ 			end,
+ 			placeholder_color = "$text.tertiary",
+ 			grow = 1,
+@@ -1450,7 +1450,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 		if not said then
+ 			return nil
+ 		end
+-		return ui.text { said, shrink = 0, text_size = "$font.size.xs", color = "$text.tertiary", tabular = true }
++		return ui.text { said, literal = true, shrink = 0, text_size = "$font.size.xs", color = "$text.tertiary", tabular = true }
+ 	end
+ 	local function tag(text: string): Node
+ 		return ui.row {
+@@ -1460,7 +1460,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 			items = "center",
+ 			rounded = "$radius.sm",
+ 			bg = "$zeron.secondary.bg",
+-			ui.text { text, text_size = "$font.size.xs", color = "$text.tertiary" },
++			ui.text { text, literal = true, text_size = "$font.size.xs", color = "$text.tertiary" },
+ 		}
+ 	end
+ 	local function live(id: string, key: string, text: string, style: TextStyle): Node
+@@ -1610,7 +1610,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 				table.insert(content, glyph(item))
+ 				table.insert(content, live(item.id, "label", item.label, { text_size = "$font.size.md", color = "$text.primary", grow = 1 }))
+ 				if item.hint then
+-					table.insert(content, ui.text { item.hint, shrink = 0, text_size = "$font.size.sm", color = "$text.tertiary" })
++					table.insert(content, ui.text { item.hint, literal = true, shrink = 0, text_size = "$font.size.sm", color = "$text.tertiary" })
+ 				end
+ 				if item.shortcut then
+ 					table.insert(content, Kbd { keys = item.shortcut, tone = "quiet" })
+@@ -1718,7 +1718,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 		elseif d > 1 then
+ 			return {
+ 				title = locale.s("ds.command_palette.empty.no_matches"),
+-				hint = locale.s("ds.command_palette.empty.nothing_in_page", { title = p.title, q = q }),
++				hint = locale.s("ds.command_palette.empty.nothing_in_page", { title = control.text(p.title) or "", q = q }),
+ 			}
+ 		end
+ 		return {
+@@ -1749,8 +1749,9 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 		},
+ 		ui.text {
+ 			function(): string
+-				return string.upper(note().title)
++				return string.upper(control.text(note().title) or "")
+ 			end,
++			literal = true,
+ 			font = "$font.mono",
+ 			text_size = "$font.size.xs",
+ 			letter_spacing = 1,
+@@ -1760,7 +1761,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 			return note().hint ~= nil
+ 		end, Text {
+ 			function(): string
+-				return note().hint or ""
++				return control.text(note().hint) or ""
+ 			end,
+ 			style = "caption",
+ 			tone = "tertiary",
+@@ -1806,7 +1807,7 @@ local Body = ui.component(function(props: Props & { recent_state: State<{ string
+ 			items = "center",
+ 			shrink = 0,
+ 			keys,
+-			ui.text { what, text_size = "$font.size.xs", color = if strong then "$text.secondary" else "$text.tertiary" },
++			ui.text { what, literal = true, text_size = "$font.size.xs", color = if strong then "$text.secondary" else "$text.tertiary" },
+ 		}
+ 	end
+ 	local footer = ui.row {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1779** (2026-12-08): fix(zgx): harden Luau UI stability across reply pictures, markdown UTF-8, sidebar registers, settings, and mentions (@zeronsh[bot])
-- **PR #1778** (2026-12-08): CI: supersede stale main CI runs on push to prevent concurrency deadlock (@wingleeio)
-- **PR #1774** (2026-12-07): CI: Cloudflare R2 sccache, prebuilt zgx-cli, mold linker, and fast tests (@wingleeio)
-- **PR #1773** (2026-12-08): Privacy policy, error reporting Settings toggle, summary retention cleanup, and Terms link spacing (@SinaKhalili)
-- **PR #1772** (2026-12-07): Zeron 0.3.26 (@wingleeio)
-- **PR #1764** (2026-12-07): Providers: API keys on other devices, Cloud keys named and renamable (@zeronsh[bot])
+- **PR #1805** (2026-12-09): fix(zgx): stop markdown tables from getting extra blank vertical space (zeronsh/zgx#2667) (@zeronsh[bot])
+- **PR #1803** (2026-12-09): engine: allow remote AddAgentApiKey from peers without a registered signing key (@wingleeio)
+- **PR #1801** (2026-12-09): Edge tests: the large-checkpoint backup test gets 120 s (@wingleeio)
+- **PR #1798** (2026-12-09): Zeron 0.3.28 (@wingleeio)
+- **PR #1795** (2026-12-09): Pin zgx with high-refresh smooth scrolling fixes (zeronsh/zgx#2644) (@wingleeio)
+- **PR #1793** (2026-12-09): fix(zgx): resolve v0.3.27 Desktop Luau UI crashes and 64-pass layout oscillations (@zeronsh[bot])
 
 ---
 
@@ -3202,39 +3284,37 @@ Fixes top issues triaged from admin.zeron.sh (0.3.23):
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. engine,preview,sync): harden shutdown, chat2 outbox/row cap, fff-search lifecycl
+## X. edge): harden DeviceRoom DO load, CF internal DO errors, and error fingerprintin
 
 **RULE**:
-When implementing operations in `apps/zeron/src/crash.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `edge/migrations/0011_reclassify_cf_do_internal_warnings.sql`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f83adc17`: engine,preview,sync): harden shutdown, chat2 outbox/row cap, fff-search lifecycle, and WebRTC telemetry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e86b4b07`: edge): harden DeviceRoom DO load, CF internal DO errors, and error fingerprinting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zeron/src/crash.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `edge/migrations/0011_reclassify_cf_do_internal_warnings.sql`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    if !zeron_cli::should_capture_error_log(record.target) {
-        return;
-    }
-
-    #[test]
-    fn filters_webrtc_ice_probe_errors_while_keeping_engine_errors() {
-        assert!(!zeron_cli::should_capture_error_log(
-            "webrtc::peer_connection::driver"
-        ));
-        assert!(!zeron_cli::should_capture_error_log(
-            "webrtc::peer_connection::transports::stun_gatherer"
-        ));
-        assert!(!zeron_cli::should_capture_error_log(
-            "rtc_sctp::association"
-        ));
-        assert!(zeron_cli::should_capture_error_log(
-            "zeron_engine::doc_host"
-        ));
-    }
+-- Reclassify existing Edge Durable Object opaque Cloudflare internal error
+-- issues (`Error: internal error; reference = <ref>`) from `error` to `warning`
+-- for strictly DO-only routes (excluding Vault service bindings and
+-- mixed-binding routes such as `/auth/me*`, `/auth/orgs*`, `/cards/:username`,
+-- `/c/:username*`, and `/@:username*` that also call R2, Cache API, WorkOS,
+-- Browser Rendering, or D1). Historical `error_events` rows remain unchanged.
+--
+-- Rollout note: `edge/scripts/card-assets.mjs` applies pending D1 migrations
+-- before `wrangler deploy`. Post-deploy classified DO errors use the distinct
+-- `CloudflareInternalDurableObjectError` message prefix (so they never collide
+-- with unclassified non-DO errors on mixed-binding routes). `error_backfills`
+-- tracks a single bounded, PK-cursored post-cutover pass in
+-- `runErrorRetentionCron` (`ready_after` starts NULL at migration time and is
+-- armed to cutover observation + 1 hour only once the newly deployed Worker is
+-- executing scheduled triggers, so a failed or delayed deploy never consumes
+-- the grace period; once eligible, <= 500 rows are examined per invocation and
+-- the backfill stops permanently once `d
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3244,7 +3324,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f83adc17` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e86b4b07` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

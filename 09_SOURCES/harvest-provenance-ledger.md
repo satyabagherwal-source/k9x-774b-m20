@@ -17509,3 +17509,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-paddlepaddle-paddleocr-vl-1-8` | `https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8` | `hf-paddlep` | Multi-dimensional audit evidence | 2026-12-09T11:19:20.340Z |
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `51a829d1` | Multi-dimensional audit evidence | 2026-12-09T11:19:22.814Z |
 | `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `a1950979` | Multi-dimensional audit evidence | 2026-12-09T11:19:27.833Z |
+| `learn-huggingface-microsoft-aion-1-0-instruct-2-3b` | `https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-09T11:33:40.128Z |
+| `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `ce699da6` | Multi-dimensional audit evidence | 2026-12-09T11:33:42.985Z |
+| `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `76ab8d78` | Multi-dimensional audit evidence | 2026-12-09T11:33:46.986Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `b308b292` | Multi-dimensional audit evidence | 2026-12-09T11:33:50.286Z |
+| `learn-dom-h-d46fe13e` | `project://react-hook-form-react-hook-form` | `76ab8d78` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-09T11:34:26.561Z |

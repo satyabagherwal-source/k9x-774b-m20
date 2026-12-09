@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T11:19:36.282Z",
+  "last_updated": "2026-12-09T11:34:27.110Z",
   "directives": [
     {
       "id": "CD-001",
@@ -126996,6 +126996,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-780C1A-typos-in-comments-and-docs.md",
       "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-V8R2",
+      "directive_title": "harden DeviceRoom DO load, CF internal DO errors, and error fingerprintin",
+      "source_repo": "zeronsh/zeron",
+      "source_commit": "ce699da6",
+      "staged_file": "11_INBOX/candidate-directives/CD-V8R2-harden-deviceroom-do-load-cf-internal-do-errors-and-error-fingerprintin.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-W6JP",
+      "directive_title": "🐞 fix(validate): keep isValid checks from discarding a form-level validate resu",
+      "source_repo": "react-hook-form-react-hook-form-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W6JP-fix-validate-keep-isvalid-checks-from-discarding-a-form-level-validate-resu.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-VEDH",
+      "directive_title": "prevent race condition between two slow-opening modal clicks",
+      "source_repo": "gocd/gocd",
+      "source_commit": "b308b292",
+      "staged_file": "11_INBOX/candidate-directives/CD-VEDH-prevent-race-condition-between-two-slow-opening-modal-clicks.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-VHEQ",
+      "directive_title": "edge): harden DeviceRoom DO load, CF internal DO errors, and error fingerprintin",
+      "source_repo": "zeronsh-zeron-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VHEQ-edge-harden-deviceroom-do-load-cf-internal-do-errors-and-error-fingerprintin.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
     }
   ]
 }
