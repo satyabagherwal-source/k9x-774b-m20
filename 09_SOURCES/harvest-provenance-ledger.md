@@ -17672,3 +17672,6 @@ Every entry in this ledger must capture:
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `cf554bd1` | Multi-dimensional audit evidence | 2026-12-09T21:46:54.831Z |
 | `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-09T21:57:26.483Z |
 | `learn-github-midudev-preguntas-entrevista-react` | `https://github.com/midudev/preguntas-entrevista-react` | `332b39ab` | Multi-dimensional audit evidence | 2026-12-09T21:57:33.793Z |
+| `learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2` | `https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2` | `hf-cross-e` | Multi-dimensional audit evidence | 2026-12-09T22:08:26.201Z |
+| `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `acce4737` | Multi-dimensional audit evidence | 2026-12-09T22:08:27.336Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `d5c17289` | Multi-dimensional audit evidence | 2026-12-09T22:08:35.487Z |

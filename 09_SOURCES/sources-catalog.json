@@ -155,8 +155,8 @@
     "sourceUrl": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
     "sourceVersion": "hf-cross-encoder-ms-marco-minilm-l6-v2",
     "license": "Open-Source",
-    "contentHash": "15f2acff402a3ac5cc1c3d7c556030510b381678eb0d9c67fbd5fb40bd1ffeae",
-    "lastHarvestedAt": "2026-12-05T05:47:36.794Z",
+    "contentHash": "27e20d2367cc8cb64fa0c697995f802dce2afeb520028010c84ffd2f9ed33716",
+    "lastHarvestedAt": "2026-12-09T22:08:26.201Z",
     "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2"
   },
   "hf-baai-bge-small-en-v1.5": {
@@ -5773,10 +5773,10 @@
     "repository": "NVIDIA/cuda-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/NVIDIA/cuda-rust",
-    "sourceVersion": "4f3dfdba",
+    "sourceVersion": "acce4737",
     "license": "Apache-2.0",
-    "contentHash": "eb4aca31a019160ce0efe8a87d5696b6260577910a08392a630ba12a150fd25c",
-    "lastHarvestedAt": "2026-12-08T14:35:12.175Z",
+    "contentHash": "79512375b1945b48001ecffb1b9bf17de652b8a9cefeb8dbfb3b438f3fb700c4",
+    "lastHarvestedAt": "2026-12-09T22:08:27.336Z",
     "learningId": "learn-github-nvidia-cuda-rust"
   },
   "typestack-routing-controllers": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "152b0e64",
+    "sourceVersion": "d5c17289",
     "license": "MPL-2.0",
-    "contentHash": "f233e10469a71f2b2874234ebeaf663ac3adbd53025ee5a6555d1d1184777c97",
-    "lastHarvestedAt": "2026-12-08T23:18:44.395Z",
+    "contentHash": "dbbdd0b1b4defde4ca7be24ac0a7dde3e3e1cb0bc250b8b0061e8d47e7fd4115",
+    "lastHarvestedAt": "2026-12-09T22:08:35.487Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {

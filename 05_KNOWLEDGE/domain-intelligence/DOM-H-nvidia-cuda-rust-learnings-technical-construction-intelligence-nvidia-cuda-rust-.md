@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T14:35:21.439Z",
+  "timestamp": "2026-12-09T22:08:39.947Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nvidia-cuda-rust-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nvidia-cuda-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T14:35:21.439Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T22:08:39.947Z`  
 > **Learning ID**: `LEARN-EVO-nvidia-cuda-rust-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 90%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 92%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nvidia-cuda-rust-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source**: github ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
-> **Source Version**: `4f3dfdba`  
+> **Source Version**: `acce4737`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T14:35:10.333Z  
+> **Timestamp**: 2026-12-09T22:08:25.568Z  
 > **Learning ID**: `learn-github-nvidia-cuda-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T14:35:10.323Z  
+> **Harvest Timestamp**: 2026-12-09T22:08:25.560Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: NVIDIA's CUDA platform for Rust. Host runtime crates plus Tile (cutile-rs) and SIMT (cuda-oxide) kernel programming models in idiomatic Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4168 stars
+- **Stars / Engagement**: 4178 stars
 
 ---
 
@@ -2283,13 +2283,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1964** (2026-12-09): **fix(cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips**
+  *Symptoms*: ## What This PR Does  Fixes Windows `nvcc.exe` discovery for `tilelib_relu` and closes the `smoketest.sh` skip loophole when an installed compiler is present (NVBug 7216741).  ```text BEFORE (Windows with nvcc.exe installed):   tilelib_relu::find_nvcc() ──► probes `dir/nvcc` + `/usr/local/cuda/bin/nvcc`                             ──► misses `nvcc.exe` ──► prints `skipping: nvcc not found` (exit 0)   smoketest.sh::verdict_tilelib() ──► accepts any `skipping:` line ──► false PASS  AFTER (Windows + Linux):   cuda_toolkit_discovery::toolkit_executable_candidates("nvcc", target)     ──► PATH (absolute dirs only) ──► CUDA_TOOLKIT_PATH / CUDA_HOME / CUDA_PATH     ──► Windows CUDA_PATH_V* & Program Files vX.Y (`bin/nvcc.exe`, `bin/x64/nvcc.exe`)     ──► compiles `caller.cu` -> `caller.ltoir` -> `nvJitLink` -> GPU ABI check   smoketest.sh::verdict_tilelib()     ──► rejects `skipping: nvcc not found` as FAIL whenever `nvcc` / `nvcc.exe` is available ```  * **`cuda-toolkit-discovery`**: Adds target-aware `toolkit_executable_candidates(name, target)` with `.exe` handling, relative/empty `PATH` filtering, and Windows `bin` / `bin/x64` toolkit root discovery. * **`tilelib_relu`**: Uses `cuda-toolkit-discovery` for `nvcc`, writes `caller.obj` on Windows, and surfaces both `stdout` and `stderr` on `nvcc` failures so MSVC `cl.exe` diagnostics are preserved. * **`smoketest.sh` + `check-example-smoketest-contract.sh`**: Resolves `NVCC_BIN` (`nvcc` / `nvcc.exe`) alongside `PTXAS_BIN` and fails 
+
 - **Issue #1946** (2026-12-08): **fix(lean): strip word wraparound before product probes and propagate heartbeat timeouts**
   *Symptoms*: ## What This PR Does  Fixes a `1h+` verification hang in `CudaOxide/Proofs/Program/Tactic.lean` on 2D kernels that combine `% 2^64` coordinate wraparound with `%` / `/` guards (such as Red-Black `(row + col) % 2 == 0` indexing):  ```text BEFORE (`main`):   1. `mir_mul_mono` ran BEFORE `mir_word_mod`, handing unstripped `(bx * 32 + tx) % 2^64`      alongside `((row + col) % 2^64) % 2 = 0` into scratch `omega` probes (`> 1h` inner-loop hang).   2. `catch _ =>` blocks swallowed `maxHeartbeats` errors instead of aborting, and      `tryMulOrderSplit` had no split-depth cap (`orderFuel`).  AFTER:   1. `mir_word_mod` strips `% 2^32` / `% 2^64` on 32-bit GPU coordinates FIRST, and      `pruneScratchOmegaGoal` drops `%`- and `/`-bearing equalities from scratch `omega` probes.   2. `rethrowIfAbort` propagates `maxHeartbeats` / interrupt exceptions across all `catch`      blocks, and `orderFuel = 1` bounds `Nat.lt_trichotomy` stride-order splits. ```  ## Verification  - [x] `CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check.py` (`0 sorryAx`, including new `Rejected2DParitySwappedBounds.lean` failing closed in `~9s` instead of hanging `> 1h`) - [x] `CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check-exporter.py` (all 10 stages pass) - [x] `CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check-sync-bugs.py` (`41` caught, `0` missed, `9/9` broken probes caught) - [x] `CUDA_OXIDE_REQUIRE_LEAN=1 CUDA_OXIDE_NO_LEAN_CACHE=1 cargo test -p lean-exporter --all-targe
-
-- **Issue #1933** (2026-12-04): **fix(cute-rs): auto-provision shared Python .venv across CuTeDSL comparisons and nix develop**
-  *Symptoms*: ## What This PR Does  Automatically provisions and caches the shared `cute-rs-preview/.venv` Python environment across all `cute-rs` CuTeDSL comparison examples, adds `python3` (`3.12`) + `uv` + manylinux wheel runtime libraries to `nix develop`, and aligns CuTeDSL version/AST checks with `4.8.1`:  | Area | Change | |:-----|:-------| | `cute-rs-preview/setup_venv.py` | Lock-serialized (`fcntl.flock`), SHA-256-stamped `.venv` bootstrapper (`uv` or `venv` + `pip`) with CPU-only import/CUDA probe | | Comparison examples (6 binaries) | Auto-provisions `cute-rs-preview/.venv` on first run in `sm100_qkv_epilogue_cute`, `sm100_mla_decode_fp16_cute`, `sm100_fmha_prefill_cute`, `fmha_prefill_sm120a_cute`, `fmha_decode_sm120a_cute`, and repairs interrupted setups in `fp16_gemm_256x352_cute` | | `nix develop` (`flake.nix`) | Adds `pkgs.python312`, `pkgs.uv`, and `stdenv.cc.cc.lib` / `zlib` on `LD_LIBRARY_PATH` so PyPI `torch` / `nvidia-cutlass-dsl` wheels load cleanly | | CuTeDSL `4.8.1` guards | Accepts `4.8.1` alongside `4.7.0` in reference harnesses and scans `cutlass.memory` (where `TmemAllocator` moved in `4.8.1`) in `check-cute-layout-algebra.sh` |  ### Before vs. After  1. **Out-of-the-box CuTeDSL comparison runs (`cute-rs-preview/examples/*`)**    ```text    BEFORE (fresh checkout, no `cute-rs-preview/.venv` yet):      cargo oxide run sm100_qkv_epilogue_cute --arch sm_100a        ──► falls back to bare host `python3`        ──► fails with `ModuleNotFoundError: No module named 'c
-  **Post-Mortem & Fix Analysis**:
-  > This pull request requires additional validation before any workflows can run on NVIDIA's runners.  Pull request vetters can view their responsibilities [here](https://docs.gha-runners.nvidia.com/cpr/vetters).  Contributors can view more details about this message [here](https://docs.gha-runners.nvidia.com/cpr/contributors). 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2306,699 +2304,412 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d3fdb2e2` (2026-12-08)
-**Commit Message**: fix(cutile-ir): serialize omitted overflow modes as none (#1804)
-
-## Summary
-
-Fixes #1370: explicit `addi`, `subi`, `muli`, `shli`, and `trunci` calls
-with `overflow::None` now serialize successfully. Omitted flags encode
-as zero, matching `negi`; explicit no-wrap flags are preserved.
-
-## Changes
-
-- Add serializer regressions for omitted and explicit overflow modes
-across supported bytecode versions.
-- Add a DSL-to-bytecode regression to the existing CPU `integer_ops`
-suite and document the fix in the changelog.
-
-Thanks @ZzEeKkAa for the reproduction and proposed fix, and
-@ThilakShekharShriyan for the regression-test proposal.
-
-## Testing
-
-Both new regressions failed with the original writer and passed with the
-fix. From `cutile-rs/`:
-
-- `cargo test -p cutile-ir --locked`: 320 passed, 3 existing ignores.
-- `cargo test -p cutile --locked --test integer_ops`: 8 passed, no
-ignores; built with CUDA 13.2 headers. No GPU execution.
-- `cargo clippy -p cutile-ir --tests -p cutile --test integer_ops
---locked -- -D warnings`: passed.
-- `cargo fmt -p cutile-ir -p cutile -- --check`: passed.
-
-## Checklist
-
-- [x] Commit signed off and cryptographically signed.
-- [x] Existing SPDX headers preser
-
-**File**: `cutile-rs/CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -76,6 +76,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
- 
- ### Fixed
- 
-+- Serialize `overflow::None` in explicit `addi`, `subi`, `muli`, `shli`, and
-+  `trunci` calls instead of reporting a missing overflow attribute (#1370).
- - Keep FP16 operands in the experimental FP16-output GEMM instead of widening
-   them before MMA; retain FP32 accumulation and a final FP16 conversion.
- - Fix scalar padding broadcasts for multidimensional masked pointer loads.
-```
-
-**File**: `cutile-rs/cutile-ir/src/bytecode/op_writer.rs` (modified, +2/-2)
-```diff
-@@ -154,10 +154,10 @@ pub(super) fn write_op_body(
-             write_result_types(op, w, ctx)?;
-         }
- 
--        // ----- Required attributes only -----
-+        // An omitted overflow mode means NONE, as for NegI.
-         AddI | MulI | SubI | ShLI | TruncI => {
-             write_result_types(op, w, ctx)?;
--            write_inline_attr(op, "overflow", w, ctx)?;
-+            write_inline_attr_or_default(op, "overflow", 0, w, ctx)?;
-             write_operands(op, w, ctx, false)?;
-         }
-         ShRI | ExtI => {
-```
-
-**File**: `cutile-rs/cutile-ir/tests/per_op_roundtrip.rs` (modified, +49/-0)
-```diff
-@@ -228,6 +228,55 @@ fn roundtrip_simple_binary_ops() {
- // Ops with required attributes
- // =========================================================================
- 
-+#[test]
-+fn omitted_overflow_matches_explicit_none() {
-+    use cutile_ir::bytecode::{write_bytecode_version, BytecodeVersion};
-+
-+    for opcode in [
-+        Opcode::AddI,
-+        Opcode::MulI,
-+        Opcode::SubI,
-+        Opcode::ShLI,
-+        Opcode::TruncI,
-+        Opcode::NegI,
-+    ] {
-+        let build = |overflow: Option<i64>| {
-+            build_kernel("overflow", &[tile_i32(), tile_i32()], |m, b, args| {
-+                let result_type = if opcode == Opcode::TruncI {
-+                    Type::Tile(TileType {
-+                        shape: vec![128],
-+                        element_type: TileElementType::Scalar(ScalarType::I8),
-+                    })
-+                } else {
-+                    tile_i32()
-+                };
-+                let mut builder = OpBuilder::new(opcode, Location::Unknown)
-+                    .operand(args[0])
-+                    .result(result_type);
-+                if !matches!(opcode, Opcode::TruncI | Opcode::NegI) {
-+                    builder = builder.operand(args[1]);
-+                }
-+                if let Some(mode) = overflow {
-+                    builder = builder.attr("overflow", Attribute::i32(mode));
-+                }
-+                let (op, _) = builder.build(m);
-+                append_op(m, b, op);
-+            })
-+        };
-+        for version in BytecodeVersion::SUPPORTED {
-+            let implicit = write_bytecode_version(&build(None), version)
-+                .unwrap_or_else(|e| panic!("{opcode:?} at {version}: {e}"));
-+            let explicit = write_bytecode_version(&build(Some(0)), version).unwrap();
-+            assert_eq!(implicit, explicit, "{opcode:?} at {version}");
-+            cutile_ir::decode_bytecode(&implicit).unwrap();
-+            for mode in 1..=3 {
-+                let flagged = write_bytecode_version(&build(Some(mode)), version).unwrap();
-+                assert_ne!(implicit, flagged, "{opcode:?} mode {mode} at {version}");
-+            }
-+        }
-+    }
-+}
-+
- #[test]
- fn roundtrip_overflow_ops() {
-     for opcode in [
-```
-
-**File**: `cutile-rs/cutile/tests/integer_ops.rs` (modified, +41/-0)
-```diff
-@@ -61,6 +61,20 @@ mod integer_ops_module {
-         output.store(result);
-     }
- 
-+    #[cutile::entry()]
-+    fn overflow_none_kernel<const S: [i32; 1]>(output: &mut Tensor<i64, S>) {
-+        let x: Tile<i64, S> = output.load();
-+        let one: Tile<i64, S> = constant(1i64, output.shape());
-+        let sum = addi(x, one, overflow::None);
-+        let diff = subi(sum, one, overflow::None);
-+        let product = muli(diff, x, overflow::None);
-+        let shifted = shli(product, one, overflow::None);
-+        let negated = negi(shifted, overflow::None);
-+        let narrowed: Tile<i32, S> = trunci(negated, overflow::None);
-+        let result: Tile<i64, S> = exti(narrowed);
-+        output.store(result);
-+    }
-+
-     #[cutile::entry()]
-     fn cmpi_kernel<const S: [i32; 1]>(output: &mut Tensor<i64, S>) {
-         let x: Tile<i64, S> = load_tile_mut(output);
-@@ -203,6 +217,33 @@ fn named_integer_arithmetic_serializes_bytecode() {
-     assert!(!bytecode.is_empty());
- }
- 
-+#[test]
-+fn overflow_none_serializes_bytecode() {
-+    common::with_test_stack(|| {
-+        for version in cutile_ir::bytecode::BytecodeVersion::SUPPORTED {
-+            let artifacts = KernelCompiler::new(
-+                __module_ast_self,
-+                "integer_ops_module",
-+                "overflow_none_kernel",
-+            )
-+            .target("sm_120")
-+            .generics(vec!["128".to_owned()])
-+            .strides(&[("output", &[1])])
-+            .bytecode_version(version)
-+            .compile()
-+            .expect("overflow::None calls should compile");
-+            let ir = artifacts.ir_text();
-+            for op in ["addi", "subi", "muli", "shli", "negi", "trunci"] {
-+                assert!(ir.contains(&format!("= {op}")), "missing {op}: {ir}");
-+            }
-+            let bytecode = artifacts
-+                .bytecode()
-+                .expect("overflow::None calls should serialize, not just print IR");
-+            cutile_ir::decode_bytecode(&bytecode).expect("valid bytecode");
-+        }
-+    });
-+}
-+
- #[test]
- fn compile_cmpi() {
-     common::with_test_stack(|| {
-```
-
----
-
-### Incident Patch 2: `4f3dfdba` (2026-12-08)
-**Commit Message**: fix(lean): strip word wraparound before product probes and propagate heartbeat timeouts (#1946)
+### Incident Patch 1: `acce4737` (2026-12-09)
+**Commit Message**: fix(cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips (#1964)
 
 ## What This PR Does
 
-Fixes a `1h+` verification hang in `CudaOxide/Proofs/Program/Tactic.lean` on 2D kernels that combine `% 2^64` coordinate wraparound with `%` / `/` guards (such as Red-Black `(row + col) % 2 == 0` indexing):
+Fixes Windows `nvcc.exe` discovery for `tilelib_relu` and closes the
+`smoketest.sh` skip loophole when an installed compiler is present
+(NVBug 7216741).
 
 ```text
-BEFORE (`main`):
-  1. `mir_mul_mono` ran BEFORE `mir_word_mod`, handing unstripped `(bx * 32 + tx) % 2^64`
-     alongside `((row + col) % 2^64) % 2 = 0` into scratch `omega` probes (`> 1h` inner-loop hang).
-  2. `catch _ =>` blocks swallowed `maxHeartbeats` errors instead of aborting, and
-     `tryMulOrderSplit` had no split-depth cap (`orderFuel`).
+BEFORE (Windows with nvcc.exe installed):
+  tilelib_relu::find_nvcc() ──► probes `dir/nvcc` + `/usr/local/cuda/bin/nvcc`
+                            ──► misses `nvcc.exe` ──► prints `skipping: nvcc not found` (exit 0)
+  smoketest.sh::verdict_tilelib() ──► accepts any `skipping:` line ──► false PASS
 
-AFTER:
-  1. `mir_word_mod` strips `% 2^32` / `% 2^64` on 32-bit GPU coordinates FIRST, and
-     `pruneScratchOmegaGoal` drops `%`- and `/`-bearing equalities from scratch `omega` probes.
-  2. `rethrowIfAbort` propagates `maxHeartbeats` / interrupt exceptions across all `catch`
-     blocks, and `orderFuel = 1` bounds `Nat.lt_trichotomy` stride-order splits.
+AFTER (Windows + Linux):
+  cuda_toolkit_discovery::toolkit_executable_candidates("nvcc", target)
+    ──► PATH (absolute dirs only) ──► CUDA_TOOLKIT_PATH / CUDA_HOME / CUDA_PATH
+    ──► Windows CUDA_PATH_V* & Program Files vX.Y (`bin/nvcc.exe`, `bin/x64/nvcc.exe`)
+    ──► compiles `caller.cu` -> `caller.ltoir` -> `nvJitLink` -> GPU ABI check
+  smoketest.sh::verdict_tilelib()
+    ──► rejects `skipping: nvcc not found` as FAIL whenever `nvcc` / `nvcc.exe` is available
 ```
 
-## Verification
+* **`cuda-toolkit-discovery`**: Adds target-aware
+`toolkit_executable_candidates(name, target)` with `.exe` handling,
+relative/empty `PATH` filteri
 
-- [x] `CUDA_OXIDE_NO_LEAN_CACHE=1 python3 oxide-proofs-preview/check.py` (`0 sorryAx`, including new `Rejected2DParitySwappedBounds
-
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/Program/Tactic.lean` (modified, +108/-64)
+**File**: `cuda-oxide/crates/cuda-toolkit-discovery/src/lib.rs` (modified, +210/-5)
 ```diff
-@@ -327,6 +327,36 @@ theorem mul_row_gap_comm_of_lt {r₁ r₂ width : Nat} (h : r₁ < r₂) :
-   simpa only [Nat.mul_comm width r₁, Nat.mul_comm width r₂] using
-     (mul_row_gap_of_lt h : r₁ * width + width ≤ r₂ * width)
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
  
-+open Lean Elab Tactic Meta in
-+/-- Re-raise deterministic `maxHeartbeats` and interrupt exceptions so speculative
-+    `try ... catch` blocks never swallow step-limit timeouts. -/
-+private def rethrowIfAbort (e : Lean.Exception) : TacticM Unit := do
-+  if e.isMaxHeartbeat || e.isInterrupt then               -- Preserve deterministic step limits and Ctrl-C interrupts
-+    throw e
-+
-+open Lean Elab Tactic Meta in
-+/-- Prune hypotheses that blow up speculative scratch `omega` probes (`ite` and `Or`;
-+    all `Eq`/`Not` on the fast pass when `dropEq` is `true`, and `/`- or `%`-bearing
-+    `Eq`/`Not` hypotheses on the comparison fallback when `dropEq` is `false`). -/
-+private def pruneScratchOmegaGoal (mvid : MVarId) (dropEq : Bool) : MetaM MVarId := do
-+  let mut dropIds : Array FVarId := #[]
-+  for decl in (← mvid.getDecl).lctx do
-+    if !decl.isImplementationDetail then
-+      let dTy ← instantiateMVars decl.type
-+      let isEqOrNot := dTy.isAppOfArity ``Eq 3 || dTy.isAppOfArity ``Not 1
-+      let mut heavy := dTy.isAppOfArity ``Or 2 || (dropEq && isEqOrNot)
-+      if !heavy then
-+        let r ← IO.mkRef false
-+        dTy.forEach fun sub => do
-+          if sub.isAppOfArity ``ite 5 then r.set true     -- Drop branchy `if/then/else` terms
-+          if isEqOrNot && (sub.isAppOfArity ``HMod.hMod 6 || sub.isAppOfArity ``Nat.mod 2
-+              || sub.isAppOfArity ``HDiv.hDiv 6 || sub.isAppOfArity ``Nat.div 2) then
-+            r.set true                                    -- Never feed `%`/`/` equalities into scratch `omega`
-+        heavy ← r.get
-+      if heavy then
-+        dropIds := dropIds.push decl.fvarId
-+  if dropIds.isEmpty then pure mvid else mvid.tryClearMany dropIds
-+
- open Lean Elab Tactic Meta in
- /-- Injects `Nat.mul_le_mul_right` / `Nat.mul_le_mul_left` monotonicity facts, 32x32->64
-     non-overflow bounds (`mul_lt_u64_of_u32`), `Nat.and_le_left`/`right` bounds on residual
-@@ -375,30 +405,19 @@ elab "mir_mul_mono" : tactic => withMainContext do
-   let orTerms  ← orRef.get
-   let xorTerms ← xorRef.get
-   let proveByOmega (prop : Expr) : TacticM (Option Expr) := do -- Helper: speculatively try proving `prop` with `omega`
-+    Lean.Core.checkSystem "mir_mul_mono"
-     let saved ← getGoals
-     try
-       let sg ← mkFreshExprMVar prop
--      let mut mvid := sg.mvarId!
--      let mut dropIds : Array FVarId := #[]
--      for decl in (← mvid.getDecl).lctx do
--        if !decl.isImplementationDetail then
--          let dTy ← instantiateMVars decl.type
--          let mut heavy := dTy.isAppOfArity ``Eq 3 || dTy.isAppOfArity ``Or 2
--          if !heavy then
--            let r ← IO.mkRef false
--            dTy.forEach fun sub => do
--              if sub.isAppOfArity ``ite 5 then r.set true
--            heavy ← r.get
--          if heavy then
--            dropIds := dropIds.push decl.fvarId
--      mvid ← mvid.tryClearMany dropIds
-+      let mvid ← pruneScratchOmegaGoal sg.mvarId! true
-       setGoals [mvid]
-       evalTactic (← `(tactic| omega))
-       let solved := (← getGoals).isEmpty
-       setGoals saved
-       if solved then pure (some (← instantiateMVars sg)) else pure none
--    catch _ =>
-+    catch e =>
-       setGoals saved
-+      rethrowIfAbort e
-       pure none
-   let proveByOmegaCmp (prop : Expr) : TacticM (Option Expr) := do
-     match ← proveByOmega prop with
-@@ -407,13 +426,15 @@ elab "mir_mul_mono" : tactic => withMainContext do
-         let saved ← getGoals
-         try
-           let sg ← mkFreshExprMVar prop
--          setGoals [sg.mvarId!]
-+          let mvid ← pruneScratchOmegaGoal sg.mvarId! false
-+          setGoals [mvid]
-           evalTactic (← `(tactic| omega))
-           let solved := (← getGoals).isEmpty
-           setGoals saved
-           if solved then pure (some (← instantiateMVars sg)) else pure none
--        catch _ =>
-+        catch e =>
-           setGoals saved
-+          rethrowIfAbort e
-           pure none
-   let mut k := 0
-   for i in [:andTerms.size] do                            -- Pass 1 (`a &&& b`): add `a &&& b ≤ a` and `a &&& b ≤ b`
-@@ -428,16 +449,19 @@ elab "mir_mul_mono" : tactic => withMainContext do
-     replaceMainGoal [g2']
-   let zeroNat := toExpr (0 : Nat)
-   let proveReduced (pr : Expr) : TacticM (Option Expr) := do
-+    Lean.Core.checkSystem "mir_mul_mono"
-     let saved ← getGoals
-     try
-       let sg ← mkFreshExprMVar pr
--      setGoals [sg.mvarId!]
-+      let mvid ← pruneScratchOmegaGoal sg.mvarId! false
-+      setGoals [mvid]
-       evalTactic (← `(tactic| (simp only [Nat.reducePow]; omega)))
-       let solved := (← getGoals).isEmpty
-       setGoals saved
-       if solved then pure (some (← instantiateMVars sg)) else pure none
--    catch _ =>
-+    catch e =>
-       setGoals saved
-+      rethrowIfAbort e
-       pure none
-  
-```
-
-**File**: `cuda-oxide/oxide-proofs-preview/check.py` (modified, +1/-0)
-```diff
-@@ -32,6 +32,7 @@
-     ("tests/program/RejectedCrossWarpSyncMaskRace.lean", "cross-warp shared-memory race across sync_mask alone"),
-     ("tests/program/Rejected2DNon32RowSyncMaskRace.lean", "2D non-multiple-of-32 row cross-warp sync_mask race"),
-     ("tests/program/Rejected2DRuntimeStrideSwappedBounds.lean", "2D runtime-stride write collision under swapped coordinate bounds"),
-+    ("tests/program/Rejected2DParitySwappedBounds.lean", "2D parity-guarded half-stride write collision under swapped coordinate bounds"),
- )
- # Refused by the CTA state machine: `decide` evaluates `checkUniformBarriersWith` to `false`.
- REJECTED_BARRIERS = (
-```
-
-**File**: `cuda-oxide/oxide-proofs-preview/tests/program/OrSplitAfterIteFuel.lean` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ namespace OrSplitAfterIteFuelTests
- open CudaOxide.Proofs.Program
+-//! Shared CUDA Toolkit discovery for compiler libraries and libdevice.
++//! Shared CUDA Toolkit discovery for compiler executables, libraries, and libdevice.
+ //!
+ //! These helpers return candidate paths in discovery order. They do not require
+ //! the CUDA Toolkit, a driver, or a GPU to be present.
+@@ -14,34 +14,78 @@ use std::{
+     path::{Path, PathBuf},
+ };
  
- open Lean Elab Tactic in
--local elab "mir_solve_vc_ite0" : tactic => solveVcGoals 512 0
-+local elab "mir_solve_vc_ite0" : tactic => solveVcGoals 512 0 1
++/// Environment variables probed first for explicit CUDA Toolkit roots, in priority order.
++/// Checked before versioned `CUDA_PATH_V*` variables and platform default roots.
+ const ROOT_ENV_VARS: &[&str] = &["CUDA_TOOLKIT_PATH", "CUDA_HOME", "CUDA_PATH"];
++
++/// Parent directory under which the Windows CUDA installer places versioned `vX.Y` toolkits.
++/// Subdirectories are scanned and ordered numerically from newest to oldest.
+ const WINDOWS_CUDA_DEFAULT_ROOT: &str = r"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA";
++
++/// Standard Unix CUDA Toolkit installation prefixes probed after explicit environment roots.
++/// Ordered to match upstream Linux packaging conventions.
+ const LINUX_CUDA_DEFAULT_ROOTS: &[&str] = &["/usr/local/cuda", "/opt/cuda"];
++
++/// Filename prefix for versioned Windows libNVVM runtime DLLs (`nvvm64_<ver>.dll`).
++/// Matched case-insensitively and sorted numerically from newest to oldest.
+ const LIBNVVM_WINDOWS_PREFIX: &str = "nvvm64_";
++
++/// Filename prefix for versioned Windows nvJitLink runtime DLLs (`nvJitLink_<ver>.dll`).
++/// Matched case-insensitively and sorted numerically from newest to oldest.
+ const NVJITLINK_WINDOWS_PREFIX: &str = "nvJitLink_";
  
- /-- Disjunction hypothesis splitting still fires when `iteFuel = 0` on a nonlinear goal
-     that plain `omega` and `mir_mul_mono; omega` without `Or`-splitting cannot solve. -/
-```
-
-**File**: `cuda-oxide/oxide-proofs-preview/tests/program/Rejected2DParitySwappedBounds.lean` (added, +91/-0)
-```diff
-@@ -0,0 +1,91 @@
-+-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+-- SPDX-License-Identifier: Apache-2.0
-+
-+import CudaOxide
-+
-+/-!
-+Negative test for 2D parity-guarded checkerboard indexing with 64-bit word wraparound:
-+Indexing `(col * (dim_x + 1)) / 2 + row / 2` under `(row + col) % 2 == 0` with swapped
-+coordinate bounds `row < dim_y && col < dim_x` allows distinct even-parity threads
-+`(row=3, col=1)` and `(row=4, col=0)` under `dim_x=2, dim_y=5` to collide at index `2`.
-+
-+Also serves as a non-hang regression test: `Tactic.lean` must strip `% 2^64` on 32-bit
-+coordinates before product comparison so Lean's integer solver never enters an unbounded
-+branch-and-bound search over `% 2^64` mixed with `% 2 = 0`.
-+-/
-+
-+namespace Swapped2DParityBounds
-+
-+/-- Buggy 2D parity-guarded kernel with swapped `row < dim_y && col < dim_x` bounds. -/
-+def swappedParity2DMirFunc : CudaOxide.Mir.Program.MirFunc :=
-+  { domain := 2
-+  , blockDimX := 32
-+  , blockDimY := 16
-+  , params := [(.slice true), (.scalar 64), (.scalar 64)]
-+  , requires := [
-+      { cmp := .ge
-+      , lhs := .sliceLen 0
-+      , rhs := .mul (.scalar 1) (.scalar 2) } ]
-+  , blocks := [
-+      { args := [⟨0, 0⟩, ⟨1, 64⟩, ⟨2, 64⟩], stmts := [
-+          (.assign 3 (.sreg .ctaidY)),
-+          (.assign 4 (.intCast 64 3)),
-+          (.assign 5 (.constInt 64 16)),
-+          (.assign 6 (.binOp .mul 64 4 5)),
-+          (.assign 7 (.sreg .tidY)),
-+          (.assign 8 (.intCast 64 7)),
-+          (.assign 9 (.binOp .add 64 6 8)),
-+          (.assign 10 (.sreg .ctaidX)),
-+          (.assign 11 (.intCast 64 10)),
-+          (.assign 12 (.constInt 64 32)),
-+          (.assign 13 (.binOp .mul 64 11 12)),
-+          (.assign 14 (.sreg .tidX)),
-+          (.assign 15 (.intCast 64 14)),
-+          (.assign 16 (.binOp .add 64 13 15)),
-+          -- Swapped bounds: `row < dim_y` (param 2) and `col < dim_x` (param 1)
-+          (.assign 17 (.cmpOp .lt 9 2)),
-+          (.assign 18 (.cmpOp .lt 16 1))
-+        ], term := (.condBr 17 1 [] 4 []) },
-+      { stmts := [], term := (.condBr 18 2 [] 4 []) },
-+      { stmts := [
-+          -- Even parity guard: `(row + col) % 2 == 0`
-+          (.assign 19 (.binOp .add 64 9 16)),
-+          (.assign 20 (.constInt 64 2)),
-+          (.assign 21 (.binOp .rem 64 19 20)),
-+          (.assign 22 (.constInt 64 0)),
-+          (.assign 23 (.cmpOp .eq 21 22))
-+        ], term := (.condBr 23 3 [] 4 []) },
-+      { stmts := [
-+          -- Checkerboard half-stride index: `(col * (dim_x + 1)) / 2 + row / 2`
-+          (.assign 24 (.constInt 64 1)),
-+          (.assign 25 (.binOp .add 64 1 24)),
-+          (.assign 26 (.binOp .mul 64 16 25)),
-+          (.assign 27 (.constInt 64 2)),
-+          (.assign 28 (.binOp .div 64 26 27)),
-+          (.assign 29 (.binOp .div 64 9 27)),
-+          (.assign 30 (.binOp .add 64 28 29)),
-+          (.assign 31 (.slicePtr 0)),
-+          (.assign 32 (.ptrOffset 31 30)),
-+          (.assign 33 .opaqueVal),
-+          (.store 32 33)
-+        ], term := (.goto 4 []) },
-+      { stmts := [], term := .ret }
-+    ] }
-+
-+mir_def_sym_table swappedParity2DMirFunc
-+
-+/-- Symbolic invariant table for `swappedParity2DMirFunc`. -/
-+theorem swappedParity2D_valid :
-+    CudaOxide.Proofs.Program.validSymFunc swappedParity2DMirFunc symTable = true := rfl
-+
-+/-- Memory-event extraction on `swappedParity2DMirFunc`. -/
-+theorem swappedParity2D_events :
-+    CudaOxide.Proofs.Program.collectSymMemEvents swappedParity2DMirFunc symTable = symMemEvents := rfl
-+
-+/-- False claim: swapped coordinate guards do NOT ensure disjoint writes on even-parity cells. -/
-+theorem false_swappedParity2D_disjoint_writes :
-+    CudaOxide.Contracts.Program.MirDisjointWrites swappedParity2DMirFunc 0 := by
-+  apply CudaOxide.Proofs.Program.vcDisjointWrites_of_table swappedParity2D_valid swappedParity2D_events (by mir_bind_pairs)
-+  mir_vc swappedParity2DMirFunc
-+
-+end Swapped2DParityBounds
-```
-
----
-
-### Incident Patch 3: `ac762f78` (2026-12-08)
-**Commit Message**: fix(cutile): forward-port rank-zero folding and the serde_json minimum (#1954)
-
-Carry two cuTile fixes from #1950 to `main`.
-
-- Preserve the Rust type of a rank-zero tile when constant arithmetic
-crosses helper calls. The regression covers a result of 37 from two
-helper calls, a runtime input, rank-one and vector tiles, and an
-ordinary Rust scalar.
-- Require `serde_json` 1.0.157 or later in the manifest inherited by
-`cutile`. #1953 updated the repository lockfiles. The manifest minimum
-also protects consumers that resolve against their own lockfiles.
-
-The integer overflow bytecode fix from the same release is tracked in
-#1804.
-
-## Validation
-
-- Ran the compiler unit tests and the rank-zero, inlining, and binary
-arithmetic integration suites.
-- Reproduced the rank-zero failure before the fix. On an RTX 5090 with
-CUDA 13.5 Update 1, a downstream program executed the folded kernel and
-read back 37.
-- Confirmed Cargo rejects a consumer that pins `serde_json` to 1.0.149
-and resolves the same project with 1.0.157.
-
----------
-
-Signed-off-by: Trent Nelson <[REDACTED_EMAIL]>
-Signed-off-by: Melih Elibol <[REDACTED_EMAIL]>
-Co-authored-by: Trent Nelson <[REDACTED_EMAIL]>
-Co-authored-by: Melih 
-
-**File**: `cutile-rs/CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -81,6 +81,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
- - Keep FP16 operands in the experimental FP16-output GEMM instead of widening
-   them before MMA; retain FP32 accumulation and a final FP16 conversion.
- - Fix scalar padding broadcasts for multidimensional masked pointer loads.
-+- Preserve rank-zero tile types when folding constant arithmetic across helper
-+  calls.
-+- Require `serde_json` 1.0.157 or later to pick up the fixes for raw JSON
-+  validation and stack overflow on untrusted input.
+-/// Candidate paths to the libNVVM dynamic library.
++/// Candidate paths to the libNVVM dynamic library for `target`.
++///
++/// Probes explicit and default CUDA Toolkit roots first, and on Windows also
++/// scans absolute `PATH` directories for versioned `nvvm64_*.dll` files.
+ pub fn libnvvm_dll_candidates(target: &str) -> Vec<PathBuf> {
+     libnvvm_dll_candidates_from_roots(root_candidates(DefaultRoots::for_target(target)), target)
+ }
  
- - Keep masked QKV tail-row slot pointers in bounds, retaining the original
-   M=67 fixture and numerical checks under compiler-instrumented memcheck.
-```
-
-**File**: `cutile-rs/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -63,7 +63,7 @@ stacker = "0.1"
- libloading = "0.8"
- thiserror = "1"
- serde = { version = "1", features = ["derive"] }
--serde_json = "1"
-+serde_json = "1.0.157"
- tokio = { version = "1", features = ["full"] }
- futures = "0.3"
- candle-core = { version = "0.11.1", features = [] }
-```
-
-**File**: `cutile-rs/cutile-compiler/src/compiler/_function.rs` (modified, +10/-16)
-```diff
-@@ -13,11 +13,10 @@ use super::launch_checks::LaunchChecks;
- use crate::ast::{SourceLocation, SpanBase};
- use crate::bounds::Bounds;
- use crate::error::{JITError, SpannedJITError};
--use crate::generics::{GenericVars, TypeInstance};
-+use crate::generics::GenericVars;
- use crate::kernel_entry_generator::generate_entry_point;
- use crate::kernel_naming::KernelNaming;
- use crate::syn_utils::*;
--use crate::types::get_cuda_tile_element_type_from_rust_primitive_str;
- use crate::types::get_sig_param_mutability;
- use cuda_async::device_context::Validator;
+-/// Candidate paths to the nvJitLink dynamic library.
++/// Candidate paths to the nvJitLink dynamic library for `target`.
++///
++/// Probes explicit and default CUDA Toolkit roots first, and on Windows also
++/// scans absolute `PATH` directories for versioned `nvJitLink_*.dll` files.
+ pub fn nvjitlink_dll_candidates(target: &str) -> Vec<PathBuf> {
+     nvjitlink_dll_candidates_from_roots(root_candidates(DefaultRoots::for_target(target)), target)
+ }
  
-@@ -1419,22 +1418,17 @@ impl<'m> CUDATileFunctionCompiler<'m> {
-             );
-         }
-         let const_value = bounds.start;
--        let TypeInstance::ElementType(type_inst) = &tr_ty.type_instance else {
--            return self.jit_error_result(span, "expected a scalar element type");
-+        // Rust scalars and rank-zero Tiles share a scalar Tile IR type.
-+        // Emit the constant using that type and retain the Rust result type.
-+        let Some(Type::Tile(tile)) = &tr_ty.tile_ir_ty else {
-+            return self.jit_error_result(span, "expected a scalar or rank-zero Tile");
-         };
--        let Some(const_ty_str) = get_cuda_tile_element_type_from_rust_primitive_str(
--            &type_inst.rust_element_instance_ty,
--            self.modules.primitives(),
--        ) else {
--            return self.jit_error_result(span, "failed to compile constant value");
-+        let TileElementType::Scalar(scalar) = tile.element_type else {
-+            return self.jit_error_result(span, "expected a scalar Tile element type");
-         };
--
--        // Build tile-ir Constant op directly (replaces operation_parse).
--        let scalar = super::_type::scalar_from_name(&const_ty_str).ok_or_else(|| {
--            JITError::Generic(format!(
--                "unsupported scalar type for constant: {const_ty_str}"
--            ))
--        })?;
-+        if !tile.shape.is_empty() {
-+            return self.jit_error_result(span, "expected a rank-zero Tile");
-+        }
-         let result_ty = Type::Tile(TileType {
-             shape: vec![],
-             element_type: TileElementType::Scalar(scalar),
-```
-
-**File**: `cutile-rs/cutile-compiler/src/compiler/compile_binary_op.rs` (modified, +9/-6)
-```diff
-@@ -643,16 +643,19 @@ impl<'m> CUDATileFunctionCompiler<'m> {
-         };
+-/// Candidate paths to CUDA libdevice bitcode.
++/// Candidate paths to CUDA `libdevice.10.bc` bitcode for `target`.
++///
++/// Resolves `<root>/nvvm/libdevice/libdevice.10.bc` across the platform's
++/// explicit and default CUDA Toolkit roots in discovery order.
+ pub fn libdevice_candidates(target: &str) -> Vec<PathBuf> {
+     libdevice_candidates_from_roots(root_candidates(DefaultRoots::for_target(target)))
+ }
  
-         // Value-fact transfer (interval + symbolic), gathered in `value_facts`.
--        // Interval facts require primitive operands; the symbolic term still
-+        // Interval facts require scalar IR operands; Rust rank-zero Tiles
-+        // retain those facts too. The symbolic term still
-         // propagates when only one side has a range (e.g. an affine index).
-         let facts = if lhs.bounds.is_some() && rhs.bounds.is_some() {
--            if !(lhs.kind == Kind::PrimitiveType && rhs.kind == Kind::PrimitiveType) {
-+            let scalar_ir = |value| {
-+                matches!(module.value_type(value),
-+                Type::Tile(tile) if tile.shape.is_empty()
-+                    && matches!(tile.element_type, TileElementType::Scalar(_)))
-+            };
-+            if !scalar_ir(lhs_value) || !scalar_ir(rhs_value) {
-                 return self.jit_error_result(
-                     span,
--                    &format!(
--                        "Expected PrimitiveType for binary op bounds, got lhs={:#?}, rhs={:#?}",
--                        lhs.kind, rhs.kind
--                    ),
-+                    "expected rank-zero scalar operands for binary op bounds",
-                 );
-             }
-             let result_domain = return_type
-```
-
-**File**: `cutile-rs/cutile/tests/rank_zero_arithmetic.rs` (added, +79/-0)
-```diff
-@@ -0,0 +1,79 @@
-+/*
-+ * SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+ * SPDX-License-Identifier: Apache-2.0
-+ */
-+mod common;
-+#[cutile::module]
-+mod arithmetic {
-+    use cutile::core::*;
-+    fn add_capacity(input: Tile<i32, { [] }>) -> Tile<i32, { [] }> {
-+        let capacity: Tile<i32, { [] }> = scalar_to_tile(4i32);
-+        input + capacity
-+    }
-+    #[cutile::entry]
-+    fn folded(output: &mut Tensor<i32, { [1] }>) {
-+        let begin: Tile<i32, { [] }> = scalar_to_tile(29i32);
-+        let first = add_capacity(begin);
-+        let result = add_capacity(first);
-+        output.store(result.reshape(const_shape![1]));
-+    }
-+    #[cutile::entry]
-+    fn singleton(output: &mut Tensor<i32, { [1] }>) {
-+        let a: Tile<i32, { [] }> = scalar_to_tile(29i32);
-+        let b: Tile<i32, { [] }> = scalar_to_tile(4i32);
-+        let a = a.reshape(const_shape![1]);
-+        let b = b.reshape(const_shape![1]);
-+        output.store(a + b);
-+    }
-+    #[cutile::entry]
-+    fn vector(output: &mut Tensor<i32, { [2] }>) {
-+        let a = constant(29i32, const_shape![2]);
-+        let b = constant(4i32, const_shape![2]);
-+        output.store(a + b);
-+    }
-+    #[cutile::entry]
-+    fn scalar(output: &mut Tensor<i64, { [1] }>) {
-+        let a = -37i64;
-+        let b = 4i64;
-+        let result: Tile<i64, { [] }> = scalar_to_tile(a + b);
-+        output.store(result.reshape(const_shape![1]));
-+    }
-+    #[cutile::entry]
-+    fn dynamic(output: &mut Tensor<i32, { [1] }>, value: i32) {
-+        let begin: Tile<i32, { [] }> = scalar_to_tile(value);
-+        let result = add_capacity(begin);
-+        output.store(result.reshape(const_shape![1]));
-+    }
++/// Candidate paths to a CUDA Toolkit executable (such as `nvcc` or `ptxas`) for `target`.
++///
++/// Searches `PATH` directories first (excluding empty or relative entries so the
++/// current working directory cannot shadow an installed compiler), followed by
++/// discovered CUDA Toolkit roots (`bin` and, on Windows, `bin/x64`), appending
++/// `.exe` on Windows targets when `name` has no file extension.
++pub fn toolkit_executable_candidates(name: &str, target: &str) -> Vec<PathBuf> {
++    toolkit_executable_candidates_from_roots_and_path(
++        name,
++        root_candidates(DefaultRoots::for_target(target)),
++        std::env::var_os("PATH").as_deref(),
++        target,
++    )
 +}
-+#[test]
-+fn folded_and_runtime_rank_zero_arithmetic_preserve_tile_type() {
-+    common::with_test_stack(|| {
-+        for entry in ["folded", "dynamic", "singleton", "vector", "scalar"] {
-+            let ir = common::compile_to_ir(
-+                arithmetic::__module_ast_self,
-+                "arithmetic",
-+                entry,
-+                &[],
-+                &[("output", &[1])],
-+                &[],
-+                &[],
-+                None,
-+                &Default::default(),
-+            )
-+            .unwrap();
-+            match entry {
-+                "folded" => assert!(ir.contains("constant <i32: 37>"), "{ir}"),
-+                "dynamic" => assert!(ir.contains(" = addi "), "{ir}"),
-+                "singleton" => assert!(ir.contains("tile<1xi32>"), "{ir}"),
-+                "vector" => assert!(ir.contains("tile<2xi32>"), "{ir}"),
-+                "scalar" => assert!(
-+                    ir.contains("constant <i64: -37>")
-+                        && ir.contains(" = addi ")
-+                        && ir.contains("tile<1xi64>"),
-+                    "{ir}"
-+                ),
-+                _ => unreachable!(),
-+            }
-+        }
-+    });
-+}
++
++/// Platform family selector controlling how default CUDA Toolkit roots are enumerated.
++/// Derived from the target triple so Linux and Windows rules can be unit-tested anywhere.
+ #[derive(Clone, Copy)]
+ enum DefaultRoots {
++    /// Unix discovery rules (`ROOT_ENV_VARS` followed by `/usr/local/cuda` and `/opt/cuda`).
+     Linux,
++    /// Windows discovery rules (`ROOT_ENV_VARS`, `CUDA_PATH_V*`, and `Program Files` `vX.Y`).
+     Windows,
+ }
+ 
+ impl DefaultRoots {
++    /// Selects the platform root-discovery rule matching `target`.
++    /// Any target triple containing `"windows"` uses Windows toolkit conventions.
+     fn for_target(target: &str) -> Self {
+         if is_windows_target(target) {
+             Self::Windows
+@@ -51,10 +95,14 @@ impl DefaultRoots {
+     }
+ }
+ 
++/// Enumerates candidate CUDA Toolkit root directories from the ambient process environment.
++/// Delegates to [`root_candidates_from_env`] with `std::env::vars_os()`.
+ fn root_candidates(defaults: DefaultRoots) -> Vec<PathBuf> {
+     root_candidates_from_env(std::env::vars_os(), defaults)
+ }
+ 
++/// Enumerates candidate CUDA Toolkit root directories from an injected `(key, value)` environment.
++/// Preserves explicit override precedence before versioned and default install locations.
+ fn root_candidates_from_env<I>(env: I, defaults: DefaultRoots) -> Vec<PathB
 ```
 
-**File**: `cutile-rs/scripts/run_cpu_tests.sh` (modified, +1/-0)
+**File**: `cuda-oxide/crates/rustc-codegen-cuda/examples/tilelib_relu/Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -59,6 +59,7 @@ run_step \
+@@ -568,6 +568,7 @@ dependencies = [
+  "cuda-artifact-finalizer",
+  "cuda-core",
+  "cuda-device",
++ "cuda-toolkit-discovery",
+  "oxide-tile-export",
+ ]
  
- for test_target in \
-     basics_and_inlining \
-+    rank_zero_arithmetic \
-     binary_math_ops \
-     bitwise_and_bitcast_ops \
-     compile_error_quality \
+```
+
+**File**: `cuda-oxide/crates/rustc-codegen-cuda/examples/tilelib_relu/Cargo.toml` (modified, +4/-0)
+```diff
+@@ -25,5 +25,9 @@ oxide-tile-export = { path = "../../../oxide-tile-export" }
+ # two-input LTOIR link into a cubin, the same calls cuda-host makes.
+ cuda-artifact-finalizer = { path = "../../../cuda-artifact-finalizer" }
+ 
++# Shared Linux and Windows CUDA Toolkit discovery so host verification finds
++# `nvcc` (`nvcc.exe` on Windows) under `PATH` and standard Toolkit roots.
++cuda-toolkit-discovery = { path = "../../../cuda-toolkit-discovery" }
++
+ # Host-side CUDA runtime: context, device buffers, raw kernel launches.
+ cuda-core = { path = "../../../../../cuda-core" }
+```
+
+**File**: `cuda-oxide/crates/rustc-codegen-cuda/examples/tilelib_relu/src/main.rs` (modified, +43/-20)
+```diff
+@@ -87,22 +87,31 @@ pub fn warp_sum_any(x: f32) -> f32 {
+ // Host half: prove the ABI through a generated CUDA C++ caller
+ // ============================================================================
+ 
++/// Crate stem shared by the emitted `.ll`, `.ltoir`, `.target`, `.options`,
++/// and `.tileexports.json` sidecars next to `Cargo.toml`.
+ const CRATE: &str = "tilelib_relu";
+ 
++/// Boxed error result used across the host ABI verification steps.
++/// Keeps filesystem, `nvcc`, `nvJitLink`, and CUDA driver errors uniform.
+ type Fallible<T> = Result<T, Box<dyn Error>>;
+ 
+ /// How the run ended when nothing went wrong.
++/// Distinguishes full GPU ABI verification from a clean environment skip.
+ enum Outcome {
+     /// The exports that were called through the native ABI and checked, plus
+     /// the ones the generated caller cannot declare, each with its reason.
+     Verified {
++        /// Count of exports compiled, linked, launched, and numerically matched.
+         verified: usize,
++        /// `(decl_name, reason)` pairs for exports excluded from C++ mock generation.
+         skipped: Vec<(String, String)>,
+     },
+     /// The check cannot run on this machine; the reason is printed.
+     Skipped(String),
+ }
+ 
++/// Entry point that runs the host ABI verification pipeline and prints the
++/// smoketest verdict line (`SUCCESS: ...`, `skipping: ...`, or `FAIL: ...`).
+ fn main() {
+     match run() {
+         Ok(Outcome::Verified { verified, skipped }) => {
+@@ -123,6 +132,9 @@ fn main() {
+     }
+ }
+ 
++/// Generates the CUDA C++ mock caller from `.tileexports.json`, compiles it to
++/// LTOIR with `nvcc`, links it with the Rust LTOIR via `nvJitLink`, and checks
++/// every callable export on the active GPU.
+ fn run() -> Fallible<Outcome> {
+     let dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+     let (exports, skipped) = partition_callable(read_descriptions(dir)?);
+@@ -233,15 +245,15 @@ fn read_descriptions(dir: &Path) -> Fallible<Vec<TileExportDesc>> {
+     Ok(exports)
+ }
+ 
+-/// The target and compile policy recorded with the NVVM IR. The link must use
+-/// the same architecture and FMA setting as the build, or nvJitLink rejects
+-/// the input or changes the arithmetic.
+ /// The tile extent the mock caller runs an export at: the one it names, or
+ /// 128 for a parametric export, whose body is the same at every extent.
+ fn demo_extent(desc: &TileExportDesc) -> i64 {
+     desc.static_extent().unwrap_or(128)
+ }
+ 
++/// The target and compile policy recorded with the NVVM IR. The link must use
++/// the same architecture and FMA setting as the build, or nvJitLink rejects
++/// the input or changes the arithmetic.
+ fn read_build_policy(dir: &Path) -> Fallible<FinalizationOptions> {
+     let target_path = dir.join(format!("{CRATE}.target"));
+     let text = std::fs::read_to_string(&target_path)
+@@ -294,6 +306,8 @@ fn rust_ltoir(dir: &Path, options: &FinalizationOptions) -> Fallible<Vec<u8>> {
+     Ok(ltoir)
+ }
+ 
++/// Returns `true` when `file` has a modification timestamp strictly older than
++/// `other`, so stale `.ltoir` artifacts are rebuilt when `.ll` changes.
+ fn older_than(file: &Path, other: &Path) -> bool {
+     let modified = |path: &Path| std::fs::metadata(path).and_then(|meta| meta.modified());
+     match (modified(file), modified(other)) {
+@@ -302,21 +316,16 @@ fn older_than(file: &Path, other: &Path) -> bool {
+     }
+ }
+ 
+-/// nvcc from `PATH`, then from the toolkit roots libNVVM is also looked up in.
++/// Resolves `nvcc` (`nvcc.exe` on Windows) from `PATH`, then from the same
++/// platform CUDA Toolkit roots `libNVVM` and `nvJitLink` are discovered under.
+ fn find_nvcc() -> Option<PathBuf> {
+-    let on_path = std::env::var_os("PATH")
+-        .map(|path| std::env::split_paths(&path).collect::<Vec<_>>())
+-        .unwrap_or_default()
+-        .into_iter()
+-        .map(|dir| dir.join("nvcc"));
+-    let in_toolkit = ["CUDA_TOOLKIT_PATH", "CUDA_HOME", "CUDA_PATH"]
++    let target = if cfg!(windows) {
++        "x86_64-pc-windows-msvc"
++    } else {
++        "x86_64-unknown-linux-gnu"
++    };
++    cuda_toolkit_discovery::toolkit_executable_candidates("nvcc", target)
+         .into_iter()
+-        .filter_map(std::env::var_os)
+-        .map(PathBuf::from)
+-        .chain([PathBuf::from("/usr/local/cuda"), PathBuf::from("/opt/cuda")])
+-        .map(|root| root.join("bin").join("nvcc"));
+-    on_path
+-        .chain(in_toolkit)
+         .find(|candidate| candidate.is_file())
+ }
+ 
+@@ -461,22 +470,33 @@ fn compile_caller(nvcc: &Path, caller_cu: &Path, target: &CudaArch) -> Fallible<
+     {
+         command.arg("-ccbin").arg(ccbin);
+     }
++    let object_name = if cfg!(windows) {
++        "caller.obj"
++    } else {
++        "caller.o"
++    };
+     let output = command
+         .args(["-dc", "--keep", "--keep-dir"])
+         .arg(&work)
+         .arg("-gencode")
+         .arg(format!("arch={},code=lto_{code}", target.compute()))
+         .arg(caller_cu)
+         .arg("-o")
+-        .arg(work.join("caller.o"))
++       
+```
+
+**File**: `cuda-oxide/scripts/check-example-smoketest-contract.sh` (modified, +41/-0)
+```diff
+@@ -271,6 +271,47 @@ exit 0
+                      f"{gb10_result.returncode}, {gb10_result.stdout!r}, {gb10_result.stderr!r}")
+     print("OK: GB10 (sm_121) blackwell-mma runtime and compile-only smoketest omit forced --arch=sm_120a.")
+ 
++    # When nvcc / nvcc.exe is present, tilelib examples must not silently pass
++    # on `skipping: nvcc not found` (NVBug 7216741); genuine skips when no nvcc
++    # is installed remain accepted.
++    tilelib_functions = []
++    for name in ("tilelib_library_written", "grep_failure_markers", "verdict_tilelib"):
++        match = re.search(rf"^{name}\(\) \{{\n.*?^\}}", source, re.M | re.S)
++        if match is None:
++            sys.exit(f"parse self-test failed: could not isolate {name}")
++        tilelib_functions.append(match.group())
++    tilelib_harness = root / "verdict_tilelib.sh"
++    tilelib_harness.write_text("set -uo pipefail\n" + "\n".join(tilelib_functions) + '''
++NVCC_BIN="$1"
++LTOIR_ARCH="sm_89"
++verdict_tilelib tilelib_relu "$2" "$3"
++''')
++    tilelib_log = root / "tilelib_relu.log"
++    descriptions_ok = "Tile library descriptions written to tilelib_relu.tilelib.mlir\n"
++    tilelib_cases = [
++        ("nvcc skip rejected when nvcc exists", "/cuda/bin/nvcc.exe", 0,
++         descriptions_ok + "skipping: nvcc not found\n", 1),
++        ("nvcc skip accepted when nvcc absent", "", 0,
++         descriptions_ok + "skipping: nvcc not found\n", 0),
++        ("gpu mismatch skip accepted with nvcc present", "/cuda/bin/nvcc.exe", 0,
++         descriptions_ok + "skipping: the device code targets sm_120, this GPU is sm_89\n", 0),
++        ("verified host ABI run", "/cuda/bin/nvcc.exe", 0,
++         descriptions_ok + "SUCCESS: 5/5 tile exports verified through the native ABI\n", 0),
++        ("missing descriptions marker", "/cuda/bin/nvcc.exe", 0,
++         "SUCCESS: 5/5 tile exports verified through the native ABI\n", 1),
++    ]
++    for name, nvcc_bin, status, output, expected in tilelib_cases:
++        tilelib_log.write_text(output)
++        tilelib_res = subprocess.run(
++            ["bash", str(tilelib_harness), nvcc_bin, str(tilelib_log), str(status)],
++            cwd=root, capture_output=True, text=True,
++        )
++        marker = "PASS (" if expected == 0 else "FAIL ("
++        if tilelib_res.returncode != expected or not tilelib_res.stdout.startswith(marker):
++            sys.exit(f"tilelib verdict failed for {name}: "
++                     f"{tilelib_res.returncode}, {tilelib_res.stdout!r}, {tilelib_res.stderr!r}")
++    print(f"OK: {len(tilelib_cases)} tilelib verdict cases (NVBug 7216741).")
++
+ # Exercise the actual CLI/preflight without building or launching an example.
+ # The Rust parser owns aliases and normalization; this checks that the shell
+ # trusts its token, honors explicit mode, and refuses a failed/malformed reply.
+```
+
+**File**: `cuda-oxide/scripts/smoketest.sh` (modified, +36/-1)
+```diff
+@@ -498,15 +498,45 @@ fi
+ PTXAS_BIN=""
+ for ptxas_candidate in "${CUDA_OXIDE_PTXAS:-}" \
+                        "$(command -v ptxas 2>/dev/null)" \
++                       "${CUDA_TOOLKIT_PATH:+${CUDA_TOOLKIT_PATH}/bin/ptxas}" \
++                       "${CUDA_TOOLKIT_PATH:+${CUDA_TOOLKIT_PATH}/bin/ptxas.exe}" \
++                       "${CUDA_TOOLKIT_PATH:+${CUDA_TOOLKIT_PATH}/bin/x64/ptxas.exe}" \
+                        "${CUDA_HOME:+${CUDA_HOME}/bin/ptxas}" \
++                       "${CUDA_HOME:+${CUDA_HOME}/bin/ptxas.exe}" \
++                       "${CUDA_HOME:+${CUDA_HOME}/bin/x64/ptxas.exe}" \
++                       "${CUDA_PATH:+${CUDA_PATH}/bin/ptxas}" \
++                       "${CUDA_PATH:+${CUDA_PATH}/bin/ptxas.exe}" \
++                       "${CUDA_PATH:+${CUDA_PATH}/bin/x64/ptxas.exe}" \
+                        /usr/local/cuda/bin/ptxas \
+                        /usr/local/cuda-*/bin/ptxas; do
+-    if [[ -n "${ptxas_candidate}" && -x "${ptxas_candidate}" ]]; then
++    if [[ -n "${ptxas_candidate}" && -f "${ptxas_candidate}" && -x "${ptxas_candidate}" ]]; then
+         PTXAS_BIN="${ptxas_candidate}"
+         break
+     fi
+ done
+ 
++# Resolve nvcc (`nvcc.exe` on Windows) across PATH and toolkit roots so
++# verdict_tilelib rejects a false `skipping: nvcc not found` exit when an
++# installed compiler is actually available (NVBug 7216741).
++NVCC_BIN=""
++for nvcc_candidate in "$(command -v nvcc 2>/dev/null)" \
++                      "${CUDA_TOOLKIT_PATH:+${CUDA_TOOLKIT_PATH}/bin/nvcc}" \
++                      "${CUDA_TOOLKIT_PATH:+${CUDA_TOOLKIT_PATH}/bin/nvcc.exe}" \
++                      "${CUDA_TOOLKIT_PATH:+${CUDA_TOOLKIT_PATH}/bin/x64/nvcc.exe}" \
++                      "${CUDA_HOME:+${CUDA_HOME}/bin/nvcc}" \
++                      "${CUDA_HOME:+${CUDA_HOME}/bin/nvcc.exe}" \
++                      "${CUDA_HOME:+${CUDA_HOME}/bin/x64/nvcc.exe}" \
++                      "${CUDA_PATH:+${CUDA_PATH}/bin/nvcc}" \
++                      "${CUDA_PATH:+${CUDA_PATH}/bin/nvcc.exe}" \
++                      "${CUDA_PATH:+${CUDA_PATH}/bin/x64/nvcc.exe}" \
++                      /usr/local/cuda/bin/nvcc \
++                      /opt/cuda/bin/nvcc; do
++    if [[ -n "${nvcc_candidate}" && -f "${nvcc_candidate}" && -x "${nvcc_candidate}" ]]; then
++        NVCC_BIN="${nvcc_candidate}"
++        break
++    fi
++done
++
+ # Assemble ${1} (a .ptx file) with the resolved ptxas for the arch its
+ # `.target` line records. Sets PTXAS_NOTE for the verdict text. Returns 1
+ # only for a real assembly failure; a missing/too-old ptxas or an arch it
+@@ -975,6 +1005,11 @@ verdict_tilelib() {
+         return 1
+     fi
+     if [[ ${ec} -ne 0 ]]; then echo "FAIL (tilelib, exit=${ec})"; return 1; fi
++    if grep -qE '^[[:space:]]*skipping:[[:space:]]*nvcc not found' "${log}" \
++        && [[ -n "${NVCC_BIN:-}" ]]; then
++        echo "FAIL (tilelib, reported nvcc not found although ${NVCC_BIN} is available)"
++        return 1
++    fi
+     # The host program opts out without nvcc or a matching GPU; the
+     # descriptions still had to be written.
+     if grep -qE '^[[:space:]]*skipping:' "${log}"; then
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1964** (2026-12-09): fix(cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips (@nihalpasham)
 - **PR #1955** (2026-12-08): test(cutile): backport AArch64 snapshot and autotune fixes to 0.5.1 (@elibol)
 - **PR #1954** (2026-12-08): fix(cutile): forward-port rank-zero folding and the serde_json minimum (@elibol)
 - **PR #1953** (2026-12-08): chore(deps): bump serde_json to 1.0.157 and pin-project-lite to 0.2.19 (@nihalpasham)
 - **PR #1950** (2026-12-08): release(cutile): prepare cuTile Rust and shared host crates for 0.5.1 (@elibol)
 - **PR #1946** (2026-12-08): fix(lean): strip word wraparound before product probes and propagate heartbeat timeouts (@nihalpasham)
-- **PR #1937** (2026-12-08): feat(cutile): organize reusable kernels and add FP16 split-K GEMM (@elibol)
 
 ---
 
@@ -3018,32 +2729,53 @@ Co-authored-by: Melih
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cutile-ir): serialize omitted overflow modes as none
+## X. cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips
 
 **RULE**:
-When implementing operations in `cutile-rs/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cuda-oxide/crates/cuda-toolkit-discovery/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d3fdb2e2`: cutile-ir): serialize omitted overflow modes as none. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `acce4737`: cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cutile-rs/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/crates/cuda-toolkit-discovery/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Serialize `overflow::None` in explicit `addi`, `subi`, `muli`, `shli`, and
-  `trunci` calls instead of reporting a missing overflow attribute (#1370).
+//! Shared CUDA Toolkit discovery for compiler executables, libraries, and libdevice.
+/// Environment variables probed first for explicit CUDA Toolkit roots, in priority order.
+/// Checked before versioned `CUDA_PATH_V*` variables and platform default roots.
+
+/// Parent directory under which the Windows CUDA installer places versioned `vX.Y` toolkits.
+/// Subdirectories are scanned and ordered numerically from newest to oldest.
+
+/// Standard Unix CUDA Toolkit installation prefixes probed after explicit environment roots.
+/// Ordered to match upstream Linux packaging conventions.
+
+/// Filename prefix for versioned Windows libNVVM runtime DLLs (`nvvm64_<ver>.dll`).
+/// Matched case-insensitively and sorted numerically from newest to oldest.
+
+/// Filename prefix for versioned Windows nvJitLink runtime DLLs (`nvJitLink_<ver>.dll`).
+/// Matched case-insensitively and sorted numerically from newest to oldest.
+/// Candidate paths to the libNVVM dynamic library for `target`.
+///
+/// Probes explicit and default CUDA Toolkit roots first, and on Windows also
+/// scans absolute `PATH` directories for versioned `nvvm64_*.dll` files.
+/// Candidate paths to the nvJitLink dynamic library for `targ
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+//! Shared CUDA Toolkit discovery for compiler libraries and libdevice.
+/// Candidate paths to the libNVVM dynamic library.
+/// Candidate paths to the nvJitLink dynamic library.
+/// Candidate paths to CUDA libdevice bitcode.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d3fdb2e2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `acce4737` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

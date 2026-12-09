@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T21:57:41.512Z",
+  "last_updated": "2026-12-09T22:08:42.493Z",
   "directives": [
     {
       "id": "CD-001",
@@ -128887,6 +128887,48 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7AB1D1-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-JIVJ",
+      "directive_title": "resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips",
+      "source_repo": "NVIDIA/cuda-rust",
+      "source_commit": "acce4737",
+      "staged_file": "11_INBOX/candidate-directives/CD-JIVJ-resolve-windows-nvcc-exe-for-tilelib_relu-and-gate-smoketest-skips.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-JU9P",
+      "directive_title": "pull bundle manifests by full reference",
+      "source_repo": "siderolabs-talos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JU9P-pull-bundle-manifests-by-full-reference.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-JSFH",
+      "directive_title": "cuda-oxide): resolve Windows nvcc.exe for tilelib_relu and gate smoketest skips",
+      "source_repo": "nvidia-cuda-rust-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JSFH-cuda-oxide-resolve-windows-nvcc-exe-for-tilelib_relu-and-gate-smoketest-skips.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F7D2C4",
+      "directive_title": "pull bundle manifests by full reference",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "siderolabs-talos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F7D2C4-pull-bundle-manifests-by-full-reference.md",
       "staged_date": "2026-12-09"
     }
   ]

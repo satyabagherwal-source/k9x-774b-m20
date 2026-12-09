@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T21:57:41.788Z",
+  "last_updated": "2026-12-09T22:08:42.857Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -12475,8 +12475,8 @@
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "repository": "NVIDIA/cuda-rust",
-      "content_hash": "50304e8d110b4d8efaf5eb5af2c77d47897ba61523f4b7d20da82b44e818b699",
-      "created_at": "2026-12-08T14:35:12.991Z"
+      "content_hash": "85cccd859958d420de4dbcffa62e2029bb44c49ab06968bbac58bdb4d868c82e",
+      "created_at": "2026-12-09T22:08:28.035Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants",
@@ -12511,8 +12511,8 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-learnings-technical-construction-intelligence-nvidia-cuda-rust-.md",
       "repository": "nvidia-cuda-rust-learnings",
-      "content_hash": "3d914c2dba8a986fc66b4ca8be1201a1f1c4cbf5b51806efdd1b94688fe5260d",
-      "created_at": "2026-12-08T14:35:21.994Z"
+      "content_hash": "97152c349603c1d4ccaf318775aa3b69ac2b1e478fc618c4399c6fb6e6da4af4",
+      "created_at": "2026-12-09T22:08:40.464Z"
     },
     "DOM-D-86956AB2": {
       "record_id": "DOM-D-86956AB2",
@@ -14452,8 +14452,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "bd728d68494aa94cfc6319ed41a58b138dd7024cdcb26324f3b0a589696a7dca",
-      "created_at": "2026-12-08T23:18:45.236Z"
+      "content_hash": "c3ace9b720fed61dbeae35c7a0da4185fa0ef9d7205d0e8fa216c14856d392a5",
+      "created_at": "2026-12-09T22:08:36.231Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -14574,8 +14574,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "c9f6ac8fb62781126780f289021cf2661b4845c29ff1a5f5d1125054f526c684",
-      "created_at": "2026-12-08T23:18:51.033Z"
+      "content_hash": "35d1d08755a0ae40e72003171d5b4e49ea800514cfd36a95c0eb00e1c21bf5d9",
+      "created_at": "2026-12-09T22:08:42.857Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -30523,8 +30523,8 @@
       "title": "Research & Knowledge Intelligence: cross-encoder/ms-marco-MiniLM-L6-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cross-encoder-ms-marco-minilm-l6-v2-research-knowledge-intelligence-cross-enc.md",
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
-      "content_hash": "cbf972fab8d52598025782e2bb5543e2daf15f867161503213537942f03a4d22",
-      "created_at": "2026-12-05T05:47:37.158Z"
+      "content_hash": "2c3bd65a1ccfb5957e6f688d86736b2e556a7ca28a0cd44bd7b9ebbe8fdbae22",
+      "created_at": "2026-12-09T22:08:26.587Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings",
@@ -30532,8 +30532,8 @@
       "title": "Research & Knowledge Intelligence: hf-cross-encoder-ms-marco-minilm-l6-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cross-encoder-ms-marco-minilm-l6-v2-learnings-research-knowledge-intelligence.md",
       "repository": "hf-cross-encoder-ms-marco-minilm-l6-v2-learnings",
-      "content_hash": "38f041e7c5af33fd6a5aaf28429599ff707f85c85a8872545df58a68d665fc18",
-      "created_at": "2026-12-05T05:47:51.104Z"
+      "content_hash": "a8843f908f3e3fd88cdfdeccc5c332183665e4b97d080c1329aed2e54b6fb424",
+      "created_at": "2026-12-09T22:08:41.504Z"
     },
     "DOM-D-6018CADD": {
       "record_id": "DOM-D-6018CADD",

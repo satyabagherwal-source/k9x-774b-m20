@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T21:57:33.799Z",
-  "total_cycles_completed": 16656,
-  "total_learnings_persisted": 16656,
-  "total_rules_promoted": 14325,
+  "last_updated": "2026-12-09T22:08:35.494Z",
+  "total_cycles_completed": 16659,
+  "total_learnings_persisted": 16659,
+  "total_rules_promoted": 14327,
   "history": [
-    {
-      "timestamp": "2026-12-09T07:00:34.215Z",
-      "repository": "MetrolistGroup/Metrolist",
-      "learningId": "learn-github-metrolistgroup-metrolist",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T07:11:09.896Z",
-      "repository": "briaai/RMBG-3.0",
-      "learningId": "learn-huggingface-briaai-rmbg-3-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T07:11:17.397Z",
-      "repository": "yazinsai/OpenOats",
-      "learningId": "learn-github-yazinsai-openoats",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T07:11:20.236Z",
       "repository": "clastix/kamaji",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T21:57:33.799Z",
       "repository": "midudev/preguntas-entrevista-react",
       "learningId": "learn-github-midudev-preguntas-entrevista-react",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T22:08:26.208Z",
+      "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T22:08:27.343Z",
+      "repository": "NVIDIA/cuda-rust",
+      "learningId": "learn-github-nvidia-cuda-rust",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T22:08:35.494Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

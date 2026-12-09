@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T21:57:39.724Z",
+  "updated_at": "2026-12-09T22:08:42.060Z",
   "stats": {
-    "total_discovered": 16521,
-    "approved_pending_harvest": 15703,
+    "total_discovered": 16522,
+    "approved_pending_harvest": 15704,
     "harvested_count": 0,
     "rejected_count": 818,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15674,
+      "COMMUNITY_AND_EXPERT": 15675,
       "OFFICIAL_DOCUMENTATION": 502,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -357766,6 +357766,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
         "fileName": "midudev-preguntas-entrevista-react-learnings.md"
+      }
+    },
+    "SRC-B8B205FDDDBA": {
+      "id": "SRC-B8B205FDDDBA",
+      "url": "https://github.com/siderolabs/talos/actions/runs/48281845184/job/148288252479?pr=15232",
+      "title": "https://github.com/siderolabs/talos/actions/runs/48281845184/job/148288252479?pr=15232",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T22:08:42.060Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
+        "fileName": "siderolabs-talos-learnings.md"
       }
     }
   }
