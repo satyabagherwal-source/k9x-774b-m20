@@ -17468,3 +17468,11 @@ Every entry in this ledger must capture:
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `131ecc42` | Multi-dimensional audit evidence | 2026-12-09T08:17:00.253Z |
 | `learn-dom-f-706800c5` | `project://hf-radixark-daisyrose-27b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md` | 2026-12-09T08:17:33.396Z |
 | `learn-dom-h-91222811` | `project://aquasecurity-trivy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | 2026-12-09T08:18:09.787Z |
+| `learn-huggingface-thejagstudio-tessera-small` | `https://huggingface.co/thejagstudio/tessera-small` | `hf-thejags` | Multi-dimensional audit evidence | 2026-12-09T08:35:55.163Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `d24318fa` | Multi-dimensional audit evidence | 2026-12-09T08:37:10.494Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `357c0573` | Multi-dimensional audit evidence | 2026-12-09T08:38:08.516Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `deadc85e` | Multi-dimensional audit evidence | 2026-12-09T08:38:24.701Z |
+| `learn-dom-h-748c3ad2` | `project://metalbear-co-mirrord` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md` | 2026-12-09T08:39:01.307Z |
+| `learn-dom-h-f9cb4fff` | `project://hf-thejagstudio-tessera-small` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md` | 2026-12-09T08:39:46.477Z |
+| `learn-dom-h-2faf780d` | `project://hf-thejagstudio-tessera-small` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md` | 2026-12-09T08:40:37.196Z |
+| `learn-dom-l-5f84c305` | `project://pulumi-pulumi` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md` | 2026-12-09T08:41:56.518Z |

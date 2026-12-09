@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T08:18:10.830Z",
+  "last_updated": "2026-12-09T08:42:04.177Z",
   "directives": [
     {
       "id": "CD-001",
@@ -126383,6 +126383,145 @@
       "source_repo": "aquasecurity-trivy",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D832E9-terraform-templatefile-sandboxed-evaluat.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-K7IS",
+      "directive_title": "Protocol Metadata Projection Separation",
+      "source_repo": "apache/shardingsphere",
+      "source_commit": "d24318fa",
+      "staged_file": "11_INBOX/candidate-directives/CD-K7IS-protocol-metadata-projection-separation.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-K7IT",
+      "directive_title": "Unsigned 64-Bit Protocol Little-Endian Invariant",
+      "source_repo": "apache/shardingsphere",
+      "source_commit": "d24318fa",
+      "staged_file": "11_INBOX/candidate-directives/CD-K7IT-unsigned-64-bit-protocol-little-endian-invariant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-K7IU",
+      "directive_title": "Out-of-Scope Mutation Barrier for Autonomous AI Coding Agents",
+      "source_repo": "apache/shardingsphere",
+      "source_commit": "d24318fa",
+      "staged_file": "11_INBOX/candidate-directives/CD-K7IU-out-of-scope-mutation-barrier-for-autonomous-ai-coding-agents.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-QCFN",
+      "directive_title": "Invariant Canonical Identity Resolution for Aliased Multi-Phase Resource Updates",
+      "source_repo": "pulumi-pulumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QCFN-invariant-canonical-identity-resolution-for-aliased-multi-phase-resource-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-QCFO",
+      "directive_title": "Non-Destructive Atomic Two-Phase State Checkpointing with Invariant Verification",
+      "source_repo": "pulumi-pulumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QCFO-non-destructive-atomic-two-phase-state-checkpointing-with-invariant-verification.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-LGB0",
+      "directive_title": "Non-Destructive Atomic Two-Phase State Checkpointing with Invariant Verification",
+      "source_repo": "pulumi/pulumi",
+      "source_commit": "357c0573",
+      "staged_file": "11_INBOX/candidate-directives/CD-LGB0-non-destructive-atomic-two-phase-state-checkpointing-with-invariant-verification.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-ML5Z",
+      "directive_title": "Dual-Path Filesystem Sandbox with Kernel Isolation & Userspace Fallback",
+      "source_repo": "metalbear-co-mirrord-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ML5Z-dual-path-filesystem-sandbox-with-kernel-isolation-userspace-fallback.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ML60",
+      "directive_title": "Backpressure-Controlled Async Sinks with Vectored Drain Guarantees",
+      "source_repo": "metalbear-co-mirrord-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ML60-backpressure-controlled-async-sinks-with-vectored-drain-guarantees.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-46056D",
+      "directive_title": "TOCTOU & Symlink Traversal Escape vs Protected Symlinks `EACCES` (BUG-MIRRORD-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "metalbear-co-mirrord",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-46056D-toctou-symlink-traversal-escape-vs-prote.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-ML60",
+      "directive_title": "Multi-Tier Secret Cleansing on Child Process Spawn & Serialization",
+      "source_repo": "metalbear-co-mirrord-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ML60-multi-tier-secret-cleansing-on-child-process-spawn-serialization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ON57",
+      "directive_title": "Discrete Categorical Absorption Schedule with Self-Conditioning Invariance",
+      "source_repo": "hf-thejagstudio-tessera-small-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ON57-discrete-categorical-absorption-schedule-with-self-conditioning-invariance.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-ON58",
+      "directive_title": "OKLab Perceptual Loss Smoothing for Discrete Image Tokens",
+      "source_repo": "hf-thejagstudio-tessera-small-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ON58-oklab-perceptual-loss-smoothing-for-discrete-image-tokens.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-8CB157",
+      "directive_title": "Snapshot Integrity Failure Cascades on In-Flight State Corruption (BUG-DIY-STATE-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pulumi-pulumi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8CB157-snapshot-integrity-failure-cascades-on-i.md",
       "staged_date": "2026-12-09"
     }
   ]

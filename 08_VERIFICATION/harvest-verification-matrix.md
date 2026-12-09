@@ -17435,3 +17435,11 @@
 | `CYCLE-20261209-U9G8` | `2026-12-09T08:17:00.248Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13094, Rule 13095, Rule 13096` | Yes (`5e86027a...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T08:17:33.396Z` | `hf-radixark-daisyrose-27b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-706800C5` [Domain F] | Yes (`19c439b6...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T08:18:09.787Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-91222811` [Domain H] | Yes (`f554644d...`) |
+| `CYCLE-20261209-IL5J` | `2026-12-09T08:35:55.159Z` | `thejagstudio/tessera-small` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13097, Rule 13098, Rule 13099` | Yes (`b96a31e4...`) |
+| `CYCLE-20261209-K7A2` | `2026-12-09T08:37:10.490Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13100, Rule 13101, Rule 13102` | Yes (`2b9d70ce...`) |
+| `CYCLE-20261209-LG1S` | `2026-12-09T08:38:08.512Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13103, Rule 13104, Rule 13105` | Yes (`e0bc63f4...`) |
+| `CYCLE-20261209-LSJD` | `2026-12-09T08:38:24.697Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13106, Rule 13107, Rule 13108` | Yes (`eaccf373...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T08:39:01.307Z` | `metalbear-co-mirrord` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-748C3AD2` [Domain H] | Yes (`21ab54dc...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T08:39:46.477Z` | `hf-thejagstudio-tessera-small` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-F9CB4FFF` [Domain H] | Yes (`9bccd36e...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T08:40:37.196Z` | `hf-thejagstudio-tessera-small` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-2FAF780D` [Domain H] | Yes (`a16ed8de...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T08:41:56.518Z` | `pulumi-pulumi` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-5F84C305` [Domain L] | Yes (`7e32ef69...`) |

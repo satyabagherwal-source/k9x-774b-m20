@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "10d9a6d3",
+    "sourceVersion": "deadc85e",
     "license": "MIT",
-    "contentHash": "770afeb6b0081d03119cb2767ffd02142bdcef212f8bb0365e0a9bb4f4cdefdf",
-    "lastHarvestedAt": "2026-12-08T00:22:05.306Z",
+    "contentHash": "eaccf373b041dfeec399ab9e54be97ac03da4f4b60fd10f5b207d65cea2afa1d",
+    "lastHarvestedAt": "2026-12-09T08:38:24.701Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "a8ab2ca3",
+    "sourceVersion": "357c0573",
     "license": "Apache-2.0",
-    "contentHash": "883f3feb69d8d1572bf16390aa242b9b248533b9c1f572f71089feab61813233",
-    "lastHarvestedAt": "2026-12-08T09:09:27.215Z",
+    "contentHash": "e0bc63f4b3294626ce7690a43b550bb7622781780c82873beac5a7c582b2fafa",
+    "lastHarvestedAt": "2026-12-09T08:38:08.516Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "d4c6b79c",
+    "sourceVersion": "d24318fa",
     "license": "Apache-2.0",
-    "contentHash": "49556bf18d6b3b9b6c11cca6e39b630c4edfadc9e6721bb9e91b0b6ab43a0083",
-    "lastHarvestedAt": "2026-12-07T02:29:23.399Z",
+    "contentHash": "2b9d70cede3f13cc303c040d871f768c29d7ceaead2d2b4e548df77a19226b41",
+    "lastHarvestedAt": "2026-12-09T08:37:10.494Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {
@@ -12985,8 +12985,8 @@
     "sourceUrl": "https://huggingface.co/thejagstudio/tessera-small",
     "sourceVersion": "hf-thejagstudio-tessera-small",
     "license": "Open-Source",
-    "contentHash": "e59800cf067551ed2e23ed6392b4577c6c6629658698b56ccc0749f3a0d185f7",
-    "lastHarvestedAt": "2026-12-04T19:31:04.861Z",
+    "contentHash": "b96a31e4a4fb5fffde0ccbf82f624f1b054f3aec7a998222507ee17584bb0a6d",
+    "lastHarvestedAt": "2026-12-09T08:35:55.163Z",
     "learningId": "learn-huggingface-thejagstudio-tessera-small"
   },
   "rocketride-org-rocketride-server": {

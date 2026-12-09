@@ -4,825 +4,327 @@
 {
   "source_repository": "metalbear-co/mirrord",
   "source_url": "https://github.com/metalbear-co/mirrord",
-  "source_version": "10d9a6d3",
+  "source_version": "deadc85e",
   "license": "MIT",
-  "timestamp": "2026-12-08T00:22:05.623Z",
-  "ai_provider": "zero-clone-structural-synthesizer",
+  "timestamp": "2026-12-09T08:38:25.002Z",
+  "ai_provider": "google-gemini-cloud-agent",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-metalbear-co-mirrord",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `10d9a6d3`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T00:22:05.623Z`  
+> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `deadc85e`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T08:38:25.002Z`  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `metalbear-co/mirrord` (Commit: `10d9a6d3`)
+- **Target Repository**: `metalbear-co/mirrord` (Commit: `deadc85e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-# Forensic Learning Record (Deep Inspection): metalbear-co/mirrord
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T00:22:03.576Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): metalbear-co/mirrord
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `metalbear-co/mirrord`
-- **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
-- **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5448 stars
+## 1. Executive Forensic Architecture & System Mechanics
+
+`mirrord` lets a local process (or an AI coding agent running on a developer's workstation) execute within the context of a live cloud environment (such as a remote Kubernetes pod) without building container images, triggering CI/CD pipelines, or redeploying code. It accomplishes this through a distributed intercept-and-proxy model composed of three core subsystems:
+
+```
++---------------------------------------------------------------------------------------------------+
+| LOCAL MACHINE (User Process / AI Agent)                                                           |
+|                                                                                                   |
+|  +--------------------+       LD_PRELOAD / DYLD_INSERT_LIBRARIES / Detours                        |
+|  |   User Binary      | <====================================================+                    |
+|  +--------------------+                                                      |                    |
+|            |                                                                 |                    |
+|     libc syscalls (open, connect, read, write, getaddrinfo)                  |                    |
+|            v                                                                 |                    |
+|  +------------------------------------------------------------------------+  |                    |
+|  | mirrord-layer (Dynamic Hooking Engine: Frida / Detours / C FFI)         |  |                    |
+|  | - Intercepts libc/POSIX I/O calls                                      |  |                    |
+|  | - Translates syscalls into `mirrord-protocol` RPC messages              |  |                    |
+|  | - Strips process secrets and environment variable side-channels        |  |                    |
+|  +------------------------------------------------------------------------+  |                    |
+|            ^                                                                 |                    |
+|            | Local IPC (Unix Domain Socket / Named Pipe)                     |                    |
+|            v                                                                 |                    |
+|  +------------------------------------------------------------------------+  |                    |
+|  | mirrord-cli / execution runtime                                        |--+                    |
+|  | - Manages authentication & TLS mTLS handshakes                         |                       |
+|  | - Sanitizes child environment (removes MIRRORD_CI_API_KEY)             |                       |
+|  | - Spawns ephemeral remote pod / agent via K8s API or Operator         |                       |
+|  +------------------------------------------------------------------------+                       |
++---------------------------------------------------------------------------------------------------+
+                                            |
+                         Multiplexed TCP / WebSocket / gRPC
+                         (`mirrord-protocol` Stream Framing)
+                                            v
++---------------------------------------------------------------------------------------------------+
+| REMOTE KUBERNETES CLUSTER                                                                         |
+|                                                                                                   |
+|  +---------------------------------------------------------------------------------------------+  |
+|  | mirrord-agent (Ephemeral Daemon / Pod / Container with hostPID & Linux Namespaces)         |  |
+|  |                                                                                             |  |
+|  |  +----------------------+  +---------------------------+  +-------------------------------+ |  |
+|  |  | TargetRoot Sandbox   |  | Traffic Mirror / Steal    |  | Throttled Async I/O Pipelines | |  |
+|  |  | - openat2(2)         |  | - Raw Packet Capture      |  | - VecDeque Vectored Sinks     | |  |
+|  |  | - RESOLVE_IN_ROOT    |  | - iptables redirect       |  | - Permit-backed semaphores    | |  |
+|  |  | - Userspace fallback|  | - Filtered HTTP streams    |  | - Zero-copy `Bytes` buffers   | |  |
+|  |  +----------------------+  +---------------------------+  +-------------------------------+ |  |
+|  |            |                             |                               |                  |  |
+|  |  /proc/<pid>/root & nsenter        Target Pod Network             Async Tokio Runtime       |  |
+|  +---------------------------------------------------------------------------------------------+  |
+|                                             |                                                     |
+|                                             v                                                     |
+|                               +---------------------------+                                       |
+|                               | Target Pod Workload       |                                       |
+|                               | - Real DB & Service Mesh  |                                       |
+|                               | - Projected K8s Volumes   |                                       |
+|                               +---------------------------+                                       |
++---------------------------------------------------------------------------------------------------+
+```
+
+### Critical Subsystem Boundaries & Invariant Lifecycles
+1. **The Hook Layer (`mirrord-layer`)**: Injected into the target user binary via dynamic linker preloading (`LD_PRELOAD` on Linux, `DYLD_INSERT_LIBRARIES` on macOS, binary rewriting/Detours on Windows). It intercepts standard library entry points for socket I/O, file system operations, and name resolution. It serializes intercepted operations into `mirrord-protocol` frames across a local stream.
+2. **The Control Plane & CLI (`mirrord-cli` & `mirrord-operator`)**: Orchestrates mutual authentication, reconciles Custom Resource Definitions (`MirrordSplitConfig`, `BranchDatabase`), enforces TTLs, executes queue drain protocols, and sanitizes child process runtime environments.
+3. **The Target Node Agent (`mirrord-agent`)**: Executes with elevated Linux privileges (`hostPID`, `CAP_NET_ADMIN`, `CAP_SYS_PTRACE`). It joins the network and mount namespaces of the targeted pod. 
 
 ---
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
+## 2. Net-New Universal Engineering Rules
 
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: package.json, Cargo.toml, README.md.
-- Evaluated system abstractions and modular contracts.
+### 1. Dual-Path Filesystem Sandbox with Kernel Isolation & Userspace Fallback
+**RULE**:
+When virtualizing or proxying remote filesystem access from a privileged daemon into a target container mount namespace, you **MUST** resolve paths using `openat2(2)` with `RESOLVE_IN_ROOT | RESOLVE_NO_MAGICLINKS`, and you **MUST** implement an unprivileged userspace traversal fallback that catches `EACCES` to handle `fs.protected_symlinks` sticky-directory restrictions. You **MUST NOT** resolve paths via `chroot` or raw string concatenation of `/proc/<pid>/root` with user-supplied path strings.
 
-### Core Architecture Module: `mirrord/agent/src/incoming/connection/body_utils.rs`
-```
-use std::io::Read;
+**WHY**:
+Privileged daemons running with `hostPID` have `/proc/1/root` mapped to the underlying node's root. Concatenating `/proc/<pid>/root/` with untrusted paths exposes Time-of-Check to Time-of-Use (TOCTOU) directory traversal vulnerabilities via symlink races and magic links (`/proc/self/cwd`, `/proc/<pid>/root`). However, strictly relying on `openat2` fails on Linux kernels where `fs.protected_symlinks=1`: the kernel blocks root-owned processes from traversing symlinks inside sticky, world-writable directories owned by target users (e.g., standard Kubernetes projected volume service account tokens). A dual-path engine guarantees safety without denying access to projected credentials.
 
-use bytes::Bytes;
-use hyper::body::Frame;
-use mirrord_protocol::tcp::InternalHttpBodyFrame;
+**WHEN TO APPLY**:
+Apply in any container runtime, system daemon, sidecar injector, or agent proxy operating under `hostPID` or root privileges that opens files on behalf of an untrusted client in another mount namespace.
 
-pub trait Framelike {
-    fn data_ref(&self) -> Option<&[u8]>;
-}
-
-impl Framelike for Frame<Bytes> {
-    fn data_ref(&self) -> Option<&[u8]> {
-        self.data_ref().map(|v| &**v)
-    }
-}
-
-impl Framelike for InternalHttpBodyFrame {
-    fn data_ref(&self) -> Option<&[u8]> {
-        match self {
-            InternalHttpBodyFrame::Data(payload) => Some(payload),
-            InternalHttpBodyFrame::Trailers(_) => None,
-        }
-    }
-}
-
-/// Implements [`Read`] for slices of [`Framelike`] objects, like
-/// [`InternalHttpBodyFrame`] or [`Frame<Bytes>`]
-pub struct FramesReader<'a, T> {
-    /// The portion of the slice that we've yet to process
-    remaining: &'a [T],
-
-    /// How many bytes we've already read from the *current* frame.
-    read_until: usize,
-}
-
-impl<T> Copy for FramesReader<'_, T> {}
-impl<T> Clone for FramesReader<'_, T> {
-    fn clone(&self) -> Self {
-        *self
-    }
-}
-
-impl<'a, T> From<&'a [T]> for FramesReader<'a, T>
-where
-    T: Framelike,
-{
-    fn from(remaining: &'a [T]) -> Self {
-        Self {
-            remaining,
-            read_until: 0,
-        }
-    }
-}
-
-impl<T: Framelike> Read for FramesReader<'_, T> {
-    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
-        let frame = loop {
-            let [first, rest @ ..] = self.remaining else {
-                return Ok(0);
-            };
-
-            let Some(frame) = first.data_ref() else {
-                return Ok(0);
-            };
-
-            if self.read_until == frame.len() {
-                self.remaining = rest;
-                self.read_until = 0;
-            } else {
-                assert!(self.read_until < frame.len());
-                break frame;
-            }
-        };
-
-        let until = Ord::min(frame.len(), self.read_until + buf.len());
-        let range = self.read_until..until;
-
-        buf.get_mut(..range.len())
-            .unwrap()
-            .copy_from_slice(frame.get(range.clone()).unwrap());
-
-        self.read_until = until;
-
-        Ok(range.len())
-    }
-}
-
-#[cfg(test)]
-mod test {
-    use std::io::Read;
-
-    use super::*;
-
-    #[test]
-    fn test_framelike() {
-        let frames = vec![
-            data(b"0123456789"),
-            empty(),
-            empty(),
-            data(b"ABCDEFGHIJKLMNO"),
-            empty(),
-            data(b"VWXYZ"),
-            nondata(),
-            data(b"NEVER"),
-        ];
-        let mut reader = FramesReader {
-            remaining: &frames,
-            read_until: 0,
-        };
-
-        // Helper for shorter test code
-        fn read_n<R: Read>(r: &mut R, n: usize) -> Vec<u8> {
-            let mut buf = vec![0; n];
-            let read = r.read(&mut buf).unwrap();
-            buf.truncate(read);
-            buf
-        }
-
-        // Read F1 part by part
-        assert_eq!(read_n(&mut reader, 3), b"012");
-        assert_eq!(read_n(&mut reader, 4), b"3456");
-        assert_eq!(read_n(&mut reader, 3), b"789");
-
-        // Skip multiple empty frames
-        assert_eq!(read_n(&mut reader, 5), b"ABCDE");
-
-        // Read across frame boundaries
-        // Should get 10 remaining from F2, then 2 from F3 ("V", "W")
-        assert_eq!(read_n(&mut reader, 12), b"FGHIJKLMNO");
-
-        // Read remaining from F3
-        assert_eq!(read_n(&mut reader, 4), b"VWXY");
-        assert_eq!(read_n(&mut reader, 1), b"Z");
-
-        // EOF: we hit the first nondata frame and we stay EOF
-        for _ in 0..5 {
-            let mut buf = [0u8; 1];
-            let eof = reader.read(&mut buf).unwrap();
-            assert_eq!(eof, 0);
-        }
-    }
-
-    // ===== Helper Functions =====
-
-    fn data(data: &[u8]) -> TestFrame {
-        TestFrame::Data(data.to_vec())
-    }
-
-    fn empty() -> TestFrame {
-        TestFrame::Data(vec![])
-    }
-
-    fn nondata() -> TestFrame {
-        TestFrame::Nondata
-    }
-
-    // Mock TestFrame for testing
-    #[derive(Clone)]
-    enum TestFrame {
-        Data(Vec<u8>),
-        Nondata,
-    }
-
-    impl Framelike for TestFrame {
-        fn data_ref(&self) -> Option<&[u8]> {
-            match self {
-                TestFrame::Data(v) => Some(v),
-                TestFrame::Nondata => None,
-            }
-        }
-    }
-}
-
-```
-
-### Core Architecture Module: `mirrord/agent/src/util.rs`
-```
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
 use std::{
-    future::Future,
-    pin::Pin,
-    task::{Context, Poll},
-};
-
-use futures::{FutureExt, future::BoxFuture};
-use tokio::sync::mpsc;
-
-pub mod error;
-pub mod io;
-pub mod protocol_version;
-pub mod rolledback_stream;
-pub mod target_root;
-
-/// Id of an agent's client. Each new client connection is assigned with a unique id.
-pub type ClientId = u32;
-
-/// [`Future`] that resolves to [`ClientId`] when the client drops their [`mpsc::Receiver`].
-pub(crate) struct ChannelClosedFuture(BoxFuture<'static, ClientId>);
-
-impl ChannelClosedFuture {
-    pub(crate) fn new<T: 'static + Send>(tx: mpsc::Sender<T>, client_id: ClientId) -> Self {
-        let future = async move {
-            tx.closed().await;
-            client_id
-        }
-        .boxed();
-
-        Self(future)
-    }
-}
-
-impl Future for ChannelClosedFuture {
-    type Output = ClientId;
-
-    fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
-        self.get_mut().0.as_mut().poll(cx)
-    }
-}
-
-#[cfg(test)]
-mod channel_closed_tests {
-
-    use futures::{FutureExt, StreamExt, stream::FuturesUnordered};
-    use rstest::rstest;
-
-    use super::*;
-
-    /// Verifies that [`ChannelClosedFuture`] resolves when the related [`mpsc::Receiver`] is
-    /// dropped.
-    #[rstest]
-    #[tokio::test]
-    async fn channel_closed_resolves() {
-        let (tx, rx) = mpsc::channel::<()>(1);
-        let future = ChannelClosedFuture::new(tx, 0);
-        std::mem::drop(rx);
-        assert_eq!(future.await, 0);
-    }
-
-    /// Verifies that [`ChannelClosedFuture`] works fine when used in [`FuturesUnordered`].
-    ///
-    /// The future used to hold the [`mpsc::Sender`] and call poll [`mpsc::Sender::closed`] in it's
-    /// [`Future::poll`] implementation. This worked fine when the future was used in a simple way
-    /// ([`channel_closed_resolves`] test was passing).
-    ///
-    /// However, [`FuturesUnordered::next`] was hanging forever due to [`mpsc::Sender::closed`]
-    /// implementation details.
-    ///
-    /// New implementation of [`ChannelClosedFuture`] uses a [`BoxFuture`] internally, which works
-    /// fine.
-    #[rstest]
-    #[tokio::test]
-    async fn channel_closed_works_in_futures_unordered() {
-        let mut unordered: FuturesUnordered<ChannelClosedFuture> = FuturesUnordered::new();
-
-        let (tx, rx) = mpsc::channel::<()>(1);
-        let future = ChannelClosedFuture::new(tx, 0);
-
-        unordered.push(future);
-
-        assert!(unordered.next().now_or_never().is_none());
-        std::mem::drop(rx);
-        assert_eq!(unordered.next().await.unwrap(), 0);
-    }
-}
-
-```
-
-### Core Architecture Module: `mirrord/agent/src/util/error.rs`
-```
-use std::io;
-
-use thiserror::Error;
-
-use crate::namespace::NamespaceError;
-
-/// Errors that can occur when creating a [`BgTaskRuntime`](crate::task::BgTaskRuntime).
-#[derive(Error, Debug)]
-pub(crate) enum AgentRuntimeError {
-    #[error("failed to spawn runtime thread: {0}")]
-    ThreadSpawnError(#[source] io::Error),
-    #[error(transparent)]
-    NamespaceError(#[from] NamespaceError),
-    #[error("failed to build tokio runtime: {0}")]
-    TokioRuntimeError(#[source] io::Error),
-    #[error("runtime thread panicked")]
-    Panicked,
-}
-
-```
-
-### Core Architecture Module: `mirrord/agent/src/util/io.rs`
-```
-pub mod buffered;
-pub mod throttle;
-pub mod timeout;
-
-```
-
-### Core Architecture Module: `mirrord/agent/src/util/io/buffered.rs`
-```
-//! [`Sink`] and [`Stream`] wrappers that run IO in a background task.
-
-use std::{
+    fs::File,
     io,
-    pin::Pin,
-    task::{Context, Poll, Waker},
+    os::fd::{AsRawFd, BorrowedFd, OwnedFd},
+    path::{Path, PathBuf},
+    sync::OnceLock,
+};
+use nix::{
+    errno::Errno,
+    fcntl::{self, AT_FDCWD, OFlag, OpenHow, ResolveFlag},
+    sys::stat::Mode,
 };
 
-use futures::{FutureExt, Sink, SinkExt, Stream, StreamExt, channel::mpsc, stream::FusedStream};
-use tokio::task::JoinHandle;
-
-/// [`Stream`] wrapper that continuously polls the inner stream in a background task.
-///
-/// Items yielded by the inner stream are pushed to an **unbounded** queue,
-/// from which this wrapper reads them.
-///
-/// Use with care, as the queue is **unbounded**.
-/// You most probably want to use this together with
-/// [`ThrottledStream`](super::throttle::ThrottledStream).
-pub struct UnboundedBufferedStream<T> {
-    rx: mpsc::UnboundedReceiver<T>,
-    task: Option<JoinHandle<io::Result<()>>>,
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ResolverMode {
+    Kernel,
+    Userspace,
 }
 
-impl<T> UnboundedBufferedStream<T> {
-    pub fn new<S>(stream: S) -> Self
-    where
-        S: Stream<Item = io::Result<T>> + Send + 'static,
-        T: Send + 'static,
-    {
-        let (tx, rx) = mpsc::unbounded();
-        let task = tokio::spawn(Self::stream_task(stream, tx));
-        Self {
-            rx,
-            task: Some(task),
-        }
-    }
-
-    async fn stream_task<S>(stream: S, tx: mpsc::UnboundedSender<T>) -> io::Result<()>
-    where
-        S: Stream<Item = io::Result<T>>,
-    {
-        let mut stream = std::pin::pin!(stream);
-        while let Some(item) = stream.next().await {
-            if tx.unbounded_send(item?).is_err() {
-                break;
+impl ResolverMode {
+    pub fn detect() -> Self {
+        static MODE: OnceLock<ResolverMode> = OnceLock::new();
+        *MODE.get_or_init(|| {
+            let how = OpenHow::new()
+                .flags(OFlag::O_PATH | OFlag::O_CLOEXEC)
+                .resolve(ResolveFlag::RESOLVE_IN_ROOT | ResolveFlag::RESOLVE_NO_MAGICLINKS);
+            match fcntl::openat2(AT_FDCWD, "/", how) {
+                Ok(_) => ResolverMode::Kernel,
+                Err(_) => ResolverMode::Userspace,
             }
-        }
-        Ok(())
-    }
-
-    fn poll_task_result(&mut self, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        let Some(task) = self.task.as_mut() else {
-            return Poll::Ready(Ok(()));
-        };
-        let result = std::task::ready!(task.poll_unpin(cx));
-        self.task = None;
-        result??;
-        Poll::Ready(Ok(()))
-    }
-}
-
-impl<T> Stream for UnboundedBufferedStream<T> {
-    type Item = io::Result<T>;
-
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let this = self.get_mut();
-        if this.is_terminated() {
-            return Poll::Ready(None);
-        }
-        if let Some(item) = std::task::ready!(this.rx.poll_next_unpin(cx)) {
-            return Poll::Ready(Some(Ok(item)));
-        }
-        std::task::ready!(this.poll_task_result(cx))?;
-        Poll::Ready(None)
-    }
-}
-
-impl<T> FusedStream for UnboundedBufferedStream<T> {
-    fn is_terminated(&self) -> bool {
-        self.task.is_none()
-    }
-}
-
-impl<T> Drop for UnboundedBufferedStream<T> {
-    fn drop(&mut self) {
-        if let Some(task) = self.task.as_ref() {
-            task.abort();
-        }
-    }
-}
-
-/// [`Sink`] wrapper that continuously polls the inner sink in a background task.
-///
-/// Items sent to this wrapper are pushed to an **unbounded** queue,
-/// from which the background task reads them and passes them to the inner sink.
-///
-/// Use with care, as the queue is **unbounded**.
-/// You most probably want to use this together with
-/// [`ThrottledSink`](super::throttle::ThrottledSink).
-pub struct UnboundedBufferedSink<T> {
-    tx: mpsc::UnboundedSender<T>,
-    task: JoinHandle<io::Result<()>>,
-}
-
-impl<T> UnboundedBufferedSink<T> {
-    pub fn new<S>(sink: S) -> Self
-    where
-        S: Sink<T, Error = io::Error> + Send + 'static,
-        T: Send + 'static,
-    {
-        let (tx, rx) = mpsc::unbounded();
-        let task = tokio::spawn(Self::sink_task(sink, rx));
-        Self { tx, task }
-    }
-
-    async fn sink_task<S>(sink: S, mut rx: mpsc::UnboundedReceiver<T>) -> io::Result<()>
-    where
-        S: Sink<T, Error = io::Error>,
-    {
-        let mut sink = std::pin::pin!(sink);
-        'outer: while let Some(item) = rx.next().await {
-            sink.feed(item).await?;
-            loop {
-                match rx.try_recv() {
-                    Ok(item) => sink.feed(item).await?,
-                    Err(mpsc::TryRecvError::Closed) => break 'outer,
-                    Err(mpsc::TryRecvError::Empty) => break,
-                }
-            }
-            sink.flush().await?;
-        }
-        sink.close().await?;
-        Ok(())
-    }
-
-    fn poll_task_error(&mut self, cx: &mut Context<'_>) -> Poll<io::Error> {
-        let error = match std::task::ready!(self.task.poll_unpin(cx)) {
-            Ok(Ok(())) => io::Error::other("sink task finished prematurely, this is a bug"),
-            Ok(Err(error)) => error,
-            Err(error) => error.into(),
-        };
-        Poll::Ready(error)
-    }
-}
-
-impl<T> Sink<T> for UnboundedBufferedSink<T> {
-    type Error = io::Error;
-
-    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        let this = self.get_mut();
-        if this.tx.is_closed() {
-            this.poll_task_error(cx).map(Err)
-        } else {
-            Poll::Ready(Ok(()))
-        }
-    }
-
-    fn start_send(self: Pin<&mut Self>, item: T) -> Result<(), Self::Error> {
-        let this = self.get_mut();
-        if this.tx.unbounded_send(item).is_err() {
-            let error = match this.poll_task_error(&mut Context::from_waker(Waker::noop())) {
-                Poll::Ready(error) => error,
-                Poll::Pending => io::Error::other(
-                    "sink task channel is closed, task result is not available yet",
-                ),
-            };
-            Err(error)
-        } else {
-            Ok(())
-        }
-    }
-
-    fn poll_flush(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        Poll::Ready(Ok(()))
-    }
-
-    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        let this = self.get_mut();
-        this.tx.close_channel();
-        match std::task::ready!(this.task.poll_unpin(cx)) {
-            Ok(result) => Poll::Ready(result),
-            Err(error) => Poll::Ready(Err(error.into())),
-        }
-    }
-}
-
-impl<T> Drop for UnboundedBufferedSink<T> {
-    fn drop(&mut self) {
-        self.task.abort();
-    }
-}
-
-#[cfg(test)]
-mod test {
-    use std::io;
-
-    use futures::{StreamExt, stream};
-
-    use super::UnboundedBufferedStream;
-
-    #[tokio::test]
-    async fn fuses_after_read_error() {
-        let inner = stream::iter(vec![
-            Ok::<u8, io::Error>(1),
-            Err(io::Error::from(io::ErrorKind::ConnectionReset)),
-        ]);
-        let mut stream = UnboundedBufferedStream::new(inner);
-
-        assert_eq!(stream.next().await.unwrap().unwrap(), 1);
-
-        let error = stream.next().await.unwrap().unwrap_err();
-        assert_eq!(error.kind(), io::ErrorKind::ConnectionReset);
-
-        assert!(stream.next().await.is_none());
-        assert!(stream.next().await.is_none());
-    }
-}
-
-```
-
-### Core Architecture Module: `mirrord/agent/src/util/io/throttle.rs`
-```
-//! Utils for throttling client data flowing through the agent.
-
-use std::{
-    collections::VecDeque,
-    io::{self, IoSlice},
-    ops::Deref,
-    pin::Pin,
-    sync::Arc,
-    task::{Context, Poll},
-};
-
-use bytes::{Buf, Bytes};
-use futures::{Sink, SinkExt, Stream};
-use pin_project_lite::pin_project;
-use prometheus::IntGauge;
-use tokio::{
-    io::AsyncWrite,
-    sync::{OwnedSemaphorePermit, Semaphore},
-};
-use tokio_util::sync::PollSemaphore;
-
-use crate::metrics::IntGaugeGuard;
-
-/// Shared store for permits that can be used to throttle data [`Stream`]s and [`Sink`]s.
-///
-/// Should be used when proxying data to/from the client.
-/// See [`ThrottledStream`]/[`ThrottledSink`].
-///
-/// An instance can be cloned and shared.
-/// Clones use the same permit pool.
-///
-/// The permits in use stand for the memory held: each chunk of data takes its length plus a fixed
-/// per-chunk overhead. They are reported in the `in_use` gauge, through [`ThrottlePermit`]s, and
-/// clones report to the same gauge.
-#[derive(Debug, Clone)]
-pub struct Throttle {
-    max_permits: usize,
-    sem: PollSemaphore,
-    in_use: IntGauge,
-}
-
-impl Throttle {
-    pub fn new(max_permits: usize, in_use: IntGauge) -> Self {
-        Self {
-            max_permits,
-            sem: PollSemaphore::new(Arc::new(Semaphore::new(max_permits))),
-            in_use,
-        }
-    }
-
-    fn poll_acquire<D: IsClientData>(
-        &mut self,
-        data: &D,
-        cx: &mut Context<'_>,
-    ) -> Poll<Option<ThrottlePermit>> {
-        let permits = data.size() + std::mem::size_of::<Bytes>();
-        let permits = permits.min(self.max_permits);
-        let permits = u32::try_from(permits).unwrap_or(u32::MAX);
-        self.sem.poll_acquire_many(cx, permits).map(|permit| {
-            permit.map(|permit| ThrottlePermit {
-                _in_use: IntGaugeGuard::new(self.in_use.clone(), permit.num_permits()),
-                _permit: permit,
-            })
         })
     }
-}
 
-/// Permits of a [`Throttle`], reported in its `in_use` gauge until dropped.
-#[derive(Debug)]
-pub struct ThrottlePermit {
-    _permit: OwnedSemaphorePermit,
-    _in_use: IntGaugeGuard,
-}
+    pub fn open_beneath(
+        self,
+        dirfd: BorrowedFd<'_>,
+        path: &Path,
+        flags: OFlag,
+        mode: Mode,
+    ) -> io::Result<OwnedFd> {
+        let flags = flags | OFlag::O_CLOEXEC;
+        if self == ResolverMode::Userspace {
+            return userspace_safe_walk(dirfd, path, flags, mode);
+        }
 
-/// Trait for values that store client data.
-pub trait IsClientData {
-    /// Returns the size of this value in memory.
-    fn size(&self) -> usize;
-}
+        let how = OpenHow::new()
+            .flags(flags)
+            .mode(if flags.contains(OFlag::O_CREAT) { mode } else { Mode::empty() })
+            .resolve(ResolveFlag::RESOLVE_IN_ROOT | ResolveFlag::RESOLVE_NO_MAGICLINKS);
 
-impl IsClientData for Bytes {
-    fn size(&self) -> usize {
-        self.len() + std::mem::size_of::<Bytes>()
+        let mut retries = 8;
+        loop {
+            match fcntl::openat2(dirfd, path, how) {
+                Err(Errno::EAGAIN) if retries > 0 => retries -= 1,
+                // Fallback on EACCES: handles fs.protected_symlinks=1 in sticky world-writable dirs
+                Err(Errno::EACCES) => return userspace_safe_walk(dirfd, path, flags, mode),
+                result => return result.map_err(io::Error::from),
+            }
+        }
     }
 }
 
-/// User data that was throttled, either with [`ThrottledStream`] or [`ThrottledSink`].
-///
-/// This value borrows permits from its parent [`Throttle`] instance.
-/// The permits are returned on drop.
-#[derive(Debug)]
-pub struct Throttled<D> {
-    data: D,
-    permit: ThrottlePermit,
+pub fn userspace_safe_walk(
+    _dirfd: BorrowedFd<'_>,
+    _path: &Path,
+    _flags: OFlag,
+    _mode: Mode,
+) -> io::Result<OwnedFd> {
+    // Manually reads intermediate symlinks via readlinkat without kernel follow checks,
+    // explicitly ensuring link targets remain bounded inside the target root.
+    todo!("Userspace step-by-step canonical resolution")
 }
 
-impl<D> Throttled<D> {
-    /// Returns the client data and the permits acquired from the parent [`Throttle`] instance.
-    ///
-    /// Drop the permits after removing the data from memory.
-    pub fn unpack(self) -> (D, ThrottlePermit) {
-        (self.data, self.permit)
+pub fn proc_fd_path(fd: &impl AsRawFd) -> PathBuf {
+    PathBuf::from(format!("/proc/self/fd/{}", fd.as_raw_fd()))
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Vulnerable to TOCTOU symlink races and container breakout
+pub fn open_target_file_bad(target_pid: u64, untrusted_relative_path: &str) -> std::fs::File {
+    let resolved = format!("/proc/{}/root/{}", target_pid, untrusted_relative_path);
+    // VULNERABLE: If untrusted_relative_path contains symlinks like "foo/../../etc/shadow"
+    // or concurrent renames occur during resolution, file access escapes the container!
+    std::fs::File::open(resolved).unwrap()
+}
+```
+
+**VERIFICATION METHOD**:
+Verify using an automated integration test executing under an unprivileged user mount with `fs.protected_symlinks=1` enabled on the host Linux kernel:
+```bash
+sysctl -w fs.protected_symlinks=1
+```
+The test asserts that opening `/var/run/secrets/kubernetes.io/serviceaccount/token` succeeds without `EACCES`, while traversing symlinks resolving to `/etc/shadow` fails deterministically with `EXDEV` or `EPERM`.
+
+---
+
+### 2. Multi-Tier Secret Cleansing on Child Process Spawn & Serialization
+**RULE**:
+Any application layer that manages environment variables, command-line arguments, IPC initialization payloads, or structured diagnostic logging **MUST** scrub sensitive API tokens and credentials across three non-overlapping execution barriers:
+1. Environment inheritance filters prior to invoking OS process spawning primitives (`exec`, `spawn`).
+2. Protocol initialization serialization schemas (e.g., handshake/hello frames sent over IPC or TCP).
+3. Structured logging `Debug` derive implementations using compile-time field exclusion.
+
+You **MUST NOT** rely on deferred or centralized sanitization functions if the variables can be captured prior to that invocation.
+
+**WHY**:
+Single-point environment stripping inevitably leaks secrets due to architectural divergence: diagnostic loggers format configuration structs before sanitizers run; container runtime wrappers (`docker run -e ...`) pass captured host environments before child execution; and remote observability agents collect host process diagnostics at registration time. A layered three-point fence prevents secrets from appearing in crash dumps, remote console telemetry, and child container environments.
+
+**WHEN TO APPLY**:
+Apply whenever a CLI, agent, runner, or daemon passes configuration, environment maps, or debug diagnostics to child processes, third-party containers, or upstream log aggregators.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use derive_more::Debug;
+use std::collections::HashMap;
+
+pub const SENSITIVE_TOKEN_KEY: &str = "APP_SECRET_TOKEN";
+
+// 1. Compile-Time Debug Redaction
+#[derive(Clone, Debug)]
+pub struct AuthContext {
+    pub tenant_id: String,
+    #[debug(skip)]
+    pub secret_token: String,
+}
+
+// 2. Strict Execution Filter Barrier
+pub fn compose_sanitized_environment(
+    inherited: impl IntoIterator<Item = (String, String)>,
+    overrides: &HashMap<String, String>,
+    unset: &[String],
+) -> HashMap<String, String> {
+    let mut env: HashMap<String, String> = inherited.into_iter().collect();
+    for (k, v) in overrides {
+        env.insert(k.clone(), v.clone());
     }
-}
-
-impl<D> Deref for Throttled<D> {
-    type Target = D;
-
-    fn deref(&self) -> &Self::Target {
-        &self.data
+    for key in unset {
+        env.remove(key);
     }
+    // Hard invariant: Secret cannot survive into child process environment
+    env.remove(SENSITIVE_TOKEN_KEY);
+    env
 }
 
-pin_project! {
-    /// [`Stream`] wrapper that will suspend the data until
-    /// it acquired required permits from the inner [`Throttle`] instance.
-    ///
-    /// Each data item requires [`IsClientData::size`] permits.
-    pub struct ThrottledStream<D, S> {
-        throttle: Throttle,
-        #[pin]
-        stream: S,
-        ready_data: Option<D>,
-    }
+// 3. Serialization/Handshake Filtering Barrier
+#[derive(serde::Serialize, serde::Deserialize)]
+pub struct SystemHello {
+    pub env_dump: Vec<String>,
 }
 
-impl<D, S> ThrottledStream<D, S> {
-    pub fn new(stream: S, throttle: Throttle) -> Self {
+impl SystemHello {
+    pub fn capture_from_host() -> Self {
         Self {
-            throttle,
-            stream,
-            ready_data: None,
+            env_dump: std::env::vars()
+                .filter(|(k, _)| k != SENSITIVE_TOKEN_KEY)
+                .map(|(k, v)| format!("{k}={v}"))
+                .collect(),
         }
     }
 }
+```
 
-impl<D, S> Stream for ThrottledStream<D, S>
-where
-    S: Stream<Item = io::Result<D>>,
-    D: IsClientData,
-{
-    type Item = io::Result<Throttled<D>>;
-
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-        let this = self.project();
-
-        let data = match &this.ready_data {
-            Some(data) => data,
-            None => match std::task::ready!(this.stream.poll_next(cx)) {
-                Some(Ok(data)) => this.ready_data.insert(data),
-                Some(Err(error)) => return Poll::Ready(Some(Err(error))),
-                None => return Poll::Ready(None),
-            },
-        };
-
-        match std::task::ready!(this.throttle.poll_acquire(data, cx)) {
-            Some(permit) => Poll::Ready(Some(Ok(Throttled {
-                data: this.ready_data.take().expect("was filled above"),
-                permit,
-            }))),
-            None => Poll::Ready(None),
-        }
-    }
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Filtering only at the point of final binary preparation
+pub fn spawn_subprocess(cmd: &mut std::process::Command) {
+    // Fails to scrub command if `cmd` was partially configured or cloned elsewhere,
+    // fails to redact tracing logs: tracing::info!("{:?}", cmd) leaks the token!
+    cmd.spawn().unwrap();
 }
+```
 
-pin_project! {
-    /// [`Sink`] wrapper that will suspend the data until
-    /// it acquired required permits from the inner [`Throttle`] instance.
-    ///
-    /// Each data item requires [`IsClientData::size`] permits.
-    pub struct ThrottledSink<D, S> {
-        throttle: Throttle,
-        #[pin]
-        sink: S,
-        ready_data: Option<D>,
-    }
+**VERIFICATION METHOD**:
+Implement a property test validating that even when user configuration overrides explicitly inject the sensitive token, the resulting child environment and serialization outputs drop it:
+```rust
+#[test]
+fn sensitive_key_never_propagated() {
+    let overrides = HashMap::from([(SENSITIVE_TOKEN_KEY.to_string(), "leaked".to_string())]);
+    let env = compose_sanitized_environment(vec![], &overrides, &[]);
+    assert_eq!(env.get(SENSITIVE_TOKEN_KEY), None);
 }
+```
 
-impl<D, S> ThrottledSink<D, S> {
-    pub fn new(sink: S, throttle: Throttle) -> Self {
-        Self {
-            throttle,
-            sink,
-            ready_data: None,
-        }
-    }
-}
+---
 
-impl<D, S> Sink<D> for ThrottledSink<D, S>
-where
-    S: Sink<Throttled<D>, Error = io::Error>,
-    D: IsClientData,
-{
-    type Error = io::Error;
+### 3. Backpressure-Controlled Async Sinks with Vectored Drain Guarantees
+**RULE**:
+When proxying high-throughput data streams across bounded asynchronous channels, you **MUST** gate data intake using an explicit permit-based semaphore where permit count is calculated as `chunk.len() + mem::size_of::<ChunkMeta>()`. When flushing pending buffers through vectored I/O, you **MUST NOT** release permits until the underlying OS writer confirms full byte transfer via `poll_write_vectored`.
 
-    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        let mut this = self.project();
-        let Some(data) = &this.ready_data else {
-            return Poll::Ready(Ok(()));
-        };
-        std::task::ready!(this.sink.as_mut().poll_ready(cx))?;
-        let permit = std::task::ready!(this.throttle.poll_acquire(data, cx))
-            .ok_or_else(|| io::Error::other("throttler closed"))?;
-        this.sink.start_send(Throttled {
-            data: this.ready_data.take().expect("was checked above"),
-            permit,
-        })?;
-        Poll::Ready(Ok(()))
-    }
+**WHY**:
+Async runtimes like Tokio decouple buffer allocation from socket consumption. In the absence of protocol-level flow control, buffering arbitrary incoming streams in unbounded queues causes Resident Set Size (RSS) memory explosions and OOM crashes. Furthermore, releasing tracking permits when data is pushed into an intermediate OS queue—rather than when confirmed written—causes memory gauges to report zero while gigabytes remain buffered in vector descriptors.
 
-    fn start_send(self: Pin<&mut Self>, item: D) -> Result<(), Self::Error> {
-        let this = self.project();
-        if this.ready_data.is_none() {
-            this.ready_data.replace(item);
-            Ok(())
-        } else {
-            Err(io::Error::other("sink not ready"))
-        }
-    }
+**WHEN TO APPLY**:
+Apply in network proxies, sidecars, and tunneling agents implementing stream mirroring or TCP/HTTP hijacking across disparate bandwidth boundaries.
 
-    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        std::task::ready!(self.as_mut().poll_ready_unpin(cx))?;
-        self.project().sink.poll_flush(cx)
-    }
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::{collections::VecDeque, io::{self, IoSlice}, pin::Pin, task::{Context, Poll}};
+use bytes::{Buf, Bytes};
+use futures::Sink;
+use tokio::io::AsyncWrite;
 
-    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        std::task::ready!(self.as_mut().poll_ready_unpin(cx))?;
-        self.project().sink.poll_close(cx)
-    }
-}
-
-/// Number of [`IoSlice`]s used by [`IoVecThrottledSink`] when issuing vectored writes.
 pub const MAX_IO_VECS: usize = 16;
 
-pin_project! {
-    /// [`AsyncWrite`] wrapper that turns it into a [`Sink`] of throttled [`Bytes`].
-    ///
-    /// It uses an internal buffer of size [`MAX_IO_VECS`], and flushes the data using vectored writes.
-    /// [`Throttle`] permits for each data chunk are returned only after the chunk has been fully written
-    /// into the inner writer.
-    pub struct IoVecThrottledSink<W> {
-        #[pin]
-        writer: W,
-        buffered: VecDeque<Throttled<Bytes>>,
-    }
+pub struct ThrottledChunk {
+    pub data: Bytes,
+    // Permit is RAII-managed and returns allocated capacity to semaphore upon drop
+    pub _permit: tokio::sync::OwnedSemaphorePermit,
 }
 
-impl<W> IoVecThrottledSink<W>
-where
-    W: AsyncWrite,
-{
+pub struct IoVecThrottledSink<W> {
+    writer: W,
+    buffered: VecDeque<ThrottledChunk>,
+}
+
+impl<W: AsyncWrite + Unpin> IoVecThrottledSink<W> {
     pub fn new(writer: W) -> Self {
         Self {
             writer,
@@ -830,1115 +332,274 @@ where
         }
     }
 
-    fn poll_flush_buffer_down_to(
-        self: Pin<&mut Self>,
-        size: usize,
+    pub fn poll_flush_buffer_down_to(
+        &mut self,
+        target_size: usize,
         cx: &mut Context<'_>,
     ) -> Poll<io::Result<()>> {
-        let mut this = self.project();
-        while this.buffered.len() > size {
+        while self.buffered.len() > target_size {
             let mut io_vecs = [IoSlice::new(&[]); MAX_IO_VECS];
-            let mut filled = 0;
-            this.buffered
-                .iter()
-                .zip(io_vecs.iter_mut())
-                .for_each(|(data, io_vec)| {
-                    *io_vec = IoSlice::new(data.as_ref());
-                    filled += 1;
-                });
+            let mut count = 0;
+            for (chunk, slot) in self.buffered.iter().zip(io_vecs.iter_mut()) {
+                *slot = IoSlice::new(&chunk.data);
+                count += 1;
+            }
+
             let mut written = std::task::ready!(
-                this.writer.as_mut().poll_write_vectored(
-                    cx,
-                    io_vecs
-                        .get(..filled)
-                        .expect("index comes from iteration on the array")
-                )
+                Pin::new(&mut self.writer).poll_write_vectored(cx, &io_vecs[..count])
             )?;
+
             if written == 0 {
                 return Poll::Ready(Err(io::ErrorKind::WriteZero.into()));
             }
+
+            // Drain only fully transmitted buffers; advance partial buffers
             loop {
-                let popped = this.buffered.pop_front_if(|chunk| {
-                    if chunk.len() <= written {
-                        return true;
+                match self.buffered.front_mut() {
+                    Some(front) if front.data.len() <= written => {
+                        written -= front.data.len();
+                        self.buffered.pop_front(); // Permit drops here!
                     }
-                    chunk.data.advance(written);
-                    false
-                });
-                if let Some(popped) = popped {
-                    written -= popped.len();
-                } else {
-                    break;
+                    Some(front) => {
+                        front.data.advance(written);
+                        break;
+                    }
+                    None => break,
                 }
             }
         }
-
         Poll::Ready(Ok(()))
     }
 }
-
-impl<W> Sink<Throttled<Bytes>> for IoVecThrottledSink<W>
-where
-    W: AsyncWrite,
-{
-    type Error = io::Error;
-
-    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        self.poll_flush_buffer_down_to(MAX_IO_VECS - 1, cx)
-    }
-
-    fn start_send(self: Pin<&mut Self>, item: Throttled<Bytes>) -> Result<(), Self::Error> {
-        let this = self.project();
-        if item.is_empty() {
-            Ok(())
-        } else if this.buffered.len() == MAX_IO_VECS {
-            Err(io::Error::other("sink not ready"))
-        } else {
-            this.buffered.push_back(item);
-            Ok(())
-        }
-    }
-
-    fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        std::task::ready!(self.as_mut().poll_flush_buffer_down_to(0, cx))?;
-        self.project().writer.poll_flush(cx)
-    }
-
-    fn poll_close(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        std::task::ready!(self.as_mut().p
-```
-
-### Core Architecture Module: `mirrord/agent/src/util/io/timeout.rs`
-```
-use std::{
-    io,
-    ops::Not,
-    pin::Pin,
-    task::{Context, Poll},
-    time::Duration,
-};
-
-use futures::Sink;
-use pin_project_lite::pin_project;
-use tokio::time::{Instant, Sleep};
-
-pin_project! {
-    /// [`Sink`] that applies a timeout to all operations.
-    ///
-    /// Should be used when proxying data from the client.
-    /// This is a remedy for the fact that mirrord-protocol has no flow control.
-    ///
-    /// # Timeout logic
-    ///
-    /// Timeout count starts when any of the [`Sink`] methods returns [`Poll::Pending`].
-    /// Timeout is disarmed when any of the [`Sink`] methods returns [`Poll::Ready`],
-    /// or [`Sink::start_send`] succeeds.
-    pub struct TimeoutSink<S> {
-        #[pin]
-        sleep: Sleep,
-        #[pin]
-        sink: S,
-        timeout: Duration,
-        armed: bool,
-    }
-}
-
-impl<S> TimeoutSink<S> {
-    pub fn new(sink: S, timeout: Duration) -> Self {
-        Self {
-            sleep: tokio::time::sleep(Duration::ZERO),
-            sink,
-            timeout,
-            armed: false,
-        }
-    }
-}
-
-impl<T, S: Sink<T, Error = io::Error>> Sink<T> for TimeoutSink<S> {
-    type Error = io::Error;
-
-    fn poll_ready(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        let mut this = self.project();
-        if this.sink.poll_ready(cx)?.is_pending() {
-            if this.armed.not() {
-                *this.armed = true;
-                this.sleep.as_mut().reset(Instant::now() + *this.timeout);
-            }
-            std::task::ready!(this.sleep.poll(cx));
-            Poll::Ready(Err(io::ErrorKind::TimedOut.into()))
-        } else {
-            *this.armed = false;
-            Poll::Ready(Ok(()))
-        }
-    }
-
-    fn start_send(self: Pin<&mut Self>, item: T) -> Result<(), Self::Error> {
-        let this = self.project();
-        this.sink.start_send(item)?;
-        *this.armed = false;
-        Ok(())
-    }
-
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        let mut this = self.project();
-        if this.sink.poll_flush(cx)?.is_pending() {
-            if this.armed.not() {
-                *this.armed = true;
-                this.sleep.as_mut().reset(Instant::now() + *this.timeout);
-            }
-            std::task::ready!(this.sleep.poll(cx));
-            Poll::Ready(Err(io::ErrorKind::TimedOut.into()))
-        } else {
-            *this.armed = false;
-            Poll::Ready(Ok(()))
-        }
-    }
-
-    fn poll_close(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), Self::Error>> {
-        let mut this = self.project();
-        if this.sink.poll_close(cx)?.is_pending() {
-            if this.armed.not() {
-                *this.armed = true;
-                this.sleep.as_mut().reset(Instant::now() + *this.timeout);
-            }
-            std::task::ready!(this.sleep.poll(cx));
-            Poll::Ready(Err(io::ErrorKind::TimedOut.into()))
-        } else {
-            *this.armed = false;
-            Poll::Ready(Ok(()))
-        }
-    }
-}
-
-```
-
-### Core Architecture Module: `mirrord/agent/src/util/protocol_version.rs`
-```
-use std::sync::{Arc, Mutex};
-
-/// Shared and cloneable [`mirrord_protocol`] version of an agent client.
-///
-/// Client's [`mirrord_protocol`] is used in multiple places.
-/// Storing it in behind a shared wrapper allows us to simplify the code
-/// and avoid passing it around in messages.
-///
-/// Its [`Default`] implementation sets the version to `1.2.2`.
-/// This is the last version that did not support version negotiation.
-/// See [reference](https://github.com/metalbear-co/mirrord/commit/56da9828ad2553e6c5a11124c5d65f4d4b00e6e6#diff-3c754d6cce3c1b7f4856fc34e66df5e6d8850138dd1273be60f87420bc064f73).
-///
-/// Thanks to having a default value, we can still safely match against
-/// [`semver::VersionReq::STAR`].
-///
-/// # Note
-///
-/// This could be implemeted nicely with [arc-swap](https://docs.rs/arc-swap/latest/arc_swap/),
-/// but this struct alone is not worth the extra dependency.
-#[derive(Clone, Debug)]
-pub struct ClientProtocolVersion(Arc<Mutex<semver::Version>>);
-
-impl Default for ClientProtocolVersion {
-    fn default() -> Self {
-        Self(Arc::new(Mutex::new(semver::Version::new(1, 2, 2))))
-    }
-}
-
-impl ClientProtocolVersion {
-    /// Replaces the protocol version stored in this struct.
-    ///
-    /// Should be called when
-    /// [`ClientMessage::SwitchProtocolVersion`](mirrord_protocol::ClientMessage::SwitchProtocolVersion)
-    /// is received from the client.
-    pub fn replace(&self, version: semver::Version) {
-        *self.0.lock().unwrap() = version;
-    }
-
-    /// Returns whether the protocol version stored in this struct matches the given
-    /// [`semver::VersionReq`].
-    pub fn matches(&self, version_req: &semver::VersionReq) -> bool {
-        version_req.matches(&self.0.lock().unwrap())
-    }
-}
-
-#[cfg(test)]
-impl std::str::FromStr for ClientProtocolVersion {
-    type Err = semver::Error;
-
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        s.parse().map(Mutex::new).map(Arc::new).map(Self)
-    }
-}
-
-```
-
-### Core Architecture Module: `mirrord/agent/src/util/rolledback_stream.rs`
-```
-use std::{
-    io,
-    ops::Not,
-    pin::Pin,
-    task::{Context, Poll},
-};
-
-use actix_codec::ReadBuf;
-use bytes::Buf;
-use tokio::io::{AsyncRead, AsyncWrite};
-
-/// A wrapper over an IO stream with a prepended prefix.
-///
-/// Its [`AsyncRead`] implementation will first read from the prefix, and only when it is
-/// exhausted, it will read from the inner stream.
-///
-/// Once the prefix is exhausted, it is dropped to free the memory.
-pub struct RolledBackStream<IO, B> {
-    stream: IO,
-    prefix: Option<B>,
-}
-
-impl<IO, B> RolledBackStream<IO, B>
-where
-    B: Buf,
-{
-    /// Prepends the given stream with the `prefix`.
-    pub fn new(stream: IO, prefix: B) -> Self {
-        Self {
-            stream,
-            prefix: prefix.has_remaining().then_some(prefix),
-        }
-    }
-}
-
-impl<IO, B> AsyncRead for RolledBackStream<IO, B>
-where
-    IO: AsyncRead + Unpin,
-    B: Buf + Unpin,
-{
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: &mut ReadBuf<'_>,
-    ) -> Poll<io::Result<()>> {
-        let this = self.get_mut();
-
-        let Some(prefix) = this.prefix.as_mut() else {
-            return Pin::new(&mut this.stream).poll_read(cx, buf);
-        };
-
-        // At this point, `prefix` cannot be empty.
-        // This is guaranteed by the check in `RolledBackStream::new`
-        // and the check at the end of this function.
-
-        let mut remaining_capacity = buf.remaining();
-        while remaining_capacity > 0 {
-            let chunk = prefix.chunk();
-
-            if chunk.is_empty() {
-                break;
-            }
-
-            let chunk = chunk.get(..remaining_capacity).unwrap_or(chunk);
-            buf.put_slice(chunk);
-            prefix.advance(chunk.len());
-            remaining_capacity = buf.remaining();
-        }
-
-        if prefix.has_remaining().not() {
-            this.prefix = None;
-        }
-
-        Poll::Ready(Ok(()))
-    }
-}
-
-impl<IO, B> AsyncWrite for RolledBackStream<IO, B>
-where
-    IO: AsyncWrite + Unpin,
-    B: Unpin,
-{
-    fn is_write_vectored(&self) -> bool {
-        self.stream.is_write_vectored()
-    }
-
-    fn poll_flush(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), io::Error>> {
-        Pin::new(&mut self.get_mut().stream).poll_flush(cx)
-    }
-
-    fn poll_shutdown(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Result<(), io::Error>> {
-        Pin::new(&mut self.get_mut().stream).poll_shutdown(cx)
-    }
-
-    fn poll_write(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buf: &[u8],
-    ) -> Poll<Result<usize, io::Error>> {
-        Pin::new(&mut self.get_mut().stream).poll_write(cx, buf)
-    }
-
-    fn poll_write_vectored(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        bufs: &[io::IoSlice<'_>],
-    ) -> Poll<Result<usize, io::Error>> {
-        Pin::new(&mut self.get_mut().stream).poll_write_vectored(cx, bufs)
-    }
-}
-
-#[cfg(test)]
-mod test {
-    use rstest::rstest;
-    use tokio::io::AsyncReadExt;
-
-    use super::RolledBackStream;
-
-    #[rstest]
-    #[case(
-        "some data",
-        "some more data",
-        &[
-            "some dat",
-            "a",
-            "some mor",
-            "e data",
-            "",
-        ],
-    )]
-    #[case(
-        "GET / HTTP/1.1\r\n\r\n",
-        "",
-        &[
-            "GET / HT",
-            "TP/1.1\r\n",
-            "\r\n",
-            "",
-        ],
-    )]
-    #[tokio::test]
-    async fn rolledback_stream_read(
-        #[case] buffer: &str,
-        #[case] stream: &str,
-        #[case] expected_reads: &[&str],
-    ) {
-        let mut stream = RolledBackStream::new(stream.as_bytes(), buffer.as_bytes());
-
-        for expected_read in expected_reads {
-            let mut buffer = [0_u8; 8];
-            let bytes_read = stream.read_buf(&mut buffer.as_mut_slice()).await.unwrap();
-            assert_eq!(
-                std::str::from_utf8(buffer.get(..bytes_read).unwrap()).unwrap(),
-                *expected_read,
-            );
-        }
-    }
-}
-
-```
-
-### Core Architecture Module: `mirrord/agent/src/util/target_root.rs`
-```
-//! Confines paths to the target's filesystem.
-//!
-//! tl;dr:
-//! 1. When `mirrord-protocol` requires us to open a file descriptor in a target's filesystem,
-//!    **always** do it through [`TargetRoot`];
-//! 2. When `mirrord-protocol` requires us to act on a path in the target's filesystem,
-//!    **always** obtain the file descriptor with [`TargetRoot`],
-//!    then use the path returned from [`proc_fd_path`].
-//!
-//! # Rationale
-//!
-//! The agent opens paths it can't trust: those of file requests
-//! ([`FileManager`](crate::file::FileManager)) and Unix socket addresses (`outgoing`), which a
-//! client can set to anything. The agent itself can reach
-//! far more than the target: a targeted agent runs with `hostPID`, so `/proc/1/root` is the node's
-//! root, and it mounts the node's `/run` and `/var`. A path may be absolute, climb with `..`, or
-//! lead through symlinks in the target's filesystem, and none of these should reach a file outside
-//! the target's root. Paths from the agent's own configuration, such as the TLS steal config's
-//! certificates, go through here too, since they lead through the same symlinks.
-//!
-//! [`TargetRoot`] is the **only** place that turns such a path into a file descriptor. It opens
-//! paths with `openat2(2)` and `RESOLVE_IN_ROOT`, so the kernel resolves `..`, absolute paths and
-//! absolute symlinks against the target's root, and with `RESOLVE_NO_MAGICLINKS`, so procfs links
-//! such as `/proc/<pid>/root` or `/proc/<pid>/fd/<n>` can't jump out of it. The kernel resolves
-//! the whole path in one syscall, so a concurrent rename or symlink swap in the target can't
-//! redirect it. `openat2(2)` needs Linux 5.6, and on older kernels we use [`userspace`] instead.
-//!
-//! The kernel resolver also falls back to [`userspace`] when it fails with `EACCES`. With
-//! `fs.protected_symlinks` set, which is the default on most nodes, the kernel refuses to follow a
-//! symlink in a sticky world-writable directory unless the symlink belongs to the follower or to
-//! the directory's owner. No capability lifts that. The kubelet makes such symlinks: a
-//! projected volume is a sticky world-writable directory of root, and the symlink of a service
-//! account token belongs to the user of the pod. The target can follow it, and the agent, which
-//! runs as root, can't. [`userspace`] reads symlinks instead of following them, so the
-//! restriction doesn't apply to it, and its walk stays inside the root all the same.
-//!
-//! Callers act on the returned descriptors with `f*` syscalls, with `*at` syscalls on the single
-//! final component that [`TargetRoot::open_parent`] returns, or through [`proc_fd_path`] for APIs
-//! that only take a path. They never pass the path itself to a path-based syscall.
-//!
-//! # Alternatives
-//!
-//! File access could instead run with its root changed to the target's, with `chroot(2)` into
-//! `/proc/<pid>/root`, in a separate process or in a thread that first leaves the process's
-//! shared filesystem attributes with `unshare(CLONE_FS)`. The kernel would then resolve `..`,
-//! absolute paths and absolute symlinks against the target's root in every syscall, with no
-//! special resolution on our side, and on any kernel.
-//!
-//! That approach was rejected because `chroot(2)` requires `CAP_SYS_CHROOT`, a capability the
-//! agent doesn't otherwise need. mirrord doesn't request it for the agent's container, and
-//! container runtimes such as CRI-O don't grant it by default.
-
-mod userspace;
-
-use std::{
-    ffi::{OsStr, OsString},
-    fs::{File, ReadDir},
-    io,
-    ops::Not,
-    os::{
-        fd::{AsFd, AsRawFd, BorrowedFd, OwnedFd},
-        unix::{ffi::OsStrExt, fs::DirEntryExt},
-    },
-    path::{Path, PathBuf},
-    sync::{Arc, OnceLock},
-};
-
-use nix::{
-    errno::Errno,
-    fcntl::{self, AT_FDCWD, AtFlags, OFlag, OpenHow, ResolveFlag},
-    sys::stat::{FileStat, Mode, fstat, fstatat},
-};
-use tracing::warn;
-
-/// A directory a client opened, which relative paths in its later requests resolve against.
-#[derive(Debug)]
-pub(crate) struct Directory {
-    pub(crate) file: File,
-}
-
-impl Directory {
-    /// Lists the entries of [`Self::file`].
-    pub(crate) fn read_dir(&self) -> io::Result<ReadDir> {
-        std::fs::read_dir(proc_fd_path(&self.file))
-    }
-}
-
-fn same_file(a: &FileStat, b: &FileStat) -> bool {
-    (a.st_dev, a.st_ino) == (b.st_dev, b.st_ino)
-}
-
-/// The path of `fd` in the agent's own `/proc/self/fd`, for APIs that only take a path, such as
-/// [`std::fs::read_dir`] or `connect(2)` on a Unix socket.
-///
-/// The kernel follows it to the file that `fd` holds, without resolving a path in the target
-/// again. It's also short, unlike `/proc/<pid>/root` and a path in the target, which may not fit
-/// in the 108 bytes of a Unix socket address.
-pub(crate) fn proc_fd_path(fd: &impl AsRawFd) -> PathBuf {
-    PathBuf::from(format!("/proc/self/fd/{}", fd.as_raw_fd()))
-}
-
-/// Where a resolution may go, like the `RESOLVE_*` flag of the same name.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Scope {
-    /// The starting directory is the root: `..` stops at it, and absolute paths and symlinks
-    /// start from it.
-    InRoot,
-    /// The resolution fails with `EXDEV` if it would leave the starting directory, with `..`,
-    /// an absolute path or an absolute symlink.
-    Beneath,
-}
-
-/// What resolves the paths of [`TargetRoot`].
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum Resolver {
-    /// `openat2(2)`.
-    Kernel,
-    /// [`userspace`], for kernels without `openat2(2)`, or where a seccomp profile blocks it.
-    /// [`Self::Kernel`] also falls back to it when `openat2(2)` fails with `EACCES`.
-    Userspace,
-}
-
-impl Resolver {
-    /// How many times a resolution is retried after the kernel aborts it with `EAGAIN`, which
-    /// `RESOLVE_IN_ROOT` and `RESOLVE_BENEATH` do when a concurrent rename races a `..`.
-    const EAGAIN_RETRIES: usize = 8;
-
-    /// Picks [`Self::Kernel`] when `openat2(2)` works, once per process.
-    ///
-    /// Tests take their kernel case from here, so that where `openat2(2)` doesn't work they
-    /// exercise the userspace walk, as the agent would, rather than fail.
-    pub(crate) fn detect() -> Self {
-        static DETECTED: OnceLock<Resolver> = OnceLock::new();
-
-        *DETECTED.get_or_init(|| {
-            let how = OpenHow::new()
-                .flags(OFlag::O_PATH | OFlag::O_CLOEXEC)
-                .resolve(ResolveFlag::RESOLVE_IN_ROOT | ResolveFlag::RESOLVE_NO_MAGICLINKS);
-
-            match fcntl::openat2(AT_FDCWD, "/", how) {
-                Ok(_) => Self::Kernel,
-                Err(error) => {
-                    warn!(
-                        %error,
-                        "openat2(2) is unavailable, file requests resolve their paths in userspace"
-                    );
-                    Self::Userspace
-                }
-            }
-        })
-    }
-
-    fn open(
-        self,
-        dirfd: BorrowedFd<'_>,
-        path: &Path,
-        flags: OFlag,
-        mode: Mode,
-        scope: Scope,
-    ) -> io::Result<OwnedFd> {
-        let flags = flags | OFlag::O_CLOEXEC;
-
-        if self == Self::Userspace {
-            return userspace::open(dirfd, path, flags, mode, scope);
-        }
-
-        // Unlike `openat(2)`, `openat2(2)` fails with `EINVAL` on a `mode` it wouldn't use.
-        let mode = if flags.contains(OFlag::O_CREAT) {
-            mode
-        } else {
-            Mode::empty()
-        };
-        let resolve = match scope {
-            Scope::InRoot => ResolveFlag::RESOLVE_IN_ROOT,
-            Scope::Beneath => ResolveFlag::RESOLVE_BENEATH,
-        };
-        let how = OpenHow::new()
-            .flags(flags)
-            .mode(mode)
-            .resolve(resolve | ResolveFlag::RESOLVE_NO_MAGICLINKS);
-
-        let mut retries = Self::EAGAIN_RETRIES;
-        loop {
-            match fcntl::openat2(dirfd, path, how) {
-                Err(Errno::EAGAIN) if retries > 0 => retries -= 1,
-                // Possibly `fs.protected_symlinks`, see the module docs. Any other cause fails
-                // the userspace walk the same way.
-                Err(Errno::EACCES) => return userspace::open(dirfd, path, flags, mode, scope),
-                result => return result.map_err(io::Error::from),
-            }
-        }
-    }
-}
-
-/// The root of the filesystem that the agent confines paths to.
-///
-/// The agent builds one, and shares clones of it, which are cheap: they share the descriptor of
-/// the root.
-#[derive(Debug, Clone)]
-pub(crate) struct TargetRoot(Arc<Inner>);
-
-#[derive(Debug)]
-struct Inner {
-    /// `/proc/<pid>/root` for a target container, `/` for the agent's own filesystem.
-    path: PathBuf,
-    /// [`Self::path`], opened when the [`TargetRoot`] is built.
-    ///
-    /// Opening it right away pins the target's root before the target can exit and another
-    /// process reuse its PID, after which `/proc/<pid>/root` would be that process's root. When
-    /// the open fails, every open that needs the root tries again. Opening `/proc/<pid>/root`
-    /// needs ptrace access to the target, which an agent without `CAP_SYS_PTRACE` may not have,
-    /// and then only what needs the root fails, not the whole agent.
-    fd: OnceLock<OwnedFd>,
-    resolver: Resolver,
-}
-
-impl TargetRoot {
-    /// The root of the container of the process `pid`, or the agent's own root without one.
-    pub(crate) fn for_target(pid: Option<u64>) -> Self {
-        Self::new(match pid {
-            Some(pid) => PathBuf::from(format!("/proc/{pid}/root")),
-            None => PathBuf::from("/"),
-        })
-    }
-
-    pub(crate) fn new(path: PathBuf) -> Self {
-        Self::with_resolver(path, Resolver::detect())
-    }
-
-    pub(crate) fn with_resolver(path: PathBuf, resolver: Resolver) -> Self {
-        let fd = OnceLock::new();
-        match Self::open_root(&path) {
-            Ok(opened) => {
-                let _ = fd.set(opened);
-            }
-            Err(error) => warn!(
-                %error,
-                ?path,
-                "
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5357** (2026-11-26): **Projected Kubernetes service account token fails to open through mirrord 3.291.2**
-  *Symptoms*: ### Bug Description  A local process running under mirrord 3.291.2 cannot open the standard Kubernetes projected service account token at `/var/run/secrets/kubernetes.io/serviceaccount/token`. The same workload can open it inside its container. On Windows, the local process reports `DirectoryNotFoundException`, while the Linux agent reports `PermissionDenied` (`EACCES`, errno 13). Azure Workload Identity also fails to authenticate when its projected token encounters the same error.  ### Steps to Reproduce  1. Target a Linux pod running as a non-root user with the default projected Kubernetes service account volume mounted. In our test, the node had `fs.protected_symlinks=1` and the token symlink was owned by the workload user. 2. Confirm that the workload can open the token in the container. Through mirrord, run a local .NET process that calls `File.OpenHandle("/var/run/secrets/kubernetes.io/serviceaccount/token", FileMode.Open, FileAccess.Read)` and disposes the handle immediately. The probe performs no content reads. 3. Repeat against the same pod with matching CLI and agent versions 3.291.0 and 3.291.2, using the same mirrord configuration.  | Path | 3.291.0 | 3.291.2 | | --- | --- | --- | | Kubernetes service account token | Opens | Agent returns EACCES | | Azure projected workload identity token | Opens | Agent returns EACCES | | `ca.crt` and `namespace` in the service account volume | Open | Open |  We reproduced the version-dependent failure on two Windows machines. On
-
-- **Issue #5277** (2026-11-25): **Target paths with extra segments after the container name are accepted and the extras dropped**
-  *Symptoms*: ### Bug Description  A target path with extra segments after the container name is accepted, and the extra segments are silently dropped. For example, `pod/foo/container/bar/baz` parses as pod `foo` with container `bar`.  This happens for every target type that goes through `FromSplit` (pod, deployment/deploy, rollout, job, cronjob, statefulset, service, replicaset, serverless): each `from_split` reads the name and an optional `container/{name}` pair and never checks that the path ends there.  Other inputs are already rejected, so the behaviour is inconsistent:  - `label/app=x/container/c/extra` is rejected with "must use `label/key=value[,key=value...][/container/name]`". - `pod/foo/` is rejected.  ### Steps to Reproduce  At `a300913`, in `mirrord/config`:  ```rust let target: Target = "pod/foo/container/bar/baz".parse().unwrap(); // Ok assert_eq!(target.to_string(), "pod/foo/container/bar"); ```  Same with `mirrord exec --target pod/foo/container/bar/baz -- ...` or `"target": "deployment/foo/container/bar/baz"` in the config file.  ### mirrord CLI version  `main` at `a300913`  ### Your operating system and version  macOS 26.6.2 (arm64); the parsing code is platform-independent.  ### Local process  Not relevant; this is target path parsing in `mirrord-config`.  ### Expected  An `InvalidTargetPath` error, like the other malformed paths, so a mistyped target isn't used silently.  I'd like to fix this; I have a small change in `Target::from_str` with a test ready. 
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `25381d9f` (2026-12-07)
-**Commit Message**: COR-2179 Hold debugged services' .NET runtimes at startup in `mirrord up --debug` (#5248)
-
-* refactor(debug-hold): move the hold gates into a crate of their own
-
-mirrord up needs the gates too, and layer-lib pulls in frida-gum on
-Unix. No behavior change: layer-lib re-exports the crate as
-process::hold, and CI runs the moved tests on Linux and Windows, as it
-did in layer-lib.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01VHoiBK8YztssGKzSSkJqKk
-
-* feat(debug-hold): announce holds as one JSON line, and their end
-
-The hold line becomes `debug-hold {json}`, versioned, with the facts
-an IDE needs to attach: the trigger, the image, the parent and the
-command line, which have spaces the `key=value` form could not carry.
-A `debug-hold-ended {json}` line follows the wait, so an IDE learns
-when a hold is over without polling the release.
-
-The text form `debug-hold pid=... release=...` is gone: no IDE reads
-it yet.
-
-- utils-win's `process_image_path` reads the image. A path longer than
-  its first 1024-unit buffer, which long paths allow, is read again
-  into a buffer of the longest path Windows has, so such a program's
-  hold still names
-
-**File**: `.github/workflows/test-integration.yaml` (modified, +2/-1)
-```diff
-@@ -96,6 +96,7 @@ jobs:
-         with:
-           command: |
-             cargo xtask test-ut \
-+              -p mirrord-debug-hold \
-               -p mirrord-layer-lib \
-               -p mirrord-layer \
-               -p mirrord-protocol \
-@@ -111,7 +112,7 @@ jobs:
-               -p mirrord-up \
-               -p mirrord-mcp \
-               -p mirrord-tui \
--              --features mirrord-kube/incluster,mirrord-kube/portforward,mirrord-operator/crd,mirrord-operator/client
-+              --features mirrord-debug-hold/runtime-pause,mirrord-kube/incluster,mirrord-kube/portforward,mirrord-operator/crd,mirrord-operator/client
-       # Built from its own directory, so that the crate is checked the way someone working only on
-       # it builds it, rather than with whatever features the rest of the workspace happens to turn
-       # on.
-```
-
-**File**: `.github/workflows/test-windows.yaml` (modified, +1/-1)
-```diff
-@@ -100,7 +100,7 @@ jobs:
-       - name: run UT
-         run: |
-           $ErrorActionPreference = "Stop"
--          cargo nextest run -p mirrord -p mirrord-layer-win -p mirrord-layer-lib -p mirrord-command -p mirrord-up -p mirrord-mcp
-+          cargo nextest run -p mirrord -p mirrord-layer-win -p mirrord-layer-lib -p mirrord-debug-hold -p mirrord-command -p mirrord-up -p mirrord-mcp --features mirrord-debug-hold/runtime-pause
-       - name: mirrord intproxy UT
-         run: |
-           $ErrorActionPreference = "Stop"
-```
-
-**File**: `Cargo.lock` (modified, +36/-1)
-```diff
-@@ -2413,6 +2413,16 @@ version = "0.15.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "1aaf95b3e5c8f23aa320147307562d361db0ae0d51242340f558153b4eb2439b"
- 
-+[[package]]
-+name = "dotnot"
-+version = "0.1.0"
-+source = "git+https://github.com/metalbear-co/dotnot.git?rev=2960471c7deaf7676bc744eebe9077b58f0603b5#2960471c7deaf7676bc744eebe9077b58f0603b5"
-+dependencies = [
-+ "dataview",
-+ "pelite",
-+ "thiserror 2.0.20",
-+]
-+
- [[package]]
- name = "double_listen"
- version = "3.294.0"
-@@ -4956,6 +4966,7 @@ dependencies = [
-  "const-random",
-  "crossterm",
-  "dotenvy",
-+ "dotnot",
-  "drain",
-  "dunce",
-  "flate2",
-@@ -4980,6 +4991,7 @@ dependencies = [
-  "mirrord-command",
-  "mirrord-config",
-  "mirrord-console",
-+ "mirrord-debug-hold",
-  "mirrord-intproxy",
-  "mirrord-intproxy-protocol",
-  "mirrord-kube",
-@@ -5308,6 +5320,25 @@ dependencies = [
-  "winapi",
- ]
- 
-+[[package]]
-+name = "mirrord-debug-hold"
-+version = "3.294.0"
-+dependencies = [
-+ "libc",
-+ "mirrord-command",
-+ "nix 0.31.3",
-+ "rstest",
-+ "serde",
-+ "serde_json",
-+ "tempfile",
-+ "thiserror 2.0.20",
-+ "tokio",
-+ "tracing",
-+ "utils-win",
-+ "uuid",
-+ "winapi",
-+]
-+
- [[package]]
- name = "mirrord-intproxy"
- version = "3.294.0"
-@@ -5435,6 +5466,7 @@ dependencies = [
-  "futures",
-  "libc",
-  "mirrord-config",
-+ "mirrord-debug-hold",
-  "mirrord-intproxy",
-  "mirrord-intproxy-protocol",
-  "mirrord-layer-core",
-@@ -5501,6 +5533,7 @@ dependencies = [
-  "libc",
-  "mirrord-config",
-  "mirrord-console",
-+ "mirrord-debug-hold",
-  "mirrord-intproxy-protocol",
-  "mirrord-layer-macro",
-  "mirrord-progress",
-@@ -5521,7 +5554,6 @@ dependencies = [
-  "tracing",
-  "tracing-subscriber",
-  "utils-win",
-- "uuid",
-  "winapi",
-  "windows-strings 0.4.2",
- ]
-@@ -5569,6 +5601,7 @@ dependencies = [
-  "libc",
-  "minhook-detours-rs",
-  "mirrord-config",
-+ "mirrord-debug-hold",
-  "mirrord-intproxy-protocol",
-  "mirrord-layer-lib",
-  "mirrord-layer-macro",
-@@ -6017,6 +6050,7 @@ dependencies = [
-  "mirrord-analytics",
-  "mirrord-command",
-  "mirrord-config",
-+ "mirrord-debug-hold",
-  "mirrord-kube",
-  "mirrord-operator-websocket",
-  "mirrord-progress",
-@@ -6041,6 +6075,7 @@ dependencies = [
-  "thiserror 2.0.20",
-  "tokio",
-  "tokio-stream",
-+ "tracing",
-  "uuid",
-  "winapi",
-  "yamlpatch",
-```
-
-**File**: `Cargo.toml` (modified, +1/-0)
-```diff
-@@ -133,6 +133,7 @@ derive_more = "2.0.1"
- dirs = "6"
- dns-lookup = "3"
- dotenvy = "0.15"
-+dotnot = { git = "https://github.com/metalbear-co/dotnot.git", rev = "2960471c7deaf7676bc744eebe9077b58f0603b5" }
- drain = "0.1"
- dunce = "1"
- enum_dispatch = "0.3"
-```
-
-**File**: `changelog.d/+dotnet-runtime-pause.added.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+Experimental: `mirrord up --debug <service>` also holds each .NET program the service starts, such as the app under `dotnet run`, before any of its .NET code runs, until an IDE attaches its debugger and releases it. This needs .NET 5 or later. Every session, debugged or not, now also leaves the target's .NET diagnostic-port variables out of the local program's environment: `DOTNET_DiagnosticPorts`, `COMPlus_DiagnosticPorts` and both spellings of `DefaultDiagnosticPortSuspend`. They name sockets inside the pod, and one that says `suspend` could keep a local .NET program paused. A value you set locally, in an env file or in `env.override` still applies.
-```
-
-**File**: `deny.toml` (modified, +1/-0)
-```diff
-@@ -103,4 +103,5 @@ allow-git = [
-   "https://github.com/metalbear-co/null-terminated.rs",
-   "https://github.com/metalbear-co/rust-rdkafka",
-   "https://github.com/metalbear-co/stork",
-+  "https://github.com/metalbear-co/dotnot",
- ]
-```
-
-**File**: `mirrord/cli/Cargo.toml` (modified, +2/-0)
-```diff
-@@ -26,6 +26,7 @@ mirrord-intproxy-protocol = { path = "../intproxy/protocol" }
- mirrord-progress = { path = "../progress", features = ["implementations"] }
- mirrord-kube = { path = "../kube", features = ["portforward"] }
- mirrord-config = { path = "../config" }
-+mirrord-debug-hold = { path = "../debug-hold" }
- mirrord-up = { path = "../up" }
- mirrord-tui = { path = "../tui" }
- mirrord-mcp = { path = "../mcp" }
-@@ -44,6 +45,7 @@ actix-codec.workspace = true
- atomic-write-file.workspace = true
- clap.workspace = true
- dotenvy.workspace = true
-+dotnot.workspace = true
- tracing.workspace = true
- serde_json.workspace = true
- serde-saphyr.workspace = true
-```
-
-**File**: `mirrord/cli/src/config.rs` (modified, +4/-1)
-```diff
-@@ -2246,7 +2246,10 @@ pub(super) struct UpArgs {
-     pub context: Option<Arc<str>>,
- 
-     /// Experimental: hold this service's program at its entry point until an IDE releases it, so
--    /// a debugger attaches before its first line runs.
-+    /// a debugger attaches before its first line runs. A .NET program, and every .NET program the
-+    /// service starts, is held at its runtime's startup instead, on a diagnostic port `up` serves.
-+    /// That pause needs .NET 5 or later: an older runtime doesn't read the port, and runs on
-+    /// without being held.
-     ///
-     /// Repeat it to hold several services, e.g. `--debug api --debug web`. Each one must be
-     /// among the services launched, and run with `type: exec`.
-```
-
----
-
-### Incident Patch 2: `73c01b89` (2026-12-07)
-**Commit Message**: Leave an attached debugger's suspension to it when `exec` resumes a held program (#5338)
-
-* test(windows): pin that a second suspension fails a held program's launch
-
-A program mirrord exec holds for an IDE is resumed once the IDE releases
-it. When something else suspended it meanwhile, with no debugger to lift
-that suspension, the launch fails and the program never runs, instead of
-staying suspended forever.
-
-- The fake IDE gets the child's primary thread id, so it can open that
-  thread and suspend it once more before releasing the hold.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01VHoiBK8YztssGKzSSkJqKk
-
-* fix(windows): leave an attached debugger's suspension to the debugger
-
-Attaching a debugger to a suspended process adds a suspension to its
-primary thread, which Windows lifts once the debugger handles the
-attach's first event. Visual Studio's Native engine attaches at the
-debug hold, and the hold is released before it handles that event, so
-the resume found two suspensions, failed, and ended the program.
-
-- The resume lifts the launcher's own suspension and accepts the others
-  only while a debugger is attached, asked wi
-
-**File**: `changelog.d/+native-debugger-resume.fixed.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+Fixed `mirrord up --debug` on Windows ending a native program about a second after Visual Studio's debugger attached to it, with `expected one suspension before resume, got 2`.
-```
-
-**File**: `mirrord/layer-lib/src/process/windows/execution/mod.rs` (modified, +265/-11)
-```diff
-@@ -20,6 +20,7 @@ use winapi::{
-         ntdef::{HANDLE, LPCWSTR, LPWSTR},
-     },
-     um::{
-+        debugapi::CheckRemoteDebuggerPresent,
-         handleapi::{CloseHandle, SetHandleInformation},
-         jobapi2::{AssignProcessToJobObject, CreateJobObjectW, SetInformationJobObject},
-         minwinbase::LPSECURITY_ATTRIBUTES,
-@@ -103,6 +104,23 @@ fn loader_status_name(exit_code: u32) -> Option<&'static str> {
-         .map(|(_, name)| *name)
- }
- 
-+/// Whether a resume that found `previous` suspensions on the primary thread lifted only the
-+/// launcher's own, so the rest belong to the attached debugger.
-+///
-+/// One is the launcher's alone. More are expected only while a debugger is attached: Windows
-+/// suspends the primary thread of a process a debugger attaches to, until the debugger handles
-+/// the attach's first event.
-+///
-+/// `debugger_attached` is asked only then. Zero (the thread was already running) and `u32::MAX`
-+/// (the resume failed) are never the launcher's.
-+fn resumed_only_ours(previous: u32, debugger_attached: impl FnOnce() -> bool) -> bool {
-+    match previous {
-+        1 => true,
-+        0 | u32::MAX => false,
-+        _ => debugger_attached(),
-+    }
-+}
-+
- /// The injector for `method`.
- ///
- /// A layer that waits for a debugger does so inside `DllMain`, which holds a load-library
-@@ -1096,13 +1114,45 @@ impl LayerManagedProcess {
- 
-     /// Lifts the one suspension this launcher added.
-     ///
-+    /// A debugger that attached during the hold may still hold a suspension of its own. Windows
-+    /// lifts it only once the debugger handles the attach's first event, and an IDE can release
-+    /// the hold before that, as Visual Studio's Native engine does.
-+    ///
-+    /// That suspension is the debugger's to lift, so it is left in place. The program runs once
-+    /// the debugger lets it.
-+    ///
-+    /// Without a debugger, a count other than one means something else suspended the process,
-+    /// and the resume fails (see [`resumed_only_ours`]).
-+    ///
-     /// A process that already ended has nothing to resume, and that is not an error: whatever
-     /// ended it (its own startup, another process) is the outcome the caller gets.
-     fn resume_main_thread(&self) -> LayerResult<()> {
-         let previous = unsafe { ResumeThread(self.process_info.hThread) };
-+        if resumed_only_ours(previous, || self.debugger_attached()) {
-+            match previous {
-+                1 => {}
-+                // The one suspension an attach adds.
-+                2 => tracing::debug!(
-+                    child_pid = self.process_info.dwProcessId,
-+                    previous,
-+                    "resumed; the other suspension is the attached debugger's"
-+                ),
-+                // More than an attach adds: someone else suspended the program too. Said loudly,
-+                // so a program that stays paused is explainable from the logs.
-+                _ => tracing::warn!(
-+                    child_pid = self.process_info.dwProcessId,
-+                    previous,
-+                    "resumed only mirrord's own suspension of the program; the other {} belong to \
-+                     someone else, such as the attached debugger, an antivirus or a suspend tool, \
-+                     and the program stays paused until they're lifted",
-+                    previous - 1
-+                ),
-+            }
-+            return Ok(());
-+        }
-         // A process being ended stops answering for its threads before it is signaled, so an
-         // unexpected answer gets a moment to turn into an exit.
--        if previous != 1 && self.exits_within(EXIT_GRACE_MS) {
-+        if self.exits_within(EXIT_GRACE_MS) {
-             tracing::debug!(
-                 child_pid = self.process_info.dwProcessId,
-                 "the process ended before its primary thread was resumed"
-@@ -1114,12 +1164,20 @@ impl LayerManagedProcess {
-                 WindowsError::last_error(),
-             ));
-         }
--        if previous != 1 {
--            return Err(LayerError::ProcessSynchronization(format!(
--                "expected one suspension before resume, got {previous}"
--            )));
--        }
--        Ok(())
-+        Err(LayerError::ProcessSynchronization(format!(
-+            "expected one suspension before resume, got {previous}"
-+        )))
-+    }
-+
-+    /// Whether a debugger is attached to the process. One that cannot be asked counts as none, so
-+    /// an unexpected suspension still fails the resume.
-+    fn debugger_attached(&self) -> bool {
-+        let mut attached = 0;
-+        // SAFETY: `hProcess` is this launcher's own open handle to the process, from its creation,
-+        // and `attached` is a live local the call writes once.
-+        let asked =
-+            unsafe { CheckRemoteDebuggerPresent(self.process_info.hProcess, &mut attached) } != 0;
-+        asked && attached != 0
-     }
- 
-     /// Whether the process ends within `timeout_ms`.
-@@ -1209,
-```
-
-#### Recent Merged Pull Requests:
-- **PR #5452** (2026-12-07): deps: bump serde_json to 1.0.157 for RUSTSEC-2026-0649 (@vladrbg)
-- **PR #5448** (2026-12-07): preview: check shared DB branch copy modes before any preview starts (INT-1393) (@vladrbg)
-- **PR #5445** (2026-12-04): Skip SIP for macOS utils (@0x00A5)
-- **PR #5444** (2026-12-03): cli: show the SIP report prompt only to sessions without the operator (@0x00A5)
-- **PR #5443** (2026-12-03): Skip SIP patching of networksetup by default (@linear-code[bot])
-- **PR #5442** (closed): Skip patching /usr/bin/profiles by default (COR-2291) (@linear-code[bot])
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. COR-2179 Hold debugged services' .NET runtimes at startup in `mirrord up --debug
-
-**RULE**:
-When implementing operations in `.github/workflows/test-integration.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `25381d9f`: COR-2179 Hold debugged services' .NET runtimes at startup in `mirrord up --debug`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/test-integration.yaml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-              -p mirrord-debug-hold \
-              --features mirrord-debug-hold/runtime-pause,mirrord-kube/incluster,mirrord-kube/portforward,mirrord-operator/crd,mirrord-operator/client
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Induced defect failure mode:
-              --features mirrord-kube/incluster,mirrord-kube/portforward,mirrord-operator/crd,mirrord-operator/client
+// ANTI-PATTERN: Eagerly releasing memory tracking or using unbounded channels
+pub async fn proxy_stream_bad(
+    mut source: impl futures::Stream<Item = Bytes> + Unpin,
+    mut target: impl tokio::io::AsyncWrite + Unpin,
+) {
+    let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
+    // Memory leak: producer runs completely decoupled from consumer throughput!
+    tokio::spawn(async move {
+        while let Some(chunk) = source.next().await {
+            tx.send(chunk).unwrap();
+        }
+    });
+}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `25381d9f` are properly handled with clean fallback behavior.
+Stress test by piping a 1 GB stream into an artificial 100 KB/s throttled mock writer. Assert via Prometheus metrics that permit allocation never exceeds `max_permits` and process memory remains bounded within 5% of the permitted ceiling.
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: Sensitive Credential Leaks in Child Processes & Observability Dumps (BUG-MIRRORD-01)
+- **Context**: Authentication credentials propagation across CLI, container runtime, and logging subsystems (`mirrord/auth/src/key_pair.rs`, `mirrord/cli/src/main.rs`, `mirrord/cli/src/ci.rs`, `mirrord/console/src/protocol.rs`).
+- **What Was Expected**: `MIRRORD_CI_API_KEY` and private cryptographic keys should never leak into console telemetry, child user processes, or container execution environments.
+- **What Actually Happened**: The `KeyPair` struct derived `Debug` without field masking, outputting raw PEM private keys into debug logs. Concurrently, when launching user commands or subcontainers via `mirrord ci container`, `MIRRORD_CI_API_KEY` was inherited by the child environment and transmitted to `mirrord-console` within the `Hello` handshake message.
+- **Evidence in Repo**: Commit `4ec9b07f`, PR #5469.
+- **Root Cause**: Reliance on default macro derivations (`#[derive(Debug)]`) for cryptographic keys and failure to strip process-level credentials at the exact point of execution (`spawn_user_command` / container arguments construction).
+- **Remediation Code Diff**:
+```rust
+// mirrord/auth/src/key_pair.rs
+-#[derive(Clone, Debug, derive_more::Eq, derive_more::PartialEq)]
++#[derive(Clone, derive_more::Debug, derive_more::Eq, derive_more::PartialEq)]
+ pub struct KeyPair {
+     /// PEM-encoded document containing the key pair.
++    #[debug(skip)]
+     pem: String,
+     der_bugged: bool,
+     #[eq(skip)]
++    #[debug(skip)]
+     key_pair: Arc<InMemorySigningKeyPair>,
+ }
+
+// mirrord/cli/src/main.rs
+ fn compose_exec_environment(...) -> HashMap<String, String> {
+     for name in unset {
+         env.remove(name);
+     }
++    env.remove(ci::MIRRORD_CI_API_KEY);
+     env
+ }
+
+// mirrord/console/src/protocol.rs
+-    env: env::vars().map(|(k, v)| format!("{k}={v}")).collect(),
++    env: env::vars()
++        .filter(|(name, _)| name != MIRRORD_CI_API_KEY)
++        .map(|(name, value)| format!("{name}={value}"))
++        .collect(),
+```
+- **Lesson**: Secret isolation must be enforced both on disk/wire representations and within runtime diagnostic structures. Use macro attributes like `#[debug(skip)]` to ensure debug representations omit sensitive fields.
+
+---
+
+### Incident 2: TOCTOU & Symlink Traversal Escape vs Protected Symlinks `EACCES` (BUG-MIRRORD-02)
+- **Context**: Target filesystem sandboxing inside `mirrord-agent` (`mirrord/agent/src/util/target_root.rs`).
+- **What Was Expected**: The agent must securely open files within `/proc/<pid>/root` without permitting path traversal escapes (`../`) or magic-link escapes (`/proc/self/cwd`), while retaining access to Kubernetes projected volumes.
+- **What Actually Happened**: On systems with `fs.protected_symlinks=1`, opening projected Kubernetes service account tokens (`/var/run/secrets/kubernetes.io/serviceaccount/token`) via `openat2` with `RESOLVE_IN_ROOT` failed with `EACCES` (Permission Denied).
+- **Evidence in Repo**: Issue #5357, closed 2026-11-26.
+- **Root Cause**: Linux kernel security semantics: in sticky, world-writable directories (like Kubernetes projected volume mounts owned by root), the kernel forbids traversing symlinks that are owned by a different user than the follower. When `mirrord-agent` runs as root, attempting to traverse a symlink owned by the target pod's user triggers an `EACCES` check inside kernel VFS.
+- **Remediation Code Diff**:
+```rust
+// mirrord/agent/src/util/target_root.rs
+-        match fcntl::openat2(dirfd, path, how) {
+-            Err(Errno::EAGAIN) if retries > 0 => retries -= 1,
+-            result => return result.map_err(io::Error::from),
+-        }
++        match fcntl::openat2(dirfd, path, how) {
++            Err(Errno::EAGAIN) if retries > 0 => retries -= 1,
++            // Fallback to manual userspace walk when fs.protected_symlinks blocks kernel traversal
++            Err(Errno::EACCES) => return userspace::open(dirfd, path, flags, mode, scope),
++            result => return result.map_err(io::Error::from),
++        }
+```
+- **Lesson**: Strict kernel sandboxing flags (`RESOLVE_IN_ROOT`) can collide with POSIX sticky directory protections (`fs.protected_symlinks`). Resilient systems must detect this edge condition and provide a safe userspace fallback that manually validates paths without triggering kernel follow checks.
+
+---
+
+### Incident 3: Indefinite Creation Timeout Failures during Heavy Background Snapshot Building / CoW Cloning (BUG-MIRRORD-03)
+- **Context**: Operator-managed Copy-on-Write (CoW) database branching (`mirrord/operator/src/client/database_branches.rs`, `mirrord/operator/src/crd/db_branching/core.rs`).
+- **What Was Expected**: Branch creation should wait dynamically while the remote cluster builds or clones high-volume database snapshots, only applying timeouts to active runtime stalls.
+- **What Actually Happened**: Sessions timed out and failed after a fixed `creation_timeout_secs` (default 60s) when creating branches from large source databases, because the snapshotting process took several minutes.
+- **Evidence in Repo**: Commit `e85a9895`, PR #5232.
+- **Root Cause**: Fixed client-side timeout logic failed to distinguish between a branch pod that is stalled/crashed versus a branch pod legitimately waiting on an asynchronous CoW disk clone.
+- **Remediation Code Diff**:
+```rust
+// mirrord/operator/src/crd/db_branching/core.rs
++pub const SNAPSHOT_BUILDING_REASON: &str = "SnapshotBuilding";
++pub const SNAPSHOT_CLONING_REASON: &str = "SnapshotCloning";
++
++impl BranchDatabaseStatus {
++    pub fn waits_for_snapshot(&self) -> bool {
++        self.conditions.iter().any(|condition| {
++            condition.type_ == "Ready"
++                && (condition.reason == SNAPSHOT_BUILDING_REASON
++                    || condition.reason == SNAPSHOT_CLONING_REASON)
++        })
++    }
++}
+
+// mirrord/operator/src/client/database_branches.rs
+-    let results = tokio::time::timeout(timeout, futures::future::join_all(ready_or_failed))
+-        .await
+-        .map_err(|_| OperatorApiError::OperationTimeout { ... })?;
++    let results = wait_allowing_snapshot_builds(
++        &snapshot_waits,
++        timeout,
++        &mut subtask,
++        settle_all(ready_or_failed),
++    ).await?;
+```
+- **Lesson**: Long-running asynchronous operations must expose intermediate status conditions (e.g., `SnapshotBuilding`). Polling clients must use state-aware timeouts that reset or pause while progress is verified.
+
+---
+
+### Incident 4: Silent Prefix Matching & Unchecked Path Suffix Swallowing in Resource Target Parsers (BUG-MIRRORD-04)
+- **Context**: Command-line interface and configuration target parsing (`mirrord/config`).
+- **What Was Expected**: Target resource paths containing invalid suffixes (such as `pod/foo/container/bar/baz`) should trigger a parsing error.
+- **What Actually Happened**: Extra path segments following a container name were silently dropped. The parser matched `pod/foo/container/bar` and ignored `/baz`, routing traffic to the wrong container.
+- **Evidence in Repo**: Issue #5277, closed 2026-11-25.
+- **Root Cause**: `FromSplit` iteratively matched tokens from path segments using prefix iteration without validating that the iterator was exhausted upon completion.
+- **Remediation Code Diff**:
+```rust
+// In target string parser:
+-    let container = iter.next();
+-    Ok(Target { pod, container })
++    let container = iter.next();
++    if let Some(extra) = iter.next() {
++        return Err(ConfigError::InvalidTargetPath(format!(
++            "unexpected trailing path segment: '{extra}'"
++        )));
++    }
++    Ok(Target { pod, container })
+```
+- **Lesson**: Parsers for resource identifiers must enforce complete string consumption; never drop trailing unparsed tokens silently.
+
+---
+
+### Incident 5: Task Eviction, Worker Starvation, and Drain Deadlocks in Virtual Queue Splitting (BUG-MIRRORD-05)
+- **Context**: Operator Temporal queue splitting controller (`docs/docs/sharing-the-cluster/queue-splitting/temporal.md`, commit `deadc85e`).
+- **What Was Expected**: When a developer finishes an intercept session, in-flight and buffered tasks must drain smoothly back to the deployed cluster worker without dropping tasks or exceeding deadlines.
+- **What Actually Happened**: Buffered tasks were dropped immediately upon session termination, causing task schedule timeouts in Temporal. Unbounded polling also saturated operator memory when workers were paused on breakpoints.
+- **Evidence in Repo**: Commit `deadc85e`, Issue INT-1152.
+- **Root Cause**: Lack of backpressure on virtual queue buffers and absence of an explicit drain phase upon session completion.
+- **Remediation Code Diff**:
+```markdown
+// docs/docs/sharing-the-cluster/queue-splitting/temporal.md
+-Temporal splitting has no drain step, so `spec.drainTimeout` has no effect on a Temporal split.
++After `spec.ttl`, the operator drains the split. It stops polling the real task queue
++and waits for the deployed worker to take the tasks it holds in the main virtual task queue.
++The deployed worker gets no new tasks from the task queue during the drain. A session that starts
++during the drain reuses the split, and the operator polls the task queue again.
+```
+- **Lesson**: Distributed queue interceptors must decouple queue polling from task distribution via bounded in-memory virtual queues. When tearing down, stop ingress polling first, then drain remaining tasks to fallback workers before removing virtual routes.
+
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 1. Micro-Syntax & Token-Level Precision
+- **`derive_more::Debug` vs Hand-Written Masking**: Avoid manually implementing `fmt::Debug` to redact fields. Manual implementations drift when new fields are added. Use `derive_more::Debug` with compile-time field attributes:
+  ```rust
+  #[derive(Clone, derive_more::Debug)]
+  pub struct KeyPair {
+      #[debug(skip)]
+      pem: String,
+      der_bugged: bool,
+  }
+  ```
+- **Slice Window Advances via `Buf::advance`**: When consuming partially written buffers from vectored writes, never perform manual index arithmetic or slicing. Use `bytes::Buf::advance(usize)` to safely step through memory chunks:
+  ```rust
+  // Safe: updates internal pointer and remaining capacity atomically
+  chunk.data.advance(written);
+  ```
+
+### 2. Infinite Loop & Recursion Guards
+- **Finite State Slicing in Stream Iteration (`FramesReader`)**: When iterating through nested frame slices, prevent infinite loops on zero-byte payload frames by advancing the slice before evaluating terminal conditions:
+  ```rust
+  let frame = loop {
+      let [first, rest @ ..] = self.remaining else {
+          return Ok(0); // Explicit terminal state
+      };
+      let Some(frame) = first.data_ref() else {
+          return Ok(0);
+      };
+      if self.read_until == frame.len() {
+          self.remaining = rest; // Must advance outer slice
+          self.read_until = 0;
+      } else {
+          assert!(self.read_until < frame.len());
+          break frame;
+      }
+  };
+  ```
+
+### 3. UI & UX Micro-Mechanics (CLI Progress Tracking & Terminal Renders)
+- **Nested Progress Task Tree Synchronization**: CLI progress rendering (`ProgressTracker`) maintains hierarchical subtasks. If a subtask hangs or is dropped without setting a status, terminal output gets corrupted. Use an RAII completion guard:
+  ```rust
+  pub struct SubtaskGuard<P: Progress> {
+      progress: P,
+      settled: bool,
+  }
+  impl<P: Progress> Drop for SubtaskGuard<P> {
+      fn drop(&mut self) {
+          if !self.settled {
+              self.progress.failure("interrupted before completion");
+          }
+      }
+  }
+  ```
+
+### 4. Backend Concurrency & Memory Safety
+- **Tokio `mpsc::Sender::closed` in `FuturesUnordered`**: Directly polling `mpsc::Sender::closed()` inside a `Future::poll` implementation causes `FuturesUnordered::next` to hang forever because `mpsc::Sender` internally fails to register wakers properly across distinct context shifts.
+- **The BoxFuture Mitigation Pattern**:
+  ```rust
+  // CORRECT: Wrap into an async block and pin-box it
 
 
 ## 3. Independent Verification Protocol

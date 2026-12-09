@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T08:18:09.784Z",
+  "updated_at": "2026-12-09T08:41:56.515Z",
   "statistics": {
-    "total_nodes": 836,
+    "total_nodes": 840,
     "total_edges": 309,
     "domain_distribution": {
       "D": 460,
       "M": 1,
-      "H": 182,
+      "H": 185,
       "J": 27,
       "K": 69,
-      "L": 14,
+      "L": 15,
       "G": 1,
       "F": 49,
       "B": 9,
@@ -18647,6 +18647,94 @@
       ],
       "created_at": "2026-12-09T08:18:09.784Z",
       "updated_at": "2026-12-09T08:18:09.784Z"
+    },
+    "DOM-H-748C3AD2": {
+      "id": "DOM-H-748C3AD2",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Sensitive Credential Leaks in Child Processes & Observability Dumps (BUG-MIRRORD-01)",
+      "summary": "Reliance on default macro derivations (`#[derive(Debug)]`) for cryptographic keys and failure to strip process-level credentials at the exac -> Secret isolation must be enforced both on disk/wire representations and within runtime diagnostic structures. Use macro attributes like `#[d",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://metalbear-co-mirrord/metalbear-co-mirrord-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T08:38:29.263Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (metalbear-co-mirrord)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-09T08:39:01.303Z",
+      "updated_at": "2026-12-09T08:39:01.303Z"
+    },
+    "DOM-H-F9CB4FFF": {
+      "id": "DOM-H-F9CB4FFF",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "WebGPU Buffer Striding & Padding Desynchronization in ONNX Runtime Web (BUG-TESSERA-01)",
+      "summary": "Desynchronization between PyTorch's dense packing (256 uint8 bytes) and WebGPU's minimum uniform/storage buffer alignment requirements (requ -> All WebGPU tensor bindings allocated for cross-compiled ONNX models must align byte allocations to 16-byte boundaries, regardless of native ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-thejagstudio-tessera-small/hf-thejagstudio-tessera-small-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T08:39:03.548Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-thejagstudio-tessera-small)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-09T08:39:46.473Z",
+      "updated_at": "2026-12-09T08:39:46.473Z"
+    },
+    "DOM-H-2FAF780D": {
+      "id": "DOM-H-2FAF780D",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Self-Conditioning NaN Explosion under Mixed Precision (bf16) (BUG-TESSERA-02)",
+      "summary": "`QK-RMSNorm` computed in lower precision without eps clamping inside denominator square root, coupled with unbounded unnormalized logits fro -> Self-conditioning features passed between diffusion steps must always be gradient-detached and layer-normalized before projection into the r",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-thejagstudio-tessera-small/hf-thejagstudio-tessera-small-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T08:39:03.548Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-thejagstudio-tessera-small)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-09T08:40:37.192Z",
+      "updated_at": "2026-12-09T08:40:37.192Z"
+    },
+    "DOM-L-5F84C305": {
+      "id": "DOM-L-5F84C305",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Strict Targeted Updates Fail on Untargeted Reparented Resource with Aliases (BUG-ENGINE-26066)",
+      "summary": "Asymmetric URN handling in `step_generator.go`. While plan generation checked `sg.aliased[s.URN()]` to map old URNs to new program URNs, the -> If an operational plan is keyed on transformed identifiers (e.g. normalized or aliased URNs), validation lookups must use the same normalize",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://pulumi-pulumi/pulumi-pulumi-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T08:40:39.417Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (pulumi-pulumi)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence"
+      ],
+      "created_at": "2026-12-09T08:41:56.515Z",
+      "updated_at": "2026-12-09T08:41:56.515Z"
     }
   },
   "edges": [

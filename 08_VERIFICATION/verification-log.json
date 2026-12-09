@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-Q0IB",
-    "timestamp": "2026-12-07T15:38:15.443Z",
-    "repository": "vitejs/vite",
-    "learningId": "learn-github-vitejs-vite",
-    "contentHash": "f008942688c9ea8fcf1f7e64b20a769b61722e19b55f67cb261b35d057083d10",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-Q3LK",
-    "timestamp": "2026-12-07T15:38:19.448Z",
-    "repository": "stakater/Reloader",
-    "learningId": "learn-github-stakater-reloader",
-    "contentHash": "43ab20bd0d77153d23fc3fb013518a1a37ffec659072175b0d1ae62cdfd86a07",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-4IHZ",
-    "timestamp": "2026-12-07T15:49:31.943Z",
-    "repository": "rtk-ai/rtk",
-    "learningId": "learn-github-rtk-ai-rtk",
-    "contentHash": "816e8db5a4ca2acaa29e36888cb455943d1f9b33ca468d1a7f0c914cb20b3c8f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-4LLE",
-    "timestamp": "2026-12-07T15:49:35.954Z",
-    "repository": "webpack/webpack",
-    "learningId": "learn-github-webpack-webpack",
-    "contentHash": "e451419abc4a3dac18ea3db17ba14d4adf7698d87201c6b3a5c7ad883ea73c08",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-4N6Z",
     "timestamp": "2026-12-07T15:49:38.027Z",
     "repository": "darrylmorley/whatcable",
@@ -7490,6 +7430,66 @@
     "repository": "aquasecurity/trivy",
     "learningId": "learn-github-aquasecurity-trivy",
     "contentHash": "5e86027a0d7d5d2da24bdc218abf94ad84c735131508f05a01091e698c05288d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-IL5J",
+    "timestamp": "2026-12-09T08:35:55.159Z",
+    "repository": "thejagstudio/tessera-small",
+    "learningId": "learn-huggingface-thejagstudio-tessera-small",
+    "contentHash": "b96a31e4a4fb5fffde0ccbf82f624f1b054f3aec7a998222507ee17584bb0a6d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-K7A2",
+    "timestamp": "2026-12-09T08:37:10.490Z",
+    "repository": "apache/shardingsphere",
+    "learningId": "learn-github-apache-shardingsphere",
+    "contentHash": "2b9d70cede3f13cc303c040d871f768c29d7ceaead2d2b4e548df77a19226b41",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-LG1S",
+    "timestamp": "2026-12-09T08:38:08.512Z",
+    "repository": "pulumi/pulumi",
+    "learningId": "learn-github-pulumi-pulumi",
+    "contentHash": "e0bc63f4b3294626ce7690a43b550bb7622781780c82873beac5a7c582b2fafa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-LSJD",
+    "timestamp": "2026-12-09T08:38:24.697Z",
+    "repository": "metalbear-co/mirrord",
+    "learningId": "learn-github-metalbear-co-mirrord",
+    "contentHash": "eaccf373b041dfeec399ab9e54be97ac03da4f4b60fd10f5b207d65cea2afa1d",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

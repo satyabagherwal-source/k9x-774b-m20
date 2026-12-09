@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T08:18:11.655Z",
+  "last_updated": "2026-12-09T08:42:09.705Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -428,8 +428,8 @@
       "staged_for_review": 1
     },
     "metalbear-co-mirrord-learnings.md": {
-      "processed_at": "2026-12-08T00:22:22.381Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-09T08:39:01.366Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "goharbor-harbor-learnings.md": {
@@ -998,8 +998,8 @@
       "staged_for_review": 1
     },
     "pulumi-pulumi-learnings.md": {
-      "processed_at": "2026-12-08T09:15:07.496Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-09T08:41:56.574Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "nvidia-cuda-rust-learnings.md": {
@@ -3543,8 +3543,8 @@
       "staged_for_review": 0
     },
     "hf-thejagstudio-tessera-small-learnings.md": {
-      "processed_at": "2026-12-04T19:31:20.098Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-09T08:40:37.196Z",
+      "promoted_canonical": 2,
       "staged_for_review": 0
     },
     "rocketride-org-rocketride-server-learnings.md": {
@@ -4638,7 +4638,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9183,
-  "total_canonical_promoted": 832,
-  "total_staged_for_review": 6894
+  "total_dossiers_evaluated": 9186,
+  "total_canonical_promoted": 836,
+  "total_staged_for_review": 6896
 }

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T08:18:11.123Z",
-  "total_records": 3675,
+  "last_updated": "2026-12-09T08:42:08.516Z",
+  "total_records": 3682,
   "domains": {
     "A": {
       "total": 38,
@@ -1406,7 +1406,7 @@
       ]
     },
     "F": {
-      "total": 159,
+      "total": 161,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1566,7 +1566,9 @@
         "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-learnings-core-invariants",
         "DOM-F-80056673",
         "DOM-F-8753F02F",
-        "DOM-F-706800C5"
+        "DOM-F-706800C5",
+        "domain_intelligence-design-intelligence-thejagstudio-tessera-small-core-invariants",
+        "domain_intelligence-design-intelligence-hf-thejagstudio-tessera-small-learnings-core-invariants"
       ]
     },
     "G": {
@@ -2157,7 +2159,7 @@
       ]
     },
     "H": {
-      "total": 931,
+      "total": 934,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3089,7 +3091,10 @@
         "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-core-invariants",
         "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-learnings-core-invariant",
-        "DOM-H-91222811"
+        "DOM-H-91222811",
+        "DOM-H-748C3AD2",
+        "DOM-H-F9CB4FFF",
+        "DOM-H-2FAF780D"
       ]
     },
     "I": {
@@ -3396,7 +3401,7 @@
       ]
     },
     "K": {
-      "total": 281,
+      "total": 282,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3678,11 +3683,12 @@
         "DOM-K-7ACBF149",
         "domain_intelligence-quality-verification-intelligence-lingyired-status-trio-core-invariants",
         "domain_intelligence-quality-verification-intelligence-radixark-daisyrose-27b-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-hf-radixark-daisyrose-27b-learnings-core-invar"
+        "domain_intelligence-quality-verification-intelligence-hf-radixark-daisyrose-27b-learnings-core-invar",
+        "domain_intelligence-quality-verification-intelligence-apache-shardingsphere-core-invariants"
       ]
     },
     "L": {
-      "total": 52,
+      "total": 53,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3735,7 +3741,8 @@
         "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-learnings-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-core-invariants",
-        "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants"
+        "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants",
+        "DOM-L-5F84C305"
       ]
     },
     "M": {
@@ -20664,8 +20671,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "dc88ca7f4e478fd0ee3ac8be7eec5e7a8e1fe461c334ed661ebf3fe04881d55c",
-      "created_at": "2026-12-08T00:22:05.904Z"
+      "content_hash": "b9c21125484c6700b32645be4c32153c637e06f62c47111ce344956c3b246616",
+      "created_at": "2026-12-09T08:38:25.787Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -20691,8 +20698,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "2b4e9b992aea7fa9e9c34bd3b381f1290490de5826a25950366084207d813df6",
-      "created_at": "2026-12-08T00:22:24.041Z"
+      "content_hash": "f19b046197525d8688f643cd8b07ffc74864cff5b08e792413b12195db4dc10f",
+      "created_at": "2026-12-09T08:39:02.726Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -28460,8 +28467,8 @@
       "title": "Architecture Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pulumi-pulumi-learnings-architecture-intelligence-pulumi-pulumi-learnings-core-i.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "7b8b661852be96178820afa3718c33e50866c8fc37acb5a236df20507bcf2303",
-      "created_at": "2026-12-08T09:15:10.571Z"
+      "content_hash": "9e6dcf71add5ca695778e66460c57503ff9906ef0434e3a1e76e4d4a14ab2a4a",
+      "created_at": "2026-12-09T08:42:08.516Z"
     },
     "domain_intelligence-architecture-intelligence-faker-js-faker-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-faker-js-faker-core-invariants",
@@ -33767,8 +33774,8 @@
       "title": "Architecture Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pulumi-pulumi-architecture-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "5deabd28dd4db02d99f6264b29d21520fd32cd721e979971800a159fb42ba4bb",
-      "created_at": "2026-12-08T09:09:27.803Z"
+      "content_hash": "f3c04bc84ab8a251419cc61a4a25febaaa4ac44ecb670648300e3b3473a755ab",
+      "created_at": "2026-12-09T08:38:09.736Z"
     },
     "domain_intelligence-content-information-intelligence-gluesql-gluesql-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-gluesql-gluesql-core-invariants",
@@ -64199,6 +64206,169 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-09T08:18:09.736Z"
+    },
+    "domain_intelligence-design-intelligence-thejagstudio-tessera-small-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-thejagstudio-tessera-small-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: thejagstudio/tessera-small Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-thejagstudio-tessera-small-design-intelligence-thejagstudio-tessera-small-cor.md",
+      "repository": "thejagstudio/tessera-small",
+      "content_hash": "2717abbec40fadba5c082038c9db81c631376cc3ef0068371f0dcf47f5fac5af",
+      "created_at": "2026-12-09T08:35:55.820Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-apache-shardingsphere-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-apache-shardingsphere-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: apache/shardingsphere Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apache-shardingsphere-quality-verification-intelligence-apache-shardingsphere-co.md",
+      "repository": "apache/shardingsphere",
+      "content_hash": "4e33ed34b7a631f7c3c18589a762a22d05bd44cc59fbd779d85987d9f7eaaff5",
+      "created_at": "2026-12-09T08:37:11.635Z"
+    },
+    "DOM-H-748C3AD2": {
+      "record_id": "DOM-H-748C3AD2",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Sensitive Credential Leaks in Child Processes & Observability Dumps (BUG-MIRRORD-01)",
+      "content": "Secret isolation must be enforced both on disk/wire representations and within runtime diagnostic structures. Use macro attributes like `#[debug(skip)]` to ensure debug representations omit sensitive fields.",
+      "content_hash": "21ab54dc488c3cf7239ba63b71481b4fe05cea84dd1d8e1d55fb58cbe3378551",
+      "summary": "Reliance on default macro derivations (`#[derive(Debug)]`) for cryptographic keys and failure to strip process-level credentials at the exac -> Secret isolation must be enforced both on disk/wire representations and within runtime diagnostic structures. Use macro attributes like `#[d",
+      "provenance": {
+        "source_uri": "project://metalbear-co-mirrord/metalbear-co-mirrord-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T08:38:29.263Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (metalbear-co-mirrord)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `4ec9b07f`, PR #5469."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T08:39:01.267Z"
+    },
+    "DOM-H-F9CB4FFF": {
+      "record_id": "DOM-H-F9CB4FFF",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "WebGPU Buffer Striding & Padding Desynchronization in ONNX Runtime Web (BUG-TESSERA-01)",
+      "content": "All WebGPU tensor bindings allocated for cross-compiled ONNX models must align byte allocations to 16-byte boundaries, regardless of native tensor byte sizes.",
+      "content_hash": "9bccd36e377a6677ec6d6470ebb038ebf89c2c4d9347b40c0ffe7664adefb3e8",
+      "summary": "Desynchronization between PyTorch's dense packing (256 uint8 bytes) and WebGPU's minimum uniform/storage buffer alignment requirements (requ -> All WebGPU tensor bindings allocated for cross-compiled ONNX models must align byte allocations to 16-byte boundaries, regardless of native ",
+      "provenance": {
+        "source_uri": "project://hf-thejagstudio-tessera-small/hf-thejagstudio-tessera-small-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T08:39:03.548Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-thejagstudio-tessera-small)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Browser export manifests specifying exact tensor byte allocations and ONNX graph shape specifications (`226 MB total payload`, dynamic batch dimension handling)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T08:39:46.439Z"
+    },
+    "DOM-H-2FAF780D": {
+      "record_id": "DOM-H-2FAF780D",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Self-Conditioning NaN Explosion under Mixed Precision (bf16) (BUG-TESSERA-02)",
+      "content": "Self-conditioning features passed between diffusion steps must always be gradient-detached and layer-normalized before projection into the residual stream.",
+      "content_hash": "a16ed8debaf022fdda3685bbe70cb7f879d228a82bf2a0adcc18181734a38331",
+      "summary": "`QK-RMSNorm` computed in lower precision without eps clamping inside denominator square root, coupled with unbounded unnormalized logits fro -> Self-conditioning features passed between diffusion steps must always be gradient-detached and layer-normalized before projection into the r",
+      "provenance": {
+        "source_uri": "project://hf-thejagstudio-tessera-small/hf-thejagstudio-tessera-small-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T08:39:03.548Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-thejagstudio-tessera-small)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Architecture specifications highlighting `QK-RMSNorm` and `Conv-SwiGLU` with `adaLN-single`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T08:40:37.141Z"
+    },
+    "domain_intelligence-design-intelligence-hf-thejagstudio-tessera-small-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-hf-thejagstudio-tessera-small-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: hf-thejagstudio-tessera-small-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-thejagstudio-tessera-small-learnings-design-intelligence-hf-thejagstudio-tess.md",
+      "repository": "hf-thejagstudio-tessera-small-learnings",
+      "content_hash": "9a05c5f6c4d70d1e0b723e111e2864aa0cd5f23f95b0ac7593ad4441c5841e6a",
+      "created_at": "2026-12-09T08:40:38.730Z"
+    },
+    "DOM-L-5F84C305": {
+      "record_id": "DOM-L-5F84C305",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [],
+      "title": "Strict Targeted Updates Fail on Untargeted Reparented Resource with Aliases (BUG-ENGINE-26066)",
+      "content": "If an operational plan is keyed on transformed identifiers (e.g. normalized or aliased URNs), validation lookups must use the same normalized/aliased key space. Never use unnormalized raw pointers or pre-migration identifiers to look up post-migration entities.",
+      "content_hash": "7e32ef6971f9a2234d063d8a604442b6d5d6032db65f66238b85bd1dd728664a",
+      "summary": "Asymmetric URN handling in `step_generator.go`. While plan generation checked `sg.aliased[s.URN()]` to map old URNs to new program URNs, the -> If an operational plan is keyed on transformed identifiers (e.g. normalized or aliased URNs), validation lookups must use the same normalize",
+      "provenance": {
+        "source_uri": "project://pulumi-pulumi/pulumi-pulumi-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T08:40:39.417Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (pulumi-pulumi)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `3ceb51c0`, Issue `#26065`, PR `#26066`. Test: `pkg/engine/lifecycletest/update_plan_test.go:TestTargetedPlanWithReparentedResource`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T08:41:56.485Z"
     }
   }
 }
