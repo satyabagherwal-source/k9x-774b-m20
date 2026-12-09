@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T23:25:19.471Z",
-  "total_cycles_completed": 16674,
-  "total_learnings_persisted": 16674,
-  "total_rules_promoted": 14334,
+  "last_updated": "2026-12-09T23:36:20.634Z",
+  "total_cycles_completed": 16677,
+  "total_learnings_persisted": 16677,
+  "total_rules_promoted": 14336,
   "history": [
-    {
-      "timestamp": "2026-12-09T08:15:15.367Z",
-      "repository": "alejandrobujan/tendedero",
-      "learningId": "learn-github-alejandrobujan-tendedero",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T08:15:52.772Z",
-      "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T08:17:00.259Z",
-      "repository": "aquasecurity/trivy",
-      "learningId": "learn-github-aquasecurity-trivy",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T08:35:55.169Z",
       "repository": "thejagstudio/tessera-small",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T23:25:19.471Z",
       "repository": "authzed/spicedb",
       "learningId": "learn-github-authzed-spicedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T23:36:13.027Z",
+      "repository": "meta-llama/Llama-3.1-8B-Instruct",
+      "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T23:36:14.296Z",
+      "repository": "kubearmor/KubeArmor",
+      "learningId": "learn-github-kubearmor-kubearmor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T23:36:20.634Z",
+      "repository": "czy0729/Bangumi",
+      "learningId": "learn-github-czy0729-bangumi",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

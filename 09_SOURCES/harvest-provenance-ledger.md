@@ -17690,3 +17690,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flung-8b` | `https://huggingface.co/black-forest-labs/flung-8b` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-09T23:25:09.027Z |
 | `learn-github-zseven-w-openpencil` | `https://github.com/ZSeven-W/openpencil` | `0d8cc150` | Multi-dimensional audit evidence | 2026-12-09T23:25:17.130Z |
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `eef93572` | Multi-dimensional audit evidence | 2026-12-09T23:25:19.465Z |
+| `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-09T23:36:13.021Z |
+| `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `5e1563f4` | Multi-dimensional audit evidence | 2026-12-09T23:36:14.290Z |
+| `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `5d378d47` | Multi-dimensional audit evidence | 2026-12-09T23:36:20.628Z |

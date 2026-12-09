@@ -295,8 +295,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
     "sourceVersion": "hf-meta-llama-llama-3.1-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "c1e3ee5159c4f358d76ac81e8d7b1c71fccad4b08afa31fac3bdfff41a1351d5",
-    "lastHarvestedAt": "2026-12-05T07:02:22.487Z",
+    "contentHash": "cd3ba38c6f9897bb9a4afbf566431917b06e4c3024007622c93457449859fbec",
+    "lastHarvestedAt": "2026-12-09T23:36:13.021Z",
     "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct"
   },
   "hf-xingchen-agi-teleocr": {
@@ -5303,10 +5303,10 @@
     "repository": "czy0729/Bangumi",
     "platform": "github",
     "sourceUrl": "https://github.com/czy0729/Bangumi",
-    "sourceVersion": "3f4ab4a1",
+    "sourceVersion": "5d378d47",
     "license": "MIT",
-    "contentHash": "a5f5df4387b9bc16cd7ac5ca44bf56c69ec78e835f31e8d140d1df703d7ec2bd",
-    "lastHarvestedAt": "2026-12-07T00:31:30.125Z",
+    "contentHash": "f827e2578af2f3a2b2ecf01d3b88f6da617ce78fd5450a32850afc8937f515a0",
+    "lastHarvestedAt": "2026-12-09T23:36:20.628Z",
     "learningId": "learn-github-czy0729-bangumi"
   },
   "aquasecurity-tfsec": {
@@ -6093,10 +6093,10 @@
     "repository": "kubearmor/KubeArmor",
     "platform": "github",
     "sourceUrl": "https://github.com/kubearmor/KubeArmor",
-    "sourceVersion": "de250404",
+    "sourceVersion": "5e1563f4",
     "license": "Apache-2.0",
-    "contentHash": "33f21522912a6f4e02f4c510c171c582ce8cc727c8e60fd902fb7304cb9a2b16",
-    "lastHarvestedAt": "2026-12-04T07:27:32.639Z",
+    "contentHash": "47da01c4148bf5bdadc0001b7d0803746874647b5162ef886b868918155c4c5c",
+    "lastHarvestedAt": "2026-12-09T23:36:14.290Z",
     "learningId": "learn-github-kubearmor-kubearmor"
   },
   "callstack-agent-device": {

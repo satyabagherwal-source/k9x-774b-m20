@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T23:25:24.478Z",
+  "updated_at": "2026-12-09T23:36:25.320Z",
   "stats": {
-    "total_discovered": 16532,
+    "total_discovered": 16533,
     "approved_pending_harvest": 15713,
     "harvested_count": 0,
-    "rejected_count": 819,
+    "rejected_count": 820,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15684,
+      "COMMUNITY_AND_EXPERT": 15685,
       "OFFICIAL_DOCUMENTATION": 503,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -358001,6 +358001,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
         "fileName": "zseven-w-openpencil-learnings.md"
+      }
+    },
+    "SRC-73754166CC82": {
+      "id": "SRC-73754166CC82",
+      "url": "http://get.kubearmor.io/",
+      "title": "http://get.kubearmor.io/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-09T23:36:25.320Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
+        "fileName": "kubearmor-kubearmor-learnings.md"
       }
     }
   }

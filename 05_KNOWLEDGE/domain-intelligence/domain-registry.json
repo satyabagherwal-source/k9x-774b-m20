@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T23:25:26.311Z",
+  "last_updated": "2026-12-09T23:36:28.411Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -30900,8 +30900,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-research-knowledge-intelligence-meta-llama-l.md",
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
-      "content_hash": "3ca502407063cf964c10920a6ca6a197bf9342225339290e64efc489bf80d345",
-      "created_at": "2026-12-05T07:02:22.744Z"
+      "content_hash": "45f12a17305d8a4d0dc5f20572ed6618a8e12a06a22026e85cd4b48487132222",
+      "created_at": "2026-12-09T23:36:13.348Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co",
@@ -30909,8 +30909,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
-      "content_hash": "d9629a1785442e11be259174df53bf4b517551b502c429649033e947e89a24e2",
-      "created_at": "2026-12-05T07:03:04.326Z"
+      "content_hash": "6fcbb243e2f786aacfe882dd609da89072d8c7e3eee96702f8599816b287c26c",
+      "created_at": "2026-12-09T23:36:27.354Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants",
@@ -34214,8 +34214,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor/KubeArmor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-deployment-operations-intelligence-kubearmor-kubearmor-core-.md",
       "repository": "kubearmor/KubeArmor",
-      "content_hash": "5156f47e8e42ceaaff90195d8db61a285ad08615b1750e3c7f13b4ef14790e80",
-      "created_at": "2026-12-04T07:27:33.245Z"
+      "content_hash": "f185d4def8e0f54ae42cade0e6ed0c23287e5e365efb39ae815a9002a00e1894",
+      "created_at": "2026-12-09T23:36:14.968Z"
     },
     "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants",
@@ -34223,8 +34223,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor-kubearmor-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-learnings-deployment-operations-intelligence-kubearmor-kubea.md",
       "repository": "kubearmor-kubearmor-learnings",
-      "content_hash": "c3900323fe906f0ecc59c071ff2f81d3fefd3c461c9f6a4849122ca8a5433023",
-      "created_at": "2026-12-04T07:27:45.119Z"
+      "content_hash": "f7f690f3944b9bc16a9f5b06dafb0bbe0d10ce4df859de2eeb4b383c5a8b8eda",
+      "created_at": "2026-12-09T23:36:26.002Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv",
@@ -50932,8 +50932,8 @@
       "title": "Architecture Intelligence: czy0729/Bangumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-czy0729-bangumi-architecture-intelligence-czy0729-bangumi-core-invariants.md",
       "repository": "czy0729/Bangumi",
-      "content_hash": "d4b4ac9ba6396c337678674f3864aef01a81a6f802ce50316e69ab63fd163708",
-      "created_at": "2026-12-01T22:01:43.203Z"
+      "content_hash": "349b9b35da3a74b6b3e01d80be1cda690c2e647dc47fd18860ae1c65db62dcb1",
+      "created_at": "2026-12-09T23:36:21.237Z"
     },
     "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -50941,8 +50941,8 @@
       "title": "Architecture Intelligence: czy0729-bangumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-czy0729-bangumi-learnings-architecture-intelligence-czy0729-bangumi-learnings-co.md",
       "repository": "czy0729-bangumi-learnings",
-      "content_hash": "48605ae8c1a1b57aef1ab29e96041c78a9c8858684e7b4dc19b7d7a892fe2358",
-      "created_at": "2026-12-01T22:02:22.029Z"
+      "content_hash": "aadd67447854af5514016e73d05092fad669c8985059eadbf497d6a8327963ec",
+      "created_at": "2026-12-09T23:36:28.411Z"
     },
     "domain_intelligence-technical-construction-intelligence-baidu-ernie-5-5-flash-base-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-baidu-ernie-5-5-flash-base-core-invariants",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T23:25:19.474Z",
+  "last_updated": "2026-12-09T23:36:20.637Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -335,14 +335,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-      "content_hash": "c1e3ee5159c4f358d76ac81e8d7b1c71fccad4b08afa31fac3bdfff41a1351d5",
-      "verified_at": "2026-12-05T07:02:22.494Z",
+      "content_hash": "cd3ba38c6f9897bb9a4afbf566431917b06e4c3024007622c93457449859fbec",
+      "verified_at": "2026-12-09T23:36:13.030Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T07:02:22.494Z"
+      "last_updated": "2026-12-09T23:36:13.030Z"
     },
     "XingChen-AGI/TeleOCR": {
       "repository": "XingChen-AGI/TeleOCR",
@@ -8076,14 +8076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-czy0729-bangumi",
-      "content_hash": "a5f5df4387b9bc16cd7ac5ca44bf56c69ec78e835f31e8d140d1df703d7ec2bd",
-      "verified_at": "2026-12-07T00:31:30.132Z",
+      "content_hash": "f827e2578af2f3a2b2ecf01d3b88f6da617ce78fd5450a32850afc8937f515a0",
+      "verified_at": "2026-12-09T23:36:20.636Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T00:31:30.132Z"
+      "last_updated": "2026-12-09T23:36:20.636Z"
     },
     "aquasecurity/tfsec": {
       "repository": "aquasecurity/tfsec",
@@ -9261,14 +9261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubearmor-kubearmor",
-      "content_hash": "33f21522912a6f4e02f4c510c171c582ce8cc727c8e60fd902fb7304cb9a2b16",
-      "verified_at": "2026-12-04T07:27:32.649Z",
+      "content_hash": "47da01c4148bf5bdadc0001b7d0803746874647b5162ef886b868918155c4c5c",
+      "verified_at": "2026-12-09T23:36:14.299Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:27:32.649Z"
+      "last_updated": "2026-12-09T23:36:14.299Z"
     },
     "callstack/agent-device": {
       "repository": "callstack/agent-device",

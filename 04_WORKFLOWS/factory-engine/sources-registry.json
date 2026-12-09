@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T23:25:23.043Z",
-    "lastVerified": "2026-12-09T23:25:23.043Z",
+    "lastChecked": "2026-12-09T23:36:24.535Z",
+    "lastVerified": "2026-12-09T23:36:24.535Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -337,8 +337,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T22:53:08.076Z",
-    "lastVerified": "2026-12-09T22:53:08.076Z",
+    "lastChecked": "2026-12-09T23:36:24.526Z",
+    "lastVerified": "2026-12-09T23:36:24.526Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1070,12 +1070,12 @@
     "officialUrl": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T07:02:21.886Z",
-    "lastVerified": "2026-12-05T07:02:21.886Z",
+    "lastChecked": "2026-12-09T23:36:12.081Z",
+    "lastVerified": "2026-12-09T23:36:12.081Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-    "contentHash": "c1e3ee5159c4f358d76ac81e8d7b1c71fccad4b08afa31fac3bdfff41a1351d5",
+    "contentHash": "cd3ba38c6f9897bb9a4afbf566431917b06e4c3024007622c93457449859fbec",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -1639,9 +1639,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-09T18:06:21.543Z",
+    "lastChecked": "2026-12-09T23:36:19.579Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-09T18:06:21.543Z"
+    "lastVerified": "2026-12-09T23:36:19.579Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -2523,12 +2523,12 @@
     "lastVerified": "2026-12-09T16:14:28.832Z"
   },
   "nats-io-nats.go": {
-    "name": "nats-io/nats.go",
+    "name": "nats.go",
     "officialUrl": "https://github.com/nats-io/nats.go",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T00:56:33.879Z",
-    "lastVerified": "2026-12-09T00:56:33.879Z",
+    "lastChecked": "2026-12-09T23:36:17.194Z",
+    "lastVerified": "2026-12-09T23:36:17.194Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nats-io-nats-go",
@@ -2537,7 +2537,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9799b28d"
   },
   "infiniflow-infinity": {
     "name": "infiniflow/infinity",
@@ -4884,9 +4885,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-08T22:55:11.655Z",
+    "lastChecked": "2026-12-09T23:36:22.210Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-08T22:55:11.655Z"
+    "lastVerified": "2026-12-09T23:36:22.210Z"
   },
   "transact-rs-sqlx": {
     "name": "sqlx",
@@ -4928,12 +4929,12 @@
     "officialUrl": "https://github.com/czy0729/Bangumi",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-07T00:31:28.798Z",
-    "lastVerified": "2026-12-07T00:31:28.798Z",
+    "lastChecked": "2026-12-09T23:36:19.114Z",
+    "lastVerified": "2026-12-09T23:36:19.114Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-czy0729-bangumi",
-    "contentHash": "a5f5df4387b9bc16cd7ac5ca44bf56c69ec78e835f31e8d140d1df703d7ec2bd",
+    "contentHash": "f827e2578af2f3a2b2ecf01d3b88f6da617ce78fd5450a32850afc8937f515a0",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -6440,22 +6441,21 @@
     "lastVerified": "2026-12-09T03:19:37.284Z"
   },
   "kubearmor-kubearmor": {
-    "name": "KubeArmor",
+    "name": "kubearmor/KubeArmor",
     "officialUrl": "https://github.com/kubearmor/KubeArmor",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T16:14:53.423Z",
-    "lastVerified": "2026-12-08T16:14:53.423Z",
+    "lastChecked": "2026-12-09T23:36:12.717Z",
+    "lastVerified": "2026-12-09T23:36:12.717Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubearmor-kubearmor",
-    "contentHash": "33f21522912a6f4e02f4c510c171c582ce8cc727c8e60fd902fb7304cb9a2b16",
+    "contentHash": "47da01c4148bf5bdadc0001b7d0803746874647b5162ef886b868918155c4c5c",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "de250404"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
     "name": "nomic-ai/nomic-embed-text-v1.5",

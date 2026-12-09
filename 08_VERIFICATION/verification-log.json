@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-UF9I",
-    "timestamp": "2026-12-08T11:45:24.678Z",
-    "repository": "clockworklabs/SpacetimeDB",
-    "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "8b16d713fcc0f4d1e904496ddbea3519a59c6c3d83d70b39bfc45f9acf6dd863",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-WWGS",
-    "timestamp": "2026-12-08T11:47:20.284Z",
-    "repository": "CohereLabs/cohere-transcribe-2.0-nano",
-    "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
-    "contentHash": "3de01d42484f768ea9039d69a93011f56fdea96777b7cf07189bd0e4d023f54e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-NR1G",
-    "timestamp": "2026-12-08T12:08:12.964Z",
-    "repository": "prithivMLmods/Gender-Classifier-Mini",
-    "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
-    "contentHash": "4630dcff6c3369ae71594a8c82dd7a7360eca70bce2cd03df9ad479c2dc16f83",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-NSHN",
     "timestamp": "2026-12-08T12:08:14.843Z",
     "repository": "grpc/grpc-rust",
@@ -7490,6 +7445,51 @@
     "repository": "authzed/spicedb",
     "learningId": "learn-github-authzed-spicedb",
     "contentHash": "ab393fc52378641158fe2d62154ab248ac33b244f44ebc5f4a861b13e6748e1c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-ODLI",
+    "timestamp": "2026-12-09T23:36:13.014Z",
+    "repository": "meta-llama/Llama-3.1-8B-Instruct",
+    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+    "contentHash": "cd3ba38c6f9897bb9a4afbf566431917b06e4c3024007622c93457449859fbec",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-OEKS",
+    "timestamp": "2026-12-09T23:36:14.284Z",
+    "repository": "kubearmor/KubeArmor",
+    "learningId": "learn-github-kubearmor-kubearmor",
+    "contentHash": "47da01c4148bf5bdadc0001b7d0803746874647b5162ef886b868918155c4c5c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-OJGV",
+    "timestamp": "2026-12-09T23:36:20.623Z",
+    "repository": "czy0729/Bangumi",
+    "learningId": "learn-github-czy0729-bangumi",
+    "contentHash": "f827e2578af2f3a2b2ecf01d3b88f6da617ce78fd5450a32850afc8937f515a0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

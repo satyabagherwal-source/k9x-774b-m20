@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source**: github ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
-> **Source Version**: `3f4ab4a1`  
+> **Source Version**: `5d378d47`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T00:31:28.950Z  
+> **Timestamp**: 2026-12-09T23:36:19.119Z  
 > **Learning ID**: `learn-github-czy0729-bangumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T00:31:28.798Z  
+> **Harvest Timestamp**: 2026-12-09T23:36:19.114Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: :electron: An unofficial https://bgm.tv ui first app client for Android and iOS, built with React Native. 一个无广告、以爱好为驱动、不以盈利为目的、专门做 ACG 的类似豆瓣的追番记录，bgm.tv 第三方客户端。为移动端重新设计，内置大量加强的网页端难以实现的功能，且提供了相当的自定义选项。 目前已适配 iOS / Android。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 6313 stars
+- **Stars / Engagement**: 6335 stars
 
 ---
 
@@ -224,6 +224,368 @@ module.exports = {
   requireOptionalNativeModule: jest.fn(() => ({}))
 }
 
+```
+
+### Core Architecture Module: `scripts/babel-plugin-rerender.js`
+```
+/*
+ * @Author: czy0729
+ * @Date: 2026-12-08
+ * @Last Modified by: czy0729
+ * @Last Modified time: 2026-12-08
+ *
+ * 编译期按文件路径推导组件名, 注入 useRenderTrace / rtProvide
+ */
+const COMPONENT_FILE = /\.(tsx|jsx)$/
+const PLATFORM_SUFFIX = /\.(web|android|ios|native)$/
+const NOISE_SEGMENTS = new Set(['index', 'screens', 'components'])
+const WRAPPER_CALLEES = new Set(['observer', 'memo', 'forwardRef', 'o'])
+const WRAPPER_MEMBERS = new Set(['observer', 'memo', 'forwardRef'])
+const IGNORE_MARK = '@rt-ignore'
+const IMPORT_SOURCE = '@utils/dev'
+const SKIP_PARTS = [
+  '/node_modules/',
+  '/src/utils/dev/',
+  '/components/@/',
+  '.stories.'
+]
+
+function toPascalCase(segment) {
+  return segment
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join('')
+}
+
+function deriveKey(filename) {
+  const marker = '/src/'
+  const index = filename.indexOf(marker)
+  if (index < 0) return ''
+
+  return filename
+    .slice(index + marker.length)
+    .replace(COMPONENT_FILE, '')
+    .replace(PLATFORM_SUFFIX, '')
+    .split('/')
+    .filter(segment => segment && !NOISE_SEGMENTS.has(segment))
+    .filter(segment => /^[A-Za-z0-9][\w-]*$/.test(segment))
+    .map(toPascalCase)
+    .join('.')
+}
+
+function isComponentName(name) {
+  return typeof name === 'string' && /^[A-Z][a-zA-Z0-9]*$/.test(name) && !/^[A-Z]+$/.test(name)
+}
+
+/** 按文件路径判定页面/组件: screens 下除共享目录 `_` 外都算页面 (含页面内组件) */
+function deriveLayer(relative) {
+  if (!relative.startsWith('src/screens/')) return 'component'
+  if (relative.startsWith('src/screens/_/')) return 'component'
+
+  return 'page'
+}
+
+/** 文件名推导出的末段与组件名一致时不再追加后缀 */
+function toKey(baseKey, name, total) {
+  if (total <= 1) return baseKey
+
+  const tail = baseKey.split('.').pop()
+  if (tail && tail.toLowerCase() === name.toLowerCase()) return baseKey
+
+  return `${baseKey}.${name}`
+}
+
+function isFn(node, t) {
+  return t.isFunctionExpression(node) || t.isArrowFunctionExpression(node) || t.isFunctionDeclaration(node)
+}
+
+function isWrapperCallee(callee, t) {
+  if (t.isIdentifier(callee)) return WRAPPER_CALLEES.has(callee.name)
+  if (t.isMemberExpression(callee) && !callee.computed && t.isIdentifier(callee.property)) {
+    return WRAPPER_MEMBERS.has(callee.property.name)
+  }
+
+  return false
+}
+
+function unwrapComponentPath(nodePath, t) {
+  let current = nodePath
+  while (current && current.node) {
+    const node = current.node
+    if (
+      t.isTSAsExpression(node) ||
+      t.isTSTypeAssertion(node) ||
+      t.isTSNonNullExpression(node) ||
+      t.isParenthesizedExpression(node)
+    ) {
+      current = current.get('expression')
+      continue
+    }
+
+    if (t.isCallExpression(node) && isWrapperCallee(node.callee, t) && node.arguments.length) {
+      current = current.get('arguments.0')
+      continue
+    }
+
+    break
+  }
+
+  return current
+}
+
+function hasJSX(fnPath, t) {
+  const body = fnPath.node.body
+  if (t.isJSXElement(body) || t.isJSXFragment(body)) return true
+
+  let found = false
+  fnPath.traverse({
+    Function(inner) {
+      inner.skip()
+    },
+    JSXElement(elementPath) {
+      found = true
+      elementPath.stop()
+    },
+    JSXFragment(fragmentPath) {
+      found = true
+      fragmentPath.stop()
+    }
+  })
+
+  return found
+}
+
+function hasIgnoreMark(node) {
+  return (node.leadingComments || []).some(comment => comment.value.includes(IGNORE_MARK))
+}
+
+/** 忽略标记可能落在包裹组件的外层语句上 */
+function isIgnored(fnPath) {
+  let current = fnPath
+  for (let depth = 0; depth < 4 && current; depth += 1) {
+    if (hasIgnoreMark(current.node)) return true
+    if (!current.parentPath) return false
+
+    const type = current.parentPath.node.type
+    if (
+      type !== 'ExportNamedDeclaration' &&
+      type !== 'ExportDefaultDeclaration' &&
+      type !== 'VariableDeclaration'
+    ) {
+      return false
+    }
+
+    current = current.parentPath
+  }
+
+  return false
+}
+
+function hasTraceCall(node, t) {
+  const body = node.body && node.body.body
+  if (!Array.isArray(body)) return false
+
+  return body.some(statement => {
+    if (!t.isVariableDeclaration(statement)) return false
+
+    return statement.declarations.some(
+      decl =>
+        decl.init &&
+        t.isCallExpression(decl.init) &&
+        t.isIdentifier(decl.init.callee, { name: 'useRenderTrace' })
+    )
+  })
+}
+
+function collectTargets(programPath, t) {
+  const targets = []
+  const seen = new Set()
+
+  const add = (fnPath, name) => {
+    const node = fnPath && fnPath.node
+    if (!node || seen.has(node)) return
+    if (!isFn(node, t) || node.async || node.generator) return
+    if (!hasJSX(fnPath, t)) return
+
+    seen.add(node)
+    targets.push({ path: fnPath, name: name || 'Default' })
+  }
+
+  programPath.traverse({
+    FunctionDeclaration(fnPath) {
+      const name = fnPath.node.id ? fnPath.node.id.name : ''
+      if (!isComponentName(name)) return
+
+      add(fnPath, name)
+    },
+
+    VariableDeclarator(varPath) {
+      const name = varPath.node.id && varPath.node.id.name
+      if (!isComponentName(name)) return
+
+      const fnPath = unwrapComponentPath(varPath.get('init'), t)
+      if (fnPath && isFn(fnPath.node, t)) add(fnPath, name)
+    },
+
+    ExpressionStatement(statementPath) {
+      const expression = statementPath.node.expression
+      if (!t.isCallExpression(expression) || !isWrapperCallee(expression.callee, t)) return
+
+      const fnPath = unwrapComponentPath(statementPath.get('expression'), t)
+      if (!fnPath || !isFn(fnPath.node, t)) return
+
+      const id = fnPath.node.id
+      if (!id || !isComponentName(id.name)) return
+
+      add(fnPath, id.name)
+    },
+
+    ExportDefaultDeclaration(declarationPath) {
+      const fnPath = unwrapComponentPath(declarationPath.get('declaration'), t)
+      if (!fnPath || !isFn(fnPath.node, t)) return
+
+      const id = fnPath.node.id
+      add(fnPath, id && isComponentName(id.name) ? id.name : 'Default')
+    }
+  })
+
+  return targets
+}
+
+function normalizeProps(fnPath, t) {
+  const statements = []
+  const params = fnPath.node.params
+  if (!params.length) return { props: t.nullLiteral(), statements }
+
+  const first = params[0]
+  const pattern = t.isAssignmentPattern(first) ? first.left : first
+  const fallback = t.isAssignmentPattern(first) ? first.right : null
+
+  if (t.isIdentifier(pattern)) return { props: t.identifier(pattern.name), statements }
+  if (!t.isObjectPattern(pattern)) return { props: t.nullLiteral(), statements }
+
+  const id = fnPath.scope.generateUidIdentifier('rtProps')
+  if (pattern.typeAnnotation) id.typeAnnotation = pattern.typeAnnotation
+
+  statements.push(
+    t.variableDeclaration('let', [
+      t.variableDeclarator(t.objectPattern(pattern.properties), t.identifier(id.name))
+    ])
+  )
+  params[0] = fallback ? t.assignmentPattern(id, fallback) : id
+
+  return { props: t.identifier(id.name), statements }
+}
+
+function wrapReturns(fnPath, traceId, t) {
+  fnPath.traverse({
+    Function(inner) {
+      inner.skip()
+    },
+    ReturnStatement(returnPath) {
+      const argument = returnPath.get('argument')
+      const node = argument.node
+      if (!node) return
+      if (t.isCallExpression(node) && t.isIdentifier(node.callee, { name: 'rtProvide' })) return
+
+      argument.replaceWith(
+        t.callExpression(t.identifier('rtProvide'), [t.cloneNode(traceId), node])
+      )
+    }
+  })
+}
+
+function injectTrace(target, key, location, layer, t) {
+  const fnPath = target.path
+  const node = fnPath.node
+  if (!node.body) return false
+  if (isIgnored(fnPath) || hasTraceCall(node, t)) return false
+
+  if (!t.isBlockStatement(node.body)) {
+    node.body = t.blockStatement([t.returnStatement(node.body)])
+  }
+
+  const { props, statements } = normalizeProps(fnPath, t)
+  const traceId = fnPath.scope.generateUidIdentifier('rtPath')
+
+  node.body.body.unshift(...statements)
+  node.body.body.unshift(
+    t.variableDeclaration('const', [
+      t.variableDeclarator(
+        traceId,
+        t.callExpression(t.identifier('useRenderTrace'), [
+          t.stringLiteral(key),
+          props,
+          t.stringLiteral(location),
+          t.stringLiteral(layer)
+        ])
+      )
+    ])
+  )
+
+  wrapReturns(fnPath, traceId, t)
+  return true
+}
+
+function ensureImport(programPath, names, t) {
+  let declaration = null
+  programPath.node.body.forEach(item => {
+    if (declaration) return
+    if (!t.isImportDeclaration(item) || item.source.value !== IMPORT_SOURCE) return
+    if (item.importKind === 'type') return
+
+    declaration = item
+  })
+
+  if (declaration) {
+    names.forEach(name => {
+      const exists = declaration.specifiers.some(
+        spec => t.isImportSpecifier(spec) && spec.imported.name === name
+      )
+      if (!exists) {
+        declaration.specifiers.push(t.importSpecifier(t.identifier(name), t.identifier(name)))
+      }
+    })
+    return
+  }
+
+  programPath.unshiftContainer(
+    'body',
+    t.importDeclaration(
+      names.map(name => t.importSpecifier(t.identifier(name), t.identifier(name))),
+      t.stringLiteral(IMPORT_SOURCE)
+    )
+  )
+}
+
+module.exports = function ({ types: t }) {
+  return {
+    name: 'render-trace-inject',
+    visitor: {
+      Program(programPath, state) {
+        const filename = String(
+          state.filename || (state.file && state.file.opts.filename) || ''
+        ).replace(/\\/g, '/')
+        if (!COMPONENT_FILE.test(filename)) return
+        if (SKIP_PARTS.some(part => filename.includes(part))) return
+
+        const comments = (state.file && state.file.ast && state.file.ast.comments) || []
+        if (comments.some(comment => comment.value.includes(`${IGNORE_MARK}-file`))) return
+
+        const baseKey = deriveKey(filename)
+        if (!baseKey) return
+
+        const targets = collectTargets(programPath, t)
+        if (!targets.length) return
+
+        const relative = filename.slice(filename.indexOf('/src/') + 1)
+        const layer = deriveLayer(relative)
+        let injected = false
+        targets.forEach(target => {
+          const node = target.path.node
+          const key = toKey(baseKey, target.name, targets.length)
+          const line = node.loc ? node.loc.start.l
 ```
 
 ### Core Architecture Module: `src/components/accordion/hooks.ts`
@@ -1002,55 +1364,6 @@ export async function head(url: string) {
 
 ```
 
-### Core Architecture Module: `src/components/back-android/hooks.ts`
-```
-/*
- * @Author: czy0729
- * @Date: 2026-08-21 00:00:00
- * @Last Modified by: czy0729
- * @Last Modified time: 2026-08-21 00:00:00
- */
-import { BackHandler } from 'react-native'
-import { info, navigationReference } from '@utils'
-import { useMount } from '@utils/hooks'
-import { getBackAndroidResult } from './utils'
-
-let lastBackPressed = 0
-
-/** 注册安卓硬件退后拦截：根 Tab 双击退后退出应用，否则交给路由 */
-export function useBackAndroid() {
-  useMount(() => {
-    const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
-      const navigation = navigationReference()
-      if (!navigation) return false
-
-      const result = getBackAndroidResult(
-        navigation.getRootState()?.index,
-        lastBackPressed,
-        Date.now()
-      )
-      if (result === 'route') return false
-
-      if (result === 'exit') {
-        setTimeout(() => {
-          BackHandler.exitApp()
-        }, 0)
-        return true
-      }
-
-      lastBackPressed = Date.now()
-      info('再按一次退出应用')
-      return true
-    })
-
-    return () => {
-      backHandler.remove()
-    }
-  })
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1082,652 +1395,353 @@ export function useBackAndroid() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f4ab4a1` (2026-12-06)
-**Commit Message**: - [收藏] 提交结果细分为成功/失败/未确认，异常时回查真实收藏状态定论并一致处理各入口提示，删除收藏先本地生效再回查纠正并补充回查单测
+### Incident Patch 1: `5d378d47` (2026-12-09)
+**Commit Message**: - [帖子] 屏蔽楼层改用 1px 占位符保留真实高度缓存，并移除列表估算高度以修复跳转楼层偏移
 
-**File**: `src/screens/_/base/manage-modal/types.ts` (modified, +3/-2)
+**File**: `src/screens/_/item/post/ds.ts` (modified, +7/-1)
 ```diff
-@@ -2,8 +2,9 @@
-  * @Author: czy0729
-  * @Date: 2022-06-14 15:39:17
-  * @Last Modified by: czy0729
-- * @Last Modified time: 2026-11-16 06:37:39
-+ * @Last Modified time: 2026-12-06 03:31:49
-  */
-+import type { CollectionUpdateResult } from '@stores/collection/types'
- import type { CollectionStatus, Private, RatingStatus, SubjectActions, SubjectId } from '@types'
+@@ -15,9 +15,15 @@ import type { Props } from './types'
  
- export type Props = {
-@@ -23,7 +24,7 @@ export type Props = {
-     status: RatingStatus | CollectionStatus | ''
-     privacy: Private
-     comment: string
--  }) => boolean | void | Promise<boolean | void>
-+  }) => CollectionUpdateResult | boolean | void | Promise<CollectionUpdateResult | boolean | void>
-   onClose?: () => void
-   onAutoCompleteEps?: () => void
+ export const COMPONENT = rc(PARENT, 'ItemPost')
  
-```
-
-**File**: `src/screens/_/base/manage-modal/utils.ts` (modified, +19/-6)
-```diff
-@@ -162,20 +162,33 @@ export async function submitCollection({
-     // 会话代际守卫: 等待期间弹窗被关闭重开 (flipKey 递增) 即视为放弃上一会话, 后续翻面 / 提示 / 关窗一并跳过
-     if (stateRef.current.flipKey !== flipKeyAtSubmit) return
- 
--    // 失败: 统一在此提示, 不关弹窗, 可直接重试; 提交中已被用户主动放弃的只记日志 (弹窗已关, 无处重试)
--    if (result === false) {
-+    // 失败 / 结果未确认: 统一在此提示, 不关弹窗, 可直接重试; 提交中已被用户主动放弃的只记日志 (弹窗已关, 无处重试)
-+    if (result === false || result === 'failed') {
-       submittedRef.current = false
-       if (!closedRef.current) info('更新失败，请重试')
-       return
-     }
- 
-+    if (result === 'unknown') {
-+      submittedRef.current = false
-+      if (!closedRef.current) info('已提交，结果未确认，请稍后刷新查看')
-+      return
-+    }
-+
-     // 成功: 需要翻面反馈的入口, 取最新真实收藏状态后提交按钮翻面 (更新 → 真实状态) + 震动;
-     // 等待期内被用户主动关闭的放弃翻面 (数据同步由入口自行完成)
-     if (flipOnSubmit && !closedRef.current) {
--      const latest = await collectionStore.fetchCollection(subjectId)
--      const realStatus = latest?.status?.type
--        ? MODEL_COLLECTION_STATUS.getLabel(latest.status.type)
--        : ''
-+      let realStatus = ''
-+      try {
-+        const latest = await collectionStore.fetchCollection(subjectId)
-+        realStatus = latest?.status?.type
-+          ? MODEL_COLLECTION_STATUS.getLabel(latest.status.type)
-+          : ''
-+      } catch (error) {
-+        // 回查失败不影响已成功的提交, 退化为通用文案
-+        logger.error(COMPONENT, 'handleSubmit', error)
-+      }
-+
-       updateState({
-         flipLabel: realStatus ? realStatus.replace('看', action) : '已更新'
-       })
-```
-
-**File**: `src/screens/home/subject/store/action/collection.ts` (modified, +132/-36)
-```diff
-@@ -5,54 +5,74 @@
-  * @Last Modified time: 2026-11-16 06:38:46
-  */
- import { collectionStore, userStore } from '@stores'
--import { confirmDanger, feedback, info } from '@utils'
-+import { confirmDanger, feedback, info, sleep } from '@utils'
- import { logger } from '@utils/dev'
- import { t } from '@utils/fetch'
- import { webhookCollection, webhookEp } from '@utils/webhooks'
- import { MODEL_COLLECTION_STATUS, MODEL_EP_STATUS } from '@constants'
- import { COMPONENT } from '../../ds'
- import Social from './social'
- 
--import type { EpStatus, Id, RatingStatus } from '@types'
-+import type {
-+  CollectionStatus,
-+  CollectionStatusCn,
-+  EpStatus,
-+  Id,
-+  RatingStatus,
-+  SubjectId
-+} from '@types'
- 
- /** 收藏管理 */
- export default class Collection extends Social {
-   /** 管理收藏 */
-   doUpdateCollection = async (values: Parameters<typeof collectionStore.doUpdateCollection>[0]) => {
-+    let submitted = false
-     try {
-       this.prepareFlip()
-       this.setState({
-         disabled: true
-       })
- 
-+      submitted = true
-       const result = await collectionStore.doUpdateCollection({
-         ...values,
-         noConsole: true
-       })
- 
--      // 失败: 弹窗层统一提示, 不关弹窗可直接重试
--      if (!result) return false
-+      // 失败 / 结果未确认: 弹窗层统一提示, 不关弹窗可直接重试
-+      if (result !== 'success') return result
- 
--      collectionStore.fetchCollection(this.subjectId)
--      collectionStore.fetchCollectionStatusQueue([this.subjectId])
-+      try {
-+        // 提交已确认成功, 后续同步失败只记日志, 不改变结果
-+        const report = (error: unknown) => logger.error(COMPONENT, 'doUpdateCollection', error)
- 
--      if (values.status !== MODEL_COLLECTION_STATUS.getValue<RatingStatus>('在看')) {
--        // 不是在看的话要在进度中删掉对应条目信息
--        userStore.removeCollection(values.subjectId)
--      } else {
--        // 在看的话要在进度中添加对应条目信息
--        userStore.addCollection(values.subjectId)
--      }
-+        collectionStore.fetchCollection(this.subjectId).catch(report)
-+        collectionStore.fetchCollectionStatusQueue([this.subjectId]).catch(report)
- 
--      this.fetchSubjectFromHTML(true)
--      webhookCollection(values, this.subject, userStore.userInfo)
-+        if (values.status !== MODEL_COLLECTION_STATUS.getValue<RatingStatus>('在看')) {
-+          // 不是在看的话要在进度中删掉对应条目信息
-+          userStore.removeCollection(values.subjectId)
-+        } else {
-+          // 在看的话要在进度中添加对应条目信息
-+          userStore.addCollection(values.subjectId).catch(report)
-+        }
- 
--      t('条目.管理收藏', {
--        subjectId: this.subjectId
--      })
-+        this.fetchSubjectFromHTML(true).catch(report)
-+        webhookCollection(values, this.subject, userStore.userInfo)
-+
-+        t('条目.管理收藏', {
-+          subjectId: this.subjectId
-+        })
-+      } catch (error) {
-+        logger.error(COMPONENT, 'doUpdateCollection', error)
-+      }
-+
-+      return 'success'
-     } catch (error) {
-       logger.error(COMPONENT, 'doUpdateCollection', error)
--      return false
-+
-+      // 请求已发出时结果未知, 未发出则明确失败
-+      return submitted ? 'unknown' : 'failed'
-     } finally {
-       this.setState({
-         disabled: false
-@@ -155,37 +175,113 @@ export default class Collection extends Social {
-         disabled: true
-       })
- 
--      const callback = () => {
--        setTimeout(async () => {
--          const data = await collectionStore.fetchCollectionStatusQueue([this.subjectId])
--          if (!data?.[this.subjectId]) {
--            collectionStore.removeCollection(this.subjectId)
--            collectionStore.removeStatus(this.subjectId)
--            userStore.removeCollection(this.subjectId)
 -
--            t('条目.删除收藏', {
--              subjectId: this.subjectId
--            })
--          }
--        }, 2000)
--      }
--
-+      // 接口状态不可靠 (代理返回 500 时实际也可能已删除), 报错分支由回查的实际收藏状态决定结果
-       await userStore.doEraseCollection(
-         {
-           subjectId: this.subjectId,
-           formhash
-         },
--        callback,
--        () => info('删除失败，请重试')
-+        this.onEraseCollection,
-+        this.onEraseCollectionFail
-       )
-     } catch (error) {
-       logger.error(COMPONENT, 'doEraseCollection', error)
-+      info('删除失败，请重试')
-     }
+ export const ITEM_POST_HEIGHT = 90
  
-     this.setState({
-       disabled: false
-     })
-   }
- 
-+  /** 删除后先本地生效并反馈, 再回查纠正 (代理返回 500 时实际也可能已删除) */
-+  private onEraseCollection = async () => {
-+    try {
-+      const { subjectId } = this
-+
-+      collectionStore.removeCollection(subjectId)
-+      collectionStore.removeStatus(subjectId)
-+      userStore.removeCollection(subjectId)
-+      feedback()
-+
-+      const status = await this.fetchErasedStatus(subjectId)
-+      // 回查失败: 保持乐观结果, 不提示也不上报埋点
-+      if (status === null) return
-+
-+      if (status) {
-+        // 回查仍有收藏: 网页提交未真正生效, 恢复本地状态并提示重试
-+        this.restoreCollection(subjectId, status)
-+        info('删除未生效，请重试')
-+        return
-+      }
-+
-+      info('已删除收藏')
-+      t('条目.删除收藏', { subjectId })
-+    } catch (error) {
-+      logger.error(COMPONENT, 'doEraseCollection', error)
-+    }
-+  }
-+
-+  /** 删除接口报错: 不提示, 回查实际收藏状态, 已无收藏即视为删除成功 */
-+  private onEraseCollectionFail 
-```
-
-**File**: `src/screens/home/v2/store/action/collection.ts` (modified, +2/-2)
-```diff
-@@ -24,8 +24,8 @@ export default class Collection extends Ui {
-       noConsole: true
-     })
- 
--    // 失败: 弹窗层统一提示, 不关弹窗可直接重试
--    if (!result) return false
-+    // 失败 / 结果未确认: 弹窗层统一提示, 不关弹窗可直接重试
-+    if (result !== 'success') return result
- 
-     // 不是在看的话要删掉对应条目信息
-     if (values.status !== MODEL_COLLECTION_STATUS.getValue<RatingStatus>('在看')) {
-```
-
-**File**: `src/stores/collection/__tests__/verify.test.ts` (added, +166/-0)
-```diff
-@@ -0,0 +1,166 @@
-+/*
-+ * @Author: czy0729
-+ * @Date: 2026-12-06 12:00:00
-+ * @Last Modified by: czy0729
-+ * @Last Modified time: 2026-12-06 12:00:00
-+ *
-+ * 收藏提交回查: v0 type 为数字 title, 与提交状态 value 需换算后比较;
-+ * 主接口异常路径与网页兜底路径对 before 守卫的使用不同, 两条路径都要覆盖
++/**
++ * 被屏蔽楼层的占位
++ * - 0 高度会被高度缓存丢弃, 退化为 ITEM_POST_HEIGHT 估算, 跳转楼层会偏移
++ * - 1px 既能被缓存记录, 视觉上又不可见
 + */
-+jest.mock('../computed', () => ({ __esModule: true, default: class {} }))
++export const BLOCKED_PLACEHOLDER_STYLE = { height: 1 } as const
 +
-+jest.mock('../init', () => ({
-+  DEFAULT_COLLECTION_STATUS: '',
-+  DEFAULT_ORDER: '',
-+  DEFAULT_SUBJECT_TYPE: '',
-+  NAMESPACE: 'Collection',
-+  STATE: {}
-+}))
-+
-+jest.mock('../common', () => ({
-+  cheerioUserCollections: jest.fn(),
-+  cheerioUserCollectionsTags: jest.fn()
-+}))
-+
-+jest.mock('../../subject', () => ({ __esModule: true, default: {} }))
-+
-+jest.mock('../../user', () => ({
-+  __esModule: true,
-+  default: { myId: 'test', formhash: '' }
-+}))
-+
-+jest.mock('@utils', () => ({
-+  confirm: jest.fn(),
-+  getTimestamp: () => 1700000000,
-+  sleep: jest.fn(() => Promise.resolve())
-+}))
-+
-+jest.mock('@utils/fetch', () => ({
-+  __esModule: true,
-+  default: jest.fn(),
-+  xhr: jest.fn()
-+}))
-+
-+jest.mock('@utils/fetch.v0', () => ({
-+  fetchCollectionSingleV0: jest.fn(),
-+  request: jest.fn()
-+}))
-+
-+jest.mock('@utils/kv', () => ({ heatmap: jest.fn() }))
-+jest.mock('@utils/subject/anime', () => ({ SORT: {} }))
-+
-+jest.mock('@constants', () => ({
-+  API_COLLECTION_ACTION: () => '/api',
-+  FROZEN_FN: () => {},
-+  HTML_ACTION_SUBJECT_INTEREST_UPDATE: () => '/html',
-+  ...jest.requireActual('../../../constants/model/subject')
-+}))
-+
-+import { confirm } from '@utils'
-+import fetch, { xhr } from '@utils/fetch'
-+import { fetchCollectionSingleV0 } from '@utils/fetch.v0'
-+import Action from '../action'
-+
-+const mockFetch = fetch as jest.Mock
-+const mockXhr = xhr as jest.Mock
-+const mockSingle = fetchCollectionSingleV0 as jest.Mock
-+const mockConfirm = confirm as jest.Mock
-+
-+describe('verifyCollection', () => {
-+  const $ = new Action() as any
-+
-+  beforeEach(() => {
-+    mockSingle.mockReset()
-+  })
-+
-+  it('v0 返回数字 title 与提交状态一致时判定成功', async () => {
-+    mockSingle.mockResolvedValue({ type: '2' })
-+
-+    await expect($.verifyCollection('1', 'collect', '')).resolves.toBe('success')
-+  })
-+
-+  it('v0 返回数字 type 时同样判定成功', async () => {
-+    mockSingle.mockResolvedValue({ type: 2 })
-+
-+    await expect($.verifyCollection('1', 'collect', '')).resolves.toBe('success')
-+  })
-+
-+  it('提交前后状态一致时不回查, 判定未确认', async () => {
-+    await expect($.verifyCollection('1', 'collect', 'collect')).resolves.toBe('unknown')
-+    expect(mockSingle).not.toHaveBeenCalled()
-+  })
-+
-+  it('v0 状态与提交状态不一致时判定失败', async () => {
-+    mockSingle.mockResolvedValue({ type: '3' })
-+
-+    await expect($.verifyCollection('1', 'collect', '')).resolves.toBe('failed')
-+  })
-+
-+  it('v0 查不到时判定未确认', async () => {
-+    mockSingle.mockResolvedValue(null)
-+
-+    await expect($.verifyCollection('1', 'collect', '')).resolves.toBe('unknown')
-+  })
-+
-+  it('首次读到旧状态, 复查读到新状态时判定成功', async () => {
-+    mockSingle.mockResolvedValueOnce({ type: '3' }).mockResolvedValueOnce({ type: '2' })
-+
-+    await expect($.verifyCollection('1', 'collect', '')).resolves.toBe('success')
-+  })
-+})
-+
-+describe('doUpdateCollection', () => {
-+  const $ = new Action() as any
-+
-+  beforeEach(() => {
-+    mockFetch.mockReset()
-+    mockXhr.mockReset()
-+    mockSingle.mockReset()
-+    mockConfirm.mockReset()
-+    $.collection = jest.fn(() => ({ status: { type: '' } }))
-+  })
-+
-+  it('本地已是同状态时, 网页兜底 200 回查一致仍判定成功', async () => {
-+    $.collection = jest.fn(() => ({ status: { type: 'collect' } }))
-+    mockFetch.mockResolvedValue({ code: 404 })
-+    mockXhr.mockImplementation((_args, success) => success())
-+    mockSingle.mockResolvedValue({ type: '2' })
-+
-+    await expect($.doUpdateCollection({ subjectId: '1', status: 'collect' })).resolves.toBe(
-+      'success'
-+    )
-+    expect(mockConfirm).not.toHaveBeenCalled()
-+  })
-+
-+  it('网页兜底 200 但回查状态不一致时判定失败并解释原因', async () => {
-+    mockFetch.mockResolvedValue({ code: 404 })
-+    mockXhr.mockImplementation((_args, success) => success())
-+    mockSingle.mockResolvedValue({ type: '3' })
-+
-+    await expect($.doUpdateCollection({ subjectId: '1', status: 'collect' })).resolves.toBe(
-+      'failed'
-+    )
-+    expect(mockConfirm).toHaveBeenCalled()
-+  })
-+
-+  it('主接口异常但状态发生变化时, 回查一致判定成功', async () => {
-+    $.collection = jest.fn(() => ({ status: { type: 'wish' } }))
-+    mockFetch.mockRejectedValue(new Error('timeout'))
-+    mockSingle.mockResolvedValue({ type: '2' })
-+
-+    await expect($.doUpdateCollection({ subjectId: '1', status: 'collect' })).resolves.toBe(
-+      'success'
-+    )
-+  })
-+
-+  it('主接口异常且提交前后状态一致时不回查, 判定未确认', async () => {
-+    $.collection = jest.fn(() => ({ status: { type: 'collect' } }))
-+    mockFetch.mockRejectedValue(new Error('timeout'))
-+
-+    await expect($.doUpdateCollection({ subjectId: '1', status: 'collect' })).resolves.toBe(
-+      'unknown'
-+    )
-+    expect($.collection).toHaveBeenCalled()
-+    expect(mockSingle).not.toHaveBeenCalled()
-+  })
-+})
+ const AVATAR_WIDTH = 32
+ 
+ export const IMAGES_MAX_WIDTH = _.window.width - 2 * _.wind - AVATAR_WIDTH - _.sm
 ```
 
-**File**: `src/stores/collection/action.ts` (modified, +66/-24)
+**File**: `src/screens/_/item/post/index.tsx` (modified, +7/-2)
 ```diff
-@@ -2,10 +2,10 @@
-  * @Author: czy0729
-  * @Date: 2023-04-24 03:04:28
+@@ -4,6 +4,7 @@
   * @Last Modified by: czy0729
-- * @Last Modified time: 2026-11-16 07:11:22
-+ * @Last Modified time: 2026-12-06 03:12:13
+  * @Last Modified time: 2026-03-20 05:42:46
   */
- import { toJS } from 'mobx'
--import { confirm } from '@utils'
-+import { confirm, sleep } from '@utils'
- import { logger } from '@utils/dev'
- import fetch, { xhr } from '@utils/fetch'
- import { fetchCollectionSingleV0 } from '@utils/fetch.v0'
-@@ -31,7 +31,11 @@ import type {
-   UserId
- } from '@types'
- import type { HeatmapType } from '@utils/kv/type'
--import type { UpdateCollectionPrivacy, UpdateCollectionStatus } from './types'
-+import type {
-+  CollectionUpdateResult,
-+  UpdateCollectionPrivacy,
-+  UpdateCollectionStatus
-+} from './types'
++import { View } from 'react-native'
+ import { observer } from 'mobx-react'
+ import { Component } from '@components'
+ import { rakuenStore, uiStore, useStore } from '@stores'
+@@ -12,6 +13,7 @@ import { HOST, MODEL_RAKUEN_NEW_FLOOR_STYLE } from '@constants'
+ import Item from './item'
+ import PlusOne from './plus-one'
+ import { deriveFloorState, isBlockUser, isSpecFloor } from './utils'
++import { BLOCKED_PLACEHOLDER_STYLE } from './ds'
+ import { memoStyles } from './styles'
  
- export default class Action extends Fetch {
-   /** 设置瓷砖数据类型: 全应用唯一, 本地化保存 */
-@@ -161,7 +165,11 @@ export default class Action extends Fetch {
-   // -------------------- action --------------------
-   private showFailNotice = true
+ export { ITEM_POST_HEIGHT } from './ds'
+@@ -48,12 +50,15 @@ export const ItemPost = observer(
+     const { $ } = useStore<Ctx>()
  
--  /** 条目管理 */
-+  /**
-+   * 提交条目收藏
-+   *  - success 确认成功, failed 明确失败, unknown 无法确认
-+   *  - 网络异常与网页兜底先回查真实状态再定论
-+   */
-   doUpdateCollection = (args: {
-     subjectId: SubjectId
-     status?: UpdateCollectionStatus
-@@ -173,7 +181,10 @@ export default class Action extends Fetch {
-   }) => {
-     const { subjectId, status, tags, comment, rating, privacy, noConsole = false } = args || {}
+     // 屏蔽脏数据
+-    if (!userId) return null
++    if (!userId) return <View style={BLOCKED_PLACEHOLDER_STYLE} />
  
--    return new Promise(async resolve => {
-+    // 提交前状态: 回查只有在该状态确实变化时才能证明本次提交生效
-+    const before = this.collection(subjectId)?.status?.type || ''
-+
-+    return new Promise<CollectionUpdateResult>(async resolve => {
-       let data: { code?: number; error?: string } | undefined
-       try {
-         data = (await fetch({
-@@ -189,9 +200,13 @@ export default class Action extends Fetch {
-           noConsole
-         })) as { code?: number; error?: string } | undefined
-       } catch (error) {
--        // 网络失败不能当成功, 交由调用方提示失败
-         logger.error('Collection', 'doUpdateCollection', error)
--        return resolve(false)
-+
-+        // 请求被本地拦截, 确认未送达服务端
-+        if ((error as Error)?.message === 'denied') return resolve('failed')
-+
-+        // 已发出但结果未知 (断网 / 超时 / 响应异常), 回查真实状态确认
-+        return resolve(await this.verifyCollection(subjectId, status, before))
-       }
- 
-       // @todo 20220216 以下旧 API 不再响应敏感条目, 暂时使用请求网页代替
-@@ -213,8 +228,8 @@ export default class Action extends Fetch {
-           )
-         }
- 
--        // 网页兜底依赖 xhr readyState 收尾且无超时, 连接停滞时兜底 resolve, 避免提交永久挂起
--        const fallbackTimeout = setTimeout(() => resolve(false), 15000)
-+        // 网页兜底依赖 xhr readyState 收尾且无超时, 连接停滞时按结果未确认收尾
-+        const fallbackTimeout = setTimeout(() => resolve('unknown'), 15000)
- 
-         xhr(
-           {
-@@ -232,36 +247,63 @@ export default class Action extends Fetch {
-           async () => {
-             clearTimeout(fallbackTimeout)
- 
--            const collection = await fetchCollectionSingleV0(userStore.myId, subjectId)
--
--            // 更新后状态与提交的不一致: 按失败收尾 (confirm 解释原因, 弹窗层保持打开并轻提示)
--            if (collection?.type && Number(collection.type) !== Number(interest)) {
--              failCallback()
--              return resolve(false)
--            }
--
--            return resolve(true)
-+            // 兜底已返回 200, 回查只需排除「未生效」;
-+            // 回查非成功时解释原因 (登录过期 / 受限条目对当前账号不可见)
-+            const result = await this.verifyCollection(subjectId, status)
-+            if (result !== 'success') failCallback()
-+            resolve(result)
-           },
-           () => {
-             clearTimeout(fallbackTimeout)
-             failCallback()
--            // 网页兜底提交失败: 按失败收尾, 弹窗层保持打开并提示重试
--            return resolve(false)
-+            return resolve('failed')
-           }
-         )
--        // 网页兜底完成前不 resolve (15s 超时兜底), 失败按失败收尾, 不再当成功
-+        // 网页兜底完成前不 resolve (15s 超时兜底)
-         return
-       }
- 
--      // 接口明确返回错误 (如授权失效), 不再当成功
-+      // 接口明确返回错误 (如授权失效)
-       if (data?.error) {
--        return resolve(false)
-+        return resolve('failed')
-       }
- 
--      return resolve(true)
-+      return resolve('success')
-     })
-   }
- 
-+  /**
-+   * 回查条目收藏状态 (v0 单条查询: 最快且支持受限条目)
-+   *  - v0 的 type 是数字 title ('1'~'5'), 与提交状态 value 需经 getTitle 换算
-+   *  - 传入提交前状态时, 前后一致则回查无法区分本次是否生效, 直接判 unknown
-+   *  - 首次不一致时等待后复查一次, 覆盖服务端写入延迟
-+   */
-+  private verifyCollection = async (
-+    subjectId: SubjectId,
-+    status?: UpdateCollectionStatus,
-+    before?: CollectionStatus | ''
-+  ): Promise<CollectionUpdateResult> => {
-+    const toTitle = (value?: UpdateCollectionStatus) =>
-+      String(MODEL_COLLECTION_STATUS.getTitle<CollectionStatusValue>(value) || '')
-+
-+    const expected = toTitle(status)
-+    if (!expected || expected === toTitle(before)) return 'unknown'
-+
-+    const readType = async (): Promise<string | null> => {
-+      const collection = await fetchCollectionSingleV0(userStore.myId, subjectId)
-+      return collection ? String(collection.type ?? '') : null
+     // 屏蔽用户
+     const uuid = `Topic|${id}`
+     userName = HTMLDecode(userName)
+-    if (isBlockUser(userId, userName, replySub, uuid)) return null
++    if (isBlockUser(userId, userName, replySub, uuid)) {
++      // 1px 占位让高度缓存能记录真实高度, 避免跳转楼层按估算值偏移
++      return <View style={BLOCKED_PLACEHOLDER_STYLE} />
 +    }
-+
-+    const first = await readType()
-+    if (first === null) return 'unknown'
-+    if (first === expecte
+ 
+     const styles = memoStyles()
+     const url = $?.params?._url || `${HOST}/rakuen/topic/${$?.topicId}`
 ```
 
-**File**: `src/stores/collection/types.ts` (modified, +4/-1)
+**File**: `src/screens/rakuen/topic/component/list/index.tsx` (modified, +1/-2)
 ```diff
-@@ -2,7 +2,7 @@
-  * @Author: czy0729
-  * @Date: 2022-05-27 04:40:59
-  * @Last Modified by: czy0729
-- * @Last Modified time: 2026-03-24 06:36:13
-+ * @Last Modified time: 2026-12-06 02:23:15
-  */
- import type {
-   CollectionsOrder,
-@@ -25,6 +25,9 @@ export type UpdateCollectionStatus = RatingStatus | CollectionStatus | ''
- /** 条目管理提交的隐私设置 */
- export type UpdateCollectionPrivacy = 0 | 1 | '0' | '1'
- 
-+/** 条目管理提交结果: 成功 / 明确失败 / 结果未确认 (请求异常时实际可能已保存) */
-+export type CollectionUpdateResult = 'success' | 'failed' | 'unknown'
-+
- /** 条目收藏信息 */
- export type Collection = {
-   status: {
-```
-
-**File**: `src/stores/ui/action.ts` (modified, +3/-3)
-```diff
-@@ -2,7 +2,7 @@
-  * @Author: czy0729
-  * @Date: 2023-04-25 14:48:38
-  * @Last Modified by: czy0729
-- * @Last Modified time: 2026-11-16 06:38:58
-+ * @Last Modified time: 2026-12-06 02:23:21
-  */
- import { appNavigate, getTimestamp, info, matchBgmUrl, navigationReference } from '@utils'
- import { t } from '@utils/fetch'
-@@ -312,8 +312,8 @@ export default class Action extends Computed {
-     const result = await collectionStore.doUpdateCollection(values)
-     this.enabledManageModal()
- 
--    // 失败: 弹窗层统一提示, 不关弹窗可直接重试
--    if (!result) return false
-+    // 失败 / 结果未确认: 弹窗层统一提示, 不关弹窗可直接重试
-+    if (result !== 'success') return result
- 
-     await this.callManageModalCallback(values)
-     this.closeManageModal()
+@@ -7,7 +7,7 @@
+ import { useMemo } from 'react'
+ import { observer } from 'mobx-react'
+ import { ListView } from '@components'
+-import { ITEM_POST_HEIGHT, PaginationList } from '@_'
++import { PaginationList } from '@_'
+ import { _, useStore } from '@stores'
+ import { keyExtractor } from '@utils'
+ import { LIMIT_LIST, WEB } from '@constants'
+@@ -53,7 +53,6 @@ function ListWrap({ forwardRef, onScrollTo, onShowFixedTextarea, onScrollToIndex
+     progressViewOffset: _.ios(STATUS_BAR_HEIGHT, 0),
+     removeClippedSubviews: true,
+     renderItem,
+-    estimatedItemHeight: ITEM_POST_HEIGHT,
+     viewabilityConfig: VIEWABILITY_CONFIG,
+     onViewableItemsChanged: handleViewableItemsChanged,
+     onScroll: $.onScroll,
 ```
 
 ---
 
-### Incident Patch 2: `f4135ded` (2026-12-05)
-**Commit Message**: Merge branch 'master' of github.com:czy0729/Bangumi
+### Incident Patch 2: `2b2c9162` (2026-12-09)
+**Commit Message**: - [帖子] 抽取固定楼层状态至 store 并拆出收起按钮、删除提示与推荐话题组件，减少 topic 更新引发的重渲染
 
-**File**: `alt_store.json` (modified, +9/-0)
+**File**: `src/components/horizontal-list/index.tsx` (modified, +2/-2)
 ```diff
-@@ -10,6 +10,15 @@
-       "iconURL": "https://raw.githubusercontent.com/czy0729/Bangumi/master/src/assets/images/foreground.png",
-       "localizedDescription": "Bangumi for iOS",
-       "versions": [
-+        {
-+          "version": "8.42.4",
-+          "buildVersion": "1",
-+          "date": "2026-12-02T13:24:49Z",
-+          "downloadURL": "https://github.com/czy0729/Bangumi/releases/download/8.42.4/bangumi_v8.42.4.ipa",
-+          "size": 30154735,
-+          "sha256": "86cf59dcc8d82f3ce5a4fc9448c01ef35f2116d9847a87445832f08d9d18a336",
-+          "localizedDescription": "Automated unsigned IPA build for Bangumi tag `8.42.4`.\n\nSource: https://github.com/czy0729/Bangumi/tree/8.42.4\n\nSource archive: https://github.com/czy0729/Bangumi/archive/refs/tags/8.42.4.zip\n\nThe IPA is intentionally unsigned and should be signed by your sideloading tool or a later signing workflow.\n\nBuild run: https://github.com/czy0729/Bangumi/actions/runs/46973169488"
-+        },
-         {
-           "version": "8.42.3",
-           "buildVersion": "1",
+@@ -4,7 +4,7 @@
+  * @Last Modified by: czy0729
+  * @Last Modified time: 2026-09-10 12:00:00
+  */
+-import { useCallback, useMemo, useRef } from 'react'
++import { Fragment, useCallback, useMemo, useRef } from 'react'
+ import { FlatList } from 'react-native'
+ import { observer } from 'mobx-react'
+ import { FROZEN_FN, FROZEN_OBJECT } from '@constants'
+@@ -107,7 +107,7 @@ export const HorizontalList = observer(
+ 
+     const renderFlatItem = useCallback(
+       ({ item, index }: ListRenderItemInfo<T>) => {
+-        if (renderItem) return <React.Fragment>{renderItem(item, index)}</React.Fragment>
++        if (renderItem) return <Fragment>{renderItem(item, index)}</Fragment>
+ 
+         return (
+           <Item
+```
+
+**File**: `src/components/list-view/hooks/useItemHeights.ts` (modified, +4/-4)
+```diff
+@@ -35,20 +35,20 @@ export function useItemHeights(
+    * 测量值写回后需要触发一次列表重渲染:
+    * - VirtualizedList 的 spacer/内容高度在渲染期才重算, 只改 ref 不会更新
+    * - 否则长距离 scrollToIndex 会按新高度算偏移, 但原生内容还是旧高度, 被夹在底部
+-   * - 用 64ms 节流合并连续测量, 高度稳定后不会继续触发
++   * - 用 200ms 防抖: 滚动中持续测量不会触发渲染, 停稳后补一次
+    */
+   const [, setVersion] = useState(0)
+   const bumpTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+   const scheduleBump = useCallback(() => {
+-    if (bumpTimer.current) return
++    if (bumpTimer.current) clearTimeout(bumpTimer.current)
+ 
+     bumpTimer.current = setTimeout(() => {
+       bumpTimer.current = null
+       setVersion(version => version + 1)
+-    }, 64)
++    }, 200)
+   }, [])
+ 
+-  // 卸载时清掉待执行的节流定时器, 避免无意义调度
++  // 卸载时清掉待执行的防抖定时器, 避免无意义调度
+   useEffect(() => {
+     return () => {
+       if (bumpTimer.current) {
+```
+
+**File**: `src/screens/_/item/character/content/index.tsx` (modified, +3/-2)
+```diff
+@@ -6,6 +6,7 @@
+  *
+  * 角色/人物条目右侧文字区域: 标题、职位标签、info 拆分
+  */
++import { Fragment } from 'react'
+ import { View } from 'react-native'
+ import { observer } from 'mobx-react'
+ import { Flex, Link, Text } from '@components'
+@@ -76,7 +77,7 @@ function Content({
+       {!!infos.length && (
+         <Flex style={_.mt.sm} wrap='wrap'>
+           {infos.map((item, index) => (
+-            <React.Fragment key={`${item}${index}`}>
++            <Fragment key={`${item}${index}`}>
+               {!!index && (
+                 <Text size={11} bold>
+                   {' '}
+@@ -86,7 +87,7 @@ function Content({
+               <Text size={11} bold>
+                 {item}
+               </Text>
+-            </React.Fragment>
++            </Fragment>
+           ))}
+         </Flex>
+       )}
+```
+
+**File**: `src/screens/discovery/calendar/component/desc/index.tsx` (modified, +3/-2)
+```diff
+@@ -6,6 +6,7 @@
+  *
+  * 条目描述 (放送站点与改编 / 标签 / 动画制作)
+  */
++import { Fragment } from 'react'
+ import { observer } from 'mobx-react'
+ import { Text } from '@components'
+ import { useStore } from '@stores'
+@@ -72,15 +73,15 @@ function Desc({ style, subjectId, sites, size = 11, filterToShow = false }: Prop
+   return (
+     <Text style={style} size={size} lineHeight={size + 1}>
+       {els.map((item, index) => (
+-        <React.Fragment key={index}>
++        <Fragment key={index}>
+           {!!index && (
+             <Text {...baseTextProps} type='sub'>
+               {' '}
+               /{' '}
+             </Text>
+           )}
+           {item}
+-        </React.Fragment>
++        </Fragment>
+       ))}
+     </Text>
+   )
+```
+
+**File**: `src/screens/discovery/index/component/today/today.tsx` (modified, +3/-3)
+```diff
+@@ -4,7 +4,7 @@
+  * @Last Modified by: czy0729
+  * @Last Modified time: 2026-09-29 02:50:34
+  */
+-import { useCallback } from 'react'
++import { Fragment, useCallback } from 'react'
+ import { View } from 'react-native'
+ import { Flex, HorizontalList, Text } from '@components'
+ import { _ } from '@stores'
+@@ -27,7 +27,7 @@ const Today = memo(
+ 
+     const renderItem = useCallback(
+       (item: CalendarItemWithWeekday, index: number) => (
+-        <React.Fragment key={item.id}>
++        <Fragment key={item.id}>
+           {index === 2 && (
+             <Flex style={styles.split} direction='column' justify='center'>
+               <View style={styles.line} />
+@@ -38,7 +38,7 @@ const Today = memo(
+             </Flex>
+           )}
+           <CoverToday data={item} />
+-        </React.Fragment>
++        </Fragment>
+       ),
+       [styles]
+     )
+```
+
+**File**: `src/screens/rakuen/topic/component/item/index.tsx` (modified, +4/-18)
+```diff
+@@ -4,34 +4,20 @@
+  * @Last Modified by: czy0729
+  * @Last Modified time: 2026-12-09 00:00:00
+  */
+-import { useMemo } from 'react'
+ import { observer } from 'mobx-react'
+ import { ItemPost } from '@_'
+-import { _, useStore } from '@stores'
++import { _ } from '@stores'
+ 
+-import type { Ctx } from '../../types'
+ import type { Props } from './types'
+ 
+-function Item({ item, index, onShowFixedTextarea }: Props) {
+-  const { $ } = useStore<Ctx>()
+-
+-  const { topicId } = $
+-  const event = useMemo(
+-    () =>
+-      ({
+-        id: '帖子.跳转',
+-        data: { topicId }
+-      } as const),
+-    [topicId]
+-  )
+-
++function Item({ item, index, event, postId, authorId, onShowFixedTextarea }: Props) {
+   return (
+     <ItemPost
+       {...item}
+       index={index}
+       inViewY={Math.floor(_.window.height * 0.8)}
+-      postId={$.postId}
+-      authorId={$.topic.userId}
++      postId={postId}
++      authorId={authorId}
+       matchLink
+       event={event}
+       showFixedTextarea={onShowFixedTextarea}
+```
+
+**File**: `src/screens/rakuen/topic/component/item/types.ts` (modified, +15/-2)
+```diff
+@@ -2,15 +2,28 @@
+  * @Author: czy0729
+  * @Date: 2025-10-15 04:59:52
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2025-10-15 05:04:36
++ * @Last Modified time: 2026-12-09 00:00:00
+  */
+ import type { CommentsItemWithSub } from '@stores/rakuen/types'
+ import type { RenderItem } from '@types'
+-import type { HandleShowFixedTextarea } from '../../types'
++import type { Ctx, HandleShowFixedTextarea } from '../../types'
+ 
+ export type Props = RenderItem<
+   CommentsItemWithSub,
+   {
++    /** 跳转事件 */
++    event: {
++      id: '帖子.跳转'
++      data: { topicId: Ctx['$']['topicId'] }
++    }
++
++    /** 提醒定位的楼层 id */
++    postId: Ctx['$']['postId']
++
++    /** 楼主 id */
++    authorId: Ctx['$']['topic']['userId']
++
++    /** 显示底部输入框 */
+     onShowFixedTextarea: HandleShowFixedTextarea
+   }
+ >
+```
+
+**File**: `src/screens/rakuen/topic/component/list/fixed-toggle/index.tsx` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++/*
++ * @Author: czy0729
++ * @Date: 2026-12-09 00:00:00
++ * @Last Modified by: czy0729
++ * @Last Modified time: 2026-12-09 00:00:00
++ *
++ * 收起楼层按钮: 只读页面 store 的可见楼层, 不影响列表
++ */
++import { observer } from 'mobx-react'
++import { FixedBtn } from '@_'
++import { useStore } from '@stores'
++import { feedback } from '@utils'
++
++import type { Ctx } from '../../../types'
++import type { Props } from './types'
++
++function FixedToggle({ onScrollTo }: Props) {
++  const { $ } = useStore<Ctx>()
++
++  const { expands, viewableFloorId, viewableFloorIndex } = $.state
++  if (!viewableFloorId || !expands.includes(viewableFloorId)) return null
++
++  /** 折叠逻辑 */
++  const handlePress = () => {
++    $.toggleExpand(viewableFloorId)
++
++    requestAnimationFrame(() => {
++      onScrollTo(viewableFloorIndex, false, false, 88)
++      feedback(true)
++    })
++  }
++
++  return <FixedBtn onPress={handlePress}>收起楼层</FixedBtn>
++}
++
++export default observer(FixedToggle)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1756,31 +1770,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. - [收藏] 提交结果细分为成功/失败/未确认，异常时回查真实收藏状态定论并一致处理各入口提示，删除收藏先本地生效再回查纠正并补充回查单测
+## X. - [帖子] 屏蔽楼层改用 1px 占位符保留真实高度缓存，并移除列表估算高度以修复跳转楼层偏移
 
 **RULE**:
-When implementing operations in `src/screens/_/base/manage-modal/types.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/screens/_/item/post/ds.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f4ab4a1`: - [收藏] 提交结果细分为成功/失败/未确认，异常时回查真实收藏状态定论并一致处理各入口提示，删除收藏先本地生效再回查纠正并补充回查单测. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5d378d47`: - [帖子] 屏蔽楼层改用 1px 占位符保留真实高度缓存，并移除列表估算高度以修复跳转楼层偏移. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/screens/_/base/manage-modal/types.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/screens/_/item/post/ds.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
- * @Last Modified time: 2026-12-06 03:31:49
-import type { CollectionUpdateResult } from '@stores/collection/types'
-  }) => CollectionUpdateResult | boolean | void | Promise<CollectionUpdateResult | boolean | void>
+/**
+ * 被屏蔽楼层的占位
+ * - 0 高度会被高度缓存丢弃, 退化为 ITEM_POST_HEIGHT 估算, 跳转楼层会偏移
+ * - 1px 既能被缓存记录, 视觉上又不可见
+ */
+export const BLOCKED_PLACEHOLDER_STYLE = { height: 1 } as const
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
- * @Last Modified time: 2026-11-16 06:37:39
-  }) => boolean | void | Promise<boolean | void>
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f4ab4a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5d378d47` are properly handled with clean fallback behavior.
