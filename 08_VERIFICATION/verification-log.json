@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-CT2F",
-    "timestamp": "2026-12-08T06:51:46.599Z",
-    "repository": "zarf-dev/zarf",
-    "learningId": "learn-github-zarf-dev-zarf",
-    "contentHash": "43b245a6b689fc02505f4e1efa36bc92ac31acacf676e5c6307733e17b1d7e8f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-CW2A",
-    "timestamp": "2026-12-08T06:51:50.482Z",
-    "repository": "Mintplex-Labs/anything-llm",
-    "learningId": "learn-github-mintplex-labs-anything-llm",
-    "contentHash": "910144d1ceb8e4200e9f1ed06eff5218ffeb534a6d85709a7bacc92aa344b74e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-Q06H",
     "timestamp": "2026-12-08T07:02:02.345Z",
     "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
@@ -7490,6 +7460,36 @@
     "repository": "embassy-rs/embassy",
     "learningId": "learn-github-embassy-rs-embassy",
     "contentHash": "21866fdecb896ab68a4cc4f3632c046f09ad4bc146459d8c85deea1ea7e36d77",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-CRKM",
+    "timestamp": "2026-12-09T20:39:13.558Z",
+    "repository": "ibm-granite/granite-docling-v2-2b",
+    "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
+    "contentHash": "a1aa8696a8fcba0ae9612e7f26aac8f42f8304ebdf127b11c769a6bb6b508b5a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-CYFQ",
+    "timestamp": "2026-12-09T20:39:22.454Z",
+    "repository": "BuilderIO/builder",
+    "learningId": "learn-github-builderio-builder",
+    "contentHash": "2db21725f2904498c2a89257435e8191863694a891105a20c0ed8377757e26fd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

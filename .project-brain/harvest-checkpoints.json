@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T20:27:46.028Z",
+  "last_updated": "2026-12-09T20:39:22.467Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6876,14 +6876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-builderio-builder",
-      "content_hash": "254d5ae0f7b4dfd12901d02432c2a6d80cd935b7061bd65f158c926988302b28",
-      "verified_at": "2026-12-06T21:07:23.541Z",
+      "content_hash": "2db21725f2904498c2a89257435e8191863694a891105a20c0ed8377757e26fd",
+      "verified_at": "2026-12-09T20:39:22.466Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T21:07:23.541Z"
+      "last_updated": "2026-12-09T20:39:22.466Z"
     },
     "gocrane/crane": {
       "repository": "gocrane/crane",
@@ -20781,14 +20781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
-      "content_hash": "cf9c4a5da97397b270f35d6b312f7b01a072f0f2b94c724c578b3d2e3b073705",
-      "verified_at": "2026-12-05T04:19:47.586Z",
+      "content_hash": "a1aa8696a8fcba0ae9612e7f26aac8f42f8304ebdf127b11c769a6bb6b508b5a",
+      "verified_at": "2026-12-09T20:39:13.571Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T04:19:47.586Z"
+      "last_updated": "2026-12-09T20:39:13.571Z"
     },
     "mistralai/Mistral-Multimodal-Embed-1B": {
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",

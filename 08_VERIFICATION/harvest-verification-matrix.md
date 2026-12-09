@@ -17619,3 +17619,5 @@
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T20:15:22.410Z` | `hf-nanbeige-nanbeige4.3-3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6CE4CE3C` [Domain D] | Yes (`fb1a77e4...`) |
 | `CYCLE-20261209-XY2S` | `2026-12-09T20:27:42.148Z` | `sliderforthewin/Looped-Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md` | Yes (`39687eac...`) |
 | `CYCLE-20261209-Y121` | `2026-12-09T20:27:46.009Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13220` | Yes (`21866fde...`) |
+| `CYCLE-20261209-CRKM` | `2026-12-09T20:39:13.558Z` | `ibm-granite/granite-docling-v2-2b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md` | Yes (`a1aa8696...`) |
+| `CYCLE-20261209-CYFQ` | `2026-12-09T20:39:22.454Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13221` | Yes (`2db21725...`) |

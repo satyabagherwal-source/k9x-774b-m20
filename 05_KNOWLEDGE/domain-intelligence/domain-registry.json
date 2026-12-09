@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T20:27:57.824Z",
+  "last_updated": "2026-12-09T20:39:29.407Z",
   "total_records": 3742,
   "domains": {
     "A": {
@@ -9557,8 +9557,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "ec984097510abba5423315b141698fb3277b53d935248007785fac07bc4142e2",
-      "created_at": "2026-12-09T19:21:42.669Z"
+      "content_hash": "814d607a05207438e943819f68342e2a61518ffd776e6b42937afeb09d1a9caf",
+      "created_at": "2026-12-09T20:39:29.407Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -15432,8 +15432,8 @@
       "title": "Architecture Intelligence: BuilderIO/builder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-architecture-intelligence-builderio-builder-core-invariants.md",
       "repository": "BuilderIO/builder",
-      "content_hash": "6eda930acdc85a1dc3147591be90593544c1b78043550c08870d15b8cebf1b2d",
-      "created_at": "2026-12-06T21:07:23.901Z"
+      "content_hash": "764f32dfd81c8c6e48b53bcdda5bee1f980300dcaa4c6a8f86a0ec47424b5bd0",
+      "created_at": "2026-12-09T20:39:23.063Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-core-invariants",
@@ -15501,8 +15501,8 @@
       "title": "Architecture Intelligence: builderio-builder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-learnings-architecture-intelligence-builderio-builder-learning.md",
       "repository": "builderio-builder-learnings",
-      "content_hash": "f6d9c8a6a7c6529adc6f823f08d7f1e371d43d5f3f4c5935262ff36427001e8f",
-      "created_at": "2026-12-06T21:08:08.258Z"
+      "content_hash": "7e7f14681a2b622bad0740e2fb5b28523aeaaa148fc9bb01b8ad79711891bc7d",
+      "created_at": "2026-12-09T20:39:28.055Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria",
@@ -52693,8 +52693,8 @@
       "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-2b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-2b-research-knowledge-intelligence-ibm-granite.md",
       "repository": "ibm-granite/granite-docling-v2-2b",
-      "content_hash": "11ed96690d152ff13fb85a7c4b106e9a907a43a952ea5f6739d5bb215d0d135f",
-      "created_at": "2026-12-05T04:19:47.952Z"
+      "content_hash": "b735bc46cf0935517feffcf70c2a402862256431c59a336c2be874c10c3d3003",
+      "created_at": "2026-12-09T20:39:13.863Z"
     },
     "DOM-D-E5BDF5B1": {
       "record_id": "DOM-D-E5BDF5B1",
@@ -52744,8 +52744,8 @@
       "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-2b-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
-      "content_hash": "328ae9bd092005ae89fdcc7f0170a665f68007d28b6a665dfc2d65bf269574f7",
-      "created_at": "2026-12-05T04:20:09.427Z"
+      "content_hash": "1f13789312fbec4cc44ad4545ca164d0c76958db8e1d5378995b2be694a3a793",
+      "created_at": "2026-12-09T20:39:26.627Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-multimodal-embed-1b-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-multimodal-embed-1b-core-invar",

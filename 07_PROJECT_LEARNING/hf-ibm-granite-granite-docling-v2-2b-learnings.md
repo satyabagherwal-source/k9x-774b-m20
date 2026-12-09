@@ -3,7 +3,7 @@
 > **Source Version**: `hf-ibm-grani`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T04:19:46.714Z  
+> **Timestamp**: 2026-12-09T20:39:12.794Z  
 > **Learning ID**: `learn-huggingface-ibm-granite-granite-docling-v2-2b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ibm-granite/granite-docling-v2-2b](https://huggingface.co/ibm-granite/granite-docling-v2-2b))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T04:19:46.493Z  
+> **Harvest Timestamp**: 2026-12-09T20:39:12.516Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 9540 downloads | 508 likes
+- **Stars / Engagement**: 20747 downloads | 999 likes
 
 ---
 

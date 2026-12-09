@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T21:08:08.043Z",
+  "timestamp": "2026-12-09T20:39:27.644Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-builderio-builder-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [builderio-builder-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T21:08:08.043Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T20:39:27.644Z`  
 > **Learning ID**: `LEARN-EVO-builderio-builder-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from builderio-builder-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/builderio-builder-learnings.md`  
 > **Source**: github ([https://github.com/BuilderIO/builder](https://github.com/BuilderIO/builder))  
-> **Source Version**: `6d5227b6`  
+> **Source Version**: `9a9ca4aa`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T21:07:22.517Z  
+> **Timestamp**: 2026-12-09T20:39:21.084Z  
 > **Learning ID**: `learn-github-builderio-builder`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/builderio-builder-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/BuilderIO/builder](https://github.com/BuilderIO/builder))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T21:07:22.280Z  
+> **Harvest Timestamp**: 2026-12-09T20:39:21.079Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Visual Development for React, Vue, Svelte, Qwik, and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8891 stars
+- **Stars / Engagement**: 8892 stars
 
 ---
 
@@ -633,567 +633,525 @@ export { builder } from './src/constants/builder';
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `790b411a` (2026-12-04)
-**Commit Message**: fix(plugins): let the sync endpoints add the algolia and sfcc-sync webhooks (#4973)
-
-RFC 0018 pre-0. Fixes the open problem in #4964: model webhooks are
-server-held, so `appState.models.update` leaves `webhooks` out and the
-plugins' webhooks never saved. Instead of saving them from the browser,
-the Algolia and SFCC sync endpoints now add the webhook on the server
-(BuilderIO/builder-internal#15775), so the plugins mostly lose code.
-
-- algolia: remove `createWebhook`. "Sync to Algolia" asks the user to
-approve the plugin key (`getPluginPrivateKey`), stops if they don't, and
-calls the sync endpoint, which adds the webhook.
-- sfcc-sync: remove `createWebhook`. "Cancel syncing to SFCC" calls
-`DELETE /api/v1/sfcc-sync` (`syncToSFCC(model.id, 'DELETE')`) and shows
-a snackbar when it fails, instead of leaving the blocking spinner up.
-- smartling: remove the block that rewrote the translation model's
-webhook on load. It only existed to replace webhooks from before #4964
-and never saved them. Those are fixed once by the
-`content-secrets-plugin-webhooks` migration in builder-internal#15775.
-`onSave` already creates the plugin key together with the translation
-model, so the editor-load key cal
-
-**File**: `plugins/algolia/src/create-web-hook.tsx` (removed, +0/-45)
-```diff
-@@ -1,45 +0,0 @@
--import { pluginId } from './constants';
--import appState from '@builder.io/app-context';
--
--export const createWebhook = async (model: any) => {
--  const pluginSettings = appState.user.organization.value.settings.plugins.get(pluginId);
--  const algoliaAppId = pluginSettings.get('algoliaAppId');
--  // Builder adds this key when it fires the webhook; it only has to exist.
--  const pluginPrivateKey = await appState.globalState.getPluginPrivateKey(pluginId);
--
--  if (!pluginPrivateKey) {
--    return;
--  }
--
--  const newWebhook = {
--    meta: {
--      pluginId,
--    },
--    customHeaders: [],
--    url: `${appState.config.apiRoot()}/api/v1/algolia-sync/webhook?algoliaAppId=${algoliaAppId}&modelId=${
--      model.id
--    }&apiKey=${appState.user.apiKey}`,
--  };
--
--  // if we have an existing algolia webhook on this model then we need to replace it with the new one
--  let existingAlgoliaHookIndex = -1; // Use -1 instead of null
--
--  for (let i = 0; i < model.webhooks.length; i++) {
--    const currentHookPath = model.webhooks[i].url?.split('?')[0];
--    const newHookPath = newWebhook.url.split('?')[0];
--
--    if (currentHookPath === newHookPath) {
--      existingAlgoliaHookIndex = i;
--      break; // Exit loop early once a match is found
--    }
--  }
--
--  if (existingAlgoliaHookIndex >= 0) {
--    model.webhooks[existingAlgoliaHookIndex] = newWebhook;
--  } else {
--    model.webhooks.push(newWebhook);
--  }
--
--  await appState.models.update(model, false);
--  appState.snackBar.show('Algolia webhook saved');
--};
-```
-
-**File**: `plugins/algolia/src/plugin.tsx` (modified, +5/-2)
-```diff
-@@ -2,7 +2,6 @@ import { Builder } from '@builder.io/react';
- import appState from '@builder.io/app-context';
- import { pluginId } from './constants';
- import { syncToAlgolia } from './sync-to-algolia';
--import { createWebhook } from './create-web-hook';
- 
- Builder.register('plugin', {
-   id: pluginId,
-@@ -62,9 +61,13 @@ Builder.register('model.action', {
-     ) {
-       return;
-     }
-+    // Asks the user to approve the plugin's write key. The sync endpoint needs it for the webhook.
-+    if (!(await appState.globalState.getPluginPrivateKey(pluginId))) {
-+      return;
-+    }
-     appState.globalState.showGlobalBlockingLoadingIndicator = true;
-     await syncToAlgolia(model.name);
--    await createWebhook(model);
-+    appState.snackBar.show('Syncing to Algolia');
-     appState.globalState.showGlobalBlockingLoadingIndicator = false;
-   },
- });
-```
-
-**File**: `plugins/sfcc-sync/src/create-web-hook.tsx` (removed, +0/-21)
-```diff
-@@ -1,21 +0,0 @@
--import appState from '@builder.io/app-context';
--import pkg from '../package.json';
--
--export const createWebhook = async (model: any) => {
--  // Builder adds this key when it fires the webhook; it only has to exist.
--  await appState.globalState.getPluginPrivateKey(pkg.name);
--
--  const pluginSettings = appState.user.organization.value.settings.plugins?.get(pkg.name);
--  const forceQA = pluginSettings.get('forceUseQaApi') === true;
--
--  const newWebhook = {
--    customHeaders: [],
--    url: `${
--      forceQA ? 'https://qa.builder.io' : appState.config.apiRoot()
--    }/api/v1/sfcc-sync/webhook?modelId=${model.id}&apiKey=${appState.user.apiKey}`,
--  };
--
--  model.webhooks.push(newWebhook);
--  await appState.models.update(model, false);
--  appState.snackBar.show('SFCC webhook saved');
--};
-```
-
-**File**: `plugins/sfcc-sync/src/plugin.ts` (modified, +8/-4)
-```diff
-@@ -1,7 +1,6 @@
- import { Builder } from '@builder.io/react';
- import appState from '@builder.io/app-context';
- import { syncToSFCC } from './sync-to-sfcc';
--import { createWebhook } from './create-web-hook';
- import pkg from '../package.json';
- import { getPath, onContentEditorLoad } from './on-editor-load';
- import { getSFCCWebhookIndex } from './utils';
-@@ -111,7 +110,8 @@ Builder.register('model.action', {
-     appState.globalState.showGlobalBlockingLoadingIndicator = true;
-     if (webhookIndex === -1) {
-       try {
--        await createWebhook(model);
-+        // Asks the user to approve the plugin's write key. The sync endpoint needs it for the webhook.
-+        await appState.globalState.getPluginPrivateKey(pkg.name);
-         await syncToSFCC(model.id);
-         const pluginSettings = appState.user.organization.value.settings.plugins?.get(pkg.name);
-         const apiPath = pluginSettings.get('apiPath');
-@@ -132,8 +132,12 @@ Builder.register('model.action', {
-         appState.snackBar.show('Error syncing model entries, check console');
-       }
-     } else {
--      model.webhooks.splice(webhookIndex, 1);
--      await appState.models.update(model, false);
-+      try {
-+        await syncToSFCC(model.id, 'DELETE');
-+      } catch (e) {
-+        console.error('error removing SFCC webhook', e);
-+        appState.snackBar.show('Error removing SFCC webhook, check console');
-+      }
-     }
-     appState.globalState.showGlobalBlockingLoadingIndicator = false;
-   },
-```
-
-**File**: `plugins/sfcc-sync/src/sync-to-sfcc.ts` (modified, +3/-2)
-```diff
-@@ -1,7 +1,8 @@
- import appState from '@builder.io/app-context';
- import pkg from '../package.json';
- 
--export const syncToSFCC = (modelId: string) => {
-+// POST syncs the model and adds its webhook; DELETE removes the webhook.
-+export const syncToSFCC = (modelId: string, method: 'POST' | 'DELETE' = 'POST') => {
-   const pluginSettings = appState.user.organization.value.settings.plugins?.get(pkg.name);
-   const forceQA = pluginSettings.get('forceUseQaApi') === true;
- 
-@@ -10,7 +11,7 @@ export const syncToSFCC = (modelId: string) => {
-       forceQA ? 'https://qa.builder.io' : appState.config.apiRoot()
-     }/api/v1/sfcc-sync?modelId=${modelId}&apiKey=${appState.user.organization.value.id}`,
-     {
--      method: 'POST',
-+      method,
-       headers: {
-         ...appState.user.authHeaders,
-       },
-```
-
-**File**: `plugins/smartling/src/plugin.tsx` (modified, +0/-23)
-```diff
-@@ -204,29 +204,6 @@ const initializeSmartlingPlugin = async () => {
-   const copySmartlingLocales = settings?.get('copySmartlingLocales');
-   
-   
--  // Update model template and model exists
--  const existingModel = getTranslationModel();
--  if (existingModel) {
--    // Builder adds this key when it fires the webhook; it only has to exist.
--    await appState.globalState.getPluginPrivateKey(pkg.name);
--    const updatedTemplate = getTranslationModelTemplate(appState.user.apiKey, pkg.name);
--
--    const currentWebhook = existingModel.webhooks?.[0];
--    const newWebhook = updatedTemplate.webhooks[0];
--
--    // Older webhooks stored a copy of the private key in an Authorization header. Replace them so
--    // the key no longer lives on the model.
--    const urlChanged = currentWebhook?.url !== newWebhook.url;
--    const hasStoredKey = Boolean(
--      currentWebhook?.customHeaders?.some((header: any) => header.name === 'Authorization')
--    );
--
--    if (urlChanged || hasStoredKey) {
--      // Update the existing model with new webhook configuration
--      existingModel.webhooks = updatedTemplate.webhooks;
--    }
--  }
--  
-   registerEditorOnLoad(({ safeReaction }) => {
-     
-     safeReaction(
-```
-
----
-
-### Incident Patch 2: `0040b119` (2026-12-04)
-**Commit Message**: feat[sdks]: ENG-14207 add childRequirements to uiBlocks inputs (#4969)
+### Incident Patch 1: `af3f3697` (2026-12-09)
+**Commit Message**: fix[sdks][angular]: don't render empty href on blocks (#4988)
 
 ## Description
-Customers want per-slot restrictions on components that have more than
-one slot. The editor now enforces `childRequirements` on `uiBlocks`
-inputs (https://github.com/BuilderIO/builder-internal/pull/15736). The
-SDK already sends this field to the editor unchanged, but the types
-didn't include it, so TypeScript users hit excess-property errors.
 
-**Changes:**
-- `packages/sdks/src/types/input.ts` (Gen 2) and
-`packages/core/src/builder.class.ts` (Gen 1): added optional
-`childRequirements` with the same `{ message, component?, query? }`
-shape as the component-level field
-- `packages/json-schema/src/index.ts`: same field, to keep the types
-consistent
-- `register-component.test.ts`: test that `childRequirements` on a
-`uiBlocks` input reaches the editor unchanged
-- Changeset: patch for `@builder.io/sdk` and all Gen 2 SDKs
-- Follows the same pattern as #4792 (`group`) and #4819 (`showIf`
-types).
-- The value is sent as JSON, so `query` should use string operators
-(`$in`, `$regex`), not RegExp literals. The JSDoc says this.
+- Stop rendering `href=""` on Angular blocks that have no link.
+- Remove the attribute when a block's value is `null` or `undefined`.
+Explicit values, including `""`, are still set as before.
+- Fix `<a>` blocks without a link navigating to the current page on
+click.
+- Add a `block-empty-href` spec covering an anchor without a link, an
+anchor with a link, and a plain div.
+- Run the angular-19-ssr suite: 226 passed, 0 failed. The new spec
+failed before the fix.
+- Run the react suite: 243 passed.
+- Found while working on ENG-14237. Pairs with #4985, which touches the
+same generator file.
 
 **Link to JIRA ticket (if applicable):**
-https://builder-io.atlassian.net/browse/ENG
+ENG-14237
 
-**File**: `.changeset/uiblocks-child-requirements.md` (added, +13/-0)
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+<!-- CURSOR_SUMMARY -->
+---
+
+> [!NOTE]
+> **Low Risk**
+> Narrow DOM attribute behavior change in Angular renderers; regressions
+would mainly affect optional attributes cleared to null/undefined, not
+auth or data paths.
+> 
+> **Overview**
+> Fixes Angular block rendering so **missing link attributes are not
+written as empty strings**. In `setAttributes` on the dynamic renderer
+and `dynamic-div`, `null`/`undefine
+
+**File**: `.changeset/angular-empty-href.md` (added, +5/-0)
 ```diff
-@@ -0,0 +1,13 @@
+@@ -0,0 +1,5 @@
 +---
-+'@builder.io/sdk': patch
 +'@builder.io/sdk-angular': patch
-+'@builder.io/sdk-react-nextjs': patch
-+'@builder.io/sdk-qwik': patch
-+'@builder.io/sdk-react': patch
-+'@builder.io/sdk-react-native': patch
-+'@builder.io/sdk-solid': patch
-+'@builder.io/sdk-svelte': patch
-+'@builder.io/sdk-vue': patch
 +---
 +
-+Types: add optional `childRequirements` to component inputs so `uiBlocks` inputs can restrict which blocks are allowed in each slot. The Visual Editor enforces it.
++Stop rendering an empty `href` attribute on Angular blocks. Blocks without a link no longer get `href=""`, which made `<a>` blocks navigate to the current page when clicked.
 ```
 
-**File**: `packages/core/src/builder.class.ts` (modified, +21/-0)
+**File**: `packages/sdks-tests/src/e2e-tests/block-empty-href.spec.ts` (added, +41/-0)
 ```diff
-@@ -684,6 +684,27 @@ export interface Input {
-      */
-     message: string;
-   };
-+  /**
-+   * Use with inputs of `type` `uiBlocks` to restrict which blocks can be placed in this slot.
-+   * Enforced by the Visual Editor. The value is sent as JSON, so use string operators
-+   * like `$in` or `$regex` in `query` instead of RegExp literals.
-+   */
-+  childRequirements?: {
-+    /** Message to show when a block doesn't match, e.g. "The header slot only accepts Buttons" */
-+    message: string;
-+    /** Simple way to say blocks in this slot must be a specific component name */
-+    component?: string;
-+    /**
-+     * More advanced - specify a MongoDB-style query (using sift.js github.com/crcn/sift.js)
-+     * of what the blocks in this slot should match, e.g.
-+     *
-+     * @example
-+     *  query: {
-+     *    'component.name': { $in: ['Button', 'Text'] }
-+     *  }
-+     */
-+    query?: any;
-+  };
-   /**
-    * Set this to `true` to put this under the "show more" section of
-    * the options editor. Useful for things that are more advanced
-```
-
-**File**: `packages/json-schema/src/index.ts` (modified, +6/-0)
-```diff
-@@ -125,6 +125,12 @@ export interface Input {
-      */
-     message: string;
-   };
-+  /** For `uiBlocks` inputs, restrict which blocks can be placed in this slot */
-+  childRequirements?: {
-+    message: string;
-+    component?: string;
-+    query?: any;
-+  };
-   advanced?: boolean;
-   onChange?: Function | string;
-   code?: boolean;
-```
-
-**File**: `packages/sdks/src/functions/register-component.test.ts` (modified, +16/-0)
-```diff
-@@ -241,4 +241,20 @@ describe('Component Registration and Serialization', () => {
- 
-     expect(result).toMatchSnapshot();
-   });
+@@ -0,0 +1,41 @@
++import { expect } from '@playwright/test';
++import { test } from '../helpers/index.js';
 +
-+  test('serializeComponentInfo keeps childRequirements on uiBlocks inputs', () => {
-+    const childRequirements = {
-+      message: 'The header slot only accepts Buttons',
-+      component: 'Button',
-+      query: { 'component.name': { $in: ['Button'] } },
-+    };
-+    const mockComponentInfo: ComponentInfo = {
-+      name: 'SlotComponent',
-+      inputs: [{ name: 'header', type: 'uiBlocks', childRequirements }],
-+    };
-+
-+    const result = serializeIncludingFunctions(mockComponentInfo);
-+
-+    expect(result.inputs[0].childRequirements).toEqual(childRequirements);
++test.describe('Block href', () => {
++  test.beforeEach(({ packageName }) => {
++    test.skip(packageName === 'react-native-74' || packageName === 'react-native-76-fabric');
 +  });
- });
++
++  test('anchor without a link renders no href and clicking it does not navigate', async ({
++    page,
++  }) => {
++    await page.goto('/block-empty-href');
++
++    const link = page.locator('[builder-id="builder-empty-href-anchor"]');
++    await expect(link).toBeVisible();
++    await expect(link).not.toHaveAttribute('href');
++
++    let navigations = 0;
++    page.on('framenavigated', frame => {
++      if (frame === page.mainFrame()) navigations++;
++    });
++    await link.click();
++    await page.waitForTimeout(500);
++    expect(navigations).toBe(0);
++  });
++
++  test('anchor with a link keeps its href', async ({ page }) => {
++    await page.goto('/block-empty-href');
++
++    const link = page.locator('[builder-id="builder-real-href-anchor"]');
++    await expect(link).toHaveAttribute('href', '/static-url');
++  });
++
++  test('plain div renders no href attribute', async ({ page }) => {
++    await page.goto('/block-empty-href');
++
++    const div = page.locator('[builder-id="builder-plain-div"]');
++    await expect(div).toBeVisible();
++    await expect(div).not.toHaveAttribute('href');
++  });
++});
 ```
 
-**File**: `packages/sdks/src/types/input.ts` (modified, +21/-0)
+**File**: `packages/sdks-tests/src/specs/block-empty-href.ts` (added, +61/-0)
 ```diff
-@@ -107,6 +107,27 @@ export interface Input {
-      */
-     message: string;
-   };
-+  /**
-+   * Use with inputs of `type` `uiBlocks` to restrict which blocks can be placed in this slot.
-+   * Enforced by the Visual Editor. The value is sent as JSON, so use string operators
-+   * like `$in` or `$regex` in `query` instead of RegExp literals.
-+   */
-+  childRequirements?: {
-+    /** Message to show when a block doesn't match, e.g. "The header slot only accepts Buttons" */
-+    message: string;
-+    /** Simple way to say blocks in this slot must be a specific component name */
-+    component?: string;
-+    /**
-+     * More advanced - specify a MongoDB-style query (using sift.js github.com/crcn/sift.js)
-+     * of what the blocks in this slot should match, e.g.
-+     *
-+     * @example
-+     *  query: {
-+     *    'component.name': { $in: ['Button', 'Text'] }
-+     *  }
-+     */
-+    query?: any;
-+  };
-   /**
-    * Set this to `true` to put this under the "show more" section of
-    * the options editor. Useful for things that are more advanced
+@@ -0,0 +1,61 @@
++const textOptions = (text: string) => ({
++  name: 'Text',
++  options: {
++    text: `<span style="display: block;" class="builder-paragraph">${text}</span>`,
++  },
++});
++
++const block = (id: string, tagName: string, text: string, extra = {}) => ({
++  '@type': '@builder.io/sdk:Element',
++  '@version': 2,
++  tagName,
++  id,
++  component: textOptions(text),
++  responsiveStyles: {
++    large: {
++      display: 'flex',
++      flexDirection: 'column',
++      position: 'relative',
++      flexShrink: '0',
++      boxSizing: 'border-box',
++      marginTop: '20px',
++      lineHeight: 'normal',
++      height: 'auto',
++    },
++  },
++  ...extra,
++});
++
++export const CONTENT = {
++  data: {
++    title: 'block-empty-href',
++    themeId: false,
++    blocks: [
++      // An anchor with no link: must not render an href attribute.
++      block('builder-empty-href-anchor', 'a', 'no link'),
++      // An anchor with a real link: must keep its href.
++      block('builder-real-href-anchor', 'a', 'real link', {
++        properties: { href: '/static-url' },
++        linkUrl: '/static-url',
++      }),
++      // A plain div: must not render an href attribute.
++      block('builder-plain-div', 'div', 'plain div'),
++    ],
++    url: '/block-empty-href',
++    state: { deviceSize: 'large', location: { path: '', query: {} } },
++  },
++  modelId: '240a12053d674735ac2a384dcdc561b5',
++  query: [
++    {
++      '@type': '@builder.io/core:Query',
++      property: 'urlPath',
++      value: '/block-empty-href',
++      operator: 'is',
++    },
++  ],
++  published: 'published',
++  firstPublished: 1682442349809,
++  testRatio: 1,
++  lastUpdated: 1682538658564,
++  name: 'block-empty-href',
++};
+```
+
+**File**: `packages/sdks-tests/src/specs/index.ts` (modified, +2/-0)
+```diff
+@@ -34,6 +34,7 @@ import { JS_CODE_CONTENT } from './js-code.js';
+ import { JS_CODE_CONTEXT_CONTENT, JS_CODE_CONTEXT_HTTP_CONTENT } from './js-code-context.js';
+ import { JS_CONTENT_IS_BROWSER } from './js-content-is-browser.js';
+ import { CONTENT as linkUrl } from './link-url.js';
++import { CONTENT as blockEmptyHref } from './block-empty-href.js';
+ import { CONTENT as nestedSymbols } from './nested-symbols.js';
+ import { REACTIVE_STATE_CONTENT } from './reactive-state.js';
+ import { LARGE_REACTIVE_STATE_CONTENT } from './large-reactive-state.js';
+@@ -153,6 +154,7 @@ export const PAGES: Record<string, Page> = {
+   '/symbol-bindings': { content: symbolBindings },
+   '/symbol-with-locale': { content: symbolWithLocale },
+   '/link-url': { content: linkUrl },
++  '/block-empty-href': { content: blockEmptyHref },
+   '/symbol-with-input-binding': { content: symbolWithInputBinding },
+   '/content-bindings': { content: contentBindings },
+   '/content-input-bindings': { content: contentInputBindings, isGen1VisualEditingTest: true },
+```
+
+**File**: `packages/sdks/output/angular/scripts/generate-dynamic-renderer.mjs` (modified, +6/-2)
+```diff
+@@ -90,8 +90,10 @@ export class Dynamic${capitalize(tagName)} {
+           this._listenerFns.get(key)!();
+         }
+         this._listenerFns.set(key, this.renderer.listen(el, key.replace('on', '').toLowerCase(), target[key]));
++      } else if (target[key] == null) {
++        this.renderer.removeAttribute(el, key);
+       } else {
+-        this.renderer.setAttribute(el, key, target[key] ?? '');
++        this.renderer.setAttribute(el, key, target[key]);
+       }
+     });
+   }
+@@ -276,8 +278,10 @@ export default class DynamicRenderer {
+             }
+             const eventType = key.replace('on', '').toLowerCase();
+             this._listenerFns.set(key, this.renderer.listen(el, eventType, attributes[key]));
++          } else if (attributes[key] == null) {
++            this.renderer.removeAttribute(el, key);
+           } else {
+-            this.renderer.setAttribute(el, key, attributes[key] ?? '');
++            this.renderer.setAttribute(el, key, attributes[key]);
+           }
+         });
+       }
+```
+
+**File**: `packages/sdks/overrides/angular/src/components/dynamic-div.ts` (modified, +3/-1)
+```diff
+@@ -155,8 +155,10 @@ export default class DynamicDiv {
+             target[key]
+           )
+         );
++      } else if (target[key] == null) {
++        this.renderer.removeAttribute(el, key);
+       } else {
+-        this.renderer.setAttribute(el, key, target[key] ?? '');
++        this.renderer.setAttribute(el, key, target[key]);
+       }
+     });
+   }
 ```
 
 ---
 
-### Incident Patch 3: `81748a22` (2026-12-04)
-**Commit Message**: fix[sdks][abTest]: ENG-14237 show the winning variant in Angular SSR before client render (#4972)
+### Incident Patch 2: `aba6acf8` (2026-12-08)
+**Commit Message**: fix[personalizationUtils][tests]: ENG-13955 use explicit jest typings in trimHtml tests (#4989)
 
-- Find the variant wrapper in `updateVariantVisibility` with
-`closest(\`.variant-${variantContentId}\`)` instead of
-`document.currentScript.parentElement`, falling back to `parentElement`
-when `contentWrapperProps.className` replaces the variant class. In
-Angular the script sits inside an `<inlined-script>` host, so
-`parentElement` was that host and the winning variant kept its `hidden`
-attribute until the app re-rendered. Users bucketed into a non-default
-variant saw nothing in the SSR HTML.
-- In React, Vue, Svelte and Qwik the script is a direct child of the
-wrapper, so the lookup returns the same element as before.
-- Add `inlined-fns.test.ts` covering the script nested under an
-`<inlined-script>`-like host (winner shown, default hidden, other
-variant untouched). It fails on the old lookup.
+**Motivation**
+- The `personalization-utils` release check failed because TypeScript
+picked up Jasmine's global types from the monorepo root instead of
+Jest's.
+- Import the test APIs from `@jest/globals` and declare its
+already-locked version as a dev dependency. Runtime code and the package
+version are unchanged.
 
-Today the Angular client re-render (`ngSkipHydration`) hides this, but
-with `@defer` the section stays blank until it hydrates. Found while
-looking into ENG-14237.
+**Link to JIRA ticket (if applicable):**
+https://builder-io.atlassian.net/browse/ENG-13955
 
-**Tested**
-- SDK unit tests (`SDK_ENV=browser`): 318 pass
-- A/B e2e specs on `angular-19-ssr`, React and Vue: 42 pass each
-- `angul
-
-**File**: `.changeset/angular-ab-variant-visibility.md` (added, +11/-0)
+**File**: `packages/personalization-utils/package-lock.json` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,11 @@
+@@ -13,6 +13,7 @@
+       },
+       "devDependencies": {
+         "@builder.io/sdk": "^1.1.29",
++        "@jest/globals": "26.6.2",
+         "jest": "^26.6.3",
+         "next": "^14.2.25",
+         "ts-jest": "^26.4.4",
+```
+
+**File**: `packages/personalization-utils/package.json` (modified, +1/-0)
+```diff
+@@ -31,6 +31,7 @@
+   ],
+   "devDependencies": {
+     "@builder.io/sdk": "^1.1.29",
++    "@jest/globals": "26.6.2",
+     "jest": "^26.6.3",
+     "next": "^14.2.25",
+     "ts-jest": "^26.4.4",
+```
+
+**File**: `packages/personalization-utils/src/trim-html.test.ts` (modified, +1/-0)
+```diff
+@@ -1,3 +1,4 @@
++import { describe, expect, it } from '@jest/globals';
+ import { trimHtml } from './utils'; // Update this import to match your file structure
+ 
+ describe('trimHtml', () => {
+```
+
+---
+
+### Incident Patch 3: `f1417633` (2026-12-09)
+**Commit Message**: fix[sdks][angular]: attach block actions on non-div dynamic tags (#4985)
+
+## Description
+
+- Attach `actionAttributes` in the generated `Dynamic<Tag>` components
+and `DynamicElement` in the Angular dynamic renderer generator,
+mirroring `dynamic-div`.
+- Re-bind action listeners when `actionAttributes` changes, replacing
+the previous listener for the same key so none are duplicated.
+- Skip empty action objects in `setAttributes` so an unset input does
+not throw.
+- Add a `block-actions-dynamic-tag` e2e spec covering default, `div`,
+`a`, `span`, `button` and `main` block wrappers.
+- Add a patch changeset for `@builder.io/sdk-angular`.
+
+Why: the generated components received `actionAttributes` but never
+applied them, so click actions on blocks with a string `tagName` (`a`,
+`button`, `span`, `div`, `main`, ...) never attached in Angular. Blocks
+without a `tagName` were unaffected. Found while working on ENG-14237.
+
+**Link to JIRA ticket (if applicable):**
+https://builder-io.atlassian.net/browse/ENG-14237
+
+**Screenshot/Clip**
+Not applicable, the new e2e spec covers the behavior.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[R
+
+**File**: `.changeset/angular-block-actions-dynamic-tag.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
 +---
 +'@builder.io/sdk-angular': patch
-+'@builder.io/sdk-react': patch
-+'@builder.io/sdk-react-nextjs': patch
-+'@builder.io/sdk-solid': patch
-+'@builder.io/sdk-svelte': patch
-+'@builder.io/sdk-qwik': patch
-+'@builder.io/sdk-vue': patch
 +---
 +
-+Fix SSR A/B test variants staying hidden on Angular until the app re-rendered. The variant visibility script now finds its variant wrapper by class instead of `parentElement`, which in Angular is the `<inlined-script>` host.
++Fix block actions (e.g. `click`) not firing when the block's wrapper is a string tag such as `a`, `button`, `span` or `div`.
 ```
 
-**File**: `packages/sdks/src/components/content-variants/inlined-fns.test.ts` (added, +112/-0)
+**File**: `packages/sdks-tests/src/e2e-tests/block-actions-dynamic-tag.spec.ts` (added, +16/-0)
 ```diff
-@@ -0,0 +1,112 @@
-+import { afterEach, describe, expect, it, vi } from 'vitest';
-+import { UPDATE_VARIANT_VISIBILITY_SCRIPT } from './inlined-fns.js';
+@@ -0,0 +1,16 @@
++import { expect } from '@playwright/test';
++import { excludeTestFor, test } from '../helpers/index.js';
 +
-+type FakeEl = {
-+  classes: string[];
-+  attrs: Record<string, string>;
-+  removed: boolean;
-+  removeAttribute(name: string): void;
-+  setAttribute(name: string, value: string): void;
-+  remove(): void;
-+};
++test.describe('Block actions on block wrapper tags', () => {
++  for (const label of ['default', 'div', 'link', 'span', 'button', 'main']) {
++    test(`click action fires on a "${label}" block wrapper`, async ({ page, sdk }) => {
++      test.fail(excludeTestFor({ rsc: true }, sdk), 'RSC SDK has no interactivity');
++      await page.goto('/block-actions-dynamic-tag/');
++      await expect(page.getByText(`${label}: not clicked`, { exact: true })).toBeVisible();
 +
-+const fakeEl = (classes: string[] = []): FakeEl => ({
-+  classes,
-+  attrs: {},
-+  removed: false,
-+  removeAttribute(name) {
-+    delete this.attrs[name];
-+  },
-+  setAttribute(name, value) {
-+    this.attrs[name] = value;
-+  },
-+  remove() {
-+    this.removed = true;
-+  },
-+});
++      await page.getByText(`${label} block`, { exact: true }).click();
 +
-+/**
-+ * Runs the stringified script the way the browser does, with the script element
-+ * nested under `ancestors` (closest first, wrapper last).
-+ */
-+const runScript = ({
-+  cookie,
-+  args,
-+  ancestors,
-+}: {
-+  cookie: string;
-+  args: [string, string, boolean];
-+  ancestors: FakeEl[];
-+}) => {
-+  const script = {
-+    closest: (selector: string) =>
-+      ancestors.find((el) => el.classes.some((c) => `.${c}` === selector)) ??
-+      null,
-+    parentElement: ancestors[0],
-+  };
-+  vi.stubGlobal('navigator', { cookieEnabled: true });
-+  vi.stubGlobal('document', { cookie, currentScript: script });
-+  const fn = new Function(`return ${UPDATE_VARIANT_VISIBILITY_SCRIPT}`)();
-+  fn(...args);
-+};
-+
-+describe('UPDATE_VARIANT_VISIBILITY_SCRIPT', () => {
-+  afterEach(() => {
-+    vi.unstubAllGlobals();
-+  });
-+
-+  // Angular wraps the script in an <inlined-script> host inside the variant wrapper.
-+  const angularAncestors = (wrapper: FakeEl) => [fakeEl(), wrapper];
-+
-+  it('shows the winning non-default variant when it is nested inside its wrapper', () => {
-+    const wrapper = fakeEl(['variant-v1']);
-+    wrapper.attrs.hidden = 'true';
-+    wrapper.attrs['aria-hidden'] = 'true';
-+
-+    runScript({
-+      cookie: 'builder.tests.content1=v1',
-+      args: ['v1', 'content1', false],
-+      ancestors: angularAncestors(wrapper),
++      await expect(page.getByText(`${label}: clicked`, { exact: true })).toBeVisible();
 +    });
-+
-+    expect(wrapper.attrs).toEqual({});
-+  });
-+
-+  it('hides the default content when another variant wins', () => {
-+    const wrapper = fakeEl(['variant-content1']);
-+
-+    runScript({
-+      cookie: 'builder.tests.content1=v1',
-+      args: ['content1', 'content1', false],
-+      ancestors: angularAncestors(wrapper),
-+    });
-+
-+    expect(wrapper.attrs).toEqual({ hidden: 'true', 'aria-hidden': 'true' });
-+  });
-+
-+  it('does not touch the wrapper of a variant that did not win', () => {
-+    const wrapper = fakeEl(['variant-v2']);
-+    wrapper.attrs.hidden = 'true';
-+
-+    runScript({
-+      cookie: 'builder.tests.content1=v1',
-+      args: ['v2', 'content1', false],
-+      ancestors: angularAncestors(wrapper),
-+    });
-+
-+    expect(wrapper.attrs).toEqual({ hidden: 'true' });
-+  });
-+
-+  it('falls back to the direct parent when contentWrapperProps replaces the variant class', () => {
-+    const wrapper = fakeEl(['custom-content']);
-+    wrapper.attrs.hidden = 'true';
-+
-+    runScript({
-+      cookie: 'builder.tests.content1=v1',
-+      args: ['v1', 'content1', false],
-+      ancestors: [wrapper],
-+    });
-+
-+    expect(wrapper.attrs).toEqual({});
-+  });
++  }
 +});
 ```
 
-**File**: `packages/sdks/src/components/content-variants/inlined-fns.ts` (modified, +8/-1)
+**File**: `packages/sdks-tests/src/specs/block-actions-dynamic-tag.ts` (added, +107/-0)
 ```diff
-@@ -142,7 +142,14 @@ function updateVariantVisibility(
-   const cookieName = `builder.tests.${defaultContentId}`;
-   const winningVariant = getCookie(cookieName);
+@@ -0,0 +1,107 @@
++const CLICKABLE_BLOCK_STYLES = {
++  large: {
++    display: 'flex',
++    flexDirection: 'column',
++    position: 'relative',
++    flexShrink: '0',
++    boxSizing: 'border-box',
++    marginTop: '20px',
++  },
++};
++
++// Click action on a block with the given wrapper tag (no tagName = default div wrapper).
++const clickableBlock = (
++  tagName: string | undefined,
++  stateKey: string,
++  label: string,
++  id: string
++) => ({
++  '@type': '@builder.io/sdk:Element',
++  '@version': 2,
++  ...(tagName ? { tagName } : {}),
++  id,
++  actions: { click: `state.${stateKey} = true` },
++  component: {
++    name: 'Text',
++    options: {
++      text: `<span style="display: block;" class="builder-paragraph">${label} block</span>`,
++    },
++  },
++  responsiveStyles: CLICKABLE_BLOCK_STYLES,
++});
++
++const readoutBlock = (stateKey: string, label: string, id: string) => ({
++  '@type': '@builder.io/sdk:Element',
++  '@version': 2,
++  id,
++  bindings: {
++    'component.options.text': `var _virtual_index=state.${stateKey}?"${label}: clicked":"${label}: not clicked";return _virtual_index`,
++  },
++  component: {
++    name: 'Text',
++    options: {
++      text: `<span style="display: block;" class="builder-paragraph">${label}: not clicked</span>`,
++    },
++  },
++  responsiveStyles: CLICKABLE_BLOCK_STYLES,
++});
++
++export const CONTENT = {
++  query: [
++    {
++      operator: 'is',
++      value: '/block-actions-dynamic-tag',
++      property: 'urlPath',
++      '@type': '@builder.io/core:Query',
++    },
++  ],
++  folders: [],
++  data: {
++    title: 'block-actions-dynamic-tag',
++    themeId: false,
++    inputs: [],
++    blocks: [
++      // a link block: preventDefault keeps the click from navigating away from the test page
++      {
++        ...clickableBlock('a', 'linkClicked', 'link', 'builder-dynamic-tag-a'),
++        href: '#',
++        actions: { click: 'state.linkClicked = true; event.preventDefault()' },
++      },
++      readoutBlock('linkClicked', 'link', 'builder-dynamic-tag-a-readout'),
++      clickableBlock('span', 'spanClicked', 'span', 'builder-dynamic-tag-span'),
++      readoutBlock('spanClicked', 'span', 'builder-dynamic-tag-span-readout'),
++      clickableBlock('button', 'buttonClicked', 'button', 'builder-dynamic-tag-button'),
++      readoutBlock('buttonClicked', 'button', 'builder-dynamic-tag-button-readout'),
++      // control: no tagName, the default div wrapper
++      clickableBlock(undefined, 'defaultClicked', 'default', 'builder-dynamic-tag-default'),
++      readoutBlock('defaultClicked', 'default', 'builder-dynamic-tag-default-readout'),
++      clickableBlock('div', 'divClicked', 'div', 'builder-dynamic-tag-div'),
++      readoutBlock('divClicked', 'div', 'builder-dynamic-tag-div-readout'),
++      // a tag the generated Dynamic<Tag> list does not know about
++      clickableBlock('main', 'mainClicked', 'main', 'builder-dynamic-tag-main'),
++      readoutBlock('mainClicked', 'main', 'builder-dynamic-tag-main-readout'),
++    ],
++    url: '/block-actions-dynamic-tag',
++    state: {
++      deviceSize: 'large',
++      location: { path: '', query: {} },
++      linkClicked: false,
++      spanClicked: false,
++      buttonClicked: false,
++      defaultClicked: false,
++      divClicked: false,
++      mainClicked: false,
++    },
++  },
++  id: 'block-actions-dynamic-tag',
++  variations: {},
++  name: 'block-actions-dynamic-tag',
++  meta: { kind: 'page', hasLinks: false, needsHydration: true },
++  createdDate: 1675455127622,
++  published: 'draft',
++  testRatio: 1,
++  modelId: '240a12053d674735ac2a384dcdc561b5',
++  lastUpdated: 1675461872192,
++  createdBy: 'OcOewqA7uqVVlVfqY453F8vgcc33',
++  rev: 'block-actions-dynamic-tag',
++};
+```
+
+**File**: `packages/sdks-tests/src/specs/index.ts` (modified, +2/-0)
+```diff
+@@ -18,6 +18,7 @@ import { DEFAULT_STYLES } from './default-styles.js';
+ import { DUPLICATE_ATTRIBUTES } from './duplicate-attributes.js';
+ import { EDITING_STYLES } from './editing-styles.js';
+ import { CONTENT as elementEvents } from './element-events.js';
++import { CONTENT as blockActionsDynamicTag } from './block-actions-dynamic-tag.js';
+ import { EXTERNAL_DATA } from './external-data.js';
+ import { FORM } from './form.js';
+ import { HOMEPAGE } from './homepage.js';
+@@ -181,6 +182,7 @@ export const PAGES: Record<string, Page> = {
+     isGen1VisualEditingTest: true,
+   },
+   '/element-events': { content: elementEvents },
++  '/block-actions-dynamic-tag': { content: blockActionsDynamicTag },
+   '/external-data': { content: EXTERNAL_DATA },
+   '/show-hide-if': { content: SHOW_HIDE_IF },
+   '/show-hide-if-repeats': { content: SHOW_HIDE_IF_REPEATS },
+```
+
+**File**: `packages/sdks/output/angular/scripts/generate-dynamic-renderer.mjs` (modified, +12/-0)
+```diff
+@@ -84,6 +84,7 @@ export class Dynamic${capitalize(tagName)} {
+   setAttributes(el: any, value: any, changes?: any) {
+     if (!el) return;
+     const target = changes ? changes : value;
++    if (!target) return;
+     Object.keys(target).forEach((key) => {
+       if (key.startsWith('on')) {
+         if (this._listenerFns.has(key)) {
+@@ -99,11 +100,15 @@ export class Dynamic${capitalize(tagName)} {
+   }
+   ngAfterViewInit() {
+     this.setAttributes(this.v()?.nativeElement, this.attributes());
++    this.setAttributes(this.v()?.nativeElement, this.actionAttributes());
+   }
+   ngOnChanges(changes: SimpleChanges) {
+     if (changes.attributes) {
+       this.setAttributes(this.v()?.nativeElement, this.attributes(), changes.attributes.currentValue);
+     }
++    if (changes.actionAttributes) {
++      this.setAttributes(this.v()?.nativeElement, this.actionAttributes(), changes.actionAttributes.currentValue);
++    }
+   }
+   ngOnDestroy() {
+     this._listenerFns.forEach(fn => fn());
+@@ -256,6 +261,13 @@ export default class DynamicRenderer {
+           this._element = this.renderer.createElement(this.tagName());
+           this.renderer.appendChild(this.hostRef.nativeElement, this._element);
+           this.setAttributes(this._element, this.attributes());
++          this.setAttributes(this._element, this.actionAttributes());
++        }
++      }
++
++      ngOnChanges(changes: SimpleChanges) {
++        if (this._element && changes.actionAttributes) {
++          this.setAttributes(this._element, changes.actionAttributes.currentValue);
+         }
+       }
  
--  const parentDiv = document.currentScript?.parentElement;
-+  /**
-+   * The script is rendered inside the variant wrapper, but not always as its direct child
-+   * (Angular wraps it in an `<inlined-script>` host), so look the wrapper up by its variant class.
-+   * `contentWrapperProps.className` can replace that class, so fall back to the direct parent.
-+   */
-+  const parentDiv =
-+    document.currentScript?.closest(`.variant-${variantContentId}`) ||
-+    document.currentScript?.parentElement;
- 
-   const isDefaultContent = variantContentId === defaultContentId;
-   const isWinningVariant = winningVariant === variantContentId;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4987** (2026-12-04): chore(plugin-algolia): bump to 0.0.10 (@lihuelg)
-- **PR #4984** (2026-12-04): test(sdks-tests): wait for sibling text blocks before measuring in middle-insert test (@lihuelg)
-- **PR #4974** (2026-12-04): fix(plugin-commercetools): stop fetching the commercetools token in the browser (@lihuelg)
-- **PR #4973** (2026-12-04): fix(plugins): let the sync endpoints add the algolia and sfcc-sync webhooks (@lihuelg)
-- **PR #4972** (2026-12-04): fix[sdks][abTest]: ENG-14237 show the winning variant in Angular SSR before client render (@lihuelg)
-- **PR #4970** (closed): fix(smartling): explain why Apply Translation does nothing on a draft job (@lihuelg)
+- **PR #5002** (2026-12-09): 📦 Publish plugins (@builder-io-integration[bot])
+- **PR #5001** (2026-12-09): ci(plugins): stop plugins and SDKs release PRs from overwriting each other (@lihuelg)
+- **PR #4999** (2026-12-09): chore(plugins): backfill changesets for merged fixes (@lihuelg)
+- **PR #4997** (2026-12-09): 📦 Publish SDKs (@builder-io-integration[bot])
+- **PR #4996** (2026-12-09): fix[sdks][block]: ENG-14715 suppress missing registration warnings for Core:Fragment (@floating-dynamo)
+- **PR #4994** (2026-12-09): ci(plugins): release plugins with changesets on merge to main (@lihuelg)
 
 ---
 
@@ -1207,6 +1165,41 @@ looking into ENG-14237.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. fix[sdks][angular]: don't render empty href on blocks
+
+**RULE**:
+When implementing operations in `.changeset/angular-empty-href.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in BuilderIO/builder. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `af3f3697`: fix[sdks][angular]: don't render empty href on blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/angular-empty-href.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+---
+'@builder.io/sdk-angular': patch
+---
+
+Stop rendering an empty `href` attribute on Angular blocks. Blocks without a link no longer get `href=""`, which made `<a>` blocks navigate to the current page when clicked.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `af3f3697` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

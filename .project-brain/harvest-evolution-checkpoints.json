@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T20:27:58.820Z",
+  "last_updated": "2026-12-09T20:39:30.106Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-09T19:21:41.906Z",
+      "processed_at": "2026-12-09T20:39:28.614Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2428,9 +2428,9 @@
       "staged_for_review": 0
     },
     "builderio-builder-learnings.md": {
-      "processed_at": "2026-12-06T21:08:06.706Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-09T20:39:26.937Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-fermionresearch-phonon-2-learnings.md": {
       "processed_at": "2026-12-05T21:30:13.618Z",
@@ -4143,7 +4143,7 @@
       "staged_for_review": 0
     },
     "hf-ibm-granite-granite-docling-v2-2b-learnings.md": {
-      "processed_at": "2026-12-05T04:20:09.004Z",
+      "processed_at": "2026-12-09T20:39:26.287Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4678,7 +4678,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9336,
+  "total_dossiers_evaluated": 9339,
   "total_canonical_promoted": 856,
-  "total_staged_for_review": 6986
+  "total_staged_for_review": 6988
 }

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T20:27:46.023Z",
-  "total_cycles_completed": 16637,
-  "total_learnings_persisted": 16637,
-  "total_rules_promoted": 14315,
+  "last_updated": "2026-12-09T20:39:22.463Z",
+  "total_cycles_completed": 16639,
+  "total_learnings_persisted": 16639,
+  "total_rules_promoted": 14316,
   "history": [
-    {
-      "timestamp": "2026-12-09T06:03:25.651Z",
-      "repository": "sensenova/SenseNova-Loop-9B",
-      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T06:03:36.765Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T06:03:43.182Z",
       "repository": "ClickHouse/ClickHouse",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T20:27:46.023Z",
       "repository": "embassy-rs/embassy",
       "learningId": "learn-github-embassy-rs-embassy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T20:39:13.568Z",
+      "repository": "ibm-granite/granite-docling-v2-2b",
+      "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T20:39:22.463Z",
+      "repository": "BuilderIO/builder",
+      "learningId": "learn-github-builderio-builder",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

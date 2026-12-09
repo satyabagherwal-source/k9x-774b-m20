@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T20:27:57.445Z",
+  "last_updated": "2026-12-09T20:39:29.107Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127312,11 +127312,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-L2Q5",
+      "id": "CD-D3KJ",
       "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-L2Q5-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-D3KJ-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -128634,6 +128634,35 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3A51AA-benchmark-accept-pdf-detail-with-hidden-.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-D2JE",
+      "directive_title": "fix[sdks][angular]: don't render empty href on blocks",
+      "source_repo": "builderio-builder-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-D2JE-fix-sdks-angular-don-t-render-empty-href-on-blocks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-2A80E6",
+      "directive_title": "fix[sdks][angular]: don't render empty href on blocks",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "builderio-builder",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2A80E6-fix-sdks-angular-don-t-render-empty-href.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-74B050",
+      "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-74B050-buddy-list-fix-duplicate-and-missing-row.md",
       "staged_date": "2026-12-09"
     }
   ]

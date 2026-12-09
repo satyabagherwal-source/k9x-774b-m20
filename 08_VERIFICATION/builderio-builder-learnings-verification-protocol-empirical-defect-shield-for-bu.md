@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T02:04:31.206Z",
+  "timestamp": "2026-12-09T20:39:27.644Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-builderio-builder-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [builderio-builder-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T02:04:31.206Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T20:39:27.644Z`  
 > **Learning ID**: `LEARN-EVO-builderio-builder-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/builderio-builder-learnings.md`  
 > **Source**: github ([https://github.com/BuilderIO/builder](https://github.com/BuilderIO/builder))  
-> **Source Version**: `d452de6d`  
+> **Source Version**: `9a9ca4aa`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T02:04:15.876Z  
+> **Timestamp**: 2026-12-09T20:39:21.084Z  
 > **Learning ID**: `learn-github-builderio-builder`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/builderio-builder-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/BuilderIO/builder](https://github.com/BuilderIO/builder))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T02:04:15.871Z  
+> **Harvest Timestamp**: 2026-12-09T20:39:21.079Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Visual Development for React, Vue, Svelte, Qwik, and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8890 stars
+- **Stars / Engagement**: 8892 stars
 
 ---
 
@@ -630,443 +630,525 @@ export { builder } from './src/constants/builder';
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0cf4d45a` (2026-12-01)
-**Commit Message**: fix[sdks][angular]: ENG-14474 deduplicate identical inline styles across Symbol instances (#4952)
+### Incident Patch 1: `af3f3697` (2026-12-09)
+**Commit Message**: fix[sdks][angular]: don't render empty href on blocks (#4988)
 
-## What
+## Description
 
-The Angular `InlinedStyles` override
-(`packages/sdks/overrides/angular/src/components/inlined-styles.ts`) now
-writes one `<style>` element per distinct `(data-id, CSS text)` pair,
-instead of one per component instance. Only block styles
-(`builderio-block`) and columns styles (`builderio-columns`) are shared.
-The SDK generates their CSS from the block ID using class selectors, so
-it's clear what each one targets. Every other style, such as a content
-entry's custom `cssCode`, keeps one `<style>` per instance as before.
+- Stop rendering `href=""` on Angular blocks that have no link.
+- Remove the attribute when a block's value is `null` or `undefined`.
+Explicit values, including `""`, are still set as before.
+- Fix `<a>` blocks without a link navigating to the current page on
+click.
+- Add a `block-empty-href` spec covering an anchor without a link, an
+anchor with a link, and a plain div.
+- Run the angular-19-ssr suite: 226 passed, 0 failed. The new spec
+failed before the fix.
+- Run the react suite: 243 passed.
+- Found while working on ENG-14237. Pairs with #4985, which touches the
+same generator file.
 
-- **Shared element:** the first instance writes the `<style>` in its
-host. Later instances with identical CSS reuse it.
-- **Per-request registry:** the registry is a `WeakMap` keyed by the
-injected `DOCUMENT`, so SSR requests never share state.
-- **Reference-counted, stable position:** the element always lives in
-the instance that comes first in document order. When that instance is
-destroyed, the element moves to the earliest live instance, which is
-where a fresh render would put it. Hosts aren't attached to the document
-yet during `ngOnChanges`, so when a new 
+**Link to JIRA ticket (if applicable):**
+ENG-14237
 
-**File**: `.changeset/lean-symbols-share.md` (added, +5/-0)
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+<!-- CURSOR_SUMMARY -->
+---
+
+> [!NOTE]
+> **Low Risk**
+> Narrow DOM attribute behavior change in Angular renderers; regressions
+would mainly affect optional attributes cleared to null/undefined, not
+auth or data paths.
+> 
+> **Overview**
+> Fixes Angular block rendering so **missing link attributes are not
+written as empty strings**. In `setAttributes` on the dynamic renderer
+and `dynamic-div`, `null`/`undefine
+
+**File**: `.changeset/angular-empty-href.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+"@builder.io/sdk-angular": patch
++'@builder.io/sdk-angular': patch
 +---
 +
-+Deduplicate identical inline `<style>` tags across Symbol instances and repeated blocks. Each unique block of CSS is now emitted once and shared, reducing server-rendered HTML size on pages that reuse Symbols.
++Stop rendering an empty `href` attribute on Angular blocks. Blocks without a link no longer get `href=""`, which made `<a>` blocks navigate to the current page when clicked.
 ```
 
-**File**: `packages/sdks-tests/src/e2e-tests/styles.spec.ts` (modified, +31/-0)
+**File**: `packages/sdks-tests/src/e2e-tests/block-empty-href.spec.ts` (added, +41/-0)
 ```diff
-@@ -5,6 +5,7 @@ import {
-   findTextInPage,
-   getClassSelector,
-   checkIsRN,
-+  isSSRFramework,
-   test,
- } from '../helpers/index.js';
- 
-@@ -114,4 +115,34 @@ test.describe('Styles', () => {
-     const redText = page.locator('text=green');
-     await expect(redText).toHaveCSS('color', 'rgb(65, 117, 5)');
-   });
+@@ -0,0 +1,41 @@
++import { expect } from '@playwright/test';
++import { test } from '../helpers/index.js';
 +
-+  test.describe('repeated block with bound responsive styles', () => {
-+    // Items are red, blue, red. All share one CSS class, so the last emitted
-+    // rule (red) applies to every item. Deduplicating the second red would let
-+    // blue win instead.
-+    const expectAllRed = async (page: import('@playwright/test').Page) => {
-+      const items = page.locator('text="repeat bound style item"');
-+      await expect(items).toHaveCount(3);
-+      for (let i = 0; i < 3; i++) {
-+        await expect(items.nth(i)).toHaveCSS('color', 'rgb(255, 0, 0)');
-+      }
-+    };
-+
-+    test('keeps cascade order in SSR output', async ({ browser, sdk, packageName }) => {
-+      test.skip(sdk !== 'angular');
-+      test.skip(!isSSRFramework(packageName));
-+
-+      const context = await browser.newContext({ javaScriptEnabled: false });
-+      const page = await context.newPage();
-+      await page.goto('/repeat-bound-responsive-styles');
-+      await expectAllRed(page);
-+    });
-+
-+    test('keeps cascade order after hydration / client render', async ({ page, sdk }) => {
-+      test.skip(sdk !== 'angular');
-+
-+      await page.goto('/repeat-bound-responsive-styles');
-+      await expectAllRed(page);
-+    });
++test.describe('Block href', () => {
++  test.beforeEach(({ packageName }) => {
++    test.skip(packageName === 'react-native-74' || packageName === 'react-native-76-fabric');
 +  });
- });
++
++  test('anchor without a link renders no href and clicking it does not navigate', async ({
++    page,
++  }) => {
++    await page.goto('/block-empty-href');
++
++    const link = page.locator('[builder-id="builder-empty-href-anchor"]');
++    await expect(link).toBeVisible();
++    await expect(link).not.toHaveAttribute('href');
++
++    let navigations = 0;
++    page.on('framenavigated', frame => {
++      if (frame === page.mainFrame()) navigations++;
++    });
++    await link.click();
++    await page.waitForTimeout(500);
++    expect(navigations).toBe(0);
++  });
++
++  test('anchor with a link keeps its href', async ({ page }) => {
++    await page.goto('/block-empty-href');
++
++    const link = page.locator('[builder-id="builder-real-href-anchor"]');
++    await expect(link).toHaveAttribute('href', '/static-url');
++  });
++
++  test('plain div renders no href attribute', async ({ page }) => {
++    await page.goto('/block-empty-href');
++
++    const div = page.locator('[builder-id="builder-plain-div"]');
++    await expect(div).toBeVisible();
++    await expect(div).not.toHaveAttribute('href');
++  });
++});
 ```
 
-**File**: `packages/sdks-tests/src/e2e-tests/symbols.spec.ts` (modified, +124/-0)
+**File**: `packages/sdks-tests/src/specs/block-empty-href.ts` (added, +61/-0)
 ```diff
-@@ -2,17 +2,24 @@ import type { Page } from '@playwright/test';
- import { expect } from '@playwright/test';
- import { DEFAULT_TEXT_SYMBOL, FRENCH_TEXT_SYMBOL } from '../specs/symbol-with-locale.js';
- import {
-+  CONTENT as SYMBOLS_CONTENT,
-   FIRST_SYMBOL_CONTENT,
-   SECOND_SYMBOL_CONTENT,
-   GLOBAL_SYMBOL_OWNER_ID,
- } from '../specs/symbols.js';
-+import {
-+  cloneContent,
-+  launchEmbedderAndWaitForSdk,
-+  sendContentUpdateMessage,
-+} from '../helpers/visual-editor.js';
- import {
-   excludeGen2,
-   checkIsGen1React,
-   checkIsRN,
-   test,
-   mapSdkName,
-   getSdkGeneration,
-+  isSSRFramework,
- } from '../helpers/index.js';
- import type { ServerName } from '../helpers/sdk.js';
- 
-@@ -64,12 +71,129 @@ const testSymbols = async (page: Page) => {
-   }
- };
- 
-+/** Style types the Angular SDK deduplicates across instances. */
-+const SHARED_STYLES_SELECTOR =
-+  'style[data-id="builderio-block"], style[data-id="builderio-columns"]';
+@@ -0,0 +1,61 @@
++const textOptions = (text: string) => ({
++  name: 'Text',
++  options: {
++    text: `<span style="display: block;" class="builder-paragraph">${text}</span>`,
++  },
++});
 +
-+const getInlinedStyles = (page: Page) =>
-+  page
-+    .locator(SHARED_STYLES_SELECTOR)
-+    .evaluateAll(els => els.map(el => `${el.getAttribute('data-id')}|${el.textContent}`));
++const block = (id: string, tagName: string, text: string, extra = {}) => ({
++  '@type': '@builder.io/sdk:Element',
++  '@version': 2,
++  tagName,
++  id,
++  component: textOptions(text),
++  responsiveStyles: {
++    large: {
++      display: 'flex',
++      flexDirection: 'column',
++      position: 'relative',
++      flexShrink: '0',
++      boxSizing: 'border-box',
++      marginTop: '20px',
++      lineHeight: 'normal',
++      height: 'auto',
++    },
++  },
++  ...extra,
++});
 +
- test.describe('Symbols', () => {
-   test('render correctly', async ({ page }) => {
-     await page.goto('/symbols');
- 
-     await testSymbols(page);
-   });
-+
-+  test.describe('deduplicates identical inline styles across symbol instances', () => {
-+    test('when JavaScript is disabled (SSR output)', async ({ browser, sdk, packageName }) => {
-+      test.skip(sdk !== 'angular');
-+      test.skip(!isSSRFramework(packageName));
-+
-+      const context = await browser.newContext({ javaScriptEnabled: false });
-+      const page = await context.newPage();
-+      await page.goto('/symbols');
-+
-+      const styles = await getInlinedStyles(page);
-+      expect(styles.length).toBeGreaterThan(0);
-+      expect(new Set(styles).size).toBe(styles.length);
-+
-+      await testSymbols(page);
-+    });
-+
-+    test('after hydration / client render', async ({ page, sdk }) => {
-+      test.skip(sdk !== 'angular');
-+
-+      // The impression is tracked from the client once the content has mounted,
-+      // so after it the page is hydrated (or client rendered), not just the
-+      // server output that `testSymbols` already passes on.
-+      const impressionTracked = page.waitForRequest(
-+        req => req.url().includes('cdn.builder.io/api/v1/track') && req.method() === 'POST',
-+        { timeout: 10000 }
-+      );
-+      await page.goto('/symbols');
-+      await impressionTracked;
-+      await testSymbols(page);
-+
-+      const styles = await getInlinedStyles(page);
-+      expect(styles.length).toBeGreaterThan(0);
-+      expect(new Set(styles).size).toBe(styles.length);
-+    });
-+
-+    test('keeps shared styles when the instance holding them is removed', async ({
-+      page,
-+      basePort,
-+      sdk,
-+    }) => {
-+      test.skip(sdk !== 'angular');
-+
-+      await launchEmbedderAndWaitForSdk({ path: '/symbols', basePort, page, sdk });
-+      const frame = page.frameLocator('iframe');
-+      // A text block inside the symbol; its `margin-top: 20px` comes from CSS
-+      // shared by both symbol instances.
-+      const innerBlock = frame.locator('.builder-b81cb922c844445a83e03913503c9273');
-+      await expect(innerBlock).toHaveCount(2);
-+      await expect(innerBlock.nth(1)).toHaveCSS('margin-top', '20px');
-+
-+      // Remove the first symbol instance, which holds the shared <style>s.
-+      const newContent = cloneContent(SYMBOLS_CONTENT);
-+      newContent.data.blocks.splice(1, 1);
-+      await sendContentUpdateMessage({ page, newContent, model: 'page' });
-+
-+      await expect(innerBlock).toHaveCount(1);
-+      await expect(innerBlock.first()).toHaveCSS('margin-top', '20px');
-+
-+      const styles = await frame
-+        .locator(SHARED_STYLES_SELECTOR)
-+        .evaluateAll(els => els.map(el => `${el.getAttribute('data-id')}|${el.textContent}`));
-+      expect(new Set(styles).size).toBe(styles.length);
-+    });
-+
-+    test('moves shared styles to an instance inserted before the holder', async ({
-+      page,
-+      basePort,
-+      sdk,
-+    }) => {
-+      test.skip(sdk !== 'angular');
-+
-+      await launchEmbedderAndWaitForSdk({ path: '/symbols', basePort, page, sdk });
-+      const frame = page.frameLocator('iframe');
-+      const innerBlock = frame.locator('.builder-b81cb922c844445a83e03913503c9273');
-+      await expect(innerBlock).toHaveCount(2);
-+
-+      // Insert a copy of the second symbol instance above all the others.
-+      const newContent = cloneContent(SYMBOLS_CONTENT);
-+      const inserted = cloneContent(newContent.data.blocks[2]);
-+      inserted.id = 'builder-inserted-symbol-instance';
-+      newContent.data.blocks.splice(0, 0, inserted);
-+      await sendContentUpdateMessage({ page, newContent, model: 'page' });
-+
-+      await expect(innerBlock).toHaveCount(3);
-+      for (let i = 0; i < 3; i++) {
-+        await expect(innerBlock.nth(i)).toHaveCSS('margin-top', '20px');
-+      }
-+
-+      const { duplica
++export const CONTENT = {
++  data: {
++    title: 'block-empty-href',
++    themeId: false,
++    blocks: [
++      // An anchor with no link: must not render an href attribute.
++      block('builder-empty-href-anchor', 'a', 'no link'),
++      // An anchor with a real link: must keep its href.
++      block('builder-real-href-anchor', 'a', 'real link', {
++        properties: { href: '/static-url' },
++        linkUrl: '/static-url',
++      }),
++      // A plain div: must not render an href attribute.
++      block('builder-plain-div', 'div', 'plain div'),
++    ],
++    url: '/block-empty-href',
++    state: { deviceSize: 'large', location: { path: '', query: {} } },
++  },
++  modelId: '240a12053d674735ac2a384dcdc561b5',
++  query: [
++    {
++      '@type': '@builder.io/core:Query',
++      property: 'urlPath',
++      value: '/block-empty-href',
++      operator: 'is',
++    },
++  ],
++  published: 'published',
++  firstPublished: 1682442349809,
++  testRatio: 1,
++  lastUpdated: 1682538658564,
++  name: 'block-empty-href',
++};
 ```
 
 **File**: `packages/sdks-tests/src/specs/index.ts` (modified, +2/-0)
 ```diff
-@@ -38,6 +38,7 @@ import { CONTENT as nestedSymbols } from './nested-symbols.js';
+@@ -34,6 +34,7 @@ import { JS_CODE_CONTENT } from './js-code.js';
+ import { JS_CODE_CONTEXT_CONTENT, JS_CODE_CONTEXT_HTTP_CONTENT } from './js-code-context.js';
+ import { JS_CONTENT_IS_BROWSER } from './js-content-is-browser.js';
+ import { CONTENT as linkUrl } from './link-url.js';
++import { CONTENT as blockEmptyHref } from './block-empty-href.js';
+ import { CONTENT as nestedSymbols } from './nested-symbols.js';
  import { REACTIVE_STATE_CONTENT } from './reactive-state.js';
  import { LARGE_REACTIVE_STATE_CONTENT } from './large-reactive-state.js';
- import { REPEAT_ITEMS_BINDINGS } from './repeat-items-bindings.js';
-+import { REPEAT_BOUND_RESPONSIVE_STYLES } from './repeat-bound-responsive-styles.js';
- import { SHOW_HIDE_IF_REPEATS } from './show-hide-if-repeat.js';
- import { SHOW_HIDE_IF } from './show-hide-if.js';
- import { SLOT_WITHOUT_SYMBOL, SLOT_WITH_SYMBOL } from './slot-with-symbol.js';
-@@ -205,6 +206,7 @@ export const PAGES: Record<string, Page> = {
-   '/editing-styles': { content: EDITING_STYLES, isGen1VisualEditingTest: true },
-   '/video': { content: video },
-   '/repeat-items-bindings': { content: REPEAT_ITEMS_BINDINGS },
-+  '/repeat-bound-responsive-styles': { content: REPEAT_BOUND_RESPONSIVE_STYLES },
-   '/input-default-value': { content: INPUT_DEFAULT_VALUE },
-   '/duplicate-attributes': { content: DUPLICATE_ATTRIBUTES },
-   '/js-content-is-browser': { content: JS_CONTENT_IS_BROWSER },
+@@ -153,6 +154,7 @@ export const PAGES: Record<string, Page> = {
+   '/symbol-bindings': { content: symbolBindings },
+   '/symbol-with-locale': { content: symbolWithLocale },
+   '/link-url': { content: linkUrl },
++  '/block-empty-href': { content: blockEmptyHref },
+   '/symbol-with-input-binding': { content: symbolWithInputBinding },
+   '/content-bindings': { content: contentBindings },
+   '/content-input-bindings': { content: contentInputBindings, isGen1VisualEditingTest: true },
 ```
 
-**File**: `packages/sdks-tests/src/specs/repeat-bound-responsive-styles.ts` (added, +49/-0)
+**File**: `packages/sdks/output/angular/scripts/generate-dynamic-renderer.mjs` (modified, +6/-2)
 ```diff
-@@ -0,0 +1,49 @@
-+/**
-+ * A repeated Text block whose `responsiveStyles.large.color` is bound to the
-+ * repeat item. Every item shares the block id (and so the CSS class), but each
-+ * produces a different CSS text. The emitted styles are therefore
-+ * red, blue, red for the same selector, and the last one wins for all items.
-+ */
-+export const REPEAT_BOUND_RESPONSIVE_STYLES = {
-+  data: {
-+    title: 'repeat-bound-responsive-styles',
-+    inputs: [],
-+    state: {
-+      items: [{ color: 'red' }, { color: 'blue' }, { color: 'red' }],
-+    },
-+    blocks: [
-+      {
-+        '@type': '@builder.io/sdk:Element',
-+        '@version': 2,
-+        id: 'builder-repeat-bound-style-item',
-+        repeat: { collection: 'state.items' },
-+        bindings: {
-+          'responsiveStyles.large.color':
-+            'var _virtual_index=state.$item.color;return _virtual_index',
-+        },
-+        code: {
-+          bindings: {
-+            'responsiveStyles.large.color': 'state.$item.color',
-+          },
-+        },
-+        component: {
-+          name: 'Text',
-+          options: { text: 'repeat bound style item' },
-+        },
-+        responsiveStyles: {
-+          large: {
-+            display: 'flex',
-+            flexDirection: 'column',
-+            position: 'relative',
-+            flexShrink: '0',
-+            boxSizing: 'border-box',
-+          },
-+        },
-+      },
-+    ],
-+  },
-+  id: 'repeat-bound-responsive-styles',
-+  name: 'repeat-bound-responsive-styles',
-+  published: 'published',
-+  modelId: 'page',
-+};
+@@ -90,8 +90,10 @@ export class Dynamic${capitalize(tagName)} {
+           this._listenerFns.get(key)!();
+         }
+         this._listenerFns.set(key, this.renderer.listen(el, key.replace('on', '').toLowerCase(), target[key]));
++      } else if (target[key] == null) {
++        this.renderer.removeAttribute(el, key);
+       } else {
+-        this.renderer.setAttribute(el, key, target[key] ?? '');
++        this.renderer.setAttribute(el, key, target[key]);
+       }
+     });
+   }
+@@ -276,8 +278,10 @@ export default class DynamicRenderer {
+             }
+             const eventType = key.replace('on', '').toLowerCase();
+             this._listenerFns.set(key, this.renderer.listen(el, eventType, attributes[key]));
++          } else if (attributes[key] == null) {
++            this.renderer.removeAttribute(el, key);
+           } else {
+-            this.renderer.setAttribute(el, key, attributes[key] ?? '');
++            this.renderer.setAttribute(el, key, attributes[key]);
+           }
+         });
+       }
 ```
 
-**File**: `packages/sdks/overrides/angular/src/components/inlined-styles.ts` (modified, +376/-16)
+**File**: `packages/sdks/overrides/angular/src/components/dynamic-div.ts` (modified, +3/-1)
 ```diff
-@@ -1,14 +1,128 @@
--import { CommonModule } from '@angular/common';
-+import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
- // fails because type imports cannot be injected
- // eslint-disable-next-line @typescript-eslint/consistent-type-imports
--import { Component, ElementRef, input, Renderer2 } from '@angular/core';
-+import {
-+  afterNextRender,
-+  Component,
-+  ElementRef,
-+  Inject,
-+  Injector,
-+  input,
-+  PLATFORM_ID,
-+  Renderer2,
-+} from '@angular/core';
+@@ -155,8 +155,10 @@ export default class DynamicDiv {
+             target[key]
+           )
+         );
++      } else if (target[key] == null) {
++        this.renderer.removeAttribute(el, key);
+       } else {
+-        this.renderer.setAttribute(el, key, target[key] ?? '');
++        this.renderer.setAttribute(el, key, target[key]);
+       }
+     });
+   }
+```
+
+---
+
+### Incident Patch 2: `aba6acf8` (2026-12-08)
+**Commit Message**: fix[personalizationUtils][tests]: ENG-13955 use explicit jest typings in trimHtml tests (#4989)
+
+**Motivation**
+- The `personalization-utils` release check failed because TypeScript
+picked up Jasmine's global types from the monorepo root instead of
+Jest's.
+- Import the test APIs from `@jest/globals` and declare its
+already-locked version as a dev dependency. Runtime code and the package
+version are unchanged.
+
+**Link to JIRA ticket (if applicable):**
+https://builder-io.atlassian.net/browse/ENG-13955
+
+**File**: `packages/personalization-utils/package-lock.json` (modified, +1/-0)
+```diff
+@@ -13,6 +13,7 @@
+       },
+       "devDependencies": {
+         "@builder.io/sdk": "^1.1.29",
++        "@jest/globals": "26.6.2",
+         "jest": "^26.6.3",
+         "next": "^14.2.25",
+         "ts-jest": "^26.4.4",
+```
+
+**File**: `packages/personalization-utils/package.json` (modified, +1/-0)
+```diff
+@@ -31,6 +31,7 @@
+   ],
+   "devDependencies": {
+     "@builder.io/sdk": "^1.1.29",
++    "@jest/globals": "26.6.2",
+     "jest": "^26.6.3",
+     "next": "^14.2.25",
+     "ts-jest": "^26.4.4",
+```
+
+**File**: `packages/personalization-utils/src/trim-html.test.ts` (modified, +1/-0)
+```diff
+@@ -1,3 +1,4 @@
++import { describe, expect, it } from '@jest/globals';
+ import { trimHtml } from './utils'; // Update this import to match your file structure
  
- interface Props {
-   styles: string;
-   id: string;
-   nonce: string;
- }
- 
-+/**
-+ * Every `InlinedStyles` instance that wants the same CSS shares one `<style>`
-+ * element. The element lives in the host of `subscribers[0]`, which is kept as
-+ * the subscriber that comes first in document order. That way the element sits
-+ * exactly where a fresh render of the current instances would put it, so its
-+ * cascade position relative to other styles stays stable when instances are
-+ * added, removed, or change their CSS.
-+ */
-+interface SharedStyle {
-+  el: HTMLStyleElement;
-+  subscribers: InlinedStyles[];
-+  /** The subscriber whose `afterNextRender` will re-check the order, if any. */
-+  reorderOwner?: InlinedStyles;
-+}
+ describe('trimHtml', () => {
+```
+
+---
+
+### Incident Patch 3: `f1417633` (2026-12-09)
+**Commit Message**: fix[sdks][angular]: attach block actions on non-div dynamic tags (#4985)
+
+## Description
+
+- Attach `actionAttributes` in the generated `Dynamic<Tag>` components
+and `DynamicElement` in the Angular dynamic renderer generator,
+mirroring `dynamic-div`.
+- Re-bind action listeners when `actionAttributes` changes, replacing
+the previous listener for the same key so none are duplicated.
+- Skip empty action objects in `setAttributes` so an unset input does
+not throw.
+- Add a `block-actions-dynamic-tag` e2e spec covering default, `div`,
+`a`, `span`, `button` and `main` block wrappers.
+- Add a patch changeset for `@builder.io/sdk-angular`.
+
+Why: the generated components received `actionAttributes` but never
+applied them, so click actions on blocks with a string `tagName` (`a`,
+`button`, `span`, `div`, `main`, ...) never attached in Angular. Blocks
+without a `tagName` were unaffected. Found while working on ENG-14237.
+
+**Link to JIRA ticket (if applicable):**
+https://builder-io.atlassian.net/browse/ENG-14237
+
+**Screenshot/Clip**
+Not applicable, the new e2e spec covers the behavior.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[R
+
+**File**: `.changeset/angular-block-actions-dynamic-tag.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'@builder.io/sdk-angular': patch
++---
 +
-+/**
-+ * Tracks the CSS emitted for one selector. If the same kind of style (same
-+ * `data-id`) ever produces two different CSS texts for one selector (e.g. a
-+ * repeated block whose styles are bound to item data), dropping a later
-+ * duplicate could let a different variant win the cascade (A, B, A would
-+ * become A, B). Such selectors are not shared: every instance keeps its own
-+ * `<style>`, as before deduplication.
-+ */
-+interface SelectorState {
-+  /** Instances (shared or not) currently emitting CSS for this selector. */
-+  count: number;
-+  /**
-+   * The shared key per `data-id` for this selector, or `null` once conflicting
-+   * CSS has been seen. Holds at most one entry per `data-id`, and the whole
-+   * state is dropped when `count` reaches zero.
-+   */
-+  keysByDataId: Map<string, string> | null;
-+}
++Fix block actions (e.g. `click`) not firing when the block's wrapper is a string tag such as `a`, `button`, `span` or `div`.
+```
+
+**File**: `packages/sdks-tests/src/e2e-tests/block-actions-dynamic-tag.spec.ts` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++import { expect } from '@playwright/test';
++import { excludeTestFor, test } from '../helpers/index.js';
 +
-+interface DocumentStyles {
-+  /** Shared `<style>` elements, keyed by `${data-id}\0${css}`. */
-+  shared: Map<string, SharedStyle>;
-+  selectors: Map<string, SelectorState>;
-+}
++test.describe('Block actions on block wrapper tags', () => {
++  for (const label of ['default', 'div', 'link', 'span', 'button', 'main']) {
++    test(`click action fires on a "${label}" block wrapper`, async ({ page, sdk }) => {
++      test.fail(excludeTestFor({ rsc: true }, sdk), 'RSC SDK has no interactivity');
++      await page.goto('/block-actions-dynamic-tag/');
++      await expect(page.getByText(`${label}: not clicked`, { exact: true })).toBeVisible();
 +
-+/**
-+ * Only styles whose CSS the SDK generates from a block id are shared: block
-+ * styles (`.${blockId} { ... }`, in media queries, plus `:hover`) and columns
-+ * styles (`.${blockId}-breakpoints ...`). Their first class selector reliably
-+ * identifies what they target. Other styles (e.g. a content entry's custom
-+ * `cssCode`) can target anything, so they always keep their own `<style>`.
-+ */
-+const SHAREABLE_DATA_IDS = new Set(['builderio-block', 'builderio-columns']);
++      await page.getByText(`${label} block`, { exact: true }).click();
 +
-+const getShareableSelector = (
-+  dataId: string,
-+  styles: string
-+): string | undefined => {
-+  if (!SHAREABLE_DATA_IDS.has(dataId)) return undefined;
-+  return /\.([^\s{},:>~+]+)/.exec(styles)?.[1];
-+};
-+
-+// Node.DOCUMENT_POSITION_* bit flags; `Node` is not a global during SSR.
-+const DOCUMENT_POSITION_DISCONNECTED = 0x01;
-+const DOCUMENT_POSITION_PRECEDING = 0x02;
-+
-+/**
-+ * Whether `a` is earlier in the document than `b`. Returns false when the order
-+ * cannot be determined (e.g. a host that is not attached yet).
-+ */
-+const precedes = (a: Node, b: Node): boolean => {
-+  if (typeof b?.compareDocumentPosition !== 'function') return false;
-+  const position = b.compareDocumentPosition(a);
-+  if (position & DOCUMENT_POSITION_DISCONNECTED) return false;
-+  return Boolean(position & DOCUMENT_POSITION_PRECEDING);
-+};
-+
-+/**
-+ * Whether a node is in the document. A view can be detached without being
-+ * destroyed (e.g. a `RouteReuseStrategy` keeping a route alive), which takes
-+ * its nodes out of the document while its instances stay subscribed. Treated
-+ * as attached when unknown (e.g. a server DOM without `isConnected`).
-+ */
-+const isAttached = (node: Node | undefined): boolean =>
-+  node?.isConnected !== false;
-+
-+/**
-+ * Keyed by `Document` so that each SSR request (which gets its own document)
-+ * has an isolated registry and nothing leaks between requests.
-+ */
-+const REGISTRIES = new WeakMap<object, DocumentStyles>();
-+
-+const getRegistry = (doc: object): DocumentStyles => {
-+  let registry = REGISTRIES.get(doc);
-+  if (!registry) {
-+    registry = { shared: new Map(), selectors: new Map() };
-+    REGISTRIES.set(doc, registry);
++      await expect(page.getByText(`${label}: clicked`, { exact: true })).toBeVisible();
++    });
 +  }
-+  return registry;
++});
+```
+
+**File**: `packages/sdks-tests/src/specs/block-actions-dynamic-tag.ts` (added, +107/-0)
+```diff
+@@ -0,0 +1,107 @@
++const CLICKABLE_BLOCK_STYLES = {
++  large: {
++    display: 'flex',
++    flexDirection: 'column',
++    position: 'relative',
++    flexShrink: '0',
++    boxSizing: 'border-box',
++    marginTop: '20px',
++  },
 +};
 +
-+/**
-+ * Symbols and repeated blocks render the same block ids, so each instance
-+ * produces byte-identical CSS. Rather than emitting one `<style>` per instance,
-+ * only the first instance with a given (id, css) pair emits it; the rest
-+ * reuse that element.
-+ *
-+ * Dedupe is by exact CSS text, not block id: bindings can make blocks with the
-+ * same id produce different CSS, and those must still all be emitted.
-+ */
- @Component({
-   selector: 'inlined-styles, InlinedStyles',
-   template: ``,
-@@ -27,27 +141,273 @@ export default class InlinedStyles {
-   id = input.required<Props[
++// Click action on a block with the given wrapper tag (no tagName = default div wrapper).
++const clickableBlock = (
++  tagName: string | undefined,
++  stateKey: string,
++  label: string,
++  id: string
++) => ({
++  '@type': '@builder.io/sdk:Element',
++  '@version': 2,
++  ...(tagName ? { tagName } : {}),
++  id,
++  actions: { click: `state.${stateKey} = true` },
++  component: {
++    name: 'Text',
++    options: {
++      text: `<span style="display: block;" class="builder-paragraph">${label} block</span>`,
++    },
++  },
++  responsiveStyles: CLICKABLE_BLOCK_STYLES,
++});
++
++const readoutBlock = (stateKey: string, label: string, id: string) => ({
++  '@type': '@builder.io/sdk:Element',
++  '@version': 2,
++  id,
++  bindings: {
++    'component.options.text': `var _virtual_index=state.${stateKey}?"${label}: clicked":"${label}: not clicked";return _virtual_index`,
++  },
++  component: {
++    name: 'Text',
++    options: {
++      text: `<span style="display: block;" class="builder-paragraph">${label}: not clicked</span>`,
++    },
++  },
++  responsiveStyles: CLICKABLE_BLOCK_STYLES,
++});
++
++export const CONTENT = {
++  query: [
++    {
++      operator: 'is',
++      value: '/block-actions-dynamic-tag',
++      property: 'urlPath',
++      '@type': '@builder.io/core:Query',
++    },
++  ],
++  folders: [],
++  data: {
++    title: 'block-actions-dynamic-tag',
++    themeId: false,
++    inputs: [],
++    blocks: [
++      // a link block: preventDefault keeps the click from navigating away from the test page
++      {
++        ...clickableBlock('a', 'linkClicked', 'link', 'builder-dynamic-tag-a'),
++        href: '#',
++        actions: { click: 'state.linkClicked = true; event.preventDefault()' },
++      },
++      readoutBlock('linkClicked', 'link', 'builder-dynamic-tag-a-readout'),
++      clickableBlock('span', 'spanClicked', 'span', 'builder-dynamic-tag-span'),
++      readoutBlock('spanClicked', 'span', 'builder-dynamic-tag-span-readout'),
++      clickableBlock('button', 'buttonClicked', 'button', 'builder-dynamic-tag-button'),
++      readoutBlock('buttonClicked', 'button', 'builder-dynamic-tag-button-readout'),
++      // control: no tagName, the default div wrapper
++      clickableBlock(undefined, 'defaultClicked', 'default', 'builder-dynamic-tag-default'),
++      readoutBlock('defaultClicked', 'default', 'builder-dynamic-tag-default-readout'),
++      clickableBlock('div', 'divClicked', 'div', 'builder-dynamic-tag-div'),
++      readoutBlock('divClicked', 'div', 'builder-dynamic-tag-div-readout'),
++      // a tag the generated Dynamic<Tag> list does not know about
++      clickableBlock('main', 'mainClicked', 'main', 'builder-dynamic-tag-main'),
++      readoutBlock('mainClicked', 'main', 'builder-dynamic-tag-main-readout'),
++    ],
++    url: '/block-actions-dynamic-tag',
++    state: {
++      deviceSize: 'large',
++      location: { path: '', query: {} },
++      linkClicked: false,
++      spanClicked: false,
++      buttonClicked: false,
++      defaultClicked: false,
++      divClicked: false,
++      mainClicked: false,
++    },
++  },
++  id: 'block-actions-dynamic-tag',
++  variations: {},
++  name: 'block-actions-dynamic-tag',
++  meta: { kind: 'page', hasLinks: false, needsHydration: true },
++  createdDate: 1675455127622,
++  published: 'draft',
++  testRatio: 1,
++  modelId: '240a12053d674735ac2a384dcdc561b5',
++  lastUpdated: 1675461872192,
++  createdBy: 'OcOewqA7uqVVlVfqY453F8vgcc33',
++  rev: 'block-actions-dynamic-tag',
++};
+```
+
+**File**: `packages/sdks-tests/src/specs/index.ts` (modified, +2/-0)
+```diff
+@@ -18,6 +18,7 @@ import { DEFAULT_STYLES } from './default-styles.js';
+ import { DUPLICATE_ATTRIBUTES } from './duplicate-attributes.js';
+ import { EDITING_STYLES } from './editing-styles.js';
+ import { CONTENT as elementEvents } from './element-events.js';
++import { CONTENT as blockActionsDynamicTag } from './block-actions-dynamic-tag.js';
+ import { EXTERNAL_DATA } from './external-data.js';
+ import { FORM } from './form.js';
+ import { HOMEPAGE } from './homepage.js';
+@@ -181,6 +182,7 @@ export const PAGES: Record<string, Page> = {
+     isGen1VisualEditingTest: true,
+   },
+   '/element-events': { content: elementEvents },
++  '/block-actions-dynamic-tag': { content: blockActionsDynamicTag },
+   '/external-data': { content: EXTERNAL_DATA },
+   '/show-hide-if': { content: SHOW_HIDE_IF },
+   '/show-hide-if-repeats': { content: SHOW_HIDE_IF_REPEATS },
+```
+
+**File**: `packages/sdks/output/angular/scripts/generate-dynamic-renderer.mjs` (modified, +12/-0)
+```diff
+@@ -84,6 +84,7 @@ export class Dynamic${capitalize(tagName)} {
+   setAttributes(el: any, value: any, changes?: any) {
+     if (!el) return;
+     const target = changes ? changes : value;
++    if (!target) return;
+     Object.keys(target).forEach((key) => {
+       if (key.startsWith('on')) {
+         if (this._listenerFns.has(key)) {
+@@ -99,11 +100,15 @@ export class Dynamic${capitalize(tagName)} {
+   }
+   ngAfterViewInit() {
+     this.setAttributes(this.v()?.nativeElement, this.attributes());
++    this.setAttributes(this.v()?.nativeElement, this.actionAttributes());
+   }
+   ngOnChanges(changes: SimpleChanges) {
+     if (changes.attributes) {
+       this.setAttributes(this.v()?.nativeElement, this.attributes(), changes.attributes.currentValue);
+     }
++    if (changes.actionAttributes) {
++      this.setAttributes(this.v()?.nativeElement, this.actionAttributes(), changes.actionAttributes.currentValue);
++    }
+   }
+   ngOnDestroy() {
+     this._listenerFns.forEach(fn => fn());
+@@ -256,6 +261,13 @@ export default class DynamicRenderer {
+           this._element = this.renderer.createElement(this.tagName());
+           this.renderer.appendChild(this.hostRef.nativeElement, this._element);
+           this.setAttributes(this._element, this.attributes());
++          this.setAttributes(this._element, this.actionAttributes());
++        }
++      }
++
++      ngOnChanges(changes: SimpleChanges) {
++        if (this._element && changes.actionAttributes) {
++          this.setAttributes(this._element, changes.actionAttributes.currentValue);
+         }
+       }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4970** (closed): fix(smartling): explain why Apply Translation does nothing on a draft job (@lihuelg)
-- **PR #4968** (2026-12-02): chore[utils][smartling]: Bump up utils package version (@AishwaryaParab)
-- **PR #4966** (2026-12-02): 📦 Publish SDKs (@builder-io-integration[bot])
-- **PR #4965** (2026-11-30): fix(plugin-algolia): stop reading the Algolia key in the browser (@lihuelg)
-- **PR #4964** (2026-12-01): fix(plugins): create algolia, sfcc-sync and smartling webhooks without disableProxy (@lihuelg)
-- **PR #4963** (2026-11-30): fix[sdks][accordion]: keep useChildrenForItems items stable across state changes (@lihuelg)
+- **PR #5002** (2026-12-09): 📦 Publish plugins (@builder-io-integration[bot])
+- **PR #5001** (2026-12-09): ci(plugins): stop plugins and SDKs release PRs from overwriting each other (@lihuelg)
+- **PR #4999** (2026-12-09): chore(plugins): backfill changesets for merged fixes (@lihuelg)
+- **PR #4997** (2026-12-09): 📦 Publish SDKs (@builder-io-integration[bot])
+- **PR #4996** (2026-12-09): fix[sdks][block]: ENG-14715 suppress missing registration warnings for Core:Fragment (@floating-dynamo)
+- **PR #4994** (2026-12-09): ci(plugins): release plugins with changesets on merge to main (@lihuelg)
 
 ---
 
@@ -1086,25 +1168,25 @@ yet during `ngOnChanges`, so when a new
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix[sdks][angular]: ENG-14474 deduplicate identical inline styles across Symbol 
+## X. fix[sdks][angular]: don't render empty href on blocks
 
 **RULE**:
-When implementing operations in `.changeset/lean-symbols-share.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in BuilderIO/builder. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/angular-empty-href.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in BuilderIO/builder. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0cf4d45a`: fix[sdks][angular]: ENG-14474 deduplicate identical inline styles across Symbol instances. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af3f3697`: fix[sdks][angular]: don't render empty href on blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/lean-symbols-share.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/angular-empty-href.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-"@builder.io/sdk-angular": patch
+'@builder.io/sdk-angular': patch
 ---
 
-Deduplicate identical inline `<style>` tags across Symbol instances and repeated blocks. Each unique block of CSS is now emitted once and shared, reducing server-rendered HTML size on pages that reuse Symbols.
+Stop rendering an empty `href` attribute on Angular blocks. Blocks without a link no longer get `href=""`, which made `<a>` blocks navigate to the current page when clicked.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1114,7 +1196,7 @@ Deduplicate identical inline `<style>` tags across Symbol instances and repeated
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0cf4d45a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af3f3697` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

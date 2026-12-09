@@ -17652,3 +17652,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-6ce4ce3c` | `project://hf-nanbeige-nanbeige4.3-3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-3b-learnings.md` | 2026-12-09T20:15:22.410Z |
 | `learn-huggingface-sliderforthewin-looped-qwen3-8-27b` | `https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B` | `hf-sliderf` | Multi-dimensional audit evidence | 2026-12-09T20:27:42.154Z |
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `1a3adfd4` | Multi-dimensional audit evidence | 2026-12-09T20:27:46.015Z |
+| `learn-huggingface-ibm-granite-granite-docling-v2-2b` | `https://huggingface.co/ibm-granite/granite-docling-v2-2b` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2026-12-09T20:39:13.563Z |
+| `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `9a9ca4aa` | Multi-dimensional audit evidence | 2026-12-09T20:39:22.458Z |
