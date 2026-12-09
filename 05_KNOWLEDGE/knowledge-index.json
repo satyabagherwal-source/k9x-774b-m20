@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T00:15:28.266Z",
+  "last_updated": "2026-12-09T00:28:26.301Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32634,
+  "total_items": 32638,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217512,26 +217512,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/kucherenko/jscpd",
-      "source_version": "40b7c439",
+      "source_url": "https://github.com/sfu-db/connector-x",
+      "source_version": "8479637b",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-08T08:42:47.751Z"
+      "verified_at": "2026-12-09T00:28:17.083Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BOC8-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3I1C-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "kucherenko-jscpd-learnings",
-      "source_version": "HEAD",
-      "content_hash": "e0456d34b43e9349c2a8cf2b95a4b05fb2224a0f14ad5efd482d4761668dc985",
+      "repository": "sfu-db/connector-x",
+      "source_version": "8479637b",
+      "content_hash": "a36d4b3031d4c099538a4f9d2f634ea8986627954d60dfc811f22ce4149649e2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T08:42:52.284Z"
+      "persisted_at": "2026-12-09T00:28:17.809Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -240131,8 +240131,8 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "d98e9b53",
-      "content_hash": "7a03befdbc659206a135b4ea548b2c5f4c27cdef6b2e51c3ac314424dfb8ad33",
+      "source_version": "ca06ff07",
+      "content_hash": "841ee0f9d19e0d1c2b8ed0cb745e57de78102947dc3015e9d5de544520607c46",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
@@ -240200,6 +240200,11 @@
           "number": 12738,
           "title": "[ty] Reduce the number of input sizes in regression benchmarks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13005,
+          "title": "[`airflow`] Fix `AIR003` documentation example",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240207,7 +240212,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T11:01:46.258Z",
+      "verified_at": "2026-12-09T00:28:06.189Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240261,10 +240266,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "d98e9b53",
-      "content_hash": "116d2425b87bea1cc655828aefe1e16e6ee0872c2328a68a7403fa9c6f1e5ff0",
+      "source_version": "ca06ff07",
+      "content_hash": "c81b157e88e74449ae5b02726b048125376956388a5001bcb50ab0fcba4b3d3e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T11:01:47.348Z"
+      "persisted_at": "2026-12-09T00:28:07.564Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -240379,9 +240384,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "bfda58f33766f255c6a7ca57fdf2c5feea29a6278cfe5dd1b9550937ea7f7b1f",
+      "content_hash": "048eb51da8007a60e5842ee7bf123b9d49d0383359855d7aaf327fc4d067837e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T11:01:55.818Z"
+      "persisted_at": "2026-12-09T00:28:24.017Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -261718,7 +261723,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
       "source_version": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "content_hash": "581b8db88c511927da4ac02176f7bb732efc9075068ab8ba6a3cdf8af23c57c5",
+      "content_hash": "3b6ce28df6151e66d75979de5c6bf2aa0121611da80237e374cd3113a5d5b22d",
       "dossier_path": "07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md",
       "promoted_rules": [],
@@ -261727,7 +261732,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T07:27:30.796Z",
+      "verified_at": "2026-12-09T00:28:02.361Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261744,9 +261749,9 @@
       "title": "Research & Knowledge Intelligence: mradermacher/gemma-4-31B-it-ARA-heretic-GGUF Core Invariants",
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
       "source_version": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "content_hash": "f9f6a7dd3d51c547f996fbbf05e1724436a6ae86b237df8db7b56d730874e1c6",
+      "content_hash": "ed7d8929f8ddb087c49911317e0f415c2e950b531b5ac13b265d15ee7049728b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T07:27:31.434Z"
+      "persisted_at": "2026-12-09T00:28:03.213Z"
     },
     "rule-8656": {
       "learning_id": "rule-8656",
@@ -261882,9 +261887,9 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings Core Invariants",
       "repository": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7b189196b91618904e132e4f15a6fbcd59d805eaf38726c64a916c342a4f303",
+      "content_hash": "be56417c808af0eb34dc5a74c80dbcfe8f117046033c5f99bf509999f4d68580",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T07:27:46.346Z"
+      "persisted_at": "2026-12-09T00:28:24.681Z"
     },
     "learn-huggingface-conwayresearch-underdog-woof": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-woof",
@@ -262844,8 +262849,8 @@
       "slug": "sfu-db-connector-x",
       "platform": "github",
       "source_url": "https://github.com/sfu-db/connector-x",
-      "source_version": "83536af9",
-      "content_hash": "3e242099b716a7ab0fe36826a535ea165851c193bed00328f7503840d0364075",
+      "source_version": "8479637b",
+      "content_hash": "aadc7ab621dff50c174c4eb8a5e9837b67b8c1388e38568a3d77da10ba90801f",
       "dossier_path": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "promoted_rules": [
@@ -262900,7 +262905,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T18:53:08.459Z",
+      "verified_at": "2026-12-09T00:28:17.083Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263004,10 +263009,10 @@
       "relative_path": "08_VERIFICATION/sfu-db-connector-x-verification-protocol-empirical-defect-shield-for-sfu-db-conn.md",
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db/connector-x",
       "repository": "sfu-db/connector-x",
-      "source_version": "83536af9",
-      "content_hash": "9d59644b1ad18559357ac0a35496ec7e6b9ab5bb1bebea79bc308517ec54e337",
+      "source_version": "8479637b",
+      "content_hash": "fcd1108242d00afc373843ed34fa4f4617fe7f1745e83dc23655cbd394fa925c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T18:53:10.112Z"
+      "persisted_at": "2026-12-09T00:28:18.483Z"
     },
     "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -268537,10 +268542,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "d98e9b53",
-      "content_hash": "65b77d6cbed35b525e5316bab159d339c4f8ba8f4152f728cd625f0a3473177c",
+      "source_version": "ca06ff07",
+      "content_hash": "ec12bcd3fe4776998c1e1f803570880c924b13ad50f790e16a2d6701f3a64835",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T11:01:47.110Z"
+      "persisted_at": "2026-12-09T00:28:07.270Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -268550,9 +268555,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "b55b7663cee630dae72463507dbfdcd193c2e6387c60d3748788a892c6db7267",
+      "content_hash": "ec507c2cce9d7c9a8c52320664309dc4ab9cb4df1d2f84c98b6381b99abf8acf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T11:01:55.580Z"
+      "persisted_at": "2026-12-09T00:28:23.733Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -323967,8 +323972,8 @@
       "slug": "rafsoh-dimeapp",
       "platform": "github",
       "source_url": "https://github.com/rafsoh/dimeApp",
-      "source_version": "060d532a",
-      "content_hash": "87ba52c4523e43d35a834d19236c2da399a8cdc52e9e2e9ffa05e2ab9b2f017e",
+      "source_version": "18c670a9",
+      "content_hash": "c245a9ba61ad4bdbf35361e3ada69ad8746dbd18f2c242607f54b78f94dd7215",
       "dossier_path": "07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
       "promoted_rules": [
@@ -324006,6 +324011,11 @@
           "number": 12493,
           "title": "the list range crash, two main-thread hangs and CloudKit event noise",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13006,
+          "title": "3.1.4 review: goal and debt fixes, Log balances and the Insights card flicker",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -324013,7 +324023,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T23:27:50.912Z",
+      "verified_at": "2026-12-09T00:28:11.140Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -324119,10 +324129,10 @@
       "relative_path": "08_VERIFICATION/rafsoh-dimeapp-verification-protocol-empirical-defect-shield-for-rafsoh-dimeapp.md",
       "title": "Verification Protocol: Empirical Defect Shield for rafsoh/dimeApp",
       "repository": "rafsoh/dimeApp",
-      "source_version": "060d532a",
-      "content_hash": "62a9ccfe1ab280bf13b74dab6ece887a5c3a6fd2e87ea91a237e1ba3f1ff5ec5",
+      "source_version": "18c670a9",
+      "content_hash": "98a4135b93a4931d6e108357c9c4b7911facc87e06723cf81d426b9564c90ed1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T23:27:51.910Z"
+      "persisted_at": "2026-12-09T00:28:12.501Z"
     },
     "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-learnings-core-invariants",
@@ -324144,9 +324154,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rafsoh-dimeapp-learnings",
       "repository": "rafsoh-dimeapp-learnings",
       "source_version": "HEAD",
-      "content_hash": "b29555206b13ee067c6ef46d6d0c1efc6fd89363a9d3593c441ed2df881d6e6c",
+      "content_hash": "5b93e21e2782dec0950b4bd8bf356e5246f1f9186347e2c48628c4bd6a9cd431",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T23:27:56.717Z"
+      "persisted_at": "2026-12-09T00:28:26.301Z"
     },
     "learn-github-parcel-bundler-parcel": {
       "learning_id": "learn-github-parcel-bundler-parcel",
@@ -335091,10 +335101,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-architecture-intelligence-sfu-db-connector-x-core-invariants.md",
       "title": "Architecture Intelligence: sfu-db/connector-x Core Invariants",
       "repository": "sfu-db/connector-x",
-      "source_version": "83536af9",
-      "content_hash": "2462804d62e92e6fe05c8de720c4acc98fdb065585623d9fa9e42cc414a6bcd1",
+      "source_version": "8479637b",
+      "content_hash": "a16266e51a809bed465e70f1910aa99396183579e059650a69c9a1ce768c29fb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T18:53:09.744Z"
+      "persisted_at": "2026-12-09T00:28:18.148Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -344087,10 +344097,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-design-intelligence-rafsoh-dimeapp-core-invariants.md",
       "title": "Design Intelligence: rafsoh/dimeApp Core Invariants",
       "repository": "rafsoh/dimeApp",
-      "source_version": "060d532a",
-      "content_hash": "d3dfc46ac2e6c34e77660cc571820f95902e414f6e1a0ed3b248e05b82696b59",
+      "source_version": "18c670a9",
+      "content_hash": "d9435cce718f7195e6a5d1520b20ff714182216a4c2f8fb3f69e07b86eaf433e",
       "domain_letter": "F",
-      "persisted_at": "2026-12-05T23:27:51.695Z"
+      "persisted_at": "2026-12-09T00:28:12.221Z"
     },
     "candidate_directive-plugins-a-harness-package-json-inside-a-native-plugin-root-is-part-of-that-bun": {
       "item_id": "candidate_directive-plugins-a-harness-package-json-inside-a-native-plugin-root-is-part-of-that-bun",
@@ -344112,9 +344122,9 @@
       "title": "Design Intelligence: rafsoh-dimeapp-learnings Core Invariants",
       "repository": "rafsoh-dimeapp-learnings",
       "source_version": "HEAD",
-      "content_hash": "88c0c58379a12dbcf8ae792a433d9e98ff2fede872248f33c0db9a798cf3a923",
+      "content_hash": "f84ec7e4e7c08b14ce2ab535f5ff4e33fffee0fc9c03f3c1d3850b92453bd36a",
       "domain_letter": "F",
-      "persisted_at": "2026-12-05T23:27:56.499Z"
+      "persisted_at": "2026-12-09T00:28:26.009Z"
     },
     "rule-10138": {
       "learning_id": "rule-10138",
@@ -454210,6 +454220,58 @@
       "content_hash": "b1116d92ec6582443c1b879574d9de79a24cb204b22e1ee5eff1127042c8a9ff",
       "domain_letter": "F",
       "persisted_at": "2026-12-09T00:15:25.391Z"
+    },
+    "rule-13005": {
+      "learning_id": "rule-13005",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13005,
+      "title": "[`airflow`] Fix `AIR003` documentation example",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "ca06ff07",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T00:28:06.189Z"
+    },
+    "candidate_directive-airflow-fix-air003-documentation-example": {
+      "item_id": "candidate_directive-airflow-fix-air003-documentation-example",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3MBB-airflow-fix-air003-documentation-example.md",
+      "title": "[`airflow`] Fix `AIR003` documentation example",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ffdb2ebbaba1e4e10a5a181c38fc917a42a3d7266c0695a8fba22c6fc8f52a8",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-09T00:28:23.356Z"
+    },
+    "rule-13006": {
+      "learning_id": "rule-13006",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13006,
+      "title": "3.1.4 review: goal and debt fixes, Log balances and the Insights card flicker",
+      "source_url": "https://github.com/rafsoh/dimeApp",
+      "source_version": "18c670a9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T00:28:11.140Z"
+    },
+    "candidate_directive-3-1-4-review-goal-and-debt-fixes-log-balances-and-the-insights-card-flicker": {
+      "item_id": "candidate_directive-3-1-4-review-goal-and-debt-fixes-log-balances-and-the-insights-card-flicker",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3O47-3-1-4-review-goal-and-debt-fixes-log-balances-and-the-insights-card-flicker.md",
+      "title": "3.1.4 review: goal and debt fixes, Log balances and the Insights card flicker",
+      "repository": "rafsoh-dimeapp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43271186c31e1d90a57e7511c0f52755c9856237219f89f63cfadf0ed8f6e09b",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T00:28:25.691Z"
     }
   },
   "ai-builder-brain": {

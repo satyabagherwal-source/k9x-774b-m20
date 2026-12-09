@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T00:15:26.699Z",
+  "last_updated": "2026-12-09T00:28:25.691Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1687,14 +1687,14 @@
       "learning_id": "learn-github-svenstaro-miniserve"
     },
     {
-      "id": "CD-BOC8",
+      "id": "CD-3I1C",
       "directive_title": "Empirical Invariant Guard in Cargo.lock",
-      "source_repo": "kucherenko-jscpd-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-BOC8-empirical-invariant-guard-in-cargo-lock.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-08",
+      "source_repo": "sfu-db/connector-x",
+      "source_commit": "8479637b",
+      "staged_file": "11_INBOX/candidate-directives/CD-3I1C-empirical-invariant-guard-in-cargo-lock.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
       "domain_letter": "D"
     },
     {
@@ -124535,6 +124535,46 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-24A585-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-3MBB",
+      "directive_title": "[`airflow`] Fix `AIR003` documentation example",
+      "source_repo": "astral-sh-ruff-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3MBB-airflow-fix-air003-documentation-example.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-3O47",
+      "directive_title": "3.1.4 review: goal and debt fixes, Log balances and the Insights card flicker",
+      "source_repo": "rafsoh-dimeapp-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3O47-3-1-4-review-goal-and-debt-fixes-log-balances-and-the-insights-card-flicker.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-2E8334",
+      "directive_title": "[`airflow`] Fix `AIR003` documentation example",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "astral-sh-ruff",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2E8334--airflow-fix-air003-documentation-exampl.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-062C69",
+      "directive_title": "3.1.4 review: goal and debt fixes, Log balances and the Insights card flicker",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rafsoh-dimeapp",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-062C69-3-1-4-review-goal-and-debt-fixes-log-bal.md",
       "staged_date": "2026-12-09"
     }
   ]

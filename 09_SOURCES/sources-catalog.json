@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "83536af9",
+    "sourceVersion": "8479637b",
     "license": "MIT",
-    "contentHash": "3e242099b716a7ab0fe36826a535ea165851c193bed00328f7503840d0364075",
-    "lastHarvestedAt": "2026-12-07T18:53:08.941Z",
+    "contentHash": "aadc7ab621dff50c174c4eb8a5e9837b67b8c1388e38568a3d77da10ba90801f",
+    "lastHarvestedAt": "2026-12-09T00:28:17.432Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {
@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "d98e9b53",
+    "sourceVersion": "ca06ff07",
     "license": "MIT",
-    "contentHash": "7a03befdbc659206a135b4ea548b2c5f4c27cdef6b2e51c3ac314424dfb8ad33",
-    "lastHarvestedAt": "2026-12-07T11:01:46.566Z",
+    "contentHash": "841ee0f9d19e0d1c2b8ed0cb745e57de78102947dc3015e9d5de544520607c46",
+    "lastHarvestedAt": "2026-12-09T00:28:06.556Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {
@@ -10023,10 +10023,10 @@
     "repository": "rafsoh/dimeApp",
     "platform": "github",
     "sourceUrl": "https://github.com/rafsoh/dimeApp",
-    "sourceVersion": "060d532a",
+    "sourceVersion": "18c670a9",
     "license": "GPL-3.0",
-    "contentHash": "87ba52c4523e43d35a834d19236c2da399a8cdc52e9e2e9ffa05e2ab9b2f017e",
-    "lastHarvestedAt": "2026-12-05T23:27:51.198Z",
+    "contentHash": "c245a9ba61ad4bdbf35361e3ada69ad8746dbd18f2c242607f54b78f94dd7215",
+    "lastHarvestedAt": "2026-12-09T00:28:11.487Z",
     "learningId": "learn-github-rafsoh-dimeapp"
   },
   "exyte-chat": {
@@ -12295,8 +12295,8 @@
     "sourceUrl": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
     "sourceVersion": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
     "license": "Open-Source",
-    "contentHash": "581b8db88c511927da4ac02176f7bb732efc9075068ab8ba6a3cdf8af23c57c5",
-    "lastHarvestedAt": "2026-12-04T07:27:31.133Z",
+    "contentHash": "3b6ce28df6151e66d75979de5c6bf2aa0121611da80237e374cd3113a5d5b22d",
+    "lastHarvestedAt": "2026-12-09T00:28:02.816Z",
     "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf"
   },
   "yyjeqhc-webcodex": {

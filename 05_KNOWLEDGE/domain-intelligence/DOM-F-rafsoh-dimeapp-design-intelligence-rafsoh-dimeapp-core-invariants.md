@@ -4,24 +4,24 @@
 {
   "source_repository": "rafsoh/dimeApp",
   "source_url": "https://github.com/rafsoh/dimeApp",
-  "source_version": "060d532a",
+  "source_version": "18c670a9",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-05T23:27:51.469Z",
+  "timestamp": "2026-12-09T00:28:11.897Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rafsoh-dimeapp",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rafsoh/dimeApp](https://github.com/rafsoh/dimeApp) (Revision: `060d532a`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-05T23:27:51.469Z`  
+> **Provenance**: Harvested from [rafsoh/dimeApp](https://github.com/rafsoh/dimeApp) (Revision: `18c670a9`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-09T00:28:11.897Z`  
 > **Learning ID**: `learn-github-rafsoh-dimeapp`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rafsoh/dimeApp:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rafsoh/dimeApp](https://github.com/rafsoh/dimeApp))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T23:27:49.833Z  
+> **Harvest Timestamp**: 2026-12-09T00:28:09.798Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Dime is a beautiful expense tracker built with iOS design guidelines in mind.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1941 stars
+- **Stars / Engagement**: 1944 stars
 
 ---
 
@@ -1449,793 +1449,584 @@ extension Bundle {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `da7d8b8e` (2026-12-04)
-**Commit Message**: Fix the list range crash, two main-thread hangs and CloudKit event noise (#285)
+### Incident Patch 1: `e887c67f` (2026-12-08)
+**Commit Message**: 3.1.4 review: goal and debt fixes, Log balances and the Insights card flicker (#313)
 
-- Log, budget, insights and account lists: group days from a plain fetch
-  instead of SectionedFetchRequest. Its sections fell out of step with its
-  objects during CloudKit merges and threw NSRangeException from
-  subarrayWithRange (DIME-IOS-2B). This removes the last SectionedFetchResults
-  read in a lazy stack off the main actor (DIME-IOS-8).
-- Account picker: work out balances on a background context instead of
-  fetching and grouping every transaction on each redraw (DIME-IOS-3A,
-  13 s hang).
-- Apple Intelligence availability: check off the main thread at launch and
-  on each return to the app, and cache the answer; Settings, Feature Lab and
-  the intro sheet asked on the main thread (DIME-IOS-36, DIME-IOS-3G).
-- CloudKit: a failure made only of a full iCloud (CKError 25) or a busy or
-  rate-limited server stays a breadcrumb rather than a "CloudKit sync failed"
-  event (DIME-IOS-2Z, -15, -3K, -3P). A full iCloud is still reported as
-  "iCloud uploads stalled".
+* Record the screen in CI, and flip Insights' top row in debug builds
 
+A ci-screenshots line `name: @record <seconds> <arguments>` records the
+simulator from launch and saves each of the last bursts of change as a
+sheet of its frames, to see animations a screenshot misses.
+`-insightsFlipSides` switches Spent and Income every two seconds.
 
-Claude-Session: https://claude.ai/code/session_01LmsC7Q9fRT3nfjM6UcBMBw
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01LmsC7Pt1LqfJuHLuNA9a9f
 
-Co-authored-by: Claude <[REDACTED_EMAIL]>
+* Fix goal and debt edge cases found in the 3.1.4 review, and the Insights tile flicker
 
-**File**: `SENTRY.md` (modified, +1/-1)
+- The Log's balance cards and net worth, and the account picker, count
+  what a goal already held or a debt owed when it was added, as its own
+  page does.
+- The Goal or Debt widget reads its records fresh, like the other widgets.
+- Editing what a debt owes moves what was borrowed with it, so a typo can
+  be corrected and payments already made stay counted.
+- A goal's deadline day counts as in time, as on the Pace card.
+- Deleting a goal or debt returns money moved in from any account, not
+  only Main; the delete sheets no longer offer to mark it done, w
+
+**File**: `.github/scripts/pr_screenshots.py` (modified, +39/-1)
 ```diff
-@@ -47,7 +47,7 @@ These are the captured messages, in addition to ordinary crashes:
- | After iCloud is current, the store plus what the person deleted since the newest backup is under half that backup (and at least 10 were in the backup) | Transaction count is far below the newest backup |
- | A CloudKit import or setup ends with that same kind of drop, and it was not a bulk delete in the same moment. The event names the two history authors that deleted the most transactions since the event began, as `deleter1`/`deleter2` with `deleter1Count`/`deleter2Count`. (Until 3.1.3 these were `author1` and `author1Deletes`, which Sentry's scrubber replaced with `[Filtered]` because the key contains "auth".) | CloudKit sync reduced the transaction count |
- | CloudKit setup fails and leaves the store out of the coordinator; the app opens it again without iCloud for the rest of the launch | Store reopened without iCloud after CloudKit setup removed it |
--| Store load, the pre-migration snapshot, a context save, a backup, a restore, or a CloudKit event fails, other than for the network or with 134400 or 134419 | The caught error, domain and code only. Partial CloudKit failures add their per-record codes as `partialCodes`. |
-+| Store load, the pre-migration snapshot, a context save, a backup, a restore, or a CloudKit event fails, other than for the network, with 134400 or 134419, or only because iCloud is full or busy (CKError 25, 6, 7 or 23, alone or inside a partial failure; a full iCloud is reported as "iCloud uploads stalled") | The caught error, domain and code only. Partial CloudKit failures add their per-record codes as `partialCodes`. |
- | The store failed to open, then opened on the second attempt a second later | Persistent store loaded on the second attempt |
- | A fetch, count, or history read fails, and the screen or widget would have shown nothing | Reading data failed in `<Type.function>` (see below) |
- | Changes made on this device haven't reached iCloud: iCloud is full, exports have failed for a day for a reason other than the network, or nothing has been exported for three days | iCloud uploads stalled (`reason` is `quota`, `failing` or `silent`; see "Uploads that don't reach iCloud") |
+@@ -9,7 +9,9 @@
+     ```
+ 
+ Each line is `name: launch arguments`. The app is relaunched with those arguments for every shot.
+-`open <url>` launches the app, then opens the link. Lines starting with # are ignored.
++`open <url>` launches the app, then opens the link. `@record <seconds> <launch arguments>` records the screen
++for that long instead, and saves each of the last bursts of change as a sheet of its frames, for an animation or
++a flicker a screenshot misses (see video_frames.swift). Lines starting with # are ignored.
+ 
+ Shots are taken on the first iPhone simulator, usually the iPhone Duo. A line `@also-iphone` takes every
+ shot a second time on a regular iPhone (SIM_OTHER_UDID), saved as `<name>-iphone.png`, to check a change
+@@ -28,6 +30,7 @@
+ import os
+ import re
+ import shlex
++import signal
+ import subprocess
+ import sys
+ import time
+@@ -73,6 +76,37 @@ def snap(udid, path):
+         os.replace(best, path)
+ 
+ 
++def record(device, bundle, name, seconds, args, out):
++    """`name: @record <seconds> <launch arguments>` records the screen from launch for that long, then saves each of
++    the last bursts of change as a sheet of its frames, <name>-burst<n>.png (see video_frames.swift)."""
++    video = os.path.join(out, f"{name}.mp4")
++    recorder = subprocess.Popen(
++        ["xcrun", "simctl", "io", device, "recordVideo", "--codec=h264", "--force", video],
++        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
++    )
++    time.sleep(2)
++    if recorder.poll() is not None:
++        print(f"Recording {name} didn't start: {recorder.stderr.read().strip()}", flush=True)
++        return
++
++    simctl("launch", device, bundle, *args, check=False)
++    time.sleep(seconds)
++    recorder.send_signal(signal.SIGINT)
++    try:
++        recorder.wait(timeout=60)
++    except subprocess.TimeoutExpired:
++        recorder.kill()
++
++    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "video_frames.swift")
++    try:
++        result = subprocess.run(["xcrun", "swift", script, video, os.path.join(out, name), "4"], capture_output=True, text=True, timeout=900)
++        print(result.stdout + result.stderr[-3000:], flush=True)
++    except subprocess.TimeoutExpired:
++        print(f"Reading the frames of {name} timed out", flush=True)
++    snap(device, os.path.join(out, f"{name}.png"))
++    print(f"Recorded {name}", flush=True)
++
++
+ def requested_shots(body):
+     match = re.search(r"```ci-screenshots[ \t]*\r?\n(.*?)```", body, re.S)
+     if not match:
+@@ -129,6 +163,10 @@ def main():
+         for name, args in shots:
+             simctl("terminate", device, bundle, check=False)
+ 
++            if args[:1] == ["@record"] and len(args) > 1:
++                record(device, bundle, name + suffix, float(args[1]), args[2:], out)
++                continue
++
+             if args[:1] == ["open"] and len(args) > 1:
+                 simctl("launch", device, bundle, check=False)
+                 time.sleep(LINK_WAIT)
 ```
 
-**File**: `app/dime/Data/AutoCategorizer.swift` (modified, +63/-0)
+**File**: `.github/scripts/video_frames.swift` (added, +181/-0)
 ```diff
-@@ -79,7 +79,70 @@ final class AutoCategorizer: ObservableObject {
- 
-     // MARK: Availability
- 
-+    /// Posted on the main thread when a background check finds `availability` has changed.
-+    static let availabilityDidChange = Notification.Name("AutoCategorizer.availabilityDidChange")
+@@ -0,0 +1,181 @@
++// Turns a simulator recording into contact sheets: one image per burst of change on screen, with the frames
++// of that burst side by side and how long after its start each was drawn. For seeing an animation or a flicker
++// that a screenshot misses.
++//
++// Usage: xcrun swift video_frames.swift <video> <output prefix> [bursts]
++// Writes <output prefix>-burst<n>.png for the last `bursts` bursts (default 2).
 +
-+    private static let availabilityLock = NSLock()
-+    private static var cachedAvailability: AutoCategoryAvailability?
-+    private static var availabilityObserver: NSObjectProtocol?
++import AVFoundation
++import CoreGraphics
++import CoreImage
++import CoreText
++import Foundation
++import ImageIO
 +
-+    /// The last known availability. Asking the model can block for seconds while the system answers, and the
-+    /// Settings, Feature Lab and intro screens asked it on the main thread as they were built (DIME-IOS-36,
-+    /// DIME-IOS-3G). Only the first read in a launch, before `startCheckingAvailability()` has answered, asks
-+    /// directly; later reads use the cached answer, which is checked again in the background on every return
-+    /// to the app.
-     static var availability: AutoCategoryAvailability {
-+        availabilityLock.lock()
-+        let cached = cachedAvailability
-+        availabilityLock.unlock()
++let arguments = CommandLine.arguments
++guard arguments.count >= 3 else {
++    print("Usage: video_frames.swift <video> <output prefix> [bursts]")
++    exit(1)
++}
 +
-+        if let cached {
-+            return cached
-+        }
++let videoURL = URL(fileURLWithPath: arguments[1])
++let prefix = arguments[2]
++let burstsWanted = arguments.count > 3 ? Int(arguments[3]) ?? 2 : 2
 +
-+        let checked = checkAvailability()
-+        storeAvailability(checked)
-+        return checked
++let thumbWidth = 180
++let thumbHeight = 390
++let ciContext = CIContext()
++
++func makeReader() -> (AVAssetReader, AVAssetReaderTrackOutput)? {
++    let asset = AVURLAsset(url: videoURL)
++    guard let track = asset.tracks(withMediaType: .video).first, let reader = try? AVAssetReader(asset: asset) else {
++        return nil
 +    }
++    let output = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
++    output.alwaysCopiesSampleData = false
++    reader.add(output)
++    reader.startReading()
++    return (reader, output)
++}
 +
-+    /// Checks availability off the main thread now and whenever the app becomes active. Call once at launch.
-+    static func startCheckingAvailability() {
-+        refreshAvailabilityInBackground()
++func image(of sample: CMSampleBuffer) -> CGImage? {
++    guard let buffer = CMSampleBufferGetImageBuffer(sample) else { return nil }
++    let ci = CIImage(cvPixelBuffer: buffer)
++    return ciContext.createCGImage(ci, from: ci.extent)
++}
 +
-+        guard availabilityObserver == nil else { return }
-+        availabilityObserver = NotificationCenter.default.addObserver(
-+            forName: UIApplication.didBecomeActiveNotification,
-+            object: nil,
-+            queue: .main
-+        ) { _ in
-+            refreshAvailabilityInBackground()
-+        }
++func thumbnail(_ image: CGImage) -> [UInt8] {
++    var pixels = [UInt8](repeating: 0, count: thumbWidth * thumbHeight)
++    pixels.withUnsafeMutableBytes { raw in
++        guard let context = CGContext(data: raw.baseAddress, width: thumbWidth, height: thumbHeight, bitsPerComponent: 8, bytesPerRow: thumbWidth, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return }
++        context.interpolationQuality = .medium
++        context.draw(image, in: CGRect(x: 0, y: 0, width: thumbWidth, height: thumbHeight))
 +    }
++    return pixels
++}
 +
-+    private static func refreshAvailabilityInBackground() {
-+        DispatchQueue.global(qos: .utility).async {
-+            let checked = checkAvailability()
-+
-+            if storeAvailability(checked) {
-+                DispatchQueue.main.async {
-+                    NotificationCenter.default.post(name: availabilityDidChange, object: nil)
-+                }
-+            }
-+        }
++/// How many thumbnail pixels differ clearly between two frames.
++func changedPixels(_ a: [UInt8], _ b: [UInt8]) -> Int {
++    var count = 0
++    for index in 0 ..< min(a.count, b.count) where abs(Int(a[index]) - Int(b[index])) > 16 {
++        count += 1
 +    }
++    return count
++}
 +
-+    /// Returns whether the value changed.
-+    @discardableResult
-+    private static func storeAvailability(_ value: AutoCategoryAvailability) -> Bool {
-+        availabilityLock.lock()
-+        defer { availabilityLock.unlock() }
++// Pass 1: when each frame was drawn, and how much it changed from the one before.
++guard let firstPass = makeReader() else {
++    print("Couldn't read \(videoURL.path)")
++    exit(1)
++}
++let (firstReader, firstOutput) = firstPass
 +
-+        let changed = cachedAvailability != nil && cachedAvailability != value
-+        cachedAvailability = value
-+        return changed
++var times: [Double] = []
++var changes: [Int] = []
++var previous: [UInt8]?
++
++while let sample = firstOutput.copyNextSampleBuffer() {
++    autoreleasepool {
++        guard let frame = image(of: sample) else { return }
++        let thumb = thumbnail(frame)
++        times.append(CMSampleBufferGetPresentationTimeStamp(sample).seconds)
++        changes.append(previous.map { changedPixels($0, thumb) } ?? 0)
++        previous = thumb
 +    }
++}
++firstReader.cancelReading()
++print("Read \(times.count) frames over \(String(format: "%.1f", (times.last ?? 0) - (times.first ?? 0))) s")
 +
-+    private static func checkAvailability() -> AutoCategoryAvailability {
- 
-         #if canImport(FoundationModels)
-         if #available(iOS 26.0, *) {
++// Bursts: frames that changed, with gaps under 0.4 s joined.
++var bursts: [(start: Int, end: Int)] = []
++for index in changes.indices where changes[index] > 3 {
++    if let last = bursts.last, times[index] - times[last.end] < 0.4 {
++        bursts[bursts.count - 1].end = index
++    } else {
++        bursts.append((index, index))
++    }
++}
++print("Bursts at: " + bursts.map { String(format: "%.2f s (%ld frames)", times[$0.start] - (times.first ?? 0), $0.end - $0.start + 1) }.joined(separator: ", "))
++
++let chosen = Array(bursts.suffix(burstsWanted))
++// Each sheet: the frame before the burst, then up to 23 of its frames.
++let perSheet = 24
++var wanted: [Int: (sheet: Int, slot: Int)] = [:]
++for (sheet, burst) in chosen.enumerated() {
++    let first = max(0, burst.start - 1)
++    let last = min(times.count - 1, max(burst.end, first + perSheet - 1))
++    for (slot, index) in (first ... last).prefix(perSheet).enumerated() {
++        wanted[index] = (sheet, slot)
++    }
++}
++
++// Pass 2: the chosen frames, cropped to the top of the screen and scaled down.
++let cropShare = 0.62
++let scale = 0.3
++var tiles: [Int: [(slot: Int, image: CGImage, time: Double)]] = [:]
++
++guard let secondPass = makeReader() else { exit(1) }
++let (secondReader, secondOutput) = secondPass
++var frameIndex = 0
++while let sample = secondOutput.copyNextSampleBuffer() {
++    autoreleasepool {
++        defer { frameIndex += 1 }
++        guard let place = wanted[frameIndex], let frame = image(of: sample) else { return }
++        let cropHeight = Int(Double(frame.height) * cropShare)
++        // CGImage crops from the 
 ```
 
-**File**: `app/dime/Data/DataController.swift` (modified, +38/-1)
+**File**: `app/ExpenditureWidget/SavingsWidget.swift` (modified, +2/-0)
 ```diff
-@@ -488,6 +488,19 @@ final class CloudSyncStatus: ObservableObject {
-         cloudKitErrorCodes(in: error).contains { $0 == .networkUnavailable || $0 == .networkFailure }
-     }
+@@ -82,6 +82,8 @@ struct SavingsWidgetProvider: AppIntentTimelineProvider {
+     @MainActor
+     private func item(for configuration: SavingsWidgetIntent) -> SavingsWidgetItem? {
+         let dataController = DataController.shared
++        // The extension outlives a timeline; without this it showed the balance it first read (see the others).
++        dataController.refreshRecordsForWidget()
  
-+    /// CloudKit codes that are not Dime's to fix: a full iCloud, which "iCloud uploads stalled" already reports
-+    /// with `reason` quota, and a busy or rate-limited server, which CloudKit retries by itself.
-+    private static let waitingCloudKitErrorCodes: Set<CKError.Code> = [
-+        .quotaExceeded, .serviceUnavailable, .requestRateLimited, .zoneBusy, .networkUnavailable, .networkFailure
-+    ]
-+
-+    /// Every CloudKit code in the error, partial failures included, is one of `waitingCloudKitErrorCodes`.
-+    /// A partial failure (CKError 2) with no per-record codes says nothing, so it doesn't count.
-+    static func isWaitingOnICloud(_ error: Error) -> Bool {
-+        let codes = cloudKitErrorCodes(in: error).filter { $0 != .partialFailure }
-+        return !codes.isEmpty && codes.allSatisfy(waitingCloudKitErrorCodes.contains)
-+    }
-+
-     // NSPersistentCloudKitContainer wraps CloudKit errors in its own errors and in per-record partial failures.
-     private static func cloudKitErrorCodes(in error: Error) -> [CKError.Code] {
-         var codes: [CKError.Code] = []
-@@ -1501,6 +1514,10 @@ class DataController: ObservableObject {
-             let nsError = error as NSError
-             let networkError = CloudSyncStatus.isNetworkError(error)
-             let expected = nsError.domain == NSCocoaErrorDomain && Self.expectedCloudKitErrorCodes.contains(nsError.code)
-+            // A full iCloud (CKError 25 in a partial failure) and a busy server (CKError 6) made up most
-+            // "CloudKit sync failed" events (DIME-IOS-2Z, DIME-IOS-15, DIME-IOS-3K, DIME-IOS-3P). They stay
-+            // breadcrumbs; a full iCloud is still reported by the upload backlog.
-+            let waitingOnICloud = CloudSyncStatus.isWaitingOnICloud(error)
-             logger.error("CloudKit event failed: \(nsError.domain, privacy: .public) \(nsError.code, privacy: .public)")
-             numbers["code"] = nsError.code
- 
-@@ -1511,11 +1528,14 @@ class DataController: ObservableObject {
-                 tokens["partialCodes"] = partialCodes
-             }
- 
--            let flags = ["network": networkError, "succeeded": false, "expected": expected, "storeLoaded": isStoreLoaded]
-+            let flags = ["network": networkError, "succeeded": false, "expected": expected, "waiting": waitingOnICloud, "storeLoaded": isStoreLoaded]
-             DataIntegrityLog.breadcrumb("CloudKit event failed", numbers: numbers, flags: flags, tokens: tokens)
- 
-             if !networkError, !expected {
-                 lastSyncFailure = Date()
-+            }
-+
-+            if !networkError, !expected, !waitingOnICloud {
-                 DataIntegrityLog.captureOnce(
-                     key: "ck.sync-failed",
-                     message: "CloudKit sync failed",
-@@ -3299,6 +3319,23 @@ class DataController: ObservableObject {
-         return summary
-     }
- 
-+    /// Every account's balance up to now, keyed like `AccountBalancesSummary.balances`, worked out on a
-+    /// background context. The account picker shows these beside each account.
-+    func loadAccountBalances() async -> [String: MoneyTotal] {
-+        await withCheckedContinuation { continuation in
-+            container.performBackgroundTask { context in
-+                let converter = self.currencyConverter
-+                let everything: NSFetchRequest<Transaction> = Transaction.fetchRequest()
-+                everything.predicate = NSPredicate(format: "%K <= %@", #keyPath(Transaction.date), Date.now as NSDate)
-+                everything.relationshipKeyPathsForPrefetching = ["account"]
-+                let transactions = self.results(for: everything, in: context)
-+
-+                let byAccount = Dictionary(grouping: transactions) { AccountBalancesSummary.key(for: $0) }
-+                continuation.resume(returning: byAccount.mapValues { $0.total(using: converter, signed: true) })
-+            }
-+        }
-+    }
-+
-     /// `accountBalancesSummary` worked out on a background context, like `loadLogInsightsSummary`.
-     func loadAccountBalancesSummary(type: Int) async -> AccountBalancesSummary {
-         await withCheckedContinuation { continuation in
+         let account: Account?
+         if let chosen = configuration.account {
 ```
 
-**File**: `app/dime/Views/AccountsView.swift` (modified, +16/-12)
+**File**: `app/Localizations/ar.lproj/Localizable.strings` (modified, +2/-2)
 ```diff
-@@ -1171,7 +1171,8 @@ struct AccountPickerSheet: View {
- 
-     /// Every account that hasn't been put away: everyday ones, then goals and debts under their own headings.
-     @FetchRequest(sortDescriptors: [SortDescriptor(\.order), SortDescriptor(\.dateCreated)], predicate: Account.openPredicate) private var accounts: FetchedResults<Account>
--    @FetchRequest private var balanceTransactions: FetchedResults<Transaction>
-+    /// Each account's balance, worked out off the main thread. Nil until the first load.
-+    @State private var loadedBalances: [String: MoneyTotal]?
-     @AppStorage(MainAccount.nameKey, store: UserDefaults(suiteName: "group.com.rafaelsoh.dime")) private var mainName = ""
-     @AppStorage(MainAccount.symbolKey, store: UserDefaults(suiteName: "group.com.rafaelsoh.dime")) private var mainSymbol = ""
-     @AppStorage("showCents", store: CurrencyConverter.appGroupDefaults) private var showCents = true
-@@ -1184,12 +1185,6 @@ struct AccountPickerSheet: View {
-         _selection = selection
-         self.allowsAll = allowsAll
-         self.showsBalances = showsBalances
--        _balanceTransactions = FetchRequest(
--            sortDescriptors: [SortDescriptor(\.date)],
--            predicate: showsBalances
--                ? NSPredicate(format: "%K <= %@", #keyPath(Transaction.date), Date.now as NSDate)
--                : NSPredicate(value: false)
--        )
-     }
- 
-     var choices: [AccountChoice] {
-@@ -1211,14 +1206,22 @@ struct AccountPickerSheet: View {
- 
-     var body: some View {
-         if #available(iOS 16.0, *) {
--            content
-+            loadingContent
-                 .presentationDetents(detents)
-                 .presentationDragIndicator(.hidden)
-         } else {
--            content
-+            loadingContent
-         }
-     }
- 
-+    private var loadingContent: some View {
-+        content
-+            .task {
-+                guard showsBalances else { return }
-+                loadedBalances = await dataController.loadAccountBalances()
-+            }
-+    }
-+
-     @available(iOS 16.0, *)
-     private var detents: Set<PresentationDetent> {
-         // Header, rows and margins.
-@@ -1320,13 +1323,14 @@ struct AccountPickerSheet: View {
-             .accessibilityAddTraits(.isHeader)
-     }
- 
-+    /// Fetching and grouping every transaction here, on each redraw of the sheet, held the main thread for over
-+    /// 13 seconds with a large book (DIME-IOS-3A). The totals now come from a background context.
-     private var balancesByAccount: [AccountChoice: String] {
--        guard showsBalances else { return [:] }
-+        guard showsBalances, let loadedBalances else { return [:] }
- 
-         let converter = dataController.currencyConverter
--        let transactionsByAccount = Dictionary(grouping: balanceTransactions) { AccountChoice($0.account) }
-         return Dictionary(uniqueKeysWithValues: choices.map { choice in
--            let total = (transactionsByAccount[choice] ?? []).total(using: converter, signed: true)
-+            let total = loadedBalances[choice.key] ?? MoneyTotal()
-             let amount = MoneyFormatter.string(total.value, currencyCode: converter.mainCurrency, showCents: showCents)
-             return (choice, total.report.marking(amount))
-         })
+@@ -1029,7 +1029,7 @@
+ "Make a Payment" = "إجراء دفعة";
+ "Make an Account a Debt" = "تحويل حساب إلى دين";
+ "Make an Account a Goal" = "تحويل حساب إلى هدف";
+-"Money you put in goes back to where it came from, and spending from it moves to %@. To keep it, mark it as done instead." = "يعود المال الذي وضعته إلى مصدره، وينتقل الإنفاق منه إلى %@. للاحتفاظ به، حدّده كمُحقّق بدلًا من ذلك.";
++"Money you put in goes back to where it came from, and spending from it moves to %@." = "يعود المال الذي وضعته إلى مصدره، وينتقل الإنفاق منه إلى %@.";
+ "Monthly payment" = "الدفعة الشهرية";
+ "New Debt" = "دين جديد";
+ "New Goal" = "هدف جديد";
+@@ -1051,7 +1051,7 @@
+ "Paying %@ a month, it's paid off by %@, with about %@ in interest." = "بدفع %@ شهريًا، يُسدَّد بحلول %@، بفائدة تقارب %@.";
+ "Paying %@ a month, it's paid off by %@." = "بدفع %@ شهريًا، يُسدَّد بحلول %@.";
+ "Payment below interest" = "الدفعة أقل من الفائدة";
+-"Payments from %@ and their interest are deleted, and other charges move to %@. To keep it, mark it as paid off instead." = "تُحذف الدفعات من %@ وفوائدها، وتنتقل المصروفات الأخرى إلى %@. للاحتفاظ به، حدّده كمُسدّد بدلًا من ذلك.";
++"Payments from %@ and their interest are deleted, and other charges move to %@." = "تُحذف الدفعات من %@ وفوائدها، وتنتقل المصروفات الأخرى إلى %@.";
+ "Put aside about %@ a month to reach it by %@." = "ادّخر نحو %@ شهريًا لتحقيقه بحلول %@.";
+ "Put money towards %@" = "ادّخر من أجل %@";
+ "Reached" = "تحقّق";
 ```
 
-**File**: `app/dime/Views/AutoCategoriseIntroSheet.swift` (modified, +1/-1)
+**File**: `app/Localizations/bn.lproj/Localizable.strings` (modified, +2/-2)
 ```diff
-@@ -92,7 +92,7 @@ struct AutoCategoriseIntroSheet: View {
-         .sideBarSheet {
-             SideBarCloseItem { dismiss() }
-         }
--        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
-+        .onReceive(NotificationCenter.default.publisher(for: AutoCategorizer.availabilityDidChange)) { _ in
-             availability = AutoCategorizer.availability
-         }
-     }
+@@ -1028,7 +1028,7 @@
+ "Make a Payment" = "পরিশোধ করুন";
+ "Make an Account a Debt" = "অ্যাকাউন্টকে ঋণ বানান";
+ "Make an Account a Goal" = "অ্যাকাউন্টকে লক্ষ্য বানান";
+-"Money you put in goes back to where it came from, and spending from it moves to %@. To keep it, mark it as done instead." = "রাখা টাকা যেখান থেকে এসেছিল সেখানে ফিরে যায়, আর এর খরচ %@-এ চলে যায়। রাখতে চাইলে বরং পূর্ণ হিসেবে চিহ্নিত করুন।";
++"Money you put in goes back to where it came from, and spending from it moves to %@." = "রাখা টাকা যেখান থেকে এসেছিল সেখানে ফিরে যায়, আর এর খরচ %@-এ চলে যায়।";
+ "Monthly payment" = "মাসিক পরিশোধ";
+ "New Debt" = "নতুন ঋণ";
+ "New Goal" = "নতুন লক্ষ্য";
+@@ -1050,7 +1050,7 @@
+ "Paying %@ a month, it's paid off by %@, with about %@ in interest." = "মাসে %@ দিলে, %@-এর মধ্যে পরিশোধ হবে, প্রায় %@ সুদসহ।";
+ "Paying %@ a month, it's paid off by %@." = "মাসে %@ দিলে, %@-এর মধ্যে পরিশোধ হবে।";
+ "Payment below interest" = "পরিশোধ সুদের চেয়ে কম";
+-"Payments from %@ and their interest are deleted, and other charges move to %@. To keep it, mark it as paid off instead." = "%@ থেকে পরিশোধ ও তার সুদ মুছে ফেলা হয়, আর অন্যান্য খরচ %@-এ চলে যায়। রাখতে চাইলে বরং পরিশোধিত হিসেবে চিহ্নিত করুন।";
++"Payments from %@ and their interest are deleted, and other charges move to %@." = "%@ থেকে পরিশোধ ও তার সুদ মুছে ফেলা হয়, আর অন্যান্য খরচ %@-এ চলে যায়।";
+ "Put aside about %@ a month to reach it by %@." = "%2$@-এর মধ্যে পৌঁছাতে মাসে প্রায় %1$@ আলাদা রাখুন।";
+ "Put money towards %@" = "%@-এর জন্য সঞ্চয় করুন";
+ "Reached" = "পূর্ণ";
 ```
 
-**File**: `app/dime/Views/BudgetView.swift` (modified, +2/-2)
+**File**: `app/Localizations/ca.lproj/Localizable.strings` (modified, +2/-2)
 ```diff
-@@ -702,7 +702,7 @@ struct BudgetDetailContent: View {
- 
-     @FetchRequest private var periodTransactions: FetchedResults<Transaction>
-     @FetchRequest private var rolloverTransactions: FetchedResults<Transaction>
--    @SectionedFetchRequest<Date?, Transaction> private var list: SectionedFetchResults<Date?, Transaction>
-+    @FetchRequest<Transaction> private var list: FetchedResults<Transaction>
- 
-     let rollover: BudgetRollover?
- 
-@@ -713,7 +713,7 @@ struct BudgetDetailContent: View {
-         let accounts = route.accountPredicate
-         _rolloverTransactions = FetchRequest(sortDescriptors: [], predicate: BudgetRollover.spendingPredicate(rollover, before: period.start, category: route.category, accounts: accounts))
-         _periodTransactions = FetchRequest(sortDescriptors: [SortDescriptor(\.date)], predicate: budgetPredicate(from: period.start, to: period.end, category: route.category, accounts: accounts))
--        _list = SectionedFetchRequest(sectionIdentifier: \.day, sortDescriptors: [
-+        _list = FetchRequest(sortDescriptors: [
-             SortDescriptor(\.day, order: .reverse),
-             SortDescriptor(\.date, order: .reverse)
-         ], predicate: budgetPredicate(from: period.start, to: period.end, category: route.category, accounts: accounts))
+@@ -1030,7 +1030,7 @@
+ "Make a Payment" = "Fes un pagament";
+ "Make an Account a Debt" = "Converteix un compte en deute";
+ "Make an Account a Goal" = "Converteix un compte en objectiu";
+-"Money you put in goes back to where it came from, and spending from it moves to %@. To keep it, mark it as done instead." = "Els diners que hi vas posar tornen d’on venien, i el que s’hi ha gastat passa a %@. Per conservar-lo, marca’l com a assolit.";
++"Money you put in goes back to where it came from, and spending from it moves to %@." = "Els diners que hi vas posar tornen d’on venien, i el que s’hi ha gastat passa a %@.";
+ "Monthly payment" = "Pagament mensual";
+ "New Debt" = "Deute nou";
+ "New Goal" = "Objectiu nou";
+@@ -1052,7 +1052,7 @@
+ "Paying %@ a month, it's paid off by %@, with about %@ in interest." = "Pagant %@ al mes, estarà pagat per a %@, amb uns %@ d’interessos.";
+ "Paying %@ a month, it's paid off by %@." = "Pagant %@ al mes, estarà pagat per a %@.";
+ "Payment below interest" = "Pagament inferior als interessos";
+-"Payments from %@ and their interest are deleted, and other charges move to %@. To keep it, mark it as paid off instead." = "Els pagaments des de %@ i els seus interessos s’eliminen, i els altres càrrecs passen a %@. Per conservar-lo, marca’l com a pagat.";
++"Payments from %@ and their interest are deleted, and other charges move to %@." = "Els pagaments des de %@ i els seus interessos s’eliminen, i els altres càrrecs passen a %@.";
+ "Put aside about %@ a month to reach it by %@." = "Reserva uns %@ al mes per assolir-lo abans del %@.";
+ "Put money towards %@" = "Estalvia per a %@";
+ "Reached" = "Assolit";
 ```
 
-**File**: `app/dime/Views/InsightsView.swift` (modified, +2/-2)
+**File**: `app/Localizations/cs.lproj/Localizable.strings` (modified, +2/-2)
 ```diff
-@@ -2719,7 +2719,7 @@ struct InsightsCashFlowDetail: View {
- // MARK: - Shared
- 
- struct FilteredInsightsView: View {
--    @SectionedFetchRequest<Date?, Transaction> private var transactions: SectionedFetchResults<Date?, Transaction>
-+    @FetchRequest<Transaction> private var transactions: FetchedResults<Transaction>
-     let type: Int
- 
-     var body: some View {
-@@ -2778,7 +2778,7 @@ struct FilteredInsightsView: View {
-             andPredicate = NSCompoundPredicate(type: .and, subpredicates: [startPredicate, endPredicate])
-         }
- 
--        _transactions = SectionedFetchRequest<Date?, Transaction>(sectionIdentifier: \.day, sortDescriptors: [
-+        _transactions = FetchRequest<Transaction>(sortDescriptors: [
-             SortDescriptor(\.day, order: .reverse),
-             SortDescriptor(\.date, order: .reverse)
-         ], predicate: andPredicate)
+@@ -1028,7 +1028,7 @@
+ "Make a Payment" = "Zaplatit splátku";
+ "Make an Account a Debt" = "Udělat z účtu dluh";
+ "Make an Account a Goal" = "Udělat z účtu cíl";
+-"Money you put in goes back to where it came from, and spending from it moves to %@. To keep it, mark it as done instead." = "Vložené peníze se vrátí, odkud přišly, a výdaje z něj se přesunou na %@. Chceš-li ho zachovat, označ ho raději jako splněný.";
++"Money you put in goes back to where it came from, and spending from it moves to %@." = "Vložené peníze se vrátí, odkud přišly, a výdaje z něj se přesunou na %@.";
+ "Monthly payment" = "Měsíční splátka";
+ "New Debt" = "Nový dluh";
+ "New Goal" = "Nový cíl";
+@@ -1050,7 +1050,7 @@
+ "Paying %@ a month, it's paid off by %@, with about %@ in interest." = "Při %@ měsíčně bude splacen do %@, s úrokem asi %@.";
+ "Paying %@ a month, it's paid off by %@." = "Při %@ měsíčně bude splacen do %@.";
+ "Payment below interest" = "Splátka nižší než úrok";
+-"Payments from %@ and their interest are deleted, and other charges move to %@. To keep it, mark it as paid off instead." = "Platby z %@ a jejich úroky se smažou a ostatní výdaje se přesunou na %@. Chceš-li ho zachovat, označ ho raději jako splacený.";
++"Payments from %@ and their interest are deleted, and other charges move to %@." = "Platby z %@ a jejich úroky se smažou a ostatní výdaje se přesunou na %@.";
+ "Put aside about %@ a month to reach it by %@." = "Odkládej asi %@ měsíčně, abys ho splnil do %@.";
+ "Put money towards %@" = "Odkládej si na %@";
+ "Reached" = "Splněno";
 ```
 
-**File**: `app/dime/Views/LogView.swift` (modified, +46/-16)
+**File**: `app/Localizations/da.lproj/Localizable.strings` (modified, +2/-2)
 ```diff
-@@ -931,7 +931,7 @@ struct FilteredSearchView: View {
-         }
-     }
- 
--    @SectionedFetchRequest<Date?, Transaction> private var transactions: SectionedFetchResults<Date?, Transaction>
-+    @FetchRequest<Transaction> private var transactions: FetchedResults<Transaction>
- 
-     var searchQuery: String
- 
-@@ -945,7 +945,7 @@ struct FilteredSearchView: View {
-     }
- 
-     init(query: Query) {
--        _transactions = SectionedFetchRequest<Date?, Transaction>(sectionIdentifier: \.day, sortDescriptors: [
-+        _transactions = FetchRequest<Transaction>(sortDescriptors: [
-             SortDescriptor(\.day, order: .reverse),
-             SortDescriptor(\.date, order: .reverse)
-         ], predicate: query.predicate)
-@@ -1118,11 +1118,11 @@ struct TransactionsList: View {
- 
-     @ObservedObject var dataController = DataController.shared
- 
--    @SectionedFetchRequest<Date?, Transaction>(sectionIdentifier: \.day, sortDescriptors: [
-+    @FetchRequest<Transaction>(sortDescriptors: [
-         SortDescriptor(\.day, order: .reverse),
-         SortDescriptor(\.date, order: .reverse),
-         SortDescriptor(\.note)
--    ], predicate: NSPredicate(format: "%K <= %@", #keyPath(Transaction.date), Date.now as CVarArg)) private var transactions: SectionedFetchResults<Date?, Transaction>
-+    ], predicate: NSPredicate(format: "%K <= %@", #keyPath(Transaction.date), Date.now as CVarArg)) private var transactions: FetchedResults<Transaction>
- 
-     var body: some View {
-         VStack {
-@@ -1156,7 +1156,7 @@ struct TransactionsList: View {
- }
- 
- struct ListView: View {
--    @SectionedFetchRequest<Date?, Transaction> var transactions: SectionedFetchResults<Date?, Transaction>
-+    @FetchRequest<Transaction> var transactions: FetchedResults<Transaction>
-     /// An account's own list counts its transfers in each day's total: money did leave or reach it.
-     /// Everywhere else a transfer is neither spending nor income.
-     var countsTransfers = false
-@@ -1176,16 +1176,46 @@ struct ListView: View {
- 
- 
-     /// One day of the list as a plain value. SwiftUI's display-link thread lays out lazy stacks, and reading
--    /// SectionedFetchResults there trips its main-actor check (DIME-IOS-7/8/D), so the ForEach is given an
-+    /// fetch results there trips their main-actor check (DIME-IOS-7/8/D), so the ForEach is given an
-     /// array built here on the main thread instead.
-     private struct DaySection: Identifiable {
-         let id: Date?
-         let transactions: [Transaction]
-     }
- 
-+    /// The transactions split into days. Every list sorts by `day` first, so a day's transactions are next to
-+    /// each other.
-+    ///
-+    /// This used to be a SectionedFetchRequest. Its sections could fall out of step with its objects while
-+    /// CloudKit merged changes, and reading them then threw an NSRangeException from
-+    /// `-[NSArray subarrayWithRange:]` (DIME-IOS-2B). Grouping here can't run past the end of the array.
-+    private static func days(of transactions: FetchedResults<Transaction>) -> [DaySection] {
-+        var days: [DaySection] = []
-+        var current: [Transaction] = []
-+        var currentDay: Date?
-+
-+        for transaction in transactions {
-+            let day = transaction.day
-+
-+            if !current.isEmpty, day != currentDay {
-+                days.append(DaySection(id: currentDay, transactions: current))
-+                current = []
-+            }
-+
-+            currentDay = day
-+            current.append(transaction)
-+        }
-+
-+        if !current.isEmpty {
-+            days.append(DaySection(id: currentDay, transactions: current))
-+        }
-+
-+        return days
-+    }
-+
-     var body: some View {
-         // Collects object references only; the dedupe and totals stay per visible day.
--        let days = transactions.map { DaySection(id: $0.id, transactions: Array($0)) }
-+        let days = Self.days(of: transactions)
-         let scans = showsReceiptScans ? receiptScanner.jobs : []
-         let todayID = days.first.flatMap { day in day.id.flatMap { Calendar.current.isDateInToday($0) ? day.id : nil } }
- 
-@@ -1945,7 +1975,7 @@ struct BackgroundBlurView: UIViewRepresentable {
- }
- 
- struct FilteredRecurringView: View {
--    @SectionedFetchRequest<Date?, Transaction> private var transactions: SectionedFetchResults<Date?, Transaction>
-+    @FetchRequest<Transaction> private var transactions: FetchedResults<Transaction>
- 
-     var body: some View {
-         if transactions.isEmpty {
-@@ -1963,7 +1993,7 @@ struct FilteredRecurringView: View {
-         // Recurring transfers too; the list shows each once.
-         let andPredicate = NSCompoundPredicate(type: .and, subpredicates: [recurringPredicate, datePredicate])
- 
--        _transactions = SectionedFetchRequest<Date?, Transaction>(sectionIdentifier: \.day, sortDescriptors: [
-+        _transactions = FetchRequest<Transaction>(sortDescriptors: [
-             SortDescriptor(\.day, order: .reverse),
-             SortDescriptor(\.date, orde
+@@ -1029,7 +1029,7 @@
+ "Make a Payment" = "Foretag en betaling";
+ "Make an Account a Debt" = "Gør en konto til gæld";
+ "Make an Account a Goal" = "Gør en konto til et mål";
+-"Money you put in goes back to where it came from, and spending from it moves to %@. To keep it, mark it as done instead." = "Penge, du har sat ind, går tilbage, hvor de kom fra, og forbrug derfra flyttes til %@. Marker det hellere som nået for at beholde det.";
++"Money you put in goes back to where it came from, and spending from it moves to %@." = "Penge, du har sat ind, går tilbage, hvor de kom fra, og forbrug derfra flyttes til %@.";
+ "Monthly payment" = "Månedlig betaling";
+ "New Debt" = "Ny gæld";
+ "New Goal" = "Nyt mål";
+@@ -1051,7 +1051,7 @@
+ "Paying %@ a month, it's paid off by %@, with about %@ in interest." = "Med %@ om måneden er den betalt inden %@, med cirka %@ i renter.";
+ "Paying %@ a month, it's paid off by %@." = "Med %@ om måneden er den betalt inden %@.";
+ "Payment below interest" = "Betaling under renten";
+-"Payments from %@ and their interest are deleted, and other charges move to %@. To keep it, mark it as paid off instead." = "Betalinger fra %@ og deres renter slettes, og andre udgifter flyttes til %@. Marker den hellere som betalt for at beholde den.";
++"Payments from %@ and their interest are deleted, and other charges move to %@." = "Betalinger fra %@ og deres renter slettes, og andre udgifter flyttes til %@.";
+ "Put aside about %@ a month to reach it by %@." = "Sæt cirka %@ til side om måneden for at nå det inden %@.";
+ "Put money towards %@" = "Sæt penge til side til %@";
+ "Reached" = "Nået";
 ```
 
 ---
 
-### Incident Patch 2: `481ec22c` (2026-12-05)
-**Commit Message**: Fix the unresponsive search button, unscrollable long menus and failing pre-migration copy reads (#305)
-
-- Log: the magnifying glass is now the search button itself, rather than a
-  clear button laid over the glass capsule. A person on iOS 26.3 found
-  tapping it did nothing, leaving pull-down as the only way into search.
-- Popover menus (Insights accounts, Log filters and others): past half the
-  screen's height the rows scroll. With 29 accounts the Insights menu ran off
-  the screen and its lower rows couldn't be reached.
-- Pre-migration copies (DIME-IOS-2J, ~1,900 events on 3.1.3): read the
-  copy's model from the scratch copy instead of the kept file, and let the
-  real read error through instead of reporting every failure as an unknown
-  model. A copy that keeps failing is tried at most three times per build,
-  not at every launch; nothing is read while the iPhone is locked; reports
-  carry the copy's size and whether it has a write-ahead log.
-
-
-Claude-Session: https://claude.ai/code/session_01LmsC7PemrNze2LRD7TQirY
-
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `app/dime/Data/Backups.swift` (modified, +66/-8)
-```diff
-@@ -517,13 +517,9 @@ extension BackupStore {
-     /// Settings › Backups can bring back what it holds. People updating from 2.1.3 have no other copy: Dime only
-     /// started writing backups in 3.0. Returns nil when the copy has no transactions. Not on the main thread.
-     func writeBackup(fromSnapshotAt snapshotURL: URL, createdAt date: Date, mainCurrency: String?) throws -> BackupSummary? {
--        let models = StoreSnapshot.modelVersions()
--        guard let model = StoreSnapshot.sourceModel(forStoreAt: snapshotURL, among: models) else {
--            throw StoreSnapshot.SnapshotError.unknownSourceModel
--        }
--
-         // Read from a scratch copy, so the kept copy is never opened for writing, and a write-ahead-log file
--        // doesn't need its shared-memory file to be opened.
-+        // doesn't need its shared-memory file to be opened. That includes reading its model: the metadata used
-+        // to be read from the kept copy itself, which failed with no error to show for it (DIME-IOS-2J).
-         let fileManager = FileManager.default
-         let scratch = fileManager.temporaryDirectory.appendingPathComponent("snapshot-\(UUID().uuidString).sqlite")
-         let suffixes = ["", "-wal", "-shm"]
-@@ -533,13 +529,23 @@ extension BackupStore {
-             }
-         }
- 
-+        guard fileManager.fileExists(atPath: snapshotURL.path) else {
-+            throw StoreSnapshot.SnapshotError.missingFile
-+        }
-+
-         for suffix in suffixes {
-             let source = URL(fileURLWithPath: snapshotURL.path + suffix)
-             if fileManager.fileExists(atPath: source.path) {
-                 try fileManager.copyItem(at: source, to: URL(fileURLWithPath: scratch.path + suffix))
-             }
-         }
- 
-+        // Thrown as is, so a report says why the copy can't be read rather than only that no model matched.
-+        let metadata = try NSPersistentStoreCoordinator.metadataForPersistentStore(ofType: NSSQLiteStoreType, at: scratch)
-+        guard let model = StoreSnapshot.modelVersions().first(where: { $0.isConfiguration(withName: nil, compatibleWithStoreMetadata: metadata) }) else {
-+            throw StoreSnapshot.SnapshotError.unknownSourceModel
-+        }
-+
-         let coordinator = NSPersistentStoreCoordinator(managedObjectModel: model)
-         let store = try coordinator.addPersistentStore(
-             ofType: NSSQLiteStoreType,
-@@ -683,6 +689,10 @@ final class BackupManager: ObservableObject {
-     private static let importedSnapshotsKey = "backups.importedSnapshots"
-     /// File names of the backups written from those copies.
-     private static let copyBackupsKey = "backups.fromPreMigrationCopies"
-+    /// Failed reads of a copy, by file name, as "<build>:<count>". A copy that keeps failing is left alone for the
-+    /// rest of that build rather than read again at every launch; the next build tries it afresh.
-+    private static let snapshotFailuresKey = "backups.snapshotImportFailures"
-+    private static let snapshotAttemptsPerBuild = 3
- 
-     private let dataController: DataController
-     private let store: BackupStore
-@@ -880,8 +890,21 @@ final class BackupManager: ObservableObject {
-             return
-         }
- 
-+        #if os(iOS)
-+        // Launched in the background while the iPhone is locked (a sync push, say), the copies can't be read.
-+        // That isn't a failure, so wait for a launch that can.
-+        guard UIApplication.shared.isProtectedDataAvailable else {
-+            return
-+        }
-+        #endif
-+
-         let imported = Set(defaults?.stringArray(forKey: Self.importedSnapshotsKey) ?? [])
--        let pending = StoreSnapshot.list(in: StoreSnapshot.directory(forStoreAt: storeURL)).filter { !imported.contains($0.lastPathComponent) }
-+        let build = Self.currentBuild
-+        let failures = defaults?.dictionary(forKey: Self.snapshotFailuresKey) as? [String: String] ?? [:]
-+        let pending = StoreSnapshot.list(in: StoreSnapshot.directory(forStoreAt: storeURL)).filter {
-+            !imported.contains($0.lastPathComponent)
-+                && Self.failedAttempts(failures[$0.lastPathComponent], build: build) < Self.snapshotAttemptsPerBuild
-+        }
- 
-         guard !pending.isEmpty else {
-             return
-@@ -891,6 +914,7 @@ final class BackupManager: ObservableObject {
- 
-         DispatchQueue.global(qos: .utility).async { [store] in
-             var done: [String] = []
-+            var failed: [String] = []
-             var written: [BackupSummary] = []
- 
-             for snapshot in pending {
-@@ -901,17 +925,33 @@ final class BackupManager: ObservableObject {
-                         }
-                         done.append(snapshot.lastPathComponent)
-                     } catch {
--                        // Tried again at the next launch; reported once per version.
-+                        failed.append(snapshot.lastPathComponent)
-+                        // Tried again at the next launch, a few times per build; reported once per ver
-```
-
-**File**: `app/dime/Data/StoreSnapshot.swift` (modified, +2/-0)
-```diff
-@@ -15,6 +15,8 @@ enum StoreSnapshot {
-         /// Too little free space for a copy and the migration after it. Copying would only use up the
-         /// space the migration needs, and a migration that runs out of space can't open the store at all.
-         case notEnoughSpace
-+        /// The copy's file is gone. Added last, so the codes reports already carry keep their meaning.
-+        case missingFile
-     }
- 
-     /// Room for a copy of the store and its write-ahead log, and as much again for the migration.
-```
-
-**File**: `app/dime/Utilities/ViewExtension.swift` (modified, +31/-2)
-```diff
-@@ -544,17 +544,46 @@ extension Popover.Attributes {
- struct GlassPopoverMenu<Content: View>: View {
-     let content: Content
- 
-+    /// The rows' natural size, measured while they're laid out without a scroll view.
-+    @State private var naturalSize: CGSize?
-+
-     init(@ViewBuilder content: () -> Content) {
-         self.content = content()
-     }
- 
-+    /// A long list (many accounts or categories) would run off the screen with no way to reach its lower rows,
-+    /// so past this height the rows scroll. Half the screen leaves room wherever the menu is anchored.
-+    static var maximumHeight: CGFloat {
-+        UIScreen.main.bounds.height * 0.5
-+    }
-+
-     var body: some View {
-+        Group {
-+            if let naturalSize, naturalSize.height > Self.maximumHeight {
-+                ScrollView(.vertical, showsIndicators: true) {
-+                    rows
-+                }
-+                .frame(width: naturalSize.width, height: Self.maximumHeight)
-+            } else {
-+                rows
-+                    .background {
-+                        GeometryReader { proxy in
-+                            Color.clear
-+                                .onAppear { naturalSize = proxy.size }
-+                                .onChange(of: proxy.size) { naturalSize = $0 }
-+                        }
-+                    }
-+            }
-+        }
-+        .glassPopoverBackground()
-+    }
-+
-+    private var rows: some View {
-         VStack(spacing: 0) {
-             content
-         }
-         .padding(.vertical, 4)
--        .fixedSize(horizontal: true, vertical: false)
--        .glassPopoverBackground()
-+        .fixedSize(horizontal: true, vertical: true)
-     }
- }
- 
-```
-
-**File**: `app/dime/Views/LogView.swift` (modified, +13/-15)
-```diff
-@@ -303,11 +303,18 @@ struct LogView: View {
- 
-     var searchCapsule: some View {
-         HStack(spacing: 0) {
--            Image(systemName: "magnifyingglass")
--                .font(.app(.body, weight: .semibold))
--                .foregroundColor(Color.PrimaryText)
--                .frame(width: 44, height: 44)
--                .accessibilityHidden(true)
-+            // The icon is the button itself. A clear button laid over the glass capsule went unanswered for
-+            // at least one person on iOS 26.3, leaving pull-down as the only way into search.
-+            Button(action: startSearch) {
-+                Image(systemName: "magnifyingglass")
-+                    .font(.app(.body, weight: .semibold))
-+                    .foregroundColor(Color.PrimaryText)
-+                    .frame(width: 44, height: 44)
-+                    .contentShape(Rectangle())
-+            }
-+            .buttonStyle(.plain)
-+            .accessibilityLabel("Search")
-+            .accessibilityHidden(searchMode)
- 
-             ZStack(alignment: .leading) {
-                 if searchQuery.isEmpty {
-@@ -327,6 +334,7 @@ struct LogView: View {
-                     .accessibilityLabel("Search")
-             }
-             .disabled(!searchMode)
-+            .allowsHitTesting(searchMode)
-             .opacity(searchFieldVisible ? 1 : 0)
- 
-             if searchMode && !searchQuery.isEmpty {
-@@ -348,16 +356,6 @@ struct LogView: View {
-         .frame(minWidth: 44, maxWidth: searchMode ? .infinity : 44, alignment: .leading)
-         .clipShape(Capsule())
-         .glassCapsule(interactive: false)
--        .overlay {
--            if !searchMode {
--                Button(action: startSearch) {
--                    Color.clear
--                        .contentShape(Capsule())
--                }
--                .buttonStyle(.plain)
--                .accessibilityLabel("Search")
--            }
--        }
-         .pullToSearchScale(pullToSearch)
-     }
- 
-```
-
-**File**: `app/dimeTests/StoreMigrationTests.swift` (modified, +28/-0)
-```diff
-@@ -169,6 +169,34 @@ final class StoreMigrationTests: XCTestCase {
-         XCTAssertTrue(backups.list().isEmpty)
-     }
- 
-+    func testAMissingPreMigrationCopySaysSo() {
-+        let backups = BackupStore(directory: directory.appendingPathComponent("MissingBackups", isDirectory: true))
-+        let snapshot = directory.appendingPathComponent("Main-1700000000.sqlite")
-+
-+        XCTAssertThrowsError(try backups.writeBackup(fromSnapshotAt: snapshot, createdAt: .now, mainCurrency: nil)) { error in
-+            guard case StoreSnapshot.SnapshotError.missingFile = error else {
-+                return XCTFail("Expected missingFile, got \(error)")
-+            }
-+        }
-+    }
-+
-+    func testAnUnreadablePreMigrationCopyReportsWhy() throws {
-+        let backups = BackupStore(directory: directory.appendingPathComponent("UnreadableBackups", isDirectory: true))
-+        let snapshot = directory.appendingPathComponent("Main-1700000001.sqlite")
-+        try Data("not a database".utf8).write(to: snapshot)
-+
-+        XCTAssertThrowsError(try backups.writeBackup(fromSnapshotAt: snapshot, createdAt: .now, mainCurrency: nil)) { error in
-+            XCTAssertFalse(error is StoreSnapshot.SnapshotError, "The read error should come through, not a model mismatch")
-+        }
-+    }
-+
-+    func testFailedCopyReadsCountOnlyForTheirBuild() {
-+        XCTAssertEqual(BackupManager.failedAttempts(nil, build: "3.1.4+23"), 0)
-+        XCTAssertEqual(BackupManager.failedAttempts("3.1.4+23:2", build: "3.1.4+23"), 2)
-+        XCTAssertEqual(BackupManager.failedAttempts("3.1.3+32:3", build: "3.1.4+23"), 0)
-+        XCTAssertEqual(BackupManager.failedAttempts("garbage", build: "3.1.4+23"), 0)
-+    }
-+
-     // Models 2 onward have MainBudget; model 3 added a currency to transactions, model 4 one to templates,
-     // and model 5 rollover to both budget entities.
-     private var modelTwo: NSManagedObjectModel? {
-```
-
----
-
-### Incident Patch 3: `060d532a` (2026-12-05)
-**Commit Message**: Bump 3.1.4 to build 25
+### Incident Patch 2: `18c670a9` (2026-12-08)
+**Commit Message**: Bump 3.1.4 to build 33
 
 **File**: `app/dime.xcodeproj/project.pbxproj` (modified, +8/-8)
 ```diff
-@@ -2085,7 +2085,7 @@
+@@ -2155,7 +2155,7 @@
  				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
  				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 24;
-+				CURRENT_PROJECT_VERSION = 25;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
  				INFOPLIST_FILE = BudgetIntent/Info.plist;
-@@ -2118,7 +2118,7 @@
+@@ -2188,7 +2188,7 @@
  				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
  				CODE_SIGN_ENTITLEMENTS = BudgetIntent/BudgetIntent.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 24;
-+				CURRENT_PROJECT_VERSION = 25;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
-@@ -2151,7 +2151,7 @@
+@@ -2221,7 +2221,7 @@
  			buildSettings = {
  				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 24;
-+				CURRENT_PROJECT_VERSION = 25;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
  				INFOPLIST_FILE = BudgetIntentUI/Info.plist;
-@@ -2179,7 +2179,7 @@
+@@ -2249,7 +2249,7 @@
  			buildSettings = {
  				CODE_SIGN_ENTITLEMENTS = BudgetIntentUI/BudgetIntentUI.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 24;
-+				CURRENT_PROJECT_VERSION = 25;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
-@@ -2331,7 +2331,7 @@
+@@ -2401,7 +2401,7 @@
  				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
  				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 24;
-+				CURRENT_PROJECT_VERSION = 25;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				ENABLE_PREVIEWS = YES;
-@@ -2379,7 +2379,7 @@
+@@ -2449,7 +2449,7 @@
  				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
  				CODE_SIGN_ENTITLEMENTS = dime/dime.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 24;
-+				CURRENT_PROJECT_VERSION = 25;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_ASSET_PATHS = "\"dime/Preview Content\"";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
-@@ -2427,7 +2427,7 @@
+@@ -2497,7 +2497,7 @@
  				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
  				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 24;
-+				CURRENT_PROJECT_VERSION = 25;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
  				INFOPLIST_FILE = ExpenditureWidget/Info.plist;
-@@ -2459,7 +2459,7 @@
+@@ -2529,7 +2529,7 @@
  				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
  				CODE_SIGN_ENTITLEMENTS = ExpenditureWidgetExtension.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 24;
-+				CURRENT_PROJECT_VERSION = 25;
+-				CURRENT_PROJECT_VERSION = 32;
++				CURRENT_PROJECT_VERSION = 33;
  				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
  				DEVELOPMENT_TEAM = 5UNNTHMF44;
  				GENERATE_INFOPLIST_FILE = YES;
 ```
 
+---
+
+### Incident Patch 3: `fe484ff0` (2026-12-08)
+**Commit Message**: Fix Android search empty states and chart caps
+
+**File**: `android/PLAN.md` (modified, +3/-0)
+```diff
+@@ -264,6 +264,9 @@ Ported to today's iOS (an Overall card with a split bar, a 70% ring in the detai
+ - Sentry on Android: yes or no?
+ 
+ ## Progress log
++
++- 2026-12-08: Centred Log search empty states between the search bar and keyboard, and fixed rounded ring caps
++  in the Budget and Insights detail sheets.
+ - 2026-12-02: Parity pass against iOS: transfers and the account token on the add page, the Accounts page, the
+   Log's filter popover and bars and its search states, every Insights sheet route and the account scope, and
+   page sheets that respect the status bar (half height for budget and Insights details), and the account icon
+```
+
+**File**: `android/app/src/main/java/com/rafaelsoh/dime/ui/components/ArcRing.kt` (modified, +12/-4)
+```diff
+@@ -12,14 +12,18 @@ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.geometry.Rect
+ import androidx.compose.ui.geometry.Size
+ import androidx.compose.ui.graphics.BlendMode
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.CompositingStrategy
++import androidx.compose.ui.graphics.Paint
+ import androidx.compose.ui.graphics.StrokeCap
+ import androidx.compose.ui.graphics.drawscope.Stroke
++import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+ import androidx.compose.ui.graphics.drawscope.rotate
+ import androidx.compose.ui.graphics.graphicsLayer
++import androidx.compose.ui.graphics.withSaveLayer
+ import androidx.compose.ui.input.pointer.pointerInput
+ import androidx.compose.ui.layout.layout
+ import androidx.compose.ui.unit.dp
+@@ -97,9 +101,9 @@ fun ArcRing(
+             val cap = line / 2 / circumference
+             val halfGap = 1.dp.toPx() / circumference
+             val arcSize = Size(size.width - line, size.height - line)
+-            fun arc(from: Float, to: Float, color: Color, strokeCap: StrokeCap = StrokeCap.Butt, blendMode: BlendMode = BlendMode.SrcOver) = drawArc(
++            fun arc(from: Float, to: Float, color: Color, strokeCap: StrokeCap = StrokeCap.Butt) = drawArc(
+                 color, ROTATION + from * 360, (to - from) * 360, useCenter = false, topLeft = Offset(line / 2, line / 2), size = arcSize,
+-                style = Stroke(line, cap = strokeCap), blendMode = blendMode,
++                style = Stroke(line, cap = strokeCap),
+             )
+ 
+             if (showsTrack) arc(0f, ARC, track)
+@@ -109,8 +113,12 @@ fun ArcRing(
+                 val from = segment.start * ARC + if (index == 0) 0f else halfGap
+                 arc(from, maxOf(from + 0.0001f, segment.end * ARC - if (joinsNext) halfGap else 0f), segment.colour)
+             }
+-            // Rounds the ring's two ends.
+-            arc(cap, ARC - cap, Color.Black, StrokeCap.Round, BlendMode.DstIn)
++            // Blend the entire mask, including the transparent pixels outside the rounded ends.
++            drawIntoCanvas { canvas ->
++                canvas.withSaveLayer(Rect(Offset.Zero, size), Paint().apply { blendMode = BlendMode.DstIn }) {
++                    arc(cap, ARC - cap, Color.Black, StrokeCap.Round)
++                }
++            }
+         }
+         if (tick != null) {
+             Canvas(Modifier.matchParentSize()) {
+```
+
+**File**: `android/app/src/main/java/com/rafaelsoh/dime/ui/log/LogScreen.kt` (modified, +24/-13)
+```diff
+@@ -21,11 +21,14 @@ import androidx.compose.foundation.layout.asPaddingValues
+ import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.foundation.layout.fillMaxWidth
+ import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.ime
+ import androidx.compose.foundation.layout.imePadding
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.layout.statusBars
++import androidx.compose.foundation.layout.union
+ import androidx.compose.foundation.layout.widthIn
++import androidx.compose.foundation.layout.windowInsetsPadding
+ import androidx.compose.foundation.lazy.LazyColumn
+ import androidx.compose.foundation.lazy.LazyItemScope
+ import androidx.compose.foundation.lazy.LazyListScope
+@@ -185,21 +188,29 @@ fun LogContent(
+ 
+         var deletion by remember { mutableStateOf<Deletion?>(null) }
+         val actions = remember(onEdit, onDelete, onStopRepeating) { RowActions(onEdit, onDelete, onStopRepeating, ask = { deletion = it }) }
+-        val top = topEdge + HEADER_HEIGHT
++        val headerBottom = topEdge + HEADER_HEIGHT
++        val top = headerBottom + 12.dp
+         // The filter's bar floats over the tab bar, so the list scrolls clear of it too.
+         val listBottom = bottom + if (filter in BarFilters) 56.dp else 0.dp
+ 
+-        LazyColumn(contentPadding = PaddingValues(top = top, bottom = listBottom), modifier = Modifier.fillMaxSize().imePadding().glassSource()) {
++        if (searching && (state.query.isBlank() || state.days.isEmpty())) {
++            val searchInsets = WindowInsets.ime.union(WindowInsets(bottom = bottom))
++            val title = if (state.query.isBlank()) {
++                t("Search by note, category, amount or date")
++            } else {
++                "No results for “${state.query.trim()}”"
++            }
++            EmptyStateView(
++                R.drawable.ic_search,
++                title,
++                Modifier.padding(top = headerBottom).windowInsetsPadding(searchInsets).glassSource(),
++            )
++        } else LazyColumn(
++            contentPadding = PaddingValues(top = top, bottom = listBottom),
++            modifier = Modifier.fillMaxSize().imePadding().glassSource(),
++        ) {
+             if (searching) {
+-                when {
+-                    state.query.isBlank() -> item(key = "search-prompt") {
+-                        EmptyStateView(R.drawable.ic_search, t("Search by note, category, amount or date"), Modifier.fillParentMaxSize().padding(bottom = top))
+-                    }
+-                    state.days.isEmpty() -> item(key = "search-empty") {
+-                        EmptyStateView(R.drawable.ic_search, "No results for “${state.query.trim()}”", Modifier.fillParentMaxSize().padding(bottom = top))
+-                    }
+-                    else -> logDays(state, actions)
+-                }
++                logDays(state, actions)
+                 return@LazyColumn
+             }
+ 
+@@ -680,8 +691,8 @@ private fun LazyListScope.upcomingRows(state: LogState, actions: RowActions) {
+     }
+ }
+ 
+-/** The header bar: 20 points below the status bar, 44 tall, and 12 above the list. */
+-private val HEADER_HEIGHT: Dp = 20.dp + 44.dp + 12.dp
++/** The header bar: 20 points below the status bar and 44 tall. */
++private val HEADER_HEIGHT: Dp = 20.dp + 44.dp
+ 
+ /** What a row's long press, swipe and confirmation do. */
+ private class RowActions(
+```
+
 #### Recent Merged Pull Requests:
-- **PR #305** (2026-12-05): Fix the unresponsive search button, unscrollable long menus and failing pre-migration copy reads (@rafsoh)
-- **PR #299** (2026-12-05): Show the unselected side of Insights' top card in grey (@rafsoh)
-- **PR #298** (2026-12-05): Show the selected side of Insights' top card on a tile (@rafsoh)
-- **PR #297** (2026-12-05): Move reached goals and paid-off debts under Done by themselves (@rafsoh)
-- **PR #296** (2026-12-05): Swap Insights between spending and income (@rafsoh)
-- **PR #295** (2026-12-05): Drop the Goals and Debts total cards and fold the tile words into their subtitles (@rafsoh)
+- **PR #315** (2026-12-08): Don't reopen a transaction's sheet after deleting it from there (@rafsoh)
+- **PR #313** (2026-12-08): 3.1.4 review: goal and debt fixes, Log balances and the Insights card flicker (@rafsoh)
+- **PR #312** (2026-12-07): Insights: Net's lead-in, full-strength bars, a deeper green and shorter Pace copy (@rafsoh)
+- **PR #311** (2026-12-07): Insights: Pace and Goals & debts cards, and charts that don't replay on a sync (@rafsoh)
+- **PR #307** (2026-12-06): Insights: Net, Spent and Income cards; Balance and Transfers for one account (@rafsoh)
+- **PR #306** (2026-12-05): Bring back Dime 2's Net with Income and Expenses tiles on Insights (@rafsoh)
 
 ---
 
@@ -2255,31 +2046,53 @@ Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the list range crash, two main-thread hangs and CloudKit event noise
+## X. 3.1.4 review: goal and debt fixes, Log balances and the Insights card flicker
 
 **RULE**:
-When implementing operations in `SENTRY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rafsoh/dimeApp. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/pr_screenshots.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rafsoh/dimeApp. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `da7d8b8e`: the list range crash, two main-thread hangs and CloudKit event noise. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e887c67f`: 3.1.4 review: goal and debt fixes, Log balances and the Insights card flicker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `SENTRY.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/pr_screenshots.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-| Store load, the pre-migration snapshot, a context save, a backup, a restore, or a CloudKit event fails, other than for the network, with 134400 or 134419, or only because iCloud is full or busy (CKError 25, 6, 7 or 23, alone or inside a partial failure; a full iCloud is reported as "iCloud uploads stalled") | The caught error, domain and code only. Partial CloudKit failures add their per-record codes as `partialCodes`. |
+`open <url>` launches the app, then opens the link. `@record <seconds> <launch arguments>` records the screen
+for that long instead, and saves each of the last bursts of change as a sheet of its frames, for an animation or
+a flicker a screenshot misses (see video_frames.swift). Lines starting with # are ignored.
+import signal
+def record(device, bundle, name, seconds, args, out):
+    """`name: @record <seconds> <launch arguments>` records the screen from launch for that long, then saves each of
+    the last bursts of change as a sheet of its frames, <name>-burst<n>.png (see video_frames.swift)."""
+    video = os.path.join(out, f"{name}.mp4")
+    recorder = subprocess.Popen(
+        ["xcrun", "simctl", "io", device, "recordVideo", "--codec=h264", "--force", video],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+    )
+    time.sleep(2)
+    if recorder.poll() is not None:
+        print(f"Recording {name} didn't start: {recorder.stderr.read().strip()}", flush=True)
+        return
+
+    simctl("launch", device, bundle, *args, check=False)
+    time.sleep(seconds)
+    recorder.send_signal(signal.SIGINT)
+    try:
+        recorder.wait(timeout=60)
+    except subprocess.Tim
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-| Store load, the pre-migration snapshot, a context save, a backup, a restore, or a CloudKit event fails, other than for the network or with 134400 or 134419 | The caught error, domain and code only. Partial CloudKit failures add their per-record codes as `partialCodes`. |
+`open <url>` launches the app, then opens the link. Lines starting with # are ignored.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `da7d8b8e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e887c67f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

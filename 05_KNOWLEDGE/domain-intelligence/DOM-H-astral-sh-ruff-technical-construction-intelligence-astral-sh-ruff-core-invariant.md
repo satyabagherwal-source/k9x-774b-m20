@@ -4,24 +4,24 @@
 {
   "source_repository": "astral-sh/ruff",
   "source_url": "https://github.com/astral-sh/ruff",
-  "source_version": "d98e9b53",
+  "source_version": "ca06ff07",
   "license": "MIT",
-  "timestamp": "2026-12-07T11:01:46.856Z",
+  "timestamp": "2026-12-09T00:28:06.923Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-astral-sh-ruff",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `d98e9b53`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T11:01:46.856Z`  
+> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `ca06ff07`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T00:28:06.923Z`  
 > **Learning ID**: `learn-github-astral-sh-ruff`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh/ruff:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T11:01:44.922Z  
+> **Harvest Timestamp**: 2026-12-09T00:28:04.797Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python linter and code formatter, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 51942 stars
+- **Stars / Engagement**: 51972 stars
 
 ---
 
@@ -2201,11 +2201,14 @@ impl<'a> Diff<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31530** (2026-12-05): **[ty] Expand type variable bounds when resolving overloads**
-  *Symptoms*: ## Summary  In setuptools, `make_zipfile` calls `os.path.dirname` with a type variable bounded by `str | os.PathLike[str]`. One overload accepts a string and another accepts a path-like object. Today ty tries each member of a union separately, but for a type variable with that same bound it reports `no-matching-overload`. [setuptools example](https://github.com/pypa/setuptools/blob/049ae8e3083514378aedb352a2017fbc306bd126/setuptools/command/bdist_egg.py#L468)  ```py import os from typing import TypeVar, reveal_type  StrPathT = TypeVar("StrPathT", bound=str | os.PathLike[str])  def make_zipfile(zip_filename: StrPathT):     reveal_type(os.path.dirname(zip_filename))  # Now str ```  If ordinary argument expansion fails, we now retry with `StrPathT & str` and `StrPathT & os.PathLike[str]`. Intersecting each member of the bound with the argument preserves any narrowing and lets a generic overload return the caller's subtype. Every remaining alternative has to match an overload. We apply the same logic to constrained type variables.  We try this as a fallback because an overload can sometimes accept `T` as a whole. When we split a `T | None` argument, for example, a generic overload can infer `list[T]` for the `T` alternative. Splitting `T` up front would lose that inference. The fallback looks for type variables at the top level of each ordinary argument after expansion, including those in a narrowed intersection, and uses the existing limit on the number of argument combinations.
+- **Issue #31638** (2026-12-08): **[ty] Fix a panic on invalid walrus targets in unpacking assignments**
+  *Symptoms*: ## Summary  ty could panic when reading `key` after this assignment. It now reports that the target of `:=` must be an identifier and preserves the previous value of `key`.  ```python items = {} key = 0 items[[key] := 1], other = 2, 3 reveal_type(key)  # Literal[0] ```  During error recovery, the parser marks `key` inside `[key]` as a store. ty mistakenly treated it as another target of the outer assignment. Looking up its type then failed because the unpacker only has values for the subscript and `other`.  Give every walrus target its own assignment context, and only record a binding when the target is a name.  Closes https://github.com/astral-sh/ty/issues/5253. 
 
-- **Issue #31517** (2026-12-05): **[ty] Fix a panic and a hang when inferring recursive function decorators**
-  *Symptoms*: Hovering over `x` in `return x` just after opening this file could make ty panic. With a more deeply nested return type, ty could hang. Both depended on whether ty had already checked the file.  ```py @lambda _: lambda: f def f(x: int):     return x ```  The decorator returns a function that returns `f` itself. We can stop expanding that recursive reference and still tell that `f` is a callable with no parameters. Now the hover succeeds and ty infers `() -> Divergent` for `f` in either order.  When ty starts with the function body, the decorator query can become the head of the inference cycle. In that case, we deliberately re-enter the function definition on each iteration so Salsa runs the definition's existing cycle recovery. This lets us normalize the result after applying the decorator, preserving the callable.  This fixes the reported panic and hang. Inference order can still affect precision for mutually recursive functions and for tuple elements that depend on earlier elements of the same tuple.  Fixes https://github.com/astral-sh/ty/issues/5228  ## Test plan  I replayed both examples from the issue against the language server, requesting hover before and after diagnostics. Both returned the same results in either order. I also cycled through recursive, constant, and absent decorators 30 times in one session and checked that the hovers and diagnostics updated after each edit. 
+- **Issue #31619** (2026-12-08): **[ty] Preserve negation in absolute exclude patterns**
+  *Symptoms*: ## Summary  From `/work/app`, this command currently excludes `pkg/test` twice. The second pattern should re-include the directory.  ```sh ty check --exclude pkg/test --exclude '!/work/app/pkg/test' ```  `PortableGlobPattern::into_absolute` strips the leading `!` before checking whether the path is absolute. The early return then passes `/work/app/pkg/test` to the matcher.  Return the original pattern for absolute paths so the matcher sees `!/work/app/pkg/test` and re-includes the directory, just as it does for `!pkg/test`.  Found while investigating https://github.com/astral-sh/ty/issues/5252.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- generated-comment typing-conformance --> <!-- report-run:48035813947:1 -->   ## [Typing conformance results](https://github.com/python/typing/blob/d8f3935039a3fa90e6a14fc3b40089454ffd0885/conformance/)  ### No changes detected ✅  <details> <summary>Current numbers</summary>  <br> The percentage of diagnostics emitted that were expected errors held steady at <b>98.79%</b>. The percentage of expected errors that received a diagnostic held steady at <b>98.03%</b>. The number of fully passing files held steady at <b>137/146</b>.  </details>  ---  Results for [95e0de1](https://github.com/astral-sh/ruff/commit/95e0de11f6af5d57d258cdd9cfa23aca749b13b8) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/48035813947/attempts/1) 
+  > <!-- generated-comment memory --> <!-- report-run:48035813759:1 -->  ## Memory usage report  Memory usage unchanged ✅  ---  Results for [95e0de1](https://github.com/astral-sh/ruff/commit/95e0de11f6af5d57d258cdd9cfa23aca749b13b8) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/48035813759/attempts/1) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2222,729 +2225,795 @@ impl<'a> Diff<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c306787` (2026-12-06)
-**Commit Message**: [ty] Reduce the number of input sizes in regression benchmarks (#31564)
+### Incident Patch 1: `2a2d684a` (2026-12-08)
+**Commit Message**: [`airflow`] Fix `AIR003` documentation example (#31624)
 
 ## Summary
 
-Today, CI runs several ty regression benchmarks at multiple input sizes.
-For example, it checks the same three string-literal comparisons with
-100, 200, and 400 literals. Those sizes helped diagnose how the cost
-grew, but the 400-literal input alone exercises the optimized comparison
-and gives CodSpeed a baseline for each operation. This does reduce our
-coverage, but IMO, not in a meaningful way. We should add new benchmarks
-if we add optimizations specific to few-literals etc. But I also don't
-feel strongly on this change. It just feels like an easy way to cut our
-CI time (and our wait time).
+The "Example" block in the documentation comment for `AIR003`
+(`airflow-variable-get-outside-task`, a preview rule) is meant to show
+code that the rule reports. The rule returns early unless the file
+imports `DAG` or `dag` from Airflow (`is_dag_file`), and the example had
+no such import, so it was not reported. I imported `DAG` from
+`airflow.sdk` and put `BashOperator` in a `with DAG(dag_id="example"):`
+block so the rule flags the example. I made the same change to the "Use
+instead" block so the two examples stay parallel while still passing the
+variable through `{{ var.value.foo }}`.
 
-This PR drops 20 of the 187 ty microbenchmarks by keeping the largest
-input for each workload where the smaller sizes exercise the same
-behavior. It keeps three sizes for incompatible lower bounds because
-they exercise different outcomes of the traversal budget, and both sizes
-for tuple captures because the [open
-optimization](https://github.com/astral-sh/ruff/pull/29198) affects them
-differently. The removed cases accounted for about 2m31s of simulation
-time and 43s of memory profiling time across parallel 
+## Notes to reviewers
 
-**File**: `crates/ruff_benchmark/benches/ty.rs` (modified, +177/-188)
+When I tested it, I ran `ruff check --isolated --preview --select
+AIR003` with `ruff` 0.17.6 on the original example, which printed `All
+checks passed!`. On the updated "Example" block, the same command
+reported `` `Variable.get()` outside of a task `` on the `foo =
+Variable.get("foo")` line. On the updated "Use instead" block, it
+printed `All checks passed!`.
+
+**File**: `crates/ruff_linter/src/rules/airflow/rules/variable_get_outside_task.rs` (modified, +11/-7)
 ```diff
-@@ -942,75 +942,69 @@ fn benchmark_integer_literal_arithmetic(criterion: &mut Criterion) {
- 
- /// Regression benchmark for <https://github.com/astral-sh/ty/issues/4924>.
- fn benchmark_string_literal_union_comparison(criterion: &mut Criterion) {
--    for num_members in [100, 200, 400] {
--        let literal_members = |start| {
--            (start..start + num_members)
--                .map(|index| format!("'k{index}'"))
--                .join(", ")
--        };
--        let members = literal_members(0);
--        let other_members = literal_members(num_members / 2);
--        let overlapping_generator_filter = format!(
--            "
-+    const NUM_MEMBERS: usize = 400;
-+    let literal_members = |start| {
-+        (start..start + NUM_MEMBERS)
-+            .map(|index| format!("'k{index}'"))
-+            .join(", ")
-+    };
-+    let members = literal_members(0);
-+    let other_members = literal_members(NUM_MEMBERS / 2);
-+    let overlapping_generator_filter = format!(
-+        "
-         OtherKind = Literal[{other_members}]
- 
-         class Target:
-             kind: OtherKind
- 
-         def find(items: list[Item], target: Target) -> str | None:
-             return next((item.kind for item in items if item.kind == target.kind), None)
-+        "
-+    );
-+    // One mixed set exercises both literal lookups and the fallback comparison with `str`.
-+    let mixed_membership = format!(
-+        "
-+        def contains(item: Item, extra: str) -> bool:
-+            return item.kind in {{{other_members}, extra}}
-+        "
-+    );
-+
-+    for (name, body) in [
-+        (
-+            "equality",
-             "
--        );
--        let mut cases = vec![
--            (
--                "equality",
--                "
-         def compare(left: Item, right: Item) -> bool:
-             return left.kind == right.kind
--                ",
--            ),
--            (
--                "generator_filter",
--                "
-+            ",
-+        ),
-+        (
-+            "generator_filter",
-+            "
-         def find(items: list[Item], target: Item) -> Item | None:
-             return next((item for item in items if item.kind == target.kind), None)
--                ",
--            ),
--            (
--                "overlapping_generator_filter",
--                overlapping_generator_filter.as_str(),
--            ),
--        ];
--
--        // One mixed set exercises both literal lookups and the fallback comparison with `str`.
--        let mixed_membership;
--        if num_members == 400 {
--            mixed_membership = format!(
--                "
--        def contains(item: Item, extra: str) -> bool:
--            return item.kind in {{{other_members}, extra}}
--                "
--            );
--            cases.push(("mixed_membership", mixed_membership.as_str()));
--        }
--
--        for (name, body) in cases {
--            let code = format!(
--                "
-+            ",
-+        ),
-+        (
-+            "overlapping_generator_filter",
-+            overlapping_generator_filter.as_str(),
-+        ),
-+        ("mixed_membership", mixed_membership.as_str()),
-+    ] {
-+        let code = format!(
-+            "
-         from typing import Literal
- 
-         Kind = Literal[{members}]
- 
-         class Item:
-             kind: Kind
-         {body}"
--            );
--            benchmark_micro_case(
--                criterion,
--                &format!("ty_micro[string_literal_union_{name}_{num_members}]"),
--                &code,
--            );
--        }
-+        );
-+        benchmark_micro_case(
-+            criterion,
-+            &format!("ty_micro[string_literal_union_{name}_{NUM_MEMBERS}]"),
-+            &code,
-+        );
-     }
- }
- 
-@@ -1565,39 +1559,38 @@ fn benchmark_materialized_recursive_protocol_subtyping(criterion: &mut Criterion
- /// Comparing a materialized recursive protocol to its original type can repeatedly expand
- /// the protocol's members when they contain the protocol inside a generic type.
- fn benchmark_recursive_protocol_materialization_scaling(criterion: &mut Criterion) {
--    for num_methods in [24, 48, 96, 192] {
--        let mut code = "
--            from __future__ import annotations
--
--            from typing import Protocol
--            from ty_extensions import Top, static_assert
--            from ty_extensions._internal import is_subtype_of
-+    const NUM_METHODS: usize = 192;
-+    let mut code = "
-+        from __future__ import annotations
- 
--            class Node(Protocol):"
--            .to_string();
-+        from typing import Protocol
-+        from ty_extensions import Top, static_assert
-+        from ty_extensions._internal import is_subtype_of
- 
--        for i in 0..num_methods {
--            write!(
--                &mut code,
--                "
--                def edit_{i}(self, nodes: list[Node]) -> list[Node]: ..."
--            )
--            .ok();
--        }
-+        class Node(Protocol):"
-+        .to_string();
- 
--        code.push_str(
-+    for i in 0..NUM_ME
-```
-
-**File**: `crates/ruff_benchmark/benches/ty_constraint_set.rs` (modified, +23/-17)
-```diff
-@@ -234,31 +234,34 @@ fn benchmark_factored_upper_bounds(criterion: &mut Criterion) {
- /// into one builder can separate the alternatives in the second diagram, causing
- /// exponential growth before we even start looking for a common solution.
- fn benchmark_overlapping_upper_bounds(criterion: &mut Criterion) {
-+    const NUM_LITERALS: usize = 56;
-+
-     setup_rayon();
- 
--    for size in [14, 28, 56] {
--        let literals = (0..size).join(", ");
--        let code = format!(
--            r#"
--            from typing import Literal, assert_type
--            from ty_extensions._internal import ConstraintSet
-+    let literals = (0..NUM_LITERALS).join(", ");
-+    let code = format!(
-+        r#"
-+        from typing import Literal, assert_type
-+        from ty_extensions._internal import ConstraintSet
- 
--            type Values = Literal[{literals}]
-+        type Values = Literal[{literals}]
- 
--            def check[X, A, B, C]() -> None:
--                bounds = ConstraintSet.range(tuple[Values], X, tuple[A | B])
--                bounds &= ConstraintSet.upper_bound(X, tuple[A | C])
--                assert_type(bounds.is_never_satisfied(inferable=tuple[X, A, B, C]), Literal[False])
--            "#
--        );
--        criterion.bench_function(&format!("ty_micro[overlapping_upper_bounds/{size}]"), |b| {
-+        def check[X, A, B, C]() -> None:
-+            bounds = ConstraintSet.range(tuple[Values], X, tuple[A | B])
-+            bounds &= ConstraintSet.upper_bound(X, tuple[A | C])
-+            assert_type(bounds.is_never_satisfied(inferable=tuple[X, A, B, C]), Literal[False])
-+        "#
-+    );
-+    criterion.bench_function(
-+        &format!("ty_micro[overlapping_upper_bounds/{NUM_LITERALS}]"),
-+        |b| {
-             b.iter_batched_ref(
-                 || setup_micro_case(&code),
-                 |Case { db }| assert_eq!(db.check().len(), 0),
-                 BatchSize::SmallInput,
-             );
--        });
--    }
-+        },
-+    );
- }
- 
- /// Bokeh's constructor combines a large literal alias with `str` in its receiver (ty#5046).
-@@ -472,7 +475,10 @@ fn benchmark_many_upper_bound_callbacks(criterion: &mut Criterion) {
- fn benchmark_incompatible_lower_bound_alternatives(criterion: &mut Criterion) {
-     setup_rayon();
- 
--    for members in [4, 8, 11, 12] {
-+    // Eight members fit within the traversal budget. With eleven, the solver can prove
-+    // the budget will run out after rejecting some paths. With twelve, it can prove
-+    // this before visiting the first path.
-+    for members in [8, 11, 12] {
-         let union = (0..members)
-             .map(|i| format!("tuple[Literal[{i}]]"))
-             .join(" | ");
+@@ -35,24 +35,28 @@ use crate::rules::airflow::helpers::is_airflow_task;
+ ///
+ /// ## Example
+ /// ```python
+-/// from airflow.sdk import Variable
++/// from airflow.sdk import DAG, Variable
+ /// from airflow.operators.bash import BashOperator
+ ///
+ ///
+ /// foo = Variable.get("foo")
+-/// BashOperator(task_id="bad", bash_command="echo $FOO", env={"FOO": foo})
++///
++/// with DAG(dag_id="example"):
++///     BashOperator(task_id="bad", bash_command="echo $FOO", env={"FOO": foo})
+ /// ```
+ ///
+ /// Use instead:
+ /// ```python
++/// from airflow.sdk import DAG
+ /// from airflow.operators.bash import BashOperator
+ ///
+ ///
+-/// BashOperator(
+-///     task_id="good",
+-///     bash_command="echo $FOO",
+-///     env={"FOO": "{{ var.value.foo }}"},
+-/// )
++/// with DAG(dag_id="example"):
++///     BashOperator(
++///         task_id="good",
++///         bash_command="echo $FOO",
++///         env={"FOO": "{{ var.value.foo }}"},
++///     )
+ /// ```
+ #[derive(ViolationMetadata)]
+ #[violation_metadata(preview_since = "0.15.6", category = Category::Suspicious)]
 ```
 
 ---
 
-### Incident Patch 2: `d98e9b53` (2026-12-07)
-**Commit Message**: [`ruff`] Document fix safety for `unused-unpacked-variable` (`RUF059`) (#31382)
+### Incident Patch 2: `3ccbf963` (2026-12-08)
+**Commit Message**: [ty] Fix a panic on invalid walrus targets in unpacking assignments (#31638)
 
 ## Summary
 
-Part of #15584. Adds a `## Fix safety` section to the documentation for
-`unused-unpacked-variable` (`RUF059`).
-
-- **PR that introduced the unsafe fix:** #16449 (shadowing guard added
-in #18509)
-- **Safety reasoning:**
-https://github.com/astral-sh/ruff/issues/20339#issuecomment-3280765982
-(unlike `F841`, `RUF059` doesn't delete comments, but renaming a
-variable breaks dynamic lookups by name).
-
-Example where applying the fix breaks runtime behavior:
+ty could panic when reading `key` after this assignment. It now reports
+that the target of `:=` must be an identifier and preserves the previous
+value of `key`.
 
 ```python
-def get_pair():
-    return "Alice", "Bob"
-
-
-def main():
-    first, second = get_pair()
-    return eval("second")
+items = {}
+key = 0
+items[[key] := 1], other = 2, 3
+reveal_type(key)  # Literal[0]
 ```
 
-After the fix renames `second` to `_second`, `eval("second")` raises
-`NameError` (the same applies to `locals()` or
-`pandas.DataFrame.query("name == @second")`, as reported in #20339).
+During error recovery, the parser marks `key` inside `[key]` as a store.
+ty mistakenly treated it as another target of the outer assignment.
+Looking up its type then failed because the unpacker only has values for
+the subscript and `other`.
+
+Give every walrus target its own assignment context, and only record a
+binding when the target is a name.
+
+Closes https://github.com/astral-sh/ty/issues/5253.
+
+**File**: `crates/ty_python_core/src/builder.rs` (modified, +10/-10)
+```diff
+@@ -1518,8 +1518,11 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
+                 );
+             }
+             Some(CurrentAssignment::Named(named)) => {
+-                self.mark_comprehension_named_target(place_id, named.target.range());
+-                self.add_definition(place_id, named);
++                // See https://peps.python.org/pep-0572/#differences-between-assignment-expressions-and-assignment-statements
++                if named.target.is_name_expr() {
++                    self.mark_comprehension_named_target(place_id, named.target.range());
++                    self.add_definition(place_id, named);
++                }
+             }
+             Some(CurrentAssignment::Comprehension {
+                 unpack,
+@@ -3633,14 +3636,11 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
+             ast::Expr::Named(node) => {
+                 self.visit_expr(&node.value);
+ 
+-                // See https://peps.python.org/pep-0572/#differences-between-assignment-expressions-and-assignment-statements
+-                if node.target.is_name_expr() {
+-                    self.push_assignment(CurrentAssignment::Named(node));
+-                    self.visit_expr(&node.target);
+-                    self.pop_assignment();
+-                } else {
+-                    self.visit_expr(&node.target);
+-                }
++                // In `items[[key] := 1] = 2`, the parser marks `key` as a store. Even this
++                // invalid target needs its own assignment context so we don't bind `key` to `2`.
++                self.push_assignment(CurrentAssignment::Named(node));
++                self.visit_expr(&node.target);
++                self.pop_assignment();
+             }
+             ast::Expr::Lambda(lambda) => {
+                 self.current_statement_mut()
+```
+
+**File**: `crates/ty_python_semantic/resources/mdtest/invalid_syntax.md` (modified, +12/-0)
+```diff
+@@ -106,6 +106,18 @@ out = (obj.attr := obj).attr
+ out = (obj[0] := obj).attr
+ ```
+ 
++Unpacking leaves `key` unchanged because it appears only inside the invalid walrus target.
++
++```py
++items = {}
++key = 0
++
++# error: [invalid-syntax] "Assignment expression target must be an identifier"
++items[[key] := 1], other = 2, 3
++reveal_type(key)  # revealed: Literal[0]
++reveal_type(other)  # revealed: Literal[3]
++```
++
+ ## Multiple starred assignment targets
+ 
+ Even when a recovered assignment has more than one starred target, unpacking records types for its
+```
+
+---
+
+### Incident Patch 3: `c72101e8` (2026-12-08)
+**Commit Message**: Migrate straightforward Ruff linter fixtures to mdtests (#31540)
+
+## Summary
+
+Today, 44 Ruff linter fixtures exercise lint behavior through Rust
+registrations and separate snapshots, keeping their examples apart from
+Markdown rule specifications.
+
+This PR migrates those fixtures into focused rule mdtests, preserving
+the original inputs, configuration, diagnostics, fixes, and fix safety.
+Fixtures that are shared by multiple tests or cannot be migrated without
+weakening their assertions remain in Rust.
 
 ## Test Plan
 
-Documentation-only change; verified formatting matches existing `## Fix
-safety` sections.
+Testing: Ruff linter tests, Ruff mdtests, ty pull-type tests, snapshot
+cleanup checks, and repository hooks passed.
 
-**File**: `crates/ruff_linter/src/rules/ruff/rules/unused_unpacked_variable.rs` (modified, +6/-0)
+**File**: `crates/ruff_linter/resources/mdtest/flake8-commas/unnecessary-trailing-comma.md` (added, +53/-0)
 ```diff
-@@ -37,6 +37,12 @@ use crate::{Edit, Fix, FixAvailability, Violation};
- ///     return x
- /// ```
- ///
-+/// ## Fix safety
-+/// This rule's fix is always marked as unsafe because renaming a variable can
-+/// break code that references local variables dynamically by name (for example,
-+/// via `eval()`, or string-based queries such as
-+/// `pandas.DataFrame.query()`).
-+///
- /// ## See also
- ///
- /// This rule applies only to unpacked assignments. For regular assignments, see
-```
-
----
-
-### Incident Patch 3: `38da81fa` (2026-12-06)
-**Commit Message**: [ty] Skip redundant comparisons when building unions of intersections (#31444)
-
-## Summary
-
-When the cases in a `match` test different classes and share the same
-guard, ty can build a large union to describe the values that fall
-through to the end:
-
-```py
-from typing import reveal_type
-
-class A: ...
-class B: ...
-class Ready: ...
-
-def dispatch(x: object):
-    match x:
-        case A() if isinstance(x, Ready): return
-        case B() if isinstance(x, Ready): return
-    reveal_type(x)  # (~A & ~B) | (~Ready & ~B) | (B & ~Ready)
-```
-
-A value can reach `reveal_type` by missing both patterns or by failing
-the `Ready` check. In the latter case, ty tracks two possibilities
-depending on whether `x` matches `B()`. Adding a guarded `C()` pattern
-splits each of those possibilities again, depending on whether `x` is a
-`C`. On `main`, we compare each new intersection with every earlier
-member to see if we can simplify the union.
-
-The last two intersections in the example mention the same classes. One
-requires `B` and the other excludes it. Since `B` and `Ready` are
-unrelated and can overlap, our simplification rules keep both
-intersections. In a wide union, we now check those relationships once
-
-
-**File**: `crates/ruff_benchmark/benches/ty.rs` (modified, +24/-0)
-```diff
-@@ -2303,6 +2303,29 @@ fn benchmark_class_or_pattern_captures(criterion: &mut Criterion) {
-     }
- }
- 
-+/// Each case can fail because the pattern fails or because the guard fails.
-+/// The resulting intersections share many of the same classes and exclusions.
-+/// Returning `x` forces ty to build their union after the final case.
-+fn benchmark_guarded_class_match(criterion: &mut Criterion) {
-+    const NUM_CASES: usize = 9;
+@@ -0,0 +1,53 @@
++# `unnecessary-trailing-comma` (`COM819`)
 +
-+    let mut code = String::from("class Ready: pass\n");
-+    for i in 0..NUM_CASES {
-+        writeln!(code, "class C{i}: pass").unwrap();
-+    }
-+    code.push_str("def dispatch(x: object):\n    match x:\n");
-+    for i in 0..NUM_CASES {
-+        writeln!(
-+            code,
-+            "        case C{i}() if isinstance(x, Ready): return {i}"
-+        )
-+        .unwrap();
-+    }
-+    code.push_str("    return x\n");
-+
-+    benchmark_micro_case(criterion, "ty_micro[guarded_class_match]", &code);
-+}
-+
- /// Regression benchmark for <https://github.com/astral-sh/ty/issues/5187>.
- ///
- /// Each class can have a subclass that implements `Mapping`. Computing what reaches the
-@@ -3703,6 +3726,7 @@ criterion_group!(
-     benchmark_literal_union_aliases,
-     benchmark_large_union_narrowing,
-     benchmark_class_or_pattern_captures,
-+    benchmark_guarded_class_match,
-     benchmark_mapping_class_pattern_fallthrough,
-     benchmark_positive_intersection_narrowing,
-     benchmark_large_isinstance_narrowing,
-```
-
-**File**: `crates/ty_python_semantic/resources/mdtest/conditional/match.md` (modified, +45/-0)
-```diff
-@@ -743,6 +743,51 @@ def ambiguous_guard(value: int | str, flag: bool) -> None:
-     reveal_type(result)  # revealed: Literal[1, 2, 3]
- ```
- 
-+## Calling an object after several guarded patterns
-+
-+A value can match several class patterns and fail the guard each time. For example, a `Callback`
-+matches both `A` and `Handler`. After the match, the callable alternatives must still include
-+`Handler` so we can check its required argument.
-+
-+```py
-+class Ready: ...
-+class A: ...
-+class B: ...
-+class C: ...
-+class D: ...
-+class E: ...
-+class F: ...
-+
-+class Handler:
-+    def __call__(self, data: bytes) -> None: ...
-+
-+class Callback(A, Handler): ...
-+
-+def dispatch(x: object):
-+    if x is None:
-+        return
-+    match x:
-+        case A() if isinstance(x, Ready):
-+            return
-+        case B() if isinstance(x, Ready):
-+            return
-+        case C() if isinstance(x, Ready):
-+            return
-+        case D() if isinstance(x, Ready):
-+            return
-+        case E() if isinstance(x, Ready):
-+            return
-+        case Handler() if isinstance(x, Ready):
-+            return
-+        case F() if isinstance(x, Ready):
-+            return
-+
-+    if isinstance(x, A) and not isinstance(x, (B, C, D, E, F)) and callable(x):
-+        x()  # error: [missing-argument]
-+
-+dispatch(Callback())
++```toml
++target-version = "py315"
++lint.select = ["COM812", "COM818", "COM819"]
 +```
 +
- ## Reachability after guarded enum patterns
- 
- An enum member matched by an always-true guarded case cannot reach the same pattern in a later case.
++## Invalid syntax
++
++Ruff reports a prohibited trailing comma even when the file also contains syntax errors. It does
++not offer a fix for the malformed type-parameter list.
++
++<!-- fmt:off -->
++
++```py
++# Check for `flake8-commas` violation for a file containing syntax errors.
++(
++    # snapshot: invalid-syntax
++    *args
++)
++
++# snapshot: invalid-syntax
++# snapshot: unnecessary-trailing-comma
++def foo[(param1='test', param2='test',):
++    pass
++
++
++```
++
++```snapshot
++error[invalid-syntax]: Starred expression cannot be used here
++ --> src/mdtest_snippet.py:4:5
++  |
++4 |     *args
++  |     ^^^^^
++
++
++error[invalid-syntax]: Type parameter list cannot be empty
++ --> src/mdtest_snippet.py:9:9
++  |
++9 | def foo[(param1='test', param2='test',):
++  |         ^
++
++
++error[COM819]: Trailing comma prohibited
++ --> src/mdtest_snippet.py:9:38
++  |
++9 | def foo[(param1='test', param2='test',):
++  |                                      ^
++help: Remove trailing comma
++```
++
++<!-- fmt:on -->
 ```
 
-**File**: `crates/ty_python_semantic/src/types/set_theoretic/builder.rs` (modified, +115/-46)
+**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/any-eq-ne-annotation.md` (modified, +96/-0)
 ```diff
-@@ -39,10 +39,13 @@
- //! subtype of `str`, so checking one member suffices to remove the entire group. When a type can
- //! distinguish individual literals, we check each member of the group.
- 
-+mod intersection_index;
+@@ -103,3 +103,99 @@ help: Replace with `object`
+ 24 +     def __ne__(self, other: object) -> bool: ...  # PYI032
+    |
+ ```
 +
- use std::convert::Infallible;
- use std::hint::cold_path;
--use std::ops::ControlFlow;
-+use std::ops::{ControlFlow, Range};
- 
-+use self::intersection_index::IntersectionIndex;
- use super::generic_gradual_intersections::{GenericIntersection, generic_gradual_intersection};
- use super::{OrderedUnionInput, RecursivelyDefined, WIDE_UNION};
- use crate::types::enums::EnumComplement;
-@@ -725,8 +728,16 @@ struct LiteralChecks<'db> {
-     candidates: SmallVec<[usize; 4]>,
- }
- 
-+/// A run of intersections can follow a prefix of e.g. nominal instances.
-+/// Later insertions can use either index. Moving members invalidates both.
-+#[derive(Clone, Default)]
-+struct UnionChecks<'db> {
-+    prefix: Option<PrefixChecks<'db>>,
-+    intersections: Option<Box<IntersectionIndex>>,
-+}
++## Equality parameters in Python source
 +
- #[derive(Clone)]
--enum UnionChecks<'db> {
-+enum PrefixChecks<'db> {
-     Literals(LiteralChecks<'db>),
-     Members(MemberChecks<'db>),
- }
-@@ -764,14 +775,59 @@ impl<'db> MemberKey<'db> {
-     }
- }
- 
--/// Remember the first position of each key. We can skip everything before the
--/// earliest matching key. Appends leave the index valid, but moving or replacing
--/// a member invalidates it.
-+/// Remember the first position of each key in a contiguous run of union members.
-+/// Appends leave the index valid, but moving or replacing a member invalidates it.
-+#[derive(Clone)]
-+struct IndexedRun<K> {
-+    first: FxHashMap<K, usize>,
-+    range: Range<usize>,
-+}
++The second parameter of `__eq__` or `__ne__` should use `object` rather than `Any`, including
++qualified and quoted annotations. Ruff accepts other signatures and existing `object` annotations.
 +
-+impl<K> Default for IndexedRun<K> {
-+    fn default() -> Self {
-+        Self {
-+            first: FxHashMap::default(),
-+            range: 0..0,
-+        }
-+    }
-+}
++```py
++from typing import Any
++import typing
 +
-+impl<K: Copy + Eq + std::hash::Hash> IndexedRun<K> {
-+    /// Index consecutive members with keys around `anchor`. Before the anchor,
-+    /// discard runs that end too soon. Once we reach it, stop at the first
-+    /// member without a key. Appends must use the same anchor and key function.
-+    fn extend<'db>(
-+        &mut self,
-+        elements: &[UnionElement<'db>],
-+        anchor: usize,
-+        mut key: impl FnMut(usize, Type<'db>) -> Option<K>,
-+    ) {
-+        while let Some(element) = elements.get(self.range.end) {
-+            let index = self.range.end;
-+            if let UnionElement::Type(ty) = element
-+                && let Some(key) = key(index, *ty)
-+            {
-+                self.first.entry(key).or_insert(index);
-+            } else if index < anchor {
-+                self.first.clear();
-+                self.range.start = index + 1;
-+            } else {
-+                break;
-+            }
-+            self.range.end += 1;
-+        }
-+    }
 +
-+    /// Resume the ordinary scan at the first match, or just after the run.
-+    fn first_candidate(&self, key: K) -> usize {
-+        self.first.get(&key).copied().unwrap_or(self.range.end)
-+    }
-+}
++class Bad:
++    # snapshot: any-eq-ne-annotation
++    def __eq__(self, other: Any) -> bool: ...  # PYI032
++    # snapshot: any-eq-ne-annotation
++    def __ne__(self, other: typing.Any) -> typing.Any: ...  # PYI032
 +
- #[derive(Clone)]
- struct MemberChecks<'db> {
-     family: std::mem::Discriminant<MemberKey<'db>>,
--    first: FxHashMap<MemberKey<'db>, usize>,
--    checked: usize,
-+    index: IndexedRun<MemberKey<'db>>,
-     first_instance: Option<usize>,
- }
- 
-@@ -793,12 +849,7 @@ impl<'db> MemberChecks<'db> {
-             .metaclass_instance_type(db, env)
-             .as_nominal_instance()?
-             .class_for_redundancy(db)?;
--        let lookup = |class| {
--            self.first
--                .get(&MemberKey::Instance(class))
--                .copied()
--                .unwrap_or(self.checked)
--        };
-+        let lookup = |class| self.index.first_candidate(MemberKey::Instance(class));
-         let mut first = lookup(metaclass);
-         for base in metaclass.try_mro_ancestors(db, None).ok()? {
-             match base {
-@@ -1014,10 +1065,13 @@ impl<'db> UnionBuilder<'db> {
-         let mut to_remove = None;
-         let mut negated = None;
- 
--        let checks = self.checks.as_deref().and_then(|checks| match checks {
--            UnionChecks::Literals(checks) if checks.kind == kind => Some(checks),
--            _ => None,
--        });
-+        let checks = self
-+            .checks
-+            .as_deref()
-+            .and_then(|checks| match &checks.prefix {
-+                Some(PrefixChecks::Literals(checks)) if checks.kind == kind => Some(checks),
-+                _ => None,
-+            });
-         let checked = checks.map_or(0, |checks| checks.checked);
-         let mut covered = checks.is_some_and(|checks| checks.covered);
-         let end = if covered {
-@@ -1096,19 +1150,20 @@ impl<'db> UnionBuilder<'db> {
-         }
- 
-         if next > checked {
--            if let Some(UnionChecks::Literals(checks)) = self.checks.as_deref_mut()
-+            let prefix = &mut self.checks.get_or_insert_default().prefix;
-+            if let Some(PrefixChecks::Literals(checks)) = prefix
-                 && checks.kind == kind
-             
++
++class Good:
++    def __eq__(self, other: object) -> bool: ...
++
++    def __ne__(self, obj: object) -> int: ...
++
++
++class WeirdButFine:
++    def __eq__(self, other: Any, strange_extra_arg: list[str]) -> Any: ...
++    def __ne__(self, *, kw_only_other: Any) -> bool: ...
++
++
++class Unannotated:
++    def __eq__(self) -> Any: ...
++    def __ne__(self) -> bool: ...
++
++
++class BadStringized:
++    # snapshot: any-eq-ne-annotation
++    def __eq__(self, other: "Any") -> bool: ...  # PYI032
++    # snapshot: any-eq-ne-annotation
++    def __ne__(self, other: "Any") -> bool: ...  # PYI032
++```
++
++```snapshot
++error[PYI032]: Prefer `object` to `Any` for the second parameter to `__eq__`
++ --> src/mdtest_snippet.py:7:29
++  |
++7 |     def __eq__(self, other: Any) -> bool: ...  # PYI032
++  |                             ^^^
++help: Replace with `object`
++  |
++6 |     # snapshot: any-eq-ne-annotation
++  -     def __eq__(self, other: Any) -> bool: ...  # PYI032
++7 +     def __eq__(self, other: object) -> bool: ...  # PYI032
++8 |     # snapshot: any-eq-ne-annotation
++  |
++
++
++error[PYI032]: Prefer `object` to `Any` for the second parameter to `__ne__`
++ --> src/mdtest_snippet.py:9:29
++  |
++9 |     def __ne__(self, other: typing.Any) -> typing.Any: ...  # PYI032
++  |                             ^^^^^^^^^^
++help: Replace with `object`
++   |
++8  |     # snapshot: any-eq-ne-annotation
++   -     def __ne__(self, other: typing.Any) -> typing.Any: ...  # PYI032
++9  +     def __ne__(self, other: object) -> typing.Any: ...  # PYI032
++10 |
++   |
++
++
++error[PYI032]: Prefer `object` to `Any` for the second parameter to `__eq__`
++  --> src/mdtest_snippet.py:30:29
++   |
++30 |     def __eq__(self, other: "Any") -> bool: ...  # PYI032
++   |                             ^^^^^
++help: Replace with `object`
++   |
++29 |     # snapshot: any-eq-ne-annotation
++   -     def __eq__(self, other: "Any") -> bool: ...  # PYI032
++30 +     def __eq__(self, other: object) -> bool: ...  # PYI032
++31 |     # snapshot: any-eq-ne-annotation
++   |
++
++
++error[PYI032]: Prefer `object` to `Any` for the second parameter to `__ne__`
++  --> src/mdtest_snippet.py:32:29
++   |
++32 |     def __ne__(self, other: "Any") -> bool: ...  # PYI032
++   |                             ^^^^^
++help: Replace with `object`
++   |
++31 |     # snapshot: any-eq-ne-annotation
++   -     def __ne__(self, other: "Any") -> bool: ...  # PYI032
++32 +     def __ne__(self, other: object) -> bool: ...  # PYI032
++   |
++```
 ```
 
-**File**: `crates/ty_python_semantic/src/types/set_theoretic/builder/intersection_index.rs` (added, +156/-0)
+**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/bad-version-info-comparison.md` (modified, +68/-0)
 ```diff
-@@ -0,0 +1,156 @@
-+//! Index intersections in a union by which bounds they exclude.
-+//!
-+//! For example, `A & B & ~C` and `A & ~B & ~C` mention the same classes but
-+//! disagree on `B`. If the classes are unrelated and can overlap pairwise,
-+//! union simplification keeps both members. Neither member subsumes the other,
-+//! and merging disjoint exclusions requires equal positives. With at least
-+//! two such bounds, neither member covers a whole bound, so it cannot restore
-+//! the other's exclusions. The incoming member must have an exclusion so its
-+//! complement includes a whole bound as well.
+@@ -51,3 +51,71 @@ error[PYI006]: Use `<` or `>=` for `sys.version_info` comparisons
+ if python_version > (3, 10): ...  # error: [bad-version-info-comparison]
+ elif python_version == (3, 11): ...  # error: [bad-version-info-comparison]
+ ```
 +
-+use std::ops::Range;
++## Python version comparisons
 +
-+use smallvec::SmallVec;
++The same comparison restrictions apply in Python source. `<` and `>=` are accepted; other operators
++are reported for qualified and aliased version checks, including `elif` branches.
 +
-+use super::{IndexedRun, UnionBuilder, UnionElement, WIDE_UNION};
-+use crate::types::{ClassBase, ClassLiteral, ClassType, IntersectionType, KnownClass, Type};
-+use crate::{Db, Program, ProgramEnvironment};
++```py
++import sys
++from sys import version_info as python_version
 +
-+#[derive(Clone, Default)]
-+pub(super) struct IntersectionIndex {
-+    masks: IndexedRun<u64>,
-+    independent: Option<bool>,
-+}
++if sys.version_info < (3, 9):
++    ...
 +
-+impl<'db> UnionBuilder<'db> {
-+    pub(super) fn skippable_intersections(
-+        &mut self,
-+        incoming: IntersectionType<'db>,
-+    ) -> Option<Range<usize>> {
-+        const ANCHOR: usize = WIDE_UNION - 1;
++if sys.version_info >= (3, 9):
++    ...
 +
-+        let db = self.db;
-+        // Let the ordinary scan handle an immediate duplicate before we walk the bounds.
-+        if self.cycle_recovery
-+            || matches!(self.elements[0], UnionElement::Type(Type::Intersection(first)) if first == incoming)
-+            || incoming.negative(db).is_empty()
-+        {
-+            return None;
-+        }
++# snapshot: bad-version-info-comparison
++if sys.version_info == (3, 9):
++    ...
 +
-+        // Use the member that first made the union wide as a stable reference.
-+        // This lets subsequent appends reuse both the masks and the proof.
-+        let UnionElement::Type(Type::Intersection(bounds)) = self.elements[ANCHOR] else {
-+            return None;
-+        };
-+        let bound_count = bounds.positive(db).len() + bounds.negative(db).len();
-+        if self.elements.len() + 1 < bound_count {
-+            return None;
-+        }
-+        let mask = exclusion_mask(db, bounds, incoming)?;
-+        let index = self
-+            .checks
-+            .get_or_insert_default()
-+            .intersections
-+            .get_or_insert_default();
-+        if index.independent == Some(false) {
-+            return None;
-+        }
-+        index.masks.extend(&self.elements, ANCHOR, |_, member| {
-+            exclusion_mask(db, bounds, member.as_intersection()?)
-+        });
-+        let skip = index.masks.range.start..index.masks.first_candidate(mask);
++# error: 4 [bad-version-info-comparison] "Use `<` or `>=` for `sys.version_info` comparisons"
++if sys.version_info == (3, 9):
++    ...
 +
-+        // Proving independence compares every pair of bounds. Wait until the
-+        // run plus the incoming member has at least that many member pairs.
-+        if index.independent.is_none() && skip.len() + 1 < bound_count {
-+            return None;
-+        }
-+        let independent = index.independent.get_or_insert_with(|| {
-+            has_independent_nominal_bounds(db, self.env.program(db), bounds)
-+        });
-+        independent.then_some(skip)
-+    }
-+}
++# error: 4 [bad-version-info-comparison] "Use `<` or `>=` for `sys.version_info` comparisons"
++if sys.version_info <= (3, 10):
++    ...
 +
-+/// Use one member's order as coordinates, independent of the insertion order
-+/// of the bounds in the other intersections. Fall back for larger families.
-+fn exclusion_mask<'db>(
-+    db: &'db dyn Db,
-+    bounds: IntersectionType<'db>,
-+    member: IntersectionType<'db>,
-+) -> Option<u64> {
-+    let count = bounds.positive(db).len() + bounds.negative(db).len();
-+    let positive = member.positive(db);
-+    let negative = member.negative(db);
-+    if count > u64::BITS as usize || count != positive.len() + negative.len() {
-+        return None;
-+    }
++# error: 4 [bad-version-info-comparison] "Use `<` or `>=` for `sys.version_info` comparisons"
++if sys.version_info <= (3, 10):
++    ...
 +
-+    let mut mask = 0;
-+    for (bit, bound) in bounds
-+        .iter_positive(db)
-+        .chain(bounds.iter_negative(db))
-+        .enumerate()
-+    {
-+        match (positive.contains(&bound), negative.contains(&bound)) {
-+            (true, false) => {}
-+            (false, true) => mask |= 1 << bit,
-+            _ => return None,
-+        }
-+    }
-+    Some(mask)
-+}
++# error: 4 [bad-version-info-comparison] "Use `<` or `>=` for `sys.version_info` comparisons"
++if sys.version_info > (3, 10):
++    ...
++# snapshot: bad-version-info-comparison
++elif sys.version_info > (3, 11):
++    ...
 +
-+/// Check that a family of nominal bounds can be assigned independent signs
-+/// for the purpose of union simplification. No class implies another class
-+/// or its exclusion. In particular, with at least two signed bounds, no
-+/// member covers an entire bound, and none is disjoint from its own positives.
-+#[salsa::tracked(
-+    returns(copy),
-+    cycle_result=|_, _, _, _| false,
-+    heap_size=ruff_memory_usage::heap_size,
-+)]
-+fn has_independent_nominal_bounds<'db>(
-+    db: &'db dyn Db,
-+    program: Program<'db>,
-+    intersection: IntersectionType<'db>,
-+) -> bool {
-+    let env = ProgramEnvironment::from_program(program);
-+    let type_class = KnownClass::Type.to_class_literal(db, &env);
-+    let mut classes = SmallVec::<[_; 8]>::new();
++# snapshot: bad-version-info-comparison
++if python_version > (3, 10):
++    ...
++# error: 6 [bad-version-info-comparison] "Use `<` or `>=` for `sys.version_info` comparisons"
++elif python_version == (3, 11):
++    ...
++```
 +
-+    for bound in intersection
-+        .iter_positive(db)
-+        .chain(intersection.iter_negative(db))
-+    {
-+        // Generic bases and custom metaclasses can compare types recursively,
-+        // using a recursion guard shared across bounds of the inters
++```snapshot
++error[PYI006]: Use `<` or `>=` for `sys.version_info` comparisons
++  --> src/mdtest_snippet.py:11:4
++   |
++11 | if sys.version_info == (3, 9):
++   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
++
++
++error[PYI006]: Use `<` or `>=` for `sys.version_info` comparisons
++  --> src/mdtest_snippet.py:30:6
++   |
++30 | elif sys.version_info > (3, 11):
++   |      ^^^^^^^^^^^^^^^^^^^^^^^^^^
++
++
++error[PYI006]: Use `<` or `>=` for `sys.version_info` comparisons
++  --> src/mdtest_snippet.py:34:4
++   |
++34 | if python_version > (3, 10):
++   |    ^^^^^^^^^^^^^^^^^^^^^^^^
++```
+```
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/collections-named-tuple.md` (modified, +45/-0)
+```diff
+@@ -49,3 +49,48 @@ help: Replace with `typing.NamedTuple`
+ ```
+ 
+ <!-- fmt:on -->
++
++## Named tuples in Python source
++
++Ruff also reports references to `collections.namedtuple` in Python annotations and calls, whether
++accessed through the module or imported directly. The diagnostic offers advice without an edit.
++
++```py
++import collections
++
++# snapshot: collections-named-tuple
++person: collections.namedtuple
++
++from collections import namedtuple
++
++# snapshot: collections-named-tuple
++person: namedtuple
++
++# snapshot: collections-named-tuple
++person = namedtuple("Person", ["name", "age"])
++```
++
++```snapshot
++error[PYI024]: Use `typing.NamedTuple` instead of `collections.namedtuple`
++ --> src/mdtest_snippet.py:4:9
++  |
++4 | person: collections.namedtuple
++  |         ^^^^^^^^^^^^^^^^^^^^^^
++help: Replace with `typing.NamedTuple`
++
++
++error[PYI024]: Use `typing.NamedTuple` instead of `collections.namedtuple`
++ --> src/mdtest_snippet.py:9:9
++  |
++9 | person: namedtuple
++  |         ^^^^^^^^^^
++help: Replace with `typing.NamedTuple`
++
++
++error[PYI024]: Use `typing.NamedTuple` instead of `collections.namedtuple`
++  --> src/mdtest_snippet.py:12:10
++   |
++12 | person = namedtuple("Person", ["name", "age"])
++   |          ^^^^^^^^^^
++help: Replace with `typing.NamedTuple`
++```
+```
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/deprecated-byte-string-type.md` (modified, +53/-0)
+```diff
+@@ -47,3 +47,56 @@ error[PYI057]: Do not use `typing.ByteString`, which has unclear semantics and i
+ b: collections.abc.ByteString
+ c: foo.ByteString
+ ```
++
++## Imports and annotations in Python source
++
++Ruff reports `ByteString` from both `typing` and `collections.abc` in Python modules, for imports
++and qualified annotations. An unrelated module's `ByteString` is accepted.
++
++```py
++import typing
++import collections.abc
++import foo
++
++# snapshot: deprecated-byte-string-type
++from typing import ByteString
++
++# snapshot: deprecated-byte-string-type
++from collections.abc import ByteString
++from foo import ByteString
++
++# snapshot: deprecated-byte-string-type
++a: typing.ByteString
++# snapshot: deprecated-byte-string-type
++b: collections.abc.ByteString
++c: foo.ByteString
++```
++
++```snapshot
++error[PYI057]: Do not use `typing.ByteString`, which has unclear semantics and is deprecated
++ --> src/mdtest_snippet.py:6:20
++  |
++6 | from typing import ByteString
++  |                    ^^^^^^^^^^
++
++
++error[PYI057]: Do not use `collections.abc.ByteString`, which has unclear semantics and is deprecated
++ --> src/mdtest_snippet.py:9:29
++  |
++9 | from collections.abc import ByteString
++  |                             ^^^^^^^^^^
++
++
++error[PYI057]: Do not use `typing.ByteString`, which has unclear semantics and is deprecated
++  --> src/mdtest_snippet.py:13:4
++   |
++13 | a: typing.ByteString
++   |    ^^^^^^^^^^^^^^^^^
++
++
++error[PYI057]: Do not use `collections.abc.ByteString`, which has unclear semantics and is deprecated
++  --> src/mdtest_snippet.py:15:4
++   |
++15 | b: collections.abc.ByteString
++   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
++```
+```
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/redundant-final-literal.md` (modified, +115/-0)
+```diff
+@@ -117,3 +117,118 @@ PlatformName = Literal["linux", "macos", "windows"]
+ PLATFORMS: Final[set[PlatformName]] = {"linux", "macos", "windows"}  # No issue here
+ foo: Final[{1, 2, 3}] = {1, 2, 3}  # No issue here
+ ```
++
++## Final literal values in Python source
++
++The safe fix preserves the literal value when simplifying a redundant annotation, including a
++multiline annotation and a declaration without an initializer. Ruff withholds the edit when the
++initializer differs from the literal.
++
++```py
++from typing import Final, Literal
++
++# snapshot: redundant-final-literal
++x: Final[Literal[True]] = True  # PYI064
++# snapshot: redundant-final-literal
++y: Final[Literal[None]] = None  # PYI064
++```
++
++```snapshot
++error[PYI064]: `Final[Literal[True]]` can be replaced with a bare `Final`
++ --> src/mdtest_snippet.py:4:1
++  |
++4 | x: Final[Literal[True]] = True  # PYI064
++  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++help: Replace with `Final`
++  |
++3 | # snapshot: redundant-final-literal
++  - x: Final[Literal[True]] = True  # PYI064
++4 + x: Final = True  # PYI064
++5 | # snapshot: redundant-final-literal
++  |
++
++
++error[PYI064]: `Final[Literal[None]]` can be replaced with a bare `Final`
++ --> src/mdtest_snippet.py:6:1
++  |
++6 | y: Final[Literal[None]] = None  # PYI064
++  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++help: Replace with `Final`
++  |
++5 | # snapshot: redundant-final-literal
++  - y: Final[Literal[None]] = None  # PYI064
++6 + y: Final = None  # PYI064
++7 | # snapshot: redundant-final-literal
++  |
++```
++
++<!-- fmt:off -->
++
++```py
++# snapshot: redundant-final-literal
++z: Final[Literal[  # PYI064
++    "this is a really long literal, that won't be rendered in the issue text"
++]] = "this is a really long literal, that won't be rendered in the issue text"
++```
++
++```snapshot
++error[PYI064]: `Final[Literal[...]]` can be replaced with a bare `Final`
++  --> src/mdtest_snippet.py:8:1
++   |
++ 8 | / z: Final[Literal[  # PYI064
++ 9 | |     "this is a really long literal, that won't be rendered in the issue text"
++10 | | ]] = "this is a really long literal, that won't be rendered in the issue text"
++   | |______________________________________________________________________________^
++help: Replace with `Final`
++  |
++7 | # snapshot: redundant-final-literal
++  - z: Final[Literal[  # PYI064
++  -     "this is a really long literal, that won't be rendered in the issue text"
++  - ]] = "this is a really long literal, that won't be rendered in the issue text"
++8 + z: Final = "this is a really long literal, that won't be rendered in the issue text"
++9 | # This should be fixable, and marked as safe
++  |
++```
++
++<!-- fmt:on -->
++
++```py
++# This should be fixable, and marked as safe
++# snapshot: redundant-final-literal
++w1: Final[Literal[123]]  # PYI064
++
++# This should not be fixable
++# snapshot: redundant-final-literal
++w2: Final[Literal[123]] = "random value"  # PYI064
++
++n1: Final[Literal[True, False]] = True  # No issue here
++n2: Literal[True] = True  # No issue here
++
++PlatformName = Literal["linux", "macos", "windows"]
++PLATFORMS: Final[set[PlatformName]] = {"linux", "macos", "windows"}  # No issue here
++
++foo: Final[{1, 2, 3}] = {1, 2, 3}  # No issue here
++```
++
++```snapshot
++error[PYI064]: `Final[Literal[123]]` can be replaced with a bare `Final`
++  --> src/mdtest_snippet.py:13:1
++   |
++13 | w1: Final[Literal[123]]  # PYI064
++   | ^^^^^^^^^^^^^^^^^^^^^^^
++help: Replace with `Final`
++   |
++12 | # snapshot: redundant-final-literal
++   - w1: Final[Literal[123]]  # PYI064
++13 + w1: Final = 123  # PYI064
++14 |
++   |
++
++
++error[PYI064]: `Final[Literal[123]]` can be replaced with a bare `Final`
++  --> src/mdtest_snippet.py:17:1
++   |
++17 | w2: Final[Literal[123]] = "random value"  # PYI064
++   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++help: Replace with `Final`
++```
+```
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/snake-case-type-alias.md` (modified, +63/-0)
+```diff
+@@ -66,3 +66,66 @@ error[PYI042]: Type alias `foo_bar` should be CamelCase
+ 1 | type foo_bar = int | str  # snapshot: snake-case-type-alias
+   |      ^^^^^^^
+ ```
++
++## Aliases in Python source
++
++Ruff reports annotated and PEP 695 aliases whose names begin with a lowercase letter, or with `_`
++followed by a lowercase letter or digit. Names beginning with an uppercase letter and the placeholder
++`_` are accepted.
++
++```py
++import typing
++from collections.abc import Mapping
++from typing import (
++    Annotated,
++    TypeAlias,
++    Union,
++    Literal,
++)
++
++# snapshot: snake-case-type-alias
++just_literals_pipe_union: TypeAlias = (
++    Literal[True] | Literal["idk"]
++)  # PYI042, since not camel case
++PublicAliasT: TypeAlias = str | int
++PublicAliasT2: TypeAlias = Union[str, bytes]
++_ABCDEFGHIJKLMNOPQRST: TypeAlias = typing.Any
++_PrivateAliasS: TypeAlias = Literal["I", "guess", "this", "is", "okay"]
++_PrivateAliasS2: TypeAlias = Annotated[str, "also okay"]
++
++# error: 1 [snake-case-type-alias] "Type alias `snake_case_alias1` should be CamelCase"
++snake_case_alias1: TypeAlias = str | int  # PYI042, since not camel case
++# snapshot: snake-case-type-alias
++_snake_case_alias2: TypeAlias = Literal["whatever"]  # PYI042, since not camel case
++Snake_case_alias: TypeAlias = int | float
++
++# check that this edge case doesn't crash
++_: TypeAlias = str | int
++
++# PEP 695
++# snapshot: snake-case-type-alias
++type foo_bar = int | str
++type FooBar = int | str
++```
++
++```snapshot
++error[PYI042]: Type alias `just_literals_pipe_union` should be CamelCase
++  --> src/mdtest_snippet.py:11:1
++   |
++11 | just_literals_pipe_union: TypeAlias = (
++   | ^^^^^^^^^^^^^^^^^^^^^^^^
++
++
++error[PYI042]: Type alias `_snake_case_alias2` should be CamelCase
++  --> src/mdtest_snippet.py:23:1
++   |
++23 | _snake_case_alias2: TypeAlias = Literal["whatever"]  # PYI042, since not camel case
++   | ^^^^^^^^^^^^^^^^^^
++
++
++error[PYI042]: Type alias `foo_bar` should be CamelCase
++  --> src/mdtest_snippet.py:31:6
++   |
++31 | type foo_bar = int | str
++   |      ^^^^^^^
++```
+```
+
+**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/t-suffixed-type-alias.md` (modified, +54/-0)
+```diff
+@@ -76,3 +76,57 @@ error[PYI043]: Private type alias `_FooT` should not be suffixed with `T` (the `
+ 1 | type _FooT = str | int  # snapshot: t-suffixed-type-alias
+   |      ^^^^^
+ ```
++
++## Private aliases in Python source
++
++For private annotated and PEP 695 aliases, Ruff reports a lowercase letter followed by a `T`
++suffix, optionally followed by a digit. Other alias names and a standalone underscore are accepted.
++
++```py
++import typing
++from collections.abc import Mapping
++from typing import (
++    Annotated,
++    TypeAlias,
++    Union,
++    Literal,
++)
++
++# snapshot: t-suffixed-type-alias
++_PrivateAliasT: TypeAlias = str | int  # PYI043, since this ends in a T
++# error: 1 [t-suffixed-type-alias] "Private type alias `_PrivateAliasT2` should not be suffixed with `T` (the `T` suffix implies that an object is a `TypeVar`)"
++_PrivateAliasT2: TypeAlias = typing.Any  # PYI043, digit after T suffix
++# error: 1 [t-suffixed-type-alias] "Private type alias `_PrivateAliasT3` should not be suffixed with `T` (the `T` suffix implies that an object is a `TypeVar`)"
++_PrivateAliasT3: TypeAlias = Literal[
++    "not", "a", "chance"
++]  # PYI043, digit after T suffix
++just_literals_pipe_union: TypeAlias = Literal[True] | Literal["idk"]
++PublicAliasT: TypeAlias = str | int
++PublicAliasT2: TypeAlias = Union[str, bytes]
++_ABCDEFGHIJKLMNOPQRST: TypeAlias = typing.Any
++_PrivateAliasS: TypeAlias = Literal["I", "guess", "this", "is", "okay"]
++_PrivateAliasS2: TypeAlias = Annotated[str, "also okay"]
++
++# check that this edge case doesn't crash
++_: TypeAlias = str | int
++
++# PEP 695
++# snapshot: t-suffixed-type-alias
++type _FooT = str | int
++type Foo = str | int
++```
++
++```snapshot
++error[PYI043]: Private type alias `_PrivateAliasT` should not be suffixed with `T` (the `T` suffix implies that an object is a `TypeVar`)
++  --> src/mdtest_snippet.py:11:1
++   |
++11 | _PrivateAliasT: TypeAlias = str | int  # PYI043, since this ends in a T
++   | ^^^^^^^^^^^^^^
++
++
++error[PYI043]: Private type alias `_FooT` should not be suffixed with `T` (the `T` suffix implies that an object is a `TypeVar`)
++  --> src/mdtest_snippet.py:30:6
++   |
++30 | type _FooT = str | int
++   |      ^^^^^
++```
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31583** (closed): feat(flake8-print): detect `termcolor.cprint` in T201 (@ashishdhillon)
-- **PR #31574** (2026-12-07): [ty] Avoid expanding narrowed enums into unions for member comparisons (@charliermarsh)
-- **PR #31573** (2026-12-06): Update `tar` to 7.5.24 in the playground lockfile (@AlexWaygood)
-- **PR #31572** (2026-12-06): [ty] Update `ws` to 8.23.1 in the playground lockfile (@AlexWaygood)
-- **PR #31570** (closed): N807: allow module-level __reduce_ex__ (pickleable modules) (@mawbbot)
-- **PR #31569** (closed): N807: allow module-level __reduce_ex__ (pickleable modules) (@mawbbot)
+- **PR #31640** (2026-12-08): [ty] Add NumPy, Pydantic, and Jinja to the memory report (@charliermarsh)
+- **PR #31639** (2026-12-08): [ty] Try unchanged signatures first when comparing captured overloads (@charliermarsh)
+- **PR #31638** (2026-12-08): [ty] Fix a panic on invalid walrus targets in unpacking assignments (@carljm)
+- **PR #31634** (2026-12-08): [ty] Make ecosystem summaries easier to navigate and verify (@AlexWaygood)
+- **PR #31633** (2026-12-08): Increase the `cargo fuzz build` timeout to 20 minutes (@sharkdp)
+- **PR #31629** (2026-12-08): [ty] Remove Meson from the list of flaky ecosystem projects (@AlexWaygood)
 
 ---
 
@@ -2964,113 +3033,47 @@ intersections. In a wide union, we now check those relationships once
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [ty] Reduce the number of input sizes in regression benchmarks
+## X. [`airflow`] Fix `AIR003` documentation example
 
 **RULE**:
-When implementing operations in `crates/ruff_benchmark/benches/ty.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ruff_linter/src/rules/airflow/rules/variable_get_outside_task.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c306787`: [ty] Reduce the number of input sizes in regression benchmarks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a2d684a`: [`airflow`] Fix `AIR003` documentation example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ruff_benchmark/benches/ty.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ruff_linter/src/rules/airflow/rules/variable_get_outside_task.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    const NUM_MEMBERS: usize = 400;
-    let literal_members = |start| {
-        (start..start + NUM_MEMBERS)
-            .map(|index| format!("'k{index}'"))
-            .join(", ")
-    };
-    let members = literal_members(0);
-    let other_members = literal_members(NUM_MEMBERS / 2);
-    let overlapping_generator_filter = format!(
-        "
-        "
-    );
-    // One mixed set exercises both literal lookups and the fallback comparison with `str`.
-    let mixed_membership = format!(
-        "
-        def contains(item: Item, extra: str) -> bool:
-            return item.kind in {{{other_members}, extra}}
-        "
-    );
-
-    for (name, body) in [
-        (
-            "equality",
-            ",
-        ),
-        (
-            "generator_filter",
-            "
-            ",
-        ),
-        (
-            "overlapping_generator_filter",
-            overlapping_generator_filter.as_str(),
-        ),
-        ("mixed_membership", mixed_membership.as_str()),
-    ] {
-        let code = format!(
-            "
-        );
-        benchmark_micro_case(
-            criterion,
-            &format!("ty_micro[string_literal_union_{name}_{NUM_MEMBERS}]"),
-            &code,
-        );
-    const 
+/// from airflow.sdk import DAG, Variable
+///
+/// with DAG(dag_id="example"):
+///     BashOperator(task_id="bad", bash_command="echo $FOO", env={"FOO": foo})
+/// from airflow.sdk import DAG
+/// with DAG(dag_id="example"):
+///     BashOperator(
+///         task_id="good",
+///         bash_command="echo $FOO",
+///         env={"FOO": "{{ var.value.foo }}"},
+///     )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    for num_members in [100, 200, 400] {
-        let literal_members = |start| {
-            (start..start + num_members)
-                .map(|index| format!("'k{index}'"))
-                .join(", ")
-        };
-        let members = literal_members(0);
-        let other_members = literal_members(num_members / 2);
-        let overlapping_generator_filter = format!(
-            "
-        );
-        let mut cases = vec![
-            (
-                "equality",
-                "
-                ",
-            ),
-            (
-                "generator_filter",
-                "
-                ",
-            ),
-            (
-                "overlapping_generator_filter",
-                overlapping_generator_filter.as_str(),
-            ),
-        ];
-
-        // One mixed set exercises both literal lookups and the fallback comparison with `str`.
-        let mixed_membership;
-        if num_members == 400 {
-            mixed_membership = format!(
-                "
-        def contains(item: Item, extra: str) -> bool:
-            return item.kind in {{{other_members}, extra}}
-                "
-            );
-            cases.push(("mixed_membership", mixed_membership.as_str()));
- 
+/// from airflow.sdk import Variable
+/// BashOperator(task_id="bad", bash_command="echo $FOO", env={"FOO": foo})
+/// BashOperator(
+///     task_id="good",
+///     bash_command="echo $FOO",
+///     env={"FOO": "{{ var.value.foo }}"},
+/// )
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c306787` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a2d684a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

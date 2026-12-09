@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T00:15:15.559Z",
+  "last_updated": "2026-12-09T00:28:17.443Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7131,14 +7131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sfu-db-connector-x",
-      "content_hash": "3e242099b716a7ab0fe36826a535ea165851c193bed00328f7503840d0364075",
-      "verified_at": "2026-12-07T18:53:08.953Z",
+      "content_hash": "aadc7ab621dff50c174c4eb8a5e9837b67b8c1388e38568a3d77da10ba90801f",
+      "verified_at": "2026-12-09T00:28:17.442Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T18:53:08.953Z"
+      "last_updated": "2026-12-09T00:28:17.442Z"
     },
     "stenciljs/core": {
       "repository": "stenciljs/core",
@@ -11481,14 +11481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-ruff",
-      "content_hash": "7a03befdbc659206a135b4ea548b2c5f4c27cdef6b2e51c3ac314424dfb8ad33",
-      "verified_at": "2026-12-07T11:01:46.575Z",
+      "content_hash": "841ee0f9d19e0d1c2b8ed0cb745e57de78102947dc3015e9d5de544520607c46",
+      "verified_at": "2026-12-09T00:28:06.567Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T11:01:46.575Z"
+      "last_updated": "2026-12-09T00:28:06.567Z"
     },
     "touchlab/KaMPKit": {
       "repository": "touchlab/KaMPKit",
@@ -15081,14 +15081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rafsoh-dimeapp",
-      "content_hash": "87ba52c4523e43d35a834d19236c2da399a8cdc52e9e2e9ffa05e2ab9b2f017e",
-      "verified_at": "2026-12-05T23:27:51.207Z",
+      "content_hash": "c245a9ba61ad4bdbf35361e3ada69ad8746dbd18f2c242607f54b78f94dd7215",
+      "verified_at": "2026-12-09T00:28:11.496Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T23:27:51.207Z"
+      "last_updated": "2026-12-09T00:28:11.497Z"
     },
     "exyte/Chat": {
       "repository": "exyte/Chat",
@@ -18501,14 +18501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "content_hash": "581b8db88c511927da4ac02176f7bb732efc9075068ab8ba6a3cdf8af23c57c5",
-      "verified_at": "2026-12-04T07:27:31.142Z",
+      "content_hash": "3b6ce28df6151e66d75979de5c6bf2aa0121611da80237e374cd3113a5d5b22d",
+      "verified_at": "2026-12-09T00:28:02.826Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:27:31.142Z"
+      "last_updated": "2026-12-09T00:28:02.826Z"
     },
     "yyjeqhc/webcodex": {
       "repository": "yyjeqhc/webcodex",

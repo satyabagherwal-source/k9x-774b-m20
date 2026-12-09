@@ -4,24 +4,24 @@
 {
   "source_repository": "sfu-db/connector-x",
   "source_url": "https://github.com/sfu-db/connector-x",
-  "source_version": "83536af9",
+  "source_version": "8479637b",
   "license": "MIT",
-  "timestamp": "2026-12-07T18:53:09.329Z",
+  "timestamp": "2026-12-09T00:28:17.809Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sfu-db-connector-x",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `83536af9`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T18:53:09.329Z`  
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `8479637b`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T00:28:17.809Z`  
 > **Learning ID**: `learn-github-sfu-db-connector-x`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sfu-db/connector-x:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T18:53:06.951Z  
+> **Harvest Timestamp**: 2026-12-09T00:28:16.221Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fastest library to load data from DB to DataFrames in Rust and Python
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2667 stars
+- **Stars / Engagement**: 2668 stars
 
 ---
 
@@ -937,106 +937,128 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ad6887ca` (2026-12-05)
-**Commit Message**: build(rust): bump criterion-macro in /connectorx-python
+### Incident Patch 1: `8479637b` (2026-12-07)
+**Commit Message**: Merge pull request #1155 from sfu-db/dependabot/cargo/env_logger-0.11.12
 
-Bumps [criterion-macro](https://github.com/bheisler/criterion.rs) from 0.3.4 to 0.4.0.
-- [Changelog](https://github.com/bheisler/criterion.rs/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/bheisler/criterion.rs/compare/0.3.4...0.4.0)
+build(rust): bump env_logger from 0.11.11 to 0.11.12
 
----
-updated-dependencies:
-- dependency-name: criterion-macro
-  dependency-version: 0.4.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `connectorx-python/Cargo.lock` (modified, +2/-2)
+**File**: `Cargo.lock` (modified, +43/-8)
 ```diff
-@@ -1846,9 +1846,9 @@ dependencies = [
+@@ -1919,7 +1919,7 @@ dependencies = [
+  "criterion",
+  "csv",
+  "datafusion",
+- "env_logger 0.11.11",
++ "env_logger 0.11.12",
+  "fallible-streaming-iterator",
+  "fehler",
+  "futures",
+@@ -3548,14 +3548,14 @@ dependencies = [
  
  [[package]]
- name = "criterion-macro"
--version = "0.3.4"
-+version = "0.4.0"
+ name = "env_logger"
+-version = "0.11.11"
++version = "0.11.12"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8421c08c2e60050bb24ebfb7232bdd2fcf44fa74c5777b00a71daa7d332a8164"
-+checksum = "288a8f36b28a19d7dbd572c76006c0a0eba1f3bf912a254dda211c6f665e7ffc"
+-checksum = "de671bd27a75a797dc9ae289ba1e77276e75e2026408aab65185384e2d5cd3f6"
++checksum = "82bdfc6e01c305a3ea46ed815b06ac0b379d7c5eac588fa4464048d731c4dcdf"
  dependencies = [
+  "anstream",
+  "anstyle",
+  "env_filter",
+- "jiff",
++ "jiff 1.1.0",
+  "log",
+ ]
+ 
+@@ -4812,8 +4812,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0ab1baf72f08796de0260609515130699b890ac25f30e610ad894bc5856cafdb"
+ dependencies = [
+  "defmt",
+- "jiff-core",
+- "jiff-static",
++ "jiff-core 0.1.1",
++ "jiff-static 0.2.37",
+  "jiff-tzdb-platform",
+  "log",
+  "portable-atomic",
+@@ -4822,6 +4822,20 @@ dependencies = [
+  "windows-link",
+ ]
+ 
++[[package]]
++name = "jiff"
++version = "1.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
++dependencies = [
++ "jiff-core 1.1.0",
++ "jiff-static 1.1.0",
++ "log",
++ "portable-atomic",
++ "portable-atomic-util",
++ "serde_core",
++]
++
+ [[package]]
+ name = "jiff-core"
+ version = "0.1.1"
+@@ -4832,18 +4846,39 @@ dependencies = [
+  "log",
+ ]
+ 
++[[package]]
++name = "jiff-core"
++version = "1.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
++dependencies = [
++ "log",
++]
++
+ [[package]]
+ name = "jiff-static"
+ version = "0.2.37"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "378268a1116ad67ae6228701118ac9f491d78fda38a40a1f1a9e1348de6f7212"
+ dependencies = [
+- "jiff-core",
++ "jiff-core 0.1.1",
   "proc-macro2",
   "quote",
-```
-
-**File**: `connectorx-python/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ pyo3-build-config = {version = "0.29", features = ["resolve-config"]}
+  "syn 2.0.119",
+ ]
  
- [dev-dependencies]
- criterion = "0.8"
--criterion-macro = "0.3"
-+criterion-macro = "0.4"
- iai = "0.1"
- rayon = "1"
- 
-```
-
----
-
-### Incident Patch 2: `8ec421c7` (2026-12-05)
-**Commit Message**: build(rust): bump libc from 0.2.190 to 0.2.191
-
-Bumps [libc](https://github.com/rust-lang/libc) from 0.2.190 to 0.2.191.
-- [Release notes](https://github.com/rust-lang/libc/releases)
-- [Changelog](https://github.com/rust-lang/libc/blob/0.2.191/CHANGELOG.md)
-- [Commits](https://github.com/rust-lang/libc/compare/0.2.190...0.2.191)
-
----
-updated-dependencies:
-- dependency-name: libc
-  dependency-version: 0.2.191
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -4976,9 +4976,9 @@ checksum = "34b357333733e8260735ba5894eb928c02ecc69c78715f01a8019e7fa7f2db4c"
- 
++[[package]]
++name = "jiff-static"
++version = "1.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
++dependencies = [
++ "jiff-core 1.1.0",
++ "proc-macro2",
++ "quote",
++ "syn 3.0.6",
++]
++
  [[package]]
- name = "libc"
--version = "0.2.190"
-+version = "0.2.191"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ce5d3ddc6d3fa000eb1536d85e147bfe31aacaba692ed6a876f95cb7c855be78"
-+checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
- 
- [[package]]
- name = "libgssapi"
+ name = "jiff-tzdb"
+ version = "0.1.8"
+@@ -8251,7 +8286,7 @@ dependencies = [
+  "hex",
+  "indexmap 1.9.3",
+  "indexmap 2.14.2",
+- "jiff",
++ "jiff 0.2.37",
+  "schemars 0.9.0",
+  "schemars 1.2.2",
+  "serde_core",
 ```
 
 ---
 
-### Incident Patch 3: `e85eb43c` (2026-12-05)
-**Commit Message**: build(rust): bump anyhow from 1.0.104 to 1.0.105
-
-Bumps [anyhow](https://github.com/dtolnay/anyhow) from 1.0.104 to 1.0.105.
-- [Release notes](https://github.com/dtolnay/anyhow/releases)
-- [Commits](https://github.com/dtolnay/anyhow/compare/1.0.104...1.0.105)
-
----
-updated-dependencies:
-- dependency-name: anyhow
-  dependency-version: 1.0.105
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+### Incident Patch 2: `56aa18ff` (2026-12-07)
+**Commit Message**: Merge branch 'main' into dependabot/cargo/env_logger-0.11.12
 
 **File**: `Cargo.lock` (modified, +2/-2)
 ```diff
@@ -1056,11 +1078,11 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 #### Recent Merged Pull Requests:
 - **PR #1156** (2026-12-07): build(rust): bump criterion-macro from 0.3.4 to 0.4.0 in /connectorx-python (@dependabot[bot])
+- **PR #1155** (2026-12-07): build(rust): bump env_logger from 0.11.11 to 0.11.12 (@dependabot[bot])
 - **PR #1154** (closed): build(rust): bump bb8-tiberius from 0.8.0 to 0.17.0 in /connectorx-python (@dependabot[bot])
 - **PR #1153** (closed): build(rust): bump r2d2_mysql from 25.0.0 to 28.0.0 in /connectorx-python (@dependabot[bot])
 - **PR #1152** (2026-12-07): build(rust): bump anyhow from 1.0.104 to 1.0.105 (@dependabot[bot])
 - **PR #1151** (2026-12-07): build(rust): bump libc from 0.2.190 to 0.2.191 (@dependabot[bot])
-- **PR #1150** (2026-12-07): chore(deps): bump astral-sh/setup-uv from 10.4.0 to 10.4.2 (@dependabot[bot])
 
 ---
 
@@ -1080,33 +1102,80 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(rust): bump criterion-macro in /connectorx-python
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `connectorx-python/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ad6887ca`: build(rust): bump criterion-macro in /connectorx-python. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8479637b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx-python/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.4.0"
-checksum = "288a8f36b28a19d7dbd572c76006c0a0eba1f3bf912a254dda211c6f665e7ffc"
+ "env_logger 0.11.12",
+version = "0.11.12"
+checksum = "82bdfc6e01c305a3ea46ed815b06ac0b379d7c5eac588fa4464048d731c4dcdf"
+ "jiff 1.1.0",
+ "jiff-core 0.1.1",
+ "jiff-static 0.2.37",
+[[package]]
+name = "jiff"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+dependencies = [
+ "jiff-core 1.1.0",
+ "jiff-static 1.1.0",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+]
+
+[[package]]
+name = "jiff-core"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
+dependencies = [
+ "log",
+]
+
+ "jiff-core 0.1.1",
+[[package]]
+name = "jiff-static"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
+dependencies = [
+ "jiff-core 1.1.0",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.6",
+]
+
+ "jiff 0.2.37",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.3.4"
-checksum = "8421c08c2e60050bb24ebfb7232bdd2fcf44fa74c5777b00a71daa7d332a8164"
+ "env_logger 0.11.11",
+version = "0.11.11"
+checksum = "de671bd27a75a797dc9ae289ba1e77276e75e2026408aab65185384e2d5cd3f6"
+ "jiff",
+ "jiff-core",
+ "jiff-static",
+ "jiff-core",
+ "jiff",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ad6887ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8479637b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

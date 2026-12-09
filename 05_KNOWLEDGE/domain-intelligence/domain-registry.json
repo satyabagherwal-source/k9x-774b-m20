@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T00:15:28.266Z",
+  "last_updated": "2026-12-09T00:28:26.009Z",
   "total_records": 3653,
   "domains": {
     "A": {
@@ -23868,8 +23868,8 @@
       "title": "Research & Knowledge Intelligence: mradermacher/gemma-4-31B-it-ARA-heretic-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-research-knowledge-intelligence-.md",
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
-      "content_hash": "f9f6a7dd3d51c547f996fbbf05e1724436a6ae86b237df8db7b56d730874e1c6",
-      "created_at": "2026-12-04T07:27:31.434Z"
+      "content_hash": "ed7d8929f8ddb087c49911317e0f415c2e950b531b5ac13b265d15ee7049728b",
+      "created_at": "2026-12-09T00:28:03.213Z"
     },
     "domain_intelligence-technical-construction-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -23979,8 +23979,8 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings-research-knowledge-int.md",
       "repository": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings",
-      "content_hash": "f7b189196b91618904e132e4f15a6fbcd59d805eaf38726c64a916c342a4f303",
-      "created_at": "2026-12-04T07:27:46.346Z"
+      "content_hash": "be56417c808af0eb34dc5a74c80dbcfe8f117046033c5f99bf509999f4d68580",
+      "created_at": "2026-12-09T00:28:24.681Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-woof-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-woof-core-invariants",
@@ -25352,8 +25352,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "65b77d6cbed35b525e5316bab159d339c4f8ba8f4152f728cd625f0a3473177c",
-      "created_at": "2026-12-07T11:01:47.110Z"
+      "content_hash": "ec12bcd3fe4776998c1e1f803570880c924b13ad50f790e16a2d6701f3a64835",
+      "created_at": "2026-12-09T00:28:07.270Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -25361,8 +25361,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "b55b7663cee630dae72463507dbfdcd193c2e6387c60d3748788a892c6db7267",
-      "created_at": "2026-12-07T11:01:55.580Z"
+      "content_hash": "ec507c2cce9d7c9a8c52320664309dc4ab9cb4df1d2f84c98b6381b99abf8acf",
+      "created_at": "2026-12-09T00:28:23.733Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",
@@ -40880,8 +40880,8 @@
       "title": "Architecture Intelligence: sfu-db/connector-x Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-architecture-intelligence-sfu-db-connector-x-core-invariants.md",
       "repository": "sfu-db/connector-x",
-      "content_hash": "2462804d62e92e6fe05c8de720c4acc98fdb065585623d9fa9e42cc414a6bcd1",
-      "created_at": "2026-12-07T18:53:09.744Z"
+      "content_hash": "a16266e51a809bed465e70f1910aa99396183579e059650a69c9a1ce768c29fb",
+      "created_at": "2026-12-09T00:28:18.148Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -42433,8 +42433,8 @@
       "title": "Design Intelligence: rafsoh/dimeApp Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-design-intelligence-rafsoh-dimeapp-core-invariants.md",
       "repository": "rafsoh/dimeApp",
-      "content_hash": "d3dfc46ac2e6c34e77660cc571820f95902e414f6e1a0ed3b248e05b82696b59",
-      "created_at": "2026-12-05T23:27:51.695Z"
+      "content_hash": "d9435cce718f7195e6a5d1520b20ff714182216a4c2f8fb3f69e07b86eaf433e",
+      "created_at": "2026-12-09T00:28:12.221Z"
     },
     "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants",
@@ -42442,8 +42442,8 @@
       "title": "Design Intelligence: rafsoh-dimeapp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-learnings-design-intelligence-rafsoh-dimeapp-learnings-core-invar.md",
       "repository": "rafsoh-dimeapp-learnings",
-      "content_hash": "88c0c58379a12dbcf8ae792a433d9e98ff2fede872248f33c0db9a798cf3a923",
-      "created_at": "2026-12-05T23:27:56.499Z"
+      "content_hash": "f84ec7e4e7c08b14ce2ab535f5ff4e33fffee0fc9c03f3c1d3850b92453bd36a",
+      "created_at": "2026-12-09T00:28:26.009Z"
     },
     "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants",

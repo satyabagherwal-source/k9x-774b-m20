@@ -17325,3 +17325,7 @@ Every entry in this ledger must capture:
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `a22a06cd` | Multi-dimensional audit evidence | 2026-12-09T00:05:01.088Z |
 | `learn-huggingface-comfy-org-minimax-h3-image` | `https://huggingface.co/Comfy-Org/MiniMax-H3-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-09T00:15:12.543Z |
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `9c4be021` | Multi-dimensional audit evidence | 2026-12-09T00:15:15.550Z |
+| `learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf` | `https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-12-09T00:28:02.816Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `ca06ff07` | Multi-dimensional audit evidence | 2026-12-09T00:28:06.556Z |
+| `learn-github-rafsoh-dimeapp` | `https://github.com/rafsoh/dimeApp` | `18c670a9` | Multi-dimensional audit evidence | 2026-12-09T00:28:11.487Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `8479637b` | Multi-dimensional audit evidence | 2026-12-09T00:28:17.432Z |
