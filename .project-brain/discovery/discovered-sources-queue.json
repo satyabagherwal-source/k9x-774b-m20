@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T21:24:56.595Z",
+  "updated_at": "2026-12-09T21:36:07.197Z",
   "stats": {
-    "total_discovered": 16508,
-    "approved_pending_harvest": 15690,
+    "total_discovered": 16512,
+    "approved_pending_harvest": 15694,
     "harvested_count": 0,
     "rejected_count": 818,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15663,
-      "OFFICIAL_DOCUMENTATION": 500,
+      "COMMUNITY_AND_EXPERT": 15665,
+      "OFFICIAL_DOCUMENTATION": 502,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 111,
@@ -357480,6 +357480,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
         "fileName": "salvo-rs-salvo-learnings.md"
+      }
+    },
+    "SRC-0A91D097FC12": {
+      "id": "SRC-0A91D097FC12",
+      "url": "https://github.com/pixeltable/pixeltable/actions/runs/47962487107",
+      "title": "https://github.com/pixeltable/pixeltable/actions/runs/47962487107",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T21:36:06.801Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
+        "fileName": "pixeltable-pixeltable-learnings.md"
+      }
+    },
+    "SRC-88263F9BF5B7": {
+      "id": "SRC-88263F9BF5B7",
+      "url": "https://docs.pixeltable.com/howto/providers/working-with-together",
+      "title": "https://docs.pixeltable.com/howto/providers/working-with-together",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T21:36:06.929Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
+        "fileName": "pixeltable-pixeltable-learnings.md"
+      }
+    },
+    "SRC-3CFDC71B2D1C": {
+      "id": "SRC-3CFDC71B2D1C",
+      "url": "https://example.com/generated.png",
+      "title": "https://example.com/generated.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T21:36:07.075Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
+        "fileName": "pixeltable-pixeltable-learnings.md"
+      }
+    },
+    "SRC-5E0BC1D749A4": {
+      "id": "SRC-5E0BC1D749A4",
+      "url": "https://docs.python.org/3/library/stdtypes.html",
+      "title": "https://docs.python.org/3/library/stdtypes.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T21:36:07.197Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
+        "fileName": "pixeltable-pixeltable-learnings.md"
       }
     }
   }

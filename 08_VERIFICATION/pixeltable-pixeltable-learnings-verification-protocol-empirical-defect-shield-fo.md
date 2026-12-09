@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T20:53:02.685Z",
+  "timestamp": "2026-12-09T21:36:07.403Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pixeltable-pixeltable-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pixeltable-pixeltable-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T20:53:02.685Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T21:36:07.403Z`  
 > **Learning ID**: `LEARN-EVO-pixeltable-pixeltable-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source**: github ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
-> **Source Version**: `4bef5502`  
+> **Source Version**: `850bd8cc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T20:52:56.065Z  
+> **Timestamp**: 2026-12-09T21:35:57.326Z  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T20:52:56.060Z  
+> **Harvest Timestamp**: 2026-12-09T21:35:57.321Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1178,11 +1178,13 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2114** (2026-12-08): **Run each hosted table operation in fewer catalog transactions**
-  *Symptoms*: ## Why  On a hosted database, most of the latency of a single-row operation is round trips to Postgres, and many of them are catalog transaction overhead. The proxy daemon opened up to five transactions per table method:  1. an empty one to resolve a table that is already cached; 2. the staleness check; 3. an empty one to deserialize arguments that contain no expressions; 4. the operation itself; 5. one to export the new metadata.  Each transaction costs a pre-ping, `BEGIN` and `COMMIT`. `count()` also ran a separate transaction for every `Query` it built, plus one for its plan check.  ## What  - `_resolve_tbl()` returns a cached table without opening a transaction. The operation's own transaction validates it, as before. - `_deserialize_args()` skips its transaction when the arguments contain nothing that loads metadata. `requires_md_read()` decides this, and a tag it doesn't know counts as needing metadata. - New `Catalog.xact_hooks()` runs callbacks inside the operation's own transactions. The dispatcher uses them to:   - run the staleness check in the operation's first transaction, after its locks are taken;   - export the metadata before each write transaction commits.    A stale request raises inside the transaction, which rolls back, and gets the same `is_stale_md` response as before. If the operation commits no write transaction, the export falls back to a separate transaction. - `count()` builds its query, checks the plan and collects in one data-read transaction. - 
+- **Issue #2120** (2026-12-09): **Let the Claude review run on PRs from forks**
+  *Symptoms*: This changes the Claude review workflow so that it no longer skips PRs from forks. Version 1 of claude-code-action now skips a PR from a fork unless allow_fork_prs is 'true', and it reports success without running Claude. Since at least Dec 2, every claude review comment on a PR from a fork has posted nothing. With a prompt, the action runs in agent mode and checks out nothing. Claude still reads the PR only from the copy that the workflow checks out outside its working directory, without the PR's agent files.  This also changes the review step's permission mode from auto to default, so that Claude can run only the tools that --allowedTools lists. In auto mode, a safety check could approve other calls, such as a gh command that writes.  Tests: none. A claude review comment runs the workflow from main, so this change takes effect after it merges. 
+  **Post-Mortem & Fix Analysis**:
+  > agents review
 
-- **Issue #2110** (2026-12-07): **Ask for sound in the Gemini Omni video test prompt**
-  *Symptoms*: Fixes the scheduled `pip-install-tests` failure in https://github.com/pixeltable/pixeltable/actions/runs/47735717728. That workflow tests the `release` tag (v0.7.27), so this fix clears it only after the next release.  **Failure:** `tests/functions/test_gemini.py::TestGemini::test_generate_video[reference-images-uri]` failed at `assert any(s['type'] == 'audio' for s in streams)`. Gemini Omni returned a valid video with the requested size and duration but no audio track. The `text-inline` case passed.  **Cause:** The test asserts an audio stream, but its prompt ("A gentle breeze moves through a sunny landscape. Slow cinematic camera pan.") never asks for sound, so the model can return a silent video. #973 added the audio check together with an audio cue in the prompt ("to the sound of ambient music"). #1880 rewrote the test for Gemini Omni and dropped that cue. `generate_video()` works as intended: it passes the model's output through and doesn't control whether the video has audio.  **Fix:** Put the audio cue back in the prompt. This changes only the test.  **Checks:** The edited file parses, and no line is longer than 120 columns. ruff, mypy and pytest aren't installed in this environment, so I didn't run `make format`, `make check` or the test here. The test calls the live Gemini API and is marked `very_expensive`.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #2115** (2026-12-09): **Expect img.ocr.lines from VLM Run Gateway line OCR on images**
+  *Symptoms*: Scheduled `tests` run on `main` (f0f4bb03): https://github.com/pixeltable/pixeltable/actions/runs/47962487107  ## Failure  `standard++, ubuntu-26.04, 3.11`: `tests/functions/test_vlmrun_gateway.py::TestVlmrunGateway::test_ocr`  ``` AssertionError: assert 'img.ocr.lines' == 'doc.ocr.lines' tests/functions/test_vlmrun_gateway.py:141 ```  ## Cause  This is a provider change, not a Pixeltable bug. The VLM Run Gateway now tags line-level OCR of an image (`ocr(t.img, model='paddleocr/pp-ocrv6', method='ocr')`) as `img.ocr.lines`. It used to return `doc.ocr.lines`. `pixeltable/functions/vlmrun_gateway.py` passes the response through unchanged, and neither the code nor this test has changed since 2026-11-16. #2079 recorded `test_ocr` failing in run 46554897978, but that job was killed before a traceback was printed. Document OCR still returns `doc.page.blocks` (the assertion at line 138 passed), and no library code or docs refer to `doc.ocr.lines`.  ## Change  Update the asserted tag. This is a test-only change.  ## Not verified locally  The agent environment has no ruff, pytest or `VLMRUN_API_KEY`, so the test was not rerun here. The edit changes only a string literal.  ## Other failures in this run (not addressed here)  - `standard++` `test_vlmrun.py::TestVLMRun::test_generate_document` and `notebooks++` `working-with-vlmrun.ipynb`: VLM Run document executions fail server-side. Tracked in #2079. - `resource-intensive` `test_index.py::TestIndex::test_similarity[clip_embed-local-Fals
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1199,364 +1201,279 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e5bc974` (2026-12-07)
-**Commit Message**: Dump pending asyncio tasks at faulthandler_timeout and on SIGUSR1 (#2100)
+### Incident Patch 1: `328fab95` (2026-12-08)
+**Commit Message**: Fix event loop blocking during Together image downloads (#2105)
 
-## Why
+When Together returns an image URL, `image_generations()` calls
+`requests.get()` on the evaluation event loop. Other evaluations on that
+loop have to wait for the download to finish.
 
-In [merge-queue run
-47208523912](https://github.com/pixeltable/pixeltable/actions/runs/47208523912),
-two xdist workers on `standard, macos-26, 3.11` hung in OpenAI tests
-(`test_moderations`,
-`test_shared_rate_limits_pool_different_signatures`) until the step's
-90-minute timeout. The thread stacks from the 30-minute
-`faulthandler_timeout` dump and from the SIGUSR1 dump showed only the
-event loop in `select()`. They couldn't tell a stalled HTTP connect from
-a rate-limit wait.
+Run the HTTP request in a worker thread with `asyncio.to_thread()` so
+the loop can continue processing while the request is in flight. The
+request still uses the existing timeout and error handling.
 
-## What
+The regression test mocks the Together response and HTTP download. It
+checks that a callback on the same event loop runs while the download is
+in progress and that the UDF returns a decoded image. The test fails on
+main and passes with the fix. Ruff lint and formatting checks passed for
+both files. Live Together tests and repository-wide checks were omitted.
 
-The `faulthandler_timeout` dump and the CI SIGUSR1 dump now also print
-each pending asyncio task's await chain, down to the innermost frame,
-and the future it waits on.
+AI assistance was used to prepare the fix and regression test.
 
-- `_dump_asyncio_tasks()` finds running event loops with
-`gc.get_objects()` and follows each task's `cr_await`/`ag_await` chain.
-`Task.print_stack()` would show only the outermost coroutine.
-- A link without a frame, such as the `async_generator_asend` object
-that `ExecNode.__iter__()` runs as each step, is followed to the
-generator it wraps through `gc.get_referents()`. Without this, a hung
-query shows no frames.
-- On SIGUSR1, faulthandler still dumps t
-
-**File**: `.github/workflows/pytest.yml` (modified, +4/-3)
+**File**: `pixeltable/functions/together.py` (modified, +2/-1)
 ```diff
-@@ -264,9 +264,10 @@ jobs:
-         run: |
-           if [[ "$RUNNER_OS" != 'Windows' ]]; then
-             # 5 minutes before the 90-minute timeout above, a stack dump from each pytest process: the controller and
--            # its xdist workers (`python -c import sys;exec(eval(sys.stdin.readline()))`), with the SIGUSR1 handler in
--            # tests/conftest.py. One process at a time, since they share stderr. Then the Postgres server's state, for
--            # a worker stuck in a statement: what its backend is waiting on, and which backend holds that lock.
-+            # its xdist workers (`python -c import sys;exec(eval(sys.stdin.readline()))`), with their pending asyncio
-+            # tasks, from the SIGUSR1 handler in tests/conftest.py. One process at a time, since they share stderr.
-+            # Then the Postgres server's state, for a worker stuck in a statement: what its backend is waiting on, and
-+            # which backend holds that lock.
-             (
-               # /dev/null, since the trap kills only the subshell, and an orphaned sleep with the step's output would
-               # hold the step open until the end of the sleep
-```
-
-**File**: `tests/conftest.py` (modified, +72/-4)
-```diff
-@@ -1,10 +1,12 @@
+@@ -5,6 +5,7 @@
+ the [Working with Together AI](https://docs.pixeltable.com/howto/providers/working-with-together) tutorial.
+ """
+ 
 +import asyncio
- import contextlib
- import ctypes
- import faulthandler
- import functools
- import gc
- import hashlib
- import http.server
-+import inspect
- import json
- import logging
- import os
-@@ -15,8 +17,10 @@
- import sys
- import threading
- import time
-+import traceback
- import urllib.parse
- import uuid
-+from types import FrameType
- from typing import Any, Callable, Generator, Iterator, get_args
- 
- import psutil
-@@ -77,11 +81,14 @@ def pytest_addoption(parser: argparsing.Parser) -> None:
- def pytest_configure(config: PytestConfig) -> None:
-     global DO_RERUN  # noqa: PLW0603
-     DO_RERUN = not config.getoption('--no-rerun')
-+    # Windows has no signal.SIGUSR1, so without this check pytest_configure() raises AttributeError there.
-     if hasattr(signal, 'SIGUSR1'):
-         # CI sends SIGUSR1 to the pytest controller and its xdist workers shortly before the test step's timeout, for a
-         # stack dump of a hang outside any test, where faulthandler_timeout has no effect. The dump goes to a dup of
-         # stderr, as with pytest's faulthandler plugin, since output capture redirects fd 2 during a test.
--        faulthandler.register(signal.SIGUSR1, file=os.dup(2), all_threads=True)
-+        fd = os.dup(2)
-+        signal.signal(signal.SIGUSR1, lambda signum, frame: _dump_asyncio_tasks(fd))
-+        faulthandler.register(signal.SIGUSR1, file=fd, all_threads=True, chain=True)
- 
- 
- # Fixtures that download a Hugging Face model. Any test requesting one of these is implicitly a
-@@ -238,16 +245,18 @@ def _clear_model_caches() -> None:
- 
- @pytest.hookimpl(wrapper=True)
- def pytest_runtest_protocol(item: pytest.Item) -> Generator[None, object, object]:
--    """At faulthandler_timeout, after pytest's stack dump, a dump of this process's child processes.
-+    """At faulthandler_timeout, after pytest's stack dump, a dump of this process's child processes and pending asyncio
-+    tasks.
- 
-     A main thread blocked on a subprocess looks the same in the stack dump whether the child is spinning, blocked, or
--    gone while another process holds its pipes. The SIGUSR1 dump in CI also skips Windows.
-+    gone while another process holds its pipes. A main thread in an event loop shows only select() in the stack dump.
-+    The SIGUSR1 dump in CI also skips Windows.
-     """
-     timer: threading.Timer | None = None
-     timeout = float(item.config.getini('faulthandler_timeout') or 0)
-     if timeout > 0:
-         fd = item.config.stash[fault_handler_stderr_fd_key]
--        timer = threading.Timer(timeout, _dump_child_processes, args=(item, fd))
-+        timer = threading.Timer(timeout, _dump_on_timeout, args=(item, fd))
-         timer.daemon = True
-         timer.start()
-     try:
-@@ -257,6 +266,65 @@ def pytest_runtest_protocol(item: pytest.Item) -> Generator[None, object, object
-             timer.cancel()
- 
- 
-+def _dump_on_timeout(item: pytest.Item, fd: int) -> None:
-+    try:
-+        _dump_child_processes(item, fd)
-+    finally:
-+        _dump_asyncio_tasks(fd)
-+
-+
-+_MAX_DUMPED_TASKS = 50
-+
-+
-+def _dump_asyncio_tasks(fd: int) -> None:
-+    """Write the await chain of each pending task of each running event loop in this process to fd.
-+
-+    Task.print_stack() shows only a suspended task's outermost coroutine; the await chain shows where the task waits,
-+    eg in an HTTP client's connect or read. A link without a frame, such as the async_generator_asend object of
-+    ExecNode.__iter__()'s step, exposes the generator it wraps only to gc.get_referents(). Safe to call from any thread:
-+    it only reads the tasks' state. The scan checks each object's type rather than isinstance(), which raises
-+    ReferenceError for a dead weakref.proxy.
-+    """
-+    lines = [f'Pending asyncio tasks of pid {os.getpid()}:']
-+    try:
-+        loops = [o for o in gc.get_objects() if issubclass(type(o), asyncio.AbstractEventLoop) and o.is_running()]
-+        tasks = [task for loop in loops for task in asyncio.all_tasks(loop)]
-+        for task in tasks[:_MAX_DUMPED_TASKS]:
-+            lines.append(f'  {task!r}')
-+            frames: list[tuple[FrameType, int]] = []
-+            awaitable: Any = task.get_coro()
-+            visited: set[int] = set()
-+            while awaitable is not None and id(awaitable) not in visited:
-+                visited.add(id(awaitable))
-+                frame = getattr(awaitable, 'cr_frame', None) or getattr(awaitable, 'ag_frame', None)
-+                frame = frame or getattr(awaitable, 'gi_frame', None)
-+                if frame is None:
-+                    wrapped = [
-+                        r for r in gc.get_referents(awaitable) if inspect.isasyncgen(r) or inspect.iscoroutine(r)
-+                    ]
-+                    if len(wrapped) != 1:
-+                        break
-+                    awaitable = wrapped[0]
-+                    continue
-+                frames.append((frame, frame.f_lineno))
-+                next_awaitable = getattr(awaitable, 'cr_await', None) or geta
+ import base64
+ import io
+ from typing import TYPE_CHECKING, Any
+@@ -221,7 +222,7 @@ async def image_generations(prompt: str, *, model: str, model_kwargs: dict[str,
+         return img
+     elif url is not None:
+         try:
+-            resp = requests.get(url, timeout=60.0)
++            resp = await asyncio.to_thread(requests.get, url, timeout=60.0)
+             resp.raise_for_status()
+             with io.BytesIO(resp.content) as fp:
+                 image = PIL.Image.open(fp)
 ```
 
----
-
-### Incident Patch 2: `4bef5502` (2026-12-08)
-**Commit Message**: Fix JSONL import from URLs with query parameters (#2082)
-
-Importing a URL such as `https://example.com/data.jsonl?download=1`
-raises `JSONDecodeError: Extra data` when the file contains multiple
-JSON objects on separate lines. The JSON importer checks the end of the
-full URL to select the parser, so the query string makes it treat the
-file as a single JSON document.
-
-Select the parser using the fetched file's name. The download helper
-already preserves the extension from the URL path.
-
-A regression test simulates the download of two JSONL records and
-verifies that `import_json()` returns both. It fails on main and passes
-with the fix in both local and proxy modes. The existing JSONL
-round-trip tests also pass.
-
-This change was prepared with AI assistance.
-
-**File**: `pixeltable/agent_guides/tables.md` (modified, +1/-0)
+**File**: `tests/functions/test_together.py` (modified, +36/-0)
 ```diff
-@@ -86,6 +86,7 @@ docs.delete(where=docs.id == 3)
- - To insert the rows of a `ResultSet` from `collect()`, pass `list(result_set)`.
- - For a file path or URL, `source_format=` is `'csv'`, `'excel'`, `'parquet'` or `'json'`.
- - For a file path or URL, `schema_overrides=` sets column types.
-+- JSON imports recognize `.jsonl` from the filename, including when a URL has a query string or fragment.
- - `insert()` refuses a row with a key that is not a column name (`Unknown column name`); add the column first.
- - `insert()` refuses a value for a computed column, such as a primary key declared with `value=uuid7()`: leave the
-   column out, and read its values with `return_rows=True`.
-```
-
-**File**: `pixeltable/io/table_data_conduit.py` (modified, +2/-3)
-```diff
-@@ -426,9 +426,8 @@ def from_tds(cls, tds: TableDataConduit) -> RowDataTableDataConduit:
-         kwargs = {k: v for k, v in tds.__dict__.items() if k in tds_fields}
-         t = cls(**kwargs)
-         assert isinstance(t.source, str)
--        source_str = t.source
--        path = fetch_url(source_str, allow_local_file=True)
--        if source_str.lower().rstrip('/').endswith('.jsonl'):
-+        path = fetch_url(t.source, allow_local_file=True)
-+        if path.name.lower().endswith('.jsonl'):
-             rows = _parse_jsonl_from_path(path, t.extra_fields)
-         else:
-             rows = json.loads(path.read_text(encoding='utf-8'), **t.extra_fields)
-```
-
-**File**: `tests/io/test_json.py` (modified, +13/-0)
-```diff
-@@ -6,6 +6,7 @@
+@@ -1,3 +1,10 @@
++import asyncio
++import io
++import threading
++from types import SimpleNamespace
++from unittest.mock import AsyncMock
++
++import PIL.Image
+ import pytest
  
  import pixeltable as pxt
- from pixeltable.config import Config
-+from pixeltable.utils.object_stores import ObjectOps
+@@ -7,6 +14,35 @@
+ pytestmark = pytest.mark.db_roots('local', reason='UDF/integration test')
  
- from ..utils import (
-     ALL_DATATYPES_SCHEMA,
-@@ -150,6 +151,18 @@ def test_round_trip(self, db_root: DatabaseRoot, tmp_path: pathlib.Path) -> None
  
-         assert original == reimported
- 
-+    def test_import_remote_jsonl_with_query(self, db_root: DatabaseRoot, monkeypatch: pytest.MonkeyPatch) -> None:
-+        url = 'https://example.com/data.jsonl?download=1'
++def test_image_download_leaves_event_loop_responsive(monkeypatch: pytest.MonkeyPatch) -> None:
++    from pixeltable.functions import together
 +
-+        def copy_object_to_local_file(src_uri: str, dest_path: pathlib.Path) -> None:
-+            assert src_uri == url
-+            assert dest_path.suffix == '.jsonl'
-+            dest_path.write_text('{"value": 1}\n{"value": 2}\n', encoding='utf-8')
++    url = 'https://example.com/generated.png'
++    with io.BytesIO() as image_bytes:
++        PIL.Image.new('RGB', (2, 3)).save(image_bytes, format='PNG')
++        response = SimpleNamespace(content=image_bytes.getvalue(), raise_for_status=lambda: None)
++    generate = AsyncMock(return_value=SimpleNamespace(data=[SimpleNamespace(url=url)]))
++    monkeypatch.setattr(
++        together, '_together_client', lambda: SimpleNamespace(images=SimpleNamespace(generate=generate))
++    )
 +
-+        monkeypatch.setattr(ObjectOps, 'copy_object_to_local_file', copy_object_to_local_file)
-+        table = pxt.io.import_json(db_root.make_catalog_path('remote_jsonl'), url)
-+        assert list(table.order_by(table.value).collect()) == [{'value': 1}, {'value': 2}]
++    async def generate_image() -> PIL.Image.Image:
++        loop = asyncio.get_running_loop()
++        callback_ran = threading.Event()
 +
-     def test_round_trip_media(self, db_root: DatabaseRoot, tmp_path: pathlib.Path) -> None:
-         """Export JSONL with media columns, re-import, and verify file URLs survive the round-trip."""
-         p = db_root.make_catalog_path
++        def download(download_url: str, *, timeout: float) -> SimpleNamespace:
++            assert download_url == url
++            assert timeout == 60.0
++            loop.call_soon_threadsafe(callback_ran.set)
++            assert callback_ran.wait(timeout=2), 'The event loop was blocked during the image download'
++            return response
++
++        monkeypatch.setattr(together.requests, 'get', download)
++        return await together.image_generations.aexec('a prompt', model='a model')
++
++    assert asyncio.run(generate_image()).size == (2, 3)
++
++
+ @pytest.mark.expensive
+ @pytest.mark.skip_merge_queue
+ @rerun_on_network_error()
 ```
 
 ---
 
-### Incident Patch 3: `d9f79c18` (2026-12-08)
-**Commit Message**: fix: fall back to the tool name when a tool UDF has no docstring (#2077)
+### Incident Patch 2: `850bd8cc` (2026-12-09)
+**Commit Message**: Preserve NumPy NaN as null in pandas imports (#2104)
 
-A UDF without a docstring used as a tool is serialized with
-`"description": null`.
+Pandas drops missing values when inferring the type of an object-dtype
+column, so a column containing booleans and a NumPy NaN is inferred as
+nullable Bool. Scalar conversion only recognized Python floats as
+possible NaN values, allowing NumPy float32 NaN to fall through to
+`bool()` and become `True`.
 
-**Cause:** `Tool.ser_model()` uses `self.description or
-self.fn.comment()`, and `comment()` returns `None` when there is no
-docstring. The Anthropic, Bedrock and Gemini adapters copy that value
-into the request. Bedrock's Converse model requires a string of length
->= 1: botocore's `ParamValidator` rejects both `None` and `''`.
+Recognize both Python and NumPy floating-point scalars in the existing
+NaN check. Float columns still preserve NaN values.
 
-**Fix:** fall back to the tool name (the custom name if one was given).
-The `pxt.tool()` / `pxt.tools()` docstrings and the `udfs` agent guide
-mention the fallback.
+The regression extends `test_import_pandas_missing_values` to check that
+imports preserve both boolean values and return null for Python float
+and NumPy float32 NaN. A database-free check of schema inference and row
+conversion reproduced the bug and passed with the fix.
 
-**Test:** `test_tool_description_fallback` covers an undocumented UDF, a
-documented one and a renamed tool. It fails on `main` and passes with
-the change. The other `test_tool_*` tests pass (proxy variants not run).
-No request was sent to a live provider.
+## Testing and validation
 
-This change was prepared with AI assistance.
+`pytest tests/io/test_pandas.py -k test_import_pandas_missing_values`
+fails on main (`[True, False, True] != [True, False, None]` for the
+NumPy float32 NaN column) and passes with this change, in both the local
+and proxy variants. Ruff lint and format checks pass on the changed
+files.
 
----------
+AI assistance was used to prepare the patch and regression test.
 
-Signed-off-by: Alex <[REDACTED_EMAIL]>
-
-**File**: `pixeltable/agent_guides/udfs.md` (modified, +2/-1)
+**File**: `pixeltable/io/pandas.py` (modified, +2/-2)
 ```diff
-@@ -149,7 +149,8 @@ class Assistant(TableModel, name='assistant'):
-     tool_output = pxtf.openai.invoke_tools(tools, response)
+@@ -230,11 +230,11 @@ def _df_prepare_column(data: pd.Series, col_type: ts.ColumnType) -> Iterable[Any
+ 
+ def _df_convert_value(val: Any, col_type: ts.ColumnType, col_name: str) -> Any:
+     if val is None or val is pd.NA or val is pd.NaT:
+-        # Missing values in object and nullable extension columns; float('nan') is handled below.
++        # Missing values in object and nullable extension columns; floating-point NaN is handled below.
+         return None
+     if col_type.is_float_type():
+         return float(val)
+-    if isinstance(val, float) and np.isnan(val):
++    if isinstance(val, (float, np.floating)) and np.isnan(val):
+         # Float NaN remains a float value; in other column types it represents a missing cell.
+         return None
+     if col_type.is_int_type():
+```
+
+**File**: `tests/io/test_pandas.py` (modified, +4/-0)
+```diff
+@@ -134,6 +134,8 @@ def test_import_pandas_missing_values(self, db_root: DatabaseRoot) -> None:
+             {
+                 'id': [0, 1, 2],
+                 'bool_obj': pd.Series([True, False, None], dtype=object),
++                'bool_obj_numpy_nan': pd.Series([True, False, np.float32('nan')], dtype=object),
++                'bool_obj_python_nan': pd.Series([True, False, float('nan')], dtype=object),
+                 'str_obj': pd.Series(['a', None, 'c'], dtype=object),
+                 'int_obj': pd.Series([1, None, 3], dtype=object),
+                 'float_obj': pd.Series([1.5, None, 3.0], dtype=object),
+@@ -151,6 +153,8 @@ def test_import_pandas_missing_values(self, db_root: DatabaseRoot) -> None:
+ 
+         res = t.order_by(t.id).collect()
+         assert res['bool_obj'] == [True, False, None]
++        assert res['bool_obj_numpy_nan'] == [True, False, None]
++        assert res['bool_obj_python_nan'] == [True, False, None]
+         assert res['str_obj'] == ['a', None, 'c']
+         assert res['int_obj'] == [1, None, 3]
+         assert res['float_obj'] == [1.5, None, 3.0]
+```
+
+---
+
+### Incident Patch 3: `5418d3e8` (2026-12-08)
+**Commit Message**: fix: match Python semantics in String.replace (#2086)
+
+PostgreSQL's `replace()` leaves the input unchanged when the pattern is
+empty. Python's `str.replace()` inserts the replacement at every
+character boundary in that case. The Python fallback also treated `n=0`
+as an unlimited replacement count.
+
+Handle empty patterns in SQL by joining the input characters with the
+literal replacement and adding it at both ends. An empty input has one
+boundary and returns one copy of the replacement. Treat only `None` as
+unlimited in the Python fallback.
+
+The regression test exercises patterns and replacements supplied by
+columns, including empty strings, Unicode, literal backslashes, nulls,
+and replacement counts of zero, one, and minus one. On PostgreSQL, the
+test had two failing cases on main and all four cases pass with this
+patch.
+
+AI assistance was used to prepare the patch and regression test.
+
+**File**: `pixeltable/agent_guides/expressions.md` (modified, +3/-0)
+```diff
+@@ -44,6 +44,9 @@ parsed = trips.select(
  ```
  
--- A tool's name is the UDF's name, and its description is the UDF's whole docstring; `pxt.tool()` replaces either.
-+- A tool's name is the UDF's name, and its description is the UDF's whole docstring (or the tool name if there is
-+  none); `pxt.tool()` replaces either.
- - A tool's non-nullable parameters are required.
- - `pxt.tools()` takes UDFs, `@pxt.query` functions and `pxt.retrieval_udf()` results; passing an aggregate raises
-   `Aggregator UDFs cannot be used as tools`.
+ - Numeric expressions support arithmetic, and String expressions support `+`.
++- With an empty pattern and no limit, `String.replace()` inserts the replacement at every character boundary,
++  including both ends of a nonempty string and the single boundary of an empty string.
++- `String.replace(..., n=0)` leaves the string unchanged.
+ - Conditions combine with `&`, `|` and `~`.
+ - Each comparison in a condition needs parentheses, as in `(trips.delay > 5.0) & (trips.driver != None)`, since `&`
+   and `|` bind more tightly than `==` and `>`.
 ```
 
-**File**: `pixeltable/api.py` (modified, +3/-3)
+**File**: `pixeltable/functions/string.py` (modified, +7/-4)
 ```diff
-@@ -1206,8 +1206,8 @@ def tools(*args: func.Function | func.tools.Tool) -> func.tools.Tools:
+@@ -538,21 +538,24 @@ def replace(self: str, substr: str, repl: str, n: int | None = None) -> str:
+     Equivalent to [`str.replace()`](https://docs.python.org/3/library/stdtypes.html#str.replace).
  
-     The UDFs can be specified directly or wrapped inside a [pxt.tool()][pixeltable.tool] invocation. If a UDF is
-     specified directly, the tool name will be the (unqualified) UDF name, and the tool description will consist of the
--    entire contents of the UDF docstring. If a UDF is wrapped in a `pxt.tool()` invocation, then the name and/or
--    description may be customized.
-+    entire contents of the UDF docstring (or the tool name, if there is no docstring). If a UDF is wrapped in a
-+    `pxt.tool()` invocation, then the name and/or description may be customized.
+     Args:
+-        substr: string literal
++        substr: substring to replace
+         repl: replacement string
+         n: number of replacements to make (if `None`, replace all occurrences)
+     """
+-    return self.replace(substr, repl, n or -1)
++    return self.replace(substr, repl, -1 if n is None else n)
  
-     A tool's parameters must be of type `String`, `Int`, `Float`, `Bool`, `UUID` or `Json`.
  
-@@ -1249,7 +1249,7 @@ def tool(fn: func.Function, name: str | None = None, description: str | None = N
-         fn: The UDF to use as a tool.
-         name: The name of the tool. If not specified, then the unqualified name of the UDF will be used by default.
-         description: The description of the tool. If not specified, then the entire contents of the UDF docstring
--            will be used by default.
-+            will be used by default, or the tool name if the UDF has no docstring.
+ @replace.to_sql
+ def _(
+     self: sql.ColumnElement, substr: sql.ColumnElement, repl: sql.ColumnElement, n: sql.ColumnElement | None = None
+-) -> sql.ColumnElement:
++) -> sql.ColumnElement | None:
+     if n is not None:
+         return None  # SQL does not support bounding the number of replacements
  
-     Returns:
-         A `Tool` instance that can be passed to an LLM tool-calling API.
+-    return sql.func.replace(self, substr, repl)
++    # A NULL delimiter splits into characters. Concatenation preserves NULL inputs.
++    between_chars = sql.func.array_to_string(sql.func.string_to_array(self, sql.null()), repl)
++    empty_pattern = sql.case((self == '', repl), else_=repl.concat(between_chars).concat(repl))
++    return sql.case((substr == '', empty_pattern), else_=sql.func.replace(self, substr, repl))
+ 
+ 
+ @pxt.udf(is_method=True)
 ```
 
-**File**: `pixeltable/func/tools.py` (modified, +2/-1)
+**File**: `tests/functions/test_string.py` (modified, +25/-0)
 ```diff
-@@ -64,7 +64,8 @@ def parameters(self) -> dict[str, Parameter]:
-     def ser_model(self) -> dict[str, Any]:
-         return {
-             'name': self.name or self.fn.name,
--            'description': self.description or self.fn.comment(),
-+            # providers reject a null or empty description, so fall back to the tool name
-+            'description': self.description or self.fn.comment() or self.name or self.fn.name,
-             'parameters': {
-                 'type': 'object',
-                 'properties': {param.name: param.col_type._to_json_schema() for param in self.parameters.values()},
-```
-
-**File**: `tests/test_function.py` (modified, +12/-0)
-```diff
-@@ -103,6 +103,12 @@ def count_items(items: pxt.Json) -> int:
-     return len(items)
+@@ -204,6 +204,31 @@ def test_replace(self, uses_db: None) -> None:
+         o = len(t.where(t.s3.contains('Mohan')).collect())
+         assert n == o
  
- 
-+@pxt.udf
-+def documented_tool(x: str) -> str:
-+    """Echo x."""
-+    return x
++    @pytest.mark.parametrize('n', [None, 0, 1, -1])
++    def test_replace_count_and_empty_pattern(self, uses_db: None, n: int | None) -> None:
++        t = pxt.create_table(
++            'test_tbl', {'s': pxt.String | None, 'substr': pxt.String | None, 'repl': pxt.String | None}
++        )
++        rows = [
++            ('aba', '', '-'),
++            ('aba', 'a', '-'),
++            ('', '', '-'),
++            ('é🙂', '', r'\1'),
++            ('aba', '', ''),
++            (None, '', '-'),
++            ('aba', None, '-'),
++            ('', '', None),
++            ('aba', '', None),
++        ]
++        t.insert({'s': s, 'substr': substr, 'repl': repl} for s, substr, repl in rows)
 +
++        replaced = t.s.replace(t.substr, t.repl) if n is None else t.s.replace(t.substr, t.repl, n)
++        result = t.select(t.s, t.substr, t.repl, replaced=replaced).collect()
++        for row in result:
++            s, substr, repl = row['s'], row['substr'], row['repl']
++            expected = None if None in (s, substr, repl) else s.replace(substr, repl, -1 if n is None else n)
++            assert row['replaced'] == expected
 +
- @pxt.udf
- def show_optional_args(
-     s: str | None = None,
-@@ -2525,6 +2531,12 @@ def test_udf_module_import_error(self, tmp_path: Path, monkeypatch: pytest.Monke
-         ):
-             pxt.get_table('test')
- 
-+    def test_tool_description_fallback(self) -> None:
-+        tools = pxt.tools(count_items, documented_tool, pxt.tool(count_items, name='renamed'))
-+        serialized = tools.model_dump()
-+        assert isinstance(serialized, list)
-+        assert [t['description'] for t in serialized] == ['count_items', 'Echo x.', 'renamed']
-+
-     def test_tool_errors(self) -> None:
-         # pxt.tool(), pxt.tools() and direct pxt.Tool() construction all get the same checks
-         msg = 'Aggregator UDFs cannot be used as tools'
+     def test_slice_replace(self, uses_db: None) -> None:
+         t = pxt.create_table('test_tbl', {'s': pxt.String | None})
+         validate_update_status(t.insert({'s': s} for s in self.TEST_STRS), expected_rows=len(self.TEST_STRS))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2120** (2026-12-09): Let the Claude review run on PRs from forks (@christopherpestano)
+- **PR #2115** (2026-12-09): Expect img.ocr.lines from VLM Run Gateway line OCR on images (@claude[bot])
 - **PR #2114** (closed): Run each hosted table operation in fewer catalog transactions (@sergey-mkhitaryan)
-- **PR #2110** (2026-12-07): Ask for sound in the Gemini Omni video test prompt (@claude[bot])
-- **PR #2102** (closed): Fix empty LanceDB exports with JSON columns (@sergey-mkhitaryan)
-- **PR #2100** (2026-12-07): Dump pending asyncio tasks at faulthandler_timeout and on SIGUSR1 (@sergey-mkhitaryan)
-- **PR #2099** (2026-12-07): Run the risk assessment hourly instead of on pull_request_target (@sergey-mkhitaryan)
-- **PR #2098** (2026-12-04): Label external PRs on an hourly schedule instead of pull_request_target (@sergey-mkhitaryan)
+- **PR #2113** (2026-12-09): Use the allowlisted claude-code-action@v1 in the risk assessment (@sergey-mkhitaryan)
+- **PR #2112** (2026-12-09): reduce memory footprint of test_db_migration (@sergey-mkhitaryan)
+- **PR #2111** (2026-12-09): Reuse CLIP and Sentence Transformer models during shape inference (@sergey-mkhitaryan)
 
 ---
 
@@ -1576,36 +1493,32 @@ Signed-off-by: Alex <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Dump pending asyncio tasks at faulthandler_timeout and on SIGUSR1
+## X. event loop blocking during Together image downloads
 
 **RULE**:
-When implementing operations in `.github/workflows/pytest.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixeltable/functions/together.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e5bc974`: Dump pending asyncio tasks at faulthandler_timeout and on SIGUSR1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `328fab95`: event loop blocking during Together image downloads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pytest.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/functions/together.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-            # its xdist workers (`python -c import sys;exec(eval(sys.stdin.readline()))`), with their pending asyncio
-            # tasks, from the SIGUSR1 handler in tests/conftest.py. One process at a time, since they share stderr.
-            # Then the Postgres server's state, for a worker stuck in a statement: what its backend is waiting on, and
-            # which backend holds that lock.
+import asyncio
+            resp = await asyncio.to_thread(requests.get, url, timeout=60.0)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-            # its xdist workers (`python -c import sys;exec(eval(sys.stdin.readline()))`), with the SIGUSR1 handler in
-            # tests/conftest.py. One process at a time, since they share stderr. Then the Postgres server's state, for
-            # a worker stuck in a statement: what its backend is waiting on, and which backend holds that lock.
+            resp = requests.get(url, timeout=60.0)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e5bc974` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `328fab95` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

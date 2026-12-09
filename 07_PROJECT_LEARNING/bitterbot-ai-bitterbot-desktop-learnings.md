@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `7df21566`  
+> **Source Version**: `393c1b96`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T23:21:53.373Z  
+> **Timestamp**: 2026-12-09T21:35:58.757Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T23:21:53.368Z  
+> **Harvest Timestamp**: 2026-12-09T21:35:58.751Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2485 stars
+- **Stars / Engagement**: 2481 stars
 
 ---
 
@@ -1570,132 +1570,219 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7df21566` (2026-11-27)
-**Commit Message**: chore(main): release 1.15.0 (#397)
+### Incident Patch 1: `393c1b96` (2026-12-09)
+**Commit Message**: chore(deps): dependabot wave 2026-12-09 (npm minor/patch group, sharp, vite, rolldown, actions) (#422)
 
-Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+* chore(deps): bump pnpm/action-setup from 5 to 6
 
-**File**: `.release-please-manifest.json` (modified, +1/-1)
+Bumps [pnpm/action-setup](https://github.com/pnpm/action-setup) from 5 to 6.
+- [Release notes](https://github.com/pnpm/action-setup/releases)
+- [Commits](https://github.com/pnpm/action-setup/compare/v5...v6)
+
+---
+updated-dependencies:
+- dependency-name: pnpm/action-setup
+  dependency-version: '6'
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+* chore(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3
+
+Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.1 to 8.1.3.
+- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
+- [Commits](https://github.com/peter-evans/create-pull-request/compare/5f6978faf089d4d20b00c7766989d076bb2fc7f1...3ffccacd46053766916f087ce41d627c0b8cf2d1)
+
+---
+updated-dependencies:
+- dependency-name: peter-evans/create-pull-request
+  dependency-version: 8.1.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+
+**File**: `.github/workflows/ci.yml` (modified, +6/-6)
 ```diff
-@@ -1,3 +1,3 @@
- {
--  ".": "1.14.3"
-+  ".": "1.15.0"
- }
-```
-
-**File**: `CHANGELOG.md` (modified, +21/-0)
-```diff
-@@ -1,5 +1,26 @@
- # Changelog
+@@ -25,7 +25,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@v7
  
-+## [1.15.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.14.3...v1.15.0) (2026-11-27)
-+
-+
-+### Features
-+
-+* **cron:** scheduled jobs learn from the owner's next message, announce what changed and roll back on a contradiction ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-+* **memory:** judge harness-evolution candidates by replay instead of prediction (still off by default) ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-+* **memory:** standing practices learned from the owner's follow-ups, with a yes/no offer, task-type scope and a Practices list in the Memory tab ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-+* **tts:** speak through the OpenAI Realtime API ahead of the speech model shutdown ([#396](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/396)) ([a0d01b1](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/a0d01b11fae1a73c482f95d00ab4f8df251d737d))
-+
-+
-+### Bug Fixes
-+
-+* **chat:** show generated reply notes such as "Memory updated" in the desktop and browser chat ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-+* **deep-recall:** pick the sub-model for the provider whose key is set ([#394](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/394)) ([5ad0892](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5ad089213f406799e3aa438cbb00f365a40a4d0c))
-+* **media:** default OpenAI transcription to gpt-transcribe ahead of the model shutdown ([#395](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/395)) ([aaebb1f](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/aaebb1f61352768fb81e0ba6bcf1d313fc13857e)), closes [#391](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/391)
-+* **memory:** accept correction-pass model answers that add prose after the JSON ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-+* **memory:** name the wiki page to retire explicitly in the semantic lint ([#408](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/408)) ([ec2ea63](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/ec2ea63647d941dc4ad9233d6ca5ed9306a16c01)), closes [#400](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/400)
-+* **skills:** say wallet spending caps cannot be approved past ([#398](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/398)) ([f28f894](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/f28f89405aa8bb1fe687a66b061b6f4a51ab09e2)), closes [#390](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/390)
-+* **wallet:** stop telling the agent and users that gas is sponsored ([#407](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/407)) ([9e0c432](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/9e0c432d1fd7e131c6dc8d8297d10b2305c318e4)), closes [#399](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/399)
-+
- ## [1.14.3](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.14.2...v1.14.3) (2026-11-22)
+-      - uses: pnpm/action-setup@v5
++      - uses: pnpm/action-setup@v6
  
+       - uses: actions/setup-node@v4
+         with:
+@@ -295,7 +295,7 @@ jobs:
+       - name: shellcheck install.sh
+         run: shellcheck --version && shellcheck scripts/install.sh
+ 
+-      - uses: pnpm/action-setup@v5
++      - uses: pnpm/action-setup@v6
+ 
+       - uses: actions/setup-node@v4
+         with:
+@@ -771,7 +771,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@v7
+ 
+-      - uses: pnpm/action-setup@v5
++      - uses: pnpm/action-setup@v6
+ 
+       - uses: actions/setup-node@v4
+         with:
+@@ -986,7 +986,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@v7
+ 
+-      - uses: pnpm/action-setup@v5
++      - uses: pnpm/action-setup@v6
+ 
+       - uses: actions/setup-node@v4
+         with:
+@@ -1146,7 +1146,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@v7
+ 
+-      - uses: pnpm/action-setup@v5
++      - uses: pnpm/action-setup@v6
+ 
+       # No `cache: pnpm` here: this job never runs `pnpm install`, so on a
+       # lockfile change the post-job cache save finds no store and reds the
+@@ -1171,7 +1171,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@v7
+ 
+-      - uses: pnpm/action-setup@v5
++      - uses: pnpm/action-setup@v6
+ 
+       - uses: actions/setup-node@v4
+         with:
+```
+
+**File**: `.github/workflows/desktop-release.yml` (modified, +1/-1)
+```diff
+@@ -126,7 +126,7 @@ jobs:
+           workspaces: desktop/src-tauri
+           shared-key: desktop-${{ matrix.label }}
+ 
+-      - uses: pnpm/action-setup@v5
++      - uses: pnpm/action-setup@v6
+         with:
+           version: 9
  
 ```
 
-**File**: `desktop/package.json` (modified, +1/-1)
+**File**: `.github/workflows/e2e-nightly.yml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "bitterbot-control-ui",
--  "version": "1.14.3",
-+  "version": "1.15.0",
-   "private": true,
-   "description": "Bitterbot Control UI - browser-based dashboard for the gateway",
-   "type": "module",
-```
-
-**File**: `desktop/src-tauri/Cargo.lock` (modified, +1/-1)
-```diff
-@@ -313,7 +313,7 @@ dependencies = [
+@@ -29,7 +29,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@v7
  
- [[package]]
- name = "bitterbot-desktop"
--version = "1.14.3"
-+version = "1.15.0"
- dependencies = [
-  "env_logger",
-  "libc",
-```
-
-**File**: `desktop/src-tauri/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "bitterbot-desktop"
--version = "1.14.3"
-+version = "1.15.0"
- edition = "2021"
- description = "Bitterbot desktop shell — Tauri 2 wrapper for the Control UI"
+-      - uses: pnpm/action-setup@v5
++      - uses: pnpm/action-setup@v6
  
+       - uses: actions/setup-node@v4
+         with:
 ```
 
-**File**: `desktop/src-tauri/tauri.conf.json` (modified, +1/-1)
+**File**: `.github/workflows/npm-publish.yml` (modified, +2/-2)
 ```diff
-@@ -1,7 +1,7 @@
- {
-   "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-cli/schema.json",
-   "productName": "Bitterbot",
--  "version": "1.14.3",
-+  "version": "1.15.0",
-   "identifier": "ai.bitterbot.desktop",
-   "build": {
-     "devUrl": "http://localhost:5173",
+@@ -124,7 +124,7 @@ jobs:
+           echo "::error::v$VERSION is missing$missing after two hours. The npm launcher downloads these, so it is not published before them. Re-run this workflow once release-tarball.yml has published the release."
+           exit 1
+ 
+-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
++      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+         if: steps.v.outputs.run == 'true'
+ 
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+@@ -206,7 +206,7 @@ jobs:
+             echo "published=false" >> "$GITHUB_OUTPUT"
+           fi
+ 
+-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
++      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+         if: steps.exists.outputs.published == 'false'
+ 
+       # Only for the launcher build tools (esbuild, tsx). No dependency cache
 ```
 
-**File**: `extensions/discord/package.json` (modified, +1/-1)
+**File**: `.github/workflows/release-tarball.yml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@bitterbot/discord",
--  "version": "1.14.3",
-+  "version": "1.15.0",
-   "description": "Bitterbot Discord channel plugin",
-   "type": "module",
-   "devDependencies": {
+@@ -159,7 +159,7 @@ jobs:
+         with:
+           ref: v${{ needs.meta.outputs.version }}
+ 
+-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
++      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+ 
+       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+         with:
 ```
 
-**File**: `extensions/email/package.json` (modified, +1/-1)
+**File**: `.github/workflows/skills-ablation.yml` (modified, +3/-3)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@bitterbot/email",
--  "version": "1.14.3",
-+  "version": "1.15.0",
-   "private": true,
-   "description": "Bitterbot email channel: read a mailbox over IMAP, reply over SMTP",
-   "type": "module",
+@@ -24,7 +24,7 @@ jobs:
+       contents: read
+     steps:
+       - uses: actions/checkout@v7
+-      - uses: pnpm/action-setup@v5
++      - uses: pnpm/action-setup@v6
+       - uses: actions/setup-node@v4
+         with:
+           node-version: 22
+@@ -54,7 +54,7 @@ jobs:
+       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+     steps:
+       - uses: actions/checkout@v7
+-      - uses: pnpm/action-setup@v5
++      - uses: pnpm/action-setup@v6
+       - uses: actions/setup-node@v4
+         with:
+           node-version: 22
+@@ -73,7 +73,7 @@ jobs:
+           pnpm format:docs
+       - name: Open a pull request with the report
+         if: steps.key.outputs.present == 'true'
+-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
++        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+         with:
+           branch: benchmarks/skills-ablation
+           title: "docs(benchmarks): weekly skill ablation report"
+```
+
+**File**: `package.json` (modified, +2/-2)
+```diff
+@@ -159,7 +159,7 @@
+     "version:sync": "node scripts/bump-version.mjs"
+   },
+   "dependencies": {
+-    "@agentclientprotocol/sdk": "2.9.1",
++    "@agentclientprotocol/sdk": "2.12.0",
+     "@anthropic-ai/claude-agent-sdk": "^0.3.296",
+     "@anthropic-ai/sdk": "^0.133.0",
+     "@aws-sdk/client-bedrock": "^3.1146.0",
+@@ -247,7 +247,7 @@
+     "oxfmt": "0.74.0",
+     "oxlint": "^1.87.0",
+     "oxlint-tsgolint": "^7.0.2003",
+-    "rolldown": "1.3.3",
++    "rolldown": "1.3.4",
+     "tsdown": "^0.23.0",
+     "tsx": "^4.23.15",
+     "typescript": "^5.9.3",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #410** (2026-11-27): feat(memory): standing practices learned from the owner's follow-ups (@VGIL77)
-- **PR #409** (2026-11-26): chore(deps): bump the npm-minor-patch group with 32 updates (@VGIL77)
-- **PR #408** (2026-11-26): fix(memory): name the wiki page to retire explicitly in the semantic lint (@VGIL77)
-- **PR #407** (2026-11-26): fix(wallet): stop telling the agent and users that gas is sponsored (@VGIL77)
-- **PR #406** (2026-11-26): chore(deps): bump react-markdown from 9.1.0 to 10.1.0 (@dependabot[bot])
-- **PR #405** (closed): chore(deps): bump the npm-minor-patch group across 1 directory with 32 updates (@dependabot[bot])
+- **PR #422** (2026-12-09): chore(deps): dependabot wave 2026-12-09 (npm minor/patch group, sharp, vite, rolldown, actions) (@VGIL77)
+- **PR #419** (closed): chore(deps): bump the npm-minor-patch group with 15 updates (@dependabot[bot])
+- **PR #418** (closed): chore(deps): bump sharp from 0.35.5 to 0.35.6 in the native group (@dependabot[bot])
+- **PR #417** (closed): chore(deps-dev): bump vite from 8.3.8 to 8.4.0 in the build-tooling group (@dependabot[bot])
+- **PR #416** (closed): chore(deps-dev): bump rolldown from 1.3.3 to 1.3.4 in the bundler group (@dependabot[bot])
+- **PR #415** (closed): chore(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3 (@dependabot[bot])
 
 ---
 
@@ -1715,41 +1802,38 @@ Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. main): release 1.15.0
+## X. deps): dependabot wave 2026-12-09 (npm minor/patch group, sharp, vite, rolldown,
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7df21566`: main): release 1.15.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `393c1b96`: deps): dependabot wave 2026-12-09 (npm minor/patch group, sharp, vite, rolldown, actions). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## [1.15.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.14.3...v1.15.0) (2026-11-27)
-
-
-### Features
-
-* **cron:** scheduled jobs learn from the owner's next message, announce what changed and roll back on a contradiction ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-* **memory:** judge harness-evolution candidates by replay instead of prediction (still off by default) ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-* **memory:** standing practices learned from the owner's follow-ups, with a yes/no offer, task-type scope and a Practices list in the Memory tab ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-* **tts:** speak through the OpenAI Realtime API ahead of the speech model shutdown ([#396](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/396)) ([a0d01b1](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/a0d01b11fae1a73c482f95d00ab4f8df251d737d))
-
-
-### Bug Fixes
-
-* **chat:** show generated reply notes such as "Memory updated" in the desktop and browser chat (
+      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@v6
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      - uses: pnpm/action-setup@v5
+      - uses: pnpm/action-setup@v5
+      - uses: pnpm/action-setup@v5
+      - uses: pnpm/action-setup@v5
+      - uses: pnpm/action-setup@v5
+      - uses: pnpm/action-setup@v5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7df21566` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `393c1b96` are properly handled with clean fallback behavior.

@@ -125,8 +125,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
     "sourceVersion": "hf-edge0-audio8-asr-infinite",
     "license": "Open-Source",
-    "contentHash": "a57560b9b0879b2a9e881e65070ea52b84bb0172e58dbce9d9817f1eced78591",
-    "lastHarvestedAt": "2026-12-05T05:14:51.179Z",
+    "contentHash": "e0169ce64ffff6b8c9cf6f805d4fbb3e46d92dfa5e10b7c3a3669f6496d013db",
+    "lastHarvestedAt": "2026-12-09T21:35:42.262Z",
     "learningId": "learn-huggingface-edge0-audio8-asr-infinite"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "7df21566",
+    "sourceVersion": "393c1b96",
     "license": "MIT",
-    "contentHash": "d0392915ce2d2023731838cade3f19390413bc97e74cd93e40b252ebad261273",
-    "lastHarvestedAt": "2026-11-27T23:21:54.053Z",
+    "contentHash": "5d1a9c2c378d006bc7ae485c2abc1dad06e3c3ad05937f1d93762cbb6edc6d09",
+    "lastHarvestedAt": "2026-12-09T21:36:00.331Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "4bef5502",
+    "sourceVersion": "850bd8cc",
     "license": "Apache-2.0",
-    "contentHash": "c5071b8c544cbed1f4ef17f16cc768c505e5ce36e98ce003f631e8afa35bbd5e",
-    "lastHarvestedAt": "2026-12-08T20:52:57.472Z",
+    "contentHash": "3875915cacacf8e1c5938fb28c56ccd57a713218f9ffb4471eefe0fec5966e80",
+    "lastHarvestedAt": "2026-12-09T21:35:58.884Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {
@@ -7263,10 +7263,10 @@
     "repository": "nats-io/nats-server",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats-server",
-    "sourceVersion": "e3ade0ac",
+    "sourceVersion": "0d274097",
     "license": "Apache-2.0",
-    "contentHash": "6f459ac274812b5e54df4ef47ebc53eb223eba578e0ed2f9ef21a56dfb019ce0",
-    "lastHarvestedAt": "2026-12-04T22:54:46.280Z",
+    "contentHash": "87ac7784d52a653e5507f4e7f25720d5e138664899ca0dbb08f4809744b23d32",
+    "lastHarvestedAt": "2026-12-09T21:35:52.383Z",
     "learningId": "learn-github-nats-io-nats-server"
   },
   "str4d-rage": {

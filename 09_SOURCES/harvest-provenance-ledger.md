@@ -17664,3 +17664,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-harness-hub-inkling-2-mini-pi-adapted` | `https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-09T21:24:10.555Z |
 | `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `6370d5b5` | Multi-dimensional audit evidence | 2026-12-09T21:24:11.118Z |
 | `learn-dom-d-72f2da95` | `project://salvo-rs-salvo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md` | 2026-12-09T21:24:55.523Z |
+| `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-09T21:35:42.262Z |
+| `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `0d274097` | Multi-dimensional audit evidence | 2026-12-09T21:35:52.383Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `850bd8cc` | Multi-dimensional audit evidence | 2026-12-09T21:35:58.884Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `393c1b96` | Multi-dimensional audit evidence | 2026-12-09T21:36:00.331Z |

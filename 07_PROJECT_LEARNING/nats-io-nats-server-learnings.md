@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source**: github ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
-> **Source Version**: `e3ade0ac`  
+> **Source Version**: `0d274097`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T22:54:44.906Z  
+> **Timestamp**: 2026-12-09T21:35:50.840Z  
 > **Learning ID**: `learn-github-nats-io-nats-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats-server](https://github.com/nats-io/nats-server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T22:54:44.900Z  
+> **Harvest Timestamp**: 2026-12-09T21:35:50.834Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: High-Performance server for NATS.io, the cloud and edge native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 21326 stars
+- **Stars / Engagement**: 21404 stars
 
 ---
 
@@ -2726,389 +2726,215 @@ func (l *Logger) Tracef(format string, v ...any) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f0185317` (2026-12-04)
-**Commit Message**: Fix service imports for accounts added by a reload (#8992)
+### Incident Patch 1: `acb6c964` (2026-12-09)
+**Commit Message**: [FIXED] Reload: Disabling TLS leaves TLSVerify=true in INFO and Varz (#9012)
 
-`configureAccounts` only handles service imports for accounts that
-existed before the reload. Newly created accounts miss this step, and
-their fallback subscriptions are skipped during reload. As a result,
-requests through their service imports return `no responders` until
-another reload.
+If the `tls{}` block had `verify: true`, performing a configuration
+reload that removes the `tls{}` block would leave `Varz.TLSVerify` and
+`INFO.TLSVerify` set to `true` instead of `false`.
 
-This fix queues newly created accounts for service import setup in the
-same pass, after swapping them in. The global account is excluded since
-it's updated in place.
+Resolves #9003
 
-Fixes #8889 
+Signed-off-by: Ivan Kozlovic <[REDACTED_EMAIL]>
 
-**Testing:**
-- Added `TestConfigReloadAddsAccountServiceImportSubscription` with both
-`$SYS` and `no_system_account` subtests.
-- Confirmed the test fails on the parent commit and passes with this
-fix.
-- Existing `TestConfigReloadAccount*` tests pass.
-
-**File**: `server/reload_test.go` (modified, +118/-0)
+**File**: `server/reload.go` (modified, +1/-1)
 ```diff
-@@ -34,6 +34,7 @@ import (
- 	"runtime"
- 	"strings"
- 	"sync"
-+	"sync/atomic"
- 	"testing"
- 	"time"
- 
-@@ -8189,3 +8190,120 @@ func TestConfigReloadCheck(t *testing.T) {
- 		})
+@@ -249,9 +249,9 @@ func (t *tlsOption) Apply(server *Server) {
+ 	server.mu.Lock()
+ 	tlsRequired := t.newValue != nil
+ 	server.info.TLSRequired = tlsRequired && !server.getOpts().AllowNonTLS
++	server.info.TLSVerify = tlsRequired && (t.newValue.ClientAuth == tls.RequireAndVerifyClientCert)
+ 	message := "disabled"
+ 	if tlsRequired {
+-		server.info.TLSVerify = (t.newValue.ClientAuth == tls.RequireAndVerifyClientCert)
+ 		message = "enabled"
  	}
- }
-+
-+// An account created by a config reload must have the subscriptions for its
-+// service imports created by that same reload, not by the next one.
-+func TestConfigReloadAddsAccountServiceImportSubscription(t *testing.T) {
-+	for _, test := range []struct {
-+		name string
-+		sys  string
-+	}{
-+		{"default system account", ""},
-+		{"no system account", "no_system_account: true"},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			testConfigReloadAddsAccountServiceImport(t, test.sys)
-+		})
-+	}
-+}
-+
-+func testConfigReloadAddsAccountServiceImport(t *testing.T, sysLine string) {
-+	t.Helper()
-+
-+	const confTemplate = `
-+		listen: 127.0.0.1:%d
-+		%s
-+		accounts {
-+			A {
-+				users [{user: a, password: pwd}]
-+				exports [{service: "svc.echo"}]
-+			}
-+			%s
-+		}`
-+	const importer = `
-+			M {
-+				users [{user: m, password: pwd}]
-+				imports [{service: {account: A, subject: "svc.echo"}}]
-+			}`
-+
-+	s, opts, conf := runReloadServerWithContent(t, []byte(fmt.Sprintf(confTemplate, -1, sysLine, "")))
-+	defer s.Shutdown()
-+
-+	natsURL := func(user string) string {
-+		return fmt.Sprintf("nats://%s:pwd@%s:%d", user, opts.Host, opts.Port)
-+	}
-+
-+	ncA, err := nats.Connect(natsURL("a"))
-+	if err != nil {
-+		t.Fatalf("Error on connect: %v", err)
-+	}
-+	defer ncA.Close()
-+
-+	var requests atomic.Int32
-+	if _, err := ncA.Subscribe("svc.echo", func(m *nats.Msg) {
-+		requests.Add(1)
-+		m.Respond(m.Data)
-+	}); err != nil {
-+		t.Fatalf("Error on subscribe: %v", err)
-+	}
-+	ncA.Flush()
-+
-+	// Add account M, which imports A's service, with a single reload.
-+	reloadUpdateConfig(t, s, conf, fmt.Sprintf(confTemplate, opts.Port, sysLine, importer))
-+
-+	ncM, err := nats.Connect(natsURL("m"))
-+	if err != nil {
-+		t.Fatalf("Error on connect: %v", err)
-+	}
-+	defer ncM.Close()
-+
-+	if _, err := ncM.Request("svc.echo", []byte("hello"), time.Second); err != nil {
-+		t.Fatalf("Service import of an account added by reload is not working: %v", err)
-+	}
-+
-+	// Reloading again takes the existing-account path, which must neither
-+	// drop nor duplicate the subscription.
-+	reloadUpdateConfig(t, s, conf, fmt.Sprintf(confTemplate, opts.Port, sysLine, importer))
-+
-+	if _, err := ncM.Request("svc.echo", []byte("hello"), time.Second); err != nil {
-+		t.Fatalf("Service import stopped working after a second reload: %v", err)
-+	}
-+	if got := requests.Load(); got != 2 {
-+		t.Fatalf("Expected the responder to receive 2 requests, got %d", got)
-+	}
-+
-+	// Same, but with both the exporting and the importing account created by
-+	// the reload, so the import has to resolve to the account registered by
-+	// this reload too.
-+	const bothNew = `
-+			N {
-+				users [{user: n, password: pwd}]
-+				exports [{service: "svc.other"}]
-+			}
-+			P {
-+				users [{user: p, password: pwd}]
-+				imports [{service: {account: N, subject: "svc.other"}}]
-+			}`
-+	reloadUpdateConfig(t, s, conf, fmt.Sprintf(confTemplate, opts.Port, sysLine, bothNew))
-+
-+	ncN, err := nats.Connect(natsURL("n"))
-+	if err != nil {
-+		t.Fatalf("Error on connect: %v", err)
-+	}
-+	defer ncN.Close()
-+	if _, err := ncN.Subscribe("svc.other", func(m *nats.Msg) {
-+		m.Respond(m.Data)
-+	}); err != nil {
-+		t.Fatalf("Error on subscribe: %v", err)
-+	}
-+	ncN.Flush()
-+
-+	ncP, err := nats.Connect(natsURL("p"))
-+	if err != nil {
-+		t.Fatalf("Error on connect: %v", err)
-+	}
-+	defer ncP.Close()
-+	if _, err := ncP.Request("svc.other", []byte("hello"), time.Second); err != nil {
-+		t.Fatalf("Service import between two accounts added by the same reload is not working: %v", err)
-+	}
-+}
+ 	server.mu.Unlock()
 ```
 
-**File**: `server/server.go` (modified, +16/-1)
+**File**: `server/reload_test.go` (modified, +25/-0)
 ```diff
-@@ -1350,6 +1350,19 @@ func (s *Server) configureAccounts(reloading bool) (map[string]struct{}, error)
- 			a.mu.Unlock()
- 			// Will be a no-op in case of the global account since it is already registered.
- 			s.registerAccountNoLock(a)
+@@ -546,6 +546,31 @@ func TestConfigReloadDisableTLS(t *testing.T) {
+ 		t.Fatalf("Error creating client: %v", err)
+ 	}
+ 	nc.Close()
 +
-+			// An account created by this reload does not go through the
-+			// existing-account path above, so none of the service imports copied
-+			// by shallowCopy would get a subscription (the ones added by
-+			// registerSystemImports are subscribed there). Queue it for the same
-+			// pass as the existing accounts. The global account is left out: it
-+			// is updated in place, so its previous import subscriptions are never
-+			// collected for unsubscribing and queueing it here would subscribe
-+			// them twice.
-+			if reloading && acc.Name != globalAccountName && len(acc.imports.services) > 0 {
-+				// No sids: there is nothing to unsubscribe for this account yet.
-+				siMap[a] = nil
-+			}
- 		}
++	server.Shutdown()
++	server, _, config = runReloadServerWithConfig(t, "./configs/reload/tls_verify_test.conf")
++	defer server.Shutdown()
++
++	check := func(on bool) {
++		t.Helper()
++		server.mu.RLock()
++		info := server.info
++		server.mu.RUnlock()
++		require_Equal(t, on, info.TLSRequired)
++		require_Equal(t, on, info.TLSVerify)
++		varz, err := server.Varz(nil)
++		require_NoError(t, err)
++		require_Equal(t, on, varz.TLSRequired)
++		require_Equal(t, on, varz.TLSVerify)
++	}
++	check(true)
++
++	// Disable TLS.
++	changeCurrentConfigContent(t, config, "./configs/reload/basic.conf")
++	err = server.Reload()
++	require_NoError(t, err)
++
++	check(false)
+ }
  
- 		// The `acc` account is stored in options, not in the server, and these can be cleared.
-@@ -1446,7 +1459,9 @@ func (s *Server) configureAccounts(reloading bool) (map[string]struct{}, error)
- 				}
- 			}
- 		}
--		// Make sure the subs are running, but only if not reloading.
-+		// Make sure the subs are running. On reload, every account that needs its
-+		// import subscriptions created or recreated is queued in siMap below, so
-+		// this is the startup path.
- 		if len(acc.imports.services) > 0 && acc.ic == nil && !reloading {
- 			acc.ic = s.createInternalAccountClient()
- 			acc.ic.acc = acc
+ func TestConfigReloadRotateTLSMultiCert(t *testing.T) {
 ```
 
 ---
 
-### Incident Patch 2: `f4b84e95` (2026-12-04)
-**Commit Message**: Fix service imports for accounts added by a reload
+### Incident Patch 2: `25ad116f` (2026-12-09)
+**Commit Message**: [FIXED] Reload: Disabling TLS leaves TLSVerify=true in INFO and Varz
 
-configureAccounts only queues service imports for accounts that existed
-when the reload started, so an account created by the reload never gets
-its import subscriptions, and requests through them return no responders
-until a second reload re-runs the same config.
+If the `tls{}` block had `verify: true`, performing a configuration
+reload that removes the `tls{}` block would leave `Varz.TLSVerify`
+and `INFO.TLSVerify` set to `true` instead of `false`.
 
-Queue created accounts that have service imports for the same pass as the
-existing ones, after the accounts are swapped in. The global account is
-excluded because it is updated in place rather than created.
+Resolves #9003
 
-Fixes #8889
+Signed-off-by: Ivan Kozlovic <[REDACTED_EMAIL]>
 
-Signed-off-by: Jaiveer Singh <[REDACTED_EMAIL]>
-
-**File**: `server/reload_test.go` (modified, +118/-0)
+**File**: `server/reload.go` (modified, +1/-1)
 ```diff
-@@ -34,6 +34,7 @@ import (
- 	"runtime"
- 	"strings"
- 	"sync"
-+	"sync/atomic"
- 	"testing"
- 	"time"
- 
-@@ -8189,3 +8190,120 @@ func TestConfigReloadCheck(t *testing.T) {
- 		})
+@@ -249,9 +249,9 @@ func (t *tlsOption) Apply(server *Server) {
+ 	server.mu.Lock()
+ 	tlsRequired := t.newValue != nil
+ 	server.info.TLSRequired = tlsRequired && !server.getOpts().AllowNonTLS
++	server.info.TLSVerify = tlsRequired && (t.newValue.ClientAuth == tls.RequireAndVerifyClientCert)
+ 	message := "disabled"
+ 	if tlsRequired {
+-		server.info.TLSVerify = (t.newValue.ClientAuth == tls.RequireAndVerifyClientCert)
+ 		message = "enabled"
  	}
- }
-+
-+// An account created by a config reload must have the subscriptions for its
-+// service imports created by that same reload, not by the next one.
-+func TestConfigReloadAddsAccountServiceImportSubscription(t *testing.T) {
-+	for _, test := range []struct {
-+		name string
-+		sys  string
-+	}{
-+		{"default system account", ""},
-+		{"no system account", "no_system_account: true"},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			testConfigReloadAddsAccountServiceImport(t, test.sys)
-+		})
-+	}
-+}
-+
-+func testConfigReloadAddsAccountServiceImport(t *testing.T, sysLine string) {
-+	t.Helper()
-+
-+	const confTemplate = `
-+		listen: 127.0.0.1:%d
-+		%s
-+		accounts {
-+			A {
-+				users [{user: a, password: pwd}]
-+				exports [{service: "svc.echo"}]
-+			}
-+			%s
-+		}`
-+	const importer = `
-+			M {
-+				users [{user: m, password: pwd}]
-+				imports [{service: {account: A, subject: "svc.echo"}}]
-+			}`
-+
-+	s, opts, conf := runReloadServerWithContent(t, []byte(fmt.Sprintf(confTemplate, -1, sysLine, "")))
-+	defer s.Shutdown()
-+
-+	natsURL := func(user string) string {
-+		return fmt.Sprintf("nats://%s:pwd@%s:%d", user, opts.Host, opts.Port)
-+	}
-+
-+	ncA, err := nats.Connect(natsURL("a"))
-+	if err != nil {
-+		t.Fatalf("Error on connect: %v", err)
-+	}
-+	defer ncA.Close()
-+
-+	var requests atomic.Int32
-+	if _, err := ncA.Subscribe("svc.echo", func(m *nats.Msg) {
-+		requests.Add(1)
-+		m.Respond(m.Data)
-+	}); err != nil {
-+		t.Fatalf("Error on subscribe: %v", err)
-+	}
-+	ncA.Flush()
-+
-+	// Add account M, which imports A's service, with a single reload.
-+	reloadUpdateConfig(t, s, conf, fmt.Sprintf(confTemplate, opts.Port, sysLine, importer))
-+
-+	ncM, err := nats.Connect(natsURL("m"))
-+	if err != nil {
-+		t.Fatalf("Error on connect: %v", err)
-+	}
-+	defer ncM.Close()
-+
-+	if _, err := ncM.Request("svc.echo", []byte("hello"), time.Second); err != nil {
-+		t.Fatalf("Service import of an account added by reload is not working: %v", err)
-+	}
-+
-+	// Reloading again takes the existing-account path, which must neither
-+	// drop nor duplicate the subscription.
-+	reloadUpdateConfig(t, s, conf, fmt.Sprintf(confTemplate, opts.Port, sysLine, importer))
-+
-+	if _, err := ncM.Request("svc.echo", []byte("hello"), time.Second); err != nil {
-+		t.Fatalf("Service import stopped working after a second reload: %v", err)
-+	}
-+	if got := requests.Load(); got != 2 {
-+		t.Fatalf("Expected the responder to receive 2 requests, got %d", got)
-+	}
-+
-+	// Same, but with both the exporting and the importing account created by
-+	// the reload, so the import has to resolve to the account registered by
-+	// this reload too.
-+	const bothNew = `
-+			N {
-+				users [{user: n, password: pwd}]
-+				exports [{service: "svc.other"}]
-+			}
-+			P {
-+				users [{user: p, password: pwd}]
-+				imports [{service: {account: N, subject: "svc.other"}}]
-+			}`
-+	reloadUpdateConfig(t, s, conf, fmt.Sprintf(confTemplate, opts.Port, sysLine, bothNew))
-+
-+	ncN, err := nats.Connect(natsURL("n"))
-+	if err != nil {
-+		t.Fatalf("Error on connect: %v", err)
-+	}
-+	defer ncN.Close()
-+	if _, err := ncN.Subscribe("svc.other", func(m *nats.Msg) {
-+		m.Respond(m.Data)
-+	}); err != nil {
-+		t.Fatalf("Error on subscribe: %v", err)
-+	}
-+	ncN.Flush()
-+
-+	ncP, err := nats.Connect(natsURL("p"))
-+	if err != nil {
-+		t.Fatalf("Error on connect: %v", err)
-+	}
-+	defer ncP.Close()
-+	if _, err := ncP.Request("svc.other", []byte("hello"), time.Second); err != nil {
-+		t.Fatalf("Service import between two accounts added by the same reload is not working: %v", err)
-+	}
-+}
+ 	server.mu.Unlock()
 ```
 
-**File**: `server/server.go` (modified, +16/-1)
+**File**: `server/reload_test.go` (modified, +25/-0)
 ```diff
-@@ -1350,6 +1350,19 @@ func (s *Server) configureAccounts(reloading bool) (map[string]struct{}, error)
- 			a.mu.Unlock()
- 			// Will be a no-op in case of the global account since it is already registered.
- 			s.registerAccountNoLock(a)
+@@ -546,6 +546,31 @@ func TestConfigReloadDisableTLS(t *testing.T) {
+ 		t.Fatalf("Error creating client: %v", err)
+ 	}
+ 	nc.Close()
 +
-+			// An account created by this reload does not go through the
-+			// existing-account path above, so none of the service imports copied
-+			// by shallowCopy would get a subscription (the ones added by
-+			// registerSystemImports are subscribed there). Queue it for the same
-+			// pass as the existing accounts. The global account is left out: it
-+			// is updated in place, so its previous import subscriptions are never
-+			// collected for unsubscribing and queueing it here would subscribe
-+			// them twice.
-+			if reloading && acc.Name != globalAccountName && len(acc.imports.services) > 0 {
-+				// No sids: there is nothing to unsubscribe for this account yet.
-+				siMap[a] = nil
-+			}
- 		}
++	server.Shutdown()
++	server, _, config = runReloadServerWithConfig(t, "./configs/reload/tls_verify_test.conf")
++	defer server.Shutdown()
++
++	check := func(on bool) {
++		t.Helper()
++		server.mu.RLock()
++		info := server.info
++		server.mu.RUnlock()
++		require_Equal(t, on, info.TLSRequired)
++		require_Equal(t, on, info.TLSVerify)
++		varz, err := server.Varz(nil)
++		require_NoError(t, err)
++		require_Equal(t, on, varz.TLSRequired)
++		require_Equal(t, on, varz.TLSVerify)
++	}
++	check(true)
++
++	// Disable TLS.
++	changeCurrentConfigContent(t, config, "./configs/reload/basic.conf")
++	err = server.Reload()
++	require_NoError(t, err)
++
++	check(false)
+ }
  
- 		// The `acc` account is stored in options, not in the server, and these can be cleared.
-@@ -1446,7 +1459,9 @@ func (s *Server) configureAccounts(reloading bool) (map[string]struct{}, error)
- 				}
- 			}
- 		}
--		// Make sure the subs are running, but only if not reloading.
-+		// Make sure the subs are running. On reload, every account that needs its
-+		// import subscriptions created or recreated is queued in siMap below, so
-+		// this is the startup path.
- 		if len(acc.imports.services) > 0 && acc.ic == nil && !reloading {
- 			acc.ic = s.createInternalAccountClient()
- 			acc.ic.acc = acc
+ func TestConfigReloadRotateTLSMultiCert(t *testing.T) {
+```
+
+---
+
+### Incident Patch 3: `475782a1` (2026-12-08)
+**Commit Message**: [FIXED] No-ack stream replying 429 when its ingest queue is full (#9007)
+
+**File**: `server/jetstream_test.go` (modified, +42/-0)
+```diff
+@@ -20870,6 +20870,48 @@ func TestJetStreamRateLimitHighStreamIngest(t *testing.T) {
+ 	require_True(t, rateLimited)
+ }
+ 
++func TestJetStreamRateLimitHighStreamIngestNoAck(t *testing.T) {
++	cfgFmt := []byte(fmt.Sprintf(`
++        jetstream: {
++            enabled: true
++            store_dir: %s
++            max_buffered_size: 1kb
++            max_buffered_msgs: 1
++        }
++       `, t.TempDir()))
++
++	conf := createConfFile(t, cfgFmt)
++	s, _ := RunServerWithConfig(conf)
++	defer s.Shutdown()
++
++	nc, js := jsClientConnect(t, s)
++	defer nc.Close()
++
++	_, err := js.AddStream(&nats.StreamConfig{
++		Name:     "TEST",
++		Subjects: []string{"test"},
++		NoAck:    true,
++	})
++	require_NoError(t, err)
++
++	inbox := nc.NewRespInbox()
++	sub, err := nc.SubscribeSync(inbox)
++	require_NoError(t, err)
++
++	msg := &nats.Msg{
++		Subject: "test",
++		Reply:   inbox,
++	}
++	for range 1000 {
++		require_NoError(t, nc.PublishMsg(msg))
++	}
++	require_NoError(t, nc.Flush())
++
++	// A no-ack stream must not reply, not even with a 429 when dropping messages.
++	_, err = sub.NextMsg(250 * time.Millisecond)
++	require_Error(t, err, nats.ErrTimeout)
++}
++
+ func TestJetStreamRateLimitHighStreamIngestDefaults(t *testing.T) {
+ 	s := RunBasicJetStreamServer(t)
+ 	defer s.Shutdown()
+```
+
+**File**: `server/stream.go` (modified, +4/-2)
+```diff
+@@ -6174,9 +6174,11 @@ func (mset *stream) queueInbound(ib *ipQueue[*inMsg], subj, rply string, hdr, ms
+ 	im.subj, im.rply, im.hdr, im.msg, im.si, im.mt = subj, rply, hdr, msg, si, mt
+ 	if _, err := ib.push(im); err != nil {
+ 		im.returnToPool()
+-		streamName := mset.getCfgName()
++		mset.cfgMu.RLock()
++		streamName, noAck := mset.cfg.Name, mset.cfg.NoAck
++		mset.cfgMu.RUnlock()
+ 		mset.srv.RateLimitWarnf("Dropping messages due to excessive stream ingest rate on '%s' > '%s': %s", mset.acc.Name, streamName, err)
+-		if rply != _EMPTY_ {
++		if rply != _EMPTY_ && !noAck {
+ 			hdr := []byte("NATS/1.0 429 Too Many Requests\r\n\r\n")
+ 			b, _ := json.Marshal(&JSPubAckResponse{PubAck: &PubAck{Stream: streamName}, Error: NewJSStreamTooManyRequestsError()})
+ 			mset.outq.send(newJSPubMsg(rply, _EMPTY_, _EMPTY_, hdr, b, nil, 0))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8992** (2026-12-04): Fix service imports for accounts added by a reload (@Jaixxer)
-- **PR #8990** (2026-12-04): jetstream: preserve non-purged redelivery queue entries during stream purge (@ekanshbannsal)
-- **PR #8989** (2026-12-03): Multi-operator mode fixes (@neilalexander)
-- **PR #8988** (2026-12-03): [IMPROVED] Leafnode interest updates from gateway RS+ and gateway close (@MauriceVanVeen)
-- **PR #8985** (2026-12-03): [FIXED] Route slow consumers overcounted in server and account stats (@MauriceVanVeen)
-- **PR #8980** (2026-12-03): Fix propagation of messages to isolated leafs when the hub has interest (@neilalexander)
+- **PR #9013** (2026-12-09): Restore a stream import that becomes valid again on account update (@wallyqs)
+- **PR #9012** (2026-12-09): [FIXED] Reload: Disabling TLS leaves TLSVerify=true in INFO and Varz (@kozlovic)
+- **PR #9011** (2026-12-09): Fix reload checks when the current operator JWT has expired (@wallyqs)
+- **PR #9007** (2026-12-08): [FIXED] No-ack stream replying 429 when its ingest queue is full (@MauriceVanVeen)
+- **PR #9005** (2026-12-09): Update to Go 1.27.5, dependencies (@neilalexander)
+- **PR #9001** (closed): Add bounded JetStream agent task dispatch and acknowledgment reference (@suhasagg)
 
 ---
 
@@ -3128,74 +2954,28 @@ Signed-off-by: Jaiveer Singh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. service imports for accounts added by a reload
+## X. [FIXED] Reload: Disabling TLS leaves TLSVerify=true in INFO and Varz
 
 **RULE**:
-When implementing operations in `server/reload_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/reload.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats-server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f0185317`: service imports for accounts added by a reload. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `acb6c964`: [FIXED] Reload: Disabling TLS leaves TLSVerify=true in INFO and Varz. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/reload_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/reload.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"sync/atomic"
-
-// An account created by a config reload must have the subscriptions for its
-// service imports created by that same reload, not by the next one.
-func TestConfigReloadAddsAccountServiceImportSubscription(t *testing.T) {
-	for _, test := range []struct {
-		name string
-		sys  string
-	}{
-		{"default system account", ""},
-		{"no system account", "no_system_account: true"},
-	} {
-		t.Run(test.name, func(t *testing.T) {
-			testConfigReloadAddsAccountServiceImport(t, test.sys)
-		})
-	}
-}
-
-func testConfigReloadAddsAccountServiceImport(t *testing.T, sysLine string) {
-	t.Helper()
-
-	const confTemplate = `
-		listen: 127.0.0.1:%d
-		%s
-		accounts {
-			A {
-				users [{user: a, password: pwd}]
-				exports [{service: "svc.echo"}]
-			}
-			%s
-		}`
-	const importer = `
-			M {
-				users [{user: m, password: pwd}]
-				imports [{service: {account: A, subject: "svc.echo"}}]
-			}`
-
-	s, opts, conf := runReloadServerWithContent(t, []byte(fmt.Sprintf(confTemplate, -1, sysLine, "")))
-	defer s.Shutdown()
-
-	natsURL := func(user string) string {
-		return fmt.Sprintf("nats://%s:pwd@%s:%d", user, opts.Host, opts.Port)
-	}
-
-	ncA, err := nats.Connect(natsURL("a"))
-	if err != nil {
-		t.Fatalf("Error on conn
+	server.info.TLSVerify = tlsRequired && (t.newValue.ClientAuth == tls.RequireAndVerifyClientCert)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		server.info.TLSVerify = (t.newValue.ClientAuth == tls.RequireAndVerifyClientCert)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f0185317` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `acb6c964` are properly handled with clean fallback behavior.

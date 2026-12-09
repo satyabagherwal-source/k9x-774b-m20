@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T21:24:59.630Z",
+  "last_updated": "2026-12-09T21:36:08.347Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33255,
+  "total_items": 33260,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221176,13 +221176,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bitterbot-ai-bitterbot-desktop",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-learnings-verification-protocol-empirical-defect-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
-      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "source_version": "HEAD",
-      "content_hash": "185aaccdeda7042aa640cbc05ff30ec5ee067a669aa411cce647917bee430110",
+      "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "393c1b96",
+      "content_hash": "b0779c6d588fd0c1651e69fb88ce3f254e5e56c6fe4747b3be2753e7ca301ee9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T23:22:02.164Z"
+      "persisted_at": "2026-12-09T21:36:01.178Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -225722,8 +225722,8 @@
       "slug": "nats-io-nats-server",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats-server",
-      "source_version": "e3ade0ac",
-      "content_hash": "6f459ac274812b5e54df4ef47ebc53eb223eba578e0ed2f9ef21a56dfb019ce0",
+      "source_version": "0d274097",
+      "content_hash": "87ac7784d52a653e5507f4e7f25720d5e138664899ca0dbb08f4809744b23d32",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "promoted_rules": [
@@ -225806,6 +225806,11 @@
           "number": 12309,
           "title": "service imports for accounts added by a reload",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13226,
+          "title": "[FIXED] Reload: Disabling TLS leaves TLSVerify=true in INFO and Varz",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225813,7 +225818,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T22:54:45.989Z",
+      "verified_at": "2026-12-09T21:35:52.058Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225855,10 +225860,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "repository": "nats-io/nats-server",
-      "source_version": "e3ade0ac",
-      "content_hash": "66cd18ec82f4260d934ae91a28fa426204bca85c0e9d5bc719327d483f9251e5",
+      "source_version": "0d274097",
+      "content_hash": "8c1b64670fa5dc2a8d76fd11f1e105fec0fda8e0ab2694153173146b0024bc8c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T22:54:46.837Z"
+      "persisted_at": "2026-12-09T21:35:52.959Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server",
@@ -225867,10 +225872,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-server-verification-protocol-empirical-defect-shield-for-nats-io-na.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats-server",
       "repository": "nats-io/nats-server",
-      "source_version": "e3ade0ac",
-      "content_hash": "6da0dbdf647568774bbe5f18be29576e8fd9d5c3acd70df79796daf093dc7490",
+      "source_version": "0d274097",
+      "content_hash": "ca2eddac255dba30550cf4d0c637aaaf2eb6ab0745b54bfa880132fc440948f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T22:54:47.053Z"
+      "persisted_at": "2026-12-09T21:35:53.216Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in",
@@ -225904,9 +225909,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "828ba299d641ab5f1ccef830424053961b1d86cf824f15dc6f0da387a2a6d702",
+      "content_hash": "86b970dafe433bff6931113b9bf2fbbeaf046f74ac3daef396cdee97ac7410ee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T22:54:57.820Z"
+      "persisted_at": "2026-12-09T21:36:06.135Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server-learnings",
@@ -225916,9 +225921,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats-server-learnings",
       "repository": "nats-io-nats-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf81d11847427590117197d8e00102841dc89aac2e64f568eb5bde50735555e5",
+      "content_hash": "2318122f826a97fe83dcf5ccbcd1eac133b682c03245da50b087d63263ca1890",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T22:54:58.048Z"
+      "persisted_at": "2026-12-09T21:36:06.414Z"
     },
     "learn-huggingface-meta-llama-meta-llama-3-8b-instruct": {
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
@@ -230541,8 +230546,8 @@
       "slug": "pixeltable-pixeltable",
       "platform": "github",
       "source_url": "https://github.com/pixeltable/pixeltable",
-      "source_version": "4bef5502",
-      "content_hash": "c5071b8c544cbed1f4ef17f16cc768c505e5ce36e98ce003f631e8afa35bbd5e",
+      "source_version": "850bd8cc",
+      "content_hash": "3875915cacacf8e1c5938fb28c56ccd57a713218f9ffb4471eefe0fec5966e80",
       "dossier_path": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "promoted_rules": [
@@ -230645,6 +230650,11 @@
           "number": 12980,
           "title": "Dump pending asyncio tasks at faulthandler_timeout and on SIGUSR1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13227,
+          "title": "event loop blocking during Together image downloads",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230652,7 +230662,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T20:52:57.168Z",
+      "verified_at": "2026-12-09T21:35:58.541Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230706,10 +230716,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/pixeltable-pixeltable-agent-contract-pixeltable-pixeltable-autonomous-specialist.md",
       "title": "Agent Contract: pixeltable/pixeltable Autonomous Specialist Persona",
       "repository": "pixeltable/pixeltable",
-      "source_version": "4bef5502",
-      "content_hash": "0aa9a091729213a5b24a81129871d923b4dbf7268ed70bc96b2345ba2dc0135c",
+      "source_version": "850bd8cc",
+      "content_hash": "244695913d8c64befe004ba418f0cf2f4446b37fb9e4828c20ffa4a610dee97e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-08T20:52:58.260Z"
+      "persisted_at": "2026-12-09T21:35:59.755Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable",
@@ -230718,10 +230728,10 @@
       "relative_path": "08_VERIFICATION/pixeltable-pixeltable-verification-protocol-empirical-defect-shield-for-pixeltab.md",
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable/pixeltable",
       "repository": "pixeltable/pixeltable",
-      "source_version": "4bef5502",
-      "content_hash": "aa4d10d6443dd4deade7371b1a8438295b9da870dad0730cacd83b129bfb9a79",
+      "source_version": "850bd8cc",
+      "content_hash": "953b9104c05fe33a53c4838a9bb3c618acc7f11bf705482826e3a7664fa2f609",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T20:52:58.469Z"
+      "persisted_at": "2026-12-09T21:35:59.991Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian",
@@ -230779,9 +230789,9 @@
       "title": "Agent Contract: pixeltable-pixeltable-learnings Autonomous Specialist Persona",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ba54bb9fdc209b73cf78acf1a60fc3b28c657351a1830882a75ea70949f55f0",
+      "content_hash": "3b900aff4e661f3c085f6797106408b683292113785561690bab02e5f69cf80a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-08T20:53:03.346Z"
+      "persisted_at": "2026-12-09T21:36:08.116Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning",
@@ -230791,9 +230801,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable-pixeltable-learnings",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8c71f60c28af63b5ee360693fb45207e3df6cae24913108c7038ca2b7419a68",
+      "content_hash": "b94bf8fec80846024ff5ec08a3a3ce52e84a00955faa9c71855e24a5a3b9339e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T20:53:03.560Z"
+      "persisted_at": "2026-12-09T21:36:08.347Z"
     },
     "learn-huggingface-fermionresearch-phonon-2": {
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
@@ -248733,10 +248743,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "7df21566",
-      "content_hash": "adfac331c4a33dd46b5ee5fe98934d021611e066afba3fb3afcc44ac8705f679",
+      "source_version": "393c1b96",
+      "content_hash": "4c0437423096eb779684d1cd2363f46ee9292863341fa436402a0ea84de72ea5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T23:21:54.660Z"
+      "persisted_at": "2026-12-09T21:36:00.916Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -261332,10 +261342,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "repository": "pixeltable/pixeltable",
-      "source_version": "4bef5502",
-      "content_hash": "0da54c1f991c63f599c404e496d5094572277ad9c39751e319cb715b92964ccf",
+      "source_version": "850bd8cc",
+      "content_hash": "a5d206005727fadb8595e81e5c209db5c032cba3dbd202679102ff92d8dbe768",
       "domain_letter": "I",
-      "persisted_at": "2026-12-08T20:52:58.026Z"
+      "persisted_at": "2026-12-09T21:35:59.494Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -261345,9 +261355,9 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "913558c53676c73c842368bd9090ea30b906d63ca855488b9cab78573aa36c01",
+      "content_hash": "eaca25272f03b1b65309087130b30af4e3f00bcf64881501e3015308a8228b6a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-08T20:53:03.102Z"
+      "persisted_at": "2026-12-09T21:36:07.840Z"
     },
     "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
@@ -294706,7 +294716,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
       "source_version": "hf-edge0-audio8-asr-infinite",
-      "content_hash": "a57560b9b0879b2a9e881e65070ea52b84bb0172e58dbce9d9817f1eced78591",
+      "content_hash": "e0169ce64ffff6b8c9cf6f805d4fbb3e46d92dfa5e10b7c3a3669f6496d013db",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
       "promoted_rules": [],
@@ -294715,7 +294725,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T05:14:50.852Z",
+      "verified_at": "2026-12-09T21:35:41.939Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294732,9 +294742,9 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "repository": "Edge0/Audio8-ASR-Infinite",
       "source_version": "hf-edge0-audio8-asr-infinite",
-      "content_hash": "07d91d5c5be505547024e224fc6d1024f3d9ad33f587a662ed99a035ed4d7c8e",
+      "content_hash": "53c23fd5a797eeb78c316670ba8114678b52b022bfa85558ccc1c96dfb633898",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T05:14:51.450Z"
+      "persisted_at": "2026-12-09T21:35:42.568Z"
     },
     "rule-9057": {
       "learning_id": "rule-9057",
@@ -294834,9 +294844,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc4ad66a625e90496f79e7755fa18e94c63d48a5fc54b8c8f17a5f8173063cbf",
+      "content_hash": "a64479010225245661483117c23382443fd47c2a3fd3d04f83120a8a44eef69e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T05:15:10.012Z"
+      "persisted_at": "2026-12-09T21:36:04.509Z"
     },
     "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf": {
       "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
@@ -463351,6 +463361,70 @@
       "content_hash": "d525c984ee6403968e6a9b177f1d3368fa23573882318ea100ce556522a792e4",
       "domain_letter": "D",
       "persisted_at": "2026-12-09T21:12:55.213Z"
+    },
+    "rule-13226": {
+      "learning_id": "rule-13226",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13226,
+      "title": "[FIXED] Reload: Disabling TLS leaves TLSVerify=true in INFO and Varz",
+      "source_url": "https://github.com/nats-io/nats-server",
+      "source_version": "0d274097",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T21:35:52.058Z"
+    },
+    "candidate_directive-fixed-reload-disabling-tls-leaves-tlsverify-true-in-info-and-varz": {
+      "item_id": "candidate_directive-fixed-reload-disabling-tls-leaves-tlsverify-true-in-info-and-varz",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DWIO-fixed-reload-disabling-tls-leaves-tlsverify-true-in-info-and-varz.md",
+      "title": "[FIXED] Reload: Disabling TLS leaves TLSVerify=true in INFO and Varz",
+      "repository": "nats-io-nats-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "972b1c1ded40672f92a64692e37f76093f92893ddbce0296b8a30450e25d8655",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T21:36:05.860Z"
+    },
+    "rule-13227": {
+      "learning_id": "rule-13227",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13227,
+      "title": "event loop blocking during Together image downloads",
+      "source_url": "https://github.com/pixeltable/pixeltable",
+      "source_version": "850bd8cc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T21:35:58.541Z"
+    },
+    "candidate_directive-event-loop-blocking-during-together-image-downloads": {
+      "item_id": "candidate_directive-event-loop-blocking-during-together-image-downloads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DXU4-event-loop-blocking-during-together-image-downloads.md",
+      "title": "event loop blocking during Together image downloads",
+      "repository": "pixeltable-pixeltable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e4d8dc0aafc6eb8c8c2ba483cc595db3114ac3971584ba3ce28e6271140be5e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-09T21:36:07.567Z"
+    },
+    "candidate_directive-dependabot-wave-2026-12-09-npm-minor-patch-group-sharp-vite-rolldown": {
+      "item_id": "candidate_directive-dependabot-wave-2026-12-09-npm-minor-patch-group-sharp-vite-rolldown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DSHT-dependabot-wave-2026-12-09-npm-minor-patch-group-sharp-vite-rolldown.md",
+      "title": "dependabot wave 2026-12-09 (npm minor/patch group, sharp, vite, rolldown,",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "393c1b96",
+      "content_hash": "df5a601ec6a26cfdf90e2c5478e9cd61cf71f468ae23e9b051c4a7fdc5b8caf2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T21:36:00.645Z"
     }
   },
   "ai-builder-brain": {

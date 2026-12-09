@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T21:24:11.128Z",
+  "last_updated": "2026-12-09T21:36:00.340Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -52,14 +52,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-edge0-audio8-asr-infinite",
-      "content_hash": "a57560b9b0879b2a9e881e65070ea52b84bb0172e58dbce9d9817f1eced78591",
-      "verified_at": "2026-12-05T05:14:51.187Z",
+      "content_hash": "e0169ce64ffff6b8c9cf6f805d4fbb3e46d92dfa5e10b7c3a3669f6496d013db",
+      "verified_at": "2026-12-09T21:35:42.270Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T05:14:51.187Z"
+      "last_updated": "2026-12-09T21:35:42.270Z"
     },
     "abenzerps/Qwen-Image-2.1-Uncensored-GGUF": {
       "repository": "abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "d0392915ce2d2023731838cade3f19390413bc97e74cd93e40b252ebad261273",
-      "verified_at": "2026-11-27T23:21:54.110Z",
+      "content_hash": "5d1a9c2c378d006bc7ae485c2abc1dad06e3c3ad05937f1d93762cbb6edc6d09",
+      "verified_at": "2026-12-09T21:36:00.339Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T23:21:54.110Z"
+      "last_updated": "2026-12-09T21:36:00.339Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -5691,14 +5691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pixeltable-pixeltable",
-      "content_hash": "c5071b8c544cbed1f4ef17f16cc768c505e5ce36e98ce003f631e8afa35bbd5e",
-      "verified_at": "2026-12-08T20:52:57.481Z",
+      "content_hash": "3875915cacacf8e1c5938fb28c56ccd57a713218f9ffb4471eefe0fec5966e80",
+      "verified_at": "2026-12-09T21:35:58.894Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T20:52:57.481Z"
+      "last_updated": "2026-12-09T21:35:58.894Z"
     },
     "honojs/hono": {
       "repository": "honojs/hono",
@@ -10941,14 +10941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-server",
-      "content_hash": "6f459ac274812b5e54df4ef47ebc53eb223eba578e0ed2f9ef21a56dfb019ce0",
-      "verified_at": "2026-12-04T22:54:46.290Z",
+      "content_hash": "87ac7784d52a653e5507f4e7f25720d5e138664899ca0dbb08f4809744b23d32",
+      "verified_at": "2026-12-09T21:35:52.391Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T22:54:46.290Z"
+      "last_updated": "2026-12-09T21:35:52.391Z"
     },
     "str4d/rage": {
       "repository": "str4d/rage",

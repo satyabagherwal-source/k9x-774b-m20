@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T21:24:59.334Z",
+  "last_updated": "2026-12-09T21:36:07.840Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -14161,8 +14161,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "66cd18ec82f4260d934ae91a28fa426204bca85c0e9d5bc719327d483f9251e5",
-      "created_at": "2026-12-04T22:54:46.837Z"
+      "content_hash": "8c1b64670fa5dc2a8d76fd11f1e105fec0fda8e0ab2694153173146b0024bc8c",
+      "created_at": "2026-12-09T21:35:52.959Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -14272,8 +14272,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-learnings-technical-construction-intelligence-nats-io-nats-s.md",
       "repository": "nats-io-nats-server-learnings",
-      "content_hash": "828ba299d641ab5f1ccef830424053961b1d86cf824f15dc6f0da387a2a6d702",
-      "created_at": "2026-12-04T22:54:57.820Z"
+      "content_hash": "86b970dafe433bff6931113b9bf2fbbeaf046f74ac3daef396cdee97ac7410ee",
+      "created_at": "2026-12-09T21:36:06.135Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria",
@@ -20025,8 +20025,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "adfac331c4a33dd46b5ee5fe98934d021611e066afba3fb3afcc44ac8705f679",
-      "created_at": "2026-11-27T23:21:54.660Z"
+      "content_hash": "4c0437423096eb779684d1cd2363f46ee9292863341fa436402a0ea84de72ea5",
+      "created_at": "2026-12-09T21:36:00.916Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -23656,8 +23656,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "0da54c1f991c63f599c404e496d5094572277ad9c39751e319cb715b92964ccf",
-      "created_at": "2026-12-08T20:52:58.026Z"
+      "content_hash": "a5d206005727fadb8595e81e5c209db5c032cba3dbd202679102ff92d8dbe768",
+      "created_at": "2026-12-09T21:35:59.494Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -23665,8 +23665,8 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-learnings-content-information-intelligence-pixeltable-pixe.md",
       "repository": "pixeltable-pixeltable-learnings",
-      "content_hash": "913558c53676c73c842368bd9090ea30b906d63ca855488b9cab78573aa36c01",
-      "created_at": "2026-12-08T20:53:03.102Z"
+      "content_hash": "eaca25272f03b1b65309087130b30af4e3f00bcf64881501e3015308a8228b6a",
+      "created_at": "2026-12-09T21:36:07.840Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g",
@@ -30460,8 +30460,8 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-research-knowledge-intelligence-edge0-audio8-asr-in.md",
       "repository": "Edge0/Audio8-ASR-Infinite",
-      "content_hash": "07d91d5c5be505547024e224fc6d1024f3d9ad33f587a662ed99a035ed4d7c8e",
-      "created_at": "2026-12-05T05:14:51.450Z"
+      "content_hash": "53c23fd5a797eeb78c316670ba8114678b52b022bfa85558ccc1c96dfb633898",
+      "created_at": "2026-12-09T21:35:42.568Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva",
@@ -30469,8 +30469,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-learnings-research-knowledge-intelligence-hf-edge0-.md",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
-      "content_hash": "dc4ad66a625e90496f79e7755fa18e94c63d48a5fc54b8c8f17a5f8173063cbf",
-      "created_at": "2026-12-05T05:15:10.012Z"
+      "content_hash": "a64479010225245661483117c23382443fd47c2a3fd3d04f83120a8a44eef69e",
+      "created_at": "2026-12-09T21:36:04.509Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear",
