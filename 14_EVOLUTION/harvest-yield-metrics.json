@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T05:06:23.402Z",
-  "total_cycles_completed": 16424,
-  "total_learnings_persisted": 16424,
-  "total_rules_promoted": 14139,
+  "last_updated": "2026-12-09T05:19:08.168Z",
+  "total_cycles_completed": 16426,
+  "total_learnings_persisted": 16426,
+  "total_rules_promoted": 14140,
   "history": [
-    {
-      "timestamp": "2026-12-08T15:49:39.510Z",
-      "repository": "CaviraOSS/LongMemory",
-      "learningId": "learn-github-caviraoss-longmemory",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T16:02:51.663Z",
-      "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T16:02:59.721Z",
       "repository": "duongductrong/Snapzy",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T05:06:23.402Z",
       "repository": "kirillzyusko/react-native-keyboard-controller",
       "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T05:18:51.970Z",
+      "repository": "maxwell-model/Maxwell-V1-Flash",
+      "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T05:19:08.168Z",
+      "repository": "genkit-ai/genkit",
+      "learningId": "learn-github-genkit-ai-genkit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T05:06:30.625Z",
+  "last_updated": "2026-12-09T05:19:19.202Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-09T05:06:29.035Z",
+      "processed_at": "2026-12-09T05:19:16.588Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -953,7 +953,7 @@
       "staged_for_review": 1
     },
     "genkit-ai-genkit-learnings.md": {
-      "processed_at": "2026-12-04T22:34:32.487Z",
+      "processed_at": "2026-12-09T05:19:13.465Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3288,8 +3288,8 @@
       "staged_for_review": 0
     },
     "hf-maxwell-model-maxwell-v1-flash-learnings.md": {
-      "processed_at": "2026-12-04T15:47:14.309Z",
-      "promoted_canonical": 2,
+      "processed_at": "2026-12-09T05:19:12.488Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-minimaxai-minimax-h3-image-pe-learnings.md": {
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9135,
+  "total_dossiers_evaluated": 9138,
   "total_canonical_promoted": 827,
-  "total_staged_for_review": 6860
+  "total_staged_for_review": 6862
 }

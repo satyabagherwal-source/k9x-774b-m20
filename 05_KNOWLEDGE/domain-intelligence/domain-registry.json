@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T05:06:29.994Z",
+  "last_updated": "2026-12-09T05:19:18.101Z",
   "total_records": 3658,
   "domains": {
     "A": {
@@ -19528,8 +19528,8 @@
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "db72b02a561017e12ba818701de6387db7d397109ce0ac40710b82c0260930c5",
-      "created_at": "2026-12-04T22:34:28.136Z"
+      "content_hash": "49ea3c9fcd4f6daca73d829294a49a6521d5ee71d162f8c40dec2096e67e2ba3",
+      "created_at": "2026-12-09T05:19:08.988Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants",
@@ -28681,8 +28681,8 @@
       "title": "Research & Knowledge Intelligence: maxwell-model/Maxwell-V1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-maxwell-model-maxwell-v1-flash-research-knowledge-intelligence-maxwell-model-.md",
       "repository": "maxwell-model/Maxwell-V1-Flash",
-      "content_hash": "f355e0dd57a23fe31734ad6a95f8c7e3af868b05caa481bf64b9ed289a2dbdb3",
-      "created_at": "2026-11-29T19:55:48.675Z"
+      "content_hash": "57d3660c1a2efda25a3032a7b3a2a8615c8fb0e4a3eba539ff6d09161a22742a",
+      "created_at": "2026-12-09T05:18:52.368Z"
     },
     "DOM-D-5CFF0AF4": {
       "record_id": "DOM-D-5CFF0AF4",
@@ -28834,8 +28834,8 @@
       "title": "Research & Knowledge Intelligence: hf-maxwell-model-maxwell-v1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-maxwell-model-maxwell-v1-flash-learnings-research-knowledge-intelligence-hf-m.md",
       "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
-      "content_hash": "e2a8b179780f37189300b31c5ba8f0f9a99cea7f71df5b2a900614379299bfec",
-      "created_at": "2026-11-29T19:56:36.538Z"
+      "content_hash": "70a8aa66416c0de482c46363803a9f884cb2dd55b00a035646e41f24e2723e4e",
+      "created_at": "2026-12-09T05:19:12.989Z"
     },
     "domain_intelligence-technical-construction-intelligence-fastapi-fastapi-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fastapi-fastapi-core-invariants",
@@ -34338,8 +34338,8 @@
       "title": "Technical Construction Intelligence: genkit-ai-genkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-learnings-technical-construction-intelligence-genkit-ai-genkit-.md",
       "repository": "genkit-ai-genkit-learnings",
-      "content_hash": "4e504fe8e622d7438f6eb8cb2ccf66cc1ea28dfb1a8aa66c94b0cf2e1796ad22",
-      "created_at": "2026-12-04T22:34:34.022Z"
+      "content_hash": "330855fd3a95bce725c432c14ceb7f0f40a8b03fe5f68568a2850da3d223ddd1",
+      "created_at": "2026-12-09T05:19:15.795Z"
     },
     "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants",
@@ -34788,8 +34788,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "0a650ceaae3d40e9f0de26407401a30f1b85f1ca81efd1faba694bd11ec4cf25",
-      "created_at": "2026-12-09T05:06:29.994Z"
+      "content_hash": "b32badafb4483dfa0b1726e44113345eb5f06967cc44dc904fabc9fbf6d14c00",
+      "created_at": "2026-12-09T05:19:18.101Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

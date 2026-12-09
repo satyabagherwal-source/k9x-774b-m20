@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "ffce0b37",
+    "sourceVersion": "c99ffed8",
     "license": "Apache-2.0",
-    "contentHash": "bf04f0ab02ef70fa33998bb0a46577ec2e417e3448a7b2810b96e8ea3926baf2",
-    "lastHarvestedAt": "2026-12-08T03:44:29.776Z",
+    "contentHash": "1a2a9a3ee5aa4dc79ddc4b78e3ebe16219abbe88680a07034ab4396bc0957119",
+    "lastHarvestedAt": "2026-12-09T05:19:08.160Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -12765,8 +12765,8 @@
     "sourceUrl": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
     "sourceVersion": "hf-maxwell-model-maxwell-v1-flash",
     "license": "Open-Source",
-    "contentHash": "daf1232f6d44356997a0dea92076483ebb29631f3340583609c34a76d514fa2e",
-    "lastHarvestedAt": "2026-12-04T15:46:04.203Z",
+    "contentHash": "0354ae3e2b3463cc4de47a6e1f6db895100b5e73ddaa71b4223a34c9e11c76d2",
+    "lastHarvestedAt": "2026-12-09T05:18:51.962Z",
     "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash"
   },
   "hf-minimaxai-minimax-h3-image-pe": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "genkit-ai/genkit",
   "source_url": "https://github.com/genkit-ai/genkit",
-  "source_version": "ffce0b37",
+  "source_version": "c99ffed8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T03:44:30.095Z",
+  "timestamp": "2026-12-09T05:19:08.583Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-genkit-ai-genkit",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `ffce0b37`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T03:44:30.095Z`  
+> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `c99ffed8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T05:19:08.583Z`  
 > **Learning ID**: `learn-github-genkit-ai-genkit`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `genkit-ai/genkit` (Commit: `ffce0b37`)
+- **Target Repository**: `genkit-ai/genkit` (Commit: `c99ffed8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T03:44:28.290Z  
+> **Harvest Timestamp**: 2026-12-09T05:19:06.176Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -36,9 +36,9 @@ PROVENANCE_END -->
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `genkit-ai/genkit`
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
-- **Primary Language / Ecosystem**: TypeScript
+- **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6712 stars
+- **Stars / Engagement**: 6715 stars
 
 ---
 
@@ -731,6 +731,58 @@ export function isInteractive(): boolean {
     Boolean(process.stdin.isTTY && process.stderr.isTTY) &&
     !process.argv.includes('--non-interactive')
   );
+}
+
+/**
+ * Waits for all queued writes on a writable stream to flush to the underlying
+ * file descriptor or pipe. Safe to call on already-closed or broken pipes.
+ */
+export function flushStream(
+  stream?: NodeJS.WritableStream & {
+    destroyed?: boolean;
+    writableEnded?: boolean;
+  }
+): Promise<void> {
+  if (!stream || stream.destroyed || stream.writableEnded) {
+    return Promise.resolve();
+  }
+  return new Promise<void>((resolve) => {
+    let settled = false;
+    const onClose = () => done();
+    const onError = () => done();
+    const done = (err?: Error | null) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      stream.off('close', onClose);
+      // Keep the one-shot error listener when the write callback receives an
+      // error (e.g. EPIPE) so the subsequent nextTick 'error' event is handled.
+      if (!err) {
+        stream.off('error', onError);
+      }
+      resolve();
+    };
+    stream.once('close', onClose);
+    stream.once('error', onError);
+    try {
+      // Node has no stdout.flush() and stdout.end() throws; a zero-byte write
+      // acts as a FIFO sentinel whose callback fires only after all earlier
+      // queued chunks have drained into the pipe.
+      stream.write('', done);
+    } catch {
+      done();
+    }
+  });
+}
+
+/**
+ * Flushes buffered writes on `process.stdout` and `process.stderr` so piped
+ * output exceeding the OS pipe buffer (e.g. 64 KB) is not truncated when
+ * calling `process.exit()`.
+ */
+export async function flushStdio(): Promise<void> {
+  await Promise.all([flushStream(process.stdout), flushStream(process.stderr)]);
 }
 
 ```
@@ -1891,11 +1943,11 @@ export function setUserSettings(s: Record<string, string | boolean | number>) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7521** (2026-12-08): **[CLI] Piped stdout truncates at 64 KB because genkit.ts calls process.exit() before stdout drains**
+  *Symptoms*: ## Problem  Piping large CLI output (> 64 KB)—most commonly `genkit trace:get -f json <traceId> | jq .` or `| python3 -c "import json, sys; json.load(sys.stdin)"`—truncates stdout at exactly **65,536 bytes (64 KB)**, producing invalid JSON:  ``` json.decoder.JSONDecodeError: Expecting value: line 1709 column 2 (char 65536) ```  ``` SyntaxError: Expected ',' or '}' after property value in JSON at position 65536 ```  Redirecting to a file (`> /tmp/trace.json`) succeeds because writes to regular files are synchronous in Node.js, whereas writes to pipes are asynchronous: only 64 KB can be in-flight in the kernel pipe buffer (on Linux/macOS) at a time, and Node queues any remaining bytes in userspace to flush as the downstream reader drains the pipe.  ## Root Cause  In `genkit-tools/cli/src/bin/genkit.ts`:  ```ts void (async () => {   await startCLI();   process.exit(); })(); ```  `writeStdout()` (`genkit-tools/cli/src/utils/output.ts`) calls `process.stdout.write(...)` without waiting for backpressure/drain, and `genkit.ts` immediately calls `process.exit()`. That kills the process immediately after the first 64 KB enters the kernel pipe buffer, discarding the remaining bytes still queued in Node's userspace buffer before the downstream reader can pull them.  ## Proposed Fix  Flush/drain `process.stdout` (and `process.stderr`) before calling `process.exit()` in `genkit-tools/cli/src/bin/genkit.ts` (e.g., awaiting `drain` when `writableNeedDrain` is true, or waiting on `stdout.wri
+
 - **Issue #7340** (2026-11-24): **[JS] Nest types under import/require in remaining 10 package.json exports**
   *Symptoms*: ### Summary  Follow-up to #7323 (and #1589).  In #7323, 16 `js/plugins/*/package.json` files were updated to nest `"types"` inside `"import"` (`.d.mts` + `.mjs`) and `"require"` (`.d.ts` + `.js`), with `"default"` last:  ```json "exports": {   ".": {     "import": {       "types": "./lib/index.d.mts",       "default": "./lib/index.mjs"     },     "require": {       "types": "./lib/index.d.ts",       "default": "./lib/index.js"     },     "default": "./lib/index.js"   } } ```  The remaining **10** `js/` packages still use the flat condition map (`"types": "./lib/*.d.ts"` before `"import"` / `"require"`). Because all `js/` packages declare `"type": "commonjs"`, TypeScript under `moduleResolution: "Node16"` / `"NodeNext"` treats `.d.ts` as a CommonJS declaration file, causing ESM imports to resolve CJS types ("Masquerading as CJS" / `FalseCJS`).  ### Impact  1. **Active `Node16` / `NodeNext` ESM breakage (3 plugins with `export default` on `"."`):**    - `js/plugins/anthropic/package.json` (`export default anthropic`)    - `js/plugins/dev-local-vectorstore/package.json` (`export default devLocalVectorstore`)    - `js/plugins/fastify/package.json` (`export default genkitFastify`)     ESM callers using `moduleResolution: "Node16"` or `"NodeNext"` who import the default export (e.g., `import anthropic from '@genkit-ai/anthropic'; anthropic();`) hit `TS2349: This expression is not callable`.  2. **Latent `FalseCJS` & repo inconsistency (7 packages with named-only public exports):** 
-
-- **Issue #7277** (2026-11-23): **[PY] genkit-ollama drops tool requests from chat messages, so tool calls loop until max_turns**
-  *Symptoms*: **Describe the bug**  `genkit-ollama` drops the model's tool requests when it converts a Genkit request into Ollama chat messages. `OllamaModel.build_chat_messages` (`py/packages/genkit-ollama/src/genkit_ollama/_models.py`) copies only text, tool-response output and images into each `ollama.Message`:  ```python for text_part in message.content:     if text_part.text is not None:         item.content = (item.content or '') + text_part.text     elif text_part.tool_response is not None:         item.content = (item.content or '') + str(text_part.tool_response.output)     elif text_part.media is not None:         ... ```  A `tool_request` part is ignored, so the assistant message that asked for the tool reaches Ollama with empty content and no `tool_calls`, and the tool message that follows has no `tool_name`. The model receives a tool result for a call it never made, calls the tool again, and the generate loop ends with `ABORTED` / `Exceeded maximum tool call iterations`.  Any tool use through the Ollama plugin is affected: `ai.generate(tools=...)`, prompts with tools, and agents (`genkit.exp`), where every tool turn aborts.  **To Reproduce**  Ollama running locally with `gemma4:e4b` pulled.  ```python import asyncio  from genkit import Genkit, Message, Part, Role from genkit.model import ModelRequest from genkit_ollama import Ollama from genkit_ollama._models import OllamaModel from pydantic import BaseModel  ai = Genkit(plugins=[Ollama()]) calls = 0   class NoInput(BaseModel):
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1912,1793 +1964,863 @@ export function setUserSettings(s: Record<string, string | boolean | number>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ffce0b37` (2026-12-08)
-**Commit Message**: fix(js/plugins/compat-oai): send tool descriptions to the model (#7482)
+### Incident Patch 1: `0520e197` (2026-12-08)
+**Commit Message**: fix(go/core): preserve partial results from failed flow steps (#7103)
 
-**File**: `js/plugins/compat-oai/src/model.ts` (modified, +2/-0)
+**File**: `go/core/bidi_action.go` (modified, +1/-4)
 ```diff
-@@ -118,6 +118,8 @@ export function toOpenAITool(tool: ToolDefinition): ChatCompletionTool {
-     type: 'function',
-     function: {
-       name: tool.name,
-+      // Sent as written; one that is empty or only whitespace says nothing.
-+      ...(tool.description?.trim() ? { description: tool.description } : {}),
-       parameters: tool.inputSchema !== null ? tool.inputSchema : undefined,
-     },
-   };
+@@ -210,10 +210,7 @@ func (b *BidiAction[In, Out, Stream, Init]) spanInitValue(init Init) any {
+ // Experimental: bidirectional streaming is experimental and subject to change.
+ func (b *BidiAction[In, Out, Stream, Init]) RunBidi(ctx context.Context, init Init, input In, cb StreamCallback[Stream]) (Out, error) {
+ 	r, err := b.Action.runWithTelemetry(ctx, input, cb, b.oneShotFn(init), b.spanInitValue(init))
+-	if err != nil {
+-		return base.Zero[Out](), err
+-	}
+-	return r.Result, nil
++	return r.Result, err
+ }
+ 
+ // RunBidiJSON runs the bidi action as a single one-shot call: input is
 ```
 
-**File**: `js/plugins/compat-oai/tests/compat_oai_test.ts` (modified, +45/-0)
+**File**: `go/core/bidi_action_test.go` (modified, +24/-0)
 ```diff
-@@ -49,6 +49,7 @@ import {
-   toOpenAIRequestBody,
-   toOpenAIRole,
-   toOpenAITextAndMedia,
-+  toOpenAITool,
- } from '../src/model';
- import { FakeOpenAIServer } from './fake_openai_server';
+@@ -361,6 +361,30 @@ func TestRunBidi(t *testing.T) {
+ 	}
+ }
  
-@@ -979,6 +980,38 @@ describe('fromOpenAiChunkChoice', () => {
-   }
- });
- 
-+describe('toOpenAITool', () => {
-+  const inputSchema = {
-+    type: 'object',
-+    properties: { a: { type: 'number' } },
-+  };
++// TestRunBidiPreservesPartialResult verifies that a one-shot call that fails
++// still returns what the function produced, like [Action.Run].
++func TestRunBidiPreservesPartialResult(t *testing.T) {
++	boom := errors.New("turn failed")
++	action := NewBidiActionOf(
++		api.ActionTypeCustom, "partial-oneshot", nil,
++		func(ctx context.Context, _ struct{}, inCh <-chan string, outCh chan<- string) (string, error) {
++			var out string
++			for in := range inCh {
++				out = in
++			}
++			return out, boom
++		},
++	)
 +
-+  it('sends the description', () => {
-+    expect(
-+      toOpenAITool({
-+        name: 'add',
-+        description: 'Adds two numbers',
-+        inputSchema,
-+      })
-+    ).toEqual({
-+      type: 'function',
-+      function: {
-+        name: 'add',
-+        description: 'Adds two numbers',
-+        parameters: inputSchema,
-+      },
-+    });
-+  });
++	got, err := action.RunBidi(context.Background(), struct{}{}, "partial result", nil)
++	if !errors.Is(err, boom) {
++		t.Errorf("RunBidi error = %v, want %v", err, boom)
++	}
++	if got != "partial result" {
++		t.Errorf("output = %q, want %q", got, "partial result")
++	}
++}
 +
-+  it('leaves out an empty or blank description', () => {
-+    for (const description of ['', '  \n']) {
-+      expect(
-+        toOpenAITool({ name: 'add', description, inputSchema }).function
-+      ).not.toHaveProperty('description');
-+    }
-+  });
-+});
-+
- describe('toOpenAiRequestBody', () => {
-   const testCases = [
-     {
-@@ -1111,6 +1144,8 @@ describe('toOpenAiRequestBody', () => {
-             type: 'function',
-             function: {
-               name: 'tellAFunnyJoke',
-+              description:
-+                'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
-               parameters: {
-                 type: 'object',
-                 properties: { topic: { type: 'string' } },
-@@ -1208,6 +1243,8 @@ describe('toOpenAiRequestBody', () => {
-             type: 'function',
-             function: {
-               name: 'tellAFunnyJoke',
-+              description:
-+                'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
-               parameters: {
-                 type: 'object',
-                 properties: { topic: { type: 'string' } },
-@@ -1303,6 +1340,8 @@ describe('toOpenAiRequestBody', () => {
-             type: 'function',
-             function: {
-               name: 'tellAFunnyJoke',
-+              description:
-+                'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
-               parameters: {
-                 type: 'object',
-                 properties: { topic: { type: 'string' } },
-@@ -1398,6 +1437,8 @@ describe('toOpenAiRequestBody', () => {
-             type: 'function',
-             function: {
-               name: 'tellAFunnyJoke',
-+              description:
-+                'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
-               parameters: {
-                 type: 'object',
-                 properties: { topic: { type: 'string' } },
-@@ -1552,6 +1593,8 @@ describe('toOpenAiRequestBody', () => {
-           type: 'function',
-           function: {
-             name: 'tellAFunnyJoke',
-+            description:
-+              'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
-             parameters: {
-               type: 'object',
-               properties: { topic: { type: 'string' } },
-@@ -1714,6 +1757,8 @@ describe('toOpenAiRequestBody', () => {
-           type: 'function',
-           function: {
-             name: 'tellAFunnyJoke',
-+            description:
-+              'Tells jokes about an input topic. Use this tool whenever user asks you to tell a joke.',
-             parameters: {
-               type: 'object',
-               properties: { topic: { type: 'string' } },
+ // TestBidiActionInterfaceDetection verifies that registry lookups return
+ // values whose api.BidiAction conformance matches the action kind: bidi
+ // actions satisfy it (pinning the BidiAction.Register override, which must
 ```
 
-**File**: `js/plugins/compat-oai/tests/mistral_test.ts` (modified, +1/-0)
+**File**: `go/core/flow.go` (modified, +1/-5)
 ```diff
-@@ -971,6 +971,7 @@ describe('mistral plugin', () => {
-         type: 'function',
-         function: {
-           name: 'add',
-+          description: 'Adds two numbers',
-           parameters: expect.objectContaining({ type: 'object' }),
-         },
-       },
+@@ -120,11 +120,7 @@ func runStep[Out any](ctx context.Context, caller, name string, fn func(context.
+ 		Subtype: "flowStep",
+ 	}
+ 	return tracing.RunInNewSpan(ctx, spanMetadata, nil, func(ctx context.Context, _ any) (Out, error) {
+-		o, err := fn(ctx)
+-		if err != nil {
+-			return base.Zero[Out](), err
+-		}
+-		return o, nil
++		return fn(ctx)
+ 	})
+ }
+ 
+```
+
+**File**: `go/core/flow_test.go` (modified, +47/-0)
+```diff
+@@ -18,6 +18,7 @@ package core
+ 
+ import (
+ 	"context"
++	"errors"
+ 	"slices"
+ 	"strings"
+ 	"testing"
+@@ -70,6 +71,52 @@ func TestRunFlow(t *testing.T) {
+ 	}
+ }
+ 
++func TestRunInFlowPreservesPartialResult(t *testing.T) {
++	for _, tc := range []struct {
++		name string
++		run  func(context.Context, string, func() (string, error)) (string, error)
++	}{
++		{"Run", Run[string]},
++		{"RunWithContext", func(ctx context.Context, name string, fn func() (string, error)) (string, error) {
++			return RunWithContext(ctx, name, func(context.Context) (string, error) { return fn() })
++		}},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			r := registry.New()
++			capture := tracingtest.Capture(t)
++			boom := errors.New("step failed")
++			var stepErr error
++			flow := defineFlow(r, "recover-partial", func(ctx context.Context, input string) (string, error) {
++				output, err := tc.run(ctx, "partial-step", func() (string, error) {
++					return input, boom
++				})
++				stepErr = err
++				return output, nil
++			})
++
++			const want = "partial result"
++			got, err := flow.Run(context.Background(), want)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if !errors.Is(stepErr, boom) {
++				t.Errorf("step error = %v, want %v", stepErr, boom)
++			}
++			if got != want {
++				t.Errorf("recovered flow output = %q, want %q", got, want)
++			}
++
++			step := capture.First("partial-step")
++			if step == nil {
++				t.Fatal("partial step span was not recorded")
++			}
++			if output, ok := tracingtest.Attr(step, "genkit:output"); !ok || output != `"partial result"` {
++				t.Errorf("step trace output = %q (present %v), want %q", output, ok, `"partial result"`)
++			}
++		})
++	}
++}
++
+ func TestFlowNameFromContext(t *testing.T) {
+ 	r := registry.New()
+ 	flows := []*Flow[struct{}, string, struct{}]{
 ```
 
 ---
 
-### Incident Patch 2: `bbcdb132` (2026-12-08)
-**Commit Message**: fix(js/ai): keep falsy data parts in message and response output (#7314)
+### Incident Patch 2: `5a397293` (2026-12-08)
+**Commit Message**: fix(go/plugins/ollama): surface streaming callback, HTTP, and mid-stream errors (#7365)
 
-**File**: `js/ai/src/generate/chunk.ts` (modified, +6/-3)
+**File**: `go/plugins/ollama/ollama.go` (modified, +33/-9)
 ```diff
-@@ -119,7 +119,8 @@ export class GenerateResponseChunk<
-    * @returns The first `data` part detected in the chunk (if any).
-    */
-   get data(): T | null {
--    return this.content.find((part) => part.data)?.data as T | null;
-+    return (this.content.find((part) => part.data != null)?.data ??
-+      null) as T | null;
-   }
+@@ -406,13 +406,18 @@ type ollamaChatResponse struct {
+ 		Thinking  string           `json:"thinking"`
+ 		ToolCalls []ollamaToolCall `json:"tool_calls,omitempty"`
+ 	} `json:"message"`
++	// Error is set when a reply with a 200 status reports a failure, as a
++	// stream line does once the stream has started.
++	Error string `json:"error"`
+ 	ollamaUsage
+ }
  
-   /**
-@@ -137,8 +138,10 @@ export class GenerateResponseChunk<
-    * with the generate request, or falls back to naive JSON parsing otherwise.
-    */
-   get output(): T | null {
--    if (this.parser) return this.parser(this);
--    return this.data || extractJson(this.accumulatedText);
-+    // A format's parser has the last word on text, so with one there is no
-+    // fallback to text JSON, only to a data part.
-+    if (this.parser) return this.parser(this) ?? this.data;
-+    return this.data ?? extractJson(this.accumulatedText);
-   }
+ type ollamaModelResponse struct {
+ 	Model     string `json:"model"`
+ 	CreatedAt string `json:"created_at"`
+ 	Response  string `json:"response"`
++	// Error is as in [ollamaChatResponse].
++	Error string `json:"error"`
+ 	ollamaUsage
+ }
  
-   toJSON(): GenerateResponseChunkData {
+@@ -754,15 +759,20 @@ func (g *generator) generate(ctx context.Context, input *ai.ModelRequest, cb fun
+ 	}
+ 	defer resp.Body.Close()
+ 
++	// Check the status before reading the body in either mode: a streaming
++	// request would otherwise decode the error reply as a chunk. Ollama's
++	// error replies are short, so a longer body is cut off.
++	if resp.StatusCode != http.StatusOK {
++		body, _ := io.ReadAll(io.LimitReader(resp.Body, 4<<10))
++		return nil, fmt.Errorf("server returned non-200 status: %d, body: %s", resp.StatusCode, body)
++	}
++
+ 	if cb == nil {
+ 		// Existing behavior for non-streaming responses
+ 		var err error
+ 		body, err := io.ReadAll(resp.Body)
+ 		if err != nil {
+-			return nil, fmt.Errorf("failed to read response body: %v", err)
+-		}
+-		if resp.StatusCode != http.StatusOK {
+-			return nil, fmt.Errorf("server returned non-200 status: %d, body: %s", resp.StatusCode, body)
++			return nil, fmt.Errorf("failed to read response body: %w", err)
+ 		}
+ 
+ 		var response *ai.ModelResponse
+@@ -772,7 +782,7 @@ func (g *generator) generate(ctx context.Context, input *ai.ModelRequest, cb fun
+ 			response, err = translateModelResponse(body)
+ 		}
+ 		if err != nil {
+-			return nil, fmt.Errorf("failed to parse response: %v", err)
++			return nil, fmt.Errorf("failed to parse response: %w", err)
+ 		}
+ 		response.Request = input
+ 		return response, nil
+@@ -784,10 +794,10 @@ func (g *generator) generate(ctx context.Context, input *ai.ModelRequest, cb fun
+ 
+ 		for {
+ 			var raw json.RawMessage
+-			if err := decoder.Decode(&raw); err == io.EOF {
++			if err := decoder.Decode(&raw); errors.Is(err, io.EOF) {
+ 				break
+ 			} else if err != nil {
+-				return nil, fmt.Errorf("reading response stream: %v", err)
++				return nil, fmt.Errorf("reading response stream: %w", err)
+ 			}
+ 			chunkCount++
+ 
+@@ -799,13 +809,15 @@ func (g *generator) generate(ctx context.Context, input *ai.ModelRequest, cb fun
+ 				chunk, u, err = translateGenerateChunk(string(raw))
+ 			}
+ 			if err != nil {
+-				return nil, fmt.Errorf("failed to translate chunk: %v", err)
++				return nil, fmt.Errorf("failed to translate chunk: %w", err)
+ 			}
+ 			if u != (ollamaUsage{}) {
+ 				usage = u
+ 			}
+ 			chunks = append(chunks, chunk)
+-			cb(ctx, chunk)
++			if err := cb(ctx, chunk); err != nil {
++				return nil, err
++			}
+ 		}
+ 
+ 		// Create a final response with the merged chunks
+@@ -903,6 +915,9 @@ func translateChatResponse(responseData []byte, thinkingEnabled bool) (*ai.Model
+ 	if err := json.Unmarshal(responseData, &response); err != nil {
+ 		return nil, fmt.Errorf("failed to parse response JSON: %v", err)
+ 	}
++	if response.Error != "" {
++		return nil, fmt.Errorf("server reported an error: %s", response.Error)
++	}
+ 
+ 	modelResponse := &ai.ModelResponse{
+ 		FinishReason: ai.FinishReason("stop"),
+@@ -956,6 +971,9 @@ func translateModelResponse(responseData []byte) (*ai.ModelResponse, error) {
+ 	if err := json.Unmarshal(responseData, &response); err != nil {
+ 		return nil, fmt.Errorf("failed to parse response JSON: %v", err)
+ 	}
++	if response.Error != "" {
++		return nil, fmt.Errorf("server reported an error: %s", response.Error)
++	}
+ 
+ 	modelResponse := &ai.ModelResponse{
+ 		FinishReason: ai.FinishReason("stop"),
+@@ -978,6 +996,9 @@ func translateChatChunk(input string) (*ai.ModelResponseChunk, ollamaUsage, erro
+ 	if err := json.Unmarshal([]byte(input), &response); err != nil {
+ 		return nil, ollamaUsage{}, fmt.Errorf("failed to parse response JSON: %v", err)
+ 	}
++	if response.Error != "" {
++		return nil, ollamaUsage{}, fmt.Errorf("server reported an error: %s", response.Error)
++	}
+ 	chunk := &ai.ModelResponseChunk{}
+ 
+ 	// Check for thinking/reasoning first
+@@ -1013,6 +1034,9 @@ func translateGenerateChunk(input string) (*ai.ModelResponseChunk, ollamaUsage,
+ 	if err := json.Unmarshal([]byte(input), &response); err != nil {
+ 		return nil, ollamaUsage{}, fmt.Errorf("failed to parse response JSON: %v", err)
+ 	}
++	if response.Error != "" {
++		return nil, ollamaUsage{}, fmt.Errorf("server reported an error: %s", response.Error)
++	}
+ 	chunk := &ai.ModelResponseChunk{}
+ 	aiPart := ai.NewTextPart(response.Response)
+ 	chunk.Content = append(chunk.Content, aiPart)
 ```
 
-**File**: `js/ai/src/generate/response.ts` (modified, +2/-2)
+**File**: `go/plugins/ollama/ollama_test.go` (modified, +119/-0)
 ```diff
-@@ -162,7 +162,7 @@ export class GenerateResponse<O = unknown> implements ModelResponseData {
-    * @returns The structured output contained in the selected candidate.
-    */
-   get output(): O | null {
--    return this.message?.output || null;
-+    return this.message?.output ?? null;
-   }
- 
-   /**
-@@ -195,7 +195,7 @@ export class GenerateResponse<O = unknown> implements ModelResponseData {
-    * @returns The first `data` part detected in the candidate (if any).
-    */
-   get data(): O | null {
--    return this.message?.data || null;
-+    return this.message?.data ?? null;
-   }
- 
-   /**
-```
-
-**File**: `js/ai/src/message.ts` (modified, +5/-2)
-```diff
-@@ -82,7 +82,9 @@ export class Message<T = unknown> implements MessageData {
-    * @returns The structured output contained in the message.
-    */
-   get output(): T {
--    return this.parser?.(this) || this.data || extractJson<T>(this.text);
-+    const parsed = this.parser?.(this);
-+    if (parsed != null) return parsed;
-+    return (this.data ?? extractJson<T>(this.text)) as T;
-   }
- 
-   toolResponseParts(): ToolResponsePart[] {
-@@ -120,7 +122,8 @@ export class Message<T = unknown> implements MessageData {
-    * @returns The first `data` part detected in the message (if any).
-    */
-   get data(): T | null {
--    return this.content.find((part) => part.data)?.data as T | null;
-+    return (this.content.find((part) => part.data != null)?.data ??
-+      null) as T | null;
-   }
- 
-   /**
-```
-
-**File**: `js/ai/tests/generate/chunk_test.ts` (modified, +62/-0)
-```diff
-@@ -40,4 +40,66 @@ describe('GenerateResponseChunk', () => {
-       assert.strictEqual(testChunk.accumulatedText, 'old1old2new');
-     });
-   });
+@@ -25,6 +25,7 @@ import (
+ 	"net/http/httptest"
+ 	"reflect"
+ 	"slices"
++	"strings"
+ 	"sync"
+ 	"sync/atomic"
+ 	"testing"
+@@ -1337,3 +1338,121 @@ func TestAPIKeyFromEnvironment(t *testing.T) {
+ 		})
+ 	}
+ }
 +
-+  describe('falsy data parts', () => {
-+    it('returns 0 from #data and #output', () => {
-+      const chunk = new GenerateResponseChunk(
-+        { index: 0, role: 'model', content: [{ data: 0 }] },
-+        { index: 0, role: 'model', previousChunks: [] }
-+      );
-+      assert.strictEqual(chunk.data, 0);
-+      assert.strictEqual(chunk.output, 0);
-+    });
++func TestGenerateErrors(t *testing.T) {
++	input := &ai.ModelRequest{Messages: []*ai.Message{ai.NewUserTextMessage("hi")}}
 +
-+    it('skips a null data part', () => {
-+      const chunk = new GenerateResponseChunk(
-+        {
-+          index: 0,
-+          role: 'model',
-+          content: [{ data: null }, { text: '{"a": 1}' }],
-+        },
-+        { index: 0, role: 'model', previousChunks: [] }
-+      );
-+      assert.strictEqual(chunk.data, null);
-+      assert.deepStrictEqual(chunk.output, { a: 1 });
-+    });
++	t.Run("stops and returns the callback's error", func(t *testing.T) {
++		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++			for _, text := range []string{"a", "b", "c"} {
++				fmt.Fprintf(w, `{"message":{"role":"assistant","content":%q},"done":false}`+"\n", text)
++			}
++		}))
++		defer server.Close()
 +
-+    it('falls back to a data part when the parser finds nothing', () => {
-+      const chunk = new GenerateResponseChunk(
-+        { index: 0, role: 'model', content: [{ data: 0 }] },
-+        { index: 0, role: 'model', previousChunks: [], parser: () => null }
-+      );
-+      assert.strictEqual(chunk.output, 0);
-+    });
++		g := &generator{model: ModelDefinition{Name: "test-model", Type: "chat"}, serverAddress: server.URL}
++		wantErr := errors.New("client went away")
++		calls := 0
++		_, err := g.generate(t.Context(), input, func(context.Context, *ai.ModelResponseChunk) error {
++			calls++
++			return wantErr
++		})
++		if !errors.Is(err, wantErr) {
++			t.Errorf("generate() error = %v, want %v", err, wantErr)
++		}
++		if calls != 1 {
++			t.Errorf("callback called %d times, want 1", calls)
++		}
++	})
 +
-+    it('does not parse text JSON when the parser finds nothing', () => {
-+      // A format that waits for a delimiter returns null until it arrives.
-+      const chunk = new GenerateResponseChunk(
-+        { index: 0, role: 'model', content: [{ text: '[step 1]' }] },
-+        {
-+          index: 0,
-+          role: 'model',
-+          previousChunks: [{ content: [{ text: '{"a": 1} ' }] }],
-+          parser: () => null,
-+        }
-+      );
-+      assert.strictEqual(chunk.output, null);
-+    });
++	// The status check runs before either read path, for both endpoints.
++	for _, modelType := range []string{"chat", "generate"} {
++		for _, stream := range []bool{false, true} {
++			t.Run(fmt.Sprintf("returns an error for a non-200 reply (%s, stream=%v)", modelType, stream), func(t *testing.T) {
++				server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++					http.Error(w, `{"error":"model \"llama9\" not found, try pulling it first"}`, http.StatusNotFound)
++				}))
++				defer server.Close()
 +
-+    it('does not need previous chunks when the parser finds nothing', () => {
-+      const chunk = new GenerateResponseChunk(
-+        { index: 0, role: 'model', content: [{ text: 'partial' }] },
-+        { index: 0, role: 'model', parser: () => null }
-+      );
-+      assert.strictEqual(chunk.output, null);
-+    });
++				g := &generator{model: ModelDefinition{Name: "llama9", Type: modelType}, serverAddress: server.URL}
++				calls := 0
++				var cb func(context.Context, *ai.ModelResponseChunk) error
++				if stream {
++					cb = func(context.Context, *ai.ModelResponseChunk) error {
++						calls++
++						return nil
++					}
++				}
++				_, err := g.generate(t.Context(), input, cb)
++				if err == nil || !strings.Contains(err.Error(), "non-200 status: 404") {
++					t.Errorf("generate() error = %v, want a non-200 status error", err)
++				}
++				if calls != 0 {
++					t.Errorf("callback called %d times, want 0", calls)
++				}
++			})
++		}
++	}
 +
-+    it('returns null from #data when there is no data part', () => {
-+      const chunk = new GenerateResponseChunk(
-+        { index: 0, role: 'model', content: [{ text: 'hi' }] },
-+        { index: 0, role: 'model', previousChunks: [] }
-+      );
-+      assert.strictEqual(chunk.data, null);
-+    });
-+  });
- });
-```
-
-**File**: `js/ai/tests/generate/generate_test.ts` (modified, +27/-0)
-```diff
-@@ -523,6 +523,33 @@ describe('generate', () => {
-     );
-   });
- 
-+  it('returns a falsy data part as output for a scalar schema', async () => {
-+    defineModel(registry, { name: 'zero' }, async (_, sendChunk) => {
-+      sendChunk?.({ content: [{ data: 0 }] });
-+      return {
-+        message: { role: 'model', content: [{ data: 0 }] },
-+        finishReason: 'stop',
-+      };
-+    });
++	// Once a stream has started, Ollama reports a failure as an error line
++	// in the 200 reply.
++	for _, tc := range []struct{ modelType, first string }{
++		{"chat", `{"message":{"role":"assistant","content":"a"},"done":false}`},
++		{"generate", `{"response":"a","done":false}`},
++	} {
++		t.Run("returns an error line from the stream ("+tc.modelType+")", func(t *testing.T) {
++			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				fmt.Fprintln(w, tc.first)
++				fmt.Fprintln(w, `{"error":"llama runner process has terminated"}`)
++			}))
++			defer server.Close()
 +
-+    const response = await generate(registry, {
-+      model: 'zero',
-+      prompt: 'How many?',
-+      output: { schema: z.number() },
-+    });
-+    assert.strictEqual(response.output, 0);
++			g := &generator{model: ModelDefinition{Name: "test-model", Type: tc.modelType}, serverAddress: server.URL}
++			calls := 0
++			_, err := g.generate(t.Context(), input, func(context.Context, *ai.ModelResponseChunk) error {
++				calls++
++				return nil
++			})
++			if err == nil || !strings.Contains(err.Error(), "llama runner process has terminated") {
++				t.Errorf("generate() error = %v, want the stream's error", err)
++			}
++			if calls != 1 {
++				t.Errorf("callback called %d times, want 1", calls)
++			}
++		})
++	}
 +
-+    const { stream, response: streamed } = generateStream(registry, {
-+      model: 'zero',
-+      prompt: 'How many?',
-+      output: { schema: z.number() },
-+    });
-+    const chunkOutputs: unknown[] = [];
-+    for await (const chunk of stream) chunkOutputs.push(chunk.output);
-+    assert.deepStrictEqual(chunkOutputs, [0]);
-+    assert.strictEqual((await streamed).output, 0);
-+  });
++	// A proxy or server edge case can send an error object on a 200
++	// non-streaming reply.
++	for _, modelType := range []string{"chat", "generate"} {
++		t.Run("returns an error object from a 200 reply ("+modelType+")", func(t *testing.T) {
++			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				fmt.Fprint(w, `{"error":"llama runner process has terminated"}`)
++			}))
++			defer server.Close()
 +
-   it('should preserve the request in the returned response, enabling .messages', async () => {
-     const response = await generate(registry, {
-       model: 'echo',
-```
-
-**File**: `js/ai/tests/generate/response_test.ts` (modified, +35/-0)
-```diff
-@@ -89,6 +89,16 @@ describe('GenerateResponse', () => {
-         },
-         expectedOutput: { name: 'Bob' },
-       },
-+      ...[0, false, ''].map((value) => ({
-+        should: `return a falsy data part (${JSON.stringify(value)})`,
-+        responseData: {
-+          message: new Message({ role: 'model', content: [{ data: value }] }),
-+          finishReason: 'stop',
-+          finishMessage: '',
-+          usage: {},
-+        },
-+        expectedOutput: value,
-+      })),
-     ];
- 
-     for (const test of testCases) {
-@@ -101,6 +111,31 @@ describe('GenerateResponse', () => {
-     }
-   });
- 
-+  describe('#assertValidSchema() with a falsy scalar', () => {
-+    it('accepts 0 for a number schema', () => {
-+      const response = new GenerateResponse({
-+        message: { role: 'model', content: [{ data: 0 }] },
-+        finishReason: 'stop',
-+      });
-+      response.assertValidSchema({
-+        messages: [],
-+        output: { schema: toJsonSchema({ schema: z.number() }) },
-+      } as GenerateRequest);
-+    });
++			g := &generator{model: ModelDefinition{Name: "test-model", Type: modelType}, serverAddress: server.URL}
++			_, err := g.generate(t.Context(), input, nil)
++			if err == nil || !strings.Contains(err.Error(), "llama runner process has terminated") {
++				t.Errorf("generate() error = %v, want the reply's error", err)
++			}
++		})
++	}
 +
-+    it('accepts false for a boolean schema', () => {
-+      const response = new GenerateResponse({
-+        message: { role: 'model', content: [{ data: false }] },
-+        finishReason: 'stop',
-+      });
-+      assert.strictEqual(response.data, false);
-+      response.assertValidSchema({
-+        messages: [],
-+        output: { schema: toJsonSchema({ schema: z.boolean() }) },
-+      } as GenerateRequest);
-+    });
-+  });
++	t.Run("keeps a deadline that ends the stream matchable", func(t *testing.T) {
++		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++			fmt.Fprintln(w, `{"message":{"role":"assistant","content":"a"},"done":false}`)
++			w.(http.Flusher).Flush()
++			<-r.Context().Done()
++		}))
++		defer server.Close()
 +
-   describe('#assertValid()', () => {
-     it('throws GenerationBlockedError if finishReason is blocked', () => {
-       const response = new GenerateResponse({
-```
-
-**File**: `js/ai/tests/message/message_test.ts` (modified, +67/-0)
-```diff
-@@ -52,4 +52,71 @@ describe('Message', () => {
-       });
-     }
-   });
-+
-+  describe('.output / .data with falsy data parts', () => {
-+    for (const value of [0, false, '', null]) {
-+      it(`returns ${JSON.stringify(value)} from a data part`, () => {
-+        const m = new Message({ role: 'model', content: [{ data: value }] });
-+        assert.strictEqual(m.output, value);
-+        assert.strictEqual(m.data, value);
-+      });
-+    }
-+
-+    it('returns null from .data when there is no data part', () => {
-+      const m = new Message({ role: 'model', content: [{ text: 'hello' }] });
-+      assert.strictEqual(m.data, null);
-+    });
-+
-+    it('skips a null data part, as Go and Python do', () => {
-+      const besideText = new Message({
-+        role: 'model',
-+        content: [{ text: '{"a": 1}', data: null }],
-+      });
-+      assert.deepStrictEqual(besideText.output, { a: 1 });
-+      const beforeData = new Message({
-+        role: 'model',
-+        content: [{ data: null }, { data: { a: 1 } }],
-+      });
-+      assert.deepStrictEqual(beforeData.output, { a: 1 });
-+      assert.deepStrictEqual(beforeData.data, { a: 1 });
-+    });
-+
-+    it('returns the first data part even when it is falsy', () => {
-+      const m = new Message({
-+        role: 'model',
-+        content: [{ data: 0 }, { data: { a: 1 } }],
-+      });
-+      assert.strictEqual(m.output, 0);
-+      assert.strictEqual(m.data, 0);
-+    });
-+
-+    it('falls back to a data part when the parser finds nothing', () => {
-+      const m = new Message(
-+        { role: 'model', content: [{ data: 0 }] },
-+        { parser: () => null }
-+      );
-+      assert.strictEqual(m.output, 0);
-+    });
-+
-+    it('keeps a falsy parser result', () => {
-+      const m = new Message(
-+        { role: 'model', content: [{ data: 0 }] },
-+        { parser: () => false }
-+      );
-+      assert.strictEqual(m.output, false);
-+    });
-+
-+    it('still prefers a truthy parser result', () => {
-+      const m = new Message(
-+        { role: 'model', content: [{ data: 0 }] },
-+        { parser: () => 7 }
-+      );
-+      assert.strictEqual(m.output, 7);
-+    });
-+
-+    it('still parses JSON text when there is no data part', () => {
-+      const m = new Message({ role: 'model', content: [{ text: '[1,2]' }] });
-+      assert.deepStrictEqual(m.output, [1, 2]);
-+    });
-+  });
- });
++		ctx, cancel := context.WithTimeout(t.Context(), 100*time.Millisecond)
++		defer cancel()
++		g := &generator{model: ModelDefinition{Name: "test-model", Type: "chat"}, serverAddress: server.URL}
++		_, err := g.generate(ctx, input, func(context.Context, *ai.ModelResponseChunk) error { return nil })
++		if !errors.Is(err, context.DeadlineExceeded) {
++			t.Errorf("generate() error = %v, want %v", err, cont
 ```
 
 ---
 
-### Incident Patch 3: `db20b9aa` (2026-12-07)
-**Commit Message**: refactor(genkit-tools/common): consolidate trace and trajectory utils (#7498)
+### Incident Patch 3: `266230a1` (2026-12-08)
+**Commit Message**: fix(go): send X-Goog-Api-Client header on Vertex AI Model Garden requests (#7405)
 
-**File**: `genkit-tools/common/src/utils/trace.ts` (modified, +209/-1)
+**File**: `go/plugins/anthropic/anthropic.go` (modified, +24/-0)
 ```diff
-@@ -14,7 +14,50 @@
-  * limitations under the License.
-  */
+@@ -18,8 +18,10 @@ package anthropic
  
--import type { NestedSpanData, SpanData, TraceData } from '../types/index.js';
-+import type { RuntimeError } from '../types/error.js';
-+import {
-+  FinishReasonSchema,
-+  type AgentInput,
-+  type FinishReason,
-+  type GenerationUsage,
-+  type MessageData,
-+  type NestedSpanData,
-+  type Part,
-+  type SpanData,
-+  type ToolDefinition,
-+  type TraceData,
-+} from '../types/index.js';
-+
-+/** Parsed structure of a model span's `genkit:input` JSON attribute. */
-+export interface ParsedModelInput {
-+  tools?: Partial<ToolDefinition>[];
-+  messages?: MessageData[];
-+}
-+
-+/** Parsed structure of a span's `genkit:input` JSON attribute. */
-+export type ParsedSpanInput = ParsedModelInput | AgentInput;
-+
-+/** Parsed structure of a span's `genkit:output` JSON attribute. */
-+export interface ParsedSpanOutput {
-+  message?: MessageData;
-+  finishReason?: string;
-+  finishMessage?: string;
-+  usage?: GenerationUsage;
-+  candidates?: Array<{
-+    message?: MessageData;
-+    finishReason?: string;
-+    usage?: GenerationUsage;
-+  }>;
-+  error?: RuntimeError;
-+}
-+
-+/** Normalized output extracted from a model execution span. */
-+export interface ModelOutputData {
-+  message?: MessageData;
-+  finishReason?: FinishReason;
-+  usage?: GenerationUsage;
-+  error?: RuntimeError;
-+}
+ import (
+ 	"context"
++	"net/http"
+ 	"os"
+ 	"regexp"
++	"strings"
+ 	"sync"
+ 	"time"
  
- /** Options for {@link stackTraceSpans}. */
- export interface StackTraceSpansOptions {
-@@ -149,6 +192,14 @@ export function parseSpanJson<T = unknown>(
-   return val as T;
+@@ -152,6 +154,10 @@ func (a *Anthropic) Init(ctx context.Context) []api.Action {
+ 		opts = append(opts, option.WithBaseURL(baseURL))
+ 	}
+ 
++	// When requests target a Google Cloud API (e.g. via vertex.WithGoogleAuth
++	// in Opts), attach Genkit's X-Goog-Api-Client attribution header.
++	opts = append(opts, option.WithMiddleware(googleAPIClientMiddleware))
++
+ 	// The caller's options come last so they win over the fields above.
+ 	opts = append(opts, a.Opts...)
+ 
+@@ -161,6 +167,24 @@ func (a *Anthropic) Init(ctx context.Context) []api.Action {
+ 	return []api.Action{}
  }
  
-+/** Parses a span JSON attribute and narrows it to a non-null, non-array object. */
-+export function parseSpanObject<T extends object>(val: unknown): T | undefined {
-+  const parsed = parseSpanJson<T>(val);
-+  return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-+    ? parsed
-+    : undefined;
++// googleAPIClientMiddleware adds Genkit's X-Goog-Api-Client attribution header
++// when the outbound request targets a Google Cloud API host (such as Vertex AI
++// via anthropic-sdk-go/vertex). Requests to non-Google hosts are untouched.
++func googleAPIClientMiddleware(req *http.Request, next option.MiddlewareNext) (*http.Response, error) {
++	if req.URL != nil && internal.IsGoogleAPIHost(req.URL.Hostname()) {
++		token := internal.GoogleAPIClientHeader()
++		// Join every value so tokens a caller added with WithHeaderAdd survive
++		// the Set below.
++		cur := strings.Join(req.Header.Values(internal.XGoogAPIClientHeader), " ")
++		if cur == "" {
++			req.Header.Set(internal.XGoogAPIClientHeader, token)
++		} else if !strings.Contains(cur, "genkit-go/") {
++			req.Header.Set(internal.XGoogAPIClientHeader, cur+" "+token)
++		}
++	}
++	return next(req)
 +}
 +
- /** Returns a span's `displayName` or `genkit:name` attribute. */
- export function getSpanName(span: SpanData): string {
-   return (
-@@ -196,6 +247,14 @@ export function isToolSpan(span: SpanData): boolean {
-   );
- }
- 
-+/** Checks whether a span represents a `tool.v2` (multipart) execution. */
-+export function isToolV2Span(span: SpanData): boolean {
-+  return (
-+    hasSpanTypeOrSubtype(span, 'tool.v2') ||
-+    getSpanName(span).startsWith('/tool.v2/')
-+  );
-+}
-+
- /**
-  * Strips Genkit's leading action-type prefix (e.g. `/agent/`, `/model/`, `/tool/`) from a span/action name.
-  */
-@@ -259,3 +318,152 @@ export function extractSessionIdFromTrace(
-   );
-   return candidates[0]?.sid;
- }
-+
-+function toRuntimeError(err: {
-+  status?: unknown;
-+  message: string;
-+  details?: unknown;
-+}): RuntimeError {
-+  return {
-+    ...(typeof err.status === 'string' ? { status: err.status } : {}),
-+    message: err.message,
-+    ...(err.details !== undefined ? { details: err.details } : {}),
-+  };
-+}
-+
-+/** Extracts a `RuntimeError` from a span's structured `genkit:output.error` or failure status. */
-+export function extractSpanRuntimeError(
-+  span: SpanData,
-+  fallbackMessage: string,
-+  out?: ParsedSpanOutput
-+): RuntimeError | undefined {
-+  if (out?.error && typeof out.error.message === 'string') {
-+    return toRuntimeError(out.error);
-+  }
-+  if (getSpanStatus(span) === '✖') {
-+    const rawErrAttr = parseSpanJson<unknown>(
-+      span.attributes?.['genkit:error']
-+    );
-+    if (
-+      rawErrAttr &&
-+      typeof rawErrAttr === 'object' &&
-+      'message' in rawErrAttr &&
-+      typeof (rawErrAttr as { message?: unknown }).message === 'string'
-+    ) {
-+      return toRuntimeError(rawErrAttr as RuntimeError);
-+    }
-+    return {
-+      message:
-+        span.status?.message ||
-+        (typeof rawErrAttr === 'string' ? rawErrAttr : undefined) ||
-+        out?.finishMessage ||
-+        fallbackMessage,
-+    };
-+  }
-+  return undefined;
-+}
-+
-+function normalizeFinishReason(
-+  finishReason?: string,
-+  error?: RuntimeError
-+): FinishReason | undefined {
-+  if (error || finishReason === 'failed') return 'failed';
-+  if (finishReason === 'cancelled') return 'aborted';
-+  if (finishReason === undefined) return undefined;
-+  const parsed = FinishReasonSchema.safeParse(finishReason);
-+  return parsed.success ? parsed.data : 'unknown';
-+}
-+
-+/**
-+ * Extracts the output message, normalized finish reason, token usage, and error from a model span.
-+ */
-+export function getModelOutputData(modelSpan: SpanData): ModelOutputData {
-+  const out = parseSpanObject<ParsedSpanOutput>(
-+    modelSpan.attributes?.['genkit:output']
-+  );
-+  const candidate = out?.candidates?.[0];
-+  const error = extractSpanRuntimeError(
-+    modelSpan,
-+    'Model execution failed',
-+    out
-+  );
-+  return {
-+    message: out?.message ?? candidate?.message,
-+    finishReason: normalizeFinishReason(
-+      out?.finishReason ?? candidate?.finishReason,
-+      error
-+    ),
-+    usage: out?.usage ?? candidate?.usage,
-+    error,
-+  };
-+}
-+
-+/** Normalizes a candidate message content array into valid Part objects. */
-+export function normalizeParts(cont
+ // ListActions describes every model the API currently advertises. A discovery
+ // failure is reported as an empty catalog rather than an error, since the
+ // interface has nowhere to return one.
 ```
 
-**File**: `genkit-tools/common/src/utils/trajectory/extract.ts` (modified, +384/-19)
+**File**: `go/plugins/anthropic/anthropic_test.go` (modified, +99/-0)
 ```diff
-@@ -21,45 +21,92 @@ import {
-   type MessageData,
-   type NestedSpanData,
-   type Part,
-+  type SpanData,
-   type ToolDefinition,
-   type ToolRequestPart,
-+  type ToolResponsePart,
-   type TraceData,
-   type Trajectory,
-+  type TrajectoryAction,
-   type TrajectoryBundle,
-   type TrajectoryStatus,
-   type TrajectoryStep,
- } from '../../types/index.js';
- import {
-+  aggregateUsage,
-   cleanActionName,
-   extractSessionIdFromTrace,
-+  extractSpanRuntimeError,
-+  extractTextFromParts,
-+  getModelOutputData,
-   getSpanName,
-+  getSpanStatus,
-   isAgentSpan,
-   isModelSpan,
-   isToolSpan,
--  sortSpansChronologically,
--  stackTraceSpans,
--} from '../trace.js';
--import { collectScopeResumeDecisions } from './interrupts.js';
--import {
--  aggregateUsage,
--  extractSpanRuntimeError,
--  extractTextFromParts,
--  getModelOutputData,
--  getTurnContext,
--  isExcludedFromTrajectory,
--  isExplicitHistoryMessage,
--  messageSignature,
-+  isTruthyAttr,
-   normalizeParts,
-+  parseSpanJson,
-   parseSpanObject,
-+  parseToolSpanResult,
-+  shortToolName,
-+  sortSpansChronologically,
-+  stackTraceSpans,
-   type ParsedSpanInput,
-   type ParsedSpanOutput,
--  type TrajectorySpans,
--} from './span-parser.js';
-+} from '../trace.js';
- import {
--  collectToolResponses,
--  pairStepToolActions,
--  type ToolPairingContext,
--} from './tool-pairing.js';
-+  collectScopeResumeDecisions,
-+  resolveInterruptResume,
-+  resolveToolInterrupt,
-+  takeMatchingByRefOrName,
-+  type ResumeDecision,
-+} from './interrupts.js';
-+
-+const PROMPT_SPAN_TYPES: ReadonlySet<unknown> = new Set([
-+  'prompt',
-+  'promptTemplate',
-+]);
-+
-+/**
-+ * Spans belonging to a single `Trajectory` (either the root trace/agent or an
-+ * individual nested `/agent/...` subagent), grouped by role during tree
-+ * traversal. Traversal stops at nested `/agent/...` boundaries so child
-+ * subagents are extracted into their own `Trajectory` entries.
-+ */
-+export interface TrajectorySpans {
-+  /** Maps each `spanId` in this trajectory to its parent span for ancestor/turn lookups. */
-+  parentMap: Map<string, NestedSpanData>;
-+  /** Model execution spans (`model` / `background-model`) in this trajectory. */
-+  modelSpans: NestedSpanData[];
-+  /** Tool execution spans (`tool` / `tool.v2`) in this trajectory. */
-+  toolSpans: NestedSpanData[];
-+  /** All spans belonging to this trajectory in traversal order. */
-+  scopeSpans: NestedSpanData[];
-+  /**
-+   * Maps each delegating tool `spanId` (or direct subagent `spanId` when invoked
-+   * without an enclosing tool span) to the delegated child `trajectoryId`.
-+   */
-+  subagentByToolSpanId: Map<string, string>;
-+}
-+
-+/**
-+ * A `toolResponse` part extracted from `role: 'tool'` messages in model inputs,
-+ * used as a fallback output source and interrupt-resume signal when pairing an earlier `toolRequest`.
-+ */
-+export interface ToolResponseEntry {
-+  part: ToolResponsePart;
-+  /** True if metadata marks this response as fulfilling an interrupted tool request. */
-+  resumed?: boolean;
-+}
-+
-+/** Shared mutable pairing state while projecting a trajectory. */
-+export interface ToolPairingContext {
-+  trajectorySpans: TrajectorySpans;
-+  claimedToolSpanIds: Set<string>;
-+  toolResponses: ToolResponseEntry[];
-+  resumeDecisions: ResumeDecision[];
-+}
+@@ -23,6 +23,7 @@ import (
+ 	"net/http/httptest"
+ 	"reflect"
+ 	"slices"
++	"strings"
+ 	"sync"
+ 	"testing"
  
- /**
-  * State for projecting a contiguous region of a trace's span tree into a
-@@ -74,6 +121,324 @@ interface TrajectoryExtractionState extends ToolPairingContext {
-   systemInstructions?: string;
- }
+@@ -32,6 +33,7 @@ import (
+ 	"github.com/firebase/genkit/go/core/api"
+ 	"github.com/firebase/genkit/go/genkit"
+ 	"github.com/firebase/genkit/go/internal/base"
++	"github.com/firebase/genkit/go/plugins/internal"
+ )
  
-+/**
-+ * Checks whether a span and its entire descendant subtree should be excluded from trajectory projection.
-+ */
-+export function isExcludedFromTrajectory(span: SpanData): boolean {
-+  const attrs = span.attributes;
-+  return (
-+    isTruthyAttr(attrs?.['genkit:metadata:trajectory:exclude']) ||
-+    PROMPT_SPAN_TYPES.has(attrs?.['genkit:metadata:subtype']) ||
-+    PROMPT_SPAN_TYPES.has(attrs?.['genkit:type'])
-+  );
-+}
-+
-+/** Resolves the 0-based `turnIndex` and enclosing `runTurn-<N>` span for a span. */
-+export function getTurnContext(
-+  span: NestedSpanData,
-+  parentMap: ReadonlyMap<string, NestedSpanData>
-+): { turnIndex: number; turnSpan?: NestedSpanData } {
-+  let curr: NestedSpanData | undefined = span;
-+  const visited = new Set<string>();
-+  while (curr) {
-+    if (visited.has(curr.spanId)) {
-+      break;
-+    }
-+    visited.add(curr.spanId);
-+    const match = /^runTurn-(\d+)$/.exec(cleanActionName(getSpanName(curr)));
-+    if (match) {
-+      return {
-+        turnIndex: Math.max(0, Number.parseInt(match[1], 10) - 1),
-+        turnSpan: curr,
-+      };
-+    }
-+    curr = parentMap.get(curr.spanId);
-+  }
-+  return { turnIndex: 0, turnSpan: undefined };
-+}
-+
-+/**
-+ * Computes a deterministic signature for a message's role and non-metadata content
-+ * so repeated history messages can be deduplicated.
-+ */
-+export function messageSignature(msg?: MessageData): string {
-+  if (!msg) return '';
-+  const simplifiedParts = normalizeParts(msg.content).map(
-+    ({ metadata: _metadata, ...rest }) => r
-```
-
-**File**: `genkit-tools/common/src/utils/trajectory/interrupts.ts` (modified, +315/-8)
-```diff
-@@ -19,21 +19,26 @@ import type {
-   NestedSpanData,
-   Part,
-   ToolRequestPart,
-+  TraceData,
-+  Trajectory,
-   TrajectoryAction,
-+  TrajectoryBundle,
-+  TrajectoryStep,
- } from '../../types/index.js';
- import {
-   getSpanName,
-   getSpanStatus,
--  parseSpanJson,
--  shortToolName,
--} from '../trace.js';
--import {
-+  isToolSpan,
-   normalizeParts,
-+  parseSpanJson,
-   parseSpanObject,
--  takeMatchingByRefOrName,
-+  parseToolSpanResult,
-+  shortToolName,
-+  sortSpansChronologically,
-+  stackTraceSpans,
-   type ParsedSpanInput,
-   type ParsedSpanOutput,
--} from './span-parser.js';
-+} from '../trace.js';
- 
- /** A user/caller decision resuming an interrupted tool request (`respond` or `restart`). */
- export interface ResumeDecision {
-@@ -45,6 +50,39 @@ export interface ResumeDecision {
-   content?: Part[];
- }
- 
-+/**
-+ * Returns true if neither side specifies a conflicting tool call reference ID,
-+ * preventing name-based fallbacks from pairing mismatched parallel calls.
-+ */
-+export function hasCompatibleRef(
-+  reqRef?: string,
-+  candidateRef?: string
-+): boolean {
-+  return !reqRef || !candidateRef || reqRef === candidateRef;
-+}
-+
-+/**
-+ * Removes and returns the first item matching `reqRef` by exact ref, or falling back
-+ * to a compatible ref with matching short tool name.
-+ */
-+export function takeMatchingByRefOrName<T>(
-+  items: T[],
-+  reqRef: string | undefined,
-+  reqShortName: string,
-+  getRef: (item: T) => string | undefined,
-+  getName: (item: T) => string
-+): T | undefined {
-+  let idx = reqRef ? items.findIndex((item) => getRef(item) === reqRef) : -1;
-+  if (idx < 0) {
-+    idx = items.findIndex(
-+      (item) =>
-+        hasCompatibleRef(reqRef, getRef(item)) &&
-+        shortToolName(getName(item)) === reqShortName
-+    );
-+  }
-+  return idx >= 0 ? items.splice(idx, 1)[0] : undefined;
-+}
-+
- function toRespondDecision(part?: Part): ResumeDecision | undefined {
-   const tr = part?.toolResponse;
-   if (!tr || typeof tr.name !== 'string') return undefined;
-@@ -327,8 +365,8 @@ export function claimRestartedToolSpan(
-   return restartedSpan;
- }
- 
--/** Pairs an interrupted action with an in-trace `ResumeDecision` (and restarted tool span if applicable). */
--export function resolveInTraceInterruptResume(params: {
-+/** Pairs an interrupted action with a `ResumeDecision` (and restarted tool span if applicable). */
-+export function resolveInterruptResume(params: {
-   reqRef: string | undefined;
-   reqShortName: string;
-   resumeDecisions: ResumeDecision[];
-@@ -385,3 +423,272 @@ export function resolveInTraceInterruptResume(params: {
-     },
-   };
+ // TestModelOptionsKnownModels verifies the curated Claude models resolve through
+@@ -603,3 +605,100 @@ func TestOverrideKeysAcceptProviderPrefix(t *testing.T) {
+ 		}
+ 	}
  }
 +
-+/** Options for {@link pairCrossTraceInterruptResumes}. */
-+export interface CrossTraceResumeOptions {
-+  /** Predicate to exclude spans (and their subtrees) when scanning traces for resume decisions. */
-+  exclude?: (span: NestedSpanData) => boolean;
-+  /** Checks whether an `actionId` was synthesized when the original `toolRequest` omitted `ref`. */
-+  isSyntheticActionId: (actionId: string, spanId?: string) => boolean;
++type roundTripFunc func(*http.Request) (*http.Response, error)
++
++func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
++
++// TestGoogleAPIClientHeader verifies that X-Goog-Api-Client is attached only
++// when requests target a Google Cloud API host (e.g. Vertex AI via Opts),
++// preserving any caller-supplied tokens, and never sent to non-Google hosts.
++func TestGoogleAPIClientHeader(t *testing.T) {
++	t.Setenv("ANTHROPIC_API_KEY", "")
++	t.Setenv("ANTHROPIC_AUTH_TOKEN", "")
++	t.Setenv("ANTHROPIC_BASE_URL", "")
++
++	newCapturingClient := func(captured *http.Header) *http.Client {
++		return &http.Client{
++			Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {
++				*captured = req.Header.Clone()
++				return &http.Response{
++					StatusCode: http.StatusOK,
++					Header:     http.Header{"Content-Type": []string{"application/json"}},
++					Body:       io.NopCloser(strings.NewReader(`{"data":[],"has_more":false}`)),
++					Request:    req,
++				}, nil
++			}),
++		}
++	}
++
++	t.Run("VertexAIHostSetsHeader", func(t *testing.T) {
++		var gotHeader http.Header
++		a := &Anthropic{Opts: []option.RequestOption{
++			option.WithBaseURL("https://aiplatform.googleapis.com/"),
++			option.WithHTTPClient(newCapturingClient(&gotHeader)),
++		}}
++		a.Init(context.Background())
++		_ = a.ListActions(context.Background())
++
++		got := gotHeader.Get(internal.XGoogAPIClientHeader)
++		if want := internal.GoogleAPIClientHeader(); got != want {
++			t.Errorf("%s = %q, want %q", internal.XGoogAPIClientHeader, got, want)
++		}
++	})
++
++	t.Run("VertexAIHostAppendsToCallerHeader", func(t *testing.T) {
++		var gotHeader http.Header
++		a := &Anthropic{Opts: []option.RequestOption{
++			option.WithBaseURL("https://us-east5-aiplatform.googleapis.com/"),
++			option.WithHeader(internal.XGoogAPIClientHeader, "custom-app/1.0"),
++			option.WithHTTPClient(newCapturingClient(&gotHeader)),
++		}}
++		a.Init(context.Background())
++		_ = a.ListActions(context.Background())
++
++		got := gotHeader.Get(internal.XGoogAPIClientHeader)
++		want := "custom-app/1.0 " + internal.GoogleAPIClientHeader()
++		if got != want {
++			t.Errorf("%s = %q, want %q", internal.XGoogAPIClientHeader, got, want)
++		}
++	})
++
++	t.Run("VertexAIHostKeepsEveryCallerValue", func(t *testing.T) {
++		var gotHeader http.Header
++		a := &Anthropic{Opts: []option.RequestOption{
++			option.WithBaseURL("https://aiplatform.googleapis.com/"),
++			option.WithHeaderAdd(internal.XGoogAPIClientHeader, "app-a/1.0"),
++			option.WithHeaderAdd(internal.XGoogAPIClientHeader, "app-b/2.0"),
++			option.WithHTTPClient(newCapturingClient(&gotHeader)),
++		}}
++		a.Init(context.Background())
++		_ = a.ListActions(context.Background())
++
++		got := strings.Join(gotHeader.Values(internal.XGoogAPIClientHeader), " ")
++		want := "app-a/1.0 app-b/2.0 " + internal.GoogleAPIClientHeader()
++		if got != want {
++			t.Errorf("%s = %q, want %q", internal.XGoogAPIClientHeader, got, want)
++		}
++	})
++
++	t.Run("DirectAnthropicHostOmitsHeader", func(t *testing.T) {
++		var gotHeader http.Header
++		a := &Anthropic{
++			APIKey: "test-key",
++			Opts: []option.RequestOption{
++				option.WithBaseURL("https://api.anthropic.com/"),
++				option.WithHTTPClient(newCapturingClient(&gotHeader)),
++			},
++		}
++		a.Init(context.Background())
++		_ = a.ListActions(context.Background())
++
++		if gotHeader == nil {
++			t.Fatal("no outbound HTTP request captured")
++		}
++		if got := gotHeader.Get(internal.XGoogAPIClientHeader); got != "" {
++			t.Errorf("%s = %q on api.anthropic.com, want empty", internal.XGoogAPIClientHeader, got)
++		}
++	})
 +}
-+
-+interface TraceResumeContext {
-+  resumeDecisions: ResumeDecision[];
-+  restartedToolSpans: NestedSpanData[];
-+  claimedToolSpanIds: Set<string>;
-+}
-+
-+function collectPrunedTraceSpans(
-+  trace: TraceData,
-+  exclude?: (span: NestedSpanData) => boolean
-+): NestedSpanData[] {
-+  const prunedRoot = stackTraceSpans(trace, exclude ? { exclude } : undefined);
-+  if (!prunedRoot) return [];
-+  const spans: NestedSpanData[] = [];
-+  const walk = (node: NestedSpanData) => {
-+    spans.push(node);
-+    for (const child of node.spans ?? []) {
-+      walk(child);
-+    }
-+  };
-+  walk(prunedRoot);
-+  sortSpansChronologically(spans);
-+  return spans;
-+}
-+
-+function extractTraceResumeContext(
-+  trace: TraceData,
-+  exclude?: (span: NestedSpanData) => boolean
-+): TraceResumeContext | undefined {
-+  const spans = collectPrunedTraceSpans(trace, exclude);
-+  const inputs = spans
-+    .filter((s) => !isToolSpan(s))
-+    .map((s) =>
-+      parseSpanObject<ParsedSpanInput>(s.attributes?.['genkit:input'])
-+    )
-+    .filter((i): i is ParsedSpanInput => i !== undefined);
-+  const resumeDecisions = collectScopeResumeDecisions(inputs);
-+  if (resumeDecisions.length === 0) return undefined;
-+
-+  const restartedToolSpans = spans.filter(
-+    (s) =>
-+      isToolSpan(s) && s.attributes?.['genkit:metadata:resumed'] !== undefined
-+  );
-+  return {
-+    resumeDecisions,
-+    restartedToolSpans,
-+    claimedToolSpanIds: new Set<string>(),
-+  };
-+}
-+
-+function getActionRef(
-+  action: TrajectoryAction,
-+  step: TrajectoryStep,
-+  isSyntheticActionId: (actionId: string, spanId?: string) => boolean
-+): string | undefined {
-+  return isSyntheticActionId(action.actionId, step.spanId)
-+    ? undefined
-+    : action.actionId;
-+}
-+
-+function serializePayload(payload: unknown): string | undefined {
-+  return payload !== undefined ? JSON.stringify(payload) : undefined;
-+}
-+
-+function consumeResolvedResumes(
-+  traceId: string,
-+  traceIdx: number,
-+  traceOrder: Readon
 ```
 
-**File**: `genkit-tools/common/src/utils/trajectory/session.ts` (modified, +7/-268)
+**File**: `go/plugins/googlegenai/gemini.go` (modified, +4/-4)
 ```diff
-@@ -15,35 +15,19 @@
-  */
+@@ -38,10 +38,10 @@ import (
+ )
  
- import type {
--  NestedSpanData,
-   ToolDefinition,
-   TraceData,
-   Trajectory,
--  TrajectoryAction,
-   TrajectoryBundle,
-   TrajectoryStep,
- } from '../../types/index.js';
-+import { aggregateUsage } from '../trace.js';
- import {
--  isToolSpan,
--  shortToolName,
--  sortSpansChronologically,
--  stackTraceSpans,
--} from '../trace.js';
--import { extractTrajectoryFromTrace } from './extract.js';
--import {
--  claimRestartedToolSpan,
--  collectScopeResumeDecisions,
--  resolveInTraceInterruptResume,
--  type ResumeDecision,
--} from './interrupts.js';
--import {
--  aggregateUsage,
--  hasCompatibleRef,
-+  extractTrajectoryFromTrace,
-   isExcludedFromTrajectory,
--  parseSpanObject,
--  type ParsedSpanInput,
--} from './span-parser.js';
--import { isSyntheticActionId, parseToolSpanResult } from './tool-pairing.js';
-+  isSyntheticActionId,
-+} from './extract.js';
-+import { pairCrossTraceInterruptResumes } from './interrupts.js';
+ var (
+-	// Attribution header
+-	xGoogApiClientHeader = http.CanonicalHeaderKey("x-goog-api-client")
+-	genkitClientHeader   = http.Header{
+-		xGoogApiClientHeader: {fmt.Sprintf("genkit-go/%s", internal.Version)},
++	// Attribution header. The genai SDK appends its own gl-go token, so only
++	// the genkit-go token is set here.
++	genkitClientHeader = http.Header{
++		plugininternal.XGoogAPIClientHeader: {fmt.Sprintf("genkit-go/%s", internal.Version)},
+ 	}
+ )
  
- function deduplicateTools(roots: Trajectory[]): ToolDefinition[] {
-   const toolsByName = new Map<string, ToolDefinition>();
-@@ -284,252 +268,6 @@ export function mergeTrajectoryBundles(
-   return mergeSortedTrajectoryBundles(sortedBundles);
+```
+
+**File**: `go/plugins/internal/client_header.go` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++// Copyright 2026 Google LLC
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++//
++// SPDX-License-Identifier: Apache-2.0
++
++package internal
++
++import (
++	"runtime"
++	"strings"
++
++	genkitinternal "github.com/firebase/genkit/go/internal"
++)
++
++// XGoogAPIClientHeader is the canonical HTTP header name Google Cloud APIs
++// inspect for client library attribution.
++const XGoogAPIClientHeader = "X-Goog-Api-Client"
++
++// googleAPIClientHeader is computed once: neither the Genkit version nor the
++// Go runtime version changes while the process runs.
++var googleAPIClientHeader = "genkit-go/" + genkitinternal.Version + " gl-go/" + strings.TrimPrefix(runtime.Version(), "go")
++
++// GoogleAPIClientHeader returns the X-Goog-Api-Client header value for Genkit
++// Go requests sent to Google Cloud APIs (for example,
++// "genkit-go/1.14.0 gl-go/1.24.2"). Including the gl-go runtime token ensures
++// language attribution works even when requests go through non-Google SDKs
++// (such as anthropic-sdk-go or openai-go) that do not append it themselves.
++func GoogleAPIClientHeader() string {
++	return googleAPIClientHeader
++}
++
++// IsGoogleAPIHost reports whether host targets a Google Cloud API endpoint
++// (googleapis.com or any subdomain such as aiplatform.googleapis.com).
++func IsGoogleAPIHost(host string) bool {
++	host = strings.ToLower(strings.TrimSuffix(host, "."))
++	return host == "googleapis.com" || strings.HasSuffix(host, ".googleapis.com")
++}
+```
+
+**File**: `go/plugins/internal/client_header_test.go` (added, +58/-0)
+```diff
+@@ -0,0 +1,58 @@
++// Copyright 2026 Google LLC
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++//
++// SPDX-License-Identifier: Apache-2.0
++
++package internal
++
++import (
++	"runtime"
++	"strings"
++	"testing"
++
++	genkitinternal "github.com/firebase/genkit/go/internal"
++)
++
++func TestGoogleAPIClientHeader(t *testing.T) {
++	got := GoogleAPIClientHeader()
++	wantGenkit := "genkit-go/" + genkitinternal.Version
++	wantGo := "gl-go/" + strings.TrimPrefix(runtime.Version(), "go")
++	if !strings.Contains(got, wantGenkit) {
++		t.Errorf("GoogleAPIClientHeader() = %q, want token %q", got, wantGenkit)
++	}
++	if !strings.Contains(got, wantGo) {
++		t.Errorf("GoogleAPIClientHeader() = %q, want token %q", got, wantGo)
++	}
++}
++
++func TestIsGoogleAPIHost(t *testing.T) {
++	tests := []struct {
++		host string
++		want bool
++	}{
++		{"aiplatform.googleapis.com", true},
++		{"us-east5-aiplatform.googleapis.com", true},
++		{"AIPLATFORM.GOOGLEAPIS.COM.", true},
++		{"googleapis.com", true},
++		{"api.anthropic.com", false},
++		{"notgoogleapis.com", false},
++		{"googleapis.com.evil.example", false},
++		{"", false},
++	}
++	for _, tc := range tests {
++		if got := IsGoogleAPIHost(tc.host); got != tc.want {
++			t.Errorf("IsGoogleAPIHost(%q) = %v, want %v", tc.host, got, tc.want)
++		}
++	}
++}
+```
+
+**File**: `go/plugins/vertexai/modelgarden/anthropic.go` (modified, +13/-2)
+```diff
+@@ -22,6 +22,7 @@ import (
+ 	"sync"
+ 
+ 	"github.com/anthropics/anthropic-sdk-go"
++	anthropicoption "github.com/anthropics/anthropic-sdk-go/option"
+ 	"github.com/anthropics/anthropic-sdk-go/vertex"
+ 	"github.com/firebase/genkit/go/ai"
+ 	"github.com/firebase/genkit/go/core/api"
+@@ -59,9 +60,9 @@ func (a *Anthropic) Init(ctx context.Context) []api.Action {
+ 
+ 	projectID, location := resolveVertexMaasEnv(a.ProjectID, a.Location)
+ 
+-	c := anthropic.NewClient(
++	c := anthropic.NewClient(anthropicClientOptions(
+ 		vertex.WithGoogleAuth(ctx, location, projectID, "https://www.googleapis.com/auth/cloud-platform"),
+-	)
++	)...)
+ 	a.client = c
+ 	a.initted = true
+ 
+@@ -101,3 +102,13 @@ func (a *Anthropic) DefineModel(name string, opts *ai.ModelOptions) (ai.Model, e
+ 	}
+ 	return ant.NewModel(a.client, provider, name, *opts), nil
  }
- 
--interface TraceResumeContext {
--  resumeDecisions: ResumeDecision[];
--  restartedToolSpans: NestedSpanData[];
--  claimedToolSpanIds: Set<string>;
--}
--
--function collectPrunedTraceSpans(trace: TraceData): NestedSpanData[] {
--  const prunedRoot = stackTraceSpans(trace, {
--    exclude: isExcludedFromTrajectory,
--  });
--  if (!prunedRoot) return [];
--  const spans: NestedSpanData[] = [];
--  const walk = (node: NestedSpanData) => {
--    spans.push(node);
--    for (const child of node.spans ?? []) {
--      walk(child);
--    }
--  };
--  walk(prunedRoot);
--  sortSpansChronologically(spans);
--  return spans;
--}
--
--function extractTraceResumeContext(
--  trace: TraceData
--): TraceResumeContext | undefined {
--  const spans = collectPrunedTraceSpans(trace);
--  const inputs = spans
--    .filter((s) => !isToolSpan(s))
--    .map((s) =>
--      parseSpanObject<ParsedSpanInput>(s.attributes?.['genkit:input'])
--    )
--    .filter((i): i is ParsedSpanInput => i !== undefined);
--  const resumeDecisions = collectScopeResumeDecisions(inputs);
--  if (resumeDecisions.length === 0) return undefined;
--
--  const restartedToolSpans = spans.filter(
--    (s) =>
--      isToolSpan(s) && s.attributes?.['genkit:metadata:resumed'] !== undefined
--  );
--  return {
--    resumeDecisions,
--    restartedToolSpans,
--    claimedToolSpanIds: new Set<string>(),
--  };
--}
--
--function getActionRef(
--  action: TrajectoryAction,
--  step: TrajectoryStep
--): string | undefined {
--  return isSyntheticActionId(action.actionId, step.spanId)
--    ? undefined
--    : action.actionId;
--}
--
--function serializePayload(payload: unknown): string | undefined {
--  return payload !== undefined ? JSON.stringify(payload) : undefined;
--}
--
--function consumeResolvedResumes(
--  traceId: string,
--  traceIdx: number,
--  traceOrder: ReadonlyMap<string, number>,
--  trajectories: Record<string, Trajectory>,
--  ctx: TraceResumeContext
--): void {
--  // First remove stale historical decisions carried in cumulative message history
--  // whose explicit `ref` was already resumed in an earlier trace.
--  for (const traj of Object.values(trajectories)) {
--    for (const step of traj.steps) {
--      const stepOrder = step.traceId
--        ? (traceOrder.get(step.traceId) ?? -1)
--        : -1;
--      if (stepOrder < 0 || stepOrder >= traceIdx) continue;
--      for (const action of step.actions) {
--        if (action.status !== 'interrupted' || !action.resume) continue;
--        const reqRef = getActionRef(action, step);
--        if (!reqRef) continue;
--        for (let i = ctx.resumeDecisions.length - 1; i >= 0; i--) {
--          if (ctx.resumeDecisions[i].ref === reqRef) {
--            ctx.resumeDecisions.splice(i, 1);
--          }
--        }
--      }
--    }
--  }
--
--  // Then consume decisions and restarted spans already matched in-trace inside `traceId`.
--  for (const traj of Object.values(trajectories)) {
--    for (const step of traj.steps) {
--      if (step.traceId !== traceId) continue;
--      for (const action of step.actions) {
--        if (action.status !== 'interrupted' || !action.resume) continue;
--        const reqRef = getActionRef(action, step);
--        const reqShortName = shortToolName(action.name);
--        const payloadJson = serializePayload(action.resume.payload);
--        const matchesAction = (d: ResumeDecision) =>
--          d.strategy === action.resume!.strategy &&
--          shortToolName(d.name) === reqShortName &&
--          serializePayload(d.payload) === payloadJson;
--        let idx = ctx.resumeDecisions.findIndex(
--          (d) => d.ref === reqRef && matchesAction(d)
--        );
--        if (idx < 0) {
--          idx = ctx.resumeDecisions.findIndex(
--            (d) => hasCompatibleRef(reqRef, d.ref) && matchesAction(d)
--          );
--        }
--        if (idx >= 0) {
--          ct
-```
-
-**File**: `genkit-tools/common/src/utils/trajectory/span-parser.ts` (removed, +0/-312)
-```diff
-@@ -1,312 +0,0 @@
--/**
-- * Copyright 2026 Google LLC
-- *
-- * Licensed under the Apache License, Version 2.0 (the "License");
-- * you may not use this file except in compliance with the License.
-- * You may obtain a copy of the License at
-- *
-- *     http://www.apache.org/licenses/LICENSE-2.0
-- *
-- * Unless required by applicable law or agreed to in writing, software
-- * distributed under the License is distributed on an "AS IS" BASIS,
-- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-- * See the License for the specific language governing permissions and
-- * limitations under the License.
-- */
--
--import type { RuntimeError } from '../../types/error.js';
--import {
--  FinishReasonSchema,
--  type AgentInput,
--  type FinishReason,
--  type GenerationUsage,
--  type MessageData,
--  type NestedSpanData,
--  type Part,
--  type SpanData,
--  type ToolDefinition,
--} from '../../types/index.js';
--import {
--  cleanActionName,
--  getSpanName,
--  getSpanStatus,
--  isTruthyAttr,
--  parseSpanJson,
--  shortToolName,
--} from '../trace.js';
--
--const PROMPT_SPAN_TYPES: ReadonlySet<unknown> = new Set([
--  'prompt',
--  'promptTemplate',
--]);
--
--/**
-- * Spans belonging to a single `Trajectory` (either the root trace/agent or an
-- * individual nested `/agent/...` subagent), grouped by role during tree
-- * traversal. Traversal stops at nested `/agent/...` boundaries so child
-- * subagents are extracted into their own `Trajectory` entries.
-- */
--export interface TrajectorySpans {
--  /** Maps each `spanId` in this trajectory to its parent span for ancestor/turn lookups. */
--  parentMap: Map<string, NestedSpanData>;
--  /** Model execution spans (`model` / `background-model`) in this trajectory. */
--  modelSpans: NestedSpanData[];
--  /** Tool execution spans (`tool` / `tool.v2`) in this trajectory. */
--  toolSpans: NestedSpanData[];
--  /** All spans belonging to this trajectory in traversal order. */
--  scopeSpans: NestedSpanData[];
--  /**
--   * Maps each delegating tool `spanId` (or direct subagent `spanId` when invoked
--   * without an enclosing tool span) to the delegated child `trajectoryId`.
--   */
--  subagentByToolSpanId: Map<string, string>;
--}
--
--/** Parsed structure of a model span's `genkit:input` JSON attribute. */
--export interface ParsedModelInput {
--  tools?: Partial<ToolDefinition>[];
--  messages?: MessageData[];
--}
--
--/** Parsed structure of a span's `genkit:input` JSON attribute. */
--export type ParsedSpanInput = ParsedModelInput | AgentInput;
--
--/** Parsed structure of a span's `genkit:output` JSON attribute. */
--export interface ParsedSpanOutput {
--  message?: MessageData;
--  finishReason?: string;
--  finishMessage?: string;
--  usage?: GenerationUsage;
--  candidates?: Array<{
--    message?: MessageData;
--    finishReason?: string;
--    usage?: GenerationUsage;
--  }>;
--  error?: RuntimeError;
--}
--
--/** Normalized output extracted from a model execution span. */
--export interface ModelOutputData {
--  message?: MessageData;
--  finishReason?: FinishReason;
--  usage?: GenerationUsage;
--  error?: RuntimeError;
--}
--
--/** Parses a span JSON attribute and narrows it to a non-null, non-array object. */
--export function parseSpanObject<T extends object>(val: unknown): T | undefined {
--  const parsed = parseSpanJson<T>(val);
--  return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
--    ? parsed
--    : undefined;
--}
--
--/**
-- * Returns true if neither side specifies a conflicting tool call reference ID,
-- * preventing name-based fallbacks from pairing mismatched parallel calls.
-- */
--export function hasCompatibleRef(
--  reqRef?: string,
--  candidateRef?: string
--): boolean {
--  return !reqRef || !candidateRef || reqRef === candidateRef;
--}
--
--/**
-- * Removes and returns the first item matching `reqRef` by exact ref, or falling back
-- * to a compatible ref with matching short tool name.
-- */
--export function takeMatchingByRefOrName<T>(
--  items: T[],
--  reqRef: string | undefined,
--  reqShortName: string,
--  getRef: (item: T) => string | undefined,
--  getName: (item: T) => string
--): T | undefined {
--  let idx = reqRef ? items.findIndex((item) => getRef(item) === reqRef) : -1;
--  if (idx < 0) {
--    idx = items.findIndex(
--      (item) =>
--        hasCompatibleRef(reqRef, getRef(item)) &&
--        shortToolName(getName(item)) === reqShortName
--    );
--  }
--  return idx >= 0 ? items.splice(idx, 1)[0] : undefined;
--}
--
--/** Resolves the 0-based `turnIndex` and enclosing `runTurn-<N>` span for a span. */
--export function getTurnContext(
--  span: NestedSpanData,
--  parentMap: ReadonlyMap<string, NestedSpanData>
--): { turnIndex: number; turnSpan?: NestedSpanData } {
--  let curr: NestedSpanData | undefined = span;
--  const visited = new Set<string>();
--  while (curr) {
--    if (visited.has(curr.spanId)) {
--      break;
--    }
--    visited.add(curr.spanId);
--    const match = /^runTurn-(\d+)$/.exec(cleanActionName(getSpanName(curr)));
--    if (match) {
--      return {
--        turnIndex: Math.max(0,
-```
-
-**File**: `genkit-tools/common/src/utils/trajectory/tool-pairing.ts` (removed, +0/-361)
-```diff
-@@ -1,361 +0,0 @@
--/**
-- * Copyright 2026 Google LLC
-- *
-- * Licensed under the Apache License, Version 2.0 (the "License");
-- * you may not use this file except in compliance with the License.
-- * You may obtain a copy of the License at
-- *
-- *     http://www.apache.org/licenses/LICENSE-2.0
-- *
-- * Unless required by applicable law or agreed to in writing, software
-- * distributed under the License is distributed on an "AS IS" BASIS,
-- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-- * See the License for the specific language governing permissions and
-- * limitations under the License.
-- */
--
--import type { RuntimeError } from '../../types/error.js';
--import type {
--  NestedSpanData,
--  Part,
--  ToolRequestPart,
--  ToolResponsePart,
--  TrajectoryAction,
--  TrajectoryStatus,
--} from '../../types/index.js';
--import {
--  getSpanName,
--  getSpanStatus,
--  parseSpanJson,
--  shortToolName,
--} from '../trace.js';
--import {
--  resolveInTraceInterruptResume,
--  resolveToolInterrupt,
--  type ResumeDecision,
--} from './interrupts.js';
--import {
--  extractSpanRuntimeError,
--  getTurnContext,
--  normalizeParts,
--  takeMatchingByRefOrName,
--  type ParsedSpanInput,
--  type TrajectorySpans,
--} from './span-parser.js';
--
--/**
-- * A `toolResponse` part extracted from `role: 'tool'` messages in model inputs,
-- * used as a fallback output source and interrupt-resume signal when pairing an earlier `toolRequest`.
-- */
--export interface ToolResponseEntry {
--  part: ToolResponsePart;
--  /** True if metadata marks this response as fulfilling an interrupted tool request. */
--  resumed?: boolean;
--}
--
--/** Shared mutable pairing state while projecting a trajectory. */
--export interface ToolPairingContext {
--  trajectorySpans: TrajectorySpans;
--  claimedToolSpanIds: Set<string>;
--  toolResponses: ToolResponseEntry[];
--  resumeDecisions: ResumeDecision[];
--}
--
--/**
-- * Pre-collects unique `toolResponse` parts across span `input.messages` in a trajectory
-- * (deduplicating repeated copies across cumulative multi-turn message histories)
-- * so earlier `toolRequest` steps can look ahead and pair with their responses.
-- */
--export function collectToolResponses(
--  inputs: ParsedSpanInput[]
--): ToolResponseEntry[] {
--  const responses: ToolResponseEntry[] = [];
--  const seenKeys = new Set<string>();
--
--  for (const input of inputs) {
--    if (!input) continue;
--    const messages =
--      'messages' in input && input.messages
--        ? input.messages
--        : 'message' in input && input.message
--          ? [input.message]
--          : [];
--    for (const msg of messages) {
--      if (msg?.role !== 'tool' || !Array.isArray(msg.content)) continue;
--      for (const part of msg.content) {
--        if (!part?.toolResponse) continue;
--        const key = `${part.toolResponse.ref || ''}:${part.toolResponse.name}:${JSON.stringify(part.toolResponse.output)}`;
--        if (seenKeys.has(key)) continue;
--        seenKeys.add(key);
--        responses.push({
--          part: part,
--          resumed: Boolean(
--            part.metadata?.['interruptResponse'] ||
--            (msg.metadata?.['resumed'] &&
--              part.metadata?.['source'] !== 'pending')
--          ),
--        });
--      }
--    }
--  }
--  return responses;
--}
--
--function isToolV2Span(span: NestedSpanData): boolean {
--  const attrs = span.attributes;
--  return (
--    attrs?.['genkit:metadata:subtype'] === 'tool.v2' ||
--    attrs?.['genkit:type'] === 'tool.v2' ||
--    getSpanName(span).startsWith('/tool.v2/')
--  );
--}
--
--/** Formats a fallback `actionId` when a `toolRequest` omits `ref`. */
--function formatSyntheticActionId(spanId: string, index: number): string {
--  return `${spanId}-action-${index + 1}`;
--}
--
--/** Returns true if `actionId` was synthesized by {@link formatSyntheticActionId} for `spanId`. */
--export function isSyntheticActionId(
--  actionId: string,
--  spanId?: string
--): boolean {
--  return Boolean(spanId && actionId.startsWith(`${spanId}-action-`));
--}
--
--/** Parses `output` and optional `content` parts from a tool execution span. */
--export function parseToolSpanResult(span?: NestedSpanData): {
--  output?: unknown;
--  content?: Part[];
--} {
--  const parsed = parseSpanJson(span?.attributes?.['genkit:output']);
--  if (
--    span &&
--    isToolV2Span(span) &&
--    parsed &&
--    typeof parsed === 'object' &&
--    !Array.isArray(parsed) &&
--    ('output' in parsed || 'content' in parsed || 'metadata' in parsed)
--  ) {
--    const envelope = parsed as { output?: unknown; content?: unknown };
--    const content = Array.isArray(envelope.content)
--      ? normalizeParts(envelope.content)
--      : undefined;
--    return {
--      output: envelope.output,
--      ...(content && content.length > 0 ? { content } : {}),
--    };
--  }
--  return parsed !== undefined ? { output: parsed } : {};
--}
--
--function matchesToolSpanName(
--  span: NestedSpanData,
--  reqShortName: string,
--  subagentByToolSpanId: ReadonlyMap<string, string>
--): boolean {
--  cons
-```
-
-**File**: `genkit-tools/common/tests/utils/trace.test.ts` (modified, +190/-0)
-```diff
-@@ -16,16 +16,23 @@
- 
- import { describe, expect, it } from 'vitest';
- import {
-+  aggregateUsage,
-   cleanActionName,
-   extractSessionIdFromTrace,
-+  extractTextFromParts,
-+  getModelOutputData,
-   getSpanName,
-   getSpanStatus,
-   getSpanType,
-   isAgentSpan,
-   isModelSpan,
-   isToolSpan,
-+  isToolV2Span,
-   isTruthyAttr,
-+  normalizeParts,
-   parseSpanJson,
-+  parseSpanObject,
-+  parseToolSpanResult,
-   shortToolName,
-   stackTraceSpans,
- } from '../../src/utils/index.js';
-@@ -384,4 +391,187 @@ describe('trace utils', () => {
-       expect(extractSessionIdFromTrace(makeTrace([]))).toBeUndefined();
-     });
-   });
 +
-+  describe('isToolV2Span', () => {
-+    it.each([
-+      {
-+        name: '/tool.v2/ name prefix',
-+        span: { displayName: '/tool.v2/mcp/search' },
-+        expected: true,
-+      },
-+      {
-+        name: 'tool.v2 subtype attribute',
-+        span: { attributes: { 'genkit:metadata:subtype': 'tool.v2' } },
-+        expected: true,
-+      },
-+      {
-+        name: 'v1 tool span',
-+        span: { attributes: { 'genkit:metadata:subtype': 'tool' } },
-+        expected: false,
-+      },
-+    ])('classifies $name', ({ span, expected }) => {
-+      expect(isToolV2Span(makeSpan(span))).toBe(expected);
-+    });
-+  });
-+
-+  describe('parseSpanObject', () => {
-+    it.each([
-+      { name: 'JSON object string', input: '{"a":1}', expected: { a: 1 } },
-+      { name: 'JSON array string', input: '[1,2]', expected: undefined },
-+      { name: 'plain string', input: 'hello', expected: undefined },
-+      { name: 'undefined', input: undefined, expected: undefined },
-+    ])('handles $name', ({ input, expected }) => {
-+      expect(parseSpanObject(input)).toEqual(expected);
-+    });
-+  });
-+
-+  describe('getModelOutputData', () => {
-+    it('falls back to candidates[0] for message, finishReason, and usage', () => {
-+      const legacySpan = makeSpan({
-+        attributes: {
-+          'genkit:output': JSON.stringify({
-+            candidates: [
-+              {
-+                message: { role: 'model', content: [{ text: 'Truncated' }] },
-+                finishReason: 'length',
-+                usage: { inputTokens: 10, outputTokens: 5 },
-+              },
-+            ],
-+          }),
-+        },
-+      });
-+
-+      expect(getModelOutputData(legacySpan)).toEqual({
-+        message: { role: 'model', content: [{ text: 'Truncated' }] },
-+        finishReason: 'length',
-+        usage: { inputTokens: 10, outputTokens: 5 },
-+        error: undefined,
-+      });
-+    });
-+
-+    it('extracts structured RuntimeError from genkit:output.error', () => {
-+      const structuredErrSpan = makeSpan({
-+        attributes: {
-+          'genkit:output': JSON.stringify({
-+            error: {
-+              message: 'Quota exceeded',
-+              details: { stack: 'Error: Quota exceeded' },
-+            },
-+          }),
-+        },
-+      });
-+
-+      expect(getModelOutputData(structuredErrSpan).error).toEqual({
-+        message: 'Quota exceeded',
-+        details: { stack: 'Error: Quota exceeded' },
-+      });
-+    });
-+
-+    it('falls back to span.status.message when status.code === 2', () => {
-+      const statusErrSpan = makeSpan({
-+        status: { code: 2, message: 'Deadline exceeded' },
-+      });
-+
-+      expect(getModelOutputData(statusErrSpan).error).toEqual({
-+        message: 'Deadline exceeded',
-+      });
-+    });
-+
-+    it.each([
-+      { name: 'cancelled -> aborted', raw: 'cancelled', expected: 'aborted' },
-+      { name: 'undefined -> undefined', raw: undefined, expected: undefined },
-+      {
-+        name: 'unrecognized -> unknown',
-+        raw: 'content_filter',
-+        expected: 'unknown',
-+      },
-+    ])('normalizes finishReason ($name)', ({ raw, expected }) => {
-+      const span = makeSpan(
-+        raw === undefined
-+          ? {}
-+          : {
-+              attributes: {
-+                'genkit:output': JSON.stringify({ finishReason: raw }),
-+              },
-+            }
-+      );
-+      expect(getModelOutputData(span).finishReason).toBe(expected);
-+    });
-+  });
-+
-+  describe('parseToolSpanResult', () => {
-+    it('unwraps MultipartToolResponse envelope on tool.v2 spans', () => {
-+      const v2Span = makeSpan({
-+        displayName: '/tool.v2/mcp/screenshot',
-+        attributes: {
-+          'genkit:metadata:subtype': 'tool.v2',
-+          'genkit:output': JSON.stringify({
-+            output: { width: 800, height: 600 },
-+            content: [{ media: { url: 'data:image/png;base64,AAA' } }],
-+          }),
-+        },
-+      });
-+
-+      expect(parseToolSpanResult(v2Span)).toEqual({
-+        output: { width: 800, height: 600 },
-+        content: [{ media: { url: 'data:image/png;base64,AAA' } }],
-+      });
-+    });
-+
-+    it('returns parsed output directly for v1 tool spans', () => {
-+      const v1Span = makeSpan({
-+        displayName: '/tool/getWeather',
-+        attributes: {
-+          'genkit:output': JSON.stringify({ tempF: 62 }),
-+        },
-+      });
-+
-+     
-```
-
-**File**: `genkit-tools/common/tests/utils/trajectory/extract.test.ts` (modified, +642/-0)
-```diff
-@@ -17,9 +17,19 @@
- import { describe, expect, it } from 'vitest';
- import {
-   TrajectoryBundleSchema,
-+  type NestedSpanData,
-   type TraceData,
- } from '../../../src/types/index.js';
- import { extractTrajectoryFromTrace } from '../../../src/utils/index.js';
-+import {
-+  collectToolResponses,
-+  getTurnContext,
-+  isExcludedFromTrajectory,
-+  isExplicitHistoryMessage,
-+  messageSignature,
-+  pairStepToolActions,
-+  type TrajectorySpans,
-+} from '../../../src/utils/trajectory/extract.js';
- import {
-   MOCK_AGENT_TOOL_TRACE,
-   MOCK_AGENT_TOOL_TRAJECTORY,
-@@ -1435,3 +1445,635 @@ describe('extractTrajectoryFromTrace', () => {
-     });
-   });
- });
-+
-+function makeTrajectorySpans(
-+  toolSpans: NestedSpanData[],
-+  parentMap = new Map<string, NestedSpanData>(),
-+  subagentByToolSpanId = new Map<string, string>()
-+): TrajectorySpans {
-+  return {
-+    parentMap,
-+    modelSpans: [],
-+    toolSpans,
-+    scopeSpans: toolSpans,
-+    subagentByToolSpanId,
-+  };
++// anthropicClientOptions combines the Vertex auth option with Genkit's
++// X-Goog-Api-Client attribution header so Vertex AI Model Garden requests are
++// attributed to Genkit Go.
++func anthropicClientOptions(authOpt anthropicoption.RequestOption) []anthropicoption.RequestOption {
++	return []anthropicoption.RequestOption{
++		authOpt,
++		anthropicoption.WithHeader(internal.XGoogAPIClientHeader, internal.GoogleAPIClientHeader()),
++	}
 +}
+```
+
+**File**: `go/plugins/vertexai/modelgarden/anthropic_test.go` (added, +49/-0)
+```diff
+@@ -0,0 +1,49 @@
++// Copyright 2026 Google LLC
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++//
++// SPDX-License-Identifier: Apache-2.0
 +
-+describe('trajectory extract helpers', () => {
-+  describe('getTurnContext', () => {
-+    it('resolves 0-based turnIndex and turnSpan from enclosing runTurn-<N>', () => {
-+      const turn2 = makeTurnSpan({ turn: 2 }) as NestedSpanData;
-+      const model = makeModelSpan({
-+        parentSpanId: turn2.spanId,
-+      }) as NestedSpanData;
-+      const parentMap = new Map<string, NestedSpanData>([
-+        [model.spanId, turn2],
-+      ]);
++package modelgarden
 +
-+      expect(getTurnContext(model, parentMap)).toEqual({
-+        turnIndex: 1,
-+        turnSpan: turn2,
-+      });
-+    });
++import (
++	"context"
++	"net/http"
++	"testing"
 +
-+    it('defaults to turnIndex 0 when no runTurn-<N> ancestor exists', () => {
-+      const model = makeModelSpan() as NestedSpanData;
++	"github.com/anthropics/anthropic-sdk-go"
++	anthropicoption "github.com/anthropics/anthropic-sdk-go/option"
++	"github.com/firebase/genkit/go/plugins/internal"
++)
 +
-+      expect(getTurnContext(model, new Map())).toEqual({
-+        turnIndex: 0,
-+        turnSpan: undefined,
-+      });
-+    });
++func TestAnthropicClientOptionsAttributionHeader(t *testing.T) {
++	inner := &captureRoundTripper{}
++	authStub := anthropicoption.WithHTTPClient(&http.Client{Transport: inner})
++	opts := append(
++		anthropicClientOptions(authStub),
++		anthropicoption.WithBaseURL("https://aiplatform.googleapis.com/"),
++		anthropicoption.WithMaxRetries(0),
++	)
++	client := anthropic.NewClient(opts...)
++	_, _ = client.Messages.New(context.Background(), anthropic.MessageNewParams{
++		Model:     anthropic.Model("claude-haiku-4-5"),
++		MaxTokens: 16,
++		Messages:  []anthropic.MessageParam{anthropic.NewUserMessage(anthropic.NewTextBlock("hi"))},
++	})
++	if inner.last == nil {
++		t.Fatal("no outbound HTTP request captured")
++	}
++	if got, want := inner.last.Header.Get(internal.XGoogAPIClientHeader), internal.GoogleAPIClientHeader(); got != want {
++		t.Errorf("%s = %q, want %q", internal.XGoogAPIClientHeader, got, want)
++	}
++}
+```
+
+**File**: `go/plugins/vertexai/modelgarden/llama.go` (modified, +14/-4)
+```diff
+@@ -19,12 +19,14 @@ package modelgarden
+ import (
+ 	"context"
+ 	"fmt"
++	"net/http"
+ 	"sync"
+ 
+ 	"github.com/firebase/genkit/go/ai"
+ 	"github.com/firebase/genkit/go/core/api"
+ 	"github.com/firebase/genkit/go/genkit"
+ 	"github.com/firebase/genkit/go/plugins/compat_oai"
++	"github.com/firebase/genkit/go/plugins/internal"
+ 	"github.com/openai/openai-go/option"
+ 	"golang.org/x/oauth2"
+ 	"golang.org/x/oauth2/google"
+@@ -85,10 +87,7 @@ func (l *Llama) Init(ctx context.Context) []api.Action {
+ 	)
+ 
+ 	l.oai.Provider = provider
+-	l.oai.Opts = []option.RequestOption{
+-		option.WithBaseURL(baseURL),
+-		option.WithHTTPClient(httpClient),
+-	}
++	l.oai.Opts = openAIClientOptions(baseURL, httpClient)
+ 
+ 	var actions []api.Action
+ 	actions = append(actions, l.oai.Init(ctx)...)
+@@ -120,3 +119,14 @@ func (l *Llama) DefineModel(name string, opts *ai.ModelOptions) (ai.Model, error
+ 	}
+ 	return l.oai.NewModel(name, *opts), nil
+ }
 +
-+    it('terminates safely on cyclic parentMap links', () => {
-+      const cycleA = makeSpan({ spanId: 'cyc-a' }) as NestedSpanData;
-+      const cycleB = makeSpan({ spanId: 'cyc-b' }) as NestedSpanData;
-+      const cyclicParents = new Map<string, NestedSpanData>([
-+        ['cyc-a', cycleB],
-+        ['cyc-b', cycleA],
-+      ]);
-+
-+      expect(getTurnContext(cycleA, cyclicParents)).toEqual({
-+        turnIndex: 0,
-+        turnSpan: undefined,
-+      });
-+    });
-+  });
-+
-+  describe('isExcludedFromTrajectory', () => {
-+    it.each([
-+      {
-+        name: 'trajectory:exclude attribute',
-+        span: makeSpan({
-+          attributes: { 'genkit:metadata:trajectory:exclude': 'true' },
-+        }),
-+        expected: true,
-+      },
-+      {
-+        name: 'promptTemplate subtype',
-+        span: makeSpan({
-+          attributes: { 'genkit:metadata:subtype': 'promptTemplate' },
-+        }),
-+        expected: true,
-+      },
-+      {
-+        name: 'model span',
-+        span: makeModelSpan(),
-+        expected: false,
-+      },
-+    ])('returns $expected for $name', ({ span, expected }) => {
-+      expect(isExcludedFromTrajectory(span)).toBe(expected);
-+    });
-+  });
-+
-+  describe('messageSignature', () => {
-+    it('ignores part metadata', () => {
-+      const msgA = {
-+        role: 'user' as const,
-+        content: [{ text: 'Hi', metadata: { turn: 1 } }],
-+      };
-+      const msgB = {
-+        role: 'user' as const,
-+        content: [{ text: 'Hi', metadata: { turn: 2 } }],
-+      };
-+
-+      expect(messageSignature(msgA)).toBe(messageSignature(msgB));
-+    });
-+
-+    it('returns empty string for undefined', () => {
-+      expect(messageSignature(undefined)).toBe('');
-+    });
-+  });
-+
-+  describe('isExplicitHistoryMessage', () => {
-+    it.each([
-+      {
-+        name: '_genkit_history: true',
-+        msg: {
-+          role: 'user' as const,
-+          content: [{ text: 'Old' }],
-+          metadata: { _genkit_history: true },
-+        },
-+        expected: true,
-+      },
-+      {
-+        name: 'purpose: history',
-+        msg: {
-+          role: 'user' as const,
-+          content: [{ text: 'Old' }],
-+          metadata: { purpose: 'history' },
-+        },
-+        expected: true,
-+      },
-+      {
-+        name: 'undefined message',
-+        msg: undefined,
-+        expected: false,
-+      },
-+    ])('returns $expected for $name', ({ msg, expected }) => {
-+      expect(isExplicitHistoryMessage(msg)).toBe(expected);
-+    });
-+  });
-+
-+  describe('tool action pairing', () => {
-+    it('deduplicates multi-turn toolResponse parts across input.messages and single input.message', () => {
-+      const respPart = {
-+        toolResponse: { ref: 'c1', name: 'getWeather', output: { tempF: 62 } },
-+      };
-+      const singleMsgResp = {
-+        toolResponse: { ref: 'c2', name: 'getTime', output: '10:00' },
-+      };
-+      const entries = collectToolResponses([
-+        { messages: [{ role: 'tool', content: [respPart] }] },
-+        { messages: [{ role: 'tool', content: [respPart] }] },
-+        { message: { role: 'tool', content: [singleMsgResp] } },
-+      ]);
-+
-+      expect(entries.map((e) => e.part)).toEqual
++// openAIClientOptions builds the openai-go request options shared by Vertex AI
++// Model Garden plugins backed by compat_oai, including Genkit's
++// X-Goog-Api-Client attribution header.
++func openAIClientOptions(baseURL string, httpClient *http.Client) []option.RequestOption {
++	return []option.RequestOption{
++		option.WithBaseURL(baseURL),
++		option.WithHTTPClient(httpClient),
++		option.WithHeader(internal.XGoogAPIClientHeader, internal.GoogleAPIClientHeader()),
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7524** (2026-12-08): fix(genkit-tools/cli): flush stdio before process.exit (@MichaelDoyle)
+- **PR #7523** (2026-12-09): feat(go/plugins/googlegenai)!: serve Gemini models through the Interactions API (@apascal07)
+- **PR #7518** (2026-12-08): refactor(go)!: consolidate `core`, `ai`, and `genkit` into the root package (@apascal07)
 - **PR #7513** (2026-12-08): feat(genkit-tools/cli)!: remove deprecated commands and flags (@MichaelDoyle)
 - **PR #7510** (closed): fix(go): add the current Gemini models to the googlegenai catalog (@Dopetaiga)
 - **PR #7502** (closed): fix(genkit-tools/telemetry-server): refuse foreign Host headers and drop wildcard CORS on the trace stream (@abhiramshaji-cyber)
-- **PR #7501** (closed): fix(ci): remove typecheck from genkit-tools test workflow (@wakashegepromax)
-- **PR #7500** (2026-12-07): build(deps): bump dompurify from 3.4.17 to 3.4.18 in /samples (@dependabot[bot])
-- **PR #7498** (2026-12-07): refactor(genkit-tools/common): consolidate trace and trajectory utils (@MichaelDoyle)
 
 ---
 
@@ -3718,32 +2840,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. js/plugins/compat-oai): send tool descriptions to the model
+## X. go/core): preserve partial results from failed flow steps
 
 **RULE**:
-When implementing operations in `js/plugins/compat-oai/src/model.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go/core/bidi_action.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ffce0b37`: js/plugins/compat-oai): send tool descriptions to the model. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0520e197`: go/core): preserve partial results from failed flow steps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/plugins/compat-oai/src/model.ts`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/core/bidi_action.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
+```go
 // Verified production-grade fix pattern:
-      // Sent as written; one that is empty or only whitespace says nothing.
-      ...(tool.description?.trim() ? { description: tool.description } : {}),
+	return r.Result, err
 ```
 
 **NEGATIVE CONSTRAINT**:
-```typescript
+```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	if err != nil {
+		return base.Zero[Out](), err
+	}
+	return r.Result, nil
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ffce0b37` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0520e197` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

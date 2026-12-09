@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T05:06:30.432Z",
+  "last_updated": "2026-12-09T05:19:18.874Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32757,
+  "total_items": 32759,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "82b0625a51f002280a2813311da304e64d71c77a452b28084ef8977e19b18e65",
+      "content_hash": "9f85dbe55ca3cf426f071e90f2fb43524cccff6b9aae8cc69fbac034b5802480",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T05:06:30.237Z"
+      "persisted_at": "2026-12-09T05:19:18.521Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "83f8f6008642ae04360cbb09d84281072e7094d76993c200302154b665d75827",
+      "content_hash": "b5997d2003c662ef8c738c8c8e2d8a2cf906e74ff07493cffb7169a65e450d61",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T05:06:30.432Z"
+      "persisted_at": "2026-12-09T05:19:18.874Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -246534,8 +246534,8 @@
       "slug": "genkit-ai-genkit",
       "platform": "github",
       "source_url": "https://github.com/genkit-ai/genkit",
-      "source_version": "ffce0b37",
-      "content_hash": "bf04f0ab02ef70fa33998bb0a46577ec2e417e3448a7b2810b96e8ea3926baf2",
+      "source_version": "c99ffed8",
+      "content_hash": "1a2a9a3ee5aa4dc79ddc4b78e3ebe16219abbe88680a07034ab4396bc0957119",
       "dossier_path": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "promoted_rules": [
@@ -246613,6 +246613,11 @@
           "number": 12876,
           "title": "js/plugins/compat-oai): send tool descriptions to the model",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13055,
+          "title": "go/core): preserve partial results from failed flow steps",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246620,7 +246625,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T03:44:29.458Z",
+      "verified_at": "2026-12-09T05:19:07.664Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246662,10 +246667,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "repository": "genkit-ai/genkit",
-      "source_version": "97115d9b",
-      "content_hash": "db72b02a561017e12ba818701de6387db7d397109ce0ac40710b82c0260930c5",
+      "source_version": "c99ffed8",
+      "content_hash": "49ea3c9fcd4f6daca73d829294a49a6521d5ee71d162f8c40dec2096e67e2ba3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T22:34:28.136Z"
+      "persisted_at": "2026-12-09T05:19:08.988Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit",
@@ -246674,10 +246679,10 @@
       "relative_path": "08_VERIFICATION/genkit-ai-genkit-verification-protocol-empirical-defect-shield-for-genkit-ai-gen.md",
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai/genkit",
       "repository": "genkit-ai/genkit",
-      "source_version": "ffce0b37",
-      "content_hash": "50109dc11188c59f293b9aee8ca65579e0ef6247f0c87394eaf8da2380de3522",
+      "source_version": "c99ffed8",
+      "content_hash": "9972ba67812f9371e742e9e1fb18d1a0d53db79f67d0e9bd4315f16471262a38",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T03:44:30.599Z"
+      "persisted_at": "2026-12-09T05:19:09.354Z"
     },
     "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they": {
       "item_id": "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they",
@@ -286867,7 +286872,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
       "source_version": "hf-maxwell-model-maxwell-v1-flash",
-      "content_hash": "daf1232f6d44356997a0dea92076483ebb29631f3340583609c34a76d514fa2e",
+      "content_hash": "0354ae3e2b3463cc4de47a6e1f6db895100b5e73ddaa71b4223a34c9e11c76d2",
       "dossier_path": "07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md",
       "promoted_rules": [
@@ -286892,7 +286897,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T15:46:03.787Z",
+      "verified_at": "2026-12-09T05:18:51.473Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286909,9 +286914,9 @@
       "title": "Research & Knowledge Intelligence: maxwell-model/Maxwell-V1-Flash Core Invariants",
       "repository": "maxwell-model/Maxwell-V1-Flash",
       "source_version": "hf-maxwell-model-maxwell-v1-flash",
-      "content_hash": "f355e0dd57a23fe31734ad6a95f8c7e3af868b05caa481bf64b9ed289a2dbdb3",
+      "content_hash": "57d3660c1a2efda25a3032a7b3a2a8615c8fb0e4a3eba539ff6d09161a22742a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T19:55:48.675Z"
+      "persisted_at": "2026-12-09T05:18:52.368Z"
     },
     "candidate_directive-build-deps-ui-bump-filesize-in-server-src-main-webapp-web-inf-rails": {
       "item_id": "candidate_directive-build-deps-ui-bump-filesize-in-server-src-main-webapp-web-inf-rails",
@@ -286969,9 +286974,9 @@
       "title": "Research & Knowledge Intelligence: hf-maxwell-model-maxwell-v1-flash-learnings Core Invariants",
       "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2a8b179780f37189300b31c5ba8f0f9a99cea7f71df5b2a900614379299bfec",
+      "content_hash": "70a8aa66416c0de482c46363803a9f884cb2dd55b00a035646e41f24e2723e4e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T19:56:36.538Z"
+      "persisted_at": "2026-12-09T05:19:12.989Z"
     },
     "rule-8959": {
       "learning_id": "rule-8959",
@@ -309036,9 +309041,9 @@
       "title": "Technical Construction Intelligence: genkit-ai-genkit-learnings Core Invariants",
       "repository": "genkit-ai-genkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e504fe8e622d7438f6eb8cb2ccf66cc1ea28dfb1a8aa66c94b0cf2e1796ad22",
+      "content_hash": "330855fd3a95bce725c432c14ceb7f0f40a8b03fe5f68568a2850da3d223ddd1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T22:34:34.022Z"
+      "persisted_at": "2026-12-09T05:19:15.795Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit-learnings",
@@ -309048,9 +309053,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai-genkit-learnings",
       "repository": "genkit-ai-genkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "e06ad2237496891da2406c688c5ab7acff39a3bac5568f14c8d95747a2e0fae6",
+      "content_hash": "bedb0b600c1749e28215eb3220c5cdbdf07cad59b6281f55e309d6ff27b34986",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T22:34:34.367Z"
+      "persisted_at": "2026-12-09T05:19:16.181Z"
     },
     "rule-9334": {
       "learning_id": "rule-9334",
@@ -310568,9 +310573,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a650ceaae3d40e9f0de26407401a30f1b85f1ca81efd1faba694bd11ec4cf25",
+      "content_hash": "b32badafb4483dfa0b1726e44113345eb5f06967cc44dc904fabc9fbf6d14c00",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T05:06:29.994Z"
+      "persisted_at": "2026-12-09T05:19:18.101Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -453736,13 +453741,13 @@
       "item_id": "candidate_directive-benchmark-accept-pdf-detail-with-hidden-workspace-status",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-19MD-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HQ6I-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "title": "benchmark): accept PDF detail with hidden workspace status",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "72d8dfd787c0625ac6470844f504600fb69f2dc5699955561698350a6cfa4994",
+      "content_hash": "3017bcf6241ff68c41ad5df4d35fd6df94dcb6358e1ded7d6e85a817ca9bdb69",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T05:06:29.752Z"
+      "persisted_at": "2026-12-09T05:19:17.711Z"
     },
     "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates": {
       "item_id": "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates",
@@ -456025,6 +456030,32 @@
       "content_hash": "c2627f632fea292590c1515036bd2b2bd3a9ee4e07645e3bd6733b7bf07c3a18",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T05:06:28.310Z"
+    },
+    "rule-13055": {
+      "learning_id": "rule-13055",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13055,
+      "title": "go/core): preserve partial results from failed flow steps",
+      "source_url": "https://github.com/genkit-ai/genkit",
+      "source_version": "c99ffed8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T05:19:07.664Z"
+    },
+    "candidate_directive-go-core-preserve-partial-results-from-failed-flow-steps": {
+      "item_id": "candidate_directive-go-core-preserve-partial-results-from-failed-flow-steps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HOE1-go-core-preserve-partial-results-from-failed-flow-steps.md",
+      "title": "go/core): preserve partial results from failed flow steps",
+      "repository": "genkit-ai-genkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c8295ef669147ca0923abf4e6207325972ccf08e559821deaed9b75df66727a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T05:19:15.390Z"
     }
   },
   "ai-builder-brain": {

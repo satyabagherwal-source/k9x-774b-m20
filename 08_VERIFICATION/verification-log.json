@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-XZ15",
-    "timestamp": "2026-12-07T11:32:30.233Z",
-    "repository": "rustls/rustls",
-    "learningId": "learn-github-rustls-rustls",
-    "contentHash": "93cdffc05ebc0e0cca510e35ce10ff644e5f83373c9c9e36bc0868d3f4cb6d9f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-C971",
-    "timestamp": "2026-12-07T11:43:36.589Z",
-    "repository": "psf/requests",
-    "learningId": "learn-github-psf-requests",
-    "contentHash": "93a2701361634733117110b69870cca1c5bf5973476ab8a96010c71a745af8eb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-1KQL",
     "timestamp": "2026-12-07T12:03:17.949Z",
     "repository": "pola-rs/polars",
@@ -7490,6 +7460,36 @@
     "repository": "kirillzyusko/react-native-keyboard-controller",
     "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
     "contentHash": "9397eed73759a0094b1be9a5ab1891413b7dfefa0ba7c06f53644c30393f3dc3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-H6B7",
+    "timestamp": "2026-12-09T05:18:51.955Z",
+    "repository": "maxwell-model/Maxwell-V1-Flash",
+    "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
+    "contentHash": "0354ae3e2b3463cc4de47a6e1f6db895100b5e73ddaa71b4223a34c9e11c76d2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-HIT5",
+    "timestamp": "2026-12-09T05:19:08.153Z",
+    "repository": "genkit-ai/genkit",
+    "learningId": "learn-github-genkit-ai-genkit",
+    "contentHash": "1a2a9a3ee5aa4dc79ddc4b78e3ebe16219abbe88680a07034ab4396bc0957119",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

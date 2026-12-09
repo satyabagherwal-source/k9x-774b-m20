@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T05:06:23.405Z",
+  "last_updated": "2026-12-09T05:19:08.173Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9081,14 +9081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-genkit-ai-genkit",
-      "content_hash": "bf04f0ab02ef70fa33998bb0a46577ec2e417e3448a7b2810b96e8ea3926baf2",
-      "verified_at": "2026-12-08T03:44:29.785Z",
+      "content_hash": "1a2a9a3ee5aa4dc79ddc4b78e3ebe16219abbe88680a07034ab4396bc0957119",
+      "verified_at": "2026-12-09T05:19:08.172Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T03:44:29.785Z"
+      "last_updated": "2026-12-09T05:19:08.172Z"
     },
     "guokaigdg/animal-island-ui": {
       "repository": "guokaigdg/animal-island-ui",
@@ -19236,14 +19236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-maxwell-model-maxwell-v1-flash",
-      "content_hash": "daf1232f6d44356997a0dea92076483ebb29631f3340583609c34a76d514fa2e",
-      "verified_at": "2026-12-04T15:46:04.214Z",
+      "content_hash": "0354ae3e2b3463cc4de47a6e1f6db895100b5e73ddaa71b4223a34c9e11c76d2",
+      "verified_at": "2026-12-09T05:18:51.974Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T15:46:04.214Z"
+      "last_updated": "2026-12-09T05:18:51.974Z"
     },
     "MiniMaxAI/MiniMax-H3-Image-PE": {
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
