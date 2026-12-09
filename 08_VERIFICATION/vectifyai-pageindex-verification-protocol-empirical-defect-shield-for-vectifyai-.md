@@ -4,22 +4,22 @@
 {
   "source_repository": "VectifyAI/PageIndex",
   "source_url": "https://github.com/VectifyAI/PageIndex",
-  "source_version": "778d97b5",
+  "source_version": "cab68f64",
   "license": "MIT",
-  "timestamp": "2026-12-08T07:48:32.883Z",
+  "timestamp": "2026-12-09T10:42:52.321Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vectifyai-pageindex",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex) (Revision: `778d97b5`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T07:48:32.883Z`  
+> **Provenance**: Harvested from [VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex) (Revision: `cab68f64`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T10:42:52.321Z`  
 > **Learning ID**: `learn-github-vectifyai-pageindex`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `VectifyAI/PageIndex` (Commit: `778d97b5`)
+- **Target Repository**: `VectifyAI/PageIndex` (Commit: `cab68f64`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T07:48:31.220Z  
+> **Harvest Timestamp**: 2026-12-09T10:42:50.284Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 40921 stars
+- **Stars / Engagement**: 40940 stars
 
 ---
 
@@ -1160,7 +1160,6 @@ class CloudAPI:
         metadata: Optional[Dict[str, Any]] = None,
         collection_id: Optional[str] = None,
         index: bool = True,
-        extract: Optional[Dict[str, Any]] = None,
         outline_structure: Optional[str] = None,
         tier: Optional[str] = None,
     ) -> Dict[str, Any]:
@@ -1178,12 +1177,6 @@ class CloudAPI:
             metadata (dict, optional): Your own JSON-serializable tags for the document;
                 returned in get_tree/get_ocr responses and list_documents entries. Defaults to None.
             collection_id (str, optional): Collection ID to store the document in, in place of a folder. Defaults to None.
-            extract (dict, optional): With ``index=False``, an extract job's
-                configuration, as ``create_extract()`` takes it: the job
-                starts on the document, and only its extraction is charged,
-                once it completes. A job that does not complete leaves the
-                document this upload made failed, with its name and file but
-                no pages, until you delete it.
             outline_structure (str, optional): The outline the default
                 pipeline builds, "flat" (the default) or "hierarchical".
             tier (str, optional): What finds its headings: "lite",
@@ -1192,9 +1185,7 @@ class CloudAPI:
         Returns:
             dict: {'doc_id': ...} — plus 'name', the stored document name
                 (a taken name gains a numeric suffix), when the server
-                returns it, and with ``extract`` 'extract_job_id'. A file
-                stored already whose pages are not ready starts no job:
-                {'doc_id', 'duplicate': True}.
+                returns it.
         """
         if mode not in (None, "flash"):
             raise PageIndexAPIError(
@@ -1216,8 +1207,6 @@ class CloudAPI:
             data['metadata'] = json.dumps(metadata)
         if collection_id is not None:
             data['collection_id'] = collection_id
-        if extract is not None:
-            data['extract'] = json.dumps(extract)
         for name, value in (("outline_structure", outline_structure), ("tier", tier)):
             if value is None:
                 continue
@@ -1238,13 +1227,6 @@ class CloudAPI:
                 timeout=UPLOAD_TIMEOUT
             )
 
-        if response.status_code == 409 and extract is not None:
-            try:
-                stored = response.json()["detail"]["doc_id"]
-            except (ValueError, KeyError, TypeError):
-                stored = None
-            if stored:
-                return {"doc_id": stored, "duplicate": True}
         if response.status_code != 200:
             raise PageIndexAPIError(
                 f"Failed to submit document: {response.text}",
@@ -1305,7 +1287,7 @@ class CloudAPI:
                 status_code=response.status_code)
         return response.json()
 
-    def get_page_image(self, doc_id: str, page: int) -> str:
+    def page_image_url(self, doc_id: str, page: int) -> str:
         """Presigned URL for a rendered page image.
 
         Args:
@@ -1344,7 +1326,34 @@ class CloudAPI:
         """
         if box is None:
             # a presigned URL: the API key stays off it
-            response = self._http.get(self.get_page_image(d
+            response = self._http.get(self.page_image_url(doc_id, page), timeout=60)
+        else:
+            response = self._http.get(
+                f"{self.BASE_URL}/doc/s3/{_enc(doc_id)}/images/region",
+                headers=self._headers(),
+                params={"page": page, "box": ",".join(str(v) for v in box)},
+                timeout=60
+            )
+        if response.status_code != 200:
+            raise PageIndexAPIError(
+                f"Failed to get page image: {response.text}",
+                status_code=response.status_code)
+        return response.content
+
+    def get_document_image(self, doc_id: str, img_id: str) -> str:
+        """Presigned URL for an embedded image extracted during OCR.
+
+        Args:
+            doc_id (str): Document ID.
+            img_id (str): Image ID as page content carries it,
+                e.g. ``"img-7.jpeg"``.
+
+        Returns:
+            str: A presigned URL to the image.
+        """
+        response = self._http.get(
+            f"{self.BASE_URL}/doc/{_enc(doc_id)}/image/{_enc(img_id)}/",
+            headers=sel
 ```
 
 ### Core Architecture Module: `pageindex/errors.py`
@@ -1396,15 +1405,15 @@ __all__ = ["page_index_flash"]
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #747** (2026-12-07): **build: version 0.8.6, with the outline as text by default in PageOutlineClient, outlines reused within 48 hours, and waits that return what they waited for**
-  *Symptoms*: pageindex 0.8.6 gives `PageOutlineClient` the outline as text by default, with `format="json"` for the list, and reuses the outline of a PDF outlined within 48 hours (#746); `build_outline()` and uploads that wait return what they waited for (#745). It goes out before VectifyAI/pageindex-compute#1034 reaches Prod: 0.8.5 returns a reused outline as a list where `format="text"` asked for text.  ## Changes  - `pyproject.toml`: version 0.8.6. Publishing checks that the tag matches it. 
+- **Issue #756** (2026-12-09): **build: version 0.8.9, with page_image_url() for a page's link, and citations named "page", "box" and "markdown", True giving boxes on Cloud**
+  *Symptoms*: pageindex 0.8.9 ships two PRs: - #754: `page_image_url()` is the new name of `get_page_image()`, the link to a page, next to `page_image()` for its bytes. `get_page_image()` still works, with a DeprecationWarning. - #755: `chat(citations=)` takes `"page"`, `"box"` or `"markdown"`, and `citations=True` cites with boxes on Cloud documents (the page alone on local ones). `"cite"` and `"cite_with_boxes"` still work, with a DeprecationWarning.  Neither breaks existing code. On main with both merged, the full suite passes: 1325 passed, 7 skipped without a key. The 6 local failures in `test_litellm_errors_keep_the_shape_the_retry_rule_reads` come from the local litellm and fail on 0.8.8 too; CI passes them.  ## Changes  - `pyproject.toml`: version 0.8.9. Publishing checks that the tag matches it. 
   **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"d47121fbadf0e5e651ddd3b18df96536a96635c3","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"d47121fbadf0e5e651ddd3b18df96536a96635c3","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"d47121fbadf0e5e651ddd3b18df96536a96635c3","mergeGateEnabled":false,"pullRequestNumber":747,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-07T07:27:21.718134Z">2026-12-07T07:27:21.718134Z</relative-time> | `d47121f` | PR opened | | 🔒
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"2935f2f959cb44959027ce7b3c8198c91dfd3e63","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"2935f2f959cb44959027ce7b3c8198c91dfd3e63","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"2935f2f959cb44959027ce7b3c8198c91dfd3e63","mergeGateEnabled":false,"pullRequestNumber":756,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-09T08:59:43.862861Z">2026-12-09T08:59:43.862861Z</relative-time> | `2935f2f` | PR opened | | 🔒
 
-- **Issue #746** (2026-12-07): **PageOutlineClient: the outline as text by default, and the outline of the same PDF made within 48 hours reused free**
-  *Symptoms*: `PageOutlineClient` gives the outline as text by default, and `outline()` gets the outline of a PDF it outlined within the last 48 hours at once and free. In the cloud, `client.outline("report.pdf")` now does what `client.outline("report.pdf", outline_structure="flat", tier="standard", format="text")` did.  - **Text by default (breaking):** `outline()`, `wait_outline()` and `get_outline()` default to `format="text"`, the lines about half the tokens of the list, as callers mostly give the outline to an LLM. 0.8.5 defaulted to `"json"`: code that reads `job["result"]["outline"]` as a list passes `format="json"`. `PageIndexClient.get_outline()` keeps its JSON default. - **Reuse:** the same PDF sent again with the same `tier` and `outline_structure`, within 48 hours of the job that made its outline, gets that outline at once, free. `cache=False` makes it again, charged. This is the SDK side of VectifyAI/pageindex-compute#1034, which keeps outline jobs 48 hours (was 24) and reuses an outline made for the same PDF. An older server ignores the `cache` field. - **A reused outline in the format asked for:** with #1034, `POST /outline` returns a reused job already `completed`, its outline as JSON. `outline()` then reads it once more with `?format=text`, unless `format="json"` was asked for. **Release this before #1034 reaches Prod**: 0.8.5 returns that job as it comes, a list where `format="text"` asked for text.  ## Changes  - `pageindex/page_outline.py`: `format="text"` the default o
+- **Issue #755** (2026-12-09): **feat: chat(citations=True) cites with boxes on Cloud; the formats are named "page", "box" and "markdown"**
+  *Symptoms*: `chat(citations=True)` now cites each claim with its page and the box around the evidence on that page, on Cloud documents: what `citations="cite_with_boxes"` did. Local documents have no boxes, so there `True` still cites the page. The format names are now `"page"`, `"box"` and `"markdown"`: `"cite"` and `"cite_with_boxes"` named the tag rather than what it cites, and still work, with a DeprecationWarning.  A boxed citation has the model look at each page it cites, so a cited answer on Cloud reads more tokens than before, about 1,500 a page.  ## Changes  - `chat(citations=True)`: `"box"` on Cloud documents, `"page"` on local ones. The managed chat (no `chat_model`) is unchanged: `True` is its `enable_citations`. - `chat(citations=)` and `citation_prompt(format=)` take `"page"`, `"box"` and `"markdown"`; `"cite"` and `"cite_with_boxes"` warn and mean `"page"` and `"box"`. - `citation_prompt()` still defaults to `"page"`: an agent built with a framework has no check that drops a box on a page the model never saw, as `chat()` has. - The SDK sends the MCP server's `cited_answer` prompt its own names (`cite`, `cite_with_boxes`), so the server and older SDKs are unchanged. An unknown format's error lists the SDK's names. - README: the Cloud citations example uses `citations=True`; Citations under With your LLM says a tag names its box on Cloud; the agent section says `chat(citations="page")`. The citation cookbook notebook uses `citations="box"`. - Tests use the new names and chec
   **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"36c5225552ed953379ae8a4e58be47f8f5a10d9c","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"36c5225552ed953379ae8a4e58be47f8f5a10d9c","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"36c5225552ed953379ae8a4e58be47f8f5a10d9c","mergeGateEnabled":false,"pullRequestNumber":746,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-07T06:59:58.394966Z">2026-12-07T06:59:58.394966Z</relative-time> | `36c5225` | New commits | | 
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"4dc5b795d54c6eff345c502f133491bdea618451","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"4dc5b795d54c6eff345c502f133491bdea618451","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"4dc5b795d54c6eff345c502f133491bdea618451","mergeGateEnabled":false,"pullRequestNumber":755,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-09T08:23:38.154774Z">2026-12-09T08:23:38.154774Z</relative-time> | `4dc5b79` | PR opened | | 🔒
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1421,296 +1430,156 @@ __all__ = ["page_index_flash"]
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0ecc778` (2026-12-07)
-**Commit Message**: feat: build_outline() and uploads that wait return what wait_outline() and wait_document() return (#745)
-
-* feat: build_outline() returns the outline once it waits, as wait_outline() does
-
-build_outline(wait=True) returned {'doc_id', 'index_status'} and the cost,
-so a caller needed a second call to read the outline, while
-wait_outline(doc_id) returned the outline itself. Both waits now give the
-same thing, as OpenAI's create_and_poll() and poll() do: the outline as
-get_outline() gives it, with 'usage' added when the build has a cost. The
-old keys stay, so code that reads 'index_status' or 'usage' still works.
-
-wait_outline() given outline_structure without tier now checks for a
-standard outline, as build_outline() and submit_document() already do, so
-the two waits raise alike when a standard build fails and the document
-keeps a lite one.
-
-* feat: an upload that waits returns the document, as wait_document() does
-
-submit_document(wait=True) and PageSearchClient.upload() returned
-{'doc_id', 'name', 'status'} once they had waited, while
-wait_document(doc_id) returned the document as get_document() gives it.
-Both waits now give the same thing: the document, with 'doc_id' added and,
-in 
-
-**File**: `pageindex/client.py` (modified, +38/-34)
-```diff
-@@ -945,8 +945,9 @@ def submit_document(
-             dict: {'doc_id': ..., 'name': ...}. 'name' is the stored document
-                 name: a taken name gains a numeric suffix (name_1..name_99)
-                 and a UserWarning is emitted. Older cloud servers omit 'name'.
--                Cloud also returns 'status': "queued", or "completed" once
--                ``wait=True`` has waited. Local also returns 'usage', the
-+                Cloud also returns 'status': "queued". With ``wait=True``,
-+                the document as ``wait_document()`` gives it, with 'doc_id'
-+                added. Local also returns 'usage', the
-                 indexing model's tokens summed over every call, in the Chat
-                 Completions usage shape LiteLLM returns.
-         """
-@@ -959,16 +960,15 @@ def _upload(self, file_path: str, wait: bool, timeout: float = 1800.0,
-                 *, stacklevel: int = 3, **options) -> dict[str, Any]:
-         result = self._api.submit_document(file_path=file_path, **options)
-         _warn_stored_as(file_path, result.get("name"), stacklevel + 1)
--        if wait:
--            deadline = time.monotonic() + timeout
--            self._wait_until_ready(result["doc_id"], timeout)
--            if options.get("outline_structure") or options.get("tier"):
--                self._wait_for_outline(
--                    result["doc_id"], options.get("outline_structure"), timeout,
--                    deadline=deadline, tier=options.get("tier") or "standard")
--            if "status" in result:
--                result["status"] = "completed"
--        return result
-+        if not wait:
-+            return result
-+        deadline = time.monotonic() + timeout
-+        document = self._wait_until_ready(result["doc_id"], timeout)
-+        if options.get("outline_structure") or options.get("tier"):
-+            self._wait_for_outline(
-+                result["doc_id"], options.get("outline_structure"), timeout,
-+                deadline=deadline, tier=options.get("tier") or "standard")
-+        return {**result, **document}
- 
-     def wait_document(self, doc_id: str, timeout: float = 1800.0) -> dict[str, Any]:
-         """
-@@ -977,17 +977,17 @@ def wait_document(self, doc_id: str, timeout: float = 1800.0) -> dict[str, Any]:
-         failed, or is not done within ``timeout`` seconds (it goes on in the
-         cloud). A local document is ready at once.
-         """
--        self._wait_until_ready(doc_id, timeout)
--        return self.get_document(doc_id)
-+        return self._wait_until_ready(doc_id, timeout)
- 
--    def _wait_until_ready(self, doc_id: str, timeout: float = 1800.0) -> None:
-+    def _wait_until_ready(self, doc_id: str, timeout: float = 1800.0) -> dict[str, Any]:
-         import requests
-         interval = 2.0
-         deadline = time.monotonic() + timeout
-         poll_failures = 0
-         while True:
-             try:
--                status = self.get_document(doc_id).get("status")
-+                document = self.get_document(doc_id)
-+                status = document.get("status")
-                 poll_failures = 0
-             except (PageIndexAPIError, requests.RequestException) as exc:
-                 if getattr(exc, "status_code", None) in (401, 403, 404):
-@@ -1004,7 +1004,7 @@ def _wait_until_ready(self, doc_id: str, timeout: float = 1800.0) -> None:
-                     ) from exc
-                 status = None
-             if status == "completed":
--                return
-+                return document
-             if status == "failed":
-                 raise PageIndexAPIError(
-                     f"Document processing failed (doc_id: {doc_id})."
-@@ -1238,7 +1238,7 @@ def build_outline(
-                 409).
-             outline_structure (str, optional): "flat" lists the headings at
-                 one level; "hierarchical" nests them, each with its level.
--            wait (bool): Return once the outline is built (default), up to
-+            wait (bool): Return the outline once it is built (default), up to
-                 ``timeout`` seconds; raises PageIndexAPIError if it could not
-                 be built or is not done in time (it goes on in the cloud).
-                 False returns at once: ``wait_outline()`` waits later, given
-@@ -1251,20 +1251,23 @@ def build_outline(
-                 $3 flat and $5 hierarchical.
- 
-         Returns:
--            dict: {'doc_id', 'index_status'}, and for a caller who pays in
--            credits 'usage', what the build costs; 'index_status' is
--            "queued", "processing" or "completed".
-+            dict: With ``wait``, the outline as ``wait_outline()`` gives it;
-+            without, {'doc_id', 'index_status'}, 'index_status' being
-+            "queued", "processing" or "completed". Both carry 'usage', what
-+            the build costs, for a caller who pays in credits.
-         """
-         api = self._require_cloud(
-             "build_outline is cloud-only — a local document is indexed when "
-       
-```
-
-**File**: `pageindex/page_search.py` (modified, +3/-2)
-```diff
-@@ -73,8 +73,9 @@ def upload(
-         works, with a DeprecationWarning.
- 
-         Returns:
--            dict: {'doc_id': ..., 'name': ..., 'status': ...}. 'status' is
--            "completed" once ``wait`` has waited, and "queued" without it.
-+            dict: the document as ``PageIndexClient.wait_document()`` gives
-+            it, with 'doc_id' added. With ``wait=False``, {'doc_id': ...,
-+            'name': ..., 'status': ...}, 'status' being "queued".
-         """
-         collection_id = _renamed(
-             "upload", "collection_id", collection_id, collection=collection)
-```
-
-**File**: `tests/test_agent_tools.py` (modified, +5/-3)
-```diff
-@@ -2494,7 +2494,8 @@ def flaky(doc_id):
-         return original(doc_id)
- 
-     monkeypatch.setattr(cloud._api, "get_document", flaky)
--    assert cloud.submit_document("x.pdf", wait=True) == {"doc_id": "pi-fake"}
-+    assert cloud.submit_document("x.pdf", wait=True) == {
-+        "doc_id": "pi-fake", "id": "pi-fake", "status": "completed"}
- 
- 
- def test_failed_document_status_message(client, store_path):
-@@ -2534,7 +2535,8 @@ def flaky(doc_id):
-         return original(doc_id)
- 
-     monkeypatch.setattr(cloud._api, "get_document", flaky)
--    assert cloud.submit_document("x.pdf", wait=True) == {"doc_id": "pi-fake"}
-+    assert cloud.submit_document("x.pdf", wait=True) == {
-+        "doc_id": "pi-fake", "id": "pi-fake", "status": "completed"}
- 
- 
- import pageindex.utils  # noqa: F401 — its import loads .env
-@@ -3144,7 +3146,7 @@ def build(statuses):
- def test_submit_wait_polls_until_completed(fake_cloud_client):
-     cloud = fake_cloud_client(["processing", "processing", "completed"])
-     result = cloud.submit_document("whatever.pdf", wait=True)
--    assert result == {"doc_id": "pi-fake"}
-+    assert result == {"doc_id": "pi-fake", "id": "pi-fake", "status": "completed"}
-     assert cloud._api.polls == 3
- 
- 
-```
-
-**File**: `tests/test_client.py` (modified, +33/-27)
-```diff
-@@ -2173,19 +2173,21 @@ def test_an_upload_to_search_builds_no_index(searching, sample_pdf, monkeypatch)
- 
-     stored = client.upload(sample_pdf, collection_id="c-1", metadata={"year": 2025})
- 
--    assert stored == {"doc_id": "pi-1", "name": "sample.pdf"}
-+    posted = {"doc_id": "pi-1", "name": "sample.pdf"}
-+    assert stored == {**posted, "id": "pi-1", "status": "completed"}
-     assert (calls[0]["method"], calls[0]["path"]) == ("POST", "/doc/")
-     assert calls[0]["data"] == {"algorithm": "none", "collection_id": "c-1",
-                                 "metadata": '{"year": 2025}'}
--    assert [(c["method"], c["path"]) for c in calls[1:]] == [("GET", "/doc/pi-1/metadata/")]
-+    assert [(c["method"], c["path"]) for c in calls[1:]] == [
-+        ("GET", "/doc/pi-1/metadata/")]
- 
-     del calls[:]
-     client.upload(sample_pdf, wait=False)
-     assert len(calls) == 1 and calls[0]["data"] == {"algorithm": "none"}
-     client.upload(sample_pdf, folder_id="f-1", wait=False)
-     assert calls[-1]["data"] == {"algorithm": "none", "folder_id": "f-1"}
--    assert client.upload(Path(sample_pdf), wait=False) == stored
--    assert client.documents.submit_document(Path(sample_pdf)) == stored
-+    assert client.upload(Path(sample_pdf), wait=False) == posted
-+    assert client.documents.submit_document(Path(sample_pdf)) == posted
- 
- 
- @pytest.fixture
-@@ -2203,9 +2205,11 @@ def serve(*replies):
- def test_build_outline_builds_the_outline_of_a_document_stored_without_one(serving):
-     client, calls, serve = serving
-     queued = {"doc_id": "pi/1", "index_status": "queued"}
-+    read = {"doc_id": "pi/1", "index_status": "completed", "outline_structure": "flat",
-+            "tier": "standard", "result": {"pages": 2, "outline": []}}
- 
--    serve(dict(queued), {"index_status": "processing"}, {"index_status": "completed"})
--    assert client.build_outline("pi/1") == {"doc_id": "pi/1", "index_status": "completed"}
-+    serve(dict(queued), {"index_status": "processing"}, dict(read))
-+    assert client.build_outline("pi/1") == read
-     assert (calls[0]["method"], calls[0]["path"]) == ("POST", "/doc/pi%2F1/index")
-     assert calls[0]["json"] is None
-     assert [c["path"] for c in calls[1:]] == ["/doc/pi%2F1/?type=outline"] * 2
-@@ -2232,14 +2236,14 @@ def test_build_outline_makes_the_outline_the_one_named_or_raises(serving):
-     kept = {"index_status": "completed", "outline_structure": "flat",
-             "tier": "standard"}
- 
--    serve(dict(queued), {"index_status": "processing"}, built)
-+    serve(dict(queued), {"index_status": "processing"}, dict(built))
-     assert client.build_outline("pi/1", "hierarchical") == {
--        **queued, "index_status": "completed"}
-+        **built, "usage": {"credits": 0.4}}
-     assert calls[0]["json"] == {"outline_structure": "hierarchical"}
-     assert len(calls) == 3
- 
--    serve({"doc_id": "pi/1", "index_status": "completed"}, built)
--    assert client.build_outline("pi/1", "flat")["index_status"] == "completed"
-+    serve({"doc_id": "pi/1", "index_status": "completed"}, dict(built))
-+    assert client.build_outline("pi/1", "flat") == built
-     serve(dict(queued), kept)
-     with pytest.raises(PageIndexAPIError, match="keeps the outline it had"):
-         client.build_outline("pi/1", "hierarchical")
-@@ -2326,13 +2330,12 @@ def dropped(method, path, kw):
- def test_wait_outline_waits_for_an_outline_being_built(serving):
-     client, calls, serve = serving
-     built = {"index_status": "completed", "outline_structure": "flat",
--             "result": {"pages": 2, "outline": []}}
-+             "tier": "standard", "result": {"pages": 2, "outline": []}}
- 
--    serve({"index_status": "queued"}, {"index_status": "processing"},
--          {"index_status": "completed"}, dict(built))
-+    serve({"index_status": "queued"}, {"index_status": "processing"}, dict(built))
-     assert client.wait_outline("pi/1") == built
-     assert [(c["method"], c["path"]) for c in calls] == [
--        ("GET", "/doc/pi%2F1/?type=outline")] * 4
-+        ("GET", "/doc/pi%2F1/?type=outline")] * 3
- 
-     serve({"index_status": "skipped"})
-     with pytest.raises(PageIndexAPIError, match="has no outline"):
-@@ -2348,8 +2351,12 @@ def test_wait_outline_waits_for_an_outline_being_built(serving):
-     serve({"index_status": "queued"}, dict(built))
-     with pytest.raises(PageIndexAPIError, match="keeps the outline it had"):
-         client.wait_outline("pi/1", outline_structure="hierarchical")
--    serve({"index_status": "completed"}, dict(built), dict(built))
-+    serve(dict(built))
-     assert client.wait_outline("pi/1", outline_structure="flat") == built
-+    assert len(calls) == 1
-+    serve({"index_status": "queued"}, {**built, "tier": "lite"})
-+    with pytest.raises(PageIndexAPIError, match="The standard flat outline could not be built"):
-+        client.wait_outline("pi/1", outline_structure="flat")
- 
- 
- def test_delete_folder(served):
-@@ -2487,7 +2494,7 @@ def test_an_upload_that_names_its_outline_waits_for_it_t
-```
-
----
-
-### Incident Patch 2: `778d97b5` (2026-12-07)
-**Commit Message**: build: version 0.8.6, with the outline as text by default in PageOutlineClient, outlines reused within 48 hours, and waits that return what they waited for (#747)
+### Incident Patch 1: `cab68f64` (2026-12-09)
+**Commit Message**: build: version 0.8.9, with page_image_url() for a page's link, and citations named "page", "box" and "markdown", True giving boxes on Cloud (#756)
 
 **File**: `pyproject.toml` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
  [tool.poetry]
  name = "pageindex"
--version = "0.8.5"
-+version = "0.8.6"
+-version = "0.8.8"
++version = "0.8.9"
  description = "Python SDK for PageIndex — reasoning-based, vectorless document retrieval, cloud and local"
  readme = "README.md"
  license = "MIT"
 ```
 
+---
+
+### Incident Patch 2: `e750a804` (2026-12-08)
+**Commit Message**: build: version 0.8.8, with the outline as text by default in PageIndexClient, and PageOutlineClient local only with mode="local" (#753)
+
+**File**: `pyproject.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [tool.poetry]
+ name = "pageindex"
+-version = "0.8.7"
++version = "0.8.8"
+ description = "Python SDK for PageIndex — reasoning-based, vectorless document retrieval, cloud and local"
+ readme = "README.md"
+ license = "MIT"
+```
+
+---
+
+### Incident Patch 3: `db3fac8b` (2026-12-08)
+**Commit Message**: fix: PageOutlineClient runs locally only with mode="local"; with no key it raises (#752)
+
+A bare PageOutlineClient() picked the cloud or this machine by whether an API key was found, so the same line did two different things without saying so. With no key it quietly made a Lite outline locally where the caller expected Standard; with a key in the environment or a .env file it sent a PDF the caller meant to keep local to the cloud, and charged for it.
+
+Now the key still means the cloud, as for the other product clients, and with no key PageOutlineClient() raises, naming both ways out. mode="local" makes outlines with Flash on this machine and reads no key; mode="cloud" needs one. A mode that disagrees with the api_key or client given raises. A local PageIndexClient passed as client= still works locally. mode= is read as PageIndexClient reads it: spaces trimmed, any case.
+
+**File**: `pageindex/page_outline.py` (modified, +21/-8)
+```diff
+@@ -5,7 +5,7 @@
+ from functools import partial
+ from typing import Any, Literal, Optional, Union
+ 
+-from .client import PageIndexClient, _env_key, _known_format, _start_job
++from .client import _NO_KEY, PageIndexClient, _declared_mode, _env_key, _known_format, _start_job
+ from .errors import PageIndexAPIError
+ 
+ 
+@@ -18,7 +18,7 @@ class PageOutlineClient:
+         job = client.outline("report.pdf", tier="pro")
+         print(job["result"]["outline"])
+ 
+-        PageOutlineClient().outline("report.pdf")   # no key set: Flash, locally
++        PageOutlineClient(mode="local").outline("report.pdf")   # Flash, on this machine
+ 
+     In the cloud a job makes the outline: the PDF is deleted 48 hours after
+     the job ends, and the job, with its outline, 7 days after, or kept until
+@@ -30,23 +30,36 @@ class PageOutlineClient:
+         api_key (str, optional): Your PageIndex API key, for the cloud.
+             Defaults to the PAGEINDEX_API_KEY environment variable, as Page
+             Search's, Page Extract's, Page Classify's and Page Split's
+-            clients do; with no key there, the client works locally.
++            clients do; with no key there, raises PageIndexAPIError.
+         client (PageIndexClient, optional): A ``PageIndexClient`` to work
+             through, in place of ``api_key``: a cloud one for the cloud, a
+-            local one (``PageIndexClient()``) for local mode with a key set.
++            local one (``PageIndexClient()``) for local mode.
++        mode (str, optional): "local" makes outlines on this machine and
++            reads no key from the environment; "cloud" needs a key. Must
++            agree with ``api_key`` and ``client``.
+     """
+ 
+     def __init__(self, api_key: Optional[str] = None, *,
+-                 client: Optional[PageIndexClient] = None):
++                 client: Optional[PageIndexClient] = None,
++                 mode: Optional[Literal["cloud", "local"]] = None):
+         from .cloud_api import CloudAPI
+         if client is not None and api_key is not None:
+             raise PageIndexAPIError("PageOutlineClient takes api_key or client, not both.")
+-        if client is None:
++        mode = _declared_mode(mode, "PageOutlineClient")
++        if client is None and (mode != "local" or api_key is not None):
+             key = api_key if api_key is not None else _env_key()
+-            if key is not None:
+-                client = PageIndexClient(key)
++            if not key:
++                raise PageIndexAPIError(
++                    _NO_KEY.format("PageOutlineClient") + ' Or pass mode="local" '
++                    "to outline with Flash on this machine, free.")
++            client = PageIndexClient(key)
+         self._api = (client._api if client is not None
+                      and isinstance(client._api, CloudAPI) else None)
++        if mode is not None and (mode == "local") != (self._api is None):
++            raise PageIndexAPIError(
++                f'mode="{mode}" disagrees with the '
++                f'{"client" if api_key is None else "api_key"} given, which is '
++                f'{"local" if self._api is None else "cloud"}. Drop one of them.')
+         self._documents = client if self._api is not None else None
+ 
+     def outline(
+```
+
+**File**: `tests/test_client.py` (modified, +14/-2)
+```diff
+@@ -2728,7 +2728,7 @@ def test_a_local_outline_is_lites_made_by_flash(sample_pdf, tmp_path, monkeypatc
+     from tests.conftest import build_pdf
+     from tests.test_flash_extraction import _layout_pdf
+     monkeypatch.delenv("PAGEINDEX_API_KEY", raising=False)
+-    client = PageOutlineClient()
++    client = PageOutlineClient(mode="local")
+     memo = tmp_path / "memo.pdf"
+     memo.write_bytes(_layout_pdf([("Mission", ["The launch is named Skylark."]),
+                                   ("Budget", ["The budget is 420 euros."]),
+@@ -2768,10 +2768,22 @@ def test_an_outline_client_works_through_one_client_or_key(monkeypatch):
+     assert PageOutlineClient("secret")._api is not None
+     assert PageOutlineClient(client=PageIndexClient())._api is None
+     monkeypatch.delenv("PAGEINDEX_API_KEY", raising=False)
+-    assert PageOutlineClient()._api is None
++    for mode in (None, "cloud"):
++        with pytest.raises(PageIndexAPIError, match='requires a PageIndex API key.*mode="local"'):
++            PageOutlineClient(mode=mode)
++    assert PageOutlineClient(mode="local")._api is None
+     monkeypatch.setenv("PAGEINDEX_API_KEY", "secret")
+     assert PageOutlineClient()._api is not None
++    assert PageOutlineClient(mode="local")._api is None
+     assert PageOutlineClient(client=PageIndexClient())._api is None
++    for given in ({"api_key": "secret", "mode": "local"},
++                  {"client": PageIndexClient(api_key="secret"), "mode": "local"},
++                  {"client": PageIndexClient(), "mode": "cloud"}):
++        with pytest.raises(PageIndexAPIError, match="disagrees"):
++            PageOutlineClient(**given)
++    assert PageOutlineClient(mode=" Local")._api is None
++    with pytest.raises(PageIndexAPIError, match='"mode" must be'):
++        PageOutlineClient(mode="Lokal")
+ 
+ 
+ def test_a_tuple_of_pages_is_a_range_of_two(served):
+```
+
 #### Recent Merged Pull Requests:
-- **PR #747** (2026-12-07): build: version 0.8.6, with the outline as text by default in PageOutlineClient, outlines reused within 48 hours, and waits that return what they waited for (@rejojer)
-- **PR #746** (2026-12-07): PageOutlineClient: the outline as text by default, and the outline of the same PDF made within 48 hours reused free (@rejojer)
-- **PR #745** (2026-12-07): feat: build_outline() and uploads that wait return what wait_outline() and wait_document() return (@rejojer)
-- **PR #744** (2026-12-06): build: version 0.8.5, with Page Outline's tiers, PageOutlineClient and the outline as text, and pages as page and text (@rejojer)
-- **PR #742** (2026-12-06): feat: Page Outline: the outline as text, tiers, PageOutlineClient, and outlines of local documents (@rejojer)
-- **PR #741** (2026-12-06): feat: get_page_content() and get_ocr() return page and text; page_index and markdown still read and warn (@rejojer)
+- **PR #756** (2026-12-09): build: version 0.8.9, with page_image_url() for a page's link, and citations named "page", "box" and "markdown", True giving boxes on Cloud (@rejojer)
+- **PR #755** (2026-12-09): feat: chat(citations=True) cites with boxes on Cloud; the formats are named "page", "box" and "markdown" (@rejojer)
+- **PR #754** (2026-12-09): feat: page_image_url() names the link to a page, next to page_image() for its bytes (@rejojer)
+- **PR #753** (2026-12-08): build: version 0.8.8, with the outline as text by default in PageIndexClient, and PageOutlineClient local only with mode="local" (@rejojer)
+- **PR #752** (2026-12-08): PageOutlineClient runs locally only with mode="local"; with no key it raises (@rejojer)
+- **PR #751** (2026-12-08): feat: PageIndexClient gives a document's outline as text by default, as PageOutlineClient does (@rejojer)
 
 ---
 
@@ -1730,71 +1599,31 @@ in
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build_outline() and uploads that wait return what wait_outline() and wait_docume
+## X. build: version 0.8.9, with page_image_url() for a page's link, and citations nam
 
 **RULE**:
-When implementing operations in `pageindex/client.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0ecc778`: build_outline() and uploads that wait return what wait_outline() and wait_document() return. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cab68f64`: build: version 0.8.9, with page_image_url() for a page's link, and citations named "page", "box" and "markdown", True giving boxes on Cloud. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pageindex/client.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                Cloud also returns 'status': "queued". With ``wait=True``,
-                the document as ``wait_document()`` gives it, with 'doc_id'
-                added. Local also returns 'usage', the
-        if not wait:
-            return result
-        deadline = time.monotonic() + timeout
-        document = self._wait_until_ready(result["doc_id"], timeout)
-        if options.get("outline_structure") or options.get("tier"):
-            self._wait_for_outline(
-                result["doc_id"], options.get("outline_structure"), timeout,
-                deadline=deadline, tier=options.get("tier") or "standard")
-        return {**result, **document}
-        return self._wait_until_ready(doc_id, timeout)
-    def _wait_until_ready(self, doc_id: str, timeout: float = 1800.0) -> dict[str, Any]:
-                document = self.get_document(doc_id)
-                status = document.get("status")
-                return document
-            wait (bool): Return the outline once it is built (default), up to
-            dict: With ``wait``, the outline as ``wait_outline()`` gives it;
-            without, {'doc_id', 'index_status'}, 'index_status' being
-            "queued", "processing" o
+version = "0.8.9"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-                Cloud also returns 'status': "queued", or "completed" once
-                ``wait=True`` has waited. Local also returns 'usage', the
-        if wait:
-            deadline = time.monotonic() + timeout
-            self._wait_until_ready(result["doc_id"], timeout)
-            if options.get("outline_structure") or options.get("tier"):
-                self._wait_for_outline(
-                    result["doc_id"], options.get("outline_structure"), timeout,
-                    deadline=deadline, tier=options.get("tier") or "standard")
-            if "status" in result:
-                result["status"] = "completed"
-        return result
-        self._wait_until_ready(doc_id, timeout)
-        return self.get_document(doc_id)
-    def _wait_until_ready(self, doc_id: str, timeout: float = 1800.0) -> None:
-                status = self.get_document(doc_id).get("status")
-                return
-            wait (bool): Return once the outline is built (default), up to
-            dict: {'doc_id', 'index_status'}, and for a caller who pays in
-            credits 'usage', what the build costs; 'index_status' is
-            "queued", "processing" or "completed".
+version = "0.8.8"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0ecc778` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cab68f64` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,22 +4,22 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "a8acbd80",
+  "source_version": "a089bd23",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T04:09:26.377Z",
+  "timestamp": "2026-12-09T10:42:49.685Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `a8acbd80`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T04:09:26.377Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `a089bd23`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-09T10:42:49.685Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `freenet/freenet-core` (Commit: `a8acbd80`)
+- **Target Repository**: `freenet/freenet-core` (Commit: `a089bd23`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T04:09:24.446Z  
+> **Harvest Timestamp**: 2026-12-09T10:42:47.605Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1749,14 +1749,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6740** (2026-12-09): **fix: keep a probation marker installed after the committing process started**
-  *Symptoms*: ## Problem  A node's crash-loop rollback (#4073) is armed by a probation marker that names the newly installed version. The node running when that marker is written commits probation once it has been up for 60 s, and it removes any marker naming a different version as stale.  If a manual `freenet update` (or any install that doesn't restart the node first) lands within the first 60 s of the old process's life, the old process's commit deletes the new binary's marker before that binary has even started. The new release then runs with no rollback protection. This was observed in the #6710 end-to-end run (0.2.900 running, 0.2.901 installed at t<60 s, marker gone at t=60 s).  ## Approach  - The process records its own start time as the first statement of `freenet_main` (`rollback::note_process_start`). - When the commit finds a marker for another version installed at or after that start, it leaves it in place (`CommitOutcome::KeptForLaterInstall`). That marker protects the binary that replaced this one. - Everything else is unchanged:   - A marker older than the process is cleared as before.   - An unknown start time (including an unreadable clock) is cleared as before.   - The version on probation commits as before. - The process's own start time is used rather than the #6710 `running_node.json` record. That record is written only under systemd and can be consumed or overwritten by other starts, while this decision is needed on every platform and concerns only this process.  ## 
-  **Post-Mortem & Fix Analysis**:
-  > **Review summary (Full tier)**  Lenses: skeptical/brick-safety, testing, and code-first/big-picture, each blind to the others, on 34f8c32e6. A delta re-review ran on e899dd0f6. Codex is out of quota until 12-10, so extra Claude lenses stand in for it.  Nothing was blocking. The findings from the first round are fixed in e899dd0f6: - **Untested wiring:** the path from `note_process_start` to the commit decision had no test. `commit_probation_in` plus `the_commit_timer_decides_with_the_recorded_process_start` now cover it. Passing `None` from the wrapper, or storing 0 from `note_process_start`, now turns the test red. - **Unreadable clock:** it stored 0, which would keep every other-version marker. It now leaves the start time unknown. - **Stale docs:** the module lifecycle doc and `commit_probation` doc described the old behaviour. They now cover the keep, the "protects only upgrades from a release containing this" limit, the clock-skew bound, and why the process's own start time is use
-  > <!-- claude-rule-review --> ### Rule Review: No blocking issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 2 (`crates/core/src/bin/commands/rollback.rs`, `crates/core/src/bin/freenet.rs`)  #### Warnings None.  - **Regression test:** the `fix:` PR adds tests that fail without the fix. `an_old_process_keeps_the_marker_of_a_version_installed_while_it_ran` follows the full path through to rollback. - **Edge cases:** the tests cover the same-second boundary, a start one second after the install, a start exactly `PROBATION_MAX_AGE_SECS` after it, and an unknown start time (`None`). They also cover the running-version commit at start offsets of -30, 0 and +30 seconds. The tests for the new constructors and the announcement text are also present. - **Process-global state:** the `OnceLock` start time is only touched by one test, `the_commit_timer_decides_with_the_recorded_process_start`. The `freenet.rs` pin test only scrapes source. That matches th
+- **Issue #6746** (2026-12-09): **fix: bound gateway work on legacy-UDP handshake intros**
+  *Symptoms*: ## Problem  A gateway does asymmetric (X25519) work for every legacy-UDP handshake intro from an address it holds no session with, and keeps state for every handshake it starts. Neither had a global bound, so the cost of serving joiners was set by how many intros arrive rather than by the gateway.  Bounding this naively is easy to get wrong for real users: many peers often share one public address (CGNAT, universities, hosted nodes), and after a gateway restart the whole network reconnects at once.  ## Approach  All bounds apply on the listener before any handshake task starts, and are keyed by address group (IPv4 address, IPv6 /64):  - **Global decrypt budget.** Intro decrypts take a token from one bucket (400/s, burst 100). Intros shorter than the smallest intro a released node sends (`GW_MIN_INTRO_LEN`) are dropped before any work. - **Demotion, not refusal.** A group that charges 32 decrypts in a 10 s window is demoted: it takes tokens only while the bucket is at least half full, or one per second otherwise, so other groups keep the budget and the group still joins. - **Restart ramp share.** During the existing restart ramp (5/s for 30 s, then 20/s to 2 min), one group takes at most half of each ramp window, and an intro that arrives once the window is full is refused before any decrypt and is not charged to its group. Without that check, intros the ramp would refuse were decrypted and charged first, so a large group behind one address was demoted during a restart and the
 
-- **Issue #6739** (2026-12-09): **rollback: an old node's healthy-uptime commit discards the probation marker of a version installed during its first 60 s**
-  *Symptoms*: ## Problem  `commit_probation_at` (`crates/core/src/bin/commands/rollback.rs`, the `Some(state)` arm returning `ClearedStale`) removes a probation marker that names a different version than the running one. It assumes such a marker "can no longer protect anything". That assumption is wrong in one case: the running process is the OLD version, and the marker protects the NEW binary that an install just put on disk.  The commit is a one-shot task that fires 60 s after node start (`COMMIT_HEALTHY_UPTIME_SECS`). If a manual `freenet update` (or any install) lands within the first 60 s of the old node's start, the old node's commit then discards N's marker:  ``` Freenet 0.2.900: discarded a post-update probation marker belonging to 0.2.901 (not the running version); auto-rollback protection for 0.2.901 is gone. ```  N then runs with no crash-loop rollback protection at all.  Observed in the #6710 end-to-end test under a systemd user unit: O started at T, the install happened at T+27 s, and O discarded the marker at T+60 s. A node that has been up longer than 60 s is unaffected, because its commit already ran (finding no marker) before the install.  Severity is low: it needs an install within a minute of a node start. But the failure is silent loss of the brick-safety net, and it is the same family as #6700 (the old process acting on the new version's probation).  ## Possible fix  Only clear a marker for a different version when this process started AFTER the marker was installed (`
+- **Issue #6742** (2026-12-09): **fix(transport): charge flight bytes only after send_to succeeds**
+  *Symptoms*: Fixes #5852 (first noted by @onlyabrak in #5751).  ## Problem  `PeerConnection::outbound_short_message` (and the `#[cfg(test)]` `legacy_wire_behaviour` branch in `PeerConnection::noop`) called `congestion_controller.on_send_with_token(packet_size)` before calling `packet_sending`. Because `packet_sending_paced` only registers the packet in `SentPacketTracker` after `socket.send_to` succeeds, any serialization error, transient `send_to` error, or future cancellation left the charged bytes permanently in flight for the life of the connection, shrinking the usable congestion window.  A naive caller-side `release_flightsize` on `Err` would also double-release on the `Either::Right` split-receipts branch whenever the payload datagram succeeds (and is registered in `SentPacketTracker`) and the trailing `send_untracked_receipts` call then fails.  ## Solution  Move `congestion_controller.on_send_with_token(packet_size)` inside `packet_sending_paced`, immediately after `socket.send_to` / `send_to_paced` succeeds and right before `report_sent_tagged`, with no `.await` between them. This matches the existing cancellation-safe pattern in `UdpSender::send_tracked` and unifies all `packet_sending` / `packet_sending_paced` callers (`outbound_short_message`, legacy `noop`, `send_stream`, and `pipe_stream`):  - Serialization failures, socket send failures, and futures dropped mid-`send_to` never charge flight size and never mutate BBR's `delivery_sampler`. - On the `Either::Right` split-recei
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,1021 +1770,1267 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3e3f24cb` (2026-12-08)
-**Commit Message**: fix: judge a post-stop crash by the stopped process's version (#6710)
+### Incident Patch 1: `a089bd23` (2026-12-09)
+**Commit Message**: fix: bound gateway work on legacy-UDP handshake intros (#6746)
 
-**File**: `.claude/rules/deployment.md` (modified, +9/-0)
+**File**: `.claude/rules/transport.md` (modified, +8/-4)
 ```diff
-@@ -67,6 +67,15 @@ must still clear. Only a supervisor-run update without `--force`
- honours the record; an absent, unreadable or corrupt record means not opted
- out. To clear a stale one, delete the file.
+@@ -224,11 +224,11 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § Shadow deman
  
-+A sibling record, `running_node.json` (#6700), lets the post-stop run skip
-+counting a crash of a process that an install replaced while it ran. It only
-+protects upgrades FROM a version that writes it; a missing, unknown,
-+overwritten or unconsumable record counts the crash as before; and it is a
-+hint, never authoritative: never use it to add a count, roll back, or decide
-+anything else. Unlike the opt-out record it IS written by a start that later
-+loses with exit 43 (it is written first so an early crash still finds one);
-+that only drops the protection for the running instance, which then counts.
-+
- There are THREE ways the gate is controlled, not two. The third is BUILD-TIME
- and is the easiest to set by accident:
+ ### WHEN establishing connections
  
-```
-
-**File**: `crates/core/src/bin/commands/rollback.rs` (modified, +859/-40)
-```diff
-@@ -96,6 +96,18 @@
- //!    [`ROLLBACK_CRASH_THRESHOLD`]th crash the previous binary is restored
- //!    (after verifying its integrity), the bad version is pinned
- //!    ([`pin_known_bad_at`]), and the marker is cleared.
-+//!
-+//!    The post-stop run is the binary ON DISK, which after a manual install
-+//!    is not the binary of the process that stopped. A node that systemd
-+//!    starts directly records its version and the unit's invocation ID at
-+//!    start ([`record_running_node`]); the post-stop run of the same
-+//!    invocation reads that record once, and does not count a crash of a
-+//!    process that ran another version and started before the install
-+//!    (#6700). Three limits. It protects only upgrades FROM a version that
-+//!    writes the record, i.e. one containing #6700. A missing, unknown,
-+//!    overwritten, unreadable or unconsumable record counts the crash, as
-+//!    before. And the record is a hint, never authoritative: nothing may use
-+//!    it to ADD a count, roll back, or decide anything but this one skip.
- //! 4. **Pin**: a pinned version is refused by both the installer
- //!    (`commands::update`) and the node's update checks
- //!    (`commands::auto_update`) so we never loop update -> crash -> revert ->
-@@ -263,6 +275,17 @@ pub(crate) enum PostStopOutcome {
-     /// reached. The caller must NOT perform a normal update this cycle; the
-     /// supervisor will restart the same (probationary) binary.
-     CrashRecorded { crash_count: u32 },
-+    /// A crash attributed to a process that predates the install of the
-+    /// probationary version (#6700): its record names another version and a
-+    /// start no later than the install. The attribution is inferred from that
-+    /// record, and also covers a version that was itself on probation when a
-+    /// newer one was installed over it. Not counted, and the marker is left as
-+    /// it was. The caller exits exactly as after a recorded crash: no update
-+    /// check and no install.
-+    NotChargedToProbation {
-+        stopped_version: String,
-+        probation_version: String,
-+    },
-     /// The previous binary was restored. The caller should exit "success" so
-     /// the supervisor restarts the now-rolled-back binary.
-     RolledBack {
-@@ -415,14 +438,16 @@ fn atomic_write_record_with(
- /// Every file [`atomic_write_record`] writes in the state directory. Only
- /// their temporaries are swept; `record_writes_name_only_swept_files` keeps
- /// this list complete. Two are the #3934 lockout files, written from
--/// `auto_update` (#5763), and the last is the auto-update opt-out record
--/// written by `freenet network` (#6664).
--const RECORD_FILES: [&str; 5] = [
-+/// `auto_update` (#5763), then the auto-update opt-out record written by
-+/// `freenet network` (#6664), and last the running-node record a node started
-+/// by systemd writes for its post-stop run (#6700).
-+const RECORD_FILES: [&str; 6] = [
-     UPDATE_COOLDOWN_FILE,
-     DOWNLOAD_BUDGET_FILE,
-     super::auto_update::UPDATE_FAILURES_FILE,
-     super::auto_update::LOCKOUT_RETRY_FILE,
-     super::auto_update::AUTO_UPDATE_OPT_OUT_FILE,
-+    RUNNING_NODE_FILE,
- ];
- /// How old a temporary must be before the sweep removes it: far longer than
- /// any write takes, so a write in progress in another process is never hit.
-@@ -1878,22 +1903,262 @@ pub(crate) fn classify_stop(status: &str) -> StopClass {
-     }
- }
+-- Intro rate limit 1 packet/second per source IP; gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
++- Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (no per-group pending limit: a per-group eviction lands after the ack went out). A refused intro uses no ramp slot; a handshake result is matched to its handshake by `seq`. Restart intros on a gateway, and intros from an address recently refused for its version that a gateway would admit as new (no state, or a closed one, at the address), take the same path after a 1/s per-IP:port limit, and are decrypted once there (any other intro from such an address is decrypted after the same limit and a decrypt token, and if compatible clears the entry and is routed as usual); a restart ends the old session only once admitted; an admitted handshake records the address's 1/s restart slot, so a late copy of the join intro goes to the new session. Gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
+ - Send multiple intro packets (`NAT_TRAVERSAL_MAX_ATTEMPTS`, 3 s overall deadline), backoff 50ms->300ms->1s->5s; the first relay observes our address (`ObservedAddress`).
+ - A failed intro `send_to` counts as a lost datagram, NOT an abort; one-shot acks fail via `SendFailed` (#5871). NEVER map a send error to `ChannelClosed`.
+ - Hole-punch completion (`traverse_nat` RemoteInbound) only on a packet under this attempt's inbound session key; drop others (`handshake_unauthenticated_dropped`) WITHOUT sending.
+-- Restart detection (all peers, not just gateways): an intro on an established connection is decrypted (1/sec per IP); if valid, tear down the stale session and accept a fresh handshake (#3671).
++- Restart detection (all peers, not just gateways): an intro on an established connection is decrypted (1/sec per IP:port); if valid, tear down the stale session and accept a fresh handshake (#3671). On a gateway the decrypt and the teardown go through the gateway intro bounds above.
  
-+// ── Version of the process that stopped (#6700) ────────────────────────────
-+
-+/// The environment variable systemd sets to a unit's invocation ID (systemd
-+/// 232 and later). systemd assigns a new ID every time it starts the unit,
-+/// including each automatic restart, and the unit's `ExecStopPost` commands
-+/// run with the ID of the main process that just stopped (measured on systemd
-+/// 255 with a `Restart=on-failure` unit: every restart had a fresh ID, and
-+/// each `ExecStopPost` saw the ID of the run it followed).
-+pub(crate) const INVOCATION_ID_ENV_VAR: &str = "INVOCATION_ID";
-+
-+/// Record of the `freenet network` process a systemd unit started directly,
-+/// written by that process at start ([`record_running_node`]) and read once by
-+/// the post-stop `freenet update` of the same unit run
-+/// ([`take_running_node_record_at`]).
-+///
-+/// It exists because the post-stop run is the binary now ON DISK, which is not
-+/// the stopped process's binary after a manual `freenet update` replaced it
-+/// (#6700). Without it, a crash of the old process counts against the new
-+/// version's probation. Written with [`atomic_write_record`] (unique temporary
-+/// names) because two units sharing a state directory may both write it.
-+///
-+/// Two departures from the sibling records, both deliberate and both failing
-+/// toward counting the crash:
-+/// - It is written as the first act of `freenet network`, BEFORE the node
-+///   learns whether it holds its port, so that a crash anywhere in startup
-+///   finds a record. A duplicate start that loses with exit 43
-```
-
-**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +13/-0)
-```diff
-@@ -1463,6 +1463,15 @@ pub fn generate_system_service_file(
- }
+ Mechanism detail: docs/architecture/transport/rules-reference.md § WHEN establishing connections
  
- /// The user unit with `MemoryMax={memory_max}`.
-+///
-+/// `Restart=always` relies on the default `RestartMode=normal` (do not set
-+/// `RestartMode=` here): every restart starts a new unit run with a fresh
-+/// `INVOCATION_ID`, which `rollback::take_running_node_record_at` uses to tell
-+/// the stopped process's record from an earlier one (#6700). Measured on
-+/// systemd 255 for user and system units; `RestartMode=direct` also gave a
-+/// fresh ID there. This note is a Rust comment, not a `#` line in the unit,
-+/// because any change to the unit text rewrites every deployed unit on its
-+/// next update.
- #[cfg(target_os = "linux")]
- pub(crate) fn generate_user_service_file_with_memory_max(
-     binary_path: &Path,
-@@ -1760,6 +1769,10 @@ WantedBy=default.target
- }
+@@ -288,9 +288,13 @@ timeout to detect it. This is a known limitation (#3545).
+ ### WHEN implementing DoS protection
  
- /// The system unit with `MemoryMax={memory_max}`.
-+///
-+/// `Restart=always` relies on the default `RestartMode=normal`, as for the
-+/// user unit: see the note on [`generate_user_service_file_with_memory_max`]
-+/// (#6700).
- #[cfg(target_os = "linux")]
- pub(crate) fn generate_system_service_file_with_memory_max(
-     binary_path: &Path,
-```
-
-**File**: `crates/core/src/bin/commands/update.rs` (modified, +70/-0)
-```diff
-@@ -606,6 +606,31 @@ impl UpdateCommand {
-                     // Not a probation crash (clean/voluntary stop, no probation,
-                     // or a stale marker): fall through to the normal update flow.
-                 }
-+                rollback::PostStopOutcome::NotChargedToProbation {
-+                    stopped_version,
-+                    probation_version,
-+                } => {
-+                    // #6700: the stopped process is attributed to a version
-+                    // an install replaced while it ran, so its crash says
-+                    // nothing about the version on probation. Said on stderr
-+                    // so the journal shows why the count was left alone.
-+                    stderr_line!(
-+                        "Freenet: the node that stopped (status {status}) is recorded as \
-+                         {stopped_version}, started before {probation_version} was installed; not \
-+                         counting this stop against {probation_version}'s post-update probation."
-+                    );
-+                    tracing::warn!(
-+                        stopped_version = %stopped_version,
-+                        probation_version = %probation_version,
-+                        node_stop_status = %status,
-+                        "Crash of a replaced process not charged to probation (#6700)"
-+                    );
-+                    // Exit exactly as after a recorded crash: no update check
-+                    // and no install. Only the count differs from before
-+                    // #6700; what this run DOES is unchanged, so a release
-+                    // that has not run yet is never replaced from here.
-+                    std::process::exit(EXIT_CODE_ALREADY_UP_TO_DATE);
-+                }
-                 rollback::PostStopOutcome::CrashRecorded { crash_count } => {
-                     // Critical brick-safety signal: emit on stderr even under
-                     // --quiet (the supervisor routes it to the journal/log).
-@@ -6148,6 +6173,51 @@ done
-         }
-     }
- 
-+    /// #6700: a crash not charged to probation must leave the post-stop run
-+    /// doing exactly what it did for that crash before #6700 (exit "already up
-+    /// to date" after a recorded crash), never fall through to the update
-+    /// flow, which could install over a release that has not run yet. The
-+    /// region is bounded by the arm's own pattern and the next arm's, and the
-+    /// exit must be at statement position on a code line.
-+    #[test]
-+    fn a_crash_not_charged_to_probation_exits_without_updating() {
-+        let src = include_str!("update.rs").replace("\r\n", "\n");
-+        let production = src
-+            .split_once(concat!("#[cfg(test)]\n", "mod tests {"))
-+            .expect("test module")
-+            .0;
-+        let code: String = production
-+            .lines()
-+            .filter(|l| !l.trim_start().starts_with("//"))
-+            .collect::<Vec<_>>()
-+            .join("\n");
-+        let start = code
-+            .find("rollback::PostStopOutcome::NotChargedToProbation {")
-+            .expect("the NotChargedToProbation arm");
-+        assert_eq!(
-+            code.matches("rollback::PostStopOutcome::NotChargedToProbation {")
-+                .count(),
-+            1,
-+            "one arm only"
-+        );
-+        let rest = &code[start..];
-+        let end = rest
-+            .find("rollback::PostStopOutcome::CrashRecorded {")
-+            .expect("the CrashRecorded arm follows");
-+        let arm = &rest[..end];
-+        assert!(
-+            arm.lines()
-+                .any(|l| l.trim() == "std::process::exit(EXIT_CODE_ALREADY_UP_TO_DATE);"),
-+            "the arm must exit as after a recorded crash:\n{arm}"
-+        );
-+        for forbidden in [".await", "probe_latest_tag", "replace_binary", "download"] {
-+            assert!(
-+                !arm.contains(forbidden),
-+                "the arm must not reach `{forbidden}`"
-+            );
-+        }
-+    }
-+
-     /// #6664: the opt-out check sits after the crash-loop rollback (which is
-     /// not an update and must still run) and before the first GitHub request.
-     #[test]
-```
-
-**File**: `crates/core/src/bin/freenet.rs` (modified, +28/-0)
-```diff
-@@ -2387,6 +2387,13 @@ fn freenet_main() -> anyhow::Result<()> {
-             rt.block_on(commands::secrets_cmd::run(cfg))
-         }
-         Some(Command::Network { mut config }) => {
-+            // #6700: record this process's version for the post-stop `freenet
-+            // update` of the same systemd unit run, which is the binary ON DISK
-+            // and so not this one once an install replaces it. Written first,
-+            // before anything that can fail, so the record exists for as much
-+            // of this process's life as possible. A no-op unless systemd
-+            // started this process directly (see `should_record_running_node`).
-+            commands::rollback::record_running_node(build_info::VERSION);
-             config.mode = Some(OperationMode::Network);
-             // `--disable-auto-update` placed BEFORE the subcommand lands in the
-             // top-level `cli.config`, which this arm otherwise discards. Merge it
-@@ -3531,6 +3538,27 @@ mod tests {
-         }
-     }
- 
-+    /// #6700: the `network` arm, the one the systemd units start, records the
-+    /// running version for its post-stop run, as its first statement. Without the call the post-stop
-+    /// run never knows the stopped process's version, so a crash of a process
-+    /// an install replaced is charged to the new version again. Line comments
-+    /// are stripped first, so a commented-out call does not satisfy this.
-+    #[test]
-+    fn the_network_arm_records_the_running_version_for_the_post_stop_run() {
-+        let src = strip_line_comments(include_str!("freenet.rs"));
-+        let prod = production_region(&src);
-+        let arm = braced_block(prod, "Some(Command::Network { mut config }) => {");
-+        // The FIRST statement, not merely present: everything before it is time
-+        // this process can crash without a record, and a crash then is counted
-+        // against whatever version is installed.
-+        assert!(
-+            squeeze(arm).starts_with(&squeeze(
-+                "commands::rollback::record_running_node(build_info::VERSION);"
-+            )),
-+            "record_running_node must be the first statement of the `network` arm (#6700)"
-+        );
-+    }
-+
-     /// The subcommand's own value wins; the top-level one only fills a gap.
-     #[test]
-     fn subcommand_ws_api_address_beats_the_pre_subcommand_one() {
-```
-
----
-
-### Incident Patch 2: `a8acbd80` (2026-12-09)
-**Commit Message**: fix: keep a probation marker installed after the committing process started (#6740)
-
-**File**: `crates/core/src/bin/commands/rollback.rs` (modified, +250/-15)
-```diff
-@@ -88,7 +88,9 @@
- //!    #5244); the marker then stays armed, nothing retries within the process,
- //!    and [`commit_announcement`] says so rather than reporting a disarm that
- //!    did not happen. A marker naming a DIFFERENT version is also removed here,
--//!    and that removal can fail the same way — but it is a materially different
-+//!    unless it was installed at or after this process started (#6739): that
-+//!    marker protects the binary that replaced this one and is left for it.
-+//!    The removal can fail the same way — but it is a materially different
- //!    situation (that marker could never have rolled this node back, see step
- //!    3), so the two failures are distinct outcomes with distinct wording.
- //! 3. **Detect + revert**: a crash during probation increments the marker's
-@@ -887,17 +889,38 @@ pub(crate) fn commit_announcement(
-              which will also block capturing a rollback target for the next update. Check its \
-              permissions and free space."
-         )),
-+        // Not silent: the commit timer otherwise announces every outcome that
-+        // touches the marker, and an operator reading the journal after a
-+        // manual update should see why this one did not.
-+        CommitOutcome::KeptForLaterInstall { marker_version } => Some(format!(
-+            "Freenet {current_version}: left the post-update probation marker for \
-+             {marker_version} in place; it was installed after this process started, so it \
-+             protects the binary that replaced this one (#6739)."
-+        )),
-         CommitOutcome::Nothing => None,
-     }
- }
- 
- /// Clear probation if the running version matches the marker (it has proven
- /// healthy). A marker for a DIFFERENT version is stale (e.g. an external install
--/// replaced the binary, or two binaries share a `$HOME`) and is also removed.
-+/// replaced the binary, or two binaries share a `$HOME`) and is also removed,
-+/// unless it was written after this process started (#6739): then this process
-+/// is the one an install replaced, and the marker protects the new binary.
-+///
-+/// Committing and clearing a stale marker both DISARM rollback for the marker's
-+/// version, so both are announced on stderr as well as through `tracing` — see
-+/// [`commit_announcement`] for why stderr specifically. Keeping a later install's
-+/// marker disarms nothing and is announced so the operator is not left guessing.
- ///
--/// Both outcomes DISARM rollback for the marker's version, so both are announced
--/// on stderr as well as through `tracing` — see [`commit_announcement`] for why
--/// stderr specifically.
-+/// The #6739 keep only helps when the process making the decision has this
-+/// fix: an older release still running when a fixed release is installed
-+/// clears the new marker as before, so the fix protects upgrades FROM a release
-+/// that contains it, as the #6700 record does.
-+///
-+/// The start time is this process's own ([`note_process_start`]), not the #6700
-+/// `running_node.json` record's: that record is written only under systemd and
-+/// is consumed or overwritten by other starts, while this decision is needed on
-+/// every platform and concerns only this process.
- ///
- /// Reached only from the node's commit timer, so "survived the window ⇒
- /// committed" holds for a process that actually ran the network. A node parked
-@@ -908,6 +931,14 @@ pub(crate) fn commit_announcement(
- /// evidence the mechanism does not have.
- pub fn commit_probation(current_version: &str) {
-     if let Some(dir) = state_dir() {
-+        commit_probation_in(dir.as_path(), current_version);
-+    }
-+}
-+
-+/// [`commit_probation`] for a given state directory, with this process's
-+/// recorded start time. Split out so a test can drive the real wiring.
-+fn commit_probation_in(dir: &Path, current_version: &str) {
-+    {
-         // Ordering: transition, then log, then announce. The stderr write goes
-         // LAST because it is the only step that can fail or block.
-         //
-@@ -926,7 +957,7 @@ pub fn commit_probation(current_version: &str) {
-         // The message is built up front because the `match` below consumes
-         // `outcome`; building a string cannot fail, so doing it early costs
-         // nothing.
--        let outcome = commit_probation_at(dir.as_path(), current_version);
-+        let outcome = commit_probation_at(dir, current_version, process_started_at_unix());
-         let announcement = commit_announcement(&outcome, current_version);
-         match outcome {
-             CommitOutcome::Committed => tracing::info!(
-@@ -961,6 +992,12 @@ pub fn commit_probation(current_version: &str) {
-                 "A stale probation marker for another version could not be removed; rollback is \
-                  not armed for the running version, but the state directory is not writable."
-             ),
-+            CommitOutcome::KeptForLaterInstall { marker_version } => tracing::info!(
-+                running = current_vers
-```
-
-**File**: `crates/core/src/bin/freenet.rs` (modified, +20/-0)
-```diff
-@@ -2304,6 +2304,10 @@ fn quic_ignore_crash_breaker_from(matches: &clap::ArgMatches) -> Option<bool> {
- }
- 
- fn freenet_main() -> anyhow::Result<()> {
-+    // #6739: first, so an install that lands while this process runs is always
-+    // dated after it; the probation commit uses this to tell a marker that
-+    // protects the binary that replaced this process from a stale one.
-+    commands::rollback::note_process_start();
-     // Parsed in two steps so the node arms can see where a value came from
-     // (`quic_ignore_crash_breaker_from`); errors exit as `Cli::parse` does.
-     // Decided before parsing, which would reject arguments macOS adds (#6093).
-@@ -3559,6 +3563,22 @@ mod tests {
-         );
-     }
- 
-+    /// #6739: `freenet_main` records the process start time as its FIRST
-+    /// statement. Recorded later, an install landing in between would be dated
-+    /// before this process and its marker discarded as stale again. Line
-+    /// comments are stripped first, so a commented-out call does not satisfy
-+    /// this.
-+    #[test]
-+    fn freenet_main_records_the_process_start_first() {
-+        let src = strip_line_comments(include_str!("freenet.rs"));
-+        let prod = production_region(&src);
-+        let body = braced_block(prod, "fn freenet_main() -> anyhow::Result<()> {");
-+        assert!(
-+            squeeze(body).starts_with(&squeeze("commands::rollback::note_process_start();")),
-+            "note_process_start must be the first statement of freenet_main (#6739)"
-+        );
-+    }
-+
-     /// The subcommand's own value wins; the top-level one only fills a gap.
-     #[test]
-     fn subcommand_ws_api_address_beats_the_pre_subcommand_one() {
-```
-
----
-
-### Incident Patch 3: `92ffe4be` (2026-12-09)
-**Commit Message**: fix(connect): accept joiner at first hop after repeated Rejected replies (#6738)
-
-**File**: `.claude/rules/ring.md` (modified, +43/-18)
-```diff
-@@ -795,24 +795,49 @@ WHY:   the connection lands wherever the request passed through, so the
-        joiner's gap-targeted desired_location is ignored.
- See: RelayState::handle_request in operations/connect.rs
- 
--EXCEPTION (#6247): a joiner no acceptor can reach. The FIRST hop (the joiner
--is its upstream and it holds a transport at the joiner's address) takes the
--joiner itself, away from the target, once the joiner has
--UNREACHABLE_JOINER_MIN_REPORTS (3) failed-acceptor reports within 10 minutes,
--counted across the joiner's transactions and only for ConnectFailed reports
--naming an acceptor whose answer this relay passed upstream, one report per
--answer (RelayedAcceptors, RelayState::accept_unreachable_joiner). Any node
--can be a first hop; on a gateway it is the common case. Not counted for a
--joiner that is already this node's ring peer. Without it, a joiner behind a NAT
--that drops every peer's hole punch ends with zero ring connections while its
--gateway has room. Admission is ConnectionManager::
--should_accept_unreachable_joiner: no topology filter, but at most 3/4 of
--max_connections (open + pending), 2 per source (IPv4 address or IPv6 /48;
--loopback exempt), max_connections/10 admissions per 10 minutes, blocklist.
--Do not raise the report threshold without evidence that stranded joiners
--produce more reports (the observed case produced about 5 before its gateway
--dropped it), and do not widen this to non-first hops: most joiners fail some
--punches and still connect elsewhere, which the rate and fill bounds absorb.
-+EXCEPTION (#6247, #6735): a joiner no acceptor can reach or whose downstream
-+relays are all full. The FIRST hop (the joiner is its upstream and it holds a
-+transport at the joiner's address) takes the joiner itself, away from the
-+target, once the joiner has UNREACHABLE_JOINER_MIN_REPORTS (3) failure reports
-+within 10 minutes, counted across the joiner's transactions:
-+  - #6247 (`ConnectFailed`): only for ConnectFailed reports naming an acceptor
-+    whose answer this relay passed upstream, one report per answer
-+    (RelayedAcceptors, RelayState::accept_unreachable_joiner).
-+  - #6735 (`Rejected`): at most one report per failed transaction (when all
-+    retry hops and normal terminus acceptance are exhausted, right before
-+    sending Rejected upstream), only when at least one real (non-synthetic)
-+    downstream Rejected arrived, no Response was already relayed in that
-+    transaction, the request arrived with non-degenerate routing budgets
-+    (`ttl >= max_ttl.min(MIN_REJECTED_FALLBACK_TTL)` where
-+    `MIN_REJECTED_FALLBACK_TTL = 5` and `ttl >= 2`, plus
-+    `uphill_budget >= MIN_REJECTED_FALLBACK_UPHILL_BUDGET` = 4), and its
-+    incoming `visited` bloom filter was sparse
-+    (`<= MAX_REJECTED_FALLBACK_VISITED_BITS`, 40 bits: `own` + `gateway` + up
-+    to ~8 failed dials; this excludes both crafted dense filters and
-+    well-connected peers with `>= 10` connections in `initial_join_procedure`).
-+    Note: peers with 1..8 connections still in `initial_join_procedure` below
-+    `min_connections` can still reach an unconnected gateway with a sparse
-+    filter and cannot be distinguished from 0-connection joiners without an
-+    untrusted wire claim.
-+Any node can be a first hop; on a gateway it is the common case. Not counted
-+for a joiner that is already this node's ring peer (`location_for_peer` skips
-+maintenance `acquire_new` / `LatticeProbe` CONNECTs). Both paths share one
-+report table (1024 entries max, evicting the oldest entry of the largest
-+non-loopback source first with deterministic oldest-timestamp tie-breaking so
-+one port-cycling IP cannot evict honest reports) and one admission gate
-+(`ConnectionManager::should_accept_first_hop_fallback`, with per-cause counters
-+and logs): no topology filter, at most 3/4 of max_connections (open + pending),
-+at most 2 per source (IPv4 address or IPv6 /48; loopback exempt) both
-+live+pending AND admitted per 10-minute window (so one host cycling disconnects
-+cannot exhaust the global rate cap, and a real non-loopback CGNAT burst admits
-+at most 2 peers per IPv4 via this path), at most max_connections/10 total
-+admissions per 10 minutes (with `RepeatedRejected` capped at `(rate_cap / 2).max(1)`
-+so saturation traffic cannot starve `#6247` strict-NAT joiners), and operator
-+blocklist. Do not raise the report threshold without evidence that stranded
-+joiners produce more reports (the observed #6247 case produced about 5 before
-+its gateway dropped it), and do not widen this to non-first hops: most joiners
-+fail some punches or rejections and still connect elsewhere, which the rate
-+and fill bounds absorb.
+ ```
+-Intro packet rate limiting:
+-  → 1 second minimum between decryption attempts per IP
++Gateway intros from unknown addresses:
++  → No per-IP limit: the global decrypt bucket and group demotion bound
++    the X25519 work (see "WHEN establishing connections")
+   → Why: X25519 operations are expensive
++1 second minimum between decryption attempts per IP:port:
++  → Only for restart intros on an established session and for intros
++    from an address recently refused for its version
+   → Cleanup: Expire entries every 60 seconds
  ```
  
- ## Common Patterns
 ```
 
-**File**: `crates/core/src/node/testing_impl.rs` (modified, +28/-0)
+**File**: `.config/nextest.toml` (modified, +1/-2)
 ```diff
-@@ -1718,6 +1718,9 @@ pub struct SimNetwork {
-     max_connections: usize,
-     min_connections: usize,
-     start_backoff: Duration,
-+    /// Per-node virtual-time start delays for `run_controlled_simulation`,
-+    /// allowing late-joiner scenarios where early peers form a ring first.
-+    node_start_delays: HashMap<NodeLabel, Duration>,
-     /// Master seed for deterministic RNG - used to derive per-peer seeds
-     seed: u64,
-     /// VirtualTime for deterministic simulation - always enabled
-@@ -2053,6 +2056,7 @@ impl SimNetwork {
-             max_connections,
-             min_connections,
-             start_backoff: Duration::from_millis(1),
-+            node_start_delays: HashMap::new(),
-             seed,
-             virtual_time,
-             running_nodes: HashMap::new(),
-@@ -3115,6 +3119,14 @@ impl SimNetwork {
-         self.start_backoff = value;
-     }
+@@ -242,8 +242,7 @@ slow-timeout = { period = "180s", terminate-after = 2 }
+ retries = 0
  
-+    /// Make a specific node in `run_controlled_simulation` wait `delay` of
-+    /// virtual time before starting, so it joins after earlier nodes have
-+    /// already formed (or saturated) the ring.
-+    pub fn with_node_start_delay(&mut self, label: NodeLabel, delay: Duration) -> &mut Self {
-+        self.node_start_delays.insert(label, delay);
-+        self
-+    }
-+
-     /// Enables the chaos driver which periodically crashes and restarts nodes.
-     pub fn with_churn(&mut self, config: ChurnConfig) -> &mut Self {
-         self.churn_config = Some(config);
-@@ -6497,6 +6509,11 @@ impl SimNetwork {
-             let shared_storage = Arc::new(Mutex::new(Some(shared_storage)));
-             let contract_stores = contract_stores.clone();
-             let label_for_closure = label.clone();
-+            let start_delay = self
-+                .node_start_delays
-+                .get(&label)
-+                .copied()
-+                .unwrap_or(Duration::ZERO);
- 
-             sim.host(host_name, move || {
-                 let node = node.clone();
-@@ -6507,6 +6524,9 @@ impl SimNetwork {
-                 let label = label_for_closure.clone();
- 
-                 async move {
-+                    if !start_delay.is_zero() {
-+                        tokio::time::sleep(start_delay).await;
-+                    }
-                     let node = node
-                         .lock()
-                         .unwrap()
-@@ -6594,6 +6614,11 @@ impl SimNetwork {
-             let shared_storage = Arc::new(Mutex::new(Some(shared_storage)));
-             let contract_stores = contract_stores.clone();
-             let label_for_closure = label.clone();
-+            let start_delay = self
-+                .node_start_delays
-+                .get(&label)
-+                .copied()
-+                .unwrap_or(Duration::ZERO);
- 
-             sim.host(host_name, move || {
-                 let node = node.clone();
-@@ -6604,6 +6629,9 @@ impl SimNetwork {
-                 let label = label_for_closure.clone();
- 
-                 async move {
-+                    if !start_delay.is_zero() {
-+                        tokio::time::sleep(start_delay).await;
-+                    }
-                     let node = node
-                         .lock()
-                         .unwrap()
+ # Saturation on UDP gateway joins (#6492, connection_lifecycle tests): five
+-# seeds in one test, because its premise is over the set (at least two seeds
+-# must take longer than 75 s). Turmoil simulations on fixed seeds, so deterministic:
++# seeds in one test. Turmoil simulations on fixed seeds, so deterministic:
+ # retries = 0. It is a lib test, so in CI it runs only in the Unit & Integration
+ # job, built with that job's features; the `simulation_tests,testing` build's
+ # timings do not apply. Measured on nova in the CI unit build: 98 to 120 s alone
 ```
 
-**File**: `crates/core/src/operations/connect.rs` (modified, +104/-37)
+**File**: `crates/core/src/node/network_bridge/handshake.rs` (modified, +1/-2)
 ```diff
-@@ -162,7 +162,8 @@ use crate::node::OpManager;
- use crate::node::network_status::StartupRoundOutcome;
- use crate::operations::OpError;
- use crate::ring::{
--    KnownPeerKeyLocation, PeerAddr, PeerKeyLocation, UNREACHABLE_JOINER_MIN_REPORTS,
-+    FirstHopFallbackCause, KnownPeerKeyLocation, PeerAddr, PeerKeyLocation,
-+    UNREACHABLE_JOINER_MIN_REPORTS,
- };
- use crate::router::{EstimatorType, IsotonicEstimator, IsotonicEvent};
- use crate::transport::TransportKeypair;
-@@ -580,17 +581,23 @@ pub(crate) trait RelayContext {
-     /// address must be known before acceptance decisions can be made.
-     fn should_accept(&self, joiner: &KnownPeerKeyLocation) -> bool;
- 
--    /// Whether to accept a joiner this node reaches directly but whose
--    /// acceptors could not reach it (#6247,
--    /// [`RelayState::accept_unreachable_joiner`]). Skips the topology filter
-+    /// Cause-tagged first-hop fallback admission check for a joiner this node
-+    /// reaches directly after repeated failed-acceptor reports
-+    /// (`ConnectFailed`, #6247) or downstream rejections (`Rejected`, #6735)
-+    /// ([`RelayState::accept_unreachable_joiner`] /
-+    /// [`RelayState::accept_rejected_joiner`]). Skips the topology filter
-     /// of [`Self::should_accept`] and keeps its hard limits; see
--    /// `ConnectionManager::should_accept_unreachable_joiner`.
--    fn should_accept_unreachable_joiner(&self, joiner: &KnownPeerKeyLocation) -> bool;
-+    /// `ConnectionManager::should_accept_first_hop_fallback`.
-+    fn should_accept_first_hop_fallback(
-+        &self,
-+        joiner: &KnownPeerKeyLocation,
-+        cause: FirstHopFallbackCause,
-+    ) -> bool;
- 
--    /// Records a failed-acceptor report for the joiner at `joiner_addr` and
--    /// returns its reports in the current window, kept across the joiner's
--    /// transactions (#6247); see
--    /// `ConnectionManager::record_unreachable_joiner_report`.
-+    /// Records a first-hop fallback failure report (`ConnectFailed` or
-+    /// `Rejected`) for the joiner at `joiner_addr` and returns its reports in
-+    /// the current window, kept across the joiner's transactions (#6247,
-+    /// #6735); see `ConnectionManager::record_unreachable_joiner_report`.
-     fn record_unreachable_joiner_report(&self, joiner_addr: SocketAddr) -> u32;
- 
-     /// Choose the next hop for the request, avoiding peers already visited
-@@ -1096,34 +1103,64 @@ impl RelayState {
-         self.reject_retries = self.reject_retries.saturating_add(1);
-     }
- 
--    /// The first hop's fallback for a joiner no acceptor can reach (#6247).
-+    /// The first hop's fallback for a joiner that cannot reach an acceptor
-+    /// (#6247) or whose downstream relays repeatedly reject it (#6735).
-     ///
-     /// A first hop that is not the CONNECT's terminus (a gateway, usually,
-     /// for a joiner targeting a location away from it) forwards the request
--    /// and re-routes it after each `ConnectFailed`, and never accepts the
--    /// joiner itself. A joiner behind a NAT that drops every peer's hole punch
--    /// then ends with no ring connection, although this node, which it
--    /// reaches directly, may have room. So each `ConnectFailed` this node
--    /// receives for an acceptor whose answer it relayed to the joiner
--    /// (`backed`) is recorded against the joiner, across its transactions; once
--    /// the joiner has `UNREACHABLE_JOINER_MIN_REPORTS` reports in the window,
--    /// this node accepts it itself if
--    /// [`RelayContext::should_accept_unreachable_joiner`] admits it.
-+    /// and re-routes it after each `ConnectFailed` or `Rejected`, and never
-+    /// accepts the joiner itself. A joiner behind a NAT that drops every
-+    /// peer's hole punch, or a late joiner arriving into a saturated ring
-+    /// where every relay is full, then ends with no ring connection even
-+    /// though this node, which it reaches directly, has room. So each backed
-+    /// failure (`ConnectFailed` for an acceptor whose answer this relay passed
-+    /// upstream, or a failed transaction that saw a real downstream `Rejected`
-+    /// with non-degenerate routing budgets and no relayed `Response`) is
-+    /// recorded against the joiner across its transactions; once the joiner
-+    /// has `UNREACHABLE_JOINER_MIN_REPORTS` reports in the window, this node
-+    /// accepts it itself if [`RelayContext::should_accept_first_hop_fallback`]
-+    /// admits it.
-     ///
--    /// `backed` is the caller's proof that a real acceptor answered: the joiner
--    /// sends `ConnectFailed` itself, so a report this node did not relay an
--    /// answer for is not counted, and one relayed answer backs one report.
-+    /// `backed` is the caller's proof that the failure came from a real
-+    /// downstream interaction: on `ConnectFailed`, a relayed acceptor answer
-+    /// backs one report; on `Rejected`, a real (non-synthetic) downstream
-+    /// `Rejected` with `initial_ttl >= max_ttl.min(MIN_REJECTED_FALLBACK_TTL)`
-+    /// (and `>= 2`), `
-```
-
-**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +1517/-10)
-```diff
-@@ -1870,6 +1870,38 @@ async fn dispatch_relay_forward(
-     }
+@@ -289,8 +289,7 @@ struct ExpectedInbound {
  }
  
-+/// Minimum clamped initial `ttl` required for a first-hop `Rejected` fallback
-+/// report (#6735).
-+///
-+/// `RelayState::forward_to_peer` decrements `state.request.ttl` by 1 on every
-+/// forward including retries, and downstream uphill routing requires `ttl >= 2`.
-+/// Requiring `initial_ttl >= max_ttl.min(MIN_REJECTED_FALLBACK_TTL)` (and `>= 2`)
-+/// ensures even the first hop's second retry (`ttl - 3`) hands hop 2 `ttl >= 2`
-+/// on standard rings (`max_hops_to_live = 7..=10`), while still working on
-+/// smaller configured test rings.
-+pub(crate) const MIN_REJECTED_FALLBACK_TTL: u8 = 5;
-+
-+/// Minimum clamped initial `uphill_budget` required for a first-hop `Rejected`
-+/// fallback report (#6735). Honest joiners always originate with
-+/// `DEFAULT_UPHILL_BUDGET` (8); requiring at least half prevents crippled
-+/// requests from forcing downstream `UphillBudgetExhausted` on an unsaturated ring.
-+pub(crate) const MIN_REJECTED_FALLBACK_UPHILL_BUDGET: u8 = DEFAULT_UPHILL_BUDGET / 2;
-+
-+/// Maximum incoming `VisitedPeers` bloom-filter set bits allowed for a
-+/// first-hop `Rejected` fallback report (#6735).
-+///
-+/// Each marked address sets up to 4 bits (`NUM_HASHES = 4` in a 512-bit
-+/// bloom). A freshly bootstrapping joiner with zero ring connections marks
-+/// its own address (if known), its target gateway, and any recently failed
-+/// dials (e.g., stale cached peers on restart plus a few failed punches; up to
-+/// ~10 addresses = `<= 40` bits). Excluding denser incoming filters prevents
-+/// both (a) already-connected peers with `>= 10` connections in
-+/// `initial_join_procedure` from burning gateway fallback capacity on routine
-+/// `Rejected` replies, and (b) crafted near-saturated bloom filters from
-+/// forcing `NoUphillPeers` rejections on an unsaturated ring (measured
-+/// false-positive rate in `visited_peers.rs` is ~1 in 8,400 at 10 peers).
-+pub(crate) const MAX_REJECTED_FALLBACK_VISITED_BITS: u32 = 40;
-+
- async fn drive_relay_connect(
-     op_manager: &Arc<OpManager>,
-     incoming_tx: Transaction,
-@@ -1908,6 +1940,18 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
-         .max(1)
-         .min(u8::MAX as usize) as u8;
-     request.ttl = request.ttl.min(max_ttl);
-+    // Snapshot the clamped initial budgets and incoming visited-filter density
-+    // before forwarding mutates `state.request`, so the first-hop `Rejected`
-+    // fallback (#6735) ignores requests crippled to force an immediate
-+    // downstream rejection (hop 2 needs `ttl >= 2` to route uphill even after
-+    // first-hop retries, so hop 1 requires `ttl >= max_ttl.min(MIN_REJECTED_FALLBACK_TTL)`
-+    // and `>= 2`, plus `uphill_budget >= MIN_REJECTED_FALLBACK_UPHILL_BUDGET`),
-+    // or requests carrying a dense `visited` bloom filter (either a
-+    // well-connected peer in `initial_join_procedure` or a crafted filter).
-+    let initial_ttl = request.ttl;
-+    let min_rejected_ttl = max_ttl.min(MIN_REJECTED_FALLBACK_TTL);
-+    let initial_uphill_budget = request.uphill_budget;
-+    let initial_visited_bits = request.visited.set_bits();
- 
-     let mut state = RelayState {
-         upstream_addr,
-@@ -1926,6 +1970,15 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
-     // backs one failed-acceptor report naming that acceptor (#6247,
-     // `RelayState::accept_unreachable_joiner`).
-     let mut relayed_acceptors = super::RelayedAcceptors::default();
-+    // Whether this transaction already relayed any `Response` upstream (unlike
-+    // `state.response_forwarded`, never cleared on `ConnectFailed`). Stops a
-+    // transaction governed by `ConnectFailed` from also counting a subsequent
-+    // re-route `Rejected` (#6735).
-+    let mut relayed_any_response = false;
-+    // Whether at least one real (non-synthetic) downstream `Rejected` arrived
-+    // in this transaction (#6735). Unsent forwards and pre-response downstream
-+    // disconnects feed synthetic retries and never back the first-hop fallback.
-+    let mut saw_downstream_rejected = false;
- 
-     // Snapshot the estimator so the driver works on a stable read; the
-     // `record_forward_outcome`-equivalent below writes back via the
-@@ -2238,6 +2291,7 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
-                 )
-                 .await?;
-                 state.response_forwarded = true;
-+                relayed_any_response = true;
-                 relayed_acceptors.relayed(relayed_acceptor);
-                 pre_forward_budget = None;
-                 active_connect_failed = None;
-@@ -2264,6 +2318,7 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
-                     }
-                 } else {
-                     pre_forward_budget = None;
-+                    saw_downstream_rejected = true;
-                 }
-                 let failed_peer = state.forwarded_to.take();
-                 s
-```
-
-**File**: `crates/core/src/operations/visited_peers.rs` (modified, +18/-1)
-```diff
-@@ -140,7 +140,7 @@ pub struct VisitedPeers {
- 
- impl std::fmt::Debug for VisitedPeers {
-     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
--        let set_bits = self.bits.iter().map(|b| b.count_ones()).sum::<u32>();
-+        let set_bits = self.set_bits();
-         f.debug_struct("VisitedPeers")
-             .field("set_bits", &set_bits)
-             .field("total_bits", &BLOOM_BITS)
-@@ -149,6 +149,23 @@ impl std::fmt::Debug for VisitedPeers {
- }
- 
- impl VisitedPeers {
-+    /// Number of set bits in this bloom filter (0..=512). Used by the first-hop
-+    /// `Rejected` fallback (#6735) to distinguish freshly bootstrapping joiners
-+    /// from already-connected peers or requests carrying a dense bloom filter.
-+    pub(crate) fn set_bits(&self) -> u32 {
-+        self.bits.iter().map(|b| b.count_ones()).sum()
-+    }
-+
-+    /// Test helper: construct a `VisitedPeers` with exactly `bit_count` bits
-+    /// set (clamped to `BLOOM_BITS`), for testing exact bloom-density boundaries.
-+    #[cfg(test)]
-+    pub(crate) fn with_exact_set_bits(tx: &Transaction, bit_count: usize) -> Self {
-+        let mut filter = Self::new(tx);
-+        for bit in 0..bit_count.min(BLOOM_BITS) {
-+            filter.bits[bit / 8] |= 1 << (bit % 8);
-+        }
-+        filter
-+    }
-     /// Creates a new empty bloom filter using the transaction ID as hash key.
-     ///
-     /// The transaction ID is used to derive hash keys, ensuring that:
-```
-
-**File**: `crates/core/src/ring.rs` (modified, +2/-2)
-```diff
-@@ -112,8 +112,8 @@ pub(crate) use connection_manager::{
- };
- // Address-scope classifier, shared with the CONNECT relay's scope rule (#6378).
- pub(crate) use connection_manager::is_non_global_observed_ip;
--// First-hop fallback threshold for a joiner no acceptor can reach (#6247).
--pub(crate) use connection_manager::UNREACHABLE_JOINER_MIN_REPORTS;
-+// First-hop fallback threshold and cause for stranded joiners (#6247, #6735).
-+pub(crate) use connection_manager::{FirstHopFallbackCause, UNREACHABLE_JOINER_MIN_REPORTS};
- // Nearest-neighbor ring lattice (successor+predecessor base edges).
- // `nn_lattice_active_for` is the full activation gate — the flag AND the
- // minimum-degree floor (`NN_LATTICE_MIN_MAX_CONNECTIONS`) — used by the
-```
-
-**File**: `crates/core/src/ring/connection_manager.rs` (modified, +491/-65)
-```diff
-@@ -1,8 +1,12 @@
- //! # Lock Ordering
- //!
--//! To prevent deadlocks, all `RwLock`-protected fields in [`ConnectionManager`] **must** be
-+//! To prevent deadlocks, nested locks in [`ConnectionManager`] **must** be
- //! acquired in the following order whenever multiple locks are held simultaneously:
- //!
-+//! 0. `unreachable_joiners` (`Mutex`, nested above `location_for_peer`,
-+//!    `connections_by_location`, and `pending_reservations` in
-+//!    `should_accept_first_hop_fallback`; never acquired while holding any of
-+//!    those locks)
- //! 1. `location_for_peer`
- //! 2. `connections_by_location`
- //! 3. `pending_reservations`
-@@ -106,48 +110,53 @@ const KLEINBERG_FILTER_MIN_CONNECTIONS: usize = 3;
- 
- /// The share of `max_connections`, as numerator over
- /// [`UNREACHABLE_JOINER_FILL_DENOMINATOR`], up to which a first hop admits a
--/// joiner that no acceptor could reach (#6247,
--/// [`ConnectionManager::should_accept_unreachable_joiner`]), counting open
-+/// stranded joiner (#6247 `ConnectFailed`, #6735 `Rejected`,
-+/// [`ConnectionManager::should_accept_first_hop_fallback`]), counting open
- /// connections and pending reservations. The rest stays for connections chosen
- /// by the topology filter. Three quarters, not a half: the gateway in #6247
- /// held about 100 of its 200 connections when it left the joiner stranded, so
- /// a half would have refused it.
- const UNREACHABLE_JOINER_FILL_NUMERATOR: usize = 3;
- const UNREACHABLE_JOINER_FILL_DENOMINATOR: usize = 4;
- 
--/// How many ring connections or pending reservations from one source (an IPv4
--/// address, or an IPv6 /48) a first hop may hold for the unreachable-joiner
--/// admission to still admit another joiner from that source (#6247). Users
--/// behind one carrier-grade NAT share an address, so the bound is above one,
--/// but one host cannot take more than this many slots by this path. IPv6 is
--/// grouped by /48, not by the /64 of the transient budget, because one
-+/// How many live ring connections or pending reservations from one source (an
-+/// IPv4 address, or an IPv6 /48) a first hop may hold, AND how many fallback
-+/// admissions that source may take within [`UNREACHABLE_JOINER_REPORT_WINDOW`],
-+/// for the first-hop fallback to still admit another joiner from that source
-+/// (#6247, #6735). Users behind one carrier-grade NAT share an address, so the
-+/// bound is above one, but one host cannot take more than this many slots or
-+/// burn more than this many rate-window admissions by cycling connections. IPv6
-+/// is grouped by /48, not by the /64 of the transient budget, because one
- /// subscriber is commonly delegated a /56 or a /48 and so holds hundreds of
- /// /64s; peer locations mask IPv6 to /48 for the same reason.
- const UNREACHABLE_JOINER_PER_SOURCE: usize = 2;
- 
--/// Failed-acceptor reports for one joiner, within
-+/// Failure reports (`ConnectFailed` under #6247, or failed downstream-rejected
-+/// transactions under #6735) for one joiner, within
- /// [`UNREACHABLE_JOINER_REPORT_WINDOW`], after which a first hop takes the
--/// joiner itself (#6247).
-+/// joiner itself.
+ /// Matches accepted connections to the connect operations that expect them,
+-/// by socket address. Node-side bookkeeping, distinct from the transport's
+-/// expected-IP set (`InboundExpectations`).
++/// by socket address. Node-side bookkeeping.
  ///
- /// Three, because a stranded joiner produces few reports. The 2026-12-07
- /// joiner's CONNECT went through its gateway about 5 times before the gateway
- /// dropped its transient connection, and the regression simulation's
- /// partitioned node sends 5 reports in 600 s; a threshold above that never
--/// fires for the case it exists for. Ordinary joiners also fail punches and some will reach
--/// three; what bounds the gateway's cost of admitting them is the fill
--/// ceiling, the per-source bound and the admission rate, not this count.
-+/// fires for the case it exists for. Ordinary joiners also see some punch
-+/// failures or rejections; what bounds the gateway's cost of admitting them is
-+/// the fill ceiling, the per-source bound and the admission rate, not this
-+/// count.
- pub(crate) const UNREACHABLE_JOINER_MIN_REPORTS: u32 = 3;
- 
--/// How long a first hop keeps a joiner's failed-acceptor reports
-+/// How long a first hop keeps a joiner's fallback failure reports
- /// ([`UNREACHABLE_JOINER_MIN_REPORTS`]) counted from its most recent report.
- const UNREACHABLE_JOINER_REPORT_WINDOW: Duration = Duration::from_secs(600);
- 
--/// How many joiners a first hop keeps reports for. At the bound the entry
--/// with the oldest last report is dropped, so a flood of addresses costs
--/// only reports, never memory or slots.
-+/// How many joiners a first hop keeps fallback failure reports for. At the
-+/// bound, expired entries are pruned first and then the oldest entry of the
-+/// largest non-loopback source is dropped, so one address cycling ports cannot
-+/// evict honest joiners' reports or grow memory past the cap.
- const UNREACHABLE_JOINER_MAX_TRACKED: usize = 1024;
- 
--/// How many joiners the unreachable-joiner admission may admit per
-+/// How many joiners the first-hop fallback may admit per
- /// [`UNREACHABLE_JOINER_REPORT_WINDOW`], as a divisor of `max_conn
+ /// Bounded by time: a registration older than [`EXPECTED_INBOUND_WINDOW`]
+ /// is swept on the next registration or match, and at the latest by the
 ```
 
-**File**: `crates/core/tests/simulation_integration.rs` (modified, +161/-0)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +17/-48)
 ```diff
-@@ -9661,6 +9661,167 @@ fn test_unreachable_joiner_gets_gateway_ring_connection() {
+@@ -31,10 +31,10 @@ use crate::ring::Location;
+ #[cfg(feature = "simulation_tests")]
+ use crate::ring::PeerKey;
+ use crate::transport::{
+-    CongestionControlConfig, InboundExpectations, ListenerExit, OutboundConnector,
+-    PeerConnectionApi, Socket, StreamId, StreamSendOutcome, TransportError, TransportHandle,
+-    TransportKeypair, TransportPublicKey, UdpTransportConfig, UdpTransportSocket,
+-    global_bandwidth::GlobalBandwidthManager, open_udp_transport,
++    CongestionControlConfig, ListenerExit, OutboundConnector, PeerConnectionApi, Socket, StreamId,
++    StreamSendOutcome, TransportError, TransportHandle, TransportKeypair, TransportPublicKey,
++    UdpTransportConfig, UdpTransportSocket, global_bandwidth::GlobalBandwidthManager,
++    open_udp_transport,
+ };
+ use crate::util::time_source::{DynTimeSource, InstantTimeSrc};
+ use crate::{
+@@ -1933,7 +1933,6 @@ impl P2pConnManager {
+         let TransportHandle {
+             connector,
+             acceptor,
+-            expected_inbound,
+             listener: mut listener_liveness,
+             quic_endpoint: transport_has_quic,
+             quic_availability,
+@@ -1955,7 +1954,7 @@ impl P2pConnManager {
+             "Network listener opened - ready to receive connections"
+         );
+ 
+-        let mut state = EventListenerState::new(expected_inbound);
++        let mut state = EventListenerState::new();
+         state.peer_backoff =
+             PeerConnectionBackoff::with_optional_base(op_manager.connect_backoff_base);
+ 
+@@ -3179,7 +3178,6 @@ impl P2pConnManager {
+                                 P2pConnManager::handle_expect_peer_connection(
+                                     addr,
+                                     peer_key,
+-                                    &state,
+                                     &handshake_cmd_sender,
+                                 );
+                             }
+@@ -3930,7 +3928,6 @@ async fn fail_awaiting_connection(
+ type BesideUdpRequester = (Transaction, Box<dyn ConnectResultSender>);
+ 
+ struct EventListenerState {
+-    expected_inbound: Arc<dyn InboundExpectations>,
+     pending_from_executor: HashSet<Transaction>,
+     /// Maps transactions to the set of clients waiting for their results.
+     /// Cleaned up via `TransactionTimedOut` and `TransactionCompleted` handlers.
+@@ -4046,9 +4043,8 @@ impl EventListenerState {
+         self.probe_only_links.clear();
+     }
+ 
+-    fn new(expected_inbound: Arc<dyn InboundExpectations>) -> Self {
++    fn new() -> Self {
+         Self {
+-            expected_inbound,
+             pending_from_executor: HashSet::new(),
+             tx_to_client: HashMap::new(),
+             client_waiting_transaction: Vec::new(),
+@@ -6844,12 +6840,10 @@ pub(crate) mod tests {
+     fn event_listener_state_drop_records_remaining_pending_op_removes() {
+         use crate::config::GlobalTestMetrics;
+         use crate::message::Transaction;
+-        use crate::transport::ExpectedInboundTracker;
+ 
+         let removes_before = GlobalTestMetrics::pending_op_removes();
+ 
+-        let mut state =
+-            super::EventListenerState::new(Arc::new(ExpectedInboundTracker::empty_for_test()));
++        let mut state = super::EventListenerState::new();
+         for _ in 0..3 {
+             let (callback, _rx) = mpsc::channel(1);
+             state
+@@ -6893,12 +6887,9 @@ pub(crate) mod tests {
+     #[test]
+     fn event_listener_state_drop_empty_records_nothing() {
+         use crate::config::GlobalTestMetrics;
+-        use crate::transport::ExpectedInboundTracker;
+ 
+         let removes_before = GlobalTestMetrics::pending_op_removes();
+-        drop(super::EventListenerState::new(Arc::new(
+-            ExpectedInboundTracker::empty_for_test(),
+-        )));
++        drop(super::EventListenerState::new());
+         assert_eq!(GlobalTestMetrics::pending_op_removes(), removes_before);
+     }
+ 
+@@ -8916,11 +8907,9 @@ pub(crate) mod tests {
+     #[tokio::test]
+     async fn connect_command_drop_fails_callbacks_without_backoff() {
+         use crate::dev_tool::Transaction;
+-        use crate::transport::ExpectedInboundTracker;
+         use std::net::{IpAddr, Ipv4Addr, SocketAddr};
+ 
+-        let mut state =
+-            super::EventListenerState::new(Arc::new(ExpectedInboundTracker::empty_for_test()));
++        let mut state = super::EventListenerState::new();
+         let peer_addr = SocketAddr::new(IpAddr::V4(Ipv4Addr::new(127, 0, 0, 1)), 45678);
+         let tx = Transaction::new::<crate::operations::connect::ConnectMsg>();
+ 
+@@ -9128,11 +9117,9 @@ pub(crate) mod tests {
+         use super::dispatch::{
+             install_pending_op_callback, record_request_target, waiter_for_message,
+         };
+-        use crate::transport::ExpectedInboundTracker;
+         use std::net::SocketAddr;
+ 
+-        let mut state =
+-            super::EventListenerState::new(Arc::new(ExpectedInboundTracker::empty_for_test()));
++        let mut state = super::EventListenerState::new();
+         let tx = crate::dev_tool::Tra
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +1/-6)
+```diff
+@@ -385,15 +385,14 @@ impl P2pConnManager {
+ 
+     /// `NodeEvent::ExpectPeerConnection`: a connect op expects a connection
+     /// from `addr` and is dialling it under `peer_key`. Registers the address
+-    /// with the transport and, with the key, with the handshake driver, so a
++    /// and the key with the handshake driver, so a
+     /// matched inbound connection is bound to the key the connect op dialled
+     /// and promoted under it. The match is by address only, so that binding is
+     /// a claim: it is held back while another connection holds the key, and
+     /// the connection is closed if the peer later names another key.
+     pub(super) fn handle_expect_peer_connection(
+         addr: SocketAddr,
+         peer_key: TransportPublicKey,
+-        state: &EventListenerState,
+         handshake_cmd_sender: &HandshakeCommandSender,
+     ) {
+         tracing::debug!(
+@@ -402,7 +401,6 @@ impl P2pConnManager {
+             phase = "connect",
+             "Expecting peer connection - registering with handshake handler"
+         );
+-        state.expected_inbound.expect_incoming(addr);
+         // Non-blocking (#4145): this runs on the event-loop task, so a
+         // `.send().await` that back-pressures on the handshake command channel
+         // (cap 128) would stall the loop. Dropping the ExpectInbound
+@@ -1354,7 +1352,6 @@ impl P2pConnManager {
+                 state
+                     .udp_beside_native
+                     .insert(peer_addr, vec![(tx, callback)]);
+-                state.expected_inbound.expect_incoming(peer_addr);
+                 let origin = dial_origin(origin, peer_addr, &self.gateways);
+                 if !handshake_commands.try_send(HandshakeCommand::Connect {
+                     peer: peer.clone(),
+@@ -1436,8 +1433,6 @@ impl P2pConnManager {
+                 // not this dial's.
+                 if transport.is_native() {
+                     state.native_pending.insert(peer_addr);
+-                } else {
+-                    state.expected_inbound.expect_incoming(peer_addr);
+                 }
+             }
+         }
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +22/-40)
+```diff
+@@ -12,7 +12,7 @@ use super::*;
+ use crate::message::Transaction;
+ use crate::operations::VisitedPeers;
+ use crate::operations::connect::ConnectRequest;
+-use crate::transport::{ExpectedInboundTracker, StreamId, TransportKeypair};
++use crate::transport::{StreamId, TransportKeypair};
+ use freenet_stdlib::prelude::ContractInstanceId;
+ 
+ /// A connection that never delivers anything and accepts every send.
+@@ -232,7 +232,7 @@ impl Harness {
+         Self {
+             token: NEXT_HARNESS.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
+             mgr,
+-            state: EventListenerState::new(Arc::new(ExpectedInboundTracker::empty_for_test())),
++            state: EventListenerState::new(),
+             handshake: HandshakeCommandSender::for_test(handshake_tx),
+             handshake_rx,
+             _conn_events_rx: conn_events_rx,
+@@ -1384,11 +1384,10 @@ impl DriverRig {
+ 
+     /// The connect op expects the peer, through the event loop's handler,
+     /// and the driver has processed the registration when this returns.
+-    async fn expect_peer(&self, h: &Harness) {
++    async fn expect_peer(&self) {
+         P2pConnManager::handle_expect_peer_connection(
+             self.peer_addr,
+             self.peer_key.clone(),
+-            &h.state,
+             &self.commands,
+         );
+         let (done, processed) = tokio::sync::oneshot::channel();
+@@ -1482,7 +1481,7 @@ async fn expected_inbound_matched_by_the_handshake_driver_gets_the_peer_key() {
+     let mut rig = DriverRig::new(&h).await;
+     h.watch(&[rig.peer_addr]);
+ 
+-    rig.expect_peer(&h).await;
++    rig.expect_peer().await;
+     let dial = rig.peer_dials();
+     assert_eq!(rig.handle_next_event(&mut h).await, "inbound");
+     assert!(dial.await.expect("dial task"), "the peer's dial completes");
+@@ -1552,7 +1551,7 @@ async fn expected_inbound_after_a_failed_dial_is_promoted_under_the_dialled_key(
+         .remove(&peer_addr)
+         .expect("the peer is on the mock network");
+ 
+-    rig.expect_peer(&h).await;
++    rig.expect_peer().await;
+     let mut result = rig.connect_peer(&mut h).await;
+     assert_eq!(rig.handle_next_event(&mut h).await, "outbound_failed");
+     assert!(
+@@ -1615,7 +1614,7 @@ async fn expected_inbound_after_the_window_is_not_bound_to_the_key() {
+     h.watch(&[rig.peer_addr]);
+     let peer_addr = rig.peer_addr;
+ 
+-    rig.expect_peer(&h).await;
++    rig.expect_peer().await;
+     clock.advance_time(
+         crate::node::network_bridge::handshake::EXPECTED_INBOUND_WINDOW + Duration::from_secs(1),
+     );
+@@ -1666,7 +1665,7 @@ async fn driver_matched_claim_held_by_a_dial_is_bound_when_the_dial_closes() {
+     h.watch(&[peer_addr]);
+ 
+     h.dial(dialled_at, &rig.peer_key).await;
+-    rig.expect_peer(&h).await;
++    rig.expect_peer().await;
+     let dial = rig.peer_dials();
+     assert_eq!(rig.handle_next_event(&mut h).await, "inbound");
+     assert!(dial.await.expect("dial task"), "the peer's dial completes");
+@@ -1698,7 +1697,7 @@ async fn inbound_after_a_successful_dial_is_unexpected() {
+ 
+     h.watch(&[peer_addr]);
+ 
+-    rig.expect_peer(&h).await;
++    rig.expect_peer().await;
+     let mut result = rig.connect_peer(&mut h).await;
+     assert_eq!(rig.handle_next_event(&mut h).await, "outbound_established");
+     assert!(matches!(result.try_recv(), Ok(Ok(_))), "the dial succeeded");
+@@ -2428,11 +2427,10 @@ impl RestartRig {
+ 
+     /// A connect op expects the remote's address under `key`; the driver has
+     /// processed the registration when this returns.
+-    async fn expect_remote(&self, h: &Harness, key: &TransportPublicKey) {
++    async fn expect_remote(&self, key: &TransportPublicKey) {
+         P2pConnManager::handle_expect_peer_connection(
+             self.remote_addr,
+             key.clone(),
+-            &h.state,
+             &self.commands,
+         );
+         let (done, processed) = tokio::sync::oneshot::channel();
+@@ -2512,7 +2510,7 @@ async fn restart_accept_with_a_live_expectation_binds_a_claim() {
+ 
+     rig.dial_remote(&mut h, &remote_key).await;
+     assert_eq!(bound_source(&h, remote_addr), Some(IdentitySource::Dialled));
+-    rig.expect_remote(&h, &remote_key).await;
++    rig.expect_remote(&remote_key).await;
+ 
+     let dial = rig.restart_remote(remote_keypair).await;
+     assert_eq!(
+@@ -2548,7 +2546,7 @@ async fn restart_accept_by_another_peer_is_closed_when_it_names_itself() {
+     h.watch(&[remote_addr]);
+ 
+     rig.dial_remote(&mut h, &first_key).await;
+-    rig.expect_remote(&h, &first_key).await;
++    rig.expect_remote(&first_key).await;
+ 
+     let other_keypair = TransportKeypair::new();
+     let other_key = other_keypair.public().clone();
+@@ -8471,7 +8469,7 @@ fn joiners_behind_one_address_recover_from_saturation(
+             let run = join_behind_one_address(name, seed, 24, 8, 10, unmarked, joined_within);
+             assert!(
+                 run.evicted > 0,
+-                "[{name} seed {seed}] the budget was never reached; the run would be vacuous"
++                "[{name}
+```
+
+**File**: `crates/core/src/tracing/telemetry.rs` (modified, +54/-0)
+```diff
+@@ -3365,6 +3365,34 @@ fn event_kind_to_json(kind: &EventKind) -> serde_json::Value {
+                 "inbound_queue_drops".into(),
+                 serde_json::json!(snapshot.inbound_queue_drops),
+             );
++            m.insert(
++                "gw_intro_bucket_drops".into(),
++                serde_json::json!(snapshot.gw_intro_bucket_drops),
++            );
++            m.insert(
++                "gw_intro_demotion_denials".into(),
++                serde_json::json!(snapshot.gw_intro_demotion_denials),
++            );
++            m.insert(
++                "gw_handshake_evictions".into(),
++                serde_json::json!(snapshot.gw_handshake_evictions),
++            );
++            m.insert(
++                "gw_ramp_window_full_refusals".into(),
++                serde_json::json!(snapshot.gw_ramp_window_full_refusals),
++            );
++            m.insert(
++                "gw_ramp_group_share_refusals".into(),
++                serde_json::json!(snapshot.gw_ramp_group_share_refusals),
++            );
++            m.insert(
++                "gw_ramp_refusals_after_decrypt".into(),
++                serde_json::json!(snapshot.gw_ramp_refusals_after_decrypt),
++            );
++            m.insert(
++                "gw_intro_no_session_key".into(),
++                serde_json::json!(snapshot.gw_intro_no_session_key),
++            );
+             m.insert(
+                 "upgrade_control_received".into(),
+                 serde_json::json!(snapshot.upgrade_control_received),
+@@ -9722,6 +9750,32 @@ mod tests {
+         }
+     }
+ 
++    /// The event-log JSON carries each gateway intro counter under its own
++    /// key (distinct values, so a swapped key is caught).
++    #[test]
++    fn transport_snapshot_json_carries_gateway_intro_counters() {
++        let snapshot = crate::transport::metrics::TransportSnapshot {
++            gw_intro_bucket_drops: 2,
++            gw_intro_demotion_denials: 3,
++            gw_handshake_evictions: 5,
++            gw_ramp_window_full_refusals: 7,
++            gw_ramp_group_share_refusals: 11,
++            gw_ramp_refusals_after_decrypt: 13,
++            gw_intro_no_session_key: 17,
++            ..Default::default()
++        };
++        let json = event_kind_to_json(&super::super::EventKind::TransportSnapshot(Box::new(
++            snapshot,
++        )));
++        assert_eq!(json["gw_intro_bucket_drops"], 2);
++        assert_eq!(json["gw_intro_demotion_denials"], 3);
++        assert_eq!(json["gw_handshake_evictions"], 5);
++        assert_eq!(json["gw_ramp_window_full_refusals"], 7);
++        assert_eq!(json["gw_ramp_group_share_refusals"], 11);
++        assert_eq!(json["gw_ramp_refusals_after_decrypt"], 13);
++        assert_eq!(json["gw_intro_no_session_key"], 17);
++    }
++
+     /// The event-log JSON carries the dropped-handshake-packet count.
+     #[test]
+     fn transport_snapshot_json_carries_handshake_unauthenticated_dropped() {
+```
+
+**File**: `crates/core/src/transport.rs` (modified, +3/-6)
+```diff
+@@ -389,14 +389,11 @@ pub(crate) use self::quic::{QuicAvailability, QuicAvailabilityWatch};
+ // read by `DisconnectReason::is_peer_silence` (#6637).
+ pub(crate) use self::boundary::QuicPathEnd;
+ pub(crate) use self::boundary::{
+-    CloseReason, GatewayQuicRestart, InboundAcceptor, InboundExpectations, InboundStreamRegistry,
+-    ListenerExit, NextConnection, ObservedSend, OutboundConnector, PeerConnectionApi,
+-    PendingConnection, ReceiptStamp, StreamDeliveryCallback, StreamProgressObserver,
+-    StreamSendOutcome,
++    CloseReason, GatewayQuicRestart, InboundAcceptor, InboundStreamRegistry, ListenerExit,
++    NextConnection, ObservedSend, OutboundConnector, PeerConnectionApi, PendingConnection,
++    ReceiptStamp, StreamDeliveryCallback, StreamProgressObserver, StreamSendOutcome,
+ };
+ pub use self::boundary::{IncomingChunks, IncomingStream, StreamIdentity};
+-#[cfg(test)]
+-pub(crate) use self::connection_handler::ExpectedInboundTracker;
+ pub use self::connection_handler::create_connection_handler;
+ pub(crate) use self::connection_handler::{UdpTransportConfig, open_udp_transport};
+ pub use self::crypto::{TransportKeypair, TransportPublicKey};
+```
+
+---
+
+### Incident Patch 2: `75418535` (2026-12-09)
+**Commit Message**: fix: refill the per-contract broadcast budget at 2% of the node's upload cap (#6628)
+
+**File**: `crates/core/src/node/network_bridge/broadcast_budget.rs` (modified, +380/-47)
+```diff
+@@ -47,11 +47,42 @@ use tokio::time::Instant;
+ use crate::transport::global_bandwidth::GlobalBandwidthManager;
+ use crate::util::time_source::DynTimeSource;
+ 
+-/// Default sustained per-contract broadcast ceiling: 4 KiB/s (~14.7 MB/h,
+-/// ~350 MB/day per contract per node). Offline simulation over 51,791 live
+-/// `(peer, contract)` series showed 0% throttling on active chat rooms while
+-/// pacing runaway multi-MB contracts that accounted for >60% of broadcast bytes.
+-pub(crate) const DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 4.0 * 1024.0;
++/// Share of the node's configured upload cap (#6375 / #6465) that one
++/// contract's sustained broadcast budget refills at (#6583). The rate is a
++/// quantity the node controls, never one the contract can raise: a contract
++/// choosing a larger state gets the same rate.
++///
++/// At the default 1 MB/s peer cap this is 20,000 B/s, so a relay that ends
++/// 50 MiB in debt (one maximum-size leg) is clear again in about 44 minutes,
++/// where the former flat 4 KiB/s took about 3.6 hours (#6592). The share
++/// binds for caps between about 200 KiB/s and 1.6 MB/s; below that the 4 KiB/s
++/// floor does, above it the 32 KiB/s ceiling. `NODE_CAP_SINGLE_CONTRACT_SHARE`
++/// binds between about 2.5 KiB/s and 20 KiB/s, and
++/// `MIN_CONTRACT_BUDGET_BYTES_PER_SEC` below that.
++///
++/// The bound is per contract, not per node: about 50 contracts paced at the
++/// same time can claim a default peer's whole uplink (about 250 at the former
++/// 4 KiB/s). The offline replay of live traffic behind this choice is in
++/// PR #6628 (which implemented #6583).
++pub(crate) const NODE_CAP_CONTRACT_RATE_SHARE: f64 = 0.02;
++
++/// Lower floor on the cap-derived rate: 4 KiB/s (~14.7 MB/h, ~350 MB/day per
++/// contract per node), the flat rate #5057 shipped with. It applies to caps
++/// below 200 KiB/s, except that `NODE_CAP_SINGLE_CONTRACT_SHARE` takes a cap
++/// below about 20 KiB/s under it (`total-bandwidth-limit` has no minimum).
++pub(crate) const CONTRACT_BUDGET_FLOOR_BYTES_PER_SEC: f64 = 4.0 * 1024.0;
++
++/// Sustained per-contract rate on a node WITHOUT an upload cap, and the
++/// ceiling for a capped one: 32 KiB/s (~2.8 GB/day per contract per node).
++/// Applying it to capped nodes too means that setting a cap never gives a
++/// contract more than an uncapped node would.
++///
++/// "Without an upload cap" means no total cap: gateways, hosted-mode servers,
++/// `total-bandwidth-limit = 0`, and a peer that set only the per-connection
++/// `bandwidth-limit` (`NetworkApiConfig::effective_total_bandwidth_limit`).
++/// A per-connection limit bounds each connection, not the node's total
++/// uplink, so there is no total for the share to be taken from.
++pub(crate) const UNCAPPED_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 32.0 * 1024.0;
+ 
+ /// Default per-contract burst capacity: 64 MiB, about 11 full-state legs of a
+ /// 5.5 MB web container.
+@@ -60,11 +91,12 @@ pub(crate) const DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 4.0 * 1024.0;
+ /// so one republish costs `state_size` per co-host. With the former 2 MiB
+ /// burst a single 5.5 MB republish could reach one co-host per ~23 minutes
+ /// per node, serially, so an update took hours to spread (#6574). 64 MiB lets
+-/// an occasional republish reach every co-host immediately. The sustained
+-/// rate is unchanged, so a contract republishing continuously is still paced
+-/// to [`DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC`]: a full refill takes about
+-/// 4.5 hours. The one-shot exposure grows from 2 MiB to 64 MiB per contract
+-/// per node (plus one leg, which could already be up to `MAX_STATE_SIZE`).
++/// an occasional republish reach every co-host immediately. A contract
++/// republishing continuously is still paced to the sustained rate (see
++/// [`NODE_CAP_CONTRACT_RATE_SHARE`]): a full refill takes about 56 minutes at
++/// the default peer's 20,000 B/s and about 34 minutes uncapped. The one-shot
++/// exposure grows from 2 MiB to 64 MiB per contract per node (plus one leg,
++/// which could already be up to `MAX_STATE_SIZE`).
+ /// This is the burst of a node WITHOUT an upload cap; a capped node's burst
+ /// is sized from its uplink instead (see `BURST_UPLINK_SECONDS`).
+ pub(crate) const DEFAULT_CONTRACT_BURST_BYTES: f64 = 64.0 * 1024.0 * 1024.0;
+@@ -77,21 +109,24 @@ pub(crate) const NODE_CAP_SINGLE_CONTRACT_SHARE: f64 = 0.20;
+ /// cap can never divide by zero or freeze convergence.
+ pub(crate) const MIN_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 512.0;
+ 
+-/// Ratio of burst capacity (in seconds of sustained rate) on a node with no
+-/// upload cap: 16384s * 4 KiB/s = 64 MiB.
+-const BURST_SECONDS: f64 = DEFAULT_CONTRACT_BURST_BYTES / DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC;
++/// Burst capacity, in seconds of sustained rate, on a node with no upload cap:
++/// 16384 s * 4 KiB/s = 64 MiB, so any uncapped rate of at least the floor gets
++/// the full [`DEFAULT_CONTRACT_BURST_BYTES`]. Only a test budget built with a
++/// smaller rate gets a proportionally smaller bu
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +177/-34)
+```diff
+@@ -4036,6 +4036,149 @@ mod queue {
+             }
+         }
+ 
++        /// #6695 / #6592: after a relay commits a maximum-size leg into `-50 MiB`
++        /// debt on a default 1 MB/s peer (20,000 B/s refill), a queued large-lane
++        /// update is deferred, superseded in place by an 8-byte tombstone (re-laned
++        /// to Small), and delivered via `drain_lane` once the debt clears at
++        /// ~2,621.44 s (~44 min) instead of stalling for ~3.6 h at the old 4 KiB/s.
++        /// FALSIFY: set `NODE_CAP_CONTRACT_RATE_SHARE` to `0.0001` and the
++        /// tombstone stays deferred past 2,630 s.
++        #[tokio::test(start_paused = true)]
++        #[serial_test::serial(broadcast_queue_depth_gauge)]
++        async fn tombstone_supersedes_queued_large_update_and_delivers_after_50mib_debt_clears() {
++            use crate::node::network_bridge::broadcast_budget::DEFAULT_CONTRACT_BURST_BYTES;
++            use crate::transport::global_bandwidth::GlobalBandwidthManager;
++
++            let spacing = test_spacing();
++            let budget = Arc::new(BroadcastBudget::new(Arc::new(
++                crate::util::time_source::InstantTimeSrc::new(),
++            )));
++            let mgr = Arc::new(GlobalBandwidthManager::new(
++                crate::config::DEFAULT_PEER_TOTAL_BANDWIDTH_LIMIT,
++                None,
++            ));
++            budget.attach_global_bandwidth(Arc::clone(&mgr));
++            let queue =
++                BroadcastQueue::with_spacing_and_budget(Arc::clone(&spacing), Arc::clone(&budget));
++            let group = LaneGroup {
++                small_pool: Arc::new(Semaphore::new(4)),
++                large_pool: Arc::new(Semaphore::new(2)),
++                upgrade_slots: Arc::new(Semaphore::new(super::super::MAX_PARKED_LANE_UPGRADES)),
++                small_notify: queue.small_notify.clone(),
++                large_notify: queue.large_notify.clone(),
++                spacing,
++                budget: Arc::clone(&budget),
++                propagation_sink: None,
++                max_queue_depth: DEFAULT_MAX_QUEUE_DEPTH,
++            };
++
++            let cid_key = contract(0x95);
++            let peer = PeerKeyLocation::new(
++                crate::transport::TransportKeypair::new().public().clone(),
++                std::net::SocketAddr::from(([127, 0, 0, 1], 47695)),
++            );
++
++            // Spend the full 64 MiB burst plus a 50 MiB max-size leg so the
++            // contract sits at the -50 MiB debt floor.
++            let max_debt: usize = 50 * 1024 * 1024;
++            match budget.try_acquire(
++                cid_key.id(),
++                max_debt,
++                &group.small_notify,
++                &group.large_notify,
++            ) {
++                BudgetDecision::Ready(claim) => {
++                    claim.commit_wire_bytes(DEFAULT_CONTRACT_BURST_BYTES as usize + max_debt);
++                }
++                BudgetDecision::Deferred { .. } | BudgetDecision::InFlightSerialized => {
++                    panic!("full bucket must admit initial max-size leg")
++                }
++            }
++            assert!(budget.is_deferred(cid_key.id()));
++
++            let (tx, mut rx) =
++                tokio::sync::mpsc::unbounded_channel::<(QueuedPayloadClass, usize)>();
++            let tx_large = tx.clone();
++            let w_large = tokio::spawn(drain_lane(
++                QueuedPayloadClass::Large,
++                queue.queue.clone(),
++                group.clone(),
++                move |entry: BroadcastEntry, scheduling: QueueScheduling| {
++                    let tx = tx_large.clone();
++                    async move {
++                        scheduling.budget_claim.commit_wire_bytes(entry.state_size);
++                        let _ignored = tx.send((QueuedPayloadClass::Large, entry.state_size));
++                    }
++                },
++            ));
++            let w_small = tokio::spawn(drain_lane(
++                QueuedPayloadClass::Small,
++                queue.queue.clone(),
++                group.clone(),
++                move |entry: BroadcastEntry, scheduling: QueueScheduling| {
++                    let tx = tx.clone();
++                    async move {
++                        scheduling.budget_claim.commit_wire_bytes(entry.state_size);
++                        let _ignored = tx.send((QueuedPayloadClass::Small, entry.state_size));
++                    }
++                },
++            ));
++
++            // 1. Enqueue a Large-lane update while in -50 MiB debt and let the
++            //    worker scan and defer it.
++            let large_enq = queue
++                .enqueue_in_lane(
++                    QueuedPayloadClass::Large,
++                    cid_key,
++                    peer.clone(),
++                    WrappedState::new(vec![1u8; 64 * 1024]),
++                    super::super::no_fanout(),
++                )
++                .await;
++            assert!(!large_enq.superseded);
++            tokio::time::sleep(Duration::fro
+```
+
+**File**: `crates/core/src/ring/futile_repair.rs` (modified, +4/-2)
+```diff
+@@ -34,7 +34,8 @@
+ //! * Emitting the heal only ENQUEUES it on the broadcast queue, and the queue
+ //!   may hold it for a long time: once a contract has spent its byte-budget
+ //!   burst (#5057) it gets one full-state leg every `state_size / rate`
+-//!   (about 23 minutes for a 5.5 MB state at the default 4 KiB/s), a newer
++//!   (about 5 minutes for a 5.5 MB state at a default peer's 20,000 B/s,
++//!   about 23 minutes at the 4 KiB/s floor), a newer
+ //!   heal for the same edge replaces the queued one in place, and a streamed
+ //!   leg can still fail in transit. So an attempt is only judged once a leg
+ //!   carrying our state has been DELIVERED to that peer
+@@ -249,7 +250,8 @@ pub(crate) const LONG_GAP_THRESHOLD: Duration = Duration::from_secs(60 * 60);
+ /// what this counts. Time is the wrong measure for it: the byte budget is per
+ /// contract, so after the burst the legs to a contract's co-hosts are paced
+ /// one after another, and a multi-MB contract's last co-host can wait hours
+-/// in the queue (about 2 h per co-host for a 31 MB state at 4 KiB/s). A
++/// in the queue (about 26 minutes per co-host for a 31 MB state at a default
++/// peer's 20,000 B/s, about 2 h at the 4 KiB/s floor). A
+ /// paced leg spends nothing and must not count.
+ pub(crate) const UNDELIVERED_FAILURE_LIMIT: u8 = 3;
+ 
+```
+
+---
+
+### Incident Patch 3: `57f59435` (2026-12-09)
+**Commit Message**: fix(transport): bound outbound connect enqueue when send queue is full (#5947) (#6741)
+
+**File**: `.claude/rules/transport.md` (modified, +2/-2)
+```diff
+@@ -324,7 +324,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § WHEN admitti
+ ### WHEN a joiner dials a gateway natively (#5940, phase B; on since the floor release, `GATEWAY_NATIVE_JOIN_PERCENT`)
+ 
+ - The joiner alone decides, in the handshake driver (`plan_gateway_join`); not in the connect op or event loop.
+-- Fallback and cooldown are gated on `breaker::udp_fallback()`: while `true`, a failed native join falls back immediately to the ordinary UDP dial and starts that gateway's own cooldown (`GATEWAY_NATIVE_FAILURE_COOLDOWN`, 600 s) ONLY when UDP fallback succeeds (if UDP also fails, no cooldown is recorded and any stale cooldown is cleared), and a failed UDP dial during `LegacyCoolingDown` clears the cooldown so the next join retries QUIC native immediately; when `breaker::udp_fallback()` is `false`, `plan_gateway_join` never returns `LegacyCoolingDown`, `record_gateway_join` (and `gateway_link_closed`) never enter cooldown, and a failed native gateway join fails directly without dialling UDP.
++- Fallback and cooldown are gated on `breaker::udp_fallback()`: while `true`, a failed native join falls back immediately to the ordinary UDP dial and starts that gateway's own cooldown (`GATEWAY_NATIVE_FAILURE_COOLDOWN`, 600 s) ONLY when UDP fallback succeeds (if UDP also fails on the wire, no cooldown is recorded and any stale cooldown is cleared), and a failed wire-level UDP dial during `LegacyCoolingDown` clears the cooldown so the next join retries QUIC native immediately (local non-wire failures, `ConnectQueueFull` or an already-exhausted join budget, preserve any existing cooldown); when `breaker::udp_fallback()` is `false`, `plan_gateway_join` never returns `LegacyCoolingDown`, `record_gateway_join` (and `gateway_link_closed`) never enter cooldown, and a failed native gateway join fails directly without dialling UDP.
+ - `setup::join_native` is always the client and never punches; count its ends as `gateway_native_join_*`, never `connect_native_setup_*`.
+ - A gateway hands a completed native join to the node (`QuicUpgrades::hand_off_join`): a full queue or no node closes it (`quic_gateway_admission_handoff_full`), and so does a join that finished after an endpoint rebuild replaced its stack (`stack_gone`). Every stack the listener builds, the first and each rebuilt one, gets the same hand-off. The handed-over connection holds the joiner's charge until the node promotes it under the proven key (`set_peer_identity` calls `JoinerCharge::promote`) and drops it with the connection; never leak it. Do not mark a gateway in the index before it runs a release with this hand-off: an older gateway closes a completed join after the Hello, and a joiner whose setup succeeded has no fallback.
+ - The zombie sweep keeps an unpromoted transport its remote still uses (a request within 90 s), up to `link_use_exempt_global_cap` = `max_connections / 2` across all remotes and 2 per IP. A transport whose remote sent a ConnectRequest in the last 120 s (`CONNECT_REQUEST_PROTECTION`) is spared from the global cap, bounded to half the cap so links in use keep the rest. The cap applies to every node, not only gateways. A cap eviction closes a native transport with CONNECTION_CLOSE; a legacy UDP transport has no close message.
+@@ -540,7 +540,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § QUIC identit
+ - `promote_held_native` replaces only the transport and keeps identity, ring membership, ReadyState and health; `record_success` runs before any keep/swap/drop.
+ - A native failure marks no failed address and records no peer backoff (a UDP backoff would refuse the native dial's own fallback); for an already-connected address it records nothing. A UDP dial that fails beside a pending native dial must not back off or mark anything; once the native dial ended without a connection it takes the ordinary failure path.
+ - A RESCUE is a native setup that failed on the path (`timed_out`, `handshake_failed`, `hello_lost`: `says_native_failed_on_path`; a refusal by the node's own limits or a Hello the peer answered says nothing about the path) and then UDP to the same peer connected. It is only COUNTED (`connect_native_rescued_by_udp_{joiner,acceptor}`, `connect_native_fallback_connected_*`); nothing acts on it. Native-connect demotion (a per-role strike streak that turned a node's offer or decisions off for 6 h) was removed: a node with repeated native failures keeps offering its percent and keeps deciding Native, and each failed setup costs only its UDP fallback. Do NOT re-add per-node state that lowers the offer or the decision on failures: at 100% it demoted ~6% of acceptors for hours, and after phase D a demoted acceptor could not fall back to UDP. `connect_native_demotions` and `connect_native_acceptor_demotions` stay in the snapshot JSON as always 0 (the JSON is additive; older nodes still report them). Pinned by `no_native_demotion_state_remains_in_the_crate`. Known residuals of the rescue coun
+```
+
+**File**: `crates/core/src/node/network_bridge.rs` (modified, +47/-3)
+```diff
+@@ -133,6 +133,11 @@ pub(crate) enum ConnectionError {
+     IOError(String),
+     #[error("timeout error while waiting for a message")]
+     Timeout,
++    /// Local transport connect queue remained full past the enqueue bound
++    /// (#5947). Releases pending-connect bookkeeping without penalizing the
++    /// remote peer with backoff or failed-address marks.
++    #[error("outbound connection to {0} not queued: transport connection queue full")]
++    ConnectQueueFull(SocketAddr),
+ }
+ 
+ impl From<std::io::Error> for ConnectionError {
+@@ -143,7 +148,21 @@ impl From<std::io::Error> for ConnectionError {
+ 
+ impl From<crate::transport::TransportError> for ConnectionError {
+     fn from(err: crate::transport::TransportError) -> Self {
+-        Self::TransportError(err.to_string())
++        use crate::transport::TransportError;
++        match err {
++            TransportError::ConnectQueueFull(addr) => Self::ConnectQueueFull(addr),
++            other @ (TransportError::ChannelClosed
++            | TransportError::ConnectionClosed(_)
++            | TransportError::ConnectionEstablishmentFailure { .. }
++            | TransportError::ProtocolVersionMismatch { .. }
++            | TransportError::PeerVersionOutdated { .. }
++            | TransportError::OutboundStreamFailed(_)
++            | TransportError::OutboundStreamInvalidLength(..)
++            | TransportError::SendQueueFull(_)
++            | TransportError::Other(_)
++            | TransportError::Udp(_)
++            | TransportError::Quic(_)) => Self::TransportError(other.to_string()),
++        }
+     }
+ }
+ 
+@@ -155,6 +174,7 @@ impl Clone for ConnectionError {
+             Self::SendNotCompleted(addr) => Self::SendNotCompleted(*addr),
+             Self::IOError(err) => Self::IOError(err.clone()),
+             Self::Timeout => Self::Timeout,
++            Self::ConnectQueueFull(addr) => Self::ConnectQueueFull(*addr),
+             Self::UnexpectedReq => Self::UnexpectedReq,
+             Self::TransportError(err) => Self::TransportError(err.clone()),
+             Self::FailedConnectOp => Self::FailedConnectOp,
+@@ -543,6 +563,7 @@ mod connection_error_tests {
+             ConnectionError::AddressBlocked("127.0.0.1:8080".parse().unwrap()),
+             ConnectionError::IOError("io error".to_string()),
+             ConnectionError::Timeout,
++            ConnectionError::ConnectQueueFull("127.0.0.1:8080".parse().unwrap()),
+         ];
+ 
+         for error in errors {
+@@ -569,7 +590,8 @@ mod connection_error_tests {
+             | ConnectionError::FailedConnectOp
+             | ConnectionError::UnwantedConnection
+             | ConnectionError::AddressBlocked(_)
+-            | ConnectionError::Timeout => panic!("Expected IOError variant"),
++            | ConnectionError::Timeout
++            | ConnectionError::ConnectQueueFull(_) => panic!("Expected IOError variant"),
+         }
+     }
+ 
+@@ -611,7 +633,10 @@ mod connection_error_tests {
+             | ConnectionError::UnwantedConnection
+             | ConnectionError::AddressBlocked(_)
+             | ConnectionError::IOError(_)
+-            | ConnectionError::Timeout => panic!("Expected Serialization(None) after clone"),
++            | ConnectionError::Timeout
++            | ConnectionError::ConnectQueueFull(_) => {
++                panic!("Expected Serialization(None) after clone")
++            }
+         }
+     }
+ 
+@@ -622,4 +647,23 @@ mod connection_error_tests {
+         assert!(!debug.is_empty());
+         assert!(debug.contains("FailedConnectOp"));
+     }
++
++    #[test]
++    fn test_connection_error_from_transport_error() {
++        use crate::transport::TransportError;
++        let addr: SocketAddr = "192.0.2.50:31337".parse().unwrap();
++
++        let queue_full: ConnectionError = TransportError::ConnectQueueFull(addr).into();
++        assert!(
++            matches!(queue_full, ConnectionError::ConnectQueueFull(got) if got == addr),
++            "ConnectQueueFull must preserve its typed variant: {queue_full:?}"
++        );
++        assert!(queue_full.to_string().contains("queue full"));
++
++        let closed: ConnectionError = TransportError::ChannelClosed.into();
++        assert!(matches!(closed, ConnectionError::TransportError(_)));
++
++        let send_full: ConnectionError = TransportError::SendQueueFull(addr).into();
++        assert!(matches!(send_full, ConnectionError::TransportError(_)));
++    }
+ }
+```
+
+**File**: `crates/core/src/node/network_bridge/handshake.rs` (modified, +388/-33)
+```diff
+@@ -254,19 +254,17 @@ impl Stream for HandshakeHandler {
+ /// is honoured. An acceptor registers when it accepts a joiner; the joiner
+ /// may still be collecting acceptors for up to `OPERATION_TTL` before it
+ /// dials them, keeps finishing those dials for up to `DIAL_DRAIN_LIMIT` after
+-/// it stops collecting, and each dial's handshake may take up to
+-/// `OUTBOUND_CONNECT_TIMEOUT`. A connection from that address after this
+-/// window is not bound to the registration's key (the address may since
+-/// belong to someone else).
++/// it stops collecting, and each dial may take up to
++/// `OUTBOUND_CONNECT_TIMEOUT` across both stages. A connection from that
++/// address after this window is not bound to the registration's key (the
++/// address may since belong to someone else).
+ ///
+-/// No fixed window covers every honest case: the first stage of a dial
+-/// (handing it to the transport) is not bounded (#5947). An inbound
+-/// connection that arrives after the window starts without a key, as one
+-/// did before matched connections were bound: a later ConnectRequest or
++/// An inbound connection that arrives after the window starts without a key,
++/// as one did before matched connections were bound: a later ConnectRequest or
+ /// ConnectPeer names it, or the unpromoted-connection sweep removes it.
+ pub(crate) const EXPECTED_INBOUND_WINDOW: Duration = Duration::from_secs(100);
+ 
+-// The window covers the joiner's collection, dial drain and one handshake.
++// The window covers the joiner's collection, dial drain and one outbound dial.
+ // Compared in milliseconds so a sub-second part is not truncated away.
+ const _: () = assert!(
+     EXPECTED_INBOUND_WINDOW.as_millis()
+@@ -581,9 +579,8 @@ fn spawn_outbound(
+     });
+ }
+ 
+-/// How long the handshake stage of an outbound connect may take. It does not
+-/// cover handing the attempt to the transport, as before (see
+-/// [`OutboundConnector`]); that unbounded stage is #5947.
++/// How long an outbound UDP connect may take across both stages (handing the
++/// attempt to the transport and completing the handshake; #5947).
+ const OUTBOUND_CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
+ 
+ /// The longest a native gateway join may run: the native setup's own window
+@@ -698,10 +695,12 @@ async fn join_gateway_native(
+ /// A UDP dial to a gateway may first try a native join
+ /// ([`GatewayJoinPolicy`]). While `breaker::udp_fallback()` is true, a native
+ /// failure runs the UDP dial at once and cools the gateway down only if that
+-/// UDP fallback succeeds; a failed UDP dial during cooldown clears the stale
+-/// cooldown. With `breaker::udp_fallback()` false, a failed native join fails
+-/// directly without dialling UDP. The event names the transport that
+-/// connected, so a native join reaches the event loop as a native connection.
++/// UDP fallback succeeds; a failed wire-level UDP dial during cooldown clears
++/// the stale cooldown (local `ConnectQueueFull` and an already-exhausted join
++/// budget preserve any existing cooldown). With `breaker::udp_fallback()`
++/// false, a failed native join fails directly without dialling UDP. The event
++/// names the transport that connected, so a native join reaches the event loop
++/// as a native connection.
+ async fn connect_outbound(
+     outbound: &dyn OutboundConnector,
+     dial: OutboundDial,
+@@ -754,17 +753,33 @@ async fn connect_outbound(
+                     }
+                 }
+                 joined => {
+-                    let connect_future = outbound.connect(peer.pub_key.clone(), addr, origin).await;
+                     // After a native attempt the fallback shares the join's
+-                    // budget (`GATEWAY_JOIN_BUDGET`).
++                    // budget (`GATEWAY_JOIN_BUDGET`). Cover both stages of
++                    // `OutboundConnector::connect` (queueing the attempt on the
++                    // transport and completing the handshake) under the same
++                    // deadline (#5947).
+                     let connect_within = match joined {
+                         Some(_) => OUTBOUND_CONNECT_TIMEOUT
+                             .min(GATEWAY_JOIN_BUDGET.saturating_sub(started.elapsed())),
+                         None => OUTBOUND_CONNECT_TIMEOUT,
+                     };
+-                    let result = match tokio::time::timeout(connect_within, connect_future).await {
+-                        Ok(res) => res.map_err(|err| err.into()),
+-                        Err(_) => Err(ConnectionError::Timeout),
++                    // Short-circuit an already-exhausted join budget so
++                    // `tokio::time::timeout(Duration::ZERO, ...)` does not
++                    // poll stage 1 once and enqueue a doomed `ConnectionStart`.
++                    let result = if connect_within.is_zero() {
++                        Err(ConnectionError::Timeout)
++                    } else {
++                        match tokio::time::timeout(connect_within, async {
++                            outboun
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle.rs` (modified, +39/-24)
+```diff
+@@ -2062,6 +2062,13 @@ impl P2pConnManager {
+                 // working neighbour.
+                 let transport_live = self.connections.contains_key(&peer_addr);
+                 debug_assert!(!(native && transport_live));
++                // Local transport queue contention (#5947) means no dial ever
++                // reached the wire: release pending-connect bookkeeping and
++                // notify awaiting callbacks, but do not blame the remote peer
++                // with failed-address marks, gateway failure diagnostics,
++                // backoff, or ghost eviction (same policy as
++                // `handshake_commands.try_send` full in `connect_peer`).
++                let local_queue_full = matches!(error, ConnectionError::ConnectQueueFull(_));
+ 
+                 let failed_at = tokio::time::Instant::now();
+                 let mut ghost = false;
+@@ -2077,7 +2084,7 @@ impl P2pConnManager {
+                     // entry here with no transport (a ghost) is not dropped
+                     // with the bare in-transit prune, which skips the
+                     // disconnect cleanup: see `release_failed_dial` (#6666).
+-                    if !native && !beside_udp_failed {
++                    if !native && !beside_udp_failed && !local_queue_full {
+                         // A UDP dial that was not the one beside a native
+                         // dial: the owed fallback (if any) has now run.
+                         self.ghost_sweep.fallback_ran(peer_addr);
+@@ -2145,30 +2152,37 @@ impl P2pConnManager {
+                 }
+ 
+                 // Record failure for the connecting page diagnostics
+-                let failure_reason = match &error {
+-                    ConnectionError::TransportError(msg) => {
+-                        crate::node::network_status::classify_transport_error(msg)
+-                    }
+-                    ConnectionError::Timeout => crate::node::network_status::FailureReason::Timeout,
+-                    ConnectionError::IOError(msg) => {
+-                        crate::node::network_status::FailureReason::Other(msg.clone())
+-                    }
+-                    other @ ConnectionError::LocationUnknown
+-                    | other @ ConnectionError::SendNotCompleted(_)
+-                    | other @ ConnectionError::UnexpectedReq
+-                    | other @ ConnectionError::Serialization(_)
+-                    | other @ ConnectionError::FailedConnectOp
+-                    | other @ ConnectionError::UnwantedConnection
+-                    | other @ ConnectionError::AddressBlocked(_) => {
+-                        crate::node::network_status::FailureReason::Other(other.to_string())
+-                    }
+-                };
+-                if !transport_live {
++                if !transport_live && !local_queue_full {
++                    let failure_reason = match &error {
++                        ConnectionError::TransportError(msg) => {
++                            crate::node::network_status::classify_transport_error(msg)
++                        }
++                        ConnectionError::Timeout => {
++                            crate::node::network_status::FailureReason::Timeout
++                        }
++                        ConnectionError::IOError(msg) => {
++                            crate::node::network_status::FailureReason::Other(msg.clone())
++                        }
++                        other @ ConnectionError::LocationUnknown
++                        | other @ ConnectionError::SendNotCompleted(_)
++                        | other @ ConnectionError::UnexpectedReq
++                        | other @ ConnectionError::Serialization(_)
++                        | other @ ConnectionError::FailedConnectOp
++                        | other @ ConnectionError::UnwantedConnection
++                        | other @ ConnectionError::AddressBlocked(_)
++                        | other @ ConnectionError::ConnectQueueFull(_) => {
++                            crate::node::network_status::FailureReason::Other(other.to_string())
++                        }
++                    };
+                     crate::node::network_status::record_gateway_failure(peer_addr, failure_reason);
+                 }
+ 
+                 // Record failure for exponential backoff to prevent rapid retries
+-                if !native && !transport_live && !peer_addr.ip().is_unspecified() {
++                if !native
++                    && !transport_live
++                    && !local_queue_full
++                    && !peer_addr.ip().is_unspecified()
++                {
+                     state.peer_backoff.record_failure(peer_addr);
+                 }
+ 
+@@ -2222,9 +2236,10 @@ impl P2pConnManager {
+ 
+                 // A UDP dial to a ghost failed: remove it now, through the
+                 // full disconnect cleanup, unless something still blocks it
+-                // (a native dial's owed fallback, another dial). After the
+-                // callbacks, so the dial s
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +131/-0)
+```diff
+@@ -10977,3 +10977,134 @@ fn the_router_snapshot_reports_ghost_totals_by_cause() {
+         "ring.rs fills the snapshot's ghost fields from the totals"
      );
  }
- 
-+/// #6735: a late zero-connection joiner arriving into a saturated ring where
-+/// every non-gateway relay is full must still be admitted by its first hop
-+/// (gateway) once its CONNECTs are repeatedly `Rejected`, while the gateway
-+/// itself has room below the first-hop fallback fill ceiling (3/4 of
-+/// `max_connections`).
-+///
-+/// Shape: 1 gateway (`max_connections = 12`, fallback ceiling 9) and 7 regular
-+/// nodes (`max_connections = 3`, `min_connections = 3`) on loopback (note:
-+/// loopback exempts `UNREACHABLE_JOINER_PER_SOURCE = 2`; on a real non-loopback
-+/// CGNAT IPv4 address the gateway admits at most 2 peers per source), UDP
-+/// gateway joins. `should_accept` stops accepting once
-+/// `open + 1 >= max_connections`, so regular peers saturate at 2 connections
-+/// (`PEER_MAX_CONNECTIONS - 1`). Nodes 1..=6 start at t = 0 and fill their
-+/// caps; node 7 starts at t = 60 s when every early peer is full and the
-+/// gateway still has spare slots below its 3/4 fallback ceiling. Without the
-+/// #6735 fix, every relay returns `Rejected` and the gateway forwards without
-+/// taking the late joiner itself; with the fix, the gateway admits node 7 after
-+/// `UNREACHABLE_JOINER_MIN_REPORTS` (3) rejected transactions.
-+#[test]
-+fn test_late_joiner_in_saturated_ring_gets_gateway_ring_connection() {
-+    use freenet::dev_tool::{NodeLabel, ScheduledOperation, SimOperation, register_crdt_contract};
 +
-+    const SEED: u64 = 0x6735_0000_0001;
-+    const NETWORK_NAME: &str = "saturated-late-joiner-gw";
-+    const NUM_NODES: usize = 7;
-+    const LATE_NODE: usize = 7;
-+    const PEER_MAX_CONNECTIONS: usize = 3;
-+    const PEER_ACCEPT_CAP: usize = PEER_MAX_CONNECTIONS - 1;
-+    const GW_MAX_CONNECTIONS: usize = 12;
-+    const LATE_START_DELAY: Duration = Duration::from_secs(60);
-+    const LATE_JOIN_BUDGET: Duration = Duration::from_secs(120);
++/// #5947: local transport connect-queue saturation (`ConnectQueueFull`)
++/// releases pending-connect bookkeeping and fails awaiting callbacks, without
++/// penalizing the remote peer with backoff, failed-address marks, gateway
++/// failure diagnostics, or immediate ghost eviction (consistent with
++/// `handshake_commands.try_send` full).
++#[tokio::test]
++async fn connect_queue_full_releases_bookkeeping_without_penalizing_peer() {
++    use crate::operations::connect::native::DialTransport;
++    let _scope = crate::node::network_status::ScopedStatus::new();
++    crate::node::network_status::init(31337, Default::default(), "test".to_string());
++    let (mut h, disconnects) = ghost_harness("connect-queue-full-no-penalty").await;
++    let addr: SocketAddr = "100.64.66.99:6699".parse().unwrap();
++    add_ghost(&h, addr);
++    // Mark a UDP fallback as owed (as after a failed native dial): local
++    // connect-queue saturation never ran a dial on the wire, so the owed
++    // fallback must survive `OutboundFailed`.
++    let now = Instant::now();
++    h.mgr.ghost_sweep.owe_fallback(addr, now);
 +
-+    setup_deterministic_state(SEED);
-+    let rt = create_runtime();
-+    let mut sim = rt.block_on(async {
-+        SimNetwork::new(
-+            NETWORK_NAME,
-+            1,                    // gateways
-+            NUM_NODES,            // nodes
-+            7,                    // ring_max_htl
-+            3,                    // rnd_if_htl_above
-+            PEER_MAX_CONNECTIONS, // max_connections
-+            PEER_MAX_CONNECTIONS, // min_connections (early peers actively fill to cap)
-+            SEED,
-+        )
-+        .await
-+    });
-+    sim.with_gateway_max_connections(GW_MAX_CONNECTIONS);
-+    // Match #6735's motivating production shape (unmarked gateways joined over
-+    // legacy UDP, as in `joiners_behind_one_address_recover_from_saturation_on_udp_gateway_joins`).
-+    sim.with_unmarked_gateways();
-+    sim.with_start_backoff(Duration::ZERO);
-+    sim.with_controlled_op_interval(Duration::from_secs(5));
-+    let late_label = NodeLabel::node(NETWORK_NAME, LATE_NODE);
-+    let gw_label = NodeLabel::gateway(NETWORK_NAME, 0);
-+    let late_addr = sim.node_address(&late_label).expect("late joiner address");
-+    let gw_addr = sim.node_address(&gw_label).expect("gateway address");
-+    let early_addrs: Vec<SocketAddr> = (1..LATE_NODE)
-+        .map(|i| {
-+            sim.node_address(&NodeLabel::node(NETWORK_NAME, i))
-+                .expect("early node address")
-+        })
-+        .collect();
-+    sim.with_node_start_delay(late_label.clone(), LATE_START_DELAY);
-+    sim.wait_for_join_convergence_before_ops(1.0, LATE_START_DELAY + LATE_JOIN_BUDGET);
++    let (cb_tx, mut cb_rx) = tokio::sync::mpsc::channel(1);
++    let tx = Transaction::new::<ConnectMsg>();
++    h.state
++        .awaiting_connection
++        .entry(addr)
++        .or_default()
++        .push(Box::new(cb_tx));
++    h.state
++        .awaiting_connection_txs
++        .entry(addr)
++        .or_default()
++        .push(tx);
 +
-+    let contract = SimOperation::create_test_contract(0x67);
-+    let contract_id = *contract.key().id();
-+    register_crdt_contract(contract_id);
-+    let operations = vec![
-+        ScheduledOperation::new(
-+            gw_label.clone(),
-+            SimOperation::Put {
-+                contract: contract.clone(),
-+                state: SimOperation::create_crdt_state(1, 0x67),
-+                subscribe: true,
-+            },
-+        ),
-+        ScheduledOperation::new(
-+            late_label.clone(),
-+            SimOperation::Get {
-+                contract_id,
-+                return_contract_code: true,
-+                subscribe: false,
-+            },
-+        ),
-+    ];
++    h.handshake_event(HandshakeEvent::OutboundFailed {
++        transaction: tx,
++        peer: PeerKeyLocation::new(key(), addr),
++        error: ConnectionError::ConnectQueueFull(addr),
++        transient: false,
++        transport: DialTransport::Udp,
++        native_outcome: None,
++        origin: crate::transport::NatAttemptOrigin::ConnectJoiner,
++    })
++    .await;
 +
-+    let result = sim.run_controlled_simulation(
-+        SEED,
-+        operations,
-+        LATE_START_DELAY + LATE_JOIN_BUDGET + Duration::from_secs(90),
-+        Duration::from_secs(30),
++    // Pending-connect bookkeeping is cleared and awaiting callers are notified.
++    assert!(
++        !h.state.awaiting_connection.contains_key(&addr),
++        "awaiting_connection must be cleared"
 +    );
 +    assert!(
-+        result.turmoil_result.is_ok(),
-+        "simulation failed: {:?}",
-+        result.turmoil_result.err()
++        !h.state.awaiting_connection_txs.contains_key(&addr),
++        "awaiting_connection_txs must be cleared"
++    );
++    assert_eq!(
++        cb_rx.try_recv().ok(),
++        Some(Err(None)),
++        "awaiting callback must be notified of the failed attempt"
 +    );
 +
-+    let count_of = |addr: SocketAddr| {
-+        result
-+            .topology_snapshots
-+            .iter()
-+            .find(|snap| snap.peer_addr == addr)
-+            .map(|snap| snap.connection_count)
-+    };
-+    let gw_conns = count_of(gw_addr).expect("gateway topology snapshot");
-+    let late_conns = count_of(late_addr).unwrap_or(0);
-+    let early_full = early_addrs
-+        .iter
++    // Local contention must NOT penalize the remote peer, record gateway
++    // failure diagnostics, clear an owed fallback, or evict its ghost.
++    assert!(
++        !h.state.peer_backoff.is_in_backoff(addr),
++        "local queue full must not record peer backoff"
++    );
++    assert!(
++        !failed_addrs(&h).contains(&addr),
++        "local queue full must not blacklist remote addr"
++    );
++    assert!(
++        gateway_failure_addrs().is_empty(),
++        "local queue full must not record gateway failure diagnostics"
++    );
++    assert!(
++        in_ring(&h, addr),
++        "local queue full must leave ghost eviction to the ghost sweep"
++    );
++    assert!(
++        disconnects.for_addr(addr).is_empty(),
++        "no disconnect cleanup for an un-sent dial"
++    );
++    // Two ghost sweeps while the owed fallback window is still active must
++    // keep the ghost, proving `ghost_sweep.fallback_ran` was NOT called.
++    two_ghost_sweeps(&mut h, now).await;
++    assert!(
++        in_ring(&h, addr),
++        "owed fallback must survive local ConnectQueueFull"
++    );
++
++    // Also test an ordinary ghost WITH NO owed fallback (and with a pending
++    // reservation): `ConnectQueueFull` must still release the pending
++    // reservation without triggering immediate ghost eviction via
++    // `remove_ghost_after_failed_dial` (guards `&& !local_queue_full` directly).
++    let unowed_ghost: SocketAddr = "100.64.66.100:6700".parse().unwrap();
++    add_ghost(&h, unowed_ghost);
++    let cm = &h.mgr.bridge.op_manager.ring.connection_manager;
++    cm.record_pending_location(
++        unowed_ghost,
++        crate::dev_tool::Location::from_address(&unowed_ghost),
++    );
++    h.handshake_event(HandshakeEvent::OutboundFailed {
++        transaction: Transaction::new::<ConnectMsg>(),
++        peer: PeerKeyLocation::new(key(), unowed_ghost),
++        error: ConnectionError::ConnectQueueFull(unowed_ghost),
++        transient: false,
++        transport: DialTransport::Udp,
++        native_outcome: None,
++        origin: crate::transport::NatAttemptOrigin::ConnectJoiner,
++    })
++    .await;
++    assert!(
++        in_ring(&h, unowed_ghost),
++        "ordinary ghost must NOT be evicted immediately on ConnectQueueFull"
++    );
++    assert!(
++        disconnects.for_addr(unowed_ghost).is_empty(),
++        "no disconnect cleanup for an ordinary ghost on ConnectQueueFull"
++    );
++    assert!(
++        !h.state.peer_backoff.is_in_backoff(unowed_ghost),
++        "no backoff 
+```
+
+**File**: `crates/core/src/transport.rs` (modified, +8/-0)
+```diff
+@@ -449,6 +449,11 @@ pub enum TransportError {
+     /// the operation layer retries or gives up as for a lost message.
+     #[error("message to {0} not sent: the connection's send queue is full")]
+     SendQueueFull(SocketAddr),
++    /// An outbound connection attempt was not queued because the UDP
++    /// listener's bounded connect queue stayed full past the enqueue timeout
++    /// (#5947). Local backpressure rather than a remote peer failure.
++    #[error("outbound connection to {0} not queued: transport connection queue full")]
++    ConnectQueueFull(SocketAddr),
+     #[error(transparent)]
+     Other(#[from] anyhow::Error),
+     /// An error only the UDP transport produces (a socket send or I/O
+@@ -694,6 +699,7 @@ impl TransportError {
+         match self {
+             TransportError::OutboundStreamFailed(..)
+             | TransportError::SendQueueFull(..)
++            | TransportError::ConnectQueueFull(..)
+             | TransportError::Udp(UdpError(UdpErrorKind::SendFailed(..))) => ErrorScope::Transient,
+             TransportError::Quic(QuicError(QuicErrorKind::Stopped { code }))
+                 if quic::error::stop_is_retryable(*code) =>
+@@ -1271,6 +1277,7 @@ mod tests {
+                 }
+                 TransportError::OutboundStreamFailed(_) => (ErrorScope::Transient, true, false),
+                 TransportError::SendQueueFull(_) => (ErrorScope::Transient, true, false),
++                TransportError::ConnectQueueFull(_) => (ErrorScope::Transient, true, false),
+                 TransportError::OutboundStreamInvalidLength(..) => {
+                     (ErrorScope::Stream, false, false)
+                 }
+@@ -1325,6 +1332,7 @@ mod tests {
+             TransportError::send_failed(addr, io::ErrorKind::NetworkUnreachable),
+             TransportError::OutboundStreamFailed(addr),
+             TransportError::SendQueueFull(addr),
++            TransportError::ConnectQueueFull(addr),
+             TransportError::OutboundStreamInvalidLength(addr, 0),
+             TransportError::from(io::Error::other("x")),
+             TransportError::Other(anyhow::anyhow!("x")),
+```
+
+**File**: `crates/core/src/transport/boundary.rs` (modified, +6/-8)
+```diff
+@@ -412,18 +412,16 @@ pub(crate) trait OutboundConnector: Send + Sync {
+     /// Ask the transport to connect to `remote_addr`, whose transport key is
+     /// `remote_public_key`. `origin` says why, for telemetry only.
+     ///
+-    /// Contract: the first stage registers `remote_addr`'s IP as an expected
++    /// Contract: once the attempt is accepted onto the transport's connect
++    /// queue, the first stage registers `remote_addr`'s IP as an expected
+     /// handshake source, so the transport accepts the peer's reply; this
+     /// overlaps with registering an expected inbound connection.
+     ///
+     /// There are two stages. The returned future hands the attempt to the
+-    /// transport, which may mean waiting for room in the UDP listener's
+-    /// bounded queue. The [`PendingConnection`] it yields resolves when the
+-    /// handshake completes or fails. The node's connect timeout covers only
+-    /// the second stage; the enqueue stage is deliberately left unbounded to
+-    /// match the behaviour before this trait existed. That is a known gap: a
+-    /// stalled listener with a full queue makes the connect wait forever
+-    /// (#5947).
++    /// transport, waiting up to the transport's bounded enqueue timeout for
++    /// room in the UDP listener's queue. The [`PendingConnection`] it yields
++    /// resolves when the handshake completes or fails. Both stages are covered
++    /// by the node's outbound connect timeout (#5947).
+     fn connect(
+         &self,
+         remote_public_key: TransportPublicKey,
+```
+
+**File**: `crates/core/src/transport/connection_handler.rs` (modified, +165/-49)
+```diff
+@@ -1292,10 +1292,23 @@ async fn next_of_two<U, N>(
+     }
+ }
+ 
++/// Maximum time `OutboundConnectionHandler` waits for room in the UDP
++/// listener's bounded `send_queue` (`mpsc::channel(100)`) before failing a
++/// connect attempt (#5947). Long enough to ride out a brief connect burst when
++/// the listener is healthy, short enough that neither the handshake driver nor
++/// direct callers can hang forever if the listener stalls. Must stay well below
++/// `OUTBOUND_CONNECT_TIMEOUT` (10 s) and the worst-case gateway fallback
++/// remainder (7 s) so transient backpressure still leaves room for the 3 s
++/// `NAT_TRAVERSAL_DEADLINE`.
++pub(crate) const CONNECT_ENQUEUE_TIMEOUT: Duration = Duration::from_secs(2);
++
+ /// Requests a new outbound connection to a remote peer.
+ pub struct OutboundConnectionHandler<S = UdpSocket, TS: TimeSource = RealTime> {
+     send_queue: mpsc::Sender<(SocketAddr, ConnectionEvent<S, TS>)>,
+     expected_non_gateway: Arc<crate::util::CompactDashSet<IpAddr>>,
++    /// Clock used to bound waiting on `send_queue` (`CONNECT_ENQUEUE_TIMEOUT`),
++    /// so `VirtualTime` tests and benchmarks stay deterministic.
++    time_source: TS,
+     /// Whether this transport's QUIC endpoint is alive; `Disabled` when it
+     /// has none (`transport-quic` off).
+     quic_availability: super::quic::QuicAvailabilityWatch,
+@@ -1316,6 +1329,7 @@ impl<S, TS: TimeSource> Clone for OutboundConnectionHandler<S, TS> {
+         Self {
+             send_queue: self.send_queue.clone(),
+             expected_non_gateway: self.expected_non_gateway.clone(),
++            time_source: self.time_source.clone(),
+             quic_availability: self.quic_availability.clone(),
+             upgrade_site: self.upgrade_site.clone(),
+             egress_cap: self.egress_cap.clone(),
+@@ -1328,6 +1342,76 @@ impl<S, TS: TimeSource> Clone for OutboundConnectionHandler<S, TS> {
+ }
+ 
+ impl<S, TS: TimeSource> OutboundConnectionHandler<S, TS> {
++    /// Reserve a slot in the listener's bounded `send_queue` within
++    /// [`CONNECT_ENQUEUE_TIMEOUT`], register `remote_addr`'s IP as an expected
++    /// handshake source, and enqueue `ConnectionStart`.
++    ///
++    /// Fast-paths with `try_reserve()` so uncontended connects allocate no
++    /// timer. When the queue is full, waits on `self.time_source` (keeping
++    /// `VirtualTime` deterministic) and returns
++    /// [`TransportError::ConnectQueueFull`] on expiry so callers can release
++    /// pending-connect bookkeeping without penalizing the remote peer.
++    ///
++    /// Reserving before updating `expected_non_gateway` keeps both failure and
++    /// external cancellation (e.g. the handshake driver's outer timeout) clean:
++    /// `mpsc::Sender::reserve` is cancel-safe, and an attempt that never gets a
++    /// slot never inserts a stale IP.
++    async fn enqueue_connection_start(
++        &self,
++        remote_public_key: TransportPublicKey,
++        remote_addr: SocketAddr,
++        origin: NatAttemptOrigin,
++    ) -> Result<oneshot::Receiver<Result<RemoteConnection<S, TS>, TransportError>>, TransportError>
++    {
++        let permit = match self.send_queue.try_reserve() {
++            Ok(permit) => permit,
++            Err(mpsc::error::TrySendError::Closed(())) => {
++                return Err(TransportError::ChannelClosed);
++            }
++            Err(mpsc::error::TrySendError::Full(())) => {
++                let mut deadline = self.time_source.sleep_cancelable(CONNECT_ENQUEUE_TIMEOUT);
++                // `biased;` arm order: poll `reserve()` before `deadline` so a
++                // slot that opens on the same tick as expiry wins over
++                // `ConnectQueueFull`. Nothing can starve because this select
++                // runs once per call (not in a loop), and both arms
++                // (`mpsc::Sender::reserve` and `sleep_cancelable`) are
++                // cancellation-safe.
++                tokio::select! {
++                    biased;
++                    reserved = self.send_queue.reserve() => match reserved {
++                        Ok(permit) => permit,
++                        Err(_) => return Err(TransportError::ChannelClosed),
++                    },
++                    () = &mut deadline => {
++                        tracing::warn!(
++                            peer_addr = %remote_addr,
++                            timeout_secs = CONNECT_ENQUEUE_TIMEOUT.as_secs(),
++                            "Outbound connection send queue full; failing connect attempt"
++                        );
++                        return Err(TransportError::ConnectQueueFull(remote_addr));
++                    }
++                }
++            }
++        };
++        if self.expected_non_gateway.insert(remote_addr.ip()) {
++            tracing::debug!(
++                peer_addr = %remote_addr,
++                direction = "outbound",
++                "Awaiting outbound handshake response from remote IP"
++            );
++        }
++        let (open_connection, recv_co
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6746** (2026-12-09): fix: bound gateway work on legacy-UDP handshake intros (@sanity)
+- **PR #6742** (2026-12-09): fix(transport): charge flight bytes only after send_to succeeds (@sanity)
+- **PR #6741** (2026-12-09): fix(transport): bound outbound connect enqueue when send queue is full (#5947) (@sanity)
 - **PR #6740** (2026-12-09): fix: keep a probation marker installed after the committing process started (@sanity)
 - **PR #6738** (2026-12-09): fix(connect): accept joiner at first hop after repeated Rejected replies (@sanity)
 - **PR #6737** (2026-12-09): feat(hosting): add Tier-0 contract count bound and decision telemetry (@sanity)
-- **PR #6736** (2026-12-08): fix(storage): lift compaction marker after hosted state shrinks (#5853) (@sanity)
-- **PR #6734** (2026-12-08): ci(release): add standing workflow_dispatch cold-install E2E check (@sanity)
-- **PR #6731** (2026-12-08): fix: refuse an all-zero X25519 shared secret on intro decrypt (@sanity)
 
 ---
 
@@ -2807,39 +3050,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. judge a post-stop crash by the stopped process's version
+## X. bound gateway work on legacy-UDP handshake intros
 
 **RULE**:
-When implementing operations in `.claude/rules/deployment.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/transport.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3e3f24cb`: judge a post-stop crash by the stopped process's version. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a089bd23`: bound gateway work on legacy-UDP handshake intros. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/deployment.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/transport.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-A sibling record, `running_node.json` (#6700), lets the post-stop run skip
-counting a crash of a process that an install replaced while it ran. It only
-protects upgrades FROM a version that writes it; a missing, unknown,
-overwritten or unconsumable record counts the crash as before; and it is a
-hint, never authoritative: never use it to add a count, roll back, or decide
-anything else. Unlike the opt-out record it IS written by a start that later
-loses with exit 43 (it is written first so an early crash still finds one);
-that only drops the protection for the running instance, which then counts.
-
+- Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (no per-group pending limit: a per-group eviction lands after the ack went out). A refused intro uses no ramp slot; a handshake result is matched to its handshake by `seq`. Restart intros on a gateway, and intros from an address recently refused for its version that a gateway wou
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- Intro rate limit 1 packet/second per source IP; gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
+- Restart detection (all peers, not just gateways): an intro on an established connection is decrypted (1/sec per IP); if valid, tear down the stale session and accept a fresh handshake (#3671).
+Intro packet rate limiting:
+  → 1 second minimum between decryption attempts per IP
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3e3f24cb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a089bd23` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -17496,3 +17496,8 @@ Every entry in this ledger must capture:
 | `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `22e4f0a2` | Multi-dimensional audit evidence | 2026-12-09T10:27:47.548Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `59719add` | Multi-dimensional audit evidence | 2026-12-09T10:27:53.125Z |
 | `learn-github-flox-flox` | `https://github.com/flox/flox` | `a583b2b6` | Multi-dimensional audit evidence | 2026-12-09T10:30:07.221Z |
+| `learn-huggingface-tencent-hy4` | `https://huggingface.co/tencent/Hy4` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-09T10:42:40.155Z |
+| `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `40652289` | Multi-dimensional audit evidence | 2026-12-09T10:42:44.159Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `0ab94295` | Multi-dimensional audit evidence | 2026-12-09T10:42:46.742Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `a089bd23` | Multi-dimensional audit evidence | 2026-12-09T10:42:49.309Z |
+| `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `cab68f64` | Multi-dimensional audit evidence | 2026-12-09T10:42:51.979Z |

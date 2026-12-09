@@ -4,22 +4,22 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "2e2e77f1",
+  "source_version": "0ab94295",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T12:08:23.673Z",
+  "timestamp": "2026-12-09T10:42:47.093Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `2e2e77f1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T12:08:23.673Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `0ab94295`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T10:42:47.093Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meshery/meshery` (Commit: `2e2e77f1`)
+- **Target Repository**: `meshery/meshery` (Commit: `0ab94295`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T12:08:21.862Z  
+> **Harvest Timestamp**: 2026-12-09T10:42:45.095Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12443 stars
+- **Stars / Engagement**: 12452 stars
 
 ---
 
@@ -815,11 +815,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25247** (2026-12-08): **[Docs] Align UI schema contributor guide with @meshery/schemas**
-  *Symptoms*: **Notes for Reviewers**  - This PR does not close an existing open issue (no existing open issue or PR targets `docs/content/en/project/contributing/ui/schemas.md`).  **What problem does this PR solve?**  `docs/content/en/project/contributing/ui/schemas.md` contained four inaccuracies when following the schema-driven UI workflow against [`meshery/schemas`](https://github.com/meshery/schemas) and `ui/package.json`: 1. Step 2 instructed contributors to run `make generate-types`, which does not exist in `meshery/schemas`'s `Makefile` (`No rule to make target 'generate-types'`); TypeScript generation uses `make generate-ts` (same stale target fixed in `contributing-schemas.md` by #25153). 2. Step 2 stated generated `.ts` and `.d.ts` files are written under `typescript/constructs/<version>/<construct>/`, whereas `build/lib/config.js` (`typescriptDir: "typescript/generated"`) and `typescript/index.ts` place generated output under `typescript/generated/<version>/<construct>/`. 3. Step 4 and sections B, C, and E referenced the non-existent package name `@meshery/schema` (singular) instead of `@meshery/schemas`. 4. Sections Step 4, B, C, and E imported non-existent `DesignTypes` / `DesignSchema` identifiers and referenced `design.description`, whereas `meshery/schemas` (`typescript/index.ts` and `schemas/constructs/v1beta2/design/design.yaml`) exports `v1beta2.Design` and `DesignDefinitionV1Beta2OpenApiSchema` (with `name` and `version` fields).  **Changes made:**  - Updated `docs/con
+- **Issue #25288** (2026-12-09): **[Docs] Fix grammar and typos in Network Service Mesh adapter guide**
+  *Symptoms*: **Description**  Fixes grammatical errors and typos in the Network Service Mesh adapter documentation (`docs/content/en/extensions/adapters/nsm/index.md`): - Remove duplicated phrasing `is to have is connecting` -> `is connecting` (2 occurrences). - Fix plural apostrophes and article agreement: `Client's and Endpoint's that use a [memif] high speed memory interfaces` -> `Clients and Endpoints that use [memif] high-speed memory interfaces`. - Fix `in-action` -> `in action`.  **[Signed commits](https://github.com/meshery/meshery/blob/master/CONTRIBUTING.md#signing-off-on-commits-developer-certificate-of-origin)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Clarified and corrected descriptions for Hello NSM, VPP-ICMP, and ICMP Responder, including the VPP-ICMP kernel-interface example and memif interfaces.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
-- **Issue #25228** (2026-12-08): **[Docs] Include all pages with absolute URLs in sitemap and advertise in robots.txt**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #25221  ### Summary - **Mount `layouts/_default/sitemap.xml` from `github.com/layer5io/docs` in `docs/hugo.toml`:** Because `docs/hugo.toml` uses explicit `[[module.imports.mounts]]` for the `layer5io/docs` module, `layouts/_default/sitemap.xml` was not mounted, causing Hugo to fall back to the default template and emit only the 7 top-level entries. Mounting it iterates over `site.Pages` (excluding drafts and `sitemap_exclude` pages). - **Drop `BASE_URL="/"` in `.github/workflows/hugo.yml`:** Production builds now use `baseURL = "https://docs.meshery.io"` from `docs/hugo.toml`, so `<loc>` entries in `sitemap.xml` (as well as `og:url`, RSS, and `llms.txt` links) render as absolute `https://docs.meshery.io/...` URLs. Asset and navigation links in `docs/layouts/` use `relURL`/`.RelPermalink` and remain unaffected, and PR previews still pass `--baseURL "${PREVIEW_BASE_URL}"` in `build-docs-preview.yml`. - **Add `Sitemap:` directive to `docs/layouts/robots.txt`:** Appends `Sitemap: https://docs.meshery.io/sitemap.xml`.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Updates**   * Production builds no longer force the documentation site to use the root URL.   * Added a sitemap reference to the robots file and included the s
+- **Issue #25284** (2026-12-09): **fix(server): avoid double-unescaping file query parameter in file handlers**
+  *Symptoms*: ## Intent  Fix issue #25283 where `/api/system/fileView` and `/api/system/fileDownload` double-unescape the `file` query parameter in `serveFile` (`server/handlers/common_handlers.go`), and address PR #25284 review feedback from @pontusringblom.  Requirements and design decisions: - Remove the redundant `url.QueryUnescape` call in `serveFile` and use `request.URL.Query().Get("file")` directly, because `url.Values.Get` already URL-unescapes the query parameter once (matching the single `encodeURIComponent` encoding in `ui/components/layout/NotificationCenter/metadata.tsx`). - Intentionally retain `ErrInvalidFileRequest` in `server/handlers/error.go` untouched to keep this bug-fix diff minimal and avoid error-registry churn (to be cleaned up separately if desired). - Add `TestServeFile_SpecialCharsInFilename` in `server/handlers/common_handlers_test.go` verifying both `ViewHandler` (`/api/system/fileView`) and `DownloadHandler` (`/api/system/fileDownload`) return `200 OK` with expected body and `Content-Disposition` for filenames containing `%` (`100%.log`), `+` (`app+1.log`), literal `%20` (`foo%20bar.log`), and spaces (`foo bar.log`). - Verify with `go test -v -count=1 ./server/handlers -run "TestLogoutHandler|TestServeFile|TestSafeOpenFile"` and `go vet ./server/handlers`.  ## What Changed  - Removed the redundant `url.QueryUnescape` call (and unused `net/url` import) in `serveFile` (`server/handlers/common_handlers.go`), reading `request.URL.Query().Get("file")` directly so
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -836,281 +836,697 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5d2fd501` (2026-12-06)
-**Commit Message**: no-mistakes(ci): Fixed CI failures on PR #25137 (fix/notification-drawer-mobile-view). Both runner/eslint and runner/ui-audits were failing due to 4 lint errors in ui/.tmp-mobile-check/check.js: an unused `fs` import (no-unused-vars) and 3 prettier/prettier formatting violations in the results.push object literal and catch block. Removed the unused `fs` import, reformatted the code to prettier-compliant style (each property/statement on its own line), and normalized CRLF to LF line endings per the repo's .gitattributes. Verified with `npx eslint --cache --ext .js,.jsx,.ts,.tsx .` in ui/ which now exits 0. The Pull Request Labeler failure (startup_failure) is an infrastructure/provider issue not caused by code and was previously declined; no code change was warranted for it
+### Incident Patch 1: `8eb50bb0` (2026-12-09)
+**Commit Message**: [Server] Add literal %20 and space filename regression cases
 
-Signed-off-by: PfareloRamaleba <[REDACTED_EMAIL]>
+Signed-off-by: Arjun Krishna <[REDACTED_EMAIL]>
 
-**File**: `ui/.tmp-mobile-check/check.js` (modified, +12/-5)
+**File**: `server/handlers/common_handlers_test.go` (modified, +2/-0)
 ```diff
-@@ -1,5 +1,4 @@
--const { chromium } = require('playwright');
--const fs = require('fs');
-+﻿const { chromium } = require('playwright');
- const path = require('path');
+@@ -138,6 +138,8 @@ func TestServeFile_SpecialCharsInFilename(t *testing.T) {
+ 	}{
+ 		{name: "percent in filename", filename: "100%.log", content: "hello-percent"},
+ 		{name: "plus in filename", filename: "app+1.log", content: "hello-plus"},
++		{name: "literal percent20 in filename", filename: "foo%20bar.log", content: "hello-literal-percent20"},
++		{name: "space in filename", filename: "foo bar.log", content: "hello-space"},
+ 	}
  
- (async () => {
-@@ -22,12 +21,20 @@ const path = require('path');
-     const screenshot = path.resolve('.tmp-mobile-check/drawer-' + state + '.png');
-     await page.screenshot({ path: screenshot, fullPage: true });
-     results.push({
--      state, vw, scrollWidth, horizontalOverflow: scrollWidth > vw,
-+      state,
-+      vw,
-+      scrollWidth,
-+      horizontalOverflow: scrollWidth > vw,
-       paper: box,
--      sideList: slBox, details: dBox, menu: mBox,
-+      sideList: slBox,
-+      details: dBox,
-+      menu: mBox,
-       screenshot,
-     });
-   }
-   await browser.close();
-   console.log(JSON.stringify(results, null, 2));
--})().catch((e) => { console.error(e); process.exit(1); });
-+})().catch((e) => {
-+  console.error(e);
-+  process.exit(1);
-+});
+ 	for _, tc := range cases {
 ```
 
 ---
 
-### Incident Patch 2: `5d506a2e` (2026-12-04)
-**Commit Message**: no-mistakes(ci): Fixed the Prettier violation in `ui/components/telemetry/dashboards/resolve.ts`, the shared cause of the ESLint and UI-audits failures. `git diff --check` passes; ESLint/Prettier could not run because UI dependencies were unavailable (`npm ci` was terminated). DCO remains blocked: two PR commits lack `Signed-off-by` trailers, which cannot be repaired in this CI-only phase. Pull Request Labeler reported a workflow startup failure, not a code defect
+### Incident Patch 2: `0db2d7e0` (2026-12-09)
+**Commit Message**: Merge pull request #25275 from ARJuice/fix/25274-perf-apply-sse-error
 
-Signed-off-by: Ayush Kumar <[REDACTED_EMAIL]>
+fix(mesheryctl): fail perf apply on SSE error or missing completion
 
-**File**: `ui/components/telemetry/dashboards/resolve.ts` (modified, +7/-5)
+**File**: `mesheryctl/internal/cli/root/perf/apply.go` (modified, +45/-0)
 ```diff
-@@ -13,11 +13,13 @@ const ALL_VALUE = '$__all';
- // expansion; `^`, `]`, and `\` use PromQL-escaped backslashes so both RE2 and
- // JS `RegExp` accept them.
- const escapePromqlRegexLiteral = (value: string): string =>
--  value.replace(/[.*+?^${}()|[\]\\]/g, (ch) => {
--    if (ch === '\\') return '\\\\\\\\';
--    if (ch === '^' || ch === ']') return `\\\\${ch}`;
--    return `[${ch}]`;
--  }).replace(/"/g, '\\"');
-+  value
-+    .replace(/[.*+?^${}()|[\]\\]/g, (ch) => {
-+      if (ch === '\\') return '\\\\\\\\';
-+      if (ch === '^' || ch === ']') return `\\\\${ch}`;
-+      return `[${ch}]`;
-+    })
-+    .replace(/"/g, '\\"');
+@@ -377,11 +377,56 @@ mesheryctl perf apply meshery-profile-new --url "https://google.com" --load-gene
+ 		}
+ 		utils.Log.Debug(string(data))
  
- /**
-  * buildVarValues resolves each dashboard template variable to the string that
++		hasSuccess, errMsgs := parseLoadTestEvents(data)
++		if len(errMsgs) > 0 {
++			return utils.ErrMesheryServerInternalError(fmt.Errorf("%s", strings.Join(errMsgs, "; ")))
++		}
++		if !hasSuccess {
++			return utils.ErrMesheryServerInternalError(fmt.Errorf("load test ended without a completion status"))
++		}
++
+ 		utils.Log.Info("Test Completed!")
+ 		return nil
+ 	},
+ }
+ 
++type loadTestSSEEvent struct {
++	Status  servermodels.LoadTestStatus `json:"status"`
++	Message string                      `json:"message"`
++}
++
++func parseLoadTestEvents(data []byte) (hasSuccess bool, errMsgs []string) {
++	for _, rawLine := range strings.Split(string(data), "\n") {
++		line := strings.TrimSpace(rawLine)
++		payload, ok := strings.CutPrefix(line, "data:")
++		if !ok {
++			continue
++		}
++		payload = strings.TrimSpace(payload)
++		if payload == "" {
++			continue
++		}
++
++		var event loadTestSSEEvent
++		if err := json.Unmarshal([]byte(payload), &event); err != nil {
++			errMsgs = append(errMsgs, fmt.Sprintf("malformed SSE event payload: %v", err))
++			continue
++		}
++
++		switch event.Status {
++		case servermodels.LoadTestSuccess:
++			hasSuccess = true
++		case servermodels.LoadTestError:
++			msg := strings.TrimSpace(event.Message)
++			if msg == "" {
++				msg = "load test failed"
++			}
++			errMsgs = append(errMsgs, msg)
++		}
++	}
++	return hasSuccess, errMsgs
++}
++
+ func init() {
+ 	applyCmd.Flags().StringVar(&testURL, "url", "", "(optional) Endpoint URL to test (required with --profile)")
+ 	applyCmd.Flags().StringVar(&testName, "name", "", "(optional) Name of the Test")
+```
+
+**File**: `mesheryctl/internal/cli/root/perf/apply_saved_profile_test.go` (modified, +1/-1)
+```diff
+@@ -59,7 +59,7 @@ func TestApplySendsSavedRequestSettings(t *testing.T) {
+ 	httpmock.RegisterResponder(http.MethodGet, testContext.BaseURL+"/api/user/performance/profiles/"+profileID+"/run",
+ 		func(req *http.Request) (*http.Response, error) {
+ 			query = req.URL.Query()
+-			return httpmock.NewStringResponse(http.StatusOK, `{}`), nil
++			return httpmock.NewStringResponse(http.StatusOK, "data: {\"status\":\"success\"}\n\n"), nil
+ 		})
+ 
+ 	resetVariables()
+```
+
+**File**: `mesheryctl/internal/cli/root/perf/apply_test.go` (modified, +113/-2)
+```diff
+@@ -1041,7 +1041,7 @@ func mockExistingProfile(t *testing.T, baseURL string, profileID string) *existi
+ 	httpmock.RegisterResponder("GET", baseURL+"/api/user/performance/profiles/"+profileID+"/run",
+ 		func(*http.Request) (*http.Response, error) {
+ 			requests.order = append(requests.order, "run")
+-			return httpmock.NewStringResponse(http.StatusOK, `{}`), nil
++			return httpmock.NewStringResponse(http.StatusOK, "data: {\"status\":\"success\"}\n\n"), nil
+ 		})
+ 
+ 	return requests
+@@ -1256,7 +1256,7 @@ func TestApplyCreatesProfileWhenOnlyNonExactMatchReturned(t *testing.T) {
+ 	httpmock.RegisterResponder(http.MethodGet, testContext.BaseURL+"/api/user/performance/profiles/"+newCreatedID+"/run",
+ 		func(req *http.Request) (*http.Response, error) {
+ 			ranNewProfile = true
+-			return httpmock.NewStringResponse(http.StatusOK, `{}`), nil
++			return httpmock.NewStringResponse(http.StatusOK, "data: {\"status\":\"success\"}\n\n"), nil
+ 		})
+ 
+ 	resetVariables()
+@@ -1280,3 +1280,114 @@ func TestApplyCreatesProfileWhenOnlyNonExactMatchReturned(t *testing.T) {
+ 		t.Error("expected load test to run against the newly created profile ID")
+ 	}
+ }
++
++// TestApplyRunStreamStatus verifies that perf apply inspects the SSE stream from /run:
++// it prints "Test Completed!" only when a success event is received with no errors,
++// and returns a MeshKit error surfacing the server message whenever any error event occurs.
++func TestApplyRunStreamStatus(t *testing.T) {
++	const profileID = "906f8876-33b5-4a97-906e-7a409d3b8ae9"
++
++	tests := []struct {
++		name             string
++		streamBody       string
++		wantErr          bool
++		wantErrSubstring string
++		wantCompletedLog bool
++	}{
++		{
++			name: "all success",
++			streamBody: strings.Join([]string{
++				`data: {"status":"info","message":"Initiating load test . . . "}`,
++				`data: {"status":"info","message":"Load test completed for client 1 endpoint https://meshery.io, fetching metadata now"}`,
++				`data: {"status":"info","message":"Done persisting the load test results."}`,
++				`data: {"status":"success","result":{"testId":"1"}}`,
++				"",
++			}, "\n\n"),
++			wantErr:          false,
++			wantCompletedLog: true,
++		},
++		{
++			name: "error event",
++			streamBody: strings.Join([]string{
++				`data: {"status":"info","message":"Initiating load test . . . "}`,
++				`data: {"status":"error","message":"unable to perform load test for client 1 endpoint http://unreachable.invalid"}`,
++				"",
++			}, "\n\n"),
++			wantErr:          true,
++			wantErrSubstring: "unable to perform load test for client 1 endpoint http://unreachable.invalid",
++			wantCompletedLog: false,
++		},
++		{
++			name: "mixed endpoint error and success",
++			streamBody: strings.Join([]string{
++				`data: {"status":"info","message":"Initiating load test . . . "}`,
++				`data: {"status":"error","message":"unable to perform load test for client 1 endpoint http://unreachable.invalid"}`,
++				`data: {"status":"info","message":"Load test completed for client 2 endpoint https://meshery.io, fetching metadata now"}`,
++				`data: {"status":"info","message":"Done persisting the load test results."}`,
++				`data: {"status":"success","result":{"testId":"2"}}`,
++				"",
++			}, "\n\n"),
++			wantErr:          true,
++			wantErrSubstring: "unable to perform load test for client 1 endpoint http://unreachable.invalid",
++			wantCompletedLog: false,
++		},
++		{
++			name: "truncated stream with no success or error",
++			streamBody: strings.Join([]string{
++				`data: {"status":"info","message":"Initiating load test . . . "}`,
++				"",
++			}, "\n\n"),
++			wantErr:          true,
++			wantErrSubstring: "load test ended without a completion status",
++			wantCompletedLog: false,
++		},
++		{
++			name: "malformed SSE payload",
++			streamBody: strings.Join([]string{
++				`data: {"status":"info","message":"Initiating load test . . . "}`,
++				`data: {not-valid-json`,
++				`data: {"status":"success","result":{"testId":"1"}}`,
++				"",
++			}, "\n\n"),
++			wantErr:          true,
++			wantErrSubstring: "malformed SSE event payload",
++			wantCompletedLog: false,
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			testContext := utils.InitTestEnvironment(t)
++			defer utils.StopMockery(t)
++			logBuf := utils.SetupMeshkitLoggerTesting(t, false)
++
++			mockExistingProfile(t, testContext.BaseURL, profileID)
++			httpmock.RegisterResponder(http.MethodGet, testContext.BaseURL+"/api/user/performance/profiles/"+profileID+"/run",
++				httpmock.NewStringResponder(http.StatusOK, tt.streamBody))
++
++			resetVariables()
++			defer resetVariables()
++			testURL = "https://meshery.io"
++
++			err := applyCmd.RunE(applyCmd, []string{"existing"})
++			if tt.wantErr {
++				if err == nil {
++					t.Fatalf("expected error, got nil")
++				}
++				if code := meshkiterrors.GetCode(err); code != utils.ErrMesheryServerInternalErrorCode {
++					t.Errorf("expected error code %q, got %q (err=%v)", utils.ErrMesheryServerInternalErrorCode, code, err)
++				}
++				if !str
 ```
 
 ---
 
-### Incident Patch 3: `536ed233` (2026-12-08)
-**Commit Message**: Merge pull request #25137 from PfareloRamaleba/fix/notification-drawer-mobile-view
+### Incident Patch 3: `26d72abc` (2026-12-09)
+**Commit Message**: Merge pull request #25269 from Jenil1905/fix/log-resume-after-capability-error
 
-fix(ui): prevent mobile viewport clipping and horizontal overflow in Notification Center drawer
+fix(ui): restore pod log streaming after a failed capability lookup
 
-**File**: `ui/components/layout/NotificationCenter/notificationCenter.style.test.tsx` (modified, +99/-2)
+**File**: `docs/content/en/guides/infrastructure-management/managing-existing-infrastructure.md` (modified, +14/-2)
 ```diff
-@@ -2,15 +2,18 @@ import React from 'react';
- import { render, screen } from '@testing-library/react';
- import { describe, expect, it, vi } from 'vitest';
+@@ -129,8 +129,11 @@ MeshSync's default watch list includes `secrets.v1.`, and Secret **values are pu
+   output. Switching between the default and its explicit name keeps the output
+   when both resolve to the same container. A new target keeps the pane’s log
+   options and requests the number of recent lines selected in **Tail**. Changing
+-  Tail, Follow, timestamps, or the previous-instance option also starts a fresh
+-  stream.
++  Tail, Follow, timestamps, or the previous-instance option on a live stream
++  also requests a fresh stream. If you turn **Follow** off while paused and
++  Meshery is still checking the container, the displayed lines stay in place.
++  If **Follow** is still off when Meshery confirms the container, the pane
++  loads the selected tail once, replacing the old output.
+ - **Pausing pod logs closes the stream.** If you pause before the first
+   `ready` frame for the selected log stream, Resume requests the selected
+   number of recent lines. After that first `ready`, every resume of the same
+@@ -139,6 +142,15 @@ MeshSync's default watch list includes `secrets.v1.`, and Secret **values are pu
+   initial tail can therefore miss earlier lines. Guaranteeing their recovery
+   while excluding output produced during the pause would require the server to
+   signal when it has finished delivering the initial tail.
++- **A temporary lookup failure leaves a live log stream open.** If you pause
++  the stream, select **Resume** to check log access again. If the check fails
++  again, select **Resume** when you want to retry. If the console shows
++  **Retry** before it can start a stream, use that button to repeat the check.
++  A replacement stream waits for confirmed access. If your pinned container
++  is gone, choose an available container to see its own recent lines. If the
++  list is empty, check which containers the workload has. Once a container is
++  available, reopen the Meshery console to check again. If an extension
++  supplies the list, refresh it in the extension.
+ - **Discovery is read-only, with one active-operation exception.** MeshSync itself never creates, updates, or deletes cluster resources. Separately from discovery, Meshery's pod-level troubleshooting features (interactive `exec` sessions and log streaming, available in operator mode via the Broker) are active operations inside your workloads - user-initiated and on demand. Log streaming needs `get` on `pods/log`, which the chart grants; `exec` needs `create` on `pods/exec`, which it does not - add it with the chart value `meshsync.rbac.extraRules` if you want Meshery's interactive terminal.
+ - **Inventory freshness is best-effort between syncs.** MeshSync publishes over core NATS (at-most-once delivery). If Meshery Server is disconnected when an event fires, that event is not replayed; the snapshot is rebuilt on the next resync or re-list. Treat the inventory as an operational cache, not an audit log.
+ - **Disconnecting is non-destructive; deleting flushes.** Disconnecting a cluster (or undeploying Meshery's components) leaves every workload untouched and retains the collected inventory - which then goes stale. Deleting the Connection removes the collected inventory from Meshery, though only when it is the last Connection referencing that cluster (several kubeconfig contexts can point at the same cluster). Either way, the cluster itself is unaffected.
+```
+
+**File**: `ui/components/console/ConsoleControls.tsx` (modified, +3/-1)
+```diff
+@@ -6,6 +6,7 @@ import { useConsoleHeaderSlot } from './header-slot';
+ export interface ConsoleControlsProps {
+   /** Containers the console may switch between; from the capabilities endpoint. */
+   containers: string[];
++  showSingleContainer?: boolean;
+   container: string;
+   onContainerChange: (container: string) => void;
+   query: string;
+@@ -34,6 +35,7 @@ export interface ConsoleControlsProps {
+  */
+ const ConsoleControls: React.FC<ConsoleControlsProps> = ({
+   containers,
++  showSingleContainer = false,
+   container,
+   onContainerChange,
+   query,
+@@ -49,7 +51,7 @@ const ConsoleControls: React.FC<ConsoleControlsProps> = ({
  
-+const capturedStyleCallbacks = vi.hoisted(() => new Map<any, (props: any) => any>());
-+
- vi.mock('@sistent/sistent', () => {
--  const styled = (Component: any) => () => {
-+  const styled = (Component: any) => (styleFn: any) => {
-     const Styled = ({ children, ...props }: any) => {
-       if (typeof Component === 'string') {
-         return React.createElement(Component, props, children);
-       }
-       return <div {...props}>{children}</div>;
-     };
-     Styled.displayName = 'StyledNotificationCenterMock';
-+    capturedStyleCallbacks.set(Styled, styleFn);
-     return Styled;
-   };
+   const controls = (
+     <>
+-      {containers.length > 1 && (
++      {(containers.length > 1 || (showSingleContainer && containers.length === 1)) && (
+         <Tooltip title="Container">
+           <Select
+             size="small"
+```
+
+**File**: `ui/components/console/ConsolePanel.tsx` (modified, +4/-3)
+```diff
+@@ -13,7 +13,7 @@ import { describeConsoleError, isTransientCapabilityError } from 'lib/console/er
+ import ConsoleErrorAlert from './ConsoleErrorAlert';
+ import TerminalConsole from './TerminalConsole';
+ import { LogConsolePane } from './LogConsole';
+-import { useConsoleCapabilities } from './useConsoleCapabilities';
++import { getLogContainers, useConsoleCapabilities } from './useConsoleCapabilities';
+ import { ConsolePaneHost } from './console-styles';
  
-@@ -75,6 +78,24 @@ import {
-   Summary,
- } from './notificationCenter.style';
+ export interface ConsolePanelProps {
+@@ -47,6 +47,7 @@ const ConsolePanel: React.FC<ConsolePanelProps> = ({
+     currentData: capabilities,
+     isFetching,
+     error,
++    refetch,
+   } = useConsoleCapabilities(connectionId, target, active);
+   if (!active) return null;
  
-+const mockTheme = {
-+  shadows: Array(10).fill('none'),
-+  palette: {
-+    text: { default: '#000', brand: '#00b39f' },
-+    icon: { secondary: '#333' },
-+    background: {
-+      card: '#fff',
-+      surfaces: '#f5f5f5',
-+      brand: { disabled: '#eee' },
-+    },
-+  },
-+  breakpoints: {
-+    up: (bp: string) => `@media (min-width:${bp})`,
-+    down: (bp: string) => `@media (max-width:${bp})`,
-+  },
-+  spacing: (...args: number[]) => args.map((n) => `${n * 8}px`).join(' '),
-+};
-+
- describe('notificationCenter styled components', () => {
-   it('exports all named styled components', () => {
-     [
-@@ -150,12 +171,88 @@ describe('notificationCenter styled components', () => {
-     expect(screen.getByTestId('backdrop')).toBeInTheDocument();
-   });
- 
--  it('renders SideList component', () => {
-+  it('applies overflow and mobile width bounds to SideList', () => {
-     render(
-       <SideList data-testid="side-list">
-         <span>inside</span>
-       </SideList>,
+@@ -116,10 +117,10 @@ const ConsolePanel: React.FC<ConsolePanelProps> = ({
+         connectionId={connectionId}
+         target={target}
+         defaultContainer={capabilities?.defaultContainer}
+-        containers={capabilities?.containers ?? []}
++        containers={getLogContainers(capabilities)}
+         toolbarEnd={fullScreenControl}
+         awaitingCapabilities={awaitingCapabilities}
+-        lookupFailed={Boolean(error)}
++        retryCapabilityLookup={error && !isFetching ? refetch : undefined}
+         focused={focused}
+       />
      );
-     expect(screen.getByTestId('side-list')).toBeInTheDocument();
-+
-+    const sideListStyle = capturedStyleCallbacks.get(SideList)?.({ theme: mockTheme });
-+    expect(sideListStyle).toMatchObject({
-+      maxWidth: '95vw',
-+      boxSizing: 'border-box',
-+      overflowX: 'hidden',
-+      ['@media (max-width:md)']: {
-+        width: '100%',
-+        maxWidth: '100vw',
-+      },
-+    });
-+  });
-+
-+  it('applies responsive and open/closed styles to StyledNotificationDrawer', () => {
-+    const { rerender } = render(
-+      <StyledNotificationDrawer data-testid="notification-drawer" isNotificationCenterOpen={true}>
-+        <div>Drawer body</div>
-+      </StyledNotificationDrawer>,
-+    );
-+    expect(screen.getByTestId('notification-drawer')).toBeInTheDocument();
-+
-+    const drawerStyleFn = capturedStyleCallbacks.get(StyledNotificationDrawer);
-+    const openStyles = drawerStyleFn?.({ theme: mockTheme, isNotificationCenterOpen: true });
-+    expect(openStyles?.['& .MuiDrawer-paper']).toMatchObject({
-+      maxWidth: '100vw',
-+      boxSizing: 'border-box',
-+      overflowX: 'hidden',
-+      right: 0,
-+      ['@media (max-width:sm)']: {
-+        width: '100%',
-+        maxWidth: '100%',
-+        right: 0,
-+      },
-+    });
-+
-+    rerender(
-+      <StyledNotificationDrawer data-testid="notification-drawer" isNotificationCenterOpen={false}>
-+        <div>Drawer body</div>
-+      </StyledNotificationDrawer>,
-+    );
-+    expect(screen.getByTestId('notification-drawer')).toBeInTheDocument();
-+
-+    const closedStyles = drawerStyleFn?.({ theme: mockTheme, isNotificationCenterOpen: false });
-+    expect(closedStyles?.['& .MuiDrawer-paper']).toMatchObject({
-+      right: '-42.8rem',
-+      ['@media (max-width:sm)']: {
-+        width: '100%',
-+        maxWidth: '100%',
-+        right: '-100%',
-+      },
-+    });
-+  });
-+
-+  it('applies bounded width styles to DetailsContainer and MenuPaper', () => {
-+    render(
-+      <>
-+        <DetailsContainer data-testid="details-container">Details</DetailsContainer>
-+        <MenuPaper data-testid="menu-paper">Menu</MenuPaper>
-+      </>,
-+    );
-+    expect(screen.getByTestId('details-container')).toBeInTheDocument();
-+    expect(screen.getByTestId('menu-paper')).toBeInTheDocument();
-+
-+    const detailsStyles = capturedStyleCallbacks.get(DetailsContainer)?.({ theme: mockTheme });
-+    expect(detailsStyles).toMatchObject({
-+      width: '12.5rem',
-+      maxWidth: '100%',
-+      boxSizing: 'border-box',
-+    });
-+
-+    const menuStyles = capturedStyleCallbacks.get(MenuPaper)?.({ theme: mockTheme });
-+    expect(menuStyles).toMatchObject({
-+      width: '12.5rem',
-+      maxWidth: '100%',
-+      boxSizing: 'border-box',
-+    });
-   });
- });
 ```
 
-**File**: `ui/components/layout/NotificationCenter/notificationCenter.style.tsx` (modified, +15/-0)
+**File**: `ui/components/console/LogConsole.tsx` (modified, +88/-43)
 ```diff
-@@ -25,9 +25,12 @@ export const DarkBackdrop = styled('div')(({ open }) => ({
- export const SideList = styled('div')(({ theme }) => ({
-   width: '45rem',
-   maxWidth: '95vw',
-+  boxSizing: 'border-box',
-+  overflowX: 'hidden',
+@@ -1,6 +1,7 @@
+ import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+ import { ReactReduxContext } from 'react-redux';
+ import {
++  Alert,
+   Box,
+   Button,
+   CachedIcon,
+@@ -27,7 +28,7 @@ import ProviderStoreWrapper from '@/store/ProviderStoreWrapper';
+ import ConsoleErrorAlert from './ConsoleErrorAlert';
+ import { useXTerm } from './useXTerm';
+ import { useConsoleContainer, type ConsoleContainerProps } from './useConsoleContainer';
+-import { useConsoleCapabilities } from './useConsoleCapabilities';
++import { getLogContainers, useConsoleCapabilities } from './useConsoleCapabilities';
+ import ConsoleControls from './ConsoleControls';
+ import {
+   ConsoleSurface,
+@@ -53,41 +54,52 @@ const RESET_TERMINAL = Uint8Array.of(0x1b, 0x63);
+ /**
+  * A log tail for the target container.
+  *
+- * Changing any stream parameter — container, follow, tail depth, previous
+- * instance — rebuilds the URL, which tears down the old stream and opens a new
+- * one. That is not a shortcut: the Kubernetes API fixes these when the log
+- * stream is created and offers no way to renegotiate them on a live stream.
++ * Changing the container, Follow, tail depth, timestamps, or previous-instance
++ * option requires a new stream URL because Kubernetes fixes these parameters
++ * when it opens the stream.
+  */
+-export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean }> = (props) => {
++export const LogConsolePane: React.FC<
++  LogConsoleProps & {
++    retryCapabilityLookup?: (() => void) | undefined;
++    unsupportedReason?: string | undefined;
++  }
++> = (props) => {
+   const {
+     connectionId,
+     target,
+     containers = [],
+     toolbarEnd,
+     active = true,
+     awaitingCapabilities = false,
+-    lookupFailed = false,
++    retryCapabilityLookup,
++    unsupportedReason,
+     focused = true,
+   } = props;
+   const { resource, namespace, name } = target;
  
-   [theme.breakpoints.down('md')]: {
-     width: '100%',
-+    maxWidth: '100vw',
-   },
- }));
- export const StyledSubtitle = styled(Typography)(() => ({
-@@ -58,8 +61,16 @@ export const StyledNotificationDrawer = styled(Drawer)(({ theme, isNotificationC
-     boxShadow: theme.shadows[2],
-     zIndex: 1205,
-     position: 'absolute',
-+    maxWidth: '100vw',
-+    boxSizing: 'border-box',
-+    overflowX: 'hidden',
-     right: isNotificationCenterOpen ? 0 : '-42.8rem', // Dynamically handle full and peek views
-     transition: 'right 0.3s ease-in-out',
-+    [theme.breakpoints.down('sm')]: {
-+      width: '100%',
-+      maxWidth: '100%',
-+      right: isNotificationCenterOpen ? 0 : '-100%',
-+    },
-   },
- }));
+   const [container, setContainer] = useConsoleContainer('logs', props);
++  const containerAvailable =
++    !!container && (awaitingCapabilities || !props.containers || containers.includes(container));
+   const [follow, setFollow] = useState(true);
+   const [timestamps, setTimestamps] = useState(false);
+   const [previous, setPrevious] = useState(false);
+   const [tailLines, setTailLines] = useState(500);
+   const [query, setQuery] = useState('');
+-  const [paused, setPaused] = useState(false);
++  const [playback, setPlayback] = useState<'playing' | 'paused' | 'resuming'>('playing');
++  const paused = playback === 'paused';
++  if (!awaitingCapabilities && (playback === 'resuming' || (paused && !follow))) {
++    setPlayback('playing');
++  }
  
-@@ -149,6 +160,8 @@ export const DetailsContainer = styled(Box)(({ theme }) => ({
-   paddingInline: '0.5rem',
-   paddingBlock: '0.25rem',
-   width: '12.5rem',
-+  maxWidth: '100%',
-+  boxSizing: 'border-box',
- }));
+-  // Pause/resume keeps the current buffer. A change to the target or log options
+-  // starts a different stream, even if the host reuses this console.
++  // Keep the paused stream's history if Follow is toggled off and back on
++  // while its capability lookup is unresolved.
+   const streamKey = JSON.stringify([
+     connectionId,
+     resource,
+     namespace ?? '',
+     name,
+     container,
+-    follow,
++    follow || (awaitingCapabilities && playback !== 'playing'),
+     timestamps,
+     previous,
+     tailLines,
+@@ -98,7 +110,7 @@ export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean
  
- export const ListDetails = styled('div')(({ theme }) => ({
-@@ -225,6 +238,8 @@ export const MenuPaper = styled(Box)(({ theme }) => ({
-   paddingInline: '0.5rem',
-   paddingBlock: '0.25rem',
-   width: '12.5rem',
-+  maxWidth: '100%',
-+  boxSizing: 'border-box',
- }));
- export const OptionList = styled(Box)(({ theme }) => ({
-   display: 'flex',
+   const url = useMemo(
+     () =>
+-      active && !paused && container
++      active && !paused && containerAvailable
+         ? consoleSocketUrl(
+             connectionId,
+             'logs',
+@@ -114,6 +126,7 @@ export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean
+       namespace,
+       name,
+       container,
++      containerAvailable,
+       follow,
+       timestamps,
+       previous,
+@@ -155,13 +168,21 @@ export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean
+   const failure = useMemo(() => describeConsoleClosed(closed, name), [closed, name]);
+   const opening =
+     active &&
++    !unsupportedReason &&
+     !paused &&
+-    ((!enabled && !lookupFailed && (!ready || awaitingCapabilities)) || status === 'connecting');
++    ((!enabled && !retryCapabilityLookup && (!ready || awaitingCapabilities)) ||
++      status === 'connecting');
+ 
++  const canResume = paused || (playback === 'resuming' && Boolean(retryCapabilityLookup));
+   const togglePaused = useCallback(() => {
+-    if (!paused && hasReceivedReady()) setResumeStreamKey(streamKey);
+-    setPaused(!paused);
+-  }, [paused, hasReceivedReady, streamKey]);
++    if (canResume) {
++      retryCapabilityLookup?.();
++      setPlayback(awaitingCapabilities ? 'resuming' : 'playing');
++    } else {
++      if (hasReceivedReady()) setResumeStreamKey(streamKey);
++      setPlayback('paused');
++    }
++  }, [canResume, retryCapabilityLookup, awaitingCapabilities, hasReceivedReady, streamKey]);
+ 
+   const activeToggles = useMemo(
+     () =>
+@@ -172,19 +193,23 @@ export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean
+   );
+ 
+   const handleT
+```
+
+**File**: `ui/components/console/__tests__/ConsolePanel.test.tsx` (modified, +140/-2)
+```diff
+@@ -218,7 +218,7 @@ describe('Console panel retargeting', () => {
+   it.each(['terminal', 'logs'] as const)(
+     'keeps the live %s pane after a transient capability error',
+     async (kind) => {
+-      const { pending } = delayCapabilityLookup();
++      const { pending, fetch } = delayCapabilityLookup();
+       const { rerender } = renderPanel(podPanel(kind, 'worker-pod'));
+       await screen.findByRole('combobox', { name: 'Container' });
+       if (kind === 'logs') {
+@@ -240,18 +240,156 @@ describe('Console panel retargeting', () => {
+         expect(original.send).toHaveBeenCalledWith(new TextEncoder().encode('pwd\n'));
+       } else {
+         expect(screen.getByRole('combobox', { name: 'Tail' })).toHaveTextContent('1000 lines');
++        const retry = Promise.withResolvers<Response>();
++        fetch.mockReturnValueOnce(retry.promise);
+         fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
++        const follow = screen.getByTitle('Follow the stream');
++        fireEvent.click(follow);
++        expect(screen.getByRole('button', { name: 'Resume' })).toBeDisabled();
++        fireEvent.click(follow);
++        expect(screen.getByRole('button', { name: 'Resume' })).toBeEnabled();
++        expect(fetch).toHaveBeenCalledTimes(2);
++        expect(await lines()).toEqual(['before lookup', 'after failure']);
+         fireEvent.click(screen.getByRole('button', { name: 'Resume' }));
++        await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
+         expect(sockets.at(-1)).toBe(original);
+         expect(original.close).toHaveBeenCalledOnce();
++
++        retry.resolve(Response.json({}, { status: 503 }));
++        expect(await screen.findByText('Log stream unavailable')).toBeVisible();
+         expect(screen.getByTestId('console-error')).toBeVisible();
+-        expect(screen.getByText('Log stream unavailable')).toBeVisible();
+         expect(screen.queryByRole('progressbar')).toBeNull();
+         expect(screen.queryAllByText('Opening the log stream…')).toHaveLength(0);
++        fireEvent.click(follow);
++        expect(screen.getByRole('button', { name: 'Resume' })).toBeDisabled();
++        fireEvent.click(follow);
++        expect(screen.getByRole('button', { name: 'Resume' })).toBeEnabled();
++        expect(fetch).toHaveBeenCalledTimes(3);
++        expect(sockets.at(-1)).toBe(original);
++        fireEvent.click(screen.getByRole('button', { name: 'Resume' }));
++        await waitFor(() => expect(sockets.at(-1)).not.toBe(original));
++        expect(fetch).toHaveBeenCalledTimes(4);
++        expect(Object.fromEntries(sockets.at(-1)!.url.searchParams)).toMatchObject({
++          name: 'worker-pod',
++          container: 'worker',
++          tailLines: '0',
++        });
++        sendLog(' and recovery');
++        expect(await lines()).toEqual(['before lookup', 'after failure and recovery']);
+       }
+     },
+   );
+ 
++  it('retries a blocked lookup after changing Tail before Pause', async () => {
++    const { pending, fetch } = delayCapabilityLookup();
++    const { rerender } = renderPanel(podPanel('logs', 'worker-pod'));
++    await screen.findByRole('combobox', { name: 'Container' });
++    const [original] = sockets;
++    act(() => original.handlers.onReady?.(workerCapabilities));
++    sendLog('old tail');
++    rerender(podPanel('logs', 'worker-pod', 'worker'));
++    pending.resolve(Response.json({}, { status: 503 }));
++    await screen.findByTestId('console-error');
++    expect(original.close).not.toHaveBeenCalled();
++
++    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Tail' }));
++    fireEvent.click(await screen.findByRole('option', { name: '1000 lines' }));
++    expect(original.close).toHaveBeenCalledOnce();
++    expect(screen.getByRole('button', { name: 'Retry' })).toBeEnabled();
++    fireEvent.click(screen.getByTitle('Follow the stream'));
++    expect(fetch).toHaveBeenCalledTimes(2);
++    expect(sockets).toHaveLength(1);
++
++    const retry = Promise.withResolvers<Response>();
++    fetch.mockReturnValueOnce(retry.promise);
++    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
++    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
++    expect(sockets).toHaveLength(1);
++    retry.resolve(Response.json(workerCapabilities));
++    await waitFor(() => expect(sockets).toHaveLength(2));
++    expect(Object.fromEntries(sockets[1].url.searchParams)).toMatchObject({
++      container: 'worker',
++      follow: 'false',
++      tailLines: '1000',
++    });
++    sendLog('new tail');
++    expect(await lines()).toEqual(['new tail']);
++  });
++
++  it('loads one fresh tail if Follow is turned off while the paused target is being confirmed', async () => {
++    const { pending, fetch } = delayCapabilityLookup();
++    const { rerender } = renderPanel(podPanel('logs', 'worker-pod'));
++    await screen.findByRole('combobox', { name: 'Container' });
++    const [original] = sockets;
++    act(() => original.handlers.onReady?.(workerCapabilities));
++    sendLog('old worker output')
+```
+
+**File**: `ui/components/console/__tests__/LogConsole.test.tsx` (modified, +67/-2)
+```diff
+@@ -103,7 +103,7 @@ describe('Pod log streams', () => {
+       render(<LogConsole connectionId="cluster" target={podAddress} />);
+       await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+       expect(sockets).toHaveLength(0);
+-      lookup.resolve(Response.json({ ...workerCapabilities, containers: ['worker'] }));
++      lookup.resolve(Response.json({ logs: true, defaultContainer: 'worker' }));
+       await waitFor(() => expect(sockets).toHaveLength(1));
+       const [original] = sockets;
+       expect(Object.fromEntries(original.url.searchParams)).toMatchObject({
+@@ -137,6 +137,57 @@ describe('Pod log streams', () => {
+     expect(sockets.map(({ url }) => url.searchParams.get('container'))).toEqual(['sidecar']);
+   });
+ 
++  it('clears host container choices when the lookup confirms none', async () => {
++    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ logs: true }));
++    render(<LogConsole {...workerProps} target={podAddress} />);
++    expect(await screen.findByText(/No containers are available for logs/)).toBeVisible();
++    expect(screen.queryByRole('combobox', { name: 'Container' })).toBeNull();
++    expect(sockets).toHaveLength(0);
++  });
++
++  it('preserves log options across a deployment that no longer supports logs', async () => {
++    const target = { ...podAddress, resource: 'deployment' };
++    const reason = "The deployment 'example' has no pods to attach to.";
++    const pending = Promise.withResolvers<Response>();
++    vi.spyOn(globalThis, 'fetch').mockReturnValueOnce(pending.promise);
++    const { rerender } = render(
++      <LogConsole {...workerProps} target={{ ...target, container: 'worker' }} />,
++    );
++    fireEvent.click(screen.getByTitle('Follow the stream'));
++    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Tail' }));
++    fireEvent.click(await screen.findByRole('option', { name: '1000 lines' }));
++    const original = sockets.at(-1)!;
++    const streamCount = sockets.length;
++    act(() => original.handlers.onReady?.(workerCapabilities));
++    rerender(<LogConsole connectionId="cluster" target={target} toolbarEnd="Extension tools" />);
++    expect(original.close).not.toHaveBeenCalled();
++
++    pending.resolve(Response.json({ logs: false, reason }));
++    expect(await screen.findByText(reason)).toBeVisible();
++    expect(screen.queryByText(/No containers are available for logs/)).toBeNull();
++    expect(screen.getByText('Extension tools')).toBeVisible();
++    expect(original.close).toHaveBeenCalledOnce();
++    expect(sockets).toHaveLength(streamCount);
++
++    rerender(<LogConsole {...workerProps} />);
++    expect(sockets).toHaveLength(streamCount + 1);
++    expect(Object.fromEntries(sockets.at(-1)!.url.searchParams)).toMatchObject({
++      resource: 'pod',
++      follow: 'false',
++      tailLines: '1000',
++    });
++  });
++
++  it('does not offer Resume after the first capability lookup fails', async () => {
++    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({}, { status: 503 }));
++    render(<LogConsole connectionId="cluster" target={podAddress} />);
++    expect(await screen.findByTestId('console-error')).toBeVisible();
++    expect(screen.getByText('Log stream unavailable')).toBeVisible();
++    expect(screen.getByRole('button', { name: 'Retry' })).toBeEnabled();
++    expect(screen.queryByRole('button', { name: 'Resume' })).toBeNull();
++    expect(sockets).toHaveLength(0);
++  });
++
+   it('resolves standalone logs inside an extension with its own Redux store', async () => {
+     const host = configureStore({ reducer: () => ({ label: 'Extension tools' }) });
+     const HostToolbar = () => <span>{useSelector((state: { label: string }) => state.label)}</span>;
+@@ -155,7 +206,7 @@ describe('Pod log streams', () => {
+     'handles a %i lookup error on a live standalone log stream',
+     async (status) => {
+       const pending = Promise.withResolvers<Response>();
+-      vi.spyOn(globalThis, 'fetch').mockReturnValueOnce(pending.promise);
++      const fetch = vi.spyOn(globalThis, 'fetch').mockReturnValueOnce(pending.promise);
+       const { rerender } = openWorker();
+       const [original] = sockets;
+       act(() => original.handlers.onReady?.(workerCapabilities));
+@@ -174,6 +225,20 @@ describe('Pod log streams', () => {
+         expect(original.close).not.toHaveBeenCalled();
+         expect(screen.getByRole('button', { name: 'Pause' })).toBeVisible();
+         expect(await lines()).toEqual(['before lookup', 'later frame']);
++        const retry = Promise.withResolvers<Response>();
++        fetch.mockReturnValueOnce(retry.promise);
++        fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
++        fireEvent.click(screen.getByRole('button', { name: 'Resume' }));
++        await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
++        expect(sockets).toHaveLength(1);
++        retry.resolve(Response.json({ logs: true, defaultContainer: 'api', containers: ['api'] }));
++        await waitFor(() => expect(socke
+```
+
+**File**: `ui/components/console/useConsoleCapabilities.ts` (modified, +8/-1)
+```diff
+@@ -2,7 +2,14 @@ import { useMemo } from 'react';
+ import { nanoid } from '@reduxjs/toolkit';
+ import { skipToken } from '@reduxjs/toolkit/query';
+ import { useGetConsoleCapabilitiesQuery } from '@meshery/schemas/mesheryApi';
+-import type { ConsoleTarget } from 'lib/console/protocol';
++import type { ConsoleCapabilities, ConsoleTarget } from 'lib/console/protocol';
++
++export function getLogContainers(capabilities: ConsoleCapabilities | undefined) {
++  if (!capabilities) return undefined;
++  if (!capabilities.logs) return [];
++  const { containers, defaultContainer } = capabilities;
++  return containers ?? (defaultContainer ? [defaultContainer] : []);
++}
+ 
+ export function useConsoleCapabilities(
+   connectionId: string,
+```
+
+**File**: `ui/components/console/useConsoleContainer.ts` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ export interface ConsoleContainerProps {
+   connectionId: string;
+   target: ConsoleTarget;
+   /** Containers the user may switch between; from the capabilities endpoint. */
+-  containers?: string[];
++  containers?: string[] | undefined;
+   defaultContainer?: string | undefined;
+   awaitingCapabilities?: boolean;
+   active?: boolean;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25247** (2026-12-08): [Docs] Align UI schema contributor guide with @meshery/schemas (@ekanshbannsal)
-- **PR #25228** (2026-12-08): [Docs] Include all pages with absolute URLs in sitemap and advertise in robots.txt (@sapnasingh4852-source)
-- **PR #25224** (2026-12-07): [Playground] Stop the nightly cleanup from deleting Pending pods in protected namespaces (@CyberRik)
-- **PR #25223** (2026-12-07): fix(server): forward the extension proxy path and query as the client encoded them (@Karman580)
-- **PR #25218** (2026-12-07): [mesheryctl] Add structured connection list output (@aakanshajagga14)
-- **PR #25216** (2026-12-07): fix(server): discover native Linkerd sidecars in data plane queries (@Jenil1905)
+- **PR #25288** (2026-12-09): [Docs] Fix grammar and typos in Network Service Mesh adapter guide (@PRIYANKA-NEGI-28)
+- **PR #25284** (2026-12-09): fix(server): avoid double-unescaping file query parameter in file handlers (@ARJuice)
+- **PR #25281** (2026-12-09): [Docs] Add alt text to Artifact Hub tutorial screenshots (@gokubasumatary-web)
+- **PR #25275** (2026-12-09): fix(mesheryctl): fail perf apply on SSE error or missing completion (@ARJuice)
+- **PR #25269** (2026-12-09): fix(ui): restore pod log streaming after a failed capability lookup (@Jenil1905)
+- **PR #25262** (2026-12-08): fix(ui): clear stale output when switching pod log streams (@Jenil1905)
 
 ---
 
@@ -1130,46 +1546,32 @@ fix(ui): prevent mobile viewport clipping and horizontal overflow in Notificatio
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. no-mistakes(ci): Fixed CI failures on (fix/notification-drawer-mobile-view). Bot
+## X. [Server] Add literal %20 and space filename regression cases
 
 **RULE**:
-When implementing operations in `ui/.tmp-mobile-check/check.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/handlers/common_handlers_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5d2fd501`: no-mistakes(ci): Fixed CI failures on (fix/notification-drawer-mobile-view). Both runner/eslint and runner/ui-audits were failing due to 4 lint errors in ui/.tmp-mobile-check/check.js: an unused `fs` import (no-unused-vars) and 3 prettier/prettier formatting violations in the results.push object literal and catch block. Removed the unused `fs` import, reformatted the code to prettier-compliant style (each property/statement on its own line), and normalized CRLF to LF line endings per the repo's .gitattributes. Verified with `npx eslint --cache --ext .js,.jsx,.ts,.tsx .` in ui/ which now exits 0. The Pull Request Labeler failure (startup_failure) is an infrastructure/provider issue not caused by code and was previously declined; no code change was warranted for it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8eb50bb0`: [Server] Add literal %20 and space filename regression cases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/.tmp-mobile-check/check.js`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/handlers/common_handlers_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-﻿const { chromium } = require('playwright');
-      state,
-      vw,
-      scrollWidth,
-      horizontalOverflow: scrollWidth > vw,
-      sideList: slBox,
-      details: dBox,
-      menu: mBox,
-})().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+		{name: "literal percent20 in filename", filename: "foo%20bar.log", content: "hello-literal-percent20"},
+		{name: "space in filename", filename: "foo bar.log", content: "hello-space"},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-const { chromium } = require('playwright');
-const fs = require('fs');
-      state, vw, scrollWidth, horizontalOverflow: scrollWidth > vw,
-      sideList: slBox, details: dBox, menu: mBox,
-})().catch((e) => { console.error(e); process.exit(1); });
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5d2fd501` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8eb50bb0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

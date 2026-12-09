@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T10:30:07.230Z",
+  "last_updated": "2026-12-09T10:42:51.989Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "a89004ef454144e0991fd767f6c1dc3657b882b78d1b1ae82e799fc4111ba45c",
-      "verified_at": "2026-12-09T04:09:26.069Z",
+      "content_hash": "48a8b6d37a5037a1cce0b9c1f532b9a58134a5691e304298d34510326778a4b1",
+      "verified_at": "2026-12-09T10:42:49.318Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T04:09:26.069Z"
+      "last_updated": "2026-12-09T10:42:49.318Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "e430b07b02eba074e20f5766a266fd702db7b33234c0c30040d4d9eac411526c",
-      "verified_at": "2026-12-08T12:08:23.272Z",
+      "content_hash": "6596fd3bf86eefbea0c9ff39ada26442b441b19388b33494ae23efb1cb2a4e46",
+      "verified_at": "2026-12-09T10:42:46.751Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T12:08:23.272Z"
+      "last_updated": "2026-12-09T10:42:46.751Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",
@@ -9996,14 +9996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vectifyai-pageindex",
-      "content_hash": "b82c87339c566d5459294db9765c060b8a753e09a03761ceef23eabaad82a97d",
-      "verified_at": "2026-12-08T07:48:32.593Z",
+      "content_hash": "06719b33d2e464a36e2ef1846f107848d1d1e9f2544bcdc81dd6ab631327fb8c",
+      "verified_at": "2026-12-09T10:42:51.988Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T07:48:32.593Z"
+      "last_updated": "2026-12-09T10:42:51.988Z"
     },
     "dalance/procs": {
       "repository": "dalance/procs",
@@ -15486,14 +15486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-laurent22-joplin",
-      "content_hash": "952b10bca1d79632075349cae1720324134ff389718b8c13fe75b4ca860d7af0",
-      "verified_at": "2026-12-06T08:10:47.548Z",
+      "content_hash": "829de9ec65b7a86bf15827592f2b8acda2633e4485df7c9fbb061cc6c31bcb84",
+      "verified_at": "2026-12-09T10:42:44.169Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T08:10:47.548Z"
+      "last_updated": "2026-12-09T10:42:44.169Z"
     },
     "appwrite/appwrite": {
       "repository": "appwrite/appwrite",
@@ -19626,14 +19626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-hy4",
-      "content_hash": "15cbb0caffc2044a1dcd63a032046de5c9c57e365f734bb93bac71816f7a0d5e",
-      "verified_at": "2026-12-04T20:24:50.212Z",
+      "content_hash": "fb9a90199bf8987974a40f16e9afab303b20891998bd17e16b36a554d64b5b67",
+      "verified_at": "2026-12-09T10:42:40.165Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T20:24:50.212Z"
+      "last_updated": "2026-12-09T10:42:40.165Z"
     },
     "harness-hub/Qwen3.8-27B-opencode-adapted": {
       "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",

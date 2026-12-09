@@ -17463,3 +17463,8 @@
 | `CYCLE-20261209-IGGM` | `2026-12-09T10:27:47.542Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13128` | Yes (`d2c2dd03...`) |
 | `CYCLE-20261209-IKRJ` | `2026-12-09T10:27:53.119Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13129` | Yes (`5b8b99da...`) |
 | `CYCLE-20261209-LG8F` | `2026-12-09T10:30:07.215Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13130, Rule 13131, Rule 13132` | Yes (`f901dfe1...`) |
+| `CYCLE-20261209-1L7A` | `2026-12-09T10:42:40.150Z` | `tencent/Hy4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-learnings.md` | Yes (`fb9a9019...`) |
+| `CYCLE-20261209-1OAH` | `2026-12-09T10:42:44.153Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13133` | Yes (`829de9ec...`) |
+| `CYCLE-20261209-1QA9` | `2026-12-09T10:42:46.737Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13134` | Yes (`6596fd3b...`) |
+| `CYCLE-20261209-1S9K` | `2026-12-09T10:42:49.304Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13135` | Yes (`48a8b6d3...`) |
+| `CYCLE-20261209-1UBQ` | `2026-12-09T10:42:51.974Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13136` | Yes (`06719b33...`) |

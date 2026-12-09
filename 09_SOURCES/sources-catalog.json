@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "a8acbd80",
+    "sourceVersion": "a089bd23",
     "license": "NOASSERTION",
-    "contentHash": "a89004ef454144e0991fd767f6c1dc3657b882b78d1b1ae82e799fc4111ba45c",
-    "lastHarvestedAt": "2026-12-09T04:09:26.060Z",
+    "contentHash": "48a8b6d37a5037a1cce0b9c1f532b9a58134a5691e304298d34510326778a4b1",
+    "lastHarvestedAt": "2026-12-09T10:42:49.309Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "2e2e77f1",
+    "sourceVersion": "0ab94295",
     "license": "Apache-2.0",
-    "contentHash": "e430b07b02eba074e20f5766a266fd702db7b33234c0c30040d4d9eac411526c",
-    "lastHarvestedAt": "2026-12-08T12:08:23.165Z",
+    "contentHash": "6596fd3bf86eefbea0c9ff39ada26442b441b19388b33494ae23efb1cb2a4e46",
+    "lastHarvestedAt": "2026-12-09T10:42:46.742Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -6613,10 +6613,10 @@
     "repository": "VectifyAI/PageIndex",
     "platform": "github",
     "sourceUrl": "https://github.com/VectifyAI/PageIndex",
-    "sourceVersion": "778d97b5",
+    "sourceVersion": "cab68f64",
     "license": "MIT",
-    "contentHash": "b82c87339c566d5459294db9765c060b8a753e09a03761ceef23eabaad82a97d",
-    "lastHarvestedAt": "2026-12-08T07:48:32.585Z",
+    "contentHash": "06719b33d2e464a36e2ef1846f107848d1d1e9f2544bcdc81dd6ab631327fb8c",
+    "lastHarvestedAt": "2026-12-09T10:42:51.979Z",
     "learningId": "learn-github-vectifyai-pageindex"
   },
   "epicweb-dev-advanced-react-patterns": {
@@ -10313,10 +10313,10 @@
     "repository": "laurent22/joplin",
     "platform": "github",
     "sourceUrl": "https://github.com/laurent22/joplin",
-    "sourceVersion": "f7a86f2f",
+    "sourceVersion": "40652289",
     "license": "NOASSERTION",
-    "contentHash": "952b10bca1d79632075349cae1720324134ff389718b8c13fe75b4ca860d7af0",
-    "lastHarvestedAt": "2026-12-06T08:10:47.539Z",
+    "contentHash": "829de9ec65b7a86bf15827592f2b8acda2633e4485df7c9fbb061cc6c31bcb84",
+    "lastHarvestedAt": "2026-12-09T10:42:44.159Z",
     "learningId": "learn-github-laurent22-joplin"
   },
   "appwrite-appwrite": {
@@ -13025,8 +13025,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy4",
     "sourceVersion": "hf-tencent-hy4",
     "license": "Open-Source",
-    "contentHash": "15cbb0caffc2044a1dcd63a032046de5c9c57e365f734bb93bac71816f7a0d5e",
-    "lastHarvestedAt": "2026-12-04T20:24:50.200Z",
+    "contentHash": "fb9a90199bf8987974a40f16e9afab303b20891998bd17e16b36a554d64b5b67",
+    "lastHarvestedAt": "2026-12-09T10:42:40.155Z",
     "learningId": "learn-huggingface-tencent-hy4"
   },
   "hf-harness-hub-qwen3.8-27b-opencode-adapted": {

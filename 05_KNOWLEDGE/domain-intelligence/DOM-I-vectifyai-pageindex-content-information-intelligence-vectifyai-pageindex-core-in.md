@@ -4,24 +4,24 @@
 {
   "source_repository": "VectifyAI/PageIndex",
   "source_url": "https://github.com/VectifyAI/PageIndex",
-  "source_version": "3aef432d",
+  "source_version": "cab68f64",
   "license": "MIT",
-  "timestamp": "2026-11-26T16:30:57.647Z",
+  "timestamp": "2026-12-09T10:42:52.318Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vectifyai-pageindex",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex) (Revision: `3aef432d`).  
-> **License**: MIT | **Timestamp**: `2026-11-26T16:30:57.647Z`  
+> **Provenance**: Harvested from [VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex) (Revision: `cab68f64`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T10:42:52.318Z`  
 > **Learning ID**: `learn-github-vectifyai-pageindex`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 52%
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from VectifyAI/PageIndex:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T16:30:55.725Z  
+> **Harvest Timestamp**: 2026-12-09T10:42:50.284Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 40795 stars
+- **Stars / Engagement**: 40940 stars
 
 ---
 
@@ -352,8 +352,11 @@ from typing import TYPE_CHECKING as _TYPE_CHECKING
 from .chat_stream import ChatStream, MessagesStream, ChatObject
 from .client import PageIndexClient, PageIndexCloudClient, PageIndexLocalClient
 from .errors import PageIndexAPIError
+from .page_classify import PageClassifyClient
 from .page_extract import PageExtractClient
+from .page_outline import PageOutlineClient
 from .page_search import PageSearchClient
+from .page_split import PageSplitClient
 from .types import (ChatConfig, ChatProcessOptions, CloudIndexConfig,
                     IndexConfig, LocalIndexConfig)
 
@@ -366,7 +369,8 @@ if _TYPE_CHECKING:
 
 __all__ = [
     "PageIndexClient", "PageIndexCloudClient", "PageIndexLocalClient",
-    "PageSearchClient", "PageExtractClient",
+    "PageSearchClient", "PageExtractClient", "PageClassifyClient",
+    "PageSplitClient", "PageOutlineClient",
     "PageIndexAPIError",
     "IndexConfig", "CloudIndexConfig", "LocalIndexConfig", "ChatConfig",
     "ChatProcessOptions", "ChatStream", "MessagesStream", "ChatObject",
@@ -382,9 +386,10 @@ _LAZY = {
 }
 _SUBMODULES = {"agent_tools", "chat_stream", "client", "cloud_api", "errors",
                "flash", "imaging", "integrations", "local_api", "local_chat",
-               "local_store", "mcp_bridge", "page_extract", "page_index_classic",
-               "page_index_md", "page_search", "retry", "tree_optimize", "types",
-               "utils"}
+               "local_store", "mcp_bridge", "page_classify", "page_extract",
+               "page_index_classic", "page_outline",
+               "page_index_md", "page_search", "page_split", "retry",
+               "tree_optimize", "types", "utils"}
 
 
 def __getattr__(name):
@@ -875,8 +880,19 @@ def _preload_litellm() -> None:
         os.register_at_fork(before=thread.join)
 
 
-def _parse_pages(pages: str) -> list[int]:
+def _page_range(pages: tuple) -> tuple:
+    if len(pages) != 2:
+        raise PageIndexAPIError(
+            f"A tuple of pages is a range, (first, last); got {pages!r}.")
+    return pages
+
+
+def _parse_pages(pages: Union[str, int, tuple[int, int]]) -> list[int]:
     from .agent_tools import _PageSpecError, _expand_pages
+    if isinstance(pages, tuple):
+        pages = "{}-{}".format(*_page_range(pages))
+    elif isinstance(pages, int):
+        pages = str(pages)
     if isinstance(pages, str):
         # 0.2.10 tolerated whitespace on this surface; the tool layer stays
         # on the strict contract pattern.
@@ -1039,6 +1055,10 @@ def _env_key(own: Optional[str] = None) -> Optional[str]:
                  if name and os.environ.get(name)), None)
 
 
+_NO_KEY = ("{} requires a PageIndex API key — pass api_key=..., or export "
+           "PAGEINDEX_API_KEY. Get one at https://developer.pageindex.ai/api-keys.")
+
+
 def _env_cloud_key(spelling: str, inline: str = "api_key=...") -> str:
     key = _env_key()
     if not key:
@@ -1076,16 +1096,7 @@ _CloudKey = Union[str, Callable[[], str], None]
 def _resolve_index_slot(index) -> "tuple[_CloudKey, dict[str, Any]]":
     """The ``index=`` slot as (cloud api_key, local overrides). A dict
     declares its side by its keys; an optional "mode" states it and must
-    agree. Keyless cloud spellings ("cloud" / "pageindex-cloud",
-    {"mode": "cloud"}) return the environment read as a thunk, so the
-    caller's mode cross-check runs before the environment is touched."""
-    from .types import PAGEINDEX_CLOUD
-    if isinstance(index, str):
-        # Normalized compare: a case/whitespace variant of a mode word
-        # must never fall through and silently become a model name.
-        word = index.strip().lower()
-        if word in (PAGEINDEX_CLOUD, "cloud"):
-            return lambda: _env
+    
 ```
 
 ### Core Architecture Module: `pageindex/cloud_api.py`
@@ -1096,12 +1107,17 @@ import requests
 from pathlib import Path
 from typing import Optional, Dict, Any, List, Sequence, Union, Iterator
 import json
+import time
 import urllib.parse
 
 from .chat_stream import ChatObject
 from .errors import PageIndexAPIError
 from .naming import sanitize_filename, validate_folder_name
-from .retry import cloud_session
+from .retry import SDK_MAX_DELAY, SDK_RETRIES, cloud_session, delay
+
+# An upload has no time limit while its file is sent: requests sends the body in one write, which a
+# connect timeout would cap as a whole. Once it is sent, the answer is waited for at most 600 s.
+UPLOAD_TIMEOUT = (None, 600)
 
 
 def _enc(value: str) -> str:
@@ -1147,7 +1163,8 @@ class CloudAPI:
         metadata: Optional[Dict[str, Any]] = None,
         collection_id: Optional[str] = None,
         index: bool = True,
-        extract: Optional[Dict[str, Any]] = None,
+        outline_structure: Optional[str] = None,
+        tier: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Upload a PDF document for processing; the tree is built in the background,
@@ -1163,19 +1180,15 @@ class CloudAPI:
             metadata (dict, optional): Your own JSON-serializable tags for the document;
                 returned in get_tree/get_ocr responses and list_documents entries. Defaults to None.
             collection_id (str, optional): Collection ID to store the document in, in place of a folder. Defaults to None.
-            extract (dict, optional): With ``index=False``, an extract job's
-                configuration, as ``create_extract()`` takes it: the job
-                starts on the document, and only its extraction is charged,
-                once it completes. A job that does not complete leaves the
-                document this upload made failed, with its name and file but
-                no pages, until you delete it.
+            outline_structure (str, optional): The outline the default
+                pipeline builds, "flat" (the default) or "hierarchical".
+            tier (str, optional): What finds its headings: "lite",
+                "standard" (the default) or "pro".
 
         Returns:
             dict: {'doc_id': ...} — plus 'name', the stored document name
                 (a taken name gains a numeric suffix), when the server
-                returns it, and with ``extract`` 'extract_job_id'. A file
-                stored already whose pages are not ready starts no job:
-                {'doc_id', 'duplicate': True}.
+                returns it.
         """
         if mode not in (None, "flash"):
             raise PageIndexAPIError(
@@ -1197,24 +1210,26 @@ class CloudAPI:
             data['metadata'] = json.dumps(metadata)
         if collection_id is not None:
             data['collection_id'] = collection_id
-        if extract is not None:
-            data['extract'] = json.dumps(extract)
+        for name, value in (("outline_structure", outline_structure), ("tier", tier)):
+            if value is None:
+                continue
+            if mode == "flash":
+                raise PageIndexAPIError(
+                    f"Failed to submit document: {name} names the "
+                    "outline the default cloud pipeline builds; mode='flash' "
+                    "builds a Flash tree instead."
+                )
+            data[name] = value
 
         with open(file_path, "rb") as f:
             response = self._http.post(
                 f"{self.BASE_URL}/doc/",
                 headers=self._headers(),
                 files={'file': (sanitize_filename(Path(file_path).name), f)},
-                data=data
+                data=data,
+                timeout=UPLOAD_TIMEOUT
             )
 
-        if response.status_code == 409 and extract is not None:
-            try:
-                stored = response.json()["detail"]["doc_id"]
-            except (ValueError, KeyError, TypeError):
-                stored = None
-            if stored:
-                return {"doc_id": stored, "duplicate": True}
         if response.status_code != 200:
             raise PageIndexAPIError(
                 f"Failed to submit document: {response.text}",
@@ -1275,7 +1290,7 @@ class CloudAPI:
                 status_code=response.status_code)
         return response.json()
 
-    def get_page_image(self, doc_id: str, page: int) -> str:
+    def page_image_url(self, doc_id: str, page: int) -> str:
         """Presigned URL for a rendered page image.
 
         Args:
@@ -1314,7 +1329,7 @@ class CloudAPI:
         """
         if box is None:
             # a presigned URL: the API key stays off it
-            response = self._http.get(self.get_page_image(doc_id, page), timeout=60)
+            response = self._http.get(self.page_image_url(doc_id, page), timeout=60)
         else:
             response = self._http.get(
                 f"{self.BASE_URL}/doc/s3/{_enc(doc_id)}/images/region",
@@ -1341,11 +1356,7 @@ class CloudAPI:
         """
         response = self._http.get(
             f"{self.BASE_URL}/doc/{_enc(doc_id)}/image/{_enc(img_id)}/",
-            headers=self._headers(),
-            timeout=30
-        )
-        if response.status_code != 200:
-    
+            headers=sel
 ```
 
 ### Core Architecture Module: `pageindex/errors.py`
@@ -1397,13 +1408,15 @@ __all__ = ["page_index_flash"]
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #698** (2026-11-26): **docs(extract): PageExtractClient.extract() names the tiers it takes, max ($0.10 a page) included**
-  *Symptoms*: ## What changes  The Extract API has taken `tier="max"` since compute v0.30.4. `extract()` already passes any `tier` string through, so `tier="max"` works today; only its docstring said `"standard" (default) or "pro"`. It now names the three tiers and their prices.  Docs: VectifyAI/homepage#191. JavaScript SDK: VectifyAI/pageindex-js-sdk#12.  ## Test plan  Docstring only: no test.
+- **Issue #756** (2026-12-09): **build: version 0.8.9, with page_image_url() for a page's link, and citations named "page", "box" and "markdown", True giving boxes on Cloud**
+  *Symptoms*: pageindex 0.8.9 ships two PRs: - #754: `page_image_url()` is the new name of `get_page_image()`, the link to a page, next to `page_image()` for its bytes. `get_page_image()` still works, with a DeprecationWarning. - #755: `chat(citations=)` takes `"page"`, `"box"` or `"markdown"`, and `citations=True` cites with boxes on Cloud documents (the page alone on local ones). `"cite"` and `"cite_with_boxes"` still work, with a DeprecationWarning.  Neither breaks existing code. On main with both merged, the full suite passes: 1325 passed, 7 skipped without a key. The 6 local failures in `test_litellm_errors_keep_the_shape_the_retry_rule_reads` come from the local litellm and fail on 0.8.8 too; CI passes them.  ## Changes  - `pyproject.toml`: version 0.8.9. Publishing checks that the tag matches it. 
   **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"5cb02b1d50bf7565f2bedd9936d8e2f9dd8113a9","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"5cb02b1d50bf7565f2bedd9936d8e2f9dd8113a9","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"5cb02b1d50bf7565f2bedd9936d8e2f9dd8113a9","mergeGateEnabled":false,"pullRequestNumber":698,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-11-26T07:59:45.531231Z">2026-11-26T07:59:45.531231Z</relative-time> | `5cb02b1` | PR opened | | 🔒
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"2935f2f959cb44959027ce7b3c8198c91dfd3e63","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"2935f2f959cb44959027ce7b3c8198c91dfd3e63","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"2935f2f959cb44959027ce7b3c8198c91dfd3e63","mergeGateEnabled":false,"pullRequestNumber":756,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-09T08:59:43.862861Z">2026-12-09T08:59:43.862861Z</relative-time> | `2935f2f` | PR opened | | 🔒
 
-- **Issue #697** (2026-11-24): **feat: PageSearchClient and PageExtractClient give their PageIndexClient as .documents, and .pageindex still works with a DeprecationWarning**
-  *Symptoms*: ## Summary  `PageSearchClient` and `PageExtractClient` expose their `PageIndexClient` as `client.documents`. Docs now read `client.documents.page_image(doc_id, 5)` and `client.documents.create_collection(...)` instead of `client.pageindex...`, whose name said nothing about what it is for. `documents` is also what the old `pageindex-search` / `pageindex-extract` SDKs called this namespace.  `client.pageindex` keeps working: it returns the same object and raises a `DeprecationWarning` saying it will be removed in a future release.  ## Test plan  - [x] `pytest tests/test_client.py -k "own_older_key or cloud_only"`: key resolution reads `.documents`, and `.pageindex` warns and returns the same object as `.documents`, for both clients (8 passed)
+- **Issue #755** (2026-12-09): **feat: chat(citations=True) cites with boxes on Cloud; the formats are named "page", "box" and "markdown"**
+  *Symptoms*: `chat(citations=True)` now cites each claim with its page and the box around the evidence on that page, on Cloud documents: what `citations="cite_with_boxes"` did. Local documents have no boxes, so there `True` still cites the page. The format names are now `"page"`, `"box"` and `"markdown"`: `"cite"` and `"cite_with_boxes"` named the tag rather than what it cites, and still work, with a DeprecationWarning.  A boxed citation has the model look at each page it cites, so a cited answer on Cloud reads more tokens than before, about 1,500 a page.  ## Changes  - `chat(citations=True)`: `"box"` on Cloud documents, `"page"` on local ones. The managed chat (no `chat_model`) is unchanged: `True` is its `enable_citations`. - `chat(citations=)` and `citation_prompt(format=)` take `"page"`, `"box"` and `"markdown"`; `"cite"` and `"cite_with_boxes"` warn and mean `"page"` and `"box"`. - `citation_prompt()` still defaults to `"page"`: an agent built with a framework has no check that drops a box on a page the model never saw, as `chat()` has. - The SDK sends the MCP server's `cited_answer` prompt its own names (`cite`, `cite_with_boxes`), so the server and older SDKs are unchanged. An unknown format's error lists the SDK's names. - README: the Cloud citations example uses `citations=True`; Citations under With your LLM says a tag names its box on Cloud; the agent section says `chat(citations="page")`. The citation cookbook notebook uses `citations="box"`. - Tests use the new names and chec
+  **Post-Mortem & Fix Analysis**:
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"4dc5b795d54c6eff345c502f133491bdea618451","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"4dc5b795d54c6eff345c502f133491bdea618451","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"4dc5b795d54c6eff345c502f133491bdea618451","mergeGateEnabled":false,"pullRequestNumber":755,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-09T08:23:38.154774Z">2026-12-09T08:23:38.154774Z</relative-time> | `4dc5b79` | PR opened | | 🔒
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1420,30 +1433,156 @@ __all__ = ["page_index_flash"]
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3aef432d` (2026-11-26)
-**Commit Message**: docs(extract): PageExtractClient.extract() names the tiers it takes, max ($0.10 a page) included (#698)
+### Incident Patch 1: `cab68f64` (2026-12-09)
+**Commit Message**: build: version 0.8.9, with page_image_url() for a page's link, and citations named "page", "box" and "markdown", True giving boxes on Cloud (#756)
 
-**File**: `pageindex/page_extract.py` (modified, +2/-1)
+**File**: `pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -74,7 +74,8 @@ def extract(
-                 ``wait=False`` raises PageIndexAPIError (HTTP 409).
-             schema (dict | type): A JSON Schema whose top is an object or an
-                 array, or a Pydantic model class.
--            tier (str): "standard" (default) or "pro".
-+            tier (str): "standard" (default, $0.03 a page), "pro" ($0.05)
-+                or "max" ($0.10, the most accurate).
-             pages (str | int | tuple, optional): Extract from these pages
-                 only: "3-9", (3, 9) or 3. The extraction is charged for them
-                 alone.
+@@ -1,6 +1,6 @@
+ [tool.poetry]
+ name = "pageindex"
+-version = "0.8.8"
++version = "0.8.9"
+ description = "Python SDK for PageIndex — reasoning-based, vectorless document retrieval, cloud and local"
+ readme = "README.md"
+ license = "MIT"
+```
+
+---
+
+### Incident Patch 2: `e750a804` (2026-12-08)
+**Commit Message**: build: version 0.8.8, with the outline as text by default in PageIndexClient, and PageOutlineClient local only with mode="local" (#753)
+
+**File**: `pyproject.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [tool.poetry]
+ name = "pageindex"
+-version = "0.8.7"
++version = "0.8.8"
+ description = "Python SDK for PageIndex — reasoning-based, vectorless document retrieval, cloud and local"
+ readme = "README.md"
+ license = "MIT"
+```
+
+---
+
+### Incident Patch 3: `db3fac8b` (2026-12-08)
+**Commit Message**: fix: PageOutlineClient runs locally only with mode="local"; with no key it raises (#752)
+
+A bare PageOutlineClient() picked the cloud or this machine by whether an API key was found, so the same line did two different things without saying so. With no key it quietly made a Lite outline locally where the caller expected Standard; with a key in the environment or a .env file it sent a PDF the caller meant to keep local to the cloud, and charged for it.
+
+Now the key still means the cloud, as for the other product clients, and with no key PageOutlineClient() raises, naming both ways out. mode="local" makes outlines with Flash on this machine and reads no key; mode="cloud" needs one. A mode that disagrees with the api_key or client given raises. A local PageIndexClient passed as client= still works locally. mode= is read as PageIndexClient reads it: spaces trimmed, any case.
+
+**File**: `pageindex/page_outline.py` (modified, +21/-8)
+```diff
+@@ -5,7 +5,7 @@
+ from functools import partial
+ from typing import Any, Literal, Optional, Union
+ 
+-from .client import PageIndexClient, _env_key, _known_format, _start_job
++from .client import _NO_KEY, PageIndexClient, _declared_mode, _env_key, _known_format, _start_job
+ from .errors import PageIndexAPIError
+ 
+ 
+@@ -18,7 +18,7 @@ class PageOutlineClient:
+         job = client.outline("report.pdf", tier="pro")
+         print(job["result"]["outline"])
+ 
+-        PageOutlineClient().outline("report.pdf")   # no key set: Flash, locally
++        PageOutlineClient(mode="local").outline("report.pdf")   # Flash, on this machine
+ 
+     In the cloud a job makes the outline: the PDF is deleted 48 hours after
+     the job ends, and the job, with its outline, 7 days after, or kept until
+@@ -30,23 +30,36 @@ class PageOutlineClient:
+         api_key (str, optional): Your PageIndex API key, for the cloud.
+             Defaults to the PAGEINDEX_API_KEY environment variable, as Page
+             Search's, Page Extract's, Page Classify's and Page Split's
+-            clients do; with no key there, the client works locally.
++            clients do; with no key there, raises PageIndexAPIError.
+         client (PageIndexClient, optional): A ``PageIndexClient`` to work
+             through, in place of ``api_key``: a cloud one for the cloud, a
+-            local one (``PageIndexClient()``) for local mode with a key set.
++            local one (``PageIndexClient()``) for local mode.
++        mode (str, optional): "local" makes outlines on this machine and
++            reads no key from the environment; "cloud" needs a key. Must
++            agree with ``api_key`` and ``client``.
+     """
+ 
+     def __init__(self, api_key: Optional[str] = None, *,
+-                 client: Optional[PageIndexClient] = None):
++                 client: Optional[PageIndexClient] = None,
++                 mode: Optional[Literal["cloud", "local"]] = None):
+         from .cloud_api import CloudAPI
+         if client is not None and api_key is not None:
+             raise PageIndexAPIError("PageOutlineClient takes api_key or client, not both.")
+-        if client is None:
++        mode = _declared_mode(mode, "PageOutlineClient")
++        if client is None and (mode != "local" or api_key is not None):
+             key = api_key if api_key is not None else _env_key()
+-            if key is not None:
+-                client = PageIndexClient(key)
++            if not key:
++                raise PageIndexAPIError(
++                    _NO_KEY.format("PageOutlineClient") + ' Or pass mode="local" '
++                    "to outline with Flash on this machine, free.")
++            client = PageIndexClient(key)
+         self._api = (client._api if client is not None
+                      and isinstance(client._api, CloudAPI) else None)
++        if mode is not None and (mode == "local") != (self._api is None):
++            raise PageIndexAPIError(
++                f'mode="{mode}" disagrees with the '
++                f'{"client" if api_key is None else "api_key"} given, which is '
++                f'{"local" if self._api is None else "cloud"}. Drop one of them.')
+         self._documents = client if self._api is not None else None
+ 
+     def outline(
+```
+
+**File**: `tests/test_client.py` (modified, +14/-2)
+```diff
+@@ -2728,7 +2728,7 @@ def test_a_local_outline_is_lites_made_by_flash(sample_pdf, tmp_path, monkeypatc
+     from tests.conftest import build_pdf
+     from tests.test_flash_extraction import _layout_pdf
+     monkeypatch.delenv("PAGEINDEX_API_KEY", raising=False)
+-    client = PageOutlineClient()
++    client = PageOutlineClient(mode="local")
+     memo = tmp_path / "memo.pdf"
+     memo.write_bytes(_layout_pdf([("Mission", ["The launch is named Skylark."]),
+                                   ("Budget", ["The budget is 420 euros."]),
+@@ -2768,10 +2768,22 @@ def test_an_outline_client_works_through_one_client_or_key(monkeypatch):
+     assert PageOutlineClient("secret")._api is not None
+     assert PageOutlineClient(client=PageIndexClient())._api is None
+     monkeypatch.delenv("PAGEINDEX_API_KEY", raising=False)
+-    assert PageOutlineClient()._api is None
++    for mode in (None, "cloud"):
++        with pytest.raises(PageIndexAPIError, match='requires a PageIndex API key.*mode="local"'):
++            PageOutlineClient(mode=mode)
++    assert PageOutlineClient(mode="local")._api is None
+     monkeypatch.setenv("PAGEINDEX_API_KEY", "secret")
+     assert PageOutlineClient()._api is not None
++    assert PageOutlineClient(mode="local")._api is None
+     assert PageOutlineClient(client=PageIndexClient())._api is None
++    for given in ({"api_key": "secret", "mode": "local"},
++                  {"client": PageIndexClient(api_key="secret"), "mode": "local"},
++                  {"client": PageIndexClient(), "mode": "cloud"}):
++        with pytest.raises(PageIndexAPIError, match="disagrees"):
++            PageOutlineClient(**given)
++    assert PageOutlineClient(mode=" Local")._api is None
++    with pytest.raises(PageIndexAPIError, match='"mode" must be'):
++        PageOutlineClient(mode="Lokal")
+ 
+ 
+ def test_a_tuple_of_pages_is_a_range_of_two(served):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #698** (2026-11-26): docs(extract): PageExtractClient.extract() names the tiers it takes, max ($0.10 a page) included (@rejojer)
-- **PR #697** (2026-11-24): feat: PageSearchClient and PageExtractClient give their PageIndexClient as .documents, and .pageindex still works with a DeprecationWarning (@rejojer)
-- **PR #696** (2026-11-21): docs(cookbook): the citations notebook asks with cite_with_boxes and resolves with resolve_citations(), as the docs do (@rejojer)
-- **PR #695** (2026-11-21): docs(readme): lead with the November launches and OCR-free Cloud, sho… (@zmtomorrow)
-- **PR #694** (2026-11-20): docs(readme): usage guide fold titles and group labels end with a colon, and streaming comes before citations (@rejojer)
-- **PR #693** (2026-11-20): docs(readme): a self-contained local usage guide, since the docs site now covers only the cloud (@rejojer)
+- **PR #756** (2026-12-09): build: version 0.8.9, with page_image_url() for a page's link, and citations named "page", "box" and "markdown", True giving boxes on Cloud (@rejojer)
+- **PR #755** (2026-12-09): feat: chat(citations=True) cites with boxes on Cloud; the formats are named "page", "box" and "markdown" (@rejojer)
+- **PR #754** (2026-12-09): feat: page_image_url() names the link to a page, next to page_image() for its bytes (@rejojer)
+- **PR #753** (2026-12-08): build: version 0.8.8, with the outline as text by default in PageIndexClient, and PageOutlineClient local only with mode="local" (@rejojer)
+- **PR #752** (2026-12-08): PageOutlineClient runs locally only with mode="local"; with no key it raises (@rejojer)
+- **PR #751** (2026-12-08): feat: PageIndexClient gives a document's outline as text by default, as PageOutlineClient does (@rejojer)
 
 ---
 
@@ -1463,32 +1602,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(extract): PageExtractClient.extract() names the tiers it takes, max ($0.10 
+## X. build: version 0.8.9, with page_image_url() for a page's link, and citations nam
 
 **RULE**:
-When implementing operations in `pageindex/page_extract.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3aef432d`: docs(extract): PageExtractClient.extract() names the tiers it takes, max ($0.10 a page) included. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cab68f64`: build: version 0.8.9, with page_image_url() for a page's link, and citations named "page", "box" and "markdown", True giving boxes on Cloud. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pageindex/page_extract.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-            tier (str): "standard" (default, $0.03 a page), "pro" ($0.05)
-                or "max" ($0.10, the most accurate).
+version = "0.8.9"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-            tier (str): "standard" (default) or "pro".
+version = "0.8.8"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3aef432d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cab68f64` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

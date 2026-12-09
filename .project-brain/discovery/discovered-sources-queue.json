@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T10:30:14.925Z",
+  "updated_at": "2026-12-09T10:42:58.445Z",
   "stats": {
-    "total_discovered": 16225,
-    "approved_pending_harvest": 15420,
+    "total_discovered": 16227,
+    "approved_pending_harvest": 15421,
     "harvested_count": 0,
-    "rejected_count": 805,
+    "rejected_count": 806,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15427,
+      "COMMUNITY_AND_EXPERT": 15429,
       "OFFICIAL_DOCUMENTATION": 455,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -351345,6 +351345,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
         "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-858FE075183E": {
+      "id": "SRC-858FE075183E",
+      "url": "https://github.com/laurent22/joplin/issues/710",
+      "title": "https://github.com/laurent22/joplin/issues/710",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T10:42:56.833Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
+        "fileName": "laurent22-joplin-learnings.md"
+      }
+    },
+    "SRC-5E9837F20964": {
+      "id": "SRC-5E9837F20964",
+      "url": "http://unreachable.invalid/",
+      "title": "http://unreachable.invalid/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-09T10:42:58.445Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T10:30:15.624Z",
+  "last_updated": "2026-12-09T10:42:59.155Z",
   "total_records": 3695,
   "domains": {
     "A": {
@@ -9792,8 +9792,8 @@
       "title": "Technical Construction Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-technical-construction-intelligence-meshery-meshery-core-invaria.md",
       "repository": "meshery/meshery",
-      "content_hash": "a1e6a647f97198f614458b21b8b152d47622ba62da370d56a52498560d5103fe",
-      "created_at": "2026-12-08T12:08:24.018Z"
+      "content_hash": "45ebe70f641b4813f6aec8f2a652291fb8fd37ae72cfbdb029bdb7b4dc1d59f8",
+      "created_at": "2026-12-09T10:42:47.404Z"
     },
     "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
@@ -9870,8 +9870,8 @@
       "title": "Technical Construction Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-learnings-technical-construction-intelligence-meshery-meshery-le.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "9894d2d350bc1c787d28ea414f3bdadd31e8a85fd5ba27a86928b98e10a46cce",
-      "created_at": "2026-12-08T12:08:36.606Z"
+      "content_hash": "252c7785a0f668b00865c6c67f6077a03689564b7e09ec75b6dbb18f5eb9a08d",
+      "created_at": "2026-12-09T10:42:59.155Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -11052,8 +11052,8 @@
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "repository": "laurent22/joplin",
-      "content_hash": "11846dc9e837b3f87f721434b05631133e47c265efa50d9c3e36acac0bb412b1",
-      "created_at": "2026-12-06T08:10:48.562Z"
+      "content_hash": "fda4c9fdd61c025f7693c54b08b3aa635c6005e3ca00ef1faf444371f66a4aad",
+      "created_at": "2026-12-09T10:42:44.879Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants",
@@ -11061,8 +11061,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "4329bdc2fe5e61f6c41d2db79980e02b4eaf237b7b46705eab5838852d7cc84c",
-      "created_at": "2026-12-09T04:09:26.656Z"
+      "content_hash": "8a3d3225a3a520fbf71c82b4ef0e907da6bb15813878d15354edff4ddfbd153f",
+      "created_at": "2026-12-09T10:42:49.964Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11130,8 +11130,8 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-learnings-technical-construction-intelligence-laurent22-joplin-.md",
       "repository": "laurent22-joplin-learnings",
-      "content_hash": "41a3af5a70a6fb03284506a965789a547109ebb5d3da686061336931c3a975e3",
-      "created_at": "2026-12-06T08:13:05.839Z"
+      "content_hash": "b7a720b7c80be3a7a532aab519efb98fc77198ea9bfbe0fdae8cafbba3143f15",
+      "created_at": "2026-12-09T10:42:57.571Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -25502,8 +25502,8 @@
       "title": "Content & Information Intelligence: VectifyAI/PageIndex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-vectifyai-pageindex-content-information-intelligence-vectifyai-pageindex-core-in.md",
       "repository": "VectifyAI/PageIndex",
-      "content_hash": "a798fec8dccec15e436ed5c994022892d96f260215174533728ad0e445de4bf2",
-      "created_at": "2026-11-26T16:30:57.934Z"
+      "content_hash": "c09f4270f2a438e8f20d37a9a4b4e6849430b7cdf0052d33347aa050d82615ad",
+      "created_at": "2026-12-09T10:42:52.643Z"
     },
     "DOM-D-3870AF12": {
       "record_id": "DOM-D-3870AF12",
@@ -37224,8 +37224,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-research-knowledge-intelligence-tencent-hy4-core-invariants.md",
       "repository": "tencent/Hy4",
-      "content_hash": "73fcdf6fbc7d5a8672362053aab328811480a81af85a3d8d0df6c7bbeccc1cc3",
-      "created_at": "2026-12-04T20:24:50.593Z"
+      "content_hash": "cd3b473568e00974dd676ff6e8985b786f807f5d43c7cb363c81b72579cff1d8",
+      "created_at": "2026-12-09T10:42:40.503Z"
     },
     "domain_intelligence-content-information-intelligence-touchlab-kermit-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-touchlab-kermit-core-invariants",
@@ -37353,8 +37353,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-learnings-research-knowledge-intelligence-hf-tencent-hy4-learning.md",
       "repository": "hf-tencent-hy4-learnings",
-      "content_hash": "b2f82315351574dd34b3196fdbec267fdfe79f35e7144cb8713739b77d6a3025",
-      "created_at": "2026-12-04T20:25:09.241Z"
+      "content_hash": "79afdd03d7618131d7825bad0490d06fcf3beb0f7d4c1cccad1f2bcfa1b6323f",
+      "created_at": "2026-12-09T10:42:56.280Z"
     },
     "domain_intelligence-content-information-intelligence-touchlab-kermit-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-touchlab-kermit-learnings-core-invariants",

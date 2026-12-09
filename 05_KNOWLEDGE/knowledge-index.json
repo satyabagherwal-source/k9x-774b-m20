@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T10:30:16.108Z",
+  "last_updated": "2026-12-09T10:42:59.440Z",
   "total_verified_learnings": 9267,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32979,
+  "total_items": 32988,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112887,9 +112887,9 @@
       "title": "Technical Construction Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "9894d2d350bc1c787d28ea414f3bdadd31e8a85fd5ba27a86928b98e10a46cce",
+      "content_hash": "252c7785a0f668b00865c6c67f6077a03689564b7e09ec75b6dbb18f5eb9a08d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T12:08:36.606Z"
+      "persisted_at": "2026-12-09T10:42:59.155Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery-learnings",
@@ -112899,9 +112899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "338d90dda009c68c9d9d2ae208678db7cb300253726d557536bea84794dff0c0",
+      "content_hash": "178931769753708a8b3b66095d1ce711ffb8f129ffb451c672c137f5352bfa97",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T12:08:36.933Z"
+      "persisted_at": "2026-12-09T10:42:59.440Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -114626,10 +114626,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "repository": "laurent22/joplin",
-      "source_version": "f7a86f2f",
-      "content_hash": "11846dc9e837b3f87f721434b05631133e47c265efa50d9c3e36acac0bb412b1",
+      "source_version": "40652289",
+      "content_hash": "fda4c9fdd61c025f7693c54b08b3aa635c6005e3ca00ef1faf444371f66a4aad",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T08:10:48.562Z"
+      "persisted_at": "2026-12-09T10:42:44.879Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin",
@@ -114638,10 +114638,10 @@
       "relative_path": "08_VERIFICATION/laurent22-joplin-verification-protocol-empirical-defect-shield-for-laurent22-jop.md",
       "title": "Verification Protocol: Empirical Defect Shield for laurent22/joplin",
       "repository": "laurent22/joplin",
-      "source_version": "f7a86f2f",
-      "content_hash": "591123bfb89cd6e1b362ff4297613ab4751b0fa21df9b4bc13c51afdf3bf2980",
+      "source_version": "40652289",
+      "content_hash": "164632eb47aef1db1565b7ece7684f54c5688cf7b7cf2e1d221cb2f0503a08c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T08:10:49.008Z"
+      "persisted_at": "2026-12-09T10:42:45.179Z"
     },
     "candidate_directive-test-a-lost-virtualtime-wakeup-and-drive_on_threads-advancing-over-busy-worker": {
       "item_id": "candidate_directive-test-a-lost-virtualtime-wakeup-and-drive_on_threads-advancing-over-busy-worker",
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "a8acbd80",
-      "content_hash": "4329bdc2fe5e61f6c41d2db79980e02b4eaf237b7b46705eab5838852d7cc84c",
+      "source_version": "a089bd23",
+      "content_hash": "8a3d3225a3a520fbf71c82b4ef0e907da6bb15813878d15354edff4ddfbd153f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T04:09:26.656Z"
+      "persisted_at": "2026-12-09T10:42:49.964Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "a8acbd80",
-      "content_hash": "058437a997b57ff726ff77583ae7f396ec35b1fbd55fc568b07324eccb1366bd",
+      "source_version": "a089bd23",
+      "content_hash": "6b781751e52ec7fa4f55030820688011bef633c46a97d2393703d360e65d73c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:09:26.922Z"
+      "persisted_at": "2026-12-09T10:42:50.531Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114735,9 +114735,9 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "repository": "laurent22-joplin-learnings",
       "source_version": "HEAD",
-      "content_hash": "41a3af5a70a6fb03284506a965789a547109ebb5d3da686061336931c3a975e3",
+      "content_hash": "b7a720b7c80be3a7a532aab519efb98fc77198ea9bfbe0fdae8cafbba3143f15",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T08:13:05.839Z"
+      "persisted_at": "2026-12-09T10:42:57.571Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin-learnings",
@@ -114747,9 +114747,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for laurent22-joplin-learnings",
       "repository": "laurent22-joplin-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d5b10af2ef15307df99f775d8b01b7d6fc8580d80a3522fa37044c22ad63495",
+      "content_hash": "bbc54fe5497f4635f3b0484d56df9acf3b0026c12d049c1cceac607e58875bcf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T08:13:06.416Z"
+      "persisted_at": "2026-12-09T10:42:57.852Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -223282,8 +223282,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "a8acbd80",
-      "content_hash": "a89004ef454144e0991fd767f6c1dc3657b882b78d1b1ae82e799fc4111ba45c",
+      "source_version": "a089bd23",
+      "content_hash": "48a8b6d37a5037a1cce0b9c1f532b9a58134a5691e304298d34510326778a4b1",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223721,6 +223721,11 @@
           "number": 13046,
           "title": "judge a post-stop crash by the stopped process's version",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13135,
+          "title": "bound gateway work on legacy-UDP handshake intros",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223728,7 +223733,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T04:09:25.706Z",
+      "verified_at": "2026-12-09T10:42:48.942Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245998,8 +246003,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "2e2e77f1",
-      "content_hash": "e430b07b02eba074e20f5766a266fd702db7b33234c0c30040d4d9eac411526c",
+      "source_version": "0ab94295",
+      "content_hash": "6596fd3bf86eefbea0c9ff39ada26442b441b19388b33494ae23efb1cb2a4e46",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -246132,6 +246137,11 @@
           "number": 12714,
           "title": "Empirical Invariant Guard in generate.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13134,
+          "title": "[Server] Add literal %20 and space filename regression cases",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246139,7 +246149,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T12:08:22.766Z",
+      "verified_at": "2026-12-09T10:42:46.421Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246181,10 +246191,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-technical-construction-intelligence-meshery-meshery-core-invaria.md",
       "title": "Technical Construction Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "2e2e77f1",
-      "content_hash": "a1e6a647f97198f614458b21b8b152d47622ba62da370d56a52498560d5103fe",
+      "source_version": "0ab94295",
+      "content_hash": "45ebe70f641b4813f6aec8f2a652291fb8fd37ae72cfbdb029bdb7b4dc1d59f8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T12:08:24.018Z"
+      "persisted_at": "2026-12-09T10:42:47.404Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery",
@@ -246193,10 +246203,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "2e2e77f1",
-      "content_hash": "266999e79a7ed3a73d164863eb279d1ae9601aaea82a7565d2392235b2f7b3d9",
+      "source_version": "0ab94295",
+      "content_hash": "5275ac9d11a2a416e22ff614b82c7c12b15aee28ff14762c0bbec032ac1e8677",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T12:08:24.378Z"
+      "persisted_at": "2026-12-09T10:42:47.662Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -252048,8 +252058,8 @@
       "slug": "vectifyai-pageindex",
       "platform": "github",
       "source_url": "https://github.com/VectifyAI/PageIndex",
-      "source_version": "778d97b5",
-      "content_hash": "b82c87339c566d5459294db9765c060b8a753e09a03761ceef23eabaad82a97d",
+      "source_version": "cab68f64",
+      "content_hash": "06719b33d2e464a36e2ef1846f107848d1d1e9f2544bcdc81dd6ab631327fb8c",
       "dossier_path": "07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md",
       "promoted_rules": [
@@ -252132,6 +252142,11 @@
           "number": 12907,
           "title": "build_outline() and uploads that wait return what wait_outline() and wait_docume",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13136,
+          "title": "version 0.8.9, with page_image_url() for a page's link, and citations nam",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252139,7 +252154,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T07:48:32.254Z",
+      "verified_at": "2026-12-09T10:42:51.590Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252193,10 +252208,10 @@
       "relative_path": "08_VERIFICATION/vectifyai-pageindex-verification-protocol-empirical-defect-shield-for-vectifyai-.md",
       "title": "Verification Protocol: Empirical Defect Shield for VectifyAI/PageIndex",
       "repository": "VectifyAI/PageIndex",
-      "source_version": "778d97b5",
-      "content_hash": "e0c845d8653ee6b3528ca8d42a5113157ff42870f69674932d61aee50a84e43e",
+      "source_version": "cab68f64",
+      "content_hash": "9b0487ba7c2c228a1dbbac22e47b65c49bdba883cf8b76c1f558fc0643353018",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T07:48:33.403Z"
+      "persisted_at": "2026-12-09T10:42:52.904Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-learning",
@@ -269899,10 +269914,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-vectifyai-pageindex-content-information-intelligence-vectifyai-pageindex-core-in.md",
       "title": "Content & Information Intelligence: VectifyAI/PageIndex Core Invariants",
       "repository": "VectifyAI/PageIndex",
-      "source_version": "3aef432d",
-      "content_hash": "a798fec8dccec15e436ed5c994022892d96f260215174533728ad0e445de4bf2",
+      "source_version": "cab68f64",
+      "content_hash": "c09f4270f2a438e8f20d37a9a4b4e6849430b7cdf0052d33347aa050d82615ad",
       "domain_letter": "I",
-      "persisted_at": "2026-11-26T16:30:57.934Z"
+      "persisted_at": "2026-12-09T10:42:52.643Z"
     },
     "rule-8745": {
       "learning_id": "rule-8745",
@@ -284310,8 +284325,8 @@
       "slug": "laurent22-joplin",
       "platform": "github",
       "source_url": "https://github.com/laurent22/joplin",
-      "source_version": "f7a86f2f",
-      "content_hash": "952b10bca1d79632075349cae1720324134ff389718b8c13fe75b4ca860d7af0",
+      "source_version": "40652289",
+      "content_hash": "829de9ec65b7a86bf15827592f2b8acda2633e4485df7c9fbb061cc6c31bcb84",
       "dossier_path": "07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
       "promoted_rules": [
@@ -284369,6 +284384,11 @@
           "number": 12566,
           "title": "Coordinate-Based Pseudo-Element Event Delegation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13133,
+          "title": "Fix edits made in an external editor that could be lost",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -284376,7 +284396,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T08:10:47.231Z",
+      "verified_at": "2026-12-09T10:42:43.758Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -319266,7 +319286,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/tencent/Hy4",
       "source_version": "hf-tencent-hy4",
-      "content_hash": "15cbb0caffc2044a1dcd63a032046de5c9c57e365f734bb93bac71816f7a0d5e",
+      "content_hash": "fb9a90199bf8987974a40f16e9afab303b20891998bd17e16b36a554d64b5b67",
       "dossier_path": "07_PROJECT_LEARNING/hf-tencent-hy4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tencent-hy4-learnings.md",
       "promoted_rules": [],
@@ -319275,7 +319295,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T20:24:49.789Z",
+      "verified_at": "2026-12-09T10:42:39.732Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -319292,9 +319312,9 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy4 Core Invariants",
       "repository": "tencent/Hy4",
       "source_version": "hf-tencent-hy4",
-      "content_hash": "73fcdf6fbc7d5a8672362053aab328811480a81af85a3d8d0df6c7bbeccc1cc3",
+      "content_hash": "cd3b473568e00974dd676ff6e8985b786f807f5d43c7cb363c81b72579cff1d8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T20:24:50.593Z"
+      "persisted_at": "2026-12-09T10:42:40.503Z"
     },
     "learn-github-touchlab-kermit": {
       "learning_id": "learn-github-touchlab-kermit",
@@ -319507,9 +319527,9 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy4-learnings Core Invariants",
       "repository": "hf-tencent-hy4-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2f82315351574dd34b3196fdbec267fdfe79f35e7144cb8713739b77d6a3025",
+      "content_hash": "79afdd03d7618131d7825bad0490d06fcf3beb0f7d4c1cccad1f2bcfa1b6323f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T20:25:09.241Z"
+      "persisted_at": "2026-12-09T10:42:56.280Z"
     },
     "domain_intelligence-content-information-intelligence-touchlab-kermit-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-touchlab-kermit-learnings-core-invariants",
@@ -344340,10 +344360,10 @@
       "relative_path": "12_DECISIONS/ADR-freenet-freenet-core-adr-subsystem-boundary-modular-decoupling-in-freenet-freene.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "1383d5ae",
-      "content_hash": "469cad33c7664ebe88c254e59aed35535a7a06104fffac7ddb185775a69da2f0",
+      "source_version": "a089bd23",
+      "content_hash": "c607b1d6c8f745ca5ce415042436a9a185f7b63ec230cc5dddce9a4cf5440068",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T04:53:55.461Z"
+      "persisted_at": "2026-12-09T10:42:50.269Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar",
@@ -459271,6 +459291,122 @@
       "content_hash": "1474cb658371adbdff537b8f88612d369e1db5fd2c2a93766b0d44d5d9cf9cc6",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T10:30:15.342Z"
+    },
+    "rule-13133": {
+      "learning_id": "rule-13133",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13133,
+      "title": "Fix edits made in an external editor that could be lost",
+      "source_url": "https://github.com/laurent22/joplin",
+      "source_version": "40652289",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T10:42:43.758Z"
+    },
+    "candidate_directive-fix-edits-made-in-an-external-editor-that-could-be-lost": {
+      "item_id": "candidate_directive-fix-edits-made-in-an-external-editor-that-could-be-lost",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1OKO-fix-edits-made-in-an-external-editor-that-could-be-lost.md",
+      "title": "Fix edits made in an external editor that could be lost",
+      "repository": "laurent22/joplin",
+      "source_version": "40652289",
+      "content_hash": "614ae0c6bacd31e385bf2ff56dcfe1f187c2ced47313b9411e60dc86d4fcb900",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T10:42:44.521Z"
+    },
+    "rule-13134": {
+      "learning_id": "rule-13134",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13134,
+      "title": "[Server] Add literal %20 and space filename regression cases",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "0ab94295",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T10:42:46.421Z"
+    },
+    "candidate_directive-server-add-literal-20-and-space-filename-regression-cases": {
+      "item_id": "candidate_directive-server-add-literal-20-and-space-filename-regression-cases",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1ZM3-server-add-literal-20-and-space-filename-regression-cases.md",
+      "title": "[Server] Add literal %20 and space filename regression cases",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2c08dd06048dff100d2a87c481fee43e3e80f4f05f816dc6ac44d27b94c47a88",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T10:42:58.828Z"
+    },
+    "rule-13135": {
+      "learning_id": "rule-13135",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13135,
+      "title": "bound gateway work on legacy-UDP handshake intros",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "a089bd23",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T10:42:48.942Z"
+    },
+    "candidate_directive-bound-gateway-work-on-legacy-udp-handshake-intros": {
+      "item_id": "candidate_directive-bound-gateway-work-on-legacy-udp-handshake-intros",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1SK1-bound-gateway-work-on-legacy-udp-handshake-intros.md",
+      "title": "bound gateway work on legacy-UDP handshake intros",
+      "repository": "freenet/freenet-core",
+      "source_version": "a089bd23",
+      "content_hash": "1073641b4453c943881c2f0b862be5662dbe138a8c6956a40c182540f93b8139",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T10:42:49.686Z"
+    },
+    "rule-13136": {
+      "learning_id": "rule-13136",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13136,
+      "title": "version 0.8.9, with page_image_url() for a page's link, and citations nam",
+      "source_url": "https://github.com/VectifyAI/PageIndex",
+      "source_version": "cab68f64",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T10:42:51.590Z"
+    },
+    "candidate_directive-version-0-8-9-with-page_image_url-for-a-page-s-link-and-citations-nam": {
+      "item_id": "candidate_directive-version-0-8-9-with-page_image_url-for-a-page-s-link-and-citations-nam",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1ULA-version-0-8-9-with-page_image_url-for-a-page-s-link-and-citations-nam.md",
+      "title": "version 0.8.9, with page_image_url() for a page's link, and citations nam",
+      "repository": "VectifyAI/PageIndex",
+      "source_version": "cab68f64",
+      "content_hash": "960b5463d5d7a824f0efce385684aabe5902b9b53b201d451e4156c35a6ec64b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-09T10:42:52.322Z"
+    },
+    "candidate_directive-desktop-fix-edits-made-in-an-external-editor-that-could-be-lost": {
+      "item_id": "candidate_directive-desktop-fix-edits-made-in-an-external-editor-that-could-be-lost",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1YDJ-desktop-fix-edits-made-in-an-external-editor-that-could-be-lost.md",
+      "title": "Desktop: Fix edits made in an external editor that could be lost",
+      "repository": "laurent22-joplin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6988d67dd730728d6d3668000d9e2b8d2a79101016d7f290847e967f6132b78a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T10:42:57.223Z"
     }
   },
   "ai-builder-brain": {
