@@ -17509,3 +17509,8 @@
 | `CYCLE-20261209-55D3` | `2026-12-09T13:05:24.327Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13155` | Yes (`a5c60d71...`) |
 | `CYCLE-20261209-58HK` | `2026-12-09T13:05:28.376Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13156` | Yes (`85d557cc...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T13:06:04.607Z` | `hf-syzygyresearch-majorana-1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-70744FA0` [Domain D] | Yes (`ef8a7270...`) |
+| `CYCLE-20261209-M5K1` | `2026-12-09T13:18:37.729Z` | `AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings.md` | Yes (`301a2154...`) |
+| `CYCLE-20261209-MFLH` | `2026-12-09T13:18:50.741Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13157` | Yes (`26ca2000...`) |
+| `CYCLE-20261209-MHZT` | `2026-12-09T13:18:53.849Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13158` | Yes (`81aa0109...`) |
+| `CYCLE-20261209-MJF8` | `2026-12-09T13:18:55.700Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13159` | Yes (`337cec37...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T13:19:44.392Z` | `t8y2-dbx` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-3229544D` [Domain L] | Yes (`08859a4a...`) |

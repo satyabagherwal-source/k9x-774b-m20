@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "ee39b9b7",
+    "sourceVersion": "1c7ff3b4",
     "license": "NOASSERTION",
-    "contentHash": "7dc639f82b9684936ca3a81d63bfe3ffdd27ba874508f87d5049579370f3d4d2",
-    "lastHarvestedAt": "2026-12-09T12:27:08.537Z",
+    "contentHash": "337cec37544a1ed6a6445dd63e1c1d1d9c024536309d9bca3f03f2ed6f532b93",
+    "lastHarvestedAt": "2026-12-09T13:18:55.705Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "539214fd",
+    "sourceVersion": "3bb6ee84",
     "license": "AGPL-3.0",
-    "contentHash": "a2ae92ff78e5143155d905141fcd4713a9d4c563cb4f04d0ab75e0f7ad8aed58",
-    "lastHarvestedAt": "2026-12-09T06:14:16.743Z",
+    "contentHash": "26ca200019b1424b9401c9002bec1f02b6f354404968e83ec3c2576d1095a817",
+    "lastHarvestedAt": "2026-12-09T13:18:50.747Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "ca805bb9",
+    "sourceVersion": "2b675227",
     "license": "Apache-2.0",
-    "contentHash": "27d50784e0f946ebe086fba8af155197a234e1045a5636dd3d5621385ae487e1",
-    "lastHarvestedAt": "2026-12-08T12:44:56.480Z",
+    "contentHash": "81aa01091edb135affb7f34c8f06fc40d534419a6633e11e255062cb0adc6f0c",
+    "lastHarvestedAt": "2026-12-09T13:18:53.856Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -13145,8 +13145,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-inkling-2-mini-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "1b30340a6325422c44a548ce1c2ab799b8e219ba28dbc7c4c6c6822673e0af6f",
-    "lastHarvestedAt": "2026-12-04T22:34:12.561Z",
+    "contentHash": "301a21540aaa3e31ab0a8509dd314231b618b786ae838992eff2990428c3f2cf",
+    "lastHarvestedAt": "2026-12-09T13:18:37.735Z",
     "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf"
   },
   "hf-sulphurai-sulphur-3": {

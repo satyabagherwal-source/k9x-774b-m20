@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T13:06:04.603Z",
+  "updated_at": "2026-12-09T13:19:44.387Z",
   "statistics": {
-    "total_nodes": 851,
-    "total_edges": 313,
+    "total_nodes": 852,
+    "total_edges": 314,
     "domain_distribution": {
       "D": 462,
       "M": 1,
       "H": 191,
       "J": 27,
       "K": 70,
-      "L": 16,
+      "L": 17,
       "G": 1,
       "F": 50,
       "B": 9,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 304,
+      "CONSTRAINED_BY_ARCHITECTURE": 305,
       "VERIFIED_BY_TEST": 5,
       "STYLED_BY_DESIGN": 4
     }
@@ -18981,6 +18981,29 @@
       ],
       "created_at": "2026-12-09T13:06:04.603Z",
       "updated_at": "2026-12-09T13:06:04.603Z"
+    },
+    "DOM-L-3229544D": {
+      "id": "DOM-L-3229544D",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "export): drop dependent PostgreSQL views before tables",
+      "summary": "Prevents defects observed in production commit `b70f09a3`: export): drop dependent PostgreSQL views before tables. Unvalidated execution pat -> When implementing operations in `apps/desktop/src/components/backup/DatabaseBackupConfigFields.vue`, engineers MUST enforce rigorous boundar",
+      "confidence": 0.79,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://t8y2-dbx/t8y2-dbx-learnings.md",
+        "source_version": "2b675227",
+        "observed_at": "2026-12-09T13:18:51.966Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (t8y2-dbx)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-09T13:19:44.386Z",
+      "updated_at": "2026-12-09T13:19:44.386Z"
     }
   },
   "edges": [
@@ -22113,6 +22136,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-70744FA0 [D] with Domain M",
       "created_at": "2026-12-09T13:06:04.603Z"
+    },
+    {
+      "id": "EDGE-4A2B644E18F1",
+      "sourceId": "DOM-L-3229544D",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-3229544D [L] with Domain G",
+      "created_at": "2026-12-09T13:19:44.386Z"
     }
   ]
 }

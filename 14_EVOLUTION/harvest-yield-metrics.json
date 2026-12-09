@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T13:05:28.388Z",
-  "total_cycles_completed": 16536,
-  "total_learnings_persisted": 16536,
-  "total_rules_promoted": 14246,
+  "last_updated": "2026-12-09T13:18:55.713Z",
+  "total_cycles_completed": 16540,
+  "total_learnings_persisted": 16540,
+  "total_rules_promoted": 14249,
   "history": [
-    {
-      "timestamp": "2026-12-09T00:04:51.224Z",
-      "repository": "oxc-project/oxc",
-      "learningId": "learn-github-oxc-project-oxc",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T00:05:01.094Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T00:15:12.549Z",
-      "repository": "Comfy-Org/MiniMax-H3-Image",
-      "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T00:15:15.556Z",
-      "repository": "zed-industries/zed",
-      "learningId": "learn-github-zed-industries-zed",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T00:28:02.823Z",
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-09T13:05:28.388Z",
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:18:37.743Z",
+      "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:18:50.755Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:18:53.866Z",
+      "repository": "t8y2/dbx",
+      "learningId": "learn-github-t8y2-dbx",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:18:55.713Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

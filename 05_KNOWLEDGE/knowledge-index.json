@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T13:06:07.711Z",
+  "last_updated": "2026-12-09T13:19:45.899Z",
   "total_verified_learnings": 9269,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33047,
+  "total_items": 33054,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "ee39b9b7",
-      "content_hash": "f2b367cb298212f9024f5fe1f80f65530d721a026f0b2e3b373e6e9252e0cea4",
+      "source_version": "1c7ff3b4",
+      "content_hash": "b3d9dfda654c1fddb1288ff9565ae72044c5968f19c633098ecda9e2b5055585",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:27:09.348Z"
+      "persisted_at": "2026-12-09T13:18:56.838Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -215327,8 +215327,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "ca805bb9",
-      "content_hash": "27d50784e0f946ebe086fba8af155197a234e1045a5636dd3d5621385ae487e1",
+      "source_version": "2b675227",
+      "content_hash": "81aa01091edb135affb7f34c8f06fc40d534419a6633e11e255062cb0adc6f0c",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -215466,6 +215466,11 @@
           "number": 12926,
           "title": "focus the save action in the unsaved-changes confirm",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13158,
+          "title": "drop dependent PostgreSQL views before tables",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215473,7 +215478,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T12:44:56.155Z",
+      "verified_at": "2026-12-09T13:18:53.440Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215515,10 +215520,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "ca805bb9",
-      "content_hash": "d30dbcecea89a17f622a0b18e67c54a7e27e31990bdea58d1f81901edd09d07b",
+      "source_version": "2b675227",
+      "content_hash": "f490f80d1d6bdc617d96be75f090c5e083be49e863794a3fd88af2aa27a3609f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T12:44:57.065Z"
+      "persisted_at": "2026-12-09T13:18:54.711Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -216050,9 +216055,9 @@
       "title": "Research & Knowledge Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "706315a75f5d5c63d16e4bafd45c6507b9017384e5989b82d07cd10115d9b7f0",
+      "content_hash": "266642280b8b90320167a13bd9459908eec0184ba93161b9bc5b1f7597250ee9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T20:12:43.410Z"
+      "persisted_at": "2026-12-09T13:19:02.974Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog-lea",
@@ -216062,9 +216067,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity-trufflehog-learnings",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c4214a1c8472b87ff4a11d7a92ba379aceed1da3558ed593df1a7350bacd3af",
+      "content_hash": "16b3509c68e2d12f3d1c438d1e39b01da5870932e17addf62a51faeee4a4bb46",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T06:14:24.768Z"
+      "persisted_at": "2026-12-09T13:19:03.348Z"
     },
     "learn-huggingface-cloudflare-clef-flash": {
       "learning_id": "learn-huggingface-cloudflare-clef-flash",
@@ -222500,8 +222505,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "ee39b9b7",
-      "content_hash": "7dc639f82b9684936ca3a81d63bfe3ffdd27ba874508f87d5049579370f3d4d2",
+      "source_version": "1c7ff3b4",
+      "content_hash": "337cec37544a1ed6a6445dd63e1c1d1d9c024536309d9bca3f03f2ed6f532b93",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -222939,6 +222944,11 @@
           "number": 13148,
           "title": "build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13159,
+          "title": "bump rand; jiff; lock file",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222946,7 +222956,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:27:08.224Z",
+      "verified_at": "2026-12-09T13:18:55.295Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224433,10 +224443,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "ee39b9b7",
-      "content_hash": "f72e14686c80bf63284857b45801d8480dfcbe13839ebb9ecd2f48b55af5094c",
+      "source_version": "1c7ff3b4",
+      "content_hash": "bda89b78e4ef00f442122e567638f1e8708e9f54b9d10292c1d2ec20671bd0ff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T12:27:09.102Z"
+      "persisted_at": "2026-12-09T13:18:56.501Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -226477,8 +226487,8 @@
       "slug": "trufflesecurity-trufflehog",
       "platform": "github",
       "source_url": "https://github.com/trufflesecurity/trufflehog",
-      "source_version": "539214fd",
-      "content_hash": "a2ae92ff78e5143155d905141fcd4713a9d4c563cb4f04d0ab75e0f7ad8aed58",
+      "source_version": "3bb6ee84",
+      "content_hash": "26ca200019b1424b9401c9002bec1f02b6f354404968e83ec3c2576d1095a817",
       "dossier_path": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "promoted_rules": [
@@ -226596,6 +226606,11 @@
           "number": 13066,
           "title": "filesystem resumption skipping unscanned files",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13157,
+          "title": "Implement ChunkUnit for the Jenkins source",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226603,7 +226618,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T06:14:16.419Z",
+      "verified_at": "2026-12-09T13:18:50.333Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226657,10 +226672,10 @@
       "relative_path": "08_VERIFICATION/trufflesecurity-trufflehog-verification-protocol-empirical-defect-shield-for-tru.md",
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity/trufflehog",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "539214fd",
-      "content_hash": "35508d2bb64276216a8b3931fdddc0e9a9dc0eff7959407c50dea04532b9b679",
+      "source_version": "3bb6ee84",
+      "content_hash": "b91335e873a4d34ac75a01c3e863daad94e561276bc79b2eeebb88b208ae46ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T06:14:17.570Z"
+      "persisted_at": "2026-12-09T13:18:51.905Z"
     },
     "learn-github-matrixorigin-matrixone": {
       "learning_id": "learn-github-matrixorigin-matrixone",
@@ -237048,10 +237063,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-trufflesecurity-trufflehog-research-knowledge-intelligence-trufflesecurity-truff.md",
       "title": "Research & Knowledge Intelligence: trufflesecurity/trufflehog Core Invariants",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "f0e85943",
-      "content_hash": "5918f552c87e80d533bb3db6fdd5e2b7b2d00c4490f2984c4fc778cf805564ee",
+      "source_version": "3bb6ee84",
+      "content_hash": "08b43c73dfa10597cd32b2506afed4673cfd310223cb40b29830626380a8da67",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T20:12:31.678Z"
+      "persisted_at": "2026-12-09T13:18:51.558Z"
     },
     "candidate_directive-merge-branch-main-of-https-github-com-nucleoidai-nucleoid": {
       "item_id": "candidate_directive-merge-branch-main-of-https-github-com-nucleoidai-nucleoid",
@@ -254810,9 +254825,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ca2857fda749a59e482ceaebb0a793a29b3d64eac042eda72df51ddee3a5645",
+      "content_hash": "d294198a8a3e9a3cd25250623ec0765d13be81d9ab8ed1c48d076d37471e00d7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T12:45:02.887Z"
+      "persisted_at": "2026-12-09T13:19:45.516Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -254822,9 +254837,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "5274e622c5c116ca081cae61503c71d7405376a374bf7351be4cc76ad7a86942",
+      "content_hash": "3c2fb1c211d48a5e9fb3eb91627cf003adac9818b9351da3b3c7ca441af711d6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T12:45:03.156Z"
+      "persisted_at": "2026-12-09T13:19:45.899Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -330421,7 +330436,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
       "source_version": "hf-atomicchat-inkling-2-mini-uncensored-gguf",
-      "content_hash": "1b30340a6325422c44a548ce1c2ab799b8e219ba28dbc7c4c6c6822673e0af6f",
+      "content_hash": "301a21540aaa3e31ab0a8509dd314231b618b786ae838992eff2990428c3f2cf",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings.md",
       "promoted_rules": [
@@ -330441,7 +330456,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T22:34:12.089Z",
+      "verified_at": "2026-12-09T13:18:37.293Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -330458,9 +330473,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Inkling-2-Mini-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
       "source_version": "hf-atomicchat-inkling-2-mini-uncensored-gguf",
-      "content_hash": "045819cbf9b90e8f39fb547dc3780a73a854b2d5a80664e5655c17dfbf7737df",
+      "content_hash": "58880fc051804232048fc26cba991bdbeed9d44c720efc23123059c3aa53d455",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T22:34:12.916Z"
+      "persisted_at": "2026-12-09T13:18:38.151Z"
     },
     "rule-9810": {
       "learning_id": "rule-9810",
@@ -330496,9 +330511,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "c96e807be43d2ac9e4748f9bd5bd8741f574958171a30e88ec12f8039ef0d582",
+      "content_hash": "a9e5aad18e4151e015cda512228e159b2fec725de5e2bbdb1eddb4dee9bc954f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T22:34:32.060Z"
+      "persisted_at": "2026-12-09T13:19:00.475Z"
     },
     "rule-9811": {
       "learning_id": "rule-9811",
@@ -460290,6 +460305,96 @@
       "content_hash": "1cedebadd41044cb357ed0d6789fb039830461092b9a3b4b09f7c6e0d8f8cb75",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T13:06:07.446Z"
+    },
+    "rule-13157": {
+      "learning_id": "rule-13157",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13157,
+      "title": "Implement ChunkUnit for the Jenkins source",
+      "source_url": "https://github.com/trufflesecurity/trufflehog",
+      "source_version": "3bb6ee84",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T13:18:50.333Z"
+    },
+    "candidate_directive-implement-chunkunit-for-the-jenkins-source": {
+      "item_id": "candidate_directive-implement-chunkunit-for-the-jenkins-source",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MOR6-implement-chunkunit-for-the-jenkins-source.md",
+      "title": "Implement ChunkUnit for the Jenkins source",
+      "repository": "trufflesecurity-trufflehog-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c29777f10ba33301c0be9f81c06cecf9a696cfef008b857aeb8eb0e06e900fd1",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T13:19:02.610Z"
+    },
+    "rule-13158": {
+      "learning_id": "rule-13158",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13158,
+      "title": "drop dependent PostgreSQL views before tables",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "2b675227",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T13:18:53.440Z"
+    },
+    "candidate_directive-drop-dependent-postgresql-views-before-tables": {
+      "item_id": "candidate_directive-drop-dependent-postgresql-views-before-tables",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MID9-drop-dependent-postgresql-views-before-tables.md",
+      "title": "drop dependent PostgreSQL views before tables",
+      "repository": "t8y2/dbx",
+      "source_version": "2b675227",
+      "content_hash": "b1f9374eb1f3601a3283132f34b4fd8bad86d04d22f62e2249e4d95b713a60eb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T13:18:54.342Z"
+    },
+    "rule-13159": {
+      "learning_id": "rule-13159",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13159,
+      "title": "bump rand; jiff; lock file",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "1c7ff3b4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T13:18:55.295Z"
+    },
+    "candidate_directive-bump-rand-jiff-lock-file": {
+      "item_id": "candidate_directive-bump-rand-jiff-lock-file",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MJRC-bump-rand-jiff-lock-file.md",
+      "title": "bump rand; jiff; lock file",
+      "repository": "dathere/qsv",
+      "source_version": "1c7ff3b4",
+      "content_hash": "b2acfb3a724971e3d4a535c75759c9ddd564895b3bbbff68ab2e40b890f68647",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T13:18:56.144Z"
+    },
+    "candidate_directive-export-drop-dependent-postgresql-views-before-tables": {
+      "item_id": "candidate_directive-export-drop-dependent-postgresql-views-before-tables",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NLJU-export-drop-dependent-postgresql-views-before-tables.md",
+      "title": "export): drop dependent PostgreSQL views before tables",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "25f9c94f8601c46b14f5c9179fcfe503fa30aa6d1a3b0d6cb451b26f9fdc714b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T13:19:45.129Z"
     }
   },
   "ai-builder-brain": {

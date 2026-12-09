@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T13:05:28.392Z",
+  "last_updated": "2026-12-09T13:18:55.720Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "7dc639f82b9684936ca3a81d63bfe3ffdd27ba874508f87d5049579370f3d4d2",
-      "verified_at": "2026-12-09T12:27:08.545Z",
+      "content_hash": "337cec37544a1ed6a6445dd63e1c1d1d9c024536309d9bca3f03f2ed6f532b93",
+      "verified_at": "2026-12-09T13:18:55.719Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:27:08.545Z"
+      "last_updated": "2026-12-09T13:18:55.719Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "a2ae92ff78e5143155d905141fcd4713a9d4c563cb4f04d0ab75e0f7ad8aed58",
-      "verified_at": "2026-12-09T06:14:16.752Z",
+      "content_hash": "26ca200019b1424b9401c9002bec1f02b6f354404968e83ec3c2576d1095a817",
+      "verified_at": "2026-12-09T13:18:50.759Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:14:16.752Z"
+      "last_updated": "2026-12-09T13:18:50.759Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "27d50784e0f946ebe086fba8af155197a234e1045a5636dd3d5621385ae487e1",
-      "verified_at": "2026-12-08T12:44:56.489Z",
+      "content_hash": "81aa01091edb135affb7f34c8f06fc40d534419a6633e11e255062cb0adc6f0c",
+      "verified_at": "2026-12-09T13:18:53.871Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T12:44:56.489Z"
+      "last_updated": "2026-12-09T13:18:53.871Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -19806,14 +19806,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
-      "content_hash": "1b30340a6325422c44a548ce1c2ab799b8e219ba28dbc7c4c6c6822673e0af6f",
-      "verified_at": "2026-12-04T22:34:12.573Z",
+      "content_hash": "301a21540aaa3e31ab0a8509dd314231b618b786ae838992eff2990428c3f2cf",
+      "verified_at": "2026-12-09T13:18:37.747Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T22:34:12.573Z"
+      "last_updated": "2026-12-09T13:18:37.747Z"
     },
     "SulphurAI/Sulphur-3": {
       "repository": "SulphurAI/Sulphur-3",

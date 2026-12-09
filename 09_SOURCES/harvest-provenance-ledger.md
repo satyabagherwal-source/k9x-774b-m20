@@ -17542,3 +17542,8 @@ Every entry in this ledger must capture:
 | `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `e42f7457` | Multi-dimensional audit evidence | 2026-12-09T13:05:24.333Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `aba4f498` | Multi-dimensional audit evidence | 2026-12-09T13:05:28.382Z |
 | `learn-dom-d-70744fa0` | `project://hf-syzygyresearch-majorana-1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md` | 2026-12-09T13:06:04.607Z |
+| `learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-09T13:18:37.735Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `3bb6ee84` | Multi-dimensional audit evidence | 2026-12-09T13:18:50.747Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `2b675227` | Multi-dimensional audit evidence | 2026-12-09T13:18:53.856Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `1c7ff3b4` | Multi-dimensional audit evidence | 2026-12-09T13:18:55.705Z |
+| `learn-dom-l-3229544d` | `project://t8y2-dbx` | `2b675227` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md` | 2026-12-09T13:19:44.392Z |

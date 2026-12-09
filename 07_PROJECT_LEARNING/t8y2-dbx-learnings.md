@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `ca805bb9`  
+> **Source Version**: `2b675227`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T12:44:54.971Z  
+> **Timestamp**: 2026-12-09T13:18:51.966Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T12:44:54.965Z  
+> **Harvest Timestamp**: 2026-12-09T13:18:51.958Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 32696 stars
+- **Stars / Engagement**: 32801 stars
 
 ---
 
@@ -2025,16 +2025,11 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16581** (2026-12-08): **[Bug] 数据比对同步 SQL 生成错误：DEFAULT '' 的闭合引号丢失，导致生成的 ALTER TABLE 语法错误**
-  *Symptoms*: ## 环境 - dbx 版本：0.6.78 - 操作：使用「数据比对 / Schema 比对」功能生成同步 SQL - 数据库版本：未提供 - 日志/错误堆栈：未提供  ## 问题描述 使用数据比对功能生成同步 SQL 时，对于默认值为空字符串（`DEFAULT ''`）的列，生成的 `ALTER TABLE ... MODIFY COLUMN` 语句中闭合单引号丢失，产出非法 SQL，无法执行。  ## 实际生成（错误） ```sql ALTER TABLE `ycfywms`.`erp_auto_outbound`   MODIFY COLUMN `product_name` varchar(255) CHARACTER SET `utf8mb4` COLLATE `utf8mb4_unicode_ci` NOT NULL DEFAULT ' COMMENT '产品名称'; ``` `DEFAULT '` 后缺少闭合的 `'`，语句语法不合法。  ## 期望生成 ```sql ALTER TABLE `ycfywms`.`erp_auto_outbound`   MODIFY COLUMN `product_name` varchar(255) CHARACTER SET `utf8mb4` COLLATE `utf8mb4_unicode_ci` NOT NULL DEFAULT '' COMMENT '产品名称'; ``` 即 `DEFAULT ''` 应为两个成对的单引号，且后续 `COMMENT` 子句完整。  ## 原因分析（描述中的推测） 原列表定义应为 `NOT NULL DEFAULT '' COMMENT '产品名称'`。生成器在拼接列定义时，处理字符串默认值 `''` 的转义/引号逻辑可能存在缺陷： - 空字符串默认值被序列化为单个 `'`，而不是成对的 `''`； - 结果把紧随其后的 ` COMMENT ` 一并吞进字符串字面量，最终输出 `DEFAULT ' COMMENT '产品名称'`，既丢失了空串默认值，又破坏了 `COMMENT` 子句。  推测问题出在「默认值序列化」与「列定义拼接」两个环节的引号处理上（空串未按 `''` 输出，或对含引号的默认值做了错误的 trim/转义）。  ## 影响 - 生成的同步 SQL 直接报 `You have an error in your SQL syntax`，无法执行； - 对含 `DEFAULT ''` 列的表，数据比对 → 同步流程整体不可用； - 用户若不仔细检查，容易误把错误 SQL 执行失败误判为数据库问题。  ## 建议修复 1. 默认值序列化时，字符串一律输出为成对的单引号包裹，空串输出 `''`（不是 `'`）； 2. 内部单引号需转义为 `''`（MySQL 风格）； 3. 生成 SQL 前做一次语法自校验（如用 `sqlparser` / 驱动 `Prepare` 只解析不执行）或对列定义做单测覆盖：    - `DEFAULT ''`    - `DEFAULT 'abc'`    - `DEFAULT 'a''b'`    - `DEFAULT NULL`    - 含 `COMMENT` 的组合 4. 建议补一个端到端用例：源/目标两表列定义仅默认值不同，断言生成的 SQL 可被 MySQL 成功执行。  ## 最小复现表结构 ```sql CREATE TABLE `t_repro` (   `product_name` varchar(
-  **Post-Mortem & Fix Analysis**:
-  > 已在 `970f4b5f9` 中修复，将包含在 v0.6.79 中，本 Issue 将关闭。  根因：结构对比生成列定义时，把任何以单引号开头的默认值都当作“已带引号的字面量”原样输出。空字符串默认值在部分 MySQL 兼容服务端的元数据中会表现为一个未闭合的单引号（`'`），于是生成的 `DEFAULT '` 与随后的 ` COMMENT '产品名称'` 拼接到一起，产出非法 SQL。  修复：默认值渲染先校验是否为完整的 SQL 字符串字面量；未闭合的引号按“结束引号在元数据中丢失”恢复，`DEFAULT ''`、`DEFAULT 'abc'` 等完整字面量保持原样。schema 对比与结构传输两条路径共用同一实现，并补充了 `'`、空串、`''`、完整字面量、截断字面量的单测。  请在 v0.6.79 发布并升级后再次验证。如果问题仍然存在，请新建 Issue，不要在本 Issue 继续留言。新 Issue 中请注明当前版本号、复现步骤和相关日志，并引用本 Issue。 
+- **Issue #16661** (2026-12-09): **[Bug] Oracle 空间表数据页报 ORA-06598，普通列也无法查看**
+  *Symptoms*: ### 用户反馈  Oracle 连接成功，左侧能展开表列表。打开含 `MDSYS.SDO_GEOMETRY` 列的表时，数据页显示查询失败，整页没有数据。  ```text ORA-06598: insufficient INHERIT PRIVILEGES privilege ORA-06512: at "MDSYS.SDO_UTIL", line 1 ```  ### 复现条件与期望  使用 Oracle Go 驱动打开一张包含 `MDSYS.SDO_GEOMETRY` 列的表。数据库拒绝 `SDO_UTIL.TO_WKTGEOMETRY` 所需的权限继承时，WKT 转换失败会中断整页查询。期望普通列仍可显示和翻页，非空空间值显示占位符，空值保留 `NULL`。  ### 验证环境  用户现场的 Oracle 和 DBX 版本待确认。Oracle 19c（19.9.1.0.0）上的临时表可正常分页读取 WKT。该测试库允许 `MDSYS` 继承权限，使用测试版驱动注入上述错误后，旧驱动的分页请求返回 `ORA-06598`。客户库待复测。 
 
-- **Issue #16430** (2026-12-07): **[Bug] 隐藏工具栏更新入口后设置页手动检测被跳过**
-  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：　  ### AI 摘要 顶部右侧工具栏的更新入口被隐藏时，设置页中的手动检测更新功能也会被跳过，导致无法手动检查更新。  ### 原始描述 顶部右侧工具栏的更新入口被隐藏时，设置页的手动检测也会被跳过
-  **Post-Mortem & Fix Analysis**:
-  > /claim  已定位根因：设置页 checkAllUpdates 传入 silent: true 避免弹窗，但 useAppUpdater 将 silent 同时视为后台检查，在隐藏工具栏更新入口时直接短路。准备拆分 openDialog 选项并补齐回归测试。
-  > ✅ @Evvvvvvvan 已认领 #16430，开始处理吧！
+- **Issue #16632** (2026-12-09): **[Bug] SQL 编辑器按 ⌘ 拖选多段后执行遗漏前面的选区**
+  *Symptoms*: ### 用户实测  在 MySQL 编辑器输入三条 SQL：  ```sql SELECT 101 AS first_selected; SELECT 202 AS skipped; SELECT 303 AS second_selected; ```  拖选第 1 条后，按住 ⌘ 拖选第 3 条。用户实测点击「执行」只返回 `303`，点击其称为「执行选中」的入口返回了三条。期望执行选区时只返回 `101`、`303`。  ### 复测与定位  在 macOS Chromium 运行 DBX 编辑器和工具栏组件。修复前实际拖选后，第 1 条选区可被浏览器的原生光标折叠，工具栏主执行按钮只收到第 3 条。即使编辑器保留了两个选区，旧的执行快照也只读取主选区。  修复后通过 Chromium 和 WebKit 的实际拖选，验证工具栏的「执行选中/全部」主按钮和右键菜单「执行选中 SQL」均提交第 1、3 条。浏览器产生的 SQL 在本地 MySQL 8.4.10 返回 `101`、`303`。「执行全部 SQL」对照返回三条。用户实测中返回三条的具体按钮仍待核对。 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2051,578 +2046,485 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `659d3951` (2026-12-08)
-**Commit Message**: fix(tabs): focus the save action in the unsaved-changes confirm (#16574)
+### Incident Patch 1: `b70f09a3` (2026-12-09)
+**Commit Message**: fix(export): drop dependent PostgreSQL views before tables (#15676)
 
-Closing tabs with unsaved changes opened a dialog whose initial focus came
-from the focus scope: the first tabbable node, which is the dirty-tab list
-trigger for a batch close and Cancel for a single tab. The caret therefore
-looked lost and Enter dismissed the close instead of saving.
+* fix(export): drop dependent PostgreSQL views before tables
 
-- Focus the action that resolves the close (batch save, else save) through
-  Reka's open-auto-focus hook, falling back to its own order while a tab
-  still needs type recovery.
-- Give the footer a single primary action: batch save stays filled, the
-  current-tab save drops to outline when both are shown.
-- Move Cancel to the leading edge, tone the discard actions as
-  destructive, and separate the current-tab pair from the batch pair.
+A PostgreSQL export that writes DROP TABLE fails with "cannot drop table
+because other objects depend on it" whenever a view reads the table. DBX
+worked around that with DROP TABLE ... CASCADE, which silently removes those
+views from the target database -- including views that are not part of the
+export and are therefore never recreated.
 
-**File**: `apps/desktop/src/components/layout/AppTabBar.vue` (modified, +38/-7)
+Emit a dependency pre-cleanup block at the top of the file instead, in the
+order pg_dump --clean uses: dependent views and materialized views are dropped
+with CASCADE (which can only cascade to other views), then the tables are
+dropped without CASCADE. Views this export does not recreate are never
+dropped: the file carries a comment warning instead, and the export options
+warn about the combination in the UI.
+
+Materialized views also get an explicit DROP before their CREATE: they have no
+CREATE OR REPLACE and fail with "relation already exists" when the restore
+target still has them, which a plain DROP TABLE cannot fix without deleting
+their data first.
+
+Verified with three live PostgreSQL tests (changed view column se
+
+**File**: `apps/desktop/src/components/backup/DatabaseBackupConfigFields.vue` (modified, +3/-0)
 ```diff
-@@ -198,6 +198,32 @@ function handleSaveAndClose() {
-   }
- }
- 
-+// Enter activates whatever holds focus, and Reka focuses the first tabbable node
-+// on mount - here the dirty-list trigger or Cancel - so Enter used to dismiss the
-+// confirm. Focus the action that resolves the close instead.
-+const closeConfirmSaveRef = ref<HTMLElement | { $el?: HTMLElement } | null>(null);
-+const closeConfirmSaveAllRef = ref<HTMLElement | { $el?: HTMLElement } | null>(null);
-+
-+function closeConfirmButtonElement(button: HTMLElement | { $el?: HTMLElement } | null): HTMLElement | null {
-+  if (button instanceof HTMLElement) return button;
-+  return button?.$el instanceof HTMLElement ? button.$el : null;
-+}
-+
-+function closeConfirmPrimaryAction(): HTMLElement | null {
-+  if (showCloseConfirmBulkActions.value && !closeHasTypeRecovery.value) return closeConfirmButtonElement(closeConfirmSaveAllRef.value);
-+  if (!closeCurrentHasTypeRecovery.value) return closeConfirmButtonElement(closeConfirmSaveRef.value);
-+  // Saving is unavailable while a tab still needs type recovery; fall back to
-+  // Reka's own focus order.
-+  return null;
-+}
-+
-+function handleCloseConfirmOpenAutoFocus(event: Event) {
-+  const target = closeConfirmPrimaryAction();
-+  if (!target) return;
-+  event.preventDefault();
-+  target.focus({ preventScroll: true });
-+}
-+
- function handleDiscardAndClose() {
-   queryStore.forceClosePendingTab();
-   emit("discard-tab-close");
-@@ -246,7 +272,7 @@ function handleCancelClose() {
-       }
-     "
-   >
--    <DialogContent class="min-w-0 sm:max-w-md">
-+    <DialogContent class="min-w-0 sm:max-w-md" @open-auto-focus="handleCloseConfirmOpenAutoFocus">
-       <DialogHeader>
-         <DialogTitle class="flex items-center gap-2">
-           <AlertTriangle class="h-5 w-5 text-amber-500" />
-@@ -284,12 +310,17 @@ function handleCancelClose() {
-           </PopoverContent>
-         </Popover>
+@@ -440,6 +440,9 @@ watch(
+         <label class="flex items-center gap-2 text-sm"><input v-model="draft.includeObjects" type="checkbox" class="h-4 w-4 accent-primary" />{{ t("databaseExport.includeObjects") }}</label>
+         <label class="flex items-center gap-2 text-sm"><input v-model="draft.dropTableIfExists" type="checkbox" class="h-4 w-4 accent-primary" />{{ t("databaseExport.dropTableIfExists") }}</label>
        </div>
--      <DialogFooter class="min-w-0 sm:flex-wrap">
--        <Button variant="outline" @click="handleCancelClose">{{ t("common.cancel") }}</Button>
--        <Button v-if="showCloseConfirmBulkActions" variant="secondary" class="border-border" @click="handleDiscardAllAndClose">{{ t("editor.discardAllChanges") }}</Button>
--        <Button v-if="showCloseConfirmBulkActions && !closeHasTypeRecovery" @click="handleSaveAllAndClose">{{ t("editor.saveAllChanges") }}</Button>
--        <Button variant="secondary" class="border-border" @click="handleDiscardAndClose">{{ t(closeCurrentHasTypeRecovery ? "objects.typeManagementDiscardClose" : "editor.discardChanges") }}</Button>
--        <Button v-if="!closeCurrentHasTypeRecovery" @click="handleSaveAndClose">{{ t("savedSql.save") }}</Button>
-+      <!-- Escape sits apart on the left, then the current-tab actions, a hairline
-+           divider, and the batch actions. Only the action that resolves the whole
-+           pending close keeps primary emphasis, so the two save buttons never
-+           look alike and Enter always matches the emphasised action. -->
-+      <DialogFooter class="min-w-0 gap-2 sm:flex-wrap sm:items-center">
-+        <Button variant="ghost" class="min-w-0 text-muted-foreground sm:mr-auto" data-close-confirm-action="cancel" @click="handleCancelClose">{{ t("common.cancel") }}</Button>
-+        <Button variant="destructive" class="min-w-0" data-close-confirm-action="discard" @click="handleDiscardAndClose">{{ t(closeCurrentHasTypeRecovery ? "objects.typeManagementDiscardClose" : "editor.discardChanges") }}</Button>
-+        <Button v-if="!closeCurrentHasTypeRecovery" :variant="showCloseConfirmBulkActions ? 'outline' : 'default'" class="min-w-0" data-close-confirm-action="save" @click="handleSaveAndClose" ref="closeConfirmSaveRef">{{ t("savedSql.save") }}</Button>
-+        <span v-if="showCloseConfirmBulkActions" aria-hidden="true" data-close-confirm-group-divider class="hidden h-6 w-px shrink-0 bg-foreground/20 sm:block" />
-+        <Button v-if="showCloseConfirmBulkActions" variant="destructive" class="min-w-0" data-close-confirm-action="discard-all" @click="handleDiscardAllAndClose">{{ t("editor.discardAllChanges") }}</Button>
-+        <Button v-if="showCloseConfirmBulkActions && !closeHasTypeRecovery" class="min-w-0" data-close-confirm-action="save-all" @click="handleSaveAllAndClose" ref="closeConfirmSaveAllRef">{{ t("editor.saveAllChanges") }}</Button>
-       </DialogFooter>
-     </DialogContent>
-   </Dialog>
++      <p v-if="selectedConnectionType === 'postgres' && draft.includeStructure && draft.dropTableIfExists && !draft.includeObjects" class="text-xs text-muted-foreground">
++        {{ t("databaseExport.dropTableIfExistsWithoutObjects") }}
++      </p>
+     </div>
+   </div>
+ </template>
 ```
 
-**File**: `apps/desktop/src/components/layout/__tests__/AppTabBar.closeConfirmFocus.spec.ts` (added, +107/-0)
+**File**: `apps/desktop/src/components/export/DatabaseExportDialog.vue` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,107 @@
-+// @vitest-environment happy-dom
-+import { createApp, h, nextTick, type App as VueApp } from "vue";
-+import { createPinia, setActivePinia } from "pinia";
-+import { afterEach, describe, expect, it } from "vitest";
-+import i18n from "@/i18n";
-+import AppTabBar from "../AppTabBar.vue";
-+import { useQueryStore } from "@/stores/queryStore";
-+import { useSettingsStore } from "@/stores/settingsStore";
-+import type { QueryTab } from "@/types/database";
-+
-+function queryTab(id: string, sql: string, originalSql: string): QueryTab {
-+  return { id, title: id, sql, originalSql, mode: "query", connectionId: "mysql-local", database: "app", isExecuting: false } as QueryTab;
-+}
-+
-+const mounted: Array<{ app: VueApp; host: HTMLDivElement }> = [];
-+
-+function mountTabBar() {
-+  const pinia = createPinia();
-+  setActivePinia(pinia);
-+  const store = useQueryStore();
-+  const settings = useSettingsStore();
-+  settings.editorSettings.confirmUnsavedSqlClose = true;
-+  settings.editorSettings.tabGroupMode = "connection";
-+  const host = document.createElement("div");
-+  document.body.appendChild(host);
-+  const app = createApp({ render: () => h(AppTabBar) });
-+  app.use(pinia);
-+  app.use(i18n);
-+  app.mount(host);
-+  mounted.push({ app, host });
-+  return { store };
-+}
-+
-+async function settle() {
-+  await nextTick();
-+  await nextTick();
-+  await nextTick();
-+  await new Promise((resolve) => setTimeout(resolve, 0));
-+  await nextTick();
-+}
-+
-+/** User-visible reading order of the confirm's footer actions. */
-+function renderedActions(): string[] {
-+  return [...document.querySelectorAll<HTMLElement>("[data-close-confirm-action]")].map((element) => element.dataset.closeConfirmAction ?? "");
-+}
-+
-+function focusedAction(): string | undefined {
-+  return document.activeElement?.getAttribute("data-close-confirm-action") ?? undefined;
-+}
-+
-+async function openBulkCloseConfirm() {
-+  const mountedBar = mountTabBar();
-+  const { store } = mountedBar;
-+  store.tabs = [queryTab("Query alpha", "SELECT 1", "SELECT 0"), queryTab("Query beta", "SELECT 2", "SELECT 0")];
-+  store.groups = [{ id: "main", tabIds: store.tabs.map((tab) => tab.id), activeTabId: "Query alpha" }];
-+  store.activeTabId = "Query alpha";
-+  store.focusedGroupId = "main";
-+  store.closeTabsByIds(["Query alpha", "Query beta"]);
-+  await settle();
-+  return mountedBar;
-+}
-+
-+async function openSingleCloseConfirm() {
-+  const mountedBar = mountTabBar();
-+  const { store } = mountedBar;
-+  store.tabs = [queryTab("Query alpha", "SELECT 1", "SELECT 0")];
-+  store.groups = [{ id: "main", tabIds: ["Query alpha"], activeTabId: "Query alpha" }];
-+  store.activeTabId = "Query alpha";
-+  store.focusedGroupId = "main";
-+  store.closeTab("Query alpha");
-+  await settle();
-+  return mountedBar;
-+}
-+
-+afterEach(() => {
-+  for (const { app, host } of mounted.splice(0)) {
-+    app.unmount();
-+    host.remove();
-+  }
-+});
-+
-+// Enter activates whatever holds focus, so the regression is "which action owns
-+// focus when the confirm opens" rather than any key handling of our own.
-+describe("AppTabBar unsaved-changes confirm default action", () => {
-+  it("focuses the batch save for a batch close, with current-tab actions first", async () => {
-+    const { store } = await openBulkCloseConfirm();
-+
-+    expect(store.showCloseConfirm).toBe(true);
-+    // Reading order: escape, current-tab pair, batch pair (batch save last).
-+    expect(renderedActions()).toEqual(["cancel", "discard", "save", "discard-all", "save-all"]);
-+    expect(focusedAction()).toBe("save-all");
-+  });
-+
-+  it("focuses Save for a single dirty tab", async () => {
-+    const { store } = await openSingleCloseConfirm();
-+
-+    expect(store.showCloseConfirm).toBe(true);
-+    expect(renderedActions()).toEqual(["cancel", "discard", "save"]);
-+    expect(focusedAction()).toBe("save");
-+  });
-+
-+  it("never leaves focus on the dismiss action, which is what Enter used to do", async () => {
-+    await openBulkCloseConfirm();
-+
-+    expect(focusedAction()).not.toBe("cancel");
-+  });
-+});
+@@ -145,6 +145,7 @@ function persistExportOptions() {
+ // `AUTO_INCREMENT` stripping is a MySQL-only DDL transform (backend gates on
+ // db_type == mysql, which also covers MariaDB / TiDB / OceanBase-MySQL-mode).
+ const isMysqlFamily = computed(() => store.getConfig(connectionId.value)?.db_type === "mysql");
++const isPostgresFamily = computed(() => store.getConfig(connectionId.value)?.db_type === "postgres");
+ const isPostgresAllSchemas = computed(() => store.getConfig(connectionId.value)?.db_type === "postgres" && schema.value === POSTGRES_ALL_SCHEMAS);
+ const canSplitSqlByTable = computed(() => (exportAllDatabases.value || !isPostgresAllSchemas.value) && (includeStructure.value || includeData.value));
+ const splitSqlBySize = computed(() => splitSqlOutput.value === true);
+@@ -1427,6 +1428,9 @@ watch(
+               <Square v-else class="w-3.5 h-3.5 text-muted-foreground/40 shrink-0" />
+               {{ t("databaseExport.dropTableIfExists") }}
+             </div>
++            <p v-if="isPostgresFamily && includeStructure && dropTableIfExists && !includeObjects" class="pl-5 text-[11px] text-muted-foreground">
++              {{ t("databaseExport.dropTableIfExistsWithoutObjects") }}
++            </p>
+             <div v-if="includeStructure && isMysqlFamily" class="flex items-center gap-2 cursor-pointer text-xs" @click="omitAutoIncrement = !omitAutoIncrement">
+               <CheckSquare v-if="omitAutoIncrement" class="w-3.5 h-3.5 text-primary shrink-0" />
+               <Square v-else class="w-3.5 h-3.5 text-muted-foreground/40 shrink-0" />
+```
+
+**File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +1/-0)
+```diff
+@@ -9882,6 +9882,7 @@ export default withEnglishFallback({
+     includeStructure: "Cədvəlin quruluşu (DDL)",
+     includeCreateDatabase: "Verilənlər bazasının qurulmasını daxil et (CREATE DATABASE / USE)",
+     dropTableIfExists: "DDL-dən əvvəl DROP TABLE IF EXISTS ifadəsini əlavə et",
++    dropTableIfExistsWithoutObjects: "Hədəf bazasında ixraca daxil edilməyən asılı görünüş varsa, bərpa dayanır və mövcud obyektlər qorunur.",
+     omitAutoIncrement: "AUTO_INCREMENT parametrini daxil etmə (yeni quraşdırma skriptləri üçün)",
+     omitDatabaseQualifier: "Cədvəl adlarında DB prefiksini burax",
+     preserveOriginalLanguage: "SQL-də orijinal dili saxla (\\uXXXX kaçış ardıcıllıqlarını deşifr et)",
+```
+
+**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +1/-0)
+```diff
+@@ -12979,6 +12979,7 @@ export default {
+     includeStructure: "Table structure (DDL)",
+     includeCreateDatabase: "Include database setup (CREATE DATABASE / USE)",
+     dropTableIfExists: "Add DROP TABLE IF EXISTS before DDL",
++    dropTableIfExistsWithoutObjects: "Restore stops and preserves existing objects if a dependent view in the target is missing from the export.",
+     omitAutoIncrement: "Omit AUTO_INCREMENT (for fresh-install scripts)",
+     omitDatabaseQualifier: "Omit database prefix in table names",
+     preserveOriginalLanguage: "Preserve original language in SQL (decode \\uXXXX escapes)",
+```
+
+**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +1/-0)
+```diff
+@@ -11785,6 +11785,7 @@ export default withEnglishFallback({
+     includeStructure: "Estructura de tablas (DDL)",
+     includeCreateDatabase: "Incluir creación de base de datos (CREATE DATABASE / USE)",
+     dropTableIfExists: "Agregar DROP TABLE IF EXISTS antes del DDL",
++    dropTableIfExistsWithoutObjects: "La restauración se detiene y conserva los objetos existentes si el destino tiene una vista dependiente que no está en la exportación.",
+     omitAutoIncrement: "Omitir AUTO_INCREMENT (para scripts de instalación nueva)",
+     omitDatabaseQualifier: "Omitir el prefijo de BD en los nombres de tabla",
+     preserveOriginalLanguage: "Preservar el idioma original en SQL (decodificar escapes \\uXXXX)",
+```
+
+**File**: `apps/desktop/src/i18n/locales/fr.ts` (modified, +1/-0)
+```diff
+@@ -12264,6 +12264,7 @@ export default withEnglishFallback({
+     includeStructure: "Structure des tables (DDL)",
+     includeCreateDatabase: "Inclure la configuration de la base de données (CREATE DATABASE / USE)",
+     dropTableIfExists: "Ajouter DROP TABLE IF EXISTS avant le DDL",
++    dropTableIfExistsWithoutObjects: "La restauration s’arrête et conserve les objets existants si une vue dépendante de la base cible ne figure pas dans l’export.",
+     omitAutoIncrement: "Omettre AUTO_INCREMENT (pour les scripts de nouvelle installation)",
+     preserveOriginalLanguage: "Conserver la langue d'origine dans le SQL (décoder les échappements \\uXXXX)",
+     includeData: "Données des tables (INSERT)",
+```
+
+**File**: `apps/desktop/src/i18n/locales/id.ts` (modified, +1/-0)
+```diff
+@@ -10716,6 +10716,7 @@ export default withEnglishFallback({
+     includeStructure: "Struktur tabel (DDL)",
+     includeCreateDatabase: "Sertakan pengaturan database (CREATE DATABASE / USE)",
+     dropTableIfExists: "Tambahkan DROP TABLE IF EXISTS sebelum DDL",
++    dropTableIfExistsWithoutObjects: "Pemulihan berhenti dan mempertahankan objek yang ada jika target memiliki view dependen yang tidak disertakan dalam ekspor.",
+     omitAutoIncrement: "Abaikan AUTO_INCREMENT (untuk skrip instalasi baru)",
+     omitDatabaseQualifier: "Hilangkan awalan DB pada nama tabel",
+     preserveOriginalLanguage: "Pertahankan bahasa asli dalam SQL (dekode escape \\uXXXX)",
+```
+
+**File**: `apps/desktop/src/i18n/locales/it.ts` (modified, +1/-0)
+```diff
+@@ -11502,6 +11502,7 @@ export default withEnglishFallback({
+     includeStructure: "Struttura tabella (DDL)",
+     includeCreateDatabase: "Includi creazione database (CREATE DATABASE / USE)",
+     dropTableIfExists: "Aggiungi DROP TABLE IF EXISTS prima del DDL",
++    dropTableIfExistsWithoutObjects: "Se la destinazione contiene una vista dipendente non inclusa nell’esportazione, il ripristino si interrompe e conserva gli oggetti esistenti.",
+     omitAutoIncrement: "Ometti AUTO_INCREMENT (per script di installazione pulita)",
+     omitDatabaseQualifier: "Ometti il prefisso DB nei nomi tabella",
+     preserveOriginalLanguage: "Mantieni la lingua originale nell'SQL (decodifica gli escape \\uXXXX)",
 ```
 
 ---
 
-### Incident Patch 2: `41c31386` (2026-12-07)
-**Commit Message**: fix(storage): report the failing stage of secret-store migration
+### Incident Patch 2: `f68e0782` (2026-12-08)
+**Commit Message**: fix(trino): keep integral DOUBLE tokens decodable (#16473) (#16567)
 
-**File**: `apps/desktop/src/lib/backend/migration.ts` (modified, +1/-0)
+The Trino agent bundles trino-jdbc 471. From 465 on, every result value goes
+through typed decoders and DoubleDecoder only accepts VALUE_NUMBER_FLOAT or
+VALUE_STRING, so a page where the server renders a DOUBLE as `68` instead of
+`68.0` fails the whole fetch with
+
+  SQLException: Error fetching results
+  caused by IllegalTokenException: Unexpected token VALUE_NUMBER_INT
+
+The user sees that as "Error fetching results" on any query touching such a
+column, while CAST(... AS DECIMAL) and the generic JDBC driver (450) work.
+
+Pin trino-jdbc to 460: the newest release that still decodes through the
+legacy path (450 and 460 have no typed decoders; 465, 470, 471 and the latest
+484 all share the two-case DoubleDecoder). Add a regression test whose stub
+server answers exactly that page, so moving back onto a typed-decoder release
+fails here instead of on a user query.
+
+Verified: with 471 the stub page raises `Error fetching results` /
+`Unexpected token VALUE_NUMBER_INT`; with 460 the same page yields 68.0 as a
+java.lang.Double.
+
+Fixes #16473
+
+**File**: `agents/drivers/trino/build.gradle` (modified, +4/-1)
 ```diff
-@@ -23,6 +23,7 @@ export interface MigrationPreflight {
-   errorMessage?: string | null;
-   errorCode?: string | null;
-   errorDetail?: string | null;
-+  failedStage?: string | null;
-   dataDir?: string;
-   backupDir?: string;
-   keyFileConfigured?: boolean;
-```
-
-**File**: `apps/desktop/src/stores/migrationStore.spec.ts` (modified, +2/-1)
-```diff
-@@ -257,12 +257,13 @@ describe("migration store", () => {
-     expect(store.blocking.value).toBe(false);
-   });
-   it("retries a failed migration and completes without losing the error report", async () => {
--    const failed = { ...pending(), state: "failed" as const, errorCode: "BACKUP_FAILED", errorMessage: "Cannot create backup" };
-+    const failed = { ...pending(), state: "failed" as const, errorCode: "BACKUP_FAILED", errorMessage: "Cannot create backup", failedStage: "backup" };
-     const retry = vi.fn().mockResolvedValue(report);
-     const store = useMigrationStore({ migrationStatus: vi.fn().mockResolvedValueOnce(failed).mockResolvedValue(done()), migrationStart: vi.fn().mockRejectedValue(new Error("failure")), migrationRetry: retry, migrationCleanupBackups: vi.fn() });
-     await store.start();
-     expect(store.state.errorCode).toBe("BACKUP_FAILED");
-     expect(store.diagnostic().actionError).toBe("migrationFailed");
-+    expect(store.diagnostic().failedStage).toBe("backup");
-     await store.retry();
-     expect(retry).toHaveBeenCalledOnce();
-     expect(store.state.step).toBe(3);
-```
-
-**File**: `apps/desktop/src/stores/migrationStore.ts` (modified, +1/-0)
-```diff
-@@ -185,6 +185,7 @@ export function useMigrationStore(backend: MigrationApi = api) {
-       backupPath: s?.backupPath,
-       errorCode: state.errorCode,
-       errorDetail: s?.errorDetail,
-+      failedStage: s?.failedStage,
-     };
-   }
-   function enter() {
-```
-
-**File**: `crates/dbx-core/src/persistence/storage.rs` (modified, +26/-2)
-```diff
-@@ -415,6 +415,11 @@ pub struct MigrationPreflight {
-     /// signature failures apart.
-     #[serde(default)]
-     pub error_detail: Option<String>,
-+    /// Stage inside the migration that produced the persisted failure code.
-+    /// A fixed stage name only, never error text or configuration values, so
-+    /// it can join the redacted diagnostic export.
-+    #[serde(default)]
-+    pub failed_stage: Option<String>,
-     pub data_dir: String,
-     pub backup_dir: String,
-     pub key_file_configured: bool,
-@@ -2134,6 +2139,13 @@ impl Storage {
-         } else {
-             stored.state.clone()
-         };
-+        let failed_stage = if state == MigrationState::Failed {
-+            serde_json::from_str::<serde_json::Value>(&stored.counts_json)
-+                .ok()
-+                .and_then(|counts| counts.get("failedStage").and_then(serde_json::Value::as_str).map(str::to_string))
-+        } else {
-+            None
-+        };
-         let needs_migration = matches!(state, MigrationState::Failed | MigrationState::Running)
-             || (has_legacy_data && !matches!(state, MigrationState::Succeeded | MigrationState::NotRequired));
-         let key_recovery_required =
-@@ -2203,6 +2215,7 @@ impl Storage {
-             error_message,
-             error_code,
-             error_detail: key_probe.as_ref().err().and_then(|error| keyring_error_detail(error)),
-+            failed_stage,
-             data_dir: self.data_dir().to_string_lossy().to_string(),
-             backup_dir: self.data_dir().to_string_lossy().to_string(),
-             key_file_configured: std::env::var_os("DBX_SECRET_KEY_FILE").is_some(),
-@@ -2339,6 +2352,7 @@ impl Storage {
-                         );
-                     }
-                     counts["legacyBakFiles"] = serde_json::Value::Object(files);
-+                    counts["failedStage"] = serde_json::Value::Null;
-                     counts.to_string()
-                 }),
-             )
-@@ -2370,8 +2384,15 @@ impl Storage {
-                         }
-                     }
-                 }
-+                let stage_counts = serde_json::json!({ "failedStage": stage }).to_string();
-                 if self
--                    .set_migration_state(MigrationState::Failed, backup_path.as_deref(), Some(&code), Some(&code), None)
-+                    .set_migration_state(
-+                        MigrationState::Failed,
-+                        backup_path.as_deref(),
-+                        Some(&code),
-+                        Some(&code),
-+                        Some(&stage_counts),
-+                    )
-                     .await
-                     .is_err()
-                 {
-@@ -11597,6 +11618,7 @@ mod tests {
-         let record = storage.load_migration_state().await.unwrap();
-         assert_eq!(record.state, super::MigrationState::Failed);
-         assert!(std::path::Path::new(record.backup_path.as_ref().unwrap()).join("dbx.db").is_file());
-+        assert_eq!(storage.inspect_data_migration().await.unwrap().failed_stage.as_deref(), Some("legacy-json-import"));
-         storage
-             .with_conn(|conn| {
-                 let row: (String, Option<String>) = conn
-@@ -11623,7 +11645,9 @@ mod tests {
-         assert_eq!(reopened.get_secret("legacy", "password").await.unwrap().as_deref(), Some("old-secret"));
-         assert!(!legacy_path.exists());
-         assert!(directory.path().join("connections.json.bak").exists());
--        assert!(reopened.inspect_data_migration().await.unwrap().is_ready());
-+        let status = reopened.inspect_data_migration().await.unwrap();
-+        assert!(status.is_ready());
-+        assert_eq!(status.failed_stage, None);
-     }
- 
-     #[tokio::test]
-```
-
-**File**: `docs/data-security-migration.md` (modified, +1/-1)
-```diff
-@@ -118,7 +118,7 @@ For Windows portable builds, keep `data/.dbx/secret.key` beside `dbx.db`. When u
- 
- ### Migration failed
- 
--The source data is retained. Fix the issue shown by the wizard and choose **Retry migration**. Export only the redacted diagnostic; do not upload `dbx.db`, WAL files, or migration backup directories.
-+The source data is retained. Fix the issue shown by the wizard and choose **Retry migration**. Export only the redacted diagnostic; do not upload `dbx.db`, WAL files, or migration backup directories. When the export reports `state: failed`, `failedStage` names the step that failed (`preflight`, `backup`, `secret-codec`, `database-legacy-migrations`, `legacy-json-import`, `verify`, `finalize-legacy-json`, or `mark-succeeded`); it carries a stage name only, never data or configuration values.
- 
- ## Implementation map
- 
-```
-
-**File**: `docs/data-security-migration.zh-CN.md` (modified, +1/-1)
-```diff
-@@ -182,7 +182,7 @@ Windows 到 Mac 的流程是：
- 
- ### 迁移失败
- 
--原始数据不会被直接删除。修复向导提示的问题后点击 **重试迁移**。如果需要提交问题报告，只导出向导提供的脱敏诊断，不要上传 `dbx.db`、WAL 文件或迁移备份目录。
-+原始数据不会被直接删除。修复向导提示的问题后点击 **重试迁移**。如果需要提交问题报告，只导出向导提供的脱敏诊断，不要上传 `dbx.db`、WAL 文件或迁移备份目录。导出内容中 `state` 为 `failed` 时，`failedStage` 会给出失败的步骤（`preflight`、`backup`、`secret-codec`、`database-legacy-migrations`、`legacy-json-import`、`verify`、`finalize-legacy-json` 或 `mark-succeeded`）；它只是步骤名，不包含数据或配置值。
- 
- ## 10. 实现位置
- 
-```
-
----
-
-### Incident Patch 3: `ca805bb9` (2026-12-08)
-**Commit Message**: fix(sqlserver): apply session options on every connection
-
-Closes #15955
-
-**File**: `crates/dbx-core/src/connection/mod.rs` (modified, +19/-0)
-```diff
-@@ -1569,6 +1569,9 @@ pub fn sqlserver_legacy_agent_config(config: &ConnectionConfig) -> ConnectionCon
-     let mut legacy_config = config.clone();
-     legacy_config.driver_profile = Some(db::sqlserver::SQLSERVER_LEGACY_DRIVER_PROFILE.to_string());
-     legacy_config.driver_label = Some(db::sqlserver::SQLSERVER_LEGACY_DRIVER_LABEL.to_string());
-+    // The agent only runs the init batches carried by this config, so it needs
-+    // the same session options the native driver applies (error 1934 on 2008).
-+    legacy_config.init_script = Some(db::sqlserver::sqlserver_session_init_script(config.init_script.as_deref()));
-     legacy_config
+@@ -1,6 +1,9 @@
+ dependencies {
+     implementation fileTree(dir: 'libs', include: ['*.jar'])
+-    implementation 'io.trino:trino-jdbc:471'
++    // 471 and later decode every result value through typed decoders whose DoubleDecoder rejects
++    // an integral DOUBLE token ({"x":68}) with "Unexpected token VALUE_NUMBER_INT", which the
++    // driver reports as "Error fetching results". 460 still decodes through the legacy path.
++    implementation 'io.trino:trino-jdbc:460'
  }
  
-@@ -10533,6 +10536,22 @@ mod tests {
-         assert!(sqlserver_uses_legacy_driver(&legacy));
-     }
- 
-+    #[test]
-+    fn sqlserver_legacy_agent_config_carries_session_options_before_user_script() {
-+        let mut config = mysql_config(Some("master"));
-+        config.db_type = DatabaseType::SqlServer;
-+        config.init_script = Some("SET LANGUAGE us_english;".to_string());
-+
-+        let legacy = sqlserver_legacy_agent_config(&config);
-+        let script = legacy.init_script.as_deref().unwrap_or_default();
-+
-+        assert!(script.contains("SET ARITHABORT ON;"), "{script}");
-+        assert!(script.contains("SET CONCAT_NULL_YIELDS_NULL ON;"), "{script}");
-+        assert!(script.ends_with("SET LANGUAGE us_english;"), "user script must run last: {script}");
-+        // The user's own connection config is not mutated.
-+        assert_eq!(config.init_script.as_deref(), Some("SET LANGUAGE us_english;"));
-+    }
-+
-     #[test]
-     fn legacy_sqlserver_metadata_reuses_connection_pool_across_databases() {
-         let mut config = mysql_config(Some("master"));
+ tasks.named('shadowJar') {
 ```
 
-**File**: `crates/dbx-driver-sqlserver/src/sqlserver.rs` (modified, +71/-2)
+**File**: `agents/drivers/trino/src/test/java/com/dbx/agent/trino/TrinoDoubleEncodingTest.java` (added, +62/-0)
 ```diff
-@@ -363,6 +363,32 @@ fn query_result_row_limit(max_rows: Option<usize>) -> usize {
-     max_rows.unwrap_or(MAX_ROWS).max(1)
- }
- 
-+/// Session options every DBX SQL Server connection sends before any statement.
-+///
-+/// SQL Server inherits these from the database, and most databases (including
-+/// the defaults on 2008/2008 R2) leave `ARITHABORT` off. Catalog queries that
-+/// touch filtered indexes, computed columns, or indexed views then fail with
-+/// error 1934. These are the values SSMS and the JDBC driver set, so sending
-+/// them makes DBX behave like the tools the server was configured for.
-+pub const SQLSERVER_SESSION_OPTIONS: &str = "SET ANSI_NULLS ON;\n\
-+     SET ANSI_PADDING ON;\n\
-+     SET ANSI_WARNINGS ON;\n\
-+     SET ARITHABORT ON;\n\
-+     SET CONCAT_NULL_YIELDS_NULL ON;\n\
-+     SET QUOTED_IDENTIFIER ON;\n\
-+     SET NUMERIC_ROUNDABORT OFF;";
+@@ -0,0 +1,62 @@
++package com.dbx.agent.trino;
 +
-+/// The session options plus the user's connection init script, in that order.
-+///
-+/// The user script runs last so an explicit override (for example
-+/// `SET ARITHABORT OFF`) still wins.
-+pub fn sqlserver_session_init_script(user_script: Option<&str>) -> String {
-+    match user_script.map(str::trim).filter(|script| !script.is_empty()) {
-+        Some(user) => format!("{SQLSERVER_SESSION_OPTIONS}\n{user}"),
-+        None => SQLSERVER_SESSION_OPTIONS.to_string(),
-+    }
-+}
++import java.io.OutputStream;
++import java.net.InetSocketAddress;
++import java.nio.charset.StandardCharsets;
++import java.sql.Connection;
++import java.sql.DriverManager;
++import java.sql.ResultSet;
++import java.sql.Statement;
 +
- /// Splits a connection init script into the batches DBX executes on a new session.
- ///
- /// SQL Server executes `GO`-separated chunks as independent batches; a module body
-@@ -416,7 +442,7 @@ pub async fn connect(
- /// certificate verification by default (unless `trustServerCertificate=true` is explicitly
- /// set to accept a self-signed certificate over TLS), and never falls back to `Off` or
- /// `NotSupported`.
--pub async fn connect_with_port_explicit(
-+async fn connect_with_port_explicit_raw(
-     host: &str,
-     port: u16,
-     port_explicit: bool,
-@@ -474,6 +500,25 @@ pub async fn connect_with_port_explicit(
-     }
- }
- 
-+/// Connect and apply [`SQLSERVER_SESSION_OPTIONS`] to the new session.
-+pub async fn connect_with_port_explicit(
-+    host: &str,
-+    port: u16,
-+    port_explicit: bool,
-+    user: &str,
-+    pass: &str,
-+    database: Option<&str>,
-+    url_params: Option<&str>,
-+    timeout: Duration,
-+) -> Result<SqlServerClient, String> {
-+    let mut client =
-+        connect_with_port_explicit_raw(host, port, port_explicit, user, pass, database, url_params, timeout).await?;
-+    run_init_script(&mut client, SQLSERVER_SESSION_OPTIONS).await.map_err(|error| {
-+        format!("Failed to apply the SQL Server session options required by catalog queries: {error}")
-+    })?;
-+    Ok(client)
-+}
++import org.junit.jupiter.api.Assertions;
++import org.junit.jupiter.api.Test;
 +
- /// Connect and run the connection-level init script on the new session.
- ///
- /// SQL Server inherits SET options from the database unless the client sends them
-@@ -5001,6 +5046,28 @@ mod tests {
-         assert_eq!(batches[1], "SET ARITHABORT ON");
-     }
- 
-+    #[test]
-+    fn session_options_cover_the_1934_set_and_run_before_the_user_script() {
-+        let script = super::sqlserver_session_init_script(None);
-+        for option in [
-+            "SET ANSI_NULLS ON;",
-+            "SET ANSI_PADDING ON;",
-+            "SET ANSI_WARNINGS ON;",
-+            "SET ARITHABORT ON;",
-+            "SET CONCAT_NULL_YIELDS_NULL ON;",
-+            "SET QUOTED_IDENTIFIER ON;",
-+            "SET NUMERIC_ROUNDABORT OFF;",
-+        ] {
-+            assert!(script.contains(option), "missing {option} in {script}");
++import com.sun.net.httpserver.HttpExchange;
++import com.sun.net.httpserver.HttpServer;
++
++/**
++ * A Trino server may render an integral DOUBLE as {@code 68} instead of {@code 68.0}.
++ *
++ * <p>trino-jdbc 471 decodes result values through typed decoders whose {@code DoubleDecoder}
++ * only accepts {@code VALUE_NUMBER_FLOAT} and {@code VALUE_STRING}, so such a page fails the
++ * whole fetch with {@code SQLException: Error fetching results}. 460 still decodes through the
++ * legacy path; {@code build.gradle} pins it for that reason. This test drives the real driver
++ * against a stub server that answers exactly that page, so moving back onto a typed-decoder
++ * release fails here instead of on a user's query.
++ */
++class TrinoDoubleEncodingTest {
++    private static final String INTEGRAL_DOUBLE_PAGE = "{\"id\":\"q1\",\"infoUri\":\"%s\","
++            + "\"columns\":[{\"name\":\"x\",\"type\":\"double\",\"typeSignature\":{\"rawType\":\"double\",\"arguments\":[]}}],"
++            + "\"data\":[[68]],"
++            + "\"stats\":{\"state\":\"FINISHED\",\"queued\":false,\"scheduled\":true,\"nodes\":1,\"totalSplits\":1,"
++            + "\"queuedSplits\":0,\"runningSplits\":0,\"completedSplits\":1,\"cpuTimeMillis\":1,\"wallTimeMillis\":1,"
++            + "\"processedRows\":1,\"processedBytes\":1,\"physicalInputBytes\":0,\"peakMemoryBytes\":0,"
++            + "\"spilledBytes\":0,\"rootStage\":null}}";
++
++    @Test
++    void anIntegralDoubleTokenStillDecodes() throws Exception {
++        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
++        server.createContext("/v1/statement", TrinoDoubleEncodingTest::answer);
++        server.start();
++        try (Connection connection = DriverManager.getConnection(
++                        "jdbc:trino://127.0.0.1:" + server.getAddress().getPort() + "/memory/default", "test", "");
++                Statement statement = connection.createStatement();
++                ResultSet rows = statement.executeQuery("SELECT 1 AS x")) {
++            Assertions.assertTrue(rows.next(), "the stub page carries one row");
++            Assertions.assertEquals(
++                    68.0d, rows.getObject(1), "a DOUBLE column whose JSON value is an integer must still decode");
++        } finally {
++            server.stop(0);
 +        }
-+
-+        // The user script runs last so an explicit override still wins.
-+        let merged = super::sqlserver_session_init_script(Some("SET ARITHABORT OFF;"));
-+        assert!(merged.ends_with("SET ARITHABORT OFF;"), "{merged}");
-+        assert!(merged.starts_with("SET ANSI_NULLS ON;"), "{merged}");
-+        assert_eq!(super::sqlserver_session_init_script(Some("   ")), script);
 +    }
 +
-     #[test]
-     fn init_script_skips_blank_and_comment_only_input() {
-         let batches = super::sqlserver_init_script_batches("-- session options\n;\n\n");
-@@ -5714,7 +5781,9 @@ mod tests {
-     #[test]
-     fn sqlserver_verified_connections_do_not_fall_back() {
-         let source = include_str!("sqlserver.rs");
--        let connect = source.split("pub async fn connect_with_port_explicit(").nth(1).unwrap();
-+        // The `connect_with_port_explicit` wrapper only applies session options;
-+        // the TLS policy lives in the raw connector below it.
-+        let connect = source.split("async fn connect_with_port_explicit_raw(").nth(1).unwrap();
-         let connect = connect.split("const SQLSERVER_LEGACY_TLS_HINT").next().unwrap();
-         let guarded = connect.split("match tls_policy {").nth(1).unwrap();
-         let guarded = guarded.split("if sqlserver_native_encryption_disabled").next().unwrap();
++    private static void answer(HttpExchange exchange) throws java.io.IOException {
++        String infoUri = "http://127.0.0.1:" + exchange.getLocalAddress().getPort() + "/ui/query.html?q1";
++        byte[] body = String.format(INTEGRAL_DOUBLE_PAGE, infoUri).getBytes(StandardCharsets.UTF_8);
++        exchange.getResponseHeaders().add("Content-Type", "application/json");
++        exchange.sendResponseHeaders(200, body.length);
++        try (OutputStream out = exchange.getResponseBody()) {
++            out.write(body);
++        }
++    }
++}
 ```
 
-**File**: `crates/dbx-driver-sqlserver/tests/live_sqlserver_init_script.rs` (modified, +47/-0)
+---
+
+### Incident Patch 3: `61cef3da` (2026-12-09)
+**Commit Message**: fix(formatter): 保护 MySQL DELIMITER 块，避免格式化破坏例程定义（#16497） (#16506)
+
+* fix(formatter): 保护 MySQL DELIMITER 块，避免格式化破坏例程定义（#16497）
+
+sql-formatter 把 DELIMITER 后的 $$ 当作字符串字面量的开头，于是后续整段
+例程定义被吞进同一个 string token。格式化结果因此出现：
+
+- END$$ 被改写成 END $ DELIMITER;
+- BEGIN...END 块完全不缩进；
+- 语句之间插入空行；
+- IF ... THEN 被拆成多行。
+
+现在在格式化前把每个 DELIMITER 块替换为占位语句，格式化后按字节还原，
+例程体不再进入词法分析。块外语句仍正常格式化，字符串字面量或注释中出现的
+DELIMITER 不会被误判（指令必须独占整行）。
+
+* fix(formatter): 复用语句切分识别 DELIMITER，占位符改用块注释（#16506 评审）
+
+评审指出三处问题，均已复现：
+
+1. 整行正则不区分注释与字面量，块注释里的 DELIMITER ; 会被当成结束指令；
+2. 只匹配大写 DELIMITER，小写指令完全不识别，例程被破坏；
+3. 占位符写成 SELECT，关键字小写设置会把它改写成 select，还原正则
+   匹配失败，占位符泄漏到输出里（实测整段例程被占位符取代）。
+
+现在改用项目已有的 splitSqlStatementRanges 提供的 mysqlDelimiterCommands
+定位指令——它本身跳过注释与字符串，且关键字大小写无关；占位符改为块注释，
+不受关键字大小写影响。
+
+* fix(formatter): preserve custom delimiter through end of script
+
+* style(formatter): match locked oxfmt formatting
+
+---------
+
+Co-authored-by: zipg <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/lib/__tests__/sql/sqlFormatter.spec.ts` (modified, +97/-0)
 ```diff
-@@ -70,3 +70,50 @@ async fn init_script_failure_rejects_the_connection() {
- 
-     assert!(error.starts_with("Connection init script batch 1 failed:"), "{error}");
- }
+@@ -1174,3 +1174,100 @@ describe("PostgreSQL MERGE formatting (#12592)", () => {
+     expect(elapsed).toBeLessThan(3000);
+   });
+ });
 +
-+/// #15955: SQL Server 2008/2008 R2 defaults leave ARITHABORT off, so catalog
-+/// queries over filtered indexes fail with error 1934 unless the client sends
-+/// the options itself. Every connection must carry them even with no user
-+/// init script configured.
-+#[tokio::test]
-+#[ignore = "requires DBX_LIVE_SQLSERVER_HOST/PORT/USER/PASSWORD pointing at SQL Server"]
-+async fn session_options_apply_without_a_user_init_script() {
-+    let host = std::env::var("DBX_LIVE_SQLSERVER_HOST").unwrap_or_else(|_| "127.0.0.1".to_string());
-+    let port = std::env::var("DBX_LIVE_SQLSERVER_PORT").ok().and_then(|value| value.parse().ok()).unwrap_or(1433);
-+    let user = std::env::var("DBX_LIVE_SQLSERVER_USER").unwrap_or_else(|_| "sa".to_string());
-+    let password = std::env::var("DBX_LIVE_SQLSERVER_PASSWORD").expect("DBX_LIVE_SQLSERVER_PASSWORD");
-+    let database = std::env::var("DBX_LIVE_SQLSERVER_DATABASE").unwrap_or_else(|_| "master".to_string());
++// #16497: sql-formatter reads the MySQL client-side `DELIMITER $$` token as the start
++// of a string literal and swallows the routine body, which used to mangle `END$$`,
++// split `IF ... THEN` across lines and insert blank lines between statements.
++describe("MySQL DELIMITER blocks (#16497)", () => {
++  const routine = ["DELIMITER $$", "CREATE PROCEDURE p()", "BEGIN", "SELECT 1;", "SELECT 2;", "END$$", "DELIMITER ;"].join("\n");
 +
-+    let mut client = native::connect_with_port_explicit(
-+        &host,
-+        port,
-+        true,
-+        &user,
-+        &password,
-+        Some(&database),
-+        None,
-+        Duration::from_secs(15),
-+    )
-+    .await
-+    .expect("connect without a user init script");
++  it("keeps a routine block byte-for-byte instead of destroying it", async () => {
++    const formatted = await formatSqlText(routine, "mysql");
++    expect(formatted).toContain("DELIMITER $$");
++    expect(formatted).toContain("END$$");
++    expect(formatted).toContain("DELIMITER ;");
++    // The old output rewrote the closing token as `END $ DELIMITER;`.
++    expect(formatted).not.toContain("END $");
++    // The body must survive intact: every statement keeps its own text.
++    expect(formatted).toContain("SELECT 1;");
++    expect(formatted).toContain("SELECT 2;");
++  });
 +
-+    let results = native::execute_simple_batch_with_max_rows(&mut client, "DBCC USEROPTIONS", None)
-+        .await
-+        .expect("DBCC USEROPTIONS");
-+    let options = results.first().expect("DBCC USEROPTIONS returns a result set");
-+    let value_of = |name: &str| {
-+        options.rows.iter().find_map(|row| {
-+            (row.first()
-+                .and_then(|value| value.as_str())
-+                .is_some_and(|option| option.trim().eq_ignore_ascii_case(name)))
-+            .then(|| row.get(1).and_then(|value| value.as_str()).map(str::to_string))
-+            .flatten()
-+        })
-+    };
++  it("still formats statements that sit outside the block", async () => {
++    const sql = ["SELECT 0;", routine, "SELECT 2;"].join("\n");
++    const formatted = await formatSqlText(sql, "mysql");
++    expect(formatted).toContain("SELECT 0;");
++    expect(formatted).toContain("SELECT 2;");
++    expect(formatted).toContain("DELIMITER $$");
++    expect(formatted).toContain("END$$");
++  });
 +
-+    for option in ["arithabort", "ansi_nulls", "ansi_padding", "ansi_warnings", "concat_null_yields_null"] {
-+        assert_eq!(value_of(option).as_deref(), Some("SET"), "{option}");
++  it("preserves multiple routines under a custom delimiter through EOF", async () => {
++    const sql = ["DELIMITER $$", "CREATE PROCEDURE p1()", "BEGIN", "SELECT 1;", "END$$", "CREATE PROCEDURE p2()", "BEGIN", "SELECT 2;", "END$$"].join("\n");
++    expect(await formatSqlText(sql, "mysql")).toBe(sql);
++  });
++
++  it("handles several blocks and a non-default delimiter", async () => {
++    const sql = ["DELIMITER $$", "CREATE PROCEDURE p1()", "BEGIN", "SELECT 1;", "END$$", "DELIMITER ;", "DELIMITER //", "CREATE PROCEDURE p2()", "BEGIN", "SELECT 2;", "END//", "DELIMITER ;"].join("\n");
++    const formatted = await formatSqlText(sql, "mysql");
++    for (const token of ["DELIMITER $$", "END$$", "DELIMITER //", "END//", "DELIMITER ;"]) {
++      expect(formatted).toContain(token);
 +    }
-+    assert_eq!(value_of("quoted_identifier").as_deref(), Some("SET"));
-+    assert_eq!(value_of("numeric_roundabort").as_deref(), Some("OFF"));
++  });
++
++  // Review feedback on #16506: the first version matched the directive with a raw line
++  // regex, so it was case-sensitive, took a `DELIMITER ;` written inside a comment or a
++  // literal for the block terminator, and used a `SELECT` placeholder that a lower-case
++  // keyword setting rewrote before the restore step.
++  it("recognises the directive whatever the keyword case", async () => {
++    for (const [open, close] of [
++      ["DELIMITER $$", "DELIMITER ;"],
++      ["delimiter $$", "delimiter ;"],
++      ["delimiter $$", "DELIMITER ;"],
++      ["DELIMITER $$", "delimiter ;"],
++    ]) {
++      const sql = [open, "CREATE PROCEDURE p()", "BEGIN", "SELECT 1;", "END$$", close].join("\n");
++      const formatted = await formatSqlText(sql, "mysql");
++      expect(formatted).toContain("END$$");
++      expect(formatted).toContain("CREATE PROCEDURE p()");
++      expect(formatted).not.toContain("__DBX_MYSQL_DELIMITER_BLOCK_");
++    }
++  });
++
++  it("keeps the body when keywords are lower-cased", async () => {
++    const formatted = await formatSqlText(routine, "mysql", { keywordCase: "lower" });
++    // The placeholder must never survive into the output.
++    expect(formatted).not.toContain("__DBX_MYSQL_DELIMITER_BLOCK_");
++    expect(formatted).toContain("CREATE PROCEDURE p()");
++    expect(formatted).toContain("SELECT 1;");
++    expect(formatted).toContain("END$$");
++    expect(formatted).toContain("DELIMITER ;");
++  });
++
++  it("ignores a closing directive written inside a block comment", async () => {
++    const sql = ["DELIMITER $$", "CREATE PROCEDURE p()", "BEGIN", "/*", "DELIMITER ;", "*/", "SELECT 1;", "END$$", "DELIMITER ;"].join("\n");
++    const formatted = await formatSqlText(sql, "mysql");
++    // The comment stays intact instead of being read as the block terminator.
++    expect(formatted).toContain("/*");
++    expect(formatted).toContain("*/");
++    expect(formatted).toContain("SELECT 1;");
++    expect(formatted).toContain("END$$");
++    expect(formatted).not.toContain("__DBX_MYSQL_DELIMITER_BLOCK_");
++  });
++
++  it("ignores a closing directive written inside a string literal", async () => {
++    const sql = ["DELIMITER $$", "CREATE PROCEDURE p()", "BEGIN", "SELECT 'DELIMITER ;';", "END$$", "DELIMITER ;"].join("\n");
++    const formatted = await formatSqlText(sql, "mysql");
++    expect(formatted).toContain("SELECT 'DELIMITER ;';");
++    expect(formatted).toContain("END$$");
++    expect(formatted).not.toContain("__DBX_MYSQL_DELIMITER_BLOCK_");
++  });
++
++  it("leaves Oracle routine formatting untouched", async () => {
++    const sql = ["CREATE OR REPLACE PROCEDURE p AS", "BEGIN", "IF 1=
+```
+
+**File**: `apps/desktop/src/lib/sql/sqlFormatter.ts` (modified, +67/-2)
+```diff
+@@ -3,6 +3,7 @@ import { formatSqlLayout, formatSqlTabularRightFirstKeyword, type SqlLayoutOptio
+ import { looksLikeXml } from "@/lib/sql/autoFormat";
+ import { compressCypherText, formatCypherText } from "@/lib/sql/cypherFormatter";
+ import { indentRoutineBlocks, protectOracleRoutineComments } from "@/lib/sql/routineBlockLayout";
++import { splitSqlStatementRanges, type MysqlDelimiterCommand } from "@/lib/sql/sqlStatementRanges";
+ import { tokenizeSqlSemantic } from "@/lib/sql/semantic/tokens";
+ 
+ export type SqlFormatDialect = "mysql" | "postgres" | "sqlite" | "sqlserver" | "oracle" | "clickhouse" | "dameng" | "duckdb" | "cypher" | "generic";
+@@ -439,6 +440,62 @@ function restoreDuckDbPrefixAliasSeparators(sql: string, marker: string | null):
+   return marker ? sql.split(marker).join(":") : sql;
+ }
+ 
++// MySQL scripts wrap routine bodies in a client-side `DELIMITER <token>` directive.
++// The token is not SQL: sql-formatter reads `$$` as the start of a string literal and
++// swallows the rest of the script into it, which then collapses routine indentation,
++// inserts blank lines between statements and even splits `IF ... THEN` (issue #16497).
++//
++// Each directive block is swapped for a placeholder before formatting and restored
++// byte-for-byte afterwards, so the routine body never reaches the lexer.
++//
++// The directive positions come from `splitSqlStatementRanges`, which already skips
++// comments and string literals and matches the keyword case-insensitively: a raw line
++// regex would take a `DELIMITER ;` inside a block comment or a literal for the block
++// terminator. The placeholder is a block comment so a keyword-case setting cannot
++// rewrite it before the restore step runs.
++function protectMysqlDelimiterBlocks(sql: string, dialect: SqlFormatDialect): { sql: string; blocks: string[]; namespace: number } {
++  if (dialect !== "mysql" && dialect !== "generic") return { sql, blocks: [], namespace: 0 };
++
++  const commands: MysqlDelimiterCommand[] = [];
++  splitSqlStatementRanges(sql, "mysql", undefined, commands);
++  if (commands.length === 0) return { sql, blocks: [], namespace: 0 };
++
++  let namespace = 0;
++  while (sql.includes(`__DBX_MYSQL_DELIMITER_BLOCK_${namespace}_`)) namespace += 1;
++
++  // A custom delimiter remains active through the next `DELIMITER ;` or EOF,
++  // and may separate several statements within that range.
++  const blocks: string[] = [];
++  let result = "";
++  let cursor = 0;
++  for (let index = 0; index < commands.length; index += 1) {
++    const start = commands[index];
++    if (start.delimiter === ";") continue;
++    let closeIndex = -1;
++    for (let next = index + 1; next < commands.length; next += 1) {
++      if (commands[next].delimiter === ";") {
++        closeIndex = next;
++        break;
++      }
++    }
++    const end = closeIndex >= 0 ? commands[closeIndex].to : sql.length;
++    result += sql.slice(cursor, start.from);
++    result += `/*__DBX_MYSQL_DELIMITER_BLOCK_${namespace}_${blocks.length}__*/`;
++    blocks.push(sql.slice(start.from, end));
++    cursor = end;
++    if (closeIndex < 0) break;
++    index = closeIndex;
++  }
++  if (blocks.length === 0) return { sql, blocks: [], namespace: 0 };
++  result += sql.slice(cursor);
++  return { sql: result, blocks, namespace };
 +}
++
++function restoreMysqlDelimiterBlocks(sql: string, blocks: readonly string[], namespace: number): string {
++  if (blocks.length === 0) return sql;
++  return sql.replace(new RegExp(`/\\*\\s*__DBX_MYSQL_DELIMITER_BLOCK_${namespace}_(\\d+)__\\s*\\*/`, "g"), (match, index) => blocks[Number(index)] ?? match);
++}
++
+ // Doris range partitions list their bounds as bracketed tuple lists, e.g.
+ // `PARTITION p202001 VALUES [("2020-01-01"), ("2020-02-01"))`. Neither
+ // sql-formatter's MySQL grammar nor its generic grammar accepts the `[(`
+@@ -452,6 +509,10 @@ function restoreDuckDbPrefixAliasSeparators(sql: string, marker: string | null):
+ // opener), so the scan ends at the first `)` outside any tuple instead of
+ // waiting for a `]` that never comes. A `]` closer ends the list too, so a
+ // hand-written `]` form is masked the same way.
++// Doris closes the list with `)` rather than `]` (the `[` is a Doris-only
++// opener), so the scan ends at the first `)` outside any tuple instead of
++// waiting for a `]` that never comes. A `]` closer ends the list too, so a
++// hand-written `]` form is masked the same way.
+ function protectDorisPartitionValues(sql: string, dialect: SqlFormatDialect): { sql: string; values: string[]; namespace: number } {
+   if (dialect !== "mysql" && dialect !== "generic") return { sql, values: [], namespace: 0 };
+ 
+@@ -683,7 +744,10 @@ export async function formatSqlText(sql: string, dialect: SqlFormatDialect = "ge
+   const commentProtection = protectBlockCommentLineEndings(routineComments?.sql ?? sql, dialect);
+   const emptyLineProtection = emptyLineMode === "remove" ? null : protectCodeEmptyLines(commentProtection.sql, dialect, emptyLineMode === "single");
+   const sqlWithP
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16574** (2026-12-08): fix(tabs): 未保存更改确认框默认聚焦保存动作，回车不再误取消关闭 (@zipg)
-- **PR #16564** (2026-12-08): fix(sundb): 恢复侧边栏「新建表」入口 (@zipg)
-- **PR #16561** (2026-12-08): fix(schema-diff): 修掉 clippy 1.97 告警，恢复 rust-fmt-clippy (@zipg)
-- **PR #16489** (closed): fix(grid): clarify TSV formula protection and add calculated columns (@liusf1993)
-- **PR #16467** (2026-12-07): fix(connection): 保留 TDengine 保存的 6030 端口 (@zipg)
-- **PR #16463** (2026-12-07): fix(sundb): 恢复默认库表结构编辑并补读 DDL 注释 (@zipg)
+- **PR #16670** (2026-12-09): improve(transfer): 加快 MySQL 跨实例数据传输 (@zipg)
+- **PR #16662** (2026-12-09): fix(oracle): fall back when SDO_UTIL cannot inherit privileges (@zipg)
+- **PR #16633** (2026-12-09): fix(editor): execute disjoint SQL selections in document order (@zipg)
+- **PR #16613** (2026-12-09): fix(ui): 修复两行分组标签的彩色底线错位 (@GuryYu)
+- **PR #16606** (2026-12-09): chore(lint): 清理测试文件中未使用的导入，警告数降到 51（#16604） (@dienaso)
+- **PR #16590** (2026-12-08): improve(transfer): 加快同一 MySQL 实例内的数据传输 (@zipg)
 
 ---
 
@@ -2642,56 +2544,30 @@ Closes #15955
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tabs): focus the save action in the unsaved-changes confirm
+## X. export): drop dependent PostgreSQL views before tables
 
 **RULE**:
-When implementing operations in `apps/desktop/src/components/layout/AppTabBar.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/components/backup/DatabaseBackupConfigFields.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `659d3951`: tabs): focus the save action in the unsaved-changes confirm. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b70f09a3`: export): drop dependent PostgreSQL views before tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/layout/AppTabBar.vue`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/backup/DatabaseBackupConfigFields.vue`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// Enter activates whatever holds focus, and Reka focuses the first tabbable node
-// on mount - here the dirty-list trigger or Cancel - so Enter used to dismiss the
-// confirm. Focus the action that resolves the close instead.
-const closeConfirmSaveRef = ref<HTMLElement | { $el?: HTMLElement } | null>(null);
-const closeConfirmSaveAllRef = ref<HTMLElement | { $el?: HTMLElement } | null>(null);
-
-function closeConfirmButtonElement(button: HTMLElement | { $el?: HTMLElement } | null): HTMLElement | null {
-  if (button instanceof HTMLElement) return button;
-  return button?.$el instanceof HTMLElement ? button.$el : null;
-}
-
-function closeConfirmPrimaryAction(): HTMLElement | null {
-  if (showCloseConfirmBulkActions.value && !closeHasTypeRecovery.value) return closeConfirmButtonElement(closeConfirmSaveAllRef.value);
-  if (!closeCurrentHasTypeRecovery.value) return closeConfirmButtonElement(closeConfirmSaveRef.value);
-  // Saving is unavailable while a tab still needs type recovery; fall back to
-  // Reka's own focus order.
-  return null;
-}
-
-function handleCloseConfirmOpenAutoFocus(event: Event) {
-  const target = closeConfirmPrimaryAction();
-  if (!target) return;
-  event.preventDefault()
+      <p v-if="selectedConnectionType === 'postgres' && draft.includeStructure && draft.dropTableIfExists && !draft.includeObjects" class="text-xs text-muted-foreground">
+        {{ t("databaseExport.dropTableIfExistsWithoutObjects") }}
+      </p>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    <DialogContent class="min-w-0 sm:max-w-md">
-      <DialogFooter class="min-w-0 sm:flex-wrap">
-        <Button variant="outline" @click="handleCancelClose">{{ t("common.cancel") }}</Button>
-        <Button v-if="showCloseConfirmBulkActions" variant="secondary" class="border-border" @click="handleDiscardAllAndClose">{{ t("editor.discardAllChanges") }}</Button>
-        <Button v-if="showCloseConfirmBulkActions && !closeHasTypeRecovery" @click="handleSaveAllAndClose">{{ t("editor.saveAllChanges") }}</Button>
-        <Button variant="secondary" class="border-border" @click="handleDiscardAndClose">{{ t(closeCurrentHasTypeRecovery ? "objects.typeManagementDiscardClose" : "editor.discardChanges") }}</Button>
-        <Button v-if="!closeCurrentHasTypeRecovery" @click="handleSaveAndClose">{{ t("savedSql.save") }}</Button>
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `659d3951` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b70f09a3` are properly handled with clean fallback behavior.

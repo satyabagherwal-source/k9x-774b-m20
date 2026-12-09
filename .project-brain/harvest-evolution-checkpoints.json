@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T13:06:07.978Z",
+  "last_updated": "2026-12-09T13:19:46.244Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T13:06:06.149Z",
@@ -103,7 +103,7 @@
       "staged_for_review": 0
     },
     "trufflesecurity-trufflehog-learnings.md": {
-      "processed_at": "2026-12-09T06:14:22.978Z",
+      "processed_at": "2026-12-09T13:19:00.887Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1213,9 +1213,9 @@
       "staged_for_review": 0
     },
     "t8y2-dbx-learnings.md": {
-      "processed_at": "2026-12-08T12:45:02.221Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-09T13:19:44.392Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "mswjs-msw-learnings.md": {
       "processed_at": "2026-12-07T18:02:35.408Z",
@@ -3668,7 +3668,7 @@
       "staged_for_review": 1
     },
     "hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-12-04T22:34:31.626Z",
+      "processed_at": "2026-12-09T13:18:59.975Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4653,7 +4653,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9234,
-  "total_canonical_promoted": 847,
-  "total_staged_for_review": 6925
+  "total_dossiers_evaluated": 9237,
+  "total_canonical_promoted": 848,
+  "total_staged_for_review": 6926
 }

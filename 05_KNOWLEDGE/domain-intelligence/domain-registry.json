@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T13:06:07.149Z",
-  "total_records": 3711,
+  "last_updated": "2026-12-09T13:19:45.516Z",
+  "total_records": 3712,
   "domains": {
     "A": {
       "total": 38,
@@ -3716,7 +3716,7 @@
       ]
     },
     "L": {
-      "total": 54,
+      "total": 55,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3771,7 +3771,8 @@
         "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants",
         "DOM-L-5F84C305",
-        "DOM-L-8AF77D82"
+        "DOM-L-8AF77D82",
+        "DOM-L-3229544D"
       ]
     },
     "M": {
@@ -11752,8 +11753,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "d30dbcecea89a17f622a0b18e67c54a7e27e31990bdea58d1f81901edd09d07b",
-      "created_at": "2026-12-08T12:44:57.065Z"
+      "content_hash": "f490f80d1d6bdc617d96be75f090c5e083be49e863794a3fd88af2aa27a3609f",
+      "created_at": "2026-12-09T13:18:54.711Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -11866,8 +11867,8 @@
       "title": "Research & Knowledge Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-trufflesecurity-trufflehog-research-knowledge-intelligence-trufflesecurity-truff.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "5918f552c87e80d533bb3db6fdd5e2b7b2d00c4490f2984c4fc778cf805564ee",
-      "created_at": "2026-12-04T20:12:31.678Z"
+      "content_hash": "08b43c73dfa10597cd32b2506afed4673cfd310223cb40b29830626380a8da67",
+      "created_at": "2026-12-09T13:18:51.558Z"
     },
     "domain_intelligence-architecture-intelligence-linkerd-linkerd2-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-linkerd-linkerd2-core-invariants",
@@ -11986,8 +11987,8 @@
       "title": "Research & Knowledge Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-trufflesecurity-trufflehog-learnings-research-knowledge-intelligence-trufflesecu.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "706315a75f5d5c63d16e4bafd45c6507b9017384e5989b82d07cd10115d9b7f0",
-      "created_at": "2026-12-04T20:12:43.410Z"
+      "content_hash": "266642280b8b90320167a13bd9459908eec0184ba93161b9bc5b1f7597250ee9",
+      "created_at": "2026-12-09T13:19:02.974Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-flash-core-invariants",
@@ -13768,8 +13769,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "f72e14686c80bf63284857b45801d8480dfcbe13839ebb9ecd2f48b55af5094c",
-      "created_at": "2026-12-09T12:27:09.102Z"
+      "content_hash": "bda89b78e4ef00f442122e567638f1e8708e9f54b9d10292c1d2ec20671bd0ff",
+      "created_at": "2026-12-09T13:18:56.501Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -21798,8 +21799,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "3ca2857fda749a59e482ceaebb0a793a29b3d64eac042eda72df51ddee3a5645",
-      "created_at": "2026-12-08T12:45:02.887Z"
+      "content_hash": "d294198a8a3e9a3cd25250623ec0765d13be81d9ab8ed1c48d076d37471e00d7",
+      "created_at": "2026-12-09T13:19:45.516Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -39456,8 +39457,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Inkling-2-Mini-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-uncensored-gguf-research-knowledge-intelligence-ato.md",
       "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-      "content_hash": "045819cbf9b90e8f39fb547dc3780a73a854b2d5a80664e5655c17dfbf7737df",
-      "created_at": "2026-12-04T22:34:12.916Z"
+      "content_hash": "58880fc051804232048fc26cba991bdbeed9d44c720efc23123059c3aa53d455",
+      "created_at": "2026-12-09T13:18:38.151Z"
     },
     "DOM-D-2BE66F2B": {
       "record_id": "DOM-D-2BE66F2B",
@@ -39507,8 +39508,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings",
-      "content_hash": "c96e807be43d2ac9e4748f9bd5bd8741f574958171a30e88ec12f8039ef0d582",
-      "created_at": "2026-12-04T22:34:32.060Z"
+      "content_hash": "a9e5aad18e4151e015cda512228e159b2fec725de5e2bbdb1eddb4dee9bc954f",
+      "created_at": "2026-12-09T13:19:00.475Z"
     },
     "domain_intelligence-content-information-intelligence-kube-rs-kube-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kube-rs-kube-core-invariants",
@@ -64990,6 +64991,48 @@
       "repository": "hf-syzygyresearch-majorana-1-learnings",
       "content_hash": "812aedde6820a9fe12d76e4263c73a6de2b4bf30b2fbfe31e2d4fd410abcd9f5",
       "created_at": "2026-12-09T13:06:05.104Z"
+    },
+    "DOM-L-3229544D": {
+      "record_id": "DOM-L-3229544D",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "export): drop dependent PostgreSQL views before tables",
+      "content": "When implementing operations in `apps/desktop/src/components/backup/DatabaseBackupConfigFields.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "08859a4a6d4bcf74c2432d90362ca3478f4508a6920cfd1f577bf61b507c4d43",
+      "summary": "Prevents defects observed in production commit `b70f09a3`: export): drop dependent PostgreSQL views before tables. Unvalidated execution pat -> When implementing operations in `apps/desktop/src/components/backup/DatabaseBackupConfigFields.vue`, engineers MUST enforce rigorous boundar",
+      "provenance": {
+        "source_uri": "project://t8y2-dbx/t8y2-dbx-learnings.md",
+        "source_version": "2b675227",
+        "observed_at": "2026-12-09T13:18:51.966Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (t8y2-dbx)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of t8y2-dbx"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.79,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T13:19:44.332Z"
     }
   }
 }

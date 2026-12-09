@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T13:06:06.839Z",
+  "last_updated": "2026-12-09T13:19:45.129Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127321,6 +127321,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-MOR6",
+      "directive_title": "Implement ChunkUnit for the Jenkins source",
+      "source_repo": "trufflesecurity-trufflehog-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MOR6-implement-chunkunit-for-the-jenkins-source.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-MID9",
+      "directive_title": "drop dependent PostgreSQL views before tables",
+      "source_repo": "t8y2/dbx",
+      "source_commit": "2b675227",
+      "staged_file": "11_INBOX/candidate-directives/CD-MID9-drop-dependent-postgresql-views-before-tables.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MJRC",
+      "directive_title": "bump rand; jiff; lock file",
+      "source_repo": "dathere/qsv",
+      "source_commit": "1c7ff3b4",
+      "staged_file": "11_INBOX/candidate-directives/CD-MJRC-bump-rand-jiff-lock-file.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-6CBFFE",
+      "directive_title": "Implement ChunkUnit for the Jenkins source",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trufflesecurity-trufflehog",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6CBFFE-implement-chunkunit-for-the-jenkins-sour.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-NLJU",
+      "directive_title": "export): drop dependent PostgreSQL views before tables",
+      "source_repo": "t8y2-dbx-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NLJU-export-drop-dependent-postgresql-views-before-tables.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
     }
   ]
 }

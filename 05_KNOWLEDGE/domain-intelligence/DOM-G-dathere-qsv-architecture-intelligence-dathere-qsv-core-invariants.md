@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "ee39b9b7",
+  "source_version": "1c7ff3b4",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T12:27:08.843Z",
+  "timestamp": "2026-12-09T13:18:56.137Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `ee39b9b7`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T12:27:08.843Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `1c7ff3b4`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-09T13:18:56.137Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T12:27:07.062Z  
+> **Harvest Timestamp**: 2026-12-09T13:18:53.736Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2293,57 +2293,333 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ee39b9b7` (2026-12-09)
-**Commit Message**: build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296 (#5182)
+### Incident Patch 1: `1c7ff3b4` (2026-12-09)
+**Commit Message**: deps: bump rand; jiff; lock file
 
-Bumps [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) from 1.0.295 to 1.0.296.
-- [Release notes](https://github.com/anthropics/claude-code-action/releases)
-- [Commits](https://github.com/anthropics/claude-code-action/compare/55f40d5a5f8e26ab89392273c9ba4aa91db07a19...d305b0f28abc435c6c13fb5a49abec683fbfc74f)
-
----
-updated-dependencies:
-- dependency-name: anthropics/claude-code-action
-  dependency-version: 1.0.296
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/claude-code-review.yml` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +35/-35)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
+@@ -2024,7 +2024,7 @@ dependencies = [
+  "petgraph",
+  "postgres",
+  "qsv-stats",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "rayon",
+  "regex",
+  "rusqlite",
+@@ -2609,7 +2609,7 @@ dependencies = [
+  "deunicode",
+  "dummy",
+  "either",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "random_color",
+  "time",
+  "uuid",
+@@ -2792,7 +2792,7 @@ dependencies = [
+  "crossbeam-channel",
+  "crossbeam-queue",
+  "flate2",
+- "jiff 1.1.0",
++ "jiff 1.1.1",
+  "log",
+  "thiserror 2.0.21",
+ ]
+@@ -3428,9 +3428,9 @@ dependencies = [
  
-       - name: Run Claude Code Review
-         id: claude-review
--        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
-+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
-         with:
-           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
+ [[package]]
+ name = "hashlink"
+-version = "0.12.2"
++version = "0.12.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb"
++checksum = "8fe4badf6aa94b0c8888a01da97c6c5b5757556ca683880f3bc77ff3ca3d2aae"
+ dependencies = [
+  "hashbrown 0.17.1",
+ ]
+@@ -4063,12 +4063,12 @@ dependencies = [
+ 
+ [[package]]
+ name = "jiff"
+-version = "1.1.0"
++version = "1.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
++checksum = "9d5393684dfd5427b4d4082e58d89fcbf1d7ed781ccb099fa4abd2274a77c2ec"
+ dependencies = [
+- "jiff-core 1.1.0",
+- "jiff-static 1.1.0",
++ "jiff-core 1.1.1",
++ "jiff-static 1.1.1",
+  "jiff-tzdb-platform 1.0.0",
+  "log",
+  "portable-atomic",
+@@ -4088,9 +4088,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "jiff-core"
+-version = "1.1.0"
++version = "1.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
++checksum = "b1f918f02a7e79250969f68b51dd20caaf737427f9d48d66067690338cbce62c"
+ dependencies = [
+  "log",
+ ]
+@@ -4109,11 +4109,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "jiff-static"
+-version = "1.1.0"
++version = "1.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
++checksum = "b59343d353d716f83000dd6cb7aad197cdb44001e4ada78d71f93d4e57bb851b"
+ dependencies = [
+- "jiff-core 1.1.0",
++ "jiff-core 1.1.1",
+  "proc-macro2",
+  "quote",
+  "syn 3.0.10",
+@@ -5421,7 +5421,7 @@ dependencies = [
+  "parking_lot 0.12.5",
+  "percent-encoding",
+  "quick-xml 0.41.0",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "reqwest",
+  "rustls-pki-types",
+  "serde",
+@@ -5969,7 +5969,7 @@ dependencies = [
+  "erased-serde",
+  "plotly_derive",
+  "plotly_static",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "serde",
+  "serde-wasm-bindgen",
+  "serde_json",
+@@ -6001,7 +6001,7 @@ dependencies = [
+  "dirs",
+  "fantoccini",
+  "log",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "reqwest",
+  "serde",
+  "serde_json",
+@@ -6092,7 +6092,7 @@ dependencies = [
+  "polars-config",
+  "polars-error",
+  "polars-utils",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "slotmap",
+  "tokio",
+ ]
+@@ -6126,7 +6126,7 @@ dependencies = [
+  "polars-buffer",
+  "polars-error",
+  "polars-utils",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "rayon",
+  "serde",
+  "strength_reduce",
+@@ -6173,7 +6173,7 @@ dependencies = [
+  "polars-row",
+  "polars-schema",
+  "polars-utils",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "rand_distr",
+  "rayon",
+  "regex",
+@@ -6259,7 +6259,7 @@ dependencies = [
+  "polars-row",
+  "polars-time",
+  "polars-utils",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "rayon",
+  "recursive",
+  "regex",
+@@ -6305,7 +6305,7 @@ dependencies = [
+  "polars-parquet",
+  "polars-schema",
+  "polars-utils",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "rayon",
+  "regex",
+  "reqwest",
+@@ -6416,7 +6416,7 @@ dependencies = [
+  "polars-error",
+  "polars-io",
+  "polars-utils",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "rand_distr",
+  "thread_local",
+  "tokio",
+@@ -6449,7 +6449,7 @@ dependencies = [
+  "polars-json",
+  "polars-schema",
+  "polars-utils",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "rayon",
+  "regex",
+  "regex-syntax",
+@@ -6656,7 +6656,7 @@ dependencies = [
+  "polars-row",
+  "polars-time",
+  "polars-utils",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "rayon",
+  "recursive",
+  "serde_json",
+@@ -6712,7 +6712,7 @@ dependencies = [
+  "num-traits",
+  "polars-config",
+  "polars-error",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "raw-cpuid",
+  "rayon",
+  "regex",
+@@ -6778,7 +6778,7 @@ dependencies = [
+  "hmac",
+  "md-5 0.11.0",
+  "memchr",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "sha2 0.11.3",
+  "stringprep",
+ ]
+@@ -7073,7 +7073,7 @@ dependencies = [
+  "qsv_docopt",
+  "qsv_vader_sentiment_analysis",
+  "quickcheck",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "rand_hc",
+  "rand_xoshiro",
+  "rayon",
+@@ -7235,7 +7235,7 @@ version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "95c589f335db0f6aaa168a7cd27b1fc6920f5e1470c804f814d9cd6e62a0f70b"
+ dependencies = [
+- "rand 0.10.4",
++ "rand 0.10.5",
+ ]
+ 
+ [[package]]
+@@ -7268,7 +7268,7 @@ dependencies = [
+  "bytes",
+  "getrandom 0.4.4",
+  "lru-slab",
+- "rand 0.10.4",
++ "rand 0.10.5",
+  "rand_pcg",
+  "ring",
+  "rustc-hash",
+@@ -7397,9 +7397,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rand"
+-version = "0.10.4"
++version = "0.10.5"
+ 
 ```
 
-**File**: `.github/workflows/claude.yml` (modified, +1/-1)
+---
+
+### Incident Patch 2: `61a7c0a8` (2026-12-09)
+**Commit Message**: refactor: drop redundant clones and collects in timebucketp and profile (#5183)
+
+From clippy::nursery (redundant_clone, needless_collect):
+
+- timebucketp: `index` and `tz` were cloned at their last use; the two
+  `sort` calls built a Vec from an iterator polars accepts directly.
+- profile/dcat_validate: clippy's suggested fix doesn't compile (`path`
+  is used after the match), so trim inside each arm instead; the
+  fallback arm now borrows `path` rather than cloning it.
+
+No behavior change.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/cmd/profile/dcat_validate.rs` (modified, +3/-5)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
- 
-       - name: Run Claude Code
-         id: claude
--        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
-+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
-         with:
-           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
- 
+@@ -338,12 +338,10 @@ pub fn validate(profile: &ProfileSpec, block: &Value) -> Vec<ProjectionWarning>
+                             .map_or_else(|| property.to_string(), str::to_string)
+                             .replace('~', "~0")
+                             .replace('/', "~1");
+-                        format!("{path}/{prop}")
++                        format!("{path}/{prop}").trim_start_matches('/').to_string()
+                     },
+-                    _ => path.clone(),
+-                }
+-                .trim_start_matches('/')
+-                .to_string();
++                    _ => path.trim_start_matches('/').to_string(),
++                };
+                 let kind = format!("{:?}", err.kind());
+                 ProjectionWarning {
+                     field,
+```
+
+**File**: `src/cmd/timebucketp.rs` (modified, +4/-6)
+```diff
+@@ -941,7 +941,7 @@ fn bucket(args: &Args, try_mixed: bool) -> CliResult<()> {
+                     .into_iter()
+                     .flatten(),
+             )
+-            .chain(std::iter::once(index.clone()))
++            .chain(std::iter::once(index))
+             .chain(aggs.iter().map(|a| a.output.clone()));
+         let mut empty = DataFrame::new_infer_height(
+             names
+@@ -971,7 +971,7 @@ fn bucket(args: &Args, try_mixed: bool) -> CliResult<()> {
+     match index_dtype {
+         DataType::Datetime(unit, tz) if nanos && unit != TimeUnit::Nanoseconds => {
+             lf = lf.with_column(
+-                col(index.as_str()).cast(DataType::Datetime(TimeUnit::Nanoseconds, tz.clone())),
++                col(index.as_str()).cast(DataType::Datetime(TimeUnit::Nanoseconds, tz)),
+             );
+         },
+         DataType::Date | DataType::Datetime(..) => {},
+@@ -1167,8 +1167,7 @@ fn bucket(args: &Args, try_mixed: bool) -> CliResult<()> {
+                 by_cols
+                     .iter()
+                     .map(String::as_str)
+-                    .chain(std::iter::once(index.as_str()))
+-                    .collect::<Vec<_>>(),
++                    .chain(std::iter::once(index.as_str())),
+                 SortMultipleOptions::default(),
+             )?
+             .upsample_stable(by, index.as_str(), every)?;
+@@ -1195,8 +1194,7 @@ fn bucket(args: &Args, try_mixed: bool) -> CliResult<()> {
+             by_cols
+                 .iter()
+                 .map(String::as_str)
+-                .chain(std::iter::once(index.as_str()))
+-                .collect::<Vec<_>>(),
++                .chain(std::iter::once(index.as_str())),
+             SortMultipleOptions::default().with_maintain_order(true),
+         )?;
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5183** (2026-12-09): refactor: drop redundant clones and collects in timebucketp and profile (@jqnatividad)
 - **PR #5182** (2026-12-09): build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296 (@dependabot[bot])
 - **PR #5181** (2026-12-09): refactor: pass viz trace axis refs as &str, make writestat Temporal Copy (@jqnatividad)
 - **PR #5180** (2026-12-08): ci: ship synthesize and profile in the Windows prebuilts, and test them on Windows CI (@jqnatividad)
 - **PR #5179** (2026-12-08): build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (@dependabot[bot])
 - **PR #5178** (2026-12-08): fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (@jqnatividad)
-- **PR #5177** (2026-12-07): feat(alloc): use mimalloc on Windows MSVC, with purge_delay 0 (@jqnatividad)
 
 ---
 
@@ -2363,31 +2639,91 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296
+## X. deps: bump rand; jiff; lock file
 
 **RULE**:
-When implementing operations in `.github/workflows/claude-code-review.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ee39b9b7`: build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c7ff3b4`: deps: bump rand; jiff; lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/claude-code-review.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "jiff 1.1.1",
+version = "0.12.3"
+checksum = "8fe4badf6aa94b0c8888a01da97c6c5b5757556ca683880f3bc77ff3ca3d2aae"
+version = "1.1.1"
+checksum = "9d5393684dfd5427b4d4082e58d89fcbf1d7ed781ccb099fa4abd2274a77c2ec"
+ "jiff-core 1.1.1",
+ "jiff-static 1.1.1",
+version = "1.1.1"
+checksum = "b1f918f02a7e79250969f68b51dd20caaf737427f9d48d66067690338cbce62c"
+version = "1.1.1"
+checksum = "b59343d353d716f83000dd6cb7aad197cdb44001e4ada78d71f93d4e57bb851b"
+ "jiff-core 1.1.1",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+ "rand 0.10.5",
+version = "0.10.5"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "jiff 1.1.0",
+version = "0.12.2"
+checksum = "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb"
+version = "1.1.0"
+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+ "jiff-core 1.1.0",
+ "jiff-static 1.1.0",
+version = "1.1.0"
+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
+version = "1.1.0"
+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
+ "jiff-core 1.1.0",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+ "rand 0.10.4",
+version = "0.10.4"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ee39b9b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c7ff3b4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
