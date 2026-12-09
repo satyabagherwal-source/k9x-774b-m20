@@ -2903,10 +2903,10 @@
     "repository": "feathersjs/feathers",
     "platform": "github",
     "sourceUrl": "https://github.com/feathersjs/feathers",
-    "sourceVersion": "676a66d1",
+    "sourceVersion": "29fdb7f0",
     "license": "MIT",
-    "contentHash": "27a7057d94cdebc86ef07b38f4e99a91b4880016972867c7d3ba1f1b32c28a47",
-    "lastHarvestedAt": "2026-12-06T13:40:31.226Z",
+    "contentHash": "9a3828df3d89ae22d01dedfcb89e67b422bd6f7bb01258656300c23413fe63bf",
+    "lastHarvestedAt": "2026-12-09T14:21:33.312Z",
     "learningId": "learn-github-feathersjs-feathers"
   },
   "litmuschaos-litmus": {
@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "8bf79717",
+    "sourceVersion": "b621cd91",
     "license": "MIT",
-    "contentHash": "3fd7c6a5befc718f4116144e1381e28384926da52fb4eeeaee85f50cc8f8de88",
-    "lastHarvestedAt": "2026-12-08T03:44:15.943Z",
+    "contentHash": "fca6f291e5586a46ca36c7c681263de94727e6ad41daa4a627c1358e7927d1c6",
+    "lastHarvestedAt": "2026-12-09T14:21:26.912Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "0ac3634d",
+    "sourceVersion": "ddead6c6",
     "license": "Apache-2.0",
-    "contentHash": "80f7f734904e607fee39c0ea5a84068523ba2c98455dd88b8c641c1927a43a30",
-    "lastHarvestedAt": "2026-12-08T13:56:38.001Z",
+    "contentHash": "9e809ee6cab7a2948f48c5d4458d5aebf087a45cf831a1946376f147226f9cec",
+    "lastHarvestedAt": "2026-12-09T14:21:39.815Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -13275,8 +13275,8 @@
     "sourceUrl": "https://huggingface.co/TenStrip/10Eros-Max",
     "sourceVersion": "hf-tenstrip-10eros-max",
     "license": "Open-Source",
-    "contentHash": "a5d7f4e11b6b84c16ee2f1072a8a0b5114d6207e5bc4b6a65fa30f0c4fc62737",
-    "lastHarvestedAt": "2026-12-04T23:24:44.261Z",
+    "contentHash": "692465ca0468cf1cfbee5399b02c524e2956cb2552195a36580641f90b0710d6",
+    "lastHarvestedAt": "2026-12-09T14:21:24.477Z",
     "learningId": "learn-huggingface-tenstrip-10eros-max"
   },
   "hf-inclusionai-ling-3.2-air": {

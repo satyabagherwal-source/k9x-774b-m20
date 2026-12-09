@@ -4,24 +4,24 @@
 {
   "source_repository": "langchain4j/langchain4j",
   "source_url": "https://github.com/langchain4j/langchain4j",
-  "source_version": "0ac3634d",
+  "source_version": "ddead6c6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T13:56:38.321Z",
+  "timestamp": "2026-12-09T14:21:40.125Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-langchain4j-langchain4j",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `0ac3634d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T13:56:38.321Z`  
+> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `ddead6c6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T14:21:40.125Z`  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from langchain4j/langchain4j:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:56:36.434Z  
+> **Harvest Timestamp**: 2026-12-09T14:21:38.351Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13490 stars
+- **Stars / Engagement**: 13496 stars
 
 ---
 
@@ -852,92 +852,591 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8bdc1df7` (2026-12-07)
-**Commit Message**: Fix BlockHound Unsafe#park flakes caused by short JDK-internal locks (#7449)
+### Incident Patch 1: `d29ec0fd` (2026-12-09)
+**Commit Message**: Build declarative workflow agents through the registered WorkflowAgentsBuilder again (#7430)
+
+<!--
+Thank you so much for your contribution!
+
+Please fill in all the sections below.
+Please open the PR as ready for review (not as a draft), with tests and
+documentation already included.
+Please note that PRs with breaking changes, or without tests and
+documentation, will be rejected.
+
+Please note that PRs will be reviewed based on the priority of the
+issues they address.
+We ask for your patience. We are doing our best to review your PR as
+quickly as possible.
+Please refrain from pinging and asking when it will be reviewed. Thank
+you for understanding!
+-->
+
+## Issue
+<!-- Please specify the ID of the issue this PR is addressing. For
+example: "Closes #1234" or "Fixes #1234" -->
+Closes #7421 
 
 ## Change
-Follow-up to #7314. That PR made the BlockHound non-blocking tests print
-the full stack of each violation. The first full stacks show that the
-occasional `Blocking call! jdk.internal.misc.Unsafe#park` failures come
-from two short JDK-internal locks. Neither stack contains a LangChain4j
-frame.
 
-**1. `AiServicesNonBlockingTest`** ([CI job, JDK
-21](https://github.com/langchain4j/langchain4j/actions/runs/47783166478/job/146506803052))
+Since 1.24.0 a `WorkflowAgentsBuilder`, found through the
+`ServiceLoader` or set with
+`AgenticServices.setWorkflowAgentsBuilder(..)`, was no longer used for
+the workflow agents of the declarative API (`@SequenceAgent`,
+`@ParallelAgent`, `@LoopAgent`, `@ConditionalAgent`,
+`@ParallelMapperAgent`): `AgenticServices` created their default
+builders directly. Only the programmatic API still went 
 
-```
-Blocking call! jdk.internal.misc.Unsafe#park
-  ...
-  at java.util.concurrent.locks.ReentrantLock.lock
-  at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.offer
-  ...
-  at java.util.concurrent.CompletableFuture$Delayer.delay
-  at java.util.concurrent.CompletableFuture$DelayedExecutor.execute
-  at java.util.concurrent.CompletableFuture.supplyAsync
-  at dev.langchain4j.service.AiServicesNonBlockingTest$NonBlockingChatModelStub.doChatAsync
-```
-
-The stub models schedule their responses through
-`CompletableFuture.delayedExecutor` on the policed delivery thread. On
-JDK 17 and 21, this inserts into one JVM-wide
-`ScheduledThreadPoolExecutor` queue under 
-
-**File**: `langchain4j-http-client/src/test/java/dev/langchain4j/http/client/AbstractHttpClientPublisherNonBlockingIT.java` (modified, +6/-0)
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/AgenticServices.java` (modified, +41/-20)
 ```diff
-@@ -93,6 +93,12 @@ void installBlockHound() {
-                 // (WritingThread.add → Object.notify()). The worker can briefly contend on that monitor and park — the
-                 // logging backend's internal handoff, not our pipeline. Tolerate it so logging=true doesn't flake.
-                 .allowBlockingCallsInside("org.tinylog.core.WritingThread", "add")
-+                // JDK HttpClient bookkeeping, not application blocking: its selector thread
-+                // ("HttpClient-<id>-SelectorManager", matched by the "HttpClient-" prefix) and the workers that
-+                // register I/O events with it share a short lock (a ReentrantLock in recent JDKs), which can briefly
-+                // park when the other side holds it.
-+                .allowBlockingCallsInside("jdk.internal.net.http.HttpClientImpl$SelectorManager", "run")
-+                .allowBlockingCallsInside("jdk.internal.net.http.HttpClientImpl$SelectorManager", "register")
-                 // Record (don't throw): a thrown error on a worker thread kills the thread but never reaches our
-                 // subscriber, so the test would pass despite the violation. Recording lets us assert on it afterwards.
-                 .blockingMethodCallback(method -> violations.add(new BlockingOperationError(method)))
-```
-
-**File**: `langchain4j-reactive-streaming/src/test/java/dev/langchain4j/reactive/streaming/ReactiveStreamingTestSupport.java` (modified, +6/-0)
-```diff
-@@ -114,6 +114,12 @@ public static BlockHound.Builder blockHoundBuilder(
-                 // (WritingThread.add -> Object.notify()); the worker can briefly park on that handoff - the logging
-                 // backend's internals, not our pipeline. Tolerate it so logging=true does not flake.
-                 .allowBlockingCallsInside("org.tinylog.core.WritingThread", "add")
-+                // JDK HttpClient bookkeeping, not application blocking: its selector thread
-+                // ("HttpClient-<id>-SelectorManager", matched by the "HttpClient-" prefix) and the workers that
-+                // register I/O events with it share a short lock (a ReentrantLock in recent JDKs), which can briefly
-+                // park when the other side holds it.
-+                .allowBlockingCallsInside("jdk.internal.net.http.HttpClientImpl$SelectorManager", "run")
-+                .allowBlockingCallsInside("jdk.internal.net.http.HttpClientImpl$SelectorManager", "register")
-                 .blockingMethodCallback(method -> violations.add(new BlockingOperationError(method)));
+@@ -73,11 +73,6 @@
+ import dev.langchain4j.agentic.workflow.ParallelMapperService;
+ import dev.langchain4j.agentic.workflow.SequentialAgentService;
+ import dev.langchain4j.agentic.workflow.WorkflowAgentsBuilder;
+-import dev.langchain4j.agentic.workflow.impl.ConditionalAgentServiceImpl;
+-import dev.langchain4j.agentic.workflow.impl.LoopAgentServiceImpl;
+-import dev.langchain4j.agentic.workflow.impl.ParallelAgentServiceImpl;
+-import dev.langchain4j.agentic.workflow.impl.ParallelMapperServiceImpl;
+-import dev.langchain4j.agentic.workflow.impl.SequentialAgentServiceImpl;
+ import dev.langchain4j.agentic.workflow.impl.WorkflowAgentsBuilderImpl;
+ import dev.langchain4j.model.chat.ChatModel;
+ import dev.langchain4j.model.decision.DecisionModel;
+@@ -732,14 +727,39 @@ private static <T> T createComposedAgent(
+ 
+     private static void setAgentInstanceFactory(Object builder, AgentConfigurator agentConfigurator) {
+         if (agentConfigurator.agentInstanceFactory() != null) {
+-            ((AbstractServiceBuilder<?, ?>) builder).agentInstanceFactory(agentConfigurator.agentInstanceFactory());
++            serviceBuilder(builder, "agent instance factory").agentInstanceFactory(agentConfigurator.agentInstanceFactory());
+         }
+         if (agentConfigurator.defaultMemoryIdSupplier() != null) {
+-            ((AbstractServiceBuilder<?, ?>) builder)
++            serviceBuilder(builder, "default memory id supplier")
+                     .defaultMemoryIdSupplier(agentConfigurator.defaultMemoryIdSupplier());
+         }
      }
  
++    /**
++     * @throws AgenticSystemConfigurationException if the given builder, returned by the {@link WorkflowAgentsBuilder},
++     *         does not extend {@link AbstractServiceBuilder}, so it cannot get the given configuration of the agent
++     */
++    private static AbstractServiceBuilder<?, ?> serviceBuilder(Object builder, String configuration) {
++        if (builder instanceof AbstractServiceBuilder<?, ?> serviceBuilder) {
++            return serviceBuilder;
++        }
++        throw new AgenticSystemConfigurationException("The builder " + builder.getClass().getName()
++                + " returned by the WorkflowAgentsBuilder cannot get the " + configuration + " of the agent: it has to"
++                + " extend " + AbstractServiceBuilder.class.getName() + ", typically through the default builder of"
++                + " its kind, like SequentialAgentServiceImpl.");
++    }
++
++    /**
++     * Applies the helper objects of the agent to the builder returned by the {@link WorkflowAgentsBuilder}, whose
++     * constructor applied the static helpers of the agent type: the helpers of the objects are applied on top of
++     * them, before the attributes of the agent annotation.
++     */
++    private static void setHelperObjects(Object builder, List<Object> helperObjects) {
++        if (!helperObjects.isEmpty()) {
++            serviceBuilder(builder, "helper objects").helperObjects(helperObjects);
++        }
++    }
++
+     /**
+      * Hands the builder of an agent orchestrating subagents to the configurator, once its declarative configuration
+      * has been applied.
+@@ -775,9 +795,9 @@ private static void buildAgentSpecs(
+     private static <T> T buildSequentialAgent(
+             Class<T> agentServiceClass, Method agentMethod, ChatModel chatModel, AgentConfigurator agentConfigurator) {
+         SequenceAgent annotation = agentMethod.getAnnotation(SequenceAgent.class);
+-        var builder = new SequentialAgentServiceImpl<>(
+-                        agentServiceClass, agentMethod, agentConfigurator.helperObjects(agentServiceClass))
+-                .subAgents(createSubagents(annotation.subAgents(), chatModel, agentConfigurator));
++        var builder = sequenceBuilder(agentServiceClass);
++        setHelperObjects(builder, agentConfigurator.helperObjects(agentServiceClass));
++        builder.subAgents(createSubagents(annotation.subAgents(), chatModel, agentConfigurator));
+ 
+         setAgentInstanceFactory(builder, agentConfigurator);
+ 
+@@ -796,9 +816,9 @@ private static <T> T buildSequentialAgent(
+     private static <T> T buildLoopAgent(
+             Class<T> agentServiceClass, Method agentMethod, ChatModel chatModel, AgentConfigurator agentConfigurator) {
+         LoopAgent annotation = agentMethod.getAnnotation(LoopAgent.class);
+-        var builder = new LoopAgentServiceImpl<>(
+-                        agentServiceClass, agentMethod, agentConfigurator.helperObjects(agentServiceClass))
+-                .subAgents(createSubagents(annotation.subAgents(), chatModel, agentConfigurator))
++        var builder = loopBuilder(agentServiceClass);
++        setHelperObjects(builder, agentConfigurator.helperObjects(agentServiceClass));
++        builder.subAgents(createSubagents(annotation.subAgents(), chatModel, agentConfigurator))
+                 .maxIterations(annotation.maxIterations());
+ 
+         setAgentInstanceFactory(builder, agentConfigurator);
+@@ -818,8 +838,9 @@ private static <T> T build
 ```
 
-**File**: `langchain4j/src/test/java/dev/langchain4j/service/AiServicesNonBlockingTest.java` (modified, +4/-0)
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/declarative/DeclarativeUtil.java` (modified, +3/-2)
 ```diff
-@@ -119,6 +119,10 @@ static void installBlockHound() {
-                 // exiting workers acquire the pool's lock to coordinate shutdown (processWorkerExit).
-                 .allowBlockingCallsInside("java.util.concurrent.ThreadPoolExecutor", "getTask")
-                 .allowBlockingCallsInside("java.util.concurrent.ThreadPoolExecutor", "processWorkerExit")
-+                // Scheduler bookkeeping, not application blocking: on JDK 17 and 21, CompletableFuture.delayedExecutor
-+                // (used by the stub models below) inserts into one JVM-wide ScheduledThreadPoolExecutor queue under a
-+                // short lock, which can briefly park when another thread holds it.
-+                .allowBlockingCallsInside("java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue", "offer")
-                 // Record (don't throw): a thrown error on the delivery thread would fail the future, but
-                 // recording gives a precise assertion message with the offending stack trace.
-                 .blockingMethodCallback(method -> violations.add(new BlockingOperationError(method)))
+@@ -387,7 +387,8 @@ public static void buildAgentFeatures(AgentHelpers helpers, AgenticService<?, ?>
+      * {@link ActivationCondition} with a value is allowed only on a {@link ConditionalAgent}, where it selects the
+      * subagents to activate, and where a condition without value is not allowed.
+      *
+-     * @return the activation condition of the agent, or {@code null} when it has none
++     * @return the activation condition of the agent, or {@code null} when it has none, or when it is a static method
++     *         already applied
+      * @throws AgenticSystemConfigurationException if there is more than one such method, if it doesn't return a
+      *         boolean, or if a condition with a value is declared on a class that is not a conditional agent
+      */
+@@ -428,7 +429,7 @@ public static AgentCondition activationCondition(AgentHelpers helpers) {
+             }
+             conditionMethod = helper;
+         }
+-        return conditionMethod == null
++        return conditionMethod == null || !helpers.isApplicable(conditionMethod)
+                 ? null
+                 : new AgentCondition(
+                         conditionMethod
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/AbstractServiceBuilder.java` (modified, +46/-0)
+```diff
+@@ -7,6 +7,7 @@
+ import static dev.langchain4j.internal.Utils.isNullOrBlank;
+ 
+ import dev.langchain4j.agentic.Agent;
++import dev.langchain4j.agentic.AgenticServices;
+ import dev.langchain4j.agentic.agent.ErrorContext;
+ import dev.langchain4j.agentic.agent.ErrorRecoveryResult;
+ import dev.langchain4j.agentic.declarative.TypedKey;
+@@ -19,11 +20,13 @@
+ import dev.langchain4j.agentic.planner.Planner;
+ import dev.langchain4j.agentic.scope.AgenticScope;
+ import dev.langchain4j.agentic.scope.AgenticScopeStore;
++import dev.langchain4j.agentic.workflow.WorkflowAgentsBuilder;
+ import java.lang.reflect.InvocationHandler;
+ import java.lang.reflect.Method;
+ import java.lang.reflect.Type;
+ import java.util.ArrayList;
+ import java.util.Collection;
++import java.util.Collections;
+ import java.util.List;
+ import java.util.concurrent.Executor;
+ import java.util.function.Consumer;
+@@ -64,6 +67,10 @@ public abstract class AbstractServiceBuilder<T, S> {
+ 
+     protected @Nullable AgenticScopeStore agenticScopeStore;
+ 
++    protected List<Object> helperObjects = List.of();
++
++    private boolean helperObjectsApplied;
++
+     protected AbstractServiceBuilder(Class<T> agentServiceClass, Method agenticMethod) {
+         this.agentServiceClass = agentServiceClass;
+         this.agenticMethod = agenticMethod;
+@@ -179,6 +186,43 @@ public S agenticScopeStore(@Nullable AgenticScopeStore agenticScopeStore) {
+         return (S) this;
+     }
+ 
++    /**
++     * Applies the helper objects of the agent to this builder: the objects whose instance methods, annotated with
++     * the declarative annotations, configure the agent next to the static methods of its type, applied by the
++     * constructor. Used by the declarative API with the helper objects returned by the {@code helperObjectsResolver}
++     * of an {@link AgenticServices.AgentConfigurator}, also on the builders that a
++     * {@link WorkflowAgentsBuilder} creates without knowing them.
++     * <p>
++     * It can be called only once: the helpers it applies cannot be removed afterwards. The builder keeps a copy of
++     * the given list, so changing the list afterwards has no effect.
++     *
++     * @throws IllegalStateException if the helper objects have already been applied to this builder
++     * @throws UnsupportedOperationException if this builder does not support helper objects, see
++     *         {@link #applyHelperObjects(List)}
++     */
++    public S helperObjects(List<Object> helperObjects) {
++        if (helperObjectsApplied) {
++            throw new IllegalStateException(
++                    "The helper objects of the agent " + agentServiceClass.getName() + " have already been applied");
++        }
++        helperObjectsApplied = true;
++        this.helperObjects = Collections.unmodifiableList(new ArrayList<>(helperObjects));
++        applyHelperObjects(this.helperObjects);
++        return (S) this;
++    }
++
++    /**
++     * Applies the instance helper methods of the given helper objects to this builder, whose static helpers have
++     * been applied by its constructor, with {@link AgentHelpers#instanceOnly(Class, List)}. The builders of this
++     * module all do it: the one of an integration that extends this class directly, instead of one of them, has to
++     * override this method, or it rejects the helper objects instead of ignoring them silently.
++     */
++    protected void applyHelperObjects(List<Object> helperObjects) {
++        throw new UnsupportedOperationException("The builder " + getClass().getName()
++                + " cannot apply the helper objects of the agent " + agentServiceClass.getName()
++                + ": it has to override applyHelperObjects.");
++    }
++
+     private void addSubagents(List<AgentExecutor> agents) {
+         this.subagents.addAll(agents);
+     }
+@@ -197,6 +241,8 @@ public T build(Supplier<Planner> plannerSupplier) {
+     }
+ 
+     public T build(InvocationHandler invocationHandler) {
++        // the helper objects are all known only now: a non-static helper of the type needs one to be invoked on
++        AgentHelpers.checkNonStaticHelpers(agentServiceClass, helperObjects);
+         if (agentInstanceFactory != null) {
+             return (T) agentInstanceFactory.apply((InternalAgent) invocationHandler);
+         }
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/AgentHelpers.java` (modified, +30/-6)
+```diff
+@@ -52,7 +52,9 @@
+  * <p>
+  * For one annotation an agent can have a single helper, unless the annotation is allowed several times: two static
+  * methods that do not hide each other, so declared by the same type or by two unrelated supertypes, a static method
+- * together with an instance method on a helper object, or two instance methods, are a configuration error.
++ * together with an instance method on a helper object, or two instance methods, are a configuration error. When the
++ * static helpers have already been applied to a builder, as by the constructor of a workflow builder, the instance
++ * given by {@link #instanceOnly} still detects the conflicts but only returns the instance helpers.
+  * <p>
+  * A helper declared by the agent type itself that is not static needs one of the helper objects to be invoked on,
+  * an instance of its declaring class, typically the agent bean of a container: {@link #checkNonStaticHelpers}
+@@ -98,29 +100,41 @@ public final class AgentHelpers {
+ 
+     private final Class<?> agentType;
+     private final List<Object> helperObjects;
++    private final boolean staticsApplied;
+ 
+-    private AgentHelpers(Class<?> agentType, List<Object> helperObjects) {
++    private AgentHelpers(Class<?> agentType, List<Object> helperObjects, boolean staticsApplied) {
+         this.agentType = agentType;
+         this.helperObjects = distinct(agentType, helperObjects);
++        this.staticsApplied = staticsApplied;
+     }
+ 
+     /**
+      * The helpers of an agent without helper objects: its static methods only.
+      */
+     public static AgentHelpers staticOnly(Class<?> agentType) {
+-        return new AgentHelpers(agentType, List.of());
++        return new AgentHelpers(agentType, List.of(), false);
+     }
+ 
+     /**
+      * The helpers of an agent: its static methods and the instance methods of the given helper objects, which are
+      * all the ones of the agent, so a non-static helper of the type without an object to be invoked on is rejected.
+      */
+     public static AgentHelpers of(Class<?> agentType, List<Object> helperObjects) {
+-        AgentHelpers helpers = new AgentHelpers(agentType, helperObjects);
++        AgentHelpers helpers = new AgentHelpers(agentType, helperObjects, false);
+         checkNonStaticHelpers(agentType, helpers.helperObjects);
+         return helpers;
+     }
+ 
++    /**
++     * The helpers of an agent whose static methods have already been applied: {@link #select} returns the instance
++     * methods of the given helper objects only, but a conflict with a static method is still an error. The builders
++     * using it check the non-static helpers of the type with {@link #checkNonStaticHelpers} when they build the
++     * agent.
++     */
++    public static AgentHelpers instanceOnly(Class<?> agentType, List<Object> helperObjects) {
++        return new AgentHelpers(agentType, helperObjects, true);
++    }
++
+     /**
+      * Checks that every non-static method of the agent type annotated with a helper annotation has an object to be
+      * invoked on: one of the helper objects must be an instance of its declaring class, typically the agent itself
+@@ -177,6 +191,14 @@ public Class<?> agentType() {
+         return agentType;
+     }
+ 
++    /**
++     * @return whether the given helper has to be applied: a static helper is not, when the static helpers have
++     *         already been applied
++     */
++    public boolean isApplicable(HelperMethod helper) {
++        return !staticsApplied || !helper.isStatic();
++    }
++
+     /**
+      * Selects the single helper method annotated with the given annotation.
+      *
+@@ -196,13 +218,15 @@ public Optional<HelperMethod> select(Class<? extends Annotation> annotation, Pre
+         if (helpers.size() > 1) {
+             throw conflict(annotation, helpers.get(0), helpers.get(1));
+         }
+-        return helpers.stream().findFirst();
++        return helpers.stream().findFirst().filter(this::isApplicable);
+     }
+ 
+     /**
+      * Selects all the helper methods annotated with the given annotation and matching the given filter, for the
+      * annotations allowed several times on one agent: the static methods of the agent type, without the inherited
+-     * ones hidden by another of them, and the instance methods of the helper objects.
++     * ones hidden by another of them, and the instance methods of the helper objects. The static methods are included
++     * also when they have already been applied, so that the caller can check them against the instance ones:
++     * {@link #isApplicable} tells which ones have to be applied.
+      */
+     public List<HelperMethod> selectAll(Class<? extends Annotation> annotation, Predicate<Method> filter) {
+         List<HelperMethod> helpers = new ArrayList<>();
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/planner/PlannerBasedServiceImpl.java` (modified, +11/-3)
+```diff
+@@ -19,16 +19,22 @@ public class PlannerBasedServiceImpl<T> extends AbstractServiceBuilder<T, Planne
+     private Supplier<Planner> plannerSupplier;
+ 
+     public PlannerBasedServiceImpl(Class<T> agentServiceClass, Method agenticMethod) {
+-        this(agentServiceClass, agenticMethod, List.of());
++        super(agentServiceClass, agenticMethod);
++        configurePlanner(AgentHelpers.staticOnly(agentServiceClass));
+     }
+ 
+     /**
+      * @param helperObjects the helper objects of the agent, whose instance helper methods configure it together
+      *        with the static methods of its type
+      */
+     public PlannerBasedServiceImpl(Class<T> agentServiceClass, Method agenticMethod, List<Object> helperObjects) {
+-        super(agentServiceClass, agenticMethod);
+-        configurePlanner(AgentHelpers.of(agentServiceClass, helperObjects));
++        this(agentServiceClass, agenticMethod);
++        helperObjects(helperObjects);
++    }
++
++    @Override
++    protected void applyHelperObjects(List<Object> helperObjects) {
++        configurePlanner(AgentHelpers.instanceOnly(agentServiceClass, helperObjects));
+     }
+ 
+     public static <T> PlannerBasedService<T> builder(Class<T> agentServiceClass) {
+@@ -48,6 +54,8 @@ public PlannerBasedService<T> planner(Supplier<Planner> plannerSupplier) {
+ 
+     @Override
+     public T build() {
++        // before the missing planner: a non-static @PlannerSupplier without helper object is the likely cause
++        AgentHelpers.checkNonStaticHelpers(agentServiceClass, helperObjects);
+         if (plannerSupplier == null) {
+             throw new IllegalArgumentException(
+                     "A planner agent requires a Planner, provided either via planner(...) or, for declarative agents, "
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/supervisor/SupervisorAgentServiceImpl.java` (modified, +11/-5)
+```diff
+@@ -48,7 +48,10 @@ public SupervisorAgentServiceImpl(Class<T> agentServiceClass, Method agenticMeth
+     }
+ 
+     public SupervisorAgentServiceImpl(Class<T> agentServiceClass, Method agenticMethod, ChatModel chatModel) {
+-        this(agentServiceClass, agenticMethod, chatModel, List.of());
++        super(agentServiceClass, agenticMethod);
++        if (!configureSupervisor(AgentHelpers.staticOnly(agentServiceClass))) {
++            this.chatModel(chatModel);
++        }
+     }
+ 
+     /**
+@@ -58,10 +61,13 @@ public SupervisorAgentServiceImpl(Class<T> agentServiceClass, Method agenticMeth
+      */
+     public SupervisorAgentServiceImpl(
+             Class<T> agentServiceClass, Method agenticMethod, ChatModel chatModel, List<Object> helperObjects) {
+-        super(agentServiceClass, agenticMethod);
+-        if (!configureSupervisor(AgentHelpers.of(agentServiceClass, helperObjects))) {
+-            this.chatModel(chatModel);
+-        }
++        this(agentServiceClass, agenticMethod, chatModel);
++        helperObjects(helperObjects);
++    }
++
++    @Override
++    protected void applyHelperObjects(List<Object> helperObjects) {
++        configureSupervisor(AgentHelpers.instanceOnly(agentServiceClass, helperObjects));
+     }
+ 
+     public T build() {
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/workflow/WorkflowAgentsBuilder.java` (modified, +34/-3)
+```diff
+@@ -1,7 +1,32 @@
+ package dev.langchain4j.agentic.workflow;
+ 
++import dev.langchain4j.agentic.AgenticServices;
+ import dev.langchain4j.agentic.UntypedAgent;
+-
++import dev.langchain4j.agentic.internal.AbstractServiceBuilder;
++import dev.langchain4j.agentic.workflow.impl.ParallelMapperServiceImpl;
++import dev.langchain4j.agentic.workflow.impl.SequentialAgentServiceImpl;
++import java.util.ServiceLoader;
++
++/**
++ * Creates the builders of the workflow agents, so that an integration can run them on its own engine. The one found
++ * through the {@link ServiceLoader}, or set with
++ * {@link AgenticServices#setWorkflowAgentsBuilder}, creates the builders of the programmatic
++ * API, like {@code AgenticServices.sequenceBuilder()}, and the ones of the workflow agents of the declarative API,
++ * like the interfaces with a {@code @SequenceAgent} method, at every level of nesting.
++ * <p>
++ * For a declarative agent the method taking the agent type is called, and the builder it returns is then configured
++ * from the annotations of the type. The helper objects, the agent instance factory and the default memory id
++ * supplier of an {@link AgenticServices.AgentConfigurator}, when there are any, are applied to that builder through
++ * {@link AbstractServiceBuilder}, like {@link AbstractServiceBuilder#helperObjects}, so it has to extend that class,
++ * typically through the default builder of its kind, like {@link SequentialAgentServiceImpl}, which applies the
++ * static helper methods of the agent type in its constructor and the ones of the helper objects in
++ * {@code applyHelperObjects}. A builder extending {@link AbstractServiceBuilder} directly has to do both itself.
++ * <p>
++ * The two methods creating the builder of a parallel mapper agent are optional. An integration that does not
++ * override them gets the builder of the default implementation, so its parallel mapper agents run on the default
++ * engine, as the supervisor and planner agents always do, since they have no method here. An integration overrides
++ * them to run these agents on its own engine, or to reject them.
++ */
+ public interface WorkflowAgentsBuilder {
+     SequentialAgentService<UntypedAgent> sequenceBuilder();
+ 
+@@ -19,11 +44,17 @@ public interface WorkflowAgentsBuilder {
+ 
+     <T> ConditionalAgentService<T> conditionalBuilder(Class<T> agentServiceClass);
+ 
++    /**
++     * @return the builder of the default implementation, unless overridden
++     */
+     default ParallelMapperService<UntypedAgent> parallelMapperBuilder() {
+-        throw new UnsupportedOperationException("Not yet implemented");
++        return ParallelMapperServiceImpl.builder();
+     }
+ 
++    /**
++     * @return the builder of the default implementation, unless overridden
++     */
+     default <T> ParallelMapperService<T> parallelMapperBuilder(Class<T> agentServiceClass) {
+-        throw new UnsupportedOperationException("Not yet implemented");
++        return ParallelMapperServiceImpl.builder(agentServiceClass);
+     }
+ }
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/workflow/impl/ConditionalAgentServiceImpl.java` (modified, +9/-3)
+```diff
+@@ -25,16 +25,22 @@ public class ConditionalAgentServiceImpl<T> extends AbstractServiceBuilder<T, Co
+     protected final List<ConditionalAgent> conditionalAgents = new ArrayList<>();
+ 
+     public ConditionalAgentServiceImpl(Class<T> agentServiceClass, Method agenticMethod) {
+-        this(agentServiceClass, agenticMethod, List.of());
++        super(agentServiceClass, agenticMethod);
++        configureConditional(AgentHelpers.staticOnly(agentServiceClass));
+     }
+ 
+     /**
+      * @param helperObjects the helper objects of the agent, whose instance helper methods configure it together
+      *        with the static methods of its type
+      */
+     public ConditionalAgentServiceImpl(Class<T> agentServiceClass, Method agenticMethod, List<Object> helperObjects) {
+-        super(agentServiceClass, agenticMethod);
+-        configureConditional(AgentHelpers.of(agentServiceClass, helperObjects));
++        this(agentServiceClass, agenticMethod);
++        helperObjects(helperObjects);
++    }
++
++    @Override
++    protected void applyHelperObjects(List<Object> helperObjects) {
++        configureConditional(AgentHelpers.instanceOnly(agentServiceClass, helperObjects));
+     }
+ 
+     @Override
+```
+
+---
+
+### Incident Patch 2: `adadff67` (2026-12-09)
+**Commit Message**: fix(deps): update dependency org.seleniumhq.selenium:selenium-java to v4.54.0 (#7182)
+
+**Additional commit (57cf3bc):** `SeleniumDocumentLoaderIT` failed with
+4.54.0. Testcontainers takes the browser image version from the Selenium
+jar manifests, and the 4.54.0 jars no longer contain it, so
+Testcontainers fell back to `selenium/standalone-chrome-debug:2.45.0`,
+an image that can no longer be pulled. Failsafe now passes the module's
+`selenium.webdriver.version` to the IT, which starts
+`selenium/standalone-chrome:<that version>`, so the browser image keeps
+matching the client after future updates too. Test code only. Because of
+this commit, Renovate no longer rebases this PR.
+
+---
+
+This PR contains the following updates:
+
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [org.seleniumhq.selenium:selenium-java](https://selenium.dev/)
+([source](https://redirect.github.com/SeleniumHQ/selenium)) | `4.33.0` →
+`4.54.0` |
+![age](https://developer.mend.io/api/mc/badges/age/maven/org.seleniumhq.selenium:selenium-java/4.54.0?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/ba
+
+**File**: `document-loaders/langchain4j-document-loader-selenium/pom.xml` (modified, +15/-1)
+```diff
+@@ -16,7 +16,7 @@
+         https://www.selenium.dev/documentation/about/copyright</description>
+ 
+     <properties>
+-        <selenium.webdriver.version>4.33.0</selenium.webdriver.version>
++        <selenium.webdriver.version>4.54.0</selenium.webdriver.version>
+     </properties>
+ 
+     <dependencies>
+@@ -62,4 +62,18 @@
+ 
+     </dependencies>
+ 
++    <build>
++        <plugins>
++            <plugin>
++                <groupId>org.apache.maven.plugins</groupId>
++                <artifactId>maven-failsafe-plugin</artifactId>
++                <configuration combine.children="merge">
++                    <systemPropertyVariables>
++                        <selenium.webdriver.version>${selenium.webdriver.version}</selenium.webdriver.version>
++                    </systemPropertyVariables>
++                </configuration>
++            </plugin>
++        </plugins>
++    </build>
++
+ </project>
+```
+
+**File**: `document-loaders/langchain4j-document-loader-selenium/src/test/java/dev/langchain4j/data/document/loader/selenium/SeleniumDocumentLoaderIT.java` (modified, +10/-1)
+```diff
+@@ -17,6 +17,7 @@
+ import org.openqa.selenium.remote.RemoteWebDriver;
+ import org.openqa.selenium.support.ui.ExpectedCondition;
+ import org.testcontainers.containers.BrowserWebDriverContainer;
++import org.testcontainers.utility.DockerImageName;
+ 
+ class SeleniumDocumentLoaderIT {
+ 
+@@ -29,7 +30,15 @@ class SeleniumDocumentLoaderIT {
+ 
+     @BeforeAll
+     static void beforeAll() {
+-        chromeContainer = new BrowserWebDriverContainer<>().withCapabilities(new ChromeOptions());
++        // Testcontainers picks the image from the Selenium version in the Selenium jar manifests,
++        // which Selenium 4.54.0 no longer writes, so the image matching the client is set explicitly
++        String seleniumVersion = System.getProperty("selenium.webdriver.version");
++        assertThat(seleniumVersion)
++                .withFailMessage("System property 'selenium.webdriver.version' is not set. Maven sets it from pom.xml;"
++                        + " in an IDE, add -Dselenium.webdriver.version=<the version in pom.xml>")
++                .isNotBlank();
++        DockerImageName chromeImage = DockerImageName.parse("selenium/standalone-chrome:" + seleniumVersion);
++        chromeContainer = new BrowserWebDriverContainer<>(chromeImage).withCapabilities(new ChromeOptions());
+         chromeContainer.start();
+         webDriver = new RemoteWebDriver(chromeContainer.getSeleniumAddress(), new ChromeOptions());
+         loader = SeleniumDocumentLoader.builder()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7451** (2026-12-07): Escape metadata filter keys and values in the Azure AI Search, Azure Cosmos DB NoSQL and Oracle stores (backports to 1.11.x) (@dliubarskyi)
-- **PR #7450** (2026-12-07): Escape metadata filter keys and values in the Azure AI Search, Azure Cosmos DB NoSQL and Oracle stores (backports to 1.19.x) (@dliubarskyi)
-- **PR #7449** (2026-12-07): Fix BlockHound Unsafe#park flakes caused by short JDK-internal locks (@dliubarskyi)
-- **PR #7446** (2026-12-07): Bedrock: no handler callbacks after StreamingHandle.cancel() (@dliubarskyi)
-- **PR #7445** (2026-12-07): Google AI Gemini: keep the declared property order in schemas and send propertyOrdering (@dliubarskyi)
-- **PR #7432** (2026-12-04): CI: authenticate the Bedrock ITs to AWS with GitHub OIDC instead of a stored key (@dliubarskyi)
+- **PR #7485** (2026-12-09): Update dependency com.openai:openai-java to v4.116.0 (@renovate[bot])
+- **PR #7484** (2026-12-09): Update dependency org.jetbrains.kotlin:kotlin-stdlib to v2.5.0 (@renovate[bot])
+- **PR #7482** (2026-12-09): Weaviate, Vespa, Couchbase: fail search() when a filter is given (@dliubarskyi)
+- **PR #7481** (2026-12-09): Update elastic.version to v9.5.7 (@renovate[bot])
+- **PR #7480** (2026-12-09): Update aws-actions/configure-aws-credentials action to v6.3.2 (@renovate[bot])
+- **PR #7469** (2026-12-09): Update dependency com.google.apis:google-api-services-customsearch to v1-rev20240821-2.9.2 (@renovate[bot])
 
 ---
 
@@ -957,36 +1456,60 @@ JDK 17 and 21, this inserts into one JVM-wide
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. BlockHound Unsafe#park flakes caused by short JDK-internal locks
+## X. Build declarative workflow agents through the registered WorkflowAgentsBuilder a
 
 **RULE**:
-When implementing operations in `langchain4j-http-client/src/test/java/dev/langchain4j/http/client/AbstractHttpClientPublisherNonBlockingIT.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/AgenticServices.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8bdc1df7`: BlockHound Unsafe#park flakes caused by short JDK-internal locks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d29ec0fd`: Build declarative workflow agents through the registered WorkflowAgentsBuilder again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-http-client/src/test/java/dev/langchain4j/http/client/AbstractHttpClientPublisherNonBlockingIT.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/AgenticServices.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                // JDK HttpClient bookkeeping, not application blocking: its selector thread
-                // ("HttpClient-<id>-SelectorManager", matched by the "HttpClient-" prefix) and the workers that
-                // register I/O events with it share a short lock (a ReentrantLock in recent JDKs), which can briefly
-                // park when the other side holds it.
-                .allowBlockingCallsInside("jdk.internal.net.http.HttpClientImpl$SelectorManager", "run")
-                .allowBlockingCallsInside("jdk.internal.net.http.HttpClientImpl$SelectorManager", "register")
+            serviceBuilder(builder, "agent instance factory").agentInstanceFactory(agentConfigurator.agentInstanceFactory());
+            serviceBuilder(builder, "default memory id supplier")
+    /**
+     * @throws AgenticSystemConfigurationException if the given builder, returned by the {@link WorkflowAgentsBuilder},
+     *         does not extend {@link AbstractServiceBuilder}, so it cannot get the given configuration of the agent
+     */
+    private static AbstractServiceBuilder<?, ?> serviceBuilder(Object builder, String configuration) {
+        if (builder instanceof AbstractServiceBuilder<?, ?> serviceBuilder) {
+            return serviceBuilder;
+        }
+        throw new AgenticSystemConfigurationException("The builder " + builder.getClass().getName()
+                + " returned by the WorkflowAgentsBuilder cannot get the " + configuration + " of the agent: it has to"
+                + " extend " + AbstractServiceBuilder.class.getName() + ", typically through the default builder of"
+                + " its kind, like SequentialAgentServiceImpl.");
+    }
+
+    /**
+     * Applies the helper objects of the agent to the builder returned by the {@link WorkflowAgentsBuilder}, wh
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import dev.langchain4j.agentic.workflow.impl.ConditionalAgentServiceImpl;
+import dev.langchain4j.agentic.workflow.impl.LoopAgentServiceImpl;
+import dev.langchain4j.agentic.workflow.impl.ParallelAgentServiceImpl;
+import dev.langchain4j.agentic.workflow.impl.ParallelMapperServiceImpl;
+import dev.langchain4j.agentic.workflow.impl.SequentialAgentServiceImpl;
+            ((AbstractServiceBuilder<?, ?>) builder).agentInstanceFactory(agentConfigurator.agentInstanceFactory());
+            ((AbstractServiceBuilder<?, ?>) builder)
+        var builder = new SequentialAgentServiceImpl<>(
+                        agentServiceClass, agentMethod, agentConfigurator.helperObjects(agentServiceClass))
+                .subAgents(createSubagents(annotation.subAgents(), chatModel, agentConfigurator));
+        var builder = new LoopAgentServiceImpl<>(
+                        agentServiceClass, agentMethod, agentConfigurator.helperObjects(agentServiceClass))
+                .subAgents(createSubagents(annotation.subAgents(), chatModel, agentConfigurator))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8bdc1df7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d29ec0fd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

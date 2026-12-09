@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T14:09:56.756Z",
+  "last_updated": "2026-12-09T14:21:47.260Z",
   "total_records": 3718,
   "domains": {
     "A": {
@@ -12179,8 +12179,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "c59c23ef9c3409e2d06ca2bae925596598cf5143eeba56e30b82ed123bb36b75",
-      "created_at": "2026-12-08T13:56:38.609Z"
+      "content_hash": "b3be0df7fa0077e9100a9a36c43af31708136bd6a1890d69f7cd0e4a7b8dadc2",
+      "created_at": "2026-12-09T14:21:40.406Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -31902,8 +31902,8 @@
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "repository": "o2sh/onefetch",
-      "content_hash": "5d0cd29dcce14fb6bf3223d2e31525fb84dafdc3ae58b06ee23eadf99434df20",
-      "created_at": "2026-12-08T03:44:16.540Z"
+      "content_hash": "a950f5e4c15a41190077fd85af6c69e8388a975c41f5c682f3f19275e7cb2d92",
+      "created_at": "2026-12-09T14:21:27.480Z"
     },
     "DOM-D-E33EA755": {
       "record_id": "DOM-D-E33EA755",
@@ -31953,8 +31953,8 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-learnings-design-intelligence-o2sh-onefetch-learnings-core-invaria.md",
       "repository": "o2sh-onefetch-learnings",
-      "content_hash": "360b7028613ca57c0f12cebc8fe4180b35b923e3f14356343f0d895c60c93089",
-      "created_at": "2026-12-08T03:44:34.318Z"
+      "content_hash": "5aa739ac7310723a196e2957c4fff801556dda18889b6452d9aadab65645d453",
+      "created_at": "2026-12-09T14:21:45.367Z"
     },
     "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -41941,8 +41941,8 @@
       "title": "Research & Knowledge Intelligence: TenStrip/10Eros-Max Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tenstrip-10eros-max-research-knowledge-intelligence-tenstrip-10eros-max-core-.md",
       "repository": "TenStrip/10Eros-Max",
-      "content_hash": "1f52765946dbac5f56287a268621e4a2af780e26162913744d2606053cc3bcaf",
-      "created_at": "2026-12-04T23:24:44.541Z"
+      "content_hash": "eb3a3c990b1592c66daa732b4790dab7d58abb5a18bd3073cf501c4f2e21d9f9",
+      "created_at": "2026-12-09T14:21:24.786Z"
     },
     "DOM-D-864519D2": {
       "record_id": "DOM-D-864519D2",
@@ -41992,8 +41992,8 @@
       "title": "Research & Knowledge Intelligence: hf-tenstrip-10eros-max-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tenstrip-10eros-max-learnings-research-knowledge-intelligence-hf-tenstrip-10e.md",
       "repository": "hf-tenstrip-10eros-max-learnings",
-      "content_hash": "032acafa5e0fd013e6a7f390b4bbf5d88ee80e7926af1f3aab95fb643b12e150",
-      "created_at": "2026-12-04T23:24:59.976Z"
+      "content_hash": "3650d8d84ac1830a1c3bad011a4f9354108635649e71bbf38e68f76d48567245",
+      "created_at": "2026-12-09T14:21:46.217Z"
     },
     "domain_intelligence-content-information-intelligence-skyzh-mini-lsm-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-skyzh-mini-lsm-core-invariants",
@@ -47674,8 +47674,8 @@
       "title": "Technical Construction Intelligence: feathersjs/feathers Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-technical-construction-intelligence-feathersjs-feathers-core.md",
       "repository": "feathersjs/feathers",
-      "content_hash": "fc8927d027ce4f9881773b9752a0f0b37e9cb5cddd9f55c2849c747ed3f34758",
-      "created_at": "2026-12-06T13:40:31.847Z"
+      "content_hash": "e927c27f68772a03dfa58393ee5fb1e8f4a896fba9ac21bab88750d12a77146c",
+      "created_at": "2026-12-09T14:21:33.903Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-learnings-core-invariant",
@@ -47683,8 +47683,8 @@
       "title": "Technical Construction Intelligence: feathersjs-feathers-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-learnings-technical-construction-intelligence-feathersjs-fea.md",
       "repository": "feathersjs-feathers-learnings",
-      "content_hash": "a4bb526e64423bcd46f217d11e90a9f63347b0079fe155bdbae988482ed4fb88",
-      "created_at": "2026-12-06T13:40:40.456Z"
+      "content_hash": "3bcabb45bb010130897bb20c0fbb8a976b66b5eb477a64dae4dae53f3f41e4ae",
+      "created_at": "2026-12-09T14:21:47.260Z"
     },
     "domain_intelligence-research-knowledge-intelligence-kandinskylab-kandinsky-imagesr-2-0-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-kandinskylab-kandinsky-imagesr-2-0-core-invarian",

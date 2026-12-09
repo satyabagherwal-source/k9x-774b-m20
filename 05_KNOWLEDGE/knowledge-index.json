@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T14:09:56.999Z",
+  "last_updated": "2026-12-09T14:21:47.518Z",
   "total_verified_learnings": 9270,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33083,
+  "total_items": 33090,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217606,8 +217606,8 @@
       "slug": "langchain4j-langchain4j",
       "platform": "github",
       "source_url": "https://github.com/langchain4j/langchain4j",
-      "source_version": "0ac3634d",
-      "content_hash": "80f7f734904e607fee39c0ea5a84068523ba2c98455dd88b8c641c1927a43a30",
+      "source_version": "ddead6c6",
+      "content_hash": "9e809ee6cab7a2948f48c5d4458d5aebf087a45cf831a1946376f147226f9cec",
       "dossier_path": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "promoted_rules": [
@@ -217700,6 +217700,11 @@
           "number": 12935,
           "title": "BlockHound Unsafe#park flakes caused by short JDK-internal locks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13170,
+          "title": "Build declarative workflow agents through the registered WorkflowAgentsBuilder a",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217707,7 +217712,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T13:56:37.656Z",
+      "verified_at": "2026-12-09T14:21:39.504Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217749,10 +217754,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "repository": "langchain4j/langchain4j",
-      "source_version": "0ac3634d",
-      "content_hash": "c59c23ef9c3409e2d06ca2bae925596598cf5143eeba56e30b82ed123bb36b75",
+      "source_version": "ddead6c6",
+      "content_hash": "b3be0df7fa0077e9100a9a36c43af31708136bd6a1890d69f7cd0e4a7b8dadc2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T13:56:38.609Z"
+      "persisted_at": "2026-12-09T14:21:40.406Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j",
@@ -217761,10 +217766,10 @@
       "relative_path": "08_VERIFICATION/langchain4j-langchain4j-verification-protocol-empirical-defect-shield-for-langch.md",
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j/langchain4j",
       "repository": "langchain4j/langchain4j",
-      "source_version": "0ac3634d",
-      "content_hash": "373f6cc0066d01328008f1cc289267a759e88c48f67cad42a3c2e19fd15bf632",
+      "source_version": "ddead6c6",
+      "content_hash": "a3cbac5e636470c578eff69f0a7f315f4404b747f748b121285960d827e3fa83",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:56:38.875Z"
+      "persisted_at": "2026-12-09T14:21:40.647Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-electra-base-discriminator-learnings-c",
@@ -301118,8 +301123,8 @@
       "slug": "o2sh-onefetch",
       "platform": "github",
       "source_url": "https://github.com/o2sh/onefetch",
-      "source_version": "8bf79717",
-      "content_hash": "3fd7c6a5befc718f4116144e1381e28384926da52fb4eeeaee85f50cc8f8de88",
+      "source_version": "b621cd91",
+      "content_hash": "fca6f291e5586a46ca36c7c681263de94727e6ad41daa4a627c1358e7927d1c6",
       "dossier_path": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "promoted_rules": [
@@ -301157,6 +301162,11 @@
           "number": 12874,
           "title": "skip merge commits and commits with a missing parent",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13168,
+          "title": "convert ssh:// remote URLs with --http-url",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -301164,7 +301174,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T03:44:15.612Z",
+      "verified_at": "2026-12-09T14:21:26.585Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301180,10 +301190,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-o2sh-onefetch-design-intelligence-o2sh-onefetch-core-invariants.md",
       "title": "Design Intelligence: o2sh/onefetch Core Invariants",
       "repository": "o2sh/onefetch",
-      "source_version": "8bf79717",
-      "content_hash": "5d0cd29dcce14fb6bf3223d2e31525fb84dafdc3ae58b06ee23eadf99434df20",
+      "source_version": "b621cd91",
+      "content_hash": "a950f5e4c15a41190077fd85af6c69e8388a975c41f5c682f3f19275e7cb2d92",
       "domain_letter": "F",
-      "persisted_at": "2026-12-08T03:44:16.540Z"
+      "persisted_at": "2026-12-09T14:21:27.480Z"
     },
     "rule-9158": {
       "learning_id": "rule-9158",
@@ -301219,9 +301229,9 @@
       "title": "Design Intelligence: o2sh-onefetch-learnings Core Invariants",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "360b7028613ca57c0f12cebc8fe4180b35b923e3f14356343f0d895c60c93089",
+      "content_hash": "5aa739ac7310723a196e2957c4fff801556dda18889b6452d9aadab65645d453",
       "domain_letter": "F",
-      "persisted_at": "2026-12-08T03:44:34.318Z"
+      "persisted_at": "2026-12-09T14:21:45.367Z"
     },
     "rule-9159": {
       "learning_id": "rule-9159",
@@ -305688,10 +305698,10 @@
       "relative_path": "08_VERIFICATION/o2sh-onefetch-verification-protocol-empirical-defect-shield-for-o2sh-onefetch.md",
       "title": "Verification Protocol: Empirical Defect Shield for o2sh/onefetch",
       "repository": "o2sh/onefetch",
-      "source_version": "8bf79717",
-      "content_hash": "6d6221f01639a40e5cdc595630ba94e169a37fe85c99420893d48cc4fac8c06d",
+      "source_version": "b621cd91",
+      "content_hash": "37d9de852afb9e9771951b8e8e9df398c33d2243c0dbceec98face20e6d35c7b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T03:44:16.800Z"
+      "persisted_at": "2026-12-09T14:21:27.738Z"
     },
     "learn-github-rustcrypto-hashes": {
       "learning_id": "learn-github-rustcrypto-hashes",
@@ -305824,9 +305834,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for o2sh-onefetch-learnings",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ad470bab28b40f44b24ef3049b7a49e531be9f744c7cf2dd7d45ce97d1a5162",
+      "content_hash": "cc72fcda104b626ad1d8530c1af182aa698ef074fd65b4a0861ba3c9d4af2c17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T03:44:34.572Z"
+      "persisted_at": "2026-12-09T14:21:45.630Z"
     },
     "candidate_directive-sha2-refactor-riscv_zknh-backends": {
       "item_id": "candidate_directive-sha2-refactor-riscv_zknh-backends",
@@ -341665,7 +341675,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/TenStrip/10Eros-Max",
       "source_version": "hf-tenstrip-10eros-max",
-      "content_hash": "a5d7f4e11b6b84c16ee2f1072a8a0b5114d6207e5bc4b6a65fa30f0c4fc62737",
+      "content_hash": "692465ca0468cf1cfbee5399b02c524e2956cb2552195a36580641f90b0710d6",
       "dossier_path": "07_PROJECT_LEARNING/hf-tenstrip-10eros-max-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tenstrip-10eros-max-learnings.md",
       "promoted_rules": [],
@@ -341674,7 +341684,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T23:24:43.921Z",
+      "verified_at": "2026-12-09T14:21:24.152Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -341691,9 +341701,9 @@
       "title": "Research & Knowledge Intelligence: TenStrip/10Eros-Max Core Invariants",
       "repository": "TenStrip/10Eros-Max",
       "source_version": "hf-tenstrip-10eros-max",
-      "content_hash": "1f52765946dbac5f56287a268621e4a2af780e26162913744d2606053cc3bcaf",
+      "content_hash": "eb3a3c990b1592c66daa732b4790dab7d58abb5a18bd3073cf501c4f2e21d9f9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T23:24:44.541Z"
+      "persisted_at": "2026-12-09T14:21:24.786Z"
     },
     "rule-10058": {
       "learning_id": "rule-10058",
@@ -341729,9 +341739,9 @@
       "title": "Research & Knowledge Intelligence: hf-tenstrip-10eros-max-learnings Core Invariants",
       "repository": "hf-tenstrip-10eros-max-learnings",
       "source_version": "HEAD",
-      "content_hash": "032acafa5e0fd013e6a7f390b4bbf5d88ee80e7926af1f3aab95fb643b12e150",
+      "content_hash": "3650d8d84ac1830a1c3bad011a4f9354108635649e71bbf38e68f76d48567245",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T23:24:59.976Z"
+      "persisted_at": "2026-12-09T14:21:46.217Z"
     },
     "candidate_directive-deps-bump-the-modules-group-with-9-updates": {
       "item_id": "candidate_directive-deps-bump-the-modules-group-with-9-updates",
@@ -369407,8 +369417,8 @@
       "slug": "feathersjs-feathers",
       "platform": "github",
       "source_url": "https://github.com/feathersjs/feathers",
-      "source_version": "676a66d1",
-      "content_hash": "27a7057d94cdebc86ef07b38f4e99a91b4880016972867c7d3ba1f1b32c28a47",
+      "source_version": "29fdb7f0",
+      "content_hash": "9a3828df3d89ae22d01dedfcb89e67b422bd6f7bb01258656300c23413fe63bf",
       "dossier_path": "07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
       "promoted_rules": [
@@ -369426,6 +369436,11 @@
           "number": 12629,
           "title": "Fix Cloudflare pages build",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13169,
+          "title": "Convert string ids in pipeline update, patch and remove",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -369433,7 +369448,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T13:40:30.953Z",
+      "verified_at": "2026-12-09T14:21:32.988Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -369475,10 +369490,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-technical-construction-intelligence-feathersjs-feathers-core.md",
       "title": "Technical Construction Intelligence: feathersjs/feathers Core Invariants",
       "repository": "feathersjs/feathers",
-      "source_version": "676a66d1",
-      "content_hash": "fc8927d027ce4f9881773b9752a0f0b37e9cb5cddd9f55c2849c747ed3f34758",
+      "source_version": "29fdb7f0",
+      "content_hash": "e927c27f68772a03dfa58393ee5fb1e8f4a896fba9ac21bab88750d12a77146c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T13:40:31.847Z"
+      "persisted_at": "2026-12-09T14:21:33.903Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers",
@@ -369487,10 +369502,10 @@
       "relative_path": "08_VERIFICATION/feathersjs-feathers-verification-protocol-empirical-defect-shield-for-feathersjs.md",
       "title": "Verification Protocol: Empirical Defect Shield for feathersjs/feathers",
       "repository": "feathersjs/feathers",
-      "source_version": "676a66d1",
-      "content_hash": "65f2d0af00fb55179dbdfe649a3bbd1a61deb8e9920a419b2dc9183ec205c9f1",
+      "source_version": "29fdb7f0",
+      "content_hash": "a7e8e8b420238d0b286c2fde8840eece05f094fe70029e301d69848ecfbc53ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T13:40:32.072Z"
+      "persisted_at": "2026-12-09T14:21:34.160Z"
     },
     "rule-10751": {
       "learning_id": "rule-10751",
@@ -369564,9 +369579,9 @@
       "title": "Technical Construction Intelligence: feathersjs-feathers-learnings Core Invariants",
       "repository": "feathersjs-feathers-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4bb526e64423bcd46f217d11e90a9f63347b0079fe155bdbae988482ed4fb88",
+      "content_hash": "3bcabb45bb010130897bb20c0fbb8a976b66b5eb477a64dae4dae53f3f41e4ae",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T13:40:40.456Z"
+      "persisted_at": "2026-12-09T14:21:47.260Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-feathersjs-feathers-learnings",
@@ -369576,9 +369591,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for feathersjs-feathers-learnings",
       "repository": "feathersjs-feathers-learnings",
       "source_version": "HEAD",
-      "content_hash": "40ee266d38806dacd87acd95b84d9a94b7549d70f019f699a8fda53dcd024997",
+      "content_hash": "d1e50f24cbc72085d2da6d0f5e118c3c0585273a4c288562cdd6ebfb9763ba21",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T13:40:40.674Z"
+      "persisted_at": "2026-12-09T14:21:47.518Z"
     },
     "candidate_directive-deps-bump-hcl-v2-to-2-25-0": {
       "item_id": "candidate_directive-deps-bump-hcl-v2-to-2-25-0",
@@ -460820,6 +460835,96 @@
       "content_hash": "1f4b19c324fcabf7c1fd63e6f10053ac878f957d81c91327a09422399be49b96",
       "domain_letter": "B",
       "persisted_at": "2026-12-09T14:09:56.461Z"
+    },
+    "rule-13168": {
+      "learning_id": "rule-13168",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13168,
+      "title": "convert ssh:// remote URLs with --http-url",
+      "source_url": "https://github.com/o2sh/onefetch",
+      "source_version": "b621cd91",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T14:21:26.585Z"
+    },
+    "candidate_directive-convert-ssh-remote-urls-with-http-url": {
+      "item_id": "candidate_directive-convert-ssh-remote-urls-with-http-url",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VBWD-convert-ssh-remote-urls-with-http-url.md",
+      "title": "convert ssh:// remote URLs with --http-url",
+      "repository": "o2sh-onefetch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "70a761a8a46fa6989e6d5fb4866c638b34b4364b3ff0c4771901e39bc5e66204",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T14:21:45.086Z"
+    },
+    "rule-13169": {
+      "learning_id": "rule-13169",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13169,
+      "title": "Convert string ids in pipeline update, patch and remove",
+      "source_url": "https://github.com/feathersjs/feathers",
+      "source_version": "29fdb7f0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T14:21:32.988Z"
+    },
+    "candidate_directive-convert-string-ids-in-pipeline-update-patch-and-remove": {
+      "item_id": "candidate_directive-convert-string-ids-in-pipeline-update-patch-and-remove",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V328-convert-string-ids-in-pipeline-update-patch-and-remove.md",
+      "title": "Convert string ids in pipeline update, patch and remove",
+      "repository": "feathersjs/feathers",
+      "source_version": "29fdb7f0",
+      "content_hash": "4455c608c7f585e400618eb7f1e79a8ba5b6073cbb43898fb0495f65e9fb4903",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T14:21:33.633Z"
+    },
+    "rule-13170": {
+      "learning_id": "rule-13170",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13170,
+      "title": "Build declarative workflow agents through the registered WorkflowAgentsBuilder a",
+      "source_url": "https://github.com/langchain4j/langchain4j",
+      "source_version": "ddead6c6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T14:21:39.504Z"
+    },
+    "candidate_directive-build-declarative-workflow-agents-through-the-registered-workflowagentsbuilder-a": {
+      "item_id": "candidate_directive-build-declarative-workflow-agents-through-the-registered-workflowagentsbuilder-a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V82L-build-declarative-workflow-agents-through-the-registered-workflowagentsbuilder-a.md",
+      "title": "Build declarative workflow agents through the registered WorkflowAgentsBuilder a",
+      "repository": "langchain4j/langchain4j",
+      "source_version": "ddead6c6",
+      "content_hash": "d95df45ad726166c594cabb1fc46e5791505ce251a2202228b92f2c7aea9e365",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-09T14:21:40.129Z"
+    },
+    "candidate_directive-mongodb-convert-string-ids-in-pipeline-update-patch-and-remove": {
+      "item_id": "candidate_directive-mongodb-convert-string-ids-in-pipeline-update-patch-and-remove",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VDDM-mongodb-convert-string-ids-in-pipeline-update-patch-and-remove.md",
+      "title": "mongodb): Convert string ids in pipeline update, patch and remove",
+      "repository": "feathersjs-feathers-learnings",
+      "source_version": "HEAD",
+      "content_hash": "88e0c92e1c2c9088e815188118e58c2be6f6c261b9f93e893d8ed883aa5c1e24",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T14:21:47.002Z"
     }
   },
   "ai-builder-brain": {

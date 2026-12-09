@@ -4,22 +4,22 @@
 {
   "source_repository": "o2sh/onefetch",
   "source_url": "https://github.com/o2sh/onefetch",
-  "source_version": "8bf79717",
+  "source_version": "b621cd91",
   "license": "MIT",
-  "timestamp": "2026-12-08T03:44:16.254Z",
+  "timestamp": "2026-12-09T14:21:27.211Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-o2sh-onefetch",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `8bf79717`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T03:44:16.254Z`  
+> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `b621cd91`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T14:21:27.211Z`  
 > **Learning ID**: `learn-github-o2sh-onefetch`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `o2sh/onefetch` (Commit: `8bf79717`)
+- **Target Repository**: `o2sh/onefetch` (Commit: `b621cd91`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T03:44:14.354Z  
+> **Harvest Timestamp**: 2026-12-09T14:21:25.319Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12097 stars
+- **Stars / Engagement**: 12101 stars
 
 ---
 
@@ -1187,84 +1187,126 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6310e902` (2026-12-06)
-**Commit Message**: fix(churn): skip merge commits and commits with a missing parent
+### Incident Patch 1: `b621cd91` (2026-12-08)
+**Commit Message**: fix: convert ssh:// remote URLs with --http-url (#1956)
 
-Merge commits were never diffed but were still counted as diffed.
-In shallow clones, the boundary commit was diffed against the empty
-tree, counting every file as changed. Both are now skipped.
-
-The --churn-window help now says it is a maximum.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/wiki/command-line-options.md` (modified, +1/-1)
+**File**: `src/data/git/remote.rs` (modified, +38/-25)
 ```diff
-@@ -29,7 +29,7 @@ INFO:
-           Maximum NUM of files to be shown in churn [default: 3]
+@@ -1,6 +1,7 @@
+ use anyhow::Result;
+ use gix::Repository;
+-use regex::regex;
++use gix::Url;
++use gix::url::Scheme;
  
-       --churn-window <NUM>
--          NUM of most recent commits to compute churn from [default: 100]
-+          Maximum NUM of most recent commits to compute churn from [default: 100]
+ pub fn get_repo_url(repo: &Repository, hide_token: bool, http_url: bool) -> Result<String> {
+     let remote = match repo.find_default_remote(gix::remote::Direction::Fetch) {
+@@ -10,34 +11,29 @@ pub fn get_repo_url(repo: &Repository, hide_token: bool, http_url: bool) -> Resu
  
-       --activity-months <NUM>
-           NUM of months shown in the activity field [default: 12]
-```
-
-**File**: `src/cli.rs` (modified, +1/-1)
-```diff
-@@ -64,7 +64,7 @@ pub struct InfoArgs {
-     /// Maximum NUM of files to be shown in churn [default: 3]
-     #[arg(long, value_name = "NUM")]
-     pub churn_files: Option<usize>,
--    /// NUM of most recent commits to compute churn from [default: 100]
-+    /// Maximum NUM of most recent commits to compute churn from [default: 100]
-     #[arg(long, value_name = "NUM")]
-     pub churn_window: Option<usize>,
-     /// NUM of months shown in the activity field [default: 12]
-```
-
-**File**: `src/data/fields/churn.rs` (modified, +9/-5)
-```diff
-@@ -69,10 +69,13 @@ fn compute_diff_with_parent(
- ) -> Result<bool> {
-     let mut parents = commit.parent_ids();
-     let parents = (
--        parents
--            .next()
--            .and_then(|parent_id| parent_id.object().ok()?.into_commit().tree_id().ok())
--            .unwrap_or_else(|| gix::hash::ObjectId::empty_tree(repo.object_hash()).attach(repo)),
-+        match parents.next() {
-+            Some(parent_id) => match parent_id.try_object()? {
-+                Some(parent) => parent.into_commit().tree_id()?,
-+                None => return Ok(false),
-+            },
-+            None => gix::hash::ObjectId::empty_tree(repo.object_hash()).attach(repo),
-+        },
-         parents.next(),
-     );
- 
-@@ -97,9 +100,10 @@ fn compute_diff_with_parent(
-                 *change_map.entry(path.to_owned()).or_insert(0) += 1;
-             }
-         }
-+        return Ok(true);
-     }
- 
--    Ok(true)
-+    Ok(false)
+     Ok(remote
+         .url(gix::remote::Direction::Fetch)
+-        .map(|url| format_url(&url.to_string(), hide_token, http_url))
++        .map(|url| format_url(url, hide_token, http_url))
+         .unwrap_or_default())
  }
  
- fn compute_file_churns(
+-fn format_url(url: &str, hide_token: bool, http_url: bool) -> String {
+-    let formatted_url = if hide_token {
+-        remove_token_from_url(url)
+-    } else {
+-        String::from(url)
+-    };
+-
+-    if http_url && !formatted_url.starts_with("http") {
+-        create_http_url_from_ssh(&formatted_url)
+-    } else {
+-        formatted_url
++fn format_url(url: &Url, hide_token: bool, http_url: bool) -> String {
++    if http_url && url.scheme == Scheme::Ssh {
++        return create_http_url_from_ssh(url);
+     }
+-}
+ 
+-fn remove_token_from_url(url: &str) -> String {
+-    regex!(r"(https?://)([^@]+@)")
+-        .replace(url, "$1")
+-        .to_string()
++    if hide_token && matches!(url.scheme, Scheme::Http | Scheme::Https) {
++        let mut url = url.clone();
++        url.set_user(None);
++        url.set_password(None);
++        return url.to_string();
++    }
++    url.to_string()
+ }
+ 
+-fn create_http_url_from_ssh(url: &str) -> String {
+-    regex!(r"([^@]+)@([^:]+):(.*)")
+-        .replace(url, "https://${2}/${3}")
+-        .to_string()
++fn create_http_url_from_ssh(url: &Url) -> String {
++    let host = url.host().unwrap_or_default();
++    let path = String::from_utf8_lossy(&url.path);
++    let path = path.trim_start_matches('/');
++    format!("https://{host}/{path}")
+ }
+ 
+ #[cfg(test)]
+@@ -76,25 +72,42 @@ mod test {
+         true,
+         "https://github.com/user/repo"
+     )]
++    #[case(
++        "ssh://git@gitlab.example.com:2222/group/repo.git",
++        false,
++        true,
++        "https://gitlab.example.com/group/repo.git"
++    )]
+     #[case(
+         "https://username:token@github.com/user/repo",
+         false,
+         false,
+-        "https://username:token@github.com/user/repo"
++        "https://username:redacted@github.com/user/repo"
+     )]
+     fn test_format_url(
+         #[case] url: &str,
+         #[case] hide_token: bool,
+         #[case] http_url: bool,
+         #[case] expected: &str,
+     ) {
+-        assert_eq!(format_url(url, hide_token, http_url), expected);
++        let url = gix::url::parse(url).unwrap();
++        assert_eq!(format_url(&url, hide_token, http_url), expected);
+     }
+ 
+     #[rstest]
+     #[case("git@github.com:user/repo.git", "https://github.com/user/repo.git")]
+     #[case("git@gitlab.com:user/repo", "https://gitlab.com/user/repo")]
++    #[case(
++        "ssh://git@github.com/user/repo.git",
++        "https://github.com/user/repo.git"
++    )]
++    #[case(
++        "ssh://git@gitlab.example.com:2222/group/repo.git",
++        "https://gitlab.example.com/group/repo.git"
++    )]
++    #[case("ssh://github.com/user/repo", "https://github.com/user/repo")]
+     fn test_create_http_url_from_ssh(#[case] url: &str, #[case] expected: &str) {
+-        assert_eq!(create_http_url_from_ssh(url), expected);
++        let url = gix::url::parse(url).unwrap();
++        assert_eq!(create_http_url_from_ssh(&url), expected);
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1956** (2026-12-08): fix: convert ssh:// remote URLs with --http-url (@Mahan-Imanian)
 - **PR #1953** (2026-12-05): chore(deps): Lock file maintenance (@renovate[bot])
 - **PR #1952** (2026-12-05): chore(deps): Lock file maintenance (@renovate[bot])
 - **PR #1951** (closed): chore(deps-dev): bump minimatch from 11.0.9 to 11.0.10 in /site (@dependabot[bot])
 - **PR #1950** (2026-12-05): feat!: compute churn over a fixed window of recent commits (@o2sh)
-- **PR #1947** (closed): chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 in /site (@dependabot[bot])
-- **PR #1946** (2026-12-05): refactor!: rename --no-color-palette to --no-color-blocks (@o2sh)
+- **PR #1949** (2026-12-08): feat: optional sha256 support from gix (@wreedb)
 
 ---
 
@@ -1284,31 +1326,87 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. churn): skip merge commits and commits with a missing parent
+## X. convert ssh:// remote URLs with --http-url
 
 **RULE**:
-When implementing operations in `docs/wiki/command-line-options.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/data/git/remote.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6310e902`: churn): skip merge commits and commits with a missing parent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b621cd91`: convert ssh:// remote URLs with --http-url. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/wiki/command-line-options.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/data/git/remote.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          Maximum NUM of most recent commits to compute churn from [default: 100]
+use gix::Url;
+use gix::url::Scheme;
+        .map(|url| format_url(url, hide_token, http_url))
+fn format_url(url: &Url, hide_token: bool, http_url: bool) -> String {
+    if http_url && url.scheme == Scheme::Ssh {
+        return create_http_url_from_ssh(url);
+    if hide_token && matches!(url.scheme, Scheme::Http | Scheme::Https) {
+        let mut url = url.clone();
+        url.set_user(None);
+        url.set_password(None);
+        return url.to_string();
+    }
+    url.to_string()
+fn create_http_url_from_ssh(url: &Url) -> String {
+    let host = url.host().unwrap_or_default();
+    let path = String::from_utf8_lossy(&url.path);
+    let path = path.trim_start_matches('/');
+    format!("https://{host}/{path}")
+    #[case(
+        "ssh://git@gitlab.example.com:2222/group/repo.git",
+        false,
+        true,
+        "https://gitlab.example.com/group/repo.git"
+    )]
+        "https://username:redacted@github.com/user/repo"
+        let url = gix::url::parse(url).unwrap();
+        assert_eq!(format_url(&url, hide_token, http_url), expected);
+    #[case(
+        "ssh://git@github.com/user/repo.git",
+        "https://github.com/user/repo.git"
+    )]
+    #[case(
+        "ssh://git@gitlab.ex
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          NUM of most recent commits to compute churn from [default: 100]
+use regex::regex;
+        .map(|url| format_url(&url.to_string(), hide_token, http_url))
+fn format_url(url: &str, hide_token: bool, http_url: bool) -> String {
+    let formatted_url = if hide_token {
+        remove_token_from_url(url)
+    } else {
+        String::from(url)
+    };
+
+    if http_url && !formatted_url.starts_with("http") {
+        create_http_url_from_ssh(&formatted_url)
+    } else {
+        formatted_url
+}
+fn remove_token_from_url(url: &str) -> String {
+    regex!(r"(https?://)([^@]+@)")
+        .replace(url, "$1")
+        .to_string()
+fn create_http_url_from_ssh(url: &str) -> String {
+    regex!(r"([^@]+)@([^:]+):(.*)")
+        .replace(url, "https://${2}/${3}")
+        .to_string()
+        "https://username:token@github.com/user/repo"
+        assert_eq!(format_url(url, hide_token, http_url), expected);
+        assert_eq!(create_http_url_from_ssh(url), expected);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6310e902` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b621cd91` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

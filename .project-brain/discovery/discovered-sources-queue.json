@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T14:00:04.330Z",
+  "updated_at": "2026-12-09T14:21:44.712Z",
   "stats": {
-    "total_discovered": 16290,
-    "approved_pending_harvest": 15480,
+    "total_discovered": 16298,
+    "approved_pending_harvest": 15488,
     "harvested_count": 0,
     "rejected_count": 810,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15488,
+      "COMMUNITY_AND_EXPERT": 15496,
       "OFFICIAL_DOCUMENTATION": 457,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -352740,6 +352740,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
         "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-718E559CDDB6": {
+      "id": "SRC-718E559CDDB6",
+      "url": "https://${2/",
+      "title": "https://${2/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:21:43.813Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-9307995B18FF": {
+      "id": "SRC-9307995B18FF",
+      "url": "https://{host/",
+      "title": "https://{host/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:21:43.944Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-B719FBA9EE6D": {
+      "id": "SRC-B719FBA9EE6D",
+      "url": "https://github.com/user/repo",
+      "title": "https://github.com/user/repo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:21:44.070Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-C6FC473648B5": {
+      "id": "SRC-C6FC473648B5",
+      "url": "https://gitlab.example.com/group/repo.git",
+      "title": "https://gitlab.example.com/group/repo.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:21:44.214Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-E5383DCE2C98": {
+      "id": "SRC-E5383DCE2C98",
+      "url": "https://username:token@github.com/user/repo",
+      "title": "https://username:token@github.com/user/repo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:21:44.334Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-EE605BAD632D": {
+      "id": "SRC-EE605BAD632D",
+      "url": "https://username:redacted@github.com/user/repo",
+      "title": "https://username:redacted@github.com/user/repo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:21:44.463Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-CB1FDF79C83E": {
+      "id": "SRC-CB1FDF79C83E",
+      "url": "https://github.com/user/repo.git",
+      "title": "https://github.com/user/repo.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:21:44.587Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
+      }
+    },
+    "SRC-D05D9582C71F": {
+      "id": "SRC-D05D9582C71F",
+      "url": "https://gitlab.com/user/repo",
+      "title": "https://gitlab.com/user/repo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:21:44.712Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
+        "fileName": "o2sh-onefetch-learnings.md"
       }
     }
   }

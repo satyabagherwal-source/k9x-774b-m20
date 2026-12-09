@@ -17561,3 +17561,7 @@ Every entry in this ledger must capture:
 | `learn-github-anymorph-ai-morph-code` | `https://github.com/anymorph-ai/morph-code` | `744c3756` | Multi-dimensional audit evidence | 2026-12-09T14:09:41.500Z |
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `7b84257f` | Multi-dimensional audit evidence | 2026-12-09T14:09:45.350Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `037340f7` | Multi-dimensional audit evidence | 2026-12-09T14:09:50.257Z |
+| `learn-huggingface-tenstrip-10eros-max` | `https://huggingface.co/TenStrip/10Eros-Max` | `hf-tenstri` | Multi-dimensional audit evidence | 2026-12-09T14:21:24.477Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `b621cd91` | Multi-dimensional audit evidence | 2026-12-09T14:21:26.912Z |
+| `learn-github-feathersjs-feathers` | `https://github.com/feathersjs/feathers` | `29fdb7f0` | Multi-dimensional audit evidence | 2026-12-09T14:21:33.312Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `ddead6c6` | Multi-dimensional audit evidence | 2026-12-09T14:21:39.815Z |

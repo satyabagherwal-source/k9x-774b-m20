@@ -4,24 +4,24 @@
 {
   "source_repository": "feathersjs/feathers",
   "source_url": "https://github.com/feathersjs/feathers",
-  "source_version": "676a66d1",
+  "source_version": "29fdb7f0",
   "license": "MIT",
-  "timestamp": "2026-12-06T13:40:31.530Z",
+  "timestamp": "2026-12-09T14:21:33.632Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-feathersjs-feathers",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [feathersjs/feathers](https://github.com/feathersjs/feathers) (Revision: `676a66d1`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T13:40:31.530Z`  
+> **Provenance**: Harvested from [feathersjs/feathers](https://github.com/feathersjs/feathers) (Revision: `29fdb7f0`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T14:21:33.632Z`  
 > **Learning ID**: `learn-github-feathersjs-feathers`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from feathersjs/feathers:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/feathersjs-feathers-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/feathersjs/feathers](https://github.com/feathersjs/feathers))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T13:40:29.927Z  
+> **Harvest Timestamp**: 2026-12-09T14:21:31.769Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The API and real-time application framework
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15261 stars
+- **Stars / Engagement**: 15263 stars
 
 ---
 
@@ -1143,40 +1143,262 @@ export default (event: ConnectionEvent) => async (context: HookContext, next: Ne
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `676a66d1` (2026-12-04)
-**Commit Message**: chore: Fix Cloudflare pages build
+### Incident Patch 1: `58888845` (2026-12-08)
+**Commit Message**: fix(mongodb): Convert string ids in pipeline update, patch and remove (#3743)
 
-**File**: `.node-version` (added, +1/-0)
+**File**: `packages/mongodb/src/adapter.ts` (modified, +3/-3)
 ```diff
-@@ -0,0 +1 @@
-+24.23.0
+@@ -474,7 +474,7 @@ export class MongoDbAdapter<
+ 
+       return this._get(id, getParams)
+         .then(async () => {
+-          await model.updateOne({ [this.id]: id }, replacement, params.mongodb)
++          await model.updateOne({ [this.id]: this.getObjectId(id) }, replacement, params.mongodb)
+           return this._get(id, {
+             ...params,
+             query: { $select }
+@@ -523,7 +523,7 @@ export class MongoDbAdapter<
+ 
+       return this._get(id, getParams)
+         .then(async () => {
+-          await model.replaceOne({ [this.id]: id }, replacement, params.mongodb)
++          await model.replaceOne({ [this.id]: this.getObjectId(id) }, replacement, params.mongodb)
+           return this._get(id, {
+             ...params,
+             query: { $select }
+@@ -580,7 +580,7 @@ export class MongoDbAdapter<
+     if (params.pipeline) {
+       return this._get(id, params)
+         .then(async (result) => {
+-          await model.deleteOne({ [this.id]: id }, params.mongodb)
++          await model.deleteOne({ [this.id]: this.getObjectId(id) }, params.mongodb)
+           return result
+         })
+         .catch(errorHandler)
 ```
 
-**File**: `.nvmrc` (added, +1/-0)
+**File**: `packages/mongodb/test/index.test.ts` (modified, +24/-0)
 ```diff
-@@ -0,0 +1 @@
-+24.23.0
+@@ -851,6 +851,30 @@ describe('Feathers MongoDB Service', () => {
+     })
+   })
+ 
++  describe('pipeline with string id', () => {
++    it('update, patch and remove the document when the id is a string', async () => {
++      const person = await app.service('people').create({ name: 'Pipeline', age: 20 })
++      const id = person._id.toString()
++
++      const updated = await app.service('people').update(id, { name: 'Updated', age: 21 }, { pipeline: [] })
++
++      assert.deepStrictEqual(updated, { _id: person._id, name: 'Updated', age: 21 })
++      assert.strictEqual((await app.service('people').get(id)).name, 'Updated')
++
++      const patched = await app.service('people').patch(id, { age: 22 }, { pipeline: [] })
++
++      assert.deepStrictEqual(patched, { _id: person._id, name: 'Updated', age: 22 })
++      assert.strictEqual((await app.service('people').get(id)).age, 22)
++
++      const removed = await app.service('people').remove(id, { pipeline: [] })
++
++      assert.deepStrictEqual(removed, { _id: person._id, name: 'Updated', age: 22 })
++      await assert.rejects(() => app.service('people').get(id), {
++        name: 'NotFound'
++      })
++    })
++  })
++
+   describe('disabledOperators in _patch', () => {
+     it('drops $rename by default', async () => {
+       const person = await app.service('people').create({ name: 'Secure', age: 30 })
 ```
 
-**File**: `docs/auto-imports.d.ts` (modified, +2/-0)
+---
+
+### Incident Patch 2: `54fc5b07` (2026-12-08)
+**Commit Message**: fix(authentication-local): Improve local authentication checks (#3748)
+
+**File**: `packages/authentication-local/src/strategy.ts` (modified, +11/-3)
 ```diff
-@@ -1,5 +1,7 @@
- /* eslint-disable */
- /* prettier-ignore */
-+/* oxlint-disable */
-+/* oxfmt-ignore */
- // @ts-nocheck
- // noinspection JSUnusedGlobalSymbols
- // Generated by unplugin-auto-import
+@@ -106,7 +106,15 @@ export class LocalStrategy extends AuthenticationBaseStrategy {
+ 
+     debug('Verifying password')
+ 
+-    const result = await bcrypt.compare(password, hash)
++    let result: boolean
++
++    try {
++      result = await bcrypt.compare(password, hash)
++    } catch (error: any) {
++      debug('Error verifying password', error)
++
++      throw new NotAuthenticated(errorMessage)
++    }
+ 
+     if (result) {
+       return entity
+@@ -124,8 +132,8 @@ export class LocalStrategy extends AuthenticationBaseStrategy {
+     const username = get(data, usernameField)
+     const password = get(data, passwordField)
+ 
+-    if (!password) {
+-      // exit early if there is no password
++    if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) {
++      // exit early if the username or password are missing or not strings
+       throw new NotAuthenticated(errorMessage)
+     }
+ 
+```
+
+**File**: `packages/authentication-local/test/strategy.test.ts` (modified, +43/-0)
+```diff
+@@ -120,6 +120,49 @@ describe('@feathersjs/authentication-local/strategy', () => {
+     }
+   })
+ 
++  it('fails when username is not a string', async () => {
++    const authService = app.service('authentication')
++
++    await assert.rejects(
++      () =>
++        authService.create({
++          strategy: 'local',
++          email: { $gte: email, $lte: email },
++          password
++        }),
++      {
++        name: 'NotAuthenticated',
++        message: 'Invalid login'
++      }
++    )
++  })
++
++  it('fails when password is not a string', async () => {
++    const authService = app.service('authentication')
++
++    await assert.rejects(
++      () =>
++        authService.create({
++          strategy: 'local',
++          email,
++          password: 123456
++        }),
++      {
++        name: 'NotAuthenticated',
++        message: 'Invalid login'
++      }
++    )
++  })
++
++  it('maps password comparison errors to NotAuthenticated', async () => {
++    const [strategy] = app.service('authentication').getStrategies('local') as [LocalStrategy]
++
++    await assert.rejects(() => strategy.comparePassword({ email, password: {} }, password), {
++      name: 'NotAuthenticated',
++      message: 'Invalid login'
++    })
++  })
++
+   it('fails when password field is not available', async () => {
+     const userEmail = 'someuser@localtest.com'
+     const authService = app.service('authentication')
+```
+
+---
+
+### Incident Patch 3: `6dceb3b7` (2026-12-08)
+**Commit Message**: fix(schema): Tighten up schema validation (#3747)
+
+**File**: `packages/schema/src/json-schema.ts` (modified, +1/-0)
+```diff
+@@ -207,6 +207,7 @@ export const querySyntax = <
+     },
+     $sort: {
+       type: 'object',
++      additionalProperties: false,
+       properties: keys.reduce(
+         (res, key) => {
+           const result = res as any
+```
+
+**File**: `packages/schema/test/json-schema.test.ts` (modified, +16/-0)
+```diff
+@@ -178,4 +178,20 @@ describe('@feathersjs/schema/json-schema', () => {
+     assert.equal(validator({ _id: { $where: '1==1' } }), false)
+     assert.equal(validator({ $or: [{ _id: { $where: '1==1' } }] }), false)
+   })
++
++  it('querySyntax does not allow additional properties in $sort', async () => {
++    const querySchema = {
++      type: 'object',
++      additionalProperties: false,
++      properties: querySyntax({ id: { type: 'number' }, text: { type: 'string' } })
++    } as const
++    const validator = new Ajv({ strict: false }).compile(querySchema)
++
++    assert.equal(validator({ $sort: { id: 1 } }), true)
++    assert.equal(validator({ $sort: { id: 1, text: -1 } }), true)
++
++    assert.equal(validator({ $sort: { $where: 1 } }), false)
++    assert.equal(validator({ $sort: { something: 1 } }), false)
++    assert.equal(validator(JSON.parse('{"$sort": {"__proto__": 1}}')), false)
++  })
+ })
+```
+
+**File**: `packages/typebox/src/index.ts` (modified, +3/-1)
+```diff
+@@ -174,7 +174,9 @@ export const querySyntax = <
+ ) => {
+   const propertySchema = queryProperties(type, extensions)
+   const $or = Type.Array(propertySchema)
+-  const $and = Type.Array(Type.Union([propertySchema, Type.Object({ $or })]))
++  const $and = Type.Array(
++    Type.Object({ ...propertySchema.properties, $or: Type.Optional($or) }, { additionalProperties: false })
++  )
+ 
+   return Type.Intersect(
+     [
+```
+
+**File**: `packages/typebox/test/index.test.ts` (modified, +21/-0)
+```diff
+@@ -110,6 +110,27 @@ describe('@feathersjs/schema/typebox', () => {
+       assert.equal(validator({ _id: { $ne: null } }), true)
+       assert.equal(validator({ name: { $where: '1==1' } }), false)
+     })
++
++    it('does not allow additional properties next to $or in an $and item', async () => {
++      const querySchema = querySyntax(
++        Type.Object(
++          {
++            name: Type.String(),
++            age: Type.Number()
++          },
++          { additionalProperties: false }
++        )
++      )
++      const validator = new Ajv().compile(querySchema)
++
++      // Properties and `$or` can be combined in an `$and` item
++      assert.equal(validator({ $and: [{ $or: [{ age: { $gt: 18 } }], name: 'Dave' }] }), true)
++      assert.equal(validator({ $and: [{ $or: [{ age: { $gt: 18 } }] }, { name: 'Dave' }] }), true)
++
++      // But nothing else
++      assert.equal(validator({ $and: [{ $or: [{ age: { $gt: 18 } }], $where: '1==1' }] }), false)
++      assert.equal(validator({ $and: [{ $or: [{ age: { $gt: 18 } }], something: 'wrong' }] }), false)
++    })
+   })
+ 
+   it('$in and $nin works with array type', async () => {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3748** (2026-12-08): fix(authentication-local): Improve local authentication checks (@daffl)
+- **PR #3747** (2026-12-08): fix(schema): Tighten up schema validation (@daffl)
+- **PR #3746** (2026-12-08): docs(express): mention Express compatible apps built on uWebSockets.js (@nigrosimone)
+- **PR #3743** (2026-12-08): fix(mongodb): Convert string ids in pipeline update, patch and remove (@farisbasha)
 - **PR #3742** (2026-12-04): fix: Update v6 compatibility layer with latest dependencies and dove (@daffl)
 - **PR #3741** (2026-12-03): fix(adapter-commons): Fix isPlainObject check (@daffl)
-- **PR #3740** (2026-12-03): fix(socketio): Align context.dispatch with REST handler (@daffl)
-- **PR #3739** (2026-12-03): fix(mongodb): Do not allow null in get (@daffl)
-- **PR #3738** (2026-12-03): chore: Update year for v5 (@daffl)
-- **PR #3737** (2026-12-03): fix: Update all dependencies (@daffl)
 
 ---
 
@@ -1196,32 +1418,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fix Cloudflare pages build
+## X. mongodb): Convert string ids in pipeline update, patch and remove
 
 **RULE**:
-When implementing operations in `docs/auto-imports.d.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in feathersjs/feathers. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/mongodb/src/adapter.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in feathersjs/feathers. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `676a66d1`: Fix Cloudflare pages build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `58888845`: mongodb): Convert string ids in pipeline update, patch and remove. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/auto-imports.d.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/mongodb/src/adapter.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-/* oxlint-disable */
-/* oxfmt-ignore */
+          await model.updateOne({ [this.id]: this.getObjectId(id) }, replacement, params.mongodb)
+          await model.replaceOne({ [this.id]: this.getObjectId(id) }, replacement, params.mongodb)
+          await model.deleteOne({ [this.id]: this.getObjectId(id) }, params.mongodb)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          await model.updateOne({ [this.id]: id }, replacement, params.mongodb)
+          await model.replaceOne({ [this.id]: id }, replacement, params.mongodb)
+          await model.deleteOne({ [this.id]: id }, params.mongodb)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `676a66d1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `58888845` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

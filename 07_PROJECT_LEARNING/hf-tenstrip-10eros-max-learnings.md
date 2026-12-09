@@ -3,7 +3,7 @@
 > **Source Version**: `hf-tenstrip-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T23:24:43.541Z  
+> **Timestamp**: 2026-12-09T14:21:23.736Z  
 > **Learning ID**: `learn-huggingface-tenstrip-10eros-max`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-tenstrip-10eros-max-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/TenStrip/10Eros-Max](https://huggingface.co/TenStrip/10Eros-Max))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:24:43.424Z  
+> **Harvest Timestamp**: 2026-12-09T14:21:23.612Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 1212 likes
+- **Stars / Engagement**: 0 downloads | 1239 likes
 
 ---
 

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-GE0N",
-    "timestamp": "2026-12-08T01:18:38.327Z",
-    "repository": "fastify/fastify",
-    "learningId": "learn-github-fastify-fastify",
-    "contentHash": "c66769eb02c80d468a673e9f9fb4b631de21939b8a60e7188ca5213b35c8f257",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-GHGW",
-    "timestamp": "2026-12-08T01:18:42.800Z",
-    "repository": "goodrain/rainbond",
-    "learningId": "learn-github-goodrain-rainbond",
-    "contentHash": "7f8edbaec7de4b8d922b57f433adbe56a53564e7dae69985ae1fab5304ce71a9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-GN0B",
-    "timestamp": "2026-12-08T01:18:49.979Z",
-    "repository": "yugabyte/yugabyte-db",
-    "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "640e212a40a317e8cd4ce3e41dc202e0c74dd0b7b4dd3eadaeabdb560f6c4b3a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-U6NZ",
-    "timestamp": "2026-12-08T01:29:21.983Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "f864572d591327426d35ff2492b5368f892faa5e399b6b25b13e3bf5c315e6f4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-97K8",
     "timestamp": "2026-12-08T01:41:02.984Z",
     "repository": "zeronsh/zeron",
@@ -7490,6 +7430,66 @@
     "repository": "alibaba/zvec",
     "learningId": "learn-github-alibaba-zvec",
     "contentHash": "1603dd9108894a246d1b9f1fd73d6aae1b2d9a709e002872acdc988476d9a2ca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-UVZR",
+    "timestamp": "2026-12-09T14:21:24.471Z",
+    "repository": "TenStrip/10Eros-Max",
+    "learningId": "learn-huggingface-tenstrip-10eros-max",
+    "contentHash": "692465ca0468cf1cfbee5399b02c524e2956cb2552195a36580641f90b0710d6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-UXVE",
+    "timestamp": "2026-12-09T14:21:26.906Z",
+    "repository": "o2sh/onefetch",
+    "learningId": "learn-github-o2sh-onefetch",
+    "contentHash": "fca6f291e5586a46ca36c7c681263de94727e6ad41daa4a627c1358e7927d1c6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-V2T7",
+    "timestamp": "2026-12-09T14:21:33.307Z",
+    "repository": "feathersjs/feathers",
+    "learningId": "learn-github-feathersjs-feathers",
+    "contentHash": "9a3828df3d89ae22d01dedfcb89e67b422bd6f7bb01258656300c23413fe63bf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-V7TT",
+    "timestamp": "2026-12-09T14:21:39.809Z",
+    "repository": "langchain4j/langchain4j",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "9e809ee6cab7a2948f48c5d4458d5aebf087a45cf831a1946376f147226f9cec",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

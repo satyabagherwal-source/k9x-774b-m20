@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T14:09:56.461Z",
+  "last_updated": "2026-12-09T14:21:47.002Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127531,6 +127531,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
       "domain_letter": "B"
+    },
+    {
+      "id": "CD-VBWD",
+      "directive_title": "convert ssh:// remote URLs with --http-url",
+      "source_repo": "o2sh-onefetch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VBWD-convert-ssh-remote-urls-with-http-url.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-V328",
+      "directive_title": "Convert string ids in pipeline update, patch and remove",
+      "source_repo": "feathersjs/feathers",
+      "source_commit": "29fdb7f0",
+      "staged_file": "11_INBOX/candidate-directives/CD-V328-convert-string-ids-in-pipeline-update-patch-and-remove.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-V82L",
+      "directive_title": "Build declarative workflow agents through the registered WorkflowAgentsBuilder a",
+      "source_repo": "langchain4j/langchain4j",
+      "source_commit": "ddead6c6",
+      "staged_file": "11_INBOX/candidate-directives/CD-V82L-build-declarative-workflow-agents-through-the-registered-workflowagentsbuilder-a.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-D950C8",
+      "directive_title": "convert ssh:// remote URLs with --http-url",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "o2sh-onefetch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D950C8-convert-ssh-remote-urls-with-http-url.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-VDDM",
+      "directive_title": "mongodb): Convert string ids in pipeline update, patch and remove",
+      "source_repo": "feathersjs-feathers-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VDDM-mongodb-convert-string-ids-in-pipeline-update-patch-and-remove.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
     }
   ]
 }

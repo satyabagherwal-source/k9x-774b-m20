@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T14:09:50.268Z",
+  "last_updated": "2026-12-09T14:21:39.824Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4491,14 +4491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-feathersjs-feathers",
-      "content_hash": "27a7057d94cdebc86ef07b38f4e99a91b4880016972867c7d3ba1f1b32c28a47",
-      "verified_at": "2026-12-06T13:40:31.234Z",
+      "content_hash": "9a3828df3d89ae22d01dedfcb89e67b422bd6f7bb01258656300c23413fe63bf",
+      "verified_at": "2026-12-09T14:21:33.321Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T13:40:31.234Z"
+      "last_updated": "2026-12-09T14:21:33.321Z"
     },
     "litmuschaos/litmus": {
       "repository": "litmuschaos/litmus",
@@ -6111,14 +6111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-o2sh-onefetch",
-      "content_hash": "3fd7c6a5befc718f4116144e1381e28384926da52fb4eeeaee85f50cc8f8de88",
-      "verified_at": "2026-12-08T03:44:15.952Z",
+      "content_hash": "fca6f291e5586a46ca36c7c681263de94727e6ad41daa4a627c1358e7927d1c6",
+      "verified_at": "2026-12-09T14:21:26.920Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T03:44:15.952Z"
+      "last_updated": "2026-12-09T14:21:26.920Z"
     },
     "RunanywhereAI/runanywhere-sdks": {
       "repository": "RunanywhereAI/runanywhere-sdks",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "80f7f734904e607fee39c0ea5a84068523ba2c98455dd88b8c641c1927a43a30",
-      "verified_at": "2026-12-08T13:56:38.010Z",
+      "content_hash": "9e809ee6cab7a2948f48c5d4458d5aebf087a45cf831a1946376f147226f9cec",
+      "verified_at": "2026-12-09T14:21:39.823Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T13:56:38.011Z"
+      "last_updated": "2026-12-09T14:21:39.823Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",
@@ -20031,14 +20031,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tenstrip-10eros-max",
-      "content_hash": "a5d7f4e11b6b84c16ee2f1072a8a0b5114d6207e5bc4b6a65fa30f0c4fc62737",
-      "verified_at": "2026-12-04T23:24:44.270Z",
+      "content_hash": "692465ca0468cf1cfbee5399b02c524e2956cb2552195a36580641f90b0710d6",
+      "verified_at": "2026-12-09T14:21:24.486Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:24:44.270Z"
+      "last_updated": "2026-12-09T14:21:24.486Z"
     },
     "inclusionAI/Ling-3.2-air": {
       "repository": "inclusionAI/Ling-3.2-air",
