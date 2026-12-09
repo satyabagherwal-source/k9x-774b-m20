@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T05:29:57.330Z",
+  "last_updated": "2026-12-09T05:41:26.217Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32764,
+  "total_items": 32774,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112250,10 +112250,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "b63a082b",
-      "content_hash": "8102c3d11703c4f4bf8183655d7d70b22313b7f41696d44ac6c9b93ab7434a3b",
+      "source_version": "0cf24d3c",
+      "content_hash": "d0db9325250f1f2e19eab70c1d90b51b7e08c67dfc40825bdc0c63658ec1fbaf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T04:07:58.097Z"
+      "persisted_at": "2026-12-09T05:40:42.885Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly",
@@ -112262,10 +112262,10 @@
       "relative_path": "08_VERIFICATION/dragonflydb-dragonfly-verification-protocol-empirical-defect-shield-for-dragonfl.md",
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb/dragonfly",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "b63a082b",
-      "content_hash": "48631997490164f2365aa062ccdb01ddd3f0617010085474c21633d42590a3ca",
+      "source_version": "0cf24d3c",
+      "content_hash": "b567a87e28081f90c5f2b01528238923b60bee0fe28411dadafdb0c9e6692b36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T04:07:58.369Z"
+      "persisted_at": "2026-12-09T05:40:43.238Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -113138,10 +113138,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-a2ui-project-a2ui-architecture-intelligence-a2ui-project-a2ui-core-invariants.md",
       "title": "Architecture Intelligence: a2ui-project/a2ui Core Invariants",
       "repository": "a2ui-project/a2ui",
-      "source_version": "aaf3b14e",
-      "content_hash": "a5a56b520f630388cb4590885b869f812d7af8403acbf50706647f2be8bfb0f2",
+      "source_version": "5086aa38",
+      "content_hash": "1f4b4edfc7c129aa631003373a158b1063325e707654592a8769e293b9a14fcc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T04:17:32.469Z"
+      "persisted_at": "2026-12-09T05:40:36.245Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-a2ui-project-a2ui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-a2ui-project-a2ui",
@@ -113150,10 +113150,10 @@
       "relative_path": "08_VERIFICATION/a2ui-project-a2ui-verification-protocol-empirical-defect-shield-for-a2ui-project.md",
       "title": "Verification Protocol: Empirical Defect Shield for a2ui-project/a2ui",
       "repository": "a2ui-project/a2ui",
-      "source_version": "aaf3b14e",
-      "content_hash": "4042fc7133c7d49755713f72797ae71cd0998b440c8a6339ef76d41443995e52",
+      "source_version": "5086aa38",
+      "content_hash": "e74e65e6df23f46458ad9b759e640a71fb5e2f5d34b9f3b2b2ebfb60080c1dd3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:17:32.746Z"
+      "persisted_at": "2026-12-09T05:40:36.793Z"
     },
     "candidate_directive-mcp-preserve-distinct-block-search-results-by-relationship-id-2414": {
       "item_id": "candidate_directive-mcp-preserve-distinct-block-search-results-by-relationship-id-2414",
@@ -113211,9 +113211,9 @@
       "title": "Architecture Intelligence: a2ui-project-a2ui-learnings Core Invariants",
       "repository": "a2ui-project-a2ui-learnings",
       "source_version": "HEAD",
-      "content_hash": "43fd24586f9681f304693167874b2c29933e9e33400c6e6450c0f2130cebe303",
+      "content_hash": "e47d8e0a7dda1bf19cba9605eda80f2825500d1c7afdf9b2126baf54935e96de",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T04:17:47.646Z"
+      "persisted_at": "2026-12-09T05:41:25.579Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-a2ui-project-a2ui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-a2ui-project-a2ui-learnings",
@@ -113223,9 +113223,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for a2ui-project-a2ui-learnings",
       "repository": "a2ui-project-a2ui-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6a582f300e668d8f1120a6b5ab3f25e8908721fac3cffe0cd8d641ca111b157",
+      "content_hash": "5ba24a8a8dff08a5653d24d322d8d6863c690fb712372ecc4d8af39ac3065dc9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:17:47.928Z"
+      "persisted_at": "2026-12-09T05:41:26.217Z"
     },
     "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-learnings-core-invaria": {
       "item_id": "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-learnings-core-invaria",
@@ -246227,8 +246227,8 @@
       "slug": "automattic-harper",
       "platform": "github",
       "source_url": "https://github.com/Automattic/harper",
-      "source_version": "62d643cc",
-      "content_hash": "23cbe19501df12ebe28222688c25917098b74ecdd45bbf5a86b487f921f784ad",
+      "source_version": "0ce9f170",
+      "content_hash": "114b5e1bf4221f84f5ed2ed4bbf34dfd728f0814eec349d24f87e655e13698f2",
       "dossier_path": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "promoted_rules": [
@@ -246321,6 +246321,11 @@
           "number": 12803,
           "title": "add slitted as an adjective so RegularIrregulars stops suggesting slit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13058,
+          "title": "avoid panicking on non-string excludePatterns",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246328,7 +246333,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T16:57:19.813Z",
+      "verified_at": "2026-12-09T05:40:30.255Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246382,10 +246387,10 @@
       "relative_path": "08_VERIFICATION/automattic-harper-verification-protocol-empirical-defect-shield-for-automattic-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for Automattic/harper",
       "repository": "Automattic/harper",
-      "source_version": "62d643cc",
-      "content_hash": "a7bf5f32c876a446d6bfab0ae6073aaa5fc916a74995432566a0b44401c926e6",
+      "source_version": "0ce9f170",
+      "content_hash": "2797c7370f0c822e1d455a0bf599700fb8d3118ca7aefd301e76be9877fb9b45",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:57:21.330Z"
+      "persisted_at": "2026-12-09T05:40:31.699Z"
     },
     "learn-github-kotest-kotest": {
       "learning_id": "learn-github-kotest-kotest",
@@ -246721,9 +246726,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for automattic-harper-learnings",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ef4febc789cfddf3a57c24da092236a0d0c8d1d5562caf26985eeada0e6445a",
+      "content_hash": "d20c7afaa9df9c3d862f9262c72df6731526d92e028c47d8a8f31601de749a1f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:57:31.221Z"
+      "persisted_at": "2026-12-09T05:40:47.362Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co",
@@ -247252,8 +247257,8 @@
       "slug": "dragonflydb-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflydb/dragonfly",
-      "source_version": "b63a082b",
-      "content_hash": "bf8e982f440ea52a6af5500cdc833d7185a3e3718a49e2cb15622cc91e11e6cb",
+      "source_version": "0cf24d3c",
+      "content_hash": "6d5cfd999e55eddce7a24a04541fa2af95cf8f6509a95cf0178c5332f660dab0",
       "dossier_path": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "promoted_rules": [
@@ -247351,6 +247356,11 @@
           "number": 12879,
           "title": "disable transparent huge pages by default",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13060,
+          "title": "checkpoint after a replay whose logs disagree on a global command",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247358,7 +247368,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T04:07:56.951Z",
+      "verified_at": "2026-12-09T05:40:41.810Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281111,8 +281121,8 @@
       "slug": "a2ui-project-a2ui",
       "platform": "github",
       "source_url": "https://github.com/a2ui-project/a2ui",
-      "source_version": "aaf3b14e",
-      "content_hash": "6815139224d02968c71cbed57475075078d66f0390eeeb821f2b76350e7c52e3",
+      "source_version": "5086aa38",
+      "content_hash": "8f5c683ea1d2a2ceb173ea0b89d9051429849f707706aaa4669c963a1ed74364",
       "dossier_path": "07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md",
       "promoted_rules": [
@@ -281145,6 +281155,11 @@
           "number": 12527,
           "title": "python/agent): double-quote strings in skill frontmatter",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13059,
+          "title": "add expect_no_ui solvers, dev-split lock, and trace import",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281152,7 +281167,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T04:17:31.472Z",
+      "verified_at": "2026-12-09T05:40:35.173Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287291,7 +287306,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/internlm/Sage-S2.1-Flash",
       "source_version": "hf-internlm-sage-s2.1-flash",
-      "content_hash": "80ef4412a1011af87cd931963b0f56be292d9394dc2b0fb0d525261a743c2c0a",
+      "content_hash": "151c946e2ab74182687e795702f75d67ee05d1505aaa9b11f1425fdb22c58b15",
       "dossier_path": "07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md",
       "promoted_rules": [],
@@ -287300,7 +287315,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T16:17:44.182Z",
+      "verified_at": "2026-12-09T05:40:27.572Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287317,9 +287332,9 @@
       "title": "Research & Knowledge Intelligence: internlm/Sage-S2.1-Flash Core Invariants",
       "repository": "internlm/Sage-S2.1-Flash",
       "source_version": "hf-internlm-sage-s2.1-flash",
-      "content_hash": "ff2aea52acc7628fc073aa836e3407023e38929fa322c912ec9b06c030259221",
+      "content_hash": "bdff9d394eb3e0c87641cc460260b0760372c643fe92c4817ca802f750328cff",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T16:17:44.954Z"
+      "persisted_at": "2026-12-09T05:40:28.341Z"
     },
     "learn-github-diggerhq-digger": {
       "learning_id": "learn-github-diggerhq-digger",
@@ -287467,9 +287482,9 @@
       "title": "Research & Knowledge Intelligence: hf-internlm-sage-s2.1-flash-learnings Core Invariants",
       "repository": "hf-internlm-sage-s2.1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "44e2e83eade5fdc5960734c8c83c8d6621940ca7fc338008294d205daf0dd351",
+      "content_hash": "b667e80aa014975ce5ce284cf0dcd4dc818447564244bc620645d1f57cd90477",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T16:18:00.310Z"
+      "persisted_at": "2026-12-09T05:40:48.050Z"
     },
     "domain_intelligence-technical-construction-intelligence-diggerhq-digger-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-diggerhq-digger-learnings-core-invariants",
@@ -302703,10 +302718,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-research-knowledge-intelligence-automattic-harper-core-invaria.md",
       "title": "Research & Knowledge Intelligence: Automattic/harper Core Invariants",
       "repository": "Automattic/harper",
-      "source_version": "62d643cc",
-      "content_hash": "fbbb769263a2e05f0f6ff7d9c89d8f88cd618351b60f37660325a2af5247d6e6",
+      "source_version": "0ce9f170",
+      "content_hash": "fd04453d6cfbc6c2bdbdf97590061f4637bcfde7767fc8455fe0dab07009d935",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T16:57:20.970Z"
+      "persisted_at": "2026-12-09T05:40:31.354Z"
     },
     "rule-9203": {
       "learning_id": "rule-9203",
@@ -302766,9 +302781,9 @@
       "title": "Research & Knowledge Intelligence: automattic-harper-learnings Core Invariants",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "1413babf861c032e71c815ea7b23db4a0f19c0bb2c5c62bfbaaa9ceb68161453",
+      "content_hash": "4c2124ffb109a22bb61027784eecc5bebe0bec5a32e1b7b4bf3c171f4a84d18e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T16:57:30.895Z"
+      "persisted_at": "2026-12-09T05:40:47.084Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in",
@@ -456130,6 +456145,132 @@
       "content_hash": "d7ff6b208f0d15cf1d66449664aa7f6960eba5e7252c441ecde23c25baee0b65",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T05:29:54.759Z"
+    },
+    "rule-13058": {
+      "learning_id": "rule-13058",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13058,
+      "title": "avoid panicking on non-string excludePatterns",
+      "source_url": "https://github.com/Automattic/harper",
+      "source_version": "0ce9f170",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T05:40:30.255Z"
+    },
+    "candidate_directive-avoid-panicking-on-non-string-excludepatterns": {
+      "item_id": "candidate_directive-avoid-panicking-on-non-string-excludepatterns",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-90NW-avoid-panicking-on-non-string-excludepatterns.md",
+      "title": "avoid panicking on non-string excludePatterns",
+      "repository": "Automattic/harper",
+      "source_version": "0ce9f170",
+      "content_hash": "cfb8873a00ca6b3d744f52fcfcfc79126ccfd308fdb34c2b407b8a8b054dae65",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T05:40:31.011Z"
+    },
+    "rule-13059": {
+      "learning_id": "rule-13059",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13059,
+      "title": "add expect_no_ui solvers, dev-split lock, and trace import",
+      "source_url": "https://github.com/a2ui-project/a2ui",
+      "source_version": "5086aa38",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T05:40:35.173Z"
+    },
+    "candidate_directive-add-expect_no_ui-solvers-dev-split-lock-and-trace-import": {
+      "item_id": "candidate_directive-add-expect_no_ui-solvers-dev-split-lock-and-trace-import",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-94FO-add-expect_no_ui-solvers-dev-split-lock-and-trace-import.md",
+      "title": "add expect_no_ui solvers, dev-split lock, and trace import",
+      "repository": "a2ui-project/a2ui",
+      "source_version": "5086aa38",
+      "content_hash": "a743775ba38a1417edf30b14529f0fcd3c4d007ece78ddb7dcf5ae93a21ec98e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T05:40:35.899Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-a2ui-project-a2ui": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-a2ui-project-a2ui",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/a2ui-project-a2ui-skill-operational-integration-playbook-for-a2ui-project-a2ui.md",
+      "title": "Skill: Operational & Integration Playbook for a2ui-project/a2ui",
+      "repository": "a2ui-project/a2ui",
+      "source_version": "5086aa38",
+      "content_hash": "f5c3412acfdf02841e1e90c7adc1ac8532c694f2153cd33c7e32ee9d3f533a20",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T05:40:36.526Z"
+    },
+    "rule-13060": {
+      "learning_id": "rule-13060",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13060,
+      "title": "checkpoint after a replay whose logs disagree on a global command",
+      "source_url": "https://github.com/dragonflydb/dragonfly",
+      "source_version": "0cf24d3c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T05:40:41.810Z"
+    },
+    "candidate_directive-checkpoint-after-a-replay-whose-logs-disagree-on-a-global-command": {
+      "item_id": "candidate_directive-checkpoint-after-a-replay-whose-logs-disagree-on-a-global-command",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-99KL-checkpoint-after-a-replay-whose-logs-disagree-on-a-global-command.md",
+      "title": "checkpoint after a replay whose logs disagree on a global command",
+      "repository": "dragonflydb/dragonfly",
+      "source_version": "0cf24d3c",
+      "content_hash": "14945eda8d81b1abdf0ca73442bc19d7e260999b8491f21b15952f1e278d0bc7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T05:40:42.556Z"
+    },
+    "candidate_directive-harper-ls-avoid-panicking-on-non-string-excludepatterns": {
+      "item_id": "candidate_directive-harper-ls-avoid-panicking-on-non-string-excludepatterns",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9CSW-harper-ls-avoid-panicking-on-non-string-excludepatterns.md",
+      "title": "harper-ls): avoid panicking on non-string excludePatterns",
+      "repository": "automattic-harper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f7d98367d8d140f64192355c614337294ac45275049bd547e7377392972f202c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T05:40:46.743Z"
+    },
+    "candidate_directive-eval-add-expect_no_ui-solvers-dev-split-lock-and-trace-import": {
+      "item_id": "candidate_directive-eval-add-expect_no_ui-solvers-dev-split-lock-and-trace-import",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A6GO-eval-add-expect_no_ui-solvers-dev-split-lock-and-trace-import.md",
+      "title": "eval): add expect_no_ui solvers, dev-split lock, and trace import",
+      "repository": "a2ui-project-a2ui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8944f35600e28b621ec983c7b31211f8cdae3d17a9d3b7a8f152937e10f7c920",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T05:41:25.190Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-a2ui-project-a2ui-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-a2ui-project-a2ui-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/a2ui-project-a2ui-learnings-skill-operational-integration-playbook-for-a2ui-proj.md",
+      "title": "Skill: Operational & Integration Playbook for a2ui-project-a2ui-learnings",
+      "repository": "a2ui-project-a2ui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0428c649efff353e131ce6a961fd60e971408f620df2010886d547ed287a1f17",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T05:41:25.892Z"
     }
   },
   "ai-builder-brain": {

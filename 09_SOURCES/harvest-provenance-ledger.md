@@ -17415,3 +17415,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-minimaxai-minimax-h3-image-pe` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-09T05:29:35.194Z |
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `9b26e2b4` | Multi-dimensional audit evidence | 2026-12-09T05:29:37.140Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `5b65289c` | Multi-dimensional audit evidence | 2026-12-09T05:29:50.394Z |
+| `learn-huggingface-internlm-sage-s2-1-flash` | `https://huggingface.co/internlm/Sage-S2.1-Flash` | `hf-internl` | Multi-dimensional audit evidence | 2026-12-09T05:40:27.983Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `0ce9f170` | Multi-dimensional audit evidence | 2026-12-09T05:40:30.633Z |
+| `learn-github-a2ui-project-a2ui` | `https://github.com/a2ui-project/a2ui` | `5086aa38` | Multi-dimensional audit evidence | 2026-12-09T05:40:35.535Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `0cf24d3c` | Multi-dimensional audit evidence | 2026-12-09T05:40:42.194Z |
+| `learn-dom-b-bac3644f` | `project://a2ui-project-a2ui` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md` | 2026-12-09T05:41:21.939Z |

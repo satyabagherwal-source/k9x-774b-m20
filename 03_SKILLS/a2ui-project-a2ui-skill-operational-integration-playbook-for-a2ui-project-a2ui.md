@@ -1,53 +1,39 @@
-# Skill: Operational & Integration Playbook for a2ui/project/a2ui
+# Skill: Operational & Integration Playbook for a2ui-project/a2ui
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "a2ui/project/a2ui",
-  "source_url": "https://github.com/a2ui/project/a2ui",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "a2ui-project/a2ui",
+  "source_url": "https://github.com/a2ui-project/a2ui",
+  "source_version": "5086aa38",
+  "license": "Apache-2.0",
+  "timestamp": "2026-12-09T05:40:35.898Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-a2ui-project-a2ui",
   "canonical_classification": "skill_playbook"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [a2ui/project/a2ui](https://github.com/a2ui/project/a2ui) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) (Revision: `5086aa38`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T05:40:35.898Z`  
+> **Learning ID**: `learn-github-a2ui-project-a2ui`
 
 
 ## 1. Skill Overview & Purpose
-Procedural playbook defining verified operational and implementation patterns for **a2ui/project/a2ui**.
-- **Canonical Domain**: Domain I (Content & Information Intelligence)
+Procedural playbook defining verified operational and implementation patterns for **a2ui-project/a2ui**.
+- **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Model Independence**: Universal (Applies across Claude, Gemini, GPT, and Local agents)
 
 ## 2. Prerequisites & Technical Boundary
-- Runtime ecosystem: Verified against a2ui/project/a2ui revision `historical`.
+- Runtime ecosystem: Verified against a2ui-project/a2ui revision `5086aa38`.
 - Required security tier: Sanitized against PII/secrets.
 
 ## 3. Step-by-Step Procedural Workflow
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
-> **Source**: github ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
-> **Source Version**: `2783d6be`  
-> **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-09T05:26:04.477Z  
-> **Learning ID**: `learn-github-a2ui-project-a2ui`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): a2ui-project/a2ui
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-09T05:26:03.945Z  
+> **Harvest Timestamp**: 2026-12-09T05:40:33.926Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -57,7 +43,7 @@ Procedural playbook defining verified operational and implementation patterns fo
 - **Description**: Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, SwiftUI and Jetpack Compose.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 17017 stars
+- **Stars / Engagement**: 19567 stars
 
 ---
 
@@ -416,7 +402,7 @@ def to_pascal_case(name: str) -> str:
     """Converts a camelCase or snake_case string to PascalCase preserving camelCase segments."""
     if not name:
         return name
-    if "_" not in name and "-" not in name and " " not in name:
+    if name.isalnum():
         return name[0].upper() + name[1:]
     clean = re.sub(r"[^a-zA-Z0-9_]", "_", name)
     parts = clean.split("_")
@@ -566,7 +552,9 @@ def topological_sort_defs(defs: dict[str, Any]) -> list[str]:
         if name in visited:
             return
         visited.add(name)
-        for dep in sorted(graph.get(name, set()), key=spec_index.__ge
+        for dep in sorted(graph.get(name, set()), key=spec_index.__getitem__):
+            visit(dep)
+        
 ```
 
 ### Core Architecture Module: `eval/a2ui_eval/scorers.py`
@@ -587,15 +575,18 @@ def topological_sort_defs(defs: dict[str, Any]) -> list[str]:
 
 """Scorers for A2UI evaluation.
 
-Scoring runs in three stages, in the order the scorers are listed on the task:
+Scoring runs in three separate stages, in the order the scorers are listed on the
+task:
 
-1. `a2ui_scorer` compiles and validates the payload with the Python Agent SDK
-   (Stage 1) and then checks the dataset's deterministic `assertions` against
-   the compiled messages (Stage 2). It records the combined verdict in
-   `state.metadata["a2ui_stage12_passed"]`.
-2. `measured_model_graded_qa` asks an LLM judge for a grade (Stage 3), but
-   only when Stage 1 and 2 passed; a payload that is already known to be
-   wrong is graded "I" without spending judge tokens.
+1. `stage1_schema_scorer` compiles and validates the payload with the Python
+   Agent SDK (or enforces plain-text replies on `expect_no_ui` samples) and
+   records `state.metadata["a2ui_stage1_passed"]` plus Stage 1 failure taxonomy
+   and one-shot telemetry.
+2. `stage2_assertions_scorer` checks the dataset's deterministic `assertions`
+   against the compiled messages and records `state.metadata["a2ui_stage12_passed"]`.
+3. `stage3_rubric_judge` evaluates atomic binary `rubric_criteria` with an LLM
+   judge (`1.0` / `0.0` / `NOANSWER`), gated on Stage 1 and 2 unless
+   `score_all=True`.
 """
 
 from __future__ import annotations
@@ -604,18 +595,26 @@ import asyncio
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 import json
+import re
 import time
 from typing import Any, Literal
 
-from inspect_ai.model import ModelUsage
+from inspect_ai.model import (
+    ChatMessageAssistant,
+    ChatMessageSystem,
+    ChatMessageUser,
+    ModelUsage,
+    get_model,
+)
 from inspect_ai.model._model import sample_model_usage
 from inspect_ai.scorer import (
+    NOANSWER,
     Score,
     Scorer,
     Target,
     accuracy,
-    model_graded_qa,
     scorer,
+    stderr,
 )
 from inspect_ai.solver import TaskState
 
@@ -629,19 +628,46 @@ from .runner import (
 from .shared.utils import GIT_ROOT
 
 __all__ = [
+    "GRADER_VERSION",
     "PayloadFacts",
     "STAGE12_PASSED_KEY",
-    "a2ui_scorer",
+    "STAGE1_PASSED_KEY",
+    "STAGE2_PASSED_KEY",
+    "SUBAGENT_TOOL_CALLED_KEY",
     "collect_payload_facts",
     "evaluate_stage2_assertions",
-    "measured_model_graded_qa",
+    "stage1_schema_scorer",
+    "stage2_assertions_scorer",
+    "stage3_rubric_judge",
 ]
 
+GRADER_VERSION = "2.0"
+"""Version identifier stamped onto Stage 3 judge metadata."""
+
+STAGE1_PASSED_KEY = "a2ui_stage1_passed"
+STAGE2_PASSED_KEY = "a2ui_stage2_passed"
 STAGE12_PASSED_KEY = "a2ui_stage12_passed"
-"""Metadata key under which `a2ui_scorer` records its Stage 1/2 verdict."""
+SUBAGENT_TOOL_CALLED_KEY = "subagent_tool_called"
+"""Metadata keys shared across solver and staged scorers."""
+
+_SENTINEL_BLOCK_RE = re.compile(r"<a2ui(?:-json)?\b[^>]*>", re.IGNORECASE)
+_WHITESPACE_RE = re.compile(r"\s+")
+_JSON_FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL | re.IGNORECASE)
 
 _JUDGE_SKIPPED_AFTER_FAILURE = "Skipped LLM judge because Stage 1/2 validation failed."
 _JUDGE_SKIPPED_NO_JUDGE = "Skipped LLM judge (--no-judge mode); Stage 1/2 passed."
+
+BINARY_RUBRIC_SYSTEM_PROMPT = """You are an impartial UI evaluation judge for A2UI payloads.
+Evaluate the assistant's output against every binary criterion in the checklist.
+
+Rules:
+1. Evaluate semantic outcome, not exact widget names, component IDs, or JSON Pointer paths, unless a criterion explicitly demands them.
+2. Accept minor wording, capitalization, or formatting differences that preserve meaning.
+3. Accept either Markdown headings or catalog heading variants, and either arrays or object maps for collections.
+4. For each criterion, write concise reasoning BEFORE deciding `pass` (true or false).
+5. Reply with valid JSON ONLY matching this exact schema:
+{"criteria": [{"id": "<criterion id>", "reasoning": "<brief justification>", "pass": true}], "overall_pass": true}
+Set `overall_pass` to true if and only if EVERY criterion has `"pass": true`."""
 
 
 @dataclass
@@ -661,6 +687,7 @@ class PayloadFacts:
     action_names: set[str] = field(default_factory=set)
     message_types: set[str] = field(default_factory=set)
     catalog_ids: set[str] = field(default_factory=set)
+    data_values: list[str] = field(default_factory=list)
 
 
 _PayloadFacts = PayloadFacts
@@ -685,12 +712,44 @@ def _collect_dict_facts(node: Mapping[str, Any], facts: _PayloadFacts) -> None:
     # and every nested key under it, and (v1.0) every key of the inline
     # `createSurface.dataModel`, which is where Express compiles `$/x = ...`.
     update = node.get("updateDataModel")
-    if isinstance(update, Mapping) and isinstance(update.get("path"), str):
-        facts.bound_paths.update(_written_paths(update["path"], update.get("value")))
+    if isinstance(update, Mapping):
+        path_val = update.get("path") if isinstance(update.get("path"), str) else ""
+        facts.bound_paths.update(_written_paths(path_val, update.get("value")))
+        _collect_scalar_values(update.get("value"), facts.data_values)
     create = node.get("createSurface")
     if isinstance(create, Mapping):
         facts.bound_paths.update(_written_paths("", create.get("dataModel")))
+        _collect_scalar_values(create.get("dataModel"), facts.data_values)
+    for text_key in (
+        "text",
+        "content",
+        "label",
+        "caption",
+        "title",
+        "placeholder",
+        "description",
+        "value",
+    ):
+        val = node.get(text_key)
+        if isinstance(val, (str, int, float, bool)):
+            facts.data_values.append(str(val))
     _collect_action_names(node, facts)
+
+
+def _collect_scalar_values(value: Any, out: list[str]) -> None:
+    """Flattens scalar values inside a dataModel or updateDataModel payload."""
+    if value is None:
+        return
+    if isinstance(value, (str, int, float, bool)):
+        out.append(str(value))
+        return
+    if isinstance(value, Mapping):
+        for child in value.values():
+            _collect_scalar_values(child, out)
+        return
+    if isinstance(value, list):
+        for item in value:
+            _collect_scalar_values(item, out)
 
 
 def _written_paths(prefix: str, value: Any) -> set[str]:
@@ -763,91 +822,7 @@ def collect_payload_facts(
     tree, so inline children and v0.8/v0.9.1/v1.0 shapes are all covered.
 
     Args:
-        messages: Compiled A2UI message dictionaries to inspect.
-
-    Returns:
-        A `PayloadFacts` instance containing the extracted sets.
-    """
-    facts = PayloadFacts()
-    for message in messages:
-        if not isinstance(message, Mapping):
-            continue
-        facts.message_types.update(k for k in message if k != "version")
-        _walk_payload(message, facts)
-    return facts
-
-
-_collect_payload_facts = collect_payload_facts
-
-
-def _check_assertion_set(
-    label: str,
-    expected: Iterable[str],
-    actual: set[str],
-    mode: Literal["required", "forbidden", "only"],
-) -> str | None:
-    """Compares one assertion field with the payload and describes a failure.
-
-    Args:
-        label: Plural noun for messages, e.g. "components".
-        expected: The names listed by the assertion field.
-        actual: The names found in the payload.
-        mode: "required" fails on expected names that are absent, "forbidden"
-            fails on expected names that are present, and "only" fails on
-            found names that the assertion does not list.
-
-    Returns:
-        A human-readable failure, or None when the field is satisfied.
-    """
-    expected_set = set(expected)
-    if not expected_set:
-        return None
-    if mode == "required":
-        missing = expected_set - actual
-        return f"Missing required {label}: {_fmt(missing)}" if missing else None
-    if mode == "forbidden":
-        present = expected_set & actual
-        return f"Forbidden {label} present: {_fmt(present)}" if present else None
-    unexpected = actual - expected_set
-    if unexpected:
-        return f"Unexpected {label}: {_fmt(unexpected)} (allowed: {_fmt(expected_set)})"
-    return None
-
-
-def _fmt(names: Iterable[str]) -> str:
-    return ", ".join(sorted(names))
-
-
-def evaluate_stage2_assertions(
-    messages: list[dict[str, Any]],
-    assertions: Mapping[str, Any] | Stage2Assertions,
-) -> list[str]:
-    """Checks compiled A2UI messages against a sample's Stage 2 assertions.
-
-    Args:
-        messages: The compiled A2UI JSON messages (v0.9.1 or v1.0 shapes).
-        assertions: A dataset `assertions` block or parsed `Stage2Assertions`.
-
-    Returns:
-        One human-readable string per failed assertion field; an empty list
-        means every assertion passed (or none were given).
-    """
-    checks = (
-        assertions
-        if isinstance(assertions, Stage2Assertions)
-        else Stage2Assertions.from_mapping(assertions)
-    )
-    if checks.is_empty:
-        return []
-    facts = _collect_payload_facts(messages)
-    results = [
-        _check_assertion_set(
-            "components",
-            checks.required_components,
-            facts.component_types,
-            "required",
-        ),
-        _check_assertion
+        messages: Compiled A2UI message dictionarie
 ```
 
 ### Core Architecture Module: `eval/a2ui_eval/shared/utils.py`
@@ -1498,9 +1473,10 @@ def extract_metrics_from_log(log_data: dict[str, Any]) -> dict[str, Any]:
             m_dict = s.get("metrics") or {}
             acc_obj = m_dict.get("accuracy")
             acc_val = acc_obj.get("value") if isinstance(acc_obj, dict) else acc_obj
-            if s.get("name") == "a2ui_scorer":
+            name = s.get("name")
+            if name in ("a2ui_scorer", "stage1_schema_scorer"):
                 algo_acc = float(acc_val or 0.0)
-            elif s.get("name") == "measured_model_graded_qa":
+            elif name in ("measured_model_graded_qa", "stage3_rubric_judge"):
                 overall_acc = float(acc_val or 0.0)
 
     samples = log_data.get("samples") or []
@@ -1538,11 +1514,8 @@ def extract_metrics_from_log(log_data: dict[str, Any]) -> dict[str, Any]:
                 if isinstance(usage_meta, dict):
                     s_reasoning = usage_meta.get("thoughtsTokenCount")
 
-        if s_duration is None:
-            if "evaluation_duration_seconds" in meta:
-                s_duration = meta["evaluation_duration_seconds"]
-            elif "inference_duration_seconds" in meta:
-                s_duration = meta["inference_duration_seconds"]
+        if s_duration is None and "inference_duration_seconds" in meta:
+            s_duration = meta["inference_duration_seconds"]
 
         if s_duration is None:
             for e in events:
@@ -1687,7 +1660,8 @@ def generate_optimization_report(
         )
 
     report = []
-    report.append("# Inference Format Optimization 
+    report.append("# Inference Format Optimization Report")
+    report.append(f"- **Strategy (Format)**: `{format_name}`")
 ```
 
 ### Core Architecture Module: `eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/utils/runner.py`
@@ -1790,22 +1764,17 @@ def run_evaluation(
     thinking_budget: int | None = None,
     epochs: int | None = None,
     temperature: float | None = None,
+    split: str = "dev",
+    dataset: str | None = None,
 ) -> bool:
     """Runs the evaluation framework for a target format strategy.
 
-    Args:
-        format_name: The name of the target inference format strategy.
-        model: The evaluation model identifier.
-        prompts: Optional list of prompt names to filter evaluation.
-        sanity: Whether to execute a quick two-sample sanity run.
-        log_dir: The target output directory path for evaluation logs.
-        thinking_budget: Optional thinking budget constraint for reasoning models.
-        epochs: Optional number of evaluation epochs.
-        temperature: Optional generation temperature.
-
-    Returns:
-        Whether the evaluation command completed successfully.
+    Enforces `split == "dev"` so the optimizer never hillclimbs on `held_out`.
     """
+    if split != "dev":
+        raise ValueError(
+            f"Optimizer must run on split='dev' to prevent leakage; got '{split}'."
+        )
     print(f"Running evaluation for strategy '{format_name}' using model '{model}'...")
     curr = os.path.dirname(os.path.abspath(__file__))
     while curr and not os.path.exists(os.path.join(curr, "main.py")):
@@ -1829,7 +1798,11 @@ def run_evaluation(
         model,
         "--log-dir",
         log_dir,
+        "--split",
+        split,
     ]
+    if dataset:
+        cmd.extend(["--dataset", dataset])
 
     if thinking_budget is not None:
         cmd.extend(["--thinking-budget", str(thinking_budget)])
@@ -1890,7 +1863,7 @@ def get_git_diff(workspace_root: str) -> str:
 
 ```
 
-### Core Architecture Module: `hooks.py`
+### Core Architecture Module: `python/a2ui_adk/src/a2ui/adk/renderer_calls_store.py`
 ```
 # Copyright 2024 Google LLC
 #
@@ -1898,7 +1871,7 @@ def get_git_diff(workspace_root: str) -> str:
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
 #
-#     https://www.apache.org/licenses/LICENSE-2.0
+#      https://www.apache.org/licenses/LICENSE-2.0
 #
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
@@ -1906,135 +1879,123 @@ def get_git_diff(workspace_root: str) -> str:
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import re
-import os
+"""Module for the A2uiRendererCallsStore.
+
+A `RendererFunctionCalls` holds the agent's pending `callRendererFunction`
+calls of one conversation, as asyncio futures, so like an
+`A2uiRequestProcessor` it can't be kept in ADK session state.
+`A2uiRendererCallsStore` keeps one per session in memory. A tool gets the
+session's instance to call a renderer function, and the callback from
+`a2ui_rpc_callback` gets the same instance to settle the call when the
+renderer's `rendererFunctionResponse` arrives.
+
+Usage Example:
+
+  ```python
+  renderer_calls = A2uiRendererCallsStore()
+
+  # In the agent
+  agent = LlmAgent(
+      ...,
+      before_agent_callback=a2ui_rpc_callback(
+          catalogs=catalogs, renderer_calls=renderer_calls.get
+      ),
+  )
+
+  # In a tool
+  message, result = renderer_calls.get(tool_context).call(
+      catalog_id=CATALOG_ID, name="getLocation"
+  )
+
+  # When the session ends
+  renderer_calls.remove(session.id)
+  ```
+"""
+
+from __future__ import annotations
+
+from google.adk.agents.readonly_context import ReadonlyContext
+from google.adk.utils.feature_decorator import experimental
+
+from a2ui.rpc import DEFAULT_RENDERER_CALL_TIMEOUT, RendererFunctionCalls
 
 
-def map_spec_filename(filename, version_str):
-    mapping = {
-        'a2ui_protocol.md': f'{version_str}-a2ui.md',
-        'evolution_guide.md': f'{version_str}-evolution-guide.md',
-        'a2ui_extension_specification.md': (
-            f'{version_str}-a2ui-extension-specification.md'
-        ),
-        'basic_catalog_implementation_guide.md': (
-            f'{version_str}-basic-catalog-implementation-guide.md'
-        ),
-    }
-    return mapping.get(filename)
+@experimental
+class A2uiRendererCallsStore:
+    """Keeps a `RendererFunctionCalls` for each session, outside session state.
 
+    `get` creates the session's instance the first time it is asked for, with
+    the store's `default_timeout` and `max_pending`. Call `remove` when a
+    session ends: it disposes the session's instance, which fails its pending
+    calls. Nothing is evicted on its own.
+    """
 
-def on_page_markdown(markdown, page, config, files):
-    github_base_url = 'https://github.com/a2ui-project/a2ui/blob/main'
+    def __init__(
+        self,
+        *,
+        default_timeout: float | None = DEFAULT_RENDERER_CALL_TIMEOUT,
+        max_pending: int | None = None,
+    ) -> None:
+        """Initializes the store.
 
-    # 1. Pre-expand snippet includes (--8<--)
-    for _ in range(5):
-        expanded = False
+        Args:
+            default_timeout: The `default_timeout` of each session's
+                `RendererFunctionCalls`.
+            max_pending: The `max_pending` of each session's
+                `RendererFunctionCalls`.
 
-        def snippet_replacer(match):
-            nonlocal expanded
-            snippet_path = match.group('snippet_path')
-            if os.path.exists(snippet_path):
-                with open(snippet_path, 'r', encoding='utf-8') as f:
-                    content = f.read()
-                expanded = True
-                return content
-            return match.group(0)
+        Raises:
+            ValueError: If `default_timeout` is not a finite positive number
+                or None, or `max_pending` is less than 1, as for
+                `RendererFunctionCalls`.
+        """
+        # Checks the settings the way each session's instance will.
+        RendererFunctionCalls(default_timeout=default_timeout, max_pending=max_pending)
+        self._default_timeout = default_timeout
+        self._max_pending = max_pending
+        self._calls: dict[str, RendererFunctionCalls] = {}
 
-        regex = r'^\s*--8<--\s+["\'](?P<snippet_path>[^"\']+)["\']\s*$'
-        new_markdown = re.sub(regex, snippet_replacer, markdown, flags=re.MULTILINE)
-        if not expanded:
-            break
-        markdown = new_markdown
+    def get(self, ctx: ReadonlyContext) -> RendererFunctionCalls:
+        """Returns the `RendererFunctionCalls` of the context's session.
 
-    # 2. Extract version prefix from wrapper page filename (e.g. "v0.9.1-")
-    version_match = re.match(r'^(v\d+(?:\.\d+)*)-', page.file.name)
-    version_str = None
-    version_folder = None
-    if version_match:
-        version_str = version_match.group(1)
-        version_folder = version_str.replace('.', '_')
+        It has the signature of a `RendererFunctionCallsProvider`, so it can be
+        passed as the `renderer_calls` of `a2ui_rpc_callback`.
+        """
+        return self.get_for_session(ctx.session.id)
 
-    # Calculate file depth relative to docs dir
-    file_depth = len(page.file.src_path.split('/')) - 1
+    def get_for_session(self, session_id: str) -> RendererFunctionCalls:
+        """Returns the session's `RendererFunctionCalls`, creating it if needed.
 
-    def replace_path(path):
-        if path.startswith(('http://', 'https://', 'mailto:', 'tel:')):
-            return path
+        An instance that was disposed outside the store is replaced.
+        """
+        calls = self._calls.get(session_id)
+        if calls is None or calls.disposed:
+            calls = RendererFunctionCalls(
+                default_timeout=self._default_timeout, max_pending=self._max_pending
+            )
+            self._calls[session_id] = calls
+        return calls
 
-        parts = path.split('#')
-        base_path = parts[0]
-        anchor = f'#{parts[1]}' if len(parts) > 1 else ''
+    def remove(self, session_id: str, reason: str = "The session was removed.") -> None:
+        """Removes and disposes the session's instance, if it has one.
 
-        if base_path.startswith('./'):
-            base_path = base_path[2:]
+        Its pending calls fail with `A2uiRpcError(reason)`.
+        """
+        calls = self._calls.pop(session_id, None)
+        if calls is not None:
+            calls.dispose(reason)
 
-        if version_str:
-            mapped_name = map_spec_filename(base_path, version_str)
-            if mapped_name:
-                return mapped_name + anchor
+    def dispose(self, reason: str = "The store was disposed.") -> None:
+        """Removes and disposes every session's instance, as on shutdown."""
+        calls, self._calls = self._calls, {}
+        for instance in calls.values():
+            instance.dispose(reason)
 
-            # Rewrite relative paths to json schemas regardless of depth (e.g. "../json/..." or "../../../json/...")
-            if '/json/' in path:
-                rel_prefix = '../' * file_depth
-                return rel_prefix + version_folder + path[path.index('/json/') :]
+    def __contains__(self, session_id: object) -> bool:
+        return session_id in self._calls
 
-        # Check if the link points outside the docs folder
-        up_count = 0
-        temp_path = path
-        while temp_path.startswith('../'):
-            up_count += 1
-            temp_path = temp_path[3:]
-
-        if up_count > file_depth:
-            strip_count = up_count
-
-            # Remove the leading '../' sequences
-            path_parts = path.split('/')
-            while strip_count > 0 and path_parts and path_parts[0] == '..':
-                path_parts.pop(0)
-                strip_count -= 1
-            clean_path = '/'.join(path_parts)
-
-            # If the link points to another public documentation file, make it an internal link
-            if clean_path.startswith('docs/public/'):
-                rel_prefix = '../' * file_depth
-                return rel_prefix + clean_path[len('docs/public/') :]
-
-            # Return the newly formatted absolute GitHub link
-            return f'{github_base_url}/{clean_path}'
-
-        return path
-
-    def replace_standard_links(text_content):
-        def link_replacer(match):
-            if match.group('code'):
-                return match.group(0)
-            path = match.group('path')
-            new_path = replace_path(path)
-            matched_str = match.group(0)
-            start = match.start('path') - match.start(0)
-            end = match.end('path') - match.start(0)
-            return matched_str[:start] + new_path + matched_str[end:]
-
-        regex = r'(?P<code>`[^`]+`|```[\s\S]*?```)|\[(?P<text>[^\]]+)\]\((?P<path>[^\s)]+)(?:\s+(?P<title>".*?"|\'.*?\'))?\)'
-        return re.sub(regex, link_replacer, text_content)
-
-    def replace_reference_links(text_content):
-        def ref_replacer(match):
-            path = match.group('path')
-            new_path = replace_path(path)
-            matched_str = match.group(0)
-            start = match.start('path') - match.start(0)
-            end = match.end('path') - match.start(0)
-            return matched_str[:start] + new_path + matched_str[end:]
-
-        regex = r'^\s*\[(?P<ref>[^\]]+)\]:\s*(?P<path>[^\s]+)(?:\s+(?P<title>".*?"|\'.*?\'))?\s*$'
-        return re.sub(regex, ref_replacer, text_content, flags=re.MULTILINE)
-
-    markdown = replace_standard_links(markdown)
-    markdown = replace_reference_links(markdown)
-    return markdown
+    def __len__(self) -> int:
+        return len(self._calls)
 
 ```
 
@@ -2044,11 +2005,11 @@ def on_page_markdown(markdown, page, config, files):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4068** (2026-11-09): **docs(site): add global Google Analytics integration**
-  *Symptoms*: # Description  Adds global Google Analytics (`G-YX9TPV8DCC`, matching [`mkdocs.yaml`](https://github.com/a2ui-project/a2ui/blob/17c35b91947eee11ffc321bdcfeb555778a716e6/mkdocs.yaml#L22-L25)) to the Astro and Starlight documentation site in `docs/site/` so that every rendered page includes the `gtag.js` loader and configuration snippet inside `<head>` without per-page imports, while skipping local development and pull-request preview builds.  ## Changes  1. Added [`google-analytics.mjs`](https://github.com/abdallahshaban557/a2ui/blob/0a07acbece500875ade85facd0d7cad686650719/docs/site/src/plugins/google-analytics.mjs#L17-L137), an Astro integration and `post` response middleware that injects the Google Analytics `gtag.js` script and `G-YX9TPV8DCC` configuration before `</head>` across all `text/html` pages rendered during production `astro build` runs (covering both Starlight documentation routes and standalone `.astro` pages while skipping `astro dev`, `/pr-preview/` builds, `<meta http-equiv="refresh">` redirect stubs, `3xx` redirects, and empty `204`/`205`/`304` responses). 2. Registered `googleAnalytics('G-YX9TPV8DCC')` in [`astro.config.mjs`](https://github.com/abdallahshaban557/a2ui/blob/0a07acbece500875ade85facd0d7cad686650719/docs/site/astro.config.mjs#L76-L78). 3. Added unit and build-output tests in [`google-analytics.test.mjs`](https://github.com/abdallahshaban557/a2ui/blob/0a07acbece500875ade85facd0d7cad686650719/docs/site/tests/google-analytics.test.mjs#L49-L223) a
+- **Issue #4685** (2026-12-09): **docs(site): document cross-SDK Agent SDK extensibility**
+  *Symptoms*: ## Motivation  Keep the public developer guide in sync with the TypeScript and Dart Agent SDK extensibility additions.  ## Summary of Changes  - Updated `docs/site/src/content/docs/guides/extending-the-agent-sdk.mdx` to document cross-SDK support across TypeScript, Python, and Dart for `RendererState.commit`, `surfaceCatalogs`, `ExpressCompiler`, `validatePayload`, and experimental `CatalogSchemaInspector` / `resolveDefaultCatalogId` (`@a2ui/agent/experimental`, `a2ui.utils.experimental`, `package:a2ui_agent/experimental.dart`). - Added Starlight `<Tabs>` code examples using public facade imports only.  ## Testing Performed  - `yarn format:check:all` - `python3 scripts/fix_licenses.py --check`  Part 6 of 6 in Stack B (stacked on `feat/ext-6b-dart-playground`).
 
-- **Issue #4067** (2026-11-09): **docs(site): reorganize Macros, Inference Formats, and Ecosystem sections**
-  *Symptoms*: ### Summary & Rationale  Refines the navigation structure and conceptual boundaries of `docs/site/` (`a2ui.org`):  1. Moves **Macros** out of *Concepts* and places it under *Guides* directly below *How to Define a Catalog* (`/guides/macros/`, with a redirect from `/concepts/macros`), matching its step-by-step integration structure. 2. Moves **Inference Formats** (renamed from *Swappable Inference Formats*) above *SDKs* under *Concepts* and refocuses the page on the conceptual model of decoupled generation formats rather than a step-by-step configuration or custom-format authoring guide, keeping a concise multi-SDK snippet to illustrate `InferenceFormatFactory` pluggability. 3. Reorders the *Ecosystem* sidebar to **Roadmap**, **Community Projects** (renamed from *Ecosystem Renderers & Tools*), and **Get Help**, updating cross-page links and `llms.txt` accordingly.  ### Live PR Preview  - **PR Preview Site**: [https://a2ui.org/pr-preview/pr-4067/](https://a2ui.org/pr-preview/pr-4067/) - **Inference Formats (Concepts)**: [https://a2ui.org/pr-preview/pr-4067/concepts/inference-formats/](https://a2ui.org/pr-preview/pr-4067/concepts/inference-formats/) - **Macros (Guides)**: [https://a2ui.org/pr-preview/pr-4067/guides/macros/](https://a2ui.org/pr-preview/pr-4067/guides/macros/) - **Community Projects (Ecosystem)**: [https://a2ui.org/pr-preview/pr-4067/ecosystem/renderers/](https://a2ui.org/pr-preview/pr-4067/ecosystem/renderers/) - **Roadmap (Ecosystem)**: [https://a2ui.org/pr-prev
+- **Issue #4661** (2026-12-08): **release(python): a2ui-core 0.9.0, a2ui-agent-sdk 0.14.0, a2ui-agent-experimental 0.1.0**
+  *Symptoms*: ## Summary  Prepare the next Python SDK release for `a2ui-core` (`0.9.0`), `a2ui-agent-sdk` (`0.14.0`), and the initial release of `a2ui-agent-experimental` (`0.1.0`) by adding release changelog sections, updating the internal `a2ui-core` dependency pin in `a2ui-agent-sdk`, and updating package `fallback-version` values.  ## Changes  - `python/a2ui_core/CHANGELOG.md` and `python/a2ui_core/pyproject.toml`: Add the `## 0.9.0` changelog section (6 entries, including 3 breaking changes) and bump `fallback-version` from `0.8.0` to `0.9.0`. - `python/a2ui_agent/CHANGELOG.md` and `python/a2ui_agent/pyproject.toml`: Add the `## 0.14.0` changelog section (11 entries, including 1 breaking change and the updated core dependency pin), update the `a2ui-core` dependency constraint from `>=0.8.0,<0.9.0` to `>=0.9.0,<0.10.0`, and bump `fallback-version` from `0.13.0` to `0.14.0`. - `python/a2ui_agent_experimental/CHANGELOG.md` and `python/a2ui_agent_experimental/pyproject.toml`: Add the initial `## 0.1.0` changelog section (2 entries covering the decision kernel and synthesis tracks) and bump `fallback-version` from `0.0.0` to `0.1.0`.  ## Impact & Risks  - This PR prepares metadata and changelogs for the release workflow (`release-pypi.yml`) and does not change runtime code. - `a2ui-core 0.9.0` and `a2ui-agent-sdk 0.14.0` include previously landed breaking changes documented in their respective `CHANGELOG.md` sections. - `a2ui-a2a` (`0.5.0`) and `a2ui-adk` (`0.4.0`) have no unreleased commi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2065,1905 +2026,968 @@ def on_page_markdown(markdown, page, config, files):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1d040854` (2026-11-06)
-**Commit Message**: feat(dart): agent functions and RendererToAgentMessageProcessor (#3861)
+### Incident Patch 1: `aae84c77` (2026-12-08)
+**Commit Message**: feat(eval): add expect_no_ui solvers, dev-split lock, and trace import (#4646)
 
-* feat(dart): implement Agent Function RPC helpers and conformance tests
+## Summary
 
-Signed-off-by: Nan Yu <[REDACTED_EMAIL]>
+Wires `expect_no_ui` plain-text handling and one-shot vs. repair
+telemetry into all eval solver strategies. Locks
+`iterative_format_optimizer` to the `dev` split with 3-stage log
+parsing, and updates `import_trace.py` to emit semantic assertions with
+PII redaction and Express payload compilation.
 
-* fix(dart-core): tighten how agent functions join a catalog
+## Changes
 
-- AgentFunction.fromApi of a declaration the catalog doesn't have is a
-  catalog error instead of being appended.
-- Agent functions are added with copyWith(agentFunctions:) only; the
-  Catalog constructor no longer takes them (listing them in functions
-  still works).
-- An AgentFunction built with the constructor is always rendererOnly;
-  fromApi keeps rendererOnly or rendererOrAgent and rejects agentOnly.
-- Separate errors for a name given twice in agentFunctions and for a
-  name another catalog function already has.
-- Add Catalog.rendererFunctions.
-- Document that a handler may ignore its context.
+- Updated `eval/a2ui_eval/strategies/format.py`,
+`eval/a2ui_eval/strategies/subagent_tool.py`,
+`eval/a2ui_eval/strategies/skill_mode.py`, and
+`eval/datasets/defaults.py` for plain-text replies on `expect_no_ui`
+samples, one-shot/repair telemetry, and outer-agent `system_prompt`
+injection.
+- Exported public `interpolate_version()` in `eval/a2ui_eval/dataset.py`
+for reuse by `eval/bin/import_trace.py`.
+- Updated
+`eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/`
+(`runner.py`, `optimize_format.py`, `compare_results.py`,
+`utils/reporter.py`) for `dev`-split enforcement, `--dataset` selection,
+3-stage scorer parsing, and pure inference latency extraction.
+- Updated `eval/bin/import_trace.py` with `--split`, `--cuj-category`,
+`--strict-component-assertions`, PII-safe
 
-Signed-off-by: Nan Yu <[REDACTED_EMAIL]>
-
-* refactor(dart-agent): replace the router with RendererToAgentMessageProcessor
-
-- RendererToAgentMessageProcessor takes the catalogs directly, answers
-  callAgentFunction with exactly one reply, and passes action, error and
-  rendererFunctionResponse to optional callbacks, returning a
-  ProcessRes
-
-**File**: `dart/a2ui_agent/CHANGELOG.md` (modified, +8/-0)
+**File**: `eval/a2ui_eval/dataset.py` (modified, +6/-3)
 ```diff
-@@ -23,6 +23,14 @@
-   catalog, then the examples under `### Examples:` followed by a blank line.
-   Add your own heading around the snippet if you want one.
-   [#3567](https://github.com/a2ui-project/a2ui/pull/3567)
-+- (v1_0) Added `RendererToAgentMessageProcessor`, whose `processMessage` takes
-+  one v1.0 message a renderer sent and returns a `ProcessResult` (`handled`,
-+  `replies`). It answers `callAgentFunction` with the catalogs' agent
-+  functions, and passes `action`, `error` and `rendererFunctionResponse` to the
-+  `onAction`, `onError` and `onRendererFunctionResponse` callbacks, which may
-+  return `false` to decline a message. The library re-exports the agent
-+  function and renderer-to-agent message types from `a2ui_core`
-+  ([#3536](https://github.com/a2ui-project/a2ui/issues/3536), [#3861](https://github.com/a2ui-project/a2ui/pull/3861)).
+@@ -68,13 +68,16 @@ def _resolve_catalog_path(catalog_path: str) -> str:
+     return catalog_path
  
- ## 0.1.0
+ 
+-def _interpolate_version(path: str, version: str | None) -> str:
++def interpolate_version(path: str, version: str | None) -> str:
+     """Fills the '{version}' placeholder and maps moved catalog locations."""
+     if version:
+         path = path.replace("{version}", _version_to_dir_name(version))
+     return _resolve_catalog_path(path)
+ 
+ 
++_interpolate_version = interpolate_version
++
++
+ def _normalize_catalog_specs(
+     item: dict[str, Any],
+     version: str | None,
+@@ -97,12 +100,12 @@ def _normalize_catalog_specs(
+     specs: list[dict[str, Any]] = []
+     for raw in raw_specs:
+         specs.append({
+-            "path": _interpolate_version(raw["path"], version),
++            "path": interpolate_version(raw["path"], version),
+             "catalog_id": raw.get("catalog_id"),
+             "allowed_components": raw.get("allowed_components"),
+             "allowed_functions": raw.get("allowed_functions"),
+             "examples": [
+-                _interpolate_version(e, version) for e in raw.get("examples") or []
++                interpolate_version(e, version) for e in raw.get("examples") or []
+             ],
+         })
+     return specs
+```
+
+**File**: `eval/a2ui_eval/strategies/format.py` (modified, +17/-0)
+```diff
+@@ -245,6 +245,11 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:
+         if not state.output or not state.output.completion:
+             return state
+ 
++        assertions = state.metadata.get("assertions") or {}
++        if assertions.get("expect_no_ui"):
++            state.metadata["validation_retries_used"] = 0
++            return state
++
+         resolved_catalog_path = str(GIT_ROOT / state.metadata["catalog"])
+         ctx = _CompileContext(
+             format_name=format_name,
+@@ -255,6 +260,10 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:
+         )
+ 
+         completion = state.output.completion.strip()
++        if "inference_input_tokens" in state.metadata:
++            state.metadata["first_attempt_input_tokens"] = state.metadata[
++                "inference_input_tokens"
++            ]
+         result = await _attempt_compile(ctx, completion)
+         state.metadata["pass_at_1"] = result.ok
+ 
+@@ -272,8 +281,16 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:
+             ).strip()
+             result = await _attempt_compile(ctx, completion)
+ 
++        first_attempt_valid = bool(state.metadata["pass_at_1"])
+         state.metadata["pass_at_k"] = result.ok
++        state.metadata["first_attempt_valid"] = first_attempt_valid
+         state.metadata["validation_retries_used"] = retries_used
++        if first_attempt_valid:
++            state.metadata["compile_status"] = "clean"
++        elif result.ok:
++            state.metadata["compile_status"] = "repaired"
++        else:
++            state.metadata["compile_status"] = "failed"
+         _apply_compile_result(state, result, completion)
+         return state
  
 ```
 
-**File**: `dart/a2ui_agent/README.md` (modified, +60/-0)
+**File**: `eval/a2ui_eval/strategies/skill_mode.py` (modified, +3/-1)
 ```diff
-@@ -59,6 +59,9 @@ What v1.0 adds to both formats:
-   as [multi_catalog_formats.yaml](../../conformance/agent/multi_catalog_formats.yaml)
-   describes. In Express, a name that several catalogs declare takes a
-   `catalogId` argument.
-+- `RendererToAgentMessageProcessor` processes the messages a renderer sends
-+  the agent, as described in
-+  [Messages from the renderer](#messages-from-the-renderer).
- - A `callRendererFunction` asks the renderer to run a function.
-   A parser and `processor.parseResponse` accept a call only to a function
-   whose `allowedCallers` lets the agent call it and that needs no user
-@@ -198,6 +201,63 @@ final List<ResponsePart> parts = processor.parseResponse(
- );
- ```
- 
-+### Messages from the renderer
-+
-+From v1.0, a catalog may declare functions that the agent runs: the renderer
-+sends a `callAgentFunction` and waits for the `agentFunctionResponse`. Attach
-+a handler to such a declaration with `AgentFunction.fromApi`, or define a new
-+function with `AgentFunction`, and add it to the catalog with `copyWith`:
-+
-+```dart
-+final CatalogApi withHandlers = catalog.copyWith(
-+  agentFunctions: [
-+    AgentFunction.fromApi(
-+      catalog.functions['verifyProvider']!,
-+      (args, _) => providers.isLicensed(args['providerId']! as String),
-+    ),
-+  ],
-+);
-+```
-+
-+`RendererToAgentMessageProcessor` answers each `callAgentFunction` with
-+exactly one reply: the handler's value, `INVALID_FUNCTION_CALL` for arguments
-+that break the function's schema, the code of an `A2uiRpcError` the handler
-+throws, or `EXECUTION_ERROR` for anything else it throws, an
-+`A2uiValidationError` included. It passes the other messages a renderer
-+sends, `action`, `error` and `rendererFunctionResponse`, to the callbacks you
-+give it. A message without a callback, or whose callback returns `false`, is
-+left unhandled, so the agent can pass it on, for example to the model's next
-+turn:
-+
-+```dart
-+bool onAction(ActionMessage message) {
-+  if (message.action.name != 'refresh') return false; // for the model
-+  refresh(message.action.surfaceId);
-+  return true;
-+}
-+
-+final processor = RendererToAgentMessageProcessor(
-+  catalogs: [withHandlers],
-+  onAction: onAction,
-+  onError: (message) => log(message.error.message), // void: handled
-+);
-+for (final Object? message in request.messages) {
-+  final ProcessResult result = await processor.processMessage(message);
-+  sendToRenderer(result.replies);
-+  if (!result.handled) {
-+    // Start a model turn with it.
-+  }
-+}
-+```
-+
-+The processor keeps no state between messages, so one processor can serve
-+every conversation, or one can be built per request from the active catalogs.
-+It takes one message at a time, which leaves the caller to decide whether
-+several run one after another or together, and what to do when one fails. A
-+message that isn't a v1.0 renderer-to-agent message (its `version` must be
-+`'1.0'`), or a `callAgentFunction` without a `functionCallId`, throws
-+`A2uiValidationError`.
-+
- ## Tests
- 
- [test/conformance](test/conformance) runs every shared agent suite this API
+@@ -106,7 +106,9 @@ def _skill_index_prompt(
+             " not in this prompt. Before writing any UI, call `read_a2ui_skill`"
+             " with the name of each skill you need, starting with"
+             f" `{CORE_SKILL_NAME}`, and follow the loaded instructions exactly."
+-            f" Then reply with the UI enclosed in {tag}."
++            " When a user interface is appropriate for the request, reply with"
++            f" the UI enclosed in {tag}. If the request is best answered in"
++            " plain text without a UI, reply directly in plain text."
+         ),
+         "",
+         "Available skills:",
 ```
 
-**File**: `dart/a2ui_agent/lib/a2ui_agent.dart` (modified, +17/-0)
+**File**: `eval/a2ui_eval/strategies/subagent_tool.py` (modified, +23/-18)
 ```diff
-@@ -21,6 +21,22 @@
- /// renderer.
- library;
+@@ -42,7 +42,6 @@
+     Solver,
+     TaskState,
+     solver,
+-    system_message,
+     use_tools,
+ )
+ from inspect_ai.tool import Tool, tool
+@@ -68,6 +67,7 @@
+     "compiled_messages",
+     "subagent_pass_at_1",
+     "subagent_validation_retries_used",
++    "subagent_tool_called",
+ )
  
-+export 'package:a2ui_core/a2ui_core.dart'
-+    show
-+        A2uiFunctionResponse,
-+        A2uiFunctionResponseError,
-+        A2uiRpcError,
-+        ActionMessage,
-+        AgentFunction,
-+        AgentFunctionContext,
-+        AgentFunctionHandler,
-+        AgentFunctionResponseMessage,
-+        CallAgentFunctionMessage,
-+        ErrorMessage,
-+        RendererFunctionResponseMessage,
-+        RendererToAgentMessage,
-+        RpcErrorCode;
-+
- export 'src/catalog_transformers/base.dart';
- export 'src/catalog_transformers/pruning.dart';
- export 'src/inference_format.dart';
-@@ -46,6 +62,7 @@ export 'src/processor/generator.dart';
- export 'src/processor/processor.dart';
- export 'src/processor/streamed_answer.dart';
- export 'src/prompt/generator.dart';
-+export 'src/rpc/renderer_to_agent_message_processor.dart';
- export 'src/utils/catalog_resolver.dart';
- export 'src/utils/renderer_state.dart' show RendererState;
- export 'src/utils/validation.dart';
-```
-
-**File**: `dart/a2ui_agent/lib/src/rpc/agent_function_registry.dart` (added, +647/-0)
-```diff
-@@ -0,0 +1,647 @@
-+// Copyright 2024 Google LLC
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+import 'dart:async';
-+import 'dart:developer' as developer;
-+
-+import 'package:a2ui_core/a2ui_core.dart';
-+
-+/// Indexes the [AgentFunction]s of a set of catalogs and answers incoming
-+/// `callAgentFunction` messages with them.
-+///
-+/// Internal to this package: `RendererToAgentMessageProcessor` is the public
-+/// entry point.
-+final class AgentFunctionRegistry {
-+  /// How long a handler may run before the call is answered with a timeout
-+  /// error, or null for no limit.
-+  final Duration? timeout;
-+
-+  final Map<String, CatalogApi> _catalogs = <String, CatalogApi>{};
-+  final Map<(String, String), AgentFunction> _functions =
-+      <(String, String), AgentFunction>{};
-+  final Map<String, PayloadValidator<ComponentApi, FunctionApi>> _validators =
-+      <String, PayloadValidator<ComponentApi, FunctionApi>>{};
-+  final Map<(String, String), Map<String, Object?>> _resolvedArgSchemas =
-+      <(String, String), Map<String, Object?>>{};
-+
-+  /// Indexes every [Catalog.agentFunctions] entry of [catalogs].
-+  ///
-+  /// Throws [ArgumentError] if [timeout] is not positive, and
-+  /// [A2uiCatalogError] if two of [catalogs] have the same id.
-+  AgentFunctionRegistry(Iterable<CatalogApi> catalogs, {this.timeout}) {
-+    if (timeout != null && timeout! <= Duration.zero) {
-+      throw ArgumentError.value(
-+        timeout,
-+        'agentFunctionTimeout',
-+        'Must be > Duration.zero or null.',
-+      );
-+    }
-+    for (final catalog in catalogs) {
-+      if (_catalogs.containsKey(catalog.id)) {
-+        throw A2uiCatalogError(
-+          "Two catalogs have the id '${catalog.id}'; give the processor each "
-+          'catalog once.',
-+          catalogId: catalog.id,
-+        );
-+      }
-+      _catalogs[catalog.id] = catalog;
-+      for (final MapEntry<String, AgentFunction> entry
-+          in catalog.agentFunctions.entries) {
-+        _functions[(catalog.id, entry.key)] = entry.value;
-+      }
-+    }
-+  }
-+
-+  /// Validates and runs a v1.0 `callAgentFunction` [message] and returns the
-+  /// [AgentFunctionResponseMessage] that answers it.
-+  ///
-+  /// [message] may be a [CallAgentFunctionMessage] or a raw JSON `Map`
-+  /// envelope. The processor has already checked its version and that it
-+  /// carries no other message.
-+  ///
-+  /// Throws [A2uiValidationError] if [message] is not a `callAgentFunction`
-+  /// message or lacks a non-empty string `functionCallId`, since there is
-+  /// nothing to reply to. Every other failure is reported in the returned
-+  /// response's `error`.
-+  Future<AgentFunctionResponseMessage> handle(Object message) async {
-+    final _ParsedCallResult parsed = _parseCall(message);
-+    if (parsed.errorResponse != null) {
-+      return parsed.errorResponse!;
-+    }
-+    final _ParsedCall call = parsed.call!;
-+
-+    String? catalogId = call.catalogId;
-+    if (catalogId == null) {
-+      final matches = <String>[
-+        for (final (String cid, String fnName) in _functions.keys)
-+          if (fnName == call.name) cid,
-+      ];
-+      if (matches.length > 1) {
-+        return _errorResponse(
-+          call.functionCallId,
-+          RpcErrorCode.invalidFunctionCall.wireValue,
-+          "The call to '${call.name}' has no catalogId, and several catalogs "
-+          'have an agent function of that name: $matches.',
-+        );
-+      }
-+      if (matches.isEmpty) {
-+        return _errorResponse(
-+          call.functionCallId,
-+          RpcErrorCode.unknownFunction.wireValue,
-+          "No catalog of the agent has an agent function '${call.name}'.",
-+        );
-+      }
-+      catalogId = matches.first;
-+    }
-+
-+    final CatalogApi? catalog = _catalogs[catalogId];
-+    final AgentFunction? fn = _functions[(catalogId, call.name)];
-+    if (catalog == null || fn == null) {
-+      final detail = catalog == null
-+          ? "Unknown catalog '$catalogId' for agent function "
-+                "'${call.name}'."
-+          : "Unknown agent function '${call.name}' in catalog "
-+                "'$catalogId'.";
-+      return _errorResponse(
-+        call.functionCallId,
-+        RpcErrorCode.unknownFunction.wireValue,
-+        detail,
-+      );
-+    }
-+
-+    // Neither the AgentFunction constructor nor AgentFunction.fromApi builds
-+    // an agentOnly function; this guards against a subclass that claims it.
-+    if (fn.allowedCallers == AllowedCallers.agentOnly) {
-+  
-```
-
-**File**: `dart/a2ui_agent/lib/src/rpc/renderer_to_agent_message_processor.dart` (added, +253/-0)
-```diff
-@@ -0,0 +1,253 @@
-+// Copyright 2024 Google LLC
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+import 'dart:async';
-+
-+import 'package:a2ui_core/a2ui_core.dart';
-+
-+import 'agent_function_registry.dart';
-+
-+/// A callback that receives one kind of message a renderer sent, such as an
-+/// [ActionMessage]. It may return a [Future], which is awaited.
-+///
-+/// Return `false` (or a [Future] that completes with `false`) to decline the
-+/// message: the processor then reports it as not handled, so the caller
-+/// passes it on, for example to the model's turn. Any other result, including
-+/// none, means the callback handled it, so a `void` function works as is.
-+typedef RendererMessageCallback<T extends RendererToAgentMessage> =
-+    FutureOr<void> Function(T message);
-+
-+/// What [RendererToAgentMessageProcessor.processMessage] did with a message.
-+final class ProcessResult {
-+  /// Whether the processor handled the message: it answered a
-+  /// `callAgentFunction`, or passed the message to a callback that didn't
-+  /// decline it.
-+  ///
-+  /// False for an `action`, `error` or `rendererFunctionResponse` that has no
-+  /// callback, or whose callback returned `false`, which the caller passes
-+  /// on, for example to the model's turn.
-+  final bool handled;
-+
-+  /// The messages to send back to the renderer: one
-+  /// [AgentFunctionResponseMessage] for a `callAgentFunction`, and none for
-+  /// any other message.
-+  final List<AgentToRendererMessage> replies;
-+
-+  /// Creates a result. [replies] is copied into an unmodifiable list.
-+  ProcessResult({
-+    required this.handled,
-+    Iterable<AgentToRendererMessage> replies = const [],
-+  }) : replies = List<AgentToRendererMessage>.unmodifiable(replies);
-+
-+  @override
-+  String toString() =>
-+      'ProcessResult(handled: $handled, replies: ${replies.length})';
-+}
-+
-+/// Processes the v1.0 messages a renderer sends an agent.
-+///
-+/// The agent-side counterpart of `a2ui_core`'s `MessageProcessor`:
-+///
-+/// - A `callAgentFunction` is always handled. The processor runs the matching
-+///   [AgentFunction] of its catalogs and replies with exactly one
-+///   `agentFunctionResponse`, carrying the value or an error.
-+/// - An `action`, `error` or `rendererFunctionResponse` goes to its callback,
-+///   [onAction], [onError] or [onRendererFunctionResponse], once validated
-+///   against the v1.0 schema. A callback may return `false` to decline the
-+///   message. With no callback set, the message is left unhandled, so the
-+///   caller can pass it on.
-+///
-+/// The processor keeps no state between messages, so one instance can serve
-+/// every conversation of an agent, or one can be built per request from the
-+/// catalogs that are active. It processes one message at a time; a caller
-+/// with several runs [processMessage] on each, and so decides how they run
-+/// together and what to do when one fails.
-+///
-+/// ```dart
-+/// final processor = RendererToAgentMessageProcessor(
-+///   catalogs: [catalog.copyWith(agentFunctions: [fetchQuote])],
-+///   // Handles refresh actions and declines the rest, which go to the model.
-+///   onAction: (action) => action.action.name == 'refresh',
-+/// );
-+/// final ProcessResult result = await processor.processMessage(message);
-+/// if (!result.handled) {
-+///   // Pass the message on to the model.
-+/// }
-+/// sendToRenderer(result.replies);
-+/// ```
-+class RendererToAgentMessageProcessor {
-+  /// Called with each validated `action` message.
-+  final RendererMessageCallback<ActionMessage>? onAction;
-+
-+  /// Called with each validated `error` message.
-+  final RendererMessageCallback<ErrorMessage>? onError;
-+
-+  /// Called with each validated `rendererFunctionResponse` message.
-+  final RendererMessageCallback<RendererFunctionResponseMessage>?
-+  onRendererFunctionResponse;
-+
-+  final AgentFunctionRegistry _agentFunctions;
-+
-+  /// Creates a processor that answers calls to the agent functions of
-+  /// [catalogs] (see [Catalog.agentFunctions]).
-+  ///
-+  /// A handler that runs longer than [agentFunctionTimeout] is answered with
-+  /// an `EXECUTION_ERROR`, and its result is ignored. By default there is no
-+  /// limit.
-+  ///
-+  /// Throws [ArgumentError] if [agentFunctionTimeout] is not positive, and
-+  /// [A2uiCatalogError] if two of [catalogs] have the same id.
-+  RendererToAgentMessageProcessor({
-+    required Iterable<CatalogApi> catalogs,
-+    Duration? agentFunctionTimeout,
-+    this.onAction,
-+    this.onEr
-```
-
-**File**: `dart/a2ui_agent/pubspec.yaml` (modified, +1/-0)
-```diff
-@@ -30,5 +30,6 @@ dependencies:
  
- dev_dependencies:
-   crypto: ^3.0.6
-+  json_schema_builder: ^0.1.4
-   test: ^1.26.2
-   yaml: ^3.1.2
-```
-
-**File**: `dart/a2ui_agent/test/conformance/agent_functions_conformance_test.dart` (modified, +460/-26)
-```diff
-@@ -12,42 +12,476 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
+@@ -221,6 +221,7 @@ async def execute(input: str) -> str:  # pylint: disable=redefined-builtin
+             input: The UI layout request.
+         """
+         sample_meta: dict[str, Any] = store().get(SAMPLE_META_STORE_KEY) or {}
++        sample_meta["subagent_tool_called"] = True
+         catalog_path = sample_meta.get("catalog")
+         if not catalog_path:
+             raise ValueError("Catalog path is missing from the store.")
+@@ -327,30 +328,34 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:  # pylint: d
+     return solve
  
-+import 'dart:async';
-+
-+import 'package:a2ui_agent/a2ui_agent.dart';
-+import 'package:a2ui_core/a2ui_core.dart';
-+import 'package:json_schema_builder/json_schema_builder.dart';
- import 'package:test/test.dart';
  
- import 'suites.dart';
- 
--/// Registers the shared `conformance/agent/agent_functions.yaml` suite.
--///
--/// The suite covers agent functions and the routing of renderer messages,
--/// which this SDK does not implement yet, so every case is
--/// skipped with the reason [_unimplementedActions] gives, and recorded so in
--/// the executed-case manifest. A case whose action has no reason fails
--/// instead of passing without running.
- void main() {
--  const path = 'agent/agent_functions.yaml';
--  group('conformance $path', () {
--    final List<Map<String, Object?>> cases = loadSuite(path);
-+  group('conformance agent/agent_functions.yaml', () {
-+    final List<Map<String, Object?>> cases = loadSuite(
-+      'agent/agent_functions.yaml',
-+    );
-     test('suite is not empty', () => expect(cases, isNotEmpty));
-     for (final testCase in cases) {
--      final action = testCase['action']! as String;
--      test(testCase['name']! as String, () {
--        if (_unimplementedActions[action] case final String reason) {
--          markTestSkipped(reason);
--          return;
--        }
--        fail('Unhandled conformance action: $action');
--      });
-+      test(testCase['name']! as String, () => _runCase(testCase));
-     }
-   });
- }
- 
--/// The suite's actions this SDK has no implementation for, with the reason.
--const Map<String, String> _unimplementedActions = {
--  'declare_agent_functions': _notImplemented,
--  'handle_agent_function': _notImplemented,
--  'validate_payload': _notImplemented,
--  'process_renderer_message': _notImplemented,
-+/// How many times a handler built by [_handler] ran in the current case.
-+int _handlerCalls = 0;
-+
-+/// The reply error codes for a call the processor refuses before the
-+/// handler runs.
-+const Set<String> _rejectedCallCodes = {
-+  'INVALID_FUNCTION_CALL',
-+  'UNKNOWN_FUNCTION',
- };
- 
--const String _notImplemented =
--    'this SDK does not implement agent functions yet';
-+/// Whether [testCase] expects the processor to refuse the call, or to
-+/// throw, so that no handler may run.
-+bool _expectsRejection(Map<String, Object?> testCase) {
-+  if (testCase.containsKey('expect_error')) return true;
-+  final Object? expected = testCase['expect'];
-+  if (expected is! Map) return false;
-+  final Object? replies = expected['replies'];
-+  final List<Object?> errors = [
-+    if (expected['error'] case {'code': final Object? code}) code,
-+    if (replies is List)
-+      for (final Object? reply in replies)
-+        if (reply case {
-+          'agentFunctionResponse': {'error': {'code': final Object? code}},
-+        })
-+          code,
-+  ];
-+  return errors.any(_rejectedCallCodes.contains);
-+}
-+
-+Future<void> _runCase(Map<String, Object?> testCase) async {
-+  _handlerCalls = 0;
-+  await _runAction(testCase);
-+  if (_expectsRejection(testCase)) {
-+    expect(
-+      _handlerCalls,
-+      0,
-+      reason: 'No handler runs for a call that is refused or fails',
-+    );
-+  }
-+}
-+
-+Future<void> _runAction(Map<String, Object?> testCase) async {
-+  final action = testCase['action']! as String;
-+  switch (action) {
-+    case 'declare_agent_functions':
-+      _runDeclare(testCase);
-+    case 'handle_agent_function':
-+      await _runHandle(testCase);
-+    case 'validate_payload':
-+      _runValidate(testCase);
-+    case 'process_renderer_message':
-+      await _runProcess(testCase);
-+    default:
-+      fail('Unhandled conformance action: $action');
-+  }
-+}
-+
-+/// A handler for [behavior] that counts its runs in [_handlerCalls].
-+AgentFunctionHandler _handler(Map<String, Object?> behavior) {
-+  final AgentFunctionHandler handler = _behaviorHandler(behavior);
-+  return (Map<String, dynamic> args, AgentFunctionContext context) {
-+    _handlerCalls++;
-+    return handler(args, context);
-+  };
-+}
-+
-+AgentFunctionHandler _behaviorHandler(Map<String, Object?> behavior) {
-+  if (behavior.containsKey('returns')) {
-+    final Object? value = behavior['returns'];
-+    return (Map<String, dynamic> args, AgentFunctionContext context) async =>
-+        value;
-+  }
-+  if (behavior['returns_args'] == true) {
-+    return (Map<String, dynamic> args, AgentFunctionContext context) async =>
-+        args;
-+  }
-+  if (behavior['returns_context'] == true) {
-+    return (Map<String, dynamic> args, AgentFunctionContext context) async =>
-+        <String, Object?>{
-+          'catalogId': context.catalogId,
-+          'surfaceId': context.surfaceId,
-+          'functionCallId': context.functionCallId,
-+        };
-+  }
-+  if (behavior['raises'] case final Map<String, Object?> failure) {
-+    return (Map<String, dynamic> args, AgentFunctionContext context) async {
-+      final message = 
-```
-
-**File**: `dart/a2ui_agent/test/rpc/agent_function_validation_end_to_end_test.dart` (added, +127/-0)
-```diff
-@@ -0,0 +1,127 @@
-+// Copyright 2024 Google LLC
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+import 'dart:async';
-+
-+import 'package:a2ui_agent/a2ui_agent.dart';
-+import 'package:a2ui_core/a2ui_core.dart';
-+import 'package:json_schema_builder/json_schema_builder.dart';
-+import 'package:test/test.dart';
-+
-+const String _catId = 'https://example.com/finance.json';
-+
-+void main() {
-+  group('End-to-end agent functions', () {
-+    test('round-trips callAgentFunction between MessageProcessor and '
-+        'RendererToAgentMessageProcessor', () async {
-+      final quote = AgentFunction(
-+        name: 'fetchQuote',
-+        returnType: A2uiReturnType.string,
-+        argumentSchema: Schema.fromMap({
-+          'type': 'object',
-+          'properties': {
-+            'symbol': {'type': 'string'},
-+          },
-+          'required': ['symbol'],
-+        }),
-+        handler: (args, ctx) => '${args['symbol']}: \$175.00',
-+      );
-+      // The agent catalog holds the AgentFunction.
-+      final CatalogApi agentCatalog = Catalog(
-+        id: _catId,
-+        protocolVersion: A2uiProtocolVersion.v1_0,
-+        components: [
-+          ComponentApi(
-+            name: 'Text',
-+            schema: Schema.fromMap({
-+              'type': 'object',
-+              'properties': {
-+                'text': {r'$ref': r'common_types.json#/$defs/DynamicString'},
-+              },
-+              'required': ['text'],
-+            }),
-+          ),
-+        ],
-+        functions: [quote],
-+      );
-+
-+      // The renderer catalog doesn't implement fetchQuote, so the renderer
-+      // forwards it via callAgentFunction.
-+      final rendererCatalog = Catalog<ComponentApi, FunctionImplementation>(
-+        id: _catId,
-+        protocolVersion: A2uiProtocolVersion.v1_0,
-+        components: agentCatalog.components.values.toList(),
-+      );
-+
-+      final agentProcessor = RendererToAgentMessageProcessor(
-+        catalogs: [agentCatalog],
-+      );
-+
-+      late MessageProcessor rendererProcessor;
-+      rendererProcessor = MessageProcessor(
-+        catalogs: [rendererCatalog],
-+        outboundListener: (RendererToAgentMessage outbound) async {
-+          final ProcessResult result = await agentProcessor.processMessage(
-+            outbound,
-+          );
-+          if (result.replies.isNotEmpty) {
-+            rendererProcessor.processMessages(result.replies);
-+          }
-+        },
-+      );
-+
-+      final outboundPayload = <Map<String, Object?>>[
-+        {
-+          'version': A2uiProtocolVersion.v1_0.jsonValue,
-+          'createSurface': {'surfaceId': 'main', 'catalogId': _catId},
-+        },
-+        {
-+          'version': A2uiProtocolVersion.v1_0.jsonValue,
-+          'updateComponents': {
-+            'surfaceId': 'main',
-+            'components': [
-+              {
-+                'id': 'root',
-+                'component': 'Text',
-+                'text': {
-+                  '@call': 'fetchQuote',
-+                  'args': {'symbol': 'GOOG'},
-+                },
-+              },
-+            ],
-+          },
-+        },
-+      ];
-+
-+      // 1. Agent-side strict payload validation succeeds.
-+      MessageProcessor.forAgent(
-+        catalogs: [agentCatalog],
-+        validationConfig: ValidationConfig.strict,
-+      ).processMessages(outboundPayload);
-+
-+      // 2. Renderer processes payload, triggers callAgentFunction on the
-+      // binding, receives agentFunctionResponse, and updates the resolved node.
-+      rendererProcessor.processMessages(outboundPayload);
-+      final SurfaceModel<ComponentApi> surface = rendererProcessor.model
-+          .getSurface('main')!;
-+      final NodeResolver<ComponentApi> resolver = NodeResolver(surface);
-+      final ComponentNode rootNode = resolver.rootNode.value!;
-+      await Future<void>.delayed(const Duration(milliseconds: 20));
-+      final textBinding =
-+          rootNode.props.value['text']! as ResolvedBinding<Object?>;
-+      expect(textBinding.value, 'GOOG: \$175.00');
-+      resolver.dispose();
-+    });
-+  });
-+}
-```
-
----
-
-### Incident Patch 2: `744276b9` (2026-11-06)
-**Commit Message**: feat(python-agent): call renderer functions from the agent (#3939)
-
-* feat(python-agent): call renderer functions from the agent (#3535)
-
-Restore the agent's calls to renderer functions, split out of #3793-#3795
-during review, on top of RendererToAgentMessageProcessor:
-
-- a2ui.rpc.RendererFunctionCalls (with DEFAULT_RENDERER_CALL_TIMEOUT and
-  RendererFunctionResponseInput) builds callRendererFunction messages and
-  settles their futures. Its resolve method is the processor's
-  on_renderer_function_response callback.
-- Review fixes from #3793: an empty function name is rejected with
-  INVALID_FUNCTION_CALL; an empty surface_id counts as omitted; a malformed
-  rendererFunctionResponse whose functionCallId names a pending call fails
-  that call at once (UNKNOWN_ERROR) instead of leaving it to time out; the
-  timer test asserts timer.cancelled().
-- New is_pending(function_call_id), so a framework settles only responses to
-  its own calls and passes others (such as responses to calls a model wrote
-  through an inference format) to the model's turn, as the review asked.
-- a2ui-adk: a2ui_rpc_callback takes renderer_calls (catalogs becomes
-  optional), settles responses to pending calls t
-
-**File**: `conformance/README.md` (modified, +28/-1)
-```diff
-@@ -37,6 +37,7 @@ The suites that do not depend on an inference format sit directly under `agent/`
- - `agent/skill.yaml`: Generating skill documents and skill sets from a format and its catalogs, and checking that a monolithic skill's body equals the prompt snippet for the same catalogs (`monolithic_skill_equals_prompt_snippet`).
- - `agent/multi_catalog_formats.yaml`: Resolving components and function calls across active catalogs (omitting `createSurface.catalogId` when multiple catalogs are active, resolving un-annotated components and function calls by name when unique across active catalogs, and requiring an explicit `catalogId` override when ambiguous), across `direct_json` (and later `express`): compiling, decompiling (including omitting `catalogId` when name lookup is unambiguous), parsing a response, rendering a prompt snippet, and building a format. Component order inside a message carries no meaning, so a harness may compare the `components` of a compiled message by `id`.
- - `agent/agent_functions.yaml`: Agent functions (v1.0) and the agent's side of the messages a renderer sends. It covers declaring agent functions on the agent's copy of a catalog (including building one from the catalog's own declaration), answering `callAgentFunction` (the response values and error codes, schema defaults, the handler's context, and which catalog a call runs in), validating model output that calls agent functions, and how `RendererToAgentMessageProcessor` routes `action`, `error` and `rendererFunctionResponse` messages to its callbacks. See [Writing cases for the agent function suite](#writing-cases-for-the-agent-function-suite).
-+- `agent/renderer_function_calls.yaml`: The agent calling renderer functions with `callRendererFunction` (v1.0): the message it builds, settling calls with responses, ignoring unknown, late and duplicate responses, timeouts, disposal and the limit on pending calls. See [Writing cases for the agent function suite](#writing-cases-for-the-agent-function-suite).
- - `agent/streamed_answer.yaml`: Reading a streamed answer into a renderer's message processor, for an app that is both the agent and the renderer, and keeping the answer's text, surfaces and rejected blocks in the order the model wrote them. It runs on `direct_json`, the format that streams. The suite belongs to the optional `agent_renderer_app` feature, and only an SDK that implements it runs the suite.
- 
- A case names its format with `args.format`, an `InferenceFormatName`: `direct_json` (or `express`).
-@@ -177,7 +178,33 @@ The suite has four actions:
- 
- In all four actions, `expect_error` is an `AgentFunctionExpectError`: a required `category`, `CatalogError` or `ValidationError`, and an optional `message`. The harness checks the error's category, and matches `message` as a literal substring of the error's text, not as a regular expression. A harness fails a case whose `expect_error` has any other key, so that an unrelated exception can't pass it.
- 
--The TypeScript and Dart agent SDKs do not implement agent functions yet, so their harnesses skip every case of this suite with that reason.
-+`agent/renderer_function_calls.yaml` has one action:
-+
-+- `call_renderer_function` makes calls to renderer functions and settles them, in `steps`. Each step does one thing: `call` makes a call named by its `label` (with `catalogId`, `name`, and optionally `args`, `surfaceId`, `functionCallId` and `timeout_ms`; `args` may be any JSON value, so a case can check that a non-object is refused), `respond` hands over a `rendererFunctionResponse` for a labelled `call` or a literal `functionCallId`, `advance_ms` moves the clock, and `dispose` disposes the calls with an optional `reason`. `args` may set `default_timeout_ms` (otherwise the SDK's default of 30 seconds applies), `max_pending`, and `catalogs`, the agent's catalogs that each `call` is checked against. A case may have `expect_error` (`RendererCallsBuildError`: a required `category`, which is `CatalogError`, and an optional literal-substring `message`) instead of `steps`, when building the calls helper must fail. A harness that hands responses over through a `RendererToAgentMessageProcessor`, with `resolve` as `on_renderer_function_response`, also checks that a response is handled exactly when its call is pending: `resolve` declines unknown, late and duplicate responses.
-+
-+A `call_renderer_function` harness runs the calls on a fake clock that only `advance_ms` moves, so the cases never wait on real time and a timer fires exactly when the clock reaches it. After each step it lets pending asynchronous work run, then checks:
-+
-+- `expect_message`, on a `call` step: the `callRendererFunction` message without its `functionCallId`. Separately, the harness checks that every call in a case got a different, non-empty `functionCallId`.
-+- `expect_error`, on a `call` step (`RendererCallError`): the call is refused with that RPC error `code`, and, when `message` is set, a message containing it as a litera
-```
-
-**File**: `conformance/agent/renderer_function_calls.yaml` (added, +452/-0)
-```diff
-@@ -0,0 +1,452 @@
-+# Copyright 2024 Google LLC
-+#
-+# Licensed under the Apache License, Version 2.0 (the "License");
-+# you may not use this file except in compliance with the License.
-+# You may obtain a copy of the License at
-+#
-+#     https://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software
-+# distributed under the License is distributed on an "AS IS" BASIS,
-+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+# See the License for the specific language governing permissions and
-+# limitations under the License.
-+
-+# The agent's calls to renderer functions with `callRendererFunction` (v1.0):
-+# building the message, settling calls with the renderer's responses,
-+# timeouts, disposal and the limit on pending calls. Renderer calls run on a
-+# fake clock that only an `advance_ms` step moves, so no case waits on real
-+# time.
-+
-+# --- Calling renderer functions ---
-+
-+- name: test_call_renderer_function_builds_the_message_without_waiting
-+  description: >-
-+    A call returns its callRendererFunction message at once, with a generated functionCallId and the catalogId the message requires, and stays pending until the renderer answers.
-+  action: call_renderer_function
-+  steps:
-+    - call:
-+        label: a
-+        catalogId: conformance/agent_functions
-+        name: notify
-+        args: {message: Saved}
-+        surfaceId: s1
-+      expect_message:
-+        version: "1.0"
-+        callRendererFunction:
-+          surfaceId: s1
-+          callFunction:
-+            "@call": notify
-+            catalogId: conformance/agent_functions
-+            args: {message: Saved}
-+      expect_calls:
-+        a: pending
-+      expect_pending_count: 1
-+
-+- name: test_call_renderer_function_without_surface_or_args
-+  description: >-
-+    A call made without a surface leaves surfaceId out of the message, and one made without arguments sends empty args.
-+  action: call_renderer_function
-+  steps:
-+    - call:
-+        label: a
-+        catalogId: conformance/agent_functions
-+        name: now
-+      expect_message:
-+        version: "1.0"
-+        callRendererFunction:
-+          callFunction:
-+            "@call": now
-+            catalogId: conformance/agent_functions
-+            args: {}
-+      expect_calls:
-+        a: pending
-+
-+- name: test_call_renderer_function_with_an_empty_surface_id
-+  description: >-
-+    An empty surfaceId counts as no surface: it is left out of the message, which a renderer would otherwise reject.
-+  action: call_renderer_function
-+  steps:
-+    - call:
-+        label: a
-+        catalogId: conformance/agent_functions
-+        name: now
-+        surfaceId: ""
-+      expect_message:
-+        version: "1.0"
-+        callRendererFunction:
-+          callFunction:
-+            "@call": now
-+            catalogId: conformance/agent_functions
-+            args: {}
-+      expect_calls:
-+        a: pending
-+
-+- name: test_call_renderer_function_with_an_empty_name
-+  description: >-
-+    A call needs a function name: an empty one fails with INVALID_FUNCTION_CALL before anything is registered.
-+  action: call_renderer_function
-+  steps:
-+    - call: {label: a, catalogId: conformance/agent_functions, name: ""}
-+      expect_error: {code: INVALID_FUNCTION_CALL}
-+      expect_pending_count: 0
-+
-+- name: test_call_renderer_function_settled_by_its_response
-+  description: >-
-+    A rendererFunctionResponse settles the call whose functionCallId it copies with its value, and leaves the other calls pending.
-+  action: call_renderer_function
-+  steps:
-+    - call: {label: a, catalogId: conformance/agent_functions, name: getLocale}
-+    - call: {label: b, catalogId: conformance/agent_functions, name: getTimezone}
-+      expect_pending_count: 2
-+    - respond: {call: b, value: Europe/Paris}
-+      expect_calls:
-+        a: pending
-+        b: {value: Europe/Paris}
-+      expect_pending_count: 1
-+    - respond: {call: a, value: {language: fr, region: FR}}
-+      expect_calls:
-+        a: {value: {language: fr, region: FR}}
-+        b: {value: Europe/Paris}
-+      expect_pending_count: 0
-+
-+- name: test_call_renderer_function_settled_with_a_null_value
-+  description: A response whose value is null settles the call with null.
-+  action: call_renderer_function
-+  steps:
-+    - call: {label: a, catalogId: conformance/agent_functions, name: getSelection}
-+    - respond: {call: a, value: null}
-+      expect_calls:
-+        a: {value: null}
-+
-+- name: test_call_renderer_function_failed_by_an_error_response
-+  description: A response that carries an error fails the call with the renderer's code.
-+  action: call_renderer_function
-+  steps:
-+    - call: {label: a, catalogId: conformance/agent_functions, name: getLocation}
-+    - respond:
-+        call: a
-+        error: {code: PERMISSION_DENIED, message: "The user declined."}
-+      expect_calls:
-+        a: {error: {code: PERMISSION_DENIED, message: "The user declined."}}
-+      expect_pe
-```
-
-**File**: `conformance/conformance_harness_implementation_guide.md` (modified, +3/-1)
-```diff
-@@ -159,7 +159,7 @@ Implement the suites in stages so each layer is tested before higher-level compo
- | A4. Multi-catalog and session pipeline    | `agent/multi_catalog_formats.yaml`, `agent/request_processor.yaml`, `agent/streamed_answer.yaml`                                                                                       | Cross-catalog lookup, `InferenceFormatFactory`, `A2uiGenerator`, `A2uiRequestProcessor`, and `StreamedAnswer`                                |
- | A5. Specification round-trips             | `catalogs/basic/v1/examples/*.json` (and v0.9 examples if supported)                                                                                                                   | End-to-end `decompile` followed by `compile` across every published basic catalog example                                                    |
- | A6. Skills, macros, and scaling           | `agent/skill.yaml`, `agent/builder/builder.yaml`, `agent/macros/macros.yaml`, `agent/*/scaling.yaml`                                                                                   | Skill generation, typesafe fluent builders, macros, and linear-time parsing                                                                  |
--| A7. Agent functions                       | `agent/agent_functions.yaml`                                                                                                                                                           | Agent functions on a catalog, answering `callAgentFunction`, and routing renderer messages through `RendererToAgentMessageProcessor`         |
-+| A7. Agent functions                       | `agent/agent_functions.yaml`, `agent/renderer_function_calls.yaml`                                                                                                                     | Agent functions on a catalog, answering `callAgentFunction`, routing renderer messages, and calling renderer functions on a fake clock       |
- | F1. Framework adapter                     | `core/adapter_conformance.yaml`, `core/accessibility.yaml`                                                                                                                             | Rendered view trees, repeaters, two-way bindings, action and user-activation gating, validation state, accessibility, and unmount cleanup    |
- 
- Notice that `agent/express/` has no `response_streaming.yaml` file. Express parses whole buffered blocks and does not implement `openStream`.
-@@ -294,6 +294,8 @@ All four actions in `response_parser.yaml` run against `format.createParser()`:
- 
- `agent/agent_functions.yaml` (`declare_agent_functions`, `handle_agent_function`, `validate_payload` and `process_renderer_message`) is described in [Writing cases for the agent function suite](README.md#writing-cases-for-the-agent-function-suite). Turn each declared `behavior` into a handler in the harness (for `raises`, throw the SDK's RPC error with `code`, its validation error with `validation: true`, or an ordinary error otherwise), build a declaration with `from_api: true` from the loaded catalog's own entry for it (or, when the catalog has none, from the declaration's `returnType`, `args` and `description`), pass `requiresUserActivation` to an agent function built from `args`, and run every `callAgentFunction` through `RendererToAgentMessageProcessor`. Count each case's handler runs, and assert none ran when the case expects an `expect_error` or a reply with `error.code` `INVALID_FUNCTION_CALL` or `UNKNOWN_FUNCTION`. For `handle_agent_function`, `validate_payload` and `process_renderer_message`, build the catalogs (and the processor) inside the error check when the case has `expect_error` (building can fail). For `process_renderer_message`, register a recording callback for each entry in `args.callbacks`: a plain kind returns nothing (handled), and `{kind, declines: true}` returns false (declined). An SDK that does not implement agent functions yet registers every case as skipped with that reason.
- 
-+`agent/renderer_function_calls.yaml` (`call_renderer_function`) is described in the same section. Build each `args.catalogs` entry in code as a v1.0 catalog of schema-only functions (arguments `{type: object}`, return type `any`, `allowedCallers` and `requiresUserActivation` only when the entry sets them), and pass the list to the calls helper; a case with a top-level `expect_error` expects building the helper to fail. Pass a `call` step's `functionCallId` to `call` when the step sets it. In a statically typed SDK whose `call` can't take a non-object `args` (Dart), `test_call_renderer_function_with_args_that_are_not_an_object` passes by showing that such a value can't be passed (a type error), with nothing sent or pending. Run its cases on a fake clock: in Python, an event loop whose `time()` returns a counter that `advance_ms` steps add to; in JavaScript, fake timers. Only the Python agent harness runs the suite so far; the TypeScript and Dart agent harne
-```
-
-**File**: `conformance/conformance_schema.json` (modified, +212/-1)
-```diff
-@@ -38,7 +38,8 @@
-       {"$ref": "#/$defs/DeclareAgentFunctionsTest"},
-       {"$ref": "#/$defs/HandleAgentFunctionTest"},
-       {"$ref": "#/$defs/ValidatePayloadTest"},
--      {"$ref": "#/$defs/ProcessRendererMessageTest"}
-+      {"$ref": "#/$defs/ProcessRendererMessageTest"},
-+      {"$ref": "#/$defs/CallRendererFunctionTest"}
-     ]
-   },
-   "$defs": {
-@@ -2596,6 +2597,216 @@
-       "required": ["category"],
-       "additionalProperties": false
-     },
-+    "CallRendererFunctionTest": {
-+      "type": "object",
-+      "description": "Calling renderer functions from the agent with callRendererFunction, and settling the calls with the renderer's responses, on a fake clock that only `advance_ms` steps move.",
-+      "properties": {
-+        "name": {"type": "string"},
-+        "description": {"type": "string"},
-+        "action": {"const": "call_renderer_function"},
-+        "args": {
-+          "type": "object",
-+          "properties": {
-+            "default_timeout_ms": {
-+              "type": ["integer", "null"],
-+              "exclusiveMinimum": 0,
-+              "description": "How long a call waits for its response unless it sets its own timeout. Without it, the SDK's default, 30000. Null waits without a limit."
-+            },
-+            "max_pending": {
-+              "type": "integer",
-+              "minimum": 1,
-+              "description": "The most calls that may wait for a response at once."
-+            },
-+            "catalogs": {
-+              "type": "array",
-+              "description": "The agent's catalogs, which `call` checks each target against. Without them, calls aren't checked.",
-+              "items": {"$ref": "#/$defs/RendererCallCatalog"}
-+            }
-+          },
-+          "additionalProperties": false
-+        },
-+        "steps": {
-+          "type": "array",
-+          "items": {"$ref": "#/$defs/RendererCallStep"},
-+          "minItems": 1
-+        },
-+        "expect_error": {
-+          "$ref": "#/$defs/RendererCallsBuildError",
-+          "description": "Building the calls helper fails with this error, such as a CatalogError for two catalogs with one id. The case then has no `steps`."
-+        }
-+      },
-+      "required": ["name", "action"],
-+      "oneOf": [{"required": ["steps"]}, {"required": ["expect_error"]}],
-+      "additionalProperties": false
-+    },
-+    "RendererCallCatalog": {
-+      "type": "object",
-+      "description": "A v1.0 catalog the harness builds in code (not from a catalog document, so it isn't checked against the catalog schema): its id and its functions, by name. Each function takes any object as `args` and returns `any`.",
-+      "properties": {
-+        "catalogId": {"type": "string"},
-+        "functions": {
-+          "type": "object",
-+          "additionalProperties": {
-+            "type": "object",
-+            "properties": {
-+              "allowedCallers": {
-+                "enum": ["rendererOnly", "agentOnly", "rendererOrAgent"],
-+                "description": "Omitted means rendererOnly."
-+              },
-+              "requiresUserActivation": {"type": "boolean"}
-+            },
-+            "additionalProperties": false
-+          }
-+        }
-+      },
-+      "required": ["catalogId", "functions"],
-+      "additionalProperties": false
-+    },
-+    "RendererCallState": {
-+      "description": "The state of a call: still pending, settled with a value, or failed with an RPC error code. `error.message` is a substring of the failure's message.",
-+      "oneOf": [
-+        {"const": "pending"},
-+        {
-+          "type": "object",
-+          "properties": {"value": {}},
-+          "required": ["value"],
-+          "additionalProperties": false
-+        },
-+        {
-+          "type": "object",
-+          "properties": {
-+            "error": {
-+              "type": "object",
-+              "properties": {
-+                "code": {"type": "string"},
-+                "message": {"type": "string"}
-+              },
-+              "required": ["code"],
-+              "additionalProperties": false
-+            }
-+          },
-+          "required": ["error"],
-+          "additionalProperties": false
-+        }
-+      ]
-+    },
-+    "RendererCallsBuildError": {
-+      "type": "object",
-+      "description": "The error building the calls helper fails with: its category and, optionally, a literal substring of its message.",
-+      "properties": {
-+        "category": {"enum": ["CatalogError"]},
-+        "message": {
-+          "type": "string",
-+          "description": "A literal substring of the error's message, not a regular expression."
-+        }
-+      },
-+      "required": ["category"],
-+      "additionalProperties": false
-+    },
-+    "RendererCallError": {
-+      "type": "object",
-+      "description": "The RPC error a `call` step is refused with: its code and, optionally, a literal substring of its message.",
-+      "properties": {
-+        "code": {"type": "string"},
-+        "message": {
-+          "type
-```
-
-**File**: `dart/a2ui_agent/test/conformance/unsupported_suites_test.dart` (modified, +3/-0)
-```diff
-@@ -66,6 +66,9 @@ const Map<String, String> unsupportedAgentSuites = {
-   'agent/macros/macros.yaml':
-       'The composite macro suite targets the Python macro API, which '
-       'a2ui_agent for Dart does not implement.',
-+  'agent/renderer_function_calls.yaml':
-+      'a2ui_agent for Dart does not implement calling renderer functions '
-+      'yet.',
-   'agent/skill.yaml':
-       'a2ui_agent for Dart does not implement the skill generation API.',
- };
-```
-
-**File**: `python/a2ui_adk/CHANGELOG.md` (modified, +22/-0)
-```diff
-@@ -1,5 +1,27 @@
- ## Unreleased
- 
-+- `a2ui_rpc_callback` takes `renderer_calls`, a provider of the session's
-+  `RendererFunctionCalls` such as `A2uiRendererCallsStore.get`, and `catalogs`
-+  becomes optional (pass one or both). The callback processes each message
-+  with a `RendererToAgentMessageProcessor` whose
-+  `on_renderer_function_response` is `RendererFunctionCalls.resolve`, and
-+  answers the request without running the agent only when every message is
-+  handled. A response to a call the session didn't make, such as one the
-+  model wrote, is declined and goes to the agent. Responses that answer
-+  pending calls always settle them, even in a request that goes to the agent,
-+  and a malformed one fails the call it names. It needs the `a2a`
-+  extra. [#3535](https://github.com/a2ui-project/a2ui/issues/3535)
-+- Add `a2ui_rpc_interceptor`, an `A2aAgentExecutor` interceptor that ends a
-+  task `completed` when its request held only `callAgentFunction` and
-+  `rendererFunctionResponse` messages and ADK would end it `working` because
-+  there was nothing to send back. Other final states are left as they are. It
-+  needs the `a2a` extra.
-+  [#3535](https://github.com/a2ui-project/a2ui/issues/3535)
-+- Add `A2uiRendererCallsStore`, which keeps a `RendererFunctionCalls` for each
-+  session. `get` returns the session's instance, creating it on first use, and
-+  is the `renderer_calls` provider of `a2ui_rpc_callback`. `remove` disposes a
-+  session's instance, which fails its pending calls.
-+  [#3535](https://github.com/a2ui-project/a2ui/issues/3535)
- - Add `a2ui_rpc_callback`, which returns a `before_agent_callback` that
-   answers the renderer's A2UI v1.0 `callAgentFunction` messages without
-   running the agent. When the user content holds only such calls, it builds a
-```
-
-**File**: `python/a2ui_adk/README.md` (modified, +45/-1)
-```diff
-@@ -44,6 +44,10 @@ Available with the base install:
-   since ADK's session services save state as JSON and can't hold one. Its
-   `is_enabled` and `get` methods are the callbacks for the toolset,
-   `A2uiInstruction` and `A2uiEventConverter`.
-+- `A2uiRendererCallsStore` keeps each session's `RendererFunctionCalls` (from
-+  `a2ui.rpc`), which holds the agent's pending `callRendererFunction` calls.
-+  Its `get` method returns the session's instance, creating it on first use,
-+  and `remove` disposes it when the session ends.
- 
- Available with the `a2a` extra:
- 
-@@ -60,7 +64,18 @@ Available with the `a2a` extra:
-   catalogs, and returns the `agentFunctionResponse` replies as the agent's
-   response. For any other request, including the renderer's `action`, `error`
-   and `rendererFunctionResponse` messages, it returns None, so the agent runs.
--  With `A2aAgentExecutor`, the replies reach the client as A2UI parts.
-+  With `A2aAgentExecutor`, the replies reach the client as A2UI parts. With
-+  `renderer_calls`, its processor's `on_renderer_function_response` is the
-+  session's `RendererFunctionCalls.resolve`, which settles a response to a
-+  pending call and declines any other, such as one to a call the model wrote.
-+  The request is answered without the agent only when every message is
-+  handled. A request that goes to the agent still settles the pending calls
-+  its responses answer.
-+- `a2ui_rpc_interceptor` (also in `a2ui.adk.a2a`) returns an
-+  `A2aAgentExecutor` interceptor that ends a task `completed` when its request
-+  held only `callAgentFunction` and `rendererFunctionResponse` messages. ADK's
-+  executor would otherwise end a task with nothing to send back, such as one
-+  holding only `rendererFunctionResponse`, in the `working` state.
- - `exclude_a2ui_rpc_from_prompt` (also in `a2ui.adk.a2a`) is a
-   `before_model_callback` that removes the `callAgentFunction` and
-   `agentFunctionResponse` messages from the contents sent to the model. The
-@@ -110,6 +125,35 @@ can't answer, such as one without a `functionCallId` or with a `version` other
- than `"1.0"`, is logged and dropped. A request whose calls are all dropped gets a
- response with no parts, which `A2aAgentExecutor` ends in the `working` state.
- 
-+To settle the agent's calls to renderer functions, also pass the session's
-+`RendererFunctionCalls`, and add the interceptor to the executor so a task that
-+held only responses ends `completed`:
-+
-+```python
-+from a2ui.adk import A2uiEventConverter, A2uiRendererCallsStore, a2ui_rpc_interceptor
-+
-+renderer_calls = A2uiRendererCallsStore()
-+agent = LlmAgent(
-+    ...,
-+    before_agent_callback=a2ui_rpc_callback(
-+        catalogs=active_catalogs, renderer_calls=renderer_calls.get
-+    ),
-+)
-+config = A2aAgentExecutorConfig(
-+    event_converter=A2uiEventConverter(a2ui_processor=processors.get),
-+    execute_interceptors=[a2ui_rpc_interceptor()],
-+)
-+
-+# In a tool
-+message, result = renderer_calls.get(tool_context).call(
-+    catalog_id=CATALOG_ID, name="getLocation"
-+)
-+```
-+
-+The pending calls live in this process's memory, so a deployment whose
-+requests for one session may reach different replicas can't settle them this
-+way.
-+
- ADK stores the calls and their replies in the session's events like any other
- turn. `SendA2uiToClientToolset` removes them from the model's prompt; an agent
- without the toolset passes `before_model_callback=exclude_a2ui_rpc_from_prompt`.
-```
-
-**File**: `python/a2ui_adk/src/a2ui/adk/__init__.py` (modified, +13/-4)
-```diff
-@@ -14,10 +14,11 @@
- 
- """A2UI extension for the Agent Development Kit (ADK).
- 
--`SendA2uiToClientToolset`, `A2uiInstruction` and `A2uiProcessorStore` only
--need ADK. The ADK-to-A2A converters (`A2uiPartConverter`,
--`A2uiEventConverter`), the A2UI RPC helpers (`a2ui_rpc_callback`,
--`exclude_a2ui_rpc_from_prompt`), the `a2a` subpackage they live in, and the A2A subagent orchestration helpers
-+`SendA2uiToClientToolset`, `A2uiInstruction`, `A2uiProcessorStore` and
-+`A2uiRendererCallsStore` only need ADK. The ADK-to-A2A converters
-+(`A2uiPartConverter`, `A2uiEventConverter`), the A2UI RPC helpers
-+(`a2ui_rpc_callback`, `a2ui_rpc_interceptor`, `exclude_a2ui_rpc_from_prompt`),
-+the `a2a` subpackage they live in, and the A2A subagent orchestration helpers
- (`A2uiSubagentMap`, `SurfaceIdAlreadyExistsError`, the `orchestration`
- subpackage) need the `a2a` extra:
- 
-@@ -33,6 +34,7 @@
- 
- from .instruction import A2uiInstruction
- from .processor_store import A2uiProcessorStore
-+from .renderer_calls_store import A2uiRendererCallsStore
- from .send_a2ui_to_client_toolset import (
-     A2uiEnabledProvider,
-     A2uiProcessorProvider,
-@@ -47,7 +49,9 @@
-         A2uiPartConverter,
-         A2uiRpcCallback,
-         CatalogsProvider,
-+        RendererFunctionCallsProvider,
-         a2ui_rpc_callback,
-+        a2ui_rpc_interceptor,
-         exclude_a2ui_rpc_from_prompt,
-     )
-     from .orchestration import A2uiSubagentMap, SurfaceIdAlreadyExistsError
-@@ -62,7 +66,9 @@
-     "A2uiPartConverter": (".a2a", "A2uiPartConverter"),
-     "A2uiRpcCallback": (".a2a", "A2uiRpcCallback"),
-     "CatalogsProvider": (".a2a", "CatalogsProvider"),
-+    "RendererFunctionCallsProvider": (".a2a", "RendererFunctionCallsProvider"),
-     "a2ui_rpc_callback": (".a2a", "a2ui_rpc_callback"),
-+    "a2ui_rpc_interceptor": (".a2a", "a2ui_rpc_interceptor"),
-     "exclude_a2ui_rpc_from_prompt": (".a2a", "exclude_a2ui_rpc_from_prompt"),
-     "A2uiSubagentMap": (".orchestration", "A2uiSubagentMap"),
-     "SurfaceIdAlreadyExistsError": (
-@@ -114,13 +120,16 @@ def __getattr__(name: str) -> Any:
-     "A2uiPartConverter",
-     "A2uiProcessorProvider",
-     "A2uiProcessorStore",
-+    "A2uiRendererCallsStore",
-     "A2uiRpcCallback",
-     "A2uiSubagentMap",
-     "CatalogsProvider",
-+    "RendererFunctionCallsProvider",
-     "SendA2uiToClientToolset",
-     "SurfaceIdAlreadyExistsError",
-     "a2a",
-     "a2ui_rpc_callback",
-+    "a2ui_rpc_interceptor",
-     "exclude_a2ui_rpc_from_prompt",
-     "orchestration",
- ]
-```
-
----
-
-### Incident Patch 3: `bebabcf2` (2026-11-06)
-**Commit Message**: feat(typescript): agent functions and RendererToAgentMessageProcessor (#3862)
-
-* feat(typescript): implement Agent Function RPC helpers and conformance tests
-
-Signed-off-by: Nan Yu <[REDACTED_EMAIL]>
-
-* fix(typescript): tighten how agent functions join a catalog
-
-- AgentFunction.fromApi only binds a function the catalog declares;
-  copyWith rejects one wrapping a foreign declaration.
-- Agent functions are added with copyWith (or in functions), not
-  CatalogOptions.agentFunctions.
-- An AgentFunction built directly is always rendererOnly; fromApi keeps
-  rendererOnly or rendererOrAgent and rejects agentOnly.
-- Separate errors for a name repeated in agentFunctions and a name taken
-  by a catalog function.
-- Add Catalog.rendererFunctions.
-- Document that a handler may take (args) or (args, context).
-- Use a schema-only declaration in the fromApi tests.
-- CHANGELOG entry after the breaking changes, with the PR link.
-
-Signed-off-by: Nan Yu <[REDACTED_EMAIL]>
-
-* refactor(typescript): replace the agent RPC helpers with RendererToAgentMessageProcessor
-
-- Add RendererToAgentMessageProcessor and ProcessResult. It answers
-  callAgentFunction itself and passes action, error and
-  rendererFuncti
-
-**File**: `typescript/agents/a2ui_agent/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -3,6 +3,7 @@
- - **BREAKING CHANGE**: Prompt snippets (`PromptGenerator.generate()` and `promptSnippet`) follow one layout across formats and SDKs: the base rules, then the catalog instructions, then the examples under `### Examples:` followed by a blank line. `DirectJsonPromptGenerator` no longer overrides `generate()`, so its snippet loses the `## Workflow Description:` heading; add your own heading around the snippet if you want one. `DirectJsonPromptGenerator.generateBaseRules()` now returns the rules followed by a schema block with the protocol schemas (the agent-to-renderer schema and the common types schema), and `generateCatalogInstructions()` returns one schema block per catalog with only the catalog schema, so output that combines several catalogs' instructions holds the protocol schemas once ([#3562](https://github.com/a2ui-project/a2ui/issues/3562)). [#3567](https://github.com/a2ui-project/a2ui/pull/3567)
- - **BREAKING CHANGE**: (v1_0) `validatePayload` and `RendererState.apply` check each `callRendererFunction` against the catalogs instead of running it, and reject one the renderer would refuse: a surface that doesn't exist when the call arrives, a catalog that isn't active, a function the catalog doesn't declare, a `rendererOnly` function (the default) or one that requires user activation, arguments that don't match the function's schema, a nested call to an `agentOnly` function or one that requires user activation, a nested `@index` call (the arguments are resolved outside any list template), and a data binding whose `@path` isn't a string or that holds another field. They also reject an `agentOnly` function bound into a component. A state made by `RendererState.of` still hands an accepted call to the renderer's processor. Recommended migration: declare the functions an agent calls with `allowedCallers` set to `agentOnly` or `rendererOrAgent` in the catalog the call names ([#3534](https://github.com/a2ui-project/a2ui/issues/3534), [#4008](https://github.com/a2ui-project/a2ui/pull/4008)).
- - `ExpressPromptGenerator` teaches `Event(name, context?, userMessage=...)` in rule 8 for v1.0+ catalogs, while keeping the two-argument `Event(name, context)` rule for pre-v1.0 catalogs ([#3690](https://github.com/a2ui-project/a2ui/issues/3690), [#3867](https://github.com/a2ui-project/a2ui/pull/3867)).
-+- (v1_0) Add `RendererToAgentMessageProcessor`, which processes the messages a renderer sends an agent. `processMessage(message)` returns a `ProcessResult` of whether it handled the message and the `replies` to send: it answers `callAgentFunction` with the agent functions of its `catalogs`, and passes `action`, `error` and `rendererFunctionResponse` to `onAction`, `onError` and `onRendererFunctionResponse`, which may decline a message by returning `false`. Also re-exports the agent function API and the v1.0 renderer-to-agent message types from `@a2ui/web_core`. [#3536](https://github.com/a2ui-project/a2ui/issues/3536), [#3862](https://github.com/a2ui-project/a2ui/pull/3862)
- 
- ## 0.1.0
- 
-```
-
-**File**: `typescript/agents/a2ui_agent/README.md` (modified, +44/-0)
-```diff
-@@ -121,6 +121,50 @@ const v09Catalog = CatalogConfig.fromPath(
- );
- ```
- 
-+## Agent functions
-+
-+From v1.0, a catalog can declare functions that run on the agent: a renderer that doesn't implement a function sends `callAgentFunction` and waits for the agent's `agentFunctionResponse`. Add agent functions to your copy of a catalog with `copyWith`. `AgentFunction.fromApi` binds a handler to a function the catalog already declares, and `new AgentFunction(...)` adds a new one, with its arguments as a Zod schema (which types the handler) or a JSON Schema object. A v1.0 catalog checks that the parameter names are UAX #31 identifiers when it gets the function. A handler takes `(args)` or `(args, context)`, where `context` has the catalog, surface and call IDs. `withHandler` returns a copy bound to another handler, such as a test double.
-+
-+```ts
-+import {AgentFunction} from '@a2ui/agent';
-+import {z} from 'zod';
-+
-+const catalog = loaded.copyWith({
-+  agentFunctions: [
-+    AgentFunction.fromApi<{id: string}>(loaded.functions.get('lookupAccount')!, args =>
-+      findAccount(args.id),
-+    ),
-+    new AgentFunction({
-+      name: 'fetchFxRate',
-+      returnType: 'number',
-+      schema: z.object({base: z.string()}),
-+      // `base` is a string, and the handler must return a number.
-+      handler: async ({base}) => fetchRate(base),
-+    }),
-+  ],
-+});
-+```
-+
-+`RendererToAgentMessageProcessor` takes each message the renderer sends and returns whether it handled it and the messages to send back. It answers `callAgentFunction` itself, and passes `action`, `error` and `rendererFunctionResponse` messages to their callback, after checking them against the v1.0 schema. A message whose callback isn't set, or whose callback returns `false` to decline it, comes back with `handled: false`, so the app can pass it on to the model.
-+
-+```ts
-+const messages = new RendererToAgentMessageProcessor({
-+  catalogs: [catalog],
-+  agentFunctionTimeoutMs: 10_000,
-+  onError: message => log.warn(message.error),
-+  // Handle the button that saves locally; let the model answer the others.
-+  onAction: message => (message.action.name === 'save' ? save(message) : false),
-+});
-+
-+for (const fromRenderer of request.messages) {
-+  const {handled, replies} = await messages.processMessage(fromRenderer);
-+  for (const reply of replies) send(reply);
-+  if (!handled) runModelTurn(fromRenderer);
-+}
-+```
-+
-+The processor handles one message per call, so the app decides whether to process a request's messages one after another or concurrently, and what to do when one of them fails. A message whose `version` isn't `'1.0'` is an `A2uiValidationError`. The processor keeps no state between messages, so build one per agent, or one per request from the catalogs the request uses. Two catalogs with the same id are an `A2uiCatalogError`.
-+
- ## Development
- 
- ```sh
-```
-
-**File**: `typescript/agents/a2ui_agent/src/errors.ts` (modified, +2/-0)
-```diff
-@@ -26,6 +26,8 @@ export {
-   A2uiStateError,
-   A2uiIntegrityError,
-   A2uiRecursionError,
-+  A2uiRpcError,
-+  RpcErrorCode,
- } from './internal/web-core.js';
- 
- /**
-```
-
-**File**: `typescript/agents/a2ui_agent/src/index.ts` (modified, +34/-4)
-```diff
-@@ -17,15 +17,35 @@
- // Phase 0: Foundations
- export {type ProtocolVersion} from './types.js';
- 
--// The v1.0 agent-to-renderer protocol message. Re-exported because it appears in public
--// signatures -- notably the `examples` parameter of `A2uiGenerator` -- so callers must be
--// able to name it.
--export type {AgentToRendererMessage} from './internal/web-core.js';
-+// The v1.0 agent-to-renderer and renderer-to-agent protocol messages. Re-exported because
-+// they appear in public signatures -- notably `A2uiGenerator` and
-+// `RendererToAgentMessageProcessor`.
-+export type {
-+  ActionMessage,
-+  AgentFunctionResponseMessage,
-+  AgentToRendererMessage,
-+  CallAgentFunctionMessage,
-+  ErrorMessage,
-+  RendererFunctionResponseMessage,
-+  RendererToAgentMessage,
-+} from './internal/web-core.js';
- 
- // The renderer capabilities a request is negotiated against. Re-exported because
- // `A2uiGenerator.createProcessor` and `resolveCatalogs` take it.
- export type {RendererCapabilities} from './internal/web-core.js';
- 
-+export {
-+  AgentFunction,
-+  type AgentFunctionContext,
-+  type AgentFunctionHandler,
-+  type AgentFunctionInit,
-+  Catalog,
-+  type CatalogApi,
-+  type CatalogInterface,
-+  type CopyWithCatalogOptions,
-+  isAgentFunction,
-+} from './internal/web-core.js';
-+
- export {
-   A2uiError,
-   A2uiValidationError,
-@@ -34,6 +54,8 @@ export {
-   A2uiStateError,
-   A2uiIntegrityError,
-   A2uiRecursionError,
-+  A2uiRpcError,
-+  RpcErrorCode,
-   ParseError,
-   A2uiCompilationError,
-   A2uiCompilationParseError,
-@@ -161,3 +183,11 @@ export {
-   SkillGenerator,
-   SkillSet,
- } from './skill/index.js';
-+
-+// Renderer-to-agent messages
-+export {
-+  type ProcessResult,
-+  type RendererMessageCallback,
-+  RendererToAgentMessageProcessor,
-+  type RendererToAgentMessageProcessorOptions,
-+} from './rpc/renderer-to-agent-message-processor.js';
-```
-
-**File**: `typescript/agents/a2ui_agent/src/internal/web-core.ts` (modified, +25/-2)
-```diff
-@@ -23,11 +23,15 @@
-  */
- 
- // ./catalog
--export {Catalog} from '@a2ui/web_core/catalog';
-+export {AgentFunction, Catalog, isAgentFunction} from '@a2ui/web_core/catalog';
- export type {
-+  AgentFunctionContext,
-+  AgentFunctionHandler,
-+  AgentFunctionInit,
-   CatalogApi,
-   CatalogInterface,
-   ComponentApi,
-+  CopyWithCatalogOptions,
-   FunctionApi,
-   FunctionImplementation,
- } from '@a2ui/web_core/catalog';
-@@ -53,18 +57,35 @@ export {
-   DeleteSurfaceMessageSchema as V10DeleteSurfaceMessageSchema,
-   CallRendererFunctionMessageSchema as V10CallRendererFunctionMessageSchema,
-   AgentFunctionResponseMessageSchema as V10AgentFunctionResponseMessageSchema,
-+  RendererFunctionResponseMessageSchema as V10RendererFunctionResponseMessageSchema,
-+  ActionMessageSchema as V10ActionMessageSchema,
-+  ErrorMessageSchema as V10ErrorMessageSchema,
-   AgentToRendererMessageSchema,
-   RendererToAgentMessageSchema,
-   Schemas as V10Schemas,
-   V10RendererCapabilitiesSchema,
-   V10_STANDARD_DEFS,
- } from '@a2ui/web_core/v1_0';
- import type {
-+  ActionMessage,
-+  AgentFunctionResponseMessage,
-   AgentToRendererMessage,
-+  CallAgentFunctionMessage,
-+  ErrorMessage,
-+  RendererFunctionResponseMessage,
-   RendererToAgentMessage,
-   V10RendererCapabilities,
- } from '@a2ui/web_core/v1_0';
--export type {AgentToRendererMessage, RendererToAgentMessage, V10RendererCapabilities};
-+export type {
-+  ActionMessage,
-+  AgentFunctionResponseMessage,
-+  AgentToRendererMessage,
-+  CallAgentFunctionMessage,
-+  ErrorMessage,
-+  RendererFunctionResponseMessage,
-+  RendererToAgentMessage,
-+  V10RendererCapabilities,
-+};
- 
- /**
-  * Version-neutral alias for renderer capabilities across protocol versions.
-@@ -109,6 +130,8 @@ export {
-   A2uiStateError,
-   A2uiIntegrityError,
-   A2uiRecursionError,
-+  A2uiRpcError,
-+  RpcErrorCode,
- } from '@a2ui/web_core/errors';
- 
- // ./adapters
-```
-
-**File**: `typescript/agents/a2ui_agent/src/rpc/agent-function-registry.ts` (added, +380/-0)
-```diff
-@@ -0,0 +1,380 @@
-+/*
-+ * Copyright 2024 Google LLC
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *      https://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+import {
-+  A2uiCatalogError,
-+  A2uiRpcError,
-+  A2uiValidationError,
-+  AgentFunction,
-+  type AgentFunctionContext,
-+  type AgentFunctionResponseMessage,
-+  type CatalogInterface,
-+  type ComponentApi,
-+  type FunctionApi,
-+  PayloadValidator,
-+  RpcErrorCode,
-+  STRICT_VALIDATION,
-+} from '../internal/web-core.js';
-+
-+const ALLOWED_TOP_LEVEL_KEYS = new Set(['version', 'callAgentFunction']);
-+const ALLOWED_BODY_KEYS = new Set(['surfaceId', 'functionCallId', 'callFunction']);
-+const ALLOWED_CALL_FUNCTION_KEYS = new Set(['@call', 'catalogId', 'args']);
-+/**
-+ * Options for an {@link AgentFunctionRegistry}.
-+ */
-+export interface AgentFunctionRegistryOptions {
-+  /**
-+   * How long a handler may run, in milliseconds, before the call is answered
-+   * with an `EXECUTION_ERROR`. Must be greater than 0. No timeout when
-+   * omitted.
-+   */
-+  readonly timeoutMs?: number;
-+}
-+
-+interface ParsedCallEnvelope {
-+  readonly surfaceId: string;
-+  readonly functionCallId: string;
-+  readonly name: string;
-+  readonly catalogId?: string;
-+  readonly args?: Record<string, unknown>;
-+}
-+
-+/**
-+ * Indexes the agent functions of catalogs and answers `callAgentFunction`
-+ * messages with them. Internal to `RendererToAgentMessageProcessor`.
-+ *
-+ * A call that fails after its `functionCallId` is known produces an
-+ * `agentFunctionResponse` with `error` rather than throwing, so the renderer's
-+ * pending `callAgentFunction` promise settles cleanly instead of hanging until
-+ * its timeout. A message without a usable `functionCallId` cannot be answered
-+ * and throws {@link A2uiValidationError}.
-+ */
-+export class AgentFunctionRegistry {
-+  private readonly _catalogs = new Map<string, CatalogInterface<ComponentApi, FunctionApi>>();
-+  private readonly _functions = new Map<string, Map<string, AgentFunction>>();
-+  private readonly _timeoutMs?: number;
-+
-+  /**
-+   * Indexes the `agentFunctions` of each catalog by `(catalog.id, name)`.
-+   *
-+   * @param catalogs Catalogs whose `agentFunctions` should be registered.
-+   * @param options Optional handler timeout.
-+   * @throws {RangeError} If `timeoutMs <= 0`.
-+   * @throws {A2uiCatalogError} If two catalogs have the same id.
-+   */
-+  constructor(
-+    catalogs: Iterable<CatalogInterface<ComponentApi, FunctionApi>>,
-+    options?: AgentFunctionRegistryOptions,
-+  ) {
-+    if (options?.timeoutMs !== undefined) {
-+      if (
-+        typeof options.timeoutMs !== 'number' ||
-+        !Number.isFinite(options.timeoutMs) ||
-+        options.timeoutMs <= 0
-+      ) {
-+        throw new RangeError('The agent function timeout must be greater than 0.');
-+      }
-+      this._timeoutMs = options.timeoutMs;
-+    }
-+
-+    for (const catalog of catalogs) {
-+      if (this._catalogs.has(catalog.id)) {
-+        throw new A2uiCatalogError(`Two catalogs have the id '${catalog.id}'.`);
-+      }
-+      this._catalogs.set(catalog.id, catalog);
-+      if (catalog.agentFunctions.size > 0) {
-+        const byName = new Map<string, AgentFunction>();
-+        for (const [name, fn] of catalog.agentFunctions.entries()) {
-+          byName.set(name, fn);
-+        }
-+        this._functions.set(catalog.id, byName);
-+      }
-+    }
-+  }
-+
-+  /**
-+   * Validates, routes, and executes a `callAgentFunction` message, returning
-+   * its `agentFunctionResponse` envelope.
-+   *
-+   * @param message Inbound `callAgentFunction` message.
-+   * @returns The outbound `agentFunctionResponse` message.
-+   * @throws {A2uiValidationError} If the message lacks a usable `functionCallId`.
-+   */
-+  async handle(message: unknown): Promise<AgentFunctionResponseMessage> {
-+    const parsed = parseCallEnvelope(message);
-+    if (parsed.errorResponse !== undefined) {
-+      return parsed.errorResponse;
-+    }
-+
-+    const {surfaceId, functionCallId, name, catalogId, args: rawArgs} = parsed.envelope;
-+
-+    let resolvedCatalogId: string;
-+    if (catalogId === undefined) {
-+      const matchingCatalogIds: string[] = [];
-+      for (const [cid, fnMap] of this._functions.entries()) {
-+        if (fnMap.has(name)) {
-+          matchingCatalogIds.push(cid);
-+        }
-+      }
-+      if (matchingCatalogIds.length > 1) {
-+        return createErrorResponse(
-+          functionCallId,
-+          RpcErrorCode.INVALID_FUNCTION_CALL,
-+          `The call to '${name}' has no catalogId, and several catalogs have an agent
-```
-
-**File**: `typescript/agents/a2ui_agent/src/rpc/renderer-to-agent-message-processor.ts` (added, +211/-0)
-```diff
-@@ -0,0 +1,211 @@
-+/*
-+ * Copyright 2024 Google LLC
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *      https://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+import type {z} from 'zod';
-+
-+import {
-+  A2uiValidationError,
-+  type ActionMessage,
-+  type AgentToRendererMessage,
-+  type CatalogInterface,
-+  type ComponentApi,
-+  type ErrorMessage,
-+  type FunctionApi,
-+  type RendererFunctionResponseMessage,
-+  V10ActionMessageSchema,
-+  V10ErrorMessageSchema,
-+  V10RendererFunctionResponseMessageSchema,
-+} from '../internal/web-core.js';
-+import {AgentFunctionRegistry} from './agent-function-registry.js';
-+
-+const MESSAGE_KEYS = ['action', 'callAgentFunction', 'error', 'rendererFunctionResponse'] as const;
-+
-+/**
-+ * What {@link RendererToAgentMessageProcessor.processMessage} did with a
-+ * message.
-+ */
-+export interface ProcessResult {
-+  /**
-+   * Whether the processor handled the message: always for `callAgentFunction`,
-+   * and for `action`, `error` and `rendererFunctionResponse` when their
-+   * callback is set. An unhandled message is left for the caller, such as a
-+   * framework that passes it on to the model's turn.
-+   */
-+  readonly handled: boolean;
-+  /**
-+   * The messages to send back to the renderer: exactly one
-+   * `agentFunctionResponse` for a `callAgentFunction`, otherwise none.
-+   */
-+  readonly replies: AgentToRendererMessage[];
-+}
-+
-+/**
-+ * Options for a {@link RendererToAgentMessageProcessor}.
-+ */
-+export interface RendererToAgentMessageProcessorOptions {
-+  /** The catalogs whose `agentFunctions` answer `callAgentFunction` messages. */
-+  readonly catalogs: Iterable<CatalogInterface<ComponentApi, FunctionApi>>;
-+  /**
-+   * How long an agent function may run, in milliseconds, before its call is
-+   * answered with an `EXECUTION_ERROR`. No timeout when omitted.
-+   */
-+  readonly agentFunctionTimeoutMs?: number;
-+  /**
-+   * Receives each `action` message, validated against the v1.0 schema.
-+   * See {@link RendererMessageCallback} for declining one.
-+   */
-+  readonly onAction?: RendererMessageCallback<ActionMessage>;
-+  /**
-+   * Receives each `error` message, validated against the v1.0 schema.
-+   * See {@link RendererMessageCallback} for declining one.
-+   */
-+  readonly onError?: RendererMessageCallback<ErrorMessage>;
-+  /**
-+   * Receives each `rendererFunctionResponse` message, validated against the
-+   * v1.0 schema. See {@link RendererMessageCallback} for declining one.
-+   */
-+  readonly onRendererFunctionResponse?: RendererMessageCallback<RendererFunctionResponseMessage>;
-+}
-+
-+/**
-+ * A callback for one kind of renderer message. It handles the message by
-+ * returning nothing or `true`, or declines it by returning `false` (directly
-+ * or through a `Promise`), so the message comes back with `handled: false`,
-+ * as if the callback weren't set: for example, to let a conversational action
-+ * reach the model while handling the others locally.
-+ */
-+export type RendererMessageCallback<T> = (message: T) => boolean | void | Promise<boolean | void>;
-+
-+/**
-+ * Processes the messages a renderer sends an agent (`RendererToAgentMessage`),
-+ * the agent-side counterpart of web_core's `MessageProcessor`.
-+ *
-+ * - `callAgentFunction` runs the agent function of the catalogs and replies
-+ *   with its `agentFunctionResponse`. A call that fails after its
-+ *   `functionCallId` is known (an empty `surfaceId`, an unknown function, bad
-+ *   arguments, a handler error, the timeout) is answered with an `error`
-+ *   rather than thrown, so the renderer's pending call settles.
-+ * - `action`, `error` and `rendererFunctionResponse` go to their callback,
-+ *   when it is set, which may decline the message. Without one the message is
-+ *   not handled, and nothing is validated beyond its `version`.
-+ *
-+ * The processor keeps no state across messages, so build one per agent, or
-+ * per request from the active catalogs. It processes one message at a time:
-+ * the caller decides whether to process several concurrently, and how to
-+ * handle one that fails.
-+ */
-+export class RendererToAgentMessageProcessor {
-+  private readonly _registry: AgentFunctionRegistry;
-+  private readonly _onAction?: RendererMessageCallback<ActionMessage>;
-+  private readonly _onError?: RendererMessageCallback<ErrorMessage>;
-+  private readonly _onRendererFunctionResponse?: RendererMessageCallback<RendererFunctionResponseMessage>;
-+
-+  /**
-+   * Initializes a new `RendererToAgentMessageProcessor`.
-+   *
-+   * @param options The catalogs, the agent func
-```
-
-**File**: `typescript/agents/a2ui_agent/tests/conformance/agent-functions.test.ts` (modified, +428/-9)
-```diff
-@@ -14,18 +14,421 @@
-  * limitations under the License.
-  */
- 
-+import fs from 'node:fs';
-+
-+import {type FunctionApi} from '@a2ui/web_core';
- import {expect, test} from 'vitest';
- 
--import {classify, loadCases} from './loader.js';
--import {conformancePath, describeSuite} from './suite-helpers.js';
-+import {
-+  A2uiRpcError,
-+  A2uiValidationError,
-+  AgentFunction,
-+  type AgentFunctionContext,
-+  type AgentFunctionHandler,
-+  type AgentFunctionResponseMessage,
-+  Catalog,
-+  type CatalogApi,
-+  RendererToAgentMessageProcessor,
-+  type RendererToAgentMessageProcessorOptions,
-+  validatePayload,
-+} from '../../src/index.js';
-+import {classify, loadCases, type LoadedCase} from './loader.js';
-+import {conformancePath, describeSuite, errorClassFor} from './suite-helpers.js';
-+
-+const KNOWN_FAILURES = new Map<string, string>();
-+
-+interface BehaviorSpec {
-+  returns?: unknown;
-+  returns_args?: boolean;
-+  returns_context?: boolean;
-+  raises?: {
-+    code?: string;
-+    validation?: true;
-+    message: string;
-+  };
-+}
-+
-+interface AgentFunctionSpec {
-+  name?: string;
-+  from_api?: boolean;
-+  returnType?: string;
-+  args?: Record<string, unknown>;
-+  description?: string;
-+  requiresUserActivation?: boolean;
-+  behavior?: BehaviorSpec;
-+}
-+
-+interface CatalogWithAgentFunctionsSpec {
-+  catalog: string | Record<string, unknown>;
-+  agent_functions?: Record<string, AgentFunctionSpec>;
-+}
-+
-+type CallbackKind = 'action' | 'error' | 'rendererFunctionResponse';
-+
-+/** Counts the calls to the handlers of a case's agent functions. */
-+interface HandlerCalls {
-+  count: number;
-+}
-+
-+/** Builds the handler `behavior` describes, counting its calls in `calls`. */
-+function buildCountingHandler(calls: HandlerCalls, behavior?: BehaviorSpec): AgentFunctionHandler {
-+  const handler = buildHandler(behavior);
-+  return (args, context) => {
-+    calls.count++;
-+    return handler(args, context);
-+  };
-+}
-+
-+function buildHandler(behavior?: BehaviorSpec): AgentFunctionHandler {
-+  if (!behavior) {
-+    return () => null;
-+  }
-+  if (behavior.raises) {
-+    const {code, validation, message} = behavior.raises;
-+    return () => {
-+      if (code) {
-+        throw new A2uiRpcError(message, code);
-+      }
-+      if (validation) {
-+        throw new A2uiValidationError(message);
-+      }
-+      throw new Error(message);
-+    };
-+  }
-+  if (behavior.returns_args) {
-+    return (args: Record<string, unknown>) => args;
-+  }
-+  if (behavior.returns_context) {
-+    return (_args: Record<string, unknown>, context: AgentFunctionContext) => ({
-+      catalogId: context.catalogId,
-+      surfaceId: context.surfaceId,
-+      functionCallId: context.functionCallId,
-+    });
-+  }
-+  if (Object.hasOwn(behavior, 'returns')) {
-+    const retVal = behavior.returns;
-+    return () => structuredClone(retVal);
-+  }
-+  return () => null;
-+}
-+
-+function buildCatalogWithAgentFunctions(
-+  spec: CatalogWithAgentFunctionsSpec,
-+  calls: HandlerCalls,
-+): CatalogApi {
-+  const base =
-+    typeof spec.catalog === 'string'
-+      ? Catalog.fromJson(
-+          JSON.parse(fs.readFileSync(conformancePath(spec.catalog), 'utf-8')) as Record<
-+            string,
-+            unknown
-+          >,
++@solver
++def _outer_system_prompt() -> Solver:
++    """Injects the outer agent prompt plus any domain system_prompt."""
++
++    async def solve(state: TaskState, generate: Generate) -> TaskState:  # pylint: disable=unused-argument
++        base = (
++            "You are a helpful assistant. When the user's request warrants a"
++            " user interface, delegate to the `a2ui_specialist` tool. When"
++            " plain text is sufficient and no UI is appropriate, reply directly"
++            " in plain text without calling `a2ui_specialist`."
 +        )
-+      : Catalog.fromJson(spec.catalog);
++        domain = str(state.metadata.get("system_prompt") or "").strip()
++        full = f"## Domain Instructions\n{domain}\n\n{base}" if domain else base
++        state.messages.insert(0, ChatMessageSystem(content=full))
++        return state
 +
-+  const agentFunctions: AgentFunction[] = [];
-+  for (const [key, fnSpec] of Object.entries(spec.agent_functions ?? {})) {
-+    const name = fnSpec.name ?? key;
-+    const handler = buildCountingHandler(calls, fnSpec.behavior);
-+    if (fnSpec.from_api) {
-+      // The catalog's own declaration, or else a foreign one built from the
-+      // case's signature, which the catalog must refuse.
-+      let declaration: FunctionApi | undefined = base.functions.get(name);
-+      if (declaration === undefined) {
-+        const signature = new AgentFunction<Record<string, unknown>, string>({
-+          name,
-+          returnType: fnSpec.returnType ?? 'any',
-+          schema: fnSpec.args,
-+          description: fnSpec.description,
-+          requiresUserActivation: fnSpec.requiresUserActivation,
-+          handler,
-+        });
-+        declaration = {
-+          name,
-+          returnType: signature.returnType,
-+          schema: signature.schema,
-+          description: signature.description,
-+          requiresUserActivation: signature.requiresUserActivation,
-+        };
-+      }
-+      agentFunctions.push(AgentFunction.fromApi(declaration, handler));
-+    } else {
-+      if (fnSpec.returnType === undefined || fnSpec.args === undefined) {
-+        throw new Error(
-+          `Direct AgentFunctionDeclaration '${name}' must specify args and returnType.`,
-+        );
-+      }
-+      agentFunctions.push(
-+        new AgentFunction<Record<string, unknown>, string>({
-+          name,
-+          returnType: fnSpec.returnType,
-+          schema: fnSpec.args,
-+          description: fnSpec.description,
-+          requiresUserActivation: fnSpec.requiresUserActivation,
-+          handler,
-+        }),
-+      );
-+    }
-+  }
-+  r
++    return solve
++
++
+ def subagent_tool_strategy(
+     version: str | None = None,
+     subagent_format: str = "direct_json",
+     max_validation_retries: int = 0,
+ ) -> list[Solver]:
+-    """Returns the solver chain for the 'subagent_tool' evaluation strategy.
+-
+-    Args:
+-        version: The protocol version the specialist targets. None uses each
+-            sample's `version` metadata, then `0.9.1`.
+-        subagent_format: The inference format the specialist writes in,
+-            `direct_json` or `express`.
+-        max_validation_retries: How many times a rejected specialist answer is
+-            sent back with the validation error before the tool gives up.
+-
+-    Returns:
+-        The list of solvers for the `subagent_tool` strategy.
+-    """
++    """Returns the solver chain for the 'subagent_tool' evaluation strategy."""
+     validate_format(subagent_format)
+     return [
+-        system_message(
+-            "You are a helpful assistant. To fulfill UI requests, you MUST"
+-            " delegate to the `a2ui_specialist` tool."
+-        ),
++        _outer_system_prompt(),
+         push_metadata_to_store(),
+         use_tools([
+             a2ui_specialist(
+```
+
+**File**: `eval/bin/import_trace.py` (modified, +107/-16)
+```diff
+@@ -36,8 +36,8 @@
+ final user turn that precedes the golden assistant A2UI payload (the last
+ assistant message holding an `<a2ui-json>` or `<a2ui>` block), secrets and
+ personal data are redacted, and Stage 2 `assertions` are derived from the
+-golden payload when it is Direct JSON. The entry is checked against
+-`datasets/dataset_schema.json` and appended to the output YAML.
++golden payload when it is Direct JSON or compilable Express. The entry is
++checked against `datasets/dataset_schema.json` and appended to the output YAML.
+ 
+ Output files must live under `eval/datasets/`, whose `.gitattributes` encrypts
+ every YAML file through transcrypt. The tool refuses to write a YAML file
+@@ -432,16 +432,48 @@ def _parse_json_lines(block: str) -> list[dict[str, Any]] | None:
+     return items or None
+ 
+ 
+-def derive_assertions(payload: list[dict[str, Any]]) -> dict[str, list[str]]:
+-    """Builds Stage 2 assertions from a golden Direct JSON payload."""
++def derive_assertions(
++    payload: list[dict[str, Any]],
++    *,
++    strict_components: bool = False,
++    sanitize: bool = True,
++) -> dict[str, Any]:
++    """Builds Stage 2 assertions from a golden A2UI payload.
++
++    By default emits format-agnostic semantic assertions (`requires_action`,
++    plus up to 5 non-trivial `required_data_values`). Pass
++    `strict_components=True` to derive strict widget/path/action assertions.
++    """
+     facts = collect_payload_facts(payload)
+-    assertions: dict[str, list[str]] = {}
+-    if facts.component_types:
+-        assertions["required_components"] = sorted(facts.component_types)
+-    if facts.bound_paths:
+-        assertions["required_bindings"] = sorted(facts.bound_paths)
++    assertions: dict[str, Any] = {}
++    if strict_components:
++        if facts.component_types:
++            assertions["required_components"] = sorted(facts.component_types)
++        if facts.bound_paths:
++            assertions["required_bindings"] = sorted(facts.bound_paths)
++        if facts.action_names:
++            assertions["required_actions"] = sorted(facts.action_names)
++        return assertions
++
+     if facts.action_names:
+-        assertions["required_actions"] = sorted(facts.action_names)
++        assertions["requires_action"] = True
++    seen: set[str] = set()
++    values: list[str] = []
++    for raw in facts.data_values:
++        cleaned = " ".join(str(raw).split()).strip()
++        if cleaned.lower() in {"true", "false"}:
++            continue
++        if sanitize:
++            sanitized = sanitize_text(cleaned)
++            if sanitized != cleaned:
++                continue
++        if len(cleaned) >= 3 and cleaned.lower() not in seen:
++            seen.add(cleaned.lower())
++            values.append(cleaned)
++        if len(values) >= 5:
++            break
++    if values:
++        assertions["required_data_values"] = values
+     return assertions
+ 
+ 
+@@ -484,6 +516,9 @@ def build_entry(
+     description: str | None,
+     tags: list[str],
+     sanitize: bool = True,
++    split: str | None = None,
++    cuj_category: str | None = None,
++    strict_components: bool = False,
+ ) -> dict[str, Any]:
+     """Turns a normalised conversation into a schema-shaped dataset entry."""
+     system_prompt, conversation = split_system_prompt(messages)
+@@ -500,27 +535,61 @@ def build_entry(
+         "description": description,
+         "catalog": catalog,
+     }
++    if split:
++        entry["split"] = split
++    if cuj_category:
++        entry["cuj_category"] = cuj_category
+     if system_prompt:
+         entry["system_prompt"] = system_prompt
+     entry["messages"] = kept
+     entry["target"] = description
+     if tags:
+         entry["tags"] = tags
+-    assertions = _golden_assertions(conversation, golden_index)
++    assertions = _golden_assertions(
++        conversation,
++        golden_index,
++        catalog=catalog,
++        strict_components=strict_components,
++        sanitize=sanitize,
++    )
+     if assertions:
+         entry["assertions"] = assertions
+     return entry
+ 
+ 
+ def _golden_assertions(
+-    conversation: list[dict[str, Any]], golden_index: int | None
+-) -> dict[str, list[str]]:
+-    """Derives assertions from the golden message, or returns an empty dict."""
++    conversation: list[dict[str, Any]],
++    golden_index: int | None,
++    *,
++    catalog: str = DEFAULT_CATALOG,
++    strict_components: bool = False,
++    sanitize: bool = True,
++) -> dict[str, Any]:
++    """Derives assertions from a Direct JSON or Express golden message."""
+     if golden_index is None:
+         return {}
+-    block = extract_a2ui_block(conversation[golden_index].get("content") or "")
++    content = conversation[golden_index].get("content") or ""
++    block = extract_a2ui_block(content)
+     payload = parse_payload(block) if block else None
+-    return derive_assertions(payload) if payload else {}
++    if payload is None and block:
++        try:
++            from a2ui_eval.dataset import interpolate_version
++            from a2ui_eval.runner i
+```
+
+**File**: `eval/datasets/defaults.py` (modified, +2/-0)
+```diff
+@@ -27,6 +27,7 @@
+ 3. Among the 'updateComponents' messages in the output, there MUST be one root component with id: 'root'.
+ 4. Ensure all component children are referenced by ID, NOT nested inline as objects.
+ 5. Always wrap every A2UI JSON block in both the literal opening <a2ui-json> tag and closing </a2ui-json> tag. Do NOT wrap the tags in backticks or replace the opening <a2ui-json> tag with a markdown code fence (such as ```json).
++6. Only emit an A2UI block when the user's request warrants a user interface. For plain-text questions or requests where no UI is appropriate, reply in plain text without A2UI tags.
+ """
+ 
+ FORMAT_AGNOSTIC_ROLE_DESCRIPTION = (
+@@ -39,4 +40,5 @@
+ 1. Construct the user interface on surfaceId 'main'.
+ 2. If components are defined, ensure there is one root component with id: 'root'.
+ 3. Always wrap every A2UI block in both the literal opening <a2ui> tag and closing </a2ui> tag. Do NOT wrap the tags in backticks or replace the opening <a2ui> tag with a markdown code fence (such as ```a2ui).
++4. Only emit an A2UI block when the user's request warrants a user interface. For plain-text questions or requests where no UI is appropriate, reply in plain text without A2UI tags.
+ """
+```
+
+**File**: `eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/compare_results.py` (modified, +12/-7)
+```diff
+@@ -306,18 +306,23 @@ def extract_metrics(
+         val_schema = None
+         val_quality = None
+         if isinstance(s_scores, dict):
+-            a2ui_sc = s_scores.get("a2ui_scorer")
+-            if isinstance(a2ui_sc, dict):
+-                val_schema = a2ui_sc.get("value")
+-            qa_sc = s_scores.get("measured_model_graded_qa")
++            s1_sc = s_scores.get("stage1_schema_scorer") or s_scores.get("a2ui_scorer")
++            if isinstance(s1_sc, dict):
++                val_schema = s1_sc.get("value")
++            qa_sc = s_scores.get("stage3_rubric_judge") or s_scores.get(
++                "measured_model_graded_qa"
++            )
+             if isinstance(qa_sc, dict):
+                 val_quality = qa_sc.get("value")
+         elif isinstance(s_scores, list):
+             for sc in s_scores:
+                 if isinstance(sc, dict):
+-                    if sc.get("name") == "a2ui_scorer":
++                    if sc.get("name") in ("stage1_schema_scorer", "a2ui_scorer"):
+                         val_schema = sc.get("value")
+-                    elif sc.get("name") == "measured_model_graded_qa":
++                    elif sc.get("name") in (
++                        "stage3_rubric_judge",
++                        "measured_model_graded_qa",
++                    ):
+                         val_quality = sc.get("value")
+ 
+         if val_schema is not None:
+@@ -326,7 +331,7 @@ def extract_metrics(
+                 schema_passes += 1
+         if val_quality is not None:
+             total_quality += 1
+-            if val_quality == "C":
++            if val_quality in ("C", 1.0):
+                 quality_passes += 1
+ 
+     schema_acc = (schema_passes / total_schema) if total_schema > 0 else None
+```
+
+**File**: `eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/optimize_format.py` (modified, +41/-12)
+```diff
+@@ -322,6 +322,14 @@ def main(argv: list[str] | None = None) -> None:
+         default=0.0,
+         help="Generation temperature for evaluation model",
+     )
++    parser.add_argument(
++        "--dataset",
++        type=str,
++        default=None,
++        help=(
++            "Dataset name to evaluate (defaults to cuj_v1_0 if present, else core_v1_0)"
++        ),
++    )
+     args = parser.parse_args(argv)
+ 
+     if args.compile:
+@@ -376,9 +384,21 @@ def main(argv: list[str] | None = None) -> None:
+     # 1. Run Pytest unit tests
+     pytest_results = run_unit_tests()
+ 
+-    # 2. Setup prompts filter (small-scale by default, unless --full is provided)
++    # 2. Setup dataset & prompts filter (locked to --split dev to prevent leakage)
++    datasets_dir = os.path.join(eval_root, "datasets")
++    default_dataset = (
++        "cuj_v1_0"
++        if os.path.exists(os.path.join(datasets_dir, "cuj_v1_0.yaml"))
++        else "core_v1_0"
++    )
++    selected_dataset = args.dataset or default_dataset
+     selected_prompts = args.prompt
+-    if not args.full and not args.sanity and not selected_prompts:
++    if (
++        not args.full
++        and not args.sanity
++        and not selected_prompts
++        and selected_dataset == "core_v1_0"
++    ):
+         selected_prompts = [
+             "dogBreedGenerator",
+             "loginForm",
+@@ -407,6 +427,8 @@ def main(argv: list[str] | None = None) -> None:
+         thinking_budget=args.thinking_budget,
+         epochs=args.epochs,
+         temperature=args.temperature,
++        split="dev",
++        dataset=selected_dataset,
+     )
+ 
+     if not eval_success:
+@@ -440,23 +462,30 @@ def main(argv: list[str] | None = None) -> None:
+             algo_passed = False
+             quality_passed = False
+             if isinstance(s_scores, dict):
++                s1_obj = s_scores.get("stage1_schema_scorer") or s_scores.get(
++                    "a2ui_scorer"
++                )
+                 algo_passed = (
+-                    s_scores.get("a2ui_scorer", {}).get("value") == 1.0
+-                    if isinstance(s_scores.get("a2ui_scorer"), dict)
+-                    else False
++                    s1_obj.get("value") == 1.0 if isinstance(s1_obj, dict) else False
++                )
++                s3_obj = s_scores.get("stage3_rubric_judge") or s_scores.get(
++                    "measured_model_graded_qa"
+                 )
+                 quality_passed = (
+-                    s_scores.get("measured_model_graded_qa", {}).get("value") == "C"
+-                    if isinstance(s_scores.get("measured_model_graded_qa"), dict)
++                    s3_obj.get("value") in ("C", 1.0)
++                    if isinstance(s3_obj, dict)
+                     else False
+                 )
+             elif isinstance(s_scores, list):
+                 for sc in s_scores:
+                     if isinstance(sc, dict):
+-                        if sc.get("name") == "a2ui_scorer":
++                        if sc.get("name") in ("stage1_schema_scorer", "a2ui_scorer"):
+                             algo_passed = sc.get("value") == 1.0
+-                        elif sc.get("name") == "measured_model_graded_qa":
+-                            quality_passed = sc.get("value") == "C"
++                        elif sc.get("name") in (
++                            "stage3_rubric_judge",
++                            "measured_model_graded_qa",
++                        ):
++                            quality_passed = sc.get("value") in ("C", 1.0)
+ 
+             s_dur = None
+             s_reas = None
+@@ -507,7 +536,7 @@ def main(argv: list[str] | None = None) -> None:
+             "thinking_budget": args.thinking_budget,
+             "temperature": args.temperature,
+             "model": args.model,
+-            "dataset": "core_v1_0",
++            "dataset": selected_dataset,
+             "epochs": epochs_val,
+             "run_name": budget_name,
+         }
+@@ -516,7 +545,7 @@ def main(argv: list[str] | None = None) -> None:
+             "model": args.model,
+             "thinking_budget": args.thinking_budget,
+             "temperature": args.temperature,
+-            "dataset": "core_v1_0",
++            "dataset": selected_dataset,
+             "epochs": epochs_val,
+             "run_config": run_config,
+             "metrics": {
+```
+
+---
+
+### Incident Patch 2: `2c16570a` (2026-12-08)
+**Commit Message**: fix(deps): pin sharp to ^0.35.4 via resolutions (GHSA-rgj7-g3m4-5g8c) (#4640)
+
+## Summary
+
+Pin `sharp` to `^0.35.4` in root `package.json` `resolutions` to resolve
+security advisory GHSA-rgj7-g3m4-5g8c in `miniflare`'s transitive
+dependency.
+
+## Changes
+
+- Added `"sharp": "^0.35.4"` to `resolutions` in `package.json`.
+- Regenerated `yarn.lock`, collapsing `miniflare@4.20260611.0`'s nested
+`sharp@0.34.5` onto the hoisted `sharp@0.35.4` already resolved for
+`next@16.3.6`.
+
+**File**: `package.json` (modified, +2/-1)
+```diff
+@@ -91,6 +91,7 @@
+     "ip-address": "10.1.1",
+     "@anthropic-ai/sdk": "0.91.1",
+     "postcss": "8.5.10",
+-    "fast-xml-parser": "5.7.0"
++    "fast-xml-parser": "5.7.0",
++    "sharp": "0.35.4"
+   }
+ }
+```
+
+**File**: `yarn.lock` (modified, +2/-315)
+```diff
+@@ -3173,15 +3173,6 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@emnapi/runtime@npm:^1.7.0":
+-  version: 1.9.1
+-  resolution: "@emnapi/runtime@npm:1.9.1"
+-  dependencies:
+-    tslib: "npm:^2.4.0"
+-  checksum: 10c0/750edca117e0363ab2de10622f8ee60e57d8690c2f29c49704813da5cd627c641798d7f3cb0d953c62fdc71688e02e333ddbf2c1204f38b47e3e40657332a6f5
+-  languageName: node
+-  linkType: hard
+-
+ "@emnapi/wasi-threads@npm:1.2.1":
+   version: 1.2.1
+   resolution: "@emnapi/wasi-threads@npm:1.2.1"
+@@ -3944,25 +3935,13 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@img/colour@npm:^1.0.0, @img/colour@npm:^1.1.0":
++"@img/colour@npm:^1.1.0":
+   version: 1.1.0
+   resolution: "@img/colour@npm:1.1.0"
+   checksum: 10c0/2ebea2c0bbaee73b99badcefa04e1e71d83f36e5369337d3121dca841f4569533c4e2faddda6d62dd247f0d5cca143711f9446c59bcce81e427ba433a7a94a17
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-darwin-arm64@npm:0.34.5":
+-  version: 0.34.5
+-  resolution: "@img/sharp-darwin-arm64@npm:0.34.5"
+-  dependencies:
+-    "@img/sharp-libvips-darwin-arm64": "npm:1.2.4"
+-  dependenciesMeta:
+-    "@img/sharp-libvips-darwin-arm64":
+-      optional: true
+-  conditions: os=darwin & cpu=arm64
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-darwin-arm64@npm:0.35.4":
+   version: 0.35.4
+   resolution: "@img/sharp-darwin-arm64@npm:0.35.4"
+@@ -3975,18 +3954,6 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-darwin-x64@npm:0.34.5":
+-  version: 0.34.5
+-  resolution: "@img/sharp-darwin-x64@npm:0.34.5"
+-  dependencies:
+-    "@img/sharp-libvips-darwin-x64": "npm:1.2.4"
+-  dependenciesMeta:
+-    "@img/sharp-libvips-darwin-x64":
+-      optional: true
+-  conditions: os=darwin & cpu=x64
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-darwin-x64@npm:0.35.4":
+   version: 0.35.4
+   resolution: "@img/sharp-darwin-x64@npm:0.35.4"
+@@ -4008,158 +3975,76 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-darwin-arm64@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-darwin-arm64@npm:1.2.4"
+-  conditions: os=darwin & cpu=arm64
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-darwin-arm64@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-darwin-arm64@npm:1.3.3"
+   conditions: os=darwin & cpu=arm64
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-darwin-x64@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-darwin-x64@npm:1.2.4"
+-  conditions: os=darwin & cpu=x64
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-darwin-x64@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-darwin-x64@npm:1.3.3"
+   conditions: os=darwin & cpu=x64
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-linux-arm64@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-linux-arm64@npm:1.2.4"
+-  conditions: os=linux & cpu=arm64 & libc=glibc
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-linux-arm64@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-linux-arm64@npm:1.3.3"
+   conditions: os=linux & cpu=arm64 & libc=glibc
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-linux-arm@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-linux-arm@npm:1.2.4"
+-  conditions: os=linux & cpu=arm & libc=glibc
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-linux-arm@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-linux-arm@npm:1.3.3"
+   conditions: os=linux & cpu=arm & libc=glibc
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-linux-ppc64@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-linux-ppc64@npm:1.2.4"
+-  conditions: os=linux & cpu=ppc64 & libc=glibc
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-linux-ppc64@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-linux-ppc64@npm:1.3.3"
+   conditions: os=linux & cpu=ppc64 & libc=glibc
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-linux-riscv64@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-linux-riscv64@npm:1.2.4"
+-  conditions: os=linux & cpu=riscv64 & libc=glibc
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-linux-riscv64@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-linux-riscv64@npm:1.3.3"
+   conditions: os=linux & cpu=riscv64 & libc=glibc
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-linux-s390x@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-linux-s390x@npm:1.2.4"
+-  conditions: os=linux & cpu=s390x & libc=glibc
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-linux-s390x@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-linux-s390x@npm:1.3.3"
+   conditions: os=linux & cpu=s390x & libc=glibc
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-linux-x64@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-linux-x64@npm:1.2.4"
+-  conditions: os=li
+```
+
+---
+
+### Incident Patch 3: `88501d72` (2026-12-07)
+**Commit Message**: docs(spec): add A2UI MCP extension specification v1.0 (#4574)
+
+## Summary
+
+Formalizes the [A2UI over MCP
+guide](https://a2ui.org/guides/a2ui-over-mcp/) into a single-file
+normative v1.0 transport extension specification at
+`specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md`,
+mirroring the A2A extension layout
+(`specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md`)
+and aligned with [MCP
+`2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28),
+[MCP Apps
+(`SEP-1865`)](https://modelcontextprotocol.io/extensions/apps/overview),
+and `@a2ui/catalog-mcp`.
+
+**Live Preview**: https://a2ui.org/pr-preview/pr-4574/
+
+**Modified pages:**
+
+-
+https://a2ui.org/pr-preview/pr-4574/specification/v1.0-mcp-extension-specification/
+- https://a2ui.org/pr-preview/pr-4574/specification/v1.0-a2ui/
+- https://a2ui.org/pr-preview/pr-4574/guides/a2ui-over-mcp/
+
+## Changes
+
+-
+**`specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md`**:
+- **Architecture, roles, and coexistence:** Defines MCP Server
+(tool/resource producer or remote agent), MCP Host/Client (orchestrator
+/ conversational agent), and A2UI Renderer responsibilities, and
+clarifies 
+
+**File**: `docs/site/SITE_OUTLINE.md` (modified, +2/-0)
+```diff
+@@ -77,6 +77,7 @@ All cross-page links must target these exact Starlight routes (with `docs/site/s
+ | **Specification** | `<ver>` SDKs Specification                     | **P1**   | `content/docs/specification/<ver>-sdks.md`                                | `/specification/<ver>-sdks/`                               |
+ | **Specification** | `<ver>` JSON Schemas Explorer                  | **P1**   | `content/docs/specification/<ver>-schemas.mdx`                            | `/specification/<ver>/schemas/`                            |
+ | **Specification** | `<ver>` A2A Extension                          | **P1**   | `content/docs/specification/<ver>-a2ui-extension-specification.md`        | `/specification/<ver>-a2ui-extension-specification/`       |
++| **Specification** | v1.0 MCP Extension                             | **P1**   | `content/docs/specification/v1.0-mcp-extension-specification.md`          | `/specification/v1.0-mcp-extension-specification/`         |
+ | **Specification** | `<ver>` Evolution Guide                        | **P1**   | `content/docs/specification/<ver>-evolution-guide.md`                     | `/specification/<ver>-evolution-guide/`                    |
+ | **Specification** | `<ver>` Basic Catalog Guide                    | **P1**   | `content/docs/specification/<ver>-basic-catalog-implementation-guide.mdx` | `/specification/<ver>-basic-catalog-implementation-guide/` |
+ 
+@@ -427,6 +428,7 @@ Single-source specification markdown files directly from `specification/` and `c
+     - `v1.0 SDKs Specification`: [`specification/v1_0/docs/sdks_spec.md`](../../specification/v1_0/docs/sdks_spec.md)
+     - `v1.0 JSON Schemas Explorer`: `/specification/v1.0/schemas/`
+     - `v1.0 A2A Extension`: [`specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md`](../../specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md)
++    - `v1.0 MCP Extension`: [`specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md`](../../specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md)
+     - `v1.0 Evolution Guide`: [`specification/v1_0/docs/evolution_guide.md`](../../specification/v1_0/docs/evolution_guide.md)
+     - `v1.0 Basic Catalog Guide`: [`catalogs/basic/v1/basic_catalog_implementation_guide.md`](../../catalogs/basic/v1/basic_catalog_implementation_guide.md)
+ - **v0.9.1** _(note briefly that v0.9.1 supersedes v0.9)_
+```
+
+**File**: `docs/site/astro.config.mjs` (modified, +4/-0)
+```diff
+@@ -324,6 +324,10 @@ export default defineConfig({
+                   label: 'A2A Extension',
+                   slug: 'specification/v1.0-a2ui-extension-specification',
+                 },
++                {
++                  label: 'MCP Extension',
++                  slug: 'specification/v1.0-mcp-extension-specification',
++                },
+                 {
+                   label: 'Evolution Guide',
+                   slug: 'specification/v1.0-evolution-guide',
+```
+
+**File**: `docs/site/llms.txt` (modified, +1/-0)
+```diff
+@@ -63,6 +63,7 @@ Parallel Markdown editions of documentation pages are available by appending `.m
+ - [v1.0 JSON Schemas](https://a2ui.org/specification/v1.0/schemas/) ([Raw catalog.json](https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json))
+ - [v1.0 Basic Catalog Implementation Guide](https://a2ui.org/specification/v1.0-basic-catalog-implementation-guide/) ([Markdown](https://a2ui.org/specification/v1.0-basic-catalog-implementation-guide.md))
+ - [v1.0 A2A Extension Specification](https://a2ui.org/specification/v1.0-a2ui-extension-specification/) ([Markdown](https://a2ui.org/specification/v1.0-a2ui-extension-specification.md))
++- [v1.0 MCP Extension Specification](https://a2ui.org/specification/v1.0-mcp-extension-specification/) ([Markdown](https://a2ui.org/specification/v1.0-mcp-extension-specification.md))
+ - [v1.0 Evolution Guide](https://a2ui.org/specification/v1.0-evolution-guide/) ([Markdown](https://a2ui.org/specification/v1.0-evolution-guide.md))
+ 
+ ## Ecosystem & Optional
+```
+
+**File**: `docs/site/src/content/docs/guides/a2ui-over-mcp.mdx` (modified, +48/-9)
+```diff
+@@ -16,7 +16,10 @@ Instead of repeating the component tree on every tool invocation, the server sen
+   configure `@a2ui/catalog-mcp` and invoke MCP tools from Lit, React, or Angular surfaces, see [Call
+   MCP Tools from A2UI](../mcp-catalog/). If your MCP server ships a sandboxed HTML widget (`ui://`,
+   `text/html;profile=mcp-app`) rather than A2UI JSON messages, see [Embed MCP Apps in A2UI
+-  Surfaces](../mcp-apps-in-a2ui/).
++  Surfaces](../mcp-apps-in-a2ui/). For the normative v1.0 wire specification, see the [MCP Extension
++  Specification](../../specification/v1.0-mcp-extension-specification/) (note: the runnable examples
++  below use `_meta.ui.resourceUri` for compatibility with current `@a2ui/catalog-mcp` releases,
++  while the v1.0 specification standardizes the vendor-prefixed `_meta["org.a2ui/ui"]` key).
+ </Aside>
+ 
+ <video
+@@ -704,11 +707,11 @@ ui_resource = types.EmbeddedResource(
+   </TabItem>
+ </Tabs>
+ 
+-| `audience` value | Behavior                                                                   |
+-| ---------------- | -------------------------------------------------------------------------- |
+-| _(omitted)_      | Visible to both the user's renderer and the LLM.                           |
+-| `["user"]`       | Rendered for the user and excluded from the LLM context window.            |
+-| `["assistant"]`  | Passed to the LLM for follow-up reasoning without rendering on the client. |
++| `audience` value | Advisory host behavior                                                                                           |
++| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
++| _(omitted)_      | Visible to both the user's renderer and the LLM.                                                                 |
++| `["user"]`       | Rendered for the user; LLM-orchestrating hosts should exclude the raw JSON from the model context window (hint). |
++| `["assistant"]`  | Intended for LLM follow-up reasoning; host-level A2UI bridges should skip rendering on the client.               |
+ 
+ ---
+ 
+@@ -933,7 +936,7 @@ When clicked, the renderer resolves `/dates/start` and `/dates/end` against the
+ }
+ ```
+ 
+-Declare all five parameters in the server's `a2ui_action` tool schema so schema-validating MCP SDKs do not strip `surfaceId`, `sourceComponentId`, or `timestamp`:
++Declare all five required parameters (plus optional `userMessage` and `metadata`) in the server's `a2ui_action` tool schema so schema-validating MCP SDKs do not strip fields, and mark `visibility: ['app']` so hosts keep it hidden from language models:
+ 
+ <Tabs syncKey="sdk-lang">
+   <TabItem label="TypeScript">
+@@ -952,6 +955,12 @@ server.registerTool(
+       sourceComponentId: z.string(),
+       timestamp: z.string(),
+       context: z.record(z.string(), z.unknown()),
++      userMessage: z.string().optional(),
++      metadata: z.record(z.string(), z.unknown()).optional(),
++    },
++    _meta: {
++      'org.a2ui/ui': {visibility: ['app']},
++      ui: {visibility: ['app']},
+     },
+   },
+   async ({name, surfaceId, context}) => {
+@@ -974,8 +983,38 @@ server.registerTool(
+   <TabItem label="Python">
+ 
+ ```python
+-# In @app.list_tools(), declare name, surfaceId, sourceComponentId, timestamp,
+-# and context in the "a2ui_action" inputSchema, then handle it in @app.call_tool():
++# In @app.list_tools(), declare the tool with every action field and keep it
++# hidden from language models:
++types.Tool(
++    name="a2ui_action",
++    title="A2UI Action",
++    description="Handles user actions emitted by A2UI surfaces.",
++    inputSchema={
++        "type": "object",
++        "properties": {
++            "name": {"type": "string"},
++            "surfaceId": {"type": "string"},
++            "sourceComponentId": {"type": "string"},
++            "timestamp": {"type": "string"},
++            "context": {"type": "object"},
++            "userMessage": {"type": "string"},
++            "metadata": {"type": "object"},
++        },
++        "required": [
++            "name",
++            "surfaceId",
++            "sourceComponentId",
++            "timestamp",
++            "context",
++        ],
++    },
++    _meta={
++        "org.a2ui/ui": {"visibility": ["app"]},
++        "ui": {"visibility": ["app"]},
++    },
++)
++
++# Then handle it in @app.call_tool():
+ if name == "a2ui_action":
+     action_name = arguments["name"]
+     surface_id = arguments["surfaceId"]
+```
+
+**File**: `docs/site/src/content/docs/specification/v1.0-mcp-extension-specification.md` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++---
++title: v1.0 MCP Extension
++slug: specification/v1.0-mcp-extension-specification
++description: A2UI v1.0 extension specification for the Model Context Protocol (MCP).
++---
++
++--8<-- "specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md"
+```
+
+**File**: `docs/site/src/lib/spec-schemas.mjs` (modified, +2/-0)
+```diff
+@@ -53,6 +53,8 @@ export const SPEC_DOC_ROUTES = {
+   'specification/v1_0/docs/a2ui_protocol.md': 'specification/v1.0-a2ui',
+   'specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md':
+     'specification/v1.0-a2ui-extension-specification',
++  'specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md':
++    'specification/v1.0-mcp-extension-specification',
+   'specification/v1_0/docs/evolution_guide.md': 'specification/v1.0-evolution-guide',
+   'catalogs/basic/v1/basic_catalog_implementation_guide.md':
+     'specification/v1.0-basic-catalog-implementation-guide',
+```
+
+**File**: `specification/v1_0/README.md` (modified, +1/-0)
+```diff
+@@ -19,3 +19,4 @@ These documents describe the pure, transport-agnostic A2UI protocol:
+ For integrations using specific communication channels, A2UI defines transport-specific extensions:
+ 
+ - [A2A (Agent-to-Agent) extension](extensions/a2a/docs/a2ui_extension_specification.md): The specification mapping A2UI envelopes into A2A messages, including Agent Card metadata and two-way data model synchronization.
++- [MCP (Model Context Protocol) extension](extensions/mcp/docs/a2ui_extension_specification.md): The specification mapping A2UI layout templates (`a2ui://`), per-call tool updates, capability negotiation, and renderer events over MCP.
+```
+
+**File**: `specification/v1_0/docs/a2ui_protocol.md` (modified, +3/-3)
+```diff
+@@ -90,7 +90,7 @@ To support A2UI, a transport layer must fulfill the following contract:
+ 2.  **Message framing**: The transport must clearly delimit individual JSON envelope messages (e.g., using newlines in JSONL, WebSocket frames, or SSE events).
+ 3.  **Metadata support**: The transport must provide a mechanism to associate metadata with messages. This is critical for:
+     - **Data model synchronization**: The `sendDataModel` feature requires the renderer to send the current data model state as metadata alongside user actions.
+-    - **Capabilities exchange**: Renderer capabilities (supported catalogs, custom components) and Agent capabilities are exchanged via metadata or transport-specific handshakes (like Agent Cards in A2A or initialization in MCP).
++    - **Capabilities exchange**: Renderer capabilities (supported catalogs, custom components) and Agent capabilities are exchanged via metadata or transport-specific mechanisms (like Agent Cards in A2A, or `server/discover`, per-request `_meta`, and session initialization in MCP).
+ 4.  **Bidirectional capability (optional)**: While the rendering stream is unidirectional (Agent -> Renderer), interactive applications require a return channel for `action` messages (Renderer -> Agent).
+ 
+ ### Transport bindings
+@@ -107,7 +107,7 @@ The **[A2A Extension](../extensions/a2a/docs/a2ui_extension_specification.md)**
+ 
+ #### MCP (Model Context Protocol) binding
+ 
+-**[MCP](https://modelcontextprotocol.io/docs/getting-started/intro)** is a standard protocol for exposing data and tools to LLMs. A2UI can be carried over MCP tool calls, tool outputs, or resource subscriptions, allowing agents to dynamically render rich user interfaces for renderer-side applications.
++The **[MCP Extension](../extensions/mcp/docs/a2ui_extension_specification.md)** maps A2UI over the **[Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28)**. It standardizes `a2ui://` layout template resources, `_meta["org.a2ui/ui"]` (and legacy `_meta.ui`) tool-to-resource linkage, per-call `updateDataModel` tool results, capability negotiation, and bidirectional action, function, and error forwarding.
+ 
+ #### Other transports
+ 
+@@ -1627,7 +1627,7 @@ An agent advertises its capabilities using the [`agent_capabilities.json`] schem
+ 
+ The `a2uiRendererCapabilities` object in transport metadata follows the [`renderer_capabilities.json`] schema to describe the renderer's capabilities.
+ 
+-Capabilities carried per message are scoped to that message's turn, and omitting them withdraws A2UI for that turn; capabilities carried at session setup are scoped to the session. Each transport binding states which applies (see [Capability scoping](../extensions/a2a/docs/a2ui_extension_specification.md#capability-scoping) for the A2A rule).
++Capabilities carried per message are scoped to that message's turn, and omitting them withdraws A2UI for that turn except where the transport binding defines a fixed-template fallback; capabilities carried at session setup are scoped to the session. Each transport binding states which applies (see [A2A capability scoping](../extensions/a2a/docs/a2ui_extension_specification.md#capability-scoping) and [MCP capability resolution and fallback](../extensions/mcp/docs/a2ui_extension_specification.md#server-capability-resolution-order-and-fallback)).
+ 
+ **Properties:**
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4068** (2026-11-09): docs(site): add global Google Analytics integration (@abdallahshaban557)
-- **PR #4067** (2026-11-09): docs(site): reorganize Macros, Inference Formats, and Ecosystem sections (@jacobsimionato)
-- **PR #4066** (2026-11-09): docs(site): add Jetpack Compose and Kotlin SDK samples across a2ui.org (#4002) (@jacobsimionato)
-- **PR #4062** (2026-11-09): docs(skills): update public-documentation authoring skill (@jacobsimionato)
-- **PR #4061** (2026-11-09): Rename migration skill to follow convention. (@polina-c)
-- **PR #4060** (2026-11-08): docs(site): interactive Gen UI spectrum, brand showcase, and Showcase/Get Help pages (@abdallahshaban557)
+- **PR #4685** (closed): docs(site): document cross-SDK Agent SDK extensibility (@gspencergoog)
+- **PR #4661** (2026-12-08): release(python): a2ui-core 0.9.0, a2ui-agent-sdk 0.14.0, a2ui-agent-experimental 0.1.0 (@gspencergoog)
+- **PR #4652** (2026-12-08): fix(ci): improve api_surface for stacked PRs, TS worktrees, and Python (@jacobsimionato)
+- **PR #4650** (closed): feat(eval): add one-shot status, failure taxonomy, mutated catalog, and follow-up CUJs (@gspencergoog)
+- **PR #4648** (2026-12-08): feat(eval): add tiered CI, judge calibration CLI, and retire legacy v1 (@gspencergoog)
+- **PR #4647** (2026-12-08): feat(eval): add protocol_v1_0, cuj_v1_0, and mutated-catalog datasets (@gspencergoog)
 
 ---
 
@@ -3983,38 +3007,38 @@ Signed-off-by: Nan Yu <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dart): agent functions and RendererToAgentMessageProcessor (#3861)
+## X. eval): add expect_no_ui solvers, dev-split lock, and trace import
 
 **RULE**:
-When implementing operations in `dart/a2ui_agent/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `eval/a2ui_eval/dataset.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1d040854`: dart): agent functions and RendererToAgentMessageProcessor (#3861). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aae84c77`: eval): add expect_no_ui solvers, dev-split lock, and trace import. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `dart/a2ui_agent/CHANGELOG.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `eval/a2ui_eval/dataset.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- (v1_0) Added `RendererToAgentMessageProcessor`, whose `processMessage` takes
-  one v1.0 message a renderer sent and returns a `ProcessResult` (`handled`,
-  `replies`). It answers `callAgentFunction` with the catalogs' agent
-  functions, and passes `action`, `error` and `rendererFunctionResponse` to the
-  `onAction`, `onError` and `onRendererFunctionResponse` callbacks, which may
-  return `false` to decline a message. The library re-exports the agent
-  function and renderer-to-agent message types from `a2ui_core`
-  ([#3536](https://github.com/a2ui-project/a2ui/issues/3536), [#3861](https://github.com/a2ui-project/a2ui/pull/3861)).
+def interpolate_version(path: str, version: str | None) -> str:
+_interpolate_version = interpolate_version
+
+
+            "path": interpolate_version(raw["path"], version),
+                interpolate_version(e, version) for e in raw.get("examples") or []
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// Anti-pattern to NEVER write (induced failure mode):
-// Defect-prone omission of boundary validation
+// Induced defect failure mode:
+def _interpolate_version(path: str, version: str | None) -> str:
+            "path": _interpolate_version(raw["path"], version),
+                _interpolate_version(e, version) for e in raw.get("examples") or []
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1d040854` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aae84c77` are properly handled with clean fallback behavior.
 
 
 ## 4. Empirical Verification & Quality Gate

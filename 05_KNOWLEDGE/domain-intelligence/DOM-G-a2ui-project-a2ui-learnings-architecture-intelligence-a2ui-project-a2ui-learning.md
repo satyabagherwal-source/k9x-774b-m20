@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T04:17:47.159Z",
+  "timestamp": "2026-12-09T05:41:25.018Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-a2ui-project-a2ui-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [a2ui-project-a2ui-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T04:17:47.159Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T05:41:25.018Z`  
 > **Learning ID**: `LEARN-EVO-a2ui-project-a2ui-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from a2ui-project-a2ui-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source**: github ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
-> **Source Version**: `aaf3b14e`  
+> **Source Version**: `5086aa38`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T04:17:30.245Z  
+> **Timestamp**: 2026-12-09T05:40:33.932Z  
 > **Learning ID**: `learn-github-a2ui-project-a2ui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T04:17:30.239Z  
+> **Harvest Timestamp**: 2026-12-09T05:40:33.926Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, SwiftUI and Jetpack Compose.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 19396 stars
+- **Stars / Engagement**: 19567 stars
 
 ---
 
@@ -587,15 +587,18 @@ def topological_sort_defs(defs: dict[str, Any]) -> list[str]:
 
 """Scorers for A2UI evaluation.
 
-Scoring runs in three stages, in the order the scorers are listed on the task:
+Scoring runs in three separate stages, in the order the scorers are listed on the
+task:
 
-1. `a2ui_scorer` compiles and validates the payload with the Python Agent SDK
-   (Stage 1) and then checks the dataset's deterministic `assertions` against
-   the compiled messages (Stage 2). It records the combined verdict in
-   `state.metadata["a2ui_stage12_passed"]`.
-2. `measured_model_graded_qa` asks an LLM judge for a grade (Stage 3), but
-   only when Stage 1 and 2 passed; a payload that is already known to be
-   wrong is graded "I" without spending judge tokens.
+1. `stage1_schema_scorer` compiles and validates the payload with the Python
+   Agent SDK (or enforces plain-text replies on `expect_no_ui` samples) and
+   records `state.metadata["a2ui_stage1_passed"]` plus Stage 1 failure taxonomy
+   and one-shot telemetry.
+2. `stage2_assertions_scorer` checks the dataset's deterministic `assertions`
+   against the compiled messages and records `state.metadata["a2ui_stage12_passed"]`.
+3. `stage3_rubric_judge` evaluates atomic binary `rubric_criteria` with an LLM
+   judge (`1.0` / `0.0` / `NOANSWER`), gated on Stage 1 and 2 unless
+   `score_all=True`.
 """
 
 from __future__ import annotations
@@ -604,18 +607,26 @@ import asyncio
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 import json
+import re
 import time
 from typing import Any, Literal
 
-from inspect_ai.model import ModelUsage
+from inspect_ai.model import (
+    ChatMessageAssistant,
+    ChatMessageSystem,
+    ChatMessageUser,
+    ModelUsage,
+    get_model,
+)
 from inspect_ai.model._model import sample_model_usage
 from inspect_ai.scorer import (
+    NOANSWER,
     Score,
     Scorer,
     Target,
     accuracy,
-    model_graded_qa,
     scorer,
+    stderr,
 )
 from inspect_ai.solver import TaskState
 
@@ -629,19 +640,46 @@ from .runner import (
 from .shared.utils import GIT_ROOT
 
 __all__ = [
+    "GRADER_VERSION",
     "PayloadFacts",
     "STAGE12_PASSED_KEY",
-    "a2ui_scorer",
+    "STAGE1_PASSED_KEY",
+    "STAGE2_PASSED_KEY",
+    "SUBAGENT_TOOL_CALLED_KEY",
     "collect_payload_facts",
     "evaluate_stage2_assertions",
-    "measured_model_graded_qa",
+    "stage1_schema_scorer",
+    "stage2_assertions_scorer",
+    "stage3_rubric_judge",
 ]
 
+GRADER_VERSION = "2.0"
+"""Version identifier stamped onto Stage 3 judge metadata."""
+
+STAGE1_PASSED_KEY = "a2ui_stage1_passed"
+STAGE2_PASSED_KEY = "a2ui_stage2_passed"
 STAGE12_PASSED_KEY = "a2ui_stage12_passed"
-"""Metadata key under which `a2ui_scorer` records its Stage 1/2 verdict."""
+SUBAGENT_TOOL_CALLED_KEY = "subagent_tool_called"
+"""Metadata keys shared across solver and staged scorers."""
+
+_SENTINEL_BLOCK_RE = re.compile(r"<a2ui(?:-json)?\b[^>]*>", re.IGNORECASE)
+_WHITESPACE_RE = re.compile(r"\s+")
+_JSON_FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL | re.IGNORECASE)
 
 _JUDGE_SKIPPED_AFTER_FAILURE = "Skipped LLM judge because Stage 1/2 validation failed."
 _JUDGE_SKIPPED_NO_JUDGE = "Skipped LLM judge (--no-judge mode); Stage 1/2 passed."
+
+BINARY_RUBRIC_SYSTEM_PROMPT = """You are an impartial UI evaluation judge for A2UI payloads.
+Evaluate the assistant's output against every binary criterion in the checklist.
+
+Rules:
+1. Evaluate semantic outcome, not exact widget names, component IDs, or JSON Pointer paths, unless a criterion explicitly demands them.
+2. Accept minor wording, capitalization, or formatting differences that preserve meaning.
+3. Accept either Markdown headings or catalog heading variants, and either arrays or object maps for collections.
+4. For each criterion, write concise reasoning BEFORE deciding `pass` (true or false).
+5. Reply with valid JSON ONLY matching this exact schema:
+{"criteria": [{"id": "<criterion id>", "reasoning": "<brief justification>", "pass": true}], "overall_pass": true}
+Set `overall_pass` to true if and only if EVERY criterion has `"pass": true`."""
 
 
 @dataclass
@@ -661,6 +699,7 @@ class PayloadFacts:
     action_names: set[str] = field(default_factory=set)
     message_types: set[str] = field(default_factory=set)
     catalog_ids: set[str] = field(default_factory=set)
+    data_values: list[str] = field(default_factory=list)
 
 
 _PayloadFacts = PayloadFacts
@@ -685,12 +724,44 @@ def _collect_dict_facts(node: Mapping[str, Any], facts: _PayloadFacts) -> None:
     # and every nested key under it, and (v1.0) every key of the inline
     # `createSurface.dataModel`, which is where Express compiles `$/x = ...`.
     update = node.get("updateDataModel")
-    if isinstance(update, Mapping) and isinstance(update.get("path"), str):
-        facts.bound_paths.update(_written_paths(update["path"], update.get("value")))
+    if isinstance(update, Mapping):
+        path_val = update.get("path") if isinstance(update.get("path"), str) else ""
+        facts.bound_paths.update(_written_paths(path_val, update.get("value")))
+        _collect_scalar_values(update.get("value"), facts.data_values)
     create = node.get("createSurface")
     if isinstance(create, Mapping):
         facts.bound_paths.update(_written_paths("", create.get("dataModel")))
+        _collect_scalar_values(create.get("dataModel"), facts.data_values)
+    for text_key in (
+        "text",
+        "content",
+        "label",
+        "caption",
+        "title",
+        "placeholder",
+        "description",
+        "value",
+    ):
+        val = node.get(text_key)
+        if isinstance(val, (str, int, float, bool)):
+            facts.data_values.append(str(val))
     _collect_action_names(node, facts)
+
+
+def _collect_scalar_values(value: Any, out: list[str]) -> None:
+    """Flattens scalar values inside a dataModel or updateDataModel payload."""
+    if value is None:
+        return
+    if isinstance(value, (str, int, float, bool)):
+        out.append(str(value))
+        return
+    if isinstance(value, Mapping):
+        for child in value.values():
+            _collect_scalar_values(child, out)
+        return
+    if isinstance(value, list):
+        for item in value:
+            _collect_scalar_values(item, out)
 
 
 def _written_paths(prefix: str, value: Any) -> set[str]:
@@ -763,91 +834,7 @@ def collect_payload_facts(
     tree, so inline children and v0.8/v0.9.1/v1.0 shapes are all covered.
 
     Args:
-        messages: Compiled A2UI message dictionaries to inspect.
-
-    Returns:
-        A `PayloadFacts` instance containing the extracted sets.
-    """
-    facts = PayloadFacts()
-    for message in messages:
-        if not isinstance(message, Mapping):
-            continue
-        facts.message_types.update(k for k in message if k != "version")
-        _walk_payload(message, facts)
-    return facts
-
-
-_collect_payload_facts = collect_payload_facts
-
-
-def _check_assertion_set(
-    label: str,
-    expected: Iterable[str],
-    actual: set[str],
-    mode: Literal["required", "forbidden", "only"],
-) -> str | None:
-    """Compares one assertion field with the payload and describes a failure.
-
-    Args:
-        label: Plural noun for messages, e.g. "components".
-        expected: The names listed by the assertion field.
-        actual: The names found in the payload.
-        mode: "required" fails on expected names that are absent, "forbidden"
-            fails on expected names that are present, and "only" fails on
-            found names that the assertion does not list.
-
-    Returns:
-        A human-readable failure, or None when the field is satisfied.
-    """
-    expected_set = set(expected)
-    if not expected_set:
-        return None
-    if mode == "required":
-        missing = expected_set - actual
-        return f"Missing required {label}: {_fmt(missing)}" if missing else None
-    if mode == "forbidden":
-        present = expected_set & actual
-        return f"Forbidden {label} present: {_fmt(present)}" if present else None
-    unexpected = actual - expected_set
-    if unexpected:
-        return f"Unexpected {label}: {_fmt(unexpected)} (allowed: {_fmt(expected_set)})"
-    return None
-
-
-def _fmt(names: Iterable[str]) -> str:
-    return ", ".join(sorted(names))
-
-
-def evaluate_stage2_assertions(
-    messages: list[dict[str, Any]],
-    assertions: Mapping[str, Any] | Stage2Assertions,
-) -> list[str]:
-    """Checks compiled A2UI messages against a sample's Stage 2 assertions.
-
-    Args:
-        messages: The compiled A2UI JSON messages (v0.9.1 or v1.0 shapes).
-        assertions: A dataset `assertions` block or parsed `Stage2Assertions`.
-
-    Returns:
-        One human-readable string per failed assertion field; an empty list
-        means every assertion passed (or none were given).
-    """
-    checks = (
-        assertions
-        if isinstance(assertions, Stage2Assertions)
-        else Stage2Assertions.from_mapping(assertions)
-    )
-    if checks.is_empty:
-        return []
-    facts = _collect_payload_facts(messages)
-    results = [
-        _check_assertion_set(
-            "components",
-            checks.required_components,
-            facts.component_types,
-            "required",
-        ),
-        _check_assertion
+        messages: Compiled A2UI message dictionarie
 ```
 
 ### Core Architecture Module: `eval/a2ui_eval/shared/utils.py`
@@ -1498,9 +1485,10 @@ def extract_metrics_from_log(log_data: dict[str, Any]) -> dict[str, Any]:
             m_dict = s.get("metrics") or {}
             acc_obj = m_dict.get("accuracy")
             acc_val = acc_obj.get("value") if isinstance(acc_obj, dict) else acc_obj
-            if s.get("name") == "a2ui_scorer":
+            name = s.get("name")
+            if name in ("a2ui_scorer", "stage1_schema_scorer"):
                 algo_acc = float(acc_val or 0.0)
-            elif s.get("name") == "measured_model_graded_qa":
+            elif name in ("measured_model_graded_qa", "stage3_rubric_judge"):
                 overall_acc = float(acc_val or 0.0)
 
     samples = log_data.get("samples") or []
@@ -1538,11 +1526,8 @@ def extract_metrics_from_log(log_data: dict[str, Any]) -> dict[str, Any]:
                 if isinstance(usage_meta, dict):
                     s_reasoning = usage_meta.get("thoughtsTokenCount")
 
-        if s_duration is None:
-            if "evaluation_duration_seconds" in meta:
-                s_duration = meta["evaluation_duration_seconds"]
-            elif "inference_duration_seconds" in meta:
-                s_duration = meta["inference_duration_seconds"]
+        if s_duration is None and "inference_duration_seconds" in meta:
+            s_duration = meta["inference_duration_seconds"]
 
         if s_duration is None:
             for e in events:
@@ -1687,7 +1672,8 @@ def generate_optimization_report(
         )
 
     report = []
-    report.append("# Inference Format Optimization 
+    report.append("# Inference Format Optimization Report")
+    report.append(f"- **Strategy (Format)**: `{format_name}`")
 ```
 
 ### Core Architecture Module: `eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/utils/runner.py`
@@ -1790,22 +1776,17 @@ def run_evaluation(
     thinking_budget: int | None = None,
     epochs: int | None = None,
     temperature: float | None = None,
+    split: str = "dev",
+    dataset: str | None = None,
 ) -> bool:
     """Runs the evaluation framework for a target format strategy.
 
-    Args:
-        format_name: The name of the target inference format strategy.
-        model: The evaluation model identifier.
-        prompts: Optional list of prompt names to filter evaluation.
-        sanity: Whether to execute a quick two-sample sanity run.
-        log_dir: The target output directory path for evaluation logs.
-        thinking_budget: Optional thinking budget constraint for reasoning models.
-        epochs: Optional number of evaluation epochs.
-        temperature: Optional generation temperature.
-
-    Returns:
-        Whether the evaluation command completed successfully.
+    Enforces `split == "dev"` so the optimizer never hillclimbs on `held_out`.
     """
+    if split != "dev":
+        raise ValueError(
+            f"Optimizer must run on split='dev' to prevent leakage; got '{split}'."
+        )
     print(f"Running evaluation for strategy '{format_name}' using model '{model}'...")
     curr = os.path.dirname(os.path.abspath(__file__))
     while curr and not os.path.exists(os.path.join(curr, "main.py")):
@@ -1829,7 +1810,11 @@ def run_evaluation(
         model,
         "--log-dir",
         log_dir,
+        "--split",
+        split,
     ]
+    if dataset:
+        cmd.extend(["--dataset", dataset])
 
     if thinking_budget is not None:
         cmd.extend(["--thinking-budget", str(thinking_budget)])
@@ -2032,11 +2017,11 @@ class A2uiRendererCallsStore:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4614** (2026-12-04): **chore(context7,skills): v1.0 is current; root imports and v1 basic catalog**
-  *Symptoms*: # Description  The `rules` in `context7.json`, which Context7 serves to every agent that queries it for A2UI, still say v0.9.1 is current and recommend `@a2ui/react/v0_9` imports. That's stale since 1.0 shipped.  - **context7.json:** v1.0 is current (v0.9.1/v0.9 previous, v0.8 deprecated); import from package roots; the v1.0 basic catalog is `@a2ui/web_core/catalogs/basic/v1` (Angular: `BasicCatalog` from `@a2ui/angular`); all `genui*` Flutter packages are listed as discontinued. Also indexes `specification/inference_formats` (Express). - **skills/a2ui/SKILL.md:** the minimal React snippet uses the v1.0 catalog; adds the v1.0 Lit catalog path; completes the list of discontinued Flutter packages.  README and llms.txt already match. `skills_lint` passes.  ## Pre-launch Checklist  - [ ] I signed the [CLA](https://cla.developers.google.com/). - [x] I updated/added relevant documentation. 
+- **Issue #4685** (2026-12-09): **docs(site): document cross-SDK Agent SDK extensibility**
+  *Symptoms*: ## Motivation  Keep the public developer guide in sync with the TypeScript and Dart Agent SDK extensibility additions.  ## Summary of Changes  - Updated `docs/site/src/content/docs/guides/extending-the-agent-sdk.mdx` to document cross-SDK support across TypeScript, Python, and Dart for `RendererState.commit`, `surfaceCatalogs`, `ExpressCompiler`, `validatePayload`, and experimental `CatalogSchemaInspector` / `resolveDefaultCatalogId` (`@a2ui/agent/experimental`, `a2ui.utils.experimental`, `package:a2ui_agent/experimental.dart`). - Added Starlight `<Tabs>` code examples using public facade imports only.  ## Testing Performed  - `yarn format:check:all` - `python3 scripts/fix_licenses.py --check`  Part 6 of 6 in Stack B (stacked on `feat/ext-6b-dart-playground`).
 
-- **Issue #4601** (2026-12-05): **docs(web): update universal Web Components guide and React host docs**
-  *Symptoms*: **Architecture & Contract Brief** - **Root cause**: `docs/site/src/content/docs/guides/authoring-universal-components.mdx` already had `v1.0` and `v0.9.1` tabs from #3837, but lacked the `@a2ui/react` host wrapper notes (#3429), multi-version `A2uiLitElement` `api`-omission docs (#3427), and a data-bound wire payload (#3426). Its Lit-free `StatBadgeElement` example also implemented only the deprecated `context` setter, which Lit, React, and Angular do not assign when mounting a `ComponentNode`. - **Contract impact**: Documentation only across `docs/site/` and `typescript/renderers/react/README.md`. No runtime code, schemas, package exports, or `CHANGELOG.md` files changed. - **Verification**: `command_evidence` (pre-edit `rg` confirmed every gap, `docs/scripts/validate_doc_examples.py` validated both JSON blocks with 0 errors, per-tab checks verified `"@path"` in `v1.0` and `"path"` in `v0.9.1`, `tsc --noEmit --strict` compiled extracted `stat-card.shared.ts` and `stat-badge.ts` against both `v1.0` and `v0.9.1` `ComponentApi` types and live `web_core` sources, Prettier 3.8.4 reported no formatting changes, and `./scripts/fix_licenses.py --check` passed). - **Key judgment call**: `toWebComponentImplementation` and `TaggedCustomElementConstructor` remain unexported internal helpers in `@a2ui/web_core`. This PR keeps public exports unchanged, documents the public object-spread pattern instead of an unexported import, and uses `Part of #3426` so the issue stays open for any expor
+- **Issue #4661** (2026-12-08): **release(python): a2ui-core 0.9.0, a2ui-agent-sdk 0.14.0, a2ui-agent-experimental 0.1.0**
+  *Symptoms*: ## Summary  Prepare the next Python SDK release for `a2ui-core` (`0.9.0`), `a2ui-agent-sdk` (`0.14.0`), and the initial release of `a2ui-agent-experimental` (`0.1.0`) by adding release changelog sections, updating the internal `a2ui-core` dependency pin in `a2ui-agent-sdk`, and updating package `fallback-version` values.  ## Changes  - `python/a2ui_core/CHANGELOG.md` and `python/a2ui_core/pyproject.toml`: Add the `## 0.9.0` changelog section (6 entries, including 3 breaking changes) and bump `fallback-version` from `0.8.0` to `0.9.0`. - `python/a2ui_agent/CHANGELOG.md` and `python/a2ui_agent/pyproject.toml`: Add the `## 0.14.0` changelog section (11 entries, including 1 breaking change and the updated core dependency pin), update the `a2ui-core` dependency constraint from `>=0.8.0,<0.9.0` to `>=0.9.0,<0.10.0`, and bump `fallback-version` from `0.13.0` to `0.14.0`. - `python/a2ui_agent_experimental/CHANGELOG.md` and `python/a2ui_agent_experimental/pyproject.toml`: Add the initial `## 0.1.0` changelog section (2 entries covering the decision kernel and synthesis tracks) and bump `fallback-version` from `0.0.0` to `0.1.0`.  ## Impact & Risks  - This PR prepares metadata and changelogs for the release workflow (`release-pypi.yml`) and does not change runtime code. - `a2ui-core 0.9.0` and `a2ui-agent-sdk 0.14.0` include previously landed breaking changes documented in their respective `CHANGELOG.md` sections. - `a2ui-a2a` (`0.5.0`) and `a2ui-adk` (`0.4.0`) have no unreleased commi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2053,477 +2038,968 @@ class A2uiRendererCallsStore:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e4caa7cf` (2026-12-03)
-**Commit Message**: fix(python/agent): double-quote strings in skill frontmatter (#4560)
-
-Fixes #4559
+### Incident Patch 1: `aae84c77` (2026-12-08)
+**Commit Message**: feat(eval): add expect_no_ui solvers, dev-split lock, and trace import (#4646)
 
 ## Summary
 
-Make every string in the frontmatter that Python `Skill.to_markdown()`
-writes read back as the same string under YAML 1.1 and YAML 1.2, as
-`blueprints/features/skill_generator.blueprint.md` requires. The problem
-was reported in a review thread on #4527.
+Wires `expect_no_ui` plain-text handling and one-shot vs. repair
+telemetry into all eval solver strategies. Locks
+`iterative_format_optimizer` to the `dev` split with 3-stage log
+parsing, and updates `import_trace.py` to emit semantic assertions with
+PII redaction and Express payload compilation.
 
 ## Changes
 
-- `skill.py`: added a private `yaml.Dumper` subclass that represents
-every `str` as a double-quoted scalar, and a private `str` subclass for
-the three top-level keys, which stay plain. `Skill.to_markdown()` uses
-both and passes `width=sys.maxsize`.
-- `test_skill_generator.py`: three tests. One asserts the exact text for
-the input from the review thread. One asserts that a long description
-stays on one line. One asserts that a description with a newline, a
-quote, and a backslash, and nested metadata, read back unchanged through
-`yaml.safe_load`, and that `yaml.dump` with the stock dumper is
-unaffected.
-- `python/a2ui_agent/CHANGELOG.md`: an `## Unreleased` entry.
+- Updated `eval/a2ui_eval/strategies/format.py`,
+`eval/a2ui_eval/strategies/subagent_tool.py`,
+`eval/a2ui_eval/strategies/skill_mode.py`, and
+`eval/datasets/defaults.py` for plain-text replies on `expect_no_ui`
+samples, one-shot/repair telemetry, and outer-agent `system_prompt`
+injection.
+- Exported public `interpolate_version()` in `eval/a2ui_eval/dataset.py`
+for reuse by `eval/bin/import_trace.py`.
+- Updated
+`eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/`
+(`runner.py`, `optimize_format.py`, `compare_results.py`,
+`utils/reporter.py`) for `dev`-split enforcement, `--dataset` selection,
+3-stage scorer parsing, and pure inference latency extraction.
+- Updated `eval/bin/import_trace.py` with `--split`, `--cuj-category`,
+`--strict-component-assertions`, PII-safe
 
-Before:
-
-```yaml
----
-name: a2ui
-description: 1e3
-metadata:
-  version: 0o17
----
+**File**: `eval/a2ui_eval/dataset.py` (modified, +6/-3)
+```diff
+@@ -68,13 +68,16 @@ def _resolve_catalog_path(catalog_path: str) -> str:
+     return catalog_path
+ 
+ 
+-def _interpolate_version(path: str, version: str | None) -> str:
++def interpolate_version(path: str, version: str | None) -> str:
+     """Fills the '{version}' placeholder and maps moved catalog locations."""
+     if version:
+         path = path.replace("{version}", _version_to_dir_name(version))
+     return _resolve_catalog_path(path)
+ 
+ 
++_interpolate_version = interpolate_version
++
++
+ def _normalize_catalog_specs(
+     item: dict[str, Any],
+     version: str | None,
+@@ -97,12 +100,12 @@ def _normalize_catalog_specs(
+     specs: list[dict[str, Any]] = []
+     for raw in raw_specs:
+         specs.append({
+-            "path": _interpolate_version(raw["path"], version),
++            "path": interpolate_version(raw["path"], version),
+             "catalog_id": raw.get("catalog_id"),
+             "allowed_components": raw.get("allowed_components"),
+             "allowed_functions": raw.get("allowed_functions"),
+             "examples": [
+-                _interpolate_version(e, version) for e in raw.get("examples") or []
++                interpolate_version(e, version) for e in raw.get("examples") or []
+             ],
+         })
+     return specs
 ```
 
-After:
-
-```yaml
----
-name: "a2ui"
-description: "1e3"
-metadata:
-  "version": "0o17"
-
-
-**File**: `blueprints/features/skill_generator.blueprint.md` (modified, +4/-3)
+**File**: `eval/a2ui_eval/strategies/format.py` (modified, +17/-0)
 ```diff
-@@ -138,13 +138,14 @@ class Skill {
- - Serializes a YAML header enclosed within `---` delimiters, followed by two newlines and the stripped content ending with a newline.
- - The YAML header MUST include `name` and `description`.
- - If `metadata` is provided and non-empty, it is serialized under the `metadata:` key.
--- A YAML parser MUST read every string in the header back as the same string, never as a key, a number, a date or a boolean, whether it follows YAML 1.1, as PyYAML does, or YAML 1.2. An SDK that writes the header itself double-quotes every string value and every key below the top level, rather than deciding case by case; one that writes it with a YAML library lets the library quote what needs it.
-+- A YAML parser MUST read every string in the header back as the same string, never as a key, a number, a date or a boolean, whether it follows YAML 1.1, as PyYAML does, or YAML 1.2. An SDK double-quotes every string value and every key below the top level, rather than deciding case by case. A YAML library may write the header only if it is configured to do the same, since a library that quotes only what its own YAML version needs, as PyYAML does for YAML 1.1, leaves strings such as `1e3` plain.
- - SDK-internal properties MUST NOT be included in frontmatter.
+@@ -245,6 +245,11 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:
+         if not state.output or not state.output.completion:
+             return state
  
-+<!-- prettier-ignore -->
- ```markdown
- ---
--name: a2ui-core
--description: Core A2UI protocol instructions and syntax rules for UI generation.
-+name: "a2ui-core"
-+description: "Core A2UI protocol instructions and syntax rules for UI generation."
- ---
- 
- # Content Body...
-```
-
-**File**: `python/a2ui_agent/CHANGELOG.md` (modified, +6/-0)
-```diff
-@@ -37,6 +37,12 @@
-   `raw_string_prefixes` argument on `BlockLexer`) so a raw string ending in `\`
-   does not swallow the closing `</a2ui>` tag
-   ([#4480](https://github.com/a2ui-project/a2ui/pull/4480)).
-+- `Skill.to_markdown()` writes every string value in the YAML frontmatter, and
-+  every key below the top level, in double quotes and on one line, so a string
-+  such as `1e3` or `0o17` reads back as a string under YAML 1.2 as well as
-+  YAML 1.1. For any other value, the parsed frontmatter is unchanged
-+  ([#4559](https://github.com/a2ui-project/a2ui/issues/4559),
-+  [#4560](https://github.com/a2ui-project/a2ui/pull/4560)).
- 
- ## 0.13.0 (2026-12-02)
- 
-```
-
-**File**: `python/a2ui_agent/src/a2ui/skill/skill.py` (modified, +36/-4)
-```diff
-@@ -20,7 +20,9 @@
- import posixpath
- import re
- import shutil
-+import sys
- from typing import Any, Optional
++        assertions = state.metadata.get("assertions") or {}
++        if assertions.get("expect_no_ui"):
++            state.metadata["validation_retries_used"] = 0
++            return state
 +
- import yaml
- 
- from a2ui.core import A2uiValidationError, CatalogApi
-@@ -30,6 +32,32 @@
- _VERSION_SEGMENT = re.compile(r"v\d+([._]\d+)*")
- 
- 
-+class _PlainKey(str):
-+    """A top-level frontmatter key, which is written without quotes."""
-+
-+
-+class _FrontmatterDumper(yaml.Dumper):
-+    """Writes every string double-quoted, apart from the top-level keys.
-+
-+    PyYAML quotes a string only when YAML 1.1 would read it as something else.
-+    A string such as `1e3` or `0o17` is a number in YAML 1.2 only, so PyYAML
-+    leaves it plain and a YAML 1.2 parser reads it back as a number. Quoting
-+    every string keeps it a string for both.
-+    """
-+
-+
-+def _represent_quoted_str(dumper: yaml.Dumper, data: str) -> yaml.ScalarNode:
-+    return dumper.represent_scalar("tag:yaml.org,2002:str", data, style='"')
-+
-+
-+def _represent_plain_key(dumper: yaml.Dumper, data: _PlainKey) -> yaml.ScalarNode:
-+    return dumper.represent_scalar("tag:yaml.org,2002:str", str(data))
-+
-+
-+_FrontmatterDumper.add_representer(str, _represent_quoted_str)
-+_FrontmatterDumper.add_representer(_PlainKey, _represent_plain_key)
-+
-+
- def _clean_catalog_name(catalog: Any) -> str:
-     """Derives a clean, LLM-friendly catalog name from a catalog ID or URL."""
-     raw_id = getattr(catalog, "catalog_id", "basic")
-@@ -154,13 +182,17 @@ def filename(self, value: str) -> None:
-     def to_markdown(self) -> str:
-         """Serializes skill object back to complete markdown string with YAML frontmatter."""
-         fm: dict[str, Any] = {
--            "name": self.name,
--            "description": self.description,
-+            _PlainKey("name"): self.name,
-+            _PlainKey("description"): self.description,
-         }
-         if self.metadata:
--            fm["metadata"] = self.metadata
-+            fm[_PlainKey("metadata")] = self.metadata
- 
--        yaml_str = yaml.dump(fm, sort_keys=False).strip()
-+        # A width this large keeps each value on one line: PyYAML would
-+        # otherwise fold a long double-quoted string with line continuations.
-+        yaml_str = yaml.dump(
-+            fm, Dumper=_FrontmatterDumper, sort_keys=False, width=sys.maxsize
-+        ).strip()
-         return f"---\n{yaml_str}\n---\n\n{self.content.strip()}\n"
- 
-     def __str__(self) -> str:
-```
-
-**File**: `python/a2ui_agent/tests/skill/test_skill_generator.py` (modified, +56/-0)
-```diff
-@@ -19,6 +19,8 @@
- import unittest
- from unittest.mock import MagicMock
- 
-+import yaml
-+
- from a2ui.core import A2uiValidationError, Catalog
- from a2ui.inference_formats.direct_json import DirectJsonFormat
- from a2ui.inference_formats.express import ExpressFormat
-@@ -369,5 +371,59 @@ def test_direct_json_skills_hold_the_protocol_schemas_once(self):
-         self.assertEqual(snippet.count(catalog_section), 2)
- 
- 
-+class TestSkillFrontmatter(unittest.TestCase):
-+    """Tests the YAML frontmatter that Skill.to_markdown() writes."""
-+
-+    def test_to_markdown_double_quotes_frontmatter_strings(self):
-+        """Strings a YAML 1.2 parser would read as numbers are written quoted."""
-+        skill_obj = Skill(
-+            name="a2ui",
-+            description="1e3",
-+            content="body",
-+            metadata={"version": "0o17"},
-+        )
-+
-+        self.assertEqual(
-+            skill_obj.to_markdown(),
-+            '---\nname: "a2ui"\ndescription: "1e3"\nmetadata:\n'
-+            '  "version": "0o17"\n---\n\nbody\n',
-+        )
-+
-+    def test_to_markdown_writes_long_description_on_one_line(self):
-+        """A long value is not folded across lines."""
-+        description = " ".join(["Builds flight search and booking screens."] * 6)
-+        self.assertGreater(len(description), 200)
-+
-+        markdown = Skill(
-+            name="a2ui", description=description, content="body"
-+        ).to_markdown()
-+
-+        self.assertIn(f'description: "{description}"\n', markdown)
-+
-+    def test_to_markdown_frontmatter_round_trips(self):
-+        """Every value reads back unchanged, and only strings are quoted."""
-+        description = 'Use when building:\na "quoted" value and a \\ backslash'
-+        metadata = {
-+            "ratio": "1.5e3",
-+            "tags": ["a", "2026-01-01"],
-+            "nested": {"count": 3, "enabled": True},
-+        }
-+
-+        markdown = Skill(
-+            name="a2ui", description=description, content="body", metadata=metadata
-+        ).to_markdown()
-+        header = markdown.split("---\n")[1]
-+
-+        self.assertEqual(
-+            yaml.safe_load(header),
-+            {"name": "a2ui", "description": description, "metadata": metadata},
-+        )
-+        self.assertIn('  "ratio": "1.5e3"\n', header)
-+        self.assertIn('    "count": 3\n', header)
-+        self.assertIn('    "enabled": true\n', header)
-+        # The quoting is private to the skill writer.
-+        self.assertEqual(yaml.dump({"a": "1e3"}), "a: 1e3\n")
-+
-+
- if __name__ == "__main__":
-     unittest.main()
-```
-
----
-
-### Incident Patch 2: `c7459da9` (2026-12-03)
-**Commit Message**: docs(spec): fix checks examples in the v0.9 and v0.9.1 protocol docs to match CheckRule (#4557)
-
-## Summary
-
-Correct the `checks` examples in
-`specification/v0_9/docs/a2ui_protocol.md` and
-`specification/v0_9_1/docs/a2ui_protocol.md` so that each check wraps
-its function call in `condition`, as `CheckRule` requires. A review
-thread on #654 reported the missing `condition` wrapper in the v0.9
-contact-form example and was never addressed.
-
-## Changes
-
-- "Example Stream" (`updateComponents` line): the two checks on
-`email_field` and the one on `phone_field` change from `{"call": ...,
-"args": ..., "message": ...}` to `{"condition": {"call": ..., "args":
-...}, "message": ...}`. Nothing else on the line changes.
-- "Registered functions" snippet: the two zip-code checks are wrapped in
-`condition` the same way.
-- The same two edits apply to both the v0.9 and the v0.9.1 doc. The
-v0.9.1 line keeps its own `version` and `catalogId` strings.
-
-**File**: `specification/v0_9/docs/a2ui_protocol.md` (modified, +11/-7)
-```diff
-@@ -289,7 +289,7 @@ The following example demonstrates a complete interaction to render a Contact Fo
- 
- ```jsonl
- {"version": "v0.9", "createSurface":{"surfaceId":"contact_form_1","catalogId":"https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"}}
--{"version": "v0.9", "updateComponents":{"surfaceId":"contact_form_1","components":[{"id":"root","component":"Card","child":"form_container"},{"id":"form_container","component":"Column","children":["header_row","name_row","email_group","phone_group","pref_group","divider_1","newsletter_checkbox","submit_button"],"justify":"start","align":"stretch"},{"id":"header_row","component":"Row","children":["header_icon","header_text"],"align":"center"},{"id":"header_icon","component":"Icon","name":"mail"},{"id":"header_text","component":"Text","text":"# Contact Us","variant":"h2"},{"id":"name_row","component":"Row","children":["first_name_group","last_name_group"],"justify":"spaceBetween"},{"id":"first_name_group","component":"Column","children":["first_name_label","first_name_field"],"weight":1},{"id":"first_name_label","component":"Text","text":"First Name","variant":"caption"},{"id":"first_name_field","component":"TextField","label":"First Name","value":{"path":"/contact/firstName"},"variant":"shortText"},{"id":"last_name_group","component":"Column","children":["last_name_label","last_name_field"],"weight":1},{"id":"last_name_label","component":"Text","text":"Last Name","variant":"caption"},{"id":"last_name_field","component":"TextField","label":"Last Name","value":{"path":"/contact/lastName"},"variant":"shortText"},{"id":"email_group","component":"Column","children":["email_label","email_field"]},{"id":"email_label","component":"Text","text":"Email Address","variant":"caption"},{"id":"email_field","component":"TextField","label":"Email","value":{"path":"/contact/email"},"variant":"shortText","checks":[{"call":"required","args":{"value":{"path":"/contact/email"}},"message":"Email is required."},{"call":"email","args":{"value":{"path":"/contact/email"}},"message":"Please enter a valid email address."}]},{"id":"phone_group","component":"Column","children":["phone_label","phone_field"]},{"id":"phone_label","component":"Text","text":"Phone Number","variant":"caption"},{"id":"phone_field","component":"TextField","label":"Phone","value":{"path":"/contact/phone"},"variant":"shortText","checks":[{"call":"regex","args":{"value":{"path":"/contact/phone"},"pattern":"^\\d{10}$"},"message":"Phone number must be 10 digits."}]},{"id":"pref_group","component":"Column","children":["pref_label","pref_picker"]},{"id":"pref_label","component":"Text","text":"Preferred Contact Method","variant":"caption"},{"id":"pref_picker","component":"ChoicePicker","variant":"mutuallyExclusive","options":[{"label":"Email","value":"email"},{"label":"Phone","value":"phone"},{"label":"SMS","value":"sms"}],"value":{"path":"/contact/preference"}},{"id":"divider_1","component":"Divider","axis":"horizontal"},{"id":"newsletter_checkbox","component":"CheckBox","label":"Subscribe to our newsletter","value":{"path":"/contact/subscribe"}},{"id":"submit_button_label","component":"Text","text":"Send Message"},{"id":"submit_button","component":"Button","child":"submit_button_label","variant":"primary","action":{"event":{"name":"submitContactForm","context":{"formId":"contact_form_1","clientTime":{"call":"formatDate","args":{"value": "2026-02-02T15:17:00Z", "format": "E MMM d, YYYY h:mm a"},"returnType":"string"},"isNewsletterSubscribed":{"path":"/contact/subscribe"}}}}}]}}
-+{"version": "v0.9", "updateComponents":{"surfaceId":"contact_form_1","components":[{"id":"root","component":"Card","child":"form_container"},{"id":"form_container","component":"Column","children":["header_row","name_row","email_group","phone_group","pref_group","divider_1","newsletter_checkbox","submit_button"],"justify":"start","align":"stretch"},{"id":"header_row","component":"Row","children":["header_icon","header_text"],"align":"center"},{"id":"header_icon","component":"Icon","name":"mail"},{"id":"header_text","component":"Text","text":"# Contact Us","variant":"h2"},{"id":"name_row","component":"Row","children":["first_name_group","last_name_group"],"justify":"spaceBetween"},{"id":"first_name_group","component":"Column","children":["first_name_label","first_name_field"],"weight":1},{"id":"first_name_label","component":"Text","text":"First Name","variant":"caption"},{"id":"first_name_field","component":"TextField","label":"First Name","value":{"path":"/contact/firstName"},"variant":"shortText"},{"id":"last_name_group","component":"Column","children":["last_name_label","last_name_field"],"weight":1},{"id":"last_name_label","component":"Text","text":"Last Name","variant":"caption"},{"id":"last_name_field","component":"TextField","label":"Last Name","value":{"path":"/contact/lastName"},"variant":"shortText"},{"id":"email_group","component":"Column","children":["email_label","email_field"]},{"id":"email_label","component":"Text","text":"Ema
-```
-
-**File**: `specification/v0_9_1/docs/a2ui_protocol.md` (modified, +11/-7)
-```diff
-@@ -286,7 +286,7 @@ The following example demonstrates a complete interaction to render a Contact Fo
- 
- ```jsonl
- {"version": "v0.9.1", "createSurface":{"surfaceId":"contact_form_1","catalogId":"https://a2ui.org/specification/v0_9_1/catalogs/basic/catalog.json"}}
--{"version": "v0.9.1", "updateComponents":{"surfaceId":"contact_form_1","components":[{"id":"root","component":"Card","child":"form_container"},{"id":"form_container","component":"Column","children":["header_row","name_row","email_group","phone_group","pref_group","divider_1","newsletter_checkbox","submit_button"],"justify":"start","align":"stretch"},{"id":"header_row","component":"Row","children":["header_icon","header_text"],"align":"center"},{"id":"header_icon","component":"Icon","name":"mail"},{"id":"header_text","component":"Text","text":"# Contact Us","variant":"h2"},{"id":"name_row","component":"Row","children":["first_name_group","last_name_group"],"justify":"spaceBetween"},{"id":"first_name_group","component":"Column","children":["first_name_label","first_name_field"],"weight":1},{"id":"first_name_label","component":"Text","text":"First Name","variant":"caption"},{"id":"first_name_field","component":"TextField","label":"First Name","value":{"path":"/contact/firstName"},"variant":"shortText"},{"id":"last_name_group","component":"Column","children":["last_name_label","last_name_field"],"weight":1},{"id":"last_name_label","component":"Text","text":"Last Name","variant":"caption"},{"id":"last_name_field","component":"TextField","label":"Last Name","value":{"path":"/contact/lastName"},"variant":"shortText"},{"id":"email_group","component":"Column","children":["email_label","email_field"]},{"id":"email_label","component":"Text","text":"Email Address","variant":"caption"},{"id":"email_field","component":"TextField","label":"Email","value":{"path":"/contact/email"},"variant":"shortText","checks":[{"call":"required","args":{"value":{"path":"/contact/email"}},"message":"Email is required."},{"call":"email","args":{"value":{"path":"/contact/email"}},"message":"Please enter a valid email address."}]},{"id":"phone_group","component":"Column","children":["phone_label","phone_field"]},{"id":"phone_label","component":"Text","text":"Phone Number","variant":"caption"},{"id":"phone_field","component":"TextField","label":"Phone","value":{"path":"/contact/phone"},"variant":"shortText","checks":[{"call":"regex","args":{"value":{"path":"/contact/phone"},"pattern":"^\\d{10}$"},"message":"Phone number must be 10 digits."}]},{"id":"pref_group","component":"Column","children":["pref_label","pref_picker"]},{"id":"pref_label","component":"Text","text":"Preferred Contact Method","variant":"caption"},{"id":"pref_picker","component":"ChoicePicker","variant":"mutuallyExclusive","options":[{"label":"Email","value":"email"},{"label":"Phone","value":"phone"},{"label":"SMS","value":"sms"}],"value":{"path":"/contact/preference"}},{"id":"divider_1","component":"Divider","axis":"horizontal"},{"id":"newsletter_checkbox","component":"CheckBox","label":"Subscribe to our newsletter","value":{"path":"/contact/subscribe"}},{"id":"submit_button_label","component":"Text","text":"Send Message"},{"id":"submit_button","component":"Button","child":"submit_button_label","variant":"primary","action":{"event":{"name":"submitContactForm","context":{"formId":"contact_form_1","clientTime":{"call":"formatDate","args":{"value": "2026-02-02T15:17:00Z", "format": "E MMM d, YYYY h:mm a"},"returnType":"string"},"isNewsletterSubscribed":{"path":"/contact/subscribe"}}}}}]}}
-+{"version": "v0.9.1", "updateComponents":{"surfaceId":"contact_form_1","components":[{"id":"root","component":"Card","child":"form_container"},{"id":"form_container","component":"Column","children":["header_row","name_row","email_group","phone_group","pref_group","divider_1","newsletter_checkbox","submit_button"],"justify":"start","align":"stretch"},{"id":"header_row","component":"Row","children":["header_icon","header_text"],"align":"center"},{"id":"header_icon","component":"Icon","name":"mail"},{"id":"header_text","component":"Text","text":"# Contact Us","variant":"h2"},{"id":"name_row","component":"Row","children":["first_name_group","last_name_group"],"justify":"spaceBetween"},{"id":"first_name_group","component":"Column","children":["first_name_label","first_name_field"],"weight":1},{"id":"first_name_label","component":"Text","text":"First Name","variant":"caption"},{"id":"first_name_field","component":"TextField","label":"First Name","value":{"path":"/contact/firstName"},"variant":"shortText"},{"id":"last_name_group","component":"Column","children":["last_name_label","last_name_field"],"weight":1},{"id":"last_name_label","component":"Text","text":"Last Name","variant":"caption"},{"id":"last_name_field","component":"TextField","label":"Last Name","value":{"path":"/contact/lastName"},"variant":"shortText"},{"id":"email_group","component":"Column","children":["email_label","email_field"]},{"id":"email_label","component":"Text","te
-```
-
----
-
-### Incident Patch 3: `34435bb3` (2026-12-04)
-**Commit Message**: fix(python/core): don't read a plain v0.8 string as a child reference (#4581)
-
-> Stacked on #4578. Review only the top commit; the base will move to
-`main` once #4578 merges.
-
-## Problem
-
-v0.8 catalogs don't declare which properties reference child components,
-so the Python core reads children by property name: `child`, `children`,
-`explicitList`, `entryPointChild` and similar. It also treated **any
-string property that equals the id of a component on the surface** as a
-child reference. An enum value can match an id by chance, and topology
-checks then give wrong answers. The two `core/validator_v0_8.yaml` cases
-added in #3344 show both failure modes:
-
-- `test_v08_topology_plain_string_property_not_treated_as_child_ref`:
-`Text.usageHint: h1` made an orphan component `h1` reachable, so the
-orphan error was missed.
-- `test_v08_topology_plain_string_property_does_not_close_cycle`: in the
-tree `root → h1 → title`, `title.usageHint: h1` closed a cycle back to
-`h1`, and the processor rejected a valid surface.
-
-Python listed both as expected failures. TypeScript passes them. Dart
-and Swift don't implement v0.8.
-
-## Changes
-
-- `is_v0_8_heuristic_child_prop_key` no longer matches a plain str
-
-**File**: `python/a2ui_core/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -3,6 +3,7 @@
- - **BREAKING CHANGE**: `ValidationConfig.root_id` is now `str | None = None` instead of `str = "root"` (so `STRICT_VALIDATION.root_id` and `RELAXED_VALIDATION.root_id` are `None`), and `SurfaceComponentsModel.validate_components_update` overrides `surface.root_id` whenever `config.root_id is not None`. Recommended migration: callers that read `ValidationConfig().root_id` or `STRICT_VALIDATION.root_id` as the default root component ID should use `ROOT_ID` from `a2ui.core.schema`, `"root"`, or `surface.root_id` instead ([#4507](https://github.com/a2ui-project/a2ui/issues/4507), [#4556](https://github.com/a2ui-project/a2ui/pull/4556)).
- - **BREAKING CHANGE**: `ExpressionParser` now validates non-empty, non-`@`-prefixed function names and named-argument identifiers as UAX #31 identifiers (`XID_Start` or `_`, followed by `XID_Continue`), raising `A2uiExpressionError` for path characters (`/`, `.`, `-`), digits or non-`XID_Start` starts, and empty argument names before `:`. Recommended migration: rename custom expression function and argument names to start with `XID_Start` or `_` and drop `/`, `.`, and `-` from function names ([#2838](https://github.com/a2ui-project/a2ui/issues/2838), [#4448](https://github.com/a2ui-project/a2ui/pull/4448)).
- - Reject non-finite values (`NaN`, `Infinity`, `-Infinity`) in the basic catalog's `numeric`, `formatNumber`, `formatCurrency`, and `pluralize` functions, and return `""` (or `other` for `pluralize`) instead of raising `ValueError` when bound strings cannot be parsed as numbers ([#4460](https://github.com/a2ui-project/a2ui/issues/4460)).
-+- (v0_8) Topology checks no longer read a plain string property as a child reference because it equals the id of a component on the surface. A v0.8 child is referenced only through a child property (`child`, `children`, `explicitList`, `entryPointChild`, `contentChild`, `template.componentId`, and similar) ([#3344](https://github.com/a2ui-project/a2ui/pull/3344), [#4581](https://github.com/a2ui-project/a2ui/pull/4581)).
- 
- ## 0.8.0 (2026-12-02)
- 
-```
-
-**File**: `python/a2ui_core/src/a2ui/core/state/component_model.py` (modified, +3/-2)
-```diff
-@@ -128,9 +128,10 @@ def is_v0_8_heuristic_child_prop_key(
+         resolved_catalog_path = str(GIT_ROOT / state.metadata["catalog"])
+         ctx = _CompileContext(
+             format_name=format_name,
+@@ -255,6 +260,10 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:
          )
-     elif isinstance(val, dict):
-         return any(k in val for k in (CHILD_KEY, COMPONENT_ID_KEY))
--    elif isinstance(val, str) and known_ids is not None:
--        return val in known_ids
  
-+    # A plain string is a child reference only under a child property name,
-+    # checked above. Matching a component id is not enough: an enum such as
-+    # Text.usageHint may name one by chance.
-     return False
+         completion = state.output.completion.strip()
++        if "inference_input_tokens" in state.metadata:
++            state.metadata["first_attempt_input_tokens"] = state.metadata[
++                "inference_input_tokens"
++            ]
+         result = await _attempt_compile(ctx, completion)
+         state.metadata["pass_at_1"] = result.ok
  
+@@ -272,8 +281,16 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:
+             ).strip()
+             result = await _attempt_compile(ctx, completion)
+ 
++        first_attempt_valid = bool(state.metadata["pass_at_1"])
+         state.metadata["pass_at_k"] = result.ok
++        state.metadata["first_attempt_valid"] = first_attempt_valid
+         state.metadata["validation_retries_used"] = retries_used
++        if first_attempt_valid:
++            state.metadata["compile_status"] = "clean"
++        elif result.ok:
++            state.metadata["compile_status"] = "repaired"
++        else:
++            state.metadata["compile_status"] = "failed"
+         _apply_compile_result(state, result, completion)
+         return state
  
 ```
 
-**File**: `python/a2ui_core/tests/conformance/suite_registry.py` (modified, +1/-10)
+**File**: `eval/a2ui_eval/strategies/skill_mode.py` (modified, +3/-1)
 ```diff
-@@ -129,13 +129,4 @@ def owner_for_case(rel_path: str, action: object) -> str | None:
- 
- # Individual `<suite>#<case>` entries that exercise a real behavioural gap in
- # the Python core SDK. Executed strictly and recorded as `xfailed`.
--EXPECTED_FAILURES: dict[str, str] = {
--    "core/validator_v0_8.yaml#test_v08_topology_plain_string_property_not_treated_as_child_ref": (
--        "Python core v0.8 topology checks read a string property as a child"
--        " reference when it names a component on the surface."
--    ),
--    "core/validator_v0_8.yaml#test_v08_topology_plain_string_property_does_not_close_cycle": (
--        "Python core v0.8 topology checks read a string property as a child"
--        " reference when it names a component on the surface."
--    ),
--}
-+EXPECTED_FAILURES: dict[str, str] = {}
+@@ -106,7 +106,9 @@ def _skill_index_prompt(
+             " not in this prompt. Before writing any UI, call `read_a2ui_skill`"
+             " with the name of each skill you need, starting with"
+             f" `{CORE_SKILL_NAME}`, and follow the loaded instructions exactly."
+-            f" Then reply with the UI enclosed in {tag}."
++            " When a user interface is appropriate for the request, reply with"
++            f" the UI enclosed in {tag}. If the request is best answered in"
++            " plain text without a UI, reply directly in plain text."
+         ),
+         "",
+         "Available skills:",
 ```
 
-**File**: `python/a2ui_core/tests/test_component_graph_bound.py` (modified, +46/-15)
+**File**: `eval/a2ui_eval/strategies/subagent_tool.py` (modified, +23/-18)
 ```diff
-@@ -56,9 +56,9 @@
-                 "allowedParents": ["Strict", "Box", "Surface"],
-             },
-             "Header": {"type": "object", "allowedParents": ["Box"]},
--            # A type with no reference fields, whose children are guessed from
--            # its properties (the legacy v0.8 heuristic): `note` names a child
--            # when it names a component the surface holds.
-+            # A type with no reference fields, whose children are read from its
-+            # properties (the legacy v0.8 heuristic). `note` is a plain string,
-+            # which is not a child even when it names a component.
-             "Leaf": {
-                 "type": "object",
-                 "properties": {"note": {"type": "string"}},
-@@ -489,14 +489,20 @@ def processor() -> MessageProcessor:
-         assert _components(incremental) == _components(whole), (seed, step)
+@@ -42,7 +42,6 @@
+     Solver,
+     TaskState,
+     solver,
+-    system_message,
+     use_tools,
+ )
+ from inspect_ai.tool import Tool, tool
+@@ -68,6 +67,7 @@
+     "compiled_messages",
+     "subagent_pass_at_1",
+     "subagent_validation_retries_used",
++    "subagent_tool_called",
+ )
  
  
--# A v0.8 `Text` has no reference fields, so its references are guessed: a
--# string property naming a component the surface holds is one. Here `a`'s
--# `usageHint` names `h1` once the surface holds a component with that id.
-+# v0.8 catalogs declare no reference fields, so references are read by property
-+# name. `a` is a `Card` whose `child` names `h1`, so it refers to `h1` before
-+# and after the surface holds a component with that id.
- V08_ROOT = {
-     "id": "root",
-     "component": {"Column": {"children": {"explicitList": ["a"]}}},
+@@ -221,6 +221,7 @@ async def execute(input: str) -> str:  # pylint: disable=redefined-builtin
+             input: The UI layout request.
+         """
+         sample_meta: dict[str, Any] = store().get(SAMPLE_META_STORE_KEY) or {}
++        sample_meta["subagent_tool_called"] = True
+         catalog_path = sample_meta.get("catalog")
+         if not catalog_path:
+             raise ValueError("Catalog path is missing from the store.")
+@@ -327,30 +328,34 @@ async def solve(state: TaskState, generate: Generate) -> TaskState:  # pylint: d
+     return solve
+ 
+ 
++@solver
++def _outer_system_prompt() -> Solver:
++    """Injects the outer agent prompt plus any domain system_prompt."""
++
++    async def solve(state: TaskState, generate: Generate) -> TaskState:  # pylint: disable=unused-argument
++        base = (
++            "You are a helpful assistant. When the user's request warrants a"
++            " user interface, delegate to the `a2ui_specialist` tool. When"
++            " plain text is sufficient and no UI is appropriate, reply directly"
++            " in plain text without calling `a2ui_specialist`."
++        )
++        domain = str(state.metadata.get("system_prompt") or "").strip()
++        full = f"## Domain Instructions\n{domain}\n\n{base}" if domain else base
++        state.messages.insert(0, ChatMessageSystem(content=full))
++        return state
++
++    return solve
++
++
+ def subagent_tool_strategy(
+     version: str | None = None,
+     subagent_format: str = "direct_json",
+     max_validation_retries: int = 0,
+ ) -> list[Solver]:
+-    """Returns the solver chain for the 'subagent_tool' evaluation strategy.
+-
+-    Args:
+-        version: The protocol version the specialist targets. None uses each
+-            sample's `version` metadata, then `0.9.1`.
+-        subagent_format: The inference format the specialist writes in,
+-            `direct_json` or `express`.
+-        max_validation_retries: How many times a rejected specialist answer is
+-            sent back with the validation error before the tool gives up.
+-
+-    Returns:
+-        The list of solvers for the `subagent_tool` strategy.
+-    """
++    """Returns the solver chain for the 'subagent_tool' evaluation strategy."""
+     validate_format(subagent_format)
+     return [
+-        system_message(
+-            "You are a helpful assistant. To fulfill UI requests, you MUST"
+-            " delegate to the `a2ui_specialist` tool."
+-        ),
++        _outer_system_prompt(),
+         push_metadata_to_store(),
+         use_tools([
+             a2ui_specialist(
+```
+
+**File**: `eval/bin/import_trace.py` (modified, +107/-16)
+```diff
+@@ -36,8 +36,8 @@
+ final user turn that precedes the golden assistant A2UI payload (the last
+ assistant message holding an `<a2ui-json>` or `<a2ui>` block), secrets and
+ personal data are redacted, and Stage 2 `assertions` are derived from the
+-golden payload when it is Direct JSON. The entry is checked against
+-`datasets/dataset_schema.json` and appended to the output YAML.
++golden payload when it is Direct JSON or compilable Express. The entry is
++checked against `datasets/dataset_schema.json` and appended to the output YAML.
+ 
+ Output files must live under `eval/datasets/`, whose `.gitattributes` encrypts
+ every YAML file through transcrypt. The tool refuses to write a YAML file
+@@ -432,16 +432,48 @@ def _parse_json_lines(block: str) -> list[dict[str, Any]] | None:
+     return items or None
+ 
+ 
+-def derive_assertions(payload: list[dict[str, Any]]) -> dict[str, list[str]]:
+-    """Builds Stage 2 assertions from a golden Direct JSON payload."""
++def derive_assertions(
++    payload: list[dict[str, Any]],
++    *,
++    strict_components: bool = False,
++    sanitize: bool = True,
++) -> dict[str, Any]:
++    """Builds Stage 2 assertions from a golden A2UI payload.
++
++    By default emits format-agnostic semantic assertions (`requires_action`,
++    plus up to 5 non-trivial `required_data_values`). Pass
++    `strict_components=True` to derive strict widget/path/action assertions.
++    """
+     facts = collect_payload_facts(payload)
+-    assertions: dict[str, list[str]] = {}
+-    if facts.component_types:
+-        assertions["required_components"] = sorted(facts.component_types)
+-    if facts.bound_paths:
+-        assertions["required_bindings"] = sorted(facts.bound_paths)
++    assertions: dict[str, Any] = {}
++    if strict_components:
++        if facts.component_types:
++            assertions["required_components"] = sorted(facts.component_types)
++        if facts.bound_paths:
++            assertions["required_bindings"] = sorted(facts.bound_paths)
++        if facts.action_names:
++            assertions["required_actions"] = sorted(facts.action_names)
++        return assertions
++
+     if facts.action_names:
+-        assertions["required_actions"] = sorted(facts.action_names)
++        assertions["requires_action"] = True
++    seen: set[str] = set()
++    values: list[str] = []
++    for raw in facts.data_values:
++        cleaned = " ".join(str(raw).split()).strip()
++        if cleaned.lower() in {"true", "false"}:
++            continue
++        if sanitize:
++            sanitized = sanitize_text(cleaned)
++            if sanitized != cleaned:
++                continue
++        if len(cleaned) >= 3 and cleaned.lower() not in seen:
++            seen.add(cleaned.lower())
++            values.append(cleaned)
++        if len(values) >= 5:
++            break
++    if values:
++        assertions["required_data_values"] = values
+     return assertions
+ 
+ 
+@@ -484,6 +516,9 @@ def build_entry(
+     description: str | None,
+     tags: list[str],
+     sanitize: bool = True,
++    split: str | None = None,
++    cuj_category: str | None = None,
++    strict_components: bool = False,
+ ) -> dict[str, Any]:
+     """Turns a normalised conversation into a schema-shaped dataset entry."""
+     system_prompt, conversation = split_system_prompt(messages)
+@@ -500,27 +535,61 @@ def build_entry(
+         "description": description,
+         "catalog": catalog,
+     }
++    if split:
++        entry["split"] = split
++    if cuj_category:
++        entry["cuj_category"] = cuj_category
+     if system_prompt:
+         entry["system_prompt"] = system_prompt
+     entry["messages"] = kept
+     entry["target"] = description
+     if tags:
+         entry["tags"] = tags
+-    assertions = _golden_assertions(conversation, golden_index)
++    assertions = _golden_assertions(
++        conversation,
++        golden_index,
++        catalog=catalog,
++        strict_components=strict_components,
++        sanitize=sanitize,
++    )
+     if assertions:
+         entry["assertions"] = assertions
+     return entry
+ 
+ 
+ def _golden_assertions(
+-    conversation: list[dict[str, Any]], golden_index: int | None
+-) -> dict[str, list[str]]:
+-    """Derives assertions from the golden message, or returns an empty dict."""
++    conversation: list[dict[str, Any]],
++    golden_index: int | None,
++    *,
++    catalog: str = DEFAULT_CATALOG,
++    strict_components: bool = False,
++    sanitize: bool = True,
++) -> dict[str, Any]:
++    """Derives assertions from a Direct JSON or Express golden message."""
+     if golden_index is None:
+         return {}
+-    block = extract_a2ui_block(conversation[golden_index].get("content") or "")
++    content = conversation[golden_index].get("content") or ""
++    block = extract_a2ui_block(content)
+     payload = parse_payload(block) if block else None
+-    return derive_assertions(payload) if payload else {}
++    if payload is None and block:
++        try:
++            from a2ui_eval.dataset import interpolate_version
++            from a2ui_eval.runner i
+```
+
+**File**: `eval/datasets/defaults.py` (modified, +2/-0)
+```diff
+@@ -27,6 +27,7 @@
+ 3. Among the 'updateComponents' messages in the output, there MUST be one root component with id: 'root'.
+ 4. Ensure all component children are referenced by ID, NOT nested inline as objects.
+ 5. Always wrap every A2UI JSON block in both the literal opening <a2ui-json> tag and closing </a2ui-json> tag. Do NOT wrap the tags in backticks or replace the opening <a2ui-json> tag with a markdown code fence (such as ```json).
++6. Only emit an A2UI block when the user's request warrants a user interface. For plain-text questions or requests where no UI is appropriate, reply in plain text without A2UI tags.
+ """
+ 
+ FORMAT_AGNOSTIC_ROLE_DESCRIPTION = (
+@@ -39,4 +40,5 @@
+ 1. Construct the user interface on surfaceId 'main'.
+ 2. If components are defined, ensure there is one root component with id: 'root'.
+ 3. Always wrap every A2UI block in both the literal opening <a2ui> tag and closing </a2ui> tag. Do NOT wrap the tags in backticks or replace the opening <a2ui> tag with a markdown code fence (such as ```a2ui).
++4. Only emit an A2UI block when the user's request warrants a user interface. For plain-text questions or requests where no UI is appropriate, reply in plain text without A2UI tags.
+ """
+```
+
+**File**: `eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/compare_results.py` (modified, +12/-7)
+```diff
+@@ -306,18 +306,23 @@ def extract_metrics(
+         val_schema = None
+         val_quality = None
+         if isinstance(s_scores, dict):
+-            a2ui_sc = s_scores.get("a2ui_scorer")
+-            if isinstance(a2ui_sc, dict):
+-                val_schema = a2ui_sc.get("value")
+-            qa_sc = s_scores.get("measured_model_graded_qa")
++            s1_sc = s_scores.get("stage1_schema_scorer") or s_scores.get("a2ui_scorer")
++            if isinstance(s1_sc, dict):
++                val_schema = s1_sc.get("value")
++            qa_sc = s_scores.get("stage3_rubric_judge") or s_scores.get(
++                "measured_model_graded_qa"
++            )
+             if isinstance(qa_sc, dict):
+                 val_quality = qa_sc.get("value")
+         elif isinstance(s_scores, list):
+             for sc in s_scores:
+                 if isinstance(sc, dict):
+-                    if sc.get("name") == "a2ui_scorer":
++                    if sc.get("name") in ("stage1_schema_scorer", "a2ui_scorer"):
+                         val_schema = sc.get("value")
+-                    elif sc.get("name") == "measured_model_graded_qa":
++                    elif sc.get("name") in (
++                        "stage3_rubric_judge",
++                        "measured_model_graded_qa",
++                    ):
+                         val_quality = sc.get("value")
+ 
+         if val_schema is not None:
+@@ -326,7 +331,7 @@ def extract_metrics(
+                 schema_passes += 1
+         if val_quality is not None:
+             total_quality += 1
+-            if val_quality == "C":
++            if val_quality in ("C", 1.0):
+                 quality_passes += 1
+ 
+     schema_acc = (schema_passes / total_schema) if total_schema > 0 else None
+```
+
+**File**: `eval/iterative_format_optimizer/skills/inference-format-optimizer/scripts/optimize_format.py` (modified, +41/-12)
+```diff
+@@ -322,6 +322,14 @@ def main(argv: list[str] | None = None) -> None:
+         default=0.0,
+         help="Generation temperature for evaluation model",
+     )
++    parser.add_argument(
++        "--dataset",
++        type=str,
++        default=None,
++        help=(
++            "Dataset name to evaluate (defaults to cuj_v1_0 if present, else core_v1_0)"
++        ),
++    )
+     args = parser.parse_args(argv)
+ 
+     if args.compile:
+@@ -376,9 +384,21 @@ def main(argv: list[str] | None = None) -> None:
+     # 1. Run Pytest unit tests
+     pytest_results = run_unit_tests()
+ 
+-    # 2. Setup prompts filter (small-scale by default, unless --full is provided)
++    # 2. Setup dataset & prompts filter (locked to --split dev to prevent leakage)
++    datasets_dir = os.path.join(eval_root, "datasets")
++    default_dataset = (
++        "cuj_v1_0"
++        if os.path.exists(os.path.join(datasets_dir, "cuj_v1_0.yaml"))
++        else "core_v1_0"
++    )
++    selected_dataset = args.dataset or default_dataset
+     selected_prompts = args.prompt
+-    if not args.full and not args.sanity and not selected_prompts:
++    if (
++        not args.full
++        and not args.sanity
++        and not selected_prompts
++        and selected_dataset == "core_v1_0"
++    ):
+         selected_prompts = [
+             "dogBreedGenerator",
+             "loginForm",
+@@ -407,6 +427,8 @@ def main(argv: list[str] | None = None) -> None:
+         thinking_budget=args.thinking_budget,
+         epochs=args.epochs,
+         temperature=args.temperature,
++        split="dev",
++        dataset=selected_dataset,
+     )
+ 
+     if not eval_success:
+@@ -440,23 +462,30 @@ def main(argv: list[str] | None = None) -> None:
+             algo_passed = False
+             quality_passed = False
+             if isinstance(s_scores, dict):
++                s1_obj = s_scores.get("stage1_schema_scorer") or s_scores.get(
++                    "a2ui_scorer"
++                )
+                 algo_passed = (
+-                    s_scores.get("a2ui_scorer", {}).get("value") == 1.0
+-                    if isinstance(s_scores.get("a2ui_scorer"), dict)
+-                    else False
++                    s1_obj.get("value") == 1.0 if isinstance(s1_obj, dict) else False
++                )
++                s3_obj = s_scores.get("stage3_rubric_judge") or s_scores.get(
++                    "measured_model_graded_qa"
+                 )
+                 quality_passed = (
+-                    s_scores.get("measured_model_graded_qa", {}).get("value") == "C"
+-                    if isinstance(s_scores.get("measured_model_graded_qa"), dict)
++                    s3_obj.get("value") in ("C", 1.0)
++                    if isinstance(s3_obj, dict)
+                     else False
+                 )
+             elif isinstance(s_scores, list):
+                 for sc in s_scores:
+                     if isinstance(sc, dict):
+-                        if sc.get("name") == "a2ui_scorer":
++                        if sc.get("name") in ("stage1_schema_scorer", "a2ui_scorer"):
+                             algo_passed = sc.get("value") == 1.0
+-                        elif sc.get("name") == "measured_model_graded_qa":
+-                            quality_passed = sc.get("value") == "C"
++                        elif sc.get("name") in (
++                            "stage3_rubric_judge",
++                            "measured_model_graded_qa",
++                        ):
++                            quality_passed = sc.get("value") in ("C", 1.0)
+ 
+             s_dur = None
+             s_reas = None
+@@ -507,7 +536,7 @@ def main(argv: list[str] | None = None) -> None:
+             "thinking_budget": args.thinking_budget,
+             "temperature": args.temperature,
+             "model": args.model,
+-            "dataset": "core_v1_0",
++            "dataset": selected_dataset,
+             "epochs": epochs_val,
+             "run_name": budget_name,
+         }
+@@ -516,7 +545,7 @@ def main(argv: list[str] | None = None) -> None:
+             "model": args.model,
+             "thinking_budget": args.thinking_budget,
+             "temperature": args.temperature,
+-            "dataset": "core_v1_0",
++            "dataset": selected_dataset,
+             "epochs": epochs_val,
+             "run_config": run_config,
+             "metrics": {
+```
+
+---
+
+### Incident Patch 2: `2c16570a` (2026-12-08)
+**Commit Message**: fix(deps): pin sharp to ^0.35.4 via resolutions (GHSA-rgj7-g3m4-5g8c) (#4640)
+
+## Summary
+
+Pin `sharp` to `^0.35.4` in root `package.json` `resolutions` to resolve
+security advisory GHSA-rgj7-g3m4-5g8c in `miniflare`'s transitive
+dependency.
+
+## Changes
+
+- Added `"sharp": "^0.35.4"` to `resolutions` in `package.json`.
+- Regenerated `yarn.lock`, collapsing `miniflare@4.20260611.0`'s nested
+`sharp@0.34.5` onto the hoisted `sharp@0.35.4` already resolved for
+`next@16.3.6`.
+
+**File**: `package.json` (modified, +2/-1)
+```diff
+@@ -91,6 +91,7 @@
+     "ip-address": "10.1.1",
+     "@anthropic-ai/sdk": "0.91.1",
+     "postcss": "8.5.10",
+-    "fast-xml-parser": "5.7.0"
++    "fast-xml-parser": "5.7.0",
++    "sharp": "0.35.4"
+   }
  }
- V08_A = {
-+    "id": "a",
-+    "component": {"Card": {"child": "h1"}},
-+}
-+# A plain string that names a component is not a reference: `usageHint` is an
-+# enum whose value `h1` is also the id of a component.
-+V08_A_HINT = {
-     "id": "a",
-     "component": {"Text": {"text": {"literalString": "A"}, "usageHint": "h1"}},
+```
+
+**File**: `yarn.lock` (modified, +2/-315)
+```diff
+@@ -3173,15 +3173,6 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@emnapi/runtime@npm:^1.7.0":
+-  version: 1.9.1
+-  resolution: "@emnapi/runtime@npm:1.9.1"
+-  dependencies:
+-    tslib: "npm:^2.4.0"
+-  checksum: 10c0/750edca117e0363ab2de10622f8ee60e57d8690c2f29c49704813da5cd627c641798d7f3cb0d953c62fdc71688e02e333ddbf2c1204f38b47e3e40657332a6f5
+-  languageName: node
+-  linkType: hard
+-
+ "@emnapi/wasi-threads@npm:1.2.1":
+   version: 1.2.1
+   resolution: "@emnapi/wasi-threads@npm:1.2.1"
+@@ -3944,25 +3935,13 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@img/colour@npm:^1.0.0, @img/colour@npm:^1.1.0":
++"@img/colour@npm:^1.1.0":
+   version: 1.1.0
+   resolution: "@img/colour@npm:1.1.0"
+   checksum: 10c0/2ebea2c0bbaee73b99badcefa04e1e71d83f36e5369337d3121dca841f4569533c4e2faddda6d62dd247f0d5cca143711f9446c59bcce81e427ba433a7a94a17
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-darwin-arm64@npm:0.34.5":
+-  version: 0.34.5
+-  resolution: "@img/sharp-darwin-arm64@npm:0.34.5"
+-  dependencies:
+-    "@img/sharp-libvips-darwin-arm64": "npm:1.2.4"
+-  dependenciesMeta:
+-    "@img/sharp-libvips-darwin-arm64":
+-      optional: true
+-  conditions: os=darwin & cpu=arm64
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-darwin-arm64@npm:0.35.4":
+   version: 0.35.4
+   resolution: "@img/sharp-darwin-arm64@npm:0.35.4"
+@@ -3975,18 +3954,6 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-darwin-x64@npm:0.34.5":
+-  version: 0.34.5
+-  resolution: "@img/sharp-darwin-x64@npm:0.34.5"
+-  dependencies:
+-    "@img/sharp-libvips-darwin-x64": "npm:1.2.4"
+-  dependenciesMeta:
+-    "@img/sharp-libvips-darwin-x64":
+-      optional: true
+-  conditions: os=darwin & cpu=x64
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-darwin-x64@npm:0.35.4":
+   version: 0.35.4
+   resolution: "@img/sharp-darwin-x64@npm:0.35.4"
+@@ -4008,158 +3975,76 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-darwin-arm64@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-darwin-arm64@npm:1.2.4"
+-  conditions: os=darwin & cpu=arm64
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-darwin-arm64@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-darwin-arm64@npm:1.3.3"
+   conditions: os=darwin & cpu=arm64
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-darwin-x64@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-darwin-x64@npm:1.2.4"
+-  conditions: os=darwin & cpu=x64
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-darwin-x64@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-darwin-x64@npm:1.3.3"
+   conditions: os=darwin & cpu=x64
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-linux-arm64@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-linux-arm64@npm:1.2.4"
+-  conditions: os=linux & cpu=arm64 & libc=glibc
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-linux-arm64@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-linux-arm64@npm:1.3.3"
+   conditions: os=linux & cpu=arm64 & libc=glibc
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-linux-arm@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-linux-arm@npm:1.2.4"
+-  conditions: os=linux & cpu=arm & libc=glibc
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-linux-arm@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-linux-arm@npm:1.3.3"
+   conditions: os=linux & cpu=arm & libc=glibc
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-linux-ppc64@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-linux-ppc64@npm:1.2.4"
+-  conditions: os=linux & cpu=ppc64 & libc=glibc
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-linux-ppc64@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-linux-ppc64@npm:1.3.3"
+   conditions: os=linux & cpu=ppc64 & libc=glibc
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-linux-riscv64@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-linux-riscv64@npm:1.2.4"
+-  conditions: os=linux & cpu=riscv64 & libc=glibc
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-linux-riscv64@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-linux-riscv64@npm:1.3.3"
+   conditions: os=linux & cpu=riscv64 & libc=glibc
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-linux-s390x@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-linux-s390x@npm:1.2.4"
+-  conditions: os=linux & cpu=s390x & libc=glibc
+-  languageName: node
+-  linkType: hard
+-
+ "@img/sharp-libvips-linux-s390x@npm:1.3.3":
+   version: 1.3.3
+   resolution: "@img/sharp-libvips-linux-s390x@npm:1.3.3"
+   conditions: os=linux & cpu=s390x & libc=glibc
+   languageName: node
+   linkType: hard
+ 
+-"@img/sharp-libvips-linux-x64@npm:1.2.4":
+-  version: 1.2.4
+-  resolution: "@img/sharp-libvips-linux-x64@npm:1.2.4"
+-  conditions: os=li
+```
+
+---
+
+### Incident Patch 3: `88501d72` (2026-12-07)
+**Commit Message**: docs(spec): add A2UI MCP extension specification v1.0 (#4574)
+
+## Summary
+
+Formalizes the [A2UI over MCP
+guide](https://a2ui.org/guides/a2ui-over-mcp/) into a single-file
+normative v1.0 transport extension specification at
+`specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md`,
+mirroring the A2A extension layout
+(`specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md`)
+and aligned with [MCP
+`2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28),
+[MCP Apps
+(`SEP-1865`)](https://modelcontextprotocol.io/extensions/apps/overview),
+and `@a2ui/catalog-mcp`.
+
+**Live Preview**: https://a2ui.org/pr-preview/pr-4574/
+
+**Modified pages:**
+
+-
+https://a2ui.org/pr-preview/pr-4574/specification/v1.0-mcp-extension-specification/
+- https://a2ui.org/pr-preview/pr-4574/specification/v1.0-a2ui/
+- https://a2ui.org/pr-preview/pr-4574/guides/a2ui-over-mcp/
+
+## Changes
+
+-
+**`specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md`**:
+- **Architecture, roles, and coexistence:** Defines MCP Server
+(tool/resource producer or remote agent), MCP Host/Client (orchestrator
+/ conversational agent), and A2UI Renderer responsibilities, and
+clarifies 
+
+**File**: `docs/site/SITE_OUTLINE.md` (modified, +2/-0)
+```diff
+@@ -77,6 +77,7 @@ All cross-page links must target these exact Starlight routes (with `docs/site/s
+ | **Specification** | `<ver>` SDKs Specification                     | **P1**   | `content/docs/specification/<ver>-sdks.md`                                | `/specification/<ver>-sdks/`                               |
+ | **Specification** | `<ver>` JSON Schemas Explorer                  | **P1**   | `content/docs/specification/<ver>-schemas.mdx`                            | `/specification/<ver>/schemas/`                            |
+ | **Specification** | `<ver>` A2A Extension                          | **P1**   | `content/docs/specification/<ver>-a2ui-extension-specification.md`        | `/specification/<ver>-a2ui-extension-specification/`       |
++| **Specification** | v1.0 MCP Extension                             | **P1**   | `content/docs/specification/v1.0-mcp-extension-specification.md`          | `/specification/v1.0-mcp-extension-specification/`         |
+ | **Specification** | `<ver>` Evolution Guide                        | **P1**   | `content/docs/specification/<ver>-evolution-guide.md`                     | `/specification/<ver>-evolution-guide/`                    |
+ | **Specification** | `<ver>` Basic Catalog Guide                    | **P1**   | `content/docs/specification/<ver>-basic-catalog-implementation-guide.mdx` | `/specification/<ver>-basic-catalog-implementation-guide/` |
+ 
+@@ -427,6 +428,7 @@ Single-source specification markdown files directly from `specification/` and `c
+     - `v1.0 SDKs Specification`: [`specification/v1_0/docs/sdks_spec.md`](../../specification/v1_0/docs/sdks_spec.md)
+     - `v1.0 JSON Schemas Explorer`: `/specification/v1.0/schemas/`
+     - `v1.0 A2A Extension`: [`specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md`](../../specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md)
++    - `v1.0 MCP Extension`: [`specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md`](../../specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md)
+     - `v1.0 Evolution Guide`: [`specification/v1_0/docs/evolution_guide.md`](../../specification/v1_0/docs/evolution_guide.md)
+     - `v1.0 Basic Catalog Guide`: [`catalogs/basic/v1/basic_catalog_implementation_guide.md`](../../catalogs/basic/v1/basic_catalog_implementation_guide.md)
+ - **v0.9.1** _(note briefly that v0.9.1 supersedes v0.9)_
+```
+
+**File**: `docs/site/astro.config.mjs` (modified, +4/-0)
+```diff
+@@ -324,6 +324,10 @@ export default defineConfig({
+                   label: 'A2A Extension',
+                   slug: 'specification/v1.0-a2ui-extension-specification',
+                 },
++                {
++                  label: 'MCP Extension',
++                  slug: 'specification/v1.0-mcp-extension-specification',
++                },
+                 {
+                   label: 'Evolution Guide',
+                   slug: 'specification/v1.0-evolution-guide',
+```
+
+**File**: `docs/site/llms.txt` (modified, +1/-0)
+```diff
+@@ -63,6 +63,7 @@ Parallel Markdown editions of documentation pages are available by appending `.m
+ - [v1.0 JSON Schemas](https://a2ui.org/specification/v1.0/schemas/) ([Raw catalog.json](https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json))
+ - [v1.0 Basic Catalog Implementation Guide](https://a2ui.org/specification/v1.0-basic-catalog-implementation-guide/) ([Markdown](https://a2ui.org/specification/v1.0-basic-catalog-implementation-guide.md))
+ - [v1.0 A2A Extension Specification](https://a2ui.org/specification/v1.0-a2ui-extension-specification/) ([Markdown](https://a2ui.org/specification/v1.0-a2ui-extension-specification.md))
++- [v1.0 MCP Extension Specification](https://a2ui.org/specification/v1.0-mcp-extension-specification/) ([Markdown](https://a2ui.org/specification/v1.0-mcp-extension-specification.md))
+ - [v1.0 Evolution Guide](https://a2ui.org/specification/v1.0-evolution-guide/) ([Markdown](https://a2ui.org/specification/v1.0-evolution-guide.md))
+ 
+ ## Ecosystem & Optional
+```
+
+**File**: `docs/site/src/content/docs/guides/a2ui-over-mcp.mdx` (modified, +48/-9)
+```diff
+@@ -16,7 +16,10 @@ Instead of repeating the component tree on every tool invocation, the server sen
+   configure `@a2ui/catalog-mcp` and invoke MCP tools from Lit, React, or Angular surfaces, see [Call
+   MCP Tools from A2UI](../mcp-catalog/). If your MCP server ships a sandboxed HTML widget (`ui://`,
+   `text/html;profile=mcp-app`) rather than A2UI JSON messages, see [Embed MCP Apps in A2UI
+-  Surfaces](../mcp-apps-in-a2ui/).
++  Surfaces](../mcp-apps-in-a2ui/). For the normative v1.0 wire specification, see the [MCP Extension
++  Specification](../../specification/v1.0-mcp-extension-specification/) (note: the runnable examples
++  below use `_meta.ui.resourceUri` for compatibility with current `@a2ui/catalog-mcp` releases,
++  while the v1.0 specification standardizes the vendor-prefixed `_meta["org.a2ui/ui"]` key).
+ </Aside>
+ 
+ <video
+@@ -704,11 +707,11 @@ ui_resource = types.EmbeddedResource(
+   </TabItem>
+ </Tabs>
+ 
+-| `audience` value | Behavior                                                                   |
+-| ---------------- | -------------------------------------------------------------------------- |
+-| _(omitted)_      | Visible to both the user's renderer and the LLM.                           |
+-| `["user"]`       | Rendered for the user and excluded from the LLM context window.            |
+-| `["assistant"]`  | Passed to the LLM for follow-up reasoning without rendering on the client. |
++| `audience` value | Advisory host behavior                                                                                           |
++| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
++| _(omitted)_      | Visible to both the user's renderer and the LLM.                                                                 |
++| `["user"]`       | Rendered for the user; LLM-orchestrating hosts should exclude the raw JSON from the model context window (hint). |
++| `["assistant"]`  | Intended for LLM follow-up reasoning; host-level A2UI bridges should skip rendering on the client.               |
+ 
+ ---
+ 
+@@ -933,7 +936,7 @@ When clicked, the renderer resolves `/dates/start` and `/dates/end` against the
  }
-@@ -528,14 +534,14 @@ def _v08_message(components: list[dict[str, Any]]) -> dict[str, Any]:
-     return {"surfaceUpdate": {"surfaceId": "s1", "components": components}}
+ ```
  
+-Declare all five parameters in the server's `a2ui_action` tool schema so schema-validating MCP SDKs do not strip `surfaceId`, `sourceComponentId`, or `timestamp`:
++Declare all five required parameters (plus optional `userMessage` and `metadata`) in the server's `a2ui_action` tool schema so schema-validating MCP SDKs do not strip fields, and mark `visibility: ['app']` so hosts keep it hidden from language models:
  
--def test_v08_guessed_reference_closes_cycle_under_strict_config() -> None:
-+def test_v08_reference_closes_cycle_under_strict_config() -> None:
-     processor = _v08_processor(STRICT_VALIDATION)
-     with pytest.raises(A2uiRecursionError):
-         processor.process_messages([_v08_message([V08_ROOT, V08_A, V08_H1_COLUMN])])
+ <Tabs syncKey="sdk-lang">
+   <TabItem label="TypeScript">
+@@ -952,6 +955,12 @@ server.registerTool(
+       sourceComponentId: z.string(),
+       timestamp: z.string(),
+       context: z.record(z.string(), z.unknown()),
++      userMessage: z.string().optional(),
++      metadata: z.record(z.string(), z.unknown()).optional(),
++    },
++    _meta: {
++      'org.a2ui/ui': {visibility: ['app']},
++      ui: {visibility: ['app']},
+     },
+   },
+   async ({name, surfaceId, context}) => {
+@@ -974,8 +983,38 @@ server.registerTool(
+   <TabItem label="Python">
  
- 
- @pytest.mark.parametrize("config_name", sorted(CONFIGS))
--def test_v08_guessed_reference_closes_cycle_under_deferred_config(
-+def test_v08_reference_closes_cycle_under_deferred_config(
-     config_name: str,
- ) -> None:
-     processor = _v08_processor(CONFIGS[config_name])
-@@ -545,29 +551,54 @@ def test_v08_guessed_reference_closes_cycle_under_deferred_config(
-     assert "h1" not in processor.model.get_surface("s1").components_model
- 
- 
--def test_v08_guessed_reference_makes_component_reachable_under_strict_config() -> None:
-+def test_v08_reference_makes_component_reachable_under_strict_config() -> None:
-     processor = _v08_processor(STRICT_VALIDATION)
-     processor.process_messages([_v08_message([V08_ROOT, V08_A, V08_H1_TEXT])])
-     assert "h1" in processor.model.get_surface("s1").components_model
- 
- 
-+def test_v08_plain_string_naming_a_component_is_not_a_reference() -> None:
-+    processor = _v08_processor(STRICT_VALIDATION)
-+    with pytest.raises(A2uiError, match="h1"):
-+        processor.process_messages([_v08_message([V08_ROOT, V08_A_HINT, V08_H1_TEXT])])
-+    assert "h1" not in processor.model.get_surface("s1").components_model
+ ```python
+-# In @app.list_tools(), declare name, surfaceId, sourceComponentId, timestamp,
+-# and context in the "a2ui_action" inputSchema, then handle it in @app.call_tool():
++# In @app.list_tools(), declare the tool with every action field and keep it
++# hidden from language models:
++types.Tool(
++    name="a2ui_action",
++    title="A2UI Action",
++    description="Handles user actions emitted by A2UI surfaces.",
++    inputSchema={
++        "type": "object",
++        "properties": {
++            "name": {"type": "string"},
++            "surfaceId": {"type": "string"},
++            "sourceComponentId": {"type": "string"},
++            "timestamp": {"type": "string"},
++            "context": {"type": "object"},
++            "userMessage": {"type": "string"},
++            "metadata": {"type": "object"},
++        },
++        "required": [
++            "name",
++            "surfaceId",
++            "sourceComponentId",
++            "timestamp",
++            "context",
++        ],
++    },
++    _meta={
++        "org.a2ui/ui": {"visibility": ["app"]},
++        "ui": {"visibility": ["app"]},
++    },
++)
 +
++# Then handle it in @app.call_tool():
+ if name == "a2ui_action":
+     action_name = arguments["name"]
+     surface_id = arguments["surfaceId"]
+```
+
+**File**: `docs/site/src/content/docs/specification/v1.0-mcp-extension-specification.md` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++---
++title: v1.0 MCP Extension
++slug: specification/v1.0-mcp-extension-specification
++description: A2UI v1.0 extension specification for the Model Context Protocol (MCP).
++---
 +
-+def test_v08_plain_string_naming_an_ancestor_does_not_close_cycle() -> None:
-+    processor = _v08_processor(STRICT_VALIDATION)
-+    root = {
-+        "id": "root",
-+        "component": {"Column": {"children": {"explicitList": ["h1"]}}},
-+    }
-+    h1 = {
-+        "id": "h1",
-+        "component": {"Column": {"children": {"explicitList": ["a"]}}},
-+    }
-+    processor.process_messages([_v08_message([root, h1, V08_A_HINT])])
-+    assert "a" in processor.model.get_surface("s1").components_model
-+
-+
- @pytest.mark.parametrize("config_name", sorted(CONFIGS))
-+@pytest.mark.parametrize("a", [V08_A, V08_A_HINT], ids=["card", "usage_hint"])
- @pytest.mark.parametrize("h1", [V08_H1_COLUMN, V08_H1_TEXT], ids=["column", "text"])
- @pytest.mark.parametrize("order", list(itertools.permutations(range(3))))
--def test_v08_guessed_reference_matches_whole_surface_check(
--    config_name: str, h1: dict[str, Any], order: tuple[int, ...]
-+def test_v08_reference_matches_whole_surface_check(
-+    config_name: str,
-+    a: dict[str, Any],
-+    h1: dict[str, Any],
-+    order: tuple[int, ...],
- ) -> None:
--    """The incremental check reads the guessed references a whole check reads.
-+    """The incremental check reads the v0.8 references a whole check reads.
++--8<-- "specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md"
+```
+
+**File**: `docs/site/src/lib/spec-schemas.mjs` (modified, +2/-0)
+```diff
+@@ -53,6 +53,8 @@ export const SPEC_DOC_ROUTES = {
+   'specification/v1_0/docs/a2ui_protocol.md': 'specification/v1.0-a2ui',
+   'specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md':
+     'specification/v1.0-a2ui-extension-specification',
++  'specification/v1_0/extensions/mcp/docs/a2ui_extension_specification.md':
++    'specification/v1.0-mcp-extension-specification',
+   'specification/v1_0/docs/evolution_guide.md': 'specification/v1.0-evolution-guide',
+   'catalogs/basic/v1/basic_catalog_implementation_guide.md':
+     'specification/v1.0-basic-catalog-implementation-guide',
+```
+
+**File**: `specification/v1_0/README.md` (modified, +1/-0)
+```diff
+@@ -19,3 +19,4 @@ These documents describe the pure, transport-agnostic A2UI protocol:
+ For integrations using specific communication channels, A2UI defines transport-specific extensions:
  
--    The components arrive one per message in every order, so the reference
--    is guessed both before and after the component it names arrives.
-+    The components arrive one per message in every order, so a reference is
-+    read both before and after the component it names arrives.
-     """
-     config = CONFIGS[config_na
+ - [A2A (Agent-to-Agent) extension](extensions/a2a/docs/a2ui_extension_specification.md): The specification mapping A2UI envelopes into A2A messages, including Agent Card metadata and two-way data model synchronization.
++- [MCP (Model Context Protocol) extension](extensions/mcp/docs/a2ui_extension_specification.md): The specification mapping A2UI layout templates (`a2ui://`), per-call tool updates, capability negotiation, and renderer events over MCP.
+```
+
+**File**: `specification/v1_0/docs/a2ui_protocol.md` (modified, +3/-3)
+```diff
+@@ -90,7 +90,7 @@ To support A2UI, a transport layer must fulfill the following contract:
+ 2.  **Message framing**: The transport must clearly delimit individual JSON envelope messages (e.g., using newlines in JSONL, WebSocket frames, or SSE events).
+ 3.  **Metadata support**: The transport must provide a mechanism to associate metadata with messages. This is critical for:
+     - **Data model synchronization**: The `sendDataModel` feature requires the renderer to send the current data model state as metadata alongside user actions.
+-    - **Capabilities exchange**: Renderer capabilities (supported catalogs, custom components) and Agent capabilities are exchanged via metadata or transport-specific handshakes (like Agent Cards in A2A or initialization in MCP).
++    - **Capabilities exchange**: Renderer capabilities (supported catalogs, custom components) and Agent capabilities are exchanged via metadata or transport-specific mechanisms (like Agent Cards in A2A, or `server/discover`, per-request `_meta`, and session initialization in MCP).
+ 4.  **Bidirectional capability (optional)**: While the rendering stream is unidirectional (Agent -> Renderer), interactive applications require a return channel for `action` messages (Renderer -> Agent).
+ 
+ ### Transport bindings
+@@ -107,7 +107,7 @@ The **[A2A Extension](../extensions/a2a/docs/a2ui_extension_specification.md)**
+ 
+ #### MCP (Model Context Protocol) binding
+ 
+-**[MCP](https://modelcontextprotocol.io/docs/getting-started/intro)** is a standard protocol for exposing data and tools to LLMs. A2UI can be carried over MCP tool calls, tool outputs, or resource subscriptions, allowing agents to dynamically render rich user interfaces for renderer-side applications.
++The **[MCP Extension](../extensions/mcp/docs/a2ui_extension_specification.md)** maps A2UI over the **[Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28)**. It standardizes `a2ui://` layout template resources, `_meta["org.a2ui/ui"]` (and legacy `_meta.ui`) tool-to-resource linkage, per-call `updateDataModel` tool results, capability negotiation, and bidirectional action, function, and error forwarding.
+ 
+ #### Other transports
+ 
+@@ -1627,7 +1627,7 @@ An agent advertises its capabilities using the [`agent_capabilities.json`] schem
+ 
+ The `a2uiRendererCapabilities` object in transport metadata follows the [`renderer_capabilities.json`] schema to describe the renderer's capabilities.
+ 
+-Capabilities carried per message are scoped to that message's turn, and omitting them withdraws A2UI for that turn; capabilities carried at session setup are scoped to the session. Each transport binding states which applies (see [Capability scoping](../extensions/a2a/docs/a2ui_extension_specification.md#capability-scoping) for the A2A rule).
++Capabilities carried per message are scoped to that message's turn, and omitting them withdraws A2UI for that turn except where the transport binding defines a fixed-template fallback; capabilities carried at session setup are scoped to the session. Each transport binding states which applies (see [A2A capability scoping](../extensions/a2a/docs/a2ui_extension_specification.md#capability-scoping) and [MCP capability resolution and fallback](../extensions/mcp/docs/a2ui_extension_specification.md#server-capability-resolution-order-and-fallback)).
+ 
+ **Properties:**
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4614** (2026-12-04): chore(context7,skills): v1.0 is current; root imports and v1 basic catalog (@innkuika)
-- **PR #4601** (2026-12-05): docs(web): update universal Web Components guide and React host docs (@gspencergoog)
-- **PR #4592** (2026-12-04): test(python): normalize protocol versions in the conformance harnesses (@nan-yu)
-- **PR #4591** (closed): test(python/core): map core conformance suites to modules per action (@nan-yu)
-- **PR #4590** (2026-12-04): test(conformance): state error codes in expectError cases that relied on wording (@nan-yu)
-- **PR #4589** (2026-12-04): test(swift,conformance): check expectError.code and add codes to v0.9 topology cases (@nan-yu)
+- **PR #4685** (closed): docs(site): document cross-SDK Agent SDK extensibility (@gspencergoog)
+- **PR #4661** (2026-12-08): release(python): a2ui-core 0.9.0, a2ui-agent-sdk 0.14.0, a2ui-agent-experimental 0.1.0 (@gspencergoog)
+- **PR #4652** (2026-12-08): fix(ci): improve api_surface for stacked PRs, TS worktrees, and Python (@jacobsimionato)
+- **PR #4650** (closed): feat(eval): add one-shot status, failure taxonomy, mutated catalog, and follow-up CUJs (@gspencergoog)
+- **PR #4648** (2026-12-08): feat(eval): add tiered CI, judge calibration CLI, and retire legacy v1 (@gspencergoog)
+- **PR #4647** (2026-12-08): feat(eval): add protocol_v1_0, cuj_v1_0, and mutated-catalog datasets (@gspencergoog)
 
 ---
 
@@ -2543,36 +3019,38 @@ and Swift don't implement v0.8.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python/agent): double-quote strings in skill frontmatter
+## X. eval): add expect_no_ui solvers, dev-split lock, and trace import
 
 **RULE**:
-When implementing operations in `blueprints/features/skill_generator.blueprint.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `eval/a2ui_eval/dataset.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e4caa7cf`: python/agent): double-quote strings in skill frontmatter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aae84c77`: eval): add expect_no_ui solvers, dev-split lock, and trace import. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `blueprints/features/skill_generator.blueprint.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `eval/a2ui_eval/dataset.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- A YAML parser MUST read every string in the header back as the same string, never as a key, a number, a date or a boolean, whether it follows YAML 1.1, as PyYAML does, or YAML 1.2. An SDK double-quotes every string value and every key below the top level, rather than deciding case by case. A YAML library may write the header only if it is configured to do the same, since a library that quotes only what its own YAML version needs, as PyYAML does for YAML 1.1, leaves strings such as `1e3` plain.
-<!-- prettier-ignore -->
-name: "a2ui-core"
-description: "Core A2UI protocol instructions and syntax rules for UI generation."
+def interpolate_version(path: str, version: str | None) -> str:
+_interpolate_version = interpolate_version
+
+
+            "path": interpolate_version(raw["path"], version),
+                interpolate_version(e, version) for e in raw.get("examples") or []
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- A YAML parser MUST read every string in the header back as the same string, never as a key, a number, a date or a boolean, whether it follows YAML 1.1, as PyYAML does, or YAML 1.2. An SDK that writes the header itself double-quotes every string value and every key below the top level, rather than deciding case by case; one that writes it with a YAML library lets the library quote what needs it.
-name: a2ui-core
-description: Core A2UI protocol instructions and syntax rules for UI generation.
+def _interpolate_version(path: str, version: str | None) -> str:
+            "path": _interpolate_version(raw["path"], version),
+                _interpolate_version(e, version) for e in raw.get("examples") or []
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e4caa7cf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aae84c77` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T05:29:57.547Z",
+  "last_updated": "2026-12-09T05:41:26.556Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -288,7 +288,7 @@
       "staged_for_review": 0
     },
     "automattic-harper-learnings.md": {
-      "processed_at": "2026-12-07T16:57:29.885Z",
+      "processed_at": "2026-12-09T05:40:46.252Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1958,8 +1958,8 @@
       "staged_for_review": 0
     },
     "a2ui-project-a2ui-learnings.md": {
-      "processed_at": "2026-12-06T04:17:45.397Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-09T05:41:21.939Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "open-source-legal-opencontracts-learnings.md": {
@@ -3298,7 +3298,7 @@
       "staged_for_review": 0
     },
     "hf-internlm-sage-s2.1-flash-learnings.md": {
-      "processed_at": "2026-12-04T16:17:59.891Z",
+      "processed_at": "2026-12-09T05:40:47.664Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9141,
-  "total_canonical_promoted": 827,
-  "total_staged_for_review": 6864
+  "total_dossiers_evaluated": 9144,
+  "total_canonical_promoted": 828,
+  "total_staged_for_review": 6866
 }

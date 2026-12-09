@@ -17382,3 +17382,8 @@
 | `CYCLE-20261209-UYMS` | `2026-12-09T05:29:35.188Z` | `MiniMaxAI/MiniMax-H3-Image-PE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md` | Yes (`c7749736...`) |
 | `CYCLE-20261209-V04V` | `2026-12-09T05:29:37.135Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13056` | Yes (`c18c2cad...`) |
 | `CYCLE-20261209-VAD1` | `2026-12-09T05:29:50.389Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13057` | Yes (`d42de030...`) |
+| `CYCLE-20261209-8YBU` | `2026-12-09T05:40:27.978Z` | `internlm/Sage-S2.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md` | Yes (`151c946e...`) |
+| `CYCLE-20261209-90DH` | `2026-12-09T05:40:30.629Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13058` | Yes (`114b5e1b...`) |
+| `CYCLE-20261209-945M` | `2026-12-09T05:40:35.530Z` | `a2ui-project/a2ui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13059` | Yes (`8f5c683e...`) |
+| `CYCLE-20261209-99AL` | `2026-12-09T05:40:42.189Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13060` | Yes (`6d5cfd99...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T05:41:21.939Z` | `a2ui-project-a2ui` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-BAC3644F` [Domain B] | Yes (`29e080fd...`) |

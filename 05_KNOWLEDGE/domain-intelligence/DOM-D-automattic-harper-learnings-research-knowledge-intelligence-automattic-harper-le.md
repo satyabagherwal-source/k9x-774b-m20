@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T16:57:30.334Z",
+  "timestamp": "2026-12-09T05:40:46.576Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-automattic-harper-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [automattic-harper-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T16:57:30.334Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T05:40:46.576Z`  
 > **Learning ID**: `LEARN-EVO-automattic-harper-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from automattic-harper-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source**: github ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
-> **Source Version**: `62d643cc`  
+> **Source Version**: `0ce9f170`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T16:57:18.374Z  
+> **Timestamp**: 2026-12-09T05:40:28.988Z  
 > **Learning ID**: `learn-github-automattic-harper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T16:57:18.231Z  
+> **Harvest Timestamp**: 2026-12-09T05:40:28.982Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 18258 stars
+- **Stars / Engagement**: 18285 stars
 
 ---
 
@@ -1459,64 +1459,808 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `62d643cc` (2026-12-06)
-**Commit Message**: fix(dict): add slitted as an adjective so RegularIrregulars stops suggesting slit (#5160)
+### Incident Patch 1: `0ce9f170` (2026-12-07)
+**Commit Message**: fix(harper-ls): avoid panicking on non-string excludePatterns (#5180)
 
-* fix(dict): add slitted as an adjective so RegularIrregulars stops suggesting slit (#5151)
-
-* fix(dict): mark slitted as a past verb form like knitted instead of generating slit inflections
-
-The G and d affixes don't double the final consonant, so slit/~NgSVGdJ
-would add the misspellings 'sliting' and 'slited'. Follow the knit/knitted
-pattern: keep slit's flags and give slitted its own adjective + past verb
-entry (slitting/V6N already exists).
-
-* test: keep only the real-world slitted test
-
----------
-
-Co-authored-by: Yi-111-a <[REDACTED_EMAIL]>
-
-**File**: `harper-core/dictionary.dict` (modified, +1/-0)
+**File**: `harper-ls/src/config.rs` (modified, +34/-1)
 ```diff
-@@ -46010,6 +46010,7 @@ slipway/NSg
- slit/~NgSVJ
- slither/VGdSJNg
- slithery/J
-+slitted/JVj
- slitter/N
- slitting/V6N
- sliver/NSgVGd
+@@ -200,7 +200,10 @@ impl Config {
+                 let mut builder = GlobSet::builder();
+ 
+                 for pattern in patterns {
+-                    builder.add(Glob::new(pattern.as_str().unwrap())?);
++                    let Some(pattern) = pattern.as_str() else {
++                        bail!("excludePatterns elements must be strings.");
++                    };
++                    builder.add(Glob::new(pattern)?);
+                 }
+ 
+                 base.exclude_patterns = builder.build()?;
+@@ -286,4 +289,34 @@ mod tests {
+             "file dictionary path should keep its default value"
+         );
+     }
++
++    #[test]
++    fn rejects_non_string_exclude_patterns_without_panicking() {
++        let result = Config::from_lsp_config(
++            std::path::Path::new("."),
++            json!({
++                "harper-ls": {
++                    "excludePatterns": [123]
++                }
++            }),
++        );
++
++        assert!(result.is_err());
++    }
++
++    #[test]
++    fn parses_valid_exclude_patterns() {
++        let config = Config::from_lsp_config(
++            std::path::Path::new("."),
++            json!({
++                "harper-ls": {
++                    "excludePatterns": ["*.tmp", "target/**"]
++                }
++            }),
++        )
++        .unwrap();
++
++        assert!(config.exclude_patterns.is_match("notes.tmp"));
++        assert!(!config.exclude_patterns.is_match("README.md"));
++    }
+ }
 ```
 
-**File**: `harper-core/src/linting/regular_irregulars.rs` (modified, +10/-0)
+---
+
+### Incident Patch 2: `ce33d152` (2026-12-07)
+**Commit Message**: fix(tex): preserve spelling checks after escaped braces in commands (#5188)
+
+* fix(tex): preserve spelling checks after escaped braces in commands
+
+* test(tex): move spelling regressions into lib.rs
+
+**File**: `harper-tex/src/lib.rs` (modified, +65/-1)
 ```diff
-@@ -364,6 +364,16 @@ mod tests {
-             );
-         }
+@@ -82,8 +82,12 @@ fn collapse_tex_dashes(tokens: Vec<Token>) -> Vec<Token> {
  
-+        #[test]
-+        fn dont_flag_slitted_adjective() {
-+            use crate::linting::tests::assert_no_lints;
+ #[cfg(test)]
+ mod tests {
+-    use harper_core::TokenKind;
++    use std::ops::Range;
 +
-+            assert_no_lints(
-+                "Peridot takes notes through slitted eyes.",
-+                RegularIrregulars::new(FstDictionary::curated()),
-+            );
++    use harper_core::linting::LintGroup;
+     use harper_core::parsers::StrParser;
++    use harper_core::spell::FstDictionary;
++    use harper_core::{Dialect, Document, TokenKind};
+ 
+     use crate::TeX;
+ 
+@@ -152,4 +156,64 @@ mod tests {
+             ]
+         )
+     }
++
++    fn assert_spellchecks_ewrar(source: &str) {
++        let dict = FstDictionary::curated();
++        let document = Document::new(source, &TeX::default(), &dict);
++        let mut linter = LintGroup::new_curated(dict, Dialect::American);
++        let mut lints = linter.organized_lints(&document);
++        let mut actual: Vec<_> = lints
++            .remove("SpellCheck")
++            .unwrap_or_default()
++            .into_iter()
++            .map(|lint| Range::from(lint.span))
++            .collect();
++        actual.sort_by_key(|span| span.start);
++        let expected: Vec<_> = source
++            .match_indices("ewrar")
++            .map(|(byte_start, word)| {
++                let start = source[..byte_start].chars().count();
++                start..start + word.chars().count()
++            })
++            .collect();
++        assert_eq!(actual, expected);
++    }
++
++    #[test]
++    fn spellchecks_after_mbox_with_escaped_braces() {
++        assert_spellchecks_ewrar(
++            r"ewrar reported
++ewrar reported \mbox{$\{hey\}$}
++ewrar not reported",
++        );
++    }
++
++    #[test]
++    fn spellchecks_after_mbox_with_escaped_braces_and_commented_opening_brace() {
++        assert_spellchecks_ewrar(
++            r"{ \mbox{hidden \} %{ comment
++} ewrar }",
++        );
++    }
++
++    #[test]
++    fn spellchecks_after_mbox_with_escaped_braces_and_commented_closing_brace() {
++        assert_spellchecks_ewrar(
++            r"{ \mbox{hidden \} %} comment
++zqxj} ewrar }",
++        );
++    }
++
++    #[test]
++    fn spellchecks_after_mbox_with_escaped_braces_and_literal_percent() {
++        assert_spellchecks_ewrar(
++            r"{ \mbox{hidden \} \%{ nested
++} zqxj} ewrar }",
++        );
++    }
++
++    #[test]
++    fn spellchecks_between_mbox_with_escaped_braces_and_inline_math() {
++        assert_spellchecks_ewrar(r"— ewrar \mbox{$\{hey\}$} ewrar $x$ ewrar");
++    }
+ }
+```
+
+**File**: `harper-tex/src/masker.rs` (modified, +97/-25)
+```diff
+@@ -118,34 +118,17 @@ fn command_at_cursor(cursor: usize, source: &[char], actions: &mut VecDeque<Curs
+         return false;
+     };
+ 
+-    let content_commands = [
+-        "section",
+-        "title",
+-        "subsection",
+-        "subsubsection",
+-        "textbf",
+-        "textit",
+-        "emph",
+-        "author",
+-        "part",
+-        "chapter",
+-        "caption",
+-    ];
+-    let is_content_command = content_commands
+-        .iter()
+-        .any(|c| name.iter().copied().eq(c.chars()));
+-
+     let diff = 1 + name.len() + square_content.map(|c| c.len() + 2).unwrap_or_default();
+ 
+     if let Some(curly_content) = curly_content {
+-        if is_content_command {
++        if is_content_command(name) {
+             actions.push_back(CursorAction::PushMaskAndIncBy(diff + 1));
+             actions.push_back(CursorAction::IncBy(curly_content.len()));
+             actions.push_back(CursorAction::PushMaskAndIncBy(1));
+             true
+         } else {
+             actions.push_back(CursorAction::PushMaskAndIncBy(
+-                curly_content.len() + diff + 1,
++                curly_content.len() + diff + 2,
+             ));
+             true
+         }
+@@ -155,6 +138,24 @@ fn command_at_cursor(cursor: usize, source: &[char], actions: &mut VecDeque<Curs
+     }
+ }
+ 
++fn is_content_command(name: &[char]) -> bool {
++    [
++        "section",
++        "title",
++        "subsection",
++        "subsubsection",
++        "textbf",
++        "textit",
++        "emph",
++        "author",
++        "part",
++        "chapter",
++        "caption",
++    ]
++    .iter()
++    .any(|command| name.iter().copied().eq(command.chars()))
++}
++
+ fn is_math_env(env: &[char]) -> bool {
+     let math_envs = [
+         "equation",
+@@ -266,11 +267,22 @@ fn deconstruct_command<'a>(source: &'a [char]) -> Option<CommandComponents<'a>>
+ 
+     // The optional curly braces
+     let curly_content = if source.get(cursor) == Some(&'{') {
+-        cursor += 1;
+-
+-        let brace_len = source.iter().skip(cursor).position(|t| *t == '}')?;
+-        let content = source.get(cursor..cursor + brace_len)?;
+-        Some(content)
++        let argument = &source[cursor + 1..];
++        let first_close = argument.iter().position(|&ch| ch == '}')?;
++        let backslashes = argument[..first_close]
++            .iter()
++            .rev()
++            .take_while(|&&ch| ch == '\\')
++            .count();
++
++        // Keep the original boundary for content commands so nested commands
++        // can still be scanned. For opaque commands, extend only to a balanced end.
++        let end = if !backslashes.is_multiple_of(2) && !is_content_command(name) {
++            balanced_closing_brace(argument).unwrap_or(first_close)
++        } else {
++            first_close
++        };
++        Some(&argument[..end])
+     } else {
+         None
+     };
+@@ -282,6 +294,28 @@ fn deconstruct_command<'a>(source: &'a [char]) -> Option<CommandComponents<'a>>
+     })
+ }
+ 
++/// Find the matching closing brace from inside an argument, ignoring escapes and comments.
++fn balanced_closing_brace(source: &[char]) -> Option<usize> {
++    let mut depth = 0usize;
++    let mut chars = source.iter().copied().enumerate();
++    while let Some((index, ch)) = chars.next() {
++        match ch {
++            '\\' => {
++                // Skip the escaped character, which can itself be a backslash.
++                chars.next();
++            }
++            '%' => {
++                chars.by_ref().find(|&(_, ch)| ch == '\n');
++            }
++            '{' => depth += 1,
++            '}' if depth == 0 => return Some(index),
++            '}' => depth -= 1,
++            _ => {}
 +        }
++    }
++    None
++}
 +
-         #[test]
-         fn fix_gatekepped() {
-             use crate::Dialect;
+ #[derive(Debug)]
+ enum CursorAction {
+     IncBy(usize),
+@@ -290,7 +324,7 @@ enum CursorAction {
+ 
+ #[cfg(test)]
+ mod tests {
+-    use harper_core::Masker as _;
++    use harper_core::{CharStringExt, Masker as _};
+ 
+     use crate::masker::CommandComponents;
+ 
+@@ -508,6 +542,44 @@ mod tests {
+         assert_eq!(curly_content.unwrap().iter().collect::<String>(), "math");
+     }
+ 
++    #[test]
++    fn reads_full_command_argument_with_escaped_braces() {
++        let source: Vec<_> = r"\mbox{$\{hey\}$} after".chars().collect();
++        let command = deconstruct_command(&source).unwrap();
++        assert!(command.curly_content.unwrap().eq_str(r"$\{hey\}$"));
++    }
++
++    #[test]
++    fn masks_the_closing_brace_of_an_opaque_command() {
++        assert_eq!(
++            allowed_text(r"before \mbox{hidden} after"),
++            ["before ", " after"]
++        );
++    }
++
++    #[test]
++    fn leaves_prose_after_an_unclosed_opaque_argument() {
++        assert_eq!(
++            allowed_text(r"before \mbox{hidden \} ewrar \section{Title} after"),
++            ["before ", " ewrar ", "Title", " after"]
++        );
++    }
++
++    #[test]
++    fn masks_nested_command_after_escaped_brace_in_content() {
++        assert_eq!(
++            allowed_text(r"\section{Heading \} with \textbf{bold} words}"
+```
+
+---
+
+### Incident Patch 3: `241ce5eb` (2026-12-07)
+**Commit Message**: feat(web): attach a build of Weir Studio to each release (#5189)
+
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/website_weir_studio.yml` (added, +99/-0)
+```diff
+@@ -0,0 +1,99 @@
++name: Website Weir Studio
++
++# Builds Weir Studio, which the website shows at `/weir/studio`, as one folder a web page
++# can load.
++#
++# For a version tag the build is attached to the draft release as
++# `harper-website-weir-studio.zip`, like the other release files. The website downloads it
++# from the release once that is published. Nothing is sent to the website from here, so
++# this needs no credential for it and no knowledge of where it is hosted.
++
++on:
++  push:
++    tags: ["v*"]
++  pull_request:
++    branches: ["master"]
++    # A pull request only needs this build when it can change what the build contains.
++    paths:
++      - ".github/workflows/website_weir_studio.yml"
++      - "packages/components/**"
++      - "packages/web/package.json"
++      - "packages/web/vite.weir-studio.config.ts"
++      - "packages/web/src/app.css"
++      - "packages/web/src/embed/**"
++      - "packages/web/src/lib/components/**"
++
++# Cancel superseded runs when a PR gets new commits, freeing runners for other
++# jobs. Non-PR runs get a unique group, so they are never queued or cancelled.
++concurrency:
++  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
++  cancel-in-progress: true
++
++env:
++  CARGO_TERM_COLOR: always
++
++# Grant each job only the token permissions it needs.
++permissions: {}
++
++jobs:
++  build:
++    name: Build Weir Studio
++    runs-on: ubuntu-latest
++    permissions:
++      contents: read # To check out the repository.
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
++        with:
++          just-version: 1.59.0
++      - name: Install pnpm
++        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
++      - uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659 # v1.17.0
++        with:
++          # This job builds a release file, so it shouldn't restore a cache that another
++          # job could have tampered with.
++          cache: false
++      - name: Install Node.js
++        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++        with:
++          node-version-file: ".node-version"
++          # For the same reason as the Rust cache above.
++          package-manager-cache: false
++      - uses: cargo-bins/cargo-binstall@b874e25ea559687bec77e281e9b271aa1367b624 # v1.23.0
++      - name: Install `wasm-pack`
++        run: cargo binstall wasm-pack --force --no-confirm
++      - name: Build Weir Studio
++        run: just build-weir-studio-embed
++      # The website expects `weir-studio.js` at the top of the archive, with the files it
++      # loads beside it.
++      - name: Package the build
++        working-directory: packages/web/build-weir-studio
++        run: zip -r -X -D ../harper-website-weir-studio.zip .
++      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: harper-website-weir-studio
++          path: packages/web/harper-website-weir-studio.zip
++          if-no-files-found: error
++          retention-days: 7
++
++  release:
++    name: Attach to the release
++    needs: build
++    if: startsWith(github.ref, 'refs/tags/v')
++    runs-on: ubuntu-latest
++    # Kept apart from the build so that no code from the repository or its dependencies
++    # runs in the job that can write to releases.
++    permissions:
++      contents: write # To attach the archive to the draft release.
++    steps:
++      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: harper-website-weir-studio
++      - name: Attach to the draft release
++        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
++        with:
++          artifacts: "harper-website-weir-studio.zip"
++          allowUpdates: true
++          draft: true
+```
+
+**File**: `docs/contributors/website.md` (modified, +2/-0)
+```diff
+@@ -20,6 +20,8 @@ Make sure you have [Set up your environment](./environment.md).
+ | `docs/` | Contributor and user documentation (this page is `docs/contributors/website.md`) |
+ | `.github/scripts/publish-docs.mjs` | Sends the documentation to the website when a release is published |
+ | `.github/workflows/website_editor.yml` | Attaches a build of the editor to each release, which the website downloads once the release is published |
++| `.github/workflows/website_weir_studio.yml` | Attaches a build of Weir Studio (`/weir/studio`) to each release, which the website downloads in the same way |
++| `packages/web/src/embed/` | Entry points of the builds that are attached to releases |
+ | `packages/web/src/lib/` | Shared Svelte components, marketing sections, and small utilities |
+ | `packages/web/vite.config.ts` | Vite config |
+ | `packages/lint-framework/` | Browser linting UI (underlines, popups) reused by the site and extensions |
+```
+
+**File**: `justfile` (modified, +10/-1)
+```diff
+@@ -22,7 +22,7 @@ soft-clean:
+   rm -rf "{{justfile_directory()}}"/packages/lint-framework/{dist}
+   rm -rf "{{justfile_directory()}}"/packages/obsidian-plugin/{harper-obsidian-plugin.zip,main.js}
+   rm -rf "{{justfile_directory()}}"/packages/vscode-plugin/{.vscode-test,bin,build}
+-  rm -rf "{{justfile_directory()}}"/packages/web/{.svelte-kit,build}
++  rm -rf "{{justfile_directory()}}"/packages/web/{.svelte-kit,build,build-weir-studio}
+   rm -rf "{{justfile_directory()}}"/packages/wordpress-plugin/{build,harper.zip}
+   rm -rf "{{justfile_directory()}}"/harper-desktop/{.svelte-kit,build,package}
+   rm -rf "{{justfile_directory()}}"/harper-wasm/pkg
+@@ -175,6 +175,15 @@ build-web: build-harperjs build-lint-framework build-components build-harper-edi
+   pnpm install
+   ENABLE_ADMIN_ROUTES=false pnpm build
+ 
++# Build Weir Studio as plain files a web page can load, engine included
++build-weir-studio-embed: build-harperjs build-components build-harper-editor
++  #!/usr/bin/env bash
++  set -eo pipefail
++
++  cd "{{justfile_directory()}}/packages/web"
++  pnpm install --engine-strict=false
++  pnpm build:weir-studio
++
+ # Start a development server for Harper Desktop.
+ dev-desktop: build-harperjs build-lint-framework build-components build-harper-editor
+   #!/usr/bin/env bash
+```
+
+**File**: `packages/web/.gitignore` (modified, +2/-0)
+```diff
+@@ -1,6 +1,8 @@
+ .DS_Store
+ node_modules
+ /build
++/build-weir-studio
++/harper-website-weir-studio.zip
+ /.svelte-kit
+ /package
+ .env
+```
+
+**File**: `packages/web/package.json` (modified, +1/-0)
+```diff
+@@ -5,6 +5,7 @@
+ 	"scripts": {
+ 		"dev": "vite dev",
+ 		"build": "vite build -l warn",
++		"build:weir-studio": "svelte-kit sync && vite build -l warn -c vite.weir-studio.config.ts",
+ 		"preview": "vite preview",
+ 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+ 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+```
+
+**File**: `packages/web/src/embed/weir-studio.ts` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++import { mount, unmount } from 'svelte';
++import { type Readable, readable } from 'svelte/store';
++// The studio is styled by the site's stylesheet, here as on the site's own page for it.
++import styles from '../app.css?url';
++import WeirStudio from '../lib/components/WeirStudio.svelte';
++import { THEME_CONTEXT, type Theme } from '../lib/docs/ThemeController';
++
++export type MountedWeirStudio = {
++	/** Remove the studio from the page. */
++	destroy: () => Promise<void>;
++};
++
++let stylesLoaded: Promise<void> | null = null;
++
++function loadStyles(): Promise<void> {
++	stylesLoaded ??= new Promise((resolve, reject) => {
++		const link = document.createElement('link');
++		link.rel = 'stylesheet';
++		link.href = styles;
++		link.onload = () => resolve();
++		link.onerror = () => reject(new Error(`Could not load ${styles}`));
++		document.head.append(link);
++	});
++
++	return stylesLoaded;
++}
++
++/**
++ * The theme of the page the studio is on.
++ *
++ * The page decides: it marks dark mode with a `dark` class on its root element, as the
++ * Tailwind `dark:` variant expects, and may change it at any time.
++ */
++function pageTheme(): Readable<Theme> {
++	const root = document.documentElement;
++	const current = (): Theme => (root.classList.contains('dark') ? 'dark' : 'light');
++
++	return readable<Theme>(current(), (set) => {
++		set(current());
++
++		const observer = new MutationObserver(() => set(current()));
++		observer.observe(root, { attributes: true, attributeFilter: ['class'] });
++
++		return () => observer.disconnect();
++	});
++}
++
++/**
++ * Put Weir Studio inside `target`.
++ *
++ * The page needs nothing else: this module brings the studio, its styles, the code
++ * editor and the grammar engine. The studio is as large as the window, and its
++ * stylesheet is the whole site's, which resets every element and styles the body. So it
++ * wants a document of its own.
++ *
++ * `target` is left as it is until the styles have loaded, so whatever it shows
++ * meanwhile stays in place if loading fails. The studio then appears at once, and says
++ * itself that the code editor and the engine are still on their way.
++ */
++export async function mountWeirStudio(target: HTMLElement): Promise<MountedWeirStudio> {
++	await loadStyles();
++
++	target.replaceChildren();
++	const studio = mount(WeirStudio, {
++		target,
++		context: new Map([[THEME_CONTEXT, pageTheme()]]),
++	});
++
++	return { destroy: () => unmount(studio) };
++}
+```
+
+**File**: `packages/web/src/lib/components/WeirStudio.svelte` (added, +450/-0)
+```diff
+@@ -0,0 +1,450 @@
++<script lang="ts">
++import { packWeirpackFiles, unpackWeirpackBytes } from 'harper.js';
++import type { ComponentType } from 'svelte';
++import { onMount } from 'svelte';
++import type { Toast } from '$lib/components/Toasts.svelte';
++import Toasts from '$lib/components/Toasts.svelte';
++import WeirStudioStart from '$lib/components/WeirStudioStart.svelte';
++import WeirStudioWorkspace from '$lib/components/WeirStudioWorkspace.svelte';
++
++type WeirpackTestFailure = {
++	expected: string;
++	got: string;
++};
++
++type WeirpackTestFailures = Record<string, WeirpackTestFailure[]>;
++
++const defaultManifest = {
++	name: 'Weirpack Studio',
++	author: 'Anonymous',
++	version: '0.1.0',
++	description: 'Exploring Weir rules in the browser.',
++	license: 'MIT',
++};
++
++const newRuleTemplate = 'expr main';
++
++const defaultRule = `expr main (w/o)
++
++let message "Use \`without\` instead of \`w/o\`"
++let description "Expands the abbreviation \`w/o\` to the full word \`without\`."
++let kind "Style"
++let becomes "without"
++
++test "She lacks w/o experience." "She lacks without experience."
++test "He has w/o skills w/o knowledge." "He has without skills without knowledge."
++`;
++
++/** Used for generating new filenames */
++let nextId = 2;
++
++/** Is the drawer open? */
++let drawerOpen = true;
++
++/** The name of the file currently in the viewport. */
++let activeFileId: string | null = '';
++
++let toasts: Toast[] = [];
++let runningTests = false;
++let linterReady = false;
++let linter: import('harper.js').LocalLinter | null = null;
++let AceEditorComponent: ComponentType | null = null;
++let editorReady = false;
++let packLoaded = false;
++let fileInputEl: HTMLInputElement | null = null;
++let checkingStorage = true;
++
++const storageKey = 'harper-weirpack-studio';
++
++let files: Map<string, string> = new Map();
++
++const editorOptions = {
++	enableBasicAutocompletion: true,
++	enableLiveAutocompletion: true,
++	enableSnippets: true,
++	showPrintMargin: false,
++	wrap: true,
++	fontFamily: '"JetBrains Mono", monospace',
++	fontSize: '14px',
++};
++
++const modeByExtension: Record<string, string> = {
++	json: 'json',
++	js: 'javascript',
++	ts: 'typescript',
++	md: 'markdown',
++	markdown: 'markdown',
++	yaml: 'yaml',
++	yml: 'yaml',
++};
++
++function createFileName(): string {
++	return `NewRule-${nextId++}.weir`;
++}
++
++function getEditorMode(name: string): string {
++	let ext = name.split('.', 2)[1];
++	if (ext == null) {
++		('text');
++	}
++
++	let mode = modeByExtension[ext];
++	return mode;
++}
++
++function setActiveFile(id: string) {
++	activeFileId = id;
++}
++
++function updateActiveContent(value: string) {
++	if (activeFileId) files.set(activeFileId, value);
++	files = new Map(files);
++}
++
++function createFile() {
++	files.set(createFileName(), newRuleTemplate);
++	files = new Map(files);
++}
++
++function deleteFile(file: string) {
++	files.delete(file);
++	files = new Map(files);
++}
++
++function pushToast(toast: Omit<Toast, 'id'>) {
++	const id = Date.now() + Math.floor(Math.random() * 1000);
++	toasts = [...toasts, { ...toast, id }];
++	setTimeout(() => {
++		toasts = toasts.filter((item) => item.id !== id);
++	}, 4500);
++}
++
++function initializePack(entries: Map<string, string>) {
++	files = entries;
++	activeFileId = entries.keys().next().value ?? null;
++	packLoaded = true;
++}
++
++function openExamplePack() {
++	initializePack(
++		new Map([
++			['manifest.json', JSON.stringify(defaultManifest, null, 2)],
++			['ExampleRule.weir', defaultRule],
++		]),
++	);
++}
++
++function onRenameFile(from: string, to: string) {
++	let origVal = files.get(from);
++
++	if (origVal == undefined) {
++		return;
++	}
++
++	files.set(to, origVal);
++	files.delete(from);
++
++	files = new Map(files);
++}
++
++function createEmptyPack() {
++	const manifest = {
++		...defaultManifest,
++		name: 'Untitled Weirpack',
++	};
++	initializePack(new Map([['manifest.json', JSON.stringify(manifest, null, 2)]]));
++}
++
++function resetToStartScreen() {
++	files = new Map();
++	activeFileId = null;
++	packLoaded = false;
++	localStorage.removeItem(storageKey);
++}
++
++function loadWeirpackFromBytes(bytes: Uint8Array) {
++	try {
++		const unpacked = unpackWeirpackBytes(bytes);
++		const entries: Map<string, string> = new Map(unpacked.files);
++		entries.set('manifest.json', JSON.stringify(unpacked.manifest, null, 2));
++
++		nextId = entries.size + 1;
++		initializePack(entries);
++	} catch (error) {
++		pushToast({
++			title: 'Unable to load Weirpack',
++			body: 'Make sure the file is a valid .weirpack archive.',
++			tone: 'error',
++		});
++	}
++}
++
++async function handleUpload(event: Event) {
++	const input = event.currentTarget as HTMLInputElement;
++	if (!input.files?.length) {
++		return;
++	}
++	const file = input.files[0];
++	const bytes = new Uint8Array(await file.arrayBuffer());
++	loadWeirpackFromBytes(bytes);
++	input.value = '';
++}
++
++function parseManifest() {
++	if (!files.has('manifest.json')) {
++		return defaultManifest;
++	}
++	try {
++		const parsed = JSON.parse(files.get('manifest.json')!);
++		return parsed;
++	} catch (error) {
++		pushToast({
++	
+```
+
+**File**: `packages/web/src/lib/components/WeirStudioWorkspace.svelte` (modified, +5/-3)
+```diff
+@@ -1,16 +1,18 @@
+ <script lang="ts">
+ import { Button, Card, CloseIcon, DownloadIcon, PlayIcon } from 'components';
+ import { type ComponentType, getContext } from 'svelte';
++import type { Readable } from 'svelte/store';
+ import WeirStudioFileExplorer from '$lib/components/WeirStudioFileExplorer.svelte';
+ import {
+ 	studioAceTheme,
+ 	studioPrimaryButton,
+ 	studioSecondaryButton,
+ } from '$lib/components/weirStudioTheme';
+-import type ThemeController from '$lib/docs/ThemeController';
+-import { THEME_CONTEXT } from '$lib/docs/ThemeController';
++import { THEME_CONTEXT, type Theme } from '$lib/docs/ThemeController';
+ 
+-const theme = getContext<ThemeController>(THEME_CONTEXT);
++// Whatever shows the studio says which theme is in use: the site's root layout, or the
++// build of the studio that a page outside this site loads (`src/embed/weir-studio.ts`).
++const theme = getContext<Readable<Theme>>(THEME_CONTEXT);
+ 
+ export let drawerOpen = true;
+ export let files: Map<string, string> = new Map();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5191** (2026-12-07): ci(docs): send the harper.js API reference as Markdown (@JasonTheAdams)
+- **PR #5189** (2026-12-07): feat(web): attach a build of Weir Studio to each release (@JasonTheAdams)
+- **PR #5188** (2026-12-07): fix(tex): preserve spelling checks after escaped braces in commands (@elijah-potter)
+- **PR #5180** (2026-12-07): fix(harper-ls): avoid panicking on non-string excludePatterns (@SiddheshCodes4554)
 - **PR #5172** (closed): Fix the failing check and merge upstream for PR 5160 (@hippietrail)
-- **PR #5161** (2026-12-06): feat: alienize → alienate (@hippietrail)
-- **PR #5160** (2026-12-06): fix(dict): add slitted as an adjective so RegularIrregulars stops suggesting slit (@Yi-111-a)
-- **PR #5159** (2026-12-05): fix: change "decryption" from mass noun to mass+count with plural (@hippietrail)
-- **PR #5149** (2026-12-04): fix(core): skip DiscourseMarkers comma lint for "in addition to" (@parampatl)
-- **PR #5142** (closed): fix(core): skip DiscourseMarkers comma lint for "in addition to" (@parampatl)
+- **PR #5166** (2026-12-07): fix: support modifier lists & irregular plurals in `OneOfTheSingular` (@hippietrail)
 
 ---
 
@@ -1536,31 +2280,64 @@ Co-authored-by: Yi-111-a <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dict): add slitted as an adjective so RegularIrregulars stops suggesting slit
+## X. harper-ls): avoid panicking on non-string excludePatterns
 
 **RULE**:
-When implementing operations in `harper-core/dictionary.dict`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `harper-ls/src/config.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `62d643cc`: dict): add slitted as an adjective so RegularIrregulars stops suggesting slit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ce9f170`: harper-ls): avoid panicking on non-string excludePatterns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/dictionary.dict`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-ls/src/config.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-slitted/JVj
+                    let Some(pattern) = pattern.as_str() else {
+                        bail!("excludePatterns elements must be strings.");
+                    };
+                    builder.add(Glob::new(pattern)?);
+
+    #[test]
+    fn rejects_non_string_exclude_patterns_without_panicking() {
+        let result = Config::from_lsp_config(
+            std::path::Path::new("."),
+            json!({
+                "harper-ls": {
+                    "excludePatterns": [123]
+                }
+            }),
+        );
+
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn parses_valid_exclude_patterns() {
+        let config = Config::from_lsp_config(
+            std::path::Path::new("."),
+            json!({
+                "harper-ls": {
+                    "excludePatterns": ["*.tmp", "target/**"]
+                }
+            }),
+        )
+        .unwrap();
+
+        assert!(config.exclude_patterns.is_match("notes.tmp"));
+        assert!(!config.exclude_patterns.is_match("README.md"));
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                    builder.add(Glob::new(pattern.as_str().unwrap())?);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `62d643cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ce9f170` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

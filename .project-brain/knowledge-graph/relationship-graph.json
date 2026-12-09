@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T01:50:39.890Z",
+  "updated_at": "2026-12-09T05:41:21.935Z",
   "statistics": {
-    "total_nodes": 831,
+    "total_nodes": 832,
     "total_edges": 309,
     "domain_distribution": {
       "D": 459,
@@ -15,7 +15,7 @@
       "L": 14,
       "G": 1,
       "F": 48,
-      "B": 8,
+      "B": 9,
       "E": 3,
       "I": 19,
       "C": 1,
@@ -18537,6 +18537,28 @@
       ],
       "created_at": "2026-12-09T01:50:39.890Z",
       "updated_at": "2026-12-09T01:50:39.890Z"
+    },
+    "DOM-B-BAC3644F": {
+      "id": "DOM-B-BAC3644F",
+      "domain": "B",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "**P1**: specificationver-sdks",
+      "summary": "`content/docs/specification/<ver>-sdks.md` -> `/specification/<ver>-sdks/`",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://a2ui-project-a2ui/a2ui-project-a2ui-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "**Specification**",
+        "author_or_entity": "AI-Builder-Brain Project Learning (a2ui-project-a2ui)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "B",
+        "Product Intelligence"
+      ],
+      "created_at": "2026-12-09T05:41:21.935Z",
+      "updated_at": "2026-12-09T05:41:21.935Z"
     }
   },
   "edges": [

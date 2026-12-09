@@ -2253,10 +2253,10 @@
     "repository": "Automattic/harper",
     "platform": "github",
     "sourceUrl": "https://github.com/Automattic/harper",
-    "sourceVersion": "62d643cc",
+    "sourceVersion": "0ce9f170",
     "license": "Apache-2.0",
-    "contentHash": "23cbe19501df12ebe28222688c25917098b74ecdd45bbf5a86b487f921f784ad",
-    "lastHarvestedAt": "2026-12-07T16:57:20.213Z",
+    "contentHash": "114b5e1bf4221f84f5ed2ed4bbf34dfd728f0814eec349d24f87e655e13698f2",
+    "lastHarvestedAt": "2026-12-09T05:40:30.633Z",
     "learningId": "learn-github-automattic-harper"
   },
   "sudheerj-reactjs-interview-questions": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "b63a082b",
+    "sourceVersion": "0cf24d3c",
     "license": "NOASSERTION",
-    "contentHash": "bf8e982f440ea52a6af5500cdc833d7185a3e3718a49e2cb15622cc91e11e6cb",
-    "lastHarvestedAt": "2026-12-08T04:07:57.371Z",
+    "contentHash": "6d5cfd999e55eddce7a24a04541fa2af95cf8f6509a95cf0178c5332f660dab0",
+    "lastHarvestedAt": "2026-12-09T05:40:42.194Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -12033,10 +12033,10 @@
     "repository": "a2ui-project/a2ui",
     "platform": "github",
     "sourceUrl": "https://github.com/a2ui-project/a2ui",
-    "sourceVersion": "aaf3b14e",
+    "sourceVersion": "5086aa38",
     "license": "Apache-2.0",
-    "contentHash": "6815139224d02968c71cbed57475075078d66f0390eeeb821f2b76350e7c52e3",
-    "lastHarvestedAt": "2026-12-06T04:17:31.796Z",
+    "contentHash": "8f5c683ea1d2a2ceb173ea0b89d9051429849f707706aaa4669c963a1ed74364",
+    "lastHarvestedAt": "2026-12-09T05:40:35.535Z",
     "learningId": "learn-github-a2ui-project-a2ui"
   },
   "milind-soni-openmausbot": {
@@ -12785,8 +12785,8 @@
     "sourceUrl": "https://huggingface.co/internlm/Sage-S2.1-Flash",
     "sourceVersion": "hf-internlm-sage-s2.1-flash",
     "license": "Open-Source",
-    "contentHash": "80ef4412a1011af87cd931963b0f56be292d9394dc2b0fb0d525261a743c2c0a",
-    "lastHarvestedAt": "2026-12-04T16:17:44.573Z",
+    "contentHash": "151c946e2ab74182687e795702f75d67ee05d1505aaa9b11f1425fdb22c58b15",
+    "lastHarvestedAt": "2026-12-09T05:40:27.983Z",
     "learningId": "learn-huggingface-internlm-sage-s2-1-flash"
   },
   "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic": {

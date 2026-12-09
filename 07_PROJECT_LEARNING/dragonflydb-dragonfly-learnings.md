@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
-> **Source Version**: `b63a082b`  
+> **Source Version**: `0cf24d3c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T04:07:55.754Z  
+> **Timestamp**: 2026-12-09T05:40:40.581Z  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T04:07:55.748Z  
+> **Harvest Timestamp**: 2026-12-09T05:40:40.575Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32059 stars
+- **Stars / Engagement**: 32076 stars
 
 ---
 
@@ -2303,8 +2303,8 @@ class Segment {
 - **Issue #8951** (2026-12-07): **Memory freed inside transparent huge pages isn't returned to the OS: host memory stays high while RSS drops; MEMORY DEFRAGMENT/DECOMMIT make the gap bigger**
   *Symptoms*: **Describe the bug** On Linux with transparent huge pages (THP) available (`madvise` or `always`), memory freed by Dragonfly is mostly **not returned to the OS**, even though `used_memory` and `used_memory_rss` both go down. After deleting ~60% of the keys, Dragonfly reports `used_memory_rss` = 1378 MiB while the host still has ~2063 MiB allocated to the process, so **~685 MiB is invisible to RSS**. `MEMORY DEFRAGMENT` and `MEMORY DECOMMIT` lower RSS further but return nothing, which grows the invisible part to ~880 MiB.  With `MIMALLOC_ALLOW_THP=0` the same workload returns the memory as expected (invisible part stays ~20–30 MiB, close to measurement noise).  Cause, as far as we can tell: - mimalloc marks all of Dragonfly's arenas `MADV_HUGEPAGE`; in our test ~1.8 GiB of a 2 GiB heap was in huge pages (`AnonHugePages`). - Dragonfly sets `mi_option_purge_delay = 0` (`src/server/dfly_main.cc`), so mimalloc purges each freed range immediately with `MADV_DONTNEED`, at 64 KiB granularity, i.e. **parts of 2 MiB huge pages**. - Partly unmapped huge pages are split lazily (`thp_deferred_split_page`): the freed sub-pages stay allocated and charged to the cgroup but no longer count in RSS. - With the default `khugepaged/max_ptes_none = 511`, khugepaged later **re-collapses** those blocks into full huge pages around the remaining live data, so the memory comes back into RSS and becomes permanent (it can no longer be reclaimed).  Consequences: - Container memory keeps growing with each 
 
-- **Issue #8889** (2026-11-28): **bugs found while fixing the HTTP API close crash**
-  *Symptoms*: will be fixed by https://github.com/dragonflydb/dragonfly/pull/8886 None of these are fixed by the HTTP API close fix (`BUG_HTTP_API_CONNECTION_CLOSE.md`). Line numbers are at `d05b8842a`. HTTP entries need `--expose_http_api`. Entry 1 is likely security-relevant: report it privately, not in a public issue.  ## 1. HTTP: interrupting a connection's first request aborts the server  - **Impact:** process abort (SIGABRT), in Release builds too. On SIGTERM or SHUTDOWN the   save-on-shutdown snapshot is lost. Any `/api` caller allowed a blocking read can arm it. - **Repro:** send `["BLPOP","q","0"]` (or `["XREAD","BLOCK","0","STREAMS","s","$"]`) as the first   request of a new HTTP connection. While it blocks, run CLIENT KILL or SHUTDOWN, or send SIGTERM:   `http_handler.cc:297] Check failed: socket_->IsOpen()`. As the second request on a keep-alive   connection, it survived CLIENT KILL. - **Cause:** the HTTP branch passes the protocol-detection bytes to helio's   `HttpConnection::ParseFromBuffer()`, which runs complete requests inline and ignores their   errors. `HandleRequests()` then CHECKs the socket that was shut down meanwhile. On shutdown, the   abort comes before `ServerFamily::Shutdown()` saves. - **Fix:** call `http_conn.HandleRequests()` only if the socket is open and the connection isn't   closing. In helio, return on a closed socket instead of CHECK-failing.  ## 2. HTTP: blocking commands outlive a client disconnect and later consume data  - **Impact:** silent data los
+- **Issue #8944** (2026-12-08): **Client tracking table (client_tracking_map_) grows without bound on reads of missing keys; eviction removes all data but cannot free it**
+  *Symptoms*: **Describe the bug** With `CLIENT TRACKING` enabled (default or OPTIN mode, e.g. rueidis client-side caching), every tracked read of a key that **does not exist** adds an entry to `DbSlice::client_tracking_map_` via `TrackKey()`. If that key is never written afterwards, the entry is never removed: entries are only erased in `QueueInvalidationTrackingMessageAtomic()` (key modified/expired/evicted) or by `FlushDb()`. Closing the connection, `CLIENT TRACKING OFF` and `DEL` of the missing key don't free it. There's no size limit in `TrackKey()`.  The map is allocated from the shard's memory resource, so it counts toward `used_memory`, but eviction only removes data keys. Under `cache_mode`, once tracking memory pushes `used_memory` past `maxmemory`, Dragonfly evicts **every** key, `used_memory` stays above the limit, and all writes fail with OOM. Since writes are the only thing that clears entries for missing keys, the instance stays stuck until restart or `FLUSHALL`.  Redis/Valkey bound this with `tracking-table-max-keys` (default 1,000,000, present since tracking shipped in Redis 6.0): when exceeded, entries are invalidated and dropped. Dragonfly has no equivalent.  In production (v1.39.0, `maxmemory` 6.4 GiB, rueidis with client-side caching) we saw `used_memory` stuck at ~5.8 GiB with only ~20–70K keys for ~24h, rejecting all writes until we restarted.  Related: #8563 fixed the same removal path (`QueueInvalidationTrackingMessageAtomic`) for expiry/eviction, where the lookup 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2321,265 +2321,283 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b63a082b` (2026-12-07)
-**Commit Message**: fix(server): disable transparent huge pages by default (#8953)
+### Incident Patch 1: `0cf24d3c` (2026-12-08)
+**Commit Message**: fix(aof): checkpoint after a replay whose logs disagree on a global command (#8898)
 
-Fixes #8951.
+Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
 
-mimalloc marks Dragonfly's arenas for THP. With purge_delay=0, freed memory is purged in small
-ranges inside 2 MiB huge pages: it stays allocated but leaves RSS, and khugepaged can re-collapse
-it. Default allow_thp to 0 and call prctl(PR_SET_THP_DISABLE) explicitly (mimalloc only applies
-it during its own init, before main). MIMALLOC_ALLOW_THP=1 keeps the old behaviour. Log a
-warning if disabling THP fails.
-
-Signed-off-by: junsred <[REDACTED_EMAIL]>
-
-**File**: `src/server/dfly_main.cc` (modified, +17/-0)
+**File**: `src/server/journal/aof_replay.cc` (modified, +12/-9)
 ```diff
-@@ -28,6 +28,7 @@
- #ifdef __linux__
- #include <grp.h>
- #include <pwd.h>
-+#include <sys/prctl.h>
+@@ -93,7 +93,7 @@ error_code ReplayChain(string_view dir, ShardId sid, uint32_t source_count, AofM
+ }  // namespace
  
- #include <cerrno>
- #include <cstring>
-@@ -1335,6 +1336,22 @@ Usage: dragonfly [FLAGS]
-   mi_option_set_enabled_default(mi_option_show_errors, true);
-   mi_option_set_default(mi_option_purge_delay, 0);
+ error_code ReplayAof(string_view dir, const AofManifest& manifest, Service* service,
+-                     const atomic_bool* cancel, vector<AofResume>* resume) {
++                     const atomic_bool* cancel, vector<AofResume>* resume, bool* needs_checkpoint) {
+   // The log's shard count: one chain per source shard, whatever the shard count is now.
+   uint32_t source_count = manifest.cuts.size();
+   bool same_shards = source_count == shard_set->size();
+@@ -110,16 +110,16 @@ error_code ReplayAof(string_view dir, const AofManifest& manifest, Service* serv
+                               same_shards ? &(*resume)[sid] : nullptr, &max_txids[sid]);
  
-+  // Disable transparent huge pages for this process by default (see #8951).
-+  // With purge_delay=0, mimalloc frees parts of 2MiB huge pages; that memory stays
-+  // allocated to the process but leaves RSS, and khugepaged can re-collapse it.
-+  // mimalloc applies allow_thp via prctl only during its own init, which runs
-+  // before main(), so the default alone is not enough; call prctl explicitly.
-+  // Set MIMALLOC_ALLOW_THP=1 to keep THP.
-+  mi_option_set_default(mi_option_allow_thp, 0);
-+#ifdef __linux__
-+  if (!mi_option_is_enabled(mi_option_allow_thp)) {
-+    if (prctl(PR_SET_THP_DISABLE, 1, 0, 0, 0) != 0) {
-+      LOG(WARNING) << "Failed to disable transparent huge pages: " << strerror(errno)
-+                   << ". Freed memory may stay hidden from RSS and not be reclaimed.";
-+    }
-+  }
-+#endif
-+
-   // To see the options after the override, use:
-   // mi_options_print();
- 
-```
-
----
-
-### Incident Patch 2: `e8425717` (2026-12-07)
-**Commit Message**: fix(rdb): skip empty sets on load instead of failing the load (#8954)
-
-**File**: `src/server/rdb_load.cc` (modified, +3/-1)
-```diff
-@@ -631,6 +631,8 @@ void RdbLoaderBase::OpaqueObjLoader::CreateSet(const LoadTrace* ltrace) {
-       }
-       if (set->Empty() && values_expired) {
-         ec_ = RdbError(errc::value_expired);
-+      } else if (set->Empty() && !config_.chunked && !config_.append) {
-+        ec_ = RdbError(errc::empty_key);
-       }
-     };
-     if (g_use_oah_set)
-@@ -3530,7 +3532,6 @@ void RdbLoader::CreateObjectOnShard(const DbContext& db_cntx, const Item* item,
-       // so we don't set ec_ in this case
-       return;
-     }
--    ec_ = ec;
-     if (ec.value() == errc::empty_key) {
-       auto error = error_msg(item, db_ind);
-       if (RdbTypeAllowedEmpty(item->val.rdb_type)) {
-@@ -3540,6 +3541,7 @@ void RdbLoader::CreateObjectOnShard(const DbContext& db_cntx, const Item* item,
-       }
-       return;
-     }
-+    ec_ = ec;
-     LOG(ERROR) << "Could not load value for key '" << absl::CHexEscape(item->key) << "' in DB "
-                << db_ind << " " << item->load_config.chunked << " " << item->load_config.append
-                << " " << item->val.rdb_type;
-```
-
-**File**: `src/server/rdb_test.cc` (modified, +12/-0)
-```diff
-@@ -1590,6 +1590,18 @@ TEST_F(RdbTest, LoadSkipsEmptyKey) {
-   EXPECT_THAT(Run({"exists", "e"}), IntArg(0));
- }
- 
-+// Header-only intset 'i' (int16 encoding, 0 members), as saved by older versions, followed by
-+// string 'f'. The empty intset must be skipped without aborting the load.
-+TEST_F(RdbTest, LoadSkipsEmptyIntset) {
-+  uint8_t rdb[] = {0x52, 0x45, 0x44, 0x49, 0x53, 0x30, 0x30, 0x31, 0x31, 0xfe, 0x00, 0x0b, 0x01,
-+                   0x69, 0x08, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x66,
-+                   0x01, 0x76, 0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-+  auto ec = LoadRdbBytes(rdb, sizeof(rdb));
-+  ASSERT_FALSE(ec) << ec.message();
-+  EXPECT_EQ(Run("get f"), "v");
-+  EXPECT_THAT(Run("exists i"), IntArg(0));
-+}
-+
- // Odd hash listpack (f1, v1, f2) on the file-load path must fail the load, else HGETALL
- // NULL-derefs the unpaired value.
- TEST_F(RdbTest, LoadRejectsOddHashListpack) {
-```
-
-**File**: `src/server/set_family.cc` (modified, +10/-0)
-```diff
-@@ -1622,6 +1622,16 @@ void CmdSAddEx(CmdArgParser parser, CommandContext* cmd_cntx) {
- 
- auto SetFamily::LoadIntSetBlob(std::string_view blob, bool /*deep*/, PrimeValue* pv)
-     -> LoadBlobResult {
-+  // Older versions could save an empty intset (header only); skip it instead of failing the load.
-+  if (blob.size() == sizeof(intset)) {
-+    const intset* hdr = (const intset*)blob.data();
-+    const uint32_t enc = hdr->encoding;
-+    const bool valid_enc =
-+        enc == sizeof(int16_t) || enc == sizeof(int32_t) || enc == sizeof(int64_t);
-+    if (valid_enc && intsetLen(hdr) == 0)
-+      return LoadBlobResult::kEmpty;
-+  }
-+
-   // Validate deeply on every load path, not only RESTORE: file and replication loads are
-   // untrusted too, and a duplicate or out-of-order record would otherwise corrupt the set.
-   if (!intsetValidateIntegrity((const uint8_t*)blob.data(), blob.size(), /*deep=*/1)) {
-```
-
----
-
-### Incident Patch 3: `174740fa` (2026-12-07)
-**Commit Message**: fix(search): index repeated numeric values once, reject non-finite ones (#8949)
-
-A NUMERIC field that selects several numbers, such as $.r[*] over [5,5], passed a repeated
-value to the range tree twice. The tree builder needs unique (doc, value) pairs, so FT.CREATE
-over such a document aborted debug builds in RangeTree::Builder::Add. In release, updating such
-a document during the index build could silently drop it from numeric results.
-
-NumericIndex now sorts a document's values and passes each one once. Like HASH documents, JSON
-documents with NaN or infinite values are no longer indexed: JSON.NUMMULTBY of 0.0 by inf stores
-NaN and 1e400 is stored as inf, and both broke the range tree.
-
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
-
-**File**: `src/core/search/indices.cc` (modified, +12/-3)
-```diff
-@@ -23,6 +23,7 @@
- 
- #include <algorithm>
- #include <cctype>
-+#include <cmath>
- #include <ranges>
- 
- #include "base/flags.h"
-@@ -374,6 +375,12 @@ std::optional<GeoIndex::point> GetGeoPoint(const string_view& geo_string) {
-   return GeoIndex::point{lon, lat};
- }
- 
-+// The range tree keeps one entry per (doc, value) pair.
-+absl::Span<double> SortedUnique(absl::Span<double> values) {
-+  rng::sort(values);
-+  return values.first(values.size() - rng::unique(values).size());
-+}
-+
- };  // namespace
- 
- class RangeTreeAdapter : public NumericIndex::RangeTreeBase {
-@@ -503,17 +510,19 @@ NumericIndex::NumericIndex(size_t max_range_block_size, PMR_NS::memory_resource*
- 
- bool NumericIndex::Add(DocId id, const DocumentAccessor& doc, string_view field) {
-   auto numbers = doc.GetNumbers(field);
--  if (!numbers) {
-+
-+  // The range tree takes finite values only.
-+  if (!numbers || !rng::all_of(*numbers, [](double v) { return std::isfinite(v); })) {
-     return false;
+     // A chain that ended, cleanly or torn, never reaches another barrier: stop counting it, so
+-    // longer chains can run a global command it lacks.
+-    // TODO: that global command then exists only in the longer chains, and resuming the logs as
+-    // they are breaks a later restart. For example, with shards A and B:
++    // longer chains can run a global command it lacks. That command then exists only in the
++    // longer chains, and resuming the logs as they are breaks a later restart. For example, with
++    // shards A and B:
+     //   Run 1: FLUSHALL G1 reaches B's log but not A's (A's log just ends before it). Crash.
+     //   Restart 1: A ends and leaves; B runs G1 alone. Both logs resume.
+-    //   Run 2: new writes, then FLUSHALL G2 is logged on both shards. Crash.
+-    //   Restart 2: A's first global command is G2, B's is G1. Their txids differ, so the round
+-    //   is cancelled (kOutOfOrder) and startup fails until the files are fixed by hand. Without
+-    //   G2, A would end and leave, and B would run G1 alone after run 2's writes, erasing them.
+-    // Fix: checkpoint in LOADING after restart 1, see "Resuming the log" in docs/aof.md.
++    //   Run 2: new writes. Crash.
++    //   Restart 2: A replays run 2's writes and leaves; B runs G1 alone, erasing them. Had run 2
++    //   logged FLUSHALL G2 on both shards, A would meet G2 and B G1: their txids differ, so the
++    //   round is cancelled (kOutOfOrder) and startup fails.
++    // needs_checkpoint makes restart 1 checkpoint in LOADING, so no later replay reaches G1.
+     if (!errors[sid]) {
+       mse->RemoveFlow();
+     } else {
+@@ -148,6 +148,9 @@ error_code ReplayAof(string_view dir, const AofManifest& manifest, Service* serv
+       return ec;
    }
  
--  range_tree_->Add(id, absl::MakeSpan(numbers.value()));
-+  range_tree_->Add(id, SortedUnique(absl::MakeSpan(numbers.value())));
-   return true;
- }
- 
- void NumericIndex::Remove(DocId id, const DocumentAccessor& doc, string_view field) {
-   auto numbers = doc.GetNumbers(field).value();
--  range_tree_->Remove(id, absl::MakeSpan(numbers));
-+  range_tree_->Remove(id, SortedUnique(absl::MakeSpan(numbers)));
- }
- 
- void NumericIndex::FinalizeInitialization(size_t* done) {
++  *needs_checkpoint = mse->RanWithoutAllFlows();
++  LOG_IF(INFO, *needs_checkpoint) << "AOF logs disagree on a global command: taking a checkpoint";
++
+   // MultiShardExecution checks that shards meet the same global command by comparing txids.
+   // Txids must not repeat across restarts, or shards that diverged at a crash pass that check: in
+   // the example above, G2 could get G1's txid, and restart 2 would run them as one command.
 ```
 
-**File**: `src/core/search/search_test.cc` (modified, +25/-0)
+**File**: `src/server/journal/aof_replay.h` (modified, +6/-3)
 ```diff
-@@ -577,6 +577,31 @@ TEST_F(SearchTest, MatchDoubleRange) {
-   }
+@@ -28,16 +28,19 @@ struct AofResume {
+ 
+ // Replays each shard's log, starting at the manifest's cut, on top of the loaded base.
+ // If the shard count is unchanged, fills resume with where each log continues; otherwise leaves it
+-// empty. Returns operation_canceled if cancel is set.
++// empty. Returns operation_canceled if cancel is set. Sets needs_checkpoint if a global command ran
++// after a shard's log ended: the logs disagree on it, so a base must cover the data before they
++// resume.
+ std::error_code ReplayAof(std::string_view dir, const AofManifest& manifest, Service* service,
+-                          const std::atomic_bool* cancel, std::vector<AofResume>* resume);
++                          const std::atomic_bool* cancel, std::vector<AofResume>* resume,
++                          bool* needs_checkpoint);
+ 
+ #else
+ 
+ // The chain reader needs io_uring files, so --aof is rejected before replay.
+ inline std::error_code ReplayAof(std::string_view dir, const AofManifest& manifest,
+                                  Service* service, const std::atomic_bool* cancel,
+-                                 std::vector<AofResume>* resume) {
++                                 std::vector<AofResume>* resume, bool* needs_checkpoint) {
+   return std::make_error_code(std::errc::not_supported);
  }
  
-+// A repeated value is indexed once, also when its document is updated during the initial build.
-+TEST(NumericIndexTest, RepeatedValue) {
-+  struct NumbersDoc : public MockedDocument {
-+    explicit NumbersDoc(NumsList v) : values{std::move(v)} {
-+    }
-+
-+    std::optional<NumsList> GetNumbers(string_view) const override {
-+      return values;
-+    }
-+
-+    NumsList values;
-+  };
-+
-+  NumericIndex index{RangeTree::kDefaultMaxRangeBlockSize, PMR_NS::get_default_resource()};
-+  index.Add(0, NumbersDoc{{5, 7, 5}}, "n");
-+  index.Remove(0, NumbersDoc{{5, 7, 5}}, "n");
-+  index.Add(0, NumbersDoc{{5}}, "n");
-+
-+  // A non-finite value rejects the document; NaN would also keep the two 5s apart in sorting.
-+  EXPECT_FALSE(index.Add(1, NumbersDoc{{5, NAN, 5}}, "n"));
-+  index.FinalizeInitialization(nullptr);
-+
-+  EXPECT_THAT(index.Range(5, 5).Take(), testing::ElementsAre(0));
-+}
-+
- TEST_F(SearchTest, MatchStar) {
-   PrepareQuery("*");
-   ExpectAll("one", "two", "three", "and", "all", "documents");
 ```
 
-**File**: `src/server/search/search_family_test.cc` (modified, +8/-0)
+**File**: `src/server/journal/journal_test.cc` (modified, +6/-0)
 ```diff
-@@ -1600,6 +1600,7 @@ TEST_F(SearchFamilyTest, JsonArrayValues) {
- {
-   "name": "Caren",
-   "plays" : [
-+    {"game": "Doom", "score": 20},
-     {"game": "Mario", "score": 9},
-     {"game": "Doom", "score": 20}
-   ],
-@@ -8481,6 +8482,13 @@ TEST_F(SearchFamilyTest, NumericIndexRejectsNonFiniteValues) {
-   // Non-finite docs are not in the numeric index; only doc:5 should match the range query.
-   auto resp = Run({"FT.SEARCH", "idx", "@val:[-inf +inf]"});
-   EXPECT_THAT(resp, RespArray(ElementsAre(IntArg(1), "doc:5", _)));
+@@ -634,6 +634,9 @@ TEST(MultiShardExecution, EndOfLogWakeup) {
+   exe.RemoveFlow();
+   flow0.Join();
+   EXPECT_EQ(applied, 1);
 +
-+  // JSON follows the same rule; 1e400 does not fit a double and is stored as inf.
-+  Run({"FT.CREATE", "jidx", "ON", "JSON", "PREFIX", "1", "j:", "SCHEMA", "$.val[*]", "AS", "val",
-+       "NUMERIC"});
-+  Run({"JSON.SET", "j:1", "$", R"({"val": [7, 1e400]})"});
-+  Run({"JSON.SET", "j:2", "$", R"({"val": [42]})"});
-+  EXPECT_THAT(Run({"FT.SEARCH", "jidx", "@val:[-inf +inf]"}), AreDocIds("j:2"));
++  // flow1's log lacks the command that ran without it.
++  EXPECT_TRUE(exe.RanWithoutAllFlows());
  }
  
- class HnswRaceTest : public BaseFamilyTest {
+ TEST(MultiShardExecution, MoveThenFlushall) {
+@@ -664,6 +667,9 @@ TEST(MultiShardExecution, MoveThenFlushall) {
+   for (auto& fb : fibers)
+     fb.Join();
+   EXPECT_EQ(global_applies, 1);
++
++  // Both flows reached FLUSHALL before either left.
++  EXPECT_FALSE(exe.RanWithoutAllFlows());
+ }
+ 
+ TEST(MultiShardExecution, AliasCommandsAreGlobal) {
+```
+
+**File**: `src/server/journal/tx_executor.cc` (modified, +3/-1)
+```diff
+@@ -15,7 +15,8 @@ using namespace facade;
+ 
+ namespace dfly {
+ 
+-MultiShardExecution::MultiShardExecution(uint32_t num_flows) : flows_(num_flows) {
++MultiShardExecution::MultiShardExecution(uint32_t num_flows)
++    : flows_(num_flows), initial_flows_(num_flows) {
+ }
+ 
+ #define RETURN_ON_CANCELED()  \
+@@ -62,6 +63,7 @@ MultiShardExecution::Status MultiShardExecution::Execute(TxId txid,
+   // The first flow to see the round complete runs it. Under the lock, so the others cannot pass
+   // before it finished.
+   round_result_ = apply() ? Status::kOk : Status::kFailed;
++  ran_without_all_flows_ |= flows_ < initial_flows_;
+   arrived_ = 0;
+   ++generation_;
+   cv_.notify_all();
+```
+
+**File**: `src/server/journal/tx_executor.h` (modified, +8/-0)
+```diff
+@@ -51,6 +51,12 @@ class MultiShardExecution {
+   // Wakes every waiting flow; Execute() then fails. Used when sync or replay fails.
+   void CancelAllBlockingEntities();
+ 
++  // A global command ran after a flow had left: the logs that ended before it lack it. Read once
++  // every flow finished.
++  bool RanWithoutAllFlows() const {
++    return ran_without_all_flows_;
++  }
++
+  private:
+   // Adds the flow to the current round. False if txid is not the round's: the flows got out of
+   // order, so it cancels the rendezvous rather than combining different commands in one round.
+@@ -60,6 +66,8 @@ class MultiShardExecution {
+   util::fb2::CondVar cv_;
+   // Flows still taking part; RemoveFlow lowers it.
+   uint32_t flows_;
++  const uint32_t initial_flows_;
++  bool ran_without_all_flows_ = false;
+   // Flows that arrived at the current round, and its txid.
+   uint32_t arrived_ = 0;
+   TxId round_txid_ = 0;
+```
+
+**File**: `src/server/server_family.cc` (modified, +11/-7)
+```diff
+@@ -1291,8 +1291,10 @@ enum class AofResumeResult : uint8_t {
+ };
+ 
+ // Loads the manifest's base, replays the log on top and resumes it. The caller holds LOADING.
++// Sets needs_checkpoint as ReplayAof() does.
+ AofResumeResult ResumeAof(string_view dir, const AofManifest& manifest, Service* service,
+-                          const AofRestoreState* restore, const AofLoadFn& load) {
++                          const AofRestoreState* restore, const AofLoadFn& load,
++                          bool* needs_checkpoint) {
+   // A crash during a shard count change can leave empty segments whose header has another shard
+   // count than the manifest. Set them aside, or replay refuses them.
+   if (error_code ec = DiscardMismatchedShardCountSegments(dir, manifest); ec)
+@@ -1315,7 +1317,9 @@ AofResumeResult ResumeAof(string_view dir, const AofManifest& manifest, Service*
+   if (ServerState::tlocal()->gstate() == GlobalState::SHUTTING_DOWN)
+     return AofResumeResult::kStopped;
+   vector<AofResume> resume;
+-  if (error_code ec = ReplayAof(dir, manifest, service, &restore->cancel, &resume); ec) {
++  if (error_code ec =
++          ReplayAof(dir, manifest, service, &restore->cancel, &resume, needs_checkpoint);
++      ec) {
+     if (ServerState::tlocal()->gstate() == GlobalState::SHUTTING_DOWN)
+       return AofResumeResult::kStopped;
+     if (ec != errc::operation_canceled)
+@@ -1355,8 +1359,9 @@ struct AofBase {
+   // A shutdown stopped the restore: nothing was appended and no streamer runs.
+   bool cancelled = false;
+ 
+-  // The log was written by another shard count: appending is paused and expiry is off, and a
+-  // checkpoint must replace the old chains before serving.
++  // A checkpoint must cover the replayed data before serving: the log was written by another
++  // shard count (appending is then paused and expiry is off), or its logs disagree on a global
++  // command.
+   bool needs_checkpoint = false;
+ };
+ 
+@@ -1445,7 +1450,7 @@ AofBase RunAof(const string& dir, const AofStartPlan& plan, Service* service,
+       base.rebasing = true;
+       break;
+     case AofStartPlan::Kind::kResume:
+-      switch (ResumeAof(dir, plan.manifest, service, restore, load)) {
++      switch (ResumeAof(dir, plan.manifest, service, restore, load, &base.needs_checkpoint)) {
+         case AofResumeResult::kResumed:
+           base_path = plan.manifest.base_path;
+           break;
+@@ -1886,8 +1891,7 @@ void ServerFamily::Init(util::AcceptServer* acceptor, std::vector<facade::Listen
+           if (base.needs_checkpoint) {
+             if (GenericError ec = DoAofCheckpoint(/*ignore_state=*/true);
+                 ec && ServerState::tlocal()->gstate() != GlobalState::SHUTTING_DOWN) {
+-              ErrorAndExit(
+-                  absl::StrCat("AOF checkpoint after a shard count change failed: ", ec.Format()));
++              ErrorAndExit(absl::StrCat("AOF checkpoint after replay failed: ", ec.Format()));
+             }
+             AllowExpiryOnAllShards(true);
+           }
+```
+
+**File**: `tests/dragonfly/aof_test.py` (modified, +37/-2)
+```diff
+@@ -114,6 +114,40 @@ async def test_replay_global_commands(df_factory: DflyInstanceFactory, tmp_path)
+     assert await client.get("last") == "1"
+ 
+ 
++@pytest.mark.exclude_epoll
++@dfly_args({"proactor_threads": 2, "num_shards": 2})
++async def test_replay_global_command_missing_from_a_log(df_factory: DflyInstanceFactory, tmp_path):
++    df = df_factory.create(aof=True, dir=str(tmp_path))
++    await start_and_wait_available_async(df)
++    client = df.client()
++    await client.mset({f"old{i}": i for i in range(100)})
++    await wait_log_written(client)
++    shard0 = tmp_path / "appendonly-0-0.aof"
++    size_before = shard0.stat().st_size
++    await client.flushall()
++    await client.connection_pool.disconnect()
++    df.stop()
++
++    # A crash before FLUSHALL reached shard 0's log: its log ends cleanly before the command.
++    os.truncate(shard0, size_before)
++
++    # Shard 1 runs FLUSHALL alone. The logs now disagree on it, so the restart checkpoints before
++    # it serves writes.
++    await start_and_wait_available_async(df)
++    client = df.client()
++    assert await client.dbsize() == 0
++    await wait_for_aof_base(client, "appendonly-base-1-summary.dfs")
++    await client.mset({f"new{i}": i for i in range(100)})
++    await client.connection_pool.disconnect()
++    df.stop()
++
++    # Without the checkpoint, this replay would run shard 1's FLUSHALL again after shard 0's new
++    # writes, erasing them.
++    await start_and_wait_available_async(df)
++    client = df.client()
++    assert await client.dbsize() == 100
++
++
+ def crc32c(data: bytes) -> int:
+     crc = 0xFFFFFFFF
+     for b in data:
+@@ -252,11 +286,12 @@ async def test_deleted_base_refuses_start(df_factory: DflyInstanceFactory, tmp_p
+ 
+ async def wait_log_written(client):
+     # So a kill loses nothing: every record is sealed and written. The buffered bytes, listed per
+-    # shard, include the open block.
++    # shard, include the open block. redis-py parses one shard's value as an int, several as a list.
+     async with async_timeout.timeout(10):
+         while True:
+             info = await client.info("persistence")
+-            if all(int(v) == 0 for v in str(info["aof_buffered_bytes"]).split(",")):
++            buffered = info["aof_buffered_bytes"]
++            if all(v == 0 for v in (buffered if isinstance(buffered, list) else [buffered])):
+                 return
+             await asyncio.sleep(0.05)
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8960** (2026-12-08): feat: add tracking_table_max_keys (@BorysTheDev)
 - **PR #8954** (2026-12-07): fix(rdb): skip empty sets on load instead of failing the load (@kostasrim)
 - **PR #8953** (2026-12-07): fix(server): disable transparent huge pages by default (@junsred)
 - **PR #8952** (2026-12-07): fix(server): improve expiry and server diagnostics (@romange)
 - **PR #8950** (2026-12-07): fix(rdb): deep-validate set and list listpacks on every load path (@vyavdoshenko)
 - **PR #8949** (2026-12-07): fix(search): index repeated numeric values once, reject non-finite ones (@vyavdoshenko)
-- **PR #8946** (2026-12-05): fix: bump helio to fix a lost proactor wakeup (@vyavdoshenko)
 
 ---
 
@@ -2599,44 +2617,47 @@ Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): disable transparent huge pages by default
+## X. aof): checkpoint after a replay whose logs disagree on a global command
 
 **RULE**:
-When implementing operations in `src/server/dfly_main.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/journal/aof_replay.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b63a082b`: server): disable transparent huge pages by default. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0cf24d3c`: aof): checkpoint after a replay whose logs disagree on a global command. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/dfly_main.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/journal/aof_replay.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <sys/prctl.h>
-  // Disable transparent huge pages for this process by default (see #8951).
-  // With purge_delay=0, mimalloc frees parts of 2MiB huge pages; that memory stays
-  // allocated to the process but leaves RSS, and khugepaged can re-collapse it.
-  // mimalloc applies allow_thp via prctl only during its own init, which runs
-  // before main(), so the default alone is not enough; call prctl explicitly.
-  // Set MIMALLOC_ALLOW_THP=1 to keep THP.
-  mi_option_set_default(mi_option_allow_thp, 0);
-#ifdef __linux__
-  if (!mi_option_is_enabled(mi_option_allow_thp)) {
-    if (prctl(PR_SET_THP_DISABLE, 1, 0, 0, 0) != 0) {
-      LOG(WARNING) << "Failed to disable transparent huge pages: " << strerror(errno)
-                   << ". Freed memory may stay hidden from RSS and not be reclaimed.";
-    }
-  }
-#endif
+                     const atomic_bool* cancel, vector<AofResume>* resume, bool* needs_checkpoint) {
+    // longer chains can run a global command it lacks. That command then exists only in the
+    // longer chains, and resuming the logs as they are breaks a later restart. For example, with
+    // shards A and B:
+    //   Run 2: new writes. Crash.
+    //   Restart 2: A replays run 2's writes and leaves; B runs G1 alone, erasing them. Had run 2
+    //   logged FLUSHALL G2 on both shards, A would meet G2 and B G1: their txids differ, so the
+    //   round is cancelled (kOutOfOrder) and startup fails.
+    // needs_checkpoint makes restart 1 checkpoint in LOADING, so no later replay reaches G1.
+  *needs_checkpoint = mse->RanWithoutAllFlows();
+  LOG_IF(INFO, *needs_checkpoint) << "AOF logs disagree on a global command: taking a checkpoint";
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                     const atomic_bool* cancel, vector<AofResume>* resume) {
+    // longer chains can run a global command it lacks.
+    // TODO: that global command then exists only in the longer chains, and resuming the logs as
+    // they are breaks a later restart. For example, with shards A and B:
+    //   Run 2: new writes, then FLUSHALL G2 is logged on both shards. Crash.
+    //   Restart 2: A's first global command is G2, B's is G1. Their txids differ, so the round
+    //   is cancelled (kOutOfOrder) and startup fails until the files are fixed by hand. Without
+    //   G2, A would end and leave, and B would run G1 alone after run 2's writes, erasing them.
+    // Fix: checkpoint in LOADING after restart 1, see "Resuming the log" in docs/aof.md.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b63a082b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0cf24d3c` are properly handled with clean fallback behavior.

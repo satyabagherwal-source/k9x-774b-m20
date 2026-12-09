@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T05:29:57.084Z",
-  "total_records": 3658,
+  "last_updated": "2026-12-09T05:41:25.579Z",
+  "total_records": 3659,
   "domains": {
     "A": {
       "total": 36,
@@ -46,7 +46,7 @@
       ]
     },
     "B": {
-      "total": 45,
+      "total": 46,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -92,7 +92,8 @@
         "domain_intelligence-product-intelligence-tailscale-tailscale-core-invariants",
         "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants",
         "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants",
-        "domain_intelligence-product-intelligence-goodrain-rainbond-learnings-core-invariants"
+        "domain_intelligence-product-intelligence-goodrain-rainbond-learnings-core-invariants",
+        "DOM-B-BAC3644F"
       ]
     },
     "C": {
@@ -9491,8 +9492,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "8102c3d11703c4f4bf8183655d7d70b22313b7f41696d44ac6c9b93ab7434a3b",
-      "created_at": "2026-12-08T04:07:58.097Z"
+      "content_hash": "d0db9325250f1f2e19eab70c1d90b51b7e08c67dfc40825bdc0c63658ec1fbaf",
+      "created_at": "2026-12-09T05:40:42.885Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -9956,8 +9957,8 @@
       "title": "Architecture Intelligence: a2ui-project/a2ui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-a2ui-project-a2ui-architecture-intelligence-a2ui-project-a2ui-core-invariants.md",
       "repository": "a2ui-project/a2ui",
-      "content_hash": "a5a56b520f630388cb4590885b869f812d7af8403acbf50706647f2be8bfb0f2",
-      "created_at": "2026-12-06T04:17:32.469Z"
+      "content_hash": "1f4b4edfc7c129aa631003373a158b1063325e707654592a8769e293b9a14fcc",
+      "created_at": "2026-12-09T05:40:36.245Z"
     },
     "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-core-invariants",
@@ -10025,8 +10026,8 @@
       "title": "Architecture Intelligence: a2ui-project-a2ui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-a2ui-project-a2ui-learnings-architecture-intelligence-a2ui-project-a2ui-learning.md",
       "repository": "a2ui-project-a2ui-learnings",
-      "content_hash": "43fd24586f9681f304693167874b2c29933e9e33400c6e6450c0f2130cebe303",
-      "created_at": "2026-12-06T04:17:47.646Z"
+      "content_hash": "e47d8e0a7dda1bf19cba9605eda80f2825500d1c7afdf9b2126baf54935e96de",
+      "created_at": "2026-12-09T05:41:25.579Z"
     },
     "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-learnings-core-invaria": {
       "record_id": "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-learnings-core-invaria",
@@ -28930,8 +28931,8 @@
       "title": "Research & Knowledge Intelligence: internlm/Sage-S2.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-internlm-sage-s2-1-flash-research-knowledge-intelligence-internlm-sage-s2-1-f.md",
       "repository": "internlm/Sage-S2.1-Flash",
-      "content_hash": "ff2aea52acc7628fc073aa836e3407023e38929fa322c912ec9b06c030259221",
-      "created_at": "2026-12-04T16:17:44.954Z"
+      "content_hash": "bdff9d394eb3e0c87641cc460260b0760372c643fe92c4817ca802f750328cff",
+      "created_at": "2026-12-09T05:40:28.341Z"
     },
     "domain_intelligence-technical-construction-intelligence-diggerhq-digger-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-diggerhq-digger-core-invariants",
@@ -29041,8 +29042,8 @@
       "title": "Research & Knowledge Intelligence: hf-internlm-sage-s2.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-internlm-sage-s2-1-flash-learnings-research-knowledge-intelligence-hf-internl.md",
       "repository": "hf-internlm-sage-s2.1-flash-learnings",
-      "content_hash": "44e2e83eade5fdc5960734c8c83c8d6621940ca7fc338008294d205daf0dd351",
-      "created_at": "2026-12-04T16:18:00.310Z"
+      "content_hash": "b667e80aa014975ce5ce284cf0dcd4dc818447564244bc620645d1f57cd90477",
+      "created_at": "2026-12-09T05:40:48.050Z"
     },
     "domain_intelligence-technical-construction-intelligence-diggerhq-digger-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-diggerhq-digger-learnings-core-invariants",
@@ -32523,8 +32524,8 @@
       "title": "Research & Knowledge Intelligence: Automattic/harper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-research-knowledge-intelligence-automattic-harper-core-invaria.md",
       "repository": "Automattic/harper",
-      "content_hash": "fbbb769263a2e05f0f6ff7d9c89d8f88cd618351b60f37660325a2af5247d6e6",
-      "created_at": "2026-12-07T16:57:20.970Z"
+      "content_hash": "fd04453d6cfbc6c2bdbdf97590061f4637bcfde7767fc8455fe0dab07009d935",
+      "created_at": "2026-12-09T05:40:31.354Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -32541,8 +32542,8 @@
       "title": "Research & Knowledge Intelligence: automattic-harper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-learnings-research-knowledge-intelligence-automattic-harper-le.md",
       "repository": "automattic-harper-learnings",
-      "content_hash": "1413babf861c032e71c815ea7b23db4a0f19c0bb2c5c62bfbaaa9ceb68161453",
-      "created_at": "2026-12-07T16:57:30.895Z"
+      "content_hash": "4c2124ffb109a22bb61027784eecc5bebe0bec5a32e1b7b4bf3c171f4a84d18e",
+      "created_at": "2026-12-09T05:40:47.084Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in",
@@ -63888,6 +63889,40 @@
       "repository": "tuist-tuist-learnings",
       "content_hash": "d972dc049a8ab53b87d22161873b0bd56a428dc0d2f0524baf2a45a116fdf3c0",
       "created_at": "2026-12-09T03:08:24.070Z"
+    },
+    "DOM-B-BAC3644F": {
+      "record_id": "DOM-B-BAC3644F",
+      "domain_letter": "B",
+      "domain_id": "product",
+      "domain_name": "Product Intelligence",
+      "secondary_domains": [],
+      "title": "**P1**: specificationver-sdks",
+      "content": "`/specification/<ver>-sdks/`",
+      "content_hash": "29e080fd7588d1669df6bbce67dbf3a69b9386282ee761db81b453977e5020f8",
+      "summary": "`content/docs/specification/<ver>-sdks.md` -> `/specification/<ver>-sdks/`",
+      "provenance": {
+        "source_uri": "project://a2ui-project-a2ui/a2ui-project-a2ui-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "**Specification**",
+        "author_or_entity": "AI-Builder-Brain Project Learning (a2ui-project-a2ui)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of a2ui-project-a2ui"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T05:41:21.893Z"
     }
   }
 }
