@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T22:42:20.042Z",
+  "last_updated": "2026-12-09T22:52:56.513Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -290,14 +290,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-r1",
-      "content_hash": "0e4a283688c75cd1aff3275426e5c1fbb30da929372551f762a75671141a7120",
-      "verified_at": "2026-12-05T06:30:33.180Z",
+      "content_hash": "32bc7bb78ed9c7c84fcf654d7c9ae72843582ab0044d5bdb7fa45cef3214f91e",
+      "verified_at": "2026-12-09T22:52:56.512Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T06:30:33.180Z"
+      "last_updated": "2026-12-09T22:52:56.512Z"
     },
     "moonshotai/Kimi-K3": {
       "repository": "moonshotai/Kimi-K3",

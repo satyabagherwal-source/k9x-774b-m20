@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T22:42:26.650Z",
+  "last_updated": "2026-12-09T22:53:11.668Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -9562,8 +9562,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "3523cdf40dbf1cc7c31ca403fe8021059cbf1f5d172bf97e4fa939438fc4c86f",
-      "created_at": "2026-12-09T21:47:02.181Z"
+      "content_hash": "6367dcfbe59b06cb0d3ed77e82fa3c41d9ed98c35a83cced63274ce095072cd9",
+      "created_at": "2026-12-09T22:53:09.766Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -30751,8 +30751,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-R1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-research-knowledge-intelligence-deepseek-ai-deepseek-.md",
       "repository": "deepseek-ai/DeepSeek-R1",
-      "content_hash": "8a202ffe7adb1794bf2d6f7886956bb45bade104e81deee2125a8c3706ed51ab",
-      "created_at": "2026-12-05T06:30:33.460Z"
+      "content_hash": "051a7197fc79db55996d77038437a543a3e7268dd53d02c9314aecc6bb4d868e",
+      "created_at": "2026-12-09T22:52:56.824Z"
     },
     "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants",
@@ -30769,8 +30769,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-r1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-learnings-research-knowledge-intelligence-hf-deepseek.md",
       "repository": "hf-deepseek-ai-deepseek-r1-learnings",
-      "content_hash": "0dfde9fd30e99f51d907229f5265d7805e1c2bab4395d48b455596784b127452",
-      "created_at": "2026-12-05T06:30:46.885Z"
+      "content_hash": "b6f57d20ba9624b186d03f70ceef3ba412a9b2619838cd2a183638194f4966c3",
+      "created_at": "2026-12-09T22:53:08.645Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants",
@@ -34877,8 +34877,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "c81fc9da07f759ced721db2459ee8231431200394d55b36993f7b9d96881bf64",
-      "created_at": "2026-12-09T21:02:28.267Z"
+      "content_hash": "badbc1229c4dcb487aca0a1f1548e36fbfe62bf4bb1f6940c2c8d096ad74b77b",
+      "created_at": "2026-12-09T22:53:11.668Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

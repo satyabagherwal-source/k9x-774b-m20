@@ -17650,3 +17650,4 @@
 | `CYCLE-20261209-QT3E` | `2026-12-09T22:42:07.178Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md` | Yes (`ba17d3cb...`) |
 | `CYCLE-20261209-QUDW` | `2026-12-09T22:42:08.852Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13234` | Yes (`3ca24842...`) |
 | `CYCLE-20261209-R30B` | `2026-12-09T22:42:20.027Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13235` | Yes (`15b5a14a...`) |
+| `CYCLE-20261209-4Q41` | `2026-12-09T22:52:56.497Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md` | Yes (`32bc7bb7...`) |

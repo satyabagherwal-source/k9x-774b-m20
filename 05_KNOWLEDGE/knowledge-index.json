@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T22:42:26.930Z",
+  "last_updated": "2026-12-09T22:53:12.181Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "41eeae9ec04c1b233f4aef6e0f09802addc101605f356e403d4c1048e2077c43",
+      "content_hash": "825ff61542dd442b48d23213fd58209fd329e7e6414438076d7b9dd5570b0220",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T21:02:28.617Z"
+      "persisted_at": "2026-12-09T22:53:11.951Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8deb9ab7c98955ff11881da979e5f2ae9485beb56977d6a2749048f2a6bf769",
+      "content_hash": "728a301ae675742d1fffa4e7c8ef73d2f99e881856df62b3fc7fcd16d85f029d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T21:02:28.936Z"
+      "persisted_at": "2026-12-09T22:53:12.181Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3523cdf40dbf1cc7c31ca403fe8021059cbf1f5d172bf97e4fa939438fc4c86f",
+      "content_hash": "6367dcfbe59b06cb0d3ed77e82fa3c41d9ed98c35a83cced63274ce095072cd9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T21:47:02.181Z"
+      "persisted_at": "2026-12-09T22:53:09.766Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c44acb805a76699b943b51558bc9fc5391de4339b02488f02387982536ed692b",
+      "content_hash": "80b44b712bc3e33f56d9f80fe8ddc5a486c4b3a6c3c455ab32aa7373d5eaa261",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T21:47:02.679Z"
+      "persisted_at": "2026-12-09T22:53:10.276Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -295926,7 +295926,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
       "source_version": "hf-deepseek-ai-deepseek-r1",
-      "content_hash": "0e4a283688c75cd1aff3275426e5c1fbb30da929372551f762a75671141a7120",
+      "content_hash": "32bc7bb78ed9c7c84fcf654d7c9ae72843582ab0044d5bdb7fa45cef3214f91e",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md",
       "promoted_rules": [],
@@ -295935,7 +295935,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T06:30:32.827Z",
+      "verified_at": "2026-12-09T22:52:56.111Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295952,9 +295952,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-R1 Core Invariants",
       "repository": "deepseek-ai/DeepSeek-R1",
       "source_version": "hf-deepseek-ai-deepseek-r1",
-      "content_hash": "a0e4d0cbb067f16e1fe6d7980c905f502cae2d933092da95ff690794e3fdfdd3",
+      "content_hash": "051a7197fc79db55996d77038437a543a3e7268dd53d02c9314aecc6bb4d868e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T12:14:10.666Z"
+      "persisted_at": "2026-12-09T22:52:56.824Z"
     },
     "rule-9077": {
       "learning_id": "rule-9077",
@@ -296109,9 +296109,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-r1-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-r1-learnings",
       "source_version": "HEAD",
-      "content_hash": "0dfde9fd30e99f51d907229f5265d7805e1c2bab4395d48b455596784b127452",
+      "content_hash": "b6f57d20ba9624b186d03f70ceef3ba412a9b2619838cd2a183638194f4966c3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T06:30:46.885Z"
+      "persisted_at": "2026-12-09T22:53:08.645Z"
     },
     "rule-9078": {
       "learning_id": "rule-9078",
@@ -311274,9 +311274,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c81fc9da07f759ced721db2459ee8231431200394d55b36993f7b9d96881bf64",
+      "content_hash": "badbc1229c4dcb487aca0a1f1548e36fbfe62bf4bb1f6940c2c8d096ad74b77b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T21:02:28.267Z"
+      "persisted_at": "2026-12-09T22:53:11.668Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -454643,13 +454643,13 @@
       "item_id": "candidate_directive-benchmark-accept-pdf-detail-with-hidden-workspace-status",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6NFL-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-51LM-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "title": "benchmark): accept PDF detail with hidden workspace status",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7dc7d83872ad84d23df908723202dc3669fd3c78e34116c7d7d3940b75255b9d",
+      "content_hash": "26e573da90821082b37661b102964fd216125ac204e96d802d1fccef73d5a73d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T21:02:27.880Z"
+      "persisted_at": "2026-12-09T22:53:11.390Z"
     },
     "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates": {
       "item_id": "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates",
@@ -460663,13 +460663,13 @@
       "item_id": "candidate_directive-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RYQE-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-504P-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf6d4d0942fc72ef84ac16374b0177902c87dd4fa0972410120391900a59a25a",
+      "content_hash": "f745f12e921c4f6d1f408bc12c64539049e4bdfde354bd32de47cf163a79f619",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T21:47:01.910Z"
+      "persisted_at": "2026-12-09T22:53:09.481Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings",
@@ -460679,9 +460679,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6dd7a8a6528bc493b782afa8c686aa634650fa6ca4a75a934c52b1c5f4643b82",
+      "content_hash": "57b0c887d6de9d75763a58e45425e689171a42efdc5b9754c69b5cd56a358104",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T21:47:02.451Z"
+      "persisted_at": "2026-12-09T22:53:10.044Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
