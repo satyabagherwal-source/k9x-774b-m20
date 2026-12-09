@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T23:48:35.475Z",
-    "lastVerified": "2026-12-09T23:48:35.475Z",
+    "lastChecked": "2026-12-09T23:59:21.396Z",
+    "lastVerified": "2026-12-09T23:59:21.396Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -155,8 +155,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T23:14:36.925Z",
-    "lastVerified": "2026-12-09T23:14:36.925Z",
+    "lastChecked": "2026-12-09T23:59:17.782Z",
+    "lastVerified": "2026-12-09T23:59:17.782Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1219,12 +1219,12 @@
     "officialUrl": "https://huggingface.co/RightNowAI/duplex-v0",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T07:23:12.225Z",
-    "lastVerified": "2026-12-05T07:23:12.225Z",
+    "lastChecked": "2026-12-09T23:59:05.292Z",
+    "lastVerified": "2026-12-09T23:59:05.292Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-rightnowai-duplex-v0",
-    "contentHash": "33e4793414fdb7ac5d9fbb17e96226a2edaffd738cda1246aecbf45da6fc091c",
+    "contentHash": "60b2e7204e2799b940b88ccf5d755a289175beb79438dbe8bdc0c47fa6a863a2",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -1796,14 +1796,14 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T18:35:52.624Z",
-    "lastVerified": "2026-12-09T18:35:52.624Z",
+    "lastChecked": "2026-12-09T23:59:16.245Z",
+    "lastVerified": "2026-12-09T23:59:16.245Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "29b793e22b50a570f1df1c8ad89ac00bc4f0b96faf6f0ed1a2e86aa5bca61dee",
+    "contentHash": "b356901b478341a4c6ec9bf934eea5464923dfec39568f96814dc75c574b3e51",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2675,12 +2675,12 @@
     "lastVerified": "2026-12-09T16:44:01.180Z"
   },
   "permify-permify": {
-    "name": "Permify/permify",
+    "name": "permify",
     "officialUrl": "https://github.com/Permify/permify",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T01:18:29.661Z",
-    "lastVerified": "2026-12-09T01:18:29.661Z",
+    "lastChecked": "2026-12-09T23:59:10.285Z",
+    "lastVerified": "2026-12-09T23:59:10.285Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-permify-permify",
@@ -2689,7 +2689,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "19612685"
   },
   "crate-crate": {
     "name": "crate/crate",
@@ -5026,9 +5027,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-12-08T23:18:41.076Z",
+    "lastChecked": "2026-12-09T23:59:15.254Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-12-08T23:18:41.076Z"
+    "lastVerified": "2026-12-09T23:59:15.254Z"
   },
   "embassy-rs-embassy": {
     "name": "embassy-rs/embassy",
@@ -5067,9 +5068,9 @@
   "crazycodeboy-react-native-splash-screen": {
     "name": "react-native-splash-screen",
     "officialUrl": "https://github.com/crazycodeboy/react-native-splash-screen",
-    "lastChecked": "2026-12-07T01:01:07.634Z",
+    "lastChecked": "2026-12-09T23:59:07.897Z",
     "revisionIdentifier": "b4719762",
-    "lastVerified": "2026-12-07T01:01:07.634Z"
+    "lastVerified": "2026-12-09T23:59:07.897Z"
   },
   "pulumi-pulumi": {
     "name": "pulumi/pulumi",
@@ -6563,9 +6564,9 @@
   "golutra-golutra": {
     "name": "golutra",
     "officialUrl": "https://github.com/golutra/golutra",
-    "lastChecked": "2026-12-08T16:43:39.635Z",
+    "lastChecked": "2026-12-09T23:59:02.804Z",
     "revisionIdentifier": "52dbff2b",
-    "lastVerified": "2026-12-08T16:43:39.635Z"
+    "lastVerified": "2026-12-09T23:59:02.804Z"
   },
   "hf-intfloat-multilingual-e5-small": {
     "name": "intfloat/multilingual-e5-small",

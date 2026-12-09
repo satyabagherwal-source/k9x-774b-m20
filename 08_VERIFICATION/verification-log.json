@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-HX59",
-    "timestamp": "2026-12-08T12:31:40.557Z",
-    "repository": "openbmb/MiniCPM-OCR-1.0",
-    "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0",
-    "contentHash": "e373f850ce5b46479909f35399c8f4626dfd2e0c60f8c373df6940a4dbb775c8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-I00A",
-    "timestamp": "2026-12-08T12:31:44.266Z",
-    "repository": "embassy-rs/embassy",
-    "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "81cc7e603de0e5f5fc35cfbaba277cb77a06ec011fab2a15b77fb324122eb08d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-I3GU",
     "timestamp": "2026-12-08T12:31:48.750Z",
     "repository": "chrisbanes/skills",
@@ -7490,6 +7460,36 @@
     "repository": "goodrain/rainbond",
     "learningId": "learn-github-goodrain-rainbond",
     "contentHash": "3ebcea6222b239df7f76d083be05ad6b06586498f2480ee06b0abf3ef30a3802",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-HT60",
+    "timestamp": "2026-12-09T23:59:06.216Z",
+    "repository": "RightNowAI/duplex-v0",
+    "learningId": "learn-huggingface-rightnowai-duplex-v0",
+    "contentHash": "60b2e7204e2799b940b88ccf5d755a289175beb79438dbe8bdc0c47fa6a863a2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-I23E",
+    "timestamp": "2026-12-09T23:59:17.786Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "b356901b478341a4c6ec9bf934eea5464923dfec39568f96814dc75c574b3e51",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

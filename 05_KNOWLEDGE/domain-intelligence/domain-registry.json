@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T23:48:39.948Z",
+  "last_updated": "2026-12-09T23:59:24.262Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -11596,8 +11596,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "d46d5273ab6ba2174e098f89a6ae710112538e68606e40f1d7bd7db1d6ee2bfc",
-      "created_at": "2026-12-09T18:35:55.044Z"
+      "content_hash": "023e469d2ec384f76445e9cfb1b35b086b4f04268c41ef2312df762bd5d66526",
+      "created_at": "2026-12-09T23:59:18.370Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -13138,8 +13138,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "9302bb4f069d86f27a1a506b61733f8f405e7178155877ece6eeea1ce988eb04",
-      "created_at": "2026-12-09T18:47:11.793Z"
+      "content_hash": "8b4ebd42e269d6e9e681b0427168f732005af264b2123092422933958539c50e",
+      "created_at": "2026-12-09T23:59:24.262Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -28743,8 +28743,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "3cb2fe1f286d34f6cb0e2e812736d5ec5f00d28b18ae42daa3b347ffa62d7369",
-      "created_at": "2026-12-09T18:36:05.174Z"
+      "content_hash": "c8bbe09a5b3b373e64202ce9c163485441be85af7dd34583a4befe2495c3097a",
+      "created_at": "2026-12-09T23:59:22.990Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -53546,8 +53546,8 @@
       "title": "Research & Knowledge Intelligence: RightNowAI/duplex-v0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-rightnowai-duplex-v0-research-knowledge-intelligence-rightnowai-duplex-v0-cor.md",
       "repository": "RightNowAI/duplex-v0",
-      "content_hash": "0a5425a00ab7f439cff9f196a2980503495ed518108634d438a96f46bcbdd94d",
-      "created_at": "2026-12-05T07:23:13.252Z"
+      "content_hash": "e072555315dac59ec18c33949a5862f874eb68c07718351bdcdf44b3f5bf503c",
+      "created_at": "2026-12-09T23:59:06.536Z"
     },
     "domain_intelligence-quality-verification-intelligence-pingcap-tidb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-pingcap-tidb-core-invariants",
@@ -53606,8 +53606,8 @@
       "title": "Research & Knowledge Intelligence: hf-rightnowai-duplex-v0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-rightnowai-duplex-v0-learnings-research-knowledge-intelligence-hf-rightnowai-.md",
       "repository": "hf-rightnowai-duplex-v0-learnings",
-      "content_hash": "5474033b8ef533995cdad595f8f0944bd38bef731964beb36b0c6af17e015894",
-      "created_at": "2026-12-05T07:23:24.734Z"
+      "content_hash": "c587ceb1cee18367c0981b09dadb0e4811c2d48ac2a5aebe917212bc6aa682a3",
+      "created_at": "2026-12-09T23:59:21.947Z"
     },
     "domain_intelligence-quality-verification-intelligence-pingcap-tidb-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-pingcap-tidb-learnings-core-invariants",

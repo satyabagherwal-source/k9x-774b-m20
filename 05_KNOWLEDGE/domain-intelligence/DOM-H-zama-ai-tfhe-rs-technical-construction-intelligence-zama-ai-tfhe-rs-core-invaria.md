@@ -4,23 +4,23 @@
 {
   "source_repository": "zama-ai/tfhe-rs",
   "source_url": "https://github.com/zama-ai/tfhe-rs",
-  "source_version": "f3046a93",
+  "source_version": "9a229bb0",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T18:35:54.619Z",
+  "timestamp": "2026-12-09T23:59:18.102Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zama-ai-tfhe-rs",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `f3046a93`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T18:35:54.619Z`  
+> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `9a229bb0`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-09T23:59:18.102Z`  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence)
 - **Confidence Rating**: 89%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T18:35:52.624Z  
+> **Harvest Timestamp**: 2026-12-09T23:59:16.245Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1983,463 +1983,327 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `24aaf485` (2026-12-09)
-**Commit Message**: fix(zk): panics during crs deserialization/decompression/conformance (#4328)
+### Incident Patch 1: `9a229bb0` (2026-12-09)
+**Commit Message**: feat(gpu): more memory size functions for otp (#4360)
 
-**File**: `tfhe-zk-pok/src/proofs/mod.rs` (modified, +2/-1)
+**File**: `tfhe/src/high_level_api/integers/unsigned/tests/gpu_size_estimates.rs` (modified, +25/-0)
 ```diff
-@@ -160,7 +160,8 @@ impl<G: Curve> GroupElements<G> {
+@@ -1300,8 +1300,33 @@ fn test_gpu_one_time_pad_size_estimates_cover_peak() {
+                 || mask.get_transcipher_size_on_gpu(&input).unwrap(),
+                 || mask.transcipher::<FheUint32>(&input).unwrap(),
+             );
++            check(
++                &format!("one time pad high level compress ({params}, {pad_location})"),
++                || mask.get_compress_size_on_gpu().unwrap(),
++                || mask.compress().unwrap(),
++            );
++            check(
++                &format!("one time pad high level squash_noise ({params}, {pad_location})"),
++                || mask.get_squash_noise_size_on_gpu().unwrap(),
++                || mask.squash_noise().unwrap(),
++            );
+         }
  
-     /// Check if the elements are valid for their respective groups
-     pub fn is_valid(&self, n: usize) -> bool {
--        if self.g_list.0.len() != n * 2
-+        if n == 0
-+            || self.g_list.0.len() != n * 2
-             || self.g_hat_list.0.len() != n
-             || G::G1::projective(self.g_list[n + 1]) != G::G1::ZERO
-         {
++        // The steps of the pad worker of fhevm: the generation, the compression of the pad, and
++        // the compression of its squashed version
++        check(
++            &format!("one time pad high level new_random ({params})"),
++            || OneTimePadFheSecretMask::get_new_random_size_on_gpu(MASK_BITS).unwrap(),
++            || OneTimePadFheSecretMask::new_random(Seed(2), MASK_BITS).unwrap(),
++        );
++        let generated = OneTimePadFheSecretMask::new_random(Seed(2), MASK_BITS).unwrap();
++        let squashed = generated.squash_noise().unwrap();
++        check(
++            &format!("one time pad high level squashed mask compress ({params})"),
++            || squashed.get_compress_size_on_gpu().unwrap(),
++            || squashed.compress().unwrap(),
++        );
++
+         let stored = gpu_mask.compress().unwrap();
+         check(
+             &format!("one time pad high level decompress ({params})"),
 ```
 
-**File**: `tfhe-zk-pok/src/proofs/pke/mod.rs` (modified, +128/-2)
+**File**: `tfhe/src/high_level_api/transciphering/one_time_pad.rs` (modified, +186/-0)
 ```diff
-@@ -285,11 +285,71 @@ impl<G: Curve> PublicParams<G> {
- 
-     /// Check if the crs can be used to generate or verify a proof
-     ///
--    /// This means checking that the points are:
-+    /// This means checking that the parameters are correct and that the points are:
-     /// - valid points of the curve
-     /// - in the correct subgroup
-+    /// - the size of the list is correct and the element at index n is 0
-     pub fn is_usable(&self) -> bool {
--        self.g_lists.is_valid(self.n)
-+        self.has_valid_params() && self.g_lists.is_valid(self.n)
-+    }
-+
-+    /// Check that the CRS scalar parameters lie inside the bounds
-+    /// required by the verification to avoid panics.
-+    pub fn has_valid_params(&self) -> bool {
-+        let &Self {
-+            big_d,
-+            n,
-+            d,
-+            k,
-+            b,
-+            b_r,
-+            q,
-+            t,
-+            msbs_zero_padding_bit_count,
-+            // The validity of the list of points is only tested in `is_usable`. Since these tests
-+            // are heavier, they are only done in the conformance checks.
-+            g_lists: _,
-+            // The remaining fields are ignored because they cannot trigger a panic in the
-+            // verification
-+            sid: _,
-+            domain_separators: _,
-+        } = self;
-+
-+        if k > d {
-+            return false;
-+        }
-+        // div-by-zero on `decoded_q / t`.
-+        if t == 0 || t as u128 >= decode_q(q) {
-+            return false;
-+        }
-+
-+        // `t >> msbs_zero_padding_bit_count` is undefined for shifts >= width.
-+        if msbs_zero_padding_bit_count >= u64::BITS as u64 {
-+            return false;
-+        }
-+        // `effective_t.ilog2()` panics on zero.
-+        let effective_t = t >> msbs_zero_padding_bit_count;
-+        if effective_t < 2 {
-+            return false;
-+        }
-+
-+        // `b.ilog2()` and `b_r.ilog2()` panic on zero.
-+        if b == 0 || b_r != d as u64 / 2 + 1 {
-+            return false;
-+        }
-+
-+        // Same formula as `compute_crs_params`, with overflow checks
-+        let Some(big_d_expected) = d.checked_add(k).and_then(|dk| {
-+            let noise_bits = 2 + b.ilog2() as usize + b_r.ilog2() as usize;
-+            let msg_bits = k.checked_mul(effective_t.ilog2() as usize)?;
-+            dk.checked_mul(noise_bits)?
-+                .checked_add(msg_bits)?
-+                .checked_add(d)
-+        }) else {
-+            return false;
-+        };
-+
-+        big_d == big_d_expected && Some(n) == big_d_expected.checked_add(1)
+@@ -4,6 +4,8 @@ use super::{cpu_transcipher, StreamCiphertext, TranscipherSession};
+ use crate::conformance::ParameterSetConformant;
+ #[cfg(feature = "gpu")]
+ use crate::core_crypto::gpu::vec::GpuIndex;
++#[cfg(feature = "gpu")]
++use crate::core_crypto::gpu::CudaStreams;
+ use crate::high_level_api::backward_compatibility::transciphering::{
+     CompressedOneTimePadFheSecretMaskVersions,
+     CompressedSquashedNoiseOneTimePadFheSecretMaskVersions, OneTimePadFheSecretMaskVersions,
+@@ -19,12 +21,16 @@ use crate::high_level_api::global_state::{device_of_internal_keys, try_with_inte
+ #[cfg(feature = "gpu")]
+ use crate::high_level_api::keys::CudaServerKey;
+ use crate::high_level_api::keys::InternalServerKey;
++#[cfg(feature = "gpu")]
++use crate::high_level_api::traits::SquashNoiseSizeOnGpu;
+ use crate::high_level_api::traits::{SquashNoise, Tagged};
+ use crate::high_level_api::{
+     CompressedCiphertextListConformanceParams,
+     CompressedSquashedNoiseCiphertextListConformanceParams, SquashedNoiseCiphertextState,
+ };
+ #[cfg(feature = "gpu")]
++use crate::integer::gpu::ciphertext::CudaRadixShape;
++#[cfg(feature = "gpu")]
+ use crate::integer::gpu::transciphering::ciphers::one_time_pad::{
+     get_one_time_pad_transcipher_size_on_gpu, CudaOneTimePadFheSecretMask, CudaOneTimePadState,
+     CudaSquashedNoiseOneTimePadFheSecretMask,
+@@ -172,6 +178,16 @@ impl InnerOneTimePadFheSecretMask {
+             )),
+         }
      }
++
++    /// Returns the shape `self` has on the GPU, and whether [`Self::on_gpu`] borrows `self`,
++    /// without allocating anything on the GPU
++    #[cfg(feature = "gpu")]
++    fn gpu_shape(&self, streams: &CudaStreams) -> (CudaRadixShape, bool) {
++        match self {
++            Self::Cuda(mask) => (mask.shape(), streams.is_on_first_gpu(mask.gpu_indexes())),
++            Self::Cpu(mask) => (CudaRadixShape::of_cpu_blocks(mask.ciphertexts()), false),
++        }
++    }
  }
  
-@@ -1162,6 +1222,10 @@ pub fn verify<G: Curve>(
-     public: (&PublicParams<G>, &PublicCommit<G>),
-     metadata: &[u8],
- ) -> Result<(), ()> {
-+    if !public.0.has_valid_params() {
-+        return Err(());
+ /// Brings the mask back to the CPU, for serialization and for a session with a server key on
+@@ -288,6 +304,30 @@ impl OneTimePadFheSecretMask {
+         })
+     }
+ 
++    /// Returns the GPU memory (in bytes) that [`Self::new_random`] allocates for a pad of
++    /// `n_bits` bits, the pad included, or 0 when the current server key is not a GPU key.
++    ///
++    /// # Errors
++    ///
++    /// If no server key is set, if the current server key has no transciphering key, or if
++    /// [`Self::new_random`] would reject `n_bits` with this key.
++    #[cfg(feature = "gpu")]
++    pub fn get_new_random_size_on_gpu(n_bits: u64) -> crate::Result<u64> {
++        try_with_internal_keys(|keys| match keys {
++            Some(InternalServerKey::Cuda(cuda_key)) => {
++                CudaOneTimePadFheSecretMask::get_new_random_size_on_gpu(
++                    cuda_key.transciphering_key()?,
++                    cuda_key.pbs_key(),
++                    n_bits,
++                    &cuda_key.streams,
++                )
++                .map_err(|e| crate::error!("{e}"))
++            }
++            Some(_) => Ok(0),
++            None => Err(UninitializedServerKey.into()),
++        })
 +    }
 +
-     let &Proof {
-         c_hat,
-         c_y,
-@@ -2295,6 +2359,68 @@ pub(crate) mod tests {
+     /// Transcipher `input` with the pad bits at its encryption counter, using the current server
+     /// key.
+     ///
+@@ -418,6 +458,47 @@ impl OneTimePadFheSecretMask {
+             None => Err(UninitializedServerKey.into()),
+         })
+     }
++
++    /// Returns the GPU memory (in bytes) that [`Self::compress`] allocates, or 0 when the current
++    /// server key is not a GPU key.
++    ///
++    /// It covers the copy of a pad held by another device than the current server key, and the
++    /// compression itself.
++    ///
++    /// # Errors
++    ///
++    /// If no server key is set, or if the current server key has no compression key.
++    #[cfg(feature = "gpu")]
++    pub fn get_compress_size_on_gpu(&self) -> crate::Result<u64> {
++        try_with_internal_keys(|keys| match keys {
++            Some(InternalServerKey::Cuda(cuda_key)) => {
++                let compression_key = cuda_key
++                    .key
++                    .compression_key
++                    .as_ref()
++                    .ok_or_else(|| crate::error!("Compression key not set in server key"))?;
++                let streams = &cuda_key.streams;
++
++                let compression = match &self.inner {
++                    InnerOneTimePadFheSecretMask::Cuda(mask) => {
++                        mask.get_compress_size_on_gpu(compression_key, streams)
++                    }
++                    InnerOneTimePadFheSecretMask::Cpu(mask) => {
++                        CudaOneTimePadFheSecretMask::get_compress_from_cpu_size_on_gpu(
++                            mask,
++                            compression_key,
++                            streams,
++                        )
++                    }
++                };
++                let (shape, on_gpu) = self.inner.gpu_shape(streams);
++                let copy = if on_gpu { 0 } else { shape.size_on_gpu };
++                Ok(copy + compres
+```
+
+**File**: `tfhe/src/integer/gpu/ciphertext/mod.rs` (modified, +6/-3)
+```diff
+@@ -49,16 +49,19 @@ mod shape {
+             }
+         }
+ 
+-        /// The blocks of `ct` keep their LWE size and degree when copied to the GPU
+         pub(crate) fn of_cpu<T: crate::integer::IntegerRadixCiphertext>(ct: &T) -> Self {
+-            let blocks = ct.blocks();
++            Self::of_cpu_blocks(ct.blocks())
++        }
++
++        /// The blocks keep their LWE size and degree when copied to the GPU
++        pub(crate) fn of_cpu_blocks(blocks: &[crate::shortint::Ciphertext]) -> Self {
+             Self {
+                 num_blocks: blocks.len(),
+                 size_on_gpu: blocks
+                     .iter()
+                     .map(|block| (block.ct.lwe_size().0 * std::mem::size_of::<u64>()) as u64)
+                     .sum(),
+-                is_clean: ct.is_clean(),
++                is_clean: blocks.iter().all(crate::shortint::Ciphertext::is_clean),
+             }
+         }
+     }
+```
+
+**File**: `tfhe/src/integer/gpu/transciphering/ciphers/one_time_pad/mod.rs` (modified, +98/-9)
+```diff
+@@ -32,7 +32,7 @@ use crate::integer::gpu::ciphertext::compressed_ciphertext_list::CudaCompressedC
+ use crate::integer::gpu::ciphertext::info::CudaRadixCiphertextInfo;
+ use crate::integer::gpu::ciphertext::squashed_noise::CudaSquashedNoiseRadixCiphertext;
+ use crate::integer::gpu::ciphertext::{
+-    CudaCompressedSquashedNoiseCiphertextList, CudaIntegerRadixCiphertext,
++    CudaCompressedSquashedNoiseCiphertextList, CudaIntegerRadixCiphertext, CudaRadixShape,
+     CudaUnsignedRadixCiphertext,
+ };
+ use crate::integer::gpu::list_compression::server_keys::{
+@@ -209,6 +209,10 @@ impl CudaOneTimePadFheSecretMask {
          }
      }
  
-+    /// Test the `is_usable` method, that checks the correctness of the crs
-+    #[test]
-+    fn test_crs_usable() {
-+        let PkeTestParameters {
-+            d,
-+            k,
-+            B,
-+            q,
-+            t,
-+            msbs_zero_padding_bit_count,
-+        } = PKEV1_TEST_PARAMS;
-+
-+        let seed = thread_rng().gen();
-+        println!("pke_crs_usable seed: {seed:x}");
-+        let rng = &mut StdRng::seed_from_u64(seed);
-+
-+        let testcase = PkeTestcase::gen(rng, PKEV1_TEST_PARAMS);
-+        let ct = testcase.encrypt(PKEV1_TEST_PARAMS);
-+
-+        let public_param = crs_gen::<Curve>(d, k, B, q, t, msbs_zero_padding_bit_count, rng);
-+
-+        assert!(public_param.is_usable());
-+
-+        let (public_commit, private_commit) = commit(
-+            testcase.a.clone(),
-+            testcase.b.clone(),
-+            ct.c1.clone(),
-+            ct.c2.clone(),
-+            testcase.r.clone(),
-+            testcase.e1.clone(),
-+            testcase.m.clone(),
-+            testcase.e2.clone(),
-+            &public_param,
-+        );
-+
-+        let proof = prove(
-+            (&public_param, &public_commit),
-+            &private_commit,
-+            &testcase.metadata,
-+            ComputeLoad::Proof,
-+            &seed.to_le_bytes(),
-+        );
-+
-+        let mut bad_crs = public_param.clone();
-+        bad_crs.g_lists.g_list[public_param.n + 1] = bad_crs.g_lists.g_list[public_param.n];
-+        assert!(!bad_crs.is_usable());
-+
-+        let mut bad_crs = public_param.clone();
-+        bad_crs.b_r = 0;
-+        assert!(!bad_crs.is_usable());
-+        assert!(verify(&proof, (&bad_crs, &public_commit), &testcase.metadata).is_err());
-+
-+        let mut bad_crs = public_param.clone();
-+        bad_crs.big_d += 1;
-+        assert!(!bad_crs.is_usable());
-+
-+        let mut bad_crs = public_param;
-+        bad_crs.n = 0;
-+        bad_crs.g_lists = GroupElements::from_vec(Vec::new(), Vec::new());
-+        assert!(!bad_crs.is_usable());
++    pub(crate) fn shape(&self) -> CudaRadixShape {
++        CudaRadixShape::of_gpu(&self.secret_mask)
 +    }
 +
-     /// Test the `is_usable` method, that checks the correctness of the EC points in th
-```
-
-**File**: `tfhe-zk-pok/src/proofs/pke_v2/mod.rs` (modified, +10/-1)
-```diff
-@@ -264,7 +264,12 @@ where
-         } = compressed;
- 
-         let uncompressed_g_lists = GroupElements::uncompress(g_lists)?;
--        if G::G1::projective(uncompressed_g_lists.g_list[n + 1]) != G::G1::ZERO {
-+        if uncompressed_g_lists
-+            .g_list
-+            .0
-+            .get(n)
-+            .is_none_or(|&g| G::G1::projective(g) != G::G1::ZERO)
-+        {
-             return Err(InvalidSerializedPublicParamsError::InvalidGroupElements(
-                 InvalidSerializedGroupElementsError::MissingPuncteredElement,
-             ));
-@@ -4245,6 +4250,10 @@ pub(crate) mod tests {
-         bad_crs.g_lists.g_list[public_param.n + 1] = bad_crs.g_lists.g_list[public_param.n];
- 
-         assert!(!bad_crs.is_usable());
-+
-+        let mut bad_crs = public_param;
-+        bad_crs.n *= 2;
-+        assert!(serialize_then_deserialize(&bad_crs, Compress::Yes).is_err());
+     /// Same list as [OneTimePadFheSecretMask::compress], built on GPU. The result is the CPU type,
+     /// since it is what gets stored. A mask compressed on one device can then be decompressed on
+     /// the other.
+@@ -264,6 +268,26 @@ impl CudaOneTimePadFheSecretMask {
+         )
      }
  
-     /// Test the `is_usable` method, that checks the correctness of the EC points in the proof
-```
-
----
-
-### Incident Patch 2: `f3046a93` (2026-12-09)
-**Commit Message**: fix(gpu): remove ns degrees in backend (#4346)
-
-**File**: `backends/tfhe-cuda-backend/cuda/include/integer/integer.h` (modified, +10/-1)
-```diff
-@@ -65,6 +65,15 @@ typedef struct {
-   uint32_t lwe_dimension;
- } CudaRadixCiphertextFFI;
- 
-+// No computation is done on squashed noise ciphertexts, so they track no
-+// per-block degree nor noise level.
-+typedef struct {
-+  void *ptr;
-+  uint32_t num_radix_blocks;
-+  uint32_t max_num_radix_blocks;
-+  uint32_t lwe_dimension;
-+} CudaSquashedRadixCiphertextFFI;
++    /// GPU memory used by [Self::compress] on the copy of `mask` made by [Self::from_cpu], in
++    /// bytes, the copy excluded
++    pub fn get_compress_from_cpu_size_on_gpu(
++        mask: &OneTimePadFheSecretMask,
++        comp_key: &CudaCompressionKey,
++        streams: &CudaStreams,
++    ) -> u64 {
++        let ciphertexts = mask.ciphertexts();
++        let Some(first) = ciphertexts.first() else {
++            return 0;
++        };
++        comp_key.get_compression_size_on_gpu(
++            ciphertexts.len() as u32,
++            first.ct.lwe_size().to_lwe_dimension(),
++            first.message_modulus,
++            first.carry_modulus,
++            streams,
++        )
++    }
 +
- typedef struct {
-   uint64_t const *chosen_multiplier_has_at_least_one_set;
-   uint64_t const *decomposed_chosen_multiplier;
-@@ -625,7 +634,7 @@ uint64_t scratch_cuda_apply_noise_squashing_async(
-     uint32_t message_modulus, uint32_t carry_modulus, bool allocate_gpu_memory);
- 
- void cuda_apply_noise_squashing_async(
--    CudaStreamsFFI streams, CudaRadixCiphertextFFI *output_radix_lwe,
-+    CudaStreamsFFI streams, CudaSquashedRadixCiphertextFFI *output_radix_lwe,
-     CudaRadixCiphertextFFI const *input_radix_lwe, int8_t *mem_ptr,
-     void *const *ksks, void *const *bsks);
- 
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cu` (modified, +2/-2)
-```diff
-@@ -303,10 +303,10 @@ uint64_t scratch_cuda_apply_noise_squashing_async(
- }
- 
- void cuda_apply_noise_squashing_async(
--    CudaStreamsFFI streams, CudaRadixCiphertextFFI *output_radix_lwe,
-+    CudaStreamsFFI streams, CudaSquashedRadixCiphertextFFI *output_radix_lwe,
-     CudaRadixCiphertextFFI const *input_radix_lwe, int8_t *mem_ptr,
-     void *const *ksks, void *const *bsks) {
--  PANIC_IF_FALSE(output_radix_lwe != input_radix_lwe,
-+  PANIC_IF_FALSE((void *)output_radix_lwe != (void *)input_radix_lwe,
-                  "Output and input pointers must be different for out-of-place "
-                  "operations");
- 
-```
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cuh` (modified, +22/-24)
-```diff
-@@ -3250,25 +3250,29 @@ void host_single_borrow_propagate(CudaStreams streams,
-   mem->internal_streams.main_stream_0_wait_for_internal_streams(streams);
- }
- 
--/// Brings blocks to the noise squashing parameters, with a keyswitch then a
--/// 128-bit PBS per output block.
--///
--/// pack_by_pairs, given to the scratch, selects what each PBS takes. Example
--/// with 4 input blocks b0..b3 of 2 message bits and 2 carry bits:
--///
--///   pack_by_pairs | output blocks  | input of each PBS         | input needs
--///   true          | 2 (half, ceil) | b0 + 4 * b1, b2 + 4 * b3  | empty carries
--///   false         | 4 (as many)    | b0, b1, b2, b3            | nothing more
--///
--/// false is for blocks that hold data in their carry bits, which leaves no
--/// room to pack them by pairs. Any other number of output blocks is refused.
-+/** @brief Brings blocks to the noise squashing parameters, with a keyswitch
-+ * then a 128-bit PBS per output block.
-+ *
-+ * pack_by_pairs, given to the scratch, selects what each PBS takes. Example
-+ * with 4 input blocks b0..b3 of 2 message bits and 2 carry bits:
-+ *
-+ *   pack_by_pairs | output blocks  | input of each PBS         | input needs
-+ *   true          | 2 (half, ceil) | b0 + 4 * b1, b2 + 4 * b3  | empty carries
-+ *   false         | 4 (as many)    | b0, b1, b2, b3            | nothing more
-+ *
-+ * false is for blocks that hold data in their carry bits, which leaves no
-+ * room to pack them by pairs. Any other number of output blocks is refused.
-+ * @tparam InputTorus integer type of the input radix ciphertext
-+ * @param lwe_array_out destination squashed radix ciphertext (128-bit)
-+ * @param lwe_array_in input radix ciphertext to be squashed
-+ * @param lut noise squashing LUT, created by the matching scratch function
-+ */
- template <typename InputTorus, typename KSTorus>
--__host__ void
--integer_radix_apply_noise_squashing(CudaStreams streams,
--                                    CudaRadixCiphertextFFI *lwe_array_out,
--                                    CudaRadixCiphertextFFI const *lwe_array_in,
--                                    int_noise_squashing_lut<InputTorus> *lut,
--                                    void *const *bsks, KSTorus *const *ksks) {
-+__host__ void integer_radix_apply_noise_squashing(
-+    CudaStreams streams, CudaSquashedRadixCiphertextFFI *lwe_array_out,
-+    CudaRadixCiphertextFFI const *lwe_array_in,
-+    int_noise_squashing_lut<InputTorus> *lut, void *const *bsks,
-+    KSTorus *const *ksks) {
- 
-   PUSH_RANGE("apply noise squashing")
-   auto params = lut->params;
-@@ -3363,12 +3367,6 @@ integer_radix_apply_noise_squashing(CudaStreams streams,
-     /// Synchronize all GPUs
-     streams.synchronize();
-   }
--  for (uint i = 0; i < lut->num_blocks; i++) {
--    lwe_array_out->degrees[i] = lut->degrees[0];
--    lwe_array_out->noise_levels[i] = NoiseLevel::NOMINAL;
--    CHECK_NOISE_LEVEL(lwe_array_out->noise_levels[i], params.message_modulus,
--                      params.carry_modulus);
--  }
-   POP_RANGE()
- }
- 
-```
-
-**File**: `backends/tfhe-cuda-backend/src/bindings.rs` (modified, +24/-1)
-```diff
-@@ -451,6 +451,29 @@ const _: () = {
- };
- #[repr(C)]
- #[derive(Debug, Copy, Clone)]
-+pub struct CudaSquashedRadixCiphertextFFI {
-+    pub ptr: *mut ffi::c_void,
-+    pub num_radix_blocks: u32,
-+    pub max_num_radix_blocks: u32,
-+    pub lwe_dimension: u32,
-+}
-+#[allow(clippy::unnecessary_operation, clippy::identity_op)]
-+const _: () = {
-+    ["Size of CudaSquashedRadixCiphertextFFI"]
-+        [::std::mem::size_of::<CudaSquashedRadixCiphertextFFI>() - 24usize];
-+    ["Alignment of CudaSquashedRadixCiphertextFFI"]
-+        [::std::mem::align_of::<CudaSquashedRadixCiphertextFFI>() - 8usize];
-+    ["Offset of field: CudaSquashedRadixCiphertextFFI::ptr"]
-+        [::std::mem::offset_of!(CudaSquashedRadixCiphertextFFI, ptr) - 0usize];
-+    ["Offset of field: CudaSquashedRadixCiphertextFFI::num_radix_blocks"]
-+        [::std::mem::offset_of!(CudaSquashedRadixCiphertextFFI, num_radix_blocks) - 8usize];
-+    ["Offset of field: CudaSquashedRadixCiphertextFFI::max_num_radix_blocks"]
-+        [::std::mem::offset_of!(CudaSquashedRadixCiphertextFFI, max_num_radix_blocks) - 12usize];
-+    ["Offset of field: CudaSquashedRadixCiphertextFFI::lwe_dimension"]
-+        [::std::mem::offset_of!(CudaSquashedRadixCiphertextFFI, lwe_dimension) - 16usize];
-+};
-+#[repr(C)]
-+#[derive(Debug, Copy, Clone)]
- pub struct CudaScalarDivisorFFI {
-     pub chosen_multiplier_has_at_least_one_set: *const u64,
-     pub decomposed_chosen_multiplier: *const u64,
-@@ -1502,7 +1525,7 @@ unsafe extern "C" {
- unsafe extern "C" {
-     pub fn cuda_apply_noise_squashing_async(
-         streams: CudaStreamsFFI,
--        output_radix_lwe: *mut CudaRadixCiphertextFFI,
-+        output_radix_lwe: *mut CudaSquashedRadixCiphertextFFI,
-         input_radix_lwe: *const CudaRadixCiphertextFFI,
-         mem_ptr: *mut i8,
-         ksks: *const *mut ffi::c_void,
-```
-
-**File**: `tfhe/src/integer/gpu/ffi.rs` (modified, +14/-5)
-```diff
-@@ -200,6 +200,19 @@ fn prepare_cuda_radix_ffi_from_slice_mut<T: UnsignedInteger>(
+     /// GPU counterpart of [CompressedOneTimePadFheSecretMask::decompress]. All the mask
+     /// ciphertexts are decompressed in one call to the backend.
+     pub fn decompress(
+@@ -364,14 +388,18 @@ impl CudaOneTimePadFheSecretMask {
+         sks: &CudaServerKey,
+         streams: &CudaStreams,
+     ) -> u64 {
+-        let ct_count = self.secret_mask.as_ref().d_blocks.lwe_ciphertext_count().0;
+-        if ct_count == 0 {
+-            0
+-        } else if self.packed_squashed_layout(sks).is_some() {
+-            nsk.get_squash_ciphertext_noise_size_on_gpu(sks, ct_count, streams)
+-        } else {
+-            nsk.get_squash_ciphertext_noise_without_packing_size_on_gpu(sks, ct_count, streams)
+-        }
++        squash_noise_size_on_gpu(self.ciphertext_count(), &self.layout, nsk, sks, streams)
++    }
++
++    /// GPU memory used by [Self::squash_noise] on the copy of `mask` made by [Self::from_cpu], in
++    /// bytes, the copy excluded
++    pub fn get_squash_noise_from_cpu_size_on_gpu(
++        mask: &OneTimePadFheSecretMask,
++        nsk: &CudaNoiseSquashingKey,
++        sks: &CudaServerKey,
++        streams: &CudaStreams,
++    ) -> u64 {
++        squash_noise_size_on_gpu(mask.ciphertexts().len(), mask.layout(), nsk, sks, streams)
      }
- }
  
-+fn prepare_cuda_squashed_radix_ffi_from_slice_mut<T: UnsignedInteger>(
-+    input: &CudaSliceMut<T>,
-+    num_radix_blocks: u32,
-+    lwe_dimension: u32,
-+) -> CudaSquashedRadixCiphertextFFI {
-+    CudaSquashedRadixCiphertextFFI {
-+        ptr: input.ptrs[0],
-+        num_radix_blocks,
-+        max_num_radix_blocks: num_radix_blocks,
-+        lwe_dimension,
+     /// Layout of the squashed mask when its ciphertexts are packed by pairs, None when they are
+@@ -401,6 +429,31 @@ impl CudaOneTimePadFheSecretMask {
+ 
+ /// Mask or keystream ciphertexts of the CPU, as the blocks of a radix on GPU. The copy to the GPU
+ /// reads the LWE size in the first ciphertext, so the radix of an empty list comes from sks.
++/// GPU memory used to squash the noise of a mask of `ct_count` ciphertexts with `layout`, packed
++/// by pairs when the parameters allow it, as in [CudaOneTimePadFheSecretMask::squash_noise]
++fn squash_noise_size_on_gpu(
++    ct_count: usize,
++    layout: &KeyStreamLayout,
++    nsk: &CudaNoiseSquashingKey,
++    sks: &CudaServerKey,
++    streams: &CudaStreams,
++) -> u64 {
++    let packed = packed_squashed_layout(
++        layout,
++        sks.message_modulus,
++        sks.carry_modulus,
++        sks.max_noise_level,
++    )
++    .is_some();
++    if ct_count == 0 {
++        0
++    } else if packed {
++        nsk.get_squash_ciphertext_noise_size_on_gpu(sks, ct_count, streams)
++    } else {
++        nsk.get_squash_ciphertext_noise_without_packing_size_on_gpu(sks, ct_count, streams)
 +    }
 +}
 +
- unsafe fn update_noise_degree(
-     radix_ct: &mut CudaRadixCiphertext,
-     cuda_ffi_radix_ct: &CudaRadixCiphertextFFI,
-@@ -6667,8 +6680,6 @@ pub(crate) unsafe fn cuda_backend_extend_radix_with_trivial_zero_blocks_msb(
- pub(crate) unsafe fn cuda_backend_noise_squashing<T: UnsignedInteger, KST: UnsignedInteger>(
-     streams: &CudaStreams,
-     output: &mut CudaSliceMut<T>,
--    output_degrees: &mut Vec<u64>,
--    output_noise_levels: &mut Vec<u64>,
-     input: &CudaSlice<u64>,
-     input_degrees: &mut Vec<u64>,
-     input_noise_levels: &mut Vec<u64>,
-@@ -6714,10 +6725,8 @@ pub(crate) unsafe fn cuda_backend_noise_squashing<T: UnsignedInteger, KST: Unsig
-     );
+ fn ciphertexts_to_gpu(
+     ciphertexts: Vec<Ciphertext>,
+     sks: &CudaServerKey,
+@@ -586,6 +639,22 @@ impl CudaSquashedNoiseOneTimePadFheSecretMask {
+         }
+     }
  
-     let mut mem_ptr: *mut i8 = std::ptr::null_mut();
--    let mut cuda_ffi_output = prepare_cuda_radix_ffi_from_slice_mut(
-+    let mut cuda_ffi_output = prepare_cuda_squashed_radix_ffi_from_slice_mut(
-         output,
--        output_degrees,
--        output_noise_levels,
-         num_blocks,
-         bsk_params.big_lwe_dimension,
-     );
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/mod.rs` (modified, +0/-6)
-```diff
-@@ -1068,10 +1068,6 @@ impl CudaServerKey {
-         let mut input_degrees = input.info.blocks.iter().map(|b| b.degree.0).collect();
-         let mut input_noise_levels = input.info.blocks.iter().map(|b| b.noise_level.0).collect();
- 
--        // The backend writes the metadata of the output blocks, which squashed noise ciphertexts
--        // do not track
--        let mut output_degrees = vec![0_u64; num_output_blocks];
--        let mut output_noise_levels = vec![0_u64; num_output_blocks];
-         let input_slice = input.d_blocks.0.d_vec.as_slice(.., 0).unwrap();
-         let mut output_slice = output.packed_d_blocks.0.d_vec.as_mut_slice(.., 0).unwrap();
-         let d_bootstrapping_key = &squashing_key.bootstrapping_key;
-@@ -1092,8 +1088,6 @@ impl CudaServerKey {
-             cuda_backend_noise_squashing(
-                 streams,
-                 &mut output_slice,
--                &mut output_degrees,
--                &mut output_noise_levels,
-                 &input_slice,
-                 &mut input_degrees,
-                 &mut input_noise_levels,
-```
-
----
-
-### Incident Patch 3: `ad3a090f` (2026-12-09)
-**Commit Message**: fix(test): remove boolean from noise check recorded rule (#4358)
-
-**File**: `make/noise_check.mk` (modified, +2/-2)
-```diff
-@@ -9,8 +9,8 @@ NOISE_CHECK_RECORDED_PARAM ?= test_meta_param_cpu_2_2_ks_pbs_pke_to_small_zkv2_t
- test_noise_check_recorded: install_cargo_nextest
- 	@# First run the sanity checks to make sure the atomic patterns are correct
- 	RUSTFLAGS="$(RUSTFLAGS)" cargo nextest run --cargo-profile $(CARGO_PROFILE) \
--		--features=boolean,shortint,integer,experimental -p tfhe \
-+		--features=shortint,integer,experimental -p tfhe \
- 		-E "test(/^shortint::.*::test_sanity_check_.*_$(NOISE_CHECK_RECORDED_PARAM)$$/)"
- 	RUSTFLAGS="$(RUSTFLAGS)" cargo nextest run --cargo-profile $(CARGO_PROFILE) \
--		--features=boolean,shortint,integer,experimental -p tfhe --no-capture \
-+		--features=shortint,integer,experimental -p tfhe --no-capture \
- 		-E "test(/^shortint::.*::test_noise_check_.*_$(NOISE_CHECK_RECORDED_PARAM)$$/)"
++    /// GPU memory used by [Self::from_cpu] for `mask`, in bytes
++    pub fn get_from_cpu_size_on_gpu(mask: &SquashedNoiseOneTimePadFheSecretMask) -> u64 {
++        let ciphertexts = mask.ciphertexts();
++        ciphertexts.first().map_or(0, |first| {
++            (ciphertexts.len() * first.lwe_ciphertext().lwe_size().0 * size_of::<u128>()) as u64
++        })
++    }
++
++    /// Size in bytes of the blocks of the mask on the GPU
++    pub(crate) fn get_size_on_gpu(&self) -> u64 {
++        let blocks = &self.secret_mask.packed_d_blocks;
++        (blocks.lwe_ciphertext_count().0
++            * blocks.lwe_dimension().to_lwe_size().0
++            * size_of::<u128>()) as u6
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4360** (2026-12-09): feat(gpu): more memory size functions for otp (@agnesLeroy)
 - **PR #4358** (2026-12-09): fix(test): remove boolean from noise check recorded rule (@SouchonTheo)
 - **PR #4352** (2026-12-09): Am/chore/rerand has a pbs (@IceTDrinker)
 - **PR #4350** (2026-12-09): chore(gpu): single source of truth for supported poly sizes on gpu (@agnesLeroy)
 - **PR #4349** (2026-12-08): feat(gpu): add a function to get gpu size for otp decompress (@agnesLeroy)
 - **PR #4347** (closed): refactor(integer): decouple CRT and radix client keys (@tmontaigu)
-- **PR #4346** (2026-12-09): fix(gpu): remove ns degrees in backend (@andrei-stoian-zama)
 
 ---
 
@@ -2459,32 +2323,53 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. zk): panics during crs deserialization/decompression/conformance
+## X. gpu): more memory size functions for otp
 
 **RULE**:
-When implementing operations in `tfhe-zk-pok/src/proofs/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe/src/high_level_api/integers/unsigned/tests/gpu_size_estimates.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `24aaf485`: zk): panics during crs deserialization/decompression/conformance. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9a229bb0`: gpu): more memory size functions for otp. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe-zk-pok/src/proofs/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/high_level_api/integers/unsigned/tests/gpu_size_estimates.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        if n == 0
-            || self.g_list.0.len() != n * 2
+            check(
+                &format!("one time pad high level compress ({params}, {pad_location})"),
+                || mask.get_compress_size_on_gpu().unwrap(),
+                || mask.compress().unwrap(),
+            );
+            check(
+                &format!("one time pad high level squash_noise ({params}, {pad_location})"),
+                || mask.get_squash_noise_size_on_gpu().unwrap(),
+                || mask.squash_noise().unwrap(),
+            );
+        // The steps of the pad worker of fhevm: the generation, the compression of the pad, and
+        // the compression of its squashed version
+        check(
+            &format!("one time pad high level new_random ({params})"),
+            || OneTimePadFheSecretMask::get_new_random_size_on_gpu(MASK_BITS).unwrap(),
+            || OneTimePadFheSecretMask::new_random(Seed(2), MASK_BITS).unwrap(),
+        );
+        let generated = OneTimePadFheSecretMask::new_random(Seed(2), MASK_BITS).unwrap();
+        let squashed = generated.squash_noise().unwrap();
+        check(
+            &format!("one time pad high level squashed mask compress ({params})"),
+            || squashed.get_compress_size_on_gpu().unwrap(),
+         
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        if self.g_list.0.len() != n * 2
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `24aaf485` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9a229bb0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

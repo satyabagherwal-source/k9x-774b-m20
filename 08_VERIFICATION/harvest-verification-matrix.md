@@ -17663,3 +17663,5 @@
 | `CYCLE-20261209-3YO1` | `2026-12-09T23:48:20.161Z` | `XingChen-AGI/TeleOCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md` | Yes (`9fb02264...`) |
 | `CYCLE-20261209-4014` | `2026-12-09T23:48:21.928Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md` | Yes (`293ba4f7...`) |
 | `CYCLE-20261209-474H` | `2026-12-09T23:48:31.121Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13241` | Yes (`3ebcea62...`) |
+| `CYCLE-20261209-HT60` | `2026-12-09T23:59:06.216Z` | `RightNowAI/duplex-v0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md` | Yes (`60b2e720...`) |
+| `CYCLE-20261209-I23E` | `2026-12-09T23:59:17.786Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13242` | Yes (`b356901b...`) |

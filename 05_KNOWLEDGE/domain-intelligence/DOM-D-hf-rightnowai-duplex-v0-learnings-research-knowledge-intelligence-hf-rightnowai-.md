@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T07:23:24.609Z",
+  "timestamp": "2026-12-09T23:59:21.789Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-rightnowai-duplex-v0-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-rightnowai-duplex-v0-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T07:23:24.609Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T23:59:21.789Z`  
 > **Learning ID**: `LEARN-EVO-hf-rightnowai-duplex-v0-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-rightnowa`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T07:23:12.364Z  
+> **Timestamp**: 2026-12-09T23:59:05.487Z  
 > **Learning ID**: `learn-huggingface-rightnowai-duplex-v0`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/RightNowAI/duplex-v0](https://huggingface.co/RightNowAI/duplex-v0))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T07:23:12.225Z  
+> **Harvest Timestamp**: 2026-12-09T23:59:05.292Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: audio-to-audio
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1171 downloads | 244 likes
+- **Stars / Engagement**: 1477 downloads | 419 likes
 
 ---
 

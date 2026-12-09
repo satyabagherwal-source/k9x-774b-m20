@@ -17696,3 +17696,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-09T23:48:20.166Z |
 | `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `92490c85` | Multi-dimensional audit evidence | 2026-12-09T23:48:21.933Z |
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `d56e2a69` | Multi-dimensional audit evidence | 2026-12-09T23:48:31.127Z |
+| `learn-huggingface-rightnowai-duplex-v0` | `https://huggingface.co/RightNowAI/duplex-v0` | `hf-rightno` | Multi-dimensional audit evidence | 2026-12-09T23:59:06.222Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `9a229bb0` | Multi-dimensional audit evidence | 2026-12-09T23:59:17.792Z |

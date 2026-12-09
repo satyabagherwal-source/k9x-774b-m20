@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T23:48:40.606Z",
+  "last_updated": "2026-12-09T23:59:24.516Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33303,
+  "total_items": 33306,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213931,8 +213931,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "f3046a93",
-      "content_hash": "29b793e22b50a570f1df1c8ad89ac00bc4f0b96faf6f0ed1a2e86aa5bca61dee",
+      "source_version": "9a229bb0",
+      "content_hash": "b356901b478341a4c6ec9bf934eea5464923dfec39568f96814dc75c574b3e51",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -214135,6 +214135,11 @@
           "number": 13196,
           "title": "panics during crs deserialization/decompression/conformance",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13242,
+          "title": "more memory size functions for otp",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214142,7 +214147,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T18:35:53.872Z",
+      "verified_at": "2026-12-09T23:59:17.447Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214184,10 +214189,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "f3046a93",
-      "content_hash": "d46d5273ab6ba2174e098f89a6ae710112538e68606e40f1d7bd7db1d6ee2bfc",
+      "source_version": "9a229bb0",
+      "content_hash": "023e469d2ec384f76445e9cfb1b35b086b4f04268c41ef2312df762bd5d66526",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T18:35:55.044Z"
+      "persisted_at": "2026-12-09T23:59:18.370Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -214196,10 +214201,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "f3046a93",
-      "content_hash": "740e315920eaebe69347afcb0b6e14c3145283753209ee86e970f2572d5fdd43",
+      "source_version": "9a229bb0",
+      "content_hash": "42990e58eb71b9006b070a41863f3d562520ade66826186a777c281b3a9bd0c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:35:55.391Z"
+      "persisted_at": "2026-12-09T23:59:18.625Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -221443,9 +221448,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "9302bb4f069d86f27a1a506b61733f8f405e7178155877ece6eeea1ce988eb04",
+      "content_hash": "8b4ebd42e269d6e9e681b0427168f732005af264b2123092422933958539c50e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T18:47:11.793Z"
+      "persisted_at": "2026-12-09T23:59:24.262Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221455,9 +221460,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c21d57b57d22978bb09aa15a9d2100d6d7a25f163f71d486d556db2f821d5bc6",
+      "content_hash": "3c72e7b8354c1c54f5aa54feb223189ece1175ed501c7cc1b3250a09a0b656da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:47:12.054Z"
+      "persisted_at": "2026-12-09T23:59:24.516Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -287454,9 +287459,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cb2fe1f286d34f6cb0e2e812736d5ec5f00d28b18ae42daa3b347ffa62d7369",
+      "content_hash": "c8bbe09a5b3b373e64202ce9c163485441be85af7dd34583a4befe2495c3097a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T18:36:05.174Z"
+      "persisted_at": "2026-12-09T23:59:22.990Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -287466,9 +287471,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e4946db39049e759c5f6ae2309813e2020387457556dcc929efd8e1e41cc2ac",
+      "content_hash": "c821fe431b71f27811cbf144424c395794c8acb853b4fc9545fa81b4ed86b718",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:36:05.482Z"
+      "persisted_at": "2026-12-09T23:59:23.264Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -401004,7 +401009,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/RightNowAI/duplex-v0",
       "source_version": "hf-rightnowai-duplex-v0",
-      "content_hash": "33e4793414fdb7ac5d9fbb17e96226a2edaffd738cda1246aecbf45da6fc091c",
+      "content_hash": "60b2e7204e2799b940b88ccf5d755a289175beb79438dbe8bdc0c47fa6a863a2",
       "dossier_path": "07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md",
       "promoted_rules": [],
@@ -401013,7 +401018,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T07:23:12.692Z",
+      "verified_at": "2026-12-09T23:59:05.894Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -401030,9 +401035,9 @@
       "title": "Research & Knowledge Intelligence: RightNowAI/duplex-v0 Core Invariants",
       "repository": "RightNowAI/duplex-v0",
       "source_version": "hf-rightnowai-duplex-v0",
-      "content_hash": "0a5425a00ab7f439cff9f196a2980503495ed518108634d438a96f46bcbdd94d",
+      "content_hash": "e072555315dac59ec18c33949a5862f874eb68c07718351bdcdf44b3f5bf503c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T07:23:13.252Z"
+      "persisted_at": "2026-12-09T23:59:06.536Z"
     },
     "rule-11572": {
       "learning_id": "rule-11572",
@@ -401118,9 +401123,9 @@
       "title": "Research & Knowledge Intelligence: hf-rightnowai-duplex-v0-learnings Core Invariants",
       "repository": "hf-rightnowai-duplex-v0-learnings",
       "source_version": "HEAD",
-      "content_hash": "5474033b8ef533995cdad595f8f0944bd38bef731964beb36b0c6af17e015894",
+      "content_hash": "c587ceb1cee18367c0981b09dadb0e4811c2d48ac2a5aebe917212bc6aa682a3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T07:23:24.734Z"
+      "persisted_at": "2026-12-09T23:59:21.947Z"
     },
     "domain_intelligence-quality-verification-intelligence-pingcap-tidb-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-pingcap-tidb-learnings-core-invariants",
@@ -451537,13 +451542,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5O94-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-I6VG-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "500e36e35c676ca11614a4e0fb0dff7ee4b1297f3c95693b9535a09f677c3197",
+      "content_hash": "18c6c70cb9f61787469391bd1adfc8d087001d7795a0d531299c2c4153c2f12e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T21:57:41.512Z"
+      "persisted_at": "2026-12-09T23:59:23.980Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -464037,6 +464042,44 @@
       "content_hash": "4a70d89445e0e849b2fe4bf526d1ffe9075d3ba0dc21f95c43056e7e3609c35b",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T23:48:39.598Z"
+    },
+    "rule-13242": {
+      "learning_id": "rule-13242",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13242,
+      "title": "more memory size functions for otp",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "9a229bb0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T23:59:17.447Z"
+    },
+    "candidate_directive-more-memory-size-functions-for-otp": {
+      "item_id": "candidate_directive-more-memory-size-functions-for-otp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I2C5-more-memory-size-functions-for-otp.md",
+      "title": "more memory size functions for otp",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "9a229bb0",
+      "content_hash": "b034b82d8aeca3ecf5d90c7e2f07e58f9cd6265665b2ac7df8a0c4bdbbb51b0c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T23:59:18.105Z"
+    },
+    "candidate_directive-gpu-more-memory-size-functions-for-otp": {
+      "item_id": "candidate_directive-gpu-more-memory-size-functions-for-otp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I5WA-gpu-more-memory-size-functions-for-otp.md",
+      "title": "gpu): more memory size functions for otp",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6dd92b7f70b63159e16220d761846b532a7bdac95f59af8edaad83c51ffab87d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T23:59:22.717Z"
     }
   },
   "ai-builder-brain": {

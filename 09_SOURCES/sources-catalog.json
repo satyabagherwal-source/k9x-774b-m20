@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "f3046a93",
+    "sourceVersion": "9a229bb0",
     "license": "NOASSERTION",
-    "contentHash": "29b793e22b50a570f1df1c8ad89ac00bc4f0b96faf6f0ed1a2e86aa5bca61dee",
-    "lastHarvestedAt": "2026-12-09T18:35:54.257Z",
+    "contentHash": "b356901b478341a4c6ec9bf934eea5464923dfec39568f96814dc75c574b3e51",
+    "lastHarvestedAt": "2026-12-09T23:59:17.792Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -13825,8 +13825,8 @@
     "sourceUrl": "https://huggingface.co/RightNowAI/duplex-v0",
     "sourceVersion": "hf-rightnowai-duplex-v0",
     "license": "Open-Source",
-    "contentHash": "33e4793414fdb7ac5d9fbb17e96226a2edaffd738cda1246aecbf45da6fc091c",
-    "lastHarvestedAt": "2026-12-05T07:23:12.977Z",
+    "contentHash": "60b2e7204e2799b940b88ccf5d755a289175beb79438dbe8bdc0c47fa6a863a2",
+    "lastHarvestedAt": "2026-12-09T23:59:06.222Z",
     "learningId": "learn-huggingface-rightnowai-duplex-v0"
   },
   "hf-ashmotv-h3-style-transfer-lora": {

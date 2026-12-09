@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T23:48:31.138Z",
+  "last_updated": "2026-12-09T23:59:17.802Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "29b793e22b50a570f1df1c8ad89ac00bc4f0b96faf6f0ed1a2e86aa5bca61dee",
-      "verified_at": "2026-12-09T18:35:54.267Z",
+      "content_hash": "b356901b478341a4c6ec9bf934eea5464923dfec39568f96814dc75c574b3e51",
+      "verified_at": "2026-12-09T23:59:17.801Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T18:35:54.267Z"
+      "last_updated": "2026-12-09T23:59:17.801Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -20901,14 +20901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-rightnowai-duplex-v0",
-      "content_hash": "33e4793414fdb7ac5d9fbb17e96226a2edaffd738cda1246aecbf45da6fc091c",
-      "verified_at": "2026-12-05T07:23:12.985Z",
+      "content_hash": "60b2e7204e2799b940b88ccf5d755a289175beb79438dbe8bdc0c47fa6a863a2",
+      "verified_at": "2026-12-09T23:59:06.232Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T07:23:12.985Z"
+      "last_updated": "2026-12-09T23:59:06.232Z"
     },
     "Ashmotv/H3-Style-Transfer-LoRA": {
       "repository": "Ashmotv/H3-Style-Transfer-LoRA",
