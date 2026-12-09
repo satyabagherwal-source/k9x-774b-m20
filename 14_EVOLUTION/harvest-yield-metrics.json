@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T22:08:35.494Z",
-  "total_cycles_completed": 16659,
-  "total_learnings_persisted": 16659,
-  "total_rules_promoted": 14327,
+  "last_updated": "2026-12-09T22:20:38.860Z",
+  "total_cycles_completed": 16661,
+  "total_learnings_persisted": 16661,
+  "total_rules_promoted": 14328,
   "history": [
-    {
-      "timestamp": "2026-12-09T07:11:20.236Z",
-      "repository": "clastix/kamaji",
-      "learningId": "learn-github-clastix-kamaji",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T07:11:25.515Z",
-      "repository": "volcengine/OpenViking",
-      "learningId": "learn-github-volcengine-openviking",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T07:24:22.931Z",
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T22:08:35.494Z",
       "repository": "siderolabs/talos",
       "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T22:20:22.236Z",
+      "repository": "BAAI/bge-small-en-v1.5",
+      "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T22:20:38.860Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

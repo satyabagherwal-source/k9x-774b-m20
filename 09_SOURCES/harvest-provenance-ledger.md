@@ -17675,3 +17675,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2` | `https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2` | `hf-cross-e` | Multi-dimensional audit evidence | 2026-12-09T22:08:26.201Z |
 | `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `acce4737` | Multi-dimensional audit evidence | 2026-12-09T22:08:27.336Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `d5c17289` | Multi-dimensional audit evidence | 2026-12-09T22:08:35.487Z |
+| `learn-huggingface-baai-bge-small-en-v1-5` | `https://huggingface.co/BAAI/bge-small-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-09T22:20:22.229Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `a4bc5c5c` | Multi-dimensional audit evidence | 2026-12-09T22:20:38.854Z |

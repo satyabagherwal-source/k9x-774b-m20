@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-9UZU",
-    "timestamp": "2026-12-08T09:09:27.210Z",
-    "repository": "pulumi/pulumi",
-    "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "883f3feb69d8d1572bf16390aa242b9b248533b9c1f572f71089feab61813233",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-9WE0",
-    "timestamp": "2026-12-08T09:09:29.016Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "ed65edf0699f1f8606aafaa1755bfb3ce353b4f1262e703d29a809519d7f66f8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-GCS6",
     "timestamp": "2026-12-08T09:14:30.198Z",
     "repository": "FastVideo/FastH3-Omni-Comfy",
@@ -7490,6 +7460,36 @@
     "repository": "siderolabs/talos",
     "learningId": "learn-github-siderolabs-talos",
     "contentHash": "dbbdd0b1b4defde4ca7be24ac0a7dde3e3e1cb0bc250b8b0061e8d47e7fd4115",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-YU6O",
+    "timestamp": "2026-12-09T22:20:22.224Z",
+    "repository": "BAAI/bge-small-en-v1.5",
+    "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
+    "contentHash": "a445bfc61e8aed3cd0231338f5552f0919998be7ca7deced31761fc6415981a6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-Z70H",
+    "timestamp": "2026-12-09T22:20:38.849Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "e33ea632bd62bd81213bb42945fbf177f72b122b903c9e3522a0d8afc6c01c5f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

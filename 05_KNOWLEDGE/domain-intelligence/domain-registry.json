@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T22:08:42.857Z",
+  "last_updated": "2026-12-09T22:20:47.280Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -10480,8 +10480,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "246818393d972c28ab78640e91eaebe1e8b5e87393148a7a1936c369bb3e842a",
-      "created_at": "2026-12-09T21:24:59.334Z"
+      "content_hash": "8f49161790d91723b6a8d79e613c98d22c8a7177c3a5b5357957cc100c75feee",
+      "created_at": "2026-12-09T22:20:47.280Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -27327,8 +27327,8 @@
       "title": "Research & Knowledge Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-research-knowledge-intelligence-materializeinc-materi.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "41c7f23cb87766909b6c4da7ea3685defb19a8da749b3408fb7c48b326b6e19d",
-      "created_at": "2026-12-07T16:00:14.544Z"
+      "content_hash": "8fb9ec86982cbd6a1c8395a22a59ff9391e40855e6c9674a00578c94b918f578",
+      "created_at": "2026-12-09T22:20:39.588Z"
     },
     "domain_intelligence-market-business-intelligence-mfontanini-presenterm-learnings-core-invariants": {
       "record_id": "domain_intelligence-market-business-intelligence-mfontanini-presenterm-learnings-core-invariants",
@@ -27354,8 +27354,8 @@
       "title": "Research & Knowledge Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-learnings-research-knowledge-intelligence-materialize.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "c5fffeab7b98b2270b8c97d098e4c90e48f7d4b3939d0fbd5c40a3cf42744141",
-      "created_at": "2026-12-07T16:00:21.616Z"
+      "content_hash": "80781dd463b8f84e268f7c74bd3a256afbd23d172cdd3289160097a1475bceac",
+      "created_at": "2026-12-09T22:20:45.538Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-solidjs-solid-core-invariants",
@@ -30583,8 +30583,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-small-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-small-en-v1-5-research-knowledge-intelligence-baai-bge-small-en-v1-5.md",
       "repository": "BAAI/bge-small-en-v1.5",
-      "content_hash": "c37a03ea8954ec40676c357e51136045977b4fe24a705b223098a7d50f76e3b8",
-      "created_at": "2026-12-05T05:58:51.236Z"
+      "content_hash": "d95edee4f7f70a192953b8514d6c1e4eddd5545d3acaf58f2317cb5652feeb6e",
+      "created_at": "2026-12-09T22:20:22.589Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invaria",
@@ -30592,8 +30592,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-small-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-small-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-.md",
       "repository": "hf-baai-bge-small-en-v1.5-learnings",
-      "content_hash": "32c7f346652b4afb033a6e6f8361f20caa85f52c68c154eb9ce15f454fcd1f94",
-      "created_at": "2026-12-05T05:59:04.582Z"
+      "content_hash": "47aea27c19b778a251dd988b1beaf260580c3caf53373728444471f12e8687e5",
+      "created_at": "2026-12-09T22:20:43.588Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invariants",

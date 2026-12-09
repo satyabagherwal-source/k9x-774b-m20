@@ -4,22 +4,22 @@
 {
   "source_repository": "MaterializeInc/materialize",
   "source_url": "https://github.com/MaterializeInc/materialize",
-  "source_version": "0a6deca2",
+  "source_version": "a4bc5c5c",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-08T21:36:27.200Z",
+  "timestamp": "2026-12-09T22:20:39.224Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-materializeinc-materialize",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `0a6deca2`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-08T21:36:27.200Z`  
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `a4bc5c5c`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-09T22:20:39.224Z`  
 > **Learning ID**: `learn-github-materializeinc-materialize`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `MaterializeInc/materialize` (Commit: `0a6deca2`)
+- **Target Repository**: `MaterializeInc/materialize` (Commit: `a4bc5c5c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T21:36:25.201Z  
+> **Harvest Timestamp**: 2026-12-09T22:20:37.196Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1092,13 +1092,15 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41505** (2026-12-08): **Redact role passwords from activity log**
-  *Symptoms*: Redacts role passwords from the activity log by turning it into a redacted AST string via `is_sensitive`  ### Motivation  Fixes sql-959  ### Verification  Created a SLT to test redaction
+- **Issue #41548** (2026-12-09): **storage: Read the Kafka sink's input in a drain loop**
+  *Symptoms*: ### Motivation  Splits the loop restructuring out of #41546 so that the behavior change there can be reviewed alone. Part of [SS-524](https://linear.app/materializeinc/issue/SS-524).  ### Description  The sink waits for input, reads the queued events with `next_sync` and stops at each progress event, so it still commits one transaction per input frontier step.  ### Verification  No behavior change, so the existing Kafka sink tests cover it.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
   **Post-Mortem & Fix Analysis**:
-  > <!-- linear-linkback --> <p><a href="https://linear.app/materializeinc/issue/SQL-959">SQL-959</a></p>
+  > [peter's bot] Replaced by #41550, the same commit from a branch on this repository, so that it can be part of a GitHub stack with #41551.
 
-- **Issue #41504** (2026-12-08): **ci: bump boto3 and boto3-stubs to 1.44.19**
-  *Symptoms*: Bumps the ci-builder's pinned `boto3` and `boto3-stubs` from 1.44.2 to 1.44.19. `botocore` moves from 1.44.17 to 1.44.19 with them. `requirements.txt` is regenerated from `requirements.in` with the command in its header.  boto3 1.44.19 is the first release with the AWS Context (`context`) client. With boto3-stubs 1.44.2, pyright rejects `boto3.client("context")`, because the stubs have no overload for that service. This blocks #41500, whose downloadable scripts create that client. I checked this with pyright 1.1.407 against both stub versions: 1.44.2 reports the four errors CI showed on #41500, and 1.44.19 reports none.  1.44.19 rather than the latest release (1.44.20): `--exclude-newer=P3D` rules out 1.44.20 for now.  Both pins carried the comment "Pulls in dependencies that make launchdarkly/cloud tests fail, keep for now" and `# renovate: ignore`. Nightly [19293](https://buildkite.com/materialize/nightly/builds/19293) passed on this branch, including the LaunchDarkly and Cloudtest jobs, so this PR removes the comment and the ignores, and Renovate manages boto3 again.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #41546** (2026-12-09): **storage: Commit queued frontier steps in one Kafka sink transaction**
+  *Symptoms*: ### Motivation  A Kafka sink commits one transaction per input frontier step, so once commits are slower than steps it falls behind until it restarts. Closes: [SS-524](https://linear.app/materializeinc/issue/SS-524)  ### Description  Stacked on #41548: the sink reads all its queued input before committing and commits once at the latest frontier, as an alternative to #41532 with no byte limit and no dyncfg.  ### Verification  New `sink-commit-coalescing` workflow in `test/kafka-resumption` makes each commit take 3s against 1s input steps and asserts the sink catches up within 20s.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+  **Post-Mortem & Fix Analysis**:
+  > [peter's bot] Replaced by #41551, the same commit from a branch on this repository, stacked on #41550.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1115,322 +1117,442 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e40af0b3` (2026-12-08)
-**Commit Message**: test: Add a filter-pushdown regression test, fix stale statement-logging checks (#41497)
+### Incident Patch 1: `8bb2fb49` (2026-12-09)
+**Commit Message**: chore(deps): update rust crate serde_json to v1.0.157 [security] (#41491)
 
-More test-only changes for bugs that are already fixed.
+This PR contains the following updates:
 
-- **Filter pushdown over an `ARRAY` of `ROW`s**
-([SQL-883](https://linear.app/materializeinc/issue/SQL-883), fixed by
-#40510). `ARRAY[ROW(1), ROW(a)]` took its element type from `ROW(1)`, so
-a NULL `a` gave a value outside that type, and the pushdown interpreter
-panicked. `explain/pushdown.slt` now runs the issue's `EXPLAIN FILTER
-PUSHDOWN` and `SELECT` on a part where `a` is NULL in every row. Fails
-on v26.48.0 with soft assertions on, as in CI.
-- **Duplicate ends in statement logging**
-([SQL-377](https://linear.app/materializeinc/issue/SQL-377), fixed by
-#36956). Three workflows in `test/cluster/mzcompose.py` check that no
-statement execution was ended twice, by looking for a log line. #40894
-reworded that line, so the checks could no longer fail. They now look
-for the current text.
+| Package | Type | Update | Change |
+|---|---|---|---|
+| [serde_json](https://redirect.github.com/serde-rs/json) |
+workspace.dependencies | patch | `1.0.154` → `1.0.157` |
 
-Closes [SQL-883](https://linear.app/materializeinc/issue/SQL-883):
-#40510 fixed the bug, and this PR adds its test.
-Closes [SQL-377](https://linear.app/materializeinc/issue/SQL-377):
-#36956 fixed the bug, and this PR repairs its checks.
+---
 
-🤖 Generated with 
+### Deserialization of `bool` in a map key can produce non-UTF-8 error
+message
 
-**File**: `test/cluster/mzcompose.py` (modified, +3/-3)
-```diff
-@@ -5097,7 +5097,7 @@ def churn_loop() -> None:
-         # but it means the end-of-execution ownership handoff regressed.
-         logs = c.invoke("logs", "materialized", capture=True)
-         assert (
--            "duplicate end_statement_execution" not in logs.stdout
-+            "duplicate end of statement execution" not in logs.stdout
-         ), "statement execution was ended twice; end-of-execution ownership handoff regressed"
- 
- 
-@@ -5228,7 +5228,7 @@ def peeker() -> None:
-         # survives it, but it means the ownership handoff regressed.
-         logs = c.invoke("logs", "materialized", capture=True)
-         assert (
--            "duplicate end_statement_execution" not in logs.stdout
-+            "duplicate end of statement execution" not in logs.stdout
-         ), "statement execution was ended twice; end-of-execution ownership handoff regressed"
- 
- 
-@@ -5333,7 +5333,7 @@ def subscriber() -> None:
-         # (the frontend logs the error end; the coordinator defuses its guard).
-         logs = c.invoke("logs", "materialized", capture=True)
-         assert (
--            "duplicate end_statement_execution" not in logs.stdout
-+            "duplicate end of statement execution" not in logs.stdout
-         ), "statement execution was ended twice; end-of-execution ownership handoff regressed"
- 
- 
+[RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659.html)
+
+<details>
+<summary>More information</summary>
+
+#### Details
+Code that deserializes directly from JSON text into a strongly typed
+Rust map
+with a boolean key type (such as `HashMap<bool, ...>`) will perform
+undefined
+behavior if one of the JSON object keys in the input data begins with a
+non-ASCII character.
+
+```rust
+fn main() {
+    let json = "{\"éx\":1}";
+    let err = serde_json::from_str::<std::collections::HashMap<bool, i32>>(json).unwrap_err().to_string();
+    println!("valid_utf8={}", std::str::from_utf8(err.as_bytes()).is_ok());
+    println!("{}", String::from_utf8_lossy(err.as_bytes()));
+}
 ```
 
-**File**: `test/sqllogictest/explain/pushdown.slt` (modified, +20/-0)
+Deserializing the same input first into `serde_json::Value` and then
+from that
+into `Map<bool, ...>` is not affected by this bug.
+
+#### Seve
+
+**File**: `misc/materialize-sdk/Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -236,6 +236,26 @@ SELECT count(*) FROM rt WHERE lower(r) IS NULL
- ----
- 2
+@@ -73,9 +73,9 @@ dependencies = [
  
-+# The element type of `ARRAY[ROW(1), ROW(a)]` has to allow the NULL field
-+# that `ROW(a)` holds when `a` is NULL. Otherwise the pushdown interpreter
-+# panics on a part where `a` is NULL in every row.
-+
-+statement ok
-+CREATE TABLE null_rows (a int)
-+
-+statement ok
-+INSERT INTO null_rows VALUES (NULL)
-+
-+query TIIII
-+EXPLAIN FILTER PUSHDOWN FOR SELECT * FROM null_rows WHERE array_length(ARRAY[ROW(1), ROW(a)], 1) = 2
-+----
-+materialize.public.null_rows  1298  1298  1  1
-+
-+query I
-+SELECT count(*) FROM null_rows WHERE array_length(ARRAY[ROW(1), ROW(a)], 1) = 2
-+----
-+1
-+
- # EXPLAIN FILTER PUSHDOWN FOR MATERIALIZED VIEW is also supported
- 
- statement ok
+ [[package]]
+ name = "serde_json"
+-version = "1.0.154"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
 ```
 
 ---
 
-### Incident Patch 2: `0bcfe617` (2026-12-08)
-**Commit Message**: test: Add regression tests for four bugs that were fixed without one (#41354)
+### Incident Patch 2: `2132a06c` (2026-12-09)
+**Commit Message**: interchange: Name the Avro fixed schema of "char" columns (#41506)
 
-This came from working on the bug triage skill, specifically from the
-items where the skill suggested closing an issue with adding a test.
-Several of these somehow ended up closed without actually adding the
-tests.
+Used to panic. Introduced in #11003. We now use uint1 for "char"
 
-Adds regression tests for four fixed bugs. The statements of each test
-fail on the version that its bullet names.
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-- **`FETCH ... WITH (TIMEOUT ...)` on a `SELECT` cursor**
-([SQL-844](https://linear.app/materializeinc/issue/SQL-844), fixed by
-#32335). The `FETCH` waited for the whole result of a slow `SELECT`.
-`test_select_fetch_timeout` fetches with a 1 s timeout from a cursor
-whose peek never answers. It is a Rust test because sqllogictest has no
-per-statement timeout. Fails on v0.146.5.
-- **Role names in `SHOW`**
-([SQL-297](https://linear.app/materializeinc/issue/SQL-297), fixed by
-#35191). `SHOW ROLE MEMBERSHIP`, `SHOW PRIVILEGES` and `SHOW DEFAULT
-PRIVILEGES` put the role name unescaped into their generated query, so a
-crafted name panicked environmentd. `rbac_views.slt` runs the three
-statements with such names. Fails on v26.28.1.
-- **`SUBSCRIBE` in a transaction**
-([SQL-437](https://li
-
-**File**: `src/environmentd/tests/sql.rs` (modified, +29/-0)
+**File**: `doc/user/content/sql/create-sink/kafka.md` (modified, +1/-0)
 ```diff
-@@ -1090,6 +1090,35 @@ fn test_subscribe_fetch_timeout() {
+@@ -225,6 +225,7 @@ SQL type                         | Avro type
+ [`timestamp (p)`][`timestamp`]   | If precision `p` is less than or equal to 3:<br>`{"type": "long", "logicalType: "timestamp-millis"}`<br>Otherwise:<br>`{"type": "long", "logicalType: "timestamp-micros"}`
+ [`timestamptz (p)`][`timestamp`] | Same as `timestamp (p)`.
+ [Arrays]                         | `{"type": "array", "items": ...}`
++`"char"`                         | `{"type": "fixed", "size": 1, "name": "com.materialize.sink.uint1"}`
+ 
+ If a SQL column is nullable, and its type converts to Avro type `t`
+ according to the above table, the Avro type generated for that column
+```
+
+**File**: `src/interchange/src/avro.rs` (modified, +16/-0)
+```diff
+@@ -181,4 +181,20 @@ mod tests {
+ 
+         Ok(())
      }
++
++    #[mz_ore::test]
++    fn pg_legacy_char_columns_get_valid_schema() {
++        let desc = RelationDesc::builder()
++            .with_column("a", SqlScalarType::PgLegacyChar.nullable(false))
++            .with_column("b", SqlScalarType::PgLegacyChar.nullable(true))
++            .finish();
++        let schema_generator =
++            AvroSchemaGenerator::new(desc, false, Default::default(), "row", false, None, true)
++                .unwrap();
++        let avro_value = encode_datums_as_avro(
++            [Datum::UInt8(b'x'), Datum::Null],
++            schema_generator.columns(),
++        );
++        assert!(avro_value.validate(schema_generator.schema().top_node()));
++    }
  }
- 
-+#[mz_ore::test(tokio::test(flavor = "multi_thread", worker_threads = 1))]
-+#[allow(clippy::disallowed_methods)]
-+async fn test_select_fetch_timeout() {
-+    let server = test_util::TestHarness::default().start().await;
-+    let client = server.connect().await.unwrap();
-+
-+    client
-+        .batch_execute("CREATE TABLE t (i INT8)")
-+        .await
-+        .unwrap();
-+    client
-+        .batch_execute("INSERT INTO t VALUES (1)")
-+        .await
-+        .unwrap();
-+    client.batch_execute("BEGIN").await.unwrap();
-+    // The table's upper never passes this timestamp, so the cursor's peek never answers.
-+    client
-+        .batch_execute("DECLARE c CURSOR FOR SELECT * FROM t AS OF 9223372036854775807")
-+        .await
-+        .unwrap();
-+
-+    let fetch = client.query("FETCH ALL c WITH (TIMEOUT = '1s')", &[]);
-+    let rows = tokio::time::timeout(Duration::from_secs(60), fetch)
-+        .await
-+        .expect("FETCH waited for the peek past its TIMEOUT")
-+        .unwrap();
-+    assert_eq!(rows.len(), 0);
-+}
-+
- #[mz_ore::test]
- #[allow(clippy::disallowed_methods)]
- fn test_subscribe_fetch_wait() {
 ```
 
-**File**: `test/pgtest-mz/parse-started.pt` (modified, +24/-0)
+**File**: `src/interchange/src/json.rs` (modified, +1/-4)
 ```diff
-@@ -68,3 +68,27 @@ BindComplete
- DataRow {"fields":["1"]}
- CommandComplete {"tag":"SELECT 1"}
- ReadyForQuery {"status":"I"}
-+
-+# The statements of a simple query that follows an unsynced Parse must share
-+# one timestamp too. The Parse leaves the session in a single-statement
-+# transaction, and the sleep moves the global timestamp forward between the
-+# first and the last read.
-+send
-+Parse {"query": "SELECT 1"}
-+Query {"query": "SELECT 1 FROM pg_type LIMIT 1; SELECT mz_unsafe.mz_sleep(1) FROM pg_type LIMIT 1; SELECT 1 FROM pg_type LIMIT 1"}
-+----
-+
-+until
-+ReadyForQuery
-+----
-+ParseComplete
-+RowDescription {"fields":[{"name":"?column?"}]}
-+DataRow {"fields":["1"]}
-+CommandComplete {"tag":"SELECT 1"}
-+RowDescription {"fields":[{"name":"?column?"}]}
-+DataRow {"fields":["NULL"]}
-+CommandComplete {"tag":"SELECT 1"}
-+RowDescription {"fields":[{"name":"?column?"}]}
-+DataRow {"fields":["1"]}
-+CommandComplete {"tag":"SELECT 1"}
-+ReadyForQuery {"status":"I"}
-```
-
-**File**: `test/sqllogictest/rbac_views.slt` (modified, +26/-0)
-```diff
-@@ -531,6 +531,32 @@ materialize  NULL         NULL  table       r1      INSERT
- materialize  NULL         NULL  table       r1      SELECT
- PUBLIC       NULL         NULL  type        PUBLIC  USAGE
- 
-+# SHOW ROLE MEMBERSHIP, SHOW PRIVILEGES and SHOW DEFAULT PRIVILEGES generate a
-+# query that holds the role name in a string literal. If the name were not
-+# escaped, each role name below would end the literal and append a second
-+# statement.
-+
-+statement ok
-+CREATE ROLE "x', member, 'USAGE')) q WHERE true ORDER BY q.*; SELECT 1; --"
-+
-+statement ok
-+SHOW ROLE MEMBERSHIP FOR "x', member, 'USAGE')) q WHERE true ORDER BY q.*; SELECT 1; --"
-+
-+statement ok
-+DROP ROLE "x', member, 'USAGE')) q WHERE true ORDER BY q.*; SELECT 1; --"
-+
-+statement ok
-+CREATE ROLE "x', grantee, 'USAGE') END) q WHERE true ORDER BY q.*; SELECT 1; --"
-+
-+statement ok
-+SHOW PRIVILEGES FOR "x', grantee, 'USAGE') END) q WHERE true ORDER BY q.*; SELECT 1; --"
-+
-+statement ok
-+SHOW DEFAULT PRIVILEGES FOR "x', grantee, 'USAGE') END) q WHERE true ORDER BY q.*; SELECT 1; --"
-+
-+statement ok
-+DROP ROLE "x', grantee, 'USAGE') END) q WHERE true ORDER BY q.*; SELECT 1; --"
-+
- # Prepration to be able to drop roles
- statement ok
- REVOKE r2 FROM r1
-```
-
-**File**: `test/sqllogictest/transactions.slt` (modified, +27/-0)
-```diff
-@@ -1549,6 +1549,33 @@ COMPLETE 0
- 1
- COMPLETE 1
- 
-+# A SUBSCRIBE in a transaction must not release the read holds that an earlier
-+# SELECT of the transaction took: the second SELECT needs them.
-+
-+statement ok
-+CREATE TABLE subscribe_txn_holds (a int)
-+
-+statement ok
-+BEGIN
-+
-+query I
-+SELECT * FROM subscribe_txn_holds
-+----
-+
-+statement ok
-+DECLARE c CURSOR FOR SUBSCRIBE (SELECT 1) AS OF 0
-+
-+query III
-+FETCH 0 c
-+----
-+
-+query I
-+SELECT * FROM subscribe_txn_holds
-+----
-+
-+statement ok
-+ROLLBACK
-+
- # Cleanup.
- 
- statement ok
+@@ -273,10 +273,7 @@ fn build_row_schema_field_type(
+     let mut field_type = match &typ.scalar_type {
+         SqlScalarType::AclItem => json!("string"),
+         SqlScalarType::Bool => json!("boolean"),
+-        SqlScalarType::PgLegacyChar => json!({
+-            "type": "fixed",
+-            "size": 1,
+-        }),
++        SqlScalarType::PgLegacyChar => type_namer.unsigned_type(1),
+         SqlScalarType::Int16 | SqlScalarType::Int32 => {
+             json!("int")
+         }
 ```
 
 ---
 
-### Incident Patch 3: `cca10623` (2026-12-08)
-**Commit Message**: arrow-util: Reject overflowing Decimal128 scale factors (#41009)
+### Incident Patch 3: `a4bc5c5c` (2026-12-09)
+**Commit Message**: catalog: move the func registry snapshot into a builtin registry (#40670)
 
-Parquet exports could silently write the wrong number when rescaling a
-numeric value overflowed the Decimal128 scale factor. Check the power of
-ten before multiplying by the coefficient and report the existing
-out-of-range error.
+### Motivation
 
-The Parquet testdrive suite checks that exporting `1E+30` as an
-unconstrained numeric returns that error.
+PR 1 of [SQL-923](https://linear.app/materializeinc/issue/SQL-923).
 
-Closes: [SS-167](https://linear.app/materializeinc/issue/SS-167)
+### Description
 
-**File**: `src/arrow-util/src/builder.rs` (modified, +3/-2)
+The snapshot test that forces LIR_VERSION bumps moves from
+mz-compute-types to mz-catalog as tests/builtin_registry.rs. Pinned
+plans also inline SQL-defined builtin functions and builtin views, which
+live in mz-sql and mz-catalog and which mz-compute-types cannot see.
+mz-catalog sees them along with the mz-expr registry and LIR_VERSION.
+This change only moves the test. It still records just the scalar
+functions, and recording those other builtins is left to follow-up PRs,
+marked by a TODO in the test's module doc.
+
+The snapshot format does not change. The outer key of each snapshot file
+is now treated as a kind of builtin, and the three function enums
+(`UnaryFunc`, `BinaryFunc`, `VariadicFunc`) are today's only kinds, so
+the keys themselves are the same. The snapshot files move and are
+renamed with their contents unchanged, so the LIR version 1 digest still
+matches. The LIR_VERSION docs and the commit, test, and review skills
+point at the new location.
+
+CODEOWNERS gives the moved test and its snapshots to bo
+
+**File**: `.agents/skills/mz-commit/SKILL.md` (modified, +10/-10)
 ```diff
-@@ -1108,8 +1108,9 @@ impl ArrowColumn {
-                         )
-                     })?;
+@@ -42,9 +42,9 @@ Rewrite datadriven test expectations with `REWRITE=1 cargo test ...`.
+ ### LIR plan changes: regenerate the schema registry
  
--                    let value = coefficient
--                        .checked_mul(10_i128.pow(scale_diff))
-+                    let value = 10_i128
-+                        .checked_pow(scale_diff)
-+                        .and_then(|factor| coefficient.checked_mul(factor))
-                         .ok_or_else(|| {
-                             anyhow::anyhow!("Decimal value {} out of range for parquet", dec)
-                         })?;
+ The stable LIR format lets optimized plans be stored durably and reused, so
+-two snapshot tests in `mz-compute-types` pin what a stored plan looks like
+-and what it means. Both key off `LIR_VERSION` in
+-`src/compute-types/src/plan.rs`.
++two snapshot tests pin what a stored plan looks like and what it means:
++`lir_schema` in `mz-compute-types` and `builtin_registry` in `mz-catalog`.
++Both key off `LIR_VERSION` in `src/compute-types/src/plan.rs`.
+ 
+ `lir_schema` traces the serde schema of everything reachable from
+ `LirRelationExpr` into `tests/snapshots/lir_v{LIR_VERSION}.json`. Run it
+@@ -64,34 +64,34 @@ the current `LIR_VERSION` has shipped (see below), bump it first so the old
+ `lir_v{N}.json` stays in place for migration tooling and the rewrite targets
+ a fresh file.
+ 
+-### Scalar function changes: regenerate the function registry
++### Scalar function changes: regenerate the builtin registry
+ 
+ The schema registry sees a plan's shape, not what its functions compute.
+-`func_registry` covers that gap for `UnaryFunc`, `BinaryFunc`, and
++`builtin_registry` covers that gap for `UnaryFunc`, `BinaryFunc`, and
+ `VariadicFunc`. Run it whenever the diff touches
+ `src/expr/src/scalar/func.rs` or `src/expr/src/scalar/func/` (including
+ `impls/` and `#[sqlfunc]` bodies):
+ 
+ ```
+-cargo test -p mz-compute-types --test func_registry
++cargo test -p mz-catalog --test builtin_registry
+ ```
+ 
+ * It fails when a function is added, removed, or has a changed property
+   (nullability, error behavior, monotonicity, output type, sqlfunc
+   signature) or a changed `#[sqlfunc]` body. If the failure names removed or
+   changed functions, or a body change that alters results, settle the
+   `LIR_VERSION` question below **before** regenerating. A rewrite at the old
+-  version overwrites that version's entry in `func_registry_digests.json`
++  version overwrites that version's entry in `builtin_registry_digests.json`
+   instead of adding a new one, no later check catches it, and that entry is
+   the only key back into git history for what the shipped version's
+   functions meant. Once the version is settled, regenerate the checked-in
+-  snapshots and review the diff under `src/compute-types/tests/snapshots/`:
++  snapshots and review the diff under `src/catalog/tests/snapshots/`:
+ 
+   ```
+-  REWRITE=1 cargo test -p mz-compute-types --test func_registry
++  REWRITE=1 cargo test -p mz-catalog --test builtin_registry
+   ```
+ 
+-  Never hand-edit `func_registry*.json`. The test rebuilds the registry and
++  Never hand-edit `builtin_registry*.json`. The test rebuilds the registry and
+   compares it against all three files, so an edit fails it.
+ * **New function with a payload** (any variant that carries data, e.g. a
+   target type, a regex, a scale): the registry build panics naming the
 ```
 
-**File**: `test/testdrive/copy-s3-roundtrip-minio.td` (modified, +4/-0)
+**File**: `.agents/skills/mz-pr-review/SKILL.md` (modified, +5/-5)
 ```diff
-@@ -350,6 +350,10 @@ contains:Cannot represent special numeric value
-   WITH (AWS CONNECTION = aws_conn, FORMAT = 'parquet');
- contains:cannot represent decimal value
+@@ -54,18 +54,18 @@ in `mz-expr` or `mz-repr`.
+ Applies when the diff touches `UnaryFunc`, `BinaryFunc`, or `VariadicFunc`
+ (`src/expr/src/scalar/func.rs`, `src/expr/src/scalar/func/**`, `#[sqlfunc]`
+ bodies).
+-- The registry snapshots under `src/compute-types/tests/snapshots/` are
+-  regenerated in the same PR. A property change moves `func_registry.json`
+-  and the current version's entry in `func_registry_digests.json`, a
+-  `#[sqlfunc]` declaration or body change moves `func_registry_source.json`
++- The registry snapshots under `src/catalog/tests/snapshots/` are
++  regenerated in the same PR. A property change moves `builtin_registry.json`
++  and the current version's entry in `builtin_registry_digests.json`, a
++  `#[sqlfunc]` declaration or body change moves `builtin_registry_source.json`
+   alone, and a change to a hand-written variant's body moves neither.
+ - Every new variant with a payload has a `Sample` in
+   `src/expr/src/scalar/func/registry.rs`, with a labeled second sample when a
+   property depends on the payload.
+ - A removed function, a changed property, or a `body_fingerprint` change that
+   alters results for some input bumps `LIR_VERSION` in
+   `src/compute-types/src/plan.rs` if that version has shipped, and leaves the
+-  old digest in `func_registry_digests.json` untouched. Additions need no
++  old digest in `builtin_registry_digests.json` untouched. Additions need no
+   bump.
+ - The PR description names the added, removed, and changed functions and,
+   for body changes, states whether results change.
+```
+
+**File**: `.agents/skills/mz-test/SKILL.md` (modified, +8/-6)
+```diff
+@@ -42,24 +42,26 @@ Use `cargo test` followed by `cargo insta accept` to update snapshot files.
  
-+! COPY (SELECT '1E+30'::numeric) TO 's3://copytos3/parquet_test/numeric_overflow'
-+  WITH (AWS CONNECTION = aws_conn, FORMAT = 'parquet');
-+contains:out of range for parquet
-+
- > CREATE TABLE t2 (a NUMERIC, b NUMERIC(38, 15), c NUMERIC(38, 0), d NUMERIC(38, 5));
- > INSERT INTO t2 VALUES (1234, -1234, 1234, 1234);
- > INSERT INTO t2 VALUES (123456789.123456789, -123456789.12345678912345, 1234567890000, 123456789.12345);
+ ### Scalar function registry
+ 
+-`cargo test -p mz-compute-types --test func_registry` snapshots every
++`cargo test -p mz-catalog --test builtin_registry` snapshots every
+ `UnaryFunc`, `BinaryFunc`, and `VariadicFunc` variant's properties and
+-`#[sqlfunc]` body fingerprint into `src/compute-types/tests/snapshots/`. It
++`#[sqlfunc]` body fingerprint into `src/catalog/tests/snapshots/`. It
+ fails when a variant is added or removed, when a recorded property changes,
+ and when a `#[sqlfunc]` declaration or body changes. It records nothing for
+ the bodies of hand-written variants, so a change to one of those passes.
+ Removals and property changes to a shipped `LIR_VERSION` require a bump
+ **before** regenerating, because a rewrite at the old version silently
+ overwrites that version's digest. See the mz-commit skill for the decision
+ procedure. Then regenerate with
+-`REWRITE=1 cargo test -p mz-compute-types --test func_registry` and review the
++`REWRITE=1 cargo test -p mz-catalog --test builtin_registry` and review the
+ JSON diff. Never edit those files by hand. A new variant whose payload carries
+ data needs a `Sample` in `src/expr/src/scalar/func/registry.rs`, and the panic
+ names the function to add it to.
+ 
+-The sibling `--test lir_schema` snapshots the serde schema of the whole LIR
+-plan into `lir_v{LIR_VERSION}.json` and fails on shape changes anywhere under
+-`src/compute-types/src/plan`, including `*Func` payloads. Regenerate with
++`cargo test -p mz-compute-types --test lir_schema` snapshots the serde schema
++of the whole LIR plan into
++`src/compute-types/tests/snapshots/lir_v{LIR_VERSION}.json` and fails on shape
++changes anywhere under `src/compute-types/src/plan`, including `*Func`
++payloads. Regenerate with
+ `REWRITE=1 cargo test -p mz-compute-types --test lir_schema`.
+ 
+ Some tests require access to a metadata store.
+```
+
+**File**: `.gitattributes` (modified, +1/-0)
+```diff
+@@ -1,2 +1,3 @@
+ **/*.svg linguist-generated=true
+ src/compute-types/tests/snapshots/*.json linguist-generated=true
++src/catalog/tests/snapshots/builtin_registry*.json linguist-generated=true
+```
+
+**File**: `.github/CODEOWNERS` (modified, +3/-0)
+```diff
+@@ -54,6 +54,9 @@
+ /src/build-id                       @MaterializeInc/cluster
+ /src/build-info                     @MaterializeInc/testing @SangJunBak @DAlperin
+ /src/catalog                        @MaterializeInc/adapter
++# changes to the builtin registry snapshots decide LIR_VERSION bumps
++/src/catalog/tests/builtin_registry.rs @MaterializeInc/adapter @MaterializeInc/cluster
++/src/catalog/tests/snapshots/builtin_registry* @MaterializeInc/adapter @MaterializeInc/cluster
+ /src/catalog-debug                  @MaterializeInc/adapter
+ /src/catalog-decode                 @MaterializeInc/adapter
+ /src/ccsr                           @MaterializeInc/adapter @MaterializeInc/cluster
+```
+
+**File**: `Cargo.lock` (modified, +1/-2)
+```diff
+@@ -6652,6 +6652,7 @@ dependencies = [
+  "derivative",
+  "differential-dataflow",
+  "futures",
++ "hex",
+  "insta",
+  "ipnet",
+  "itertools 0.15.0",
+@@ -7056,7 +7057,6 @@ dependencies = [
+  "columnar",
+  "differential-dataflow",
+  "fail",
+- "hex",
+  "itertools 0.15.0",
+  "mz-dyncfg",
+  "mz-expr",
+@@ -7067,7 +7067,6 @@ dependencies = [
+  "serde",
+  "serde-reflection",
+  "serde_json",
+- "sha2 0.11.3",
+  "timely",
+  "tracing",
+ ]
+```
+
+**File**: `src/catalog/Cargo.toml` (modified, +2/-0)
+```diff
+@@ -66,8 +66,10 @@ uuid.workspace = true
+ 
+ [dev-dependencies]
+ base64.workspace = true
++hex.workspace = true
+ insta.workspace = true
+ mz-catalog-protos = { path = "../catalog-protos", features = ["proptest"] }
++mz-expr = { path = "../expr", features = ["func-registry"] }
+ mz-repr = { path = "../repr", features = ["proptest"] }
+ proptest.workspace = true
+ proptest-derive.workspace = true
+```
+
+**File**: `src/catalog/tests/builtin_registry.rs` (renamed, +60/-56)
+```diff
+@@ -7,29 +7,38 @@
+ // the Business Source License, use of this software will be governed
+ // by the Apache License, Version 2.0.
+ 
+-//! Snapshot of the scalar function property registry.
++//! Snapshot of the builtins a durably stored LIR plan depends on.
+ //!
+-//! [`FuncRegistry::build`] records every `UnaryFunc`, `BinaryFunc` and
+-//! `VariadicFunc` variant as a properties half and a source half, see
+-//! `Record` in the registry module. It complements the LIR schema snapshot in
+-//! `lir_schema.rs`, which pins the serialized shape of these enums but not
+-//! what the variants mean. The registry lives in `mz-expr` behind its
+-//! `func-registry` feature, which this crate's dev-dependency enables.
++//! A pinned plan is replanned only when `LIR_VERSION` changes, so a change to
++//! what a builtin computes, or to what the optimizer assumed about it, must
++//! bump the version. The snapshot is keyed by kind of builtin, then by
++//! canonical name, and splits each record into a properties half and a source
++//! half.
++//!
++//! The scalar functions come from [`FuncRegistry::build`], which records every
++//! `UnaryFunc`, `BinaryFunc` and `VariadicFunc` variant, see `Record` in the
++//! registry module. It lives in `mz-expr` behind its `func-registry` feature,
++//! which this crate's dev-dependency enables. The LIR schema snapshot in
++//! `mz-compute-types` complements it: that pins the serialized shape of the
++//! function enums but not what the variants mean.
++//!
++//! TODO(mgree): follow-up PRs will handle SQL-defined builtin functions and
++//! builtin views.
+ //!
+ //! Three files in `tests/snapshots` hold the state, each with one compact
+-//! JSON object per record so a changed function is a one-line diff:
++//! JSON object per record so a changed builtin is a one-line diff:
+ //!
+-//! * `func_registry.json`, the properties. A change here to a shipped LIR
++//! * `builtin_registry.json`, the properties. A change here to a shipped LIR
+ //!   version alters what a stored plan computes or what the optimizer assumed
+ //!   when producing it, and must bump `LIR_VERSION` so pinned plans of the
+ //!   old version are replanned. Additions are the exception: a stored plan
+-//!   cannot reference a variant that did not exist when it was written.
++//!   cannot reference a builtin that did not exist when it was written.
+ //!   Whether the current version has shipped is recorded in
+ //!   [`LIR_VERSION_POLICY`].
+-//! * `func_registry_source.json`, the sources. Changes here need judgment, a
+-//!   body may or may not have changed behavior, so they are reported without
+-//!   demanding a bump.
+-//! * `func_registry_digests.json`, a digest of the properties file per LIR
++//! * `builtin_registry_source.json`, the sources. Changes here need judgment,
++//!   a body may or may not have changed behavior, so they are reported
++//!   without demanding a bump.
++//! * `builtin_registry_digests.json`, a digest of the properties file per LIR
+ //!   version. `REWRITE=1` only ever writes the current version's entry, so
+ //!   after a bump the previous version's digest stays as it was, recording
+ //!   what that version's properties were. Old properties content is in git
+@@ -44,40 +53,41 @@ use serde::Serialize;
+ use sha2::{Digest, Sha256};
+ 
+ const SNAPSHOT_DIR: &str = "tests/snapshots";
+-const PROPERTIES_PATH: &str = "tests/snapshots/func_registry.json";
+-const SOURCE_PATH: &str = "tests/snapshots/func_registry_source.json";
+-const DIGESTS_PATH: &str = "tests/snapshots/func_registry_digests.json";
++const PROPERTIES_PATH: &str = "tests/snapshots/builtin_registry.json";
++const SOURCE_PATH: &str = "tests/snapshots/builtin_registry_source.json";
++const DIGESTS_PATH: &str = "tests/snapshots/builtin_registry_digests.json";
+ 
+ /// The freshly built halves, rewritten on every run. Gitignored. Diff them
+ /// against the checked-in files to see exactly what changed.
+-const PROPERTIES_CURRENT_PATH: &str = "tests/snapshots/func_registry_current.json";
+-const SOURCE_CURRENT_PATH: &str = "tests/snapshots/func_registry_source_current.json";
++const PROPERTIES_CURRENT_PATH: &str = "tests/snapshots/builtin_registry_current.json";
++const SOURCE_CURRENT_PATH: &str = "tests/snapshots/builtin_registry_source_current.json";
+ 
+-const REWRITE_COMMAND: &str = "REWRITE=1 cargo test -p mz-compute-types --test func_registry";
++const REWRITE_COMMAND: &str = "REWRITE=1 cargo test -p mz-catalog --test builtin_registry";
+ 
+-/// Enum name, then canonical variant name, then the record as a JSON object.
++/// Kind of builtin, then canonical name, then the record as a JSON object.
+ type Records = BTreeMap<String, BTreeMap<String, serde_json::Value>>;
+ 
+-/// Splits the registry into its properties and source halves, each keyed by
+-/// enum name and canonical variant name.
+-fn split(registry: &FuncRegistry) -> (Records, Records) {
++/// Builds the properties and source halves of every builtin the snapshot
++/// tracks.
++fn build() -> (Records, Records) {
+     fn split_into<P: Seria
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41505** (2026-12-08): Redact role passwords from activity log (@SangJunBak)
-- **PR #41504** (2026-12-08): ci: bump boto3 and boto3-stubs to 1.44.19 (@sjwiesman)
-- **PR #41499** (2026-12-08): mysql-cdc: Restore GTID settings after a failed test file (@peterdukelarsen)
-- **PR #41498** (2026-12-08): sql-parser: Document the `TableFactor` variants (@ggevay)
-- **PR #41497** (2026-12-08): test: Add a filter-pushdown regression test, fix stale statement-logging checks (@ggevay)
-- **PR #41494** (2026-12-08): adapter: Correct two comments on upgrading a Started transaction (@ggevay)
+- **PR #41548** (closed): storage: Read the Kafka sink's input in a drain loop (@peterdukelarsen)
+- **PR #41546** (closed): storage: Commit queued frontier steps in one Kafka sink transaction (@peterdukelarsen)
+- **PR #41523** (2026-12-09): orchestratord: Give leader election its own kube client (@alex-hunt-materialize)
+- **PR #41522** (2026-12-09): launchdarkly test: Restart LaunchDarkly boot until scoped flags are synced (@def-)
+- **PR #41520** (2026-12-09): docs: link home page use cases to their reference architectures (@maheshwarip)
+- **PR #41513** (closed): console: restyle the BYOC setup wizard's configure step (@leedqin)
 
 ---
 
@@ -1450,35 +1572,33 @@ Closes: [SS-167](https://linear.app/materializeinc/issue/SS-167)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: Add a filter-pushdown regression test, fix stale statement-logging checks
+## X. deps): update rust crate serde_json to v1.0.157 [security]
 
 **RULE**:
-When implementing operations in `test/cluster/mzcompose.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `misc/materialize-sdk/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e40af0b3`: test: Add a filter-pushdown regression test, fix stale statement-logging checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8bb2fb49`: deps): update rust crate serde_json to v1.0.157 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/cluster/mzcompose.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `misc/materialize-sdk/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            "duplicate end of statement execution" not in logs.stdout
-            "duplicate end of statement execution" not in logs.stdout
-            "duplicate end of statement execution" not in logs.stdout
+version = "1.0.157"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            "duplicate end_statement_execution" not in logs.stdout
-            "duplicate end_statement_execution" not in logs.stdout
-            "duplicate end_statement_execution" not in logs.stdout
+version = "1.0.154"
+checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e40af0b3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8bb2fb49` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

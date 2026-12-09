@@ -17642,3 +17642,5 @@
 | `CYCLE-20261209-JHP0` | `2026-12-09T22:08:26.196Z` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md` | Yes (`27e20d23...`) |
 | `CYCLE-20261209-JIKJ` | `2026-12-09T22:08:27.331Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13230` | Yes (`79512375...`) |
 | `CYCLE-20261209-JOUY` | `2026-12-09T22:08:35.482Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13231` | Yes (`dbbdd0b1...`) |
+| `CYCLE-20261209-YU6O` | `2026-12-09T22:20:22.224Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | Yes (`a445bfc6...`) |
+| `CYCLE-20261209-Z70H` | `2026-12-09T22:20:38.849Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13232` | Yes (`e33ea632...`) |

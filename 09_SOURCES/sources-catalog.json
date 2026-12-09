@@ -165,8 +165,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-small-en-v1.5",
     "sourceVersion": "hf-baai-bge-small-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "3b3bbd2ea89fd8539017b9fa278136f053296980367b9d3318f5782c12dad7b9",
-    "lastHarvestedAt": "2026-12-05T05:58:50.816Z",
+    "contentHash": "a445bfc61e8aed3cd0231338f5552f0919998be7ca7deced31761fc6415981a6",
+    "lastHarvestedAt": "2026-12-09T22:20:22.229Z",
     "learningId": "learn-huggingface-baai-bge-small-en-v1-5"
   },
   "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "0a6deca2",
+    "sourceVersion": "a4bc5c5c",
     "license": "NOASSERTION",
-    "contentHash": "49ffb435ed1fe1ccdf1f230a5a8fc0f8b0b41fa744b3cd3f9f76e0408ee4478f",
-    "lastHarvestedAt": "2026-12-08T21:36:26.839Z",
+    "contentHash": "e33ea632bd62bd81213bb42945fbf177f72b122b903c9e3522a0d8afc6c01c5f",
+    "lastHarvestedAt": "2026-12-09T22:20:38.854Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
