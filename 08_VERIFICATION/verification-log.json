@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-BJGT",
-    "timestamp": "2026-12-07T09:51:04.781Z",
-    "repository": "biomejs/biome",
-    "learningId": "learn-github-biomejs-biome",
-    "contentHash": "de5c61cdd4cf7cc46b13f064d44ef4153b710400f878932d0c693f4f603b3c14",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-5369",
-    "timestamp": "2026-12-07T10:14:03.345Z",
-    "repository": "oxc-project/oxc",
-    "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "763972f666189c33f1710345a677032aefd45c0d1bb32ea37c90a7bf9bd9fa35",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-5BS2",
-    "timestamp": "2026-12-07T10:14:14.498Z",
-    "repository": "Ontos-AI/knowhere",
-    "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "5db17d09063946ffe79ff04cbe7278e3d1b91cfa5ebe718b6511834f74c08653",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-V6T2",
     "timestamp": "2026-12-07T10:34:21.110Z",
     "repository": "zed-industries/zed",
@@ -7490,6 +7445,51 @@
     "repository": "koderover/zadig",
     "learningId": "learn-github-koderover-zadig",
     "contentHash": "08ac30d58e1154576153df55e8e1ddadc0bd08cf35089ecc55f58aeece2c84a3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-SZJ6",
+    "timestamp": "2026-12-09T04:32:03.810Z",
+    "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+    "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+    "contentHash": "0ae4f684899bbb9bf0956f99ec528cd9cec9c2e3306cd0d808328915468ba19d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-T6VL",
+    "timestamp": "2026-12-09T04:32:13.329Z",
+    "repository": "makecindy/cindy",
+    "learningId": "learn-github-makecindy-cindy",
+    "contentHash": "0dd58474ddb165705daf36413d836daf4ba5034bc16a9e84848e9edbd3461e0d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-T8NX",
+    "timestamp": "2026-12-09T04:32:15.645Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "80e18b2aca94db018215c854f4ab93ed3f8ae419d756700df018c919e1b5778a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

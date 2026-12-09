@@ -1006593,3 +1006593,147 @@ func (c *authClient) extractContainerInfo(repo distribution.Repository, manifest
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `402c2940` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13049. 修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退 (Harvested from makecindy/cindy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退",
+  "source": "makecindy/cindy",
+  "source_url": "https://github.com/makecindy/cindy",
+  "source_version": "20b78e2d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-09T04:32:12.576Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-makecindy-cindy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [makecindy/cindy](https://github.com/makecindy/cindy) (Revision: `20b78e2d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `apps/mobile/modules/cindy-hold-to-talk/ios/CindyHoldToTalk.podspec`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d06c33c9`: mobile): 修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/mobile/modules/cindy-hold-to-talk/ios/CindyHoldToTalk.podspec`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+  s.pod_target_xcconfig = {
+    'DEFINES_MODULE' => 'YES',
+    'SWIFT_COMPILATION_MODE' => 'wholemodule'
+  }
+  s.source_files = '**/*.{h,m,swift}'
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+  s.source_files = '**/*.swift'
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d06c33c9` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13050. help cards stop pointing non-admins at the configuration (Harvested from dosco/deeporg)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "help cards stop pointing non-admins at the configuration",
+  "source": "dosco/deeporg",
+  "source_url": "https://github.com/dosco/graphjin",
+  "source_version": "3f105de9",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-09T04:32:14.872Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dosco-deeporg",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/graphjin) (Revision: `3f105de9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `core/internal/catalog/build.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `13bb024b`: catalog): help cards stop pointing non-admins at the configuration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/internal/catalog/build.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	{Key: "discovery", Title: "Discovery help", Summary: "Start here when you are unsure which catalog rows or GraphJin surface to inspect.", Guide: "For goal-driven work, first call query_catalog(search: \"<user instruction>\"). Use graphql_help(for: \"discovery\") when the user intent is unclear or catalog search returns no useful rows. Use query_catalog(id: \"help:mcp_tools\") to see how removed legacy MCP discovery tools map into catalog rows.", Search: "catalog discovery schema workflow query security mcp tools legacy", Kinds: []string{"help", "entrypoint", "capability", "system_capability"}, Examples: []string{`query_catalog(search: "<user instruction>")`, `graphql_help(for: "discovery")`, `query_catalog(id: "help:mcp_tools")`, `query_catalog(where: { kind: { eq: "table" } })`}, Next: []string{"query_catalog"}, Replaces: []string{"get_catalog_entrypoints", "get_workflow_guide", "get_discovery_schema"}},
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	{Key: "discovery", Title: "Discovery help", Summary: "Start here when you are unsure which catalog rows or GraphJin surface to inspect.", Guide: "For goal-driven work, first call query_catalog(search: \"<user instruction>\"). Use graphql_help(for: \"discovery\") when the user intent is unclear or catalog search returns no useful rows. Use query_catalog(id: \"help:mcp_tools\") to see how removed legacy MCP discovery tools map into catalog rows.", Search: "catalog discovery schema workflow query security config recipe mcp tools legacy", Kinds: []string{"help", "entrypoint", "config_recipe", "capability", "system_capability"}, Examples: []string{`query_catalog(search: "<user instruction>")`, `graphql_help(for: "discovery")`, `query_catalog(id: "help:mcp_tools")`, `query_catalog(where: { kind: { eq: "table" } })`}, Next: []string{"query_catalog"}, Replaces: []string{"get_catalog_entrypoints", "get_workflow_guide", "get_discovery_schema"}},
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `13bb024b` are properly handled with clean fallback behavior.

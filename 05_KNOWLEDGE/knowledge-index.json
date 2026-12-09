@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T04:21:48.981Z",
+  "last_updated": "2026-12-09T04:32:22.248Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32743,
+  "total_items": 32749,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113510,10 +113510,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-technical-construction-intelligence-makecindy-cindy-core-invaria.md",
       "title": "Technical Construction Intelligence: makecindy/cindy Core Invariants",
       "repository": "makecindy/cindy",
-      "source_version": "6e70a971",
-      "content_hash": "58941e7e8b440e69b876c41a5398f95bf9d435fc2255bcdcb0156be04b77d69e",
+      "source_version": "20b78e2d",
+      "content_hash": "852cace0338eb396f472c9137a286b6d041a7db3900737bf8e572b4c0909ea08",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T03:15:34.855Z"
+      "persisted_at": "2026-12-09T04:32:13.951Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy",
@@ -113522,10 +113522,10 @@
       "relative_path": "08_VERIFICATION/makecindy-cindy-verification-protocol-empirical-defect-shield-for-makecindy-cind.md",
       "title": "Verification Protocol: Empirical Defect Shield for makecindy/cindy",
       "repository": "makecindy/cindy",
-      "source_version": "6e70a971",
-      "content_hash": "a07118b0d17672c68282ef00a7773e604fa06df64a933fcf793a2452e5314aeb",
+      "source_version": "20b78e2d",
+      "content_hash": "b270c16bc901de07eaea92d0a61a1a5cdb52f5c1b174626dc2e6dd89fd95e4a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T03:15:35.129Z"
+      "persisted_at": "2026-12-09T04:32:14.211Z"
     },
     "candidate_directive-react-align-the-file-browser-search-dialog-with-the-console-design-7570": {
       "item_id": "candidate_directive-react-align-the-file-browser-search-dialog-with-the-console-design-7570",
@@ -113583,9 +113583,9 @@
       "title": "Technical Construction Intelligence: makecindy-cindy-learnings Core Invariants",
       "repository": "makecindy-cindy-learnings",
       "source_version": "HEAD",
-      "content_hash": "0cab3658c94d77f64281f22f55adae8c9da1a43c25f6c743c92570230c38f154",
+      "content_hash": "f79068386b0c2dc66937f2ec0527e8dbe9c51584aa04c4591936fc4863e2603e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T03:15:42.891Z"
+      "persisted_at": "2026-12-09T04:32:20.808Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-makecindy-cindy-learnings",
@@ -113595,9 +113595,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for makecindy-cindy-learnings",
       "repository": "makecindy-cindy-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cf0de320efa5fcfeb5a76b76833ad79abc9ad9db205a39ccb955d4cf024c7fa",
+      "content_hash": "929c830bd9bac575ffa5dd7dbe8093598bd9411f3ad37589d20860ba370de80b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T03:15:43.160Z"
+      "persisted_at": "2026-12-09T04:32:21.066Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria",
@@ -237192,9 +237192,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "8558c7f754bb9fb56bbba52fe98b0574d35fa7d47690379753ae28ffabf8630a",
+      "content_hash": "a60ad37c67546088d0408c87a0122fe119ad75d6c1d2f562b38a4802cf109832",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T04:38:43.131Z"
+      "persisted_at": "2026-12-09T04:32:22.248Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -271182,7 +271182,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
       "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "04ffc37fc26503637c83b0c8634218c16f020144c248703dbabfa11fd1c1561d",
+      "content_hash": "0ae4f684899bbb9bf0956f99ec528cd9cec9c2e3306cd0d808328915468ba19d",
       "dossier_path": "07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md",
       "promoted_rules": [],
@@ -271191,7 +271191,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T14:34:16.400Z",
+      "verified_at": "2026-12-09T04:32:03.477Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271208,9 +271208,9 @@
       "title": "Research & Knowledge Intelligence: HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF Core Invariants",
       "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
       "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "42b70692d1742a968da16428c6cac28ddb4c9f7fe1255b45d8146f946133099d",
+      "content_hash": "693cbe306418142edf4536c7ddc1f86d71eb930a36fcc65db7e1d4e55ab189ed",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T14:34:17.024Z"
+      "persisted_at": "2026-12-09T04:32:04.111Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr",
@@ -271220,9 +271220,9 @@
       "title": "Research & Knowledge Intelligence: hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings Core Invariants",
       "repository": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "f97143aa8b9b232cad1a6ab9ed33c677760e0f323af48d8dc8fd185938175130",
+      "content_hash": "2e6007058b42c9ec72a0c5b0cf9d8e903aa3e80614d49adb298a79a26befc5b9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T14:34:31.422Z"
+      "persisted_at": "2026-12-09T04:32:19.831Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants",
@@ -281708,8 +281708,8 @@
       "slug": "makecindy-cindy",
       "platform": "github",
       "source_url": "https://github.com/makecindy/cindy",
-      "source_version": "6e70a971",
-      "content_hash": "5dd20a2bb792b88050f4951557e3ebbabfa09c7ac11e48715f64c16faf9d0b6f",
+      "source_version": "20b78e2d",
+      "content_hash": "0dd58474ddb165705daf36413d836daf4ba5034bc16a9e84848e9edbd3461e0d",
       "dossier_path": "07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/makecindy-cindy-learnings.md",
       "promoted_rules": [
@@ -281747,6 +281747,11 @@
           "number": 12520,
           "title": "回复引用了协议里不存在的派发结果值时，收口当场纠正",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13049,
+          "title": "修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281754,7 +281759,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T03:15:33.798Z",
+      "verified_at": "2026-12-09T04:32:13.001Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -325061,13 +325066,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "f6ed5718",
-      "content_hash": "9832de5e9ea6712609bbb9575a2214d5de2dffe005ebd3d240081ccb64037889",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "3f105de9",
+      "content_hash": "80e18b2aca94db018215c854f4ab93ed3f8ae419d756700df018c919e1b5778a",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -325183,6 +325188,11 @@
           "number": 12969,
           "title": "only an admin changes configuration, never the agent",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13050,
+          "title": "help cards stop pointing non-admins at the configuration",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -325190,7 +325200,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T19:14:08.328Z",
+      "verified_at": "2026-12-09T04:32:15.318Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -325206,22 +325216,22 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-graphjin-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Technical Construction Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "9b1e6882",
-      "content_hash": "972fed2aa94dceb00173fe764bdd7e875c4e4e76466333fbbed15544bf4703c3",
+      "source_version": "3f105de9",
+      "content_hash": "9345538cf23702b1e82b940b087b86b2693600fd265f05277672a903f770446e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:41:44.804Z"
+      "persisted_at": "2026-12-09T04:32:16.238Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "f6ed5718",
-      "content_hash": "0557a01b3fa222dd68179039326209d9059aaeff2c88a011b0c517f35ce95282",
+      "source_version": "3f105de9",
+      "content_hash": "fefff6cc676d04e19432c0168b29dd53715daa0eee422c789390e2bfd3b620e2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:14:09.513Z"
+      "persisted_at": "2026-12-09T04:32:16.498Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -414274,9 +414284,9 @@
       "title": "Technical Construction Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "7bdda4af9ee2042a4ad40bf4c3c997f0bf759213f30c8d81b0f82b63efba6e44",
+      "content_hash": "2b4cb6bbf53ec2e818cd04632024c36132a0f60ef8576b99e15e0495e06e849c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:41:52.350Z"
+      "persisted_at": "2026-12-09T04:32:21.994Z"
     },
     "rule-11953": {
       "learning_id": "rule-11953",
@@ -455815,6 +455825,82 @@
       "content_hash": "eda86f0071744694da77a1393df386f7a3d9cc90056d486e78f753b72f6dafec",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T04:21:48.440Z"
+    },
+    "rule-13049": {
+      "learning_id": "rule-13049",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13049,
+      "title": "修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退",
+      "source_url": "https://github.com/makecindy/cindy",
+      "source_version": "20b78e2d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T04:32:13.001Z"
+    },
+    "candidate_directive-ios-swiftui-form-avaudioengine": {
+      "item_id": "candidate_directive-ios-swiftui-form-avaudioengine",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T74I-ios-swiftui-form-avaudioengine.md",
+      "title": "修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退",
+      "repository": "makecindy/cindy",
+      "source_version": "20b78e2d",
+      "content_hash": "1839a90857b97713225aae69c43752f67f34fc3ddfe3e2996f76e6c88ea7456c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T04:32:13.655Z"
+    },
+    "rule-13050": {
+      "learning_id": "rule-13050",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13050,
+      "title": "help cards stop pointing non-admins at the configuration",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "3f105de9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T04:32:15.318Z"
+    },
+    "candidate_directive-help-cards-stop-pointing-non-admins-at-the-configuration": {
+      "item_id": "candidate_directive-help-cards-stop-pointing-non-admins-at-the-configuration",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T8WS-help-cards-stop-pointing-non-admins-at-the-configuration.md",
+      "title": "help cards stop pointing non-admins at the configuration",
+      "repository": "dosco/deeporg",
+      "source_version": "3f105de9",
+      "content_hash": "d34dee56b4d2a873ad55299d6cac1c6aefd230245d41d775590a2ef5ea3a591c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T04:32:15.969Z"
+    },
+    "candidate_directive-mobile-ios-swiftui-form-avaudioengine": {
+      "item_id": "candidate_directive-mobile-ios-swiftui-form-avaudioengine",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TCG6-mobile-ios-swiftui-form-avaudioengine.md",
+      "title": "mobile): 修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退",
+      "repository": "makecindy-cindy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6521f075493c154548565290d9938af909fa890ad2decba99f5ae1202b929055",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T04:32:20.554Z"
+    },
+    "candidate_directive-catalog-help-cards-stop-pointing-non-admins-at-the-configuration": {
+      "item_id": "candidate_directive-catalog-help-cards-stop-pointing-non-admins-at-the-configuration",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TDCI-catalog-help-cards-stop-pointing-non-admins-at-the-configuration.md",
+      "title": "catalog): help cards stop pointing non-admins at the configuration",
+      "repository": "dosco-graphjin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "59a503b25e5578f66a26fd8328c18c59cf61a386bdb849c814195866c3b406a3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T04:32:21.718Z"
     }
   },
   "ai-builder-brain": {

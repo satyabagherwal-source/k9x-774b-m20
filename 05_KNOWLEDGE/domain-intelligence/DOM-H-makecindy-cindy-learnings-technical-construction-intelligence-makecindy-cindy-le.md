@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T03:15:42.386Z",
+  "timestamp": "2026-12-09T04:32:20.384Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-makecindy-cindy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [makecindy-cindy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T03:15:42.386Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T04:32:20.384Z`  
 > **Learning ID**: `LEARN-EVO-makecindy-cindy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from makecindy-cindy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/makecindy-cindy-learnings.md`  
 > **Source**: github ([https://github.com/makecindy/cindy](https://github.com/makecindy/cindy))  
-> **Source Version**: `6e70a971`  
+> **Source Version**: `20b78e2d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T03:15:32.661Z  
+> **Timestamp**: 2026-12-09T04:32:11.791Z  
 > **Learning ID**: `learn-github-makecindy-cindy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/makecindy-cindy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/makecindy/cindy](https://github.com/makecindy/cindy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T03:15:32.655Z  
+> **Harvest Timestamp**: 2026-12-09T04:32:11.785Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Consider it done. The open-source AI agent that works out of the box · 想到，就能做到。开源、开箱即用的 AI Agent。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11010 stars
+- **Stars / Engagement**: 11119 stars
 
 ---
 
@@ -516,6 +516,82 @@ print("wrote background.pdf")
 
 ```
 
+### Core Architecture Module: `apps/desktop/scripts/fixtures/archived-orca-workers/fixture.tsx`
+```
+import { mountPage, AppFrame } from '../../ui-page/harness';
+import { CCAgentSidebarUpper } from '../../../src/renderer/features/cc-agent/CCAgentSidebarUpper';
+import { WorktreeProvider } from '../../../src/renderer/contexts/WorktreeContext';
+import { setDataOwnerGeneration } from '../../../src/renderer/contexts/dataOwnerGeneration';
+import { ConversationSearchProvider } from '../../../src/renderer/features/cc-agent/sidebar/conversationSearchContext';
+import { useLocation } from 'react-router-dom';
+
+const owner = { dataOwnerId: 'issue16627-fixture', ownerGeneration: 1 };
+const snapshot = { ...owner, pinnedOrderIsAuthoritative: true, pinnedOrder: [], hiddenProjectKeys: [], hiddenMainViewGhostIds: [] };
+const base = { userId: owner.dataOwnerId, workingDir: 'E:/synthetic/project', projectDir: 'E:/synthetic/project', workspaceKind: 'project', model: 'fixture', effort: 'high', permissionMode: 'ask', status: 'archived', sdkSessionId: null, totalTokenUsage: 0, totalCostUsd: 0, contextTokens: 0, contextWindow: 0, fastMode: false, clearedAt: null, pinnedAt: null, userSendAt: '2026-12-08T10:00:00.000Z', lastActivityAt: '2026-12-08T10:00:00.000Z', agentKind: 'pi', source: 'desktop', orcaRole: null, parentSessionId: null, forkedAtMessageId: null, worktreePath: null, usedProjectContext: false, extraDirs: [], createdAt: '2026-12-08T10:00:00.000Z', updatedAt: '2026-12-08T10:00:00.000Z', _count: { messages: 1 } };
+const rows = [
+  { ...base, id: 'i16627-normal-root', title: 'CONTROL normal root' },
+  { ...base, id: 'i16627-normal-child', title: 'CONTROL normal child', workingDir: 'E:/synthetic/project/child' },
+  { ...base, id: 'i16627-worker-root', title: 'WORKER root', orcaRole: 'worker' },
+  { ...base, id: 'i16627-worker-child', title: 'WORKER child', workingDir: 'E:/synthetic/project/child', orcaRole: 'worker' },
+  { ...base, id: 'i16627-live-worker', title: 'LIVE worker must stay hidden', orcaRole: 'worker', status: 'active' },
+];
+function Location() { const location = useLocation(); return <div data-testid="current-route">{location.pathname}{location.search}</div>; }
+const noop = () => {};
+const sub = () => noop;
+const empty = async () => [];
+void mountPage({ route: '/cc-agent', host: (ctx) => {
+  setDataOwnerGeneration(owner.dataOwnerId, 1);
+  localStorage.setItem('cc-agent.sidebar.filter.status', 'all');
+  const supplied = (ctx.data.sessions as typeof rows | undefined) ?? rows;
+  return {
+    authHasPersistedSessionHintSync: () => false, appearanceSettings: undefined,
+    setApplicationMenuLocale: async () => {}, setUpdateRelaunchTheme: async () => {},
+    sidebarSettings: { loadSnapshot: () => snapshot, claimLegacyRendererOwner: () => ({ ...snapshot, claimed: true, canInitialize: true, pinnedLegacyConsumed: true }), onPinnedOrderChanged: sub, onHiddenProjectKeysChanged: sub, onHiddenMainViewGhostIdsChanged: sub },
+    localDb: { sessions: { list: async (_limit: unknown, status: string) => supplied.filter(x => status === 'all' || !status || x.status === status), get: async (id: string) => supplied.find(x => x.id === id) }, recentWorkdirs: { list: async () => [{ path: supplied[0].projectDir, workingDir: supplied[0].projectDir, lastUsedAt: Date.now() }] }, projectAliases: { list: empty, onChanged: sub }, messages: { onChanged: sub }, sessionsPush: { onChanged: sub, onCreated: sub, onPatched: sub, onDeleted: sub }, bots: {list:empty,onChanged:sub} },
+    maker: { onBotWorkbenchChanged: sub, onSessionEvent: sub, listBots: empty, getRunningSessionIds: empty },
+    deviceLink: { getState: async () => ({ enabled: false, devices: [], connected: false }), listDevices: empty, onStateChanged: sub },
+    binding: {onChanged:sub, getState:async()=>({})},
+    worktreeListAll: empty, onWorktreeChanged:sub, worktreeListProvisioning:empty, onWorktreeProvisioningChanged:sub, onWorktreeCreateProgress:sub,
+    agentIsland: {onChanged:sub,getState:async()=>({activities:[]})},
+    logToMain: noop,
+  };
+}, render: () => <WorktreeProvider><ConversationSearchProvider><AppFrame sidebar={<CCAgentSidebarUpper />} sidebarWidth={400}><div>Issue 16627 synthetic fixture</div><Location /></AppFrame></ConversationSearchProvider></WorktreeProvider> });
+
+```
+
+### Core Architecture Module: `apps/desktop/scripts/fixtures/archived-orca-workers/ui-page.mjs`
+```
+import assert from 'node:assert/strict';
+
+export default {
+  name: 'archived-orca-workers',
+  entry: './fixture.tsx',
+  viewport: { width: 960, height: 600 },
+  real: 'Full CCAgentSidebarUpper, session store, project grouping, filters, task rows and resolveSessionRoute navigation',
+  notCovered: 'Authentication, host SQLite, model execution, remote devices and the history content view use synthetic host boundaries; no user profile or team is created',
+  stubs: {
+    'src/renderer/contexts/AuthContext': 'export const useAuth = () => ({ user: { id: "issue16627-fixture" }, dataOwnerGeneration: 1, deviceId: "fixture-local" }); export const useOptionalAuthUser = () => ({id:"issue16627-fixture"}); export const useOptionalAuthDeviceId = () => "fixture-local"; export const useOptionalDataOwnerGeneration = () => 1;',
+  },
+  cases: {
+    default: { about: 'Retained archived root and subdirectory Workers stay visible and open without a Lead; active Workers remain in their team' },
+  },
+  async check(page, ui) {
+    await page.locator('[data-session-id="i16627-normal-child"]').first().waitFor();
+    await page.locator('[data-session-id="i16627-worker-child"]').first().waitFor();
+    assert.equal(await page.locator('[data-session-id="i16627-live-worker"]').count(), 0);
+    const workerRow = page.locator('[data-session-id="i16627-worker-child"]').first();
+    const normalRow = page.locator('[data-session-id="i16627-normal-child"]').first();
+    assert.equal(await workerRow.getByRole('button', { name: '取消归档', exact: true }).count(), 0);
+    assert.equal(await normalRow.getByRole('button', { name: '取消归档', exact: true }).count(), 1);
+    await ui.capture('retained-workers');
+    await page.locator('[data-session-id="i16627-worker-child"]').first().click();
+    await page.getByTestId('current-route').filter({ hasText: '/cc-agent/i16627-worker-child' }).waitFor();
+    await ui.capture('worker-opened');
+  },
+};
+
+```
+
 ### Core Architecture Module: `apps/desktop/scripts/fixtures/button-states/button-states-fixture.tsx`
 ```
 import { mountPage } from '../../ui-page/harness';
@@ -535,7 +611,6 @@ const ROWS = [
   { id: 'primary', title: 'primary', props: { variant: 'primary' }, label: '编辑', hover: '--button-primary-hover', pressed: '--button-primary-pressed' },
 ] as const;
 
-// 亮度阈值 0.25 附近的底色，用真实浏览器计算规则表达式。
 const THRESHOLD_LIGHTNESS = [0.2495, 0.25, 0.2501, 0.2505, 0.2509, 0.251, 0.26];
 
 const forced = (token: string) =>
@@ -620,7 +695,6 @@ export default {
       out.push({ id, hover, wantHover, pressed, wantPressed });
       if (hover !== wantHover || pressed !== wantPressed) throw new Error(`${id}: pointer differs ${JSON.stringify(out.at(-1))}`);
     }
-    // Send paints its fill on .composer-send-face (press retracts only that layer).
     const send = page.locator('[data-pointer="send"] button');
     await send.hover(); await settle(page);
     const sh = await bgOf(page, '[data-pointer="send"] .composer-send-face'), wsh = await bgOf(page, '[data-send-sample="hover"] .composer-send-face');
@@ -630,7 +704,6 @@ export default {
     out.push({ id: 'send', hover: sh, wantHover: wsh, pressed: sp, wantPressed: wsp });
     if (sh !== wsh || sp !== wsp) throw new Error(`send: pointer differs ${JSON.stringify(out.at(-1))}`);
 
-    // 真实授权入口的「允许一次」是最后一个按钮，状态色要和 permission 色值一致。
     const allow = page.locator('[data-permission-prompt] button').last();
     await allow.hover(); await settle(page);
     const ah = await allow.evaluate(face), wah = await faceOf(page, 'button[data-state-sample="permission-hover"]');
@@ -640,7 +713,6 @@ export default {
     out.push({ id: 'permission-prompt', hover: ah, wantHover: wah, pressed: ap, wantPressed: wap });
     if (ah !== wah || ap !== wap) throw new Error(`permission-prompt: pointer differs ${JSON.stringify(out.at(-1))}`);
 
-    // 阈值附近：表达式在 Chromium 里算出的亮度必须和底色同向，不能混合出中间值。
     const threshold = await page.locator('[data-threshold]').evaluateAll((nodes) => nodes.map((node) => {
       const computed = (color) => {
         const probe = document.createElement('i');
@@ -674,7 +746,6 @@ import type { ProviderView } from '@cindy/model-providers';
 import i18n from '../../../src/renderer/i18n';
 import { cindyAiAccountName, cindyAiAccountLogoKind } from '../../../src/shared/cindyAiPresentation';
 
-// Stubbed hooks are separate modules; share only this public fixture selector.
 const fixtureState = globalThis as typeof globalThis & { __cindyAiScenario?: string };
 export const setScenario = (value: string) => { fixtureState.__cindyAiScenario = value === 'default' ? 'personal' : value; };
 const user = () => fixtureState.__cindyAiScenario === 'personal'
@@ -704,246 +775,19 @@ export const useCodexAuth = () => ({ state: { kind: 'unauthenticated' }, recover
 
 ```
 
-### Core Architecture Module: `apps/desktop/scripts/fixtures/group-layout-states/ui-page.mjs`
-```
-import assert from 'node:assert/strict';
-import group from '../group-control/ui-page.mjs';
-
-// Exercise production states before resizing the same mounted chat. This adds
-// the combinations the individual happy-path fixtures do not cover.
-export default {
-  ...group,
-  name: 'group-layout-states',
-  entry: '../group-control/group-control-fixture.tsx',
-  cases: {
-    ...Object.fromEntries(Object.entries(group.cases).filter(([name]) => !['settings', 'division', 'share-pending', 'read-receipts-thread'].includes(name))),
-    'task-statuses': { ...group.cases.bubbles, about: 'All six posted task states, long title and waiting detail inside a narrow group pane' },
-    ...Object.fromEntries(['proposed', 'failed', 'done', 'stopped', 'dismissed', 'superseded'].map(state => [`division-${state}`, {
-      ...group.cases['division-waiting'], about: `Work plan ${state}, long step descriptions and narrow-pane controls`,
-    }])),
-  },
-  async check(page, ui) {
-    const planState = /^division-(proposed|failed|done|stopped|dismissed|superseded)$/.exec(ui.case)?.[1];
-    if (planState || ui.case === 'task-statuses') {
-      // UI tier: earlier fixtures covered only a started task and a successful
-      // hand-off. Real timeline cards must also fit with terminal/error states
-      // and unbroken waiting details; no host write or real task is started.
-      await page.evaluate(async ({ planState }) => {
-        const { group } = await window.electronAPI.maker.getBotGroup('fixture-group');
-        if (planState) {
-          const plan = group.plans[0];
-          plan.status = planState === 'failed' ? 'waiting' : planState;
-          plan.currentStep = planState === 'done' ? 1 : 0;
-          plan.steps = plan.steps.map((step, i) => ({ ...step,
-            task: `${i + 1}. 核对长内容、状态与进度，确认操作入口仍然可见。`.repeat(5),
-            status: planState === 'done' ? 'done' : planState === 'failed' && i === 0 ? 'failed' : 'pending',
-          }));
-          group.openPlan = ['proposed', 'failed'].includes(planState) ? {
-            ...group.openPlan, status: plan.status, currentStep: plan.currentStep,
-            currentStepStatus: plan.steps[plan.currentStep].status,
-          } : null;
-        } else {
-          const source = group.messages.find(message => message.task);
-          group.messages = ['started', 'waiting', 'completed', 'failed', 'cancelled', 'timed-out'].map((state, i) => ({
-            ...source, id: `task-${state}`, sequence: i + 1, content: '',
-            task: { ...source.task, state, title: '这是一项名称很长的群内任务，用于检查省略与状态展示。'.repeat(5),
-              summary: 'WaitingForOwnerConfirmation_'.repeat(18) },
-          }));
-        }
-        window.__uiPage.emit('botGroupChanged', { groupId: group.id, change: 'messages' });
-      }, { planState });
-      if (planState) await page.locator(`[data-testid="bot-group-plan"][data-plan-status="${planState === 'failed' ? 'waiting' : planState}"]`).waitFor();
-      else await page.locator('[data-testid="bot-group-task"][data-state="timed-out"]').waitFor();
-    } else await group.check.call(this, page, ui);
-    const subject = page.locator('[data-ui-page-subject]');
-    const timeline = page.getByTestId('bot-group-timeline');
-    // The historical journal must also be exercised open, not just as a title.
-    const journal = page.locator('[data-teammate-process]');
-    if (await journal.count()) {
-      const toggle = journal.first().locator(':scope > button');
-      if (await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
-    }
-    for (const width of [540, 400]) {
-      await subject.evaluate((el, width) => {
-        el.style.height = `${el.getBoundingClientRect().height}px`;
-        el.style.width = `${width}px`;
-        el.style.maxWidth = '100%';
-        el.style.flex = 'none';
-      }, width);
-      // The standalone reply composer has no timeline. Check its real input and
-      // controls at both narrow widths instead of querying a nonexistent main.
-      if (ui.case === 'reply-composer') {
-        const input = subject.locator('textarea');
-        await input.fill(`Reply at ${width}px`);
-        assert.equal(await input.inputValue(), `Reply at ${width}px`);
-        const geometry = await subject.evaluate(el => {
-          const limit = el.getBoundingClientRect();
-          return { overflow: el.scrollWidth - el.clientWidth,
-            outside: [...el.querySelectorAll('textarea, button')].filter(node => {
-              const r = node.getBoundingClientRect();
-              return r.width > 0 && r.height > 0 && (r.left < limit.left - 1 || r.right > limit.right + 1);
-            }).length };
-        });
-        assert.ok(geometry.overflow <= 1 && geometry.outside === 0,
-          `Reply input and controls must fit ${width}px: ${JSON.stringify(geometry)}`);
-        await ui.capture(`narrow-${width}-reply`);
-        continue;
-      }
-      await page.waitForFunction(() => {
-        const timeline = document.querySelector('[data-testid="bot-group-timeline"]');
-        const main = timeline.closest('main');
-        const width = main.getBoundingClientRect().width;
-        return Math.abs(timeline.firstElementChild.getBoundingClientRect().width - Math.min(914, width - (width < 700 ? 40 : 100))) < 1;
-      });
-      const geometry = await timeline.evaluate(el => {
-        const main = el.closest('main'), limit = main.getBoundingClientRect();
-        const violations = [...main.querySelectorAll('[data-testid="bot-group-bubble"], [data-testid="bot-group-self-bubble"], [data-testid="bot-group-plan"], [data-testid="bot-group-task"], [data-teammate-process], [data-bot-task-card], .chat-bubble-toolbar')].flatMap(node => {
-          const r = node.getBoundingClientRect();
-          return r.width > 0 && r.height > 0 && (r.left < limit.left - 1 || r.right > limit.right + 1)
-            ? [{ node: node.getAttribute('data-testid') ?? node.className, width: r.width, left: r.left - limit.left, right: r.right - limit.right }] : [];
-        });
-        const card = main.querySelector('[data-testid="bot-group-arrangement"]');
-        const overflowNodes = el.scrollWidth > el.clientWidth + 1 ? [...el.querySelectorAll('*')].flatMap(node => {
-          const r = node.getBoundingClientRect();
-          return r.width > 0 && (r.left < limit.left - 1 || r.right > limit.right + 1)
-            ? [{ tag: node.tagName, className: node.className, text: node.textContent?.slice(0, 40), left: r.left-limit.left, right: r.right-limit.right }] : [];
-        }).slice(0, 12) : [];
-        return { overflow: el.scrollWidth - el.clientWidth, violations, overflowNodes,
-          column: el.firstElementChild.getBoundingClientRect().width, card: card?.getBoundingClientRect().width };
-      });
-      await timeline.evaluate(el => { el.scrollTop = 0; });
-      await ui.capture(`narrow-${width}-top`);
-      await timeline.evaluate(el => { el.scrollTop = el.scrollHeight; });
-      await ui.capture(`narrow-${width}-bottom`);
-      // The in-flow narrow toolbar must not cover the absolutely positioned
-      // read receipt. Pane overflow checks alone missed this collision.
-      const coveredReceipts = await timeline.locator('[data-testid="read-receipt"]').evaluateAll(marks => marks.flatMap(mark => {
-        const row = mark.closest('[data-bot-group-message-id]');
-        const toolbar = row.querySelector('.chat-bubble-toolbar');
-        if (!toolbar) return [];
-        const m = mark.getBoundingClientRect(), a = toolbar.getBoundingClientRect();
-        return m.left < a.right && m.right > a.left && m.top < a.bottom && m.bottom > a.top
-          ? [row.getAttribute('data-bot-group-message-id')] : [];
-      }));
-      assert.deepEqual(coveredReceipts, [], `Read receipts must stay clear of the toolbar at ${width}px`);
-      assert.ok(geometry.overflow <= 1 && geometry.violations.length === 0,
-        `${ui.case} at ${width}px must keep content and controls in its pane: ${JSON.stringify(geometry)}`);
-      if (geometry.card && geometry.column <= 480) assert.ok(geometry.card >= geometry.column - 39,
-        `A narrow queue card must not reserve an unused toolbar gutter: ${JSON.stringify(geometry)}`);
-    }
-  },
-};
-
-```
-
-### Core Architecture Module: `apps/desktop/scripts/fixtures/header-icon-states.mjs`
-```
-import assert from 'node:assert/strict';
-
-// UI regression for group/private production headers (DESIGN §4, §14.2/14.6).
-// Existing click tests do not resolve CSS or keyboard/press paint. One ordinary
-// action row is the minimum input; screenshots keep its complete header in view.
-export function readHeaderIconStyle(button) {
-  return button.evaluate(element => {
-    const style = getComputedStyle(element);
-    const face = getComputedStyle(element, '::before');
-    return { color: style.color, background: face.backgroundColor, focus: style.boxShadow,
-      width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height,
-      opacity: Number(style.opacity), disabled: element.disabled };
-  });
-}
-
-// #14061 Windows feedback: the same production buttons must sit below the
-// window drag bar on Windows and inside it on macOS. DOM-only tests cannot
-// detect geometry; one loaded conversation per entry point suffices (UI tier).
-export function chatActionsInContent(ui) {
-  return ui.platform === 'win32' && ui.role !== 'before';
-}
-
-export async function checkChatActionPlacement(page, ui, controls) {
-  const titlebar = await page.locator('header[data-plugin-ui-element="header"]').boundingBox();
-  assert.ok(titlebar, 'window title bar is visible');
-  for (const control of controls) {
-    const box = await control.boundingBox();
-    assert.ok(box, 'the conversation action is visible');
-    if (chatActionsInContent(ui)) {
-      assert.ok(box.y >= titlebar.y + titlebar.height, 'Windows conversation action is below the window title bar');
-    } else {
-      assert.ok(box.y >= titlebar.y && box.y + box.height <= titlebar.y + titlebar.height,
-        'conversation action remains inside the window title bar');
-    }
-  }
-  if (ui.platform === 'win32') await ui.capture('windows-chat-layout');
-}
-
-export async function checkHeaderIconStates(page, ui, { controls, header, widths }) {
-  const titlebarColor = await header.evaluate(element => {
-    const probe = document.createElement('span');
-    probe.style.color = 'hsl(var(--titlebar-icon))';
-    element.append(probe);
-    const color = getComputedStyle(probe).color;
-    probe.remove();
-    return color;
-  });
-  const measured = {};
-  await page.mouse.move(0, 0);
-  measured.default = await Promise.all(controls.map(readHeaderIconStyle));
-  await ui.capture('header-default', { locator: header });
-  for (const state of ['hover', 'pressed', 'focus']) {
-    measured[state] = [];
-    for (const [index, button] of controls.entries()) {
-      await page.mouse.move(0, 0);
-      if (state === 'focus') {
-        await button.focus();
-        await page.keyboard.press('Shift+Tab');
-        await page.keyboard.press('Tab');
-        assert.equal(await button.evaluate(element => element === document.activeElement), true);
-      } else {
-        await button.hover();
-        if (state === 'pressed') await page.mouse.down();
-      }
-      measured[state].push(await readHeaderIconStyle(button));
-      await ui.capture(`header-${state}-${index}`, { locator: header });
-      if (state === 'pressed') {
-        // Menus open on pointer-down; release outside and close that real menu
-        // before measuring the next action. Click-only actions stay closed.
-        await page.mouse.move(0, 0);
-        await page.mouse.up();
-        await page.keyboard.press('Escape');
-      }
-    }
-  }
-  console.log('HEADER_ICON_STATES', ui.case, ui.role, ui.theme, JSON.stringify(measured));
-  for (const [state, values] of Object.entries(measured)) {
-    for (const [index, value] of values.entries()) {
-      assert.equal(value.color, values[0].color, `${state}: same ordinary-action foreground`);
-      assert.equal(value.background, values[0].background, `${state}: same button face`);
-      assert.equal(value.width, widths[index]);
-      assert.equal(value.height, widths[index]);
-      if (state === 'focus') assert.equal(value.focus, values[0].focus, 'same keyboard focus ring');
-    }
-  }
-  assert.equal(measured.default[0].color, titlebarColor, 'ordinary actions use the existing titlebar token');
-  assert.notEqual(measured.focus[0].focus, 'none', 'keyboard focus remains visible');
-  return measured;
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15856** (2026-12-05): **bug(desktop): 默认 DropdownMenu 退场动画期间点击触发器无法重开（#15600 回归）**
-  *Symptoms*: ## 问题描述 / What happened  合入 #15600（`249c73cb88`，`perf(renderer): 消除下拉菜单回流、隔离局部布局根并优化空载绘制`）后，任意使用默认非显式 `modal` 的 `<DropdownMenu>`（例如左上角 `MenuButton`）在菜单关闭并播放 `animate-float-out` 退场动画期间，再次点击触发按钮时，菜单无法重新打开（这次点击会被静默吞掉）。  ## 复现步骤 / Steps to reproduce  1. 打开 Cindy Desktop 主界面，点击左上角「菜单」（`MenuButton`）展开下拉菜单。 2. 点击菜单中的任意不跳转页面的项（如「检查更新」），或关闭菜单。 3. 在菜单退场动画 `animate-float-out`（`--motion-instant`）尚未结束前，立即再次点击左上角「菜单」按钮。  （也可通过 Desktop E2E 冒烟用例 `session.settings_about_page` 稳定复现：`cindy-merge batch #213` `80756f74af21` 与 `batch #214` `192c39c93c00` 均在此处 100% 稳定复现；`#15600` 之前的 `b69f92886c98` 正常通过。）  ## 实际结果 / Actual result  触发按钮的 `pointerdown` 先将 `open` 切换为 `true`，但同一事件立刻又把 `open` 置回 `false`，菜单不展开。  ## 期望结果 / Expected result  在菜单退场动画期间点击触发按钮，应能正常重新打开下拉菜单，而不是吞掉本次点击。  ## 根因分析 / Root cause  1. `#15600` 将 `apps/desktop/src/renderer/components/ui/dropdown-menu.tsx` 中默认 `<DropdownMenu>`（未显式传 `modal`）改为向 Radix 传 `modal={false}`（走 `MenuRootContentNonModal`），并用自定义 `document` capture `pointerdown` 监听器模拟外部点击拦截。 2. 改动前（`modal={true}`，`MenuRootContentModal`）：菜单在 `Presence` 播放 `animate-float-out` 退场期间仍挂载，并通过 `hideOthers(content)` 保持外层元素不可交互，因此退场期间不会收到重开点击。 3. 改动后（`modal={false}`，`MenuRootContentNonModal`）：    - 菜单关闭后 `outsideGuard.open` 变为 `false`，自定义 `onDocumentPointerDown` 已移除；    - 但 `DropdownMenuPrimitive.Content` 在 `animate-float-out` 完成前仍挂载于 Radix `Presence` 中，其内部 Radix `DismissableLayer` 的 `ownerDocument.addEventListener('pointerdown', handlePointerDown)` **依然处于激活状态**；    - 此时点击 `<DropdownMenuTrigge
+- **Issue #16832** (2026-12-08): **[Bug] Removing a local project from sidebar leaves stale selection in New Chat project picker**
+  *Symptoms*: ### Summary After removing a local project from Cindy's sidebar, the New Chat composer still defaults to that removed project directory (along with its old alias icon and Git branch), even though the project no longer appears in the project picker dropdown.  ### Environment - OS: Windows 11 - Cindy Desktop  ### Steps to Reproduce 1. Add a local Git repository as a project in Cindy (e.g., `/path/to/my-project`) and optionally set a project alias. 2. Start a conversation under that project so the New Chat composer remembers it as the last selected working directory. 3. Remove the project from Cindy's sidebar (keep the local folder on disk). 4. Click "New Chat".  ### Actual Behavior - The project picker pill above the New Chat composer still displays the removed project name, its old alias icon, and its Git branch (`main`). - Opening the project picker dropdown does **not** list the removed project (consistent with `list_projects`). - Underneath, `project-directories.json` still retains an empty mapping (`"local:/path/to/my-project": []`) and `project-auto-icons.json` continues refreshing the removed directory. - If the user sends a message without noticing, a new session is created under the removed directory, refreshing its recency again.  ### Expected Behavior - When a project is removed from the sidebar, Cindy should check whether the New Chat composer's remembered default directory matches the removed project; if so, reset it to "No folder" (or another valid registered proj
 
-- **Issue #15765** (2026-12-05): **个人微信渠道：排在后面的消息 30 分钟后被静默标为过期，不回任何话**
-  *Symptoms*: **提交人**: CAN **客户端版本**: 0.1.160  ---  **现象**  - 用户在微信里连发两条（一个链接，紧跟一句“分析一下”）。第一条的任务卡住了（电脑睡眠、模型服务连不上）。第二条在 `wechat_inbox` 里排队，收到 30 分钟后被改成 `expired`／`TASK_EXPIRED`（`taskStore.ts` 的 `DEFAULT_TASK_TTL_MS = 30 * 60_000`，`wechatTx.ts` 的 `expirePendingTasks`）。 - 这一步不给微信回任何话，桌面端对应的任务里也看不到这条；同时还会释放这条消息暂存的附件（`releaseTerminalMediaRefs`），带图的话图也找不回来。第一条后来报错回来了，第二条用户以为发出去了，其实丢了。 - 另外，第一条报错的那条消息，`wechat_inbox.status` 也记成 `completed`（只有 `wechat_outbox.kind` 是 `error`），从状态上看不出没办成。  **希望**  1. 过期时至少给微信回一句“这条没来得及处理，请重发”，并在对应任务里留一条记录； 2. 或者同一个聊天里排队的消息不按收到时间过期，等前一条结束后再处理，或并进下一轮； 3. 要是保留 30 分钟过期，在设置或文档里写明。  **环境**：Cindy 0.1.155（对照 0.1.160 源码同样如此），macOS，Apple 芯片；个人微信渠道，伙伴用 Codex 引擎。  相关：#15756（同一场景下的「任务仍在处理中」刷屏） --- ## 提交时的任务环境  仅代表提交时快照,不一定是故障环境。OS 来自提交客户端本机,不含 SSH 远端主机;Harness / 模型来自当前任务。与运行环境无关的反馈可忽略本段。 **OS**: macOS arm64 (27.2.1 · Darwin 27.2.0) **Harness**: Claude Code **Model ID**: ` claude-opus-5-5 ` **界面语言**: zh-CN
+- **Issue #16755** (2026-12-09): **ACP 会话在 Auto-review 审批工具期间发送轮内插话（steer）触发 session/prompt (-32603) 失败**
+  *Symptoms*: **提交人**: realyuy **客户端版本**: 0.1.166  ---  ### 问题描述  在使用 ACP 插件引擎（`cindy-antigravity-acp` `0.7.21` / `agy`）且权限模式为 `auto`（Auto-review）的任务中，若 Agent 正在发起工具权限审批（特别是包含多个并行 MCP 工具调用时），用户在审批窗口内发送轮内插话（`delivery: "steer"`），会导致整轮回复直接以 `acp-request-failed` 报错中断（「回复未完成」），该条插话也未被写入底层会话。  ### 复现步骤  1. 使用 `cindy-antigravity-acp`（`agy`）引擎开启任务，权限模式保持 `auto`（Cindy Auto-review）。 2. 触发 Agent 在同一轮内发起需要权限审批的 MCP 工具调用（本次场景为同一规划步并发 2 个 MCP 工具调用）。 3. 在后台 Auto-review 正在审批第 1 个工具调用、尚未返回结果时（此时界面无可见确认弹窗），向运行中的任务发送一条轮内插话（`steer`）。  ### 实际结果  - 约 1–2 秒后，Auto-review 检测到用户指令变化并拒绝了第 1 个工具调用：   `Cindy Auto-review denied this tool call: User instructions changed; retry against the latest authorization.` - 紧接着（几毫秒内）底层引擎推进到第 2 个并行工具调用并被取消，同时 Cindy 向 ACP 发送插话 `session/prompt` 收到 JSON-RPC `-32603` 拒绝，任务本轮直接失败：   ```text   ACP session/prompt failed (-32603): Can't add this prompt to session <session-id>: the running prompt is waiting for a permission or question answer; answer it or send session/cancel, then send this prompt again   reason: acp-request-failed   ``` - 该条 `steer` 消息未落入底层 ACP 会话历史；用户后续作为普通新轮重发同一消息后，会话可正常 `resume` 恢复。  ### 预期结果  在 `auto` 权限模式下，后台 Auto-review 权限等待对用户不可见。用户在 ACP 任务中触发轮内插话（`steer`）时，Cindy 的 ACP 适配层应先等待/处理挂起的权限请求，或在必要时先发送 `session/cancel` 再重发该提示，或在收到 `-32603` 时降级为排队等待，而不是直接以 `acp-request-failed` 中断整轮并丢失该条插话。 --- ## 相关日志  提交客户端本机最近 2 小时的运行日志摘录，不代表已定位故障，也不包含 SSH 远端或手机日志。已按来源和字段白名单过滤并脱敏；不读取对话正文或原始请求响应。 ```text - 2026-12-08T09:41:16.612Z [ERROR] [main/serverApiClient] serverApiFetch.redacted_net
   **Post-Mortem & Fix Analysis**:
-  > 判断：排队消息现在可以在前一条任务仍运行时收敛为可见结果：微信收到重发提示，原桌面任务保留过期记录，过期消息不会启动模型轮次。当前核查基线 `main@5f20403151d73423a5fe50e3df17df10e50d71f8` 已包含这条实现；#713 既定的“未受理任务从接收起 30 分钟过期”语义不需要改成无限等待或合并消息。  行动：建议发布/版本负责人先生成并标识一个包含 [PR #15771](https://github.com/makecindy/cindy/pull/15771) 合并提交 `dfdcd6aa6768fa57e483d44864df92185c6c3e2f` 的构建，再由微信渠道开发/QA 在该构建完成一次原场景验收。当前可查的 [`v0.1.162-beta`](https://github.com/makecindy/cindy/releases/tag/v0.1.162-beta) 源码仍没有 `expired` 回执的上下文刷新和独立过期扫描；它相对该合并提交落后，不能作为修复已发布的依据。  通过条件：同一聊天中首条任务保持 accepted/running，第二条带图排队；将时钟推进到第二条 `received_at + 30 分钟`，触发出站扫描或重启恢复。第二条必须只产生一条带原接收时间和重发指引的微信回执、一条原桌面任务历史记录，不能调用模型；暂存媒体引用释放应视为既定行为，提示用户连同附件重发。重复扫描或重启不得重复建回执或历史，发送重试沿用同一 `clientId`；新联系人上下文可恢复投递，旧绑定不得补发。首条随后报错时，其 `outbox.kind=error` 回执仍须独立送达。同步核对中英文帮助文案说明期限从接收时间计算。  证据边界：当前源码可见 [`taskStore.ts`](https://github.com/makecindy/cindy/blob/5f20403151d73423a5fe50e3df17df10e50d71f8/apps/desktop/src/main/im/wechat/taskStore.ts) 会为 `expired` 待发项刷新上下文，`WechatIM` 有独立期限扫描，数据库回归覆盖出站循环与重启路径。PR 的验证使用真实 SQLite、生产收发循环和合
-  > 我来跟进排队消息过期后没有回执的问题。已经定位到标记 `TASK_EXPIRED` 和释放暂存附件的事务。我会用同一聊天的两条合成消息复验：第一条一直处理中，第二条带图等到过期，再核对微信侧能否收到一次对应的重发提示、桌面任务能否查到原因，以及重启后是否重复提示。第一条任务的错误回执会单独核对。
+  > 该问题已有对应修复 PR（#16924）合入主干，先代为关闭。如在最新版本中仍可复现，欢迎携带当前版本号和复现信息提交新的 Issue（可关联本单）。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -960,1313 +804,1019 @@ export async function checkHeaderIconStates(page, ui, { controls, header, widths
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d748e72c` (2026-12-06)
-**Commit Message**: fix(orca): 回复引用了协议里不存在的派发结果值时，收口当场纠正 (#10477)
+### Incident Patch 1: `d06c33c9` (2026-12-09)
+**Commit Message**: fix(mobile): 修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退 (#16996)
 
-* refactor(orca): keep only the dispatch claim judge and ledger
+* fix(mobile): 修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退
 
-The host chat-correction channel, its storage source, its renderers, the
-13+13 locale keys and the desktop preload/handoff plumbing are gone: a
-dispatch claim is now a pure judge plus a per-session ledger, with no
-message injection and no UI change.
+结合 TestFlight / Xcode Organizer 全量线上崩溃分析，修复两类剩余未解决的 iOS / watchOS 原生闪退：
 
-The prompt-side changes (do not claim a dispatch without a receipt,
-end-the-turn wording, merged multi-role closing rule) also live in
+1. SwiftUI Form 首次滚动越界闪退（UpdateCoalescingCollectionView / _validateScrollingTargetIndexPath:）：
+   - 更新 dependency-patches/@[REDACTED_EMAIL]，在 FormView.swift 引入 FormInitialScrollCoordinator，在 onDisappear 与目标变更时取消排队滚动，并在执行前校验可见性、非空 children 与当前目标，通过无动画 Transaction 执行 scrollTo。
+   - 在 UnifiedModelPickerView.ios.tsx 中对隐藏、搜索中、查询挂起及筛选重置后的 Form 抑制 initialScrollTargetId，并确保 railPosition 仅绑定当前已渲染的 source ID。
 
-Signed-off-by: Zhang Yunjin <[REDACTED_EMAIL]>
-#12418, so this PR no longer carries them.
+2. AVFAudio / AVAudioEngine Objective-C NSException 闪退（_AVAE_Check / installTapOnBus:）：
+   - 在 XdtAudioCapture.m 中为引擎启动、入队播放、播放进度读取、停止播放、提示音播放及停止路径补齐 @try/@catch (NSException *)，并校验 player/cuePlayer 仍附着于当前引擎且音频标记非空。
+   - 在 cindy-hold-to-talk 新增 CindyHoldToTalkObjCException 桥接类并启用 DEFINES_MODULE，HoldToTalkSpeech.swift 重启前先 stop、installTap 前先 removeTap，并将全部 AVAudioEngine 调用包入 ObjC 异常保护转为 Swift Error。
+   - 在 WatchVoiceAudioEngine.swift 中为排空与停播路径增加 engine.isRunning 与 attachedNodes 守卫，并监听 AVAudioEngineConfigurationChange 进行安全清理。
 
-* fix(orca): reclaim the dispatch claim ledger with the session and tighten the wake_kind pattern
+3. 回归测试与补丁说明：
+   - 补充 mobileNativeBoundaryContracts.test.ts、uni
 
-MagicLizi review 2026-12-06 (3x P1 + 2 observations):
-- P1 ledger wiring untested: add assertion tests through the production
-  createOrcaTeamService entry (success records, failure/throw records
-  nothing, cancel drops by the queued message id key).
-- P1 host-side ledger leak: the ledger was only reclaimed on the desktop
-  launcher; add forgetSessionMemoryState to the shared team service and
-  wire it on the host session-close path (main.ts session:closed) so the
-  Node host no longer accumulates entries.
-
-**File**: `apps/desktop/src/main/maker-ipc/__tests__/orcaDispatchClaims.test.ts` (added, +283/-0)
+**File**: `apps/mobile/modules/cindy-hold-to-talk/ios/CindyHoldToTalk.podspec` (modified, +5/-1)
 ```diff
-@@ -0,0 +1,283 @@
-+import { afterEach, describe, expect, it, vi } from 'vitest';
-+import {
-+  consumeDispatchClaimReminder,
-+  dispatchFactsForTurn,
-+  dropLeadDispatchFact,
-+  findUnbackedDispatchClaim,
-+  noteLeadDispatchFact,
-+  resetDispatchClaimState,
-+  sessionInstanceToken,
-+  type LeadDispatchFact,
-+} from '../orcaDispatchClaims';
+@@ -12,5 +12,9 @@ Pod::Spec.new do |s|
+   s.static_framework = true
+   s.dependency 'ExpoModulesCore'
+   s.frameworks = 'AVFAudio', 'CoreImage', 'Speech'
+-  s.source_files = '**/*.swift'
++  s.pod_target_xcconfig = {
++    'DEFINES_MODULE' => 'YES',
++    'SWIFT_COMPILATION_MODE' => 'wholemodule'
++  }
++  s.source_files = '**/*.{h,m,swift}'
+ end
+```
+
+**File**: `apps/mobile/modules/cindy-hold-to-talk/ios/CindyHoldToTalkObjCException.h` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++#import <Foundation/Foundation.h>
 +
-+function fact(overrides: Partial<LeadDispatchFact> = {}): LeadDispatchFact {
-+  return {
-+    workerId: 'worker-1',
-+    workerLabel: 'research',
-+    dispatchId: 'mq-1',
-+    turnGeneration: 0,
-+    delivery: 'queued',
-+    at: Date.now(),
-+    ...overrides,
-+  };
-+}
++NS_ASSUME_NONNULL_BEGIN
++@interface CindyHoldToTalkObjCException : NSObject
+++ (BOOL)tryExecute:(void (NS_NOESCAPE ^)(void))block
++             error:(NSError * _Nullable * _Nullable)error;
++@end
++NS_ASSUME_NONNULL_END
+```
+
+**File**: `apps/mobile/modules/cindy-hold-to-talk/ios/CindyHoldToTalkObjCException.m` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++#import "CindyHoldToTalkObjCException.h"
 +
-+afterEach(() => {
-+  resetDispatchClaimState();
-+});
++@implementation CindyHoldToTalkObjCException
 +
-+describe('host dispatch fact ledger', () => {
-+  it('keeps a rebuilt instance first dispatch when the turn counter restarts', () => {
-+    const oldSession = {};
-+    const newSession = {};
-+
-+    noteLeadDispatchFact(
-+      'lead-1',
-+      fact({
-+        dispatchId: 'mq-old',
-+        turnGeneration: 8,
-+        instanceToken: sessionInstanceToken(oldSession),
-+      }),
-+    );
-+    expect(dispatchFactsForTurn('lead-1', 8)).toHaveLength(1);
-+
-+    noteLeadDispatchFact(
-+      'lead-1',
-+      fact({
-+        dispatchId: 'mq-new',
-+        turnGeneration: 1,
-+        instanceToken: sessionInstanceToken(newSession),
-+      }),
-+    );
-+
-+    expect(dispatchFactsForTurn('lead-1', 1).map((entry) => entry.dispatchId)).toEqual(['mq-new']);
-+  });
-+
-+  it('keeps the current ledger when a late fact from an older turn lands', () => {
-+    noteLeadDispatchFact('lead-1', fact({ dispatchId: 'mq-1', turnGeneration: 4 }));
-+    // 投递落地晚于所属轮次收口：迟到的旧凭据不改账本轮次，也不抹掉现有凭据。
-+    noteLeadDispatchFact('lead-1', fact({ dispatchId: 'mq-2', turnGeneration: 2 }));
-+
-+    expect(dispatchFactsForTurn('lead-1', 4).map((entry) => entry.dispatchId)).toEqual([
-+      'mq-1',
-+      'mq-2',
-+    ]);
-+  });
-+
-+  it('drops a dispatch fact when the dispatch is withdrawn', () => {
-+    noteLeadDispatchFact('lead-1', fact({ dispatchId: 'mq-1' }));
-+    noteLeadDispatchFact('lead-1', fact({ dispatchId: 'mq-2' }));
-+
-+    dropLeadDispatchFact('lead-1', 'mq-1');
-+
-+    expect(dispatchFactsForTurn('lead-1', 0).map((entry) => entry.dispatchId)).toEqual(['mq-2']);
-+  });
-+
-+  it('forgets facts older than the retention window', () => {
-+    noteLeadDispatchFact('lead-1', fact({ dispatchId: 'mq-old', at: Date.now() - 25 * 60 * 60 * 1000 }));
-+    noteLeadDispatchFact('lead-1', fact({ dispatchId: 'mq-new' }));
-+
-+    expect(dispatchFactsForTurn('lead-1', 0).map((entry) => entry.dispatchId)).toEqual(['mq-new']);
-+  });
-+
-+  it('misses an ASCII-paren receipt on purpose — pinned as a known gap, not a bug', () => {
-+    // 中文叙述用全角括号（上面的用例）；ASCII `(` 紧跟 wake_kind 前面会被当作代码语境放行。
-+    // 这是已知取舍：宁可放行不可误标（维护者口径：查不到就纠是红线）。
-+    expect(findUnbackedDispatchClaim('(wake_kind=dispatched) 纯 ASCII 括号')).toBeNull();
-+  });
-+
-+  it('caps the ledger at MAX_FACTS by evicting the oldest', () => {
-+    for (let i = 0; i < 205; i += 1) {
-+      noteLeadDispatchFact('lead-cap', fact({ dispatchId: `mq-${String(i).padStart(4, '0')}` }));
+++ (BOOL)tryExecute:(void (NS_NOESCAPE ^)(void))block
++             error:(NSError * _Nullable * _Nullable)error {
++  @try {
++    block();
++    return YES;
++  } @catch (NSException *exception) {
++    if (error != NULL) {
++      NSString *reason = exception.reason.length > 0 ? exception.reason : exception.name;
++      *error = [NSError errorWithDomain:@"CindyHoldToTalkObjCException"
++                                   code:1
++                               userInfo:@{
++                                 NSLocalizedDescriptionKey: reason ?: @"Objective-C exception."
++                               }];
 +    }
-+    const facts = dispatchFactsForTurn('lead-cap', 0);
-+    expect(facts.length).toBeLessThanOrEqual(200);
-+    expect(facts.some((entry) => entry.dispatchId === 'mq-0000')).toBe(false);
-+    expect(facts.some((entry) => entry.dispatchId === 'mq-0204')).toBe(true);
-+  });
++    return NO;
++  }
++}
 +
-+  it('resets one lead without touching another', () => {
-+    noteLeadDispatchFact('lead-1', fact());
-+    noteLeadDispatchFact('lead-2', fact());
-+
-+    resetDispatchClaimState('lead-1');
-+
-+    expect(dispatchFactsForTurn('lead-1', 0)).toEqual([]);
-+    expect(dispatchFactsForTurn('lead-2', 0)).toHaveLength(1);
-+  });
-+});
-+
-+describe('unbacked dispatch claim detection', () => {
-+  it('flags a wake_kind the protocol never issues', () => {
-+    expect(findUnbackedDispatchClaim('已派修（wake_kind=dispatched），等它交回。')).toEqual({
-+      kind: 'wake-kind',
-+      token: 'dispatched',
-+      label: 'wake_kind',
-+    });
-+  });
-+
-+  it('flags a protocol-external value in a later reference', () => {
-+    // 只看第一处会漏检：第一处合法就放行，后面的假值再也没人看。
-+    expect(
-+      findUnbackedDispatchClaim('A: wake_kind=queued；B: wake_kind=dispatched'),
-+    ).toMatchObject({ kind: 'wake-kind', token: 'dispatched' });
-+  });
-+
-+  it('reads the whole value before checking it', () => {
-+    // 值要读到分隔符为止：`queued_v2` 不是闭集里的值，不能被截成 `queued` 而放行。
-+    expect(findUnbackedDispatchClaim('已派（wake_kind=queued_v2），在跑。')).toMatchObject({
-+      kind: 'wake-kind',
-+      token: 'queued_v2',
-+    });
-+  });
-+
-+  it('flags a fabricated wake_kind even when the host dispatched in this session', () => {
-+    noteLeadDispatchFact('lead-1', fact());
-+
-+    expect(findUnbackedDispatchClaim('派了（wake_kind=dispatched），在跑。')).toMatchObject({
-+      kind: 'wake-kind',
-+      token: 'dispatched',
-+    });
-+  });
-+
-+  it('accepts every wake_kind value the protocol can return', () => {
-+    // provisioning = send_to_session 的 worktree 后台准备；accepted = 共享任务投递被接受。
-+    for 
++@end
 ```
 
-**File**: `apps/desktop/src/main/maker-ipc/__tests__/orcaTeamService.test.ts` (modified, +164/-1)
+**File**: `apps/mobile/modules/cindy-hold-to-talk/ios/HoldToTalkSpeech.swift` (modified, +43/-11)
 ```diff
-@@ -1,10 +1,11 @@
- import { createOrcaTeamEnd } from '../orcaTeamEnd.js';
- import { admitTaskAction, captureTaskActionGuard } from '../taskActionAuthorization.js';
--import { describe, expect, it, vi } from 'vitest';
-+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
- import {readFileSync} from 'node:fs';
- import ts from 'typescript';
- import { CONTINUE_AFTER_APP_EXIT_PROMPT } from '@cindy/maker-shared/synthetic-trigger';
- import { AcceptedCallbackDispatchCancelled, runAcceptedCallback } from '../acceptedCallbackRunner';
-+import { dispatchFactsForTurn, resetDispatchClaimState } from '../orcaDispatchClaims';
- import { AgentInputCoordinator } from '../agent-input-coordinator.js';
- import { createOrcaInterAgentDispatcher } from '../orcaInterAgentDispatcher.js';
- 
-@@ -458,6 +459,7 @@ describe('OrcaTeamService updateWorker', () => {
- 
- });
- 
-+
- function createDeps(overrides: Partial<OrcaTeamServiceDeps> = {}) {
-   const calls: string[] = [];
-   let workers = [createWorker()];
-@@ -492,6 +494,7 @@ function createDeps(overrides: Partial<OrcaTeamServiceDeps> = {}) {
-     listWorkersByLead: vi.fn(async (leadSessionId: string) =>
-       workers.filter((worker) => worker.leadSessionId === leadSessionId),
-     ),
-+
-     getLiveSession: vi.fn(() => null),
-     resumeWorkerSession: vi.fn(async () => {}),
-     updateWorkerStatus: vi.fn(async (workerId, status) => {
-@@ -4996,3 +4999,163 @@ describe('Orca delivery scope', () => {
-     expect(evaluate({ row: null })).toBe('task-gone');
-   });
- });
-+
-+describe('dispatch claim ledger wiring through the production entry', () => {
-+  // P1（2026-12-06 评审）：记账/扣账此前只有实现没有断言。用例全部从生产入口
-+  // createOrcaTeamService 走，锁住「成功才记账、失败不记、取消/合并按同键扣」的契约。
-+  // 账本是模块级全局，本文件前面几百个用例也往 lead-1 记过账，每个用例前先清场。
-+  beforeEach(() => {
-+    resetDispatchClaimState();
-+  });
-+  afterEach(() => {
-+    resetDispatchClaimState();
-+  });
-+
-+  function queuedEntry(clientId: string): AgentInputQueuedMessage {
-+    const text = `text-${clientId}`;
-+    return {
-+      clientId,
-+      text,
-+      persistedContent: text,
-+      model: 'gpt-5.4',
-+      effort: 'medium',
-+      permissionMode: 'bypassPermissions',
-+      workingDir: '/repo',
-+      chatMessage: {
-+        clientId,
-+        role: 'user',
-+        content: text,
-+        createdAt: '2026-07-21T00:00:00.000Z',
-+      },
-+      createOpts: {
-+        agentKind: 'codex',
-+        workingDir: '/repo',
-+        model: 'gpt-5.4',
-+      },
-+      origin: { kind: 'orca', senderLabel: 'Lead', displayText: text },
-+    };
-+  }
-+
-+  function queueSnapshot(...clientIds: string[]) {
-+    return {
-+      pendingQueue: clientIds.map((id) => queuedEntry(id)),
-+      steeringClientIds: [],
-+      consumingClientIds: [],
-+      isWorking: false,
-+      willQueue: clientIds.length > 0,
-+      queuePaused: false,
-+    };
-+  }
-+
-+  it('records a claim fact only after a successful dispatch', async () => {
-+    const { service } = createDeps();
-+    await service.sendToWorker({
-+      callerLeadSessionId: 'lead-1', targetSessionId: 'worker-1', message: '继续',
-+    });
-+    expect(dispatchFactsForTurn('lead-1', 0)).toEqual([
-+      expect.objectContaining({
-+        dispatchId: 'client-1',
-+        workerId: 'worker-1',
-+        workerLabel: 'research',
-+        delivery: 'direct',
-+      }),
-+    ]);
-+  });
-+
-+  it('records nothing when the vendor dispatch reports failure', async () => {
-+    const { service } = createDeps({
-+      dispatchWorkerMessage: vi.fn(async (params): Promise<DispatchWorkerMessageResult> => ({
-+        ok: false,
-+        dispatchOutcome: {
-+          kind: 'host-send',
-+          accepted: false,
-+          code: 'DELIVERY_UNKNOWN',
-+          message: 'delivery unknown',
-+          source: params.dispatchMeta.source,
-+          context: params.dispatchMeta.context,
-+        },
-+      })),
-+    });
-+    await expect(service.sendToWorker({
-+      callerLeadSessionId: 'lead-1', targetSessionId: 'worker-1', message: '继续',
-+    })).resolves.toMatchObject({ ok: false });
-+    expect(dispatchFactsForTurn('lead-1', 0)).toEqual([]);
-+  });
-+
-+  it('records nothing when the vendor dispatch throws', async () => {
-+    const { service } = createDeps({
-+      dispatchWorkerMessage: vi.fn(async () => {
-+        throw new Error('vendor socket reset');
-+      }),
-+    });
-+    // 生产入口把 vendor 抛错归一成 ok:false（AGENT_NOT_READY），两形态都不得记账。
-+    await expect(service.sendToWorker({
-+      callerLeadSessionId: 'lead-1', targetSessionId: 'worker-1', message: '继续',
-+    })).resolves.toMatchObject({ ok: false });
-+    expect(dispatchFactsForTurn('lead-1', 0)).toEqual([]);
-+  });
-+
-+  it('drops the queued fact on cancel using the shared dispatch-id/queued-message-id key', async () => {
-+    const { deps, service } = createDeps({
-+      getSessionQueueSnapshot: vi.fn(async () => queueSnapshot('qm-1', 'qm-2')),
-+      dispatchWorkerMessage: vi.fn(async (params): Promise<DispatchWorkerMessageResult> => {
-+        await params.onAccepted?.();
-+        retur
-```
-
-**File**: `apps/desktop/src/main/maker-ipc/orcaDispatchClaims.ts` (added, +256/-0)
-```diff
-@@ -0,0 +1,256 @@
-+/**
-+ * 宿主侧的派发凭据账，以及「引用了协议里根本不存在的派发结果值」的核对。
-+ *
-+ * 派发由宿主自己记账：send_to_worker 被接受的那一刻就写下凭据，只来自真实动作。
-+ *
-+ * 核对只判闭集：`wake_kind=<值>` 的值不在协议定义的集合里，就不可能是任何一次派发的
-+ * 结果，这与账本里存了多少条、会话是否重启过都无关。
-+ *
-+ * 编号一律不核对。账本只在内存里、有保留期与条数上限：重启之后或过了保留期，一条真实
-+ * 编号与编造的编号在账本里看起来完全一样。查不到不等于编造，所以缺席一律放行——
-+ * 这条规则是维护者 2026-11-26 在 PR #10477 上明确要求的，别再改回「查不到就纠」。
-+ */
-+
-+/** 投递方式：direct = 本轮直接唤醒/立即执行，queued = 进队列等 Worker 自己取。 */
-+export type OrcaDispatchDelivery = 'direct' | 'queued';
-+
-+/** 宿主自己的一个派发凭据：只由真实派发写下，不来自模型输出。 */
-+export interface LeadDispatchFact {
-+  workerId: string;
-+  workerLabel: string;
-+  dispatchId: string;
-+  turnGeneration: number;
-+  delivery: OrcaDispatchDelivery;
-+  queuedMessageId?: string;
-+  at: number;
-+  /**
-+   * 写下这条凭据的会话实例。投递落地可能晚于换实例，只靠轮次分不开「新实例第 1 轮」
-+   * 与「旧实例迟到的第 1 轮」，所以凭据自带实例身份。
-+   */
-+  instanceToken?: number;
-+}
-+
-+const instanceTokens = new WeakMap<object, number>();
-+let nextInstanceToken = 1;
-+
-+/** 会话实例的稳定标记：同一个运行时对象始终得到同一个号。 */
-+export function sessionInstanceToken(session: object): number {
-+  let token = instanceTokens.get(session);
-+  if (token === undefined) {
-+    token = nextInstanceToken++;
-+    instanceTokens.set(session, token);
-+  }
-+  return token;
-+}
-+
-+interface LeadLedger {
-+  /** 最近一次收口看到的轮次；变小说明换了会话实例，账本整体作废。 */
-+  turnGeneration: number;
-+  facts: LeadDispatchFact[];
-+  /** 已经就哪一轮的不实凭据提醒过。同一轮只提醒一次，避免空转。 */
-+  remindedGeneration: number | null;
-+  /**
-+   * 已经提醒过的凭据身份（`kind:token`）及时间。纠正会开启新一轮、轮次号前进，
-+   * 只按轮次去重会让同一条假凭据在每一轮被重新提醒一次。
-+   */
-+  remindedClaims: Map<string, number>;
-+  /** 账本属于哪个会话实例。换实例后旧账整体作废，新实例从第一条凭据重新记。 */
-+  instanceToken?: number;
-+}
-+
-+const ledgers = new Map<string, LeadLedger>();
-+/** 派发凭据只在本轮有用，留一天足够覆盖跨重启的收口。 */
-+const FACT_RETENTION_MS = 24 * 60 * 60 * 1000;
-+/** 同一条不实凭据的重复提醒窗口：纠正会让轮次号前进，只按轮次去重挡不住复述。 */
-+const CLAIM_REMINDER_RETENTION_MS = 30 * 60 * 1000;
-+const MAX_FACTS = 200;
-+
-+function ledgerFor(leadSessionId: string): LeadLedger {
-+  let ledger = ledgers.get(leadSessionId);
-+  if (!ledger) {
-+    ledger = {
-+      turnGeneration: 0,
-+      facts: [],
-+      remindedGeneration: null,
-+      remindedClaims: new Map(),
-+    };
-+    ledgers.set(leadSessionId, ledger);
-+  }
-+  return ledger;
-+}
-+
-+/** 轮次回退 = 换了会话实例，旧账本不能继续用（否则上一实例的提醒状态会压住新实例）。 */
-+function observeGeneration(ledger: LeadLedger, turnGeneration: number): void {
-+  if (turnGeneration >= ledger.turnGeneration) {
-+    ledger.turnGeneration = turnGeneration;
-+    return;
-+  }
-+  ledgersReset(ledger);
-+  ledger.turnGeneration = turnGeneration;
-+}
-+
-+function ledgersReset(ledger: LeadLedger): void {
-+  ledger.facts = [];
-+  ledger.remindedGeneration = null;
-+  // remindedClaims 不清：它的去重对象是「同一条假凭据」本身，跨轮次、跨实例重建
-+  // 都成立；30 分钟 TTL 自己会过期。清掉它，纠正循环就会在换实例后从头再来。
-+  ledger.instanceToken = undefined;
-+}
-+
-+/** 记一条宿主派发凭据。 */
-+export function noteLeadDispatchFact(leadSessionId: string, fact: LeadDispatchFact): void {
-+  const ledger = ledgerFor(leadSessionId);
-+  if (
-+    fact.instanceToken !== undefined &&
-+    ledger.instanceToken !== undefined &&
-+    fact.instanceToken !== ledger.instanceToken
-+  ) {
-+    // 换了会话实例：旧账本作废，并把轮次降到新实例这一轮，
-+    // 否则随后的收口按「轮次回退」再清一次，会把这条新凭据一起抹掉。
-+    ledgersReset(ledger);
-+    ledger.turnGeneration = fact.turnGeneration;
-+  }
-+  if (fact.instanceToken !== undefined) ledger.instanceToken = fact.instanceToken;
-+  ledger.facts.push(fact);
-+  // 写入时顺手按保留期回收：账本在收口前没有读取方，靠读方清理等于不清理。
-+  const cutoff = Date.now() - FACT_RETENTION_MS;
-+  ledger.facts = ledger.facts.filter((entry) => entry.at >= cutoff);
-+  if (ledger.facts.length > MAX_FACTS) ledger.facts.splice(0, ledger.facts.length - MAX_FACTS);
-+  // 凭据不参与轮次观察：投递落地可能晚于它所属的轮次收口，迟到的旧凭据既不能抹掉
-+  // 当前账本，也不能替已经提醒过的那一轮作废记录。
-+}
-+
-+/** 派发被撤回（恢复草稿）时扣掉凭据：它没真正交到 Worker 手上。 */
-+export function dropLeadDispatchFact(leadSessionId: string, dispatchId: string): void {
-+  const ledger = ledgers.get(leadSessionId);
-+  if (!ledger) return;
-+  ledger.facts = ledger.facts.filter((fact) => fact.dispatchId !== dispatchId);
-+}
-+
-+/** 账本里的全部派发凭据。窗口不是墙钟也不是单轮：判断「派过没有」要看整本账。 */
-+export function dispatchFactsForTurn(
-+  leadSessionId: string,
-+  turnGeneration: number,
-+): LeadDispatchFact[] {
-+  const ledger = ledgerFor(leadSessionId);
-+  observeGeneration(ledger, turnGeneration);
-+  const cutoff = Date.now() - FACT_RETENTION_MS;
-+  ledger.facts = ledger.facts.filter((fact) => fact.at >= cutoff);
-+  return [...ledger.facts];
-+}
-+
-+/**
-+ * 会话终结：销毁该 lead 的整本账（已记账凭据 + 提醒去重）。挂在共用服务生命周期上，
-+ * Desktop（register.ts 的 finalizeClosedSession）与 Host（maker 的 session:closed）走同一条路。
-+ */
-+export function forgetLeadDispatchLedger(leadSessionId: string): void {
-+  ledgers.delete(leadSessionId);
-+}
-+
-+/** 回复里引用了一个协议里不可能出现的派发结果值。 */
-+export interface UnbackedDispatchClaim {
-+  kind: 'wake-kind';
-+  /** 回复里出现的那个值。 */
-+  token: string;
-+  /** 回复里使用的标签，用于回话时指出是哪一处。 */
-+  label: string;
-+}
-+
-+/**
-+ * 派发结果值的引用形状：`wake_kind=<值>`。
-+ *
-+ * 值读到分隔符为止（字母、数字、下划线、连字符），所以 `queued_v2` 整段读完，
-+ * 不会被截成合法的 `queued` 而漏检。先断言值真正结束（后随非标识符字符）再查边界：贪婪捕获无法回溯，
-+ * 边界判定不会打在值中间（否则 
-```
-
-**File**: `apps/desktop/src/main/maker-ipc/orcaTeamService.ts` (modified, +39/-0)
-```diff
-@@ -10,6 +10,12 @@ import type {
-   CollabDispatchSuccessOutcome,
- } from './collabSendOutcome.js';
- import { AcceptedCallbackDispatchCancelled } from './acceptedCallbackRunner.js';
-+import {
-+  dropLeadDispatchFact,
-+  forgetLeadDispatchLedger,
-+  noteLeadDispatchFact,
-+  sessionInstanceToken,
-+} from './orcaDispatchClaims.js';
- import { rebuildQueuedOrcaLeadMessage } from './orcaInterAgentDispatcher.js';
- import { isOrcaCollaborationMessage } from './orcaQueueNote.js';
- import {
-@@ -684,6 +690,12 @@ export interface OrcaTeamService {
-   }): Promise<{ ok: true; released: true } | WorkerQueuedMessageFailure>;
-   captureWorkerText(sessionId: string, text: string, opts?: { isFinal?: boolean }): void;
-   clearAutoBridgeState(sessionId: string): void;
-+  /**
-+   * 会话终结时丢掉它名下的内存账（派发凭据 + 提醒去重）。两端（Desktop/Host）的
-+   * 会话关闭都从这里收口：账由本服务写下，回收就挂在本服务上，而不是某个宿主
-+   * 启动器自己的关闭路径——否则换个宿主，账本就永久留在进程内存里。
-+   */
-+  forgetSessionMemoryState(sessionId: string): void;
-   /**
-    * The receipt says how an accepted report was taken: delivered to the Lead now (direct send or
-    * same-turn steer) or waiting in the Lead's queue under `queuedMessageId`. It only feeds
-@@ -1503,6 +1515,9 @@ export function createOrcaTeamService(deps: OrcaTeamServiceDeps): OrcaTeamServic
-       };
- 
-       const wasLiveBeforeDispatch = deps.getLiveSession(target.sessionId) !== null;
-+      // 轮次在**请求时**取：排队投递可能晚于本轮收口才落地，落地时才读会把它记到下一轮头上。
-+      const leadRuntime = deps.getLiveSession(link.leadSessionId);
-+      const dispatchTurnGeneration = leadRuntime?.getTurnGeneration?.() ?? 0;
-       let result: DispatchWorkerMessageResult;
-       try {
-         await params.assertCurrent?.();
-@@ -1572,6 +1587,19 @@ export function createOrcaTeamService(deps: OrcaTeamServiceDeps): OrcaTeamServic
-         }
-         return { result, wasLiveBeforeDispatch };
-       }
-+      // 派发凭据只认宿主这次成功落地的投递，供 Lead 收口时的主张对账使用。
-+      const workerLabel = target.label ?? target.role ?? target.id;
-+      const delivery = result.mode === 'queued' ? 'queued' : 'direct';
-+      noteLeadDispatchFact(link.leadSessionId, {
-+        dispatchId: result.clientId,
-+        turnGeneration: dispatchTurnGeneration,
-+        workerId: target.id,
-+        workerLabel,
-+        delivery,
-+        ...(delivery === 'queued' ? { queuedMessageId: result.clientId } : {}),
-+        ...(leadRuntime ? { instanceToken: sessionInstanceToken(leadRuntime) } : {}),
-+        at: Date.now(),
-+      });
-       if (result.mode === 'dispatched') {
-         // The dependency result is the direct vendor-dispatch settlement. Keep this idempotent
-         // fallback even though the dispatcher also reports commit through the callback.
-@@ -2258,6 +2286,7 @@ export function createOrcaTeamService(deps: OrcaTeamServiceDeps): OrcaTeamServic
-             },
-     });
-     if (!controlled.ok) return mapWorkerQueueControlFailure(controlled);
-+    dropLeadDispatchFact(params.callerLeadSessionId, params.queuedMessageId);
-     deps.log.info('orca lead cancelled queued worker message', {
-       workerId: found.worker.id,
-       workerSessionId: found.worker.sessionId,
-@@ -2367,6 +2396,12 @@ export function createOrcaTeamService(deps: OrcaTeamServiceDeps): OrcaTeamServic
-         messages,
-       };
+@@ -302,6 +302,7 @@ final class HoldToTalkMicrophone: HoldToTalkAudioSource, @unchecked Sendable {
+       guard await AVAudioApplication.requestRecordPermission() else { throw HoldToTalkFailure.microphoneDenied }
+     default: break
      }
-+    // 合并没有把这几条消息投递出去：它们作为独立凭据已经不成立，留着只会让账本比
-+    // 真实派发多，核对随之偏放行。合并后的那条代表全部（survivor=targets[0]），
-+    // 所以只扣被并掉的其余几条。
-+    for (const id of params.queuedMessageIds.slice(1)) {
-+      dropLeadDispatchFact(params.callerLeadSessionId, id);
++    stop()
+     let session = AVAudioSession.sharedInstance()
+     let saved = (category: session.category, mode: session.mode, options: session.categoryOptions)
+     do {
+@@ -313,22 +314,51 @@ final class HoldToTalkMicrophone: HoldToTalkAudioSource, @unchecked Sendable {
+       throw HoldToTalkFailure.microphoneUnavailable
+     }
+     let engine = AVAudioEngine()
+-    let input = engine.inputNode
+-    let hardware = input.outputFormat(forBus: 0)
+-    guard hardware.sampleRate > 0, hardware.channelCount > 0,
++    var inputNode: AVAudioInputNode?
++    var hardwareFormat: AVAudioFormat?
++    do {
++      try CindyHoldToTalkObjCException.tryExecute {
++        let node = engine.inputNode
++        inputNode = node
++        hardwareFormat = node.outputFormat(forBus: 0)
++      }
++    } catch {
++      Self.log.error("microphone input unavailable: \(error.localizedDescription, privacy: .public)")
++      deactivate(saved)
++      throw HoldToTalkFailure.microphoneUnavailable
 +    }
-     deps.log.info('orca lead merged queued worker messages', {
-       workerId: found.worker.id,
-       workerSessionId: found.worker.sessionId,
-@@ -2490,6 +2525,9 @@ export function createOrcaTeamService(deps: OrcaTeamServiceDeps): OrcaTeamServic
-     clearAutoBridgeState(sessionId) {
-       clearRuntimeState(sessionId);
-     },
-+    forgetSessionMemoryState(sessionId) {
-+      forgetLeadDispatchLedger(sessionId);
-+    },
-     captureLocalWorkerReport(sessionId) {
-       const state = autoBridge.get(sessionId);
-       // Direct user turns have no Lead obligation. In particular, a late callback must
-@@ -2572,6 +2610,7 @@ export function createOrcaTeamService(deps: OrcaTeamServiceDeps): OrcaTeamServic
-     },
-     captureWorkerTerminalTurn,
-     noteWorkerProductTerminal,
++    guard let input = inputNode,
++          let hardware = hardwareFormat,
++          hardware.sampleRate > 0, hardware.channelCount > 0,
+           let converter = HoldToTalkAudioConverter(from: hardware, to: format.format) else {
+       deactivate(saved)
+       throw HoldToTalkFailure.microphoneUnavailable
+     }
+     let (stream, continuation) = AsyncStream.makeStream(of: HoldToTalkAudioChunk.self)
+-    input.installTap(onBus: 0, bufferSize: Self.tapFrames, format: hardware) { buffer, _ in
+-      if let chunk = converter.convert(buffer) { continuation.yield(chunk) }
+-    }
+-    engine.prepare()
+     do {
+-      try engine.start()
++      try CindyHoldToTalkObjCException.tryExecute {
++        input.removeTap(onBus: 0)
++        input.installTap(onBus: 0, bufferSize: Self.tapFrames, format: hardware) { buffer, _ in
++          if let chunk = converter.convert(buffer) { continuation.yield(chunk) }
++        }
++        engine.prepare()
++      }
++      var startError: Error?
++      try CindyHoldToTalkObjCException.tryExecute {
++        do {
++          try engine.start()
++        } catch {
++          startError = error
++        }
++      }
++      if let startError {
++        throw startError
++      }
+     } catch {
+-      input.removeTap(onBus: 0)
++      try? CindyHoldToTalkObjCException.tryExecute {
++        input.removeTap(onBus: 0)
++        engine.stop()
++      }
+       deactivate(saved)
+       Self.log.error("microphone failed to start: \(error.localizedDescription, privacy: .public)")
+       throw HoldToTalkFailure.microphoneUnavailable
+@@ -351,8 +381,10 @@ final class HoldToTalkMicrophone: HoldToTalkAudioSource, @unchecked Sendable {
+       return (self.engine, self.continuation, self.previous)
+     }
+     guard let engine else { return }
+-    engine.inputNode.removeTap(onBus: 0)
+-    engine.stop()
++    try? CindyHoldToTalkObjCException.tryExecute {
++      engine.inputNode.removeTap(onBus: 0)
++      engine.stop()
++    }
+     continuation?.finish()
+     if let saved { deactivate(saved) }
+   }
+```
+
+**File**: `apps/mobile/modules/xdt-mobile-realtime-audio/ios/XdtAudioCapture.m` (modified, +168/-116)
+```diff
+@@ -75,6 +75,15 @@ static void MixCueTone(float *out, NSUInteger totalFrames, double sampleRate,
+   }
+ }
+ 
++static NSError *AudioCaptureExceptionError(NSException *exception) {
++  NSString *reason = exception.reason.length > 0 ? exception.reason : exception.name;
++  return [NSError errorWithDomain:@"XdtAudioCapture"
++                             code:4
++                         userInfo:@{
++                           NSLocalizedDescriptionKey: reason ?: @"AVAudioEngine exception."
++                         }];
++}
 +
-     async handleWorkerTurnStarted(sessionId) {
-       const link = await deps.getWorkerLinkBySessionId(sessionId);
-       if (!link) return;
+ @implementation XdtAudioCapture {
+   AudioRing *_ring;
+   AVAudioSinkNode *_sink;
+@@ -176,80 +185,80 @@ - (BOOL)startEngineWithSampleRate:(double)sampleRate
+                playbackSampleRate:(double)playbackSampleRate
+                             error:(NSError **)error {
+   [self stop];
+-  // A graph whose input unit survived session deactivation can accept start()
+-  // yet deliver no frames after a route/configuration change. Create it only
+-  // after the caller has activated the current session.
+-  _engine = [AVAudioEngine new];
+-  AVAudioInputNode *input = _engine.inputNode;
+-  _voiceProcessingActive = NO;
+-  if (enableVoiceProcessing) {
+-    NSError *vpError = nil;
+-    if ([input setVoiceProcessingEnabled:YES error:&vpError]) {
+-      _voiceProcessingActive = YES;
++  @try {
++    _engine = [AVAudioEngine new];
++    AVAudioInputNode *input = _engine.inputNode;
++    _voiceProcessingActive = NO;
++    if (enableVoiceProcessing) {
++      NSError *vpError = nil;
++      if ([input setVoiceProcessingEnabled:YES error:&vpError]) {
++        _voiceProcessingActive = YES;
++      }
+     }
+-  }
+-  AVAudioFormat *format = [input outputFormatForBus:0];
+-  if (format.commonFormat != AVAudioPCMFormatFloat32 || format.sampleRate <= 0 || format.channelCount == 0 ||
+-      !isfinite(sampleRate) || sampleRate < 8000 || sampleRate > 192000) {
+-    if (error) *error = [NSError errorWithDomain:@"XdtAudioCapture" code:1
+-      userInfo:@{NSLocalizedDescriptionKey: @"Microphone did not provide a supported PCM format."}];
+-    [self stop];
+-    return NO;
+-  }
+-  atomic_store(&_ring->written, 0);
+-  atomic_store(&_ring->read, 0);
+-  atomic_store(&_ring->overflow, false);
+-  _inputSampleRate = format.sampleRate;
+-  _targetRate = sampleRate;
+-  _playbackRate = (isfinite(playbackSampleRate) && playbackSampleRate >= 8000 && playbackSampleRate <= 48000)
+-    ? playbackSampleRate : 24000.0;
+-  _sourceFrames = _outputFrames = 0;
+-  _chunkIndex = 0;
+-  _pending = [NSMutableData new];
+-  _hostAnchor = mach_absolute_time();
+-  _wallAnchor = NSDate.date.timeIntervalSince1970 * 1000;
+-  _captureMuted = NO;
+-  _activePlaybackItemId = nil;
+-  _activePlaybackStartMs = 0;
+-  _activePlaybackQueuedMs = 0;
+-  _lastLevelEmitMs = 0;
+-  _playbackGeneration++;
++    AVAudioFormat *format = [input outputFormatForBus:0];
++    if (format.commonFormat != AVAudioPCMFormatFloat32 || format.sampleRate <= 0 || format.channelCount == 0 ||
++        !isfinite(sampleRate) || sampleRate < 8000 || sampleRate > 192000) {
++      if (error) *error = [NSError errorWithDomain:@"XdtAudioCapture" code:1
++        userInfo:@{NSLocalizedDescriptionKey: @"Microphone did not provide a supported PCM format."}];
++      [self stop];
++      return NO;
++    }
++    atomic_store(&_ring->written, 0);
++    atomic_store(&_ring->read, 0);
++    atomic_store(&_ring->overflow, false);
++    _inputSampleRate = format.sampleRate;
++    _targetRate = sampleRate;
++    _playbackRate = (isfinite(playbackSampleRate) && playbackSampleRate >= 8000 && playbackSampleRate <= 48000)
++      ? playbackSampleRate : 24000.0;
++    _sourceFrames = _outputFrames = 0;
++    _chunkIndex = 0;
++    _pending = [NSMutableData new];
++    _hostAnchor = mach_absolute_time();
++    _wallAnchor = NSDate.date.timeIntervalSince1970 * 1000;
++    _captureMuted = NO;
++    _activePlaybackItemId = nil;
++    _activePlaybackStartMs = 0;
++    _activePlaybackQueuedMs = 0;
++    _lastLevelEmitMs = 0;
++    _playbackGeneration++;
+ 
+-  AudioRing *ring = _ring;
+-  // No ObjC/Swift calls, allocation, dispatch or locks in this receiver.
+-  _sink = [[AVAudioSinkNode alloc] initWithReceiverBlock:^OSStatus(
+-    const AudioTimeStamp *time, AVAudioFrameCount frames, const AudioBufferList *data) {
+-      return Capture(ring, time, frames, data);
+-  }];
+-  [_engine attachNode:_sink];
+-  [_engine connect:input to:_sink format:format];
++    AudioRing *ring = _ring;
++    _sink = [[AVAudioSinkNode alloc] initWithReceiverBlock:^OSStatus(
++      const AudioTimeStamp *time, AVAudioFrameCount frames, const AudioBufferList *data) {
++        return Capture(ring, time, frames, data);
++    }];
++    [_engine attachNode:_sink];
++    [_engine connect:input to:_sink format:format];
+ 
+-  if (fullDuplex) {
+-    // Attach full-duplex streaming speech & cue players on the SAME AVAudioEngine
+-    // so hardware VoiceProcessingIO (when active) receives the exact downlink echo reference.
+-    _playbackFormat = [[AVAudioFormat alloc] initWithCommonFormat:AVAud
 ```
 
-**File**: `apps/desktop/src/main/maker-ipc/register.ts` (modified, +3/-0)
+**File**: `apps/mobile/modules/xdt-mobile-realtime-audio/ios/XdtMobileRealtimeAudioModule.swift` (modified, +8/-2)
 ```diff
-@@ -8016,6 +8016,9 @@ const sessionBindings = createSessionBindingLifecycle<WiredSession, WiredSession
-         sessionTurnActivityTracker.deleteSession(session.id);
-         sessionListActivityTracker.deleteSession(session.id);
-         turnNotificationRegistry.clearSession(session.id);
-+        // 派发主张账本跟着会话走：会话关了，账与提醒状态一起销毁。销毁挂在共用
-+        // 服务生命周期上（Host 走 maker 的 session:closed），两侧同一条路。
-+        orcaTeamServiceForEvents?.forgetSessionMemoryState(session.id);
-         getAgentIslandService()?.releaseSilentTurnHold(session.id);
-         sessionTurnBoundaryGenerationById.delete(session.id);
-         markSessionTurnEnded(session.id, undefined, {
+@@ -82,7 +82,12 @@ public class XdtMobileRealtimeAudioModule: Module {
+       return self.sessionStateQueue.sync { () -> Bool in
+         guard self.isCapturing else { return false }
+         let pcmData = Data(base64Encoded: base64Pcm16) ?? Data()
+-        return self.capture.enqueuePlaybackItemId(itemId, pcm16: pcmData, sampleRate: sampleRate, done: done)
++        guard self.capture.enqueuePlaybackItemId(itemId, pcm16: pcmData, sampleRate: sampleRate, done: done) else {
++          self.emitError("Realtime audio playback failed.", playbackFailed: true)
++          self.stopCaptureLocked(deactivateImmediately: true)
++          return false
++        }
++        return true
+       }
+     }
+ 
+@@ -446,8 +451,9 @@ public class XdtMobileRealtimeAudioModule: Module {
+     }
+   }
+ 
+-  private func emitError(_ message: String, interruptionOutcome: String? = nil) {
++  private func emitError(_ message: String, interruptionOutcome: String? = nil, playbackFailed: Bool = false) {
+     var fields: [String: Any] = ["message": message, "captureId": captureId]
++    if playbackFailed { fields["playbackFailed"] = true }
+     if let interruptionOutcome {
+       fields["interruptionOutcome"] = interruptionOutcome
+       fields["interruptionReason"] = interruptionReason
 ```
 
-**File**: `apps/host/src/agent/orca.test.mjs` (modified, +10/-0)
+**File**: `apps/mobile/plugins/watch-voice/WatchVoiceAudioEngine.swift` (modified, +28/-3)
 ```diff
-@@ -53,6 +53,7 @@ import { createFakeMaker } from '../test-support/input-queue-maker.mjs';
- import { createInputQueue } from './input-queue.mjs';
- import { createHostOrca } from './orca.ts';
- import { createHostOrcaMcp } from './orca-mcp.ts';
-+import { dispatchFactsForTurn, noteLeadDispatchFact } from '../../../desktop/src/main/maker-ipc/orcaDispatchClaims.ts';
- import { createHostRemoteWorker } from './orca-remote-worker.ts';
- import { createHostReviewContextResolver } from './review-context.ts';
- import { createHostSessionHandoff } from './session-handoff.ts';
-@@ -299,6 +300,15 @@ test('controllers share the authoritative Orca team, permission decisions and pe
-       hasConfirmationChannel: id => host.hasOrcaConfirmationChannel(id), confirmationTimeoutMs, t: key => key, publish: hub.publish,
-     });
-     await orca.initialize();
-+    // 派发主张账本（P1 2026-12-06）：Host 的记账主体就是 createHostOrca 暴露的同一个
-+    // team；会话终结（main.ts 收口 session:closed）调 forgetSessionMemoryState 整本销毁，
-+    // 不会随 Node 常驻进程无限累积。断言后清场，不污染后续派发流。
-+    noteLeadDispatchFact('lead', {
-+      dispatchId: 'client-host-1', turnGeneration: 0, workerId: 'worker',
-+      workerLabel: 'Worker', delivery: 'direct', at: Date.now(),
-+    });
-+    orca.team.forgetSessionMemoryState('lead');
-+    assert.equal(dispatchFactsForTurn('lead', 0).length, 0, 'host team forget clears the dispatch claim ledger');
-     bindOrcaTeamStoreOutput({ broadcastSessionPatch: (sessionId, patch) => hub.publish({ type: 'session_changed', sessionId, patch }),
-       compactSessionToolResults: async () => {} });
-     const approval = createOrcaWorkerApprovalContext({
+@@ -20,6 +20,7 @@ final class WatchVoiceAudioEngine {
+   private var playbackTimer: DispatchSourceTimer?
+   private var interruptionObserver: NSObjectProtocol?
+   private var routeObserver: NSObjectProtocol?
++  private var configChangeObserver: NSObjectProtocol?
+   private var isRunning = false
+   private var inputTapInstalled = false
+   private var playbackEpoch: UInt64 = 0
+@@ -84,7 +85,10 @@ final class WatchVoiceAudioEngine {
+   private func stopPlaybackLocked(nextGeneration: UInt32) {
+     playbackEpoch &+= 1
+     scheduledBuffers = 0
+-    player.stop()
++    if engine.attachedNodes.contains(player) {
++      player.stop()
++      player.reset()
++    }
+     chunker.setAssistantSpeaking(false)
+     jitterBuffer.reset(generation: nextGeneration)
+   }
+@@ -201,7 +205,12 @@ final class WatchVoiceAudioEngine {
+   }
+ 
+   private func drainJitterLocked() {
+-    guard isRunning, let format = activePlaybackFormat else { return }
++    guard isRunning,
++          engine.isRunning,
++          engine.attachedNodes.contains(player),
++          let format = activePlaybackFormat else {
++      return
++    }
+     while scheduledBuffers < 2, let ready = jitterBuffer.pullNext(allowEmptyEnd: scheduledBuffers == 0) {
+       let chunk = ready.chunk
+       if !chunk.pcm16.isEmpty {
+@@ -228,7 +237,7 @@ final class WatchVoiceAudioEngine {
+               self.drainJitterLocked()
+             }
+           }
+-          if !player.isPlaying { player.play() }
++          if engine.isRunning && !player.isPlaying { player.play() }
+         }
+       } else {
+         reportPlaybackLocked(chunk: chunk, playedMs: ready.playedMs, level: ready.level, finished: ready.finished)
+@@ -333,6 +342,18 @@ final class WatchVoiceAudioEngine {
+       self.queue.async { self.chunker.setRoute(nextRoute) }
+       self.onRouteChanged?(nextRoute)
+     }
++    configChangeObserver = center.addObserver(
++      forName: .AVAudioEngineConfigurationChange,
++      object: engine,
++      queue: nil
++    ) { [weak self] _ in
++      guard let self else { return }
++      self.queue.async { [weak self] in
++        guard let self, self.isRunning, !self.engine.isRunning else { return }
++        self.stopLocked(preservingInterruption: true)
++        self.onAudioError?(.microphone)
++      }
++    }
+   }
+ 
+   private func removeObservers() {
+@@ -345,6 +366,10 @@ final class WatchVoiceAudioEngine {
+       center.removeObserver(obs)
+       routeObserver = nil
+     }
++    if let obs = configChangeObserver {
++      center.removeObserver(obs)
++      configChangeObserver = nil
++    }
+   }
+ }
+ #endif
 ```
 
-**File**: `apps/host/src/main.ts` (modified, +10/-0)
+**File**: `apps/mobile/src/__tests__/mobileNativeBoundaryContracts.test.ts` (modified, +49/-0)
 ```diff
-@@ -1086,6 +1086,8 @@ let currentMcpProviders: McpProvider[] = [];
- let taskRuntimePlugins: ReturnType<typeof createHostTaskRuntimePlugins> | null = null;
- /** The maker's session-closed subscription of the current agent graph (runtime-selection.ts). */
- let offMakerSessionClosed: (() => void) | null = null;
-+/** The orca dispatch-claim ledger session-closed subscription (ownerOrca.team.forgetSessionMemoryState). */
-+let offOrcaLedgerSessionClosed: (() => void) | null = null;
- /** The desktop Git snapshot coordinator for this owner's tasks (agent/git-snapshot.ts). */
- let gitSnapshot: HostGitSnapshot | null = null;
- const hostLog = createLogger('host');
-@@ -1853,6 +1855,12 @@ async function ensureRuntime(ownerId: string): Promise<void> {
-     // delete, shutdown): the Maker emits it from the session's own close, as the desktop's per-session
-     // status listener finalizes it (sessionBindingLifecycle.ts).
-     offMakerSessionClosed = runtimeSelection.attachMaker(agentGraph.maker);
-+    // The dispatch-claim ledger dies with the session: Host's every session close funnels through the
-+    // Maker event above, so wire the shared team teardown here (desktop finalizes it via
-+    // register.ts's clearTurnState — both sides call team.forgetSessionMemoryState).
-+    offOrcaLedgerSessionClosed = agentGraph.maker.on(event => {
-+      if (event.type === 'session:closed') ownerOrca.team.forgetSessionMemoryState(event.sessionId);
-+    });
-     gitSnapshot = createHostGitSnapshot(agentGraph.maker);
-     agentAuth = createHostAgentAuth({ maker: agentGraph.maker, readApiKey: () => gateway?.credential ?? null,
-       publish: (channel, payload) => eventHub.publish({ type: 'plugin_push', channel, payload }) });
-@@ -3778,6 +3786,8 @@ async function disposeOwnerRuntime(): Promise<void> {
-     hostConfirmations = null;
-     offMakerSessionClosed?.();
-     offMakerSessionClosed = null;
-+    offOrcaLedgerSessionClosed?.();
-+    offOrcaLedgerSessionClosed = null;
-     agentGraph = null;
-     currentMcpProviders = [];
-     gitSnapshot = null;
+@@ -148,6 +148,7 @@ describe('mobile native boundary contracts', () => {
+     expect(iosModule).toContain('.allowBluetoothA2DP');
+     expect(iosModule).toContain('ownedSessionMode');
+     expect(iosModule).toContain('AVAudioEngineConfigurationChange');
++    expect(iosModule).toMatch(/guard self\.capture\.enqueuePlaybackItemId\([^\n]+\) else \{\s*self\.emitError\("Realtime audio playback failed\.", playbackFailed: true\)\s*self\.stopCaptureLocked\(deactivateImmediately: true\)\s*return false/);
+     expect(iosModule).toContain('AVAudioSession.InterruptionType.ended');
+     expect(iosModule).toContain('.shouldResume');
+     expect(iosModule).toContain('chunkIndexBase');
+@@ -216,6 +217,54 @@ describe('mobile native boundary contracts', () => {
+     const installTapIndex = watchAudio.indexOf('inputNode.installTap(onBus: 0');
+     expect(removeTapIndex).toBeGreaterThan(-1);
+     expect(installTapIndex).toBeGreaterThan(removeTapIndex);
++    expect(watchAudio).toContain('engine.isRunning,');
++    expect(watchAudio).toContain('engine.attachedNodes.contains(player)');
++    expect(watchAudio).toContain('forName: .AVAudioEngineConfigurationChange');
++
++    const audioCaptureObjC = readFileSync(
++      resolve(process.cwd(), 'modules/xdt-mobile-realtime-audio/ios/XdtAudioCapture.m'),
++      'utf8',
++    );
++    expect(audioCaptureObjC).toContain('AudioCaptureExceptionError(NSException *exception)');
++    expect(audioCaptureObjC).toContain('_player.engine != _engine');
++    expect(audioCaptureObjC).toContain('_cuePlayer.engine != _engine');
++    expect(audioCaptureObjC).toContain('if (!marker) return NO;');
++    expect((audioCaptureObjC.match(/@catch \(NSException \*exception\)/g) ?? []).length).toBeGreaterThanOrEqual(8);
++
++    const holdToTalkSpeech = readFileSync(
++      resolve(process.cwd(), 'modules/cindy-hold-to-talk/ios/HoldToTalkSpeech.swift'),
++      'utf8',
++    );
++    const holdToTalkPodspec = readFileSync(
++      resolve(process.cwd(), 'modules/cindy-hold-to-talk/ios/CindyHoldToTalk.podspec'),
++      'utf8',
++    );
++    const holdToTalkObjCHeader = readFileSync(
++      resolve(process.cwd(), 'modules/cindy-hold-to-talk/ios/CindyHoldToTalkObjCException.h'),
++      'utf8',
++    );
++    const holdToTalkObjCImpl = readFileSync(
++      resolve(process.cwd(), 'modules/cindy-hold-to-talk/ios/CindyHoldToTalkObjCException.m'),
++      'utf8',
++    );
++    expect(holdToTalkPodspec).toContain("s.source_files = '**/*.{h,m,swift}'");
++    expect(holdToTalkPodspec).toContain("'DEFINES_MODULE' => 'YES'");
++    expect(holdToTalkObjCHeader).toContain('+ (BOOL)tryExecute:');
++    expect(holdToTalkObjCImpl).toContain('@catch (NSException *exception)');
++    const holdRemoveTap = holdToTalkSpeech.indexOf('input.removeTap(onBus: 0)');
++    const holdInstallTap = holdToTalkSpeech.indexOf('input.installTap(onBus: 0');
++    expect(holdRemoveTap).toBeGreaterThan(-1);
++    expect(holdInstallTap).toBeGreaterThan(holdRemoveTap);
++    expect(holdToTalkSpeech).toContain('CindyHoldToTalkObjCException.tryExecute');
++
++    const expoUiPatch = readFileSync(
++      resolve(process.cwd(), '../../dependency-patches/@expo__ui@58.0.27.patch'),
++      'utf8',
++    );
++    expect(expoUiPatch).toContain('FormInitialScrollCoordinator');
++    expect(expoUiPatch).toContain('scrollCoordinator.cancel()');
++    expect(expoUiPatch).toContain('!(props?.children ?? []).isEmpty');
++    expect(expoUiPatch).toContain('transaction.animation = nil');
+ 
+     const incomingShare = readFileSync(
+       resolve(process.cwd(), 'modules/cindy-incoming-share/ios/CindyIncomingShareModule.swift'),
 ```
 
 ---
 
-### Incident Patch 2: `6e70a971` (2026-12-06)
-**Commit Message**: fix(desktop): 禁用主进程 undici v8 的 HTTP/2 协商，避免 node:http2 原生 OOM 崩溃 (#15944)
+### Incident Patch 2: `6ddb8843` (2026-12-09)
+**Commit Message**: fix(plugins): 说明社区插件提审失败原因并支持重新检查 (#16595)
 
-* fix(desktop): pin main-process undici dispatchers to HTTP/1.1 to prevent node:http2 OOM crashes
-
-Undici v8 enables HTTP/2 ALPN by default (allowH2: true). On Electron 42 /
-Node 24, aborted or stalled HTTP/2 streams with request bodies during
-network disruptions can trigger a native node:http2 loop in
-Http2Session::SendPendingData -> CopyDataIntoOutgoing -> PushOutgoingBuffer,
-growing outgoing_buffers_ to 2 GiB (0x80000008) and terminating the main
-process via PartitionAlloc EXC_BREAKPOINT / SIGTRAP.
-
-- Install an HTTP/1.1-only global npm undici dispatcher at desktop main
-  bootstrap (after initLogger, before services issue outbound requests).
-- Explicitly set allowH2: false across outbound-fetch (direct agent,
-  outboundUndiciFetch direct fallback, SOCKS5 TLS connector & agent, and
-  HTTP/HTTPS ProxyAgent with proxyTls while preserving upstream TLS SNI),
-  refinerHttpDispatcher, and mobilePreview.
-- Add real-socket TLS ClientHello ALPN & SNI regression tests covering
-  global, direct, HTTP CONNECT proxy, SOCKS5 proxy, and refiner paths.
+fix(plugins): explain community publishing blockers
 
 Assisted-by: Cindy (https://cindy.app)
-Signed-off-by: Chris <[REDACT
 
-**File**: `apps/desktop/src/main/bootstrap-electron.ts` (modified, +4/-0)
+Signed-off-by: Chris <[REDACTED_EMAIL]>
+Co-authored-by: Chris <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/renderer/features/plugin/MyPluginsPage.tsx` (modified, +6/-4)
 ```diff
-@@ -1,3 +1,4 @@
-+import { configureUndiciHttp1GlobalDispatcher } from './maker-host/undiciHttp1Policy.js';
- import { createCompanyTokenReporting } from './usage/companyTokenReporting.desktop.js';
- import { LOCKED_SECURE_WEB_PREFERENCES } from './security/secureWebPreferences.js';
- import type { HostConnectionState } from '@cindy/maker-shared/host-event-stream';
-@@ -196,6 +197,9 @@ import {
- 
- let retryPiRuntimeAfterNetworkRecovery: (() => void) | null = null;
- let disposePiRuntimeRecovery: (() => void) | null = null;
-+// Pin npm undici (v8+) global dispatcher to HTTP/1.1 before any service issues requests.
-+configureUndiciHttp1GlobalDispatcher();
-+
- // Background Pi recovery has a bounded download budget; startup only uses local assets.
- const PI_AGENT_INSTALL_STARTUP_DEADLINE_MS = 60_000;
- 
+@@ -31,7 +31,7 @@ import { useAuth } from '@/contexts/AuthContext';
+ import { usePluginReviewUpdates } from '@/contexts/PluginReviewUpdatesContext';
+ import { useTeamPublishProgress } from '@/contexts/TeamPublishProgressContext';
+ import { AttentionDot } from '@/components/sidebar/AttentionDot';
+-import { contributionErrorKey, useContributionPreview } from './lib/useContributionPreview';
++import { contributionBlockerText, contributionErrorKey, useContributionPreview } from './lib/useContributionPreview';
+ export { contributionErrorKey } from './lib/useContributionPreview';
+ import type {
+   PluginContributionsApi,
+@@ -776,7 +776,9 @@ export function MyPluginsPage({
+   if (updateContext.current.key !== updateKey) updateContext.current = { key: updateKey, token: {} };
+   const currentUpdateDraft = useContributionPreview(updateKey,
+     canPrepareUpdate ? updateInstanceId : undefined, updateVersion, preparePreview, reader.discard);
+-  const updateBlocker = currentUpdateDraft?.prepared?.preflight?.blockers[0];
++  const updatePreflight = currentUpdateDraft?.prepared?.preflight;
++  const updateBlocker = updatePreflight?.blockers[0];
++  const updateBlocked = Boolean(updateBlocker) || updatePreflight?.actions.canSubmit === false;
+   const published = publishedContent?.key === publishedKey ? publishedContent : null;
+   const listedDetail = plugin?.market.state === 'available' ? published?.value : null;
+   const listedVersion = plugin?.market.state === 'available' ? plugin.market.version : null;
+@@ -850,8 +852,8 @@ export function MyPluginsPage({
+         preparing: canPrepareUpdate && !currentUpdateDraft?.prepared && !currentUpdateDraft?.error,
+         versionAlreadySubmitted: updateBlocker?.code === 'VERSION_ALREADY_SUBMITTED',
+         error: currentUpdateDraft?.error ?? undefined,
+-        blocker: updateBlocker
+-          ? t(`${copy}.errors.${updateBlocker.code}`, { defaultValue: t(`${copy}.errors.PRECONDITION_FAILED`) })
++        blocker: updateBlocked
++          ? contributionBlockerText(t, updateBlocker?.code)
+           : plugin.publisherKind === 'official' ? undefined : updateUnavailable,
+       }}
+       published={listedDetail ?? null}
 ```
 
-**File**: `apps/desktop/src/main/cindy-brain/mobilePreview.ts` (modified, +1/-1)
+**File**: `apps/desktop/src/renderer/features/plugin/PluginPublishDialog.tsx` (modified, +23/-14)
 ```diff
-@@ -87,7 +87,7 @@ export class MobilePluginPreview {
-   }
- }
+@@ -12,7 +12,7 @@ import type {
+ import type { PersonalPluginSummary } from '../../../shared/pluginAuthor';
+ import type { GhostPluginListItem } from './lib/ghostPluginViewModel';
+ import { teamLocalBlocker } from './team/teamPluginModel';
+-import { contributionErrorKey, useContributionPreview } from './lib/useContributionPreview';
++import { contributionBlockerText, contributionErrorKey, useContributionPreview } from './lib/useContributionPreview';
+ import { GhostPluginIcon } from './GhostPluginIcon';
+ import { PluginDetailRecordRow } from './PluginDetailRecord';
  
--const directAgent = new Agent();
-+const directAgent = new Agent({ allowH2: false });
- const directFetch: typeof fetch = (url, init) =>
-   undiciFetch(String(url), { ...init, dispatcher: directAgent } as Parameters<
-     typeof undiciFetch
+@@ -86,7 +86,7 @@ export function PluginPublishDialog({
+     mounted.current = true;
+     return () => { mounted.current = false; };
+   }, []);
+-  const pickerReadKey = JSON.stringify([ownerKey, installedRevision, submissionRevision]);
++  const pickerReadKey = JSON.stringify([ownerKey, installedRevision, submissionRevision, pickerRefresh]);
+   const pickerRead = pickerPlugins?.key === pickerReadKey ? pickerPlugins : null;
+   const pickerReady = !reader.list || Boolean(pickerRead && !pickerRead.failure);
+   const pickerItem = localPlugins.find(item => item.id === pickerSelection);
+@@ -107,15 +107,19 @@ export function PluginPublishDialog({
+   const selectedVersionRead = versionRead?.key === versionReadKey ? versionRead : null;
+   const selectedPickerUnavailable = initialUnavailable ?? (selectedVersionRead?.used ? `${copy}.errors.VERSION_ALREADY_SUBMITTED` : null);
+   const versionReady = !reader.releases || !selectedPlugin || Boolean(selectedVersionRead && !selectedVersionRead.used && !selectedVersionRead.failure);
+-  const pickerKey = JSON.stringify([pickerReadKey, location.key, pickerSelection, pickerItem?.version, pickerRefresh]);
++  const pickerKey = JSON.stringify([pickerReadKey, location.key, pickerSelection, pickerItem?.version]);
+   const pickerContextKey = JSON.stringify([pickerKey, open]);
+   const pickerContext = useRef({ key: pickerContextKey, token: {}, open });
+   if (pickerContext.current.key !== pickerContextKey)
+     pickerContext.current = { key: pickerContextKey, token: {}, open };
+   const currentPickerDraft = useContributionPreview(pickerKey,
+     publicTarget && pickerReady && versionReady && !selectedPickerUnavailable ? pickerItem?.id : undefined,
+     publicTarget ? pickerItem?.version : undefined, onPrepare ?? reader.prepare, reader.discard);
+-  const pickerBlocker = currentPickerDraft?.prepared?.preflight?.blockers[0];
++  const preflight = currentPickerDraft?.prepared?.preflight;
++  const pickerBlocker = preflight?.blockers[0];
++  const pickerBlocked = Boolean(pickerBlocker) || preflight?.actions.canSubmit === false;
++  const pickerFailure = pickerRead?.failure ?? selectedVersionRead?.failure ?? currentPickerDraft?.error;
++  const publicReady = pickerReady && !selectedPickerUnavailable && !pickerBlocked && preflight?.actions.canSubmit === true;
+ 
+   useEffect(() => {
+     let disposed = false;
+@@ -217,7 +221,7 @@ export function PluginPublishDialog({
+   }) => (
+     <button type="button" key={local.id}
+       className="flex w-full min-w-0 items-start gap-3 rounded-lg p-2 text-left transition-colors duration-[var(--motion-fast)] aria-pressed:bg-[var(--surface-chip)] enabled:aria-[pressed=false]:hover:bg-[var(--surface-hover-soft)] enabled:active:bg-[var(--surface-chip)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--focus-ring)] disabled:opacity-60"
+-      aria-label={`${local.name} · ${local.version} · ${local.id}`}
++      aria-label={`${local.name} · ${local.version} · ${(publicTarget && local.ghostId) || local.id}`}
+       aria-describedby={options.unavailable ? `${pickerStatusId}-${local.id}` : undefined}
+       aria-pressed={options.selected}
+       disabled={options.disabled}
+@@ -226,7 +230,7 @@ export function PluginPublishDialog({
+       <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+         <span className={`block text-14 font-medium leading-[1.4286] ${options.unavailable ? 'text-[var(--confirm-desc)]' : 'text-[var(--confirm-title)]'}`}>{local.name}</span>
+         <span className="mt-1 block text-12 leading-[1.3333] text-[var(--confirm-desc)]">
+-          <span className="tabular-nums">{local.version}</span> · <code>{local.id}</code>
++          <span className="tabular-nums">{local.version}</span> · <code>{(publicTarget && local.ghostId) || local.id}</code>
+         </span>
+         {options.unavailable ? <span id={`${pickerStatusId}-${local.id}`} className="mt-1 block text-13 leading-[1.5385] text-[var(--confirm-desc)]">{t(options.unavailable, options.unavailableValues)}</span> : null}
+       </span>
+@@ -251,11 +255,11 @@ export function PluginPublishDialog({
+             if (!pickerContext.current.open) onClosed();
+           }}
+           onInteractOutside={event => event.preventDefault()}
+-          className="modal-panel fixed left-1/2 top-1/2 z-modal flex max-h-[70vh] w-[calc(100vw-32px)] max-w-xl -translate-x-1/2 -translate-y-1/2 flex-col p-6">
++          className="m
 ```
 
-**File**: `apps/desktop/src/main/maker-host/__tests__/outboundFetch.test.ts` (modified, +12/-3)
+**File**: `apps/desktop/src/renderer/features/plugin/__tests__/MyPluginsPage.test.tsx` (modified, +27/-0)
 ```diff
-@@ -652,8 +652,7 @@ describe('outboundFetch', () => {
-     expect(firstInit.redirect).toBe('manual');
-     expect(firstInit.dispatcher).toBeDefined();
-     expect(secondUrl).toBe('https://cdn.example.net/final');
--    // 第二跳解析为直连 → 不带 dispatcher(走 undici 自己的全局池)。
--    expect(secondInit.dispatcher).toBeUndefined();
-+    expect(secondInit.dispatcher).toBeInstanceOf(UndiciAgent);
-     expect(resolverState.resolve).toHaveBeenCalledWith('https://cdn.example.net/final');
+@@ -858,6 +858,33 @@ describe('My Plugins facts', () => {
+     expect(api.submit).not.toHaveBeenCalled();
    });
  
-@@ -836,9 +835,19 @@ describe('outboundUndiciFetch', () => {
-   it('keeps using undici on both paths (callers consume undici Response)', async () => {
-     await outboundUndiciFetch('https://api.openai.com/v1/models');
-     expect(undiciState.fetch).toHaveBeenCalledTimes(1);
-+    const [, directInit] = undiciState.fetch.mock.calls[0] as unknown as [unknown, Record<string, unknown>];
-+    expect(directInit.dispatcher).toBeInstanceOf(UndiciAgent);
-+    const customDispatcher = new UndiciAgent({ allowH2: false });
-+    try {
-+      await outboundUndiciFetch('https://api.openai.com/v1/models', { dispatcher: customDispatcher });
-+      const [, customInit] = undiciState.fetch.mock.calls[1] as unknown as [unknown, Record<string, unknown>];
-+      expect(customInit.dispatcher).toBe(customDispatcher);
-+    } finally {
-+      await customDispatcher.close();
-+    }
-     resolverState.resolve.mockResolvedValue('http://127.0.0.1:7890');
-     await outboundUndiciFetch('https://api.openai.com/v1/models');
--    const [, init] = undiciState.fetch.mock.calls[1] as unknown as [unknown, Record<string, unknown>];
-+    const [, init] = undiciState.fetch.mock.calls[2] as unknown as [unknown, Record<string, unknown>];
-     expect(pick(init.dispatcher, 'https://api.openai.com/v1/models')).toBeInstanceOf(ProxyAgent);
-   });
- });
-```
-
-**File**: `apps/desktop/src/main/maker-host/__tests__/undiciHttp1Policy.test.ts` (added, +284/-0)
-```diff
-@@ -0,0 +1,284 @@
-+import { createServer as createHttpServer } from 'node:http';
-+import { createConnection, createServer as createTcpServer, type AddressInfo, type Socket } from 'node:net';
-+import { afterEach, describe, expect, it } from 'vitest';
-+import { Agent, fetch as undiciFetch, getGlobalDispatcher, setGlobalDispatcher } from 'undici';
++  it('explains a reserved community plugin ID and checks again without submitting', async () => {
++    const api = reader();
++    vi.mocked(api.list).mockResolvedValue({ plugins: [], nextCursor: null, queriedAt: at });
++    const local = {
++      id: 'exact-instance',
++      ghostId: 'cindy-test',
++      name: 'Local Plugin',
++      version: '1.0.0',
++    } as GhostPluginListItem;
++    const prepared = packagePreview(local.id, local.version);
++    prepared.preflight!.actions.canSubmit = false;
++    prepared.preflight!.blockers = [{ code: 'PLUGIN_GHOST_ID_RESERVED', message: 'Reserved' }];
++    vi.mocked(api.prepare).mockResolvedValue(prepared);
++    view(api, false, {}, [local]);
 +
-+import { createOutboundTransport } from '../outbound-fetch.js';
-+import { configureUndiciHttp1GlobalDispatcher } from '../undiciHttp1Policy.js';
-+import { createRefinerHttpDispatcher } from '../../voice-input/refinerHttpDispatcher.js';
++    fireEvent.click(screen.getByRole('button', { name: `${prefix}.publishPlugin` }));
++    const picker = screen.getByRole('dialog');
++    await selectPublishingPlugin('Local Plugin · 1.0.0 · cindy-test');
++    expect(await within(picker).findByText(`${prefix}.errors.PLUGIN_GHOST_ID_RESERVED`)).toBeTruthy();
++    expect(within(picker).queryByText(`${prefix}.confirmPublic`)).toBeNull();
++    expect(within(picker).queryByRole('button', { name: `${prefix}.submitVersion 1.0.0` })).toBeNull();
 +
-+interface ParsedClientHello {
-+  alpn: string[];
-+  sni: string | null;
-+}
-+
-+/** Parses TLS ClientHello SNI (0x0000) and ALPN (0x0010) extensions from raw bytes. */
-+function parseTlsClientHello(buf: Buffer): ParsedClientHello | null {
-+  if (buf.length < 9 || buf[0] !== 0x16) return null;
-+  const recordLen = buf.readUInt16BE(3);
-+  if (buf.length < 5 + recordLen) return null;
-+  let offset = 5;
-+  if (buf[offset] !== 0x01) return null; // ClientHello
-+  offset += 4; // handshake header
-+  offset += 2 + 32; // legacy_version + random
-+  if (offset >= buf.length) return null;
-+  const sessionIdLen = buf[offset]!;
-+  offset += 1 + sessionIdLen;
-+  if (offset + 2 > buf.length) return null;
-+  const cipherSuitesLen = buf.readUInt16BE(offset);
-+  offset += 2 + cipherSuitesLen;
-+  if (offset + 1 > buf.length) return null;
-+  const compressionLen = buf[offset]!;
-+  offset += 1 + compressionLen;
-+  if (offset + 2 > buf.length) return { alpn: [], sni: null };
-+  const extensionsEnd = Math.min(buf.length, offset + 2 + buf.readUInt16BE(offset));
-+  offset += 2;
-+
-+  const alpn: string[] = [];
-+  let sni: string | null = null;
-+  while (offset + 4 <= extensionsEnd) {
-+    const extType = buf.readUInt16BE(offset);
-+    const extLen = buf.readUInt16BE(offset + 2);
-+    const extStart = offset + 4;
-+    const extEnd = extStart + extLen;
-+    if (extEnd > extensionsEnd) break;
-+
-+    if (extType === 0x0000 && extLen >= 5) {
-+      // server_name extension
-+      let p = extStart + 2; // list length
-+      while (p + 3 <= extEnd) {
-+        const nameType = buf[p]!;
-+        const nameLen = buf.readUInt16BE(p + 1);
-+        p += 3;
-+        if (p + nameLen > extEnd) break;
-+        if (nameType === 0x00) sni = buf.subarray(p, p + nameLen).toString('ascii');
-+        p += nameLen;
-+      }
-+    } else if (extType === 0x0010 && extLen >= 2) {
-+      // ALPN extension
-+      let p = extStart + 2; // list length
-+      while (p + 1 <= extEnd) {
-+        const protoLen = buf[p]!;
-+        p += 1;
-+        if (p + protoLen > extEnd) break;
-+        alpn.push(buf.subarray(p, p + protoLen).toString('ascii'));
-+        p += protoLen;
-+      }
-+    }
-+    offset = extEnd;
-+  }
-+  return { alpn, sni };
-+}
-+
-+/** Captures the first TLS ClientHello on a loopback TCP listener, then closes the socket. */
-+async function startClientHelloCaptureServer(): Promise<{
-+  port: number;
-+  nextHello: () => Promise<ParsedClientHello>;
-+  close: () => Promise<void>;
-+}> {
-+  const pendingResolvers: Array<(hello: ParsedClientHello) => void> = [];
-+  const captured: ParsedClientHello[] = [];
-+
-+  const server = createTcpServer((socket: Socket) => {
-+    const chunks: Buffer[] = [];
-+    socket.on('data', (chunk) => {
-+      chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
-+      const parsed = parseTlsClientHello(Buffer.concat(chunks));
-+      if (!parsed) return;
-+      socket.destroy();
-+      const resolve = pendingResolvers.shift();
-+      if (resolve) resolve(parsed);
-+      else captured.push(parsed);
-+    });
-+    socket.on('error', () => {});
++    fireEvent.click(within(picker).getByRole('button', { name: `${prefix}.refreshSummary` }));
++    await waitFor(() => expect(api.prepare).toHaveBeenCalledTimes(2));
++    expect(api.submit).not.toHaveBeenCalled();
 +  });
 +
-+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-+  const { port } = server.address() as AddressInfo;
+   it('discards a snapshot that arrives after closing and reopening the same selection', async () => {
+     const api = reader();
+     vi.mocked(api.list).mockResolvedValue({ plugins: [], nextCursor: null, queriedAt: at });
+```
+
+**File**: `apps/desktop/src/renderer/features/plugin/lib/useContributionPreview.ts` (modified, +8/-0)
+```diff
+@@ -1,8 +1,16 @@
+ import { useEffect, useRef, useState } from 'react';
+ import { extractIpcError } from '@/utils/ipcError';
+ import type { PluginContributionsApi, PreparedPluginContribution } from '../../../../shared/pluginContributions';
++import type { TFunction } from 'i18next';
+ 
+ const copy = 'settings.ghosts.contribution';
 +
-+  return {
-+    port,
-+    nextHello: () => {
-+      const queued = captured.shift();
-+      if (queued) return Promise.resolve(queued);
-+      return new Promise<ParsedClientHello>((resolve) => {
-+        pendingResolvers.push(resolve);
-+      });
-+    },
-+    close: () => new Promise<void>((resolve) => server.close(() => resolve())),
-+  };
++export function contributionBlockerText(t: TFunction, code?: string): string {
++  const fallback = t(`${copy}.errors.PRECONDITION_FAILED`);
++  if (!code || !/^[A-Z][A-Z0-9_]{0,79}$/.test(code)) return fallback;
++  return t(`${copy}.errors.${code}`, { defaultValue: `${fallback} ${t(`${copy}.technicalDetails`)} · ${code}` });
 +}
 +
-+/** Minimal HTTP CONNECT proxy forwarding every CONNECT tunnel to `targetPort` on 127.0.0.1. */
-+async function startHttpConnectProxy(targetPort: number): Promise<{
-+  url: string;
-+  close: () => Promise<void>;
-+}> {
-+  const server = createHttpServer();
-+  server.on('connect', (_req, clientSocket, head) => {
-+    const upstream = createConnection({ host: '127.0.0.1', port: targetPort }, () => {
-+      clientSocket.write('HTTP/1.1 200 Connection Established\r\n\r\n');
-+      if (head.length > 0) upstream.write(head);
-+      upstream.pipe(clientSocket);
-+      clientSocket.pipe(upstream);
-+    });
-+    upstream.on('error', () => clientSocket.destroy());
-+    clientSocket.on('error', () => upstream.destroy());
-+  });
-+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-+  const { port } = ser
+ export function contributionErrorKey(error: unknown): string {
+   const code = extractIpcError(error)?.code;
+   if (code === 'OFFICIAL_PLUGIN_GITHUB_REQUIRED') return `${copy}.unavailable.officialGithubRequired`;
 ```
 
-**File**: `apps/desktop/src/main/maker-host/outbound-fetch.ts` (modified, +19/-7)
+**File**: `apps/desktop/src/renderer/i18n/locales/de/common.json` (modified, +5/-2)
 ```diff
-@@ -112,9 +112,10 @@ const warnedOrigins = new Set<string>();
- const proxyDecisionCache = new Map<string, { raw: string | null; expiresAt: number }>();
- let directAgent: UndiciAgent | null = null;
- 
--/** 重定向落到 loopback / 已知直连 origin 时用的直连池(与代理池同握手调优)。 */
-+/** 重定向落到 loopback / 已知直连 origin 时用的直连池(与代理池同握手调优,禁用 H2 防 node:http2 OOM)。 */
- function getDirectAgent(): UndiciAgent {
-   directAgent ??= new UndiciAgent({
-+    allowH2: false,
-     connect: { autoSelectFamilyAttemptTimeout: CONNECT_ATTEMPT_TIMEOUT_MS },
-   });
-   return directAgent;
-@@ -429,22 +430,30 @@ function createProxyDispatcher(
-     // 自带 connector 无法复用 —— 那时 TLS 段退回默认握手参数。
-     const tlsOptions =
-       typeof connect === 'function'
--        ? { autoSelectFamilyAttemptTimeout: CONNECT_ATTEMPT_TIMEOUT_MS }
-+        ? { autoSelectFamilyAttemptTimeout: CONNECT_ATTEMPT_TIMEOUT_MS, allowH2: false }
-         : {
-             ...((connect ?? {}) as Record<string, unknown>),
-             ...(targetServername ? { servername: targetServername } : {}),
-+            allowH2: false,
-           };
-     return new UndiciAgent({
-       ...agentOptions,
-+      allowH2: false,
-       connect: createSocks5Connector(proxy, tlsOptions),
-     });
-   }
-+  // 注意：不要在没有 targetServername 时传 `requestTls: { allowH2: false }`。
-+  // undici ProxyAgent 在 `this[kRequestTls]` 为真时会直接取 `this[kRequestTls].servername`，
-+  // 不再回退到 `opts.servername`，会导致常规代理 HTTPS 请求丢失 TLS SNI。
-+  // 顶层 `allowH2: false` 已让 ProxyAgent 走内建的 `kConnectEndpointHTTP1`（固定 HTTP/1.1）。
-   return new ProxyAgent({
-     ...agentOptions,
-+    allowH2: false,
-     uri: proxy.url,
-     ...(proxy.authHeader ? { token: proxy.authHeader } : {}),
-     connect,
--    ...(targetServername ? { requestTls: { servername: targetServername } } : {}),
-+    proxyTls: { allowH2: false },
-+    ...(targetServername ? { requestTls: { servername: targetServername, allowH2: false } } : {}),
-   });
- }
- 
-@@ -899,7 +908,7 @@ async function followRedirectsThroughProxy(
-   let method = String(request.init.method ?? 'GET');
-   let body = request.init.body as Buffer | undefined;
-   const headers = new Headers(request.init.headers as Array<[string, string]>);
--  let dispatcher: Dispatcher | undefined = initialDispatcher;
-+  let dispatcher = initialDispatcher;
- 
-   for (let hop = 0; ; hop += 1) {
-     const res = (await undiciFetch(url as never, {
-@@ -908,7 +917,7 @@ async function followRedirectsThroughProxy(
-       ...(body ? { body } : {}),
-       redirect: 'manual',
-       ...(signal ? { signal } : {}),
--      ...(dispatcher ? { dispatcher } : {}),
-+      dispatcher,
-     } as never)) as unknown as {
-       status: number;
-       headers: { get(name: string): string | null };
-@@ -952,7 +961,8 @@ async function followRedirectsThroughProxy(
-     // 3xx 的 body 不会被消费,显式取消以归还连接。
-     await res.body?.cancel().catch(() => undefined);
-     url = next.href;
--    dispatcher = await resolveOutboundDispatcher(url, { signal });
-+    // Node Host does not install Desktop's global HTTP/1.1 dispatcher.
-+    dispatcher = (await resolveOutboundDispatcher(url, { signal })) ?? getDirectAgent();
-   }
- }
- 
-@@ -1005,7 +1015,9 @@ const outboundUndiciFetch: typeof undiciFetch = async (input, init) => {
-     init as Parameters<typeof globalThis.fetch>[1],
-   );
-   const dispatcher = await resolveOutboundDispatcher(target, { signal });
--  if (!dispatcher) return undiciFetch(input, init);
-+  if (!dispatcher) {
-+    return undiciFetch(input, init?.dispatcher ? init : { ...init, dispatcher: getDirectAgent() });
-+  }
-   const request = await normalizeForUndici(
-     input as Parameters<typeof globalThis.fetch>[0],
-     init as Parameters<typeof globalThis.fetch>[1],
+@@ -11035,6 +11035,9 @@
+           "CONTRIBUTION_REVISION_STALE": "Die Zielversion hat sich geändert. Aktualisiere die Ansicht, prüfe die Version und bereite sie dann ausdrücklich erneut vor.",
+           "RELEASE_VERSION_CONFLICT": "Diese Version kann ihren bestehenden Laufzeitinhalt nicht ersetzen. Aktualisiere die Plugin-Version vor dem Einreichen.",
+           "PLUGIN_GHOST_ID_CONFLICT": "Diese Plugin-Kennung wird bereits verwendet. Wähle für ein neues Plugin eine andere Kennung oder melde dich mit dem ursprünglichen Veröffentlichungskonto an, um das bestehende Plugin zu aktualisieren.",
++          "PLUGIN_GHOST_ID_RESERVED": "Diese Plugin-ID ist reserviert. Verwende in ghost.json eine ID ohne das Präfix cindy- und installiere das aktualisierte Paket erneut.",
++          "PUBLISH_GHOST_ID_INVALID": "Eine neue Plugin-ID muss mit einem Buchstaben beginnen. Ändere die ID in ghost.json und installiere das aktualisierte Paket erneut.",
++          "PLUGIN_AUTHOR_UNVERIFIED": "Die Autorenschaft des Plugins wurde noch nicht bestätigt. Wende dich vor dem Einreichen an die Administration.",
+           "CONTRIBUTION_OPERATION_NOT_FOUND": "Dieses Konto kann diese Einreichung nicht anzeigen.",
+           "PRECONDITION_FAILED": "Dieses Plugin kann derzeit nicht zur Prüfung eingereicht werden.",
+           "PERSONAL_CONTEXT_REQUIRED": "Melde dich an, um Plugins zu verwalten, die du beim öffentlichen Marktplatz einreichst.",
+@@ -11079,7 +11082,7 @@
+         "releaseSha": "SHA-256 des Release-Pakets",
+         "uploadedSha": "SHA-256 des hochgeladenen Pakets",
+         "publishPlugin": "Plugin veröffentlichen",
+-        "chooseLocal": "Wähle ein lokal installiertes Plugin, das du entwickelt hast, prüfe seine Version und reiche es zur Prüfung ein.",
++        "chooseLocal": "Wähle ein selbst entwickeltes Plugin auf diesem Gerät, prüfe die Version und reiche es zur Community-Prüfung ein.",
+         "noLocalPlugins": "Noch keine Plugins installiert. Installiere und nutze zuerst ein Plugin, das du entwickelt hast.",
+         "noPublishablePlugins": "Keine installierten Plugins zur Veröffentlichung verfügbar. Installiere und nutze ein Plugin, das du entwickelt hast, und prüfe dann in den Details seine Installationsidentität und die Freigabe der Berechtigungen.",
+         "unavailable": {
+@@ -11112,7 +11115,7 @@
+         "loadMoreVersions": "Weitere Versionen laden",
+         "notSubmitted": "Nicht zur Prüfung eingereicht",
+         "publishingVersion": "Version zur Prüfung · {{version}}",
+-        "refreshSummary": "Veröffentlichungsübersicht aktualisieren",
++        "refreshSummary": "Erneut prüfen",
+         "versionConsumedHint": "Sobald eine Einreichung zur Prüfung angenommen wurde, kann ihre Versionsnummer nicht erneut verwendet werden, auch nicht nach Abbruch oder Ablehnung.",
+         "cancelReview": "Diese Prüfung abbrechen",
+         "cancelReviewTitle": "Prüfung von {{name}} {{version}} abbrechen?",
 ```
 
-**File**: `apps/desktop/src/main/maker-host/undiciHttp1Policy.ts` (added, +32/-0)
+**File**: `apps/desktop/src/renderer/i18n/locales/en/common.json` (modified, +5/-2)
 ```diff
-@@ -0,0 +1,32 @@
-+import { Agent, setGlobalDispatcher } from 'undici';
-+
-+/**
-+ * Happy Eyeballs per-address attempt timeout matching `main/index.ts`
-+ * (`setDefaultAutoSelectFamilyAttemptTimeout(2500)`) and `outbound-fetch.ts`.
-+ */
-+export const MAIN_UNDICI_CONNECT_ATTEMPT_TIMEOUT_MS = 2500;
-+
-+/**
-+ * Pins npm `undici` (v8+) global dispatcher to HTTP/1.1 (`allowH2: false`).
-+ *
-+ * Undici v8 enabled HTTP/2 ALPN by default (`allowH2: true`). On Electron 42 /
-+ * Node 24, aborted or stalled HTTP/2 streams with request bodies during network
-+ * drops can trigger a native `node:http2` loop in
-+ * `Http2Session::SendPendingData` -> `CopyDataIntoOutgoing` ->
-+ * `PushOutgoingBuffer`, growing `outgoing_buffers_` to 2 GiB and crashing the
-+ * main process with PartitionAlloc `EXC_BREAKPOINT` / `SIGTRAP`.
-+ *
-+ * Keeping the global dispatcher HTTP/1.1-only covers every main-process caller
-+ * of npm `undici`'s `fetch` / `request` that does not pass a custom dispatcher
-+ * (e.g. `plugin-publisher/putObject.ts`, `im/host.ts`).
-+ */
-+export function configureUndiciHttp1GlobalDispatcher(): Agent {
-+  const dispatcher = new Agent({
-+    allowH2: false,
-+    connect: {
-+      autoSelectFamilyAttemptTimeout: MAIN_UNDICI_CONNECT_ATTEMPT_TIMEOUT_MS,
-+    },
-+  });
-+  setGlobalDispatcher(dispatcher);
-+  return dispatcher;
-+}
+@@ -11034,6 +11034,9 @@
+           "CONTRIBUTION_REVISION_STALE": "The target version changed. Refresh and review it, then prepare again explicitly.",
+           "RELEASE_VERSION_CONFLICT": "This version cannot replace its existing runtime content. Update the plugin version before submitting.",
+           "PLUGIN_GHOST_ID_CONFLICT": "This plugin identifier is already in use. Choose a different identifier for a new plugin, or sign in with the original publishing account to update the existing plugin.",
++          "PLUGIN_GHOST_ID_RESERVED": "This plugin ID is reserved. Choose an ID without the cindy- prefix in ghost.json, then reinstall the plugin from your updated package.",
++          "PUBLISH_GHOST_ID_INVALID": "A new plugin ID must start with a letter. Update the ID in ghost.json and reinstall the plugin from your updated package.",
++          "PLUGIN_AUTHOR_UNVERIFIED": "The plugin’s author has not been verified. Contact an administrator before submitting.",
+           "CONTRIBUTION_OPERATION_NOT_FOUND": "This account cannot view this submission.",
+           "PRECONDITION_FAILED": "This plugin cannot currently be submitted for review.",
+           "PERSONAL_CONTEXT_REQUIRED": "Sign in to manage plugins you submit to the public marketplace.",
+@@ -11078,7 +11081,7 @@
+         "releaseSha": "Release package SHA-256",
+         "uploadedSha": "Uploaded package SHA-256",
+         "publishPlugin": "Publish Plugin",
+-        "chooseLocal": "Choose a local plugin you developed, check its version, and submit it for review.",
++        "chooseLocal": "Choose a plugin you developed on this device, check its version, then submit it for community review.",
+         "noLocalPlugins": "No installed plugins yet. Install and use a plugin you developed first.",
+         "noPublishablePlugins": "No installed plugins are available to publish. Install and use a plugin you developed, then check its installation identity and permission approval in the details.",
+         "unavailable": {
+@@ -11111,7 +11114,7 @@
+         "loadMoreVersions": "Load more versions",
+         "notSubmitted": "Not submitted for review",
+         "publishingVersion": "Version for Review · {{version}}",
+-        "refreshSummary": "Refresh publishing summary",
++        "refreshSummary": "Check again",
+         "versionConsumedHint": "Once a submission is accepted for review, its version number cannot be reused, even after cancellation or rejection.",
+         "cancelReview": "Cancel this review",
+         "cancelReviewTitle": "Cancel review of {{name}} {{version}}?",
 ```
 
-**File**: `apps/desktop/src/main/voice-input/refinerHttpDispatcher.ts` (modified, +2/-1)
+**File**: `apps/desktop/src/renderer/i18n/locales/es/common.json` (modified, +5/-2)
 ```diff
-@@ -54,9 +54,10 @@ export function createRefinerHttpDispatcher(): Agent {
-   return new Agent(refinerAgentOptions(resolveRefinerHttpDispatcherOptions()));
- }
- 
--/** 上面两种池共用的 undici Agent 配置(直连池与代理池同调优)。 */
-+/** 上面两种池共用的 undici Agent 配置(直连池与代理池同调优,显式固定 HTTP/1.1)。 */
- function refinerAgentOptions(options: RefinerHttpDispatcherOptions): Agent.Options {
-   return {
-+    allowH2: false,
-     keepAliveTimeout: options.keepAliveMs,
-     keepAliveMaxTimeout: 600_000,
-     connections: 4,
+@@ -11137,6 +11137,9 @@
+           "CONTRIBUTION_REVISION_STALE": "La versión de destino cambió. Actualiza y revísala; luego vuelve a prepararla de forma explícita.",
+           "RELEASE_VERSION_CONFLICT": "Esta versión no puede reemplazar su contenido de ejecución existente. Actualiza la versión del complemento antes de enviarlo.",
+           "PLUGIN_GHOST_ID_CONFLICT": "Este identificador de complemento ya está en uso. Elige otro identificador para un complemento nuevo o inicia sesión con la cuenta de publicación original para actualizar el complemento existente.",
++          "PLUGIN_GHOST_ID_RESERVED": "Este ID está reservado. Usa un ID sin el prefijo cindy- en ghost.json y vuelve a instalar el paquete actualizado.",
++          "PUBLISH_GHOST_ID_INVALID": "El ID de un plugin nuevo debe empezar por una letra. Cambia el ID en ghost.json y vuelve a instalar el paquete actualizado.",
++          "PLUGIN_AUTHOR_UNVERIFIED": "La autoría del plugin aún no se ha verificado. Contacta con un administrador antes de enviarlo.",
+           "CONTRIBUTION_OPERATION_NOT_FOUND": "Esta cuenta no puede ver este envío.",
+           "PRECONDITION_FAILED": "Este complemento no se puede enviar a revisión en este momento.",
+           "PERSONAL_CONTEXT_REQUIRED": "Inicia sesión para administrar los complementos que envíes al mercado público.",
+@@ -11181,7 +11184,7 @@
+         "releaseSha": "SHA-256 del paquete de lanzamiento",
+         "uploadedSha": "SHA-256 del paquete cargado",
+         "publishPlugin": "Publicar complemento",
+-        "chooseLocal": "Elige un complemento local que hayas desarrollado, revisa su versión y envíalo a revisión.",
++        "chooseLocal": "Elige un plugin que hayas desarrollado en este dispositivo, revisa la versión y envíalo a revisión de la comunidad.",
+         "noLocalPlugins": "Aún no hay complementos instalados. Primero instala y usa un complemento que hayas desarrollado.",
+         "noPublishablePlugins": "No hay complementos instalados disponibles para publicar. Instala y usa un complemento que hayas desarrollado y luego revisa su identidad de instalación y la aprobación de permisos en los detalles.",
+         "unavailable": {
+@@ -11214,7 +11217,7 @@
+         "loadMoreVersions": "Cargar más versiones",
+         "notSubmitted": "No se envió a revisión",
+         "publishingVersion": "Versión para revisión · {{version}}",
+-        "refreshSummary": "Actualizar resumen de publicación",
++        "refreshSummary": "Volver a comprobar",
+         "versionConsumedHint": "Una vez que se acepta un envío para revisión, su número de versión no se puede reutilizar, incluso después de una cancelación o un rechazo.",
+         "cancelReview": "Cancelar esta revisión",
+         "cancelReviewTitle": "¿Cancelar la revisión de {{name}} {{version}}?",
+```
+
+**File**: `apps/desktop/src/renderer/i18n/locales/fr/common.json` (modified, +5/-2)
+```diff
+@@ -11137,6 +11137,9 @@
+           "CONTRIBUTION_REVISION_STALE": "La version cible a changé. Actualisez et vérifiez-la, puis relancez explicitement la préparation.",
+           "RELEASE_VERSION_CONFLICT": "Cette version ne peut pas remplacer son contenu d'exécution existant. Changez la version du plugin avant de le soumettre.",
+           "PLUGIN_GHOST_ID_CONFLICT": "Cet identifiant de plugin est déjà utilisé. Choisissez un autre identifiant pour un nouveau plugin, ou connectez-vous avec le compte de publication d'origine pour mettre à jour le plugin existant.",
++          "PLUGIN_GHOST_ID_RESERVED": "Cet identifiant est réservé. Utilisez un identifiant sans le préfixe cindy- dans ghost.json, puis réinstallez le paquet mis à jour.",
++          "PUBLISH_GHOST_ID_INVALID": "Un nouvel identifiant de plugin doit commencer par une lettre. Modifiez-le dans ghost.json, puis réinstallez le paquet mis à jour.",
++          "PLUGIN_AUTHOR_UNVERIFIED": "L’auteur du plugin n’a pas encore été vérifié. Contactez un administrateur avant de soumettre le plugin.",
+           "CONTRIBUTION_OPERATION_NOT_FOUND": "Ce compte ne peut pas voir cette soumission.",
+           "PRECONDITION_FAILED": "Ce plugin ne peut pas être soumis pour revue pour le moment.",
+           "PERSONAL_CONTEXT_REQUIRED": "Connectez-vous pour gérer les plugins que vous soumettez au marketplace public.",
+@@ -11181,7 +11184,7 @@
+         "releaseSha": "SHA-256 du paquet de version",
+         "uploadedSha": "SHA-256 du paquet envoyé",
+         "publishPlugin": "Publier un plugin",
+-        "chooseLocal": "Choisissez un plugin local que vous avez développé, vérifiez sa version et soumettez-le pour revue.",
++        "chooseLocal": "Choisissez un plugin développé sur cet appareil, vérifiez sa version et soumettez-le à l’examen de la communauté.",
+         "noLocalPlugins": "Aucun plugin installé pour l'instant. Installez et utilisez d'abord un plugin que vous avez développé.",
+         "noPublishablePlugins": "Aucun plugin installé n'est publiable. Installez et utilisez un plugin que vous avez développé, puis vérifiez son identité d'installation et l'approbation de ses autorisations dans les détails.",
+         "unavailable": {
+@@ -11214,7 +11217,7 @@
+         "loadMoreVersions": "Charger plus de versions",
+         "notSubmitted": "Non soumis pour revue",
+         "publishingVersion": "Version soumise à la revue · {{version}}",
+-        "refreshSummary": "Actualiser le récapitulatif de publication",
++        "refreshSummary": "Vérifier à nouveau",
+         "versionConsumedHint": "Une fois une soumission acceptée pour revue, son numéro de version ne peut plus être réutilisé, même après annulation ou refus.",
+         "cancelReview": "Annuler cette revue",
+         "cancelReviewTitle": "Annuler la revue de {{name}} {{version}} ?",
 ```
 
 ---
 
-### Incident Patch 3: `a3cd340f` (2026-12-06)
-**Commit Message**: fix(worktree): Host 只读分支状态不再运行 filter 与自定义 merge driver (#15940)
+### Incident Patch 3: `044626df` (2026-12-09)
+**Commit Message**: fix: 明确 send_to_session 与 get_task_digest 找不到任务时的提示 (#16964)
 
-* 🐛 fix(worktree): keep host status reads off clean filters
+* fix: clarify task lookup failures without changing delivery semantics
 
-- :bug: Host branch-sync status reads ran external programs that can write into the repository even under a profile hold (Git LFS stores objects under .git/lfs). `GIT_OPTIONAL_LOCKS=0` and the temporary object store only stop Git's own writes. `git status` now blanks every configured clean/process driver, so a stat-changed filtered file may be over-reported as dirty. It also no longer recurses into submodules, which read their own filter config; a populated submodule makes the status unknown. The diverged merge-tree preflight fails closed when a custom `merge.<name>.driver` is configured, or when `merge.renormalize` would run smudge or clean filters.
+Assisted-by: OpenAI Codex
+Signed-off-by: fmfsaisai <[REDACTED_EMAIL]>
 
-Signed-off-by: Kros Dai <[REDACTED_EMAIL]>
-Amp-Thread-ID: https://ampcode.com/threads/T-01a24865-af3b-71ae-97df-f814b2481f3b
+* fix: separate and clarify task lookup hints
 
-* 🐛 fix(worktree): cover empty-named filter and merge drivers
+Assisted-by: OpenAI Codex
+Signed-off-by: fmfsaisai <[REDACTED_EMAIL]>
 
-- :bug: Git accepts `[filter ""]` / `[merge ""]` selected by `filter=` / `merge=`, and runs them, but the driver probes required a non-empty name, so a Host read could still run them
+---------
 
-Signed-off-by: Kros Dai <[REDACTED_EMA
+Signed-off-by: fmfsaisai <[REDACTED_EMAIL]>
 
-**File**: `apps/desktop/src/main/worktree/branchSync.ts` (modified, +9/-2)
+**File**: `apps/desktop/src/main/mcp-integrations/__tests__/taskDigestHost.test.ts` (modified, +43/-3)
 ```diff
-@@ -2,10 +2,12 @@ import path from 'node:path';
- import { access, realpath } from 'node:fs/promises';
- import { gitExec, GitExecError, type GitExecOpts, type GitExecResult } from './gitExec';
- import {
-+  assertMergeTreeRunsNoProgram,
-   assertReadOnlyGitReady,
-   createReadOnlyGitBudget,
-   isMissingObjectError,
-   readOnlyGitExec,
-+  readOnlyStatusArgs,
-   ReadOnlyGitUnavailableError,
-   withTemporaryObjectStore,
- } from './readOnlyGit';
-@@ -143,7 +145,8 @@ const MERGE_TREE_ARGS = ['merge-tree', '--write-tree', '--name-only', '--no-mess
- /**
-  * Zero-mutation conflict preflight between local and remote refs via `git merge-tree --write-tree`.
-  * A read-only caller runs it against a disposable object store so the tree object never lands in
-- * the repository; if that store cannot be prepared the result stays conservative (conflict).
-+ * the repository; if that store cannot be prepared, or a merge driver or renormalization would run
-+ * an external program, the result stays conservative (conflict).
-  * Fail-closed: if git is too old or the command fails unexpectedly, report conflict=true.
-  */
- export async function preflightDivergedMergeTree(
-@@ -156,6 +159,7 @@ export async function preflightDivergedMergeTree(
-   const args = [...MERGE_TREE_ARGS, localRef, remoteRef];
-   try {
-     if (git.readOnly) {
-+      await assertMergeTreeRunsNoProgram(baseRepo, git.budget);
-       await withTemporaryObjectStore(baseRepo, git.budget, (extraEnv) => git.run(args, baseRepo, extraEnv));
-     } else {
-       await gitExec(args, baseRepo, localOpts);
-@@ -308,7 +312,10 @@ async function readBranchSyncStatusWithin(
-     ? dirtyPaths(
-         (
-           await git.run(
--            ['status', '--porcelain', '-z', '--untracked-files=all'],
-+            [
-+              ...(git.readOnly ? await readOnlyStatusArgs(status.checkoutPath, git.budget) : ['status']),
-+              '--porcelain', '-z', '--untracked-files=all',
-+            ],
-             status.checkoutPath,
-           )
-         ).stdout,
-```
-
-**File**: `apps/desktop/src/main/worktree/readOnlyGit.ts` (modified, +84/-3)
-```diff
-@@ -3,10 +3,10 @@
-  *
-  * A Host read must never change the repository it is asked about: no index refresh, no
-  * auto-maintenance, no global trust repair, no lazy fetch of missing objects in a partial clone,
-- * and no loose objects from a merge-tree preflight. Desktop keeps its historical behaviour; only
-- * callers that opt into this budget get the stricter contract.
-+ * no filter programs, and no loose objects from a merge-tree preflight. Desktop keeps its
-+ * historical behaviour; only callers that opt into this budget get the stricter contract.
-  */
--import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
-+import { lstat, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
- import os from 'node:os';
- import path from 'node:path';
- 
-@@ -163,6 +163,87 @@ export function readOnlyGitExec(
-   });
+@@ -1,7 +1,7 @@
+ import { beforeEach, describe, expect, it, vi } from 'vitest';
+-const state = vi.hoisted(() => ({ rows: [] as unknown[], stored: vi.fn() }));
++const state = vi.hoisted(() => ({ rows: [] as unknown[], stored: vi.fn(), dbError: null as Error | null }));
+ vi.mock('../../localDb/client/current.js', () => ({ getDbClient: () => ({ drizzle: {
+-  select: () => ({ from: () => ({ where: () => ({ limit: async () => state.rows }) }) }),
++  select: () => ({ from: () => ({ where: () => ({ limit: async () => { if (state.dbError) throw state.dbError; return state.rows; } }) }) }),
+ } }) }));
+ vi.mock('../../localDb/schema.js', () => ({ sessions: {}, botProfileVersions: {}, botSessionLinks: {} }));
+ vi.mock('../../maker-host/active-catalog.js', () => ({ getActiveCatalog: () => null }));
+@@ -38,7 +38,47 @@ function setup(phase = 'error', errorStatus: number | null = 502) {
+   const deps = createDesktopTaskDigestDeps(host);
+   return { host, deps, read: createTaskDigestReader(deps) };
  }
+-beforeEach(() => { state.rows = [{ ...row }]; state.stored.mockReset().mockResolvedValue(null); });
++beforeEach(() => { state.rows = [{ ...row }]; state.dbError = null; state.stored.mockReset().mockResolvedValue(null); });
++
++describe('desktop task digest lookup failures', () => {
++  it('distinguishes missing and deleted rows without masking read errors or crossing history scope', async () => {
++    const { deps, host } = setup();
++    const registry = new XdtHelperToolRegistry();
++    const unexpectedHistoryRead = async () => { throw new Error('Unexpected history read'); };
++    registerGetTaskDigestTool(registry, {
++      history: {
++        listWorkdirs: unexpectedHistoryRead, listSessions: unexpectedHistoryRead,
++        getMessages: unexpectedHistoryRead, searchChatHistory: unexpectedHistoryRead,
++        taskDigest: createTaskDigestReader(deps),
++        resolveSessionScope: async () => ({ ok: true, sessionIds: ['missing', 'gone', 'fixture-device::missing', 'fixture-device::offline'] }),
++      },
++      getSessionContext: () => ({ sessionId: 'fixture-caller', agentKind: 'codex', workingDir: '/synthetic' }),
++    });
++    const call = async (session_id: string) => {
++      const response = await registry.call('get_task_digest', { session_id });
++      expect(response.isError).toBe(true);
++      const block = response.content[0];
++      if (block.type !== 'text') throw new Error('Expected digest JSON');
++      return JSON.parse(block.text);
++    };
++    state.rows = [];
++    expect(await call('missing')).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: { hint: '没有找到这件任务，请先核对任务 ID。' } });
++    state.rows = [{ ...row, status: 'deleted' }];
++    expect(await call('gone')).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: { hint: '这件任务已删除。' } });
++    state.dbError = new Error('database not ready');
++    await expect(registry.call('get_task_digest', { session_id: 'missing' })).rejects.toBe(state.dbError);
++    expect(await call('denied')).toEqual({ ok: false, errorCode: 'HISTORY_SCOPE_DENIED', data: {
++      hint: '这件任务不在你可读取的范围内。', denied_session_ids: ['denied'],
++    } });
++    vi.mocked(host.invokeRemote).mockResolvedValueOnce({ ok: true, result: null });
++    expect(await call('fixture-device::missing')).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: { hint: '那台电脑上没有这件任务' } });
++    vi.mocked(host.invokeRemote).mockRejectedValueOnce(new Error('DEVICE_OFFLINE'));
++    expect(await call('fixture-device::offline')).toEqual({ ok: false, errorCode: 'REMOTE_UNAVAILABLE', data: {
++      hint: '读不到那台电脑上的任务(可能离线或未允许远程控制):DEVICE_OFFLINE',
++    } });
++    expect(host.getSessionRuntime).not.toHaveBeenCalled();
++  });
++});
  
-+/** Names of configured filter drivers that define one of `kinds` (e.g. `clean|process`). */
-+async function configuredFilterDrivers(cwd: string, budget: ReadOnlyGitBudget, kinds: string): Promise<Set<string>> {
-+  const names = await configOrAbsent(
-+    ['config', '--name-only', '-z', '--get-regexp', `^filter\\..*\\.(${kinds})$`],
-+    cwd,
-+    readOnlyGitOptions(budget),
-+  );
-+  return new Set(
-+    (names ?? '').split('\0').filter(Boolean).map((name) => name.slice('filter.'.length, name.lastIndexOf('.'))),
-+  );
-+}
-+
-+/**
-+ * Git inspects a submodule's worktree only when `<path>/.git` exists. That child `git status`
-+ * reads the submodule's own config, whose filter drivers the parent cannot list or override.
-+ */
-+async function assertNoPopulatedSubmodule(cwd: string, budget: ReadOnlyGitBudget): Promise<void> {
-+  let stdout: string;
-+  try {
-+    ({ stdout } = await readOnlyGitExec(['ls-files', '-z', '--stage'], cwd, budget));
-+  } catch (error) {
-+    if (error instanceof GitExecError && error.cause?.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER') {
-+      throw new ReadOnlyGitUnavailableError('index is too large to check for submodules');
-+    }
-+    throw error;
-+  }
-+  for (const entry of stdout.split('\0')) {
-+    if (!entry.startsWith('160000 ')) continue;
-+    const gitlink = entry.slice(entry.indexOf('\t') + 1);
-+    const populated = await lstat(path.join(cwd, gitlink, '.git')).then(() => true, () => false);
-+    if (populated) throw new ReadOnlyGitUnavailableError('a populated submodule may run its own filters');
-+  }
-+}
-+
-+/**
-+ * Leading options and subcommand for a dirty-state read (`git status`) that runs no filter
-+ * program. A clean or process filter is external, and Git LFS stores objects under .git/lfs while
-+ * it cleans, so every configured driver is blanked. Without the filter Git hashes the raw bytes: a
-+ * filtered file whose stat changed may be reported as modified, an over-count rather than a write.
-+ * Submodules are not recursed into; a populated one makes the dirty state unknown.
-+ */
-+export async function readOnlyStatusArgs(cwd: string, budget: ReadOnlyGitBudget): Promise<string[]> {
-+  const drivers = await configuredFilterDrivers(cwd, budget, 'clean|process');
-+  await assertNoPopulatedSubmodule(cwd, budget);
-+  const args: string[] = [];
-+  for (const driver of drivers) {
-+    // `-c` splits at the first "=", so such a driver cannot be overridden.
-+    if (driver.includes('=')) throw new ReadOnlyGitUnavailableError('filter driver name contains "="');
-+    // A required driver with no command makes Git fail instead of comparing raw bytes.
-+    args.push('-c', `filter.${driver}.clean=`, '-c', `filter.${driver}.process=`, '-c', `filter.${driver}.required=false`);
-+  }
-+  // Without recursion a populated submodule could appear between the check and the status.
-+  return [...args, 'status', '--ignore-submodules=dirty'];
-+}
-+
-+/**
-+ * merge-tree runs a configured `merge.<name>.driver` on files both sides changed, and with
-+ * `merge.renormalize` also their smudge and clean filters. A temporary object store redirects
-+ * Git's own writes, not an external program's, so refuse the read. Built-in drivers such as
-+ * `union` or `binary` run inside Git and need no configuration.
-+ */
-+export async function assertMergeTreeRunsNoProgram(cwd: string, budget: ReadOnlyGitBudget): Promise<void> {
-+  const drivers = await configOrAbsent(
-+    ['config', '--name-only', '-z', '--get-regexp', '^merge\\..*\\.driver$'],
-+    cwd,
-+    readOnlyGitOptions(budget),
-+  );
-+  if (drivers?.split('\0').some(Boolean)) {
-+    throw new ReadOnlyGitUnavailableError('a custom merge driver would run');
-+  }
-+  const renormalize = await configOrAbsent(
-+    ['config', '--type=bool', '--get', 'merge.renormalize'],
-+    cwd,
-+    readOnlyGitOptions(budget),
-+  );
-+  if (renormalize?.trim() !== 'true') return;
-+  if ((await configuredFilterDrivers(cwd, budget, 'clean|smudge|process')).size > 0) {
-+    throw new ReadOnlyGitUnavailableError('merge.renormalize would run filter drivers');
-+  }
-+}
-+
- /** Missing objects mean the answer cannot be proven without fetching; callers report unknown. */
- 
+ describe('desktop task digest route identity', () => {
+   it.each([
 ```
 
-**File**: `apps/host/src/ipc-bindings/batch6a-git-worktree-guards.test.mjs` (modified, +158/-2)
+**File**: `apps/desktop/src/main/mcp-integrations/taskDigest.ts` (modified, +2/-1)
 ```diff
-@@ -3,9 +3,11 @@
-  * - 生产入口：Desktop Host IPC proxy → 回环 HTTP → 通用 route → git-worktree 生产绑定、真实 git 仓库、
-  *   真实 worktree 注册表/资料目录与临时 SQLite。
-  * - 依据／缺口：6A 首轮复审发现 hold 下 Git 读会写仓库、资料读会恢复 .bak 并建目录、路径只做语法校验、
-- *   注册表跨账号共享、取消后仍派发 Git。这里逐项给出可复现的反例。
-+ *   注册表跨账号共享、取消后仍派发 Git；复审又发现 status 比较内容、递归子模块以及 merge-tree（自定义
-+ *   merge driver、renormalize）会运行可写仓库的外部程序。这里逐项给出可复现的反例。
-  * - 最小失败输入：ahead/behind 各 1 的合成仓库、只有 worktrees.json.bak 的资料根、项目外的目录与
-- *   symlink、另一位账号绑定的注册项、取消中的 check-ref-format。
-+ *   symlink、另一位账号绑定的注册项、取消中的 check-ref-format、同长度改动的 filter 文件、只在子模块
-+ *   配置 filter 的已检出子模块、开启 merge.renormalize 或配置自定义 merge driver 且双方都改了同一文件的分叉。
-  * - tier：进程内联调，临时目录/临时 SQLite/真实回环，无窗口、无真实资料。
-  */
- import assert from 'node:assert/strict';
-@@ -297,6 +299,160 @@ test('host Git reads never modify the repository or the profile', { timeout: 30_
-   assert.deepEqual(harness.logs.filter(event => event.outcome === 'result_mismatch'), []);
- });
+@@ -247,7 +247,8 @@ export function createTaskDigestReader(deps: TaskDigestDeps) {
+     }
  
-+// An empty driver name (`[filter ""]` selected by `filter=`) is valid Git config and runs too.
-+for (const driver of ['probe', '']) test(`the dirty-state read never runs a clean filter that writes into the repository (driver ${JSON.stringify(driver)})`, { timeout: 30_000 }, async context => {
-+  const harness = await hostHarness(context, 'cindy-git-filter-');
-+  const repo = path.join(harness.root, 'repo');
-+  fs.mkdirSync(repo);
-+  const git = gitIn(repo);
-+  git('init', '-b', 'main');
-+  git('config', 'user.email', 'fixture@example.invalid');
-+  git('config', 'user.name', 'Fixture');
-+  // Like Git LFS, the clean filter stores the content in the repository and outputs a pointer.
-+  git('config', `filter.${driver}.clean`, 'git hash-object -w --stdin');
-+  git('config', `filter.${driver}.required`, 'true');
-+  fs.writeFileSync(path.join(repo, '.gitattributes'), `*.bin filter=${driver}\n`);
-+  const tracked = path.join(repo, 'data.bin');
-+  fs.writeFileSync(tracked, 'one\n');
-+  git('add', '.gitattributes', 'data.bin');
-+  git('commit', '-m', 'initial');
-+  harness.insertSession('session-a', repo);
-+  // Same size, older mtime: Git must compare content, which is where it would run the filter.
-+  fs.writeFileSync(tracked, 'two\n');
-+  fs.utimesSync(tracked, new Date(2_000_000_000), new Date(2_000_000_000));
+     const facts = await deps.local.readSession(key);
+-    if (!facts || facts.status === 'deleted') return { ok: false, errorCode: 'NOT_FOUND', message: '找不到这件任务,它可能已被删除' };
++    if (!facts) return { ok: false, errorCode: 'NOT_FOUND', message: '没有找到这件任务，请先核对任务 ID。' };
++    if (facts.status === 'deleted') return { ok: false, errorCode: 'NOT_FOUND', message: '这件任务已删除。' };
+     const [activity, exchange, prStatus, queuedCount] = await Promise.all([
+       settle(() => deps.local.readActivity(key), null),
+       settle(() => deps.local.readLastExchange(key), { lastUserAsk: null, lastAssistantLine: null }),
+```
+
+**File**: `apps/host/src/agent/companion-queue-block.integration.test.mjs` (modified, +9/-1)
+```diff
+@@ -19,6 +19,7 @@ async function until(check, message) {
+ test('two public deliveries to a Codex companion retain their IDs through a pre-admission refusal', t =>
+   exerciseHostCompanion(t, async ({ canonical, botId, assembly, maker, input, client }) => {
+     const caller = 'fixture-sender';
++    const missing = '11111111-1111-4111-8111-111111111111';
+     const row = await client.queryOne('SELECT title, model, agent_kind AS agentKind FROM sessions WHERE id = ?', [canonical]);
+     assert.equal(row.agentKind, 'codex');
+     const profile = { agentKind: row.agentKind, model: row.model, providerId: null, effort: null, fastMode: false };
+@@ -39,7 +40,7 @@ test('two public deliveries to a Codex companion retain their IDs through a pre-
+     });
+     const sendToSession = createHostGroupTaskTool({
+       activeInput: () => undefined, provenance: () => undefined, handoff: () => handoff,
+-      isTaskCardOpener: (sender, target) => sender === caller && target === canonical,
++      isTaskCardOpener: (sender, target) => sender === caller && (target === canonical || target === missing),
+       deviceId: () => 'fixture-host', readSource: async () => ({ title: 'Fixture sender' }),
+     });
+     const taskDigest = createTaskDigestReader({
+@@ -61,6 +62,13 @@ test('two public deliveries to a Codex companion retain their IDs through a pre-
+       assert.equal(result.ok, true, JSON.stringify(result));
+       return result;
+     };
++    const absent = await server.hostTools.call('send_to_session', { target_session_id: missing, message: 'Check missing task' });
++    assert.equal(absent.isError, true);
++    assert.deepEqual(JSON.parse(absent.content[0].text), {
++      ok: false, errorCode: 'NOT_FOUND', data: {
++        hint: 'Session does not exist\nBare task IDs and local:: IDs are resolved by the Cindy host handling this call. The message was not sent.',
++      },
++    });
+     const coordinator = input.orcaCoordinator();
+     const ids = [];
+     coordinator.setExecutionPaused(canonical, true);
+```
+
+**File**: `packages/lizi-mcps/src/__tests__/sendToSessionTool.test.ts` (modified, +74/-13)
+```diff
+@@ -81,6 +81,10 @@ describe('send_to_session tool', () => {
+     expect(parse(await registry.call('send_to_session', { target_session_id: receipt.task_link, device: 'owner', message: 'x' }))).toMatchObject({ errorCode: 'INVALID_ARGS' });
+     sendToSharedTask.mockResolvedValueOnce({ ok: false, errorCode: 'DELIVERY_UNKNOWN', message: 'Reconcile first', task_link: receipt.task_link, delivery_id: 'delivery' });
+     expect(parse(await registry.call('send_to_session', { target_session_id: receipt.task_link, message: 'x' }))).toMatchObject({ errorCode: 'DELIVERY_UNKNOWN', data: { target_session_id: receipt.task_link, delivery_id: 'delivery' } });
++    sendToSharedTask.mockResolvedValueOnce({ ok: false, errorCode: 'NOT_FOUND', message: 'Not permitted', task_link: receipt.task_link });
++    const denied = await registry.call('send_to_session', { target_session_id: receipt.task_link, message: 'x' });
++    expect(denied.isError).toBe(true);
++    expect(parse(denied)).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: { hint: 'Not permitted', task_link: receipt.task_link, target_session_id: receipt.task_link } });
+   });
+ 
+   it('tells the agent when replies cannot come back and when a send to an older computer did not go out', async () => {
+@@ -726,17 +730,49 @@ describe('send_to_session tool', () => {
+     expect(parse(res)).toMatchObject({ ok: false, errorCode: 'LEAD_NOT_SUPPORTED' });
+   });
+ 
+-  it('host 错误码透传 (NOT_FOUND / ARCHIVED / BUSY), isError=true', async () => {
+-    for (const errorCode of ['NOT_FOUND', 'ARCHIVED', 'BUSY'] as const) {
+-      const { registry } = setup({
+-        result: { ok: false, errorCode, message: `msg:${errorCode}` },
+-      });
+-      const res = await registry.call('send_to_session', {
+-        target_session_id: UUID,
+-        message: 'x',
+-      });
+-      expect(res.isError).toBe(true);
+-      expect(parse(res)).toMatchObject({ ok: false, errorCode });
++  it('only adds the host clarification to a definite local jump NOT_FOUND', async () => {
++    const hint = 'Session does not exist';
++    const s = setup({ result: { ok: false, errorCode: 'NOT_FOUND', message: hint } });
++    for (const target_session_id of [UUID, `local::${UUID}`]) {
++      const response = await s.registry.call('send_to_session', { target_session_id, message: 'x' });
++      expect(response.isError).toBe(true);
++      expect(parse(response)).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: {
++        hint: hint + '\nBare task IDs and local:: IDs are resolved by the Cindy host handling this call. The message was not sent.',
++      } });
++      expect(s.sendToSession).toHaveBeenLastCalledWith(expect.objectContaining({ targetSessionId: UUID }));
++    }
++    for (const args of [{}, { device: 'remote' }]) {
++      const response = await s.registry.call('send_to_session', { ...args, message: 'x' });
++      expect(response.isError).toBe(true);
++      expect(parse(response)).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: { hint } });
++      expect(s.sendToSession).toHaveBeenLastCalledWith(expect.objectContaining({ targetSessionId: undefined }));
++    }
++    for (const errorCode of ['ARCHIVED', 'BUSY', 'DELETED', 'DELIVERY_UNKNOWN', 'CREATED_NOT_DELIVERED', 'TASK_MOVED'] as const) {
++      const { registry } = setup({ result: { ok: false, errorCode, message: hint } });
++      const response = await registry.call('send_to_session', { target_session_id: UUID, message: 'x' });
++      expect(response.isError).toBe(true);
++      expect(parse(response)).toEqual({ ok: false, errorCode, data: { hint } });
++    }
++    const recovered = setup({ result: { ok: false, errorCode: 'NOT_FOUND', message: hint, recoverySessionId: 'recovery' } });
++    const response = await recovered.registry.call('send_to_session', { target_session_id: UUID, message: 'x' });
++    expect(response.isError).toBe(true);
++    expect(parse(response)).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: { hint, target_session_id: 'recovery' } });
++  });
 +
-+  const indexFile = path.join(repo, '.git', 'index');
-+  const before = { objects: objectFingerprint(repo), index: sha256(indexFile) };
-+  harness.setHeld(true);
-+  try {
-+    const status = await harness.invoke('worktree:branch-sync-status', [{ baseRepo: repo, branch: 'main' }]);
-+    assert.equal(status.dirtyFiles, 1);
-+  } finally { harness.setHeld(false); }
-+  assert.deepEqual(objectFingerprint(repo), before.objects, 'the clean filter must not run during a read');
-+  assert.equal(sha256(indexFile), before.index);
-+});
-+
-+/** A filter or merge-driver command that leaves `marker` behind when Git runs it; no shell syntax. */
-+function recordingFilter(marker) {
-+  return 'git config --file "' + marker.split(path.sep).join('/') + '" probe.ran true';
-+}
-+
-+test('a populated submodule with its own filter makes the dirty state unknown', { timeout: 30_000 }, async context => {
-+  const harness = await hostHarness(context, 'cindy-git-submodule-');
-+  const repo = path.join(harness.root, 'repo');
-+  fs.mkdirSync(repo);
-+  const git = gitIn(repo);
-+  git('init', '-b', 'main');
-+  git('config', 'user.email', 'fixture@example.invalid');
-+  git('config', 'user.name', 'Fixture');
-+  fs.writeFileSync(path.join(repo, 'README.md'), 'fixture\n');
-+  git('add', 'README.md');
-+  git('commit', '-m', 'initial');
-+  const sub = path.join(repo, 'sub');
-+  fs.mkdirSync(sub);
-+  const subGit = gitIn(sub);
-+  subGit('init', '-b', 'main');
-+  subGit('config', 'user.email', 'fixture@example.invalid');
-+  subGit('config', 'user.name', 'Fixture');
-+  fs.writeFileSync(path.join(sub, '.gitattributes'), '*.bin filter=subonly\n');
-+  const tracked = path.join(sub, 'data.bin');
-+  fs.writeFileSync(tracked, 'one\n');
-+  subGit('add', '.gitattributes', 'data.bin');
-+  subGit('commit', '-m', 'sub');
-+  git('-c', 'advice.addEmbeddedRepo=false', 'add', 'sub');
-+  git('commit', '-m', 'add submodule');
-+  // Only the submodule knows this driver, so the parent cannot list or override it.
-+  const marker = path.join(sub, '.git', 'filter-ran');
-+  subGit('config', 'filter.subonly.clean', recordingFilter(marker));
-+  harness.insertSession('session-a', repo);
-+  fs.writeFileSync(tracked, 'two\n');
-+  fs.utimesSync(tracked, new Date(2_000_000_000), new Date(2_000_000_000));
-+
-+  harness.setHeld(true);
-+  let status;
-+  try {
-+    status = await harness.invoke('worktree:branch-sync-status', [{ baseRepo: repo, branch: 'main' }]);
-+  } finally { harness.setHeld(false); }
-+  assert.equal(fs.existsSync(marker), false, 'the submodule filter must not run during a read');
-+  assert.equal(status.divergedConflict, true, 'a skipped submodule is unknown, not clean');
-+});
-+
-+test('a renormalizing diverged preflight never runs filter prog
++  it('preserves a moved address on NOT_FOUND from either jump route', async () => {
++    const failure = { ok: false as const, errorCode: 'NOT_FOUND' as const, message: 'Last hop missing',
++      movedTo: { targetSessionId: 'studio::continued' } };
++    const registry = new XdtHelperToolRegistry();
++    registerSendToSessionTool(registry, {
++      getSessionContext: () => ({ sessionId: 'source', workingDir: '/fixture', agentKind: 'codex' }),
++      sendToSession: async () => failure, sendToRemoteSession: async () => failure,
++    });
++    for (const target_session_id of [UUID, `spare::${UUID}`]) {
++      const response = await registry.call('send_to_session', { target_session_id, message: 'hi' });
++      expect(response.isError).toBe(true);
++      expect(parse(response)).toEqual({ ok: false, errorCode: 'NOT_FOUND', data: {
++        hint: failure.message, moved_to: 'studio::continued', moved_note: expect.stringContaining('这条消息没有送达'),
++      } });
+     }
+   });
+ 
+@@ -863,11 +899,15 @@ describe('send_to_
+```
+
+**File**: `packages/lizi-mcps/src/xdt-helper/send_to_session.ts` (modified, +8/-4)
+```diff
+@@ -189,7 +189,7 @@ const describeSendToSession = (supportsRemote: boolean, supportsShared: boolean)
+   '⚠️【不要用于"开协同 / 多 worker"或内部临时子步骤】本工具 create 模式会创建用户侧边栏可见的普通独立任务（不会隐藏，也不进入 Orca 协同分组或 Lead 右侧 worker 栏）。只服务于当前任务的临时代码检查、独立复核、调研或拆分子步骤，优先用当前引擎原生 subagent；用户明确需要多 worker 协同 team 时才使用 cindy_orca。只有在确实需要独立的、用户可见的业务任务（如跟进 issue / jira / pr 或长期独立工作流）时才用本工具新建任务。',
+   "",
+   "把一条控制层 handoff 消息投递到一个 session。两种模式:",
+-  "- 传 target_session_id → jump:投递到该既有 session(已关闭会自动 resume),wake_kind 返 resumed / already-active;wake_kind=queued 仅确认已入队，消费和处理结果待核实，请勿重复投递。",
++  "- 传 target_session_id → jump:投递到该既有 session(已关闭会自动 resume),wake_kind 返 resumed / already-active;wake_kind=queued 仅确认已入队，消费和处理结果待核实，请勿重复投递。裸 ID 或 local::ID 由处理这次调用的 Cindy 宿主查找；远程操作界面所在的电脑不决定目标。",
+   ...(supportsRemote ? [
+     "- 目标在另一台电脑:target_session_id 传 deviceId::sessionId(history 类目 list_sessions 用 device 参数查到的 id 就是这个形式),消息经远程控制通道发给那台电脑上的既有任务,对方显示来自本任务。要求对方电脑在线并已开启远程控制。",
+   ] : []),
+@@ -216,7 +216,7 @@ const describeSendToSession = (supportsRemote: boolean, supportsShared: boolean)
+   `【create 边界】create 依赖当前 session 上下文标明来源，本机还继承配置;未绑定具体 ${BRAND_NAME} session 的 MCP 调用会返 LEAD_NOT_SUPPORTED,skill 应静默回退普通流程。注意:传了 id 但目标不存在会返 NOT_FOUND(绝不自动新建)——只有完全不传 id 才走 create。`,
+   "",
+   "【失败码语义】",
+-  "- NOT_FOUND: 目标 session 不存在。skill 应清掉自己的绑定并回退到新建/普通流程。",
++  "- NOT_FOUND: 未找到目标时，先核对任务 ID 和目标电脑；不要仅凭相近 ID 或标题换目标重发。已保存的绑定不要只因一次 NOT_FOUND 清除；另行确认原任务已不存在后再清除，只有用户或原流程允许时才新建，否则回到普通流程。",
+   "- ARCHIVED: 目标 session 已归档。已有恢复授权时，可先用 control/unarchive_sessions（支持 deviceId::sessionId）恢复，再发送新消息；不能自行推翻用户归档意图。",
+   "- DELETED: 目标 session 已删除。skill 应清绑定并回退。",
+   "- BUSY: 仅 create 模式的罕见兜底(新建 session 意外已有 turn 在跑)。jump 模式撞忙不再返 BUSY,而是入队并成功返回 wake_kind=queued。",
+@@ -531,7 +531,9 @@ export function registerSendToSessionTool(
+           dispatcherSessionId: ctx.sessionId,
+           ...(silent === true ? { silent: true } : {}),
+         });
+-        if (!remote.ok) return errorPayload(remote.errorCode, remote.message, {
++        if (!remote.ok) return errorPayload(remote.errorCode, remote.errorCode === "NOT_FOUND" && !remote.movedTo
++          ? `${remote.message}\nThis request targeted computer ${qualified.deviceId}. The message was not sent.`
++          : remote.message, {
+           ...movedFields(remote.movedTo, failedDelivery(remote.errorCode)),
+           ...failedReplyAccessFields(remote, qualified.deviceId),
+         });
+@@ -580,7 +582,9 @@ export function registerSendToSessionTool(
+             `${BRAND_NAME} 主进程会话服务尚未就绪。请告知用户稍等几秒后重试。`,
+           );
+         }
+-        return errorPayload(result.errorCode, result.message, {
++        return errorPayload(result.errorCode, target_session_id && result.errorCode === "NOT_FOUND" && !result.movedTo && !result.recoverySessionId
++          ? `${result.message}\nBare task IDs and local:: IDs are resolved by the Cindy host handling this call. The message was not sent.`
++          : result.message, {
+           ...(result.recoverySessionId ? {
+             target_session_id: result.recoverySessionId,
+             ...buildTargetSessionUrl(deps.sessionUrl, result.recoverySessionId),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15948** (2026-12-06): chore(terminology): 统一全仓称谓规范，移除主仆用语并增加 CI 门禁 (@zqchris)
-- **PR #15944** (2026-12-06): fix(desktop): 禁用主进程 undici v8 的 HTTP/2 协商，避免 node:http2 原生 OOM 崩溃 (@zqchris)
-- **PR #15940** (2026-12-06): fix(worktree): Host 只读分支状态不再运行 filter 与自定义 merge driver (@xdanger)
-- **PR #15938** (2026-12-06): fix(git-context): Host 读取 .git 指针与 commondir 改为有界读取并在出错时拒绝授权 (@xdanger)
-- **PR #15937** (2026-12-06): fix(desktop): 其他窗口淘汰草稿缓存时不再清空本窗口未发送的草稿 (@xdanger)
-- **PR #15936** (2026-12-06): fix(worktree): GIT_NO_LAZY_FETCH 门槛改为 Git 2.45 (@xdanger)
+- **PR #17032** (2026-12-09): test(desktop): 处理 Webhook 测试夹具拒绝握手后的 TCP 重置 (@maosiwen119)
+- **PR #17026** (2026-12-09): fix(host): Host 上插话排队消息时转发插话选项，排队行会移出队列 (@xdanger)
+- **PR #17024** (2026-12-09): fix(voice): 远程语音通话不再截掉声纹确认后放出的语音开头 (@xdanger)
+- **PR #17019** (2026-12-09): fix(group-chat): 按模型来源回显群覆盖并识别伙伴主力机 (@AndrewYuan-XD)
+- **PR #17012** (2026-12-09): fix(desktop): 新 PR 关联排在手动排序分组最前面 (@fmfsaisai)
+- **PR #17009** (2026-12-09): feat(host): 启动续跑派发器按 Desktop 同一套规则判定与派发（未接线） (@dashhuang)
 
 ---
 
@@ -2286,79 +1836,35 @@ Signed-off-by: Kros Dai <[REDACTED_EMA
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. orca): 回复引用了协议里不存在的派发结果值时，收口当场纠正
+## X. mobile): 修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退
 
 **RULE**:
-When implementing operations in `apps/desktop/src/main/maker-ipc/__tests__/orcaDispatchClaims.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/mobile/modules/cindy-hold-to-talk/ios/CindyHoldToTalk.podspec`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d748e72c`: orca): 回复引用了协议里不存在的派发结果值时，收口当场纠正. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d06c33c9`: mobile): 修复 iOS SwiftUI Form 越界滚动与 AVAudioEngine 异常闪退. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/main/maker-ipc/__tests__/orcaDispatchClaims.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/mobile/modules/cindy-hold-to-talk/ios/CindyHoldToTalk.podspec`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  consumeDispatchClaimReminder,
-  dispatchFactsForTurn,
-  dropLeadDispatchFact,
-  findUnbackedDispatchClaim,
-  noteLeadDispatchFact,
-  resetDispatchClaimState,
-  sessionInstanceToken,
-  type LeadDispatchFact,
-} from '../orcaDispatchClaims';
-
-function fact(overrides: Partial<LeadDispatchFact> = {}): LeadDispatchFact {
-  return {
-    workerId: 'worker-1',
-    workerLabel: 'research',
-    dispatchId: 'mq-1',
-    turnGeneration: 0,
-    delivery: 'queued',
-    at: Date.now(),
-    ...overrides,
-  };
-}
-
-afterEach(() => {
-  resetDispatchClaimState();
-});
-
-describe('host dispatch fact ledger', () => {
-  it('keeps a rebuilt instance first dispatch when the turn counter restarts', () => {
-    const oldSession = {};
-    const newSession = {};
-
-    noteLeadDispatchFact(
-      'lead-1',
-      fact({
-        dispatchId: 'mq-old',
-        turnGeneration: 8,
-        instanceToken: sessionInstanceToken(oldSession),
-      }),
-    );
-    expect(dispatchFactsForTurn('lead-1', 8)).toHaveLength(1);
-
-    noteLeadDispatchFact(
-      'lead-1',
-      fact({
-        dispatchId: 'mq-new',
-        turnGeneration: 1,
-        instanceToken: se
+  s.pod_target_xcconfig = {
+    'DEFINES_MODULE' => 'YES',
+    'SWIFT_COMPILATION_MODE' => 'wholemodule'
+  }
+  s.source_files = '**/*.{h,m,swift}'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  s.source_files = '**/*.swift'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d748e72c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d06c33c9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

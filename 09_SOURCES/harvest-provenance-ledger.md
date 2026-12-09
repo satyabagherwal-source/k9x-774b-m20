@@ -17400,3 +17400,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ifm-pan2` | `https://huggingface.co/IFM/PAN2` | `hf-ifm-pan` | Multi-dimensional audit evidence | 2026-12-09T04:21:31.726Z |
 | `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `4dadcd5a` | Multi-dimensional audit evidence | 2026-12-09T04:21:34.989Z |
 | `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `402c2940` | Multi-dimensional audit evidence | 2026-12-09T04:21:41.744Z |
+| `learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf` | `https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | `hf-hauhauc` | Multi-dimensional audit evidence | 2026-12-09T04:32:03.815Z |
+| `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `20b78e2d` | Multi-dimensional audit evidence | 2026-12-09T04:32:13.335Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `3f105de9` | Multi-dimensional audit evidence | 2026-12-09T04:32:15.650Z |

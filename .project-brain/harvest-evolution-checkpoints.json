@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T04:21:49.209Z",
+  "last_updated": "2026-12-09T04:32:22.469Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -1988,7 +1988,7 @@
       "staged_for_review": 0
     },
     "makecindy-cindy-learnings.md": {
-      "processed_at": "2026-12-06T03:15:41.238Z",
+      "processed_at": "2026-12-09T04:32:20.151Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2588,7 +2588,7 @@
       "staged_for_review": 0
     },
     "dosco-graphjin-learnings.md": {
-      "processed_at": "2026-12-08T04:38:42.255Z",
+      "processed_at": "2026-12-09T04:32:21.321Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3188,7 +3188,7 @@
       "staged_for_review": 1
     },
     "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md": {
-      "processed_at": "2026-12-04T14:34:31.116Z",
+      "processed_at": "2026-12-09T04:32:19.486Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9123,
+  "total_dossiers_evaluated": 9126,
   "total_canonical_promoted": 827,
-  "total_staged_for_review": 6851
+  "total_staged_for_review": 6854
 }

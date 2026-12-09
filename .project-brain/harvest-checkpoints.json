@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T04:21:41.754Z",
+  "last_updated": "2026-12-09T04:32:15.660Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -16056,14 +16056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-makecindy-cindy",
-      "content_hash": "5dd20a2bb792b88050f4951557e3ebbabfa09c7ac11e48715f64c16faf9d0b6f",
-      "verified_at": "2026-12-06T03:15:34.183Z",
+      "content_hash": "0dd58474ddb165705daf36413d836daf4ba5034bc16a9e84848e9edbd3461e0d",
+      "verified_at": "2026-12-09T04:32:13.344Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T03:15:34.183Z"
+      "last_updated": "2026-12-09T04:32:13.344Z"
     },
     "Fei2411/DS-Bot": {
       "repository": "Fei2411/DS-Bot",
@@ -19146,14 +19146,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "04ffc37fc26503637c83b0c8634218c16f020144c248703dbabfa11fd1c1561d",
-      "verified_at": "2026-12-04T14:34:16.742Z",
+      "content_hash": "0ae4f684899bbb9bf0956f99ec528cd9cec9c2e3306cd0d808328915468ba19d",
+      "verified_at": "2026-12-09T04:32:03.823Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T14:34:16.742Z"
+      "last_updated": "2026-12-09T04:32:03.823Z"
     },
     "n4ze3m/tiny-voca": {
       "repository": "n4ze3m/tiny-voca",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "9832de5e9ea6712609bbb9575a2214d5de2dffe005ebd3d240081ccb64037889",
-      "verified_at": "2026-12-08T19:14:08.659Z",
+      "content_hash": "80e18b2aca94db018215c854f4ab93ed3f8ae419d756700df018c919e1b5778a",
+      "verified_at": "2026-12-09T04:32:15.660Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T19:14:08.659Z"
+      "last_updated": "2026-12-09T04:32:15.660Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "a5f86643",
+    "sourceVersion": "3f105de9",
     "license": "Apache-2.0",
-    "contentHash": "6b07119da8e100291046b7eb0bc469d27776d774aebd18fc72cce11b83ede748",
-    "lastHarvestedAt": "2026-12-08T04:38:33.266Z",
+    "contentHash": "80e18b2aca94db018215c854f4ab93ed3f8ae419d756700df018c919e1b5778a",
+    "lastHarvestedAt": "2026-12-09T04:32:15.650Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -10683,10 +10683,10 @@
     "repository": "makecindy/cindy",
     "platform": "github",
     "sourceUrl": "https://github.com/makecindy/cindy",
-    "sourceVersion": "6e70a971",
+    "sourceVersion": "20b78e2d",
     "license": "Apache-2.0",
-    "contentHash": "5dd20a2bb792b88050f4951557e3ebbabfa09c7ac11e48715f64c16faf9d0b6f",
-    "lastHarvestedAt": "2026-12-06T03:15:34.174Z",
+    "contentHash": "0dd58474ddb165705daf36413d836daf4ba5034bc16a9e84848e9edbd3461e0d",
+    "lastHarvestedAt": "2026-12-09T04:32:13.335Z",
     "learningId": "learn-github-makecindy-cindy"
   },
   "fei2411-ds-bot": {
@@ -12705,8 +12705,8 @@
     "sourceUrl": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
     "sourceVersion": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "04ffc37fc26503637c83b0c8634218c16f020144c248703dbabfa11fd1c1561d",
-    "lastHarvestedAt": "2026-12-04T14:34:16.733Z",
+    "contentHash": "0ae4f684899bbb9bf0956f99ec528cd9cec9c2e3306cd0d808328915468ba19d",
+    "lastHarvestedAt": "2026-12-09T04:32:03.815Z",
     "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf"
   },
   "hf-n4ze3m-tiny-voca": {

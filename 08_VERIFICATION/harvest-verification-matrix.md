@@ -17367,3 +17367,6 @@
 | `CYCLE-20261209-FFT4` | `2026-12-09T04:21:31.720Z` | `IFM/PAN2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ifm-pan2-learnings.md` | Yes (`9918c060...`) |
 | `CYCLE-20261209-FIBR` | `2026-12-09T04:21:34.983Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13047` | Yes (`a0bcde72...`) |
 | `CYCLE-20261209-FNJF` | `2026-12-09T04:21:41.739Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13048` | Yes (`08ac30d5...`) |
+| `CYCLE-20261209-SZJ6` | `2026-12-09T04:32:03.810Z` | `HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md` | Yes (`0ae4f684...`) |
+| `CYCLE-20261209-T6VL` | `2026-12-09T04:32:13.329Z` | `makecindy/cindy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13049` | Yes (`0dd58474...`) |
+| `CYCLE-20261209-T8NX` | `2026-12-09T04:32:15.645Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13050` | Yes (`80e18b2a...`) |
