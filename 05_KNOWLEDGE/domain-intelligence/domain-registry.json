@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T14:46:45.379Z",
-  "total_records": 3718,
+  "last_updated": "2026-12-09T14:58:10.996Z",
+  "total_records": 3720,
   "domains": {
     "A": {
       "total": 38,
@@ -109,7 +109,7 @@
       ]
     },
     "D": {
-      "total": 1290,
+      "total": 1292,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1400,7 +1400,9 @@
         "domain_intelligence-research-knowledge-intelligence-hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings-",
         "domain_intelligence-research-knowledge-intelligence-syzygyresearch-majorana-1-core-invariants",
         "DOM-D-70744FA0",
-        "domain_intelligence-research-knowledge-intelligence-hf-syzygyresearch-majorana-1-learnings-core-inva"
+        "domain_intelligence-research-knowledge-intelligence-hf-syzygyresearch-majorana-1-learnings-core-inva",
+        "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-nano-core-invariants",
+        "DOM-D-1905D6B9"
       ]
     },
     "E": {
@@ -10451,8 +10453,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b2f11a8b2ebad844fcff92106e69c177a66839d19b8fbd17aa76f9f008f045c5",
-      "created_at": "2026-12-09T04:55:48.972Z"
+      "content_hash": "16b3ccf58f164bf5c1bb47dc8977fe1af934e64256a705be1ba0c934cd47252f",
+      "created_at": "2026-12-09T14:58:10.996Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11486,8 +11488,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "f1533631e459e10003bcf06eb2f80abb6817b222fc1d664312953ed6317fe1f9",
-      "created_at": "2026-12-08T16:31:59.535Z"
+      "content_hash": "68532b6d059fe23960dcc1821d9002e2061a4067a2af1f8d76b211f499124d22",
+      "created_at": "2026-12-09T14:57:31.315Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -25453,8 +25455,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "346661b56b0e0bbd0421b3dd1a0867581630a7472d2b23c2da79402768edbea9",
-      "created_at": "2026-12-08T16:32:05.653Z"
+      "content_hash": "46c092ecfa94797659a793dd23080d8879bded3a57b5228d85710354de8013c7",
+      "created_at": "2026-12-09T14:58:09.543Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -43398,8 +43400,8 @@
       "title": "Research & Knowledge Intelligence: hf-llamaindex-ocria-nano-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-llamaindex-ocria-nano-1-learnings-research-knowledge-intelligence-hf-llamaind.md",
       "repository": "hf-llamaindex-ocria-nano-1-learnings",
-      "content_hash": "1926fd1342b60eddfa1d5a7c79d701857bdb719360b6ef7702875818c09f17db",
-      "created_at": "2026-12-04T23:55:11.406Z"
+      "content_hash": "3874a4a353dcfc46d382a4bd29abf083adf7413e0ca3c20ddb478a1ac042466b",
+      "created_at": "2026-12-09T14:58:08.184Z"
     },
     "domain_intelligence-architecture-intelligence-skyzh-mini-lsm-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyzh-mini-lsm-learnings-core-invariants",
@@ -65126,6 +65128,57 @@
       "repository": "anymorph-ai-morph-code-learnings",
       "content_hash": "bbca1555d3f1277d8bb712d7e79bbaa766ee2dacc9cd105319416a89d28af659",
       "created_at": "2026-12-09T14:09:55.306Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-nano-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-nano-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: llamaindex/OCRia-nano Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-llamaindex-ocria-nano-1-research-knowledge-intelligence-llamaindex-ocria-nano.md",
+      "repository": "llamaindex/OCRia-nano",
+      "content_hash": "9239eafc7dde89121bdb5810e2ac9bc837e99e01e45dc9b9d824ee2ee246eaab",
+      "created_at": "2026-12-09T14:57:20.724Z"
+    },
+    "DOM-D-1905D6B9": {
+      "record_id": "DOM-D-1905D6B9",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): llamaindex/OCRia-nano",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/llamaindex/OCRia-nano-1](https://huggingface.co/llamaindex/OCRia-nano-1))  \n> **Source Version**: `hf-llamainde`  \n> **License**: Open-Source  \n> **Sy",
+      "content_hash": "e5301cf1a2bc28b2315c9d0d21d1fad0883a3cccbd3e7642044d083068c7c792",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md`  \n> **Source**: huggingface ([https://huggi -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md`  \n> **Source**: huggingface ([https://huggi",
+      "provenance": {
+        "source_uri": "project://hf-llamaindex-ocria-nano-1/hf-llamaindex-ocria-nano-1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T14:57:34.469Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-llamaindex-ocria-nano-1)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-llamaindex-ocria-nano-1"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T14:58:07.704Z"
     }
   }
 }

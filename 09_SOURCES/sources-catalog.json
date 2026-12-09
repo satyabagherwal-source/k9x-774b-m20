@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "45aa9843",
+    "sourceVersion": "7e052c97",
     "license": "Apache-2.0",
-    "contentHash": "a9d9bb28794f35271ae33e29b18f48cf8010f67935be18b9850f2675d6ee3957",
-    "lastHarvestedAt": "2026-12-08T16:31:58.991Z",
+    "contentHash": "88c2787c1f4dad167cdd7b336b29769fa495f8bbbc7415fb520e8e3cf559cdda",
+    "lastHarvestedAt": "2026-12-09T14:57:30.662Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {
@@ -13320,13 +13320,13 @@
     "learningId": "learn-github-xinatian-mroffice"
   },
   "hf-llamaindex-ocria-nano-1": {
-    "repository": "llamaindex/OCRia-nano-1",
+    "repository": "llamaindex/OCRia-nano",
     "platform": "huggingface",
     "sourceUrl": "https://huggingface.co/llamaindex/OCRia-nano-1",
     "sourceVersion": "hf-llamaindex-ocria-nano-1",
     "license": "Open-Source",
-    "contentHash": "8f9da83abc6af18d4a9db98a46ecabfc2cc44fc07dbb4d2e33f274d30803a4f4",
-    "lastHarvestedAt": "2026-12-04T23:54:52.351Z",
+    "contentHash": "9655bae91c356b88406270a6273c110439a2d32846a1db5e14af180787b7e156",
+    "lastHarvestedAt": "2026-12-09T14:57:20.412Z",
     "learningId": "learn-huggingface-llamaindex-ocria-nano-1"
   },
   "hf-nari-labs-qwen3.8-27b-nariq-gguf": {

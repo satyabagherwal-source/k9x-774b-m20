@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T14:46:33.694Z",
+  "last_updated": "2026-12-09T14:57:30.671Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "a9d9bb28794f35271ae33e29b18f48cf8010f67935be18b9850f2675d6ee3957",
-      "verified_at": "2026-12-08T16:31:58.999Z",
+      "content_hash": "88c2787c1f4dad167cdd7b336b29769fa495f8bbbc7415fb520e8e3cf559cdda",
+      "verified_at": "2026-12-09T14:57:30.670Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T16:31:58.999Z"
+      "last_updated": "2026-12-09T14:57:30.670Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",
@@ -22019,6 +22019,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-09T13:59:51.668Z"
+    },
+    "llamaindex/OCRia-nano": {
+      "repository": "llamaindex/OCRia-nano",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-llamaindex-ocria-nano-1",
+      "content_hash": "9655bae91c356b88406270a6273c110439a2d32846a1db5e14af180787b7e156",
+      "verified_at": "2026-12-09T14:57:20.420Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-09T14:57:20.420Z"
     }
   },
   "repos": {

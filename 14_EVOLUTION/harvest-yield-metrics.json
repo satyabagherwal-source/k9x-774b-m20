@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T14:46:33.689Z",
-  "total_cycles_completed": 16564,
-  "total_learnings_persisted": 16564,
-  "total_rules_promoted": 14266,
+  "last_updated": "2026-12-09T14:57:30.668Z",
+  "total_cycles_completed": 16566,
+  "total_learnings_persisted": 16566,
+  "total_rules_promoted": 14267,
   "history": [
-    {
-      "timestamp": "2026-12-09T01:29:38.106Z",
-      "repository": "apple/foundationdb",
-      "learningId": "learn-github-apple-foundationdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T01:40:00.695Z",
-      "repository": "facebook/sam-3d-body-dinov3",
-      "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T01:40:05.251Z",
       "repository": "meta/folly",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T14:46:33.689Z",
       "repository": "lancedb/lancedb",
       "learningId": "learn-github-lancedb-lancedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T14:57:20.417Z",
+      "repository": "llamaindex/OCRia-nano",
+      "learningId": "learn-huggingface-llamaindex-ocria-nano-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T14:57:30.668Z",
+      "repository": "juicedata/juicefs",
+      "learningId": "learn-github-juicedata-juicefs",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

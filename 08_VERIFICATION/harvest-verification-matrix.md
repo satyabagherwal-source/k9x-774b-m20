@@ -17539,3 +17539,6 @@
 | `CYCLE-20261209-R29F` | `2026-12-09T14:46:25.587Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13173` | Yes (`18f345a6...`) |
 | `CYCLE-20261209-R4LQ` | `2026-12-09T14:46:28.622Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13174` | Yes (`e71c749a...`) |
 | `CYCLE-20261209-R8I4` | `2026-12-09T14:46:33.676Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13175` | Yes (`dc9da2ec...`) |
+| `CYCLE-20261209-53IV` | `2026-12-09T14:57:20.407Z` | `llamaindex/OCRia-nano` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md` | Yes (`9655bae9...`) |
+| `CYCLE-20261209-5BFM` | `2026-12-09T14:57:30.658Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13176` | Yes (`88c2787c...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T14:58:07.765Z` | `hf-llamaindex-ocria-nano-1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1905D6B9` [Domain D] | Yes (`e5301cf1...`) |

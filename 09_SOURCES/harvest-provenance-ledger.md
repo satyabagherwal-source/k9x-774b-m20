@@ -17572,3 +17572,6 @@ Every entry in this ledger must capture:
 | `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `c05552f2` | Multi-dimensional audit evidence | 2026-12-09T14:46:25.592Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `bbf80a4d` | Multi-dimensional audit evidence | 2026-12-09T14:46:28.628Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `b5eb696e` | Multi-dimensional audit evidence | 2026-12-09T14:46:33.682Z |
+| `learn-huggingface-llamaindex-ocria-nano-1` | `https://huggingface.co/llamaindex/OCRia-nano-1` | `hf-llamain` | Multi-dimensional audit evidence | 2026-12-09T14:57:20.412Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `7e052c97` | Multi-dimensional audit evidence | 2026-12-09T14:57:30.662Z |
+| `learn-dom-d-1905d6b9` | `project://hf-llamaindex-ocria-nano-1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md` | 2026-12-09T14:58:07.765Z |

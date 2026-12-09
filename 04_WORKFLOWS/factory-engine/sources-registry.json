@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T14:46:37.704Z",
-    "lastVerified": "2026-12-09T14:46:37.704Z",
+    "lastChecked": "2026-12-09T14:57:34.314Z",
+    "lastVerified": "2026-12-09T14:57:34.314Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T14:09:43.677Z",
-    "lastVerified": "2026-12-09T14:09:43.677Z",
+    "lastChecked": "2026-12-09T14:57:31.694Z",
+    "lastVerified": "2026-12-09T14:57:31.694Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -486,8 +486,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T07:46:01.622Z",
-    "lastVerified": "2026-12-09T07:46:01.622Z",
+    "lastChecked": "2026-12-09T14:57:26.534Z",
+    "lastVerified": "2026-12-09T14:57:26.534Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -2118,9 +2118,9 @@
   "faridsafi-react-native-gifted-chat": {
     "name": "react-native-gifted-chat",
     "officialUrl": "https://github.com/FaridSafi/react-native-gifted-chat",
-    "lastChecked": "2026-12-06T14:39:46.212Z",
+    "lastChecked": "2026-12-09T14:57:21.764Z",
     "revisionIdentifier": "a512f0f5",
-    "lastVerified": "2026-12-06T14:39:46.212Z"
+    "lastVerified": "2026-12-09T14:57:21.764Z"
   },
   "fission-fission": {
     "name": "fission",
@@ -2149,9 +2149,9 @@
   "oramasearch-orama": {
     "name": "orama",
     "officialUrl": "https://github.com/oramasearch/orama",
-    "lastChecked": "2026-12-08T14:35:18.046Z",
+    "lastChecked": "2026-12-09T14:57:28.962Z",
     "revisionIdentifier": "b030e1bd",
-    "lastVerified": "2026-12-08T14:35:18.046Z"
+    "lastVerified": "2026-12-09T14:57:28.962Z"
   },
   "fallow-rs-fallow": {
     "name": "fallow-rs/fallow",
@@ -3518,9 +3518,9 @@
   "ekzhang-bore": {
     "name": "bore",
     "officialUrl": "https://github.com/ekzhang/bore",
-    "lastChecked": "2026-12-08T04:18:05.748Z",
+    "lastChecked": "2026-12-09T14:57:16.416Z",
     "revisionIdentifier": "00a735a8",
-    "lastVerified": "2026-12-08T04:18:05.748Z"
+    "lastVerified": "2026-12-09T14:57:16.416Z"
   },
   "hf-cloudflare-clef-flash": {
     "name": "Cloudflare/clef-flash",
@@ -6639,12 +6639,12 @@
     "officialUrl": "https://github.com/juicedata/juicefs",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T16:31:57.591Z",
-    "lastVerified": "2026-12-08T16:31:57.591Z",
+    "lastChecked": "2026-12-09T14:57:29.314Z",
+    "lastVerified": "2026-12-09T14:57:29.314Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "a9d9bb28794f35271ae33e29b18f48cf8010f67935be18b9850f2675d6ee3957",
+    "contentHash": "88c2787c1f4dad167cdd7b336b29769fa495f8bbbc7415fb520e8e3cf559cdda",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -15706,16 +15706,16 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-llamaindex-ocria-nano-1": {
-    "name": "llamaindex/OCRia-nano-1",
+    "name": "llamaindex/OCRia-nano",
     "officialUrl": "https://huggingface.co/llamaindex/OCRia-nano-1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T23:54:51.532Z",
-    "lastVerified": "2026-12-04T23:54:51.532Z",
+    "lastChecked": "2026-12-09T14:57:19.491Z",
+    "lastVerified": "2026-12-09T14:57:19.491Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-llamaindex-ocria-nano-1",
-    "contentHash": "8f9da83abc6af18d4a9db98a46ecabfc2cc44fc07dbb4d2e33f274d30803a4f4",
+    "contentHash": "9655bae91c356b88406270a6273c110439a2d32846a1db5e14af180787b7e156",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
