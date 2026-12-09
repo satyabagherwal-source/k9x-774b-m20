@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T18:07:15.420Z",
+  "last_updated": "2026-12-09T18:19:41.397Z",
   "total_records": 3728,
   "domains": {
     "A": {
@@ -9543,8 +9543,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "9137d028088329b3e79e172864afd23732601b3bb84d137ef8e20f79e4b5f7ef",
-      "created_at": "2026-12-09T17:55:25.795Z"
+      "content_hash": "be6731448f515bb89afcfdf24b16eddb505df51c3e1c2f8765070de2c57b7dca",
+      "created_at": "2026-12-09T18:19:41.397Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10461,8 +10461,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "28d09e0b4402ce2637e0dcb28df1f60e842c54cd71f4992b33b976f9fa9a209f",
-      "created_at": "2026-12-09T17:30:21.020Z"
+      "content_hash": "9161ca6cecab51b8e220cfe2c206f7957e22aa8468d219680b1659701d13dab3",
+      "created_at": "2026-12-09T18:19:39.615Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -47702,8 +47702,8 @@
       "title": "Research & Knowledge Intelligence: kandinskylab/Kandinsky-ImageSR-2.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kandinskylab-kandinsky-imagesr-2-0-research-knowledge-intelligence-kandinskyl.md",
       "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
-      "content_hash": "ff7f10c9259285fe9a37bb5d7e8d2659d58eda5e0dedaffe52ba3b69cf2adb9c",
-      "created_at": "2026-12-05T02:24:40.367Z"
+      "content_hash": "0fcb21ed80efd2f4dd048701435bb52def10a814bf972770a170122757272eb2",
+      "created_at": "2026-12-09T18:19:26.751Z"
     },
     "DOM-D-95F35A51": {
       "record_id": "DOM-D-95F35A51",
@@ -47753,8 +47753,8 @@
       "title": "Research & Knowledge Intelligence: hf-kandinskylab-kandinsky-imagesr-2.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kandinskylab-kandinsky-imagesr-2-0-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-kandinskylab-kandinsky-imagesr-2.0-learnings",
-      "content_hash": "af7cc9b13c280baf788b595fdf51543fa946422746506f9f63b35eb244b004e0",
-      "created_at": "2026-12-05T02:24:56.108Z"
+      "content_hash": "ff63633bdb0398c96a3a27ff548865558bb04016cdc03432cef85a3714f444af",
+      "created_at": "2026-12-09T18:19:38.224Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-core-invariants",

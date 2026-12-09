@@ -17581,3 +17581,4 @@
 | `CYCLE-20261209-W1ID` | `2026-12-09T18:06:15.205Z` | `llamaindex/OCRia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-llamaindex-ocria-1-learnings.md` | Yes (`3521e52d...`) |
 | `CYCLE-20261209-WE1U` | `2026-12-09T18:06:31.458Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13195` | Yes (`32340245...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T18:07:12.158Z` | `xerj-org-xerj` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-F3FB48D1` [Domain H] | Yes (`f460c1b3...`) |
+| `CYCLE-20261209-CZY2` | `2026-12-09T18:19:26.330Z` | `kandinskylab/Kandinsky-ImageSR-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kandinskylab-kandinsky-imagesr-2.0-learnings.md` | Yes (`d474b0c0...`) |

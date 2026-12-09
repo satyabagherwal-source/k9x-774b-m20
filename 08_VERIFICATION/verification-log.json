@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-LKXP",
-    "timestamp": "2026-12-08T04:38:37.885Z",
-    "repository": "tursodatabase/libsql",
-    "learningId": "learn-github-tursodatabase-libsql",
-    "contentHash": "8f410539e48f7d9dfd37add225ab1c8fb1cdeb483d45787b496c5419bdd95ac7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-YOUN",
     "timestamp": "2026-12-08T04:48:49.487Z",
     "repository": "GensPI/Vidu-S3",
@@ -7492,6 +7477,21 @@
     "contentHash": "32340245e70e4ddf60327644cea32817702382732e27368ac6957e858e34de31",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-CZY2",
+    "timestamp": "2026-12-09T18:19:26.330Z",
+    "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
+    "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0",
+    "contentHash": "d474b0c00d30c46bc6086a726b52780c71d207f7358afadb4bb07d6da1aa62af",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

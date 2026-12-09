@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T18:07:16.034Z",
+  "last_updated": "2026-12-09T18:19:42.362Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-09T17:55:24.819Z",
+      "processed_at": "2026-12-09T18:19:40.336Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-09T17:30:20.259Z",
+      "processed_at": "2026-12-09T18:19:38.650Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3993,7 +3993,7 @@
       "staged_for_review": 1
     },
     "hf-kandinskylab-kandinsky-imagesr-2.0-learnings.md": {
-      "processed_at": "2026-12-05T02:24:55.792Z",
+      "processed_at": "2026-12-09T18:19:37.734Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4668,7 +4668,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9303,
+  "total_dossiers_evaluated": 9306,
   "total_canonical_promoted": 852,
-  "total_staged_for_review": 6966
+  "total_staged_for_review": 6968
 }

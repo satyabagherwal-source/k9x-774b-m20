@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T18:07:15.742Z",
+  "last_updated": "2026-12-09T18:19:42.062Z",
   "total_verified_learnings": 9272,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9137d028088329b3e79e172864afd23732601b3bb84d137ef8e20f79e4b5f7ef",
+      "content_hash": "be6731448f515bb89afcfdf24b16eddb505df51c3e1c2f8765070de2c57b7dca",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T17:55:25.795Z"
+      "persisted_at": "2026-12-09T18:19:41.397Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7dbd21063d31595b53836b9d03c511bc9400b3a279ad6499688824edad820fd8",
+      "content_hash": "ed4e3104de4d6756516f9fa17e3f9c1d83449b82997ada8240f1dd97504c627a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T17:55:26.448Z"
+      "persisted_at": "2026-12-09T18:19:42.062Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "28d09e0b4402ce2637e0dcb28df1f60e842c54cd71f4992b33b976f9fa9a209f",
+      "content_hash": "9161ca6cecab51b8e220cfe2c206f7957e22aa8468d219680b1659701d13dab3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T17:30:21.020Z"
+      "persisted_at": "2026-12-09T18:19:39.615Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "544867fe12a93faf20f0641e849e91b2eb207984557c76414a95e146e9b02615",
+      "content_hash": "fae515303de1541902be6848ab841b017808bd9212e5a541d438633b3d22576e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T17:30:21.310Z"
+      "persisted_at": "2026-12-09T18:19:39.979Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -370080,7 +370080,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
       "source_version": "hf-kandinskylab-kandinsky-imagesr-2.0",
-      "content_hash": "cc466e74d7168d2c1807f170d21ca33cf2b6bcd3511ab7e788a09ef1cb11c8ca",
+      "content_hash": "d474b0c00d30c46bc6086a726b52780c71d207f7358afadb4bb07d6da1aa62af",
       "dossier_path": "07_PROJECT_LEARNING/hf-kandinskylab-kandinsky-imagesr-2.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-kandinskylab-kandinsky-imagesr-2.0-learnings.md",
       "promoted_rules": [],
@@ -370089,7 +370089,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T02:24:39.762Z",
+      "verified_at": "2026-12-09T18:19:25.937Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -370106,9 +370106,9 @@
       "title": "Research & Knowledge Intelligence: kandinskylab/Kandinsky-ImageSR-2.0 Core Invariants",
       "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
       "source_version": "hf-kandinskylab-kandinsky-imagesr-2.0",
-      "content_hash": "ff7f10c9259285fe9a37bb5d7e8d2659d58eda5e0dedaffe52ba3b69cf2adb9c",
+      "content_hash": "0fcb21ed80efd2f4dd048701435bb52def10a814bf972770a170122757272eb2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T02:24:40.367Z"
+      "persisted_at": "2026-12-09T18:19:26.751Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-kandinskylab-kandinsky-imagesr-2-0-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-kandinskylab-kandinsky-imagesr-2-0-learnings-",
@@ -370118,9 +370118,9 @@
       "title": "Research & Knowledge Intelligence: hf-kandinskylab-kandinsky-imagesr-2.0-learnings Core Invariants",
       "repository": "hf-kandinskylab-kandinsky-imagesr-2.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "af7cc9b13c280baf788b595fdf51543fa946422746506f9f63b35eb244b004e0",
+      "content_hash": "ff63633bdb0398c96a3a27ff548865558bb04016cdc03432cef85a3714f444af",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T02:24:56.108Z"
+      "persisted_at": "2026-12-09T18:19:38.224Z"
     },
     "rule-10763": {
       "learning_id": "rule-10763",
@@ -372140,13 +372140,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LV3U-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-D9X7-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fecb31f22aa7c3b219dbb508df84ee058abeef8a2aa1db480350160ee5d7eb72",
+      "content_hash": "09c94354e1e9d07895ec8e4831351d71256ac8772829df5f23a473ff49e7b0e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T17:30:20.734Z"
+      "persisted_at": "2026-12-09T18:19:39.267Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -460461,13 +460461,13 @@
       "item_id": "candidate_directive-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-I453-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DBAL-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f169628212b6df8c490e3a87982823ec4cb4f86c1f2373611714b549a79d276f",
+      "content_hash": "bf7a682c8a48764d3b22986d0e632c51857d25cb9e3088a8ed942893f0578583",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T17:55:25.432Z"
+      "persisted_at": "2026-12-09T18:19:41.037Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings",
@@ -460477,9 +460477,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "65db81b07ec7ce5ea0ad3e292f71a414c1e2a4ab8650e29fd88ca0f964f2932d",
+      "content_hash": "9d00941982028c82520cdb94b29f78e985ad05efc418a26193af1347ce75cee5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T17:55:26.188Z"
+      "persisted_at": "2026-12-09T18:19:41.758Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",

@@ -17614,3 +17614,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-llamaindex-ocria-1` | `https://huggingface.co/llamaindex/OCRia-1` | `hf-llamain` | Multi-dimensional audit evidence | 2026-12-09T18:06:15.210Z |
 | `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `0de55cf9` | Multi-dimensional audit evidence | 2026-12-09T18:06:31.463Z |
 | `learn-dom-h-f3fb48d1` | `project://xerj-org-xerj` | `0de55cf9` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md` | 2026-12-09T18:07:12.158Z |
+| `learn-huggingface-kandinskylab-kandinsky-imagesr-2-0` | `https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0` | `hf-kandins` | Multi-dimensional audit evidence | 2026-12-09T18:19:26.336Z |
