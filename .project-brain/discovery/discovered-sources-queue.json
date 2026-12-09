@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T07:46:12.900Z",
+  "updated_at": "2026-12-09T07:56:44.965Z",
   "stats": {
-    "total_discovered": 16205,
-    "approved_pending_harvest": 15401,
+    "total_discovered": 16210,
+    "approved_pending_harvest": 15406,
     "harvested_count": 0,
     "rejected_count": 804,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15407,
+      "COMMUNITY_AND_EXPERT": 15412,
       "OFFICIAL_DOCUMENTATION": 455,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -350912,6 +350912,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openyurtio-openyurt-learnings.md",
         "fileName": "openyurtio-openyurt-learnings.md"
+      }
+    },
+    "SRC-498DEF4D4A6F": {
+      "id": "SRC-498DEF4D4A6F",
+      "url": "https://github.com/NihilDigit/piko/releases/tag/v1.7.0",
+      "title": "https://github.com/NihilDigit/piko/releases/tag/v1.7.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T07:56:43.268Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nihildigit-piko-learnings.md",
+        "fileName": "nihildigit-piko-learnings.md"
+      }
+    },
+    "SRC-CB3BD6EF81CF": {
+      "id": "SRC-CB3BD6EF81CF",
+      "url": "https://developer.apple.com/iphone-duo/prepare",
+      "title": "https://developer.apple.com/iphone-duo/prepare",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T07:56:43.374Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nihildigit-piko-learnings.md",
+        "fileName": "nihildigit-piko-learnings.md"
+      }
+    },
+    "SRC-1735CEFBC111": {
+      "id": "SRC-1735CEFBC111",
+      "url": "https://github.com/NihilDigit/piko/releases/tag/v1.7.1",
+      "title": "https://github.com/NihilDigit/piko/releases/tag/v1.7.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T07:56:43.498Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nihildigit-piko-learnings.md",
+        "fileName": "nihildigit-piko-learnings.md"
+      }
+    },
+    "SRC-EA704D77DA71": {
+      "id": "SRC-EA704D77DA71",
+      "url": "https://github.com/user-attachments/files/35846175/default.txt",
+      "title": "https://github.com/user-attachments/files/35846175/default.txt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T07:56:43.604Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nihildigit-piko-learnings.md",
+        "fileName": "nihildigit-piko-learnings.md"
+      }
+    },
+    "SRC-0AF13595D00D": {
+      "id": "SRC-0AF13595D00D",
+      "url": "https://github.com/hashicorp/terraform/issues",
+      "title": "https://github.com/hashicorp/terraform/issues",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T07:56:44.965Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hashicorp-terraform-learnings.md",
+        "fileName": "hashicorp-terraform-learnings.md"
       }
     }
   }

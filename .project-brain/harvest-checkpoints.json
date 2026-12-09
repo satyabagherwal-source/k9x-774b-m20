@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T07:46:06.180Z",
+  "last_updated": "2026-12-09T07:56:38.744Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7041,14 +7041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-hashicorp-terraform",
-      "content_hash": "b2ac9a5f59582bf2cceeb5b48ee47bd248ea5776bd25042493af3148a12b6f81",
-      "verified_at": "2026-12-08T08:01:37.787Z",
+      "content_hash": "f1dbad65449eb8d15f97ad89e2d71ee648c50abbff3544820c8ab3f10d5f7771",
+      "verified_at": "2026-12-09T07:56:38.744Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T08:01:37.787Z"
+      "last_updated": "2026-12-09T07:56:38.744Z"
     },
     "TaKO8Ki/gobang": {
       "repository": "TaKO8Ki/gobang",
@@ -19506,14 +19506,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-reson8-rumble-2-flash",
-      "content_hash": "1fda472af192a747782d5b8a65a8ab33c3e115943710e453da687f000f32cf19",
-      "verified_at": "2026-12-04T18:58:28.343Z",
+      "content_hash": "b9a42b9024ec99ff670fc29efbfdb1bc37f051d3748bed2074ed620747cb6ec6",
+      "verified_at": "2026-12-09T07:56:29.431Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T18:58:28.343Z"
+      "last_updated": "2026-12-09T07:56:29.431Z"
     },
     "vcaesar/riot": {
       "repository": "vcaesar/riot",
@@ -20136,14 +20136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nihildigit-piko",
-      "content_hash": "92137257ca85907e6f00fdefff2d972c54edac91bbf836c6d3a8b2ae31aba09e",
-      "verified_at": "2026-12-06T06:31:19.893Z",
+      "content_hash": "85b1a9c466302fd8392ab5408a417c311021399a8f165efeef1a32668acab149",
+      "verified_at": "2026-12-09T07:56:37.888Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T06:31:19.893Z"
+      "last_updated": "2026-12-09T07:56:37.888Z"
     },
     "indexable-inc/blaze": {
       "repository": "indexable-inc/blaze",

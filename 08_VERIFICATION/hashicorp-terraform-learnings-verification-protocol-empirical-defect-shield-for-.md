@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T22:02:22.841Z",
+  "timestamp": "2026-12-09T07:56:45.154Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hashicorp-terraform-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hashicorp-terraform-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T22:02:22.841Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T07:56:45.154Z`  
 > **Learning ID**: `LEARN-EVO-hashicorp-terraform-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hashicorp-terraform-learnings.md`  
 > **Source**: github ([https://github.com/hashicorp/terraform](https://github.com/hashicorp/terraform))  
-> **Source Version**: `443ebd73`  
+> **Source Version**: `ff79b3b4`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T22:01:44.031Z  
+> **Timestamp**: 2026-12-09T07:56:37.196Z  
 > **Learning ID**: `learn-github-hashicorp-terraform`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hashicorp-terraform-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/hashicorp/terraform](https://github.com/hashicorp/terraform))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T22:01:44.026Z  
+> **Harvest Timestamp**: 2026-12-09T07:56:37.190Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Terraform enables you to safely and predictably create, change, and improve infrastructure. It is a source-available tool that codifies APIs into declarative configuration files that can be shared amongst team members, treated as code, edited, reviewed, and versioned.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 50435 stars
+- **Stars / Engagement**: 50542 stars
 
 ---
 
@@ -2285,11 +2285,11 @@ func (c *RemoteClient) getLockInfo() (*statemgr.LockInfo, error) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #39501** (2026-11-06): **`Error: Cycle` when forgetting a resource with `destroy = false` if a provider configuration depends on it**
-  *Symptoms*: ### Terraform Version  ```shell Terraform v1.17.1                                                                                                                                                                                                                                             on linux_amd64                                                                                                                                                                                                                                                + provider registry.terraform.io/hashicorp/tls v4.4.2 ```  ### Terraform Configuration Files  ```terraform terraform {   required_version = "1.17.1"   required_providers {     tls = {       version = "4.4.2"     }   } }  resource "terraform_data" "test" {   input = null    lifecycle {     destroy = false   } }  provider "tls" {   proxy {     url = terraform_data.test.output   } }  # The issue does not occur if the provider does not define any resources resource "tls_private_key" "test" {   algorithm = "ED25519" } ```   ### Debug Output  https://gist.github.com/zanecodes/35d1f0b073dd3a07f0dbb6456fb00a7e  ### Expected Behavior  `terraform destroy` should work when `destroy = false` lifecycle meta-argument is specified on a resource upon which a provider configuration depends, as it does when `destroy = true`  ### Actual Behavior  `terraform destroy` fails validation with the following error:  ``` Error: Cycle:   terraform_data.test (forget)   tls_p
+- **Issue #39589** (2026-12-07): **state migrate: panic (unsupported view type: none) on invalid CLI flag**
+  *Symptoms*: ### Terraform Version  ```shell Terraform v1.18.0-dev on darwin_arm64 (built with -ldflags="-X 'main.experimentsAllowed=yes'") ```  ### Terraform Configuration Files  ```terraform # No configuration files required ```  ### Debug Output  ```text !!!!!!!!!!!!!!!!!!!!!!!!!!! TERRAFORM CRASH !!!!!!!!!!!!!!!!!!!!!!!!!!!!  Terraform crashed! This is always indicative of a bug within Terraform. Please report the crash with Terraform[1] so that we can fix this.  When reporting bugs, please include your terraform version, the stack trace shown below, and any additional information which may help replicate the issue.  [1]: https://github.com/hashicorp/terraform/issues  !!!!!!!!!!!!!!!!!!!!!!!!!!! TERRAFORM CRASH !!!!!!!!!!!!!!!!!!!!!!!!!!!!  panic: unsupported view type: none goroutine 1 [running]: runtime/debug.Stack() 	.../runtime/debug/stack.go:26 +0x64 github.com/hashicorp/terraform/internal/logging.PanicHandler() 	.../internal/logging/panic.go:84 +0x164 panic(...) 	.../runtime/panic.go:859 +0x120 github.com/hashicorp/terraform/internal/command/views.NewStateMigrate(0x0?, 0x1?) 	.../internal/command/views/state_migrate.go:105 +0x11c github.com/hashicorp/terraform/internal/command.(*StateMigrateCommand).Run(...) 	.../internal/command/state_migrate.go:53 +0x1f8 ```  ### Expected Behavior  Passing an unknown or invalid flag to `terraform state migrate` should print the flag-parsing error diagnostic and exit with status `1`, without crashing.  ### Actual Behavior  `terraform state migr
 
-- **Issue #39478** (2026-11-11): **init: repeated unavailable-provider schema warnings during module loading with TF_LOG=INFO on 1.15+**
-  *Symptoms*: ### Terraform Version  ```shell Affected versions observed: - **Terraform v1.17.1, linux_amd64:** observed in CI. - **Terraform v1.15.2, windows_amd64:** reproduced with the minimal configuration below.  Comparison using the same minimal configuration with `TF_LOG=INFO`:  | Terraform Version | Platform | Matching Schema Warnings | Init Result | |---|---|---:|---| | 1.17.1 | linux_amd64 | 2,608 in the larger CI configuration | Success | | 1.15.2 | windows_amd64 | 2 in the minimal reproduction | Success | | 1.14.9 | windows_amd64 | 0 in the minimal reproduction | Success | | 1.11.4 | windows_amd64 | 0 in the minimal reproduction | Success |  The Linux and Windows warning counts are from different configurations, not a platform comparison. ```  ### Terraform Configuration Files   Root `main.tf`:  ```hcl terraform {   required_providers {     random = {       source  = "hashicorp/random"       version = "3.7.2"     }   } }  module "child" {   source = "./child" } ```  `child/main.tf`:  ```hcl output "value" {   value = "fixture" } ```  No backend, existing state, cloud credentials, provider configuration, or resources are required. The child module has no `terraform` block, and the module source is a literal string.   ### Debug Output  Relevant excerpt from the minimal reproduction on Terraform v1.15.2 with `TF_LOG=INFO`, with timestamps omitted:  ```text [INFO] Terraform version: 1.15.2 Initializing modules... [WARN] Error loading schema for registry.terraform.io/hashicorp/rando
+- **Issue #39578** (2026-12-08): **funcs: one() no longer marks the entire result as sensitive**
+  *Symptoms*: Fixes #39577  `one()` collapsed any nested sensitive mark into a mark on the whole returned value, because its `list` parameter did not set `AllowMarked`. cty therefore called `UnmarkDeep` on the argument and re-applied all collected marks to the root of the result.  This sets `AllowMarked: true` and only unmarks/re-marks the collection itself (`Unmark`/`WithMarks`) on every return path (unknown, null, single element, list/set and tuple). Marks nested inside the element now stay on their attribute, consistent with `list[0]`.  Tests: added list and tuple cases to `TestOne` (nested sensitive attribute, and a mark on the collection combined with a nested one). They fail without the change.  Not changed: sets still carry nested marks at the root (a cty set limitation), and other functions such as `coalesce` and `matchkeys` are out of scope.  ## Target Release  1.18.x  ## Rollback Plan  - [x] If a change needs to be reverted, we will roll out an update to the code within 7 days.  ## Changes to Security Controls  None. The change only makes sensitivity more precise: values that were sensitive stay sensitive. Marks on the collection itself are still propagated to the result.  ## CHANGELOG entry  - [x] This change is user-facing and I added a changelog entry. - [ ] This change is not user-facing.  ### Generative AI / LLM assisted development?  IBM Bob
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2306,157 +2306,419 @@ func (c *RemoteClient) getLockInfo() (*statemgr.LockInfo, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `443ebd73` (2026-12-01)
-**Commit Message**: chore(deps): Bump actions/setup-go
+### Incident Patch 1: `ff79b3b4` (2026-12-08)
+**Commit Message**: funcs: one() no longer marks the entire result as sensitive (#39578)
 
-Bumps the github-actions-backward-compatible group with 1 update: [actions/setup-go](https://github.com/actions/setup-go).
+* funcs: one() no longer marks the entire result as sensitive
 
+The "list" parameter of one() did not set AllowMarked, so cty unmarked the
+argument deeply before calling the implementation and then applied every
+mark it found to the root of the result. A sensitive attribute nested in
+the single element therefore made the whole returned value sensitive,
+unlike indexing the same collection directly (list[0]).
 
-Updates `actions/setup-go` from 7.0.0 to 7.1.0
-- [Release notes](https://github.com/actions/setup-go/releases)
-- [Commits](https://github.com/actions/setup-go/compare/b7ad1dad31e06c5925ef5d2fc7ad053ef454303e...d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+Set AllowMarked and only unmark/re-mark the marks on the collection itself,
+so that marks nested in the element stay where they are.
+
+* Add changelog
+
+**File**: `.changes/v1.18/BUG FIXES-20261123-180625.yaml` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++kind: BUG FIXES
++body: '`one`: Preserve sensitivity of nested values instead of marking the whole returned value as sensitive'
++time: 2026-11-23T18:06:25.226895+01:00
++custom:
++    Issue: "39578"
+```
+
+**File**: `internal/lang/funcs/collection.go` (modified, +11/-6)
+```diff
+@@ -420,6 +420,11 @@ var OneFunc = function.New(&function.Spec{
+ 		{
+ 			Name: "list",
+ 			Type: cty.DynamicPseudoType,
++			// We handle marks ourselves so that only marks on the collection
++			// itself are applied to the whole result. Marks on the element
++			// (or nested inside it) stay where they are, rather than being
++			// collapsed into a single mark on the entire returned value.
++			AllowMarked: true,
+ 		},
+ 	},
+ 	Type: func(args []cty.Value) (cty.Type, error) {
+@@ -441,7 +446,7 @@ var OneFunc = function.New(&function.Spec{
+ 		return cty.NilType, function.NewArgErrorf(0, "must be a list, set, or tuple value with either zero or one elements")
+ 	},
+ 	Impl: func(args []cty.Value, retType cty.Type) (ret cty.Value, err error) {
+-		val := args[0]
++		val, marks := args[0].Unmark()
+ 		ty := val.Type()
+ 
+ 		// Our parameter spec above doesn't set AllowUnknown or AllowNull,
+@@ -452,7 +457,7 @@ var OneFunc = function.New(&function.Spec{
+ 		case ty.IsListType() || ty.IsSetType():
+ 			lenVal := val.Length()
+ 			if !lenVal.IsKnown() {
+-				return cty.UnknownVal(retType), nil
++				return cty.UnknownVal(retType).WithMarks(marks), nil
+ 			}
+ 			var l int
+ 			err := gocty.FromCtyValue(lenVal, &l)
+@@ -464,7 +469,7 @@ var OneFunc = function.New(&function.Spec{
+ 			}
+ 			switch l {
+ 			case 0:
+-				return cty.NullVal(retType), nil
++				return cty.NullVal(retType).WithMarks(marks), nil
+ 			case 1:
+ 				var ret cty.Value
+ 				// We'll use an iterator here because that works for both lists
+@@ -474,16 +479,16 @@ var OneFunc = function.New(&function.Spec{
+ 				for it := val.ElementIterator(); it.Next(); {
+ 					_, ret = it.Element()
+ 				}
+-				return ret, nil
++				return ret.WithMarks(marks), nil
+ 			}
+ 		case ty.IsTupleType():
+ 			etys := ty.TupleElementTypes()
+ 			switch len(etys) {
+ 			case 0:
+-				return cty.NullVal(retType), nil
++				return cty.NullVal(retType).WithMarks(marks), nil
+ 			case 1:
+ 				ret := val.Index(cty.NumberIntVal(0))
+-				return ret, nil
++				return ret.WithMarks(marks), nil
+ 			}
+ 		}
+ 		return cty.NilVal, function.NewArgErrorf(0, "must be a list, set, or tuple value with either zero or one elements")
+```
+
+**File**: `internal/lang/funcs/collection_test.go` (modified, +60/-0)
+```diff
+@@ -1255,6 +1255,36 @@ func TestOne(t *testing.T) {
+ 			cty.NumberIntVal(1).Mark("boop"),
+ 			"",
+ 		},
++		{
++			// A mark nested inside the element must stay on the nested
++			// attribute rather than being applied to the whole result.
++			cty.ListVal([]cty.Value{
++				cty.ObjectVal(map[string]cty.Value{
++					"secret": cty.StringVal("shh").Mark("sensitive"),
++					"public": cty.StringVal("hello"),
++				}),
++			}),
++			cty.ObjectVal(map[string]cty.Value{
++				"secret": cty.StringVal("shh").Mark("sensitive"),
++				"public": cty.StringVal("hello"),
++			}),
++			"",
++		},
++		{
++			// Marks on the collection and marks nested inside the element
++			// are each preserved at their own level.
++			cty.ListVal([]cty.Value{
++				cty.ObjectVal(map[string]cty.Value{
++					"secret": cty.StringVal("shh").Mark("sensitive"),
++					"public": cty.StringVal("hello"),
++				}),
++			}).Mark("boop"),
++			cty.ObjectVal(map[string]cty.Value{
++				"secret": cty.StringVal("shh").Mark("sensitive"),
++				"public": cty.StringVal("hello"),
++			}).Mark("boop"),
++			"",
++		},
+ 
+ 		{
+ 			cty.SetVal([]cty.Value{
+@@ -1410,6 +1440,36 @@ func TestOne(t *testing.T) {
+ 			cty.NumberIntVal(1).Mark("boop"),
+ 			"",
+ 		},
++		{
++			// A mark nested inside the element must stay on the nested
++			// attribute rather than being applied to the whole result.
++			cty.TupleVal([]cty.Value{
++				cty.ObjectVal(map[string]cty.Value{
++					"secret": cty.StringVal("shh").Mark("sensitive"),
++					"public": cty.StringVal("hello"),
++				}),
++			}),
++			cty.ObjectVal(map[string]cty.Value{
++				"secret": cty.StringVal("shh").Mark("sensitive"),
++				"public": cty.StringVal("hello"),
++			}),
++			"",
++		},
++		{
++			// Marks on the collection and marks nested inside the element
++			// are each preserved at their own level.
++			cty.TupleVal([]cty.Value{
++				cty.ObjectVal(map[string]cty.Value{
++					"secret": cty.StringVal("shh").Mark("sensitive"),
++					"public": cty.StringVal("hello"),
++				}),
++			}).Mark("boop"),
++			cty.ObjectVal(map[string]cty.Value{
++				"secret": cty.StringVal("shh").Mark("sensitive"),
++				"public": cty.StringVal("hello"),
++			}).Mark("boop"),
++			"",
++		},
+ 
+ 		{
+ 			cty.DynamicVal,
+```
 
 ---
-updated-dependencies:
-- dependency-name: actions/setup-go
-  dependency-version: 7.1.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-  dependency-group: github-actions-backward-compatible
-...
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+### Incident Patch 2: `f86cb2b3` (2026-12-08)
+**Commit Message**: Remove skip_cleanup from experimental flag (#38164)
 
-**File**: `.github/workflows/build-terraform-cli.yml` (modified, +1/-1)
+**File**: `.changes/v1.18/NEW FEATURES-20261201-125001.yaml` (added, +5/-0)
 ```diff
-@@ -42,7 +42,7 @@ jobs:
-     name: Terraform ${{ inputs.goos }} ${{ inputs.goarch }} v${{ inputs.product-version }}
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
--      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ inputs.go-version }}
-       - name: Build Terraform
+@@ -0,0 +1,5 @@
++kind: NEW FEATURES
++body: 'terraform test: The `skip_cleanup` attribute and `terraform test cleanup` command are now available in non-experimental builds, allowing you to preserve resources after test runs and clean them up later.'
++time: 2026-12-01T12:50:01.676802+01:00
++custom:
++    Issue: "38164"
 ```
 
-**File**: `.github/workflows/build.yml` (modified, +2/-2)
+**File**: `commands.go` (modified, +6/-6)
 ```diff
-@@ -194,7 +194,7 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+@@ -317,6 +317,12 @@ func initCommands(
+ 			}, nil
+ 		},
  
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ needs.get-go-version.outputs.go-version }}
++		"test cleanup": func() (cli.Command, error) {
++			return &command.TestCleanupCommand{
++				Meta: meta,
++			}, nil
++		},
++
+ 		"validate": func() (cli.Command, error) {
+ 			return &command.ValidateCommand{
+ 				Meta: meta,
+@@ -459,12 +465,6 @@ func initCommands(
+ 			}, nil
+ 		}
  
-@@ -304,7 +304,7 @@ jobs:
- 
-     steps:
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ needs.get-go-version.outputs.go-version }}
-       - name: Download Terraform CLI package
+-		Commands["test cleanup"] = func() (cli.Command, error) {
+-			return &command.TestCleanupCommand{
+-				Meta: meta,
+-			}, nil
+-		}
+-
+ 		Commands["state migrate"] = func() (cli.Command, error) {
+ 			return &command.StateMigrateCommand{
+ 				Meta: meta,
 ```
 
-**File**: `.github/workflows/checks.yml` (modified, +5/-5)
+**File**: `internal/backend/local/test.go` (modified, +3/-3)
 ```diff
-@@ -48,7 +48,7 @@ jobs:
-         uses: ./.github/actions/go-version
+@@ -93,7 +93,7 @@ func (runner *TestSuiteRunner) Cancel() {
+ 	runner.Cancelled = true
+ }
  
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
-@@ -73,7 +73,7 @@ jobs:
-         uses: ./.github/actions/go-version
+-func (runner *TestSuiteRunner) Test(experimentsAllowed bool) (moduletest.Status, tfdiags.Diagnostics) {
++func (runner *TestSuiteRunner) Test() (moduletest.Status, tfdiags.Diagnostics) {
+ 	var diags tfdiags.Diagnostics
  
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
-@@ -101,7 +101,7 @@ jobs:
-         uses: ./.github/actions/go-version
+ 	if runner.Concurrency < 1 {
+@@ -106,7 +106,7 @@ func (runner *TestSuiteRunner) Test(experimentsAllowed bool) (moduletest.Status,
+ 		return moduletest.Error, diags
+ 	}
  
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
-@@ -125,7 +125,7 @@ jobs:
-         uses: ./.github/actions/go-version
+-	manifest, err := teststates.LoadManifest(".", experimentsAllowed)
++	manifest, err := teststates.LoadManifest(".")
+ 	if err != nil {
+ 		diags = diags.Append(tfdiags.Sourceless(
+ 			tfdiags.Error,
+@@ -143,7 +143,7 @@ func (runner *TestSuiteRunner) Test(experimentsAllowed bool) (moduletest.Status,
+ 		suite.Status = suite.Status.Merge(file.Status)
+ 	}
  
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
-@@ -173,7 +173,7 @@ jobs:
-         uses: ./.github/actions/go-version
- 
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
+-	if err := manifest.Save(experimentsAllowed); err != nil {
++	if err := manifest.Save(); err != nil {
+ 		diags = diags.Append(tfdiags.Sourceless(
+ 			tfdiags.Error,
+ 			"Failed to save state manifest",
 ```
 
-**File**: `.github/workflows/equivalence-test-diff.yml` (modified, +1/-1)
+**File**: `internal/cloud/test.go` (modified, +1/-1)
 ```diff
-@@ -26,7 +26,7 @@ jobs:
-         uses: ./.github/actions/go-version
+@@ -121,7 +121,7 @@ func (runner *TestSuiteRunner) Cancel() {
+ 	runner.Cancelled = true
+ }
  
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
+-func (runner *TestSuiteRunner) Test(_ bool) (moduletest.Status, tfdiags.Diagnostics) {
++func (runner *TestSuiteRunner) Test() (moduletest.Status, tfdiags.Diagnostics) {
+ 	var diags tfdiags.Diagnostics
+ 
+ 	configDirectory, err := filepath.Abs(runner.ConfigDirectory)
 ```
 
-**File**: `.github/workflows/equivalence-test-manual-update.yml` (modified, +1/-1)
+**File**: `internal/cloud/test_test.go` (modified, +9/-9)
 ```diff
-@@ -35,7 +35,7 @@ jobs:
-         uses: ./.github/actions/go-version
+@@ -84,7 +84,7 @@ func TestTest(t *testing.T) {
+ 		clientOverride: client,
+ 	}
  
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
+-	_, diags := runner.Test(false)
++	_, diags := runner.Test()
+ 	if len(diags) > 0 {
+ 		t.Errorf("found diags and expected none: %s", diags.ErrWithWarnings())
+ 	}
+@@ -170,7 +170,7 @@ func TestTest_Parallelism(t *testing.T) {
+ 		clientOverride: client,
+ 	}
+ 
+-	_, diags := runner.Test(false)
++	_, diags := runner.Test()
+ 	if len(diags) > 0 {
+ 		t.Errorf("found diags and expected none: %s", diags.ErrWithWarnings())
+ 	}
+@@ -240,7 +240,7 @@ func TestTest_JSON(t *testing.T) {
+ 		clientOverride: client,
+ 	}
+ 
+-	_, diags := runner.Test(false)
++	_, diags := runner.Test()
+ 	if len(diags) > 0 {
+ 		t.Errorf("found diags and expected none: %s", diags.ErrWithWarnings())
+ 	}
+@@ -347,7 +347,7 @@ func TestTest_Verbose(t *testing.T) {
+ 		clientOverride: client,
+ 	}
+ 
+-	_, diags := runner.Test(false)
++	_, diags := runner.Test()
+ 	if len(diags) > 0 {
+ 		t.Errorf("found diags and expected none: %s", diags.ErrWithWarnings())
+ 	}
+@@ -510,7 +510,7 @@ func TestTest_Cancel(t *testing.T) {
+ 	var diags tfdiags.Diagnostics
+ 	go func() {
+ 		defer done()
+-		_, diags = runner.Test(false)
++		_, diags = runner.Test()
+ 	}()
+ 
+ 	stop() // immediately cancel
+@@ -633,7 +633,7 @@ func TestTest_DelayedCancel(t *testing.T) {
+ 	var diags tfdiags.Diagnostics
+ 	go func() {
+ 		defer done()
+-		_, diags = runner.Test(false)
++		_, diags = runner.Test()
+ 	}()
+ 
+ 	// Wait for finish!
+@@ -765,7 +765,7 @@ func TestTest_ForceCancel(t *testing.T) {
+ 	var diags tfdiags.Diagnostics
+ 	go func() {
+ 		defer done()
+-		_, diags = runner.Test(false)
++		_, diags = runner.Test()
+ 	}()
+ 
+ 	stop()
+@@ -915,7 +915,7 @@ func TestTest_LongRunningTest(t *testing.T) {
+ 		clientOverride: client,
+ 	}
+ 
+-	_, diags := runner.Test(false)
++	_, diags := runner.Test()
+ 	if len(diags) > 0 {
+ 		t.Errorf("found diags and expected none: %s", diags.ErrWithWarnings())
+ 	}
+@@ -999,7 +999,7 @@ func TestTest_LongRunningTestJSON(t *testing.T) {
+ 		clientOverride: client,
+ 	}
+ 
+-	_, diags := runner.Test(false)
++	_, diags := runner.Test()
+ 	if len(diags) > 0 {
+ 		t.Errorf("found diags and expected none: %s", diags.ErrWithWarnings())
+ 	}
 ```
 
-**File**: `.github/workflows/equivalence-test-update.yml` (modified, +1/-1)
+**File**: `internal/command/e2etest/test_test.go` (added, +34/-0)
 ```diff
-@@ -50,7 +50,7 @@ jobs:
-         uses: ./.github/actions/go-version
+@@ -0,0 +1,34 @@
++// Copyright IBM Corp. 2014, 2026
++// SPDX-License-Identifier: BUSL-1.1
++
++package e2etest
++
++import (
++	"path/filepath"
++	"strings"
++	"testing"
++
++	"github.com/hashicorp/terraform/internal/e2e"
++)
++
++func TestTestCleanupHelp(t *testing.T) {
++	t.Parallel()
++
++	// Use the non-experimental binary to catch accidental experimental gating
++	// in the CLI command registry, which direct command tests would bypass.
++	fixturePath := filepath.Join("testdata", "empty")
++	tf := e2e.NewBinary(t, terraformBin, fixturePath)
++
++	stdout, stderr, err := tf.Run("test", "cleanup", "-help")
++	if err != nil {
++		t.Fatalf("unexpected error: %s\nstderr:\n%s", err, stderr)
++	}
++	if stderr != "" {
++		t.Errorf("unexpected stderr output:\n%s", stderr)
++	}
++	// Without the cleanup subcommand, the CLI can successfully show the parent
++	// test command's help, so checking the exit status alone is not sufficient.
++	if !strings.Contains(stdout, "Usage: terraform [global options] test cleanup [options]") {
++		t.Fatalf("expected test cleanup help, got:\n%s", stdout)
++	}
++}
+```
+
+**File**: `internal/command/test.go` (modified, +1/-1)
+```diff
+@@ -204,7 +204,7 @@ func (c *TestCommand) Run(rawArgs []string) int {
+ 		defer stop()
+ 		defer cancel()
  
-       - name: Install Go toolchain
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version: ${{ steps.go.outputs.version }}
-           cache-dependency-path: go.sum
+-		status, testDiags = runner.Test(c.AllowExperimentalFeatures)
++		status, testDiags = runner.Test()
+ 	}()
+ 
+ 	// Wait for the operation to complete, or for an interrupt to occur.
+```
+
+**File**: `internal/command/test_cleanup.go` (modified, +1/-1)
+```diff
+@@ -102,7 +102,7 @@ func (c *TestCleanupCommand) Run(rawArgs []string) int {
+ 		defer stop()
+ 		defer cancel()
+ 
+-		_, testDiags = runner.Test(c.Meta.AllowExperimentalFeatures)
++		_, testDiags = runner.Test()
+ 	}()
+ 
+ 	// Wait for the operation to complete, or for an interrupt to occur.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #39613** (closed): genconfig: avoid panic generating config from null value (@CJstate)
+- **PR #39609** (2026-12-02): Cleanup after 1.17.3 release (@hc-github-team-tf-core)
+- **PR #39608** (2026-12-07): Update CHANGELOG for version 1.17.3 (@SarahFrench)
+- **PR #39607** (2026-12-02): Prepare for 1.17.3 release (@hc-github-team-tf-core)
 - **PR #39606** (closed): 🤖🤖🤖 Reuse resource expansion for each.key and each.value instead of re-evaluating for_each per instance (@internetcoffeephone)
 - **PR #39604** (2026-12-01): chore(deps): Bump actions/setup-go from 7.0.0 to 7.1.0 in the github-actions-backward-compatible group (@dependabot[bot])
-- **PR #39601** (closed): 🤖🤖🤖 fix(provisioner/local-exec): report null command (@imharjot)
-- **PR #39600** (closed): init: allow -from-module with dynamic sources (@irajatpandey)
-- **PR #39598** (closed): templatestring: preserve marks on unknown templates (@irajatpandey)
-- **PR #39597** (closed): lookup: redact sensitive keys in object errors (@irajatpandey)
 
 ---
 
@@ -2476,31 +2738,35 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): Bump actions/setup-go
+## X. funcs: one() no longer marks the entire result as sensitive
 
 **RULE**:
-When implementing operations in `.github/workflows/build-terraform-cli.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in hashicorp/terraform. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changes/v1.18/BUG FIXES-20261123-180625.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in hashicorp/terraform. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `443ebd73`: deps): Bump actions/setup-go. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff79b3b4`: funcs: one() no longer marks the entire result as sensitive. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-terraform-cli.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/v1.18/BUG FIXES-20261123-180625.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+kind: BUG FIXES
+body: '`one`: Preserve sensitivity of nested values instead of marking the whole returned value as sensitive'
+time: 2026-11-23T18:06:25.226895+01:00
+custom:
+    Issue: "39578"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `443ebd73` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff79b3b4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

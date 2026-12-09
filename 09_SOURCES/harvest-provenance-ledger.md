@@ -17459,3 +17459,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-inworld-voice-isolator` | `https://huggingface.co/inworld/voice-isolator` | `hf-inworld` | Multi-dimensional audit evidence | 2026-12-09T07:45:55.234Z |
 | `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `cbf9b247` | Multi-dimensional audit evidence | 2026-12-09T07:45:57.575Z |
 | `learn-github-openyurtio-openyurt` | `https://github.com/openyurtio/openyurt` | `5ff5a27b` | Multi-dimensional audit evidence | 2026-12-09T07:46:06.170Z |
+| `learn-huggingface-reson8-rumble-2-flash` | `https://huggingface.co/Reson8/Rumble-2-Flash` | `hf-reson8-` | Multi-dimensional audit evidence | 2026-12-09T07:56:29.422Z |
+| `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `d0cd2b63` | Multi-dimensional audit evidence | 2026-12-09T07:56:37.879Z |
+| `learn-github-hashicorp-terraform` | `https://github.com/hashicorp/terraform` | `ff79b3b4` | Multi-dimensional audit evidence | 2026-12-09T07:56:38.735Z |

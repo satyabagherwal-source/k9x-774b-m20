@@ -4,24 +4,24 @@
 {
   "source_repository": "NihilDigit/piko",
   "source_url": "https://github.com/NihilDigit/piko",
-  "source_version": "aacdd581",
+  "source_version": "d0cd2b63",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-06T06:31:20.177Z",
+  "timestamp": "2026-12-09T07:56:38.184Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nihildigit-piko",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NihilDigit/piko](https://github.com/NihilDigit/piko) (Revision: `aacdd581`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-06T06:31:20.177Z`  
+> **Provenance**: Harvested from [NihilDigit/piko](https://github.com/NihilDigit/piko) (Revision: `d0cd2b63`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-09T07:56:38.184Z`  
 > **Learning ID**: `learn-github-nihildigit-piko`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NihilDigit/piko:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nihildigit-piko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NihilDigit/piko](https://github.com/NihilDigit/piko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T06:31:18.438Z  
+> **Harvest Timestamp**: 2026-12-09T07:56:36.417Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 优雅、易用、高性能的 PikPak 客户端 | An elegant, easy-to-use, high-performance PikPak client
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1561 stars
+- **Stars / Engagement**: 1701 stars
 
 ---
 
@@ -1401,16 +1401,15 @@ class StoryboardEngine(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #67** (2026-12-01): **[Bug] 桌面端点击「任务」页时，无云端缩略图的大体积视频会触发 OOM 闪退**
-  *Symptoms*: ### 问题概述 在 Windows 桌面端（Piko 1.5.0 与 1.6.0 均复现），点击左侧 **「任务」** 页面后，JVM 堆内存在几秒内飙升至 91%–98%（接近 4 GiB 上限），随后应用无弹窗、无 `piko-errors.log` 堆栈直接自动崩溃关闭。  ### 根因分析 渲染任务列表项时，对于 `thumbnailLink` 为空的已完成下载任务（例如通过 `leasedSource = true` / `piko-content:` 下载的视频），会错误地将**整个本地 `.mp4` 视频文件**交给图片解码器读入 JVM 堆内存：  1. `dev.piko.ui.screens.transfers.LocalTransferRowKt.LocalTransferVisual`（L55–65）在 `task.thumbnailLink` 为空时，回退调用 `localFiles.thumbnailModel(task.destinationPath)`，过滤条件为 `isMedia || IMAGE_EXTENSIONS.contains(ext)`。由于 `isMedia` 对视频（`.mp4` 等）和音频返回 `true`，视频文件也被当作缩略图传给 `ListLeadingMedia` → Coil `AsyncImage`。 2. `dev.piko.desktop.DesktopPikoPlatform$localFiles$1.thumbnailModel(path)`（L320–325）只要本地文件存在就直接返回原始 `java.io.File`，未做文件类型或体积校验。 3. `dev.piko.desktop.DesktopImageLoaderKt.installImageLoader()`（L57–68）仅配置了 `OkHttpNetworkFetcher` 与 Coil 默认 JVM 组件（`FileUriFetcher` + `SkiaImageDecoder.Factory`），桌面端未注册视频抽帧解码器。 4. `coil3.decode.SkiaImageDecoder$Factory.create()`（L30）无条件接收 `.mp4` 文件，`SkiaImageDecoder.decode()`（L19）调用 `source.source().readByteArray()`（`okio.RealBufferedSource.readByteArray()` → `buffer.writeAll(source)`），试图将**整个数 GB 的 `.mp4` 文件一次性读入 JVM 堆内存**。 5. 当任务列表里存在多个本地仍保留的 5–8 GB 无缩略图 `.mp4` 文件时，打开「任务」页会并发读取多个大文件，瞬间打爆 4024 MiB JVM 堆上限触发 `OutOfMemoryError`。由于 `OutOfMemoryError` 属于 `java.lang.Error` 且堆已耗尽，`MainKt` / `PikoWindowKt.showWindowFault` 无法写入日志或弹出提示框，最终进入 `finally` 块销毁窗口并退出进程。  ### 复现步骤 1. 通过无远程缩略图的来源（`piko-content:...`，`leasedSource: true`，`thumbnailLink` 为空）下载 1 个或多个数 GB 的 `.mp4` 视频，并保留
+- **Issue #79** (2026-12-07): **功能建议：适配 iPhone Duo 折叠屏**
+  *Symptoms*: ### 使用场景  希望在 iPhone Duo 上用 Piko 浏览网盘和播放视频。展开后可以充分利用内屏，折叠回外屏时也能继续浏览或播放。  ### 当前情况  检查了 v1.7.0 发布的 iOS 安装包，`Info.plist` 中的 `DTSDKName` 为 `iphoneos26.2`。按 Apple 的说明，使用 iOS 26 SDK 构建的应用在 Duo 展开时会居中显示，四周留白。这里依据安装包和 Apple 文档判断，尚未在 Duo 真机上测试。  ### 建议  能否考虑在后续 iOS 版本中用 iOS 27.1 或更新的 SDK 构建，并检查网盘界面和内置播放器在展开、折叠时的布局？希望展开后能充分利用内屏，切换内外屏时保留当前目录和播放进度。  参考 [Piko v1.7.0 发布页](https://github.com/NihilDigit/piko/releases/tag/v1.7.0)和 [Apple 的 iPhone Duo 适配指南](https://developer.apple.com/iphone-duo/prepare/)。  感谢维护！
   **Post-Mortem & Fix Analysis**:
-  > working on it
+  > 已在 [v1.7.1](https://github.com/NihilDigit/piko/releases/tag/v1.7.1) 将 iOS 安装包升级至 iOS 27.2 SDK（DTSDKName=iphoneos27.2）构建，展开后可全屏运行自适应界面与内置播放器，如在真机上遇到细节布局问题欢迎继续反馈！
 
-- **Issue #64** (2026-11-28): **ios播放器问题**
-  *Symptoms*: <img width="1206" height="2622" alt="f2d4e87bf93673484ce9db5e089032f5" src="https://github.com/user-attachments/assets/feee5168-b10c-470f-8389-fbf3c94a5bf8" />  想问下ios端有做内置播放器吗，我播放视频的时候都弹出来的是系统自带的视频播放样式，没有弹出设置里可调的视频播放器样式，如图
+- **Issue #76** (2026-12-07): **Mac OS 调整播放器窗口大小会出现崩溃的情况**
+  *Symptoms*: [错误信息.txt](https://github.com/user-attachments/files/35846175/default.txt)
   **Post-Mortem & Fix Analysis**:
-  > 会在下个版本尝试支持, 由于我手头没有 iPhone 来测试, 如果有 bug 欢迎反馈
-  > 好的感谢大佬
+  > 已在 [v1.7.1](https://github.com/NihilDigit/piko/releases/tag/v1.7.1) 修复，感谢反馈！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1427,514 +1426,268 @@ class StoryboardEngine(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a0681e0a` (2026-12-04)
-**Commit Message**: fix(share): polish followed share actions, SQLite lookup, and follow state safety
+### Incident Patch 1: `6693db5d` (2026-12-06)
+**Commit Message**: fix(desktop): call disableTitleBar off the EDT to avoid macOS deadlock (#72)
 
-**File**: `compose-stability.conf` (modified, +2/-0)
-```diff
-@@ -8,6 +8,8 @@ io.github.nihildigit.pikpak.DriveTask
- io.github.nihildigit.pikpak.ResolvedFile
- io.github.nihildigit.pikpak.SearchHit
- io.github.nihildigit.pikpak.DriveEvent
-+io.github.nihildigit.pikpak.FollowedShare
-+io.github.nihildigit.pikpak.ShareSummary
- 
- // Kotlin time / datetime & Compose resources
- kotlin.time.Instant
-```
+Skiko's native disableTitlebar does dispatch_sync to the main queue. When
+MacTitleBarEffect calls it on the EDT while the AppKit main thread is in
+LWCToolkit's nested run loop waiting for the EDT, both threads wait on each
+other and the UI freezes permanently. Run the call on Dispatchers.IO so only
+a background thread blocks.
 
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/data/DriveLibraryAndSearchSource.kt` (modified, +5/-13)
+Refs #69
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/WindowFrame.kt` (modified, +7/-1)
 ```diff
-@@ -46,6 +46,7 @@ import io.github.nihildigit.pikpak.listStarred
- import io.github.nihildigit.pikpak.listTrash
- import io.github.nihildigit.pikpak.restoreShare
- import io.github.nihildigit.pikpak.searchFiles
-+import io.github.nihildigit.pikpak.shareIdFromUrl
- import io.github.nihildigit.pikpak.unfollowShare
- import kotlin.jvm.JvmMultifileClass
- import kotlin.jvm.JvmName
-@@ -55,6 +56,7 @@ import kotlin.time.TimeSource
- import kotlinx.coroutines.CoroutineStart
- import kotlinx.coroutines.Deferred
- import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.IO
- import kotlinx.coroutines.async
+@@ -66,7 +66,9 @@ import androidx.compose.runtime.mutableIntStateOf
+ import androidx.compose.ui.draw.clip
+ import dev.nihildigit.windowstouch.ProvideTouchViewConfiguration
+ import java.awt.Container
++import kotlinx.coroutines.Dispatchers
  import kotlinx.coroutines.delay
- import kotlinx.coroutines.flow.Flow
-@@ -510,32 +512,22 @@ internal class DriveLibraryAndSearchSource(
-         runSuspendCatching { ctx.requireClient().listShareUpdatesForShare(shareId, pageToken = pageToken, pageSize = pageSize) }
++import kotlinx.coroutines.withContext
+ import org.jetbrains.skia.FontMgr
+ import org.jetbrains.skia.FontStyle
+ import org.jetbrains.skiko.SkiaLayer
+@@ -600,7 +602,11 @@ private fun FrameWindowScope.MacTitleBarEffect() {
+     // 画布的原生层在窗口显示时才建好，之前调用什么也不做，所以先等窗口显示出来
+     LaunchedEffect(window) {
+         while (!window.isShowing) delay(16)
+-        findSkiaLayer(window)?.disableTitleBar(TitleBarHeight.value)
++        // Skiko 在原生侧 dispatch_sync 到主队列；若在 EDT 上调用，而主线程恰好在
++        // LWCToolkit.invokeAndWait 的嵌套 run loop（javaRunLoopMode，不处理主队列）里等 EDT，
++        // 两边互等即死锁（#69）。放到后台线程调用，只阻塞该后台线程。
++        val layer = findSkiaLayer(window)
++        if (layer != null) withContext(Dispatchers.IO) { layer.disableTitleBar(TitleBarHeight.value) }
+         MacOs.patchTitleBarDoubleClick()
+     }
+ }
+```
+
+---
+
+### Incident Patch 2: `226b4b76` (2026-12-06)
+**Commit Message**: fix(desktop): guard Skiko DirectContext with renderer drawLock on resize (#76)
+
+**File**: `desktopApp/proguard-rules.pro` (modified, +2/-0)
+```diff
+@@ -90,10 +90,12 @@
+ -keepclassmembers class org.jetbrains.skiko.renderer.Direct3DRenderer {
+     *** device;
+     *** context;
++    *** drawLock;
+ }
+ -keepclassmembers class org.jetbrains.skiko.renderer.MetalRenderer {
+     *** adapter;
+     *** context;
++    *** drawLock;
+ }
+ -keepclassmembers class org.jetbrains.skiko.MetalAdapter {
+     *** getPtr();
+```
+
+**File**: `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/ui/player/PikoMpvVideoSurface.kt` (modified, +128/-22)
+```diff
+@@ -445,6 +445,7 @@ private data class SkikoRenderEnvironment(
+     val hasRenderer: Boolean,
+     val kind: SkikoBackendKind,
+     val renderer: Any? = null,
++    val rendererDrawLock: Any? = null,
+     val nativeDevicePtr: Long = 0L,
+     val directContext: DirectContext? = null,
+     val glComponent: Component? = null,
+@@ -501,6 +502,12 @@ private object SkikoAccess {
+         }.onFailure { PikoLog.w(TAG, "Failed to reflect Direct3DRenderer.context", it) }.getOrNull()
      }
  
--    suspend fun findSavedShareItemId(shareId: String, shareName: String = ""): String? = withContext(Dispatchers.Default) {
-+    suspend fun findSavedShareItemId(shareId: String, shareName: String = ""): String? = withContext(Dispatchers.IO) {
-         if (shareId.isBlank()) return@withContext null
-         val treeIndex = ctx.index.driveTreeIndex
-         // 1. Direct lookup in local tree index via original_share_id / sourceUrl
-         treeIndex.findFirstByShareId(shareId)?.let { return@withContext it }
-         // 2. Lookup files recorded by SourceLedger (instant-saved from this share)
-         val ledgerKeys = ctx.overlay.sourceLedger.flow.value.entries
--            .filter { (_, rec) -> io.github.nihildigit.pikpak.shareIdFromUrl(rec.source) == shareId }
-+            .filter { (_, rec) -> shareIdFromUrl(rec.source) == shareId }
-             .mapTo(HashSet()) { it.key }
-         if (ledgerKeys.isNotEmpty()) {
--            val sizes = ledgerKeys.mapNotNull { it.substringAfter(':', "").toLongOrNull() }.filter { it > 0L }
-+            val sizes = ledgerKeys.mapNotNull { it.substringAfter(':', "").toLongOrNull() }.filter { it > 0L }.distinct()
-             val hit = treeIndex.findFilesByByteSizes(sizes).firstOrNull { row ->
-                 SourceLedger.keyOf(row.gcid, row.sizeBytes) in ledgerKeys
-             }
-             if (hit != null) return@withContext hit.id
++    private val d3dDrawLockField: Field? by lazy {
++        runCatching {
++            Class.forName(D3D_RENDERER_CLASS).getDeclaredField("drawLock").apply { isAccessible = true }
++        }.onFailure { PikoLog.w(TAG, "Failed to reflect Direct3DRenderer.drawLock", it) }.getOrNull()
++    }
++
+     private val metalAdapterField: Field? by lazy {
+         runCatching {
+             Class.forName(METAL_RENDERER_CLASS).getDeclaredField("adapter").apply { isAccessible = true }
+@@ -519,6 +526,12 @@ private object SkikoAccess {
+         }.onFailure { PikoLog.w(TAG, "Failed to reflect MetalRenderer.context", it) }.getOrNull()
+     }
+ 
++    private val metalDrawLockField: Field? by lazy {
++        runCatching {
++            Class.forName(METAL_RENDERER_CLASS).getDeclaredField("drawLock").apply { isAccessible = true }
++        }.onFailure { PikoLog.w(TAG, "Failed to reflect MetalRenderer.drawLock", it) }.getOrNull()
++    }
++
+     private val linuxGlShareContextField: Field? by lazy {
+         runCatching {
+             Class.forName(LINUX_OPENGL_RENDERER_CLASS).getDeclaredField("context").apply { isAccessible = true }
+@@ -625,10 +638,12 @@ private object SkikoAccess {
+             D3D_RENDERER_CLASS -> {
+                 val devicePtr = runCatching { d3dDeviceField?.getLong(renderer) ?: 0L }.getOrDefault(0L)
+                 val directContext = runCatching { d3dContextField?.get(renderer) as? DirectContext }.getOrNull()
++                val drawLock = runCatching { d3dDrawLockField?.get(renderer) }.getOrNull()
+                 SkikoRenderEnvironment(
+                     hasRenderer = true,
+                     kind = SkikoBackendKind.DIRECT3D,
+                     renderer = renderer,
++                    rendererDrawLock = drawLock,
+                     nativeDevicePtr = devicePtr,
+                     directContext = directContext,
+                 )
+@@ -639,10 +654,12 @@ private object SkikoAccess {
+                     adapter?.let { metalAdapterGetPtr?.invoke(it) as? Long } ?: 0L
+                 }.getOrDefault(0L)
+                 val directContext = runCatching { metalContextField?.get(renderer) as? DirectContext }.getOrNull()
++                val drawLock = runCatching { metalDrawLockField?.get(renderer) }.getOrNull()
+                 SkikoRenderEnvironment(
+                     hasRenderer = true,
+                     kind = SkikoBackendKind.METAL,
+                     renderer = renderer,
++                    rendererDrawLock = drawLock,
+                     nativeDevicePtr = mtlDevicePtr,
+                     directContext = directContext,
+                 )
+@@ -692,6 +709,22 @@ private object SkikoAccess {
          }
--        // 3. Fallback to remote search when local tree index is incomplete
--        val query = shareName.trim()
--        if (query.isNotEmpty()) {
--            val remote = runSuspendCatching { ctx.requireClient().searchFiles(query) }.getOrNull().orEmpty()
--            val matched = remote.firstOrNull { file ->
--                file.params["original_share_id"] == shareId ||
--                    io.github.nihildigit.pikpak.shareIdFromUrl(file.sourceUrl.orEmpty()) == shareId
--            }
--            if (matched != null) return@withContext matched.id
--        }
-         null
      }
  
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/data/DriveTreeIndex.kt` (modified, +2/-1)
-```diff
-@@ -18,6 +18,7 @@ import io.github.nihildigit.pikpak.FileStat
- import io.github.nihildigit.pikpak.FileTag
- import io.github.nihildigit.pikpak.SearchHit
- import io.github.nihildigit.pikpak.TaskPhase
-+import io.github.nihildigit.pikpak.shareIdFromUrl
- import kotlinx.coroutines.flow.MutableStateFlow
- import kotlinx.coroutines.flow.StateFlow
- import kotlinx.coroutines.flow.asStateFlow
-@@ -625,7 +626,7 @@ internal class DriveTreeIndex(
-             var fileMatch: String? = null
-             for (file in state.value.entries.values) {
-                 val matched = file.params["original_share_id"] == shareId ||
--                    io.github.nihildigit.pikpak.shareIdFromUrl(file.sourceUrl.orEmpty()) == shareId
-+                    shareIdFromUrl(file.sourceUrl.orEmpty()) == shareId
-                 if (!matched) continue
-                 if (file.isFolder) return@withPikoLock file.id
-                 if (fileMatch == null) fileMatch = file.id
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/data/SqliteTreeStore.kt` (modified, +22/-20)
-```diff
-@@ -5,6 +5,7 @@ import dev.piko.shared.log.PikoLog
- import io.github.nihildigit.pikpak.FileStat
- import io.github.nihildigit.pikpak.FileKind
- import io.github.nihildigit.pikpak.FileTag
-+import io.github.nihildigit.pikpak.shareIdFromUrl
- import kotlinx.serialization.json.Json
- 
- /** Disk owns file identities. Heap projections contain folders and caller-requested rows only. */
-@@ -600,30 +601,31 @@ internal class SqliteTreeStore(
- 
-     fun findFirstByShareId(shareId: String): String? {
-         if (closed || shareId.isBlank()) return null
--        var folderMatch: String? = null
--        var fileMatch: String? = null
--        db.readTransaction {
--            rows(
--                "SELECT id, folder, payload FROM tree_nodes WHERE generation=0 AND payload LIKE ? ORDER BY folder DESC LIMIT 64",
--                listOf("%$shareId%"),
--            ) { c ->
--                if (folderMatch != null) return@rows
--                val id = c.string(0) ?: return@rows
--                val isFolder = (c.long(1) ?: 0L) != 0L
--                val raw = c.string(2) ?: return@rows
-+        return db.readTransaction {
-+            findFirstVerifiedShareMatch(
-+                "SELECT id, payload FROM tree_nodes WHERE generation=0 AND excluded=0 AND folder=1 AND instr(payload, ?) > 0",
-+                shareId,
-+            ) ?: findFirstVerifiedShareMatch(
-+                "SELECT id, payload FROM tree_nodes WHERE generation=0 AND excluded=0 AND folder=0 AND instr(payload, ?) > 0",
-+                shareId,
-+            )
++    /**
++     * 在 Skiko 渲染器（`MetalRenderer` / `Direct3DRenderer`）自身的 `drawLock` 保护下访问其 `DirectContext`。
++     *
++     * Skiko 0.156.1 将常规帧渲染派发到后台线程 `skiko-dispatcher-to-block-on`，并在 `drawLock` 内操作
++     * `DirectContext`；而 Compose `Canvas` 录制与 macOS live-resize 的 `producer.update()` 运行在 EDT 且不持该锁。
++     * 统一在 `drawLock` 内创建、刷新与销毁 Ganesh `Surface`/`Image`，防止双线程并发破坏 `GrResourceCache`（issue #76）。
++     */
++    fun withRendererDrawLock(env: SkikoRenderEnvironment?, block: () -> Unit) {
++        val lock = env?.rendererDrawLock
++        if (lock != null) {
++            synchronized(lock) { block() }
++        } else {
++            block()
 +        }
 +    }
 +
-+    private fun findFirstVerifiedShareMatch(sql: String, shareId: String): String? =
-+        useQuery(sql, listOf(shareId)) { c ->
-+            while (c.next()) {
-+                val id = c.string(0) ?: continue
-+                val raw = c.string(1) ?: continue
-                 val stat = decode(raw)
--                val matched = stat.params["original_share_id"] == shareId ||
--                    io.github.nihildigit.pikpak.shareIdFromUrl(stat.sourceUrl.orEmpty()) == shareId
--                if (!matched) return@rows
--                if (isFolder) {
--                    folderMatch = id
--                } else if (fileMatch == null) {
--                    fileMatch = id
-+                if (stat.params["original_share_id"] == shareId ||
-+                    shareIdFromUrl(stat.sourceUrl.orEmpty()) == shareId
-+                ) {
-+                    return@useQuery id
-                 }
-             }
-+            null
-         }
--        return folderMatch ?: fileMatch
--    }
- 
-     private fun ensureFolderProjection(): FolderProjection {
-         cachedFolderProjection?.let { return it }
+     /**
+      * 在当前窗口所属的 `LinuxOpenGLRenderer` GLX 上下文绑定状态下执行 [block]。
+      *
+@@ -884,6 +917,7 @@ private class PikoSurfaceController(private val mediamp: MpvMediampPlayer) {
+     private var attachedOpenGlShareContext = 0L
+     private var attachedOpenGlDrawable = 0L
+     private var attachedOpenGlWindow = 0L
++    private var lastGpuEnv: SkikoRenderEnvironment? = null
+     private var lastLinuxEnv: SkikoRenderEnvironment? = null
+     private var fallbackLinuxComponent: Component? = null
+     private var fallbackLinuxGlxContext = 0L
+@@ -1028,14 +1062,30 @@ private class PikoSurfaceController(private val mediamp: MpvMediampPlayer) {
+         val mode = activeMode ?: return@synchronized
+         probe?.activeMode = mode.name
+         val image: Image? = when (mode) {
+-            SurfaceMode.D3D11_RING -> d3d11Ring.currentFrameImage(env.directContext)?.also { img ->
+-                probe?.onFrameReady(d3d11Ring.lastState, img, env.directContext)
++            SurfaceMode.D3D11_RING -> {
++                lastGpuEnv = env
++                var resolved: Image? = null
++                SkikoAccess.withRendererDrawLock(env) {
++                    resolved = d3d11Ri
 ```
 
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/state/FollowedSharesState.kt` (modified, +65/-35)
+---
+
+### Incident Patch 3: `ee419dcc` (2026-12-07)
+**Commit Message**: ci(ios): fix prelinked artifact archive mode and raise link timeout to 150m
+
+**File**: `.github/workflows/ios-ipa.yml` (modified, +27/-3)
 ```diff
-@@ -49,28 +49,43 @@ class FollowedSharesState(
-     val messages: SharedFlow<String> = _messages.asSharedFlow()
+@@ -31,6 +31,14 @@ on:
+         description: 可选：用源码构建 pikpak-kotlin（仅手动调试用，留空用正式发布版）
+         type: string
+         default: ''
++      prelinked-run-id:
++        description: 可选：复用指定运行已编好的 PikoKit 产物直接测试归档（仅手动调试用）
++        type: string
++        default: ''
++      prelinked-artifact-name:
++        description: 可选：配合 prelinked-run-id 指定产物名（留空按默认规则推导）
++        type: string
++        default: ''
+   workflow_call:
+     inputs:
+       version:
+@@ -56,6 +64,7 @@ on:
  
-     private var pageJob: Job? = null
-+    private var pageGeneration = 0L
-+    private var unfollowSeq = 0L
-     private val unfollowingIds = HashSet<String>()
-+    private val unfollowedAt = HashMap<String, Long>()
+ permissions:
+   contents: read
++  actions: read
+ 
+ concurrency:
+   group: ${{ github.workflow }}-ios-ipa-${{ github.ref }}-${{ github.event_name }}
+@@ -64,9 +73,10 @@ concurrency:
+ jobs:
+   link:
+     # PikoKit Release 全量静态链接存活老年代峰值约 6.5 GiB：使用 14 GiB 内存的 macos-15-intel，
+-    # 配合 JDK 21 默认 G1GC 为 K/N 分配 10.5 GiB 堆（Gradle 调度进程仅保留 1.5 GiB）。
++    # 配合 JDK 21 默认 G1GC 为进程内 Gradle/K2Native 分配 11 GiB 堆。
++    if: github.event_name != 'workflow_dispatch' || inputs.prelinked-run-id == ''
+     runs-on: macos-15-intel
+-    timeout-minutes: 90
++    timeout-minutes: 150
+     env:
+       CONFIGURATION_NAME: ${{ github.event_name == 'workflow_dispatch' && inputs.configuration || 'Release' }}
+       PIKPAK_REF: ${{ github.event_name == 'workflow_dispatch' && inputs.pikpak-ref || '' }}
+@@ -217,14 +227,18 @@ jobs:
+         with:
+           name: pikokit-prelinked-${{ github.run_id }}-${{ github.run_attempt }}
+           path: ${{ runner.temp }}/pikokit-prelinked.tar.gz
+-          archive: false
+           if-no-files-found: error
+           retention-days: 1
+ 
+   ipa:
+     # 使用 Apple Silicon `xcode-27` runner（Xcode 27.1 / iOS 27.1 SDK，适配 iPhone Duo 展开全屏，见 #79），
+     # 直接消费上一阶段编好的 PikoKit.framework 与 compose-resources，在数分钟内完成宿主编译与 IPA 归档。
+     needs: [link]
++    if: >-
++      !cancelled() && (
++        needs.link.result == 'success' ||
++        (github.event_name == 'workflow_dispatch' && inputs.prelinked-run-id != '')
++      )
+     runs-on: xcode-27
+     timeout-minutes: 30
+     env:
+@@ -250,11 +264,21 @@ jobs:
+           echo "iOS SDK: $(xcrun --sdk iphoneos --show-sdk-version)"
+ 
+       - name: Download prelinked PikoKit bundle
++        if: github.event_name != 'workflow_dispatch' || inputs.prelinked-run-id == ''
+         uses: actions/download-artifact@v7
+         with:
+           name: pikokit-prelinked-${{ github.run_id }}-${{ github.run_attempt }}
+           path: ${{ runner.temp }}
+ 
++      - name: Download prelinked PikoKit bundle from specified run
++        if: github.event_name == 'workflow_dispatch' && inputs.prelinked-run-id != ''
++        uses: actions/download-artifact@v7
++        with:
++          name: ${{ inputs.prelinked-artifact-name || format('pikokit-prelinked-{0}-1', inputs.prelinked-run-id) }}
++          path: ${{ runner.temp }}
++          github-token: ${{ secrets.GITHUB_TOKEN }}
++          run-id: ${{ inputs.prelinked-run-id }}
 +
-+    private fun isExcludedByUnfollow(shareId: String, requestSeq: Long): Boolean =
-+        shareId in unfollowingIds || (unfollowedAt[shareId]?.let { it > requestSeq } == true)
- 
-     fun load(refresh: Boolean = false) {
-         if (refresh) isRefreshing = true else isLoading = true
-         pageJob?.cancel()
-         isLoadingMore = false
-         loadMoreFailed = false
-+        val generation = ++pageGeneration
-+        val requestSeq = unfollowSeq
-         pageJob = scope.launch {
--            driveRepo.followedShares()
--                .logFailure(TAG, "Failed to load followed shares (refresh=$refresh)")
--                .onSuccess { page ->
--                    shares = page.shares.filterNot { it.shareId in unfollowingIds }
--                    totalCount = maxOf(page.followCount, shares.size)
--                    nextPageToken = page.nextPageToken
--                    loadError = null
--                }
--                .onFailure {
--                    loadError = tr("读取已关注分享失败", "Failed to load followed shares", "フォロー中の共有を読み込めませんでした", "팔로우한 공유를 불러오지 못했습니다", "讀取已關注分享失敗")
--                    _messages.tryEmit(tr("加载失败", "Failed to load", "読み込みに失敗しました", "불러오지 못했습니다", "載入失敗"))
-+            try {
-+                driveRepo.followedShares()
-+                    .logFailure(TAG, "Failed to load followed shares (refresh=$refresh)")
-+                    .onSuccess { page ->
-+                        shares = page.shares
-+                            .filter { it.shareId.isNotEmpty() && !isExcludedByUnfollow(it.shareId, requestSeq) }
-+                            .distinctBy { it.shareId }
-+                        totalCount = maxOf(page.followCount, shares.size)
-+                        nextPageToken = page.nextPageToken
-+                        loadError = null
-+                    }
-+                    .onFailure {
-+                        loadError = tr("读取已关注分享失败", "Failed to load followed shares", "フォロー中の共有を読み込めませんでした", "팔로우한 공유를 불러오지 못했습니다", "讀取已關注分享失敗")
-+                        _messages.tryEmit(tr("加载失败", "Failed to load", "読み込みに失敗しました", "불러오지 못했습니다", "載入失敗"))
-+                    }
-+            } finally {
-+                if (pageGeneration == generation) {
-+                    isLoading = false
-+                    isRefreshing = false
-                 }
--            isLoading = false
--            isRefreshing = false
-+            }
-         }
-     }
- 
-@@ -79,17 +94,27 @@ class FollowedSharesState(
-         isLoadingMore = true
-         loadMoreFailed = false
-         val token = nextPageToken
-+        val generation = ++pageGeneration
-+        val requestSeq = unfollowSeq
-         pageJob = scope.launch {
--            driveRepo.followedShares(pageToken = token)
--                .logFailure(TAG, "Failed to load next page of followed shares")
--                .onSuccess { page ->
--                    val known = shares.mapTo(HashSet()) { it.shareId }
--                    shares = shares + page.shares.filterNot { it.shareId in known || it.shareId in unfollowingIds }
--                    totalCount = maxOf(page.followCount, shares.size)
--                    nextPageToken = page.nextPageToken
-+            try {
-+                driveRepo.followedShares(pageToken = token)
-+                    .logFailure(TAG, "Failed to load next page of followed shares")
-+                    .onSuccess { page ->
-+                        val known = shares.mapTo(HashSet()) { it.shareId }
-+                        val incoming = page.shares
-+                            .filter { it.shareId.isNotEmpty() && it.shareId !in known && !isExcludedByUnfollow(it.shareId, requestSeq) }
-+                            .distinctBy { it.shareId }
-+                        shares = shares + incoming
-+                        totalCount = maxOf(page.followCount, shares.size)
-+                        nextPageToken = page.nextPageToken
-+                    }
-+                    .onFailure { loadMoreFailed = true }
-+            } finally {
-+                if (pageGeneration == generation) {
-+                    isLoadingMore = false
-                 }
--                .onFailure { loadMoreFailed = true }
--            isLoadingMore = false
-+            }
-         }
-     }
- 
-@@ -100,24 +125,29 @@ class FollowedSharesState(
-         val id = share.shareId
-         if (id.isEmpty() || id in unfollowingIds) return
-         val before = shares
--        val countBefore = totalCount
-+        val seq = ++unfollowSeq
-         unfollowingIds += id
-+        unfollowedAt[id] = seq
-         shares = shares.filterNot { it.shareId == id }
-         totalCount = (totalCount - 1).coerceAtLeast(shares.size)
-         scope.launch {
- 
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/state/ShareTreeBrowser.kt` (modified, +46/-30)
-```diff
-@@ -19,6 +19,7 @@ import dev.piko.shared.util.PikoLock
- import dev.piko.shared.util.withPikoLock
- import io.github.nihildigit.pikpak.FileStat
- import io.github.nihildigit.pikpak.ResolvedFile
-+import io.github.nihildigit.pikpak.ShareFollowResult
- import io.github.nihildigit.pikpak.ShareFolderPage
- import io.github.nihildigit.pikpak.ShareInfo
- import kotlinx.coroutines.CancellationException
-@@ -213,7 +214,7 @@ interface ShareTreeDataSource {
-     /** Materializes partially-selected (`INDETERMINATE`) folders under destination during restore. */
-     suspend fun createFolder(parentId: String, name: String): Result<String>
- 
--    suspend fun followShare(shareId: String, passCodeToken: String): Result<Unit> =
-+    suspend fun followShare(shareId: String, passCodeToken: String): Result<ShareFollowResult> =
-         Result.failure(UnsupportedOperationException("followShare not implemented"))
- 
-     suspend fun unfollowShare(shareId: String): Result<Unit> =
-@@ -244,8 +245,8 @@ fun PikoDriveRepository.asShareTreeDataSource(): ShareTreeDataSource = object :
-     override suspend fun createFolder(parentId: String, name: String): Result<String> =
-         this@asShareTreeDataSource.createFolder(parentId, name)
- 
--    override suspend fun followShare(shareId: String, passCodeToken: String): Result<Unit> =
--        this@asShareTreeDataSource.followShare(shareId, passCodeToken).map {}
-+    override suspend fun followShare(shareId: String, passCodeToken: String): Result<ShareFollowResult> =
-+        this@asShareTreeDataSource.followShare(shareId, passCodeToken)
- 
-     override suspend fun unfollowShare(shareId: String): Result<Unit> =
-         this@asShareTreeDataSource.unfollowShare(shareId)
-@@ -398,7 +399,8 @@ class ShareTreeBrowser(
-     var vaultProgress by mutableStateOf<ShareVaultProgress?>(null)
-         private set
- 
--    val forbidFollow: Boolean = info.forbidFollow
-+    var forbidFollow by mutableStateOf(info.forbidFollow)
-+        private set
-     val newIds: Set<String> = info.newIds.toSet()
-     val lastSaveTime: String = info.lastSaveTime
- 
-@@ -413,33 +415,47 @@ class ShareTreeBrowser(
-         val targetFollow = !isFollowed
-         isFollowBusy = true
-         scope.launch {
--            val result = if (targetFollow) {
--                dataSource.followShare(shareId, passCodeToken)
--            } else {
--                dataSource.unfollowShare(shareId)
--            }
--            result
--                .logFailure(TAG, "Failed to ${if (targetFollow) "follow" else "unfollow"} share ${maskShareId(shareId)}")
--                .onSuccess {
--                    isFollowed = targetFollow
--                    onFeedback?.invoke(
--                        if (targetFollow) {
--                            tr("已关注分享", "Following share", "共有をフォローしました", "공유를 팔로우했습니다", "已關注分享")
--                        } else {
--                            tr("已取消关注", "Unfollowed share", "フォローを解除しました", "팔로우를 취소했습니다", "已取消關注")
--                        },
--                    )
--                }
--                .onFailure {
--                    onFeedback?.invoke(
--                        if (targetFollow) {
--                            tr("关注分享失败", "Failed to follow share", "共有をフォローできませんでした", "공유 팔로우에 실패했습니다", "關注分享失敗")
--                        } else {
--                            tr("取消关注失败", "Failed to unfollow share", "フォローを解除できませんでした", "팔로우 취소에 실패했습니다", "取消關注失敗")
--                        },
--                    )
-+            try {
-+                if (targetFollow) {
-+                    dataSource.followShare(shareId, passCodeToken)
-+                        .logFailure(TAG, "Failed to follow share ${maskShareId(shareId)}")
-+                        .onSuccess { followResult ->
-+                            if (followResult.forbidFollow) {
-+                                forbidFollow = true
-+                                isFollowed = false
-+                                onFeedback?.invoke(
-+                                    tr("该分享不支持关注", "This share cannot be followed", "この共有はフォローできません", "이 공유는 팔로우할 수 없습니다", "該分享不支援關注"),
-+                                )
-+                            } else {
-+                                isFollowed = true
-+                                onFeedback?.invoke(
-+                                    tr("已关注分享", "Following share", "共有をフォローしました", "공유를 팔로우했습니다", "已關注分享"),
-+                                )
-+                            }
-+                        }
-+                        .onFailure {
-+                            onFeedback?.invoke(
-+                                tr("关注分享失败", "Failed to follow share", "共有をフォローできませんでした", "공유 팔로우에 실패했습니다", "關注分享失敗"),
-+                            )
-+                        }
-+                } else {
-+                    dataSource.unfollowShare(shareId)
-+                        .logFailure(TAG, "Failed to unfollow share ${maskShareId(shareId)}")
-+                        .onSuccess {
-+                            isFollowed = false
-+               
-```
-
-**File**: `ui-drive/src/commonMain/kotlin/dev/piko/ui/screens/instant/InstantSheet.kt` (modified, +22/-4)
-```diff
-@@ -1,5 +1,6 @@
- package dev.piko.ui.screens.instant
- 
-+import androidx.compose.foundation.BorderStroke
- import androidx.compose.foundation.gestures.detectTapGestures
- import androidx.compose.foundation.layout.Arrangement
- import androidx.compose.foundation.layout.Box
-@@ -21,15 +22,16 @@ import androidx.compose.foundation.rememberScrollState
- import androidx.compose.foundation.selection.toggleable
- import androidx.compose.foundation.verticalScroll
- import androidx.compose.material.icons.Icons
-+import androidx.compose.material.icons.filled.BookmarkAdded
- import androidx.compose.material.icons.outlined.BookmarkAdd
--import androidx.compose.material.icons.outlined.BookmarkAdded
- import androidx.compose.material.icons.outlined.CloseFullscreen
- import androidx.compose.material.icons.outlined.HourglassTop
- import androidx.compose.material.icons.outlined.Info
- import androidx.compose.material.icons.outlined.OpenInFull
- import androidx.compose.material3.Checkbox
- import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
- import androidx.compose.material3.FilledTonalToggleButton
-+import androidx.compose.material3.FilledTonalToggleButtonDefaults
- import androidx.compose.material3.Icon
- import androidx.compose.material3.MaterialTheme
- import androidx.compose.material3.Surface
-@@ -49,6 +51,7 @@ import androidx.compose.runtime.setValue
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.backhandler.BackHandler
-+import androidx.compose.ui.graphics.Color
- import androidx.compose.ui.input.key.Key
- import androidx.compose.ui.input.key.KeyEvent
- import androidx.compose.ui.input.key.KeyEventType
-@@ -80,6 +83,8 @@ import dev.piko.ui.i18n.stringResource
- import dev.piko.ui.platform.LocalPikoPlatform
- import dev.piko.ui.resources.*
- import dev.piko.ui.screens.drive.VaultRiskWarningDialog
-+import dev.piko.ui.theme.LocalAppearance
-+import dev.piko.ui.theme.isEInk
- import dev.piko.ui.theme.tabular
- import kotlinx.coroutines.delay
- import kotlinx.coroutines.flow.merge
-@@ -601,6 +606,7 @@ private fun ShareFollowBar(browser: ShareTreeBrowser) {
-     if (browser.forbidFollow && newCount == 0) return
-     val snackbarHostState = LocalRootSnackbar.current
-     val scope = rememberCoroutineScope()
-+    val isEInk = LocalAppearance.current.isEInk
-     Row(
-         modifier = Modifier.fillMaxWidth(),
-         verticalAlignment = Alignment.CenterVertically,
-@@ -609,8 +615,9 @@ private fun ShareFollowBar(browser: ShareTreeBrowser) {
-         if (newCount > 0) {
-             Surface(
-                 shape = MaterialTheme.shapes.small,
--                color = MaterialTheme.colorScheme.tertiaryContainer,
--                contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-+                color = if (isEInk) Color.White else MaterialTheme.colorScheme.tertiaryContainer,
-+                contentColor = if (isEInk) Color.Black else MaterialTheme.colorScheme.onTertiaryContainer,
-+                border = if (isEInk) BorderStroke(1.dp, Color.Black) else null,
-             ) {
-                 Text(
-                     text = tr(
-@@ -635,12 +642,23 @@ private fun ShareFollowBar(browser: ShareTreeBrowser) {
-                     }
-                 },
-                 enabled = !browser.isFollowBusy,
-+                colors = if (isEInk) {
-+                    FilledTonalToggleButtonDefaults.colors(
-+                        containerColor = Color.White,
-+                        contentColor = Color.Black,
-+                        checkedContainerColor = Color.Black,
-+                        checkedContentColor = Color.White,
-+                    )
-+                } else {
-+                    FilledTonalToggleButtonDefaults.colors()
-+                },
-+                border = if (isEInk) BorderStroke(1.dp, Color.Black) else null,
-             ) {
-                 if (browser.isFollowBusy) {
-                     CompactProgressIndicator(size = 16.dp)
-                 } else {
-                     Icon(
--                        imageVector = if (browser.isFollowed) Icons.Outlined.BookmarkAdded else Icons.Outlined.BookmarkAdd,
-+                        imageVector = if (browser.isFollowed) Icons.Filled.BookmarkAdded else Icons.Outlined.BookmarkAdd,
-                         contentDescription = null,
-                         modifier = Modifier.size(18.dp),
-                     )
-```
-
-**File**: `ui-drive/src/commonMain/kotlin/dev/piko/ui/screens/instant/InstantSourceTrees.kt` (modified, +9/-2)
-```diff
-@@ -195,6 +195,9 @@ internal fun FileTreeList(state: InstantSheetState, onDownloaded: () -> Unit, mo
-     val hasBranches = visible.any { it.isFolder }
-     val editable = state.canEdit
-     val selection = state.sourceSelection
-+    val shareNewIds = state.shareTree?.newIds.orEmpty()
-+    val shareFiles = state.shareTree?.info?.files
-+    val newBadge = tr("新增", "New", "新規", "신규", "新增")
- 
-     Surface(
-         shape = MaterialTheme.shapes.large,
-@@ -226,7 +229,11 @@ internal fun FileTreeList(state: InstantSheetState, onDownloaded: () -> Unit, mo
-                 val item = if (index == null) FilePresentation(
-                     node.key, FileItemName(node.name), FileVisual(node.name, isFolder = true),
-                     metadata = listOf(tr("${node.indices.size} 个文件", "${enCount(node.indices.size, "file", "files")}", "${node.indices.size} ファイル", "파일 ${node.indices.size}개", "${node.indices.size} 個檔案")),
--                ) else state.items[index].file.filePresentation(node.key)
-+                ) else {
-+                    val base = state.items[index].file.filePresentation(node.key)
-+                    val isNew = shareNewIds.isNotEmpty() && shareFiles?.getOrNull(index)?.id in shareNewIds
-+                    if (isNew) base.copy(metadata = listOf(newBadge) + base.metadata) else base
-+                }
-                 val open = { if (node.isFolder) toggle() else if (editable) state.setSourceSelected(node.indices, selected == 0) }
-                 WorkspaceTreeRow(
-                     name = node.name,
-@@ -267,6 +274,7 @@ internal fun ShareTreeList(
-     val editable = state.canEdit
-     val rows = remember(browser, browser.revision) { browser.visibleRows() }
-     val hasBranches = remember(rows) { rows.any { it is ShareTreeRow.NodeRow && it.node.isFolder } }
-+    val newBadge = tr("新增", "New", "新規", "신규", "新增")
- 
-     Surface(
-         shape = MaterialTheme.shapes.large,
-@@ -289,7 +297,6 @@ internal fun ShareTreeList(
-                             ShareNodeCheckState.INDETERMINATE -> ToggleableState.Indeterminate
-                         }
-                         val isNew = node.id in browser.newIds
--                        val newBadge = tr("新增", "New", "新規", "신규", "新增")
-                         val presentation = if (node.isFolder) {
-                             val meta = buildList {
-                                 if (isNew) add(newBadge)
+       - name: Install XcodeGen, generate project and stage PikoKit
+         shell: bash
+         run: |
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #72** (2026-12-06): fix(desktop): call disableTitleBar off the EDT to avoid macOS deadlock (@YSoung99)
+- **PR #70** (2026-12-07): feat(player): Android 主播放器支持双指缩放与平移 (@Jwlmn)
 - **PR #62** (2026-11-27): feat(desktop): add option to replace existing video player window (@azureghost)
 - **PR #55** (2026-11-22): feat: 保存信息流本机音量并支持指针端滑块调节 (@azureghost)
 - **PR #47** (2026-11-09): feat(ios): add ios 15 support and external playback (@bluedvst)
 - **PR #42** (closed): 海报墙 (@laohou123)
-- **PR #28** (closed): Add toggle setting for full video playback in clip feed (@756066377)
-- **PR #12** (2026-09-29): Replace \d with [0-9] in regexes for Android ICU compatibility (@NihilDigit)
 
 ---
 
@@ -1954,32 +1707,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. share): polish followed share actions, SQLite lookup, and follow state safety
+## X. desktop): call disableTitleBar off the EDT to avoid macOS deadlock
 
 **RULE**:
-When implementing operations in `compose-stability.conf`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NihilDigit/piko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/WindowFrame.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NihilDigit/piko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a0681e0a`: share): polish followed share actions, SQLite lookup, and follow state safety. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6693db5d`: desktop): call disableTitleBar off the EDT to avoid macOS deadlock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `compose-stability.conf`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/WindowFrame.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-io.github.nihildigit.pikpak.FollowedShare
-io.github.nihildigit.pikpak.ShareSummary
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+        // Skiko 在原生侧 dispatch_sync 到主队列；若在 EDT 上调用，而主线程恰好在
+        // LWCToolkit.invokeAndWait 的嵌套 run loop（javaRunLoopMode，不处理主队列）里等 EDT，
+        // 两边互等即死锁（#69）。放到后台线程调用，只阻塞该后台线程。
+        val layer = findSkiaLayer(window)
+        if (layer != null) withContext(Dispatchers.IO) { layer.disableTitleBar(TitleBarHeight.value) }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        findSkiaLayer(window)?.disableTitleBar(TitleBarHeight.value)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a0681e0a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6693db5d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

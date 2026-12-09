@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T07:46:13.484Z",
+  "last_updated": "2026-12-09T07:56:45.572Z",
   "total_records": 3669,
   "domains": {
     "A": {
@@ -18944,8 +18944,8 @@
       "title": "Architecture Intelligence: hashicorp/terraform Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hashicorp-terraform-architecture-intelligence-hashicorp-terraform-core-invariant.md",
       "repository": "hashicorp/terraform",
-      "content_hash": "a1e60b9ad43cbfc62b82e96f00e46813a637c91b6112237fe83f19e280919a98",
-      "created_at": "2026-12-08T08:01:38.169Z"
+      "content_hash": "23d543c152e5a94a23ede48873742017464563a49199e108ca642fc4c0e7d17e",
+      "created_at": "2026-12-09T07:56:39.361Z"
     },
     "DOM-D-666917A5": {
       "record_id": "DOM-D-666917A5",
@@ -19004,8 +19004,8 @@
       "title": "Architecture Intelligence: hashicorp-terraform-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hashicorp-terraform-learnings-architecture-intelligence-hashicorp-terraform-lear.md",
       "repository": "hashicorp-terraform-learnings",
-      "content_hash": "06dafe46fc33a9b9c7a04c46cddd1be666bf5089873450d476fddbb367e4466c",
-      "created_at": "2026-12-01T22:02:23.256Z"
+      "content_hash": "771c64c0e500d7e2ce4f5b653736a89a94196600e415290f437075c00d895794",
+      "created_at": "2026-12-09T07:56:45.572Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-qwen3-8-flash-next-uncensored-gguf-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-qwen3-8-flash-next-uncensored-gguf-co",
@@ -34464,8 +34464,8 @@
       "title": "Research & Knowledge Intelligence: Reson8/Rumble-2-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reson8-rumble-2-flash-research-knowledge-intelligence-reson8-rumble-2-flash-c.md",
       "repository": "Reson8/Rumble-2-Flash",
-      "content_hash": "26d1916aa2ed4cc55c3b1ebf0bd58b47e3fc8772f689c6142673168297230db9",
-      "created_at": "2026-12-04T18:58:28.708Z"
+      "content_hash": "210828a6fef9225d9ed4cd57787216651058682931599141b10ac3695a4e3cb6",
+      "created_at": "2026-12-09T07:56:29.714Z"
     },
     "DOM-D-28CD838B": {
       "record_id": "DOM-D-28CD838B",
@@ -34515,8 +34515,8 @@
       "title": "Research & Knowledge Intelligence: hf-reson8-rumble-2-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reson8-rumble-2-flash-learnings-research-knowledge-intelligence-hf-reson8-rum.md",
       "repository": "hf-reson8-rumble-2-flash-learnings",
-      "content_hash": "262c8c5732357c91db69e3f974b10171c920010d0655d9ce05f181cf1b1a104a",
-      "created_at": "2026-12-04T18:58:44.087Z"
+      "content_hash": "0320f1073f5220fefda2e338e23c38c2eaa065c42075f97d4d8ac2fde768ab27",
+      "created_at": "2026-12-09T07:56:42.835Z"
     },
     "domain_intelligence-content-information-intelligence-tickernelz-opencode-mem-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tickernelz-opencode-mem-core-invariants",
@@ -43694,8 +43694,8 @@
       "title": "Architecture Intelligence: NihilDigit/piko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nihildigit-piko-architecture-intelligence-nihildigit-piko-core-invariants.md",
       "repository": "NihilDigit/piko",
-      "content_hash": "883467a3ac0bc0babd1b34b37419f4edc9fc868f87753f8f8cf3e41c3e32f63e",
-      "created_at": "2026-12-06T06:31:20.431Z"
+      "content_hash": "2bb50f3f76ca0419391a368162a63626e71a78340bbe91c9138f5a704628d33f",
+      "created_at": "2026-12-09T07:56:38.524Z"
     },
     "domain_intelligence-architecture-intelligence-nihildigit-piko-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nihildigit-piko-learnings-core-invariants",
@@ -43703,8 +43703,8 @@
       "title": "Architecture Intelligence: nihildigit-piko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nihildigit-piko-learnings-architecture-intelligence-nihildigit-piko-learnings-co.md",
       "repository": "nihildigit-piko-learnings",
-      "content_hash": "ddda73459741f319323caff0ac1a677a21134e231ab6222490c0aed7525c8a17",
-      "created_at": "2026-12-06T06:31:28.430Z"
+      "content_hash": "b79fe7da0c4098e388fd9f35b5dc72ebfdfe363c38bc5d050fca407fa5f85502",
+      "created_at": "2026-12-09T07:56:44.217Z"
     },
     "domain_intelligence-technical-construction-intelligence-citusdata-citus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-citusdata-citus-core-invariants",

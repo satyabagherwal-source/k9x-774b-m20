@@ -4613,10 +4613,10 @@
     "repository": "hashicorp/terraform",
     "platform": "github",
     "sourceUrl": "https://github.com/hashicorp/terraform",
-    "sourceVersion": "05569c58",
+    "sourceVersion": "ff79b3b4",
     "license": "NOASSERTION",
-    "contentHash": "b2ac9a5f59582bf2cceeb5b48ee47bd248ea5776bd25042493af3148a12b6f81",
-    "lastHarvestedAt": "2026-12-08T08:01:37.776Z",
+    "contentHash": "f1dbad65449eb8d15f97ad89e2d71ee648c50abbff3544820c8ab3f10d5f7771",
+    "lastHarvestedAt": "2026-12-09T07:56:38.735Z",
     "learningId": "learn-github-hashicorp-terraform"
   },
   "tako8ki-gobang": {
@@ -12945,8 +12945,8 @@
     "sourceUrl": "https://huggingface.co/Reson8/Rumble-2-Flash",
     "sourceVersion": "hf-reson8-rumble-2-flash",
     "license": "Open-Source",
-    "contentHash": "1fda472af192a747782d5b8a65a8ab33c3e115943710e453da687f000f32cf19",
-    "lastHarvestedAt": "2026-12-04T18:58:28.332Z",
+    "contentHash": "b9a42b9024ec99ff670fc29efbfdb1bc37f051d3748bed2074ed620747cb6ec6",
+    "lastHarvestedAt": "2026-12-09T07:56:29.422Z",
     "learningId": "learn-huggingface-reson8-rumble-2-flash"
   },
   "vcaesar-riot": {
@@ -13343,10 +13343,10 @@
     "repository": "NihilDigit/piko",
     "platform": "github",
     "sourceUrl": "https://github.com/NihilDigit/piko",
-    "sourceVersion": "aacdd581",
+    "sourceVersion": "d0cd2b63",
     "license": "AGPL-3.0",
-    "contentHash": "92137257ca85907e6f00fdefff2d972c54edac91bbf836c6d3a8b2ae31aba09e",
-    "lastHarvestedAt": "2026-12-06T06:31:19.884Z",
+    "contentHash": "85b1a9c466302fd8392ab5408a417c311021399a8f165efeef1a32668acab149",
+    "lastHarvestedAt": "2026-12-09T07:56:37.879Z",
     "learningId": "learn-github-nihildigit-piko"
   },
   "indexable-inc-blaze": {

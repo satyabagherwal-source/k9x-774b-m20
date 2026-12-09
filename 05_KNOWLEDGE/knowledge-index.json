@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T07:46:13.735Z",
+  "last_updated": "2026-12-09T07:56:45.805Z",
   "total_verified_learnings": 9266,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32837,
+  "total_items": 32842,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -243831,10 +243831,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hashicorp-terraform-architecture-intelligence-hashicorp-terraform-core-invariant.md",
       "title": "Architecture Intelligence: hashicorp/terraform Core Invariants",
       "repository": "hashicorp/terraform",
-      "source_version": "05569c58",
-      "content_hash": "a1e60b9ad43cbfc62b82e96f00e46813a637c91b6112237fe83f19e280919a98",
+      "source_version": "ff79b3b4",
+      "content_hash": "23d543c152e5a94a23ede48873742017464563a49199e108ca642fc4c0e7d17e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T08:01:38.169Z"
+      "persisted_at": "2026-12-09T07:56:39.361Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hashicorp-terraform": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hashicorp-terraform",
@@ -243843,10 +243843,10 @@
       "relative_path": "08_VERIFICATION/hashicorp-terraform-verification-protocol-empirical-defect-shield-for-hashicorp-.md",
       "title": "Verification Protocol: Empirical Defect Shield for hashicorp/terraform",
       "repository": "hashicorp/terraform",
-      "source_version": "443ebd73",
-      "content_hash": "6012d97779f74a9ea8d2621ea1aacd35e88fc2699041dc459bc17c44236f588c",
+      "source_version": "ff79b3b4",
+      "content_hash": "19be9fd3f8c32d8c5a9c151a6c43df3d4dff971fa932ff805712c39f237d53ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T22:01:45.763Z"
+      "persisted_at": "2026-12-09T07:56:39.587Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-whistle-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-whistle-learnings-core-invaria",
@@ -243868,9 +243868,9 @@
       "title": "Architecture Intelligence: hashicorp-terraform-learnings Core Invariants",
       "repository": "hashicorp-terraform-learnings",
       "source_version": "HEAD",
-      "content_hash": "06dafe46fc33a9b9c7a04c46cddd1be666bf5089873450d476fddbb367e4466c",
+      "content_hash": "771c64c0e500d7e2ce4f5b653736a89a94196600e415290f437075c00d895794",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T22:02:23.256Z"
+      "persisted_at": "2026-12-09T07:56:45.572Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hashicorp-terraform-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hashicorp-terraform-learnings",
@@ -243880,9 +243880,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hashicorp-terraform-learnings",
       "repository": "hashicorp-terraform-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe1c5d2ae8c25eaf1b2e351b582ed27cdb68869d3a9c2242711f189e40507092",
+      "content_hash": "ae657a2c87ae8d5b18f512ede3d47c149a205341d38c195c3b2749685fd17162",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T22:02:23.507Z"
+      "persisted_at": "2026-12-09T07:56:45.805Z"
     },
     "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "learning_id": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -309661,7 +309661,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Reson8/Rumble-2-Flash",
       "source_version": "hf-reson8-rumble-2-flash",
-      "content_hash": "1fda472af192a747782d5b8a65a8ab33c3e115943710e453da687f000f32cf19",
+      "content_hash": "b9a42b9024ec99ff670fc29efbfdb1bc37f051d3748bed2074ed620747cb6ec6",
       "dossier_path": "07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md",
       "promoted_rules": [],
@@ -309670,7 +309670,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T18:58:27.920Z",
+      "verified_at": "2026-12-09T07:56:29.099Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309687,9 +309687,9 @@
       "title": "Research & Knowledge Intelligence: Reson8/Rumble-2-Flash Core Invariants",
       "repository": "Reson8/Rumble-2-Flash",
       "source_version": "hf-reson8-rumble-2-flash",
-      "content_hash": "26d1916aa2ed4cc55c3b1ebf0bd58b47e3fc8772f689c6142673168297230db9",
+      "content_hash": "210828a6fef9225d9ed4cd57787216651058682931599141b10ac3695a4e3cb6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T18:58:28.708Z"
+      "persisted_at": "2026-12-09T07:56:29.714Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-reson8-rumble-2-flash-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-reson8-rumble-2-flash-learnings-core-invarian",
@@ -309699,9 +309699,9 @@
       "title": "Research & Knowledge Intelligence: hf-reson8-rumble-2-flash-learnings Core Invariants",
       "repository": "hf-reson8-rumble-2-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "262c8c5732357c91db69e3f974b10171c920010d0655d9ce05f181cf1b1a104a",
+      "content_hash": "0320f1073f5220fefda2e338e23c38c2eaa065c42075f97d4d8ac2fde768ab27",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T18:58:44.087Z"
+      "persisted_at": "2026-12-09T07:56:42.835Z"
     },
     "rule-9346": {
       "learning_id": "rule-9346",
@@ -350064,8 +350064,8 @@
       "slug": "nihildigit-piko",
       "platform": "github",
       "source_url": "https://github.com/NihilDigit/piko",
-      "source_version": "aacdd581",
-      "content_hash": "92137257ca85907e6f00fdefff2d972c54edac91bbf836c6d3a8b2ae31aba09e",
+      "source_version": "d0cd2b63",
+      "content_hash": "85b1a9c466302fd8392ab5408a417c311021399a8f165efeef1a32668acab149",
       "dossier_path": "07_PROJECT_LEARNING/nihildigit-piko-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nihildigit-piko-learnings.md",
       "promoted_rules": [
@@ -350093,6 +350093,11 @@
           "number": 12553,
           "title": "polish followed share actions, SQLite lookup, and follow state safety",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13083,
+          "title": "call disableTitleBar off the EDT to avoid macOS deadlock",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -350100,7 +350105,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T06:31:19.576Z",
+      "verified_at": "2026-12-09T07:56:37.570Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -350142,10 +350147,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nihildigit-piko-architecture-intelligence-nihildigit-piko-core-invariants.md",
       "title": "Architecture Intelligence: NihilDigit/piko Core Invariants",
       "repository": "NihilDigit/piko",
-      "source_version": "aacdd581",
-      "content_hash": "883467a3ac0bc0babd1b34b37419f4edc9fc868f87753f8f8cf3e41c3e32f63e",
+      "source_version": "d0cd2b63",
+      "content_hash": "2bb50f3f76ca0419391a368162a63626e71a78340bbe91c9138f5a704628d33f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T06:31:20.431Z"
+      "persisted_at": "2026-12-09T07:56:38.524Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nihildigit-piko": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nihildigit-piko",
@@ -350231,9 +350236,9 @@
       "title": "Architecture Intelligence: nihildigit-piko-learnings Core Invariants",
       "repository": "nihildigit-piko-learnings",
       "source_version": "HEAD",
-      "content_hash": "ddda73459741f319323caff0ac1a677a21134e231ab6222490c0aed7525c8a17",
+      "content_hash": "b79fe7da0c4098e388fd9f35b5dc72ebfdfe363c38bc5d050fca407fa5f85502",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T06:31:28.430Z"
+      "persisted_at": "2026-12-09T07:56:44.217Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nihildigit-piko-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nihildigit-piko-learnings",
@@ -350243,9 +350248,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nihildigit-piko-learnings",
       "repository": "nihildigit-piko-learnings",
       "source_version": "HEAD",
-      "content_hash": "49fd112d21bb3e013b722f38790ade61704a4d065f7b3534e216233dc8ff711b",
+      "content_hash": "98d72caa727431948c5731c98dcc48d101f4493b6b8622bba665e143a6571c74",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T06:31:28.667Z"
+      "persisted_at": "2026-12-09T07:56:44.454Z"
     },
     "candidate_directive-deps-legend-list-3-9-reanimated-4-8-worklets-0-14-webview-17-rn-cli-21-dro": {
       "item_id": "candidate_directive-deps-legend-list-3-9-reanimated-4-8-worklets-0-14-webview-17-rn-cli-21-dro",
@@ -457203,6 +457208,68 @@
       "content_hash": "ff50d32184958af0d2b6ba9bd687bf35510474c4f36d262fcffb2457f923bfc4",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T07:46:13.484Z"
+    },
+    "rule-13083": {
+      "learning_id": "rule-13083",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13083,
+      "title": "call disableTitleBar off the EDT to avoid macOS deadlock",
+      "source_url": "https://github.com/NihilDigit/piko",
+      "source_version": "d0cd2b63",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T07:56:37.570Z"
+    },
+    "candidate_directive-call-disabletitlebar-off-the-edt-to-avoid-macos-deadlock": {
+      "item_id": "candidate_directive-call-disabletitlebar-off-the-edt-to-avoid-macos-deadlock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-42I0-call-disabletitlebar-off-the-edt-to-avoid-macos-deadlock.md",
+      "title": "call disableTitleBar off the EDT to avoid macOS deadlock",
+      "repository": "NihilDigit/piko",
+      "source_version": "d0cd2b63",
+      "content_hash": "6b4bdffc8a0d3281e4f40cca2dd62555586303bd8d38768efdd0c9998b94ac71",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T07:56:38.188Z"
+    },
+    "candidate_directive-one-no-longer-marks-the-entire-result-as-sensitive": {
+      "item_id": "candidate_directive-one-no-longer-marks-the-entire-result-as-sensitive",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-437C-one-no-longer-marks-the-entire-result-as-sensitive.md",
+      "title": "one() no longer marks the entire result as sensitive",
+      "repository": "hashicorp/terraform",
+      "source_version": "ff79b3b4",
+      "content_hash": "b1cd13887fd0ddf9937a95e095c0f601500a199047daa1dda15d1c245bab713f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T07:56:39.102Z"
+    },
+    "candidate_directive-desktop-call-disabletitlebar-off-the-edt-to-avoid-macos-deadlock": {
+      "item_id": "candidate_directive-desktop-call-disabletitlebar-off-the-edt-to-avoid-macos-deadlock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-46Y6-desktop-call-disabletitlebar-off-the-edt-to-avoid-macos-deadlock.md",
+      "title": "desktop): call disableTitleBar off the EDT to avoid macOS deadlock",
+      "repository": "nihildigit-piko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7ac9f6ad54ecca2f2acbb3db66c728df53973734092423fa0f4de5a1758d8297",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T07:56:43.954Z"
+    },
+    "candidate_directive-funcs-one-no-longer-marks-the-entire-result-as-sensitive": {
+      "item_id": "candidate_directive-funcs-one-no-longer-marks-the-entire-result-as-sensitive",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-47ZQ-funcs-one-no-longer-marks-the-entire-result-as-sensitive.md",
+      "title": "funcs: one() no longer marks the entire result as sensitive",
+      "repository": "hashicorp-terraform-learnings",
+      "source_version": "HEAD",
+      "content_hash": "24596f0eafa96c4c214c70d1f30b57b68f04f064b2fa9ee1ed38bfe1efd5f6ec",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T07:56:45.307Z"
     }
   },
   "ai-builder-brain": {
