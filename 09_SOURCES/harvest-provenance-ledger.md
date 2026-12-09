@@ -17657,3 +17657,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mistralai-mistral-multimodal-embed-1b` | `https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-09T20:49:51.490Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `0c55bd87` | Multi-dimensional audit evidence | 2026-12-09T20:50:02.495Z |
 | `learn-github-openziti-zrok` | `https://github.com/openziti/zrok` | `dee52cf5` | Multi-dimensional audit evidence | 2026-12-09T20:50:03.633Z |
+| `learn-huggingface-poseljacob-inkling-2-mini-tweet-v5` | `https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5` | `hf-poselja` | Multi-dimensional audit evidence | 2026-12-09T21:02:14.410Z |

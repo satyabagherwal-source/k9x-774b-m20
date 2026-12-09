@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-NQSQ",
-    "timestamp": "2026-12-08T07:28:16.490Z",
-    "repository": "Nanbeige/Nanbeige4.3-33B",
-    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
-    "contentHash": "7d214c35ef32a0972ac2f3136e881a9729c080a18a8d075d1a772716607d61c0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-NXM6",
     "timestamp": "2026-12-08T07:28:25.326Z",
     "repository": "ShiftHackZ/SDAI-KMP",
@@ -7492,6 +7477,21 @@
     "contentHash": "b4fc1a30cf37dee0b81ecb30a8831b7ea840a64ccd79a5e7b1241606077816c8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-6D1G",
+    "timestamp": "2026-12-09T21:02:14.404Z",
+    "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
+    "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
+    "contentHash": "b356cfebd7e82464319f5e9abecabae9cb101bb44d06daa43e972c46d06b0096",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

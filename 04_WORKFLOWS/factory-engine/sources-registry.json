@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T20:50:07.175Z",
-    "lastVerified": "2026-12-09T20:50:07.175Z",
+    "lastChecked": "2026-12-09T21:02:25.575Z",
+    "lastVerified": "2026-12-09T21:02:25.575Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T20:14:46.369Z",
-    "lastVerified": "2026-12-09T20:14:46.369Z",
+    "lastChecked": "2026-12-09T21:02:25.559Z",
+    "lastVerified": "2026-12-09T21:02:25.559Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -498,8 +498,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T14:57:26.534Z",
-    "lastVerified": "2026-12-09T14:57:26.534Z",
+    "lastChecked": "2026-12-09T21:02:20.431Z",
+    "lastVerified": "2026-12-09T21:02:20.431Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -1361,8 +1361,8 @@
     "officialUrl": "https://github.com/zeromicro/go-zero",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T22:10:39.084Z",
-    "lastVerified": "2026-12-08T22:10:39.084Z",
+    "lastChecked": "2026-12-09T21:02:18.005Z",
+    "lastVerified": "2026-12-09T21:02:18.005Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeromicro-go-zero",
@@ -4021,9 +4021,9 @@
   "react-native-image-picker-react-native-image-picker": {
     "name": "react-native-image-picker",
     "officialUrl": "https://github.com/react-native-image-picker/react-native-image-picker",
-    "lastChecked": "2026-12-06T21:30:02.099Z",
+    "lastChecked": "2026-12-09T21:02:15.872Z",
     "revisionIdentifier": "61c0cd41",
-    "lastVerified": "2026-12-06T21:30:02.099Z"
+    "lastVerified": "2026-12-09T21:02:15.872Z"
   },
   "go-chassis-go-chassis": {
     "name": "go-chassis",
@@ -4035,9 +4035,9 @@
   "dingodb-dingo": {
     "name": "dingo",
     "officialUrl": "https://github.com/dingodb/dingo",
-    "lastChecked": "2026-12-08T20:26:54.546Z",
+    "lastChecked": "2026-12-09T21:02:22.984Z",
     "revisionIdentifier": "bb96a741",
-    "lastVerified": "2026-12-08T20:26:54.546Z"
+    "lastVerified": "2026-12-09T21:02:22.984Z"
   },
   "fujiapple852-trippy": {
     "name": "fujiapple852/trippy",
@@ -5278,9 +5278,9 @@
   "smol-rs-smol": {
     "name": "smol",
     "officialUrl": "https://github.com/smol-rs/smol",
-    "lastChecked": "2026-12-08T13:21:43.914Z",
+    "lastChecked": "2026-12-09T21:02:10.562Z",
     "revisionIdentifier": "41579301",
-    "lastVerified": "2026-12-08T13:21:43.914Z"
+    "lastVerified": "2026-12-09T21:02:10.562Z"
   },
   "hf-meta-llama-llama-2-7b": {
     "name": "meta-llama/Llama-2-7b",
@@ -16238,12 +16238,12 @@
     "officialUrl": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T04:41:21.274Z",
-    "lastVerified": "2026-12-05T04:41:21.274Z",
+    "lastChecked": "2026-12-09T21:02:13.199Z",
+    "lastVerified": "2026-12-09T21:02:13.199Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
-    "contentHash": "f374407beb3cba5889984902241889ccd6ba15423ac64a60cc0bfcac0151e472",
+    "contentHash": "b356cfebd7e82464319f5e9abecabae9cb101bb44d06daa43e972c46d06b0096",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

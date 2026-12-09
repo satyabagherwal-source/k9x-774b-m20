@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T20:50:11.987Z",
+  "last_updated": "2026-12-09T21:02:31.251Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T20:39:28.614Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-09T20:27:56.314Z",
+      "processed_at": "2026-12-09T21:02:26.795Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-09T19:47:47.021Z",
+      "processed_at": "2026-12-09T21:02:29.345Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4153,7 +4153,7 @@
       "staged_for_review": 0
     },
     "hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md": {
-      "processed_at": "2026-12-05T04:41:42.139Z",
+      "processed_at": "2026-12-09T21:02:25.843Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4678,7 +4678,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9342,
+  "total_dossiers_evaluated": 9345,
   "total_canonical_promoted": 856,
-  "total_staged_for_review": 6990
+  "total_staged_for_review": 6992
 }

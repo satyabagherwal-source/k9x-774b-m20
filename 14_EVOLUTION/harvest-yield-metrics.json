@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T20:50:03.639Z",
-  "total_cycles_completed": 16642,
-  "total_learnings_persisted": 16642,
+  "last_updated": "2026-12-09T21:02:14.418Z",
+  "total_cycles_completed": 16643,
+  "total_learnings_persisted": 16643,
   "total_rules_promoted": 14318,
   "history": [
-    {
-      "timestamp": "2026-12-09T06:14:16.749Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T06:26:05.142Z",
       "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
@@ -1403,6 +1396,13 @@
       "repository": "openziti/zrok",
       "learningId": "learn-github-openziti-zrok",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T21:02:14.418Z",
+      "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
+      "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

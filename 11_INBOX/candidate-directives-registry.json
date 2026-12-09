@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T20:50:11.271Z",
+  "last_updated": "2026-12-09T21:02:30.197Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,11 +121750,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-IMHF",
+      "id": "CD-6P85",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-IMHF-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-6P85-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -123950,11 +123950,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-Y9VH",
+      "id": "CD-6NFL",
       "directive_title": "benchmark): accept PDF detail with hidden workspace status",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Y9VH-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-6NFL-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -128705,6 +128705,24 @@
       "source_repo": "openziti-zrok",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0576AF-ui-dependency-updates-npm-audit-fix.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-146897",
+      "directive_title": "benchmark): accept PDF detail with hidden workspace status",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-146897-benchmark-accept-pdf-detail-with-hidden-.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-F475EB",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F475EB-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-09"
     }
   ]
