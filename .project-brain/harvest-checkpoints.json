@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T10:42:51.989Z",
+  "last_updated": "2026-12-09T11:01:00.117Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15516,14 +15516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-expo-expo",
-      "content_hash": "ffd9485cfcf9c80b0ce1599d3d14d9b85053644b9461783a6b9ad3dec7374d90",
-      "verified_at": "2026-12-06T08:23:53.332Z",
+      "content_hash": "667bfa2da1122687db8500707c1915548adb51791f7a4a807328c47e90abccac",
+      "verified_at": "2026-12-09T11:01:00.116Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T08:23:53.332Z"
+      "last_updated": "2026-12-09T11:01:00.116Z"
     },
     "vercel/swr": {
       "repository": "vercel/swr",
@@ -21411,14 +21411,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
-      "content_hash": "f22e0666936e1e90704023d5ad1cb7e97de19e7c55cd9b70d1043b4a7808eb66",
-      "verified_at": "2026-12-04T20:38:55.223Z",
+      "content_hash": "54f01a9558821973fb482b071ae1230ee0f7f33999ffc6ad4a74f320c5d7f15c",
+      "verified_at": "2026-12-09T11:00:49.869Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T20:38:55.223Z"
+      "last_updated": "2026-12-09T11:00:49.869Z"
     },
     "PaddlePaddle/PaddleOCR-VL-1.8": {
       "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
@@ -21974,6 +21974,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-09T09:09:33.526Z"
+    },
+    "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF": {
+      "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
+      "content_hash": "d045d1e432552e6fc32c97fbe1e002b9bbf44fdc6c3e969fe4353dc9ff109fe6",
+      "verified_at": "2026-12-09T11:00:54.108Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-09T11:00:54.108Z"
     }
   },
   "repos": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T10:42:59.664Z",
+  "last_updated": "2026-12-09T11:02:21.984Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -2078,9 +2078,9 @@
       "staged_for_review": 1
     },
     "expo-expo-learnings.md": {
-      "processed_at": "2026-12-06T08:26:56.084Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-09T11:02:19.015Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-psrben-visionhope-learnings.md": {
       "processed_at": "2026-12-05T13:15:15.990Z",
@@ -4393,8 +4393,8 @@
       "staged_for_review": 0
     },
     "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-12-04T20:39:46.620Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-09T11:01:38.214Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-paddlepaddle-paddleocr-vl-1.8-learnings.md": {
@@ -4641,9 +4641,14 @@
       "processed_at": "2026-12-09T09:09:37.251Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings.md": {
+      "processed_at": "2026-12-09T11:01:37.308Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9204,
-  "total_canonical_promoted": 841,
+  "total_dossiers_evaluated": 9207,
+  "total_canonical_promoted": 843,
   "total_staged_for_review": 6911
 }

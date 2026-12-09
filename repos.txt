@@ -5824,3 +5824,7 @@ https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt
 # --- Automatically Discovered by AI Scout Engine [2026-12-09T09:04:17.667Z] ---
 # [MOBILE-CROSS-PLATFORM] mengangs/ipadn (1353 score) - iOS App Store IPA downloader & installer (GPL-2.0). Public repo archived at v2.3
 https://github.com/mengangs/ipadn
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-09T11:00:40.736Z] ---
+# [HUGGINGFACE-AI-MODELS] sergiogmn/Qwen4-35B-A3B-Cyber-GGUF (1549 score) - Verified Hugging Face Model: sergiogmn/Qwen4-35B-A3B-Cyber-GGUF (130 likes, 249 
+https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF

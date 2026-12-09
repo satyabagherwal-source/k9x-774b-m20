@@ -23707,5 +23707,17 @@
     "qualityScore": 1353,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-09T09:02:11.544Z"
+  },
+  {
+    "name": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+    "fullName": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+    "url": "https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: sergiogmn/Qwen4-35B-A3B-Cyber-GGUF (130 likes, 249 downloads)",
+    "likes": 130,
+    "downloads": 249,
+    "qualityScore": 1549,
+    "discoveredAt": "2026-12-09T10:58:32.625Z"
   }
 ]

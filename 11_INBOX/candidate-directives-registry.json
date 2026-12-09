@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T10:42:58.828Z",
+  "last_updated": "2026-12-09T11:02:21.069Z",
   "directives": [
     {
       "id": "CD-001",
@@ -126954,6 +126954,17 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-134C7A--server-add-literal-20-and-space-filenam.md",
       "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-QWEL",
+      "directive_title": "[cli] Fix the server artifacts E2E test on Windows",
+      "source_repo": "expo-expo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QWEL-cli-fix-the-server-artifacts-e2e-test-on-windows.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
     }
   ]
 }

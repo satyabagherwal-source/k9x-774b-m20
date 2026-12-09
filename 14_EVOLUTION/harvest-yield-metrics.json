@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T10:42:51.985Z",
-  "total_cycles_completed": 16501,
-  "total_learnings_persisted": 16501,
-  "total_rules_promoted": 14224,
+  "last_updated": "2026-12-09T11:01:00.113Z",
+  "total_cycles_completed": 16504,
+  "total_learnings_persisted": 16504,
+  "total_rules_promoted": 14225,
   "history": [
-    {
-      "timestamp": "2026-12-08T21:24:43.261Z",
-      "repository": "webAI-Official/TwIL-8B",
-      "learningId": "learn-huggingface-webai-official-twil-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T21:24:52.151Z",
-      "repository": "iPlug2/iPlug2",
-      "learningId": "learn-github-iplug2-iplug2",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T21:36:09.462Z",
-      "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
-      "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T21:36:26.845Z",
       "repository": "MaterializeInc/materialize",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T10:42:51.985Z",
       "repository": "VectifyAI/PageIndex",
       "learningId": "learn-github-vectifyai-pageindex",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T11:00:49.866Z",
+      "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T11:00:54.104Z",
+      "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+      "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T11:01:00.113Z",
+      "repository": "expo/expo",
+      "learningId": "learn-github-expo-expo",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

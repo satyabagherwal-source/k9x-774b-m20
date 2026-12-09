@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-OT3S",
-    "timestamp": "2026-12-07T17:29:17.656Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "befe01fff77ba4540212a3fdc8f777924066932de8f36437f1fa1ae7b8028089",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-33FD",
-    "timestamp": "2026-12-07T17:40:24.217Z",
-    "repository": "sharkdp/bat",
-    "learningId": "learn-github-sharkdp-bat",
-    "contentHash": "67af025aabddb634d357b72fe9e45cf94c2c57870870bec01d0fea77c76233d4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-36MX",
-    "timestamp": "2026-12-07T17:40:28.377Z",
-    "repository": "momenbasel/PureMac",
-    "learningId": "learn-github-momenbasel-puremac",
-    "contentHash": "424686c36c627694a06b0e3edf81688c1a56c7fc8608087c630c67a787082aa5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-3BO7",
     "timestamp": "2026-12-07T17:40:34.903Z",
     "repository": "freenet/freenet-core",
@@ -7490,6 +7445,51 @@
     "repository": "VectifyAI/PageIndex",
     "learningId": "learn-github-vectifyai-pageindex",
     "contentHash": "06719b33d2e464a36e2ef1846f107848d1d1e9f2544bcdc81dd6ab631327fb8c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-OY0V",
+    "timestamp": "2026-12-09T11:00:49.855Z",
+    "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
+    "contentHash": "54f01a9558821973fb482b071ae1230ee0f7f33999ffc6ad4a74f320c5d7f15c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-P1AL",
+    "timestamp": "2026-12-09T11:00:54.093Z",
+    "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+    "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
+    "contentHash": "d045d1e432552e6fc32c97fbe1e002b9bbf44fdc6c3e969fe4353dc9ff109fe6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-P5XJ",
+    "timestamp": "2026-12-09T11:01:00.103Z",
+    "repository": "expo/expo",
+    "learningId": "learn-github-expo-expo",
+    "contentHash": "667bfa2da1122687db8500707c1915548adb51791f7a4a807328c47e90abccac",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

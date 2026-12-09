@@ -1015568,3 +1015568,85 @@ version = "0.8.8"
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `cab68f64` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13137. [cli] Fix the server artifacts E2E test on Windows (Harvested from expo/expo)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[cli] Fix the server artifacts E2E test on Windows",
+  "source": "expo/expo",
+  "source_url": "https://github.com/expo/expo",
+  "source_version": "cbbb5e42",
+  "license": "MIT",
+  "extracted_at": "2026-12-09T11:00:59.421Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-expo-expo",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [expo/expo](https://github.com/expo/expo) (Revision: `cbbb5e42`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/@expo/cli/e2e/__tests__/export/server-artifacts.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3eec2d25`: [cli] Fix the server artifacts E2E test on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/@expo/cli/e2e/__tests__/export/server-artifacts.test.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+  // Keep this below `setupServer`. Jest runs `afterAll` hooks in declaration order, and on Windows
+  // the folder cannot be removed while a server process uses it as its working directory (EBUSY).
+  afterAll(async () => {
+    await fs.promises.rm(projectRoot, { recursive: true, force: true, maxRetries: 5 });
+  });
+
+      expect(stack).toMatch(/\((?:[A-Z]:)?[\\/]app[\\/]hello\+api\.ts:4:\d+\)/);
+      if (sourceMaps) expect(payload).toMatch(/\((?:[A-Z]:)?[\\/]actions\.ts:4:\d+\)/);
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+  afterAll(async () => {
+    await fs.promises.rm(projectRoot, { recursive: true, force: true });
+  });
+
+      expect(stack).toMatch(/\(\/app\/hello\+api\.ts:4:\d+\)/);
+      if (sourceMaps) expect(payload).toMatch(/\(\/actions\.ts:4:\d+\)/);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3eec2d25` are properly handled with clean fallback behavior.

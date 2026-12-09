@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T09:57:19.968Z",
+  "updated_at": "2026-12-09T11:02:19.012Z",
   "statistics": {
-    "total_nodes": 845,
-    "total_edges": 310,
+    "total_nodes": 847,
+    "total_edges": 311,
     "domain_distribution": {
-      "D": 460,
+      "D": 461,
       "M": 1,
       "H": 188,
       "J": 27,
-      "K": 69,
+      "K": 70,
       "L": 16,
       "G": 1,
       "F": 50,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 301,
+      "CONSTRAINED_BY_ARCHITECTURE": 302,
       "VERIFIED_BY_TEST": 5,
       "STYLED_BY_DESIGN": 4
     }
@@ -18846,6 +18846,51 @@
       ],
       "created_at": "2026-12-09T09:57:19.968Z",
       "updated_at": "2026-12-09T09:57:19.968Z"
+    },
+    "DOM-D-67EC7509": {
+      "id": "DOM-D-67EC7509",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings.md`  \n> **Source**: huggingface ([ht -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings.md`  \n> **Source**: huggingface ([ht",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-sergiogmn-qwen4-35b-a3b-cyber-gguf/hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T11:01:03.952Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sergiogmn-qwen4-35b-a3b-cyber-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-09T11:01:37.303Z",
+      "updated_at": "2026-12-09T11:01:37.303Z"
+    },
+    "DOM-K-060CCD83": {
+      "id": "DOM-K-060CCD83",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "[cli] Fix the server artifacts E2E test on Windows",
+      "summary": "Prevents defects observed in production commit `3eec2d25`: [cli] Fix the server artifacts E2E test on Windows. Unvalidated execution paths c -> When implementing operations in `packages/@expo/cli/e2e/__tests__/export/server-artifacts.test.ts`, engineers MUST enforce rigorous boundary",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://expo-expo/expo-expo-learnings.md",
+        "source_version": "cbbb5e42",
+        "observed_at": "2026-12-09T11:00:58.756Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (expo-expo)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-09T11:02:19.011Z",
+      "updated_at": "2026-12-09T11:02:19.011Z"
     }
   },
   "edges": [
@@ -21948,6 +21993,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-8A320B71 [H] with Domain K",
       "created_at": "2026-12-09T09:36:18.659Z"
+    },
+    {
+      "id": "EDGE-4CF41F9A73F0",
+      "sourceId": "DOM-K-060CCD83",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-060CCD83 [K] with Domain G",
+      "created_at": "2026-12-09T11:02:19.012Z"
     }
   ]
 }

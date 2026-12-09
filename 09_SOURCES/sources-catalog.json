@@ -10333,10 +10333,10 @@
     "repository": "expo/expo",
     "platform": "github",
     "sourceUrl": "https://github.com/expo/expo",
-    "sourceVersion": "8fd6cc86",
+    "sourceVersion": "cbbb5e42",
     "license": "MIT",
-    "contentHash": "ffd9485cfcf9c80b0ce1599d3d14d9b85053644b9461783a6b9ad3dec7374d90",
-    "lastHarvestedAt": "2026-12-06T08:23:53.324Z",
+    "contentHash": "667bfa2da1122687db8500707c1915548adb51791f7a4a807328c47e90abccac",
+    "lastHarvestedAt": "2026-12-09T11:01:00.107Z",
     "learningId": "learn-github-expo-expo"
   },
   "vercel-swr": {
@@ -14165,8 +14165,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "f22e0666936e1e90704023d5ad1cb7e97de19e7c55cd9b70d1043b4a7808eb66",
-    "lastHarvestedAt": "2026-12-04T20:38:55.214Z",
+    "contentHash": "54f01a9558821973fb482b071ae1230ee0f7f33999ffc6ad4a74f320c5d7f15c",
+    "lastHarvestedAt": "2026-12-09T11:00:49.860Z",
     "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf"
   },
   "hf-paddlepaddle-paddleocr-vl-1.8": {
@@ -14518,5 +14518,15 @@
     "contentHash": "1095892be33f4489c1d1fceda9daaed23fa8c4bf84a7ce930d5803092dd6cf80",
     "lastHarvestedAt": "2026-12-09T09:09:33.518Z",
     "learningId": "learn-github-mengangs-ipadn"
+  },
+  "hf-sergiogmn-qwen4-35b-a3b-cyber-gguf": {
+    "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+    "sourceVersion": "hf-sergiogmn-qwen4-35b-a3b-cyber-gguf",
+    "license": "Open-Source",
+    "contentHash": "d045d1e432552e6fc32c97fbe1e002b9bbf44fdc6c3e969fe4353dc9ff109fe6",
+    "lastHarvestedAt": "2026-12-09T11:00:54.098Z",
+    "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf"
   }
 }

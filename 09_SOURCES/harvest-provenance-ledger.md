@@ -17501,3 +17501,8 @@ Every entry in this ledger must capture:
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `0ab94295` | Multi-dimensional audit evidence | 2026-12-09T10:42:46.742Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `a089bd23` | Multi-dimensional audit evidence | 2026-12-09T10:42:49.309Z |
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `cab68f64` | Multi-dimensional audit evidence | 2026-12-09T10:42:51.979Z |
+| `learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-09T11:00:49.860Z |
+| `learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf` | `https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF` | `hf-sergiog` | Multi-dimensional audit evidence | 2026-12-09T11:00:54.098Z |
+| `learn-github-expo-expo` | `https://github.com/expo/expo` | `cbbb5e42` | Multi-dimensional audit evidence | 2026-12-09T11:01:00.107Z |
+| `learn-dom-d-67ec7509` | `project://hf-sergiogmn-qwen4-35b-a3b-cyber-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings.md` | 2026-12-09T11:01:37.308Z |
+| `learn-dom-k-060ccd83` | `project://expo-expo` | `cbbb5e42` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md` | 2026-12-09T11:02:19.015Z |
