@@ -17625,3 +17625,6 @@
 | `CYCLE-20261209-QOAI` | `2026-12-09T20:50:02.490Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13222` | Yes (`677d971c...`) |
 | `CYCLE-20261209-QP64` | `2026-12-09T20:50:03.628Z` | `openziti/zrok` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13223` | Yes (`b4fc1a30...`) |
 | `CYCLE-20261209-6D1G` | `2026-12-09T21:02:14.404Z` | `poseljacob/Inkling-2-Mini-tweet-v5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md` | Yes (`b356cfeb...`) |
+| `CYCLE-20261209-JKJN` | `2026-12-09T21:12:30.659Z` | `baidu/Unlimited-SVG` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md` | Yes (`f3acda4b...`) |
+| `CYCLE-20261209-JR9F` | `2026-12-09T21:12:39.363Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13224` | Yes (`6ebdcd2b...`) |
+| `CYCLE-20261209-JXJ3` | `2026-12-09T21:12:47.487Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13225` | Yes (`6f052965...`) |

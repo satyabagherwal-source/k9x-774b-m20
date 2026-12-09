@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-NXM6",
-    "timestamp": "2026-12-08T07:28:25.326Z",
-    "repository": "ShiftHackZ/SDAI-KMP",
-    "learningId": "learn-github-shifthackz-sdai-kmp",
-    "contentHash": "ce989414aed84bfcd368cce1de81963734bb5c33709cbd12ac1bed7e6be3e047",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-12ZC",
-    "timestamp": "2026-12-08T07:38:38.808Z",
-    "repository": "briaai/Fibo-2.0-dev",
-    "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
-    "contentHash": "f0ffa09981283d6339e94f3a8d493d0cc4672d5a4765a3cefdbdc96ce6fef8e9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-1FJX",
-    "timestamp": "2026-12-08T07:38:55.101Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "463bb1a738270677c42709a17f94c24d41af6c57111eb2f23af52b8d5a8700bd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-DH60",
     "timestamp": "2026-12-08T07:48:17.064Z",
     "repository": "XHToken/Spark-X2.6-4B-GGUF",
@@ -7492,6 +7447,51 @@
     "contentHash": "b356cfebd7e82464319f5e9abecabae9cb101bb44d06daa43e972c46d06b0096",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-JKJN",
+    "timestamp": "2026-12-09T21:12:30.659Z",
+    "repository": "baidu/Unlimited-SVG",
+    "learningId": "learn-huggingface-baidu-unlimited-svg",
+    "contentHash": "f3acda4b838b832a2dc9d5bcc77ff2240cd3f6fc6f3dbb29fed34c211d05ae47",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-JR9F",
+    "timestamp": "2026-12-09T21:12:39.363Z",
+    "repository": "wcandillon/react-native-skia",
+    "learningId": "learn-github-wcandillon-react-native-skia",
+    "contentHash": "6ebdcd2b0d9fb8e49c0e4574b37baada93e3fe0d9a4127d1ca939622c4b530b1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-JXJ3",
+    "timestamp": "2026-12-09T21:12:47.487Z",
+    "repository": "rerun-io/rerun",
+    "learningId": "learn-github-rerun-io-rerun",
+    "contentHash": "6f05296592015e957933738525ea08ed1ec7301ed938d37bcbf3c544513b1e91",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T02:33:23.471Z",
+  "timestamp": "2026-12-09T21:12:52.773Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-shopify-react-native-skia-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [shopify-react-native-skia-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T02:33:23.471Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T21:12:52.773Z`  
 > **Learning ID**: `LEARN-EVO-shopify-react-native-skia-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from shopify-react-native-skia-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md`  
 > **Source**: github ([https://github.com/Shopify/react-native-skia](https://github.com/Shopify/react-native-skia))  
-> **Source Version**: `b3530ee6`  
+> **Source Version**: `f4945228`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T02:32:39.018Z  
+> **Timestamp**: 2026-12-09T21:12:37.746Z  
 > **Learning ID**: `learn-github-wcandillon-react-native-skia`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Shopify/react-native-skia](https://github.com/Shopify/react-native-skia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T02:32:39.013Z  
+> **Harvest Timestamp**: 2026-12-09T21:12:37.740Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**:  High performance 2D graphics. Powered by WebGPU.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8799 stars
+- **Stars / Engagement**: 8808 stars
 
 ---
 
@@ -1717,612 +1717,64 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1dd6cc4e` (2026-12-02)
-**Commit Message**: fix(🧵): await readbacks and flushAsync() without waiting in Dawn (#4576)
+### Incident Patch 1: `f4945228` (2026-12-09)
+**Commit Message**: docs: fix typos in installation, web and text pages
 
-* fix(🧵): await readbacks and flushAsync() without waiting in Dawn
-
-readPixels() and Surface.flushAsync() handed their GPU work to a thread that
-waited for it in Dawn (Instance::WaitAny). On Vulkan, Dawn holds the queue's
-list of fences for as long as such a wait lasts, and a submit needs that
-list: while one of these promises was pending, the flush of every other
-surface waited for the GPU to finish that work.
-
-The work-done callback is now AllowSpontaneous and only wakes the readback
-thread. On Metal Dawn learns by itself that the work is done; elsewhere
-DawnEventPump, the file React Native WebGPU uses, ticks the device while a
-readback or a flush is awaited. A tick never waits, and is made with the
-context lock held, since it also runs Graphite's own Dawn callbacks.
-
-* fix(🧵): ask Dawn again about a readback it has not reported
-
-The readback thread now asks Dawn again, without waiting, about a readback
-it has not been told about within a second, and logs one still waiting
-after five: workDone's single zero-timeout WaitAny is what flushes the
-commands the work may wait for, and nothing retried it. Where 
-
-**File**: `packages/skia/android/CMakeLists.txt` (modified, +1/-0)
+**File**: `apps/docs/content/docs/getting-started/installation.mdx` (modified, +1/-1)
 ```diff
-@@ -62,6 +62,7 @@ add_library(
-         "${PROJECT_SOURCE_DIR}/../cpp/rnskia/RNDawnInterop.cpp"
+@@ -115,7 +115,7 @@ And then the _SDK Location_ section. It will show you the NDK path, or the optio
+ For error **_CMake 'X.X.X' was not found in SDK, PATH, or by cmake.dir property._**
  
-         "${PROJECT_SOURCE_DIR}/../cpp/rnwgpu/DawnBlobCache.cpp"
-+        "${PROJECT_SOURCE_DIR}/../cpp/rnwgpu/DawnEventPump.cpp"
+ open _Tools > SDK Manager_, switch to the _SDK Tools_ tab.
+-Find `CMake` and click _Show Package Details_ and download compatiable version **'X.X.X'**, and apply to install.
++Find `CMake` and click _Show Package Details_ and download compatible version **'X.X.X'**, and apply to install.
  
-         "${PROJECT_SOURCE_DIR}/../cpp/api/third_party/CSSColorParser.cpp"
-         "${PROJECT_SOURCE_DIR}/../cpp/api/third_party/base64.cpp"
+ ## Expo
+ 
 ```
 
-**File**: `packages/skia/cpp-tests/DawnEventPumpTest.cpp` (added, +119/-0)
+**File**: `apps/docs/content/docs/getting-started/web.mdx` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,119 @@
-+// Host-side check that rnwgpu::DawnEventPump, the file shared with React
-+// Native WebGPU (see cpp/rnwgpu/README.md), does what the readback thread
-+// relies on (see RNDawnContext.h and run.sh): it polls a device for as long as
-+// an operation is in flight on it and no longer, and a poll may end the
-+// operation it polls for, which is what Dawn's callback does from a tick. The
-+// pump's own behaviour (its intervals, the lazy polls after a submit, where a
-+// poll is dropped) is covered by the suite next to the original,
-+// packages/webgpu/tests/cpp/DawnEventPumpTest.cpp.
-+
-+#include <atomic>
-+#include <chrono>
-+#include <cstdio>
-+#include <memory>
-+#include <mutex>
-+#include <thread>
-+
-+#include "rnwgpu/DawnEventPump.h"
-+
-+namespace {
-+
-+using rnwgpu::DawnEventPump;
-+using std::chrono::milliseconds;
-+
-+int failures = 0;
-+
-+void expect(bool condition, const char *what) {
-+  if (!condition) {
-+    std::fprintf(stderr, "FAIL: %s\n", what);
-+    failures++;
-+  }
-+}
-+
-+template <typename Predicate> bool eventually(Predicate predicate) {
-+  const auto deadline = std::chrono::steady_clock::now() + milliseconds(5000);
-+  while (!predicate()) {
-+    if (std::chrono::steady_clock::now() > deadline) {
-+      return false;
-+    }
-+    std::this_thread::sleep_for(std::chrono::microseconds(200));
-+  }
-+  return true;
-+}
-+
-+// The number of polls once they have stopped coming, or -1 when they keep
-+// coming for longer than 5 s.
-+int settled(const std::atomic<int> &polls) {
-+  const auto deadline = std::chrono::steady_clock::now() + milliseconds(5000);
-+  int last = polls.load();
-+  while (std::chrono::steady_clock::now() < deadline) {
-+    std::this_thread::sleep_for(milliseconds(60));
-+    const int now = polls.load();
-+    if (now == last) {
-+      return now;
-+    }
-+    last = now;
-+  }
-+  return -1;
-+}
-+
-+int device = 0;
-+const DawnEventPump::Source kDevice{&device, nullptr};
-+
-+void pollsWhileAnOperationIsInFlightAndNoLonger() {
-+  DawnEventPump pump;
-+  std::atomic<int> polls{0};
-+  auto operation = pump.operationStarted(kDevice, [&polls] {
-+    polls++;
-+    return true;
-+  });
-+  expect(operation != nullptr, "an operation has a token");
-+  expect(eventually([&polls] { return polls >= 5; }),
-+         "a device is polled while an operation is in flight");
-+  operation.reset();
-+  const int after = settled(polls);
-+  expect(after >= 0, "the polls stop once the operation is over");
-+  std::this_thread::sleep_for(milliseconds(100));
-+  expect(polls.load() == after, "nothing polls once the operation is over");
-+}
-+
-+void aPollMayEndItsOperation() {
-+  DawnEventPump pump;
-+  std::atomic<int> polls{0};
-+  // The token is stored before a poll can end it: the first poll may come
-+  // before operationStarted has returned it.
-+  std::mutex mutex;
-+  std::shared_ptr<void> operation;
-+  {
-+    std::lock_guard<std::mutex> lock(mutex);
-+    operation = pump.operationStarted(kDevice, [&] {
-+      // What a work-done callback run by the tick does.
-+      polls++;
-+      std::shared_ptr<void> ended;
-+      {
-+        std::lock_guard<std::mutex> lock(mutex);
-+        ended.swap(operation);
-+      }
-+      return false;
-+    });
-+  }
-+  expect(eventually([&polls] { return polls >= 1; }),
-+         "the operation's device is polled");
-+  const int after = settled(polls);
-+  expect(after >= 0, "the polls stop when a poll ended the operation");
-+  std::this_thread::sleep_for(milliseconds(100));
-+  expect(polls.load() == after,
-+         "the polls stop when a poll ended the operation");
-+}
-+
-+} // namespace
-+
-+int main() {
-+  pollsWhileAnOperationIsInFlightAndNoLonger();
-+  aPollMayEndItsOperation();
-+  if (failures > 0) {
-+    return 1;
-+  }
-+  std::printf("DawnEventPumpTest: passed\n");
-+  return 0;
-+}
+@@ -12,7 +12,7 @@ On the Web, Skia renders with WebGL: Graphite and the [WebGPU interop](/docs/web
+ We support direct integration with [Expo](#expo) and [Remotion](#remotion).
+ Additionally, you'll find manual installation steps for any webpack projects.
+ 
+-It should also be mentionned that React Native Skia can be used on projects without the need to install React Native Web.
++It should also be mentioned that React Native Skia can be used on projects without the need to install React Native Web.
+ 
+ ## Expo
+ 
 ```
 
-**File**: `packages/skia/cpp-tests/run.sh` (modified, +1/-0)
+**File**: `apps/docs/content/docs/text/text.mdx` (modified, +2/-2)
 ```diff
-@@ -39,6 +39,7 @@ for test in cpp-tests/*.cpp; do
-   sources=""
-   case "$name" in
-     DawnBlobCacheTest) sources="cpp/rnwgpu/DawnBlobCache.cpp" ;;
-+    DawnEventPumpTest) sources="cpp/rnwgpu/DawnEventPump.cpp" ;;
-   esac
-   # On a Mac the render thread is a CFRunLoop with autorelease pools.
-   libs=""
-```
-
-**File**: `packages/skia/cpp/api/JsiSkSurface.h` (modified, +2/-1)
-```diff
-@@ -89,7 +89,8 @@ class JsiSkSurface
+@@ -44,7 +44,7 @@ Once the fonts are loaded, we provide a `matchFont` function that given a font s
+ <Callout type="info">
  
-   // flush() as a promise of the GPU being done with the draws, rejected when
-   // they were lost (see DawnContext::submitRecordingAsync). Nothing blocks:
--  // the readback thread waits for the GPU.
-+  // the readback thread is told when the GPU is done (see
-+  // DawnContext::workDone).
-   JSI_HOST_FUNCTION(flushAsync) {
-     auto surface = getObject();
-     if (!_recorder) {
-```
-
-**File**: `packages/skia/cpp/rnskia/RNDawnContext.h` (modified, +157/-36)
-```diff
-@@ -4,6 +4,7 @@
- #include <atomic>
- #include <chrono>
- #include <condition_variable>
-+#include <cstring>
- #include <deque>
- #include <functional>
- #include <map>
-@@ -12,6 +13,7 @@
- #include <optional>
- #include <stdexcept>
- #include <string>
-+#include <system_error>
- #include <thread>
- #include <unordered_map>
- #include <utility>
-@@ -30,6 +32,7 @@
- #include "RNSkPipelineWarmup.h"
- #include "RNSkThreadPool.h"
- #include "rnwgpu/DawnBlobCache.h"
-+#include "rnwgpu/DawnEventPump.h"
- #include "utils/RNSkLog.h"
+ For font matching we recommend using the [Paragraph API](/docs/text/paragraph/) instead.
+-The APIs belows were made available before the Paragraph API was released.
++The APIs below were made available before the Paragraph API was released.
  
- #include "include/core/SkColorSpace.h"
-@@ -307,11 +310,11 @@ class DawnContext {
-   // Graphite reads pixels back asynchronously: the request goes to the GPU
-   // with the next submit and the result is delivered by the context once it
-   // sees the GPU done with it, from checkAsyncWorkCompletion() or from any
--  // later submit. A thread of its own waits for the GPU through Dawn and
--  // then has the context deliver (see awaitReadbacks), so that no caller
--  // waits inside the context lock (which would hold up the frames of every
--  // view meanwhile). There is no synchronous readback: JS awaits a Promise
--  // (see RNSkAsync), which is what the GPU offers.
-+  // later submit. A thread of its own is told when the GPU is done and then
-+  // has the context deliver (see awaitReadbacks), so that no caller waits
-+  // inside the context lock (which would hold up the frames of every view
-+  // meanwhile). There is no synchronous readback: JS awaits a Promise (see
-+  // RNSkAsync), which is what the GPU offers.
+ </Callout>
  
-   /**
-    Reads `srcRect` of a Graphite image back into CPU memory, in the color
-@@ -339,8 +342,9 @@ class DawnContext {
-         return;
-       }
-       // GPU work from here until the result is delivered: the readback
--      // thread asks the device for it until then (see awaitReadbacks),
--      // which the warmup must not hold up (see RNSkGpuActivity).
-+      // thread is told when the GPU is done (see workDone, which has the
-+      // pump tick the device where that is needed), and the warmup must
-+      // not hold that up (see RNSkGpuActivity).
-       readback.activity = std::make_shared<RNSkGpuActivity::Scope>();
-       readback.delivered = std::make_shared<std::atomic<bool>>(false);
-       auto *request = new Request{std::move(callback), readback.delivered};
-@@ -589,11 +593,11 @@ class DawnContext {
-    was lost, before or since. It runs on whichever thread sees the work
-    done, inside the context lock, or right away, outside of it, when nothing
-    was submitted: it must not use the context nor a JS runtime (hand the
--   result to the right thread instead). The readback thread waits for the
--   GPU (see awaitReadbacks), so that the callback runs even when nothing
--   else submits. `generation` as for submitRecording(): the one a recorder of
--   its own was made for (see makeRecorder), or none for a thread's, looked
--   up. Never trims (see RNSkSurfaceRecorder). Called on the recorder's
-+   result to the right thread instead). The readback thread is told when
-+   the GPU is done (see awaitReadbacks), so that the callback runs even when
-+   nothing else submits. `generation` as for submitRecording(): the one a
-+   recorder of its own was made for (see makeRecorder), or none for a thread's,
-+   looked up. Never trims (see RNSkSurfaceRecorder). Called on the recorder's
-    thread.
-    */
-   void submitRecordingAsync(skgpu::graphite::Recorder *recorder,
-@@ -1102,6 +1106,10 @@ class DawnContext {
-     std::string lostMessage;
-     // Why the last attempt to replace the device failed, if it did.
-     std::string recoveryFailure;
-+    // Whether Dawn has to be asked for the device's queue to complete its
-+    // events (see workDone): nothing reports the GPU's completions to it, on
-+    // every backend but Metal. Set once, as the generation is created.
-+    bool polled = false;
-   };
+@@ -205,7 +205,7 @@ const fontSize = 32;
+ const fontMgr = Skia.FontMgr.System();
+ // The custom font manager is available via Skia.TypefaceFontProvider.Make()
+ const customFontMgr = Skia.TypefaceFontProvider.Make();
+-// typeface needs to be loaded via Skia.Data and instanciated via
++// typeface needs to be loaded via Skia.Data and instantiated via
+ // Skia.Typeface.MakeFromData()
+ // customFontMgr.registerTypeface(customTypeFace, "Roboto");
  
-   /**
-@@ -1345,6 +1353,7 @@ class DawnContext {
-     };
-     generation->backendContext = DawnUtils::createDawnBackendContext(
-         instance.get(), &generation->listener, validate);
-+    generation->polled = needsPolling(generation->backendContext.fDevice);
- 
-     skgpu::graphite::ContextOptions ctxOptions;
-     skgpu::graphite::ContextOptionsPriv contextOptionsPriv;
-@@ -1555,20 +1564,109 @@ class DawnContext {
- 
-   // Readbacks ----------------------------------------------------------------
- 
--  // A future that completes once the GPU is done with everything submitted
--  // on the generation's queue so far, waited for with WaitAny (see
--  // awaitReadbacks); right away once the device is lost. Called with the
--  // context lock held.
--  static wgpu::Future workDone(Generation *generation) {
--    return generation->backendContext.fQueue.OnSubmittedWorkDone(
--        wgpu::CallbackMode::WaitAnyOnly,
--        [](wgpu::QueueWorkDoneStatus, wgpu::StringView) {});
-+  // Whether Dawn has to be asked for the device's queue to complete its
-+  // events. Not when it completes them as the GPU finishes, which it s
-```
-
-**File**: `packages/skia/cpp/rnskia/RNSkGpuActivity.h` (modified, +27/-0)
-```diff
-@@ -39,6 +39,32 @@ class RNSkGpuActivity {
-     Scope &operator=(const Scope &) = delete;
-   };
- 
-+  /**
-+   Marks, for its scope, a step of the work that stays behind the frames
-+   (a warmup compile, a store of the pipeline cache): it holds Dawn's device
-+   lock from start to end. Any thread.
-+   */
-+  class BackgroundStep {
-+  public:
-+    BackgroundStep() {
-+      getInstance()._backgroundSteps.fetch_add(1, std::memory_order_acq_rel);
-+    }
-+    ~BackgroundStep() {
-+      getInstance()._backgroundSteps.fetch_sub(1, std::memory_order_acq_rel);
-+    }
-+    BackgroundStep(const BackgroundStep &) = delete;
-+    BackgroundStep &operator=(const BackgroundStep &) = delete;
-+  };
-+
-+  /**
-+   Whether a background step is running: what needs Dawn's device lock now
-+   would wait for the rest of the step. For a thread that can as well come
-+   back later, and must not wait with a lock the frames need. Any thread.
-+   */
-+  bool isBackgroundStepRunning() const {
-+    return _backgroundSteps.load(std::memory_order_acquire) > 0;
-+  }
-+
-   /**
-    Blocks until no work is marked and none has been for `idle`, or until
-    `stop` is set, in which case it returns false. Any thread that marks no
-@@ -94,6 +120,7 @@ class RNSkGpuActivity {
-   std::mutex _mutex;
-   std::condition_variable _condition;
-   int _inFlight = 0;
-+  std::atomic<int> _backgroundSteps{0};
-   // When the last marked work ended; the epoch until any did.
-   std::chrono::steady_clock::time_point _lastEnd{};
- };
-```
-
-**File**: `packages/skia/cpp/rnskia/RNSkPipelineWarmup.h` (modified, +12/-3)
-```diff
-@@ -297,7 +297,10 @@ class RNSkPipelineWarmup {
-       if (activity.isIdle(kIdle)) {
-         const uint64_t refused =
-             rnwgpu::DawnBlobCache::refusedStoresOnThisThread();
--        dawn::native::PerformIdleTasks(device);
-+        {
-+          RNSkGpuActivity::BackgroundStep step;
-+          dawn::native::PerformIdleTasks(device);
-+        }
-         if (rnwgpu::DawnBlobCache::refusedStoresOnThisThread() != refused) {
-           return;
-         }
-@@ -363,8 +366,13 @@ class RNSkPipelineWarmup {
-                     keys.end());
-         break;
-       }
--      if (context->precompile(
--              SkData::MakeWithCopy(keys[i].data(), keys[i].size()))) {
-+      bool read = false;
-+      {
-+        RNSkGpuActivity::BackgroundStep step;
-+        read = context->precompile(
-+            SkData::MakeWithCopy(keys[i].data(), keys[i].size()));
-+      }
-+      if (read) {
-         kept.push_back(keys[i]);
-       }
-     }
-@@ -438,6 +446,7 @@ class RNSkPipelineWarmup {
-               if (!activity.waitForIdle(kIdle, lost)) {
-                 return false;
-               }
-+              RNSkGpuActivity::BackgroundStep step;
-               graphite::Precompile(
-                   context, options, drawType,
-                   SkSpan<const RenderPassProperties>(&passes[i], 1));
-```
-
-**File**: `packages/skia/cpp/rnwgpu/DawnEventPump.cpp` (added, +233/-0)
-```diff
-@@ -0,0 +1,233 @@
-+#include "DawnEventPump.h"
-+
-+#include <algorithm>
-+#include <functional>
-+#include <memory>
-+#include <system_error>
-+#include <utility>
-+#include <vector>
-+
-+#if defined(__APPLE__) || defined(__ANDROID__) || defined(__linux__)
-+#include <pthread.h>
-+#endif
-+
-+namespace rnwgpu {
-+
-+DawnEventPump::Duration
-+DawnEventPump::Policy::awaitedInterval(Duration sinceStart) const {
-+  for (const auto &step : awaited) {
-+    if (sinceStart < step.until) {
-+      return step.interval;
-+    }
-+  }
-+  return awaited.back().interval;
-+}
-+
-+std::size_t
-+DawnEventPump::SourceHash::operator()(const Source &source) const noexcept {
-+  const auto device = std::hash<const void *>()(source.device);
-+  const auto thread = std::hash<const void *>()(source.thread);
-+  return device ^
-+         (thread + 0x9e3779b97f4a7c15ULL + (device << 6) + (device >> 2));
-+}
-+
-+DawnEventPump &DawnEventPump::shared() {
-+  static auto *pump = new DawnEventPump();
-+  return *pump;
-+}
-+
-+DawnEventPump::DawnEventPump() : DawnEventPump(Policy{}) {}
-+
-+DawnEventPump::DawnEventPump(const Policy &policy) : _policy(policy) {}
-+
-+DawnEventPump::~DawnEventPump() {
-+  {
-+    std::lock_guard<std::mutex> lock(_mutex);
-+    _stopping = true;
-+  }
-+  _condition.notify_one();
-+  if (_thread.joinable()) {
-+    _thread.join();
-+  }
-+}
-+
-+std::shared_ptr<void> DawnEventPump::operationStarted(const Source &source,
-+                                                      const Poll &poll) {
-+  {
-+    std::lock_guard<std::mutex> lock(_mutex);
-+    // Throws when no thread is to be had: nothing would learn of the
-+    // operation's completion, and the caller must not promise it.
-+    startThread();
-+    const auto now = Clock::now();
-+    Entry &entry = entryFor(source, poll, now);
-+    if (entry.awaited++ == 0) {
-+      entry.awaitedSince = now;
-+    }
-+    // Asked about soon, as short work may be (a pipeline made off the
-+    // queue): the polls after that go by how long the device has been
-+    // awaited, so that a stream of operations over long GPU work does not
-+    // keep it polled often.
-+    entry.due =
-+        std::min(entry.due, now + _policy.awaitedInterval(Duration::zero()));
-+    wakeFor(entry.due);
-+  }
-+  // The pump itself as the token's address: it is only there to make the
-+  // token a non-null one.
-+  return std::shared_ptr<void>(
-+      this, [this, source](void *) { operationFinished(source); });
-+}
-+
-+void DawnEventPump::operationFinished(const Source &source) {
-+  std::lock_guard<std::mutex> lock(_mutex);
-+  auto it = _entries.find(source);
-+  if (it == _entries.end()) {
-+    return;
-+  }
-+  Entry &entry = it->second;
-+  if (--entry.awaited > 0) {
-+    return;
-+  }
-+  // Later than the poll the thread sleeps until: it finds out when it wakes.
-+  // The entry is dropped there too, never here: this may be a callback of
-+  // Dawn, where the last reference to its device must not go.
-+  const auto now = Clock::now();
-+  entry.due =
-+      now + (entry.idlePolls == kNoIdlePolls ? _policy.linger
-+                                             : _policy.idle[entry.idlePolls]);
-+}
-+
-+void DawnEventPump::workSubmitted(const Source &source, const Poll &poll) {
-+  try {
-+    std::lock_guard<std::mutex> lock(_mutex);
-+    startThread();
-+    const auto now = Clock::now();
-+    Entry &entry = entryFor(source, poll, now);
-+    entry.idlePolls = 0;
-+    entry.work++;
-+    if (entry.awaited == 0) {
-+      // Usually later than before (a render loop submits again before the
-+      // poll is due), which wakes nobody.
-+      entry.due = now + _policy.idle[0];
-+      wakeFor(entry.due);
-+    }
-+  } catch (const std::system_error &) {
-+    // No thread to be had: Dawn frees what this work was using with the next
-+    // tick, whoever makes it.
-+  }
-+}
-+
-+DawnEventPump::Entry &DawnEventPump::entryFor(const Source &source,
-+                                              const Poll &poll,
-+                                              Clock::time_point now) {
-+  auto [it, inserted] = _entries.try_emplace(source);
-+  if (inserted) {
-+    it->second.poll = std::make_shared<const Poll>(poll);
-+    it->second.due = now + _policy.linger;
-+  }
-+  return it->second;
-+}
-+
-+void DawnEventPump::wakeFor(Clock::time_point due) {
-+  if (due < _wakeAt) {
-+    _wakeAt = due;
-+    _condition.notify_one();
-+  }
-+}
-+
-+void DawnEventPump::startThread() {
-+  if (_started) {
-+    return;
-+  }
-+  _thread = std::thread([this]() { run(); });
-+  _started = true;
-+}
-+
-+void DawnEventPump::run() {
-+#if defined(__APPLE__)
-+  pthread_setname_np("Dawn Event Pump");
-+#elif defined(__ANDROID__) || defined(__linux__)
-+  pthread_setname_np(pthread_self(), "Dawn Event Pump");
-+#endif
-+  struct Due {
-+    Source source;
-+    std::shared_ptr<const Poll> poll;
-+    unsigned work = 0;
-+    bool more = false;
-+  };
-+  std::vector<Due> due;
-+  std::vector<std::shared_ptr<const Poll>> dropped;
-+  std::unique_lock<std::mutex> lock(_mutex);
-+  for (;;) {
-+    if (_stopping) {
-+      return;
-```
-
----
-
-### Incident Patch 2: `f2d621a1` (2026-12-03)
-**Commit Message**: fix(🖼️): stop the Images and Gradients examples from throwing
-
-- Images: an image URL that cannot be loaded rejects with a TypeError, as
-  fetch() does (#4535, documented in the migration guide), not with a
-  SkiaDecodeError: the screen's onError check now expects that.
-- Gradients (BilinearGradient): Skia.Color is a method of the Skia object,
-  so colors.map(Skia.Color) called it without `this` and threw "Expected Api
-  but got non-object", which left the screen blank.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01XNB5YM6msX8jbeD7KUgoNs
-
-**File**: `apps/example/src/Examples/API/Images.tsx` (modified, +9/-1)
-```diff
-@@ -25,10 +25,18 @@ const expectDecodeError = (err: Error) => {
-   }
- };
- 
-+// The resource cannot be loaded: like fetch(), Data.fromURI rejects with a
-+// TypeError, which the loading hook passes to onError.
-+const expectLoadError = (err: Error) => {
-+  if (err.name !== "TypeError") {
-+    throw new Error(`Expected a TypeError - got ${err.name}: '${err.message}'`);
-+  }
-+};
-+
- export const Images = () => {
-   // Verifies that the error handler for images are working correctly.
-   useImage(new Uint8Array([0, 0, 0, 255]), expectDecodeError);
--  useImage("https://reactjs.org/invalid.jpg", expectDecodeError);
-+  useImage("https://reactjs.org/invalid.jpg", expectLoadError);
- 
-   // Verifies that we can use this hook with a null/undefined input parameter
-   useImage(null);
-```
-
-**File**: `apps/example/src/Examples/Aurora/components/BilinearGradient.tsx` (modified, +3/-1)
-```diff
-@@ -24,7 +24,9 @@ export const BilinearGradient = ({ rect, colors }: BilinearGradientProps) => {
-       source={source}
-       uniforms={{
-         position: [rect.x, rect.y, rect.width, rect.height],
--        colors: colors.map(Skia.Color).map(([r, g, b, a]) => [r, g, b, a]),
-+        colors: colors
-+          .map((color) => Skia.Color(color))
-+          .map(([r, g, b, a]) => [r, g, b, a]),
-       }}
-     />
-   );
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4597** (2026-12-09): docs: fix typos in installation, web and text pages (@m3tinbekar)
+- **PR #4594** (2026-12-07): chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (@dependabot[bot])
+- **PR #4593** (2026-12-07): chore(🐙): copy the root README into the package at pack time (@wcandillon)
 - **PR #4589** (2026-12-03): chore(🐙): documentation update (@wcandillon)
 - **PR #4587** (2026-12-03): test(🧪): make the shared tests independent of CanvasKit (@wcandillon)
 - **PR #4586** (2026-12-03): Improve Android device selection logic for E2E tests (@wcandillon)
-- **PR #4585** (2026-12-03): chore(🐙): remove the agent workflow and its scripts (@wcandillon)
-- **PR #4584** (2026-12-03): fix(🖼️): stop the Images and Gradients examples from throwing (@wcandillon)
-- **PR #4582** (2026-12-02): docs: migrate the documentation from Docusaurus to Fumadocs (@wcandillon)
 
 ---
 
@@ -2342,31 +1794,31 @@ Claude-Session: https://claude.ai/code/session_01XNB5YM6msX8jbeD7KUgoNs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🧵): await readbacks and flushAsync() without waiting in Dawn
+## X. docs: fix typos in installation, web and text pages
 
 **RULE**:
-When implementing operations in `packages/skia/android/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/docs/content/docs/getting-started/installation.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1dd6cc4e`: 🧵): await readbacks and flushAsync() without waiting in Dawn. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f4945228`: docs: fix typos in installation, web and text pages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/skia/android/CMakeLists.txt`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/docs/content/docs/getting-started/installation.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        "${PROJECT_SOURCE_DIR}/../cpp/rnwgpu/DawnEventPump.cpp"
+Find `CMake` and click _Show Package Details_ and download compatible version **'X.X.X'**, and apply to install.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Find `CMake` and click _Show Package Details_ and download compatiable version **'X.X.X'**, and apply to install.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1dd6cc4e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f4945228` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

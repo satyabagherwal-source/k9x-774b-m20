@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T20:50:10.930Z",
+  "updated_at": "2026-12-09T21:12:54.430Z",
   "stats": {
-    "total_discovered": 16501,
-    "approved_pending_harvest": 15686,
+    "total_discovered": 16505,
+    "approved_pending_harvest": 15690,
     "harvested_count": 0,
     "rejected_count": 815,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15656,
+      "COMMUNITY_AND_EXPERT": 15660,
       "OFFICIAL_DOCUMENTATION": 500,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -357347,6 +357347,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openziti-zrok-learnings.md",
         "fileName": "openziti-zrok-learnings.md"
+      }
+    },
+    "SRC-4692AF119A0D": {
+      "id": "SRC-4692AF119A0D",
+      "url": "https://github.com/rerun-io/rerun/pull/7769",
+      "title": "https://github.com/rerun-io/rerun/pull/7769",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T21:12:54.016Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-6F47C7DFD257": {
+      "id": "SRC-6F47C7DFD257",
+      "url": "https://github.com/rerun-io/rerun/issues/7755",
+      "title": "https://github.com/rerun-io/rerun/issues/7755",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T21:12:54.176Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-AC0529DEA27C": {
+      "id": "SRC-AC0529DEA27C",
+      "url": "https://github.com/rerun-io/reality/pull/2705",
+      "title": "https://github.com/rerun-io/reality/pull/2705",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T21:12:54.301Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-9FDBFF00EF87": {
+      "id": "SRC-9FDBFF00EF87",
+      "url": "https://github.com/rerun-io/re_rav1d/pull/2",
+      "title": "https://github.com/rerun-io/re_rav1d/pull/2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T21:12:54.430Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
+        "fileName": "rerun-io-rerun-learnings.md"
       }
     }
   }

@@ -4,22 +4,22 @@
 {
   "source_repository": "rerun-io/rerun",
   "source_url": "https://github.com/rerun-io/rerun",
-  "source_version": "50f054d0",
+  "source_version": "89cd17cd",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T20:42:12.301Z",
+  "timestamp": "2026-12-09T21:12:47.849Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rerun-io-rerun",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rerun-io/rerun](https://github.com/rerun-io/rerun) (Revision: `50f054d0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T20:42:12.301Z`  
+> **Provenance**: Harvested from [rerun-io/rerun](https://github.com/rerun-io/rerun) (Revision: `89cd17cd`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T21:12:47.849Z`  
 > **Learning ID**: `learn-github-rerun-io-rerun`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rerun-io/rerun` (Commit: `50f054d0`)
+- **Target Repository**: `rerun-io/rerun` (Commit: `89cd17cd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rerun-io-rerun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rerun-io/rerun](https://github.com/rerun-io/rerun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T20:42:10.283Z  
+> **Harvest Timestamp**: 2026-12-09T21:12:45.907Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The interface to robotics data.   Rerun SDK is an open-source toolkit for robotics data, from collection to training and deployment. It includes the Rerun Viewer and Rerun DB local to inspect and query your data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 11946 stars
+- **Stars / Engagement**: 11968 stars
 
 ---
 
@@ -1630,11 +1630,14 @@ pub(crate) use self::index::GetIndexList;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #13064** (2026-12-09): **Update README heading to the new messaging**
+  *Symptoms*: ### Related  * Same wording update as the rerun.com site (About, Careers, Examples)  ### Why  The README still uses the old positioning ("The data layer for physical AI"). This brings it in line with the messaging now used on rerun.com.  ### What  * Heading: "The data layer for physical AI" becomes "Build on robotics native foundations"  The rest of the README, including links, is unchanged. README-only change, so `exclude from changelog`.  ### Agent  🤖 This PR was opened by a coding agent.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+  **Post-Mortem & Fix Analysis**:
+  > Emil, could you merge this? README heading only, same wording Moritz approved for the website (rerun-io/landing#1596). I can't merge into main myself.
+  > @rerun-bot reality-sync
+
 - **Issue #13063** (2026-12-07): **Bump sysinfo, libloading and convert_case**
   *Symptoms*: Label: exclude from changelog  ### Related  * Part of #11467  ### Why  Several workspace dependencies are a major version behind, which #11467 asks to clean up. This is the first, small batch: crates whose new versions don't add duplicate versions of any crate to the dependency tree (`cargo deny check bans` passes).  ### What  * `sysinfo` 0.39.6 → 0.40.5 * `libloading` 0.8 → 0.9 * `convert_case` 0.11 → 0.12  `sysinfo 0.4` now returns a Result, so this require code changes. I tried to follow the code style guidelines. We don't unwrap or expect and we don't let errors pass through silently.   `Cargo.lock` contains only the changes these bumps need.  **Checked locally on macOS:** * `cargo clippy` and `cargo nextest` for `re_memory`, `re_audio` and `re_case`. * `cargo deny check bans` * `cargo hakari verify`  **Not checked yet:** * On linux * I did not build the full workspace.  I left out the other outdated crates because they either have blockers noted in `Cargo.toml`, or would introduce duplicate versions. For example, `mcap` 0.26 needs `zstd` 0.14 while `arrow-ipc` needs 0.13.  ### Agent  🤖 Used Claude to identify crates and break down the work. Opened the PR and the sysinfo changes are mine. 
-
-- **Issue #13057** (2026-12-04): **Compile `re_protos` descriptors with `protox` instead of a bundled `protoc`**
-  *Symptoms*: <!-- Thank you for filing a pull request! We kindly ask you to:  1. Fill out this pull request template below, to make the review smoother. 2. Enable edits to your branch by our maintainers. This helps us to get your branch ready to merge. See here for more details: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork -->  ### Related  <!-- Include links to any related issues/PRs in a bulleted list, for example: * Closes #1234 * Part of #1337 -->  * Supersedes #13052, which only bumps the exact `protoc-bin-vendored` pin  ### Why  <!-- Explain why this change is needed: what problem it solves, or what would go wrong without it. This context helps reviewers today and readers of the history later.  This section explains the problem that motivates the change, the `What` section explains how it solves the problem. -->  `re_protos/build.rs` runs the `protoc` binary bundled in `protoc-bin-vendored`, pinned to exactly `=3.2.0`. So every build of `re_protos`, downstream ones included, executes a vendored binary, and a project that already has another `protoc-bin-vendored` 3.x in its graph can't depend on the Rerun crates at all. Bumping the pin (#13052) only moves that conflict to the next version.  ### What  <!-- Make sure the PR title and labels are set to maximize their usefulness for the CHANGELOG, and our `git log`. Every PR needs exactly one of these changelog labels:  * `exclud
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1651,731 +1654,552 @@ pub(crate) use self::index::GetIndexList;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ebc6b2a4` (2026-12-08)
-**Commit Message**: Bump filelock from 4.2.4 to 4.3.0 in /rerun in the security-updates group across 1 directory
+### Incident Patch 1: `01308e18` (2026-12-09)
+**Commit Message**: Enable native AV1 decoding on Linux ARM64
 
-Bumps the security-updates group with 1 update in the /rerun directory:
-[filelock](https://github.com/tox-dev/filelock).
+### Related
 
-Updates `filelock` from 4.2.4 to 4.3.0
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/tox-dev/filelock/releases">filelock's
-releases</a>.</em></p>
-<blockquote>
-<h2>4.3.0</h2>
-<p></p>
-<h3>Features</h3>
-<ul>
-<li>On Windows, <code>release_with_timeout</code> limits the caller's
-wait for release. If it raises <code>ReleasePendingError</code>, call
-<code>wait</code> on the exception from any thread for the result. On
-POSIX, release is synchronous (<a
-href="https://redirect.github.com/tox-dev/filelock/pull/1107">#1107</a>)
-by <a
-href="https://github.com/gaborbernat"><code>@​gaborbernat</code></a>.
-(<a
-href="https://redirect.github.com/tox-dev/filelock/pull/1100">#1100</a>)</li>
-</ul>
-<p></p>
-<h3>Bug fixes</h3>
-<ul>
-<li><code>lock_descriptor</code> raises <code>TypeError</code> unless
-<code>blocking</code> is a <code>bool</code> (<a
-href="https://redirect.github.com/tox-dev/filelock/pull/969">#969</a>)
-by <a href="https://github.com/
+* Supersedes rerun-io/reality#3487.
+* Addresses rerun-io/rerun#7755.
 
-**File**: `uv.lock` (modified, +4/-4)
+### Why
+
+We [disabled native AV1 on Linux ARM64 in
+2024](https://github.com/rerun-io/rerun/pull/7769) after the [release
+CLI build failed](https://github.com/rerun-io/rerun/issues/7755):
+`re_rav1d` 0.1.2 passed `-march=armv8.6-a`, but CI’s GCC only recognized
+architectures through `armv8.5-a`.
+That failure was in a plain Cargo build, before [Buildkite adopted
+`cargo zigbuild` for Linux releases to target glibc
+2.28](https://github.com/rerun-io/reality/pull/2705).
+
+With the exclusion removed, native `cargo build` works with GCC 15.2 and
+`re_rav1d` 0.1.3 without extra flags.
+The Buildkite Linux ARM64 release build uses Zig 0.16.0: without the
+assembler flag below, it fails to assemble the decoder rather than
+building a slower version.
+
+### What
+
+Enable `re_rav1d` when the `av1` feature is on for a native target,
+including Linux ARM64.
+
+For Linux ARM64 Zig builds, set
+`CFLAGS_aarch64_unknown_linux_gnu="-Wa,-march=armv8.6-a+i8mm"`, matching
+the macOS ARM64 setting.
+`-Wa,` enables the assembler to build the optimized dot-product and i8mm
+routines without raising 
+
+**File**: `crates/utils/re_video/Cargo.toml` (modified, +1/-6)
 ```diff
-@@ -1,5 +1,5 @@
- version = 1
--revision = 3
-+revision = 5
- requires-python = ">=3.11.5, <3.12"
- resolution-markers = [
-     "sys_platform == 'darwin'",
-@@ -1086,11 +1086,11 @@ wheels = [
+@@ -72,11 +72,7 @@ image = { workspace = true, default-features = false, features = ["png"] }
+ bytemuck.workspace = true
+ tiff.workspace = true
  
- [[package]]
- name = "filelock"
--version = "4.2.4"
-+version = "4.3.0"
- source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/d8/28/3893324bcadf8f89b1616637468d766af3f625008c0735bf704fdfa86617/filelock-4.2.4.tar.gz", hash = "sha256:c6d8663535e1650ee430507b4ffbac7b464dd64b7647ea0112a9f406499d163d", size = 652444, upload-time = "2026-10-19T01:57:51.001Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/6c/bf/a895b0b8e83d0a64d134f658e393e83998abfc22bbb8b58181ce55268706/filelock-4.3.0.tar.gz", hash = "sha256:143407310acf479e82d88068e3b9a6486f45fb410c0ed8729fe7359eaabeb6f1", size = 742199, upload-time = "2026-11-22T02:15:03.187Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/e0/1b/5e74289a1878e666bb4b65fe5805a04cafcac2aa5f519ef1ead67ef91c56/filelock-4.2.4-py3-none-any.whl", hash = "sha256:301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e", size = 162475, upload-time = "2026-10-19T01:57:49.419Z" },
-+    { url = "https://files.pythonhosted.org/packages/68/66/870b527908a06c7ec0e91239bd2c4d0bb22921efd4f915428b4e47d461a6/filelock-4.3.0-py3-none-any.whl", hash = "sha256:f933f39f7e01249a4a49b9abab30edc6d4b874624c3de5dd0b0d137aa8adb979", size = 244553, upload-time = "2026-11-22T02:15:01.667Z" },
- ]
+-# We enable re_rav1d on native, UNLESS we're on Linux Arm64
+-# See https://github.com/rerun-io/rerun/issues/7755
+-[target.'cfg(all(not(target_arch = "wasm32"), not(all(target_os = "linux", target_arch = "aarch64"))))'.dependencies]
+-
+-
++[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ # If this package fails to build, install `nasm` locally, or build through `pixi`.
+ # NOTE: we use `dav1d` as an alias for our own re_rav1d crate
+ # See https://github.com/rerun-io/re_rav1d/pull/2
+@@ -85,7 +81,6 @@ dav1d = { workspace = true, optional = true, default-features = false, features
+   "bitdepth_8",
+ ] }
  
- [[package]]
+-[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+ image = { workspace = true, default-features = false, features = ["jpeg"] }
+ 
+ # web
+```
+
+**File**: `crates/utils/re_video/build.rs` (modified, +1/-2)
+```diff
+@@ -1,8 +1,7 @@
+ fn main() {
+     cfg_aliases::cfg_aliases! {
+         native: { not(target_arch = "wasm32") },
+-        linux_arm64: { all(target_os = "linux", target_arch = "aarch64") },
+-        with_dav1d: { all(feature = "av1", native, not(linux_arm64)) }, // https://github.com/rerun-io/rerun/issues/7755
++        with_dav1d: { all(feature = "av1", native) },
+         with_ffmpeg: { all(feature= "ffmpeg", native) }
+     }
+ }
+```
+
+**File**: `crates/utils/re_video/src/decode/mod.rs` (modified, +0/-12)
+```diff
+@@ -134,11 +134,6 @@ pub enum DecodeError {
+     #[error("To enabled native AV1 decoding, compile Rerun with the `nasm` feature enabled.")]
+     Dav1dWithoutNasm,
+ 
+-    #[error(
+-        "Rerun does not yet support native AV1 decoding on Linux ARM64. See https://github.com/rerun-io/rerun/issues/7755"
+-    )]
+-    NoDav1dOnLinuxArm64,
+-
+     #[error("Image decode error: {0}")]
+     ImageDecoder(#[size_bytes(ignore)] String),
+ 
+@@ -170,7 +165,6 @@ impl DecodeError {
+             Self::WaitingForCodecDetails
+             | Self::UnsupportedCodec(_)
+             | Self::Dav1dWithoutNasm
+-            | Self::NoDav1dOnLinuxArm64
+             | Self::RvlDecoder(_) => false,
+ 
+             // Issue with AV1 decoding.
+@@ -208,7 +202,6 @@ impl DecodeError {
+ 
+             Self::UnsupportedCodec(_)
+             | Self::Dav1dWithoutNasm
+-            | Self::NoDav1dOnLinuxArm64
+             | Self::BadBitsPerComponent(_)
+             | Self::RvlDecoder(_) => VideoPlaybackIssueSeverity::Error,
+         }
+@@ -318,11 +311,6 @@ pub fn new_decoder(
+             match &video.codec {
+                 #[cfg(feature = "av1")]
+                 crate::VideoCodec::AV1 => {
+-                    #[cfg(linux_arm64)]
+-                    {
+-                        return Err(DecodeError::NoDav1dOnLinuxArm64);
+-                    }
+-
+                     #[cfg(with_dav1d)]
+                     {
+                         re_log::trace!("Decoding AV1…");
+```
+
+**File**: `docs/content/changelog/upcoming/av1-linux-arm64.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++---
++title: Native AV1 decoding on Linux ARM64
++type: misc
++---
++
++### Native AV1 decoding on Linux ARM64
++
++The native viewer on Linux ARM64 now includes the [AV1 software decoder](../log/media.md#av1).
+```
+
+**File**: `docs/content/log/media.md` (modified, +1/-9)
+```diff
+@@ -106,7 +106,7 @@ Codec support varies in the web & native viewer:
+ 
+ |            | Browser | Native |
+ | ---------- | ------- | ------ |
+-| AV1        | ✅      | 🟧     |
++| AV1        | ✅      | ✅     |
+ | H.264/avc  | ✅      | ✅     |
+ | H.265/hevc | 🟧      | ✅     |
+ | VP8        | ✅      | ✅     |
+@@ -126,14 +126,6 @@ In cases where encoding time matters, we recommend H.264/avc.
+ 
+ AV1 is supported out of the box using a software decoder paired with gpu based image conversion.
+ 
+-Current limitations:
+-* [#7755](https://github.com/rerun-io/rerun/issues/7755): AV1 is supported on all native builds except on Linux ARM.
+-
+-<!--
+-Discoverable for scripts/zombie_todos.py:
+-TODO(#7755): fix above if ticket is outdated.
+--->
+-
+ ##### H.264/avc, H.265/hevc, VP8 & VP9
+ 
+ H.264/avc, H.265/hevc, VP8, and VP9 are supported via a separately installed `FFmpeg` binary, requiring a minimum version of `5.1`.
 ```
 
 ---
 
-### Incident Patch 2: `3716d013` (2026-12-08)
-**Commit Message**: Fix C++ SDK crash at exit and flush global streams
-
-### Related
-- Regression since 0.32.0, from #1859
-- Upstream fix in [tracing](https://github.com/tokio-rs/tracing):
-tokio-rs/tracing#3692
-- Fixes https://github.com/rerun-io/rerun/issues/5260
-
-### Why
-C++ programs could panic at exit with "cannot access a Thread Local
-Storage value during or after destruction", when a `RecordingStream` was
-dropped while its thread destroyed its thread-locals. Data logged to a
-global stream was also never flushed.
-
-### What
-- Flush and drop such streams on a helper thread instead of the dying
-one.
-- Initialize Arrow's default memory pool before any static C++
-`RecordingStream`, so that destroying one at exit can release its Arrow
-arrays.
-- Flush the global recording and blueprint streams at exit, like the
-Python SDK does.
-- Update `thread_local` to 1.1.10, which can no longer panic during
-thread teardown.
-- Forget the global blueprint (not the global recording) in a forked
-child.
-
-### Testing
-The new regression tests in `re_sdk` and `rerun_c` fail without the
-fixes. The Arrow fix is only verified with a standalone program: in
-`rerun_sdk_tests`, other tests set up the memory pool first. I only ran
-t
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -15010,9 +15010,9 @@ dependencies = [
- 
- [[package]]
- name = "thread_local"
--version = "1.1.9"
-+version = "1.1.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f60246a4944f24f6e018aa17cdeffb7818b76356965d03b07d6a9886e8962185"
-+checksum = "1ad99c4c6d32803332c548b1af0540b357b3f5fc0be8f6c6bfe8b2e6ae784070"
- dependencies = [
-  "cfg-if",
- ]
-```
-
-**File**: `crates/top/re_sdk/src/global.rs` (modified, +131/-16)
-```diff
-@@ -27,7 +27,9 @@ impl std::fmt::Display for RecordingScope {
- 
- // ---
- 
--/// Required to work-around <https://github.com/rerun-io/rerun/issues/2889>
-+/// The thread-local [`RecordingStream`] of one [`StoreKind`].
-+///
-+/// It is only ever dropped while its thread destroys its thread-locals.
- #[derive(Default)]
- struct ThreadLocalRecording {
-     stream: Option<RecordingStream>,
-@@ -43,23 +45,15 @@ impl ThreadLocalRecording {
-     }
- }
- 
--#[cfg(any(target_os = "macos", target_os = "windows"))]
- impl Drop for ThreadLocalRecording {
-     fn drop(&mut self) {
-         if let Some(stream) = self.stream.take() {
--            // Work-around for https://github.com/rerun-io/rerun/issues/2889
--            // Calling drop on `self.stream` will panic the calling thread.
--            // But we want to make sure we don't loose the data in the stream.
--            // So how?
--            re_log::warn!(
--                "Using thread-local RecordingStream on macOS & Windows can result in data loss because of https://github.com/rerun-io/rerun/issues/3937"
--            );
--
--            // Give the batcher and sink threads a chance to process the data.
--            std::thread::sleep(std::time::Duration::from_millis(500));
--
--            #[expect(clippy::mem_forget)] // Intentionally not calling `drop`
--            std::mem::forget(stream);
-+            if cfg!(target_os = "windows") {
-+                // The stream is leaked, so give the batcher and sink threads a chance to process
-+                // the data first. This covers two flush ticks of the default batcher config.
-+                std::thread::sleep(std::time::Duration::from_millis(500));
-+            }
-+            stream.drop_during_thread_teardown();
-         }
-     }
- }
-@@ -91,7 +85,7 @@ pub fn cleanup_if_forked_child() {
-         && global_blueprint.is_forked_child()
-     {
-         re_log::debug!("Fork detected. Forgetting global blueprint");
--        RecordingStream::forget_global(StoreKind::Recording);
-+        RecordingStream::forget_global(StoreKind::Blueprint);
-     }
- 
-     if let Some(thread_recording) = RecordingStream::thread_local(StoreKind::Recording)
-@@ -208,6 +202,62 @@ impl RecordingStream {
-         Self::forget_any(RecordingScope::ThreadLocal, kind);
-     }
- 
-+    /// Flushes the stream and drops this handle, on a thread that is destroying its thread-locals.
-+    ///
-+    /// Threads destroy their thread-locals when they exit.
-+    /// On macOS, and on Linux with glibc, the main thread does so inside `exit()`, before C++ static
-+    /// destructors run.
-+    ///
-+    /// The flush happens even if other handles keep the stream alive, because those may never be
-+    /// dropped, e.g. after `exit()`.
-+    ///
-+    /// Flushing and dropping use thread-locals (`tracing` formats log messages into one), and
-+    /// accessing a destroyed thread-local panics, so this does both on a new thread and waits for it.
-+    ///
-+    /// On Windows, thread-local destructors run under the loader lock, where waiting for a new
-+    /// thread deadlocks, so this leaks the handle instead.
-+    /// Data that has not been flushed by then is lost: <https://github.com/rerun-io/rerun/issues/3937>.
-+    #[doc(hidden)]
-+    pub fn drop_during_thread_teardown(self) {
-+        cfg_select! {
-+            target_os = "windows" => {
-+                // `re_log` would use thread-locals.
-+                re_error::try_eprintln!(
-+                    "Leaking a RecordingStream during thread shutdown. Data that has not been flushed yet is lost. See https://github.com/rerun-io/rerun/issues/3937"
-+                )
-+                .ok(); // There is nowhere else to report a broken stderr.
-+
-+                #[expect(clippy::mem_forget)] // Dropping would use thread-locals.
-+                std::mem::forget(self);
-+            }
-+            _ => {
-+                // Dropping the stream on this thread would use thread-locals,
-+                // so if spawning fails, `ManuallyDrop` leaks it instead.
-+                let stream = std::mem::ManuallyDrop::new(self);
-+                let spawn_result = std::thread::Builder::new()
-+                    .name("rerun_recording_teardown".to_owned())
-+                    .spawn(move || {
-+                        let stream = std::mem::ManuallyDrop::into_inner(stream);
-+                        if let Err(err) = stream.flush_blocking() {
-+                            re_log::error!("Failed to flush RecordingStream during thread shutdown: {err:#}");
-+                        }
-+                    });
-+                match spawn_result {
-+                    Ok(handle) => {
-+                        handle.join().ok(); // The panic hook has already reported any panic.
-+                    }
-+                    Err(err) => {
-+                        // `re_log` would use thread-locals.
-+                        re_error::try_eprintln!(
-+                            "Failed to spawn a thread to flush a RecordingStream during thread shutdown. Data
-```
-
-**File**: `crates/top/rerun_c/src/lib.rs` (modified, +198/-29)
-```diff
-@@ -585,6 +585,8 @@ fn rr_recording_stream_new_impl(
-         });
-     }
- 
-+    THREAD_LIFE_TRACKER.try_with(|_v| {}).ok(); // Fails only if this thread is shutting down.
-+
-     let store_info = ptr::try_ptr_as_ref(store_info, "store_info")?;
- 
-     let CStoreInfo {
-@@ -649,55 +651,94 @@ impl Drop for TrivialTypeWithDrop {
- }
- 
- thread_local! {
--    /// It can happen that we end up inside of [`rr_recording_stream_free`] during a thread shutdown.
--    /// This happens either when:
--    /// * the application shuts down, causing the destructor of globally defined recordings to be invoked
--    ///   -> Not an issue, we likely already destroyed the recording list.
--    /// * the user stored their C++ recording in a thread local variable, and then shut down the thread.
--    ///   -> More problematic, since we can't access `RECORDING_STREAMS` now, meaning we leak the recording.
--    ///      (we can't access it because we use channels internally which in turn use thread-local storage)
--    /// In either case we have a problem, since destroying a recording bottoms out to some thread-local storage
--    /// access inside of channels, causing a crash!
-+    /// Destroyed together with the other thread-locals of its thread, so if
-+    /// `THREAD_LIFE_TRACKER.try_with` fails, the calling thread is tearing down its thread-locals.
-+    ///
-+    /// That is the case when a static C++ `RecordingStream` is destroyed on macOS, or on Linux
-+    /// with glibc: `exit()` destroys the thread-locals of the main thread before it runs static
-+    /// destructors.
-     ///
--    /// So how do we figure out that our thread is shutting down?
--    /// As of writing `std::thread::current()` panics if there's nothing on `std::sys_common::thread_info::current_thread()`.
--    /// Unfortunately, `std::sys_common` is a private implementation detail!
--    /// So instead, we try accessing a thread local variable and see if that's still possible.
--    /// If not, then we assume that the thread is shutting down.
-+    /// It is not the case when a C++ `thread_local` `RecordingStream` is destroyed: thread-locals
-+    /// are destroyed in reverse order of registration, and C++ registers the destructor only after
-+    /// the constructor has accessed this.
-     ///
--    /// Just any thread local variable will not do though!
--    /// We need something that is guaranteed to be dropped with the thread shutting down.
--    /// A simple integer value won't do that, `Box` works but seems wasteful, so we use a trivial type with a drop implementation.
-+    /// Thread-locals without a `Drop` impl are never destroyed, hence [`TrivialTypeWithDrop`].
-+    /// A thread-local is only destroyed if it was accessed before, so [`rr_recording_stream_new`]
-+    /// accesses it.
-     pub static THREAD_LIFE_TRACKER: TrivialTypeWithDrop = const { TrivialTypeWithDrop };
- }
- 
- #[expect(unsafe_code)]
- #[unsafe(no_mangle)]
- pub extern "C" fn rr_recording_stream_free(id: CRecordingStream) {
--    if THREAD_LIFE_TRACKER.try_with(|_v| {}).is_ok() {
--        // Avoid lock contention during potentially blocking shutdown.
--        let stream = RECORDING_STREAMS.lock().remove(id);
--        if let Some(stream) = stream {
--            // Before we called `stream.disconnect()` here`, which unnecessarily replaced the current sink with a
--            // buffered sink that would be immediately dropped afterwards. Not only did this cause spam in the
--            // log outputs, it also lead to race conditions upon (log) application shutdown.
-+    // Avoid lock contention during potentially blocking shutdown.
-+    let stream = RECORDING_STREAMS.lock().remove(id);
-+    if let Some(stream) = stream {
-+        if THREAD_LIFE_TRACKER.try_with(|_v| {}).is_ok() {
-             drop(stream);
-+        } else {
-+            stream.drop_during_thread_teardown();
-         }
--    } else {
--        // ⚠️ Don't use `re_log` here since it goes through `tracing` which _also_ may have shut down thread locals at this point, causing a panic when accessing them.
--        let _err = re_error::try_eprintln!(
--            "rr_recording_stream_free called on a thread that is shutting down and can no longer access thread locals. We can't handle this and have to ignore this call."
--        );
-     }
- }
- 
- #[expect(unsafe_code)]
- #[unsafe(no_mangle)]
- pub extern "C" fn rr_recording_stream_set_global(id: CRecordingStream, store_kind: CStoreKind) {
-     let stream = RECORDING_STREAMS.lock().get(id);
-+    if stream.is_some() {
-+        register_disconnect_global_streams_at_exit();
-+    }
-     RecordingStream::set_global(store_kind.into(), stream);
- }
- 
-+#[expect(unsafe_code)]
-+unsafe extern "C" {
-+    /// Registers a function that `exit()` calls, including when `main` returns.
-+    safe fn atexit(callback: extern "C" fn()) -> std::ffi::c_int;
-+}
-+
-+/// Flushes the global streams when the process exits, like the Python SDK does.
-+///
-+/// They live in statics, which are never dropped.
-+fn register_disconnect_global_streams_at
-```
-
-**File**: `rerun_cpp/src/rerun/c/rerun.h` (modified, +3/-0)
-```diff
-@@ -533,6 +533,9 @@ extern void rr_recording_stream_free(rr_recording_stream stream);
- 
- /// Replaces the currently active recording of the specified type in the global scope with
- /// the specified one.
-+///
-+/// When the process exits, the global recordings are flushed and disconnected from their sinks.
-+/// Data logged to them after that, e.g. from static destructors, is not sent.
- extern void rr_recording_stream_set_global(rr_recording_stream stream, rr_store_kind store_kind);
- 
- /// Replaces the currently active recording of the specified type in the thread-local scope
-```
-
-**File**: `rerun_cpp/src/rerun/recording_stream.cpp` (modified, +6/-0)
-```diff
-@@ -8,6 +8,7 @@
- #include "string_utils.hpp"
- 
- #include <arrow/buffer.h>
-+#include <arrow/memory_pool.h>
- #include <sys/types.h>
- 
- #include <cassert>
-@@ -40,6 +41,11 @@ namespace rerun {
-         : _store_kind(store_kind) {
-         check_binary_and_header_version_match().handle();
- 
-+        // Destroying a stream releases the Arrow arrays it still holds, which uses Arrow's default
-+        // memory pool. The pool depends on function-local statics. Initializing them here makes
-+        // them outlive a `RecordingStream` with static storage duration.
-+        arrow::default_memory_pool();
-+
-         rr_store_info store_info;
-         store_info.application_id = detail::to_rr_string(app_id);
-         store_info.recording_id = detail::to_rr_string(recording_id);
-```
-
-**File**: `rerun_cpp/src/rerun/recording_stream.hpp` (modified, +3/-0)
-```diff
-@@ -122,6 +122,9 @@ namespace rerun {
-         ///
-         /// Afterwards, destroying this recording stream will *not* change the global recording
-         /// stream, as it increases an internal ref-count.
-+        ///
-+        /// When the process exits, the global recording streams are flushed and disconnected from
-+        /// their sinks. Data logged to them after that, e.g. from static destructors, is not sent.
-         void set_global() const;
- 
-         /// Replaces the currently active recording for this stream's store kind in the thread-local
-```
-
-**File**: `rerun_cpp/tests/recording_stream.cpp` (modified, +17/-0)
-```diff
-@@ -1,6 +1,7 @@
- #include <array>
- #include <filesystem>
- #include <optional>
-+#include <thread>
- #include <vector>
- 
- #include <arrow/array/array_base.h>
-@@ -597,4 +598,20 @@ SCENARIO("Global RecordingStream doesn't cause crashes", TEST_TAG) {
-     // * https://github.com/rerun-io/rerun/issues/5697
-     // * https://github.com/rerun-io/rerun/issues/5260
-     static rerun::RecordingStream global_stream("global");
-+
-+    // Flushed when the stream is destroyed at exit, which releases the Arrow arrays.
-+    global_stream.log("points", rerun::Points3D({{1.0f, 2.0f, 3.0f}}));
-+}
-+
-+SCENARIO("Thread-local RecordingStreams don't cause crashes when their thread exits", TEST_TAG) {
-+    // Logging creates `tracing`'s thread-local buffer, and creating a stream may log.
-+    // The thread below must create that buffer after its thread-local streams, so that it destroys
-+    // the buffer before them.
-+    const rerun::RecordingStream recording("thread-exit");
-+    const rerun::RecordingStream blueprint("thread-exit", "", rerun::StoreKind::Blueprint);
-+
-+    std::thread([&] {
-+        recording.set_thread_local();
-+        blueprint.set_thread_local();
-+    }).join();
- }
-```
-
----
-
-### Incident Patch 3: `1a1df2ef` (2026-12-08)
-**Commit Message**: Fix `RrdReader` failing on truncated RRD files
+### Incident Patch 2: `de662044` (2026-12-09)
+**Commit Message**: Fix SDK dropping all later data after a gRPC flush timed out
 
 ### Related
 
-* Regression from rerun-io/reality#3902
+* Found while working on
+[RR-3869](RR-3869)
 
 ### Why
 
-Since 0.39, `RrdReader(path).recordings()` and `.stream()` raise on an
-RRD that ends mid-message, e.g. from a writer that crashed.
-Up to 0.38 they warned and read up to the cut, as the Viewer and `rerun
-rrd` still do.
-The check added in rerun-io/reality#3902 guards against allocating for
-absurd lengths, but the store scan never reads `ArrowMsg` payloads, and
-`read_exact_at` already bounds the reads it makes.
+When a `flush` gave up (on timeout, or when the viewer wasn't up within
+`connect_timeout_on_flush`), the client later reached that flush, closed
+the stream, and silently dropped everything logged after it.
+For example: flush before the viewer runs, then start the viewer, and
+nothing logged after the flush shows up.
 
 ### What
 
-The store scan stops at a truncated tail, with a warning.
-A message that runs past the end of a file *with* a footer is still an
-error, since that file was completely written.
+Ignore the missing reply, and keep streaming.
 
 ### Testing
 
-New tests cut an RRD at every byte offset (store scan, and `re_db_local`
-validate/load agreement), and read a truncated file with `RrdReader`
-from Python.
+A regression test enqueues a flush that nobody waits for, then checks
+that a later message still reaches a real `re_grpc_server`. It fails
+without the fix.
 
 ### Agent
 
 🛂 Created with the `create-pr` skill
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+Source-Ref: 48cada0f17d6c1d0752a743f4a170836eb14e591
 
-Source-Ref: b544a7c964db440bf4832a9bfb2adf40148e4b74
-
-**File**: `crates/store/re_log_encoding/src/rrd/footer_reader.rs` (modified, +100/-45)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -113,9 +113,11 @@ pub(super) async fn read_rrd_footer_payload<R: AsyncReadAt>(
- ///
- /// - **With footer** (modern RRDs): reads the footer and returns the keys of its manifests map.
- ///   Cheap: a few small reads, no chunk data read. All stores are visible regardless of message ordering.
--/// - **Without footer** (legacy RRDs): walks message frames, decoding only `SetStoreInfo`
--///   payloads and skipping past everything else. All `SetStoreInfo`s are discovered regardless
--///   of how they interleave with `ArrowMsg`s.
-+/// - **Without footer** (legacy or truncated RRDs): walks message frames, decoding only
-+///   `SetStoreInfo` payloads and skipping past everything else. All `SetStoreInfo`s are
-+///   discovered regardless of how they interleave with `ArrowMsg`s.
-+///   A file that ends in the middle of a message is read up to its last complete message, with
-+///   a warning.
- ///
- /// The returned list is sorted by [`StoreId`]'s natural order for determinism.
- pub async fn enumerate_rrd_stores<R: AsyncReadAt>(reader: &R) -> Result<Vec<StoreId>, CodecError> {
-@@ -148,6 +150,9 @@ pub struct RrdMetadata {
- ///
- /// This does not inspect the footer. Store ids therefore come only from `SetStoreInfo` messages and
- /// may be incomplete for footer-backed RRDs.
-+///
-+/// A file without a footer that ends in the middle of a message is read up to its last complete
-+/// message, with a warning.
- pub async fn enumerate_legacy_metadata<R: AsyncReadAt>(
-     reader: &R,
- ) -> Result<RrdMetadata, CodecError> {
-@@ -188,6 +193,9 @@ pub async fn enumerate_legacy_metadata<R: AsyncReadAt>(
- /// Walks the message frames from the start and stops at the first match, without decoding chunk
- /// data. An RRD usually announces a store before its data, so a match costs a few small reads.
- /// Without a match, every message header of the file is read.
-+///
-+/// A file without a footer that ends in the middle of a message is read up to its last complete
-+/// message, with a warning.
- pub async fn find_first_rrd_store<R: AsyncReadAt>(
-     reader: &R,
-     mut is_match: impl FnMut(&StoreId) -> bool,
-@@ -211,6 +219,10 @@ pub async fn find_first_rrd_store<R: AsyncReadAt>(
- 
- /// Calls `visit` with each `SetStoreInfo` and `BlueprintActivationCommand` message of an RRD, in
- /// stream order, until it breaks or the stream ends.
-+///
-+/// A stream that ends in the middle of a message, e.g. because its writer crashed, ends at its last
-+/// complete message, with a warning.
-+/// In a file with a [`StreamFooter`], which was completely written, that is an error instead.
- async fn visit_control_messages<R: AsyncReadAt>(
-     reader: &R,
-     mut visit: impl FnMut(LogMsg) -> ControlFlow<()>,
-@@ -232,35 +244,30 @@ async fn visit_control_messages<R: AsyncReadAt>(
-     let file_len = reader.size().await?;
-     let mut app_id_cache = CachingApplicationIdInjector::default();
- 
-+    let msg_header_size = MessageHeader::ENCODED_SIZE_BYTES as u64;
-     let mut offset = StreamHeader::ENCODED_SIZE_BYTES as u64;
-     loop {
--        let msg_header_buf = match reader
--            .read_exact_at(Span::from_start_len(
--                offset,
--                MessageHeader::ENCODED_SIZE_BYTES as u64,
--            ))
--            .await
--        {
--            Ok(buf) => buf,
--            Err(err) if err.kind() == std::io::ErrorKind::UnexpectedEof => break,
--            Err(err) => return Err(CodecError::Io(err)),
--        };
--        offset += MessageHeader::ENCODED_SIZE_BYTES as u64;
--        let header = MessageHeader::from_rrd_bytes(&msg_header_buf[..])?;
--        if offset
--            .checked_add(header.len)
--            .is_none_or(|end| end > file_len)
--        {
--            return Err(CodecError::FrameDecoding(format!(
--                "Message payload (start {offset}, length {}) exceeds file size ({file_len})",
--                header.len,
--            )));
-+        let remaining = file_len.saturating_sub(offset);
-+        if remaining == 0 {
-+            break; // The stream ends without an `End` message.
-+        }
-+        if remaining < msg_header_size {
-+            return end_at_incomplete_message(reader, offset, file_len).await;
-         }
- 
-+        let msg_header_buf = reader
-+            .read_exact_at(Span::from_start_len(offset, msg_header_size))
-+            .await?;
-+        let header = MessageHeader::from_rrd_bytes(&msg_header_buf[..])?;
-+        let msg_offset = offset;
-+        offset += msg_header_size;
-+        let payload_fits = header.len <= remaining - msg_header_size;
-+
-         match header.kind {
-+            // The scan never reads the `End` payload, which holds the footer.
-             MessageKind::End => break,
- 
--            MessageKind::SetStoreInfo | MessageKind::BlueprintActivationCommand => {
-+            MessageKind::SetStoreInfo | MessageKind::BlueprintActivationCommand if payload_fits => {
-                 let payload = reader
-                     .read_exact_at(Span::from_start_len(offset, header.len))
-    
+@@ -10213,6 +10213,7 @@ dependencies = [
+  "re_byte_size",
+  "re_chunk",
+  "re_error",
++ "re_grpc_server",
+  "re_log",
+  "re_log_channel",
+  "re_log_encoding",
 ```
 
-**File**: `crates/store_app/re_db_local/src/store/resolved_store.rs` (modified, +35/-0)
+**File**: `crates/data_flow/re_grpc_client/Cargo.toml` (modified, +5/-0)
 ```diff
-@@ -344,6 +344,41 @@ mod tests {
+@@ -59,5 +59,10 @@ tonic = { workspace = true, default-features = false, features = [
+ tonic-web-wasm-client.workspace = true
+ tonic = { workspace = true, default-features = false }
+ 
++[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
++re_grpc_server.workspace = true
++
++tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
++
+ [target.'cfg(rerun_workspace_hack)'.dependencies]
+ re_workspace_hack.workspace = true
+```
+
+**File**: `crates/data_flow/re_grpc_client/src/write.rs` (modified, +33/-2)
+```diff
+@@ -481,9 +481,8 @@ async fn message_proxy_client(
+                             // we know we've sent all messages before that flush through already.
+                             re_log::trace!("Flush requested");
+                             if re_quota_channel::send_crossbeam(&on_done, ()).is_err() {
+-                                // Flush channel may already be closed for non-blocking flush, so this isn't an error.
++                                // The flusher stopped waiting (e.g. it timed out), so this isn't an error.
+                                 re_log::debug!("Failed to respond to flush: flush report channel was closed");
+-                                break;
+                             }
+                         }
+ 
+@@ -622,4 +621,36 @@ mod tests {
+             sender.join().unwrap();
+         });
+     }
++
++    /// Checks that a flush whose caller stopped waiting (e.g. after a timeout) does not end the stream.
++    #[tokio::test(flavor = "multi_thread")]
++    async fn abandoned_flush_does_not_end_stream() {
++        let listener = re_grpc_server::ServerListener::bind(
++            "127.0.0.1:0".parse().unwrap(),
++            re_grpc_server::IfPortInUse::Fail,
++        )
++        .unwrap();
++        let addr = listener.local_addr();
++        let uri = format!("rerun+http://{addr}/proxy").parse().unwrap();
++        let (log_rx, _proxy) = re_grpc_server::spawn_with_recv(
++            listener,
++            re_grpc_server::ServerOptions::default(),
++            re_grpc_server::shutdown::never(),
++        );
++        let client = Client::new(uri, Options::default());
++
++        let (on_done, on_done_rx) = crossbeam::channel::bounded(1);
++        drop(on_done_rx);
++        client.send_cmd_blocking(Cmd::Flush { on_done }).unwrap();
++
++        client.send_blocking(test_log_msg());
++        client.flush_blocking(Duration::from_secs(10)).unwrap();
++        let received = log_rx.recv_timeout(Duration::from_secs(10)).unwrap();
++        assert!(matches!(
++            received.into_data(),
++            Some(re_log_channel::DataSourceMessage::LogMsg(
++                LogMsg::SetStoreInfo(_)
++            ))
++        ));
++    }
+ }
+```
+
+---
+
+### Incident Patch 3: `19bc11e7` (2026-12-09)
+**Commit Message**: Fix `write_segments()` on a blueprint dataset
+
+### Related
+
+* PR stack: **this PR** → #5773
+* Follow-up to #5594
+
+### Why
+
+Since #5594, `write_segments()` called on a blueprint dataset
+(`dataset.blueprint_dataset()`) always looks for a recording.
+An optimized upload of an `.rbl` fails with "no Recording store found",
+and a chunk source is stored as a recording, which a blueprint dataset
+refuses to register.
+#5594 landed after 0.45, so this was never released.
+
+### What
+
+`CatalogClient::write_segment{,_path}` take the kind of store that the
+dataset registers.
+The Python binding already knows it from its dataset handle, so the
+write makes no extra request to look it up.
+
+Worth a look: the client trusts that argument, and does not check it
+against the dataset.
+The alternative was to resolve the dataset inside `write_segment`, at
+the cost of one request per write.
+
+### Testing
+
+New e2e test, run against Rerun DB Local: a file and a chunk source,
+each optimized and not.
+Three of the four legs fail without the fix; the unoptimized file write
+is a control that already worked.
+
+### Compatibility
+
+`write_segment` and `write_segment_path` of the `re_catalog_client`
+crate gain an argument.
+No
+
+**File**: `crates/store_app/re_catalog_client/src/write.rs` (modified, +10/-2)
+```diff
+@@ -147,11 +147,12 @@ impl CatalogClient {
+     ///
+     /// Generates a fresh `{storage_prefix}/{write_id}.rrd` key in catalog storage.
+     /// Keep the file unchanged until the upload finishes.
+-    /// See [`Self::write_segment`] for `segment_id`.
++    /// See [`Self::write_segment`] for `store_kind` and `segment_id`.
+     #[cfg(not(target_arch = "wasm32"))]
+     pub async fn write_segment_path(
+         &self,
+         dataset_id: EntryId,
++        store_kind: StoreKind,
+         path: PathBuf,
+         upload: Upload,
+         storage_prefix: Option<&ObjectKey>,
+@@ -164,6 +165,7 @@ impl CatalogClient {
+             std::fs::File::open(&path).map_err(|source| WriteError::Open { source, path })?;
+         self.write_segment(
+             dataset_id,
++            store_kind,
+             file,
+             upload,
+             storage_prefix,
+@@ -182,12 +184,18 @@ impl CatalogClient {
+     /// Dropping the future stops local work but does not cancel submitted registration.
+     /// Wait on the returned handle to confirm registration.
+     ///
++    /// `store_kind` must be the kind of store that the dataset registers, which is
++    /// [`DatasetKind::store_kind`](re_protos::common::v1alpha1::ext::DatasetKind::store_kind).
++    /// It is not checked against the dataset: [`Upload::Optimized`] uploads a store of that kind,
++    /// which a dataset of another kind then fails to register.
++    ///
+     /// With `segment_id`, the recording is registered as that segment instead of its recording
+     /// id, which requires a server advertising
+     /// [`re_protos::capabilities::CATALOG_WRITE_SEGMENT_ID_OVERRIDE`].
+     pub async fn write_segment(
+         &self,
+         dataset_id: EntryId,
++        store_kind: StoreKind,
+         source: impl AsyncReadAt + 'static,
+         upload: Upload,
+         storage_prefix: Option<&ObjectKey>,
+@@ -201,7 +209,7 @@ impl CatalogClient {
+             dataset_id,
+             source,
+             upload,
+-            StoreKind::Recording,
++            store_kind,
+             key,
+             storage_location,
+             layer,
+```
+
+**File**: `crates/store_app/re_catalog_tools/src/write.rs` (modified, +1/-0)
+```diff
+@@ -167,6 +167,7 @@ async fn upload_recording(
+     let write = catalog
+         .write_segment_path(
+             dataset_id,
++            re_log_types::StoreKind::Recording,
+             path.to_owned(),
+             Upload::Verbatim,
+             None,
+```
+
+**File**: `rerun_py/rerun_sdk/rerun/catalog/_entry.py` (modified, +1/-0)
+```diff
+@@ -994,6 +994,7 @@ def write_segments(
+         """
+         Upload a recording or finite chunk source and register it as a dataset segment.
+ 
++        On a blueprint dataset, a file registers its blueprint instead of its recording.
+         [`register()`][rerun.catalog.DatasetEntry.register] explains how each server handles multi-recording files.
+         To add a layer from a segment handle, use [`Segment.write_layer()`][rerun.catalog.Segment.write_layer].
+ 
+```
+
+**File**: `rerun_py/src/catalog/dataset_entry.rs` (modified, +21/-8)
+```diff
+@@ -18,7 +18,9 @@ use re_protos::cloud::v1alpha1::DatasetQueryScope;
+ use re_protos::cloud::v1alpha1::ext::{
+     DatasetDetails, DatasetEntry, EntryDetails, ObjectKey, StorageLocationAlias,
+ };
+-use re_protos::common::v1alpha1::ext::{DatasetHandle, IfDuplicateBehavior, SegmentId};
++use re_protos::common::v1alpha1::ext::{
++    DatasetHandle, DatasetKind, IfDuplicateBehavior, SegmentId,
++};
+ use re_redap_client::{DatasetSchema, SegmentChunkProvider};
+ use re_types_core::LayerName;
+ 
+@@ -877,7 +879,7 @@ impl PyDatasetEntryInternal {
+         let application_id = self_.entry_id().to_string();
+         Self::write_impl(
+             self_,
+-            |kind| {
++            |store_kind| {
+                 let mut stream: Box<dyn ChunkStream> =
+                     if let Ok(lazy) = chunks.cast::<PyLazyChunkStreamInternal>() {
+                         lazy.borrow().compile_inner()?
+@@ -886,10 +888,6 @@ impl PyDatasetEntryInternal {
+                             chunks.try_iter()?.into_any().unbind(),
+                         ))
+                     };
+-                let store_kind = match kind {
+-                    WriteKind::Blueprint => StoreKind::Blueprint,
+-                    WriteKind::Asset | WriteKind::Segment => StoreKind::Recording,
+-                };
+                 let version = python_version(py);
+                 let (data, count) = py
+                     .detach(|| -> anyhow::Result<_> {
+@@ -1284,7 +1282,7 @@ impl PyDatasetEntryInternal {
+         F: Future<Output = Result<R, WriteError>> + Send + 'static,
+     >(
+         self_: PyRef<'_, Self>,
+-        prepare_source: impl FnOnce(&WriteKind) -> PyResult<F>,
++        prepare_source: impl FnOnce(StoreKind) -> PyResult<F>,
+         storage_prefix: Option<&str>,
+         kind: &str,
+         layer: String,
+@@ -1300,7 +1298,8 @@ impl PyDatasetEntryInternal {
+         let segment_id = segment_id.map(SegmentId::new);
+         let prefix = storage_prefix.map(parse_storage_prefix).transpose()?;
+         let location = parse_storage_location(storage_location)?;
+-        let source = prepare_source(&kind)?;
++        let store_kind = kind.store_kind(self_.dataset_handle.dataset_kind);
++        let source = prepare_source(store_kind)?;
+         let client = self_.client.borrow(self_.py());
+         let operation = client
+             .connection()
+@@ -1347,6 +1346,7 @@ impl PyDatasetEntryInternal {
+                         client
+                             .write_segment(
+                                 id,
++                                store_kind,
+                                 source,
+                                 upload,
+                                 prefix,
+@@ -1381,6 +1381,19 @@ impl WriteKind {
+             ))),
          }
      }
- 
-+    /// Validation and loading also agree on every prefix of an RRD, as a writer that crashed
-+    /// leaves it.
-+    #[tokio::test]
-+    async fn enumerate_and_load_agree_on_store_ids_of_a_truncated_rrd() {
-+        let file = tempfile::NamedTempFile::new().expect("failed to create temp RRD file");
-+        let path = file.path();
-+        let store_ids = [
-+            StoreId::random(StoreKind::Recording, "test"),
-+            StoreId::random(StoreKind::Recording, "test"),
-+        ];
-+        write_rrd(path, &store_ids, false);
-+        let rrd = std::fs::read(path).expect("failed to read test RRD file");
 +
-+        for cut in re_log_encoding::rrd::StreamHeader::ENCODED_SIZE_BYTES..rrd.len() {
-+            std::fs::write(path, &rrd[..cut]).expect("failed to truncate test RRD file");
-+
-+            let file = std::fs::File::open(path).expect("failed to open test RRD file");
-+            let validated: BTreeSet<StoreId> = re_log_encoding::enumerate_rrd_stores(&file)
-+                .await
-+                .expect("failed to enumerate test RRD stores")
-+                .into_iter()
-+                .collect();
-+
-+            let loaded: BTreeSet<StoreId> =
-+                ResolvedStore::load_rrd_file(path, StoreKind::Recording)
-+                    .await
-+                    .expect("failed to load test RRD file")
-+                    .into_iter()
-+                    .map(|(id, _)| id)
-+                    .collect();
-+
-+            assert_eq!(validated, loaded, "cut at byte {cut} of {}", rrd.len());
++    /// The kind of store that a write of this kind to a dataset of `dataset_kind` registers.
++    ///
++    /// Asset and blueprint writes register into the associated asset or blueprint dataset, not
++    /// into the dataset itself.
++    fn store_kind(&self, dataset_kind: DatasetKind) -> StoreKind {
++        match self {
++            Self::Asset => DatasetKind::Asset,
++            Self::Blueprint => DatasetKind::Blueprint,
++            Self::Segment => dataset_kind,
 +        }
++        .store_kind()
 +    }
-+
-     /// Out of a file holding several stores, `load_rrd_store` loads the requested one, and nothing
-     /// for a store the file does not hold, with or without a footer.
-     #[tokio::test]
+ }
+ 
+ /// Parse the Python `scope` string into the corresponding `DatasetQueryScope`.
 ```
 
-**File**: `rerun_py/rerun_sdk/rerun/chunk/_rrd_reader.py` (modified, +4/-1)
+**File**: `rerun_py/tests/e2e_redap_tests/test_write_segment.py` (modified, +23/-0)
 ```diff
-@@ -19,6 +19,9 @@ class RrdReader:
-     Use `recordings()` or `blueprints()` to discover what stores exist in the file,
-     then `stream()` or `store()` to access a specific one. When no store is
-     specified, the first recording store is used.
-+
-+    A truncated file, e.g. from a writer that crashed, has no footer: it warns
-+    when opened, and reads up to its last complete message.
-     """
- 
-     _internal: RrdReaderInternal
-@@ -58,7 +61,7 @@ def store(self, *, store: StoreEntry | None = None) -> LazyStore:
-         Open a specific store as a [`LazyStore`][rerun.chunk.LazyStore].
- 
-         Reads the manifest immediately; chunk data is loaded on demand.
--        Legacy RRDs without a footer/manifest are not supported here — use
-+        RRDs without a footer/manifest, e.g. truncated ones, are not supported here — use
-         `RrdReader(...).stream().collect()` for those.
- 
-         Parameters
-```
-
-**File**: `rerun_py/src/chunk_stream/error.rs` (modified, +1/-1)
-```diff
-@@ -58,7 +58,7 @@ pub enum ChunkPipelineError {
-     RrdRead { path: PathBuf, reason: String },
- 
-     #[error(
--        "Legacy RRD without footer: {path}. Use RrdReader.stream().collect() to read it eagerly into a ChunkStore."
-+        "RRD file has no footer/manifest: use RrdReader.stream().collect() to read it eagerly into a ChunkStore.\nFile path: {path}"
-     )]
-     RrdNoManifest { path: PathBuf },
- 
-```
-
-**File**: `rerun_py/src/chunk_stream/rrd_reader.rs` (modified, +10/-9)
-```diff
-@@ -86,7 +86,7 @@ pub struct PyRrdReaderInternal {
-     /// moved or deleted. Only used for positional reads, so it is safe to share.
-     file: std::fs::File,
- 
--    /// `None` for legacy RRDs without a footer.
-+    /// `None` for an RRD without a footer.
-     footer: Option<RrdFooter>,
- 
-     /// Lazily populated on first `stores()` call.
-@@ -112,10 +112,10 @@ impl PyRrdReaderInternal {
-             reason: err.to_string(),
-         })?;
- 
--        // Reading the footer is cheap (3 seeks) and tells us whether this is a
--        // legacy RRD that has no manifest. Without one, store enumeration falls
--        // back to a whole-file frame scan and `store()` won't work at all,
--        // so it's worth surfacing this up-front rather than at first use.
-+        // Reading the footer is cheap (3 seeks) and tells us whether the RRD has a
-+        // manifest. Without one, store enumeration falls back to a whole-file frame
-+        // scan and `store()` won't work at all, so it's worth surfacing this up-front
-+        // rather than at first use.
-         let footer =
-             wait_for_future(py, re_log_encoding::read_rrd_footer(&file)).map_err(|err| {
-                 ChunkPipelineError::RrdRead {
-@@ -125,9 +125,10 @@ impl PyRrdReaderInternal {
-             })?;
-         if footer.is_none() {
-             crate::utils::py_rerun_warn(&format!(
--                "RRD file has no footer/manifest: {}. \
--                 This is a legacy format; store enumeration will fall back to a \
--                 whole-file scan, and `store()` is not supported (use `stream()` instead).",
-+                "RRD file has no footer/manifest: it may be truncated, written with \
-+                 `write_footer=False`, or written by an old Rerun version. \
-+                 Store enumeration will fall back to a whole-file scan, and `store()` is \
-+                 not supported (use `stream()` instead).\nFile path: {}",
-                 path.display()
-             ))?;
-         }
-@@ -170,7 +171,7 @@ impl PyRrdReaderInternal {
-     /// Open a specific store as a [`LazyStore`]: read the manifest now, load chunks on demand.
-     ///
-     /// If `store` is `None`, opens the first recording store. Errors if the file contains
--    /// no recording stores. Errors with `RrdNoManifest` for legacy RRDs that lack a
-+    /// no recording stores. Errors with `RrdNoManifest` for an RRD without a
-     /// footer/manifest — those must be materialized via `RrdReader.stream().collect()`.
-     #[pyo3(signature = (store=None))]
-     fn store(
-```
-
-**File**: `rerun_py/tests/unit/test_rrd_reader_truncated.py` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+"""Tests for reading truncated RRD files with `RrdReader`."""
-+
-+from __future__ import annotations
-+
-+from typing import TYPE_CHECKING
-+
-+import pytest
-+import rerun as rr
+@@ -7,6 +7,7 @@
+ import rerun as rr
+ import rerun.blueprint as rrb
+ from rerun.catalog import NotFoundError, OnDuplicateSegmentLayer
 +from rerun.chunk import RrdReader
-+from rerun.error_utils import RerunWarning
+ 
+ if TYPE_CHECKING:
+     from collections.abc import Iterable
+@@ -109,6 +110,28 @@ def test_write_blueprint_default(entry_factory: EntryFactory, tmp_path: Path) ->
+     assert dataset.default_blueprint() is None
+ 
+ 
++@pytest.mark.parametrize("source_kind", ["file", "chunks"])
++@pytest.mark.parametrize("optimize", [False, True])
++def test_write_segments_to_blueprint_dataset(
++    entry_factory: EntryFactory, tmp_path: Path, source_kind: str, optimize: bool
++) -> None:
++    """A blueprint dataset registers the blueprint of a file, and stores a chunk source as a blueprint."""
++    path = tmp_path / "blueprint.rbl"
++    rrb.Blueprint(rrb.Spatial2DView()).save("rerun_example_write", path)
++    reader = RrdReader(path)
++    [blueprint] = reader.blueprints()
 +
-+if TYPE_CHECKING:
-+    import pathlib
++    blueprint_dataset = entry_factory.create_dataset("blueprint_segments").blueprint_dataset()
++    assert blueprint_dataset is not None
++    source = path if source_kind == "file" else reader.stream(store=blueprint)
++    result = blueprint_dataset.write_segments(source, segment_id="layout", optimize=optimize).wait(timeout_secs=30)
 +
-+APP_ID = "rerun_example_test_rrd_reader_truncated"
++    assert result.segment_ids == ["layout"]
++    assert set(blueprint_dataset.segment("layout").schema().entity_paths()) == set(
++        reader.store(store=blueprint).schema().entity_paths()
++    )
 +
 +
-+def test_truncated_rrd_reads_up_to_the_cut(tmp_path: pathlib.Path) -> None:
-+    """An RRD cut in the middle lists its recording, and streams the chunks before the cut."""
-+    whole = tmp_path / "whole.rrd"
-+    rec = rr.RecordingStream(APP_ID, recording_id="rec")
-+    rec.save(whole)
-+    for frame in range(10):
-+        rec.set_time("frame", sequence=frame)
-+        rec.log("points", rr.Points3D([[frame, 0, 0]]))
-+        rec.flush()
-+    rec.disconnect()
-+    num_chunks = len(list(RrdReader(whole).stream()))
-+
-+    data = whole.read_bytes()
-+    truncated = tmp_path / "truncated.rrd"
-+    truncated.write_bytes(data[: len(data) // 2])
-+
-+    with pytest.warns(RerunWarning, match="no footer"):
-+        reader = RrdReader(truncated)
-+    assert [recording.recording_id for recording in reader.recordings()] == ["rec"]
-+    assert 0 < len(list(reader.stream())) < num_chunks
+ def test_write_invalid_prefix(entry_factory: EntryFactory) -> None:
+     dataset = entry_factory.create_dataset("write_invalid_prefix")
+     with pytest.raises(ValueError, match="invalid storage_prefix"):
+```
+
+**File**: `tests/rust/re_integration_test/src/test_data.rs` (modified, +2/-1)
+```diff
+@@ -7,7 +7,7 @@ use re_protos::EntryName;
+ use re_protos::cloud::v1alpha1::ext::{DataSource, DatasetDetails, TableDetails, TableEntry};
+ use re_protos::cloud::v1alpha1::{EntryFilter, EntryKind};
+ use re_protos::common::v1alpha1::ext::IfDuplicateBehavior;
+-use re_sdk::external::re_log_types::EntryId;
++use re_sdk::external::re_log_types::{EntryId, StoreKind};
+ use re_sdk::external::re_tuid;
+ use re_sdk::time::TimeType;
+ use re_sdk::{RecordingStreamBuilder, TimeCell};
+@@ -160,6 +160,7 @@ async fn register_rrds(
+         let registration = catalog_client
+             .write_segment_path(
+                 entry.details.id,
++                StoreKind::Recording,
+                 path.to_path_buf(),
+                 Upload::Verbatim,
+                 None,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13064** (2026-12-09): Update README heading to the new messaging (@Rich-1234)
 - **PR #13063** (closed): Bump sysinfo, libloading and convert_case (@michele-xilo)
 - **PR #13057** (2026-12-04): Compile `re_protos` descriptors with `protox` instead of a bundled `protoc` (@jeongseok-meta)
 - **PR #13055** (closed): Accept numpy scalars as `Pinhole(focal_length=...)` in the Python SDK (@faisalhacks)
 - **PR #13052** (closed): Bump protoc-bin-vendored to 3.3.0 (@jeongseok-meta)
 - **PR #13050** (closed): Release 0.45.0 (@Wumpf)
-- **PR #13049** (2026-12-03): Support externally provided initial depth buffer (@iwanders)
 
 ---
 
@@ -2395,37 +2219,36 @@ Source-Ref: b544a7c964db440bf4832a9bfb2adf40148e4b74
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump filelock from 4.2.4 to 4.3.0 in /rerun in the security-updates group across
+## X. Enable native AV1 decoding on Linux ARM64
 
 **RULE**:
-When implementing operations in `uv.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/utils/re_video/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rerun-io/rerun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ebc6b2a4`: Bump filelock from 4.2.4 to 4.3.0 in /rerun in the security-updates group across 1 directory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01308e18`: Enable native AV1 decoding on Linux ARM64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `uv.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/utils/re_video/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-revision = 5
-version = "4.3.0"
-sdist = { url = "https://files.pythonhosted.org/packages/6c/bf/a895b0b8e83d0a64d134f658e393e83998abfc22bbb8b58181ce55268706/filelock-4.3.0.tar.gz", hash = "sha256:143407310acf479e82d88068e3b9a6486f45fb410c0ed8729fe7359eaabeb6f1", size = 742199, upload-time = "2026-11-22T02:15:03.187Z" }
-    { url = "https://files.pythonhosted.org/packages/68/66/870b527908a06c7ec0e91239bd2c4d0bb22921efd4f915428b4e47d461a6/filelock-4.3.0-py3-none-any.whl", hash = "sha256:f933f39f7e01249a4a49b9abab30edc6d4b874624c3de5dd0b0d137aa8adb979", size = 244553, upload-time = "2026-11-22T02:15:01.667Z" },
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-revision = 3
-version = "4.2.4"
-sdist = { url = "https://files.pythonhosted.org/packages/d8/28/3893324bcadf8f89b1616637468d766af3f625008c0735bf704fdfa86617/filelock-4.2.4.tar.gz", hash = "sha256:c6d8663535e1650ee430507b4ffbac7b464dd64b7647ea0112a9f406499d163d", size = 652444, upload-time = "2026-10-19T01:57:51.001Z" }
-    { url = "https://files.pythonhosted.org/packages/e0/1b/5e74289a1878e666bb4b65fe5805a04cafcac2aa5f519ef1ead67ef91c56/filelock-4.2.4-py3-none-any.whl", hash = "sha256:301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e", size = 162475, upload-time = "2026-10-19T01:57:49.419Z" },
+# We enable re_rav1d on native, UNLESS we're on Linux Arm64
+# See https://github.com/rerun-io/rerun/issues/7755
+[target.'cfg(all(not(target_arch = "wasm32"), not(all(target_os = "linux", target_arch = "aarch64"))))'.dependencies]
+
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ebc6b2a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01308e18` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

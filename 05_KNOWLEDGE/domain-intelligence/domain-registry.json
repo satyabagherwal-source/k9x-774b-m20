@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T21:02:30.569Z",
-  "total_records": 3744,
+  "last_updated": "2026-12-09T21:12:55.213Z",
+  "total_records": 3746,
   "domains": {
     "A": {
       "total": 38,
@@ -111,7 +111,7 @@
       ]
     },
     "D": {
-      "total": 1301,
+      "total": 1303,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1413,7 +1413,9 @@
         "domain_intelligence-research-knowledge-intelligence-hf-ideogram-ai-ideogram-4-6-dev-learnings-core-i",
         "domain_intelligence-research-knowledge-intelligence-nanbeige-nanbeige4-3-3b-core-invariants",
         "DOM-D-6CE4CE3C",
-        "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-3b-learnings-core-invari"
+        "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-3b-learnings-core-invari",
+        "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants"
       ]
     },
     "E": {
@@ -15660,10 +15662,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-technical-construction-intelligence-wcandillon-reac.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
       "repository": "wcandillon/react-native-skia",
-      "content_hash": "7b543be03ed1d3d92ce6f3ffd09d034e7bc5f7d0fc73bbdb346f9a3c89b709b7",
-      "created_at": "2026-12-09T02:22:45.064Z"
+      "content_hash": "b2af82644eecb6b4b558789db490d44ffdf688bdb5dd3a628525e4000399f5b9",
+      "created_at": "2026-12-09T21:12:40.056Z"
     },
     "DOM-D-AF708B11": {
       "record_id": "DOM-D-AF708B11",
@@ -15773,8 +15775,8 @@
       "title": "Technical Construction Intelligence: shopify-react-native-skia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-learnings-technical-construction-intelligence-shopify-.md",
       "repository": "shopify-react-native-skia-learnings",
-      "content_hash": "14f1a2c2b5fe9877f1c9c731af911f2ec3563b2e60279297b9b409bacda8492a",
-      "created_at": "2026-12-04T02:33:23.895Z"
+      "content_hash": "a9e7ebc5e20ce91cdb2144bade9b114a93fc2649761e89fd44d1016bb4879a80",
+      "created_at": "2026-12-09T21:12:53.264Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar",
@@ -53076,8 +53078,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-SVG Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-svg-research-knowledge-intelligence-baidu-unlimited-svg-core-.md",
       "repository": "baidu/Unlimited-SVG",
-      "content_hash": "dc804d35cf259609c95f6d15f9801798dc13caaa2fcdcda0fd1c02d277de41ca",
-      "created_at": "2026-12-05T04:53:51.678Z"
+      "content_hash": "cf195d52519e8d248083dd40c3a13f4764056043bb9d405ea3b9af00d5e01edb",
+      "created_at": "2026-12-09T21:12:31.018Z"
     },
     "DOM-D-76B1EA89": {
       "record_id": "DOM-D-76B1EA89",
@@ -53127,8 +53129,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-svg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-svg-learnings-research-knowledge-intelligence-hf-baidu-unlimi.md",
       "repository": "hf-baidu-unlimited-svg-learnings",
-      "content_hash": "64fd12cb8e76eaa5050a58d19609e3ed6d16801fe8fe7cb099bdcaa8b70a6bba",
-      "created_at": "2026-12-05T04:54:02.930Z"
+      "content_hash": "4610015e6502409beccdfa3383e7c9bb6c399e205b4a1b4fcdf17fa016726a7c",
+      "created_at": "2026-12-09T21:12:51.979Z"
     },
     "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants",
@@ -65615,6 +65617,24 @@
       "repository": "openziti-zrok-learnings",
       "content_hash": "54c0d1289544d77d644b34e84de84879588adf0f778e5a2de969d71171ff96a7",
       "created_at": "2026-12-09T20:50:11.523Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: rerun-io/rerun Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-research-knowledge-intelligence-rerun-io-rerun-core-invariants.md",
+      "repository": "rerun-io/rerun",
+      "content_hash": "bbddd47bebbb74b7eb954625caa342a2e7eb9bfe278172ce265456374ac38145",
+      "created_at": "2026-12-09T21:12:48.243Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: rerun-io-rerun-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-rerun-io-rerun-learnings-research-knowledge-intelligence-rerun-io-rerun-learning.md",
+      "repository": "rerun-io-rerun-learnings",
+      "content_hash": "d525c984ee6403968e6a9b177f1d3368fa23573882318ea100ce556522a792e4",
+      "created_at": "2026-12-09T21:12:55.213Z"
     }
   }
 }

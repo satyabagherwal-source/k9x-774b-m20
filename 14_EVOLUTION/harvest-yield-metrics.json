@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T21:02:14.418Z",
-  "total_cycles_completed": 16643,
-  "total_learnings_persisted": 16643,
-  "total_rules_promoted": 14318,
+  "last_updated": "2026-12-09T21:12:47.499Z",
+  "total_cycles_completed": 16646,
+  "total_learnings_persisted": 16646,
+  "total_rules_promoted": 14320,
   "history": [
-    {
-      "timestamp": "2026-12-09T06:26:05.142Z",
-      "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
-      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T06:26:08.022Z",
-      "repository": "sharkdp/bat",
-      "learningId": "learn-github-sharkdp-bat",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T06:26:13.791Z",
-      "repository": "lingyired/status-trio",
-      "learningId": "learn-github-lingyired-status-trio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T06:26:17.877Z",
       "repository": "tailscale/tailscale",
@@ -1403,6 +1382,27 @@
       "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
       "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T21:12:30.671Z",
+      "repository": "baidu/Unlimited-SVG",
+      "learningId": "learn-huggingface-baidu-unlimited-svg",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T21:12:39.375Z",
+      "repository": "wcandillon/react-native-skia",
+      "learningId": "learn-github-wcandillon-react-native-skia",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T21:12:47.499Z",
+      "repository": "rerun-io/rerun",
+      "learningId": "learn-github-rerun-io-rerun",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

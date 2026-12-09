@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T21:02:31.251Z",
+  "last_updated": "2026-12-09T21:12:55.746Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T20:39:28.614Z",
@@ -2458,7 +2458,7 @@
       "staged_for_review": 0
     },
     "shopify-react-native-skia-learnings.md": {
-      "processed_at": "2026-12-04T02:33:22.820Z",
+      "processed_at": "2026-12-09T21:12:52.297Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4168,7 +4168,7 @@
       "staged_for_review": 1
     },
     "hf-baidu-unlimited-svg-learnings.md": {
-      "processed_at": "2026-12-05T04:54:02.508Z",
+      "processed_at": "2026-12-09T21:12:51.562Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4628,7 +4628,7 @@
       "staged_for_review": 1
     },
     "rerun-io-rerun-learnings.md": {
-      "processed_at": "2026-12-08T20:42:25.518Z",
+      "processed_at": "2026-12-09T21:12:53.851Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4678,7 +4678,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9345,
+  "total_dossiers_evaluated": 9348,
   "total_canonical_promoted": 856,
-  "total_staged_for_review": 6992
+  "total_staged_for_review": 6994
 }

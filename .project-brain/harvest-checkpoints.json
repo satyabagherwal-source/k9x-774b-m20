@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T21:02:14.423Z",
+  "last_updated": "2026-12-09T21:12:47.502Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7251,14 +7251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wcandillon-react-native-skia",
-      "content_hash": "0005f70a0700ce836881cd225c9b714bd482300a0d2506e9cca372e2d278d671",
-      "verified_at": "2026-12-09T02:22:44.352Z",
+      "content_hash": "6ebdcd2b0d9fb8e49c0e4574b37baada93e3fe0d9a4127d1ca939622c4b530b1",
+      "verified_at": "2026-12-09T21:12:39.382Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T02:22:44.352Z"
+      "last_updated": "2026-12-09T21:12:39.382Z"
     },
     "saltstack/salt": {
       "repository": "saltstack/salt",
@@ -20856,14 +20856,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-svg",
-      "content_hash": "f630f5166ca8995cc91261a2091c95e385ae0354126ed4343262cd8ec69a5809",
-      "verified_at": "2026-12-05T04:53:51.307Z",
+      "content_hash": "f3acda4b838b832a2dc9d5bcc77ff2240cd3f6fc6f3dbb29fed34c211d05ae47",
+      "verified_at": "2026-12-09T21:12:30.674Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T04:53:51.307Z"
+      "last_updated": "2026-12-09T21:12:30.674Z"
     },
     "harness-hub/Inkling-2-Mini-pi-adapted": {
       "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
@@ -21936,14 +21936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rerun-io-rerun",
-      "content_hash": "0657909daa5eb45c94784085e780b9cdd6b2e9298b9c76f384e1d3af87b9aafd",
-      "verified_at": "2026-12-08T20:42:11.940Z",
+      "content_hash": "6f05296592015e957933738525ea08ed1ec7301ed938d37bcbf3c544513b1e91",
+      "verified_at": "2026-12-09T21:12:47.502Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T20:42:11.940Z"
+      "last_updated": "2026-12-09T21:12:47.502Z"
     },
     "jesdga/Qwen4-35B-A3B-Basalt": {
       "repository": "jesdga/Qwen4-35B-A3B-Basalt",

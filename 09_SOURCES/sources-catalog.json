@@ -4753,10 +4753,10 @@
     "repository": "wcandillon/react-native-skia",
     "platform": "github",
     "sourceUrl": "https://github.com/Shopify/react-native-skia",
-    "sourceVersion": "b3530ee6",
+    "sourceVersion": "f4945228",
     "license": "MIT",
-    "contentHash": "eb14af3739803d6c05091167d469c01d71c57da5adcfbd327a8979a0d45f259c",
-    "lastHarvestedAt": "2026-12-04T02:32:40.387Z",
+    "contentHash": "6ebdcd2b0d9fb8e49c0e4574b37baada93e3fe0d9a4127d1ca939622c4b530b1",
+    "lastHarvestedAt": "2026-12-09T21:12:39.368Z",
     "learningId": "learn-github-wcandillon-react-native-skia"
   },
   "saltstack-salt": {
@@ -13795,8 +13795,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-SVG",
     "sourceVersion": "hf-baidu-unlimited-svg",
     "license": "Open-Source",
-    "contentHash": "f630f5166ca8995cc91261a2091c95e385ae0354126ed4343262cd8ec69a5809",
-    "lastHarvestedAt": "2026-12-05T04:53:51.295Z",
+    "contentHash": "f3acda4b838b832a2dc9d5bcc77ff2240cd3f6fc6f3dbb29fed34c211d05ae47",
+    "lastHarvestedAt": "2026-12-09T21:12:30.664Z",
     "learningId": "learn-huggingface-baidu-unlimited-svg"
   },
   "hf-harness-hub-inkling-2-mini-pi-adapted": {
@@ -14493,10 +14493,10 @@
     "repository": "rerun-io/rerun",
     "platform": "github",
     "sourceUrl": "https://github.com/rerun-io/rerun",
-    "sourceVersion": "50f054d0",
+    "sourceVersion": "89cd17cd",
     "license": "Apache-2.0",
-    "contentHash": "0657909daa5eb45c94784085e780b9cdd6b2e9298b9c76f384e1d3af87b9aafd",
-    "lastHarvestedAt": "2026-12-08T20:42:11.929Z",
+    "contentHash": "6f05296592015e957933738525ea08ed1ec7301ed938d37bcbf3c544513b1e91",
+    "lastHarvestedAt": "2026-12-09T21:12:47.492Z",
     "learningId": "learn-github-rerun-io-rerun"
   },
   "hf-jesdga-qwen4-35b-a3b-basalt": {

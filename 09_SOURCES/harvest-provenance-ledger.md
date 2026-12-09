@@ -17658,3 +17658,6 @@ Every entry in this ledger must capture:
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `0c55bd87` | Multi-dimensional audit evidence | 2026-12-09T20:50:02.495Z |
 | `learn-github-openziti-zrok` | `https://github.com/openziti/zrok` | `dee52cf5` | Multi-dimensional audit evidence | 2026-12-09T20:50:03.633Z |
 | `learn-huggingface-poseljacob-inkling-2-mini-tweet-v5` | `https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5` | `hf-poselja` | Multi-dimensional audit evidence | 2026-12-09T21:02:14.410Z |
+| `learn-huggingface-baidu-unlimited-svg` | `https://huggingface.co/baidu/Unlimited-SVG` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-09T21:12:30.664Z |
+| `learn-github-wcandillon-react-native-skia` | `https://github.com/Shopify/react-native-skia` | `f4945228` | Multi-dimensional audit evidence | 2026-12-09T21:12:39.368Z |
+| `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `89cd17cd` | Multi-dimensional audit evidence | 2026-12-09T21:12:47.492Z |
