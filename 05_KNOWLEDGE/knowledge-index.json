@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T04:55:49.254Z",
+  "last_updated": "2026-12-09T05:06:30.432Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32755,
+  "total_items": 32757,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "98759b7b969c19f143a019ca8a35e34951d46874f6b4f3ff940fce5797825eed",
+      "content_hash": "82b0625a51f002280a2813311da304e64d71c77a452b28084ef8977e19b18e65",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T03:19:42.881Z"
+      "persisted_at": "2026-12-09T05:06:30.237Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "71167b21f925c65736eecdd3901f8d68c5441672628937cb6e33ce9248f7fa90",
+      "content_hash": "83f8f6008642ae04360cbb09d84281072e7094d76993c200302154b665d75827",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:19:43.078Z"
+      "persisted_at": "2026-12-09T05:06:30.432Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -113979,9 +113979,9 @@
       "title": "Technical Construction Intelligence: kirillzyusko-react-native-keyboard-controller-learnings Core Invariants",
       "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "cdd3d2cde04d3ed99cf6cab537801e255e4d8d3d64cbf5af6f45d2dea81c26ca",
+      "content_hash": "a618ab8f123a7d319316da8e57b89e550f08dd4ac51fb18b9548e08adc5f96c8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T03:47:20.635Z"
+      "persisted_at": "2026-12-09T05:06:28.556Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kirillzyusko-react-native-keyb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kirillzyusko-react-native-keyb",
@@ -113991,9 +113991,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kirillzyusko-react-native-keyboard-controller-learnings",
       "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "9800e88c9462e3478118956bcb9900561d5d1991d2a04f25ae2c89f41c07710c",
+      "content_hash": "4b691c5feb7227e54e0d8e08485ee1b4ab716267c9792bf70f651488eb17c8c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T03:47:20.962Z"
+      "persisted_at": "2026-12-09T05:06:28.796Z"
     },
     "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants",
@@ -282758,8 +282758,8 @@
       "slug": "kirillzyusko-react-native-keyboard-controller",
       "platform": "github",
       "source_url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-      "source_version": "82ea2906",
-      "content_hash": "ce0fea69bfd70fad08d76b4c4d566af98167b289ff99d20aa72f9701a63fb109",
+      "source_version": "41ff5e7b",
+      "content_hash": "9397eed73759a0094b1be9a5ab1891413b7dfefa0ba7c06f53644c30393f3dc3",
       "dossier_path": "07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
       "promoted_rules": [
@@ -282787,6 +282787,11 @@
           "number": 12524,
           "title": "stop docs deploy failing on concurrent PR preview pushes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13054,
+          "title": "recognize iOS scroll views with fractional widths",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -282794,7 +282799,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T03:47:11.699Z",
+      "verified_at": "2026-12-09T05:06:23.114Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286823,7 +286828,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nex-agi/Nex-N2.6",
       "source_version": "hf-nex-agi-nex-n2.6",
-      "content_hash": "6414cdf9ceeec78927d11a1e144181a895af16d2f73adc2509c7536c701613b9",
+      "content_hash": "5eeda5ba88d49194c13446dc3a60a5f4da2ea9b23ed004f296ed518f63064fee",
       "dossier_path": "07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md",
       "promoted_rules": [],
@@ -286832,7 +286837,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T15:18:55.683Z",
+      "verified_at": "2026-12-09T05:06:14.721Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286849,9 +286854,9 @@
       "title": "Research & Knowledge Intelligence: nex-agi/Nex-N2.6 Core Invariants",
       "repository": "nex-agi/Nex-N2.6",
       "source_version": "hf-nex-agi-nex-n2.6",
-      "content_hash": "5de9bf7c17084b20bfa2c1abc241f3a1aaa616051fc4fed3f27cff7238e85f68",
+      "content_hash": "b05b2c4b856743d636a29410f1043eeb9b50978edce361eb5c30899d452ec3c3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T15:18:56.341Z"
+      "persisted_at": "2026-12-09T05:06:15.313Z"
     },
     "learn-huggingface-maxwell-model-maxwell-v1-flash": {
       "learning_id": "learn-huggingface-maxwell-model-maxwell-v1-flash",
@@ -286952,9 +286957,9 @@
       "title": "Research & Knowledge Intelligence: hf-nex-agi-nex-n2.6-learnings Core Invariants",
       "repository": "hf-nex-agi-nex-n2.6-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b1baf00e582c6f5350832b349b869fab70438f4ec62e10476febc21d414911c",
+      "content_hash": "c59cc5a987aa8cb3450fdd91353b2e33b8fadcec1dba9f5f0d04a729fb52920c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T15:19:07.964Z"
+      "persisted_at": "2026-12-09T05:06:27.396Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-maxwell-model-maxwell-v1-flash-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-maxwell-model-maxwell-v1-flash-learnings-core",
@@ -310563,9 +310568,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "00dedf72be0db1b01e6b074ce2d898604502a7ce04fa66460600edd558772692",
+      "content_hash": "0a650ceaae3d40e9f0de26407401a30f1b85f1ca81efd1faba694bd11ec4cf25",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T03:19:42.641Z"
+      "persisted_at": "2026-12-09T05:06:29.994Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -453731,13 +453736,13 @@
       "item_id": "candidate_directive-benchmark-accept-pdf-detail-with-hidden-workspace-status",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7XOF-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-19MD-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "title": "benchmark): accept PDF detail with hidden workspace status",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff731d6e9500b7536e479c2f2b745bd7e50d581c13b5a3096e9e92c6e477badd",
+      "content_hash": "72d8dfd787c0625ac6470844f504600fb69f2dc5699955561698350a6cfa4994",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T03:19:42.402Z"
+      "persisted_at": "2026-12-09T05:06:29.752Z"
     },
     "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates": {
       "item_id": "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates",
@@ -455994,6 +455999,32 @@
       "content_hash": "71abdf674ec0bb769c0034b399519120001fd5b914617a60d381d2a24310fad2",
       "domain_letter": "D",
       "persisted_at": "2026-12-09T04:55:47.131Z"
+    },
+    "rule-13054": {
+      "learning_id": "rule-13054",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13054,
+      "title": "recognize iOS scroll views with fractional widths",
+      "source_url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
+      "source_version": "41ff5e7b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T05:06:23.114Z"
+    },
+    "candidate_directive-recognize-ios-scroll-views-with-fractional-widths": {
+      "item_id": "candidate_directive-recognize-ios-scroll-views-with-fractional-widths",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-18IE-recognize-ios-scroll-views-with-fractional-widths.md",
+      "title": "recognize iOS scroll views with fractional widths",
+      "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2627f632fea292590c1515036bd2b2bd3a9ee4e07645e3bd6733b7bf07c3a18",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T05:06:28.310Z"
     }
   },
   "ai-builder-brain": {

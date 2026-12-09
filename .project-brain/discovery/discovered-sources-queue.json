@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T04:44:57.143Z",
+  "updated_at": "2026-12-09T05:06:27.986Z",
   "stats": {
-    "total_discovered": 16149,
-    "approved_pending_harvest": 15348,
+    "total_discovered": 16151,
+    "approved_pending_harvest": 15350,
     "harvested_count": 0,
     "rejected_count": 801,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15357,
+      "COMMUNITY_AND_EXPERT": 15359,
       "OFFICIAL_DOCUMENTATION": 449,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -349701,6 +349701,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
         "fileName": "mariadb-server-learnings.md"
+      }
+    },
+    "SRC-79599BC0F94A": {
+      "id": "SRC-79599BC0F94A",
+      "url": "https://github.com/kirillzyusko/react-native-keyboard-controller/blob/7f500dd3036b653ae8deddc3bea4aec544e5696a/example/src/screens/Examples/InteractiveKeyboard/index.tsx",
+      "title": "https://github.com/kirillzyusko/react-native-keyboard-controller/blob/7f500dd3036b653ae8deddc3bea4aec544e5696a/example/src/screens/Examples/InteractiveKeyboard/index.tsx",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T05:06:27.874Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
+        "fileName": "kirillzyusko-react-native-keyboard-controller-learnings.md"
+      }
+    },
+    "SRC-C6433F245935": {
+      "id": "SRC-C6433F245935",
+      "url": "https://github.com/kirillzyusko/react-native-keyboard-controller/pull/1663",
+      "title": "https://github.com/kirillzyusko/react-native-keyboard-controller/pull/1663",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T05:06:27.986Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
+        "fileName": "kirillzyusko-react-native-keyboard-controller-learnings.md"
       }
     }
   }

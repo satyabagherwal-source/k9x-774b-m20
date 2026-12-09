@@ -11343,10 +11343,10 @@
     "repository": "kirillzyusko/react-native-keyboard-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-    "sourceVersion": "82ea2906",
+    "sourceVersion": "41ff5e7b",
     "license": "MIT",
-    "contentHash": "ce0fea69bfd70fad08d76b4c4d566af98167b289ff99d20aa72f9701a63fb109",
-    "lastHarvestedAt": "2026-12-06T03:47:12.116Z",
+    "contentHash": "9397eed73759a0094b1be9a5ab1891413b7dfefa0ba7c06f53644c30393f3dc3",
+    "lastHarvestedAt": "2026-12-09T05:06:23.396Z",
     "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller"
   },
   "margelo-react-native-blur": {
@@ -12755,8 +12755,8 @@
     "sourceUrl": "https://huggingface.co/nex-agi/Nex-N2.6",
     "sourceVersion": "hf-nex-agi-nex-n2.6",
     "license": "Open-Source",
-    "contentHash": "6414cdf9ceeec78927d11a1e144181a895af16d2f73adc2509c7536c701613b9",
-    "lastHarvestedAt": "2026-12-04T15:18:56.020Z",
+    "contentHash": "5eeda5ba88d49194c13446dc3a60a5f4da2ea9b23ed004f296ed518f63064fee",
+    "lastHarvestedAt": "2026-12-09T05:06:15.036Z",
     "learningId": "learn-huggingface-nex-agi-nex-n2-6"
   },
   "hf-maxwell-model-maxwell-v1-flash": {

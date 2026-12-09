@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-XTKB",
-    "timestamp": "2026-12-07T11:32:23.147Z",
-    "repository": "axios/axios",
-    "learningId": "learn-github-axios-axios",
-    "contentHash": "935769afed456472c433ce223028999e3d1105425335e3d5405214667aa234ad",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-XTYF",
-    "timestamp": "2026-12-07T11:32:23.655Z",
-    "repository": "oven-sh/bun",
-    "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "af886b2a729ff9ded4586840577b27a7d6fef4435dfcac154a08b60919c93046",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-XZ15",
     "timestamp": "2026-12-07T11:32:30.233Z",
     "repository": "rustls/rustls",
@@ -7490,6 +7460,36 @@
     "repository": "vespa-engine/vespa",
     "learningId": "learn-github-vespa-engine-vespa",
     "contentHash": "b1337d1f7da31ba4cf3b20d4a75127fbe9b832f2e5ed80830f3dfbc3b3c8f674",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-0Y9J",
+    "timestamp": "2026-12-09T05:06:15.031Z",
+    "repository": "nex-agi/Nex-N2.6",
+    "learningId": "learn-huggingface-nex-agi-nex-n2-6",
+    "contentHash": "5eeda5ba88d49194c13446dc3a60a5f4da2ea9b23ed004f296ed518f63064fee",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-14PR",
+    "timestamp": "2026-12-09T05:06:23.391Z",
+    "repository": "kirillzyusko/react-native-keyboard-controller",
+    "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
+    "contentHash": "9397eed73759a0094b1be9a5ab1891413b7dfefa0ba7c06f53644c30393f3dc3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

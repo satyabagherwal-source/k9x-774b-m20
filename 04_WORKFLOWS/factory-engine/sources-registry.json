@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T04:55:45.729Z",
-    "lastVerified": "2026-12-09T04:55:45.729Z",
+    "lastChecked": "2026-12-09T05:06:26.910Z",
+    "lastVerified": "2026-12-09T05:06:26.910Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -326,8 +326,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T04:21:43.449Z",
-    "lastVerified": "2026-12-09T04:21:43.449Z",
+    "lastChecked": "2026-12-09T05:06:26.554Z",
+    "lastVerified": "2026-12-09T05:06:26.554Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -426,9 +426,9 @@
   "lapce-lapce": {
     "name": "lapce",
     "officialUrl": "https://github.com/lapce/lapce",
-    "lastChecked": "2026-12-07T16:21:31.247Z",
+    "lastChecked": "2026-12-09T05:06:11.452Z",
     "revisionIdentifier": "fbd06b35",
-    "lastVerified": "2026-12-07T16:21:31.247Z"
+    "lastVerified": "2026-12-09T05:06:11.452Z"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {
     "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -1614,9 +1614,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-08T23:42:53.786Z",
+    "lastChecked": "2026-12-09T05:06:21.368Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-08T23:42:53.786Z"
+    "lastVerified": "2026-12-09T05:06:21.368Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -3944,8 +3944,8 @@
     "officialUrl": "https://github.com/liftbridge-io/liftbridge",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T05:11:56.636Z",
-    "lastVerified": "2026-12-08T05:11:56.636Z",
+    "lastChecked": "2026-12-09T05:06:18.915Z",
+    "lastVerified": "2026-12-09T05:06:18.915Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-liftbridge-io-liftbridge",
@@ -6886,9 +6886,9 @@
   "postgresml-postgresml": {
     "name": "postgresml",
     "officialUrl": "https://github.com/postgresml/postgresml",
-    "lastChecked": "2026-12-08T03:33:57.624Z",
+    "lastChecked": "2026-12-09T05:06:24.120Z",
     "revisionIdentifier": "caf2b6cc",
-    "lastVerified": "2026-12-08T03:33:57.624Z"
+    "lastVerified": "2026-12-09T05:06:24.120Z"
   },
   "vercel-labs-opensrc": {
     "name": "opensrc",
@@ -12462,14 +12462,14 @@
     "officialUrl": "https://github.com/kirillzyusko/react-native-keyboard-controller",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-06T03:47:10.233Z",
-    "lastVerified": "2026-12-06T03:47:10.233Z",
+    "lastChecked": "2026-12-09T05:06:22.030Z",
+    "lastVerified": "2026-12-09T05:06:22.030Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
-    "contentHash": "ce0fea69bfd70fad08d76b4c4d566af98167b289ff99d20aa72f9701a63fb109",
+    "contentHash": "9397eed73759a0094b1be9a5ab1891413b7dfefa0ba7c06f53644c30393f3dc3",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14932,12 +14932,12 @@
     "officialUrl": "https://huggingface.co/nex-agi/Nex-N2.6",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T15:18:55.166Z",
-    "lastVerified": "2026-12-04T15:18:55.166Z",
+    "lastChecked": "2026-12-09T05:06:14.232Z",
+    "lastVerified": "2026-12-09T05:06:14.232Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nex-agi-nex-n2-6",
-    "contentHash": "6414cdf9ceeec78927d11a1e144181a895af16d2f73adc2509c7536c701613b9",
+    "contentHash": "5eeda5ba88d49194c13446dc3a60a5f4da2ea9b23ed004f296ed518f63064fee",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

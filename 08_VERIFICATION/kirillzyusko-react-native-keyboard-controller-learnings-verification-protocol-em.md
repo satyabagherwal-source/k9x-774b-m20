@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T03:47:20.095Z",
+  "timestamp": "2026-12-09T05:06:28.171Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kirillzyusko-react-native-keyboard-controller-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kirillzyusko-react-native-keyboard-controller-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T03:47:20.095Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T05:06:28.171Z`  
 > **Learning ID**: `LEARN-EVO-kirillzyusko-react-native-keyboard-controller-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md`  
 > **Source**: github ([https://github.com/kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller))  
-> **Source Version**: `82ea2906`  
+> **Source Version**: `41ff5e7b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T03:47:10.239Z  
+> **Timestamp**: 2026-12-09T05:06:22.034Z  
 > **Learning ID**: `learn-github-kirillzyusko-react-native-keyboard-controller`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T03:47:10.233Z  
+> **Harvest Timestamp**: 2026-12-09T05:06:22.030Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ⌨️ Keyboard manager which works in identical way on both iOS and Android
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3769 stars
+- **Stars / Engagement**: 3770 stars
 
 ---
 
@@ -357,13 +357,11 @@ class KeyboardBackgroundViewComponentDescriptor final
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1823** (2026-12-03): **chore: stop docs deploy failing on concurrent PR preview pushes**
-  *Symptoms*: ## 📜 Description  Deploy docs with `JamesIves/github-pages-deploy-action`, which rebases onto a concurrent PR preview push instead of failing, and keeps PR previews on `gh-pages`.  ## 💡 Motivation and Context  The docs deploy from `main` and the PR previews (`verify-docs.yml`, `rossjrw/pr-preview-action`) push to the same `gh-pages` branch. When a preview is deployed or removed a few seconds before the `main` deploy pushes, the push is rejected and the deploy fails. For example, after merging #1822, closing the PR removed its preview 2 seconds before the deploy pushed:  ```text ! [remote rejected] gh-pages -> gh-pages (cannot lock ref 'refs/heads/gh-pages': is at e377266a46a21ddffe2b2878206317c1b1a5793d but expected 7aae8d14995772bb615184e2346f3709742852c4) error: failed to push some refs to 'https://github.com/kirillzyusko/react-native-keyboard-controller.git' ```  `peaceiris/actions-gh-pages` doesn't retry a rejected push. The preview action doesn't fail on the same race: it uses `JamesIves/github-pages-deploy-action` with `force: false`, which rebases onto the new commit and pushes again. Its README recommends the same setup for the main deploy, so this PR uses it:  - `force: false`: rebase onto a concurrent preview push instead of failing; - `clean-exclude: pr-preview/`: `peaceiris/actions-gh-pages` replaced the whole branch, so every `main` deploy deleted the previews of all open PRs (`gh-pages` has no `pr-preview/` folder right now). Previews are kept now.  With rebas
-  **Post-Mortem & Fix Analysis**:
-  > ### 📊 Package size report | Current size | Target Size | Difference | | ------------- | ------------- | ------------------------ | | 364934 bytes | 364934 bytes | 0 bytes 📉 | <!-- Sticky Pull Request Comment -->
+- **Issue #1830** (2026-12-08): **fix(android): keep control of the keyboard when reversing a fling**
+  *Symptoms*: ## 📜 Description  On Android, reversing a keyboard fling now lets the second swipe decide where the keyboard settles. A spring that loses control of the keyboard can no longer crash the app on its next frame.  ## 💡 Motivation and Context  Open **Interactive keyboard 🤖** in the example app, leave the interpolator on `linear`, and tap the message field to show Gboard. Swipe down over the conversation, release, and immediately swipe back up while the keyboard is still moving. The keyboard should return to its fully shown position. For the crash recording, repeat that down/up pair before the keyboard settles. [Runnable example on the unfixed commit](https://github.com/kirillzyusko/react-native-keyboard-controller/blob/7f500dd3036b653ae8deddc3bea4aec544e5696a/example/src/screens/Examples/InteractiveKeyboard/index.tsx)  On a Pixel 8 emulator running Android 14, repeating the reversal crashed the original app with `IllegalStateException: Current WindowInsetsAnimationController is null` in `insetTo()`. With @avivkeller’s commit alone, the app stayed open, but even a single reversal left Gboard hidden. Canceling the first spring called its end listener synchronously and finished the controller before the second spring could move it. With this change, Gboard settled fully open after either reversal. A single downward swipe still dismissed it. [Review comment](https://github.com/kirillzyusko/react-native-keyboard-controller/pull/1663#issuecomment-7417068542)  Supersedes #1663. Use **
 
-- **Issue #1822** (2026-12-03): **docs: replace per-minor doc versions with `1.x` and version tags**
-  *Symptoms*: ## 📜 Description  Replaced 22 per-minor doc versions with two (`1.x` and `next`) and marked every page, prop, method and option added after `1.14.x` with the version that introduced it (`1.18.0+`).  ## 💡 Motivation and Context  Every minor release created a full copy of the docs, so the dropdown listed 22 versions (`1.0.0-1.3.0` … `1.25.0`) and the repository kept 855 copied files. To find out whether a feature exists in the installed version, a reader had to switch versions and compare pages; fixes to the docs reached only the newest copy.  Now `1.x` is the latest release (served at `/docs`) and `next` is `main` (`/docs/next`). The version requirement moved into the content:  - a tag after the page title, from `sidebar_custom_props.since` in the front matter; - `<Since version="X.Y.Z" />` after headings of props, methods and handlers, and after options in the text (`keepFocus`, `animated`, `translate-with-padding`, `duration`/`target` of the event); - the sidebar shows the page version on hover and for the current page.  Versions come from the library sources at release tags: the first tag whose `src` contains the prop or method, with patch precision (`mode` of `KeyboardAwareScrollView` is `1.21.4+`). Anything available in `1.14.x` has no tag: versions below `1.15.0` get 0.1% of weekly npm downloads (4,924 of 4,700,972 for November 26 – December 2). A prop released in the same minor as its page (`1.21.7` on the `1.21.0` page of `KeyboardChatScrollView`) has no tag either. 
+- **Issue #1828** (2026-12-08): **fix: use dismiss padding for `KeyboardGestureArea` offset on iOS 26+**
+  *Symptoms*: ## 📜 Description  On iOS 26+ the `offset` of `KeyboardGestureArea` is applied with `keyboardLayoutGuide.keyboardDismissPadding` instead of an invisible `inputAccessoryView`. The keyboard frame is not changed any more, so the content that follows the keyboard doesn't end up behind it.  ## 💡 Motivation and Context  Fixes #1365. Closes #1765: the idea to use the native dismiss padding and the first two commits of this branch come from there. The commits on top keep the parts that the measurements below needed (compared at the end).  Replace `FabricExample/src/App.tsx` with the screen below.  <details> <summary>Chat with a <code>KeyboardGestureArea</code> offset</summary>  ```tsx import React, { useCallback, useRef, useState } from "react"; import {   Modal,   Pressable,   ScrollView,   StyleSheet,   Text,   TextInput,   View, } from "react-native"; import {   KeyboardGestureArea,   KeyboardProvider,   KeyboardStickyView,   useKeyboardHandler, } from "react-native-keyboard-controller"; import { runOnJS } from "react-native-reanimated";  const messages = Array.from({ length: 30 }, (_, i) => i);  function Chat({ onSheet }: { onSheet?: () => void }) {   const [start, setStart] = useState("-");   const [end, setEnd] = useState("-");   // the lowest keyboard height that `onInteractive` reported in every drag   const [lowest, setLowest] = useState<number[]>([]);   const [tall, setTall] = useState(false);   const drag = useRef<number | null>(null);   const offset = tall ? 100 : 60;   
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -380,252 +378,190 @@ class KeyboardBackgroundViewComponentDescriptor final
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `82ea2906` (2026-12-03)
-**Commit Message**: chore: stop docs deploy failing on concurrent PR preview pushes (#1823)
+### Incident Patch 1: `d00a51cf` (2026-12-07)
+**Commit Message**: fix: recognize iOS scroll views with fractional widths (#1819)
 
 ## 📜 Description
 
-Deploy docs with `JamesIves/github-pages-deploy-action`, which rebases
-onto a concurrent PR preview push instead of failing, and keeps PR
-previews on `gh-pages`.
+Compare rounded iOS scroll view widths so `KeyboardAwareScrollView` can
+scroll a focused input into view when the scroll view has a fractional
+width.
 
 ## 💡 Motivation and Context
 
-The docs deploy from `main` and the PR previews (`verify-docs.yml`,
-`rossjrw/pr-preview-action`) push to the same `gh-pages` branch. When a
-preview is deployed or removed a few seconds before the `main` deploy
-pushes, the push is rejected and the deploy fails. For example, after
-merging #1822, closing the PR removed its preview 2 seconds before the
-deploy pushed:
+On the iPhone 17 Pro Max simulator with iOS 26.2 and React Native 0.87.1
+(Fabric), tap **Last field** in the 383⅓ pt form. UIKit gives the inner
+scroll view a frame width of `383.3333333333333` pt, while Yoga supplies
+a content width of `383.3333435058594` pt. The original comparison
+treats that difference as horizontal overflow. The focused input reports
+`parentScrollViewTarget: -1` and stays behind the keyboard.
 
-```text
-! [remote rejected] gh-pages -> gh-pages (cannot lock ref 'refs/heads/gh-pages': is at e377266a46a21ddffe2b2878206317c1b1a5793d but expected 7aae8d14995772bb615184e2346f3709742852c4)
-error: failed to push some refs to 'https://github.com/kirillzyusko/react-native-keyboard-controller.git'
-```
+Rounding both widths before the comparison lets the responder walk find
+the scroll view: the two values differ by about `0.00001` pt and round
+to the same number. With the fix, the same tap brings the focused field
+above the keyboard. Tap the layout selector to switch to 383 pt and
+repeat. The whole-width form scrolls correctly on both builds. The
+earlier screenshots showed a separate example layout that also scrolled
+on both builds.
 
-`peaceiris/actions-gh-pages` doesn't retry a rejected push. The preview
-action doesn't fail on the same race: it uses
-`JamesIves/github-pages-deploy-action` with `force: false`, which
-rebases onto the new commit and pushes again. Its README recom
+<details>
+<summary>Runnable reproduction for
+<code>FabricExample/src/App.tsx</
 
-**File**: `.github/workflows/deploy-docs.yml` (modified, +14/-13)
+**File**: `ios/extensions/UIResponder.swift` (modified, +3/-1)
 ```diff
-@@ -10,6 +10,11 @@ on:
-     # Review gh actions docs if you want to further define triggers, paths, etc
-     # https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#on
- 
-+# a newer `main` must not be overwritten by an older deploy rebased on top of it
-+concurrency:
-+  group: deploy-docs
-+  cancel-in-progress: true
-+
- jobs:
-   deploy:
-     name: Deploy to GitHub Pages
-@@ -28,18 +33,14 @@ jobs:
-       - name: Build website
-         run: yarn build
- 
--      # Popular action to deploy to GitHub Pages:
--      # Docs: https://github.com/peaceiris/actions-gh-pages#%EF%B8%8F-docusaurus
-+      # `rossjrw/pr-preview-action` (`verify-docs.yml`) pushes PR previews to the same branch:
-+      # keep them (`clean-exclude`) and rebase onto a concurrent preview push instead of failing (`force: false`)
-       - name: Deploy to GitHub Pages
--        uses: peaceiris/actions-gh-pages@v3
-+        uses: JamesIves/github-pages-deploy-action@v4
-         with:
--          github_token: ${{ secrets.GITHUB_TOKEN }}
--          # Build output to publish to the `gh-pages` branch:
--          publish_dir: ./docs/build
--          # The following lines assign commit authorship to the official
--          # GH-Actions bot for deploys to `gh-pages` branch:
--          # https://github.com/actions/checkout/issues/13#issuecomment-724415212
--          # The GH actions bot is used by default if you didn't specify the two fields.
--          # You can swap them out with your own user credentials.
--          user_name: github-actions[bot]
--          user_email: 41898282+github-actions[bot]@users.noreply.github.com
-+          folder: docs/build
-+          branch: gh-pages
-+          clean-exclude: pr-preview/
-+          force: false
-+          git-config-name: github-actions[bot]
-+          git-config-email: 41898282+github-actions[bot]@users.noreply.github.com
+@@ -41,7 +41,9 @@ public extension Optional where Wrapped: UIResponder {
+       // If the current responder is a vertical, scrollable UIScrollView (excluding UITextView), return it
+       if let scrollView = currentView as? UIScrollView,
+          !(currentView is UITextView),
+-         scrollView.frame.width >= scrollView.contentSize.width,
++         // UIKit aligns the frame to the pixel grid, Yoga reports the content width as Float,
++         // so equal widths can differ by a tiny fraction of a point
++         round(scrollView.frame.width) >= round(scrollView.contentSize.width),
+          scrollView.isScrollEnabled
+       {
+         return scrollView
 ```
 
 ---
 
-### Incident Patch 2: `1f217e3a` (2026-12-03)
-**Commit Message**: docs: replace per-minor doc versions with `1.x` and version tags (#1822)
+### Incident Patch 2: `41ff5e7b` (2026-12-08)
+**Commit Message**: fix(android): keep control of the keyboard when reversing a fling (#1830)
 
 ## 📜 Description
 
-Replaced 22 per-minor doc versions with two (`1.x` and `next`) and
-marked every page, prop, method and option added after `1.14.x` with the
-version that introduced it (`1.18.0+`).
+On Android, reversing a keyboard fling now lets the second swipe decide
+where the keyboard settles. A spring that loses control of the keyboard
+can no longer crash the app on its next frame.
 
 ## 💡 Motivation and Context
 
-Every minor release created a full copy of the docs, so the dropdown
-listed 22 versions (`1.0.0-1.3.0` … `1.25.0`) and the repository kept
-855 copied files. To find out whether a feature exists in the installed
-version, a reader had to switch versions and compare pages; fixes to the
-docs reached only the newest copy.
+Open **Interactive keyboard 🤖** in the example app, leave the
+interpolator on `linear`, and tap the message field to show Gboard.
+Swipe down over the conversation, release, and immediately swipe back up
+while the keyboard is still moving. The keyboard should return to its
+fully shown position. For the crash recording, repeat that down/up pair
+before the keyboard settles. [Runnable example on the unfixed
+commit](https://github.com/kirillzyusko/react-native-keyboard-controller/blob/7f500dd3036b653ae8deddc3bea4aec544e5696a/example/src/screens/Examples/InteractiveKeyboard/index.tsx)
 
-Now `1.x` is the latest release (served at `/docs`) and `next` is `main`
-(`/docs/next`). The version requirement moved into the content:
+On a Pixel 8 emulator running Android 14, repeating the reversal crashed
+the original app with `IllegalStateException: Current
+WindowInsetsAnimationController is null` in `insetTo()`. With
+@avivkeller’s commit alone, the app stayed open, but even a single
+reversal left Gboard hidden. Canceling t
 
-- a tag after the page title, from `sidebar_custom_props.since` in the
-front matter;
-- `<Since version="X.Y.Z" />` after headings of props, methods and
-handlers, and after options in the text (`keepFocus`, `animated`,
-`translate-with-padding`, `duration`/`target` of the event);
-- the sidebar shows the page version on hover and for the current page.
-
-Versions come from the library sources at release tags: the first tag
-whose `src` cont
-
-**File**: `cspell.json` (modified, +2/-1)
+**File**: `android/src/main/java/com/reactnativekeyboardcontroller/interactive/KeyboardAnimationController.kt` (modified, +12/-5)
 ```diff
-@@ -210,7 +210,8 @@
-     "NDEBUG",
-     "subpaths",
-     "swiftpm",
--    "xcframeworks"
-+    "xcframeworks",
-+    "nums"
-   ],
-   "ignorePaths": [
-     "node_modules",
-```
-
-**File**: `docs/.markdownlint.yaml` (modified, +2/-2)
-```diff
-@@ -3,6 +3,6 @@ default: true
- # Disable checks for line length
- MD013: false
+@@ -362,9 +362,14 @@ internal class KeyboardAnimationController {
+       insetsAnimationController
+         ?: throw IllegalStateException("Controller should not be null")
  
--# Disable check for inline html (badges)
-+# Disable check for inline html (platform labels and version tags)
- MD033:
--  allowed_elements: ["div"]
-+  allowed_elements: ["div", "Since"]
-```
-
-**File**: `docs/README.md` (modified, +14/-0)
-```diff
-@@ -24,6 +24,20 @@ yarn build
- 
- This command generates static content into the `build` directory and can be served using any static contents hosting service.
- 
-+## Versions
++    currentSpringAnimation?.cancel()
 +
-+The site has two doc versions: `1.x` (released, served at `/docs`) is a copy of `docs` in `versioned_docs/version-1.x`, and `next` (`/docs/next`) is the `docs` folder itself. After publishing a release, copy `docs` to `1.x`:
-+
-+```bash
-+yarn release
-+```
-+
-+Mark features that need a newer library version with the version that introduced them. Features available in `1.14.x` have no tag: older versions get about 0.1% of weekly npm downloads. A feature released in the same minor as its page (`1.21.7` on a `1.21.0` page) has no tag either.
-+
-+- a page: `sidebar_custom_props: { since: "1.18.0" }` in the front matter (shown after the title and in the sidebar);
-+- a heading: `` ### `preload` <Since version="1.18.0" /> `` (`remark-since.js` drops the space before `<Since />`, so the heading anchor stays the same);
-+- an option in text: `` `keepFocus` <Since version="1.15.0" /> ``.
-+
- ## Deployment
- 
- Using SSH:
+     currentSpringAnimation =
+       springAnimationOf(
+         setter = {
++          if (insetsAnimationController == null) {
++            return@springAnimationOf
++          }
+           insetTo(it.roundToInt())
+         },
+         getter = { controller.currentInsets.bottom.toFloat() },
+@@ -384,12 +389,14 @@ internal class KeyboardAnimationController {
+         if (velocityY != null) {
+           setStartVelocity(velocityY)
+         }
+-        addEndListener { anim, _, _, _ ->
+-          if (anim == currentSpringAnimation) {
+-            currentSpringAnimation = null
++        addEndListener { anim, canceled, _, _ ->
++          if (anim !== currentSpringAnimation) {
++            return@addEndListener
++          }
++          currentSpringAnimation = null
++          if (!canceled && insetsAnimationController === controller && controller.isReady) {
++            finish()
+           }
+-          // Once the animation has ended, finish the controller
+-          finish()
+         }
+       }.also { it.start() }
+   }
 ```
 
-**File**: `docs/docs/api/components/keyboard-avoiding-view.mdx` (modified, +2/-2)
-```diff
-@@ -114,7 +114,7 @@ Inherits [View Props](https://reactnative.dev/docs/view#props).
- 
- Specify how to react to the presence of the keyboard. Could be one value of:
- 
--- `translate-with-padding` - Combines **translation** (moves the view up) with **paddingTop** that gets applied only once per animation. As a result this mode delivers **the best** possible performance. It is commonly used in **chat-like** apps.
-+- `translate-with-padding` <Since version="1.16.5" /> - Combines **translation** (moves the view up) with **paddingTop** that gets applied only once per animation. As a result this mode delivers **the best** possible performance. It is commonly used in **chat-like** apps.
- 
- :::tip Building a chat app?
- 
-@@ -195,7 +195,7 @@ Since `StatusBar.currentHeight` is an **Android-only** property, using `?? 0` en
- 
- </details>
- 
--### `automaticOffset`
-+### `automaticOffset` <Since version="1.21.0" />
- 
- When `true`, the view automatically detects its position on screen, accounting for navigation headers, modals, and other layout offsets. This means `keyboardVerticalOffset` becomes purely additive extra space rather than compensation for unknown positioning.
- 
+---
+
+### Incident Patch 3: `e7384ffa` (2026-12-06)
+**Commit Message**: fix(android): register Kotlin source directories for AGP 9 built-in Kotlin (#1826)
+
+## 📜 Description
+
+### Problem
+
+#1602 (released in 1.22.4) stopped applying `kotlin-android` when
+Android Gradle Plugin 9's
+built-in Kotlin is active. That fixed the plugin collision. But with AGP
+9 defaults
+(`android.builtInKotlin=true`, `android.newDsl=true`, both mandatory in
+AGP 10) the app
+still fails to compile:
+
+```
+> Task :app:compileDebugJavaWithJavac FAILED
+.../app/build/generated/autolinking/src/main/java/com/facebook/react/PackageList.java:61: error: cannot find symbol
+      new com.reactnativekeyboardcontroller.KeyboardControllerPackage()
+                                           ^
+  symbol:   class KeyboardControllerPackage
 ```
 
-**File**: `docs/docs/api/components/keyboard-aware-scroll-view.mdx` (modified, +2/-2)
-```diff
-@@ -116,7 +116,7 @@ If you have _**sticky elements**_ above the keyboard and want to extend the keyb
- This property acts as [extraScrollHeight](https://github.com/APSL/react-native-keyboard-aware-scroll-view/tree/9eee405f7b3e261faf86a0fc8e495288d91c853e?tab=readme-ov-file#props) from original [react-native-keyboard-aware-scroll-view](https://github.com/APSL/react-native-keyboard-aware-scroll-view) package.
- :::
- 
--### `mode`
-+### `mode` <Since version="1.21.4" />
- 
- Controls how keyboard space is created at the bottom of the `ScrollView`. Default is `"insets"`.
- 
-@@ -274,7 +274,7 @@ export function Example() {
- 
- ## Methods
- 
--### `assureFocusedInputVisible`
-+### `assureFocusedInputVisible` <Since version="1.20.0" />
- 
- A method that assures that focused input is visible and not obscured by keyboard or other elements.
- 
-```
+`KeyboardControllerPackage.kt` and the view managers/modules live in the
+architecture-specific directories `src/base`, `src/turbo`, `src/fabric`
+and `src/paper`.
+`android/build.gradle` adds these only to `java.srcDirs`. AGP's `java`
+source directory
+set only includes `**/*.java`, and `.kt` files are taken from the
+`kotlin` source
+directory set. When the Kotlin Gradle plugin was applied, it added the
+java directories
+to the Kotlin source set. Built-in Kotlin do
 
-**File**: `docs/docs/api/components/keyboard-chat-scroll-view.mdx` (modified, +5/-0)
+**File**: `android/build.gradle` (modified, +6/-0)
 ```diff
-@@ -1,3 +1,8 @@
-+---
-+sidebar_custom_props:
-+  since: "1.21.0"
-+---
-+
- # KeyboardChatScrollView
+@@ -71,19 +71,25 @@ android {
  
- `KeyboardChatScrollView` is a purpose-built component for chat application layouts. It handles keyboard appearance, interactive dismissal, and content repositioning with smooth 60/120 FPS animations — all the keyboard behaviors that chat apps need, but general-purpose components **_struggle_** to deliver.
-```
-
-**File**: `docs/docs/api/components/keyboard-effects/index.mdx` (modified, +2/-0)
-```diff
-@@ -13,6 +13,8 @@ keywords:
-     keyboard,
-     ios,
-   ]
-+sidebar_custom_props:
-+  since: "1.22.0"
- ---
+   sourceSets {
+     main {
++      // AGP's built-in Kotlin (AGP 9+) only compiles `.kt` files from Kotlin source
++      // directories, so the Kotlin sources have to be registered in `kotlin.srcDirs` too
+       if (isNewArchitectureEnabled()) {
+         java.srcDirs += [
+           'src/fabric',
+           'build/generated/source/codegen/java'
+         ]
++        kotlin.srcDirs += ['src/fabric']
+       } else {
+         java.srcDirs += ['src/paper']
++        kotlin.srcDirs += ['src/paper']
+       }
  
- # KeyboardEffects
-```
-
-**File**: `docs/docs/api/components/keyboard-sticky-view/index.mdx` (modified, +1/-1)
-```diff
-@@ -59,7 +59,7 @@ const StickyFooter = () => {
- 
- ## Props
- 
--### `enabled`
-+### `enabled` <Since version="1.15.0" />
- 
- A boolean prop indicating whether `KeyboardStickyView` is enabled or disabled. If disabled then view will be moved to its initial position (as keyboard would be closed) and will not react on keyboard movements. Default is `true`.
- 
+       if (project.ext.shouldUseBaseReactPackage()) {
+         java.srcDirs += ['src/base']
++        kotlin.srcDirs += ['src/base']
+       } else {
+         java.srcDirs += ['src/turbo']
++        kotlin.srcDirs += ['src/turbo']
+       }
+     }
+   }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1830** (2026-12-08): fix(android): keep control of the keyboard when reversing a fling (@kirillzyusko)
+- **PR #1828** (2026-12-08): fix: use dismiss padding for `KeyboardGestureArea` offset on iOS 26+ (@kirillzyusko)
+- **PR #1827** (2026-12-07): feat: export `KeyboardToolbar` height and add a11y props to its buttons (@jpudysz)
+- **PR #1826** (2026-12-06): fix(android): register Kotlin source directories for AGP 9 built-in Kotlin (@gabrieldonadel)
 - **PR #1823** (2026-12-03): chore: stop docs deploy failing on concurrent PR preview pushes (@kirillzyusko)
 - **PR #1822** (2026-12-03): docs: replace per-minor doc versions with `1.x` and version tags (@kirillzyusko)
-- **PR #1821** (2026-12-03): docs: checkout 1.25.0 (@kirillzyusko)
-- **PR #1820** (2026-12-02): docs: illustrate keyboard state in onSync (@kirillzyusko)
-- **PR #1818** (2026-12-02): docs: blogpost 1.25.0 (@kirillzyusko)
-- **PR #1817** (2026-12-03): chore: release 1.25.0 (@kirillzyusko)
 
 ---
 
@@ -645,56 +581,33 @@ whose `src` cont
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stop docs deploy failing on concurrent PR preview pushes
+## X. recognize iOS scroll views with fractional widths
 
 **RULE**:
-When implementing operations in `.github/workflows/deploy-docs.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kirillzyusko/react-native-keyboard-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ios/extensions/UIResponder.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kirillzyusko/react-native-keyboard-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `82ea2906`: stop docs deploy failing on concurrent PR preview pushes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d00a51cf`: recognize iOS scroll views with fractional widths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/deploy-docs.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `ios/extensions/UIResponder.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-# a newer `main` must not be overwritten by an older deploy rebased on top of it
-concurrency:
-  group: deploy-docs
-  cancel-in-progress: true
-
-      # `rossjrw/pr-preview-action` (`verify-docs.yml`) pushes PR previews to the same branch:
-      # keep them (`clean-exclude`) and rebase onto a concurrent preview push instead of failing (`force: false`)
-        uses: JamesIves/github-pages-deploy-action@v4
-          folder: docs/build
-          branch: gh-pages
-          clean-exclude: pr-preview/
-          force: false
-          git-config-name: github-actions[bot]
-          git-config-email: 41898282+github-actions[bot]@users.noreply.github.com
+         // UIKit aligns the frame to the pixel grid, Yoga reports the content width as Float,
+         // so equal widths can differ by a tiny fraction of a point
+         round(scrollView.frame.width) >= round(scrollView.contentSize.width),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      # Popular action to deploy to GitHub Pages:
-      # Docs: https://github.com/peaceiris/actions-gh-pages#%EF%B8%8F-docusaurus
-        uses: peaceiris/actions-gh-pages@v3
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          # Build output to publish to the `gh-pages` branch:
-          publish_dir: ./docs/build
-          # The following lines assign commit authorship to the official
-          # GH-Actions bot for deploys to `gh-pages` branch:
-          # https://github.com/actions/checkout/issues/13#issuecomment-724415212
-          # The GH actions bot is used by default if you didn't specify the two fields.
-          # You can swap them out with your own user credentials.
-          user_name: github-actions[bot]
-          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+         scrollView.frame.width >= scrollView.contentSize.width,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `82ea2906` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d00a51cf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

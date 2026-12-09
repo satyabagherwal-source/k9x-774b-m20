@@ -17375,3 +17375,5 @@
 | `CYCLE-20261209-9EJC` | `2026-12-09T04:44:49.752Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13052` | Yes (`3a892490...`) |
 | `CYCLE-20261209-N0KM` | `2026-12-09T04:55:24.838Z` | `meituan-longcat/LongCat-Video-Avatar-1.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md` | Yes (`1549350d...`) |
 | `CYCLE-20261209-NDPJ` | `2026-12-09T04:55:41.863Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13053` | Yes (`b1337d1f...`) |
+| `CYCLE-20261209-0Y9J` | `2026-12-09T05:06:15.031Z` | `nex-agi/Nex-N2.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md` | Yes (`5eeda5ba...`) |
+| `CYCLE-20261209-14PR` | `2026-12-09T05:06:23.391Z` | `kirillzyusko/react-native-keyboard-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13054` | Yes (`9397eed7...`) |

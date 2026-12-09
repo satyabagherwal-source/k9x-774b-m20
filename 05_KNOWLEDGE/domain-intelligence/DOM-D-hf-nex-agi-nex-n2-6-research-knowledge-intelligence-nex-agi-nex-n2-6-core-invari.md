@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/nex-agi/Nex-N2.6",
   "source_version": "hf-nex-agi-nex-n2.6",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T15:18:56.340Z",
+  "timestamp": "2026-12-09T05:06:15.312Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-nex-agi-nex-n2-6",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nex-agi/Nex-N2.6](https://huggingface.co/nex-agi/Nex-N2.6) (Revision: `hf-nex-agi`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T15:18:56.340Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T05:06:15.312Z`  
 > **Learning ID**: `learn-huggingface-nex-agi-nex-n2-6`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/nex-agi/Nex-N2.6](https://huggingface.co/nex-agi/Nex-N2.6))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T15:18:55.166Z  
+> **Harvest Timestamp**: 2026-12-09T05:06:14.232Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 2433 downloads | 106 likes
+- **Stars / Engagement**: 2648 downloads | 106 likes
 
 ---
 

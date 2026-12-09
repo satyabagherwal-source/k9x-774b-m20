@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T04:55:41.875Z",
-  "total_cycles_completed": 16422,
-  "total_learnings_persisted": 16422,
-  "total_rules_promoted": 14138,
+  "last_updated": "2026-12-09T05:06:23.402Z",
+  "total_cycles_completed": 16424,
+  "total_learnings_persisted": 16424,
+  "total_rules_promoted": 14139,
   "history": [
-    {
-      "timestamp": "2026-12-08T15:32:11.884Z",
-      "repository": "infiniflow/infinity",
-      "learningId": "learn-github-infiniflow-infinity",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T15:49:24.317Z",
-      "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T15:49:39.510Z",
       "repository": "CaviraOSS/LongMemory",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T04:55:41.875Z",
       "repository": "vespa-engine/vespa",
       "learningId": "learn-github-vespa-engine-vespa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T05:06:15.042Z",
+      "repository": "nex-agi/Nex-N2.6",
+      "learningId": "learn-huggingface-nex-agi-nex-n2-6",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T05:06:23.402Z",
+      "repository": "kirillzyusko/react-native-keyboard-controller",
+      "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
