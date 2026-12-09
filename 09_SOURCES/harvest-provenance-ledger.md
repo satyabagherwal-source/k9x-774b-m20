@@ -17366,3 +17366,5 @@ Every entry in this ledger must capture:
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `8fa1cbf3` | Multi-dimensional audit evidence | 2026-12-09T02:22:48.118Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `0bc28a4a` | Multi-dimensional audit evidence | 2026-12-09T02:22:52.976Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `90d1c7d3` | Multi-dimensional audit evidence | 2026-12-09T02:22:53.973Z |
+| `learn-huggingface-edge0-edge0-145b-nvfp4` | `https://huggingface.co/Edge0/Edge0-145B-NVFP4` | `hf-edge0-e` | Multi-dimensional audit evidence | 2026-12-09T02:33:42.102Z |
+| `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `6956fe07` | Multi-dimensional audit evidence | 2026-12-09T02:33:45.690Z |

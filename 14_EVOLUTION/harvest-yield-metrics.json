@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T02:22:53.980Z",
-  "total_cycles_completed": 16380,
-  "total_learnings_persisted": 16380,
-  "total_rules_promoted": 14112,
+  "last_updated": "2026-12-09T02:33:45.695Z",
+  "total_cycles_completed": 16382,
+  "total_learnings_persisted": 16382,
+  "total_rules_promoted": 14113,
   "history": [
-    {
-      "timestamp": "2026-12-08T12:31:40.571Z",
-      "repository": "openbmb/MiniCPM-OCR-1.0",
-      "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T12:31:44.279Z",
-      "repository": "embassy-rs/embassy",
-      "learningId": "learn-github-embassy-rs-embassy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T12:31:48.766Z",
       "repository": "chrisbanes/skills",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T02:22:53.980Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T02:33:42.108Z",
+      "repository": "Edge0/Edge0-145B-NVFP4",
+      "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T02:33:45.695Z",
+      "repository": "vercel-labs/agent-desktop",
+      "learningId": "learn-github-vercel-labs-agent-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

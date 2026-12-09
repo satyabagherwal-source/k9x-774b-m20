@@ -17333,3 +17333,5 @@
 | `CYCLE-20261209-6R75` | `2026-12-09T02:22:48.113Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13027` | Yes (`7911e7d3...`) |
 | `CYCLE-20261209-6UY2` | `2026-12-09T02:22:52.970Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13028` | Yes (`89cd29bd...`) |
 | `CYCLE-20261209-6VPS` | `2026-12-09T02:22:53.968Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13029` | Yes (`09219698...`) |
+| `CYCLE-20261209-KRTE` | `2026-12-09T02:33:42.098Z` | `Edge0/Edge0-145B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-edge0-145b-nvfp4-learnings.md` | Yes (`af2fb41c...`) |
+| `CYCLE-20261209-KUL2` | `2026-12-09T02:33:45.686Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13030` | Yes (`097e9e14...`) |

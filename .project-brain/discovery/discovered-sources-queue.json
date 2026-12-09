@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T02:23:05.020Z",
+  "updated_at": "2026-12-09T02:33:54.281Z",
   "stats": {
-    "total_discovered": 16101,
-    "approved_pending_harvest": 15300,
+    "total_discovered": 16105,
+    "approved_pending_harvest": 15304,
     "harvested_count": 0,
     "rejected_count": 801,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15309,
+      "COMMUNITY_AND_EXPERT": 15313,
       "OFFICIAL_DOCUMENTATION": 449,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -348645,6 +348645,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
         "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-8828F9C0B127": {
+      "id": "SRC-8828F9C0B127",
+      "url": "https://agent-browser.dev/desktop",
+      "title": "https://agent-browser.dev/desktop",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T02:33:53.870Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-443B0AD9DC03": {
+      "id": "SRC-443B0AD9DC03",
+      "url": "https://www.npmjs.com/package/agent-desktop",
+      "title": "https://www.npmjs.com/package/agent-desktop",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T02:33:54.067Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-F906AFE57437": {
+      "id": "SRC-F906AFE57437",
+      "url": "https://agent-browser.dev/",
+      "title": "https://agent-browser.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T02:33:54.178Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-AADB6894F0EE": {
+      "id": "SRC-AADB6894F0EE",
+      "url": "https://agent-browser.dev/desktop/guides/choosing-an-approach",
+      "title": "https://agent-browser.dev/desktop/guides/choosing-an-approach",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T02:33:54.281Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
       }
     }
   }

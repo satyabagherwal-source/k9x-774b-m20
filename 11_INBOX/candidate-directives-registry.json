@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T02:23:05.437Z",
+  "last_updated": "2026-12-09T02:33:56.784Z",
   "directives": [
     {
       "id": "CD-001",
@@ -123950,11 +123950,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-F2LV",
+      "id": "CD-L356",
       "directive_title": "benchmark): accept PDF detail with hidden workspace status",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-F2LV-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-L356-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -125010,6 +125010,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-KUT6",
+      "directive_title": "add portal RemoteDesktop and EIS input",
+      "source_repo": "vercel-labs/agent-desktop",
+      "source_commit": "6956fe07",
+      "staged_file": "11_INBOX/candidate-directives/CD-KUT6-add-portal-remotedesktop-and-eis-input.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-L1HJ",
+      "directive_title": "linux): add portal RemoteDesktop and EIS input",
+      "source_repo": "vercel-labs-agent-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L1HJ-linux-add-portal-remotedesktop-and-eis-input.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-9269A4",
+      "directive_title": "benchmark): accept PDF detail with hidden workspace status",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9269A4-benchmark-accept-pdf-detail-with-hidden-.md",
+      "staged_date": "2026-12-09"
     }
   ]
 }

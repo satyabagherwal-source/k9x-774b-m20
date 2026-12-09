@@ -11633,10 +11633,10 @@
     "repository": "vercel-labs/agent-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/vercel-labs/agent-desktop",
-    "sourceVersion": "0cb38a8a",
+    "sourceVersion": "6956fe07",
     "license": "Apache-2.0",
-    "contentHash": "a565810a4f2f115af430725c2d9842e3252901ef92a51761ea246229186314ef",
-    "lastHarvestedAt": "2026-12-06T02:32:26.897Z",
+    "contentHash": "097e9e14468048fb47ef9d2b76be88fa27f8f027c4797a5c391d3807be8e5880",
+    "lastHarvestedAt": "2026-12-09T02:33:45.690Z",
     "learningId": "learn-github-vercel-labs-agent-desktop"
   },
   "hf-efficient-large-model-open-h3-regenerate-2k": {
@@ -12505,8 +12505,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Edge0-145B-NVFP4",
     "sourceVersion": "hf-edge0-edge0-145b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "397e4587f6c741232e28b3a256a8e52774079cdf39aa5d69ca105b2a82bf38c7",
-    "lastHarvestedAt": "2026-12-04T11:16:50.378Z",
+    "contentHash": "af2fb41c21961064e52f994b86e975a6921970378f81f2c6d60a9bb2201cfcb1",
+    "lastHarvestedAt": "2026-12-09T02:33:42.102Z",
     "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4"
   },
   "lingyired-status-trio": {
