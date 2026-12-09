@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-UMZT",
-    "timestamp": "2026-12-08T08:01:37.769Z",
-    "repository": "hashicorp/terraform",
-    "learningId": "learn-github-hashicorp-terraform",
-    "contentHash": "b2ac9a5f59582bf2cceeb5b48ee47bd248ea5776bd25042493af3148a12b6f81",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-Z5EG",
-    "timestamp": "2026-12-08T08:33:07.864Z",
-    "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
-    "contentHash": "1c88da222ce80fea7e03c76c98ee7e8712bbb468c909c73f20508fbc7c84aa05",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-Z8IU",
     "timestamp": "2026-12-08T08:33:11.910Z",
     "repository": "qdrant/qdrant",
@@ -7490,6 +7460,36 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "5d1a9c2c378d006bc7ae485c2abc1dad06e3c3ad05937f1d93762cbb6edc6d09",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-RHKK",
+    "timestamp": "2026-12-09T21:46:39.668Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+    "contentHash": "d0ee784c08a7daf67638bf685183ec8f07eb7c68d7701ccac62620ef44a9a491",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-RT9M",
+    "timestamp": "2026-12-09T21:46:54.826Z",
+    "repository": "risingwavelabs/risingwave",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "294082762ad1c4ca1528efae9340aa79f1d48a0278f5203834ed1e17cf6edb86",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

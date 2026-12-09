@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T21:36:07.567Z",
+  "last_updated": "2026-12-09T21:47:01.910Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127312,11 +127312,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-D3KJ",
+      "id": "CD-RYQE",
       "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-D3KJ-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-RYQE-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -128825,6 +128825,37 @@
       "source_repo": "pixeltable-pixeltable",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E899FC-event-loop-blocking-during-together-imag.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-RTIJ",
+      "directive_title": "keep refreshing Kafka OIDC tokens after a request fails without a me",
+      "source_repo": "risingwavelabs/risingwave",
+      "source_commit": "cf554bd1",
+      "staged_file": "11_INBOX/candidate-directives/CD-RTIJ-keep-refreshing-kafka-oidc-tokens-after-a-request-fails-without-a-me.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-RXPS",
+      "directive_title": "connector): keep refreshing Kafka OIDC tokens after a request fails without a me",
+      "source_repo": "risingwavelabs-risingwave-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RXPS-connector-keep-refreshing-kafka-oidc-tokens-after-a-request-fails-without-a-me.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-090851",
+      "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-090851-buddy-list-fix-duplicate-and-missing-row.md",
       "staged_date": "2026-12-09"
     }
   ]

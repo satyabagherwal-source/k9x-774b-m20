@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T20:09:58.768Z",
+  "timestamp": "2026-12-09T21:47:00.434Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-risingwavelabs-risingwave-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [risingwavelabs-risingwave-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T20:09:58.768Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T21:47:00.434Z`  
 > **Learning ID**: `LEARN-EVO-risingwavelabs-risingwave-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from risingwavelabs-risingwave-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `412e625e`  
+> **Source Version**: `cf554bd1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T20:09:50.536Z  
+> **Timestamp**: 2026-12-09T21:46:53.339Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T20:09:50.531Z  
+> **Harvest Timestamp**: 2026-12-09T21:46:53.334Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9436 stars
+- **Stars / Engagement**: 9453 stars
 
 ---
 
@@ -907,8 +907,7 @@ use itertools::Itertools;
 use rustc_ast::{Crate, Expr, ExprKind, FormatArgs};
 use rustc_data_structures::fx::FxHashMap;
 use rustc_lexer::{FrontmatterAllowed, TokenKind, tokenize};
-use rustc_lint::{EarlyContext, EarlyLintPass};
-use rustc_session::impl_lint_pass;
+use rustc_lint::{EarlyContext, EarlyLintPass, impl_lint_pass};
 use rustc_span::{Span, hygiene};
 
 /// Populates [`FormatArgsStorage`] with AST [`FormatArgs`] nodes
@@ -1105,746 +1104,451 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `412e625e` (2026-12-01)
-**Commit Message**: fix(cdc): enforce cross-system ordering for CDC keys (#26444)
+### Incident Patch 1: `088bafa1` (2026-12-08)
+**Commit Message**: fix(connector): keep refreshing Kafka OIDC tokens after a request fails without a message (#28319)
 
-**File**: `Cargo.lock` (modified, +1/-0)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -13589,6 +13589,7 @@ dependencies = [
-  "moka",
-  "mongodb",
-  "mysql_async",
-+ "mysql_common",
-  "nexmark",
-  "num-bigint 0.4.6",
-  "opendal",
+@@ -12401,7 +12401,7 @@ dependencies = [
+ [[package]]
+ name = "rdkafka-sys"
+ version = "4.9.0+2.10.1"
+-source = "git+https://github.com/risingwavelabs/rust-rdkafka?rev=03314eb4ddb5b9757320123439593ddd20685317#03314eb4ddb5b9757320123439593ddd20685317"
++source = "git+https://github.com/risingwavelabs/rust-rdkafka?rev=a7f7ad947688aae33c8c3db3757a2d65e6586f4d#a7f7ad947688aae33c8c3db3757a2d65e6586f4d"
+ dependencies = [
+  "cmake",
+  "curl-sys",
 ```
 
-**File**: `docs/dev/src/connector/intro.md` (modified, +34/-1)
+**File**: `Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -279,4 +279,37 @@ and [#16514](https://github.com/risingwavelabs/risingwave/pull/16514) (Docker ba
- 3. Add environment variables you want to use in the `slt` tests in `src/risedevtool/src/risedev_env.rs`.
- 4. Write tests according to the style explained in the previous section.
+@@ -484,8 +484,8 @@ zmij = { git = "https://github.com/risingwavelabs/zmij.git", tag = "1.0.23-ryu"
+ chrono-tz = { git = "https://github.com/risingwavelabs/chrono-tz.git", tag = "v0.10.4-2026f" }
  
--<!-- That's all?? -->
-+### CDC primary-key ordering validation
-+
-+CDC snapshot/stream merging compares primary keys in RisingWave, so upstream snapshot
-+ordering must agree with RisingWave ordering. PostgreSQL, MySQL, and SQL Server readers
-+reject known incompatible key types or text collations. Unknown types are not rejected
-+solely because ordering equivalence has not been established; existing schema and type
-+decoding restrictions still apply.
-+
-+SQL Server alias types are checked using their underlying system type and the column's
-+collation. Column names are resolved by SQL Server's catalog collation, so identifier
-+case/accent handling agrees with the snapshot query. PostgreSQL matching B-tree indexes
-+must provide `ASC NULLS LAST` for every leading primary-key column, either by a forward
-+scan of `ASC NULLS LAST` keys or a backward scan of `DESC NULLS FIRST` keys.
-+
-+For PostgreSQL TEXT/VARCHAR keys, collation identity must match between the query and
-+the index, even when different collations have identical sorting behavior. Native libc
-+C/POSIX columns keep their collation, so an ordinary primary-key index in a default-C
-+database is sufficient. Columns with other locale rules still require explicit C
-+ordering and a matching index. Selection is per column, including composite keys;
-+existing explicit-C secondary indexes remain usable. The database provider is checked
-+before treating its default locale as bytewise (an ICU database's libc locale is not
-+its actual ordering).
-+
-+A CDC table can opt out with `WITH (bypass_pk_order_validation = 'true')` (default:
-+`false`). This bypasses primary-key ordering checks, including PostgreSQL's encoding
-+and matching-index checks, and logs a warning. PostgreSQL TEXT/VARCHAR snapshot
-+expressions still use bytewise ordering: native libc C/POSIX column collations (including
-+a database default with those semantics), or explicit `COLLATE pg_catalog."C"` otherwise.
-+Connection, schema, and value decoding errors remain errors. The option applies to both serial snapshot readers and
-+parallel snapshot split generation/readers.
-+
-+Bypassing validation does not make incompatible orders equivalent: snapshot/CDC merging
-+can produce incorrect results if the upstream key order differs. It also does not make
-+previously persisted snapshot positions compatible with a changed ordering contract.
-```
-
-**File**: `e2e_test/source_inline/cdc/sql_server/sql_server_cdc.slt.serial` (modified, +5/-1)
-```diff
-@@ -244,12 +244,16 @@ sleep 5s
- statement ok
- DROP table shared_sqlserver_all_data_types;
- 
-+# SQL Server uniqueidentifier ordering differs from RisingWave's string ordering.
-+# This static UUID fixture tests decoding and snapshot ingestion without concurrent writes;
-+# explicitly bypass ordering validation to retain this compatibility coverage.
- statement ok
- CREATE TABLE test_pk_uuid (
-     "id" CHARACTER VARYING,
-     "NAME" CHARACTER VARYING,
-     PRIMARY KEY ("id")
--) from mssql_source table 'mydb.dbo.test_pk_uuid';
-+) with (bypass_pk_order_validation = 'true')
-+from mssql_source table 'mydb.dbo.test_pk_uuid';
- 
- 
- statement ok
-```
-
-**File**: `e2e_test/source_legacy/cdc/cdc.share_stream.slt` (modified, +61/-0)
-```diff
-@@ -389,6 +389,20 @@ psql -c "
- CREATE SCHEMA parallelized_cdc;
- CREATE TABLE parallelized_cdc.parallelized_cdc_backfill_test (id INT PRIMARY KEY, name VARCHAR);
- insert into parallelized_cdc.parallelized_cdc_backfill_test values (1,11),(2,22),(3,33),(4,44),(5,55),(6,66),(7,77),(8,88),(9,99),(10,1010),(11,1111),(15,1515);
-+CREATE TABLE parallelized_cdc.text_pk_binary_ordering_test (
-+    id TEXT COLLATE \"en-x-icu\",
-+    seq INT,
-+    payload TEXT,
-+    PRIMARY KEY (id, seq)
-+);
-+CREATE INDEX ON parallelized_cdc.text_pk_binary_ordering_test
-+    (id COLLATE \"C\", seq);
-+INSERT INTO parallelized_cdc.text_pk_binary_ordering_test VALUES
-+    ('B', 1, 'uppercase'),
-+    ('a', 2, 'lowercase'),
-+    ('z', 3, 'ascii'),
-+    ('é', 4, 'precomposed'),
-+    ('中', 5, 'cjk');
- "
- 
- statement ok
-@@ -442,6 +456,53 @@ SELECT COUNT(*) FROM pg_parallelized_cdc_backfill_test_table_2
- ----
- 23
- 
-+# A locale-aware PostgreSQL PK order differs from RisingWave's UTF-8 byte order.
-+# Serial pagination and parallel split generation/scans must nevertheless use the
-+# explicit C/binary contract.
-+statement ok
-+CREATE TABLE pg_text_pk_binary_ordering_serial (
-+    id TEXT,
-+    seq INT,
-+    payload TEXT,
-+    PRIMARY KEY (id, seq)
-+)
-+WITH (
-+    snapshot.batch_size='2'
-+)
-+FROM pg_source TABLE 'parallelized_cdc.text_pk_binary_ordering_test';
-+
-+statement ok
-+CREATE TABLE pg_text_pk_binary_ordering_parallel (
-+    id TEXT,
-+    seq INT,
-+    payload TEXT,
-+    PRIMARY KEY (id, seq)
-+)
-+WITH (
-+    backfill.num_rows_per_split='2',
-+    backfill.parallelism='3',
-+    backfill.as_even_splits='false'
-+)
-+FROM pg_source TABLE 'parallelized_cdc.text_pk_binary_ordering_test';
-+
-+query TIT retry 15 backoff 1s
-+SELECT id, seq, payload FROM pg_text_pk_binary_ordering_serial ORDER BY id, seq;
-+----
-+B 1 uppercase
-+a 2 lowercase
-+z 3 ascii
-+é 4 precomposed
-+中 5 cjk
-+
-+query TIT retry 15 backoff 1s
-+SELECT id, seq, payload FROM pg_text_pk_binary_ordering_parallel ORDER BY id, seq;
-+----
-+B 1 uppercase
-+a 2 lowercase
-+z 3 ascii
-+é 4 precomposed
-+中 5 cjk
-+
- # test postgres backfill data types
- statement ok
- CREATE TABLE IF NOT EXISTS postgres_all_types(
-```
-
-**File**: `src/common/src/util/sort_util.rs` (modified, +30/-1)
-```diff
-@@ -625,7 +625,36 @@ mod tests {
-     use super::*;
-     use crate::array::{ListValue, StructValue};
-     use crate::row::OwnedRow;
--    use crate::types::{DataType, Datum, ScalarImpl, StructType};
-+    use crate::types::{DataType, Datum, ScalarImpl, ScalarRefImpl, StructType};
-+
-+    #[test]
-+    fn test_varchar_comparison_is_utf8_binary() {
-+        let values = ["", "A", "a", "aa", "z", "é", "中", "😀"];
-+        for pair in values.windows(2) {
-+            let lhs = Some(ScalarRefImpl::Utf8(pair[0]));
-+            let rhs = Some(ScalarRefImpl::Utf8(pair[1]));
-+            assert_eq!(
-+                cmp_datum(lhs, rhs, OrderType::ascending()),
-+                pair[0].as_bytes().cmp(pair[1].as_bytes())
-+            );
-+            assert_eq!(
-+                cmp_datum(lhs, rhs, OrderType::descending()),
-+                pair[0].as_bytes().cmp(pair[1].as_bytes()).reverse()
-+            );
-+        }
-+
-+        // Canonically equivalent Unicode strings remain distinct under the C/binary contract.
-+        let decomposed = "e\u{301}";
-+        let precomposed = "é";
-+        assert_eq!(
-+            cmp_datum(
-+                Some(ScalarRefImpl::Utf8(decomposed)),
-+                Some(ScalarRefImpl::Utf8(precomposed)),
-+                OrderType::ascending(),
-+            ),
-+            decomposed.as_bytes().cmp(precomposed.as_bytes())
-+        );
-+    }
- 
-     #[test]
-     fn test_order_type() {
-```
-
-**File**: `src/connector/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -231,6 +231,7 @@ lance = { workspace = true }
- lance-table = { workspace = true }
- lancedb = { workspace = true }
- mysql_async = { workspace = true, features = ["binlog"] }
-+mysql_common = { version = "0.37", default-features = false }
- paste = "1"
- pretty_assertions = "1"
- proc-macro2 = "1.0"
-```
-
-**File**: `src/connector/src/source/cdc/external/mod.rs` (modified, +34/-0)
-```diff
-@@ -310,6 +310,11 @@ pub enum ExternalTableReaderImpl {
- pub struct ExternalTableConfig {
-     pub connector: String,
- 
-+    /// Skip CDC primary-key ordering validation, accepting possible snapshot/CDC inconsistencies.
-+    /// This does not change snapshot ordering expressions or relax type decoding.
-+    #[serde(default, deserialize_with = "crate::deserialize_bool_from_string")]
-+    pub bypass_pk_order_validation: bool,
-+
-     #[serde(rename = "hostname")]
-     pub host: String,
-     pub port: String,
-@@ -360,6 +365,10 @@ impl ExternalTableConfig {
-             LocalSecretManager::global().fill_secrets(connect_properties, secret_refs)?;
-         let json_value = serde_json::to_value(options_with_secret)?;
-         let config = serde_json::from_value::<ExternalTableConfig>(json_value)?;
-+        if config.bypass_pk_order_validation {
-+            tracing::warn!(connector = %config.connector, table = %config.table,
-+                "CDC primary-key ordering validation is bypassed; snapshot/CDC ordering may be inconsistent");
-+        }
-         Ok(config)
-     }
- 
-@@ -655,4 +664,29 @@ mod tests {
-         assert_eq!(serde_json::to_string(&offset).unwrap(), json);
-         assert_eq!(serde_json::from_str::<CdcOffset>(json).unwrap(), offset);
-     }
-+
-+    #[test]
-+    fn test_bypass_pk_order_validation_config() {
-+        // Connection properties arrive from persisted CDC table descriptors as strings.
-+        let mut properties = serde_json::json!({
-+            "connector": "postgres-cdc", "hostname": "localhost", "port": "5432",
-+            "username": "user", "password": "", "database.name": "db", "table.name": "t"
-+        });
-+        assert!(
-+            !serde_json::from_value::<ExternalTableConfig>(properties.clone())
-+                .unwrap()
-+                .bypass_pk_order_validation
-+        );
-+        for (value, expected) in [("true", true), ("false", false), ("TRUE", true)] {
-+            properties["bypass_pk_order_validation"] = value.into();
-+            assert_eq!(
-+                serde_json::from_value::<ExternalTableConfig>(properties.clone())
-+                    .unwrap()
-+                    .bypass_pk_order_validation,
-+                expected
-+            );
-+        }
-+        properties["bypass_pk_order_validation"] = "typo".into();
-+        assert!(serde_json::from_value::<ExternalTableConfig>(properties).is_err());
-+    }
- }
-```
-
-**File**: `src/connector/src/source/cdc/external/mysql.rs` (modified, +301/-23)
-```diff
-@@ -498,17 +498,17 @@ fn mysql_type_is_unsigned_bigint(col_type: &ColumnType) -> bool {
- }
- 
- fn pk_column_comparisons_from_infos(
--    pk_infos: &[(String, ColumnType)],
-+    pk_infos: &[MySqlPkInfo],
-     pk_names: &[String],
- ) -> ConnectorResult<Vec<CdcKeyComparison>> {
-     pk_names
-         .iter()
-         .map(|pk_name| {
-             pk_infos
-                 .iter()
--                .find(|(name, _)| name.eq_ignore_ascii_case(pk_name))
--                .map(|(_, col_type)| {
--                    if mysql_type_is_unsigned_bigint(col_type) {
-+                .find(|info| info.column_name.eq_ignore_ascii_case(pk_name))
-+                .map(|info| {
-+                    if mysql_type_is_unsigned_bigint(&info.column_type) {
-                         CdcKeyComparison::UnsignedInt64
-                     } else {
-                         CdcKeyComparison::Native
-@@ -624,11 +624,24 @@ pub struct MysqlExternalTableReader {
-     pk_indices: Vec<usize>,
-     field_names: String,
-     pool: mysql_async::Pool,
--    upstream_mysql_pk_infos: Vec<(String, ColumnType)>, // (column_name, column_type)
-+    upstream_mysql_pk_infos: Vec<MySqlPkInfo>,
-     mysql_version: (u8, u8),
-     is_mariadb: bool,
- }
- 
-+#[derive(Debug)]
-+struct MySqlPkInfo {
-+    column_name: String,
-+    column_type: ColumnType,
-+    text_ordering: Option<MySqlTextOrdering>,
-+}
-+
-+#[derive(Debug)]
-+struct MySqlTextOrdering {
-+    character_set_name: String,
-+    collation_name: String,
-+}
-+
- impl ExternalTableReader for MysqlExternalTableReader {
-     async fn current_cdc_offset(&self) -> ConnectorResult<CdcOffset> {
-         let mut conn = self.pool.get_conn().await?;
-@@ -741,6 +754,9 @@ impl MysqlExternalTableReader {
-         Self::validate_upstream_pk_columns(&upstream_mysql_pk_infos, &rw_schema, &pk_indices)?;
-         // Get MySQL version
-         let (major_version, minor_version, is_mariadb) = Self::get_mysql_version(&pool).await?;
-+        if !config.bypass_pk_order_validation {
-+            Self::validate_pk_ordering(&upstream_mysql_pk_infos, is_mariadb)?;
-+        }
-         let mysql_version = (major_version, minor_version);
-         tracing::info!(
-             "MySQL version detected: {}.{} (is_mariadb={})",
-@@ -782,11 +798,11 @@ impl MysqlExternalTableReader {
-         pool: &mysql_async::Pool,
-         database: &str,
-         table: &str,
--    ) -> ConnectorResult<Vec<(String, ColumnType)>> {
-+    ) -> ConnectorResult<Vec<MySqlPkInfo>> {
-         let mut conn = pool.get_conn().await?;
- 
-         // Query primary key columns and their data types.
--        let sql = "SELECT s.COLUMN_NAME, c.COLUMN_TYPE
-+        let sql = "SELECT s.COLUMN_NAME, c.COLUMN_TYPE, c.CHARACTER_SET_NAME, c.COLLATION_NAME
-             FROM INFORMATION_SCHEMA.STATISTICS AS s
-             JOIN INFORMATION_SCHEMA.COLUMNS AS c
-               ON c.TABLE_SCHEMA = s.TABLE_SCHEMA
-@@ -799,22 +815,18 @@ impl MysqlExternalTableReader {
- 
-         let rs: Vec<mysql_async::Row> = conn.exec(sql, (database, table)).await?;
- 
--        let mut column_infos = Vec::new();
--        for row in &rs {
--            let column_name: String = row.get(0).unwrap();
--            let column_type: String = row.get(1).unwrap();
--            let column_type =
--                type_name_to_mysql_type(&column_type).unwrap_or(ColumnType::Unknown(column_type));
--            column_infos.push((column_name, column_type));
--        }
-+        let column_infos = rs
-+            .into_iter()
-+            .map(Self::decode_pk_info)
-+            .collect::<ConnectorResult<Vec<_>>>()?;
- 
-         drop(conn);
- 
-         Ok(column_infos)
-     }
- 
-     fn validate_upstream_pk_columns(
--        upstream_pk_infos: &[(String, ColumnType)],
-+        upstream_pk_infos: &[MySqlPkInfo],
-         rw_schema: &Schema,
-         pk_indices: &[usize],
-     ) -> ConnectorResult<()> {
-@@ -824,7 +836,7 @@ impl MysqlExternalTableReader {
-             .collect_vec();
-         let upstream_pk_names = upstream_pk_infos
-             .iter()
--            .map(|(name, _)| name.as_str())
-+            .map(|info| info.column_name.as_str())
-             .collect_vec();
- 
-         if upstream_pk_names.is_empty() {
-@@ -852,6 +864,119 @@ impl MysqlExternalTableReader {
-         Ok(())
-     }
- 
-+    fn decode_pk_info(row: mysql_async::Row) -> ConnectorResult<MySqlPkInfo> {
-+        // The catalog returns SQL NULL for charset/collation on non-character keys.
-+        // Row::get::<String> panics on SQL NULL; its outer Option only means a missing cell.
-+        let (column_name, column_type, character_set_name, collation_name): (
-+            String,
-+            String,
-+            Option<String>,
-+            Option<String>,
-+        ) = mysql_async::from_row_opt(row)
-+            .context("failed to decode MySQL primary-key catalog metadata")?;
-+        let column_type =
-+            type_name_to_mysql_type(&column_type).unwrap_or(ColumnType::Unknown(column_type));
-+        let text_ordering = match (character_set_name, collation_n
+ # Keep the relaxed zstd-sys requirement for older Parquet dependencies.
+-# The fork bundles librdkafka 2.10.1 and preserves our termination busy-loop fix.
+-rdkafka-sys = { git = "https://github.com/risingwavelabs/rust-rdkafka", package = "rdkafka-sys", rev = "03314eb4ddb5b9757320123439593ddd20685317" }
++# The fork bundles librdkafka 2.10.1 with our termination busy-loop and OIDC token refresh fixes.
++rdkafka-sys = { git = "https://github.com/risingwavelabs/rust-rdkafka", package = "rdkafka-sys", rev = "a7f7ad947688aae33c8c3db3757a2d65e6586f4d" }
+ # Define `HAVE_POLL` so the bundled curl >= 8.11 waits with poll(), not select(), which fails on fds >= 1024.
+ # Remove once a curl-sys release defines it.
+ curl-sys = { git = "https://github.com/risingwavelabs/curl-rust", rev = "34bd2b01bdb84adc7fc4c95d5e82c8d014233e98" }
 ```
 
 ---
 
-### Incident Patch 2: `a5e11642` (2026-12-01)
-**Commit Message**: fix(dev-tools): make cargo dylint and cargo hakari work again (#28205)
+### Incident Patch 2: `cf554bd1` (2026-12-09)
+**Commit Message**: fix(sqlparser): never print the value of CREATE/ALTER SECRET (#28338)
 
-**File**: `.config/hakari.toml` (modified, +3/-3)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/frontend/src/handler/create_secret.rs` (modified, +1/-1)
 ```diff
-@@ -35,11 +35,11 @@ workspace-members = [
- third-party = [
-     { name = "opendal" },
-     # For some reasons, tikv-jemalloc-sys would be compiled twice if being added into `workspace-hack`
--    { name = "tikv-jemalloc-sys", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d9" },
--    { name = "tikv-jemallocator", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d9" },
-+    { name = "tikv-jemalloc-sys", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d988d687a94cd859855e19241cd8b0705466" },
-+    { name = "tikv-jemallocator", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d988d687a94cd859855e19241cd8b0705466" },
-     # These are solely dev-dependencies. Unifying them may slow down build.
-     { name = "criterion" },
-     { name = "console" },
-     { name = "similar" },
--    { name = "deltalake", git = "https://github.com/risingwavelabs/delta-rs", rev = "5c2dccd4640490202ffe98adbd13b09cef8e007b" },
-+    { name = "deltalake" },
- ]
-```
-
-**File**: `lints/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -4,6 +4,9 @@ version = "0.1.0"
- edition = "2024"
- publish = false
- 
-+# Keep the lint crate independent, including in worktrees nested in another checkout.
-+[workspace]
-+
- [package.metadata.rust-analyzer]
- rustc_private = true
- 
-```
-
----
-
-### Incident Patch 3: `8573cb8c` (2026-12-01)
-**Commit Message**: fix(meta): register heartbeats before publishing compaction assignments (#27745)
-
-**File**: `src/meta/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -10,6 +10,7 @@ repository = { workspace = true }
- [features]
- test = ["risingwave_hummock_sdk/test"]
- failpoints = ["fail/failpoints"]
-+sync_point = ["sync-point/sync_point"]
- 
- [dependencies]
- anyhow = "1"
-```
-
-**File**: `src/meta/src/hummock/manager/compaction/mod.rs` (modified, +7/-4)
-```diff
-@@ -618,8 +618,15 @@ impl HummockManager {
-                 compact_task_assignment
-             )?;
-         }
-+        // Publish heartbeat tracking before cancellation can observe the committed assignments.
-+        // Register only after commit succeeds, using the same lock order as task reporting.
-+        for compact_task in &pick_tasks {
-+            self.compactor_manager
-+                .initiate_task_heartbeat(compact_task.clone());
-+        }
-         drop(compaction_guard);
-         if !pick_tasks.is_empty() {
-+            sync_point::sync_point!("COMPACTION_ASSIGNMENT_PUBLISHED");
-             self.metrics
-                 .compact_task_batch_count
-                 .with_label_values(&["batch_get_compact_task"])
-@@ -629,10 +636,6 @@ impl HummockManager {
-         for compact_task in &mut pick_tasks {
-             let compaction_group_id = compact_task.compaction_group_id;
- 
--            // Initiate heartbeat for the task to track its progress.
--            self.compactor_manager
--                .initiate_task_heartbeat(compact_task.clone());
--
-             // this task has been finished.
-             compact_task.task_status = TaskStatus::Pending;
-             let compact_task_statistics = statistics_compact_task(compact_task);
-```
-
-**File**: `src/meta/src/hummock/manager/tests.rs` (modified, +69/-0)
-```diff
-@@ -1461,6 +1461,75 @@ async fn test_manual_l0_compaction_rejects_pending_middle_sublevel() {
+@@ -58,7 +58,7 @@ pub async fn handle_create_secret(
+         .into());
      }
- }
  
-+#[cfg(feature = "sync_point")]
-+#[tokio::test]
-+async fn test_cancel_compaction_between_assignment_and_heartbeat() {
-+    let (_, manager, _, worker_id) = setup_compute_env(80).await;
-+    let client = MockHummockMetaClient::new(manager.clone(), worker_id as _);
-+    let group_id = StaticCompactionGroupId::StateDefault;
-+    register_table_ids_to_compaction_group(&manager, &[1], group_id).await;
-+
-+    let sst_id = get_sst_ids(&manager, 1).await[0];
-+    let epoch = test_epoch(1);
-+    let sst = SstableInfoInner {
-+        min_epoch: epoch,
-+        max_epoch: epoch,
-+        ..gen_sstable_info_impl(sst_id, vec![1], epoch)
-+    };
-+    client
-+        .commit_epoch(
-+            epoch,
-+            SyncResult {
-+                uncommitted_ssts: vec![LocalSstableInfo::for_test(sst.into())],
-+                ..Default::default()
-+            },
-+        )
-+        .await
-+        .unwrap();
-+
-+    let (pause, reached, resume) = sync_point::Pause::at("COMPACTION_ASSIGNMENT_PUBLISHED");
-+    let select = pause.scope(manager.manual_get_compact_task(
-+        worker_id,
-+        group_id,
-+        ManualCompactionOption {
-+            level: 0,
-+            sst_ids: vec![sst_id.into()],
-+            ..Default::default()
-+        },
-+    ));
-+    let cancel = async {
-+        reached
-+            .await
-+            .expect("selection did not publish an assignment");
-+        let (_, assignments) = manager.list_compaction_status().await;
-+        let [assignment] = assignments.as_slice() else {
-+            panic!("expected one published assignment");
-+        };
-+        let task_id = assignment.compact_task.as_ref().unwrap().task_id;
-+        assert!(
-+            manager
-+                .cancel_compact_task(task_id, TaskStatus::ManualCanceled)
+-    let secret_payload = get_secret_payload(stmt.credential, with_options).await?;
++    let secret_payload = get_secret_payload(stmt.credential.into_inner(), with_options).await?;
+ 
+     let (database_id, schema_id) = session.get_database_and_schema_id_for_create(schema_name)?;
+ 
+```
+
+**File**: `src/frontend/src/handler/mod.rs` (modified, +7/-2)
+```diff
+@@ -1591,8 +1591,13 @@ pub async fn handle(
+                 with_options,
+                 new_credential,
+             } => {
+-                alter_secret::handle_alter_secret(handler_args, name, with_options, new_credential)
+-                    .await
++                alter_secret::handle_alter_secret(
++                    handler_args,
++                    name,
++                    with_options,
++                    new_credential.into_inner(),
++                )
 +                .await
-+                .unwrap()
-+        );
-+        resume.send(()).unwrap();
-+        task_id
-+    };
-+
-+    let (selected, cancelled_task_id) =
-+        Box::pin(tokio::time::timeout(Duration::from_secs(10), async {
-+            tokio::join!(select, cancel)
-+        }))
-+        .await
-+        .expect("selection and cancellation did not finish");
-+    assert_eq!(selected.unwrap().unwrap().task_id, cancelled_task_id);
-+    assert_eq!(manager.get_assigned_compact_task_num().await, 0);
-+    assert!(
-+        manager.compactor_manager.get_progress().is_empty(),
-+        "cancelled task regained a heartbeat"
-+    );
-+}
-+
- #[tokio::test]
- async fn test_trigger_manual_compaction() {
-     let (_, hummock_manager, _, worker_id) = setup_compute_env(80).await;
+             }
+             AlterSecretOperation::ChangeOwner { new_owner_name } => {
+                 alter_owner::handle_alter_owner(
 ```
 
-**File**: `src/utils/sync-point/src/lib.rs` (modified, +10/-0)
+**File**: `src/sqlparser/src/ast/ddl.rs` (modified, +2/-2)
 ```diff
-@@ -19,6 +19,12 @@ use std::time::Duration;
+@@ -17,7 +17,7 @@ use std::fmt;
  
- use futures_util::future::{BoxFuture, FutureExt};
+ use super::{ConfigParam, FormatEncodeOptions, SqlOption};
+ use crate::ast::{
+-    DataType, Expr, Ident, ObjectName, Query, SecretRefValue, SetVariableValue, Value,
++    DataType, Expr, Ident, ObjectName, Query, SecretRefValue, Sensitive, SetVariableValue, Value,
+     display_comma_separated, display_separated,
+ };
+ use crate::tokenizer::Token;
+@@ -378,7 +378,7 @@ pub enum AlterConnectionOperation {
+ pub enum AlterSecretOperation {
+     ChangeCredential {
+         with_options: Vec<SqlOption>,
+-        new_credential: Value,
++        new_credential: Sensitive<Value>,
+     },
+     ChangeOwner {
+         new_owner_name: Ident,
+```
+
+**File**: `src/sqlparser/src/ast/mod.rs` (modified, +4/-4)
+```diff
+@@ -47,7 +47,7 @@ pub use self::query::{
+ pub use self::statement::*;
+ pub use self::value::{
+     ConnectionRefValue, CstyleEscapedString, DateTimeField, DollarQuotedString, JsonPredicateType,
+-    SecretRefAsType, SecretRefValue, TrimWhereField, Value,
++    SecretRefAsType, SecretRefValue, Sensitive, TrimWhereField, Value,
+ };
+ pub use crate::ast::analyze::AnalyzeTarget;
+ pub use crate::ast::ddl::{
+@@ -1797,7 +1797,8 @@ impl Statement {
+     pub fn try_to_string(&self) -> Result<String, ParserError> {
+         let sql = self.to_string_unchecked();
  
-+#[cfg(feature = "sync_point")]
-+mod pause;
-+
-+#[cfg(feature = "sync_point")]
-+pub use pause::Pause;
-+
- #[derive(thiserror::Error, Debug)]
- pub enum Error {
-     #[error("Wait for signal {0} timeout")]
-@@ -108,6 +114,10 @@ pub fn remove_action(sync_point: SyncPoint) {
+-        // TODO(#20713): expand this check to all statements
++        // TODO(#20713): expand this check to all statements, except CREATE/ALTER SECRET, whose
++        // `Sensitive` value does not unparse to valid SQL.
+         if matches!(
+             self,
+             Statement::CreateTable { .. } | Statement::CreateSource { .. }
+@@ -2306,8 +2307,7 @@ impl Statement {
+                 write!(f, "ALTER CONNECTION {} {}", name, operation)
+             }
+             Statement::AlterSecret { name, operation } => {
+-                write!(f, "ALTER SECRET {}", name)?;
+-                write!(f, "{}", operation)
++                write!(f, "ALTER SECRET {} {}", name, operation)
+             }
+             Statement::Discard(t) => write!(f, "DISCARD {}", t),
+             Statement::Drop(stmt) => write!(f, "DROP {}", stmt),
+```
+
+**File**: `src/sqlparser/src/ast/statement.rs` (modified, +4/-4)
+```diff
+@@ -21,7 +21,7 @@ use winnow::ModalResult;
+ use super::ddl::SourceWatermark;
+ use super::legacy_source::{CompatibleFormatEncode, parse_format_encode};
+ use super::value::escape_single_quote_string;
+-use super::{EmitMode, Ident, ObjectType, Query, Value};
++use super::{EmitMode, Ident, ObjectType, Query, Sensitive, Value};
+ use crate::ast::{
+     CdcTableInfo, ColumnDef, ObjectName, SQL_OPTION_REDACTION, SqlOption, TableConstraint,
+     display_comma_separated, display_separated,
+@@ -872,7 +872,7 @@ impl fmt::Display for CreateConnectionStatement {
+ pub struct CreateSecretStatement {
+     pub if_not_exists: bool,
+     pub secret_name: ObjectName,
+-    pub credential: Value,
++    pub credential: Sensitive<Value>,
+     pub with_properties: WithProperties,
+ }
  
- /// Mark a sync point.
- pub async fn on(sync_point: SyncPoint) {
-+    #[cfg(feature = "sync_point")]
-+    if pause::on(sync_point).await {
-+        return;
-+    }
-     if let Some(sync_facility) = SYNC_FACILITY.get() {
-         sync_facility.on(sync_point).await;
+@@ -888,7 +888,7 @@ impl ParseTo for CreateSecretStatement {
+         Ok(Self {
+             if_not_exists,
+             secret_name,
+-            credential,
++            credential: Sensitive::new(credential),
+             with_properties,
+         })
      }
+@@ -900,7 +900,7 @@ impl fmt::Display for CreateSecretStatement {
+         impl_fmt_display!(if_not_exists => [Keyword::IF, Keyword::NOT, Keyword::EXISTS], v, self);
+         impl_fmt_display!(secret_name, v, self);
+         impl_fmt_display!(with_properties, v, self);
+-        if self.credential != Value::Null {
++        if *self.credential.inner() != Value::Null {
+             v.push("AS".to_owned());
+             impl_fmt_display!(credential, v, self);
+         }
 ```
 
-**File**: `src/utils/sync-point/src/pause.rs` (added, +134/-0)
+**File**: `src/sqlparser/src/ast/value.rs` (modified, +34/-0)
 ```diff
-@@ -0,0 +1,134 @@
-+// Copyright 2026 RisingWave Labs
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -14,6 +14,40 @@ use std::fmt;
+ 
+ use super::ObjectName;
+ 
++/// A literal that holds a credential, such as the value of `CREATE SECRET ... AS`.
++///
++/// `Display` and `Debug` print `[REDACTED]` instead of the value, so a statement holding it
++/// can be logged or put into an error message as is, but does not unparse to valid SQL.
++/// Read the value with [`Sensitive::into_inner`].
++#[derive(Clone, PartialEq, Eq, Hash)]
++pub struct Sensitive<T>(T);
 +
-+use std::cell::RefCell;
-+use std::future::Future;
-+
-+use tokio::sync::oneshot;
-+
-+use crate::SyncPoint;
-+
-+tokio::task_local! {
-+    static PAUSE: RefCell<Option<Pause>>;
-+}
-+
-+/// Pauses a scoped future once at the named sync point.
-+pub struct Pause {
-+    point: SyncPoint,
-+    reached: oneshot::Sender<()>,
-+    resume: oneshot::Receiver<()>,
-+}
-+
-+impl Pause {
-+    /// Returns the pause and the handles used to wait for its arrival and resume it.
-+    /// Dropping the resume sender also releases the pause.
-+    pub fn at(point: SyncPoint) -> (Self, oneshot::Receiver<()>, oneshot::Sender<()>) {
-+        let (reached, wait_reached) = oneshot::channel();
-+        let (release, resume) = oneshot::channel();
-+        (
-+            Self {
-+                point,
-+                reached,
-+                resume,
-+            },
-+            wait_reached,
-+            release,
-+        )
++impl<T> Sensitive<T> {
++    pub fn new(value: T) -> Self {
++        Self(value)
 +    }
 +
-+    /// Uses this pause in place of the global registry while polling the future.
-+    /// Independently spawned tasks require their own scope.
-+    pub async fn scope<F: Future>(self, future: F) -> F::Output {
-+        PAUSE.scope(RefCell::new(Some(self)), future).await
++    pub fn inner(&self) -> &T {
++        &self.0
++    }
++
++    pub fn into_inner(self) -> T {
++        self.0
 +    }
 +}
 +
-+/// Returns whether the point was reached within a pause scope.
-+pub(super) async fn on(point: SyncPoint) -> bool {
-+    let Ok(pause) = PAUSE.try_with(|slot| {
-+        let mut slot = slot.borrow_mut();
-+        if slot.as_ref().is_some_and(|pause| pause.point == point) {
-+            slot.take()
-+        } else {
-+            None
-+        }
-+    }) else {
-+        return false;
++impl<T> fmt::Display for Sensitive<T> {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        f.write_str("[REDACTED]")
++    }
++}
++
++impl<T> fmt::Debug for Sensitive<T> {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        f.write_str("[REDACTED]")
++    }
++}
++
+ /// Primitive SQL values such as number and string
+ #[derive(Debug, Clone, PartialEq, Eq, Hash)]
+ pub enum Value {
+```
+
+**File**: `src/sqlparser/src/parser.rs` (modified, +2/-2)
+```diff
+@@ -4108,7 +4108,7 @@ impl Parser<'_> {
+                 let new_credential = self.ensure_parse_value()?;
+                 AlterSecretOperation::ChangeCredential {
+                     with_options,
+-                    new_credential,
++                    new_credential: Sensitive::new(new_credential),
+                 }
+             } else {
+                 return self.expected("Keyword AS after Options");
+@@ -4117,7 +4117,7 @@ impl Parser<'_> {
+             let new_credential = self.ensure_parse_value()?;
+             AlterSecretOperation::ChangeCredential {
+                 with_options: vec![],
+-                new_credential,
++                new_credential: Sensitive::new(new_credential),
+             }
+         } else if self.parse_keywords(&[Keyword::OWNER, Keyword::TO]) {
+             let owner_name: Ident = self.parse_identifier()?;
+```
+
+**File**: `src/sqlparser/tests/testdata/alter.yaml` (modified, +4/-0)
+```diff
+@@ -1,6 +1,10 @@
+ # This file is automatically generated by `src/sqlparser/tests/parser_test.rs`.
+ - input: ALTER SOURCE my_cdc_source RESET
+   formatted_sql: ALTER SOURCE my_cdc_source RESET
++- input: ALTER SECRET secret1 WITH (backend = 'meta') AS 'demo-secret'
++  formatted_sql: ALTER SECRET secret1 WITH (backend = 'meta') AS [REDACTED]
++- input: ALTER SECRET secret1 AS 'demo-secret'
++  formatted_sql: ALTER SECRET secret1 WITH () AS [REDACTED]
+ - input: ALTER USER user WITH SUPERUSER CREATEDB PASSWORD 'password'
+   formatted_sql: ALTER USER user WITH SUPERUSER CREATEDB PASSWORD 'password'
+ - input: ALTER USER user WITH ADMIN
+```
+
+---
+
+### Incident Patch 3: `2cb9173b` (2026-12-09)
+**Commit Message**: fix(storage): align reverse scan epoch visibility with forward scans (#28326)
+
+**File**: `src/storage/src/hummock/iterator/backward_user.rs` (modified, +108/-8)
+```diff
+@@ -20,12 +20,13 @@ use risingwave_hummock_sdk::key::{FullKey, UserKey, UserKeyRange};
+ use risingwave_hummock_sdk::{EpochWithGap, HummockEpoch};
+ 
+ use crate::hummock::HummockResult;
+-use crate::hummock::iterator::{Backward, HummockIterator};
++use crate::hummock::iterator::{Backward, HummockIterator, is_epoch_visible};
+ use crate::hummock::local_version::pinned_version::PinnedVersion;
+ use crate::hummock::value::HummockValue;
+ use crate::monitor::StoreLocalStatistic;
+ 
+ /// [`BackwardUserIterator`] can be used by user directly.
++/// Epoch eligibility is `min_epoch <= epoch <= read_epoch`, matching forward scans and point reads.
+ pub struct BackwardUserIterator<I: HummockIterator<Direction = Backward>> {
+     /// Inner table iterator.
+     iterator: I,
+@@ -51,7 +52,7 @@ pub struct BackwardUserIterator<I: HummockIterator<Direction = Backward>> {
+     /// Only reads values if `epoch <= self.read_epoch`.
+     read_epoch: HummockEpoch,
+ 
+-    /// Only reads values if `ts > self.min_epoch`. use for ttl
++    /// Only reads values if `epoch >= self.min_epoch`; used for TTL.
+     min_epoch: HummockEpoch,
+ 
+     /// Ensures the SSTs needed by `iterator` won't be vacuumed.
+@@ -136,10 +137,9 @@ impl<I: HummockIterator<Direction = Backward>> BackwardUserIterator<I> {
+ 
+         while self.iterator.is_valid() {
+             let full_key = self.iterator.key();
+-            let epoch = full_key.epoch_with_gap.pure_epoch();
+             let key = &full_key.user_key;
+ 
+-            if epoch > self.min_epoch && epoch <= self.read_epoch {
++            if is_epoch_visible(full_key.epoch_with_gap, self.min_epoch, self.read_epoch) {
+                 if self.just_met_new_key {
+                     self.last_key = full_key.copy_into();
+                     self.just_met_new_key = false;
+@@ -317,16 +317,19 @@ mod tests {
+     use risingwave_hummock_sdk::sstable_info::SstableInfo;
+ 
+     use super::*;
+-    use crate::hummock::iterator::MergeIterator;
+     use crate::hummock::iterator::test_utils::{
+         TEST_KEYS_COUNT, default_builder_opt_for_test, gen_iterator_test_sstable_base,
+         gen_iterator_test_sstable_from_kv_pair, gen_iterator_test_sstable_with_incr_epoch,
+         iterator_test_bytes_key_of, iterator_test_bytes_key_of_epoch,
+         iterator_test_bytes_user_key_of, iterator_test_user_key_of, iterator_test_value_of,
+         mock_sstable_store,
+     };
++    use crate::hummock::iterator::{MergeIterator, UserIterator};
+     use crate::hummock::test_utils::gen_test_sstable;
+-    use crate::hummock::{BackwardSstableIterator, SstableStoreRef, TableHolder};
++    use crate::hummock::{
++        BackwardSstableIterator, SstableIterator, SstableIteratorReadOptions, SstableStoreRef,
++        TableHolder,
 +    };
-+
-+    if let Some(Pause {
-+        reached, resume, ..
-+    }) = pause
-+    {
-+        let _ = reached.send(());
-+        let _ = resume.await;
-+    }
-+    true
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use std::sync::Arc;
-+    use std::sync::atomic::{AtomicBool, Ordering};
-+    use std::time::Duration;
-+
-+    use tokio::time::timeout;
-+
-+    use super::Pause;
+ 
+     #[tokio::test]
+     async fn test_backward_user_basic() {
+@@ -1172,16 +1175,113 @@ mod tests {
+         ui.rewind().await.unwrap();
+ 
+         let mut i = 0;
++        let mut found_boundary = false;
+         while ui.is_valid() {
+             let key = ui.key();
+             let key_epoch = key.epoch_with_gap.pure_epoch();
+-            assert!(key_epoch > min_epoch);
++            assert!(key_epoch >= min_epoch);
++            if key_epoch == min_epoch {
++                assert_eq!(
++                    key,
++                    iterator_test_bytes_key_of_epoch((min_count as usize - 1) * 3, min_count)
++                        .to_ref()
++                );
++                found_boundary = true;
++            }
+ 
+             i += 1;
+             ui.next().await.unwrap();
+         }
+ 
+-        let expect_count = TEST_KEYS_COUNT - min_count as usize;
++        assert!(found_boundary);
++        let expect_count = TEST_KEYS_COUNT - min_count as usize + 1;
+         assert_eq!(i, expect_count);
+     }
 +
 +    #[tokio::test]
-+    async fn scoped_pauses_are_isolated_and_release_on_drop() {
-+        const POINT: &str = "PAUSE_SCOPE_TEST";
-+        let legacy_called = Arc::new(AtomicBool::new(false));
-+        crate::reset();
-+        crate::hook(POINT, {
-+            let legacy_called = legacy_called.clone();
-+            move || {
-+                assert!(!legacy_called.swap(true, Ordering::Relaxed));
-+                async {}
-+            }
-+        });
++    async fn test_min_epoch_forward_reverse() {
++        let sstable_store = mock_sstable_store().await;
++        let kv_pairs = vec![
++            (0, 199, HummockValue::put(iterator_test_value_of(0))),
++            (1, 200, HummockValue::put(iterator_test_value_of(1))),
++            (2, 200, HummockValue::delete()),
++            (2, 199, HummockValue::put(iterator_test_value_of(2))),
++            (3, 201, HummockValue::put(iterator_test_value_of(3))),
++            (3, 200, HummockValue::put(iterator_test_value_of(30))),
++            (4, 301, HummockValue::put(iterator_test_value_of(40))),
++            (4, 300, HummockValue::put(iterator_test_value_of(4))),
++            (5, 301, HummockValue::put(iterator_test_value_of(5))),
++            (6, 200, HummockValue::delete()),
++            (6, 199, HummockValue::put(iterator_test_value_of(6))),
++            (7, 200, HummockValue::put(iterator_test_value_of(7))),
++            (8, 0, HummockValue::put(iterator_test_value_of(8))),
++        ];
++        let (table, sstable_info) =
++            gen_iterator_test_sstable_from_kv_pair(0, kv_pairs, sstable_store.clone()).await;
 +
-+        let (first, first_reached, resume_first) = Pause::at(POINT);
-+        let (second, second_reached, resume_second) = Pause::at(POINT);
-+        let first_task = tokio::spawn(first.scope(async {
-+            tokio::spawn(crate::on(POINT)).await.unwrap();
-+            let mut other = std::pin::pin!(crate::on("OTHER_POINT"));
-+            assert!(
-+                futures_util::poll!(other.as_mut()).is_ready(),
-+                "paused at a different sync point"
-+            );
-+            crate::on(POINT).await;
-+            crate::on(POINT).await;
-+        }));
-+        let second_task = tokio::spawn(second.scope(crate::on(POINT)));
-+
-+        timeout(Duration::from_secs(10), async {
-+            first_reached.await.unwrap();
-+            second_reached.await.unwrap();
-+            assert!(legacy_called.load(Ordering::Relaxed));
-+
-+            resume_first.send(()).unwrap();
-+            first_task.await.unwrap();
-+            assert!(!second_task.is_finished());
-+
-+            drop(resume_second);
-+            second_task.await.unwrap();
-+        })
-+        .await
-+        .unwrap();
-+
-+        crate::remove_action(POINT);
-+    }
++        for min_epoch in [0, 199, 200, 201] {
++            let expected: Vec<_> = [
+```
+
+**File**: `src/storage/src/hummock/iterator/forward_user.rs` (modified, +4/-4)
+```diff
+@@ -21,12 +21,13 @@ use risingwave_hummock_sdk::key::{FullKey, FullKeyTracker, UserKey, UserKeyRange
+ use risingwave_hummock_sdk::{EpochWithGap, HummockEpoch};
+ 
+ use crate::hummock::HummockResult;
+-use crate::hummock::iterator::{Forward, HummockIterator};
++use crate::hummock::iterator::{Forward, HummockIterator, is_epoch_visible};
+ use crate::hummock::local_version::pinned_version::PinnedVersion;
+ use crate::hummock::value::HummockValue;
+ use crate::monitor::StoreLocalStatistic;
+ 
+ /// [`UserIterator`] can be used by user directly.
++/// Epoch eligibility is `min_epoch <= epoch <= read_epoch`, matching reverse scans and point reads.
+ pub struct UserIterator<I: HummockIterator<Direction = Forward>> {
+     /// Inner table iterator.
+     iterator: I,
+@@ -40,7 +41,7 @@ pub struct UserIterator<I: HummockIterator<Direction = Forward>> {
+     /// Only reads values if `ts <= self.read_epoch`.
+     read_epoch: HummockEpoch,
+ 
+-    /// Only reads values if `ts > self.min_epoch`. use for ttl
++    /// Only reads values if `epoch >= self.min_epoch`; used for TTL.
+     min_epoch: HummockEpoch,
+ 
+     /// Ensures the SSTs needed by `iterator` won't be vacuumed.
+@@ -202,10 +203,9 @@ impl<I: HummockIterator<Direction = Forward>> UserIterator<I> {
+             }
+ 
+             let full_key = self.iterator.key();
+-            let epoch = full_key.epoch_with_gap.pure_epoch();
+ 
+             // Handle epoch visibility
+-            if epoch < self.min_epoch || epoch > self.read_epoch {
++            if !is_epoch_visible(full_key.epoch_with_gap, self.min_epoch, self.read_epoch) {
+                 self.iterator.next().await?;
+                 continue;
+             }
+```
+
+**File**: `src/storage/src/hummock/iterator/mod.rs` (modified, +10/-1)
+```diff
+@@ -41,7 +41,7 @@ mod merge_inner;
+ pub use forward_user::*;
+ pub use merge_inner::MergeIterator;
+ use risingwave_hummock_sdk::key::{FullKey, TableKey, UserKey};
+-use risingwave_hummock_sdk::{EpochWithGap, HummockSstableObjectId};
++use risingwave_hummock_sdk::{EpochWithGap, HummockEpoch, HummockSstableObjectId};
+ 
+ use crate::hummock::iterator::HummockIteratorUnion::{First, Fourth, Second, Third};
+ 
+@@ -56,6 +56,15 @@ pub use skip_watermark::*;
+ use crate::hummock::shared_buffer::shared_buffer_batch::SharedBufferBatch;
+ use crate::monitor::StoreLocalStatistic;
+ 
++fn is_epoch_visible(
++    epoch_with_gap: EpochWithGap,
++    min_epoch: HummockEpoch,
++    read_epoch: HummockEpoch,
++) -> bool {
++    let epoch = epoch_with_gap.pure_epoch();
++    min_epoch <= epoch && epoch <= read_epoch
 +}
++
+ #[derive(Default)]
+ pub struct ValueMeta {
+     pub object_id: Option<HummockSstableObjectId>,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #28205** (2026-12-01): fix(dev-tools): make cargo dylint and cargo hakari work again (@silver-ymz)
-- **PR #28204** (2026-12-01): chore: bump main branch version to 3.3.0-alpha (@risingwave-ci)
-- **PR #28199** (2026-12-01): chore(deps): update jiff from 0.2.35 to 0.2.46 (@dependabot[bot])
-- **PR #28189** (closed): chore(deps): Bump zstd from 0.13.3 to 0.14.4 (@dependabot[bot])
-- **PR #28186** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
-- **PR #28185** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
+- **PR #28358** (2026-12-09): cherry-pick: ci: check the Debezium submodule per target branch, and cover CDC upgrades in the backwards compat test (#28262) (release-3.0) (@anlowee)
+- **PR #28350** (2026-12-09): ci: automate Debezium release refs and backport guidance (#28320) (@risingwave-ci)
+- **PR #28347** (closed): fix(connector): update librdkafka to fix Kafka consumer shutdown deadlock (@zwang28)
+- **PR #28339** (2026-12-09): cherry-pick fix(connector): build the static libcurl with poll() for Kafka OIDC (#28315) to release-3.2 (@yuhao-su)
+- **PR #28338** (2026-12-09): fix(sqlparser): never print the value of CREATE/ALTER SECRET (@yuhao-su)
+- **PR #28336** (2026-12-08): fix(meta): use stable job IDs for replacement actor placement (#28247) (@risingwave-ci)
 
 ---
 
@@ -1864,13 +1568,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cdc): enforce cross-system ordering for CDC keys
+## X. connector): keep refreshing Kafka OIDC tokens after a request fails without a me
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `412e625e`: cdc): enforce cross-system ordering for CDC keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `088bafa1`: connector): keep refreshing Kafka OIDC tokens after a request fails without a message. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1878,17 +1582,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "mysql_common",
+source = "git+https://github.com/risingwavelabs/rust-rdkafka?rev=a7f7ad947688aae33c8c3db3757a2d65e6586f4d#a7f7ad947688aae33c8c3db3757a2d65e6586f4d"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+source = "git+https://github.com/risingwavelabs/rust-rdkafka?rev=03314eb4ddb5b9757320123439593ddd20685317#03314eb4ddb5b9757320123439593ddd20685317"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `412e625e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `088bafa1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

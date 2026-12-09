@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T21:36:07.840Z",
+  "last_updated": "2026-12-09T21:47:02.181Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -9562,8 +9562,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "814d607a05207438e943819f68342e2a61518ffd776e6b42937afeb09d1a9caf",
-      "created_at": "2026-12-09T20:39:29.407Z"
+      "content_hash": "3523cdf40dbf1cc7c31ca403fe8021059cbf1f5d172bf97e4fa939438fc4c86f",
+      "created_at": "2026-12-09T21:47:02.181Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -20146,10 +20146,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "fb6ed3965df3431494485f409ddf93bbe3e67ae4ec892c25e0de161432fff192",
-      "created_at": "2026-12-08T19:03:14.129Z"
+      "content_hash": "a12579c610fbcc5426f33ec78cd9cbec30e1864600a623dc01575fac35736446",
+      "created_at": "2026-12-09T21:46:39.971Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -30478,8 +30478,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings",
-      "content_hash": "5f401f7e0d64861981a99130866447136a1f2855c3807eb5f76391b2cc0912ff",
-      "created_at": "2026-12-05T05:26:38.415Z"
+      "content_hash": "b92affda5adfd7121fd3e164a1efe6bbd773bfe2682d797ed34a14bb8285e3f9",
+      "created_at": "2026-12-09T21:46:58.963Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva",
@@ -35957,8 +35957,8 @@
       "title": "Quality & Verification Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-quality-verification-intelligence-risingwavelabs-risin.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "f303af9f24b290d5629c3387ffcaf723608bf21e624c6eca124c5d9dfbe363e7",
-      "created_at": "2026-12-07T15:24:30.607Z"
+      "content_hash": "80a5acec220dc9f077340f6d8d2ce3292aa8be6b424d1303c247e34c89a2a07a",
+      "created_at": "2026-12-09T21:46:55.440Z"
     },
     "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-risingwavelabs-risingwave-learnings-core-invar",
@@ -35966,8 +35966,8 @@
       "title": "Quality & Verification Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-risingwavelabs-risingwave-learnings-quality-verification-intelligence-risingwave.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "21385bdebd3ffe96b16152a652a6413cf2e48f8e812d3859793afb0493121133",
-      "created_at": "2026-12-01T20:09:59.164Z"
+      "content_hash": "0dfb783cc6394a3f80a12a4862f9f6bdbb544f63331537fae1bac286c143cdc7",
+      "created_at": "2026-12-09T21:47:00.877Z"
     },
     "DOM-H-52039FE3": {
       "record_id": "DOM-H-52039FE3",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T21:36:00.340Z",
+  "last_updated": "2026-12-09T21:46:54.841Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "d5e75311a775c9c419497ee727a24dcd58af8e0d4717e3c428b3d86a15c99286",
-      "verified_at": "2026-12-08T21:03:42.542Z",
+      "content_hash": "294082762ad1c4ca1528efae9340aa79f1d48a0278f5203834ed1e17cf6edb86",
+      "verified_at": "2026-12-09T21:46:54.840Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T21:03:42.542Z"
+      "last_updated": "2026-12-09T21:46:54.840Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",
@@ -17810,15 +17810,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
-      "content_hash": "4c2bdd5e42b56ccec7685427140a8db9ac07d71e57ad158db3ca25256fbf4af5",
-      "verified_at": "2026-12-08T19:03:13.776Z",
+      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+      "content_hash": "d0ee784c08a7daf67638bf685183ec8f07eb7c68d7701ccac62620ef44a9a491",
+      "verified_at": "2026-12-09T21:46:39.683Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T19:03:13.776Z"
+      "last_updated": "2026-12-09T21:46:39.683Z"
     },
     "agentlas-ai/Agentlas-OS": {
       "repository": "agentlas-ai/Agentlas-OS",

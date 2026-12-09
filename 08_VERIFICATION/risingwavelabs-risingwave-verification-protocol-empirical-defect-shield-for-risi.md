@@ -4,22 +4,22 @@
 {
   "source_repository": "risingwavelabs/risingwave",
   "source_url": "https://github.com/risingwavelabs/risingwave",
-  "source_version": "d50bb680",
+  "source_version": "cf554bd1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T21:03:42.842Z",
+  "timestamp": "2026-12-09T21:46:55.147Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-risingwavelabs-risingwave",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `d50bb680`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T21:03:42.842Z`  
+> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `cf554bd1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T21:46:55.147Z`  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `risingwavelabs/risingwave` (Commit: `d50bb680`)
+- **Target Repository**: `risingwavelabs/risingwave` (Commit: `cf554bd1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T21:03:41.033Z  
+> **Harvest Timestamp**: 2026-12-09T21:46:53.334Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9451 stars
+- **Stars / Engagement**: 9453 stars
 
 ---
 
@@ -1087,694 +1087,451 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d50bb680` (2026-12-08)
-**Commit Message**: fix(meta): use stable job IDs for replacement actor placement (#28247)
+### Incident Patch 1: `088bafa1` (2026-12-08)
+**Commit Message**: fix(connector): keep refreshing Kafka OIDC tokens after a request fails without a message (#28319)
 
-**File**: `src/meta/src/barrier/checkpoint/independent_job/batch_refresh_job/mod.rs` (modified, +1/-0)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -252,6 +252,7 @@ impl RenderedIndependentJobActors {
- 
-             let actor_template = EnsembleActorTemplate::render_new(
-                 streaming_job_model,
-+                streaming_job_model.job_id,
-                 worker_nodes,
-                 entry_fragment_parallelism,
-                 database_resource_group.to_owned(),
+@@ -12401,7 +12401,7 @@ dependencies = [
+ [[package]]
+ name = "rdkafka-sys"
+ version = "4.9.0+2.10.1"
+-source = "git+https://github.com/risingwavelabs/rust-rdkafka?rev=03314eb4ddb5b9757320123439593ddd20685317#03314eb4ddb5b9757320123439593ddd20685317"
++source = "git+https://github.com/risingwavelabs/rust-rdkafka?rev=a7f7ad947688aae33c8c3db3757a2d65e6586f4d#a7f7ad947688aae33c8c3db3757a2d65e6586f4d"
+ dependencies = [
+  "cmake",
+  "curl-sys",
 ```
 
-**File**: `src/meta/src/barrier/checkpoint/state.rs` (modified, +168/-0)
+**File**: `Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -259,6 +259,8 @@ pub(crate) fn resolve_no_shuffle_ensembles(
- /// This determines the parallelism for each no-shuffle ensemble (either from an existing
- /// inflight upstream or computed fresh), and produces `StreamActor` instances with worker
- /// placements and actor-level no-shuffle mappings.
-+/// `assignment_job_id` is the stable logical job ID, which can differ from the
-+/// temporary catalog model's ID when replacing a job.
- ///
- /// The process follows three steps:
- /// 1. For each ensemble, resolve `EnsembleActorTemplate` (from existing or fresh).
-@@ -270,6 +272,7 @@ pub(super) fn render_actors(
-     definition: &str,
-     ctx: &StreamContext,
-     streaming_job_model: &streaming_job::Model,
-+    assignment_job_id: JobId,
-     actor_id_counter: &AtomicU32,
-     worker_map: &HashMap<WorkerId, WorkerNode>,
-     ensembles: &[NoShuffleEnsemble],
-@@ -332,6 +335,7 @@ pub(super) fn render_actors(
+@@ -484,8 +484,8 @@ zmij = { git = "https://github.com/risingwavelabs/zmij.git", tag = "1.0.23-ryu"
+ chrono-tz = { git = "https://github.com/risingwavelabs/chrono-tz.git", tag = "v0.10.4-2026f" }
  
-             EnsembleActorTemplate::render_new(
-                 streaming_job_model,
-+                assignment_job_id,
-                 worker_map,
-                 None,
-                 database_resource_group.to_owned(),
-@@ -564,6 +568,7 @@ impl DatabaseCheckpointControl {
-                     &info.definition,
-                     &info.stream_job_fragments.inner.ctx,
-                     &info.streaming_job_model,
-+                    info.streaming_job_model.job_id,
-                     partial_graph_manager
-                         .control_stream_manager()
-                         .env
-@@ -1019,6 +1024,7 @@ impl DatabaseCheckpointControl {
-                     &info.definition,
-                     &info.stream_job_fragments.inner.ctx,
-                     &info.streaming_job_model,
-+                    info.streaming_job_model.job_id,
-                     partial_graph_manager
-                         .control_stream_manager()
-                         .env
-@@ -1338,6 +1344,7 @@ impl DatabaseCheckpointControl {
-                     "", // replace jobs don't need mview definition
-                     &plan.new_fragments.inner.ctx,
-                     &plan.streaming_job_model,
-+                    plan.streaming_job.id(),
-                     partial_graph_manager
-                         .control_stream_manager()
-                         .env
-@@ -2074,3 +2081,164 @@ impl DatabaseCheckpointControl {
+ # Keep the relaxed zstd-sys requirement for older Parquet dependencies.
+-# The fork bundles librdkafka 2.10.1 and preserves our termination busy-loop fix.
+-rdkafka-sys = { git = "https://github.com/risingwavelabs/rust-rdkafka", package = "rdkafka-sys", rev = "03314eb4ddb5b9757320123439593ddd20685317" }
++# The fork bundles librdkafka 2.10.1 with our termination busy-loop and OIDC token refresh fixes.
++rdkafka-sys = { git = "https://github.com/risingwavelabs/rust-rdkafka", package = "rdkafka-sys", rev = "a7f7ad947688aae33c8c3db3757a2d65e6586f4d" }
+ # Define `HAVE_POLL` so the bundled curl >= 8.11 waits with poll(), not select(), which fails on fds >= 1024.
+ # Remove once a curl-sys release defines it.
+ curl-sys = { git = "https://github.com/risingwavelabs/curl-rust", rev = "34bd2b01bdb84adc7fc4c95d5e82c8d014233e98" }
+```
+
+---
+
+### Incident Patch 2: `cf554bd1` (2026-12-09)
+**Commit Message**: fix(sqlparser): never print the value of CREATE/ALTER SECRET (#28338)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/frontend/src/handler/create_secret.rs` (modified, +1/-1)
+```diff
+@@ -58,7 +58,7 @@ pub async fn handle_create_secret(
+         .into());
+     }
+ 
+-    let secret_payload = get_secret_payload(stmt.credential, with_options).await?;
++    let secret_payload = get_secret_payload(stmt.credential.into_inner(), with_options).await?;
+ 
+     let (database_id, schema_id) = session.get_database_and_schema_id_for_create(schema_name)?;
+ 
+```
+
+**File**: `src/frontend/src/handler/mod.rs` (modified, +7/-2)
+```diff
+@@ -1591,8 +1591,13 @@ pub async fn handle(
+                 with_options,
+                 new_credential,
+             } => {
+-                alter_secret::handle_alter_secret(handler_args, name, with_options, new_credential)
+-                    .await
++                alter_secret::handle_alter_secret(
++                    handler_args,
++                    name,
++                    with_options,
++                    new_credential.into_inner(),
++                )
++                .await
+             }
+             AlterSecretOperation::ChangeOwner { new_owner_name } => {
+                 alter_owner::handle_alter_owner(
+```
+
+**File**: `src/sqlparser/src/ast/ddl.rs` (modified, +2/-2)
+```diff
+@@ -17,7 +17,7 @@ use std::fmt;
+ 
+ use super::{ConfigParam, FormatEncodeOptions, SqlOption};
+ use crate::ast::{
+-    DataType, Expr, Ident, ObjectName, Query, SecretRefValue, SetVariableValue, Value,
++    DataType, Expr, Ident, ObjectName, Query, SecretRefValue, Sensitive, SetVariableValue, Value,
+     display_comma_separated, display_separated,
+ };
+ use crate::tokenizer::Token;
+@@ -378,7 +378,7 @@ pub enum AlterConnectionOperation {
+ pub enum AlterSecretOperation {
+     ChangeCredential {
+         with_options: Vec<SqlOption>,
+-        new_credential: Value,
++        new_credential: Sensitive<Value>,
+     },
+     ChangeOwner {
+         new_owner_name: Ident,
+```
+
+**File**: `src/sqlparser/src/ast/mod.rs` (modified, +4/-4)
+```diff
+@@ -47,7 +47,7 @@ pub use self::query::{
+ pub use self::statement::*;
+ pub use self::value::{
+     ConnectionRefValue, CstyleEscapedString, DateTimeField, DollarQuotedString, JsonPredicateType,
+-    SecretRefAsType, SecretRefValue, TrimWhereField, Value,
++    SecretRefAsType, SecretRefValue, Sensitive, TrimWhereField, Value,
+ };
+ pub use crate::ast::analyze::AnalyzeTarget;
+ pub use crate::ast::ddl::{
+@@ -1797,7 +1797,8 @@ impl Statement {
+     pub fn try_to_string(&self) -> Result<String, ParserError> {
+         let sql = self.to_string_unchecked();
+ 
+-        // TODO(#20713): expand this check to all statements
++        // TODO(#20713): expand this check to all statements, except CREATE/ALTER SECRET, whose
++        // `Sensitive` value does not unparse to valid SQL.
+         if matches!(
+             self,
+             Statement::CreateTable { .. } | Statement::CreateSource { .. }
+@@ -2306,8 +2307,7 @@ impl Statement {
+                 write!(f, "ALTER CONNECTION {} {}", name, operation)
+             }
+             Statement::AlterSecret { name, operation } => {
+-                write!(f, "ALTER SECRET {}", name)?;
+-                write!(f, "{}", operation)
++                write!(f, "ALTER SECRET {} {}", name, operation)
+             }
+             Statement::Discard(t) => write!(f, "DISCARD {}", t),
+             Statement::Drop(stmt) => write!(f, "DROP {}", stmt),
+```
+
+**File**: `src/sqlparser/src/ast/statement.rs` (modified, +4/-4)
+```diff
+@@ -21,7 +21,7 @@ use winnow::ModalResult;
+ use super::ddl::SourceWatermark;
+ use super::legacy_source::{CompatibleFormatEncode, parse_format_encode};
+ use super::value::escape_single_quote_string;
+-use super::{EmitMode, Ident, ObjectType, Query, Value};
++use super::{EmitMode, Ident, ObjectType, Query, Sensitive, Value};
+ use crate::ast::{
+     CdcTableInfo, ColumnDef, ObjectName, SQL_OPTION_REDACTION, SqlOption, TableConstraint,
+     display_comma_separated, display_separated,
+@@ -872,7 +872,7 @@ impl fmt::Display for CreateConnectionStatement {
+ pub struct CreateSecretStatement {
+     pub if_not_exists: bool,
+     pub secret_name: ObjectName,
+-    pub credential: Value,
++    pub credential: Sensitive<Value>,
+     pub with_properties: WithProperties,
+ }
+ 
+@@ -888,7 +888,7 @@ impl ParseTo for CreateSecretStatement {
+         Ok(Self {
+             if_not_exists,
+             secret_name,
+-            credential,
++            credential: Sensitive::new(credential),
+             with_properties,
          })
      }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use std::collections::BTreeMap;
-+
-+    use risingwave_meta_model::{
-+        CreateType, DatabaseId, JobStatus, StreamingParallelism, database,
-+    };
-+    use risingwave_pb::common::{WorkerType, worker_node};
-+    use risingwave_pb::meta::table_fragments::fragment::PbFragmentDistributionType;
-+
-+    use super::*;
-+    use crate::controller::scale::{LoadedFragmentContext, preview_actor_assignments};
-+    use crate::manager::MetaSrvEnv;
-+    use crate::model::{Fragment, StreamJobFragments};
-+    use crate::stream::rendered_layout_matches_current;
-+
-+    #[tokio::test]
-+    async fn replacement_layout_matches_reschedule_preview() {
-+        let env = MetaSrvEnv::for_test().await;
-+        let database_id = DatabaseId::new(1);
-+        let original_job_id = JobId::new(87);
-+        let tmp_job_id = JobId::new(100);
-+        let fragment_id = FragmentId::new(1);
-+        let vnode_count = 256;
-+        let database_info =
-+            InflightDatabaseInfo::empty(database_id, env.shared_actor_infos().clone());
-+        let worker_map = (1..=3)
-+            .map(|id| {
-+                let worker = WorkerNode {
-+                    id: WorkerId::new(id),
-+                    r#type: WorkerType::ComputeNode as i32,
-+                    property: Some(worker_node::Property {
-+                        is_streaming: true,
-+                        parallelism: 2,
-+                        resource_group: Some("replacement".to_owned()),
-+                        ..Default::default()
-+                    }),
-+                    ..Default::default()
-+                };
-+                (worker.id, worker)
-+            })
-+            .collect();
-+        let tmp_job = streaming_job::Model {
-+            job_id: tmp_job_id,
-+            job_status: JobStatus::Creating,
-+            create_type: CreateType::Foreground,
-+            timezone: None,
-+            config_override: None,
-+            adaptive_parallelism_strategy: None,
-+            parallelism: StreamingParallelism::Fixed(4),
-+            backfill_parallelism: None,
-+            backfill_adaptive_parallelism_strategy: None,
-+            backfill_orders: None,
-+            max_parallelism: vnode_count as i32,
-+            specific_resource_group: Some("replacement".to_owned()),
-+            is_serverless_backfill: false,
-+            refresh_interval_sec: None,
-+        };
-+        let fragments = StreamJobFragmentsToCreate {
-+            inner: StreamJobFragments::new(
-+                tmp_job_id,
-+                BTreeMap::from([(
-+                    fragment_id,
-+                    Fragment {
-+    
+@@ -900,7 +900,7 @@ impl fmt::Display for CreateSecretStatement {
+         impl_fmt_display!(if_not_exists => [Keyword::IF, Keyword::NOT, Keyword::EXISTS], v, self);
+         impl_fmt_display!(secret_name, v, self);
+         impl_fmt_display!(with_properties, v, self);
+-        if self.credential != Value::Null {
++        if *self.credential.inner() != Value::Null {
+             v.push("AS".to_owned());
+             impl_fmt_display!(credential, v, self);
+         }
 ```
 
-**File**: `src/meta/src/controller/scale.rs` (modified, +9/-1)
+**File**: `src/sqlparser/src/ast/value.rs` (modified, +34/-0)
 ```diff
-@@ -992,8 +992,13 @@ fn render_actors_with_allocator(
-             mask.contains(FragmentTypeFlag::Source) && !mask.contains(FragmentTypeFlag::Dml)
-         });
+@@ -14,6 +14,40 @@ use std::fmt;
  
-+        // Automatic parallelism control and replacement share the reschedule write lock.
-+        // Replacement holds it through catalog completion, which transfers the fragments
-+        // back to the original job ID and removes the temporary job. Thus control uses the
-+        // stable catalog job ID here; replacement rendering passes the original ID separately.
-         let actor_template = EnsembleActorTemplate::render_new(
-             job,
-+            job.job_id,
-             worker_map,
-             entry_fragment_parallelism,
-             database_resource_group,
-@@ -1095,8 +1100,11 @@ pub(crate) struct EnsembleActorTemplate {
- }
+ use super::ObjectName;
  
- impl EnsembleActorTemplate {
-+    /// Use the stable logical job ID for placement, even if `job` is a temporary
-+    /// catalog model used to stage a replacement.
-     pub(crate) fn render_new(
-         job: &streaming_job::Model,
-+        assignment_job_id: JobId,
-         worker_map: &HashMap<WorkerId, WorkerNode>,
-         entry_fragment_parallelism: Option<StreamingParallelism>,
-         database_resource_group: String,
-@@ -1200,7 +1208,7 @@ impl EnsembleActorTemplate {
-             entry_fragment_parallelism
-         );
- 
--        let assigner = AssignerBuilder::new(job_id).build();
-+        let assigner = AssignerBuilder::new(assignment_job_id).build();
- 
-         let actors = (0..(actual_parallelism as u32)).collect_vec();
-         let vnodes = (0..vnode_count).collect_vec();
-```
-
-**File**: `src/tests/simulation/tests/integration_tests/scale/auto_parallelism.rs` (modified, +98/-0)
-```diff
-@@ -28,6 +28,104 @@ use tokio::time::sleep;
- /// Please ensure that this value is the same as the one in the `risingwave-auto-scale.toml` file.
- pub const MAX_HEARTBEAT_INTERVAL_SECS_CONFIG_FOR_AUTO_SCALE: u64 = 15;
- 
-+#[tokio::test]
-+async fn test_replace_job_does_not_rescale_on_parallelism_control() -> Result<()> {
-+    let mut config = Configuration::for_auto_parallelism(
-+        MAX_HEARTBEAT_INTERVAL_SECS_CONFIG_FOR_AUTO_SCALE,
-+        true,
-+    );
-+    config.compute_nodes = 5;
-+    config.compute_resource_groups = HashMap::from([
-+        (4, "scale_trigger".to_owned()),
-+        (5, "scale_trigger".to_owned()),
-+    ]);
-+    let mut cluster = Cluster::start(config).await?;
-+    cluster.simple_kill_nodes(["compute-5"]).await;
-+    sleep(Duration::from_secs(
-+        MAX_HEARTBEAT_INTERVAL_SECS_CONFIG_FOR_AUTO_SCALE * 2,
-+    ))
-+    .await;
++/// A literal that holds a credential, such as the value of `CREATE SECRET ... AS`.
++///
++/// `Display` and `Debug` print `[REDACTED]` instead of the value, so a statement holding it
++/// can be logged or put into an error message as is, but does not unparse to valid SQL.
++/// Read the value with [`Sensitive::into_inner`].
++#[derive(Clone, PartialEq, Eq, Hash)]
++pub struct Sensitive<T>(T);
 +
-+    // A separate database avoids legitimately rebuilding the replaced job as part of the
-+    // sentinel's reschedule batch. Its resource group has no workers used by the replaced job.
-+    let mut sentinel_session = cluster.start_session();
-+    sentinel_session
-+        .run("create database scale_trigger_db with resource_group = 'scale_trigger'")
-+        .await?;
-+    sentinel_session.run("use scale_trigger_db").await?;
-+    sentinel_session
-+        .run("set streaming_parallelism_for_table = adaptive")
-+        .await?;
-+    sentinel_session
-+        .run("create table sentinel (v int)")
-+        .await?;
-+    let sentinel_parallelism_query = "select distinct parallelism \
-+        from rw_fragment_parallelism where name = 'sentinel'";
-+    sentinel_session
-+        .run(sentinel_parallelism_query)
-+        .await?
-+        .assert_result_eq("2");
-+
-+    let mut session = cluster.start_session();
-+    session.run("set streaming_parallelism = adaptive").await?;
-+    session.run("create table t (n varchar, a int)").await?;
-+    session
-+        .run("create materialized view mv as select n, a from t where a >= 18")
-+        .await?;
-+    session
-+        .run("create materialized view mv_count as select count(*) from mv")
-+        .await?;
-+    session
-+        .run("alter materialized view mv as select n, a from t where a >= 16")
-+        .await?;
-+
-+    // Actor counts alone would miss a reschedule that rebuilds the same parallelism.
-+    let actor_query = "select a.actor_id, a.fragment_id, a.worker_id from rw_actors a \
-+        join rw_fragments f on a.fragment_id = f.fragment_id \
-+        where f.table_id in (select id from rw_tables where name = 't' \
-+        union all select id from rw_materialized_views where name in ('mv', 'mv_count')) \
-+        order by a.actor_id";
-+    let actors_after_replace = session.run(actor_query).await?;
-+    assert!(!actors_after_replace.trim().is_empty());
-+
-+    // Adding a worker outside the job's resource group triggers the real automatic controller
-+    // without changing the available workers or parallelism of t, mv, or mv_count.
-+    cluster.simple_restart_nodes(["compute-5"]).await;
-+    let mut scaled = false;
-+    for _ in 0..120 {
-+        if sentinel_session
-+            .run(sentinel_parallelism_query)
-+            .await?
-+            .trim()
-+            == "4"
-+        {
-+            scaled = true;
-+            break;
-+        }
-+        sleep(Duration::from_secs(1)).await;
++impl<T> Sensitive<T> {
++    pub fn new(value: T) -> Self {
++        Self(value)
 +    }
-+    assert!(
-+        scaled,
-+        "automatic parallelism control did not scale the sentinel"
-+    );
-+    // The sentinel and replaced job run in different databases, so their reschedule commands
-+    // can finish independently. Allow both commands to complete before comparing actor IDs.
-+    sleep(Duration::from_secs(20)).await;
-+    assert_eq!(
-+        session.run(actor_query).await?,
-+        actors_after_replace,
-+        "parallelism control rebuilt actors after replacement with unchanged workers"
-+    );
 +
-+    session.run("insert into t values ('Alice', 17)").await?;
-+    session.run("flush").await?;
-+    session
-+        .run("select * from mv_count")
-+        .await?
-+        .assert_result_eq("1");
-+    Ok(())
++    pub fn inner(&self) -> &T {
++        &self.0
++    }
++
++    pub fn into_inner(self) -> T {
++        self.0
++    }
 +}
 +
- #[tokio::test]
- async fn test_passive_online_and_offline() -> Result<()> {
-     let config = Configuration::for_auto_parallelism(
-```
-
----
-
-### Incident Patch 2: `e4364df0` (2026-12-08)
-**Commit Message**: fix(cdc): resolve PostgreSQL types outside search_path (#28232)
-
-**File**: `e2e_test/sink/postgres_sink.slt` (modified, +7/-3)
-```diff
-@@ -420,8 +420,12 @@ PGDATABASE=sink_test psql -c "DROP TABLE pg_types_table"
- 
- ################### Test pg special types
- 
-+# Keep the enum in a schema outside the sink connection's default search_path.
- system ok
--PGDATABASE=sink_test psql -c "CREATE TYPE MY_ENUM AS ENUM ('a', 'b', 'c');"
-+PGDATABASE=sink_test psql -v ON_ERROR_STOP=1 -c "
-+    CREATE SCHEMA sink_enum_types;
-+    CREATE TYPE sink_enum_types.my_enum AS ENUM ('a', 'b', 'c');
-+"
- 
- system ok
- PGDATABASE=sink_test psql -c "CREATE TABLE pg_types_table (
-@@ -442,10 +446,10 @@ PGDATABASE=sink_test psql -c "CREATE TABLE pg_types_table (
-     jsonb_column JSONB,
-     uuid_column UUID,
-     numeric_column NUMERIC,
--    myenum_column MY_ENUM,
-+    myenum_column sink_enum_types.my_enum,
-     numeric_decimal_array_column NUMERIC[],
-     numeric_utf8_array_column NUMERIC[],
--    enum_array_column MY_ENUM[],
-+    enum_array_column sink_enum_types.my_enum[],
-     int_column int[]
- )"
- 
-```
-
-**File**: `e2e_test/source_inline/cdc/postgres/postgres_cross_schema_enum.slt` (added, +86/-0)
-```diff
-@@ -0,0 +1,86 @@
-+# Infer enum and extension types defined outside the upstream role's search_path.
-+
-+control substitution on
-+
-+statement ok
-+drop source if exists pg_cross_schema_enum_source cascade;
-+
-+system ok
-+PGDATABASE=postgres psql -v ON_ERROR_STOP=1 -c "
-+    SELECT pg_terminate_backend(active_pid, 5000)
-+    FROM pg_replication_slots
-+    WHERE slot_name = 'pg_cross_schema_enum_slot' AND active_pid IS NOT NULL;
-+" -c "
-+    SELECT pg_drop_replication_slot(slot_name)
-+    FROM pg_replication_slots
-+    WHERE slot_name = 'pg_cross_schema_enum_slot';
-+" -c "DROP DATABASE IF EXISTS cdc_cross_schema_types_test" -c "CREATE DATABASE cdc_cross_schema_types_test"
-+
-+system ok
-+PGDATABASE=cdc_cross_schema_types_test psql -v ON_ERROR_STOP=1 -c "
-+    CREATE SCHEMA cdc_cross_schema_types;
-+    CREATE EXTENSION vector WITH SCHEMA cdc_cross_schema_types;
-+    CREATE EXTENSION postgis WITH SCHEMA cdc_cross_schema_types;
-+    CREATE TYPE cdc_cross_schema_types.cdc_mood AS ENUM ('happy', 'neutral');
-+    CREATE TABLE public.pg_cross_schema_enum (
-+        id int PRIMARY KEY,
-+        mood cdc_cross_schema_types.cdc_mood NOT NULL,
-+        moods cdc_cross_schema_types.cdc_mood[] NOT NULL,
-+        scores int[] NOT NULL,
-+        embedding cdc_cross_schema_types.vector(3),
-+        shapes cdc_cross_schema_types.geometry[]
-+    );
-+    CREATE PUBLICATION pg_cross_schema_enum_pub FOR TABLE public.pg_cross_schema_enum;
-+    INSERT INTO public.pg_cross_schema_enum
-+    VALUES (1, 'happy', '{happy,neutral}', '{10,20}', '[1,2,3]',
-+        ARRAY['SRID=4326;POINT(1 2)'::cdc_cross_schema_types.geometry]);
-+"
-+
-+statement ok
-+create source pg_cross_schema_enum_source with (
-+    connector = 'postgres-cdc',
-+    hostname = '${PGHOST:localhost}',
-+    port = '${PGPORT:5432}',
-+    username = '${PGUSER:$USER}',
-+    password = '${PGPASSWORD:}',
-+    database.name = 'cdc_cross_schema_types_test',
-+    schema.name = 'public',
-+    publication.name = 'pg_cross_schema_enum_pub',
-+    publication.create.enable = 'false',
-+    slot.name = 'pg_cross_schema_enum_slot',
-+    debezium.include.unknown.datatypes = 'true'
-+);
-+
-+statement ok
-+create table pg_cross_schema_enum (*) from pg_cross_schema_enum_source table 'public.pg_cross_schema_enum';
-+
-+query TTTT
-+describe pg_cross_schema_enum;
-+----
-+id integer false NULL
-+mood character varying false NULL
-+moods character varying[] false NULL
-+scores integer[] false NULL
-+embedding vector(3) false NULL
-+shapes bytea[] false NULL
-+_rw_timestamp timestamp with time zone true NULL
-+_rw_vnode smallint true NULL
-+primary key id NULL NULL
-+distribution key id NULL NULL
-+table description pg_cross_schema_enum NULL NULL
-+
-+query ITTTTII retry 6 backoff 1s
-+select id, mood, moods, scores, embedding::varchar, cardinality(shapes), octet_length(shapes[1])
-+from pg_cross_schema_enum;
-+----
-+1 happy {happy,neutral} {10,20} [1,2,3] 1 25
-+
-+statement ok
-+drop source pg_cross_schema_enum_source cascade;
-+
-+system ok
-+PGDATABASE=postgres psql -v ON_ERROR_STOP=1 -c "
-+    SELECT pg_terminate_backend(active_pid, 5000)
-+    FROM pg_replication_slots
-+    WHERE slot_name = 'pg_cross_schema_enum_slot' AND active_pid IS NOT NULL;
-+" -c "DROP DATABASE cdc_cross_schema_types_test"
-```
-
-**File**: `src/connector/src/connector_common/postgres.rs` (modified, +60/-45)
-```diff
-@@ -21,9 +21,8 @@ use postgres_openssl::MakeTlsConnector;
- use risingwave_common::bail;
- use risingwave_common::catalog::{ColumnDesc, ColumnId};
- use risingwave_common::types::{DataType, ScalarImpl, StructType};
--use sea_schema::postgres::def::{ColumnType as SeaType, TableDef, TableInfo};
--use sea_schema::postgres::discovery::SchemaDiscovery;
--use sea_schema::sea_query::{Alias, IntoIden};
-+use sea_schema::postgres::def::{ColumnInfo, ColumnType as SeaType};
-+use sea_schema::postgres::query::ColumnQueryResult;
- use serde::Deserialize;
- use sqlx::postgres::{PgConnectOptions, PgSslMode};
- use sqlx::{PgPool, Row};
-@@ -36,6 +35,29 @@ use super::TcpKeepaliveConfig;
- use super::maybe_tls_connector::MaybeMakeTlsConnector;
- use crate::error::ConnectorResult;
- 
-+/// The SELECT list follows sea-schema's positional `ColumnQueryResult` decoder.
-+/// Resolve the array type by its catalog identity to avoid a type name lookup
-+/// through the connection's `search_path`.
-+/// Use bare names for spatial elements, matching how scalar columns are decoded.
-+const DISCOVER_COLUMNS_QUERY: &str = r#"
-+    SELECT c.column_name, c.data_type, c.column_default, c.generation_expression,
-+           c.is_nullable, c.is_identity, c.numeric_precision, c.numeric_precision_radix,
-+           c.numeric_scale, c.character_maximum_length, c.character_octet_length,
-+           c.datetime_precision, c.interval_type, c.interval_precision, c.udt_name,
-+           CASE WHEN e.typname IN ('geometry', 'geography') THEN e.typname || '[]'
-+                ELSE t.oid::pg_catalog.regtype::text
-+           END
-+    FROM information_schema.columns c
-+    LEFT JOIN pg_catalog.pg_namespace n
-+      ON c.data_type = 'ARRAY' AND n.nspname = c.udt_schema
-+    LEFT JOIN pg_catalog.pg_type t
-+      ON t.typnamespace = n.oid AND t.typname = c.udt_name
-+    LEFT JOIN pg_catalog.pg_type e
-+      ON e.oid = t.typelem
-+    WHERE c.table_schema = $1 AND c.table_name = $2
-+    ORDER BY c.ordinal_position
-+"#;
-+
- /// SQL query to discover primary key columns directly from PostgreSQL system tables.
- /// This bypasses querying `information_schema.table_constraints` to avoid permission issues.
- /// Match `pg_class` and `pg_namespace` by exact catalog names instead of casting a
-@@ -57,14 +79,16 @@ const DISCOVER_PRIMARY_KEY_QUERY: &str = r#"
-     ORDER BY key.ordinality
- "#;
- 
--/// Discover pgvector columns with both `atttypmod` (dimension) and `format_type` text.
-+/// Discover pgvector columns with both the dimension and an unqualified type name.
- /// `vector(n)` is stored as `atttypmod = n`, while dimension-less `vector` uses `-1`.
- /// We rely on this to keep user-defined type modifiers that are not preserved by sea-schema.
- const DISCOVER_PGVECTOR_COLUMNS_QUERY: &str = r#"
-     SELECT
-       a.attname as column_name,
-       a.atttypmod as atttypmod,
--      format_type(a.atttypid, a.atttypmod) as formatted_type
-+      CASE WHEN a.atttypmod > 0 THEN 'vector(' || a.atttypmod || ')'
-+           ELSE 'vector'
-+      END as formatted_type
-     FROM pg_attribute a
-     JOIN pg_class c ON c.oid = a.attrelid
-     JOIN pg_namespace n ON n.oid = c.relnamespace
-@@ -233,6 +257,24 @@ struct PostgresTablePrivilege {
- }
- 
- impl PostgresExternalTable {
-+    async fn discover_columns(
-+        connection: &PgPool,
-+        schema: &str,
-+        table: &str,
-+    ) -> ConnectorResult<Vec<ColumnInfo>> {
-+        let rows = sqlx::query(DISCOVER_COLUMNS_QUERY)
-+            .bind(schema)
-+            .bind(table)
-+            .fetch_all(connection)
-+            .await
-+            .context("Failed to discover PostgreSQL columns")?;
-+        let enums = HashMap::new();
-+        Ok(rows
-+            .iter()
-+            .map(|row| ColumnQueryResult::from(row).parse(&enums))
-+            .collect())
++impl<T> fmt::Display for Sensitive<T> {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        f.write_str("[REDACTED]")
 +    }
++}
 +
-     /// Discover primary key columns directly from PostgreSQL system tables.
-     /// This bypasses querying `information_schema.table_constraints` to avoid requiring table owner permissions.
-     async fn discover_primary_key(
-@@ -263,20 +305,11 @@ impl PostgresExternalTable {
-         schema: &str,
-         table: &str,
-         required_table_privilege: Option<&str>,
--    ) -> ConnectorResult<(Vec<sea_schema::postgres::def::ColumnInfo>, Vec<String>)> {
-+    ) -> ConnectorResult<(Vec<ColumnInfo>, Vec<String>)> {
-         let options = config.to_sqlx_connect_options();
-         let connection = PgPool::connect_with(options).await?;
- 
--        // Keep using sea-schema for column discovery, then run targeted access diagnostics below.
--        let schema_discovery = SchemaDiscovery::new(connection.clone(), schema);
--        let empty_map: HashMap<String, Vec<String>> = HashMap::new();
--        let columns = schema_discovery
--            .discover_columns(
--                Alias::new(schema).into_iden(),
--                Alias::new(table).into_iden(),
--                &empty_map,
--            )
--            .await?;
-+        let mut columns = Self::discover_columns(&connection, schema, table).a
++impl<T> fmt::Debug for Sensitive<T> {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        f.write_str("[REDACTED]")
++    }
++}
++
+ /// Primitive SQL values such as number and string
+ #[derive(Debug, Clone, PartialEq, Eq, Hash)]
+ pub enum Value {
+```
+
+**File**: `src/sqlparser/src/parser.rs` (modified, +2/-2)
+```diff
+@@ -4108,7 +4108,7 @@ impl Parser<'_> {
+                 let new_credential = self.ensure_parse_value()?;
+                 AlterSecretOperation::ChangeCredential {
+                     with_options,
+-                    new_credential,
++                    new_credential: Sensitive::new(new_credential),
+                 }
+             } else {
+                 return self.expected("Keyword AS after Options");
+@@ -4117,7 +4117,7 @@ impl Parser<'_> {
+             let new_credential = self.ensure_parse_value()?;
+             AlterSecretOperation::ChangeCredential {
+                 with_options: vec![],
+-                new_credential,
++                new_credential: Sensitive::new(new_credential),
+             }
+         } else if self.parse_keywords(&[Keyword::OWNER, Keyword::TO]) {
+             let owner_name: Ident = self.parse_identifier()?;
+```
+
+**File**: `src/sqlparser/tests/testdata/alter.yaml` (modified, +4/-0)
+```diff
+@@ -1,6 +1,10 @@
+ # This file is automatically generated by `src/sqlparser/tests/parser_test.rs`.
+ - input: ALTER SOURCE my_cdc_source RESET
+   formatted_sql: ALTER SOURCE my_cdc_source RESET
++- input: ALTER SECRET secret1 WITH (backend = 'meta') AS 'demo-secret'
++  formatted_sql: ALTER SECRET secret1 WITH (backend = 'meta') AS [REDACTED]
++- input: ALTER SECRET secret1 AS 'demo-secret'
++  formatted_sql: ALTER SECRET secret1 WITH () AS [REDACTED]
+ - input: ALTER USER user WITH SUPERUSER CREATEDB PASSWORD 'password'
+   formatted_sql: ALTER USER user WITH SUPERUSER CREATEDB PASSWORD 'password'
+ - input: ALTER USER user WITH ADMIN
 ```
 
 ---
 
-### Incident Patch 3: `ec9f250c` (2026-12-08)
-**Commit Message**: chore(build): silence Cargo manifest and rustc solver warnings on nightly-2026-11-23 (#28303)
+### Incident Patch 3: `2cb9173b` (2026-12-09)
+**Commit Message**: fix(storage): align reverse scan epoch visibility with forward scans (#28326)
 
-**File**: `.cargo/config.toml` (modified, +2/-2)
+**File**: `src/storage/src/hummock/iterator/backward_user.rs` (modified, +108/-8)
 ```diff
-@@ -32,10 +32,10 @@ rustflags = [
+@@ -20,12 +20,13 @@ use risingwave_hummock_sdk::key::{FullKey, UserKey, UserKeyRange};
+ use risingwave_hummock_sdk::{EpochWithGap, HummockEpoch};
  
- # Flags for all targets.
- [target.'cfg(all())']
--rustflags = ["--cfg", "tokio_unstable", "-Zhigher-ranked-assumptions"]
-+rustflags = ["--cfg", "tokio_unstable", "-Zhigher-ranked-assumptions", "-Znext-solver=coherence"]
+ use crate::hummock::HummockResult;
+-use crate::hummock::iterator::{Backward, HummockIterator};
++use crate::hummock::iterator::{Backward, HummockIterator, is_epoch_visible};
+ use crate::hummock::local_version::pinned_version::PinnedVersion;
+ use crate::hummock::value::HummockValue;
+ use crate::monitor::StoreLocalStatistic;
  
- [build]
--rustdocflags = ["-Zhigher-ranked-assumptions"]
-+rustdocflags = ["-Zhigher-ranked-assumptions", "-Znext-solver=coherence"]
+ /// [`BackwardUserIterator`] can be used by user directly.
++/// Epoch eligibility is `min_epoch <= epoch <= read_epoch`, matching forward scans and point reads.
+ pub struct BackwardUserIterator<I: HummockIterator<Direction = Backward>> {
+     /// Inner table iterator.
+     iterator: I,
+@@ -51,7 +52,7 @@ pub struct BackwardUserIterator<I: HummockIterator<Direction = Backward>> {
+     /// Only reads values if `epoch <= self.read_epoch`.
+     read_epoch: HummockEpoch,
  
- [registry]
- global-min-publish-age = "14 days"
-```
-
-**File**: `.github/workflows/doc.yml` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ on:
- env:
-   SCCACHE_GHA_ENABLED: "true"
-   RUSTC_WRAPPER: "sccache"
--  RUSTDOCFLAGS: "--markdown-css rust.css --markdown-no-toc --index-page /home/runner/work/risingwave/risingwave/docs/rustdoc/index.md -Zunstable-options -Zhigher-ranked-assumptions"
-+  RUSTDOCFLAGS: "--markdown-css rust.css --markdown-no-toc --index-page /home/runner/work/risingwave/risingwave/docs/rustdoc/index.md -Zunstable-options -Zhigher-ranked-assumptions -Znext-solver=coherence"
+-    /// Only reads values if `ts > self.min_epoch`. use for ttl
++    /// Only reads values if `epoch >= self.min_epoch`; used for TTL.
+     min_epoch: HummockEpoch,
  
- jobs:
-   build:
-```
-
-**File**: `Cargo.toml` (modified, +1/-11)
-```diff
-@@ -81,7 +81,7 @@ resolver = "2"
- [workspace.package]
- version = "3.3.0-alpha"
- edition = "2024"
--homepage = "https://github.com/risingwavelabs/risingwave"
-+homepage = "https://www.risingwave.com/"
- keywords = ["sql", "database", "streaming"]
- license = "Apache-2.0"
- repository = "https://github.com/risingwavelabs/risingwave"
-@@ -123,7 +123,6 @@ aws-config = { version = "1", default-features = false, features = [
- aws-credential-types = { version = "1", default-features = false, features = [
-     "hardcoded-credentials",
- ] }
--aws-endpoint = "0.60"
- aws-sdk-dynamodb = { version = "1", default-features = false, features = [
-     "default-https-client",
-     "rt-tokio",
-@@ -140,15 +139,10 @@ aws-sdk-s3 = { version = "1", default-features = false, features = [
-     "default-https-client",
-     "rt-tokio",
- ] }
--aws-sdk-sqs = { version = "1", default-features = false, features = [
--    "default-https-client",
--    "rt-tokio",
--] }
- aws-smithy-http = "0.64"
- aws-smithy-http-client = { version = "1.1", default-features = false, features = [
-     "rustls-aws-lc",
- ] }
--aws-smithy-runtime = "1.8"
- aws-smithy-runtime-api = "1.9"
- aws-smithy-types = { version = "1.3", default-features = false }
- aws-types = "1.3"
-@@ -229,7 +223,6 @@ parquet-variant-json = "=58.4.1"
- pin-project-lite = "0.2"
- prost = { version = "=0.14.3" }
- prost-build = { version = "=0.14.3" }
--prost-derive = { version = "=0.14.3" }
- prost-reflect = { version = "0.16.3", features = ["serde"] }
- prost-types = { version = "=0.14.3" }
- rand = { version = "0.9", features = ["small_rng"] }
-@@ -263,10 +256,8 @@ risingwave_frontend = { path = "./src/frontend" }
- risingwave_hummock_sdk = { path = "./src/storage/hummock_sdk" }
- risingwave_hummock_test = { path = "./src/storage/hummock_test" }
- risingwave_hummock_trace = { path = "./src/storage/hummock_trace" }
--risingwave_java_binding = { path = "./src/java_binding" }
- risingwave_jni_core = { path = "src/jni_core" }
- risingwave_license = { path = "./src/license" }
--risingwave_mem_table_spill_test = { path = "./src/stream/spill_test" }
- risingwave_meta = { path = "./src/meta" }
- risingwave_meta_dashboard = { path = "./src/meta/dashboard" }
- risingwave_meta_model = { path = "src/meta/model" }
-@@ -283,7 +274,6 @@ risingwave_storage = { path = "./src/storage" }
- risingwave_stream = { path = "./src/stream" }
- risingwave_telemetry_event = { path = "./src/common/telemetry_event" }
- risingwave_test_runner = { path = "./src/test_runner" }
--risingwave_udf = { path = "./src/expr/udf" }
- risingwave_variables = { path = "./src/utils/variables" }
- rw_futures_util = { path = "src/utils/futures_util" }
- rw_iter_util = { path = "src/utils/iter_util" }
-```
-
-**File**: `Makefile.toml` (modified, +1/-1)
-```diff
-@@ -577,7 +577,7 @@ private = true
- category = "RiseDev - Build"
- description = "Build Rust docs"
- condition = { env_set = ["ENABLE_BUILD_RUST"] }
--env = { RUSTDOCFLAGS = "--markdown-css ../../docs/rustdoc/rust.css --markdown-no-toc --index-page docs/rustdoc/index.md -Zunstable-options -Zhigher-ranked-assumptions" }
-+env = { RUSTDOCFLAGS = "--markdown-css ../../docs/rustdoc/rust.css --markdown-no-toc --index-page docs/rustdoc/index.md -Zunstable-options -Zhigher-ranked-assumptions -Znext-solver=coherence" }
- script = '''
- #!/usr/bin/env bash
+     /// Ensures the SSTs needed by `iterator` won't be vacuumed.
+@@ -136,10 +137,9 @@ impl<I: HummockIterator<Direction = Backward>> BackwardUserIterator<I> {
  
-```
-
-**File**: `ci/scripts/doc.sh` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@ echo "--- Set openssl static link env vars"
- configure_static_openssl
+         while self.iterator.is_valid() {
+             let full_key = self.iterator.key();
+-            let epoch = full_key.epoch_with_gap.pure_epoch();
+             let key = &full_key.user_key;
  
- echo "--- Build documentation"
--RUSTDOCFLAGS="-Dwarnings -Zhigher-ranked-assumptions" cargo doc --document-private-items --no-deps
-+RUSTDOCFLAGS="-Dwarnings -Zhigher-ranked-assumptions -Znext-solver=coherence" cargo doc --document-private-items --no-deps
+-            if epoch > self.min_epoch && epoch <= self.read_epoch {
++            if is_epoch_visible(full_key.epoch_with_gap, self.min_epoch, self.read_epoch) {
+                 if self.just_met_new_key {
+                     self.last_key = full_key.copy_into();
+                     self.just_met_new_key = false;
+@@ -317,16 +317,19 @@ mod tests {
+     use risingwave_hummock_sdk::sstable_info::SstableInfo;
  
- echo "--- Show sccache stats"
- sccache --show-stats
-```
-
-**File**: `src/common/fields-derive/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -19,3 +19,6 @@ syn = { version = "2", features = ["full", "extra-traits"] }
- expect-test = "1"
- indoc = "2"
- prettyplease = { version = "0.2", features = ["verbatim"] }
+     use super::*;
+-    use crate::hummock::iterator::MergeIterator;
+     use crate::hummock::iterator::test_utils::{
+         TEST_KEYS_COUNT, default_builder_opt_for_test, gen_iterator_test_sstable_base,
+         gen_iterator_test_sstable_from_kv_pair, gen_iterator_test_sstable_with_incr_epoch,
+         iterator_test_bytes_key_of, iterator_test_bytes_key_of_epoch,
+         iterator_test_bytes_user_key_of, iterator_test_user_key_of, iterator_test_value_of,
+         mock_sstable_store,
+     };
++    use crate::hummock::iterator::{MergeIterator, UserIterator};
+     use crate::hummock::test_utils::gen_test_sstable;
+-    use crate::hummock::{BackwardSstableIterator, SstableStoreRef, TableHolder};
++    use crate::hummock::{
++        BackwardSstableIterator, SstableIterator, SstableIteratorReadOptions, SstableStoreRef,
++        TableHolder,
++    };
+ 
+     #[tokio::test]
+     async fn test_backward_user_basic() {
+@@ -1172,16 +1175,113 @@ mod tests {
+         ui.rewind().await.unwrap();
+ 
+         let mut i = 0;
++        let mut found_boundary = false;
+         while ui.is_valid() {
+             let key = ui.key();
+             let key_epoch = key.epoch_with_gap.pure_epoch();
+-            assert!(key_epoch > min_epoch);
++            assert!(key_epoch >= min_epoch);
++            if key_epoch == min_epoch {
++                assert_eq!(
++                    key,
++                    iterator_test_bytes_key_of_epoch((min_count as usize - 1) * 3, min_count)
++                        .to_ref()
++                );
++                found_boundary = true;
++            }
+ 
+             i += 1;
+             ui.next().await.unwrap();
+         }
+ 
+-        let expect_count = TEST_KEYS_COUNT - min_count as usize;
++        assert!(found_boundary);
++        let expect_count = TEST_KEYS_COUNT - min_count as usize + 1;
+         assert_eq!(i, expect_count);
+     }
 +
-+[lints]
-+workspace = true
++    #[tokio::test]
++    async fn test_min_epoch_forward_reverse() {
++        let sstable_store = mock_sstable_store().await;
++        let kv_pairs = vec![
++            (0, 199, HummockValue::put(iterator_test_value_of(0))),
++            (1, 200, HummockValue::put(iterator_test_value_of(1))),
++            (2, 200, HummockValue::delete()),
++            (2, 199, HummockValue::put(iterator_test_value_of(2))),
++            (3, 201, HummockValue::put(iterator_test_value_of(3))),
++            (3, 200, HummockValue::put(iterator_test_value_of(30))),
++            (4, 301, HummockValue::put(iterator_test_value_of(40))),
++            (4, 300, HummockValue::put(iterator_test_value_of(4))),
++            (5, 301, HummockValue::put(iterator_test_value_of(5))),
++            (6, 200, HummockValue::delete()),
++            (6, 199, HummockValue::put(iterator_test_value_of(6))),
++            (7, 200, HummockValue::put(iterator_test_value_of(7))),
++            (8, 0, HummockValue::put(iterator_test_value_of(8))),
++        ];
++        let (table, sstable_info) =
++            gen_iterator_test_sstable_from_kv_pair(0, kv_pairs, sstable_store.clone()).await;
++
++        for min_epoch in [0, 199, 200, 201] {
++            let expected: Vec<_> = [
 ```
 
-**File**: `src/common/log/Cargo.toml` (modified, +3/-0)
+**File**: `src/storage/src/hummock/iterator/forward_user.rs` (modified, +4/-4)
 ```diff
-@@ -14,3 +14,6 @@ governor = { workspace = true }
- tokio = { workspace = true }
- tracing = "0.1"
- tracing-subscriber = "0.3.20"
-+
-+[lints]
-+workspace = true
+@@ -21,12 +21,13 @@ use risingwave_hummock_sdk::key::{FullKey, FullKeyTracker, UserKey, UserKeyRange
+ use risingwave_hummock_sdk::{EpochWithGap, HummockEpoch};
+ 
+ use crate::hummock::HummockResult;
+-use crate::hummock::iterator::{Forward, HummockIterator};
++use crate::hummock::iterator::{Forward, HummockIterator, is_epoch_visible};
+ use crate::hummock::local_version::pinned_version::PinnedVersion;
+ use crate::hummock::value::HummockValue;
+ use crate::monitor::StoreLocalStatistic;
+ 
+ /// [`UserIterator`] can be used by user directly.
++/// Epoch eligibility is `min_epoch <= epoch <= read_epoch`, matching reverse scans and point reads.
+ pub struct UserIterator<I: HummockIterator<Direction = Forward>> {
+     /// Inner table iterator.
+     iterator: I,
+@@ -40,7 +41,7 @@ pub struct UserIterator<I: HummockIterator<Direction = Forward>> {
+     /// Only reads values if `ts <= self.read_epoch`.
+     read_epoch: HummockEpoch,
+ 
+-    /// Only reads values if `ts > self.min_epoch`. use for ttl
++    /// Only reads values if `epoch >= self.min_epoch`; used for TTL.
+     min_epoch: HummockEpoch,
+ 
+     /// Ensures the SSTs needed by `iterator` won't be vacuumed.
+@@ -202,10 +203,9 @@ impl<I: HummockIterator<Direction = Forward>> UserIterator<I> {
+             }
+ 
+             let full_key = self.iterator.key();
+-            let epoch = full_key.epoch_with_gap.pure_epoch();
+ 
+             // Handle epoch visibility
+-            if epoch < self.min_epoch || epoch > self.read_epoch {
++            if !is_epoch_visible(full_key.epoch_with_gap, self.min_epoch, self.read_epoch) {
+                 self.iterator.next().await?;
+                 continue;
+             }
 ```
 
-**File**: `src/common/telemetry_event/Cargo.toml` (modified, +3/-0)
+**File**: `src/storage/src/hummock/iterator/mod.rs` (modified, +10/-1)
 ```diff
-@@ -16,3 +16,6 @@ risingwave_pb = { workspace = true }
- thiserror-ext = { workspace = true }
- tokio = { workspace = true }
- tracing = "0.1"
+@@ -41,7 +41,7 @@ mod merge_inner;
+ pub use forward_user::*;
+ pub use merge_inner::MergeIterator;
+ use risingwave_hummock_sdk::key::{FullKey, TableKey, UserKey};
+-use risingwave_hummock_sdk::{EpochWithGap, HummockSstableObjectId};
++use risingwave_hummock_sdk::{EpochWithGap, HummockEpoch, HummockSstableObjectId};
+ 
+ use crate::hummock::iterator::HummockIteratorUnion::{First, Fourth, Second, Third};
+ 
+@@ -56,6 +56,15 @@ pub use skip_watermark::*;
+ use crate::hummock::shared_buffer::shared_buffer_batch::SharedBufferBatch;
+ use crate::monitor::StoreLocalStatistic;
+ 
++fn is_epoch_visible(
++    epoch_with_gap: EpochWithGap,
++    min_epoch: HummockEpoch,
++    read_epoch: HummockEpoch,
++) -> bool {
++    let epoch = epoch_with_gap.pure_epoch();
++    min_epoch <= epoch && epoch <= read_epoch
++}
 +
-+[lints]
-+workspace = true
+ #[derive(Default)]
+ pub struct ValueMeta {
+     pub object_id: Option<HummockSstableObjectId>,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #28358** (2026-12-09): cherry-pick: ci: check the Debezium submodule per target branch, and cover CDC upgrades in the backwards compat test (#28262) (release-3.0) (@anlowee)
+- **PR #28350** (2026-12-09): ci: automate Debezium release refs and backport guidance (#28320) (@risingwave-ci)
+- **PR #28347** (closed): fix(connector): update librdkafka to fix Kafka consumer shutdown deadlock (@zwang28)
+- **PR #28339** (2026-12-09): cherry-pick fix(connector): build the static libcurl with poll() for Kafka OIDC (#28315) to release-3.2 (@yuhao-su)
+- **PR #28338** (2026-12-09): fix(sqlparser): never print the value of CREATE/ALTER SECRET (@yuhao-su)
 - **PR #28336** (2026-12-08): fix(meta): use stable job IDs for replacement actor placement (#28247) (@risingwave-ci)
-- **PR #28331** (2026-12-08): test(stream): enqueue buffered exchange requests before flushing (#28291) (@risingwave-ci)
-- **PR #28313** (closed): chore(deps): bump jiff from 0.2.46 to 1.0.2 (@dependabot[bot])
-- **PR #28307** (closed): fix(connector): build the bundled libcurl with poll() (@abusi)
-- **PR #28306** (closed): chore(meta): make risingwave_meta_model_migration inherit workspace lints (@howenyap)
-- **PR #28303** (2026-12-08): chore(build): silence Cargo manifest and rustc solver warnings on nightly-2026-11-23 (@howenyap)
 
 ---
 
@@ -1794,31 +1551,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. meta): use stable job IDs for replacement actor placement
+## X. connector): keep refreshing Kafka OIDC tokens after a request fails without a me
 
 **RULE**:
-When implementing operations in `src/meta/src/barrier/checkpoint/independent_job/batch_refresh_job/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d50bb680`: meta): use stable job IDs for replacement actor placement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `088bafa1`: connector): keep refreshing Kafka OIDC tokens after a request fails without a message. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta/src/barrier/checkpoint/independent_job/batch_refresh_job/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                streaming_job_model.job_id,
+source = "git+https://github.com/risingwavelabs/rust-rdkafka?rev=a7f7ad947688aae33c8c3db3757a2d65e6586f4d#a7f7ad947688aae33c8c3db3757a2d65e6586f4d"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+source = "git+https://github.com/risingwavelabs/rust-rdkafka?rev=03314eb4ddb5b9757320123439593ddd20685317#03314eb4ddb5b9757320123439593ddd20685317"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d50bb680` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `088bafa1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

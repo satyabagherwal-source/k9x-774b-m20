@@ -17635,3 +17635,5 @@
 | `CYCLE-20261209-DM49` | `2026-12-09T21:35:52.377Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13226` | Yes (`87ac7784...`) |
 | `CYCLE-20261209-DR4T` | `2026-12-09T21:35:58.877Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13227` | Yes (`3875915c...`) |
 | `CYCLE-20261209-DS91` | `2026-12-09T21:36:00.325Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13228` | Yes (`5d1a9c2c...`) |
+| `CYCLE-20261209-RHKK` | `2026-12-09T21:46:39.668Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md` | Yes (`d0ee784c...`) |
+| `CYCLE-20261209-RT9M` | `2026-12-09T21:46:54.826Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13229` | Yes (`29408276...`) |
