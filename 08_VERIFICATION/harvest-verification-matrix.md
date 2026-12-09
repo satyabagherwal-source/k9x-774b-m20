@@ -17321,3 +17321,8 @@
 | `CYCLE-20261209-NTO8` | `2026-12-09T01:40:05.240Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13022` | Yes (`b444dd89...`) |
 | `CYCLE-20261209-NYY6` | `2026-12-09T01:40:12.078Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11762` | Yes (`2b8dd496...`) |
 | `CYCLE-20261209-O2RZ` | `2026-12-09T01:40:17.039Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13023` | Yes (`9b190423...`) |
+| `CYCLE-20261209-0AIN` | `2026-12-09T01:49:46.943Z` | `huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md` | Yes (`f11975df...`) |
+| `CYCLE-20261209-0DSG` | `2026-12-09T01:49:51.184Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13024` | Yes (`f689b794...`) |
+| `CYCLE-20261209-0IJJ` | `2026-12-09T01:49:57.343Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | Yes (`cd621706...`) |
+| `CYCLE-20261209-0O7V` | `2026-12-09T01:50:04.699Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13025` | Yes (`5c3edde0...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T01:50:39.894Z` | `kgateway-dev-kgateway` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-20DCE393` [Domain D] | Yes (`fa57cf60...`) |

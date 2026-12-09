@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "41d832c1",
+    "sourceVersion": "bb9b486b",
     "license": "Apache-2.0",
-    "contentHash": "db142a842a5e0fc3b7b25dba81967fc473a931c28794aa8bf4dad5f13df1eeb3",
-    "lastHarvestedAt": "2026-12-08T02:01:58.807Z",
+    "contentHash": "cd6217065cd6aef4a29c4e3b427fa65d03cfca01e829416b7c97c1253d9f791f",
+    "lastHarvestedAt": "2026-12-09T01:49:57.347Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "cb6fa320",
+    "sourceVersion": "8ddf1dc2",
     "license": "Apache-2.0",
-    "contentHash": "237f20d9080d27c8d2e7829ae4b6acfb427251e10b7e8afb417327f034bf909f",
-    "lastHarvestedAt": "2026-12-08T00:22:18.603Z",
+    "contentHash": "5c3edde0e89adc39b031a8fcb89205b92becb5fa9ebe88d4d16974a0f1decaf0",
+    "lastHarvestedAt": "2026-12-09T01:50:04.703Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "45a315ad",
+    "sourceVersion": "99b1922f",
     "license": "Apache-2.0",
-    "contentHash": "4ea7f2490d37afb485f3408a7a371e81a642c91ba327f0f3de113a752cb0f86c",
-    "lastHarvestedAt": "2026-12-07T12:55:20.946Z",
+    "contentHash": "f689b79480434d295b0676fdaab998ec4e8d2ab8cf70dcca215ab1f5b8097fc4",
+    "lastHarvestedAt": "2026-12-09T01:49:51.188Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {
@@ -12435,8 +12435,8 @@
     "sourceUrl": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
     "sourceVersion": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "976940b6d5843e449447796e569e9846787ff21890c154c58407458cf390fe41",
-    "lastHarvestedAt": "2026-12-04T09:39:55.260Z",
+    "contentHash": "f11975df582848ea12cb531e77d774389526f6ea03ed773ec3f84b541d446255",
+    "lastHarvestedAt": "2026-12-09T01:49:46.948Z",
     "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf"
   },
   "hf-thinkingmachines-inkling-2-small": {

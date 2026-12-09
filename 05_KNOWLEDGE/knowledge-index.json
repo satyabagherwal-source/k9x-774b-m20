@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T01:40:24.735Z",
+  "last_updated": "2026-12-09T01:50:40.891Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32675,
+  "total_items": 32679,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231633,8 +231633,8 @@
       "slug": "kgateway-dev-kgateway",
       "platform": "github",
       "source_url": "https://github.com/kgateway-dev/kgateway",
-      "source_version": "41d832c1",
-      "content_hash": "db142a842a5e0fc3b7b25dba81967fc473a931c28794aa8bf4dad5f13df1eeb3",
+      "source_version": "bb9b486b",
+      "content_hash": "cd6217065cd6aef4a29c4e3b427fa65d03cfca01e829416b7c97c1253d9f791f",
       "dossier_path": "07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
       "promoted_rules": [
@@ -231694,7 +231694,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T02:01:58.502Z",
+      "verified_at": "2026-12-09T01:49:57.049Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239575,8 +239575,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "cb6fa320",
-      "content_hash": "237f20d9080d27c8d2e7829ae4b6acfb427251e10b7e8afb417327f034bf909f",
+      "source_version": "8ddf1dc2",
+      "content_hash": "5c3edde0e89adc39b031a8fcb89205b92becb5fa9ebe88d4d16974a0f1decaf0",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -239699,6 +239699,11 @@
           "number": 12845,
           "title": "flaky Cassandra TLS default trust anchor tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13025,
+          "title": "byte accounting in VariableWidthBlockBuilder",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239706,7 +239711,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T00:22:18.291Z",
+      "verified_at": "2026-12-09T01:50:04.357Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239748,10 +239753,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "cb6fa320",
-      "content_hash": "d468615e278576292a0dc00d7d7843077be64e67db2923c6e7ff0d873a853bec",
+      "source_version": "8ddf1dc2",
+      "content_hash": "715ee7360003134373585773ecc9770c445b0b77251779bdbf5d68afc7472b77",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T00:22:19.181Z"
+      "persisted_at": "2026-12-09T01:50:05.353Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -239760,10 +239765,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "cb6fa320",
-      "content_hash": "a41e682e49575f06b085548e5ad95d9727b3f9d6d3fef1b5194ca46de78ea395",
+      "source_version": "8ddf1dc2",
+      "content_hash": "89226bbec3afbfd5d042f1eacf7af19ad5f75dbbf2bb02fdeda349318f635405",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:22:19.430Z"
+      "persisted_at": "2026-12-09T01:50:05.595Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -243229,8 +243234,8 @@
       "slug": "google-tcmalloc",
       "platform": "github",
       "source_url": "https://github.com/google/tcmalloc",
-      "source_version": "45a315ad",
-      "content_hash": "4ea7f2490d37afb485f3408a7a371e81a642c91ba327f0f3de113a752cb0f86c",
+      "source_version": "99b1922f",
+      "content_hash": "f689b79480434d295b0676fdaab998ec4e8d2ab8cf70dcca215ab1f5b8097fc4",
       "dossier_path": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "promoted_rules": [
@@ -243308,6 +243313,11 @@
           "number": 12754,
           "title": "Restore ResizeSizeClasses() on the classic path.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13024,
+          "title": "Internal change",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243315,7 +243325,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T12:55:20.635Z",
+      "verified_at": "2026-12-09T01:49:50.857Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243357,10 +243367,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "repository": "google/tcmalloc",
-      "source_version": "45a315ad",
-      "content_hash": "4dea04313b35077f62b5027e3ee20718bec4c05f6d6b52b60e7a00ce91425bc1",
+      "source_version": "99b1922f",
+      "content_hash": "b3c64b7d22ebae003cdfd826ba2ea67c7a2796495069fc4d9ea966375ba9e9e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T12:55:21.512Z"
+      "persisted_at": "2026-12-09T01:49:51.749Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc",
@@ -243369,10 +243379,10 @@
       "relative_path": "08_VERIFICATION/google-tcmalloc-verification-protocol-empirical-defect-shield-for-google-tcmallo.md",
       "title": "Verification Protocol: Empirical Defect Shield for google/tcmalloc",
       "repository": "google/tcmalloc",
-      "source_version": "45a315ad",
-      "content_hash": "d2eba8957ee03ac156e1d81e6a9f7e526cbd5e1b24b93610e30c320eca871371",
+      "source_version": "99b1922f",
+      "content_hash": "e8043b48822c5dd1e116a47362f96620437c720055b0a3552217911ba28bdcf5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:55:21.747Z"
+      "persisted_at": "2026-12-09T01:49:52.035Z"
     },
     "learn-github-open-ani-animeko": {
       "learning_id": "learn-github-open-ani-animeko",
@@ -243497,9 +243507,9 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4c701d668d24cb0d6cc7894ac17e937f9026c32ca59e530d406770166bcb1e5",
+      "content_hash": "809671fa69c766081d1bdbd684981e4c2470452ba33ec6495c0ca58d4cdd2fd1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T12:55:40.622Z"
+      "persisted_at": "2026-12-09T01:50:09.521Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings",
@@ -243509,9 +243519,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-tcmalloc-learnings",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "41a76900e86c5763c826d9f0c879e9e5f1e36ac3b6dd27c1228b6e31e19e5883",
+      "content_hash": "3357bc4aa654dad4d05527b8dcbd747dd6f429424184b8a4d2413b1d90961f4e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:55:40.868Z"
+      "persisted_at": "2026-12-09T01:50:09.761Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
@@ -292004,7 +292014,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
       "source_version": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf",
-      "content_hash": "976940b6d5843e449447796e569e9846787ff21890c154c58407458cf390fe41",
+      "content_hash": "f11975df582848ea12cb531e77d774389526f6ea03ed773ec3f84b541d446255",
       "dossier_path": "07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md",
       "promoted_rules": [
@@ -292029,7 +292039,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T09:39:54.979Z",
+      "verified_at": "2026-12-09T01:49:46.546Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292046,9 +292056,9 @@
       "title": "Research & Knowledge Intelligence: huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF Core Invariants",
       "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
       "source_version": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf",
-      "content_hash": "c1ae66b5d77cd3e9d18c790f15392bcbcb071082a7ebc9d98ed92e25a45b6956",
+      "content_hash": "8c5ecef7d4b845af660986a6cd6b93091e66a1f19d29177566ba04d96065c4b6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T16:26:51.087Z"
+      "persisted_at": "2026-12-09T01:49:47.267Z"
     },
     "rule-9027": {
       "learning_id": "rule-9027",
@@ -292110,9 +292120,9 @@
       "title": "Research & Knowledge Intelligence: hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb84219208f2b3383e36a2c46d3265c427084d7b6ac076deb0e9630bbae2c6fa",
+      "content_hash": "efb6cf4a30549c2a91cf000bf11e2b4d4ec2436747bba0d954cf17733ae48e30",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T16:27:13.026Z"
+      "persisted_at": "2026-12-09T01:50:10.322Z"
     },
     "candidate_directive-sqlserver-keep-module-batches-whole-in-the-statement-splitter": {
       "item_id": "candidate_directive-sqlserver-keep-module-batches-whole-in-the-statement-splitter",
@@ -322737,10 +322747,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kgateway-dev-kgateway-technical-construction-intelligence-kgateway-dev-kgateway-.md",
       "title": "Technical Construction Intelligence: kgateway-dev/kgateway Core Invariants",
       "repository": "kgateway-dev/kgateway",
-      "source_version": "41d832c1",
-      "content_hash": "c2d5443977ec1e31e6258c93d7e09ac748396f6d9289be9538afe5ff185d0355",
+      "source_version": "bb9b486b",
+      "content_hash": "387368f0c06ac14924f62e9f13487c7511811a45e42b816287ba5aeafeb383f5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T02:01:59.319Z"
+      "persisted_at": "2026-12-09T01:49:57.645Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-mini-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-mini-learnings-cor",
@@ -322774,9 +322784,9 @@
       "title": "Technical Construction Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "repository": "kgateway-dev-kgateway-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb2fb6116e824d1086b8a9cabea5eff3858b8d23b0edc4a27268005713a5cc88",
+      "content_hash": "70453bc3ee6069ab9e10f7f7b9fb89533b3464fd33d59fccd8cf06b708d132e0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T02:02:07.274Z"
+      "persisted_at": "2026-12-09T01:50:40.891Z"
     },
     "rule-9640": {
       "learning_id": "rule-9640",
@@ -454833,6 +454843,58 @@
       "content_hash": "6271b697ae6e6a88c693a9b9f37bf7f3a22920d9b854f2b3bbf3afda0cca3b97",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T01:40:21.536Z"
+    },
+    "rule-13024": {
+      "learning_id": "rule-13024",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13024,
+      "title": "Internal change",
+      "source_url": "https://github.com/google/tcmalloc",
+      "source_version": "99b1922f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T01:49:50.857Z"
+    },
+    "candidate_directive-internal-change": {
+      "item_id": "candidate_directive-internal-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0RP7-internal-change.md",
+      "title": "Internal change",
+      "repository": "google-tcmalloc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a1e56a6bea904fb6b0be3fd5bc10fe6ce90998765b6a23d8362c476141425d4b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T01:50:09.212Z"
+    },
+    "rule-13025": {
+      "learning_id": "rule-13025",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13025,
+      "title": "byte accounting in VariableWidthBlockBuilder",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "8ddf1dc2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T01:50:04.357Z"
+    },
+    "candidate_directive-byte-accounting-in-variablewidthblockbuilder": {
+      "item_id": "candidate_directive-byte-accounting-in-variablewidthblockbuilder",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0OGA-byte-accounting-in-variablewidthblockbuilder.md",
+      "title": "byte accounting in VariableWidthBlockBuilder",
+      "repository": "trinodb/trino",
+      "source_version": "8ddf1dc2",
+      "content_hash": "4ba7d937a19b6b726cf1f58fd0978afa6df96fd0aee87db25b6cfbf8148ae0e6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T01:50:05.009Z"
     }
   },
   "ai-builder-brain": {

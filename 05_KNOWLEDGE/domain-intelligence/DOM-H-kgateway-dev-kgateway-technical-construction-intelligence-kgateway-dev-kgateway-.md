@@ -4,24 +4,24 @@
 {
   "source_repository": "kgateway-dev/kgateway",
   "source_url": "https://github.com/kgateway-dev/kgateway",
-  "source_version": "41d832c1",
+  "source_version": "bb9b486b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T02:01:59.086Z",
+  "timestamp": "2026-12-09T01:49:57.644Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kgateway-dev-kgateway",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `41d832c1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T02:01:59.086Z`  
+> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `bb9b486b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T01:49:57.644Z`  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kgateway-dev/kgateway:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T02:01:57.379Z  
+> **Harvest Timestamp**: 2026-12-09T01:49:56.685Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5766 stars
+- **Stars / Engagement**: 5768 stars
 
 ---
 
@@ -1170,11 +1170,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #15194** (2026-12-08): **CVE: Remove unused serde_with from Cargo**
+  *Symptoms*: Title: chore(envoy_modules): remove unused serde_with dependency  # Description  OSV-Scanner reports RUSTSEC-2026-0543 against `internal/envoy_modules/Cargo.lock`. The advisory says `chrono` is unmaintained. It has no fixed version.  `chrono` is in the lockfile only because the `transformation` crate depends on `serde_with`. No code uses `serde_with`:  - https://github.com/kgateway-dev/kgateway/pull/12803 replaced the last use, `#[serde_as(as = "serde_with::Map<_, _>")]` on `LocalTransform`, with a custom `deserialize_with` function. The `Cargo.toml` entry stayed. - https://github.com/kgateway-dev/kgateway/pull/13869 moved the crate to `internal/envoy_modules/lib/transformation` with the entry still in place. - No Rust source under `internal/envoy_modules` mentions `serde_with` or `serde_as`.  `chrono` was never compiled. `transformation` turns off `serde_with`'s default features and does not enable its `chrono` feature. Cargo still lists optional dependencies in `Cargo.lock`, and OSV-Scanner reads the lockfile.  Changes:  - Remove `serde_with` from `internal/envoy_modules/lib/transformation/Cargo.toml`. - `Cargo.lock` drops 23 packages that only `serde_with` used, including `chrono`, `schemars`, `time` and `darling`. No other package version changes.  # Change Type  /kind cleanup  # Changelog  ```release-note NONE ```  # Additional Notes  Verification:  - `cargo test --workspace` in `internal/envoy_modules` passes. - `cargo tree -i chrono --target all` reports that no packag
+
 - **Issue #15177** (2026-12-07): **fix(trafficpolicy): sort ext auth headersToAdd keys**
   *Symptoms*: # Description  `ResolveExtHttpService` built `httpService.authorizationRequest.headersToAdd` by ranging over the API map, so with two or more headers the order changed between translations. `TrafficPolicyGatewayExtensionIR.Equals` compares `ExtAuth` with `proto.Equal`, which is order-sensitive, so unchanged input was reported as changed. This sorts the keys, as `api_key_auth.go` and `jwt.go` already do.  Added `TestResolveExtHttpServiceSortsHeadersToAdd`: five headers must come out in key order. It fails without the fix.  Fixes #15176  # Change Type  /kind fix  # Changelog  ```release-note Fixed ext auth `httpService.authorizationRequest.headersToAdd` being translated in random order, which made unchanged GatewayExtensions look changed on every recompute. ```  # Additional Notes  - `go test ./pkg/kgateway/extensions2/plugins/trafficpolicy/ -run 'TestResolveExtHttpServiceSortsHeadersToAdd|TestExtAuth|TestBuildStringListMatcher'` passes. The single-header golden test output is unchanged. - AI assistance: found, reproduced and written with Claude Code; I reviewed the change and ran the tests.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-
-- **Issue #15176** (2026-12-07): **ext auth: httpService headersToAdd is translated in random map order, so identical input is never proto.Equal and gets pushed again**
-  *Symptoms*: ### kgateway version  main `48f44ce9e` (2026-12-05)  ### Kubernetes Version  n/a, reproduced with a unit test against the translator  ### Describe the bug  `ResolveExtHttpService` builds `httpService.authorizationRequest.headersToAdd` by ranging over the api map (`pkg/kgateway/extensions2/plugins/trafficpolicy/gateway_extension.go:384`):  ```go for k, v := range httpService.AuthorizationRequest.HeadersToAdd { 	headers = append(headers, &envoycorev3.HeaderValue{Key: k, Value: v}) } ```  go map order is random, so with 2+ headers the same `GatewayExtension` translates to a differently ordered `headers_to_add` each time. `TrafficPolicyGatewayExtensionIR.Equals` compares `ExtAuth` with `proto.Equal` (`gateway_extension.go:63`), which is order-sensitive for repeated fields, so a recompute of unchanged input reports a change and the ext_authz filter config gets pushed again.  ```mermaid flowchart   m["headersToAdd: map with 2+ keys"] --> r["range over map: random order"]   r --> p["ExtAuthz.headers_to_add in a different order"]   p --> e["IR Equals via proto.Equal: not equal"]   e --> x["unchanged GatewayExtension treated as changed, xds pushed again"] ```  the same package already sorts for this reason: `api_key_auth.go` ("an unstable credential order makes apiKeyAuthIR.Equals report a change on every recompute") and `jwt.go` ("sort for idempotency"). the golden test `extauth-http-full-config.yaml` uses a single header, so it doesn't catch it.  ### Ex
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1191,106 +1191,221 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41d832c1` (2026-12-07)
-**Commit Message**: fix(trafficpolicy): sort ext auth headersToAdd keys (#15177)
+### Incident Patch 1: `bb9b486b` (2026-12-08)
+**Commit Message**: CVE: Remove unused serde_with from Cargo (#15194)
 
-Signed-off-by: Kcodess2807 <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Seth Heidkamp <[REDACTED_EMAIL]>
 
-**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/gateway_extension.go` (modified, +5/-2)
+**File**: `internal/envoy_modules/Cargo.lock` (modified, +0/-209)
 ```diff
-@@ -4,7 +4,9 @@ import (
- 	"context"
- 	"errors"
- 	"fmt"
-+	"maps"
- 	"reflect"
-+	"slices"
- 	"strings"
+@@ -34,12 +34,6 @@ version = "1.0.103"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3"
  
- 	xdscorev3 "github.com/cncf/xds/go/xds/core/v3"
-@@ -381,10 +383,11 @@ func ResolveExtHttpService(
- 	// Configure authorization request
- 	if httpService.AuthorizationRequest != nil && len(httpService.AuthorizationRequest.HeadersToAdd) > 0 {
- 		headers := make([]*envoycorev3.HeaderValue, 0, len(httpService.AuthorizationRequest.HeadersToAdd))
--		for k, v := range httpService.AuthorizationRequest.HeadersToAdd {
-+		// Sorted so that TrafficPolicyGatewayExtensionIR.Equals is stable across recomputes.
-+		for _, k := range slices.Sorted(maps.Keys(httpService.AuthorizationRequest.HeadersToAdd)) {
- 			headers = append(headers, &envoycorev3.HeaderValue{
- 				Key:   k,
--				Value: v,
-+				Value: httpService.AuthorizationRequest.HeadersToAdd[k],
- 			})
- 		}
- 		envoyHttpService.AuthorizationRequest = &envoy_ext_authz_v3.AuthorizationRequest{
+-[[package]]
+-name = "autocfg"
+-version = "1.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
+-
+ [[package]]
+ name = "base64"
+ version = "0.22.1"
+@@ -71,15 +65,6 @@ version = "2.9.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "2261d10cca569e4643e526d8dc2e62e433cc8aba21ab764233731f8d369bf394"
+ 
+-[[package]]
+-name = "bs58"
+-version = "0.5.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bf88ba1141d185c399bee5288d850d63b8369520c1eafc32a0430b5b6c287bf4"
+-dependencies = [
+- "tinyvec",
+-]
+-
+ [[package]]
+ name = "cexpr"
+ version = "0.6.0"
+@@ -95,16 +80,6 @@ version = "1.0.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
+ 
+-[[package]]
+-name = "chrono"
+-version = "0.4.42"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "145052bdd345b87320e369255277e3fb5152762ad123a901ef5c262dd38fe8d2"
+-dependencies = [
+- "num-traits",
+- "serde",
+-]
+-
+ [[package]]
+ name = "clang-sys"
+ version = "1.8.1"
+@@ -116,61 +91,12 @@ dependencies = [
+  "libloading",
+ ]
+ 
+-[[package]]
+-name = "darling"
+-version = "0.23.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "25ae13da2f202d56bd7f91c25fba009e7717a1e4a1cc98a76d844b65ae912e9d"
+-dependencies = [
+- "darling_core",
+- "darling_macro",
+-]
+-
+-[[package]]
+-name = "darling_core"
+-version = "0.23.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9865a50f7c335f53564bb694ef660825eb8610e0a53d3e11bf1b0d3df31e03b0"
+-dependencies = [
+- "ident_case",
+- "proc-macro2",
+- "quote",
+- "strsim",
+- "syn",
+-]
+-
+-[[package]]
+-name = "darling_macro"
+-version = "0.23.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ac3984ec7bd6cfa798e62b4a642426a5be0e68f9401cfc2a01e3fa9ea2fcdb8d"
+-dependencies = [
+- "darling_core",
+- "quote",
+- "syn",
+-]
+-
+-[[package]]
+-name = "deranged"
+-version = "0.5.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a41953f86f8a05768a6cda24def994fd2f424b04ec5c719cf89989779f199071"
+-dependencies = [
+- "powerfmt",
+-]
+-
+ [[package]]
+ name = "downcast"
+ version = "0.11.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1435fa1053d8b2fbbe9be7e97eca7f33d37b28409959813daefc1446a14247f1"
+ 
+-[[package]]
+-name = "dyn-clone"
+-version = "1.0.20"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
+-
+ [[package]]
+ name = "envoy-helpers"
+ version = "0.1.0"
+@@ -228,12 +154,6 @@ version = "0.3.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0cc23270f6e1808e30a928bdc84dea0b9b4136a8bc82338574f23baf47bbd280"
+ 
+-[[package]]
+-name = "hex"
+-version = "0.4.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+-
+ [[package]]
+ name = "http-acl-filter"
+ version = "0.1.0"
+@@ -243,12 +163,6 @@ dependencies = [
+  "mockall",
+ ]
+ 
+-[[package]]
+-name = "ident_case"
+-version = "1.0.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b9e0384b61958566e926dc50660321d12159025e767c18e043daf26b70104c39"
+-
+ [[package]]
+ name = "ip_network"
+ version = "0.4.1"
+@@ -378,33 +292,12 @@ dependencies = [
+  "minimal-lexical",
+ ]
+ 
+-[[package]]
+-name = "num-conv"
+-version = "0.2.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c6673768db2d862beb9b39a78fdcb1a69439615d5794a1be50caa9bc92c81967"
+-
+-[[package]]
+-name = "num-traits"
+-version = "0.2.19"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+-dependencies = [
+- "autocfg",
+-]
+-
+ [[package]]
+ name = "once_cell"
+ version = "1.21.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d"
+ 
+-[[package]]
+-name = "powerfmt"
+-version = "0.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "439ee305def115ba05938db6eb1644ff94165c5ab5e9420d1c1bcedbba909391"
+-
+ [[package]]
+ name = "ppv-lite86"
+ version = "0.2.21"
+@@ -503,26 +396,6 @@ dependencies = [
+  "getrandom",
+ ]
+ 
+-[[package]]
+-name = "ref-cast"
+-version = "1.0.25"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f354300ae66f76f1c85c5f84693f0ce81d747e2c3f21a45fef496d89c960bf7d"
+-dependencies = [
+- "ref-cast-impl",
+-]
+-
+-[[package]]
+-name = "ref-cast-impl"
+-version = "1.0.25"
+-source = "registry+h
 ```
 
-**File**: `pkg/kgateway/extensions2/plugins/trafficpolicy/gateway_extension_test.go` (modified, +41/-0)
+**File**: `internal/envoy_modules/lib/transformation/Cargo.toml` (modified, +0/-5)
 ```diff
-@@ -8,9 +8,19 @@ import (
- 	typev3 "github.com/envoyproxy/go-control-plane/envoy/type/v3"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
-+	"istio.io/istio/pkg/kube/krt"
-+	"istio.io/istio/pkg/kube/krt/krttest"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
-+	gwv1b1 "sigs.k8s.io/gateway-api/apis/v1beta1"
- 
-+	apisettings "github.com/kgateway-dev/kgateway/v2/api/settings"
- 	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/krtcollections"
-+	sdk "github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/krtutil"
- )
- 
- func TestBuildStringListMatcher(t *testing.T) {
-@@ -165,3 +175,34 @@ func TestBuildRateLimitFilterRuntimeKeysAreScopedByProviderNotDomain(t *testing.
- 	assert.NotEqual(t, filterA.FilterEnforced.RuntimeKey, filterB.FilterEnforced.RuntimeKey,
- 		"same-domain providers must still get distinct runtime keys so one provider's override can't clobber another's")
- }
-+
-+func TestResolveExtHttpServiceSortsHeadersToAdd(t *testing.T) {
-+	mock := krttest.NewMock(t, []any{
-+		ir.NewBackendObjectIR(ir.ObjectSource{Kind: "Service", Namespace: "default", Name: "ext-authz"}, 9000, "", ""),
-+	})
-+	col := krttest.GetMockCollection[ir.BackendObjectIR](mock)
-+	policies := krtcollections.NewPolicyIndex(krtutil.KrtOptions{}, sdk.ContributesPolicies{}, apisettings.Settings{})
-+	refgrants := krtcollections.NewRefGrantIndex(krttest.GetMockCollection[*gwv1b1.ReferenceGrant](mock), apisettings.ReferenceGrantPermissive)
-+	backends := krtcollections.NewBackendIndex(krtutil.KrtOptions{}, policies, refgrants)
-+	backends.AddBackends(schema.GroupKind{Kind: "Service"}, col)
-+	col.WaitUntilSynced(nil)
-+	for !backends.HasSynced() {
-+		time.Sleep(time.Second / 10)
-+	}
-+
-+	port := gwv1.PortNumber(9000)
-+	svc := &kgateway.ExtHttpService{
-+		BackendRef: gwv1.BackendRef{BackendObjectReference: gwv1.BackendObjectReference{Name: "ext-authz", Port: &port}},
-+		AuthorizationRequest: &kgateway.AuthorizationRequest{HeadersToAdd: map[string]string{
-+			"x-e": "5", "x-c": "3", "x-a": "1", "x-d": "4", "x-b": "2",
-+		}},
-+	}
-+	src := ir.ObjectSource{Group: "gateway.kgateway.dev", Kind: "GatewayExtension", Namespace: "default", Name: "ext"}
-+	got, err := ResolveExtHttpService(krt.TestingDummyContext{}, backends, src, svc)
-+	require.NoError(t, err)
-+	var keys []string
-+	for _, h := range got.GetAuthorizationRequest().GetHeadersToAdd() {
-+		keys = append(keys, h.GetKey()+"="+h.GetValue())
-+	}
-+	assert.Equal(t, []string{"x-a=1", "x-b=2", "x-c=3", "x-d=4", "x-e=5"}, keys)
-+}
+@@ -13,9 +13,4 @@ once_cell = "1.21.3"
+ rand = "0.9.2"
+ serde = { version = "1.0", features = ["derive", "rc"] }
+ serde_json = "1.0"
+-serde_with = { version = "3.14", features = [
+-    "schemars_1",
+-    "macros",
+-    "alloc",
+-], default-features = false }
+ thiserror = "2.0.17"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15194** (2026-12-08): CVE: Remove unused serde_with from Cargo (@sheidkamp)
 - **PR #15177** (2026-12-07): fix(trafficpolicy): sort ext auth headersToAdd keys (@Kcodess2807)
 - **PR #15165** (2026-12-04): ci: declare GITHUB_TOKEN permissions in every workflow, read-only for the merge queue (@chandler-solo)
 - **PR #15164** (2026-12-05): ci: check the PR description on pull_request and rewrite the release-notes script in Go (@chandler-solo)
 - **PR #15163** (2026-12-04): [2.5] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
 - **PR #15162** (2026-12-04): [2.4] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
-- **PR #15161** (2026-12-04): [2.3] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
 
 ---
 
@@ -1304,42 +1419,6 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. trafficpolicy): sort ext auth headersToAdd keys
-
-**RULE**:
-When implementing operations in `pkg/kgateway/extensions2/plugins/trafficpolicy/gateway_extension.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `41d832c1`: trafficpolicy): sort ext auth headersToAdd keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/kgateway/extensions2/plugins/trafficpolicy/gateway_extension.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-	"maps"
-	"slices"
-		// Sorted so that TrafficPolicyGatewayExtensionIR.Equals is stable across recomputes.
-		for _, k := range slices.Sorted(maps.Keys(httpService.AuthorizationRequest.HeadersToAdd)) {
-				Value: httpService.AuthorizationRequest.HeadersToAdd[k],
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-		for k, v := range httpService.AuthorizationRequest.HeadersToAdd {
-				Value: v,
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41d832c1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

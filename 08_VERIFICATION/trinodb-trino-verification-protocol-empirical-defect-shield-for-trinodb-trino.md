@@ -4,22 +4,22 @@
 {
   "source_repository": "trinodb/trino",
   "source_url": "https://github.com/trinodb/trino",
-  "source_version": "cb6fa320",
+  "source_version": "8ddf1dc2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T00:22:18.924Z",
+  "timestamp": "2026-12-09T01:50:05.008Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trinodb-trino",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `cb6fa320`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T00:22:18.924Z`  
+> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `8ddf1dc2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T01:50:05.008Z`  
 > **Learning ID**: `learn-github-trinodb-trino`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trinodb/trino` (Commit: `cb6fa320`)
+- **Target Repository**: `trinodb/trino` (Commit: `8ddf1dc2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T00:22:17.119Z  
+> **Harvest Timestamp**: 2026-12-09T01:50:03.371Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13575 stars
+- **Stars / Engagement**: 13579 stars
 
 ---
 
@@ -1865,373 +1865,376 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ed38910` (2026-12-03)
-**Commit Message**: Fix flaky Cassandra TLS default trust anchor tests
+### Incident Patch 1: `00dfd9da` (2026-12-07)
+**Commit Message**: Fix byte accounting in VariableWidthBlockBuilder
 
-The tests which add the test certificate authority to the default
-trust anchors of the JVM failed with 'unable to find valid
-certification path to requested target' now and then.
+VariableWidthBlockBuilder.appendRange reported only per-position
+metadata to BlockBuilderStatus and omitted the copied value bytes.
+Callers such as MergePages that rely on PageBuilder.isFull() could
+over-buffer variable-width columns well past the configured page size,
+causing extra buffer reallocations and higher memory usage.
 
-The JDK caches the default trust anchors together with the properties
-they were loaded for. When another thread of the JVM loads the trust
-anchors at the same time as the test changes the properties, the test
-can read the anchors of the previous properties. The same applies when
-the properties are restored. Wait until the JDK returns the anchors
-of the current properties after changing them.
+VariableWidthBlockBuilder.appendPositions had the opposite defect: it
+accumulated copied value lengths into totalSize in both loops,
+double-counting the value bytes reported to BlockBuilderStatus.
 
-**File**: `plugin/trino-cassandra/src/test/java/io/trino/plugin/cassandra/tls/TestCassandraTls.java` (modified, +53/-6)
+**File**: `core/trino-spi/src/main/java/io/trino/spi/block/VariableWidthBlockBuilder.java` (modified, +1/-2)
 ```diff
-@@ -27,9 +27,11 @@
- import org.junit.jupiter.api.TestInstance;
- import org.junit.jupiter.api.parallel.ResourceLock;
+@@ -277,7 +277,7 @@ public void appendRange(ValueBlock block, int offset, int length)
+         positionCount += length;
  
-+import javax.net.ssl.TrustManagerFactory;
-+import javax.net.ssl.X509TrustManager;
-+
- import java.io.File;
- import java.io.FileInputStream;
--import java.io.IOException;
- import java.io.InputStream;
- import java.io.OutputStream;
- import java.net.InetAddress;
-@@ -38,17 +40,21 @@
- import java.net.UnknownHostException;
- import java.nio.file.Files;
- import java.nio.file.Path;
-+import java.security.GeneralSecurityException;
- import java.security.KeyStore;
- import java.security.cert.CertificateException;
- import java.security.cert.CertificateFactory;
-+import java.security.cert.X509Certificate;
- import java.util.Collection;
- import java.util.List;
- import java.util.Map;
- import java.util.concurrent.atomic.AtomicInteger;
-+import java.util.stream.Stream;
+         if (blockBuilderStatus != null) {
+-            blockBuilderStatus.addBytes(length * SIZE_IN_BYTES_PER_POSITION);
++            blockBuilderStatus.addBytes(length * SIZE_IN_BYTES_PER_POSITION + totalSize);
+         }
+     }
  
- import static com.google.common.collect.MoreCollectors.onlyElement;
- import static com.google.common.io.Resources.getResource;
- import static io.airlift.testing.Closeables.closeAll;
-+import static io.airlift.testing.Closeables.closeAllSuppress;
- import static io.trino.testing.TestingSession.testSessionBuilder;
- import static io.trino.testing.assertions.Assert.assertEventually;
- import static org.assertj.core.api.Assertions.assertThat;
-@@ -364,31 +370,72 @@ private static class DefaultTrustStore
- 
-         private final String originalTrustStore = System.getProperty(TRUST_STORE);
-         private final String originalTrustStorePassword = System.getProperty(TRUST_STORE_PASSWORD);
-+        private final X509Certificate certificateAuthority;
-         private final Path trustStore;
- 
-         private DefaultTrustStore()
-                 throws Exception
-         {
--            KeyStore keyStore = KeyStore.getInstance("PKCS12");
--            keyStore.load(null, null);
-             try (InputStream input = new FileInputStream(trustStore())) {
--                keyStore.setCertificateEntry("ca", CertificateFactory.getInstance("X.509").generateCertificate(input));
-+                certificateAuthority = (X509Certificate) CertificateFactory.getInstance("X.509").generateCertificate(input);
-             }
-+            KeyStore keyStore = KeyStore.getInstance("PKCS12");
-+            keyStore.load(null, null);
-+            keyStore.setCertificateEntry("ca", certificateAuthority);
-             trustStore = Files.createTempFile("cassandra-tls", ".p12");
-             try (OutputStream output = Files.newOutputStream(trustStore)) {
-                 keyStore.store(output, PASSWORD.toCharArray());
-             }
-             System.setProperty(TRUST_STORE, trustStore.toString());
-             System.setProperty(TRUST_STORE_PASSWORD, PASSWORD);
-+            try {
-+                awaitDefaultTrustAnchors(true);
-+            }
-+            catch (Throwable e) {
-+                // close() is not called for a resource whose constructor failed
-+                restoreProperties();
-+                closeAllSuppress(e, () -> Files.delete(trustStore));
-+                throw e;
-+            }
+@@ -318,7 +318,6 @@ public void appendPositions(ValueBlock block, int[] positions, int offset, int l
+             int sourceStart = rawOffsets[rawArrayBase + position];
+             int sourceLength = rawOffsets[rawArrayBase + position + 1] - sourceStart;
+             System.arraycopy(sourceBytes, sourceBytesOffset + sourceStart, bytes, offsets[positionCount + i], sourceLength);
+-            totalSize += sourceLength;
          }
  
-         @Override
-         public void close()
--                throws IOException
-+                throws Exception
-+        {
-+            try {
-+                restoreProperties();
-+                awaitDefaultTrustAnchors(false);
-+            }
-+            finally {
-+                Files.delete(trustStore);
-+            }
-+        }
+         // update nulls
+```
+
+**File**: `core/trino-spi/src/test/java/io/trino/spi/block/TestVariableWidthBlockBuilder.java` (modified, +40/-0)
+```diff
+@@ -47,6 +47,46 @@ public void testFixedBlockIsFull()
+         testIsFull(PageBuilder.withMaxPageSize(VARCHAR_ENTRY_SIZE * EXPECTED_ENTRY_COUNT, ImmutableList.of(VARCHAR)));
+     }
+ 
++    @Test
++    public void testAppendRangeUpdatesBlockBuilderStatus()
++    {
++        VariableWidthBlockBuilder sourceBuilder = new VariableWidthBlockBuilder(null, 5, 64);
++        sourceBuilder.writeEntry(utf8Slice("ignored"));
++        sourceBuilder.writeEntry(utf8Slice("hello"));
++        sourceBuilder.appendNull();
++        sourceBuilder.writeEntry(utf8Slice("world!!"));
++        sourceBuilder.writeEntry(utf8Slice("tail"));
++        VariableWidthBlock source = sourceBuilder.buildValueBlock();
 +
-+        private void restoreProperties()
-         {
-             restore(TRUST_STORE, originalTrustStore);
-             restore(TRUST_STORE_PASSWORD, originalTrustStorePassword);
--            Files.delete(trustStore);
-+        }
++        int expectedBytes = 3 * (Integer.BYTES + Byte.BYTES) + "hello".length() + "world!!".length();
++        PageBuilderStatus pageBuilderStatus = new PageBuilderStatus(expectedBytes);
++        VariableWidthBlockBuilder builder = new VariableWidthBlockBuilder(pageBuilderStatus.createBlockBuilderStatus(), 4, 0);
 +
-+        // TODO (https://bugs.java/bugdatabase/JDK-8399084): Remove the wait once the JDK is fixed.
-+        // TrustStoreManager of the JDK caches the default trust anchors. It records the new properties before it loads their trust anchors,
-+        // and readers which skip its lock get the previous anchors meanwhile. Wait until the anchors of the current properties are loaded.
-+        // This does not close the race completely: a thread which read the previous properties before the change can still
-+        // load their anchors into the cache later.
-+        private void awaitDefaultTrustAnchors(boolean trusted)
-+                throws Exception
-+        {
-+            assertEventually(() -> assertThat(isDefaultTrustAnchor(certificateAuthority)).isEqualTo(trusted));
-+        }
++        builder.appendRange(source, 1, 3);
++        assertThat(pageBuilderStatus.getSizeInBytes()).isEqualTo(expectedBytes);
++        assertThat(pageBuilderStatus.isFull()).isTrue();
++    }
 +
-+        private static boolean isDefaultTrustAnchor(X509Certificate certificate)
-+                throws GeneralSecurityException
-+        {
-+            TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
-+            trustManagerFactory.init((KeyStore) null);
-+            X509TrustManager trustManager = (X509TrustManager) Stream.of(trustManagerFactory.getTrustManagers()).collect(onlyElement());
-+            return Stream.of(trustManager.getAcceptedIssuers()).any
++    @Test
++    public void testAppendPositionsUpdatesBlockBuilderStatus()
++    {
++        VariableWidthBlockBuilder sourceBuilder = new VariableWidthBlockBuilder(null, 5, 64);
++        sourceBuilder.writeEntry(utf8Slice("ignored"));
++        sourceBuilder.writeEntry(utf8Slice("hello"));
++        sourceBuilder.appendNull();
++        sourceBuilder.writeEntry(utf8Slice("world!!"));
++        sourceBuilder.writeEntry(utf8Slice("tail"));
++        VariableWidthBlock source = sourceBuilder.buildValueBlock();
++
++        int expectedBytes = 3 * (Integer.BYTES + Byte.BYTES) + "hello".length() + "world!!".length();
++        PageBuilderStatus pageBuilderStatus = new PageBuilderStatus(expectedBytes);
++        VariableWidthBlockBuilder builder = new VariableWidthBlockBuilder(pageBuilderStatus.createBlockBuilderStatus(), 4, 0);
++
++        builder.appendPositions(source, new int[] {-1, 3, 2, 1, -1}, 1, 3);
++        assertThat(pageBuilderStatus.getSizeInBytes()).isEqualTo(expectedBytes);
++        assertThat(pageBuilderStatus.isFull()).isTrue();
++    }
++
+     @Test
+     public void testInitialEntryCapacity()
+     {
 ```
 
 ---
 
-### Incident Patch 2: `b78ee912` (2026-12-07)
-**Commit Message**: Fix date_trunc around time zone offset changes
+### Incident Patch 2: `4c8e5b0e` (2026-12-08)
+**Commit Message**: Revert "Fix date_trunc around time zone offset changes"
 
-date_trunc on timestamp with time zone relied on Joda's zoned
-roundFloor, which maps the truncated local time back to an instant
-incorrectly near an offset change:
+This reverts production code changes of commit
+5f3362965f44ff95de3743e9372715e56dba4ce4, but keeps its tests, with
+expected values adjusted to the restored behavior and TODOs linking to
+the issues describing the desired one.
 
-- For day and coarser units, when the local start of the day was
-  observed twice, it returned the second occurrence, so values from
-  the same day could truncate to different instants.
-- For sub-day units, it subtracted the input's offset from the
-  truncated local time. When the offset changed by less than the unit
-  in between, as on Lord Howe Island, the result was not a whole hour.
+The implementation delivered desired properties for zones west of UTC
+only. The correct implementation requires understanding of desired
+date_trunc behavior around zone offset changes (what happens when
+midnight was not present? what happens when hour repeats? what happens
+when hour is non-contiguous (02:30 -> 01:30 switch)? what happens when
+day is non-contiguous (00:01 -> 23:01 switch)?). These problems weren't
+apparent enough when the change being reverted was landed.
 
-Truncate in local time and convert back to an instant: for sub-day
-units prefer the input's offset, so a repeated wall-clock hour
-truncates within its own occurrence; for day and coarser units take
-the first occurrence.
+Revert restores original behavior as of last released version so that
+the proper fix can be reviewed as a single unified change.
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/timestamptz/DateTrunc.java` (modified, +19/-12)
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/timestamptz/DateTrunc.java` (modified, +12/-19)
 ```diff
-@@ -19,14 +19,17 @@
+@@ -19,17 +19,14 @@
  import io.trino.spi.function.ScalarFunction;
  import io.trino.spi.function.SqlType;
  import io.trino.spi.type.LongTimestampWithTimeZone;
-+import org.joda.time.DateTimeField;
-+import org.joda.time.DateTimeZone;
+-import org.joda.time.DateTimeField;
+-import org.joda.time.DateTimeZone;
  import org.joda.time.chrono.ISOChronology;
  
  import static io.trino.operator.scalar.DateTimeFunctions.getTimestampField;
  import static io.trino.spi.type.DateTimeEncoding.unpackMillisUtc;
  import static io.trino.spi.type.DateTimeEncoding.updateMillisUtc;
  import static io.trino.spi.type.TimeZoneKey.getTimeZoneKey;
--import static io.trino.util.DateTimeZoneIndex.getChronology;
--import static io.trino.util.DateTimeZoneIndex.unpackChronology;
-+import static io.trino.spi.type.Timestamps.MILLISECONDS_PER_DAY;
-+import static io.trino.util.DateTimeZoneIndex.getDateTimeZone;
-+import static io.trino.util.DateTimeZoneIndex.unpackDateTimeZone;
+-import static io.trino.spi.type.Timestamps.MILLISECONDS_PER_DAY;
+-import static io.trino.util.DateTimeZoneIndex.getDateTimeZone;
+-import static io.trino.util.DateTimeZoneIndex.unpackDateTimeZone;
++import static io.trino.util.DateTimeZoneIndex.getChronology;
++import static io.trino.util.DateTimeZoneIndex.unpackChronology;
  
  @Description("Truncate to the specified precision")
  @ScalarFunction("date_trunc")
-@@ -40,11 +43,7 @@ public static long truncate(
+@@ -43,7 +40,11 @@ public static long truncate(
              @SqlType("varchar(x)") Slice unit,
              @SqlType("timestamp(p) with time zone") long packedEpochMillis)
      {
--        ISOChronology chronology = unpackChronology(packedEpochMillis);
--        long epochMillis = unpackMillisUtc(packedEpochMillis);
--
--        epochMillis = getTimestampField(chronology, unit).roundFloor(epochMillis);
--
-+        long epochMillis = truncateEpochMillis(unpackDateTimeZone(packedEpochMillis), unit, unpackMillisUtc(packedEpochMillis));
+-        long epochMillis = truncateEpochMillis(unpackDateTimeZone(packedEpochMillis), unit, unpackMillisUtc(packedEpochMillis));
++        ISOChronology chronology = unpackChronology(packedEpochMillis);
++        long epochMillis = unpackMillisUtc(packedEpochMillis);
++
++        epochMillis = getTimestampField(chronology, unit).roundFloor(epochMillis);
++
          return updateMillisUtc(epochMillis, packedEpochMillis);
      }
  
-@@ -54,12 +53,20 @@ public static LongTimestampWithTimeZone truncate(
+@@ -53,20 +54,12 @@ public static LongTimestampWithTimeZone truncate(
              @SqlType("varchar(x)") Slice unit,
              @SqlType("timestamp(p) with time zone") LongTimestampWithTimeZone timestamp)
      {
--        ISOChronology chronology = getChronology(getTimeZoneKey(timestamp.getTimeZoneKey()));
--        long epochMillis = timestamp.getEpochMillis();
--
--        epochMillis = getTimestampField(chronology, unit).roundFloor(epochMillis);
--
-+        long epochMillis = truncateEpochMillis(getDateTimeZone(getTimeZoneKey(timestamp.getTimeZoneKey())), unit, timestamp.getEpochMillis());
+-        long epochMillis = truncateEpochMillis(getDateTimeZone(getTimeZoneKey(timestamp.getTimeZoneKey())), unit, timestamp.getEpochMillis());
++        ISOChronology chronology = getChronology(getTimeZoneKey(timestamp.getTimeZoneKey()));
++        long epochMillis = timestamp.getEpochMillis();
++
++        epochMillis = getTimestampField(chronology, unit).roundFloor(epochMillis);
++
          // smallest unit of truncation is "millisecond", so the fraction is always 0
          return LongTimestampWithTimeZone.fromEpochMillisAndFraction(epochMillis, 0, timestamp.getTimeZoneKey());
      }
-+
-+    private static long truncateEpochMillis(DateTimeZone zone, Slice unit, long epochMillis)
-+    {
-+        DateTimeField field = getTimestampField(ISOChronology.getInstanceUTC(), unit);
-+        long truncatedLocalMillis = field.roundFloor(zone.convertUTCToLocal(epochMillis));
-+        if (field.getDurationField().getUnitMillis() < MILLISECONDS_PER_DAY) {
-+            // A repeated wall-clock hour is two distinct hours, so prefer the instant with the input's offset
-+            return zone.convertLocalToUTC(truncatedLocalMillis, false, epochMillis);
-+        }
-+        // A day whose start was observed twice starts at the first occurrence
-+        return zone.convertLocalToUTC(truncatedLocalMillis, false);
-+    }
+-
+-    private static long truncateEpochMillis(DateTimeZone zone, Slice unit, long epochMillis)
+-    {
+-        DateTimeField field = getTimestampField(ISOChronology.getInstanceUTC(), unit);
+-        long truncatedLocalMillis = field.roundFloor(zone.convertUTCToLocal(epochMillis));
+-        if (field.getDurationField().getUnitMillis() < MILLISECONDS_PER_DAY) {
+-            // A repeated wall-clock hour is two distinct hours, so prefer the instant with the input's offset
+-            return zone.convertLocalToUTC(truncatedLocalMillis, false, epochMillis);
+-        }
+-        // A day whose start was observed twice starts at the first occurrence
+-        return zone.convertLocalToUTC(truncatedLocalMillis, false);
+-    }
  }
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/timestamptz/TestDateTrunc.java` (modified, +43/-0)
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/timestamptz/TestDateTrunc.java` (modified, +11/-8)
 ```diff
-@@ -204,4 +204,47 @@ public void testDateTruncMilliSecond()
-         assertThat(assertions.expression("date_trunc('millisecond', TIMESTAMP '2020-05-10 12:34:56.12345678901 Asia/Kathmandu')")).matches("TIMESTAMP '2020-05-10 12:34:56.12300000000 Asia/Kathmandu'");
-         assertThat(assertions.expression("date_trunc('millisecond', TIMESTAMP '2020-05-10 12:34:56.123456789012 Asia/Kathmandu')")).matches("TIMESTAMP '2020-05-10 12:34:56.123000000000 Asia/Kathmandu'");
+@@ -208,10 +208,11 @@ public void testDateTruncMilliSecond()
+     @Test
+     public void testDateTruncAmbiguousMidnight()
+     {
+-        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 10:00 America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00 UTC' AT TIME ZONE 'America/Havana'");
+-        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 10:00:00.123456 America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00:00.000000 UTC' AT TIME ZONE 'America/Havana'");
+-        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 05:30 UTC' AT TIME ZONE 'America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00 UTC' AT TIME ZONE 'America/Havana'");
+-        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 05:30:00.123456 UTC' AT TIME ZONE 'America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00:00.000000 UTC' AT TIME ZONE 'America/Havana'");
++        // TODO https://github.com/trinodb/trino/issues/32621 should be the first midnight: TIMESTAMP '2025-11-02 04:00 UTC' AT TIME ZONE 'America/Havana'
++        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 10:00 America/Havana')")).matches("TIMESTAMP '2025-11-02 05:00 UTC' AT TIME ZONE 'America/Havana'");
++        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 10:00:00.123456 America/Havana')")).matches("TIMESTAMP '2025-11-02 05:00:00.000000 UTC' AT TIME ZONE 'America/Havana'");
++        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 05:30 UTC' AT TIME ZONE 'America/Havana')")).matches("TIMESTAMP '2025-11-02 05:00 UTC' AT TIME ZONE 'America/Havana'");
++        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 05:30:00.123456 UTC' AT TIME ZONE 'America/Havana')")).matches("TIMESTAMP '2025-11-02 05:00:00.000000 UTC' AT TIME ZONE 'America/Havana'");
      }
-+
-+    @Test
-+    public void testDateTruncAmbiguousMidnight()
-+    {
-+        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 10:00 America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00 UTC' AT TIME ZONE 'America/Havana'");
-+        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 10:00:00.123456 America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00:00.000000 UTC' AT TIME ZONE 'America/Havana'");
-+        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 05:30 UTC' AT TIME ZONE 'America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00 UTC' AT TIME ZONE 'America/Havana'");
-+        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 05:30:00.123456 UTC' AT TIME ZONE 'America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00:00.000000 UTC' AT TIME ZONE 'America/Havana'");
-+    }
-+
-+    @Test
-+    public void testDateTruncRepeatedHour()
-+    {
-+        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-11-02 05:30 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 05:00 UTC' AT TIME ZONE 'America/New_York'");
-+        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-11-02 06:30 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:00 UTC' AT TIME ZONE 'America/New_York'");
-+        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-11-02 06:30:15.123456 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:00:00.000000 UTC' AT TIME ZONE 'America/New_York'");
-+        assertThat(assertions.expression("date_trunc('minute', TIMESTAMP '2025-11-02 06:30:15 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:30:00 UTC' AT TIME ZONE 'America/New_York'");
-+        assertThat(assertions.expression("date_trunc('minute', TIMESTAMP '2025-11-02 06:30:15.123456 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:30:00.000000 UTC' AT TIME ZONE 'America/New_York'");
-+        assertThat(assertions.expression("date_trunc('second', TIMESTAMP '2025-11-02 06:30:15.123 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:30:15.000 UTC' AT TIME ZONE 'America/New_York'");
-+        assertThat(assertions.expression("date_trunc('second', TIMESTAMP '2025-11-02 06:30:15.123456 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:30:15.000000 UTC' AT TIME ZONE 'America/New_York'");
-+        assertThat(assertions.expression("date_trunc('millisecond', TIMESTAMP '2025-11-02 06:30:15.123456 UTC' AT TIME ZONE 'America/New_York')")).matches("TIMESTAMP '2025-11-02 06:30:15.123000 UTC' AT TIME ZONE 'America/New_York'");
-+
-+        assertThat(assertions.expression("date_trunc('millisecond', ts) = ts")
-+                .binding("ts", "TIMESTAMP '2025-11-02 06:30:15.123000 UTC' AT TIME ZONE 'America/New_York'"))
-+                .matches("true");
-+    }
-+
-+    @Test
-+    public void testDateTruncHourAcrossHalfHourOffsetChange()
-+    {
-+        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-04-05 15:15 UTC' AT TIME ZONE 'Australia/Lord_Howe')")).matches("TIMESTAMP '2025-04-05 14:00 UTC' AT TIME ZONE 'Australia/Lord_Howe'");
-+        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-04-05 15:15:00.123456 UTC' AT TIME ZONE 'Australia/Lord_Howe')")).matches("TIMESTAMP '2025-04-05 14:00:00.000000 UTC' AT TIME ZONE 'Australia/Lord_Howe'");
-+
-+        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-10-05 02:45 Australia/Lord_Howe')")).matches("TIMESTAMP '2025-10-05 02:30 Australia/Lord_Howe'");
-+        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-10-05 02:45:00.123456 Australia/Lord_Howe')")).matches("TIMESTAMP '2025-10-05 02:30:00.000000 Australia/Lord_Howe'");
-+    }
-+
-+    @Test
-+    public void testDateTruncSkippedMidnight()
-+    {
-+        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-03-09 10:00 America/Havana')")).matches("TIMESTAMP '2025-03-09 01:00 America/Havana'");
-+        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-03-09 10:00:00.123456 America/Havana')")).matches("TIMESTAMP '2025-03-09 01:00:00.000000 America/Havana'");
-+    }
- }
+ 
+     @Test
+@@ -234,11 +235,13 @@ public void testDateTruncRepeatedHour()
+     @Test
+     public void testDateTruncHourAcrossHalfHourOffsetChange()
+     {
+-        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-04-05 15:15 UTC' AT TIME ZONE 'Australia/Lord_Howe')")).matches("TIMESTAMP '2025-04-05 14:00 UTC' AT TIME ZONE 'Australia/Lord_Howe'");
+-        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-04-05 15:15:00.123456 UTC' AT TIME ZONE 'Australia/Lord_Howe')")).matches("TIMESTAMP '2025-04-05 14:00:00.000000 UTC' AT TIME ZONE 'Australia/Lord_Howe'");
++        // TODO https://github.com/trinodb/trino/issues/32621 should be a whole hour: TIMESTAMP '2025-04-05 14:00 UTC' AT TIME ZONE 'Australia/Lord_Howe'
++        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-04-05 15:15 UTC' AT TIME ZONE 'Australia/Lord_Howe')")).matches("TIMESTAMP '2025-04-05 14:30 UTC' AT TIME ZONE 'Australia/Lord_Howe'");
++        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-04-05 15:15:00.123456 UTC' AT TIME ZONE 'Australia/Lord_Howe')")).matches("TIMESTAMP '2025-04-05 14:30:00.000000 UTC' AT TIME ZONE 'Australia/Lord_Howe'");
+ 
+-        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-10-05 02:45 Australia/Lord_Howe')")).matches("TIMESTAMP '2025-10-05 02:30 Australia/Lord_Howe'");
+-        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-10-05 02:45:00.123456 Australia/Lord_Howe')")).matches("TIMESTAMP '2025-10-05 02:30:00.000000 Australia/Lord_Howe'");
++        // TODO https://github.com/trinodb/trino/issues/32621 should be TIMESTAMP '2025-10-05 02:30 Australia/Lord_Howe'
++        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-10-05 02:45 Australia/Lord_Howe')")).matches("TIMESTAMP '2025-10-05 01:30 Australia/Lord_Howe'");
++        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-10-05 02:45:00.123456 Australia/Lord_Howe')")).matches("TIMESTAMP '2025-10-05 01:30:00.000000 Australia/Lord_Howe'");
+     }
+ 
+     @Test
 ```
 
 ---
 
-### Incident Patch 3: `72a424f7` (2026-11-05)
-**Commit Message**: Fix IN self-match for NaN values
+### Incident Patch 3: `8ddf1dc2` (2026-12-04)
+**Commit Message**: Handle nulls exceeding row count in stats merge
 
-**File**: `core/trino-main/src/main/java/io/trino/sql/ir/optimizer/rule/RemoveRedundantInItems.java` (modified, +2/-1)
+**File**: `lib/trino-metastore/src/main/java/io/trino/metastore/StatisticsUpdateMode.java` (modified, +3/-3)
 ```diff
-@@ -36,6 +36,7 @@
+@@ -152,7 +152,7 @@ private static boolean isAllNull(PartitionStatistics stats, HiveColumnStatistics
+         if (stats.basicStatistics().getRowCount().isEmpty() || columnStats.getNullsCount().isEmpty()) {
+             return false;
+         }
+-        return stats.basicStatistics().getRowCount().orElseThrow() == columnStats.getNullsCount().orElseThrow();
++        return stats.basicStatistics().getRowCount().orElseThrow() <= columnStats.getNullsCount().orElseThrow();
+     }
  
- import static io.trino.SystemSessionProperties.getCharVarcharCoercion;
- import static io.trino.spi.function.OperatorType.INDETERMINATE;
-+import static io.trino.spi.type.TypeUtils.containsTypeWithNaN;
- import static io.trino.sql.ir.Booleans.NULL_BOOLEAN;
- import static io.trino.sql.ir.Booleans.TRUE;
- import static io.trino.sql.ir.IrExpressions.comparison;
-@@ -82,7 +83,7 @@ public Optional<Expression> apply(Expression expression, Session session, Symbol
-                 }
+     private static OptionalDouble mergeAverageColumnLength(String column, PartitionStatistics first, PartitionStatistics second)
+@@ -168,10 +168,10 @@ private static OptionalDouble mergeAverageColumnLength(String column, PartitionS
+         HiveColumnStatistics secondColumn = second.columnStatistics().get(column);
  
-                 if (isDeterministic(item)) {
--                    exactMatchFound = exactMatchFound || value.equals(item);
-+                    exactMatchFound = exactMatchFound || (value.equals(item) && !containsTypeWithNaN(value.type()));
-                     seen.add(item);
-                 }
-             }
+         // if one column is entirely null, return the average column length of the other column
+-        if (firstRowCount == firstColumn.getNullsCount().orElse(0)) {
++        if (firstRowCount <= firstColumn.getNullsCount().orElse(0)) {
+             return secondColumn.getAverageColumnLength();
+         }
+-        if (secondRowCount == secondColumn.getNullsCount().orElse(0)) {
++        if (secondRowCount <= secondColumn.getNullsCount().orElse(0)) {
+             return firstColumn.getAverageColumnLength();
+         }
+ 
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/sql/ir/optimizer/TestRemoveRedundantInItems.java` (modified, +19/-0)
+**File**: `plugin/trino-hive/src/main/java/io/trino/plugin/hive/metastore/glue/GlueConverter.java` (modified, +7/-1)
 ```diff
-@@ -17,6 +17,7 @@
- import com.google.common.collect.ImmutableMap;
- import io.trino.metadata.ResolvedFunction;
- import io.trino.metadata.TestingFunctionResolution;
-+import io.trino.spi.type.RowType;
- import io.trino.sql.analyzer.TypeDescriptorProvider;
- import io.trino.sql.ir.Call;
- import io.trino.sql.ir.Cast;
-@@ -31,6 +32,7 @@
+@@ -583,7 +583,7 @@ private static Optional<ColumnStatisticsData> toGlueColumnStatisticsData(HiveCol
+         return Optional.empty();
+     }
  
- import static io.trino.spi.function.OperatorType.INDETERMINATE;
- import static io.trino.spi.type.BigintType.BIGINT;
-+import static io.trino.spi.type.DoubleType.DOUBLE;
- import static io.trino.spi.type.TinyintType.TINYINT;
- import static io.trino.spi.type.VarcharType.VARCHAR;
- import static io.trino.sql.ir.Booleans.NULL_BOOLEAN;
-@@ -100,6 +102,23 @@ void test()
-                                         new Reference(BIGINT, "x"),
-                                         new Cast(new Reference(VARCHAR, "y"), BIGINT)))));
+-    // Glue will accept null as min/max values, but return 0 when reading
++    // Glue will accept null as min/max values or invalid average lengths, but return 0 when reading
+     // to avoid incorrect statistics we skip writes for columns that have min/max null
+     // this can be removed once Glue fixes this behavior
+     private static boolean isGlueWritable(HiveColumnStatistics columnStatistics)
+@@ -604,6 +604,12 @@ private static boolean isGlueWritable(HiveColumnStatistics columnStatistics)
+             IntegerStatistics integerStatistics = columnStatistics.getIntegerStatistics().get();
+             return integerStatistics.getMin().isPresent() && integerStatistics.getMax().isPresent();
+         }
++        if (columnStatistics.getAverageColumnLength().isPresent()) {
++            double averageLength = columnStatistics.getAverageColumnLength().orElseThrow();
++            return Double.isFinite(averageLength)
++                    && averageLength >= 0
++                    && (columnStatistics.getMaxValueSizeInBytes().isEmpty() || averageLength <= columnStatistics.getMaxValueSizeInBytes().orElseThrow());
++        }
+         return true;
+     }
  
-+        assertThat(optimize(
-+                new In(new Reference(DOUBLE, "x"),
-+                        ImmutableList.of(
-+                                new Reference(DOUBLE, "x"),
-+                                new Reference(DOUBLE, "y")))))
-+                .describedAs("exact match, NaN is not equal to itself")
-+                .isEqualTo(Optional.empty());
-+
-+        RowType rowType = RowType.anonymous(ImmutableList.of(DOUBLE));
-+        assertThat(optimize(
-+                new In(new Reference(rowType, "x"),
-+                        ImmutableList.of(
-+                                new Reference(rowType, "x"),
-+                                new Reference(rowType, "y")))))
-+                .describedAs("exact match, row containing NaN is not equal to itself")
-+                .isEqualTo(Optional.empty());
-+
-         assertThat(optimize(
-                 new In(new Reference(TINYINT, "x"),
-                         ImmutableList.of(
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestExpressions.java` (modified, +15/-0)
+**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/metastore/TestStatisticsUpdateMode.java` (modified, +30/-0)
 ```diff
-@@ -132,6 +132,21 @@ FROM UNNEST(ARRAY[NULL, BIGINT '0', BIGINT '5']) t(x)
-                         """);
+@@ -268,6 +268,36 @@ void testMergeStringColumnStatistics()
+         assertThat(MERGE_INCREMENTAL.updatePartitionStatistics(firstStats, secondStats).columnStatistics().get("column_name").getAverageColumnLength()).hasValue(3.0);
      }
  
 +    @Test
-+    public void testInSelfMatchWithNaN()
++    void testMergeNullsCountExceedingRowCount()
 +    {
-+        assertThat(assertions.query(
-+                """
-+                SELECT x IN (x, y), a IN (a, b)
-+                FROM UNNEST(
-+                    ARRAY[1e0, nan()],
-+                    ARRAY[2e0, 2e0],
-+                    ARRAY[ARRAY[1e0], ARRAY[nan()]],
-+                    ARRAY[ARRAY[2e0], ARRAY[2e0]]) t(x, y, a, b)
-+                """))
-+                .matches("VALUES (true, true), (false, false)");
++        PartitionStatistics existingStats = new PartitionStatistics(
++                new HiveBasicStatistics(1, 161, 0, 0),
++                ImmutableMap.of("column_name", HiveColumnStatistics.builder()
++                        .setMaxValueSizeInBytes(0)
++                        .setAverageColumnLength(0.0)
++                        .setNullsCount(162)
++                        .setDistinctValuesWithNullCount(1)
++                        .build()));
++        PartitionStatistics insertStats = new PartitionStatistics(
++                new HiveBasicStatistics(1, 1, 0, 0),
++                ImmutableMap.of("column_name", HiveColumnStatistics.builder()
++                        .setMaxValueSizeInBytes(2160)
++                        .setAverageColumnLength(2160.0)
++                        .setNullsCount(0)
++                        .setDistinctValuesWithNullCount(1)
++                        .build()));
++
++        HiveColumnStatistics expected = HiveColumnStatistics.builder()
++                .setMaxValueSizeInBytes(2160)
++                .setAverageColumnLength(2160.0)
++                .setNullsCount(162)
++                .setDistinctValuesWithNullCount(2)
++                .build();
++        assertThat(MERGE_INCREMENTAL.updatePartitionStatistics(existingStats, insertStats).columnStatistics().get("column_name")).isEqualTo(expected);
++        assertThat(MERGE_INCREMENTAL.updatePartitionStatistics(insertStats, existingStats).columnStatistics().get("column_name")).isEqualTo(expected);
 +    }
 +
      @Test
-     public void testInShortCircuit()
+     void testMergeGenericColumnStatistics()
+     {
+```
+
+**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/metastore/glue/TestGlueConverter.java` (modified, +26/-0)
+```diff
+@@ -19,6 +19,7 @@
+ import io.trino.metastore.Column;
+ import io.trino.metastore.Database;
+ import io.trino.metastore.HiveBucketProperty;
++import io.trino.metastore.HiveColumnStatistics;
+ import io.trino.metastore.Partition;
+ import io.trino.metastore.Storage;
+ import io.trino.metastore.StorageFormat;
+@@ -28,6 +29,7 @@
+ import io.trino.spi.function.LanguageFunction;
+ import io.trino.spi.security.PrincipalType;
+ import org.junit.jupiter.api.Test;
++import software.amazon.awssdk.services.glue.model.ColumnStatistics;
+ import software.amazon.awssdk.services.glue.model.DatabaseInput;
+ import software.amazon.awssdk.services.glue.model.PartitionInput;
+ import software.amazon.awssdk.services.glue.model.SerDeInfo;
+@@ -54,6 +56,8 @@
+ import static io.trino.plugin.hive.util.HiveUtil.ICEBERG_TABLE_TYPE_NAME;
+ import static io.trino.plugin.hive.util.HiveUtil.ICEBERG_TABLE_TYPE_VALUE;
+ import static io.trino.plugin.hive.util.HiveUtil.SPARK_TABLE_PROVIDER_KEY;
++import static java.lang.Double.NaN;
++import static java.lang.Double.POSITIVE_INFINITY;
+ import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+@@ -439,6 +443,28 @@ void testIcebergTableNullStorageDescriptor()
+         assertThat(trinoTable.getDataColumns()).hasSize(1);
+     }
+ 
++    @Test
++    void testColumnStatisticsSkipInvalidAverageLength()
++    {
++        assertThat(toGlueStringColumnStatistics(100, 10.0)).hasSize(1);
++        assertThat(toGlueStringColumnStatistics(100, 100.0)).hasSize(1);
++        assertThat(toGlueStringColumnStatistics(100, 101.0)).isEmpty();
++        assertThat(toGlueStringColumnStatistics(100, -1.0)).isEmpty();
++        assertThat(toGlueStringColumnStatistics(100, POSITIVE_INFINITY)).isEmpty();
++        assertThat(toGlueStringColumnStatistics(100, NaN)).isEmpty();
++    }
++
++    private static List<ColumnStatistics> toGlueStringColumnStatistics(long maxValueSizeInBytes, double averageColumnLength)
++    {
++        return GlueConverter.toGlueColumnStatistics(ImmutableMap.of(
++                new Column("column_name", HIVE_STRING, Optional.empty(), ImmutableMap.of()), HiveColumnStatistics.builder()
++                        .setMaxValueSizeInBytes(maxValueSizeInBytes)
++                        .setAverageColumnLength(averageColumnLength)
++                        .setNullsCount(0)
++                        .setDistinctValuesWithNullCount(1)
++                        .build()));
++    }
++
+     @Test
+     void testIcebergTableNonNullStorageDescriptor()
      {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32604** (2026-12-07): Update ClickHouse driver to 0.11.3 (@krvikash)
-- **PR #32602** (2026-12-07): Compare event CPU time as java.time Duration (@andrewdibiasio6)
-- **PR #32601** (2026-12-07): Fix date_trunc around time zone offset changes (@findepi)
-- **PR #32596** (2026-12-07): Print custom pattern diagnostics as literal text (@kasiafi)
-- **PR #32594** (2026-12-07): Bump software.amazon.awssdk:bom from 2.59.11 to 2.59.12 (@dependabot[bot])
-- **PR #32592** (closed): Bump dep.airlift.version from 463 to 464 (@dependabot[bot])
+- **PR #32620** (2026-12-08): Revert "Fix date_trunc around time zone offset changes" (@findepi)
+- **PR #32613** (closed): Add oci filesystem (@prajithp13)
+- **PR #32611** (closed): Fix date_trunc near offset changes and range minimum (@findepi)
+- **PR #32607** (2026-12-08): Bump software.amazon.awssdk:bom from 2.59.12 to 2.59.14 (@dependabot[bot])
+- **PR #32606** (2026-12-08): Keep FixedString padding in forced varchar mapping in ClickHouse (@krvikash)
+- **PR #32605** (2026-12-08): Fix byte accounting in VariableWidthBlockBuilder (@wendigo)
 
 ---
 
@@ -2251,65 +2254,32 @@ the first occurrence.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flaky Cassandra TLS default trust anchor tests
+## X. byte accounting in VariableWidthBlockBuilder
 
 **RULE**:
-When implementing operations in `plugin/trino-cassandra/src/test/java/io/trino/plugin/cassandra/tls/TestCassandraTls.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-spi/src/main/java/io/trino/spi/block/VariableWidthBlockBuilder.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ed38910`: flaky Cassandra TLS default trust anchor tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `00dfd9da`: byte accounting in VariableWidthBlockBuilder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-cassandra/src/test/java/io/trino/plugin/cassandra/tls/TestCassandraTls.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-spi/src/main/java/io/trino/spi/block/VariableWidthBlockBuilder.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import javax.net.ssl.TrustManagerFactory;
-import javax.net.ssl.X509TrustManager;
-
-import java.security.GeneralSecurityException;
-import java.security.cert.X509Certificate;
-import java.util.stream.Stream;
-import static io.airlift.testing.Closeables.closeAllSuppress;
-        private final X509Certificate certificateAuthority;
-                certificateAuthority = (X509Certificate) CertificateFactory.getInstance("X.509").generateCertificate(input);
-            KeyStore keyStore = KeyStore.getInstance("PKCS12");
-            keyStore.load(null, null);
-            keyStore.setCertificateEntry("ca", certificateAuthority);
-            try {
-                awaitDefaultTrustAnchors(true);
-            }
-            catch (Throwable e) {
-                // close() is not called for a resource whose constructor failed
-                restoreProperties();
-                closeAllSuppress(e, () -> Files.delete(trustStore));
-                throw e;
-            }
-                throws Exception
-        {
-            try {
-                restoreProperties();
-                awaitDefaultTrustAnchors(false);
-            }
-            finally {
-                Files.delete(trustStore);
-           
+            blockBuilderStatus.addBytes(length * SIZE_IN_BYTES_PER_POSITION + totalSize);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import java.io.IOException;
-            KeyStore keyStore = KeyStore.getInstance("PKCS12");
-            keyStore.load(null, null);
-                keyStore.setCertificateEntry("ca", CertificateFactory.getInstance("X.509").generateCertificate(input));
-                throws IOException
-            Files.delete(trustStore);
+            blockBuilderStatus.addBytes(length * SIZE_IN_BYTES_PER_POSITION);
+            totalSize += sourceLength;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ed38910` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `00dfd9da` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

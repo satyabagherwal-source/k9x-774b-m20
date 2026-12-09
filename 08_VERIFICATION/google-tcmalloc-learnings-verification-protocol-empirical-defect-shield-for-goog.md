@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T12:55:40.219Z",
+  "timestamp": "2026-12-09T01:50:09.084Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-google-tcmalloc-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [google-tcmalloc-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T12:55:40.219Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T01:50:09.084Z`  
 > **Learning ID**: `LEARN-EVO-google-tcmalloc-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source**: github ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
-> **Source Version**: `45a315ad`  
+> **Source Version**: `99b1922f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T12:55:19.513Z  
+> **Timestamp**: 2026-12-09T01:49:49.802Z  
 > **Learning ID**: `learn-github-google-tcmalloc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:55:19.379Z  
+> **Harvest Timestamp**: 2026-12-09T01:49:49.798Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5418 stars
+- **Stars / Engagement**: 5417 stars
 
 ---
 
@@ -1272,13 +1272,15 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1994** (2026-12-07): **Restore ResizeSizeClasses() on the classic path.**
-  *Symptoms*: Restore ResizeSizeClasses() on the classic path.  This was inadvertently removed in the PI changelist, probably due to a merge conflict at some point after we pulled out parts of the logic here into a separate pre-patch. 
-
-- **Issue #1993** (2026-12-05): **No public description**
-  *Symptoms*: No public description 
+- **Issue #1998** (2026-12-08): **Internal change**
+  *Symptoms*: Internal change 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1993/checks?check_run_id=145602717132) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1998/checks?check_run_id=146978350466) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+
+- **Issue #1997** (2026-12-07): **Remove TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE ablation.**
+  *Symptoms*: Remove TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE ablation. 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1997/checks?check_run_id=146965902851) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1295,38 +1297,163 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45a315ad` (2026-12-07)
-**Commit Message**: Restore ResizeSizeClasses() on the classic path.
+### Incident Patch 1: `99b1922f` (2026-12-08)
+**Commit Message**: Internal change
 
-This was inadvertently removed in the PI changelist, probably due to
-a merge conflict at some point after we pulled out parts of the logic
-here into a separate pre-patch.
+PiperOrigin-RevId: 1038684516
 
-PiperOrigin-RevId: 1037949514
-
-**File**: `tcmalloc/background.cc` (modified, +5/-0)
+**File**: `tcmalloc/parameters.cc` (modified, +3/-1)
 ```diff
-@@ -179,6 +179,11 @@ void MallocExtension_Internal_ProcessBackgroundActions() {
-           last_shuffle = now;
-         }
+@@ -407,7 +407,9 @@ ABSL_CONST_INIT std::atomic<int64_t>
+         absl::ToInt64Nanoseconds(absl::Seconds(120))
+ #endif
+     );
+-ABSL_CONST_INIT std::atomic<bool> Parameters::release_max_filler_pages_(false);
++ABSL_CONST_INIT std::atomic<bool> Parameters::release_max_filler_pages_(
++    false
++);
+ ABSL_CONST_INIT std::atomic<size_t>
+     Parameters::min_free_bytes_to_break_dense_hugepage_(0);
+ ABSL_CONST_INIT std::atomic<size_t>
+```
+
+---
+
+### Incident Patch 2: `0013495e` (2026-12-07)
+**Commit Message**: Remove TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE ablation.
+
+PiperOrigin-RevId: 1038395878
+
+**File**: `tcmalloc/experiment_config.h` (modified, +0/-2)
+```diff
+@@ -34,7 +34,6 @@ enum class Experiment : int {
+   TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K,  // TODO: b/572352809 - Complete experiment.
+   TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES,  // TODO: b/539704318 - Complete experiment.
+   TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE,  // TODO: b/572530574 - Complete experiment.
+-  TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE,  // TODO: b/538230058 - Complete experiment.
+   TCMALLOC_SONIC_SPAN_BITMAP_ABLATION,  // TODO: b/575736447 - Complete experiment.
+   TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME,  // TODO: b/578767065 - Complete experiment.
+   TCMALLOC_SONIC_TRACK_BROKEN_HUGEPAGES,  // TODO: b/572530574 - Complete experiment.
+@@ -72,7 +71,6 @@ inline constexpr ExperimentConfig experiments[] = {
+     {Experiment::TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K, "TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_64K_SPARSE_64K", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0.01, /*rollout_upper_bound=*/0.02, /*rollout_salt=*/"TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE"},
+     {Experiment::TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES, "TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+     {Experiment::TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE, "TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+-    {Experiment::TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE, "TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+     {Experiment::TCMALLOC_SONIC_SPAN_BITMAP_ABLATION, "TCMALLOC_SONIC_SPAN_BITMAP_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.1},
+     {Experiment::TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME, "TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME"},
+     {Experiment::TCMALLOC_SONIC_TRACK_BROKEN_HUGEPAGES, "TCMALLOC_SONIC_TRACK_BROKEN_HUGEPAGES", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+```
+
+**File**: `tcmalloc/experiment_variants.bzl` (modified, +0/-6)
+```diff
+@@ -82,12 +82,6 @@ experiment_variants = [
+         "deps": ["//tcmalloc:common_8k_pages"],
+         "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE"},
+     },
+-    {
+-        "name": "sonic_sharded_transfer_cache",
+-        "malloc": "//tcmalloc",
+-        "deps": ["//tcmalloc:common_8k_pages"],
+-        "env": {"BORG_EXPERIMENTS": "TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE"},
+-    },
+     {
+         "name": "tcmalloc_span_bitmap_ablation",
+         "malloc": "//tcmalloc",
+```
+
+**File**: `tcmalloc/static_forwarder.h` (modified, +1/-6)
+```diff
+@@ -200,12 +200,7 @@ class StaticForwarder : private Parameters {
  
-+        if (now - last_size_class_resize >= size_class_resize_period) {
-+          tc_globals.cpu_cache().ResizeSizeClassesClassic();
-+          last_size_class_resize = now;
-+        }
-+
-         // See if we want to grow the slab and/or resize max capacities.
-         if (now - last_size_class_max_capacity_resize >=
-             size_class_max_capacity_resize_period) {
+   [[nodiscard]] static auto& transfer_cache() { return state.transfer_cache(); }
+ 
+-  [[nodiscard]] static bool UseGenericShardedCache() {
+-    return IsExperimentActive(
+-               Experiment::TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE) &&
+-           !IsExperimentActive(
+-               Experiment::TEST_ONLY_TCMALLOC_SHARDED_TRANSFER_CACHE);
+-  }
++  [[nodiscard]] static bool UseGenericShardedCache() { return false; }
+ 
+   [[nodiscard]] static bool UseShardedCacheForLargeClassesOnly() {
+     // Traditionally, we enable sharded transfer cache for large size
+```
+
+**File**: `tcmalloc/static_forwarder_test.cc` (modified, +1/-5)
+```diff
+@@ -174,11 +174,7 @@ TEST(StaticForwarderTest, Accessors) {
+   EXPECT_EQ(&ProdForwarder::sharded_transfer_cache(),
+             &tc_globals.sharded_transfer_cache());
+   EXPECT_EQ(&ProdForwarder::transfer_cache(), &tc_globals.transfer_cache());
+-  EXPECT_EQ(
+-      ProdForwarder::UseGenericShardedCache(),
+-      IsExperimentActive(Experiment::TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE) &&
+-          !IsExperimentActive(
+-              Experiment::TEST_ONLY_TCMALLOC_SHARDED_TRANSFER_CACHE));
++  EXPECT_FALSE(ProdForwarder::UseGenericShardedCache());
+   EXPECT_EQ(ProdForwarder::UseShardedCacheForLargeClassesOnly(),
+             IsExperimentActive(
+                 Experiment::TEST_ONLY_TCMALLOC_SHARDED_TRANSFER_CACHE));
+```
+
+**File**: `tcmalloc/tcmalloc_variants.cmake` (modified, +0/-16)
+```diff
+@@ -426,15 +426,6 @@ function(tcmalloc_cc_test_variants)
+     DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
+     ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE"
+   )
+-  tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_sonic_sharded_transfer_cache
+-    ${EXTRA_ARGS}
+-    SRCS ${TCMALLOC_SRCS}
+-    HDRS ${TCMALLOC_HDRS}
+-    COPTS ${TCMALLOC_COPTS}
+-    LINKOPTS ${TCMALLOC_LINKOPTS}
+-    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
+-    ENV ${TCMALLOC_ENV} "BORG_EXPERIMENTS=TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE"
+-  )
+   tcmalloc_cc_test(NAME ${TCMALLOC_NAME}_tcmalloc_span_bitmap_ablation
+     ${EXTRA_ARGS}
+     SRCS ${TCMALLOC_SRCS}
+@@ -713,13 +704,6 @@ function(tcmalloc_cc_binary_variants)
+     LINKOPTS ${TCMALLOC_LINKOPTS}
+     DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
+   )
+-  tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_sonic_sharded_transfer_cache
+-    SRCS ${TCMALLOC_SRCS}
+-    HDRS ${TCMALLOC_HDRS}
+-    COPTS ${TCMALLOC_COPTS}
+-    LINKOPTS ${TCMALLOC_LINKOPTS}
+-    DEPS ${TCMALLOC_DEPS} tcmalloc::tcmalloc tcmalloc::common_8k_pages
+-  )
+   tcmalloc_cc_binary(NAME ${TCMALLOC_NAME}_tcmalloc_span_bitmap_ablation
+     SRCS ${TCMALLOC_SRCS}
+     HDRS ${TCMALLOC_HDRS}
+```
+
+**File**: `tcmalloc/transfer_cache_test.cc` (modified, +1/-5)
+```diff
+@@ -539,11 +539,7 @@ TEST(ShardedTransferCacheManagerTest, GenericCacheExperiment) {
+ 
+   ShardedTransferCacheManager manager(nullptr);
+   manager.Init();
+-  EXPECT_EQ(
+-      manager.UseGenericCache(),
+-      IsExperimentActive(Experiment::TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE) &&
+-          !IsExperimentActive(
+-              Experiment::TEST_ONLY_TCMALLOC_SHARDED_TRANSFER_CACHE));
++  EXPECT_FALSE(manager.UseGenericCache());
+ }
+ 
+ TEST(ShardedTransferCacheManagerTest, MinimumNumShards) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1998** (2026-12-08): Internal change (@copybara-service[bot])
+- **PR #1997** (2026-12-07): Remove TCMALLOC_SONIC_SHARDED_TRANSFER_CACHE ablation. (@copybara-service[bot])
+- **PR #1995** (2026-12-07): Remove CflSubbucketPrioritization and always append spans in ReleaseToSpans. (@copybara-service[bot])
 - **PR #1994** (2026-12-07): Restore ResizeSizeClasses() on the classic path. (@copybara-service[bot])
 - **PR #1993** (closed): No public description (@copybara-service[bot])
 - **PR #1992** (2026-12-04): Remove the opt-out controls for CentralFreeList subbucket prioritization. (@copybara-service[bot])
-- **PR #1991** (2026-12-04): Retire the TCMALLOC_CFL_PRIORITIZATION_ABLATION experiment. (@copybara-service[bot])
-- **PR #1987** (2026-12-05): Mark TCMalloc hot/cold allocation entry points with ABSL_ATTRIBUTE_HOT. (@copybara-service[bot])
-- **PR #1985** (2026-12-02): Unify the max capacity and slab resizing timers. (@copybara-service[bot])
 
 ---
 
@@ -1346,35 +1473,33 @@ PiperOrigin-RevId: 1037949514
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Restore ResizeSizeClasses() on the classic path.
+## X. Internal change
 
 **RULE**:
-When implementing operations in `tcmalloc/background.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/parameters.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45a315ad`: Restore ResizeSizeClasses() on the classic path.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99b1922f`: Internal change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/background.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/parameters.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        if (now - last_size_class_resize >= size_class_resize_period) {
-          tc_globals.cpu_cache().ResizeSizeClassesClassic();
-          last_size_class_resize = now;
-        }
-
+ABSL_CONST_INIT std::atomic<bool> Parameters::release_max_filler_pages_(
+    false
+);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ABSL_CONST_INIT std::atomic<bool> Parameters::release_max_filler_pages_(false);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45a315ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99b1922f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T01:29:42.048Z",
+  "updated_at": "2026-12-09T01:50:40.294Z",
   "stats": {
-    "total_discovered": 16068,
-    "approved_pending_harvest": 15267,
+    "total_discovered": 16072,
+    "approved_pending_harvest": 15271,
     "harvested_count": 0,
     "rejected_count": 801,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15277,
+      "COMMUNITY_AND_EXPERT": 15281,
       "OFFICIAL_DOCUMENTATION": 448,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -347919,6 +347919,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
         "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-D15AA6AB0463": {
+      "id": "SRC-D15AA6AB0463",
+      "url": "https://github.com/google/tcmalloc/pull/1998/checks?check_run_id=146978350466",
+      "title": "https://github.com/google/tcmalloc/pull/1998/checks?check_run_id=146978350466",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T01:50:08.722Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
+        "fileName": "google-tcmalloc-learnings.md"
+      }
+    },
+    "SRC-134286AADF46": {
+      "id": "SRC-134286AADF46",
+      "url": "https://github.com/google/tcmalloc/pull/1997/checks?check_run_id=146965902851",
+      "title": "https://github.com/google/tcmalloc/pull/1997/checks?check_run_id=146965902851",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T01:50:08.842Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
+        "fileName": "google-tcmalloc-learnings.md"
+      }
+    },
+    "SRC-5CC6CE52954D": {
+      "id": "SRC-5CC6CE52954D",
+      "url": "https://github.com/kgateway-dev/kgateway/pull/12803",
+      "title": "https://github.com/kgateway-dev/kgateway/pull/12803",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T01:50:40.136Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-780DBCF1CA56": {
+      "id": "SRC-780DBCF1CA56",
+      "url": "https://github.com/kgateway-dev/kgateway/pull/13869",
+      "title": "https://github.com/kgateway-dev/kgateway/pull/13869",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T01:50:40.294Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
       }
     }
   }

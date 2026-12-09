@@ -17354,3 +17354,8 @@ Every entry in this ledger must capture:
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `5e034c09` | Multi-dimensional audit evidence | 2026-12-09T01:40:05.245Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `234dd595` | Multi-dimensional audit evidence | 2026-12-09T01:40:12.084Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `3eea02b3` | Multi-dimensional audit evidence | 2026-12-09T01:40:17.045Z |
+| `learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf` | `https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | `hf-huihui-` | Multi-dimensional audit evidence | 2026-12-09T01:49:46.948Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `99b1922f` | Multi-dimensional audit evidence | 2026-12-09T01:49:51.188Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `bb9b486b` | Multi-dimensional audit evidence | 2026-12-09T01:49:57.347Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `8ddf1dc2` | Multi-dimensional audit evidence | 2026-12-09T01:50:04.703Z |
+| `learn-dom-d-20dce393` | `project://kgateway-dev-kgateway` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | 2026-12-09T01:50:39.894Z |

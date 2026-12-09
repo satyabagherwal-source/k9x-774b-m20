@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T01:40:17.055Z",
+  "last_updated": "2026-12-09T01:50:04.712Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4401,14 +4401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kgateway-dev-kgateway",
-      "content_hash": "db142a842a5e0fc3b7b25dba81967fc473a931c28794aa8bf4dad5f13df1eeb3",
-      "verified_at": "2026-12-08T02:01:58.815Z",
+      "content_hash": "cd6217065cd6aef4a29c4e3b427fa65d03cfca01e829416b7c97c1253d9f791f",
+      "verified_at": "2026-12-09T01:49:57.355Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T02:01:58.815Z"
+      "last_updated": "2026-12-09T01:49:57.355Z"
     },
     "freenet/freenet-core": {
       "repository": "freenet/freenet-core",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "237f20d9080d27c8d2e7829ae4b6acfb427251e10b7e8afb417327f034bf909f",
-      "verified_at": "2026-12-08T00:22:18.611Z",
+      "content_hash": "5c3edde0e89adc39b031a8fcb89205b92becb5fa9ebe88d4d16974a0f1decaf0",
+      "verified_at": "2026-12-09T01:50:04.711Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T00:22:18.611Z"
+      "last_updated": "2026-12-09T01:50:04.711Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -11571,14 +11571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-tcmalloc",
-      "content_hash": "4ea7f2490d37afb485f3408a7a371e81a642c91ba327f0f3de113a752cb0f86c",
-      "verified_at": "2026-12-07T12:55:20.955Z",
+      "content_hash": "f689b79480434d295b0676fdaab998ec4e8d2ab8cf70dcca215ab1f5b8097fc4",
+      "verified_at": "2026-12-09T01:49:51.203Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T12:55:20.955Z"
+      "last_updated": "2026-12-09T01:49:51.203Z"
     },
     "russhwolf/multiplatform-settings": {
       "repository": "russhwolf/multiplatform-settings",
@@ -18711,14 +18711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
-      "content_hash": "976940b6d5843e449447796e569e9846787ff21890c154c58407458cf390fe41",
-      "verified_at": "2026-12-04T09:39:55.269Z",
+      "content_hash": "f11975df582848ea12cb531e77d774389526f6ea03ed773ec3f84b541d446255",
+      "verified_at": "2026-12-09T01:49:46.957Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T09:39:55.269Z"
+      "last_updated": "2026-12-09T01:49:46.957Z"
     },
     "thinkingmachines/Inkling-2-Small": {
       "repository": "thinkingmachines/Inkling-2-Small",

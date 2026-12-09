@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T01:40:24.245Z",
-  "total_records": 3653,
+  "last_updated": "2026-12-09T01:50:40.891Z",
+  "total_records": 3654,
   "domains": {
     "A": {
       "total": 34,
@@ -103,7 +103,7 @@
       ]
     },
     "D": {
-      "total": 1279,
+      "total": 1280,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1383,7 +1383,8 @@
         "DOM-D-6D63C97B",
         "DOM-D-C920EAF6",
         "DOM-D-58DB82EE",
-        "DOM-D-C062E52C"
+        "DOM-D-C062E52C",
+        "DOM-D-20DCE393"
       ]
     },
     "E": {
@@ -17911,8 +17912,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "d468615e278576292a0dc00d7d7843077be64e67db2923c6e7ff0d873a853bec",
-      "created_at": "2026-12-08T00:22:19.181Z"
+      "content_hash": "715ee7360003134373585773ecc9770c445b0b77251779bdbf5d68afc7472b77",
+      "created_at": "2026-12-09T01:50:05.353Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -18832,8 +18833,8 @@
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "repository": "google/tcmalloc",
-      "content_hash": "4dea04313b35077f62b5027e3ee20718bec4c05f6d6b52b60e7a00ce91425bc1",
-      "created_at": "2026-12-07T12:55:21.512Z"
+      "content_hash": "b3c64b7d22ebae003cdfd826ba2ea67c7a2796495069fc4d9ea966375ba9e9e2",
+      "created_at": "2026-12-09T01:49:51.749Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants",
@@ -18850,8 +18851,8 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-learnings-technical-construction-intelligence-google-tcmalloc-le.md",
       "repository": "google-tcmalloc-learnings",
-      "content_hash": "b4c701d668d24cb0d6cc7894ac17e937f9026c32ca59e530d406770166bcb1e5",
-      "created_at": "2026-12-07T12:55:40.622Z"
+      "content_hash": "809671fa69c766081d1bdbd684981e4c2470452ba33ec6495c0ca58d4cdd2fd1",
+      "created_at": "2026-12-09T01:50:09.521Z"
     },
     "DOM-D-301C83AD": {
       "record_id": "DOM-D-301C83AD",
@@ -29981,8 +29982,8 @@
       "title": "Research & Knowledge Intelligence: huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-research-knowledge-intelligence.md",
       "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
-      "content_hash": "c1ae66b5d77cd3e9d18c790f15392bcbcb071082a7ebc9d98ed92e25a45b6956",
-      "created_at": "2026-11-29T16:26:51.087Z"
+      "content_hash": "8c5ecef7d4b845af660986a6cd6b93091e66a1f19d29177566ba04d96065c4b6",
+      "created_at": "2026-12-09T01:49:47.267Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
@@ -29990,8 +29991,8 @@
       "title": "Research & Knowledge Intelligence: hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-learnings-research-knowledge-in.md",
       "repository": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings",
-      "content_hash": "eb84219208f2b3383e36a2c46d3265c427084d7b6ac076deb0e9630bbae2c6fa",
-      "created_at": "2026-11-29T16:27:13.026Z"
+      "content_hash": "efb6cf4a30549c2a91cf000bf11e2b4d4ec2436747bba0d954cf17733ae48e30",
+      "created_at": "2026-12-09T01:50:10.322Z"
     },
     "domain_intelligence-research-knowledge-intelligence-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-",
@@ -38043,8 +38044,8 @@
       "title": "Technical Construction Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kgateway-dev-kgateway-technical-construction-intelligence-kgateway-dev-kgateway-.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "c2d5443977ec1e31e6258c93d7e09ac748396f6d9289be9538afe5ff185d0355",
-      "created_at": "2026-12-08T02:01:59.319Z"
+      "content_hash": "387368f0c06ac14924f62e9f13487c7511811a45e42b816287ba5aeafeb383f5",
+      "created_at": "2026-12-09T01:49:57.645Z"
     },
     "DOM-D-F66E1D4B": {
       "record_id": "DOM-D-F66E1D4B",
@@ -38103,8 +38104,8 @@
       "title": "Technical Construction Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kgateway-dev-kgateway-learnings-technical-construction-intelligence-kgateway-dev.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "bb2fb6116e824d1086b8a9cabea5eff3858b8d23b0edc4a27268005713a5cc88",
-      "created_at": "2026-12-08T02:02:07.274Z"
+      "content_hash": "70453bc3ee6069ab9e10f7f7b9fb89533b3464fd33d59fccd8cf06b708d132e0",
+      "created_at": "2026-12-09T01:50:40.891Z"
     },
     "domain_intelligence-architecture-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lancedb-lancedb-core-invariants",
@@ -63805,6 +63806,48 @@
       "repository": "oxc-project-oxc-learnings",
       "content_hash": "26b8d96b20866753f14b3d916dabbc93300a0234e02bf49a29772eb943a4b0de",
       "created_at": "2026-12-09T00:05:06.940Z"
+    },
+    "DOM-D-20DCE393": {
+      "record_id": "DOM-D-20DCE393",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): kgateway-dev/kgateway",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  \n> **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  \n> **Source Version**: `bb9b486b`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-",
+      "content_hash": "fa57cf6055d865e3488a7a96e6d82ed87b29fd5a4d51ed366e643a4679fab7ec",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  \n> **Source**: github ([https://github.com/kgat -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  \n> **Source**: github ([https://github.com/kgat",
+      "provenance": {
+        "source_uri": "project://kgateway-dev-kgateway/kgateway-dev-kgateway-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T01:50:10.579Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kgateway-dev-kgateway)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of kgateway-dev-kgateway"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T01:50:39.851Z"
     }
   }
 }
