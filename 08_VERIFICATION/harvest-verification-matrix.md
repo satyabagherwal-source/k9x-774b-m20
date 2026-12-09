@@ -17290,3 +17290,5 @@
 | `CYCLE-20261209-9A9E` | `2026-12-09T00:04:48.050Z` | `MiniMaxAI/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md` | Yes (`e612565b...`) |
 | `CYCLE-20261209-9CN8` | `2026-12-09T00:04:51.140Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md` | Yes (`a95ae2f5...`) |
 | `CYCLE-20261209-9KBF` | `2026-12-09T00:05:01.083Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13003` | Yes (`2e68cdcc...`) |
+| `CYCLE-20261209-MO49` | `2026-12-09T00:15:12.537Z` | `Comfy-Org/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-image-learnings.md` | Yes (`ac6cda6c...`) |
+| `CYCLE-20261209-MQFT` | `2026-12-09T00:15:15.545Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13004` | Yes (`66cde5c9...`) |

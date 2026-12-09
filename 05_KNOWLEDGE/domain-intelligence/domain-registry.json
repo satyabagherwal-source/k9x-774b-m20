@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T00:05:09.178Z",
+  "last_updated": "2026-12-09T00:15:28.266Z",
   "total_records": 3653,
   "domains": {
     "A": {
@@ -17998,8 +17998,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "9d3eaa7c56a6e06c5f8992ed01d328e94189f684bbf4c3a8be1956380a34cdea",
-      "created_at": "2026-12-07T10:34:21.680Z"
+      "content_hash": "c5be9efa28b24ac25a63fc684398d65ab79c52a65714931e4c541fd52c93c084",
+      "created_at": "2026-12-09T00:15:16.127Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -18007,8 +18007,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "e0b144ab488c8aaab3df5041f4926b9da718cde4b8dcf437b50a4d4613b4e559",
-      "created_at": "2026-12-07T10:34:37.470Z"
+      "content_hash": "3f2172479fd9b315959733d5f40b00b06f29f08ded88194f105b3492636a3f88",
+      "created_at": "2026-12-09T00:15:25.655Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",
@@ -19303,8 +19303,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "ad0e6f3e26cc5675a4a95ed13243fc62ed006ce390f5fa17359ce3e0fb54ec80",
-      "created_at": "2026-12-08T19:51:37.056Z"
+      "content_hash": "3c5eb5277bf8b7d9ccc05e3f3951c1531aa10779e4e91165dc0cd10fa3830903",
+      "created_at": "2026-12-09T00:15:28.266Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -23850,8 +23850,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3-Image Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-image-research-knowledge-intelligence-comfy-org-minimax-.md",
       "repository": "Comfy-Org/MiniMax-H3-Image",
-      "content_hash": "674497f830f4387473c3398af4813393a6a732cb5b4535c24861ff3b5b7c168c",
-      "created_at": "2026-12-04T07:17:42.761Z"
+      "content_hash": "c8cd9128ad4dcd537cf6037d8dc6e0f485d896b5b8e235bf6627095bbb4e2d86",
+      "created_at": "2026-12-09T00:15:12.832Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-image-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-image-learnings-core-inv",
@@ -23859,8 +23859,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-image-learnings-research-knowledge-intelligence-hf-comfy.md",
       "repository": "hf-comfy-org-minimax-h3-image-learnings",
-      "content_hash": "bbccbc795fb6ed90af940baf264114558b5811210be9997582048a4ee80d58bc",
-      "created_at": "2026-12-04T07:17:55.789Z"
+      "content_hash": "5f9f2a19679fc8c7dc90fc84e9b3394310cadd65647b210b1f67dc343357fc99",
+      "created_at": "2026-12-09T00:15:26.442Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-gemma-4-31b-it-ara-heretic-gguf-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-gemma-4-31b-it-ara-heretic-gguf-cor",

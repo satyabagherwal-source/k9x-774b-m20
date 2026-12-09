@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T00:05:09.480Z",
+  "last_updated": "2026-12-09T00:15:28.266Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32632,
+  "total_items": 32634,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -239866,8 +239866,8 @@
       "slug": "zed-industries-zed",
       "platform": "github",
       "source_url": "https://github.com/zed-industries/zed",
-      "source_version": "7b60a6b3",
-      "content_hash": "114857328dcb587f93de56d5ae3be28579cefe3d9f002319766392047d571754",
+      "source_version": "9c4be021",
+      "content_hash": "66cde5c9ec381ba50b1555694c4d5fcba57c8d0f7161ee32cfcf20e7c754243b",
       "dossier_path": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "promoted_rules": [
@@ -239965,6 +239965,11 @@
           "number": 12736,
           "title": "Fix fragment IDs growing with every backward edit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13004,
+          "title": "Render all Mermaid diagram families with the editor theme",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239972,7 +239977,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T10:34:20.801Z",
+      "verified_at": "2026-12-09T00:15:15.225Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240014,10 +240019,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "repository": "zed-industries/zed",
-      "source_version": "7b60a6b3",
-      "content_hash": "9d3eaa7c56a6e06c5f8992ed01d328e94189f684bbf4c3a8be1956380a34cdea",
+      "source_version": "9c4be021",
+      "content_hash": "c5be9efa28b24ac25a63fc684398d65ab79c52a65714931e4c541fd52c93c084",
       "domain_letter": "I",
-      "persisted_at": "2026-12-07T10:34:21.680Z"
+      "persisted_at": "2026-12-09T00:15:16.127Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed",
@@ -240026,10 +240031,10 @@
       "relative_path": "08_VERIFICATION/zed-industries-zed-verification-protocol-empirical-defect-shield-for-zed-industr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries/zed",
       "repository": "zed-industries/zed",
-      "source_version": "7b60a6b3",
-      "content_hash": "c6a6c7d654165c87d2819d0a8c3dfabd4994afa4c8c5f95ba9b5bf9ab5ed9b5d",
+      "source_version": "9c4be021",
+      "content_hash": "f0e86a1189f2c36d58505e607b1ddeba44ad87e7f66b55dc446abf6f5dee8922",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T10:34:21.930Z"
+      "persisted_at": "2026-12-09T00:15:16.364Z"
     },
     "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp": {
       "item_id": "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp",
@@ -240051,9 +240056,9 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0b144ab488c8aaab3df5041f4926b9da718cde4b8dcf437b50a4d4613b4e559",
+      "content_hash": "3f2172479fd9b315959733d5f40b00b06f29f08ded88194f105b3492636a3f88",
       "domain_letter": "I",
-      "persisted_at": "2026-12-07T10:34:37.470Z"
+      "persisted_at": "2026-12-09T00:15:25.655Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings",
@@ -240063,9 +240068,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries-zed-learnings",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "90c1792b4f389557bb03975da62e3cd9e272fab3367c6c0d361b5f6759ca874d",
+      "content_hash": "99f437d8c3594bc236e76e79959b139c8737633e72d66b6385af137db4ee0191",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T10:34:37.726Z"
+      "persisted_at": "2026-12-09T00:15:25.892Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor",
@@ -244999,9 +245004,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad0e6f3e26cc5675a4a95ed13243fc62ed006ce390f5fa17359ce3e0fb54ec80",
+      "content_hash": "3c5eb5277bf8b7d9ccc05e3f3951c1531aa10779e4e91165dc0cd10fa3830903",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T19:51:37.056Z"
+      "persisted_at": "2026-12-09T00:15:28.266Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -261636,7 +261641,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image",
       "source_version": "hf-comfy-org-minimax-h3-image",
-      "content_hash": "09209341e1ba0eff34e64749d735fa068cfa2c088852b345c3727f9e8cb4cccd",
+      "content_hash": "ac6cda6cf22829476a0261ab9638e412663f2b4215e1be95de3bee808d1457d9",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-image-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-image-learnings.md",
       "promoted_rules": [],
@@ -261645,7 +261650,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T07:17:42.226Z",
+      "verified_at": "2026-12-09T00:15:12.218Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261662,9 +261667,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3-Image Core Invariants",
       "repository": "Comfy-Org/MiniMax-H3-Image",
       "source_version": "hf-comfy-org-minimax-h3-image",
-      "content_hash": "674497f830f4387473c3398af4813393a6a732cb5b4535c24861ff3b5b7c168c",
+      "content_hash": "c8cd9128ad4dcd537cf6037d8dc6e0f485d896b5b8e235bf6627095bbb4e2d86",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T07:17:42.761Z"
+      "persisted_at": "2026-12-09T00:15:12.832Z"
     },
     "rule-8655": {
       "learning_id": "rule-8655",
@@ -261700,9 +261705,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-image-learnings Core Invariants",
       "repository": "hf-comfy-org-minimax-h3-image-learnings",
       "source_version": "HEAD",
-      "content_hash": "bbccbc795fb6ed90af940baf264114558b5811210be9997582048a4ee80d58bc",
+      "content_hash": "5f9f2a19679fc8c7dc90fc84e9b3394310cadd65647b210b1f67dc343357fc99",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T07:17:55.789Z"
+      "persisted_at": "2026-12-09T00:15:26.442Z"
     },
     "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf": {
       "learning_id": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
@@ -454179,6 +454184,32 @@
       "content_hash": "5cb2aecd5de6f3914716cd628afaf27173ab1419ebbcbb056a9c991fb0e8d2ff",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T00:05:08.832Z"
+    },
+    "rule-13004": {
+      "learning_id": "rule-13004",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13004,
+      "title": "Render all Mermaid diagram families with the editor theme",
+      "source_url": "https://github.com/zed-industries/zed",
+      "source_version": "9c4be021",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T00:15:15.225Z"
+    },
+    "candidate_directive-render-all-mermaid-diagram-families-with-the-editor-theme": {
+      "item_id": "candidate_directive-render-all-mermaid-diagram-families-with-the-editor-theme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MY17-render-all-mermaid-diagram-families-with-the-editor-theme.md",
+      "title": "Render all Mermaid diagram families with the editor theme",
+      "repository": "zed-industries-zed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b1116d92ec6582443c1b879574d9de79a24cb204b22e1ee5eff1127042c8a9ff",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T00:15:25.391Z"
     }
   },
   "ai-builder-brain": {

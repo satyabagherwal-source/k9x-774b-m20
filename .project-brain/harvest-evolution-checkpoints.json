@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T00:05:09.734Z",
+  "last_updated": "2026-12-09T00:15:28.500Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-08T19:51:35.480Z",
+      "processed_at": "2026-12-09T00:15:26.719Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -28,7 +28,7 @@
       "staged_for_review": 0
     },
     "hf-comfy-org-minimax-h3-image-learnings.md": {
-      "processed_at": "2026-12-04T07:17:55.511Z",
+      "processed_at": "2026-12-09T00:15:26.115Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -63,7 +63,7 @@
       "staged_for_review": 1
     },
     "zed-industries-zed-learnings.md": {
-      "processed_at": "2026-12-07T10:34:36.526Z",
+      "processed_at": "2026-12-09T00:15:24.425Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9057,
+  "total_dossiers_evaluated": 9060,
   "total_canonical_promoted": 826,
-  "total_staged_for_review": 6805
+  "total_staged_for_review": 6807
 }

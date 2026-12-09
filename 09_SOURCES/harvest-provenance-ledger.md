@@ -17323,3 +17323,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-minimaxai-minimax-h3-image` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-09T00:04:48.055Z |
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `87e7dfcb` | Multi-dimensional audit evidence | 2026-12-09T00:04:51.145Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `a22a06cd` | Multi-dimensional audit evidence | 2026-12-09T00:05:01.088Z |
+| `learn-huggingface-comfy-org-minimax-h3-image` | `https://huggingface.co/Comfy-Org/MiniMax-H3-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-09T00:15:12.543Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `9c4be021` | Multi-dimensional audit evidence | 2026-12-09T00:15:15.550Z |

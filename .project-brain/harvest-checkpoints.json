@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T00:05:01.099Z",
+  "last_updated": "2026-12-09T00:15:15.559Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "114857328dcb587f93de56d5ae3be28579cefe3d9f002319766392047d571754",
-      "verified_at": "2026-12-07T10:34:21.124Z",
+      "content_hash": "66cde5c9ec381ba50b1555694c4d5fcba57c8d0f7161ee32cfcf20e7c754243b",
+      "verified_at": "2026-12-09T00:15:15.558Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T10:34:21.124Z"
+      "last_updated": "2026-12-09T00:15:15.558Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",
@@ -18486,14 +18486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-minimax-h3-image",
-      "content_hash": "09209341e1ba0eff34e64749d735fa068cfa2c088852b345c3727f9e8cb4cccd",
-      "verified_at": "2026-12-04T07:17:42.520Z",
+      "content_hash": "ac6cda6cf22829476a0261ab9638e412663f2b4215e1be95de3bee808d1457d9",
+      "verified_at": "2026-12-09T00:15:12.551Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:17:42.520Z"
+      "last_updated": "2026-12-09T00:15:12.551Z"
     },
     "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF": {
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
