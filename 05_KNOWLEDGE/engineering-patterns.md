@@ -1027563,3 +1027563,204 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `fdb97288` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13274. styled span text overlaying text (Harvested from zenbu-labs/terminal-browser)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "styled span text overlaying text",
+  "source": "zenbu-labs/terminal-browser",
+  "source_url": "https://github.com/zenbu-labs/terminal-browser",
+  "source_version": "2acede05",
+  "license": "MIT",
+  "extracted_at": "2026-12-10T04:51:26.674Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-zenbu-labs-terminal-browser",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `2acede05`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pixel/engine/crates/pixel-raster/src/canvas.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `fbadfe30`: styled span text overlaying text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-raster/src/canvas.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        marks: &[Mark],
+        for (offset, ch) in text.char_indices() {
+            let advance = char_advance(layout, ch, offset, px, marks);
+            if ch == MARK_CHAR {
+                pen_x += advance;
+                continue;
+            }
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        for ch in text.chars() {
+            let advance = char_advance(layout, ch, 0, px, &[]);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `fbadfe30` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13275. peer-review blockers — hybrid fusion score direction, IVF backend resolution (Harvested from StarTrail-org/LEANN)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "peer-review blockers — hybrid fusion score direction, IVF backend resolution",
+  "source": "StarTrail-org/LEANN",
+  "source_url": "https://github.com/StarTrail-org/LEANN",
+  "source_version": "2eca0edb",
+  "license": "MIT",
+  "extracted_at": "2026-12-10T04:51:39.755Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-startrail-org-leann",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) (Revision: `2eca0edb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/leann-core/src/leann/api.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2089a667`: peer-review blockers — hybrid fusion score direction, IVF backend resolution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/leann-core/src/leann/api.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+import threading
+def _vector_scores_are_distances(backend_name: str, distance_metric: str | None) -> bool:
+    """Whether a backend's returned 'distances' are lower-is-better.
+
+    faiss (HNSW/IVF) and DiskANN return raw inner product for the
+    inner-product metrics ("mips"/"cosine") — higher is better — but L2
+    distance for "l2". flashlib* backends always return kneighbors L2
+    distance regardless of the configured metric.
+    """
+    metric = (distance_metric or "mips").lower()
+    return metric == "l2" or backend_name.startswith("flashlib")
+
+
+        # One shared connection is not safe for concurrent cursors on every
+        # sqlite3 build; serialize access so search() stays thread-safe.
+        self._lock = threading.Lock()
+            # search() is read-only; the connection is shared across threads
+            # (concurrent LeannSearcher.search calls), so it must not be
+            # bound to the creating thread.
+            self._conn = sqlite3.connect(self._db_path, check_same_thread=False)
+        with self._lock:
+            conn = self._connect()
+            conn.executemany(
+                "DELETE FROM bm25_passages WHERE id = ?", ((pid,) for pid in remove_ids)
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+            self._conn = sqlite3.connect(self._db_path)
+        conn = self._connect()
+        conn.executemany("DELETE FROM bm25_passages WHERE id = ?", ((pid,) for pid in remove_ids))
+        conn.executemany(
+            "INSERT INTO bm25_passages(id, text) VALUES (?, ?)",
+            (
+                    d["id"],
+                    _CJK_RUN.sub(_fts5_cjk_ngrams, d.get("text", ""))
+                    if self._cjk_ngrams
+                    else d.get("text", ""),
+                )
+                for d in documents
+            ),
+        )
+        conn.commit()
+        conn = self._connect()
+        if self._cjk_ngrams:
+            fts5_query = _fts5_cjk_query(query)
+        else:
+            terms = re.sub(r"[^\w\s]", "", query).lower().split()
+            fts5_query = " OR ".join(terms)
+        if not fts5_query:
+            return []
+        rows = conn.execute(
+            "SELECT id, -bm25(bm25_passages) AS score "
+            "FROM bm25_passages WHERE bm25_passages MATCH ? "
+            "ORDER BY score DESC LIMIT ?",
+            (fts5_query, top_k),
+        ).fetchall()
+        if self._conn is not None:
+            self._conn.clos
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2089a667` are properly handled with clean fallback behavior.

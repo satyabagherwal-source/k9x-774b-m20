@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T04:40:58.671Z",
+  "last_updated": "2026-12-10T04:51:40.550Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -725,14 +725,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
-      "content_hash": "6594d4ecf3816efbdb7cae77ba6a2f75cd411215217ebddc8b5052666dd266b4",
-      "verified_at": "2026-12-05T13:02:03.850Z",
+      "content_hash": "be0c44a0063ff7e5ba5608452b0daae93953ea0a7e401264788a6c386c4ed268",
+      "verified_at": "2026-12-10T04:51:26.455Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T13:02:03.850Z"
+      "last_updated": "2026-12-10T04:51:26.455Z"
     },
     "PSRben/VisionHOPE": {
       "repository": "PSRben/VisionHOPE",
@@ -8631,14 +8631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-startrail-org-leann",
-      "content_hash": "22659da468814698ad635a8999ebeef35877aa1beb8538f1a79468f07f792d4d",
-      "verified_at": "2026-12-08T02:45:44.302Z",
+      "content_hash": "acc60d5e624910db6ad2d83e31f35848693c30ad73ca5d37b95245382ecd9e2a",
+      "verified_at": "2026-12-10T04:51:40.549Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T02:45:44.302Z"
+      "last_updated": "2026-12-10T04:51:40.549Z"
     },
     "adonisjs/core": {
       "repository": "adonisjs/core",
@@ -11001,14 +11001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "58b8f0fd03d40fab0019fc0c62535ddd01ad444a50faf79d9e6d92c8a55dbfaa",
-      "verified_at": "2026-12-08T22:10:37.579Z",
+      "content_hash": "d56a0276230657a54a75497ce64967f7baaec8f98bede95cd00d2febe6c6a39f",
+      "verified_at": "2026-12-10T04:51:27.497Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T22:10:37.579Z"
+      "last_updated": "2026-12-10T04:51:27.497Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",

@@ -575,8 +575,8 @@
     "sourceUrl": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "6594d4ecf3816efbdb7cae77ba6a2f75cd411215217ebddc8b5052666dd266b4",
-    "lastHarvestedAt": "2026-12-05T13:02:03.842Z",
+    "contentHash": "be0c44a0063ff7e5ba5608452b0daae93953ea0a7e401264788a6c386c4ed268",
+    "lastHarvestedAt": "2026-12-10T04:51:26.446Z",
     "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf"
   },
   "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2": {
@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "fd4265c6",
+    "sourceVersion": "2eca0edb",
     "license": "MIT",
-    "contentHash": "22659da468814698ad635a8999ebeef35877aa1beb8538f1a79468f07f792d4d",
-    "lastHarvestedAt": "2026-12-08T02:45:44.290Z",
+    "contentHash": "acc60d5e624910db6ad2d83e31f35848693c30ad73ca5d37b95245382ecd9e2a",
+    "lastHarvestedAt": "2026-12-10T04:51:40.540Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "866db6bf",
+    "sourceVersion": "2acede05",
     "license": "MIT",
-    "contentHash": "58b8f0fd03d40fab0019fc0c62535ddd01ad444a50faf79d9e6d92c8a55dbfaa",
-    "lastHarvestedAt": "2026-12-08T22:10:37.565Z",
+    "contentHash": "d56a0276230657a54a75497ce64967f7baaec8f98bede95cd00d2febe6c6a39f",
+    "lastHarvestedAt": "2026-12-10T04:51:27.488Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {

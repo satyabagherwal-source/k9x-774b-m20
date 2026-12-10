@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T04:41:02.550Z",
-    "lastVerified": "2026-12-10T04:41:02.550Z",
+    "lastChecked": "2026-12-10T04:51:44.169Z",
+    "lastVerified": "2026-12-10T04:51:44.169Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -336,8 +336,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-10T04:06:34.917Z",
-    "lastVerified": "2026-12-10T04:06:34.917Z",
+    "lastChecked": "2026-12-10T04:51:37.953Z",
+    "lastVerified": "2026-12-10T04:51:37.953Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1639,9 +1639,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-09T23:36:19.579Z",
+    "lastChecked": "2026-12-10T04:51:32.961Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-09T23:36:19.579Z"
+    "lastVerified": "2026-12-10T04:51:32.961Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -3124,12 +3124,12 @@
     "officialUrl": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T13:02:03.055Z",
-    "lastVerified": "2026-12-05T13:02:03.055Z",
+    "lastChecked": "2026-12-10T04:51:25.558Z",
+    "lastVerified": "2026-12-10T04:51:25.558Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
-    "contentHash": "6594d4ecf3816efbdb7cae77ba6a2f75cd411215217ebddc8b5052666dd266b4",
+    "contentHash": "be0c44a0063ff7e5ba5608452b0daae93953ea0a7e401264788a6c386c4ed268",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -4393,9 +4393,9 @@
   "go-eagle-eagle": {
     "name": "eagle",
     "officialUrl": "https://github.com/go-eagle/eagle",
-    "lastChecked": "2026-12-09T06:14:08.521Z",
+    "lastChecked": "2026-12-10T04:51:30.627Z",
     "revisionIdentifier": "b1301b09",
-    "lastVerified": "2026-12-09T06:14:08.521Z"
+    "lastVerified": "2026-12-10T04:51:30.627Z"
   },
   "erikgrinaker-toydb": {
     "name": "toydb",
@@ -6770,22 +6770,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "startrail-org-leann": {
-    "name": "LEANN",
+    "name": "StarTrail-org/LEANN",
     "officialUrl": "https://github.com/StarTrail-org/LEANN",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-09T04:21:40.537Z",
-    "lastVerified": "2026-12-09T04:21:40.537Z",
+    "lastChecked": "2026-12-10T04:51:38.989Z",
+    "lastVerified": "2026-12-10T04:51:38.989Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-startrail-org-leann",
-    "contentHash": "22659da468814698ad635a8999ebeef35877aa1beb8538f1a79468f07f792d4d",
+    "contentHash": "acc60d5e624910db6ad2d83e31f35848693c30ad73ca5d37b95245382ecd9e2a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "fd4265c6"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ataraxy-labs-sem": {
     "name": "sem",
@@ -6814,9 +6813,9 @@
   "sqldelight-sqldelight": {
     "name": "sqldelight",
     "officialUrl": "https://github.com/sqldelight/sqldelight",
-    "lastChecked": "2026-12-07T06:10:04.681Z",
+    "lastChecked": "2026-12-10T04:51:28.156Z",
     "revisionIdentifier": "74b446bc",
-    "lastVerified": "2026-12-07T06:10:04.681Z"
+    "lastVerified": "2026-12-10T04:51:28.156Z"
   },
   "rook-rook": {
     "name": "rook/rook",
@@ -8152,14 +8151,14 @@
     "officialUrl": "https://github.com/zenbu-labs/terminal-browser",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T22:10:35.500Z",
-    "lastVerified": "2026-12-08T22:10:35.500Z",
+    "lastChecked": "2026-12-10T04:51:25.841Z",
+    "lastVerified": "2026-12-10T04:51:25.841Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "58b8f0fd03d40fab0019fc0c62535ddd01ad444a50faf79d9e6d92c8a55dbfaa",
+    "contentHash": "d56a0276230657a54a75497ce64967f7baaec8f98bede95cd00d2febe6c6a39f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

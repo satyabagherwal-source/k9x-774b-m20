@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T04:41:07.248Z",
+  "last_updated": "2026-12-10T04:51:47.814Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T03:55:57.701Z",
@@ -1353,7 +1353,7 @@
       "staged_for_review": 1
     },
     "zenbu-labs-terminal-browser-learnings.md": {
-      "processed_at": "2026-12-08T22:10:47.444Z",
+      "processed_at": "2026-12-10T04:51:44.403Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3313,7 +3313,7 @@
       "staged_for_review": 1
     },
     "startrail-org-leann-learnings.md": {
-      "processed_at": "2026-12-08T02:45:52.285Z",
+      "processed_at": "2026-12-10T04:51:46.521Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3398,7 +3398,7 @@
       "staged_for_review": 0
     },
     "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md": {
-      "processed_at": "2026-12-05T13:02:21.429Z",
+      "processed_at": "2026-12-10T04:51:45.866Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4688,7 +4688,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9468,
+  "total_dossiers_evaluated": 9471,
   "total_canonical_promoted": 860,
-  "total_staged_for_review": 7071
+  "total_staged_for_review": 7073
 }

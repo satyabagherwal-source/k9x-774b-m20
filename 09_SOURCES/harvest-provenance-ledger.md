@@ -17765,3 +17765,6 @@ Every entry in this ledger must capture:
 | `learn-dom-h-7971793d` | `project://react-react-native-web` | `47df2c69` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-web-learnings.md` | 2026-12-10T04:29:39.594Z |
 | `learn-huggingface-alissonerdx-bfs-best-face-swap` | `https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap` | `hf-alisson` | Multi-dimensional audit evidence | 2026-12-10T04:40:43.997Z |
 | `learn-github-apache-incubator-pegasus` | `https://github.com/apache/incubator-pegasus` | `44b3dafe` | Multi-dimensional audit evidence | 2026-12-10T04:40:58.660Z |
+| `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-10T04:51:26.446Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `2acede05` | Multi-dimensional audit evidence | 2026-12-10T04:51:27.488Z |
+| `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `2eca0edb` | Multi-dimensional audit evidence | 2026-12-10T04:51:40.540Z |

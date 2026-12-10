@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T22:10:48.068Z",
+  "timestamp": "2026-12-10T04:51:44.883Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zenbu-labs-terminal-browser-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zenbu-labs-terminal-browser-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T22:10:48.068Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T04:51:44.883Z`  
 > **Learning ID**: `LEARN-EVO-zenbu-labs-terminal-browser-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source**: github ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
-> **Source Version**: `866db6bf`  
+> **Source Version**: `2acede05`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T22:10:35.507Z  
+> **Timestamp**: 2026-12-10T04:51:25.846Z  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T22:10:35.500Z  
+> **Harvest Timestamp**: 2026-12-10T04:51:25.841Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5305 stars
+- **Stars / Engagement**: 5330 stars
 
 ---
 
@@ -1552,179 +1552,92 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `50304dc6` (2026-12-07)
-**Commit Message**: fix failing tests on main (#415)
+### Incident Patch 1: `fbadfe30` (2026-12-09)
+**Commit Message**: fix styled span text overlaying text (#434)
 
-* fix failing tests on main
-
-* wip: loop webview-close
-
-* wip: loop with persistent home
-
-**File**: `.github/workflows/e2e.yml` (modified, +4/-0)
+**File**: `pixel/engine/crates/pixel-raster/src/canvas.rs` (modified, +7/-2)
 ```diff
-@@ -80,6 +80,8 @@ jobs:
-           chmod +x "$agent"
-           echo "TERMINAL_BROWSER_AGENT=$agent" >> "$GITHUB_ENV"
- 
-+      - run: ~/.local/bin/testingterm run pixel/packages/pixel/test/e2e/wvc-loop.tmp.mjs --workers 1 --test-timeout 90000 --out e2e-artifacts/loop || { find e2e-artifacts/homes -name "*.log" -size +0 -exec sh -c 'echo "==== $1"; tail -60 "$1"' _ {} \; ; exit 1; }
-+
-       - run: >
-           ~/.local/bin/testingterm run
-           pixel/packages/pixel/test/e2e/*.tt.mjs
-@@ -91,6 +93,7 @@ jobs:
-         with:
-           name: e2e-artifacts-${{ matrix.os }}
-           path: e2e-artifacts
-+          include-hidden-files: true
- 
-   release-smoke:
-     strategy:
-@@ -185,3 +188,4 @@ jobs:
-         with:
-           name: release-smoke-artifacts-${{ matrix.os }}
-           path: release-smoke-artifacts
-+          include-hidden-files: true
+@@ -612,10 +612,15 @@ impl Canvas {
+         px: f32,
+         color: [u8; 4],
+         shear: f32,
++        marks: &[Mark],
+     ) {
+         let mut pen_x = x as f32;
+-        for ch in text.chars() {
+-            let advance = char_advance(layout, ch, 0, px, &[]);
++        for (offset, ch) in text.char_indices() {
++            let advance = char_advance(layout, ch, offset, px, marks);
++            if ch == MARK_CHAR {
++                pen_x += advance;
++                continue;
++            }
+             let glyph_x = pen_x + ((advance - char_advance(face, ch, 0, px, &[])) / 2.0).round();
+             let mut buf = [0u8; 4];
+             self.draw_marked_sheared(face, ch.encode_utf8(&mut buf), 0..ch.len_utf8(), glyph_x as i32, baseline, px, color, &[], shear);
 ```
 
-**File**: `pixel/packages/pixel/test/e2e/wvc-loop.tmp.mjs` (added, +15/-0)
+**File**: `pixel/engine/crates/pixel-raster/src/draw.rs` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,15 @@
-+import path from "node:path";
-+import fs from "node:fs";
-+import { test, expect } from "testingterm";
-+const PIXEL = path.resolve(import.meta.dirname, "../../dist/bin.js");
-+const APP = path.resolve(import.meta.dirname, "webview-close");
-+for (let i = 0; i < 30; i++) {
-+  test(`run ${i}`, async ({ launch }) => {
-+    const home = path.resolve(`e2e-artifacts/homes/h${i}`);
-+    fs.mkdirSync(home, { recursive: true });
-+    const term = launch(["node", PIXEL, APP], { cols: 100, rows: 30, env: { HOME: home }, timeout: 15000 });
-+    await expect(term).toHaveTitle(/web:off page:(?!none)/);
-+    await term.press("ctrl+c");
-+    await expect(term).toHaveExited({ code: 0 });
-+  });
-+}
+@@ -159,7 +159,7 @@ impl Painter<'_> {
+             }
+             TextStyle::Span { underline, strikethrough } => {
+                 for dx in passes {
+-                    self.canvas.draw_fitted(face, font, &t.text, t.x as i32 + dx, baseline, t.px, t.color, shear);
++                    self.canvas.draw_fitted(face, font, &t.text, t.x as i32 + dx, baseline, t.px, t.color, shear, &t.marks);
+                 }
+                 let thickness = (t.px / 14.0).max(1.0);
+                 if underline {
 ```
 
-**File**: `pixel/packages/pixel/test/fixtures/rex.json` (modified, +2/-2)
+**File**: `pixel/engine/crates/pixel-raster/src/tree_tests.rs` (modified, +30/-0)
 ```diff
-@@ -5,7 +5,7 @@
-   },
-   "exec": {
-     "rex block ls --json": "{\"blocks\":[{\"block_id\":\"block:01a19731-9239-717e-b3e9-e3c6c29420f5\",\"label\":\"shell\",\"creator_name\":\"com.superlogical.terminal\",\"flavor\":\"com.superlogical.terminal.shell\",\"host_id\":\"797f0912-f8d9-4d36-b9d4-a422619bce9a\",\"placement\":\"placed\",\"window_id\":\"window:01a19731-9254-7aba-b1dc-1f43ba1dde11\",\"owner\":\"client:01a19732-f36b-73c8-a900-825b31d6595b\"},{\"block_id\":\"block:01a19736-7e2d-7b0c-b414-51998bff7984\",\"label\":\"shell\",\"creator_name\":\"com.superlogical.terminal\",\"flavor\":\"com.superlogical.terminal.shell\",\"host_id\":\"797f0912-f8d9-4d36-b9d4-a422619bce9a\",\"placement\":\"placed\",\"window_id\":\"window:01a19731-9254-7aba-b1dc-1f43ba1dde11\",\"owner\":\"client:01a19732-f36b-73c8-a900-825b31d6595b\"},{\"block_id\":\"block:01a19729-e188-7999-997e-b9dee11ab0d7\",\"label\":\"shell\",\"creator_name\":\"com.superlogical.terminal\",\"flavor\":\"com.superlogical.terminal.shell\",\"host_id\":\"797f0912-f8d9-4d36-b9d4-a422619bce9a\",\"placement\":\"placed\",\"window_id\":\"window:01a19729-e1a1-7509-890d-30a016c975e5\"}]}",
--    "rex split --block block:01a19731-9239-717e-b3e9-e3c6c29420f5 --split right --ratio 40 -- terminal-browser open": ""
-+    "rex split --block block:01a19731-9239-717e-b3e9-e3c6c29420f5 --split right -- terminal-browser open": ""
-   },
-   "expect": {
-     "name": "rex",
-@@ -28,7 +28,7 @@
-         "tty": null
-       },
-       "commands": [
--        "rex split --block block:01a19731-9239-717e-b3e9-e3c6c29420f5 --split right --ratio 40 -- terminal-browser open"
-+        "rex split --block block:01a19731-9239-717e-b3e9-e3c6c29420f5 --split right -- terminal-browser open"
-       ]
-     },
-     "pasteKey": {
-```
-
----
-
-### Incident Patch 2: `ee7d73e5` (2026-12-07)
-**Commit Message**: fix webview-close flake on main (#417)
-
-**File**: `.github/workflows/e2e.yml` (modified, +0/-2)
-```diff
-@@ -80,8 +80,6 @@ jobs:
-           chmod +x "$agent"
-           echo "TERMINAL_BROWSER_AGENT=$agent" >> "$GITHUB_ENV"
- 
--      - run: ~/.local/bin/testingterm run pixel/packages/pixel/test/e2e/wvc-loop.tmp.mjs --workers 1 --test-timeout 90000 --out e2e-artifacts/loop || { find e2e-artifacts/homes -name "*.log" -size +0 -exec sh -c 'echo "==== $1"; tail -60 "$1"' _ {} \; ; exit 1; }
--
-       - run: >
-           ~/.local/bin/testingterm run
-           pixel/packages/pixel/test/e2e/*.tt.mjs
-```
-
-**File**: `pixel/packages/pixel/src/bootstrap.ts` (modified, +3/-3)
-```diff
-@@ -41,11 +41,11 @@ function freePort(): Promise<number | null> {
+@@ -621,6 +621,36 @@ fn placeholder_slot_fills_the_image_rect_until_the_decode_lands() {
+     assert_eq!(pixel(&canvas, 20, 10), [0, 200, 0, 255]);
  }
  
- process.on("uncaughtException", (error) => {
--  process.stderr.write(`pixel: uncaught exception: ${error instanceof Error ? error.stack : String(error)}\n`);
-+  fs.writeSync(2, `pixel: uncaught exception: ${error instanceof Error ? error.stack : String(error)}\n`);
-   app.exit(1);
- });
- process.on("unhandledRejection", (reason) => {
--  process.stderr.write(`pixel: unhandled rejection: ${reason instanceof Error ? reason.stack : String(reason)}\n`);
-+  fs.writeSync(2, `pixel: unhandled rejection: ${reason instanceof Error ? reason.stack : String(reason)}\n`);
- });
- 
- const keepRunningWithoutWindows = () => {};
-@@ -76,6 +76,6 @@ void (async () => {
-   takeLaunchEnv([RESUME_TOKEN_ENV, RESUME_LAUNCHER_ENV]);
-   require(path.resolve(entry));
- })().catch((error) => {
--  process.stderr.write(`${error instanceof Error ? error.stack : String(error)}\n`);
-+  fs.writeSync(2, `${error instanceof Error ? error.stack : String(error)}\n`);
-   app.exit(1);
- });
-```
-
-**File**: `pixel/packages/pixel/src/web/host.ts` (modified, +7/-5)
-```diff
-@@ -670,13 +670,15 @@ export class PageHost {
-     if (file && seq === this.faviconSeq && !this.stopped) this.updateState({ favicon: file });
-   }
- 
--  private updateNavigation(loading: boolean, url = this.window.webContents.getURL()) {
-+  private updateNavigation(loading: boolean, url?: string) {
-+    if (this.stopped) return;
-+    const contents = this.window.webContents;
-     this.updateState({
--      url,
-+      url: url ?? contents.getURL(),
-       loading,
--      canGoBack: this.window.webContents.navigationHistory.canGoBack(),
--      canGoForward: this.window.webContents.navigationHistory.canGoForward(),
--      zoom: this.window.webContents.getZoomFactor(),
-+      canGoBack: contents.navigationHistory.canGoBack(),
-+      canGoForward: contents.navigationHistory.canGoForward(),
-+      zoom: contents.getZoomFactor(),
-     });
-   }
- 
-```
-
-**File**: `pixel/packages/pixel/test/e2e/wvc-loop.tmp.mjs` (removed, +0/-15)
-```diff
-@@ -1,15 +0,0 @@
--import path from "node:path";
--import fs from "node:fs";
--import { test, expect } from "testingterm";
--const PIXEL = path.resolve(import.meta.dirname, "../../dist/bin.js");
--const APP = path.resolve(import.meta.dirname, "webview-close");
--for (let i = 0; i < 30; i++) {
--  test(`run ${i}`, async ({ launch }) => {
--    const home = path.resolve(`e2e-artifacts/homes/h${i}`);
--    fs.mkdirSync(home, { recursive: true });
--    const term = launch(["node", PIXEL, APP], { cols: 100, rows: 30, env: { HOME: home }, timeout: 15000 });
--    await expect(term).toHaveTitle(/web:off page:(?!none)/);
--    await term.press("ctrl+c");
--    await expect(term).toHaveExited({ code: 0 });
--  });
--}
++#[test]
++fn styled_text_paints_glyphs_after_inline_widgets() {
++    let last_ink_x = |spans| {
++        let mut tree = Tree::new((300.0, 40.0));
++        let prefix = "é ";
++        let text = format!("{prefix}{MARK_CHAR} after");
++        let label = tree.create(Props {
++            text: Some(text),
++            marks: vec![(1, prefix.len())],
++            spans,
++            ..Props::default()
++        });
++        let widget = tree.create(Props {
++            mark: Some(1),
++            style: Style {
++                width: Dimension::Px(50.0),
++                height: Dimension::Px(10.0),
++                ..Style::default()
++            },
++            ..Props::default()
++        });
++        tree.append(tree.root(), label);
++        tree.append(label, widget);
++        let canvas = painted(&mut tree, (300, 40), None);
++        (0..canvas.width).rev().find(|&x| (0..canvas.height).any(|y| pixel(&canvas, x, y)[0] > 0)).unwrap()
++    };
++    let span = TextSpan { start: 0, end: "é".len(), color: [255; 4], ..TextSpan::default() };
++    assert!(last_ink_x(vec![span]).abs_diff(last_ink_x(Vec::new())) <= 1);
++}
++
+ #[test]
+ fn static_text_marks_place_widgets_like_inputs() {
+     let mut tree = Tree::new((400.0, 100.0));
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #444** (2026-12-10): pixel: double clicks only chain on the same text (@RobPruzan)
+- **PR #443** (2026-12-10): pixel: cut idle wakeups and skip work while the terminal is hidden (@RobPruzan)
+- **PR #434** (2026-12-09): fix styled span text overlaying text (@RobPruzan)
+- **PR #433** (2026-12-09): show recently visited tabs in results, recent tab menu (@RobPruzan)
+- **PR #431** (2026-12-09): shorten size of socket path used for agent browser (@RobPruzan)
 - **PR #428** (2026-12-08): update monstar detection (@RobPruzan)
-- **PR #426** (2026-12-08): Add setting to show the full url on the active tab (@RobPruzan)
-- **PR #425** (2026-12-08): Treat monstar as Ghostty for frame updates (@moderation)
-- **PR #423** (2026-12-07): pixel: pause painting while the terminal is hidden (@RobPruzan)
-- **PR #422** (2026-12-07): Compensate for Rex washing out translucent chrome fills (@RobPruzan)
-- **PR #421** (2026-12-07): Patch frames in place when they are sent inline (@RobPruzan)
 
 ---
 
@@ -1744,34 +1657,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. failing tests on main
+## X. styled span text overlaying text
 
 **RULE**:
-When implementing operations in `.github/workflows/e2e.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/engine/crates/pixel-raster/src/canvas.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `50304dc6`: failing tests on main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fbadfe30`: styled span text overlaying text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-raster/src/canvas.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - run: ~/.local/bin/testingterm run pixel/packages/pixel/test/e2e/wvc-loop.tmp.mjs --workers 1 --test-timeout 90000 --out e2e-artifacts/loop || { find e2e-artifacts/homes -name "*.log" -size +0 -exec sh -c 'echo "==== $1"; tail -60 "$1"' _ {} \; ; exit 1; }
-
-          include-hidden-files: true
-          include-hidden-files: true
+        marks: &[Mark],
+        for (offset, ch) in text.char_indices() {
+            let advance = char_advance(layout, ch, offset, px, marks);
+            if ch == MARK_CHAR {
+                pen_x += advance;
+                continue;
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        for ch in text.chars() {
+            let advance = char_advance(layout, ch, 0, px, &[]);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `50304dc6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fbadfe30` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

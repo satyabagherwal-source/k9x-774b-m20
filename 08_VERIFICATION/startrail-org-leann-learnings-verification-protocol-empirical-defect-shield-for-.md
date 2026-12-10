@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T02:45:52.753Z",
+  "timestamp": "2026-12-10T04:51:46.868Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-startrail-org-leann-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [startrail-org-leann-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T02:45:52.753Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T04:51:46.868Z`  
 > **Learning ID**: `LEARN-EVO-startrail-org-leann-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source**: github ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
-> **Source Version**: `fd4265c6`  
+> **Source Version**: `2eca0edb`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T02:45:42.398Z  
+> **Timestamp**: 2026-12-10T04:51:38.996Z  
 > **Learning ID**: `learn-github-startrail-org-leann`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T02:45:42.390Z  
+> **Harvest Timestamp**: 2026-12-10T04:51:38.989Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13856 stars
+- **Stars / Engagement**: 13868 stars
 
 ---
 
@@ -476,6 +476,7 @@ import logging
 import os
 import pickle
 import re
+import threading
 import time
 import warnings
 from abc import ABC, abstractmethod
@@ -573,6 +574,18 @@ def _fts5_cjk_query(query: str) -> str:
         else:
             terms.append(f'"{token}"')
     return " OR ".join(terms)
+
+
+def _vector_scores_are_distances(backend_name: str, distance_metric: str | None) -> bool:
+    """Whether a backend's returned 'distances' are lower-is-better.
+
+    faiss (HNSW/IVF) and DiskANN return raw inner product for the
+    inner-product metrics ("mips"/"cosine") — higher is better — but L2
+    distance for "l2". flashlib* backends always return kneighbors L2
+    distance regardless of the configured metric.
+    """
+    metric = (distance_metric or "mips").lower()
+    return metric == "l2" or backend_name.startswith("flashlib")
 
 
 def get_registered_backends() -> list[str]:
@@ -720,16 +733,7 @@ class PassageManager:
                         candidates.append(Path.cwd() / p)
                 # 2) metadata-relative explicit relative key (if present)
                 if metadata_file_path and source_dict.get(relative_key):
-                    candidates.append(Path(metadata_file_path).parent / source_dict[relative_key])
-                # 3) metadata-relative standard sibling filename
-                if metadata_file_path and default_name:
-                    candidates.append(Path(metadata_file_path).parent / default_name)
-                return candidates
-
-            # Build candidate lists and pick first existing; otherwise keep last candidate for error message
-            idx_default = f"{index_name_base}.passages.idx" if index_name_base else None
-            idx_candidates = _resolve_candidates(
-                index_file, "index_path_relative", idx_default,
+                    candidates.append(Path(metadata_file_path).parent / source_dict[relative_
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/chat.py`
@@ -1036,6 +1040,7 @@ Packaged within leann-core so installed wheels can import it reliably.
 """
 
 import logging
+import re
 from pathlib import Path
 from typing import Any, Optional
 
@@ -1237,63 +1242,53 @@ def _parse_ast_chunk_output(chunk: Any) -> tuple[str | None, dict[str, Any]]:
     return (str(chunk), {})
 
 
-def create_ast_chunks(
-    documents,
-    max_chunk_size: int = 512,
-    chunk_overlap: int = 64,
-    metadata_template: str = "default",
-) -> list[dict[str, Any]]:
-    """Create AST-aware chunks from code documents using astchunk.
+def _add_missing_text(
+    code: str, chunks: list[tuple[str | None, dict[str, Any]]], max_chunk_size: int
+) -> list[tuple[str | None, dict[str, Any]]]:
+    """Add the source text that no chunk holds, in chunks of at most max_chunk_size characters.
 
-    Falls back to traditional chunking if astchunk is unavailable.
-
-    Returns:
-        List of dicts with {"text": str, "metadata": dict}
+    astchunk pads each node to its tree-sitter row and byte column, so row k of a chunk is
+    source row start_line_no + k, byte for byte wherever the chunk is not whitespace.
     """
-    try:
-        from astchunk import ASTChunkBuilder  # optional dependency
-    except ImportError as e:
-        logger.error(f"astchunk not available: {e}")
-        logger.info("Falling back to traditional chunking for code files")
-        return create_traditional_chunks(documents, max_chunk_size, chunk_overlap)
+    # Some astchunk metadata templates (such as "none") give no start_line_no to place chunks by.
+    if any("start_line_no" not in metadata for _, metadata in chunks):
+        return chunks
+    source = code.encode("utf-8").split(b"\n")
+    rows = [bytearray(row) for row in source]
+    if code.startswith("\ufeff"):
+        rows[0][:3] = b"   "  # a byte-order mark is not text; tree-sitter's tree starts after it
+    # Blank out every byte a chunk holds; what is left is the missing text, in its columns.
+    for text, metadata in chunks:
+        for k, line in enumerate((text or "").encode("utf-8").split(b"\n")):
+            row = rows[metadata["start_line_no"] + k]
+            for held in re.finditer(rb"\S+", line):
+                row[held.start() : held.end()] = b" " * len(held[0])
 
-    all_chunks = []
-    for doc in documents:
-        language = doc.metadata.get("language")
-        if not language:
-            logger.warning("No language detected; falling back to traditional chunking")
-            all_chunks.extend(create_traditional_chunks([doc], max_chunk_size, chunk_overlap))
+    # Consecutive rows of missing text become chunks; a longer row is cut inside the row.
+    added: list[tuple[str | None, dict[str, Any]]] = []
+    size = 0  # non-whitespace characters in added[-1]
+    in_run = False
+    for r, row in enumerate(rows):
+        if not row.strip():
+            # Blank rows stay inside an added chunk; a row of code the chunks hold ends it.
+            in_run = in_run and not source[r].strip()
             continue
-
-        try:
-            # Warn once if AST chunk size + overlap might exceed common token limits
-            # Note: Actual truncation happens at embedding time with dynamic model limits
-            global _ast_token_warning_shown
-            estimated_max_tokens = int(
-                (max_chunk_size + chunk_overlap) * 1.2
-            )  # Conservative estimate
-            if estimated_max_tokens > 512 and not _ast_token_warning_shown:
-                logger.warning(
-                    f"AST chunk size ({max_chunk_size}) + overlap ({chunk_overlap}) = {max_chunk_size + chunk_overlap} chars "
-                    f"may exceed 512 token limit (~{estimated_max_tokens} tokens estimated). "
-                    f"Consider reducing --ast-chunk-size to {int(400 / 1.2)} or --ast-chunk-overlap to {int(50 / 1.2)}. "
-                    f"Note: Chunks will be auto-truncated at embedding time based on your model's actual token limit."
-                )
-                _ast_token_warning_shown = True
-
-            configs = {
-                "max_chunk_size": max_chunk_size,
-                "language": language,
-                "metadata_template": metadata_template,
-                "chunk_overlap": chunk_overlap if chunk_overlap > 0 else 0,
-            }
-
-            repo_metadata = {
-                "file_path": doc.metadata.get("file_path", ""),
-                "file_name": doc.metadata.get("file_name", ""),
-                "source": doc.metadata.get("source", ""),
-                "creation_date": doc.metadata.get("creation_date", ""),
-                "la
+        text = row.decode("utf-8")
+        cols = [m.start() for m in re.finditer(r"\S", text, re.ASCII)]
+        for i in range(0, len(cols), max_chunk_size):
+            piece_cols = cols[i : i + max_chunk_size]
+            start, end = piece_cols[0], piece_cols[-1] + 1
+            piece = " " * len(text[:start].encode("utf-8")) + text[start:end]
+            if in_run and i == 0 and size + len(piece_cols) <= max_chunk_size:
+                last_text, last_metadata = added[-1]
+                gap = "\n" * (r - last_metadata["end_line_no"])
+                added[-1] = (f"{last_text}{gap}{piece}", {**last_metadata, "end_line_no": r})
+                size += len(piece_cols)
+            else:
+                added.append((piece, {"start_line_no": r, "end_line_no": r}))
+                size = len(piece_cols)
+            in_run = True
+    return sorted(chunks + added, key=lambda chunk: chunk[1]["
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/cli.py`
@@ -1660,6 +1655,7 @@ def get_model_token_limit(
     model_name: str,
     base_url: Optional[str] = None,
     default: int = 2048,
+    provider: Optional[str] = None,
 ) -> int:
     """
     Get token limit for a given embedding model.
@@ -1670,6 +1666,7 @@ def get_model_token_limit(
         model_name: Name of the embedding model
         base_url: Base URL of the embedding server (for dynamic discovery)
         default: Default token limit if model not found
+        provider: Optional embedding provider/mode (e.g. "ollama") to bypass URL heuristics
 
     Returns:
         Token limit for the model in tokens
@@ -1683,8 +1680,9 @@ def get_model_token_limit(
 
     # Try Ollama dynamic discovery if base_url provided
     if base_url:
-        # Detect Ollama servers by port or "ollama" in URL
-        if "11434" in base_url or "ollama" in base_url.lower():
+        # Detect Ollama servers by explicit provider, default port, or "ollama" in URL
+        is_ollama = (provider or "").lower() == "ollama"
+        if is_ollama or "11434" in base_url or "ollama" in base_url.lower():
             limit = _query_ollama_context_limit(model_name, base_url)
             if limit:
                 _token_limit_cache[cache_key] = limit
@@ -1871,13 +1869,7 @@ def _query_ollama_context_limit(model_name: str, base_url: str) -> Optional[int]
     return None
 
 
-def _query_lmstudio_context_limit(model_name: str, base_url: str) -> Optional[int]:
-    """
-    Query LM Studio SDK for model context length via Node.js subprocess.
-
-    Args:
-        model_name: Name of the LM Studio model
-        base_url: Base URL of the LM Studio server (WebSo
+def _query_lmstudio_context_limit(model_name: str, base
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/embedding_server_endpoint.py`
@@ -2252,364 +2244,939 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3a0a1c06` (2026-12-07)
-**Commit Message**: fix(chat): let HFChat load outside the main thread (#490)
+### Incident Patch 1: `2089a667` (2026-12-09)
+**Commit Message**: fix: peer-review blockers — hybrid fusion score direction, IVF backend resolution (#538)
 
-signal.signal() raises ValueError in any other thread, so HFChat could
-not be constructed from a worker thread. Install the SIGALRM load
-timeout only in the main thread.
+* fix: peer-review blockers — hybrid fusion score direction, IVF backend resolution
 
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Follow-up to the 2026-12 multi-pass review (docs/dev/REVIEW-*-2026-12.md),
+ported onto current main after upstream landed overlapping fixes (IVF
+nlist clamp, id_map ordering, HNSW append IDs, BM25 update sync).
 
-**File**: `packages/leann-core/src/leann/chat.py` (modified, +10/-5)
+- Hybrid fusion: negate vector scores only when the backend returns
+  lower-is-better distances (_vector_scores_are_distances). faiss
+  hnsw/ivf and DiskANN return raw +inner_product for mips/cosine
+  (higher=better), so the unconditional similarity assumption inverted
+  ranking for "l2" metrics and flashlib* (always kneighbors L2).
+- Fts5BM25Index: sqlite connection uses check_same_thread=False —
+  concurrent LeannSearcher.search calls shared one connection and
+  crashed with ProgrammingError.
+- leann build incremental path resolves backend_name from the existing
+  index's meta.json (mirroring _existing_index_id_scheme), so IVF and
+  other non-default backends no longer fail update_index on every rerun
+  when --backend-name is omitted.
+- build_index rejects duplicate passage IDs up front (content-hash
+
+**File**: `packages/leann-core/src/leann/api.py` (modified, +90/-33)
 ```diff
-@@ -630,13 +630,17 @@ def __init__(
-         # Load tokenizer and model with timeout protection
-         try:
-             import signal
-+            import threading
+@@ -8,6 +8,7 @@
+ import os
+ import pickle
+ import re
++import threading
+ import time
+ import warnings
+ from abc import ABC, abstractmethod
+@@ -107,6 +108,18 @@ def _fts5_cjk_query(query: str) -> str:
+     return " OR ".join(terms)
  
-             def timeout_handler(signum, frame):
-                 raise TimeoutError("Model download/loading timed out")
  
--            # Set timeout for model loading (60 seconds)
--            old_handler = signal.signal(signal.SIGALRM, timeout_handler)
--            signal.alarm(60)
-+            # Set timeout for model loading (60 seconds). Signal handlers can only
-+            # be installed from the main thread, so other threads load without it.
-+            use_alarm = threading.current_thread() is threading.main_thread()
-+            if use_alarm:
-+                old_handler = signal.signal(signal.SIGALRM, timeout_handler)
-+                signal.alarm(60)
++def _vector_scores_are_distances(backend_name: str, distance_metric: str | None) -> bool:
++    """Whether a backend's returned 'distances' are lower-is-better.
++
++    faiss (HNSW/IVF) and DiskANN return raw inner product for the
++    inner-product metrics ("mips"/"cosine") — higher is better — but L2
++    distance for "l2". flashlib* backends always return kneighbors L2
++    distance regardless of the configured metric.
++    """
++    metric = (distance_metric or "mips").lower()
++    return metric == "l2" or backend_name.startswith("flashlib")
++
++
+ def get_registered_backends() -> list[str]:
+     """Get list of registered backend names."""
+     return list(BACKEND_REGISTRY.keys())
+@@ -392,12 +405,18 @@ def __init__(self, db_path: str, cjk_ngrams: Optional[bool] = None):
+         self._db_path = db_path
+         self._conn: Optional[Any] = None
+         self._cjk_ngrams = cjk_ngrams
++        # One shared connection is not safe for concurrent cursors on every
++        # sqlite3 build; serialize access so search() stays thread-safe.
++        self._lock = threading.Lock()
  
-             try:
-                 logger.info(f"Loading tokenizer for {model_name}...")
-@@ -663,8 +667,9 @@ def timeout_handler(signum, frame):
-                 )
-                 logger.info(f"Successfully loaded {model_name}")
-             finally:
--                signal.alarm(0)  # Cancel the alarm
--                signal.signal(signal.SIGALRM, old_handler)  # Restore old handler
-+                if use_alarm:
-+                    signal.alarm(0)  # Cancel the alarm
-+                    signal.signal(signal.SIGALRM, old_handler)  # Restore old handler
+     def _connect(self):
+         import sqlite3
  
-         except TimeoutError:
-             logger.error(f"Model loading timed out for {model_name}")
+         if self._conn is None:
+-            self._conn = sqlite3.connect(self._db_path)
++            # search() is read-only; the connection is shared across threads
++            # (concurrent LeannSearcher.search calls), so it must not be
++            # bound to the creating thread.
++            self._conn = sqlite3.connect(self._db_path, check_same_thread=False)
+             if self._cjk_ngrams is None:
+                 self._cjk_ngrams = bool(self._conn.execute("PRAGMA user_version").fetchone()[0])
+         return self._conn
+@@ -432,48 +451,53 @@ def fit(self, documents: list[dict[str, Any]]) -> None:
+ 
+     def update(self, remove_ids: list[str], documents: list[dict[str, Any]]) -> None:
+         """Delete passages by ID and insert new ones, tokenized the way fit() chose."""
+-        conn = self._connect()
+-        conn.executemany("DELETE FROM bm25_passages WHERE id = ?", ((pid,) for pid in remove_ids))
+-        conn.executemany(
+-            "INSERT INTO bm25_passages(id, text) VALUES (?, ?)",
+-            (
++        with self._lock:
++            conn = self._connect()
++            conn.executemany(
++                "DELETE FROM bm25_passages WHERE id = ?", ((pid,) for pid in remove_ids)
++            )
++            conn.executemany(
++                "INSERT INTO bm25_passages(id, text) VALUES (?, ?)",
+                 (
+-                    d["id"],
+-                    _CJK_RUN.sub(_fts5_cjk_ngrams, d.get("text", ""))
+-                    if self._cjk_ngrams
+-                    else d.get("text", ""),
+-                )
+-                for d in documents
+-            ),
+-        )
+-        conn.commit()
++                    (
++                        d["id"],
++                        _CJK_RUN.sub(_fts5_cjk_ngrams, d.get("text", ""))
++                        if self._cjk_ngrams
++                        else d.get("text", ""),
++                    )
++                    for d in documents
++                ),
++            )
++            conn.commit()
+ 
+     def search(self, query: str, top_k: int = 5) -> list["SearchResult"]:
+         # Expand CJK terms to the same n-grams used at index time. Older
+         # databases retain their legacy query behaviour via PRAGMA user_version.
+-        conn = self._connect()
+-        if self._cjk_ngrams:
+-            fts5_query = _fts5_cjk_query(query)
+-        else:
+-            terms = re.sub(r"[^\w\s]", "", query).lower().split()
+-            fts5_query = " OR ".join(terms)
+-        if not fts5_query:
+-            return []
+-        rows = conn.execute(
+-            "SELECT id, -bm25(bm25_passages) AS score "
+-            "FROM bm25_passages WHERE bm25_passages MATCH ? "
+-            "ORDER BY score DESC LIMIT ?",
+-            (fts5_query, top_k),
+-        ).fetchall()
++        with self._lock:
++            conn = self._connect()
++            if self._cjk_ngrams:
++                fts5_query = _fts5_cjk_query(query)
++            else:
++                terms = re.sub(r"[^\w\s]", "", query).lower().split()
++                fts5_query = " OR ".join(terms)
++            if not fts5_query:
++                return []
++            rows = conn.execute(
++                "SELECT id, -bm25(bm25_passages) AS score "
++                "FROM bm25_passages WHERE bm25_passages MATCH ? "
++                "ORDER BY score DESC LIMIT ?",
++                (fts5_query, top_k),
++            ).fetchall()
+         return [
+             SearchResult(id=doc_id, score=float(score), text="", metadata={})
+             for doc_id, score in rows
+         ]
+ 
+     def close(self) -> None:
+-        if self._conn is not None:
+-            self._conn.clos
 ```
 
-**File**: `tests/test_hf_chat_threading.py` (added, +43/-0)
+**File**: `packages/leann-core/src/leann/cli.py` (modified, +26/-1)
 ```diff
-@@ -0,0 +1,43 @@
-+"""HFChat must be constructible outside the main thread."""
+@@ -2261,6 +2261,22 @@ def _existing_index_id_scheme(self, index_path: str) -> Optional[str]:
+         except Exception:
+             return None
+ 
++    def _existing_index_backend_name(self, index_path: str) -> Optional[str]:
++        """Return the backend_name recorded in an existing index's meta.json.
 +
-+import signal
-+import sys
-+from concurrent.futures import ThreadPoolExecutor
-+from unittest.mock import MagicMock
++        Returns None when the index doesn't exist yet. Incremental updates
++        must rebuild with the SAME backend — the parser default (hnsw) would
++        otherwise mismatch an IVF/DiskANN index and update_index rejects it.
++        """
++        meta_path = Path(index_path).with_suffix(".leann.meta.json")
++        if not meta_path.exists():
++            return None
++        try:
++            with open(meta_path, encoding="utf-8") as f:
++                return json.load(f).get("backend_name")
++        except Exception:
++            return None
 +
+     @staticmethod
+     def _backend_build_options(args) -> dict[str, Any]:
+         """--graph-degree/--complexity/--num-threads when given; otherwise each backend keeps
+@@ -2281,8 +2297,17 @@ def _make_incremental_builder(self, args) -> "LeannBuilder":
+                 f"Note: --id-scheme={args.id_scheme} ignored — index '{args.index_name}' "
+                 f"was built with passage_id_scheme={existing_scheme!r}, keeping that."
+             )
++        # Same rule for the backend: an IVF/DiskANN index updated with the
++        # parser-default hnsw builder fails inside update_index every rerun.
++        existing_backend = self._existing_index_backend_name(self.get_index_path(args.index_name))
++        backend_name = existing_backend or args.backend_name
++        if existing_backend and args.backend_name != existing_backend:
++            print(
++                f"Note: --backend-name={args.backend_name} ignored — index '{args.index_name}' "
++                f"was built with backend_name={existing_backend!r}, keeping that."
++            )
+         return LeannBuilder(
+-            backend_name=args.backend_name,
++            backend_name=backend_name,
+             embedding_model=args.embedding_model,
+             embedding_mode=args.embedding_mode,
+             embedding_options=self._build_embedding_options(args) or None,
+```
+
+**File**: `tests/test_fts5_bm25.py` (modified, +29/-0)
+```diff
+@@ -73,3 +73,32 @@ def test_fts5_bm25_splits_mixed_script_query_terms(tmp_path, query):
+         assert [result.id for result in reopened.search(query)] == ["database"]
+     finally:
+         reopened.close()
++
++
++def test_fts5_bm25_search_is_safe_across_threads(tmp_path):
++    """Concurrent search() calls share one sqlite connection; it must be
++    created with check_same_thread=False or multi-threaded servers crash
++    with ProgrammingError on the second thread."""
++    import threading
++
++    db_path = tmp_path / "threads.sqlite"
++    index = Fts5BM25Index(str(db_path))
++    index.fit([{"id": "doc", "text": "concurrent retrieval test"}])
++
++    errors = []
++
++    def worker():
++        try:
++            for _ in range(20):
++                index.search("concurrent")
++        except Exception as exc:
++            errors.append(exc)
++
++    threads = [threading.Thread(target=worker) for _ in range(4)]
++    for t in threads:
++        t.start()
++    for t in threads:
++        t.join()
++    index.close()
++
++    assert not errors, f"cross-thread search raised: {errors[:1]}"
+```
+
+**File**: `tests/test_hybrid_search.py` (modified, +30/-0)
+```diff
+@@ -164,3 +164,33 @@ def test_hybrid_search_with_metadata_filters(self, sample_index):
+         # All results should satisfy the metadata filter
+         for r in results:
+             assert r.metadata.get("doc_num", 999) < 8
++
++
++class TestVectorScoreDirection:
++    """Hybrid fusion assumes higher-is-better vector scores; the helper must
++    flag backends whose 'distances' are lower-is-better so they get negated."""
++
++    def test_inner_product_metrics_are_similarities(self):
++        from leann.api import _vector_scores_are_distances
++
++        # faiss METRIC_INNER_PRODUCT (hnsw/ivf) and DiskANN INNER_PRODUCT
++        # return raw inner product — higher is better.
++        assert _vector_scores_are_distances("hnsw", "mips") is False
++        assert _vector_scores_are_distances("hnsw", "cosine") is False
++        assert _vector_scores_are_distances("ivf", "mips") is False
++        assert _vector_scores_are_distances("diskann", "cosine") is False
++
++    def test_l2_and_flashlib_are_distances(self):
++        from leann.api import _vector_scores_are_distances
++
++        assert _vector_scores_are_distances("hnsw", "l2") is True
++        assert _vector_scores_are_distances("ivf", "l2") is True
++        assert _vector_scores_are_distances("diskann", "l2") is True
++        # flashlib* kneighbors always returns L2 distance, any metric.
++        assert _vector_scores_are_distances("flashlib", "mips") is True
++        assert _vector_scores_are_distances("flashlib-ivf", "cosine") is True
++
++    def test_missing_metric_defaults_to_mips(self):
++        from leann.api import _vector_scores_are_distances
++
++        assert _vector_scores_are_distances("hnsw", None) is False
+```
+
+**File**: `tests/test_passage_id_scheme.py` (modified, +69/-0)
+```diff
+@@ -115,3 +115,72 @@ def test_migrate_ids_rewrites_passages_offsets_idmap_meta_and_bm25(tmp_path, mon
+     finally:
+         migrated_bm25.close()
+     assert [result.id for result in bm25_results] == [expected_ids[0]]
++
++
++def test_existing_index_backend_name_reads_meta(tmp_path):
++    cli = LeannCLI()
++    index_path = tmp_path / "idx.leann"
++    assert cli._existing_index_backend_name(str(index_path)) is None
++
++    meta_path = tmp_path / "idx.leann.meta.json"
++    meta_path.write_text(json.dumps({"backend_name": "ivf"}), encoding="utf-8")
++    assert cli._existing_index_backend_name(str(index_path)) == "ivf"
++
++
++def test_incremental_builder_uses_existing_index_backend(tmp_path):
++    """Regression: `leann build` rerun without --backend-name must update an
++    IVF index as IVF, not fail on the parser-default hnsw mismatch."""
++    cli = LeannCLI()
++    cli.indexes_dir = tmp_path / ".leann" / "indexes"
++    index_dir = cli.indexes_dir / "sample"
++    index_dir.mkdir(parents=True)
++    (index_dir / "documents.leann.meta.json").write_text(
++        json.dumps({"backend_name": "ivf"}), encoding="utf-8"
++    )
++
++    args = SimpleNamespace(
++        index_name="sample",
++        backend_name="hnsw",  # parser default — must be overridden by meta
++        id_scheme=None,
++        embedding_model="dummy",
++        embedding_mode="sentence-transformers",
++        embedding_host=None,
++        embedding_api_base=None,
++        embedding_api_key=None,
++        query_prompt_template=None,
++        embedding_prompt_template=None,
++        embedding_batch_size=None,
++        graph_degree=None,
++        complexity=None,
++        num_threads=None,
++        compact=False,
++        recompute=True,
++    )
++    builder = cli._make_incremental_builder(args)
++    assert builder.backend_name == "ivf"
++
++
++def test_build_index_rejects_duplicate_content_hash_ids(tmp_path):
++    """Two chunks with identical text under content-hash produce the same ID;
++    building must fail loudly instead of silently dropping a passage."""
++    from unittest.mock import patch
++
++    import leann.api as api
++    import numpy as np
++    import pytest
++    from leann.api import LeannBuilder
++
++    def _embed(texts, *a, **k):
++        return np.stack(
++            [
++                np.random.default_rng(abs(hash(t)) % (2**32)).standard_normal(8).astype(np.float32)
++                for t in texts
++            ]
++        )
++
++    builder = LeannBuilder(backend_name="hnsw", dimensions=8, passage_id_scheme="content-hash")
++    builder.add_text("identical text")
++    builder.add_text("identical text")
++    with patch.object(api, "compute_embeddings", side_effect=_embed):
++        with pytest.raises(ValueError, match="Duplicate passage ID"):
++            builder.build_index(str(tmp_path / "dup.leann"))
+```
+
+**File**: `tests/test_properties.py` (added, +444/-0)
+```diff
+@@ -0,0 +1,444 @@
++"""Generative property tests for the peer-review bug fixes.
++
++Each test encodes an invariant that a fixed bug violated, exercised over
++seeded pseudo-random inputs. No hypothesis dependency: deterministic
++``random.Random`` loops keep the suite fast, reproducible, and runnable
++in CI. Coverage map (bug -> property):
++
++- ``build_index`` silently dropped passages on duplicate IDs (content-hash
++  collisions / explicit-ID collisions) -> it must reject exactly those
++  cases and accept everything else.
++- IVF ``update_index`` could drop, duplicate, or mis-key passages -> after
++  every update the offset map, passages.jsonl, meta.total_passages and the
++  backend add/remove calls must agree on one consistent live ID set.
++- Hybrid fusion assumed every backend returns lower-is-better distances ->
++  ``_vector_scores_are_distances`` must return True exactly for l2 metrics
++  and flashlib* backends.
++- ``Fts5BM25Index`` shared one sqlite connection across threads without
++  ``check_same_thread=False`` -> concurrent search must never raise and
++  must stay deterministic.
++- ``leann build`` incremental path used the parser-default backend ->
++  ``_make_incremental_builder`` must follow the backend recorded in the
++  existing index's meta.json.
++
++Not covered here: real-FAISS HNSW append properties (the vendored bindings
++can abort the whole pytest process on ``index.add`` — see
++``test_update_index_auto_passage_ids.py`` for the platform skips) and the
++transactional/atomic-write machinery, which lives on the local-only
++``peer-review-2026-12-fixes`` branch pending a separate upstream PR.
++"""
++
++import hashlib
++import json
++import pickle
++import random
++import string
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import leann.api as api
++import leann_backend_ivf
++import numpy as np
 +import pytest
-+from leann import chat
++from leann.api import Fts5BM25Index, LeannBuilder
++from leann.cli import LeannCLI
++
++DIM = 8
 +
 +
-+@pytest.fixture
-+def fake_hf(monkeypatch):
-+    """Stub torch and transformers so no model is downloaded."""
-+    torch = MagicMock()
-+    torch.cuda.is_available.return_value = False
-+    torch.backends.mps.is_available.return_value = False
-+    transformers = MagicMock()
-+    monkeypatch.setitem(sys.modules, "torch", torch)
-+    monkeypatch.setitem(sys.modules, "transformers", transformers)
-+    monkeypatch.delenv("LEANN_LLM_DEVICE", raising=False)
-+    monkeypatch.setattr(chat, "validate_model_and_suggest", lambda *args: None)
-+    return transformers
++def _rng(seed: int) -> random.Random:
++    return random.Random(seed)
 +
 +
-+def test_hf_chat_loads_in_worker_thread(fake_hf):
-+    with ThreadPoolExecutor(max_workers=1) as pool:
-+        llm = pool.submit(chat.HFChat, "some/model").result()
-+
-+    assert llm.model is fake_hf.AutoModelForCausalLM.from_pretrained.return_value
-+    assert llm.tokenizer is fake_hf.AutoTokenizer.from_pretrained.return_value
++def _rand_text(rng: random.Random, alphabet: str = string.ascii_lowercase, n: int = 12) -> str:
++    return "".join(rng.choice(alphabet) for _ in range(rng.randint(1, n)))
 +
 +
-+@pytest.mark.skipif(not hasattr(signal, "SIGALRM"), reason="SIGALRM is not available")
-+def test_hf_chat_keeps_load_timeout_in_main_thread(fake_hf, monkeypatch):
-+    alarms = []
-+    monkeypatch.setattr(signal, "alarm", alarms.append)
-+    previous = signal.getsignal(signal.SIGALRM)
++def _embed(texts, *args, **kwargs):
++    """Deterministic 8-dim embedding per text — same text, same vector."""
++    import hashlib
 +
-+    chat.HFChat("some/model")
++    rows = []
++    for t in texts:
++        digest = hashlib.sha256(t.encode("utf-8")).digest()
++        rows.append(
++            np.random.default_rng(int.from_bytes(digest[:8], "little"))
++            .standard_normal(DIM)
++            .astype(np.float32)
++        )
++    return np.stack(rows)
 +
-+    assert alarms == [60, 0]
-+    assert signal.getsignal(signal.SIGALRM) == previous
++
++# ---------------------------------------------------------------------------
++# build_index duplicate-ID rejection
++# ---------------------------------------------------------------------------
++
++
++def _chunk_ids(builder: LeannBuilder) -> list:
++    return [c.get("id") for c in builder.chunks]
++
++
++@pytest.mark.parametrize("seed", range(12))
++def test_property_build_index_rejects_exactly_duplicate_ids(tmp_path, seed):
++    """For any chunk list, build_index raises 'Duplicate passage ID' iff two
++    chunks would share an ID; unique-ID inputs must build successfully."""
++    rng = _rng(seed)
++    scheme = rng.choice(["sequential", "content-hash"])
++    # Tiny text alphabet so content-hash collisions actually occur.
++    texts = [_rand_text(rng, alphabet="abc", n=4) for _ in range(rng.randint(2, 8))]
++    explicit_ids: list = []
++    for _ in texts:
++        # ~30% of chunks carry an explicit ID drawn from a small pool, so
++        # explicit-ID collisions occur too.
++        explicit_ids.append(rng.choice([None, None, _rand_text(rng, n=3)]))
++
++    expected_ids: list = []
++    if scheme == "content-hash":
++        expected_ids = [hashlib.sha256(t.encode()).hexdigest()[:16] for t in texts]
++    else:
++        expected_ids = [str(i) for i in range(len(texts))]
++    for i, eid in enumerate(explicit_ids):
++        if eid is not None:
++            expected_ids[i] = eid
++    has_duplicates = len(expected_ids) != len(set(expected_ids))
++
++    builder = LeannBuilder(backend_name="hnsw", dimensions=DIM, passage_id_scheme=scheme)
++    for text, eid in zip(texts, explicit_ids):
++        meta = {"id": eid} if eid is not None else None
++        builder.add_text(text, metadata=meta)
++
++    index_path = tmp_path / f"prop{seed}.leann"
++    with patch.object(api, "compute_embeddings", side_effect=_embed):
++        if has_duplicates:
++            with pytest.raises(ValueError, match="Duplicate passage ID"):
++                builder.build_index(str(index_path))
++        else:
++            builder.build_index(str(index_path))
++            # Invariant: every chunk ID landed in the offset map exactly once.
++            with open(f"{index_path}.passages.idx", "rb") as f:
++                offset_map = pickle.load(f)
++            assert set(_chunk_ids(builder)) <= set(offset_map)
++            assert len(of
+```
+
+**File**: `tests/test_update_index_auto_passage_ids.py` (modified, +24/-0)
+```diff
+@@ -198,3 +198,27 @@ def test_hnsw_append_after_a_skipped_empty_chunk_keeps_every_passage(tmp_path):
+ 
+     assert _text_of(index, "2") == "c"
+     assert _texts_by_label(index, 3) == ["a", "c", "d"]
++
++
++def test_explicit_and_positional_ids_in_one_batch_cannot_collide(tmp_path, monkeypatch):
++    """Regression: an explicit ID kept by a batch was invisible to the
++    positional fill, so a positional chunk could be stamped with the same ID —
++    two passages sharing one offset-map key and one backend label."""
++    index = tmp_path / "docs.leann"
++    _build(index, "abc")
++    calls = _fake_ivf_updates(monkeypatch)
++
++    # Remove "0" and "2" first, then add: explicit "0" (now free) plus a
++    # positional chunk. Before the fix the positional chunk was also stamped
++    # "0", producing duplicate passage IDs.
++    with patch.object(api, "compute_embeddings", side_effect=_embed):
++        builder = _builder()
++        builder.add_text("d", metadata={"id": "0"})
++        builder.add_text("e")
++        builder.update_index(str(index), remove_passage_ids=["0", "2"])
++
++    assert calls["add"] == [["0", "2"]]
++    assert _offset_ids(index) == ["0", "1", "2"]
++    assert _text_of(index, "0") == "d"
++    assert _text_of(index, "1") == "b"
++    assert _text_of(index, "2") == "e"
 ```
 
 ---
 
-### Incident Patch 2: `48a05ce4` (2026-12-07)
-**Commit Message**: fix(cli): apply .gitignore files in subdirectories (#517)
+### Incident Patch 2: `7f36a35d` (2026-12-09)
+**Commit Message**: fix(deps): cap gitignore-parser below 0.1.14 (#532)
 
-The directory scan and change detection read only the .gitignore at
-the root of --docs: parse_gitignore() parses the one file it is given,
-although the build prints "includes all subdirectories" and #28 meant
-nested files to apply. A file that sub/.gitignore excludes was
-indexed, and with no root .gitignore every nested one was skipped, as
-when --docs names a folder of several repositories.
+Since #517, cli.py imports handle_negation and rule_from_pattern from
+gitignore_parser. The package documents only parse_gitignore and
+parse_gitignore_str and declares no __all__, so a release may rename or
+change the other two. uv.lock pins 0.1.13, so CI would not see such a
+release, while a fresh install of leann-core would pick it up and fail
+when it builds an index.
 
-Collect the rules of every .gitignore under the docs directory with
-its directory as base and match them the way git does: rules apply
-below their own directory, a deeper file's rules take precedence, and
-nothing inside an ignored directory is re-included (so a .gitignore in
-an ignored directory is not read). The scan and change detection share
-this matcher, as before. Without a root .gitignore the fallback for
-node_modules, venv and the like still applies.
+The cap admits 0.1.12 and 0.1.13, the two releases checked: both define
+the two functions with the same signatures, and the gitignore tests in
+tests/test_watch_sync_scope.py pass with each. It sits below the next
+patch release rather than below 0.2 because a patch release has changed
+these functions before: 0.1.12 stopped normalizing rule_from_pattern's
+base_path, so a relative base path that matched on 0.1.11 raises
+ValueError on 0.1.12. A later release can be admitted after the same
+check.
+
+uv.lock records the new specifier; the locked version is unchanged.
+
+Suggested by ASuresh0524 in the review of #517.
 
 Co-authored-by: Xiaoyuan Wang <[REDACTED_EMAIL]>
 
-**File**: `packages/leann-core/src/leann/cli.py` (modified, +47/-23)
+**File**: `packages/leann-core/pyproject.toml` (modified, +3/-1)
 ```diff
-@@ -1019,32 +1019,56 @@ def register_project_dir(self):
-         register_project_directory()
- 
-     def _build_gitignore_parser(self, docs_dir: str, announce: bool = True):
--        """Build gitignore parser using gitignore-parser library."""
--        from gitignore_parser import parse_gitignore
-+        """Build a matcher that applies every .gitignore under docs_dir the way git does."""
-+        from gitignore_parser import handle_negation, rule_from_pattern
- 
--        # Try to parse the root .gitignore
--        gitignore_path = Path(docs_dir) / ".gitignore"
--
--        if gitignore_path.exists():
--            try:
--                # gitignore-parser automatically handles all subdirectory .gitignore files!
--                matches = parse_gitignore(str(gitignore_path))
--                if announce:
--                    print(f"📋 Loaded .gitignore from {docs_dir} (includes all subdirectories)")
--                return matches
--            except Exception as e:
--                print(f"Warning: Could not parse .gitignore: {e}")
--        elif announce:
--            print("📋 No .gitignore found")
--
--        # Fallback: basic pattern matching for essential files
-+        root = Path(docs_dir).resolve()
-+        # Fallback when the root has no .gitignore: basic pattern matching for essential files
-         essential_patterns = {".git", ".DS_Store", "__pycache__", "node_modules", ".venv", "venv"}
-+        use_essential_patterns = not (root / ".gitignore").exists()
-+        # parse_gitignore() reads one file, so collect the rules of each .gitignore with its
-+        # directory as base: they apply only below it, and a deeper file's rules win.
-+        rules_by_dir: dict[Path, list] = {}
-+        scopes: dict[Path, tuple[bool, list]] = {}
-+
-+        def scope(directory: Path) -> tuple[bool, list]:
-+            """Whether a directory is ignored, and the rules for the paths directly in it."""
-+            if directory not in scopes:
-+                ignored, rules = False, []
-+                if root in directory.parents:
-+                    ignored, rules = scope(directory.parent)
-+                    # As in git, nothing can re-include a path inside an ignored directory.
-+                    ignored = ignored or handle_negation(directory.as_posix(), rules)
-+                scopes[directory] = (ignored, rules + rules_by_dir.get(directory, []))
-+            return scopes[directory]
-+
-+        def matches(file_path) -> bool:
-+            path = Path(file_path)
-+            if use_essential_patterns and any(part in essential_patterns for part in path.parts):
-+                return True
-+            ignored, rules = scope(path.parent)
-+            return ignored or handle_negation(path.as_posix(), rules)
- 
--        def basic_matches(file_path):
--            path_parts = Path(file_path).parts
--            return any(part in essential_patterns for part in path_parts)
--
--        return basic_matches
-+        for dirpath, dirnames, filenames in os.walk(root):
-+            current = Path(dirpath)
-+            if ".gitignore" in filenames:
-+                gitignore_path = current / ".gitignore"
-+                try:
-+                    lines = gitignore_path.read_text(encoding="utf-8").splitlines()
-+                except (OSError, UnicodeDecodeError) as e:
-+                    print(f"Warning: Could not parse {gitignore_path}: {e}")
-+                else:
-+                    rules = [rule_from_pattern(line, base_path=current) for line in lines]
-+                    rules_by_dir[current] = [rule for rule in rules if rule]
-+            # Like git, read no .gitignore inside a directory that is itself ignored.
-+            dirnames[:] = [d for d in dirnames if d != ".git" and not matches(current / d)]
-+
-+        if announce:
-+            if rules_by_dir:
-+                print(f"📋 Loaded {len(rules_by_dir)} .gitignore file(s) from {docs_dir}")
-+            else:
-+                print("📋 No .gitignore found")
-+        return matches
- 
-     def _should_exclude_file(self, file_path: Path, gitignore_matches) -> bool:
-         """Check if a file should be excluded using gitignore parser.
+@@ -38,7 +38,9 @@ dependencies = [
+     "pymupdf>=1.23.0,<2",
+     "pdfplumber>=0.10.0",
+     "nbconvert>=7.0.0",  # For .ipynb file support
+-    "gitignore-parser>=0.1.12",  # For proper .gitignore handling
++    # cli.py imports handle_negation and rule_from_pattern, which are not documented API;
++    # check that a new release keeps them before raising the cap.
++    "gitignore-parser>=0.1.12,<0.1.14",  # For proper .gitignore handling
+     "mlx>=0.26.3; sys_platform == 'darwin' and platform_machine == 'arm64'",
+     "mlx-lm>=0.26.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
+ ]
 ```
 
-**File**: `tests/test_watch_sync_scope.py` (modified, +38/-0)
+**File**: `pyproject.toml` (modified, +3/-1)
 ```diff
-@@ -125,3 +125,41 @@ def test_gitignore_edits_show_up_as_added_and_removed_files(tmp_path):
-     assert added == [str((docs / "secret.txt").resolve())]
-     assert removed == [str((docs / "notes.md").resolve())]
-     assert modified == []
-+
-+
-+def test_gitignore_in_a_subdirectory_excludes_files_below_it(tmp_path):
-+    docs = tmp_path / "docs"
-+    (docs / "sub").mkdir(parents=True)
-+    (docs / ".gitignore").write_text("build/\n", encoding="utf-8")
-+    (docs / "notes.md").write_text("Project notes about glaciers.", encoding="utf-8")
-+    (docs / "sub" / ".gitignore").write_text("private.md\n", encoding="utf-8")
-+    (docs / "sub" / "private.md").write_text("Private draft, do not index.", encoding="utf-8")
-+    (docs / "sub" / "public.md").write_text("Public summary of the draft.", encoding="utf-8")
-+    cli = LeannCLI()
-+
-+    scanned = {chunk["metadata"]["file_path"] for chunk in cli.load_documents([str(docs)])}
-+    [fs] = cli._build_synchronizers([str(docs)], tmp_path / "index")
-+
-+    expected = {str((docs / name).resolve()) for name in ("notes.md", "sub/public.md")}
-+    assert {str(Path(p).resolve()) for p in scanned} == expected
-+    assert set(fs.generate_file_hashes()) == expected
-+
-+
-+def test_nested_gitignore_rules_take_precedence_as_in_git(tmp_path):
-+    """A deeper .gitignore can re-include a file, but not one inside an ignored directory."""
-+    docs = tmp_path / "docs"
-+    for name in ("notes.txt", "keep/readme.txt", "keep/draft.txt", "build/out.md"):
-+        (docs / name).parent.mkdir(parents=True, exist_ok=True)
-+        (docs / name).write_text("text", encoding="utf-8")
-+    (docs / ".gitignore").write_text("*.txt\nbuild/\n", encoding="utf-8")
-+    (docs / "keep" / ".gitignore").write_text("!readme.txt\n", encoding="utf-8")
-+    (docs / "build" / ".gitignore").write_text("!out.md\n", encoding="utf-8")
-+
-+    matches = LeannCLI()._build_gitignore_parser(str(docs), announce=False)
-+    ignored = {
-+        name
-+        for name in ("notes.txt", "keep/readme.txt", "keep/draft.txt", "build/out.md")
-+        if matches((docs / name).resolve().as_posix())
-+    }
-+
-+    assert ignored == {"notes.txt", "keep/draft.txt", "build/out.md"}
+@@ -48,7 +48,9 @@ dependencies = [
+     "pybind11>=3.0.0",
+     "pathspec>=0.12.1",
+     "nbconvert>=7.16.6",
+-    "gitignore-parser>=0.1.12",
++    # cli.py imports handle_negation and rule_from_pattern, which are not documented API;
++    # check that a new release keeps them before raising the cap.
++    "gitignore-parser>=0.1.12,<0.1.14",
+     # AST-aware code chunking dependencies
+     "astchunk>=0.1.0",
+     "tree-sitter>=0.20.0,!=0.26.0",
+```
+
+**File**: `uv.lock` (modified, +2/-2)
+```diff
+@@ -2085,7 +2085,7 @@ requires-dist = [
+     { name = "accelerate", specifier = ">=0.20.0" },
+     { name = "accelerate", marker = "extra == 'colab'", specifier = ">=0.20.0,<1.0.0" },
+     { name = "fastapi", marker = "extra == 'server'", specifier = ">=0.115.0" },
+-    { name = "gitignore-parser", specifier = ">=0.1.12" },
++    { name = "gitignore-parser", specifier = ">=0.1.12,<0.1.14" },
+     { name = "huggingface-hub", specifier = ">=0.20.0" },
+     { name = "litellm", marker = "extra == 'litellm'", specifier = ">=1.85.0,<2.0" },
+     { name = "llama-index-core", specifier = ">=0.12.0" },
+@@ -2214,7 +2214,7 @@ requires-dist = [
+     { name = "docx2txt", marker = "extra == 'documents'", specifier = ">=0.9" },
+     { name = "einops" },
+     { name = "evaluate" },
+-    { name = "gitignore-parser", specifier = ">=0.1.12" },
++    { name = "gitignore-parser", specifier = ">=0.1.12,<0.1.14" },
+     { name = "ipykernel", specifier = "==6.29.5" },
+     { name = "leann-backend-diskann", marker = "extra == 'diskann'", editable = "packages/leann-backend-diskann" },
+     { name = "leann-backend-flashlib", marker = "extra == 'flashlib'", editable = "packages/leann-backend-flashlib" },
 ```
 
 ---
 
-### Incident Patch 3: `28ca5b5a` (2026-12-07)
-**Commit Message**: fix(embedding): encode literal special-token spellings as ordinary text in truncate_to_token_limit (#497)
+### Incident Patch 3: `9e74999e` (2026-12-09)
+**Commit Message**: build: one changelog file per pull request, not one shared file (#529)
 
-* fix(embedding): encode literal special-token spellings as ordinary text in truncate_to_token_limit
+docs/CHANGELOG.md is append-only and every entry goes at the bottom, so two
+pull requests that both add an entry touch the same lines and conflict even
+when none of their code overlaps. Merging a batch makes the queue quadratic:
+each merge re-conflicts every pull request still open. Today that left eleven
+open pull requests CONFLICTING at once, none for a reason to do with their own
+changes, and the ten resolved merges prepared for them went stale the moment
+the first one landed.
 
-tiktoken defaults to disallowed_special="all", so a document containing a
-literal special-token spelling (e.g. "<|endoftext|>") raised ValueError and
-aborted the whole embedding batch on both embedding paths. Pass
-disallowed_special=() so such spellings are encoded as ordinary text; the
-chunking side already does this (see chunking_utils.py, #461).
+The merge=union driver I added for this in #504 does not fix it, and this
+removes it. Two measurements:
 
-Fixes #496
+* GitHub does not apply .gitattributes merge drivers to its server-side merge,
+  so a pull request still reports CONFLICTING however the merge resolves
+  locally. That is the conflict that actually blocks a merge.
+* Where the driver does apply, it concatenates in branch order, not date
+  order. On nine of the ten branches it put a 2026-12-02 entry above an
+  existing 2026-11-28 one, breaking the chronological order the file is
+  documented to keep.
 
-Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
+A pull request now adds docs/changelog.d/<YYYY-MM-DD>-<slug>.md holding the
+same "#
 
-* style: apply ruff format to tests/test_token_truncation.py
-
-Fix the Lint and Format Check failure on PR #497 (ruff format).
-
-Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
-
-**File**: `packages/leann-core/src/leann/embedding_compute.py` (modified, +6/-1)
+**File**: `.gitattributes` (modified, +8/-9)
 ```diff
-@@ -165,7 +165,12 @@ def truncate_to_token_limit(texts: list[str], token_limit: int) -> list[str]:
-     max_original_length = 0
- 
-     for i, text in enumerate(texts):
--        tokens = enc.encode(text)
-+        # Encode literal special-token spellings (e.g. "<|endoftext|>") as
-+        # ordinary text: tiktoken defaults to disallowed_special="all", which
-+        # raises ValueError on such spellings and would abort the whole
-+        # embedding batch. The chunking side already passes
-+        # disallowed_special=() (see chunking_utils.py).
-+        tokens = enc.encode(text, disallowed_special=())
-         original_length = len(tokens)
- 
-         if original_length <= token_limit:
+@@ -1,10 +1,9 @@
+-# docs/CHANGELOG.md is append-only: every pull request adds its entry at the
+-# bottom, so any two concurrent pull requests collide there even when their
+-# code does not overlap. Merging a batch makes this quadratic -- each merge
+-# re-conflicts every pull request still open.
++# docs/CHANGELOG.md is assembled at release time from the one-file-per-pull-request
++# fragments in docs/changelog.d/, so pull requests no longer touch it and there is
++# nothing here to resolve. See docs/changelog.d/README.md.
+ #
+-# `union` is a built-in git merge driver that keeps the lines from both sides
+-# instead of writing conflict markers, which is the correct resolution for an
+-# append-only log. Ordering within the merged region follows the two sides, so
+-# check the result when entry order matters.
+-docs/CHANGELOG.md merge=union
++# A `merge=union` driver on docs/CHANGELOG.md was tried first (#504) and removed:
++# GitHub does not apply .gitattributes merge drivers to its server-side merge, so
++# pull requests still showed as conflicting; and where the driver did apply it
++# concatenated in branch order rather than date order, which put newer entries
++# above older ones in nine of the ten branches it was measured on.
 ```
 
-**File**: `tests/test_token_truncation.py` (modified, +49/-0)
+**File**: `.github/workflows/changelog.yml` (added, +32/-0)
 ```diff
-@@ -267,6 +267,55 @@ def test_truncate_exact_token_limit(self, tokenizer):
-             f"Should be ≤{target_tokens} tokens, got {result_tokens}"
-         )
+@@ -0,0 +1,32 @@
++name: changelog
++
++on:
++  pull_request:
++    paths:
++      - "docs/CHANGELOG.md"
++      - "docs/changelog.d/**"
++      - "scripts/changelog.py"
++      - ".github/workflows/changelog.yml"
++
++jobs:
++  fragments:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v4
++        with:
++          # Need the base commit to diff against, not just this one.
++          fetch-depth: 0
++
++      - uses: actions/setup-python@v5
++        with:
++          python-version: "3.12"
++
++      - name: Validate the script itself
++        run: python scripts/changelog.py --self-test
++
++      - name: Validate fragments, and reject a direct CHANGELOG.md edit
++        run: |
++          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
++          mapfile -t changed < <(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
++          printf 'changed: %s\n' "${changed[@]}"
++          python scripts/changelog.py check --changed-files "${changed[@]}"
+```
+
+**File**: `CLAUDE.md` (modified, +6/-3)
+```diff
+@@ -169,9 +169,12 @@ Requires Python 3.10+ (uses PEP 604 union syntax `X | Y`).
+ - Welcome everyone to add more, and the craziest feature you want to put here! If people want some feature, all put there.
  
-+    def test_truncate_literal_special_token_under_limit(self):
-+        """Verify a literal special-token spelling does not raise.
-+
-+        A document containing the literal text "<|endoftext|>" (e.g. a
-+        tokenizer tutorial or pasted chat log) must be encoded as ordinary
-+        text, not rejected: tiktoken defaults to disallowed_special="all",
-+        which raises ValueError and would abort the whole embedding batch.
-+        """
-+        text = "<|endoftext|>"
-+        result = truncate_to_token_limit([text], token_limit=2048)
-+
-+        assert len(result) == 1, "Should return same number of texts"
-+        assert result[0] == text, "Literal special-token text should be unchanged"
-+
-+    def test_truncate_literal_special_token_over_limit(self, tokenizer):
-+        """Verify long text with literal special-token spellings truncates.
-+
-+        The same spelling repeated past the token limit must truncate
-+        cleanly to the limit instead of raising ValueError.
-+        """
-+        text = "<|endoftext|> " * 20  # 122 tokens with disallowed_special=()
-+        original_token_count = len(tokenizer.encode(text, disallowed_special=()))
-+        assert original_token_count == 122, (
-+            f"Test setup: text should be 122 tokens (has {original_token_count})"
-+        )
-+
-+        result = truncate_to_token_limit([text], token_limit=16)
-+
-+        assert len(result) == 1, "Should return same number of texts"
-+        assert result[0] == "<|endoftext|> <|endoftext|> <|endoft", (
-+            "Should truncate to the first 16 tokens of literal text"
-+        )
-+        truncated_token_count = len(tokenizer.encode(result[0], disallowed_special=()))
-+        assert truncated_token_count == 16, (
-+            f"Truncated text should be 16 tokens, got {truncated_token_count}"
-+        )
-+
-+    def test_truncate_mixed_text_with_literal_special_token(self):
-+        """Verify ordinary text mentioning a special token stays verbatim.
-+
-+        A short sentence that merely mentions "<|endoftext|>" is within
-+        the limit and must be returned unchanged.
-+        """
-+        text = "A tokenizer example: <|endoftext|> is literal."
-+        result = truncate_to_token_limit([text], token_limit=2048)
-+
-+        assert len(result) == 1, "Should return same number of texts"
-+        assert result[0] == text, "Mixed text with literal token should be unchanged"
-+
+ ## Changelog (for contributors)
+-- Maintain `docs/CHANGELOG.md` — append-only log of major changes (new features, breaking changes, important fixes).
+-- Format: `## YYYY-MM-DD: <short summary>` followed by bullet points.
+-- Update the changelog when merging significant PRs or completing notable work.
++- **Never edit `docs/CHANGELOG.md` in a pull request.** It is assembled at release time, and CI rejects a PR that edits it directly.
++- Instead add one file: `docs/changelog.d/<YYYY-MM-DD>-<short-slug>.md`.
++- Format inside that file is unchanged: `## YYYY-MM-DD: <short summary>` followed by bullet points. The date in the filename must match the date in the heading.
++- Add one for significant changes only (new features, breaking changes, important fixes) — the same bar as before.
++- Check it with `python scripts/changelog.py check`; release with `python scripts/changelog.py release`.
++- Why one file per PR: `CHANGELOG.md` is append-only, so two PRs that both add an entry touch the same lines and conflict even when their code does not. That made the review queue quadratic — in December 2026 it put eleven open PRs in `CONFLICTING` at once. See `docs/changelog.d/README.md`.
+ - See `docs/CONTRIBUTING.md` for full contributor workflow (conventional commits, PR process, CI).
  
- class TestLMStudioHybridDiscovery:
-     """Tests for LM Studio integration in get_model_token_limit() hybrid discovery.
+ ## Personal Dev Notes (gitignored)
+```
+
+**File**: `docs/changelog.d/2026-12-07-changelog-fragments.md` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++## 2026-12-07: Changelog entries are one file per pull request
++
++- `docs/CHANGELOG.md` is append-only and every entry goes at the bottom, so two pull requests
++  that both added an entry touched the same lines and conflicted even when none of their code
++  overlapped. Merging a batch made the queue quadratic: each merge re-conflicted every pull
++  request still open. On 2026-12-07 this left eleven open pull requests in `CONFLICTING` at
++  once, none of them for a reason to do with their own changes.
++- The `merge=union` driver added for this in #504 was not enough, and is now removed. GitHub
++  does not apply `.gitattributes` merge drivers to its server-side merge, so a pull request
++  still showed as conflicting however the merge resolved locally; and where the driver did
++  apply, it concatenated in branch order rather than date order, placing a `2026-12-02` entry
++  above an existing `2026-11-28` one on nine of the ten branches it was measured on.
++- A pull request now adds `docs/changelog.d/<YYYY-MM-DD>-<slug>.md` holding the same
++  `## YYYY-MM-DD: summary` block as before. Two pull requests never touch the same path, so
++  there is nothing to resolve, and order is decided once at assembly time from the dates.
++- `scripts/changelog.py release`, which `scripts/release.sh` now runs, appends every fragment
++  to `docs/CHANGELOG.md` oldest first and deletes the fragments it consumed.
++  `scripts/changelog.py check` validates fragments and is what CI runs; it rejects a pull
++  request that edits `docs/CHANGELOG.md` directly, exempting a release because that consumes
++  fragments in the same commit.
+```
+
+**File**: `docs/changelog.d/README.md` (added, +59/-0)
+```diff
+@@ -0,0 +1,59 @@
++# Changelog fragments
++
++One file per pull request. `docs/CHANGELOG.md` is assembled from these at release
++time, so **no pull request should edit `docs/CHANGELOG.md` directly**.
++
++## Why
++
++`docs/CHANGELOG.md` is append-only and every entry goes at the bottom, so any two
++pull requests that both add an entry touch the same lines. That makes a review
++queue quadratic: each merge re-conflicts every pull request still open, even when
++none of the code overlaps. In December 2026 this put eleven open pull requests in
++`CONFLICTING` at once, none of them for a reason to do with their own changes.
++
++A `merge=union` driver was tried first (#504) and is not enough:
++
++- GitHub does not apply `.gitattributes` merge drivers to its server-side merge,
++  so a pull request still shows as conflicting however the merge resolves locally.
++- Where it does apply, it concatenates both sides in branch order, not date
++  order. Measured on nine of the ten branches in that queue, it placed a
++  `2026-12-02` entry above an existing `2026-11-28` one, breaking the
++  chronological order this file is supposed to keep.
++
++A separate file per pull request has neither problem: two pull requests never
++touch the same path, so there is nothing to resolve, and ordering is decided once
++at assembly time from the dates.
++
++## Adding an entry
++
++Create `docs/changelog.d/<YYYY-MM-DD>-<short-slug>.md` holding exactly the block
++you would otherwise have appended to the changelog:
++
++```markdown
++## 2026-12-07: Short summary in the imperative
++
++- What was wrong, concretely, and what it cost the user.
++- What changed.
++```
++
++The date in the filename must match the date in the `##` heading. Use the date
++the work landed. Follow the Self-Contained Principle in `CLAUDE.md`: the entry
++has to make sense to someone who has not read the pull request.
++
++Only significant changes need an entry (new features, breaking changes, important
++fixes), the same bar as before.
++
++Check your fragment before pushing:
++
++```bash
++python scripts/changelog.py check
++```
++
++## At release time
++
++```bash
++python scripts/changelog.py release
++```
++
++This appends every fragment to `docs/CHANGELOG.md` in date order, oldest first,
++and deletes the fragments it consumed. Commit that result as part of the release.
+```
+
+**File**: `scripts/changelog.py` (added, +310/-0)
+```diff
+@@ -0,0 +1,310 @@
++#!/usr/bin/env python3
++"""Assemble docs/CHANGELOG.md from per-pull-request fragments in docs/changelog.d/.
++
++Why fragments: CHANGELOG.md is append-only, so two pull requests that both add an
++entry touch the same lines and conflict even when their code does not overlap.
++One file per pull request removes the shared path entirely. docs/changelog.d/README.md
++has the full rationale, including why the merge=union driver tried in #504 was not
++enough.
++
++Commands:
++
++  check [--changed-files F ...]
++      Validate every fragment: filename shape, heading shape, filename date equal to
++      heading date, at least one bullet, no duplicate heading already in CHANGELOG.md.
++      With --changed-files, also reject a change that edits CHANGELOG.md directly
++      without consuming fragments, which is what CI runs on a pull request.
++
++  release [--date YYYY-MM-DD]
++      Append every fragment to CHANGELOG.md in date order, oldest first, and delete
++      the fragments it consumed.
++
++  --self-test
++      Run the unit checks for this script's own parsing and assembly.
++"""
++
++from __future__ import annotations
++
++import argparse
++import re
++import sys
++from datetime import date as date_cls
++from pathlib import Path
++
++REPO_ROOT = Path(__file__).resolve().parent.parent
++CHANGELOG = REPO_ROOT / "docs" / "CHANGELOG.md"
++FRAGMENT_DIR = REPO_ROOT / "docs" / "changelog.d"
++
++# <YYYY-MM-DD>-<slug>.md -- the slug keeps two same-day fragments apart and makes
++# the file recognisable in a diff.
++FILENAME_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})-([a-z0-9][a-z0-9-]*)\.md$")
++HEADING_RE = re.compile(r"^## (\d{4}-\d{2}-\d{2}): (.+)$")
++
++
++class FragmentError(Exception):
++    """A fragment that cannot be released as written."""
++
++
++def parse_fragment(path: Path, text: str) -> tuple[date_cls, str, str]:
++    """Return (date, heading line, body) for one fragment, or raise FragmentError.
++
++    The filename and the heading both carry the date deliberately: the filename so
++    ordering needs no parsing, the heading so the released entry reads correctly on
++    its own. They must agree, because a copy-pasted fragment that keeps the old
++    heading would otherwise release under the wrong date.
++    """
++    name_match = FILENAME_RE.match(path.name)
++    if not name_match:
++        raise FragmentError(
++            f"{path.name}: name must be <YYYY-MM-DD>-<lowercase-slug>.md, "
++            "for example 2026-12-07-hnsw-swig-type-table.md"
++        )
++    year, month, day, _slug = name_match.groups()
++    try:
++        file_date = date_cls(int(year), int(month), int(day))
++    except ValueError as exc:
++        raise FragmentError(f"{path.name}: {exc}") from exc
++
++    lines = text.splitlines()
++    first = next((i for i, line in enumerate(lines) if line.strip()), None)
++    if first is None:
++        raise FragmentError(f"{path.name}: file is empty")
++
++    heading_match = HEADING_RE.match(lines[first])
++    if not heading_match:
++        raise FragmentError(
++            f"{path.name}: first line must be '## YYYY-MM-DD: summary', got {lines[first]!r}"
++        )
++    heading_date, summary = heading_match.groups()
++    if heading_date != file_date.isoformat():
++        raise FragmentError(
++            f"{path.name}: heading date {heading_date} does not match the filename date "
++            f"{file_date.isoformat()}"
++        )
++    if not summary.strip():
++        raise FragmentError(f"{path.name}: heading has no summary")
++
++    body = "\n".join(lines[first + 1 :]).strip("\n")
++    if not any(line.lstrip().startswith(("-", "*")) for line in body.splitlines()):
++        raise FragmentError(f"{path.name}: needs at least one '- ' bullet describing the change")
++    return file_date, lines[first], body
++
++
++def load_fragments(fragment_dir: Path = FRAGMENT_DIR) -> list[tuple[date_cls, Path, str, str]]:
++    """Every fragment, oldest first, ties broken by filename so the order is stable."""
++    found = []
++    errors = []
++    for path in sorted(fragment_dir.glob("*.md")):
++        if path.name == "README.md":
++            continue
++        try:
++            file_date, heading, body = parse_fragment(path, path.read_text(encoding="utf-8"))
++        except FragmentError as exc:
++            errors.append(str(exc))
++            continue
++        found.append((file_date, path, heading, body))
++    if errors:
++        raise FragmentError("\n".join(errors))
++    return sorted(found, key=lambda item: (item[0], item[1].name))
++
++
++def render(fragments: list[tuple[date_cls, Path, str, str]]) -> str:
++    """The text to append to CHANGELOG.md for these fragments."""
++    blocks = [f"{heading}\n\n{body}".rstrip() for _d, _p, heading, body in fragments]
++    return "\n\n".join(blocks)
++
++
++def append_to_changelog(changelog_text: str, addition: str) -> str:
++    """Append one blank line then the addition, leaving a single trailing newline."""
++    if not addition:
++        return changelog_text
++    return changelog_text.rstrip
+```
+
+**File**: `scripts/release.sh` (modified, +6/-0)
+```diff
+@@ -11,6 +11,12 @@ VERSION=$1
+ # Update version
+ ./scripts/bump_version.sh $VERSION
+ 
++# Fold this release's changelog fragments into docs/CHANGELOG.md and delete them.
++# Pull requests add docs/changelog.d/<date>-<slug>.md rather than editing the
++# changelog, so this is the step that actually writes it. See
++# docs/changelog.d/README.md.
++python3 scripts/changelog.py release || exit 1
++
+ # Commit and push
+ git add . && git commit -m "chore: bump version to $VERSION" && git push
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #527** (2026-12-07): fix(react): parse search queries that contain quote characters (@nurlanmnn)
-- **PR #521** (2026-12-07): fix(embeddings): strip /v1 suffix and use resolved base_url for Ollama context discovery (@pcbeingused33)
-- **PR #517** (2026-12-07): fix(cli): apply .gitignore files in subdirectories (@XiaoyuanWang111)
-- **PR #515** (2026-12-07): fix(chat): handle null completion content (@pcbeingused33)
-- **PR #514** (2026-12-07): feat: add an opt-in SpecStream web document reader (@Specstreamai)
-- **PR #513** (closed): fix: handle empty chat completion content (@sanketpatel32)
+- **PR #541** (2026-12-09): fix(metadata): reject non-dict per-field specs in --metadata-filters instead of crashing (@rtmalikian)
+- **PR #539** (2026-12-09): fix(apps): honor --force-export in the WeChat RAG example (@pcbeingused33)
+- **PR #538** (2026-12-09): fix: peer-review blockers — hybrid fusion score direction, IVF backend resolution (@tommyalba)
+- **PR #537** (2026-12-09): fix(diskann): build under the spawn and forkserver start methods (@XiaoyuanWang111)
+- **PR #536** (2026-12-09): fix(chat): apply thinking budget to GPT-5 reasoning models in OpenAIChat (@pcbeingused33)
+- **PR #534** (2026-12-09): fix(ollama): discover context limit on non-default host/port (@pcbeingused33)
 
 ---
 
@@ -2629,44 +3196,85 @@ Signed-off-by: Raphael Malikian <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. chat): let HFChat load outside the main thread
+## X. peer-review blockers — hybrid fusion score direction, IVF backend resolution
 
 **RULE**:
-When implementing operations in `packages/leann-core/src/leann/chat.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/leann-core/src/leann/api.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3a0a1c06`: chat): let HFChat load outside the main thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2089a667`: peer-review blockers — hybrid fusion score direction, IVF backend resolution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/leann-core/src/leann/chat.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/leann-core/src/leann/api.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-            import threading
-            # Set timeout for model loading (60 seconds). Signal handlers can only
-            # be installed from the main thread, so other threads load without it.
-            use_alarm = threading.current_thread() is threading.main_thread()
-            if use_alarm:
-                old_handler = signal.signal(signal.SIGALRM, timeout_handler)
-                signal.alarm(60)
-                if use_alarm:
-                    signal.alarm(0)  # Cancel the alarm
-                    signal.signal(signal.SIGALRM, old_handler)  # Restore old handler
+import threading
+def _vector_scores_are_distances(backend_name: str, distance_metric: str | None) -> bool:
+    """Whether a backend's returned 'distances' are lower-is-better.
+
+    faiss (HNSW/IVF) and DiskANN return raw inner product for the
+    inner-product metrics ("mips"/"cosine") — higher is better — but L2
+    distance for "l2". flashlib* backends always return kneighbors L2
+    distance regardless of the configured metric.
+    """
+    metric = (distance_metric or "mips").lower()
+    return metric == "l2" or backend_name.startswith("flashlib")
+
+
+        # One shared connection is not safe for concurrent cursors on every
+        # sqlite3 build; serialize access so search() stays thread-safe.
+        self._lock = threading.Lock()
+            # search() is read-only; the connection is shared across threads
+            # (concurrent LeannSearcher.search calls), so it must not be
+            # bound to the creating thread.
+            self._conn = sqlite3.connect(self._db_path, check_same_thread=False)
+        with self._lock:
+            conn = self._connect()
+            conn.executemany(
+                "DELETE FROM bm25_passages WHERE id = ?", ((pid,) for pid in remove_ids)
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-            # Set timeout for model loading (60 seconds)
-            old_handler = signal.signal(signal.SIGALRM, timeout_handler)
-            signal.alarm(60)
-                signal.alarm(0)  # Cancel the alarm
-                signal.signal(signal.SIGALRM, old_handler)  # Restore old handler
+            self._conn = sqlite3.connect(self._db_path)
+        conn = self._connect()
+        conn.executemany("DELETE FROM bm25_passages WHERE id = ?", ((pid,) for pid in remove_ids))
+        conn.executemany(
+            "INSERT INTO bm25_passages(id, text) VALUES (?, ?)",
+            (
+                    d["id"],
+                    _CJK_RUN.sub(_fts5_cjk_ngrams, d.get("text", ""))
+                    if self._cjk_ngrams
+                    else d.get("text", ""),
+                )
+                for d in documents
+            ),
+        )
+        conn.commit()
+        conn = self._connect()
+        if self._cjk_ngrams:
+            fts5_query = _fts5_cjk_query(query)
+        else:
+            terms = re.sub(r"[^\w\s]", "", query).lower().split()
+            fts5_query = " OR ".join(terms)
+        if not fts5_query:
+            return []
+        rows = conn.execute(
+            "SELECT id, -bm25(bm25_passages) AS score "
+            "FROM bm25_passages WHERE bm25_passages MATCH ? "
+            "ORDER BY score DESC LIMIT ?",
+            (fts5_query, top_k),
+        ).fetchall()
+        if self._conn is not None:
+            self._conn.clos
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3a0a1c06` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2089a667` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T04:41:06.668Z",
+  "last_updated": "2026-12-10T04:51:47.329Z",
   "total_records": 3759,
   "domains": {
     "A": {
@@ -11353,8 +11353,8 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-research-knowledge-intelligence-uki.md",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-      "content_hash": "fe0efe0fbcda962ef9aa9a5b7778afbd69f706db9942c43738c7301b3e4473c2",
-      "created_at": "2026-12-05T13:02:04.116Z"
+      "content_hash": "3df8703561907ee36aa9545c87f7223d8aeb48834d90d95343c65a0e36f36080",
+      "created_at": "2026-12-10T04:51:26.774Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria",
@@ -11413,8 +11413,8 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
-      "content_hash": "e32993b7c2642ee7a10af79b835aa902eb996e315eab0b048e16232b3c206d4d",
-      "created_at": "2026-12-05T13:02:21.743Z"
+      "content_hash": "665c68c3425d06290659beac9ac6d3adf64d1e5d42479eaa2fbe1e550e94a7a7",
+      "created_at": "2026-12-10T04:51:46.197Z"
     },
     "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants",
@@ -16811,8 +16811,8 @@
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "repository": "zenbu-labs/terminal-browser",
-      "content_hash": "d9dadc573f3daf75acf64ccb3653f411c6c40a4d0bfda4a02b8300c2acefde43",
-      "created_at": "2026-12-08T22:10:38.452Z"
+      "content_hash": "5285a5f4ba02700866290602ce8b4203458578044de70af95e874194035965ec",
+      "created_at": "2026-12-10T04:51:28.110Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants",
@@ -16847,8 +16847,8 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-learnings-architecture-intelligence-zenbu-labs-termi.md",
       "repository": "zenbu-labs-terminal-browser-learnings",
-      "content_hash": "d89ab55c8b980e7bbaf7ac594b592a3aebcad696463a4f0e9b9e0f32b54217bc",
-      "created_at": "2026-12-08T22:10:48.649Z"
+      "content_hash": "e5d90a3994572c9530d114347e904351e66a0d20bf56904640bafd8cf38205ee",
+      "created_at": "2026-12-10T04:51:45.334Z"
     },
     "DOM-D-2F30EB65": {
       "record_id": "DOM-D-2F30EB65",
@@ -29178,8 +29178,8 @@
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "5c18dba5927024ae1ec2860ea28da70daa63bf21b96eaf002ea693db0dad4a7b",
-      "created_at": "2026-12-08T02:45:45.080Z"
+      "content_hash": "55536b2e0905770772ec3fd3e563bfd72a74e5b32b8ad98d2cdcc2811c9143e4",
+      "created_at": "2026-12-10T04:51:41.130Z"
     },
     "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant",
@@ -29187,8 +29187,8 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-learnings-technical-construction-intelligence-startrail-org-.md",
       "repository": "startrail-org-leann-learnings",
-      "content_hash": "a804b39c38d47d2bda33500f280e3de1b74d2737b9b243192f6ac7c46af5b5f2",
-      "created_at": "2026-12-08T02:45:53.361Z"
+      "content_hash": "1df73ba6551914a620ffa2079a4cd833a62478c0b2a5e4dcfe4541825648a892",
+      "created_at": "2026-12-10T04:51:47.329Z"
     },
     "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants",

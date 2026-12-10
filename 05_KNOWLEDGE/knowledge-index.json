@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T04:41:06.982Z",
+  "last_updated": "2026-12-10T04:51:47.585Z",
   "total_verified_learnings": 9276,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33399,
+  "total_items": 33403,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -115071,9 +115071,9 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "fe0efe0fbcda962ef9aa9a5b7778afbd69f706db9942c43738c7301b3e4473c2",
+      "content_hash": "3df8703561907ee36aa9545c87f7223d8aeb48834d90d95343c65a0e36f36080",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T13:02:04.116Z"
+      "persisted_at": "2026-12-10T04:51:26.774Z"
     },
     "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto": {
       "item_id": "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto",
@@ -234955,8 +234955,8 @@
       "slug": "zenbu-labs-terminal-browser",
       "platform": "github",
       "source_url": "https://github.com/zenbu-labs/terminal-browser",
-      "source_version": "866db6bf",
-      "content_hash": "58b8f0fd03d40fab0019fc0c62535ddd01ad444a50faf79d9e6d92c8a55dbfaa",
+      "source_version": "2acede05",
+      "content_hash": "d56a0276230657a54a75497ce64967f7baaec8f98bede95cd00d2febe6c6a39f",
       "dossier_path": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "promoted_rules": [
@@ -235044,6 +235044,11 @@
           "number": 12991,
           "title": "failing tests on main",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13274,
+          "title": "styled span text overlaying text",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235051,7 +235056,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T22:10:37.140Z",
+      "verified_at": "2026-12-10T04:51:27.140Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235093,10 +235098,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "866db6bf",
-      "content_hash": "d9dadc573f3daf75acf64ccb3653f411c6c40a4d0bfda4a02b8300c2acefde43",
+      "source_version": "2acede05",
+      "content_hash": "5285a5f4ba02700866290602ce8b4203458578044de70af95e874194035965ec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T22:10:38.452Z"
+      "persisted_at": "2026-12-10T04:51:28.110Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser",
@@ -235105,10 +235110,10 @@
       "relative_path": "08_VERIFICATION/zenbu-labs-terminal-browser-verification-protocol-empirical-defect-shield-for-ze.md",
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs/terminal-browser",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "866db6bf",
-      "content_hash": "5dca50e81192d23ec0e24233caf15717dad1d94b4b4ab890dcb8d2d386cd96f0",
+      "source_version": "2acede05",
+      "content_hash": "391bee01a731477c06f69704f76f4e8aae77ac7a04fca3b5415bbbb1381f023a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T22:10:38.808Z"
+      "persisted_at": "2026-12-10T04:51:28.377Z"
     },
     "learn-github-okteto-okteto": {
       "learning_id": "learn-github-okteto-okteto",
@@ -236027,9 +236032,9 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "d89ab55c8b980e7bbaf7ac594b592a3aebcad696463a4f0e9b9e0f32b54217bc",
+      "content_hash": "e5d90a3994572c9530d114347e904351e66a0d20bf56904640bafd8cf38205ee",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T22:10:48.649Z"
+      "persisted_at": "2026-12-10T04:51:45.334Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le",
@@ -236039,9 +236044,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs-terminal-browser-learnings",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d48651db43511c8026e9cace0c71212425225708e1149b5607f03723e200e72",
+      "content_hash": "03cf221a53d3195c039eeadb6b924e8caf71a43f4feebacea2ccccbe2af26263",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T22:10:48.993Z"
+      "persisted_at": "2026-12-10T04:51:45.614Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva",
@@ -288545,8 +288550,8 @@
       "slug": "startrail-org-leann",
       "platform": "github",
       "source_url": "https://github.com/StarTrail-org/LEANN",
-      "source_version": "fd4265c6",
-      "content_hash": "22659da468814698ad635a8999ebeef35877aa1beb8538f1a79468f07f792d4d",
+      "source_version": "2eca0edb",
+      "content_hash": "acc60d5e624910db6ad2d83e31f35848693c30ad73ca5d37b95245382ecd9e2a",
       "dossier_path": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
       "promoted_rules": [
@@ -288574,6 +288579,11 @@
           "number": 12869,
           "title": "let HFChat load outside the main thread",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13275,
+          "title": "peer-review blockers — hybrid fusion score direction, IVF backend resolution",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -288581,7 +288591,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T02:45:43.856Z",
+      "verified_at": "2026-12-10T04:51:40.201Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288609,10 +288619,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "fd4265c6",
-      "content_hash": "5c18dba5927024ae1ec2860ea28da70daa63bf21b96eaf002ea693db0dad4a7b",
+      "source_version": "2eca0edb",
+      "content_hash": "55536b2e0905770772ec3fd3e563bfd72a74e5b32b8ad98d2cdcc2811c9143e4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T02:45:45.080Z"
+      "persisted_at": "2026-12-10T04:51:41.130Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann",
@@ -288621,10 +288631,10 @@
       "relative_path": "08_VERIFICATION/startrail-org-leann-verification-protocol-empirical-defect-shield-for-startrail-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarTrail-org/LEANN",
       "repository": "StarTrail-org/LEANN",
-      "source_version": "fd4265c6",
-      "content_hash": "31d1d9c729e797a471c0cf25e45d4705c4064bb1fd2d8cfc65238067ec8c69d8",
+      "source_version": "2eca0edb",
+      "content_hash": "cedf47dd1a381c2a25fa12c5cddcca079ddc73f697a3cf0bffdc6d887d9d418d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T02:45:45.438Z"
+      "persisted_at": "2026-12-10T04:51:41.394Z"
     },
     "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title": {
       "item_id": "candidate_directive-mobile-fix-locked-note-history-does-not-save-note-title",
@@ -288646,9 +288656,9 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "a804b39c38d47d2bda33500f280e3de1b74d2737b9b243192f6ac7c46af5b5f2",
+      "content_hash": "1df73ba6551914a620ffa2079a4cd833a62478c0b2a5e4dcfe4541825648a892",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T02:45:53.361Z"
+      "persisted_at": "2026-12-10T04:51:47.329Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-startrail-org-leann-learnings",
@@ -288658,9 +288668,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for startrail-org-leann-learnings",
       "repository": "startrail-org-leann-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f2edc9fe04d3f994d32257c1f8d16e22c7fcd72d834ab7168f771b35235c9f5",
+      "content_hash": "7000c75ae8b474aff7b2473a26f5eaa7eb5673eb8f6154058382832cecdc983a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T02:45:53.726Z"
+      "persisted_at": "2026-12-10T04:51:47.585Z"
     },
     "learn-github-nitrojs-nitro": {
       "learning_id": "learn-github-nitrojs-nitro",
@@ -300395,7 +300405,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "6594d4ecf3816efbdb7cae77ba6a2f75cd411215217ebddc8b5052666dd266b4",
+      "content_hash": "be0c44a0063ff7e5ba5608452b0daae93953ea0a7e401264788a6c386c4ed268",
       "dossier_path": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -300404,7 +300414,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T13:02:03.523Z",
+      "verified_at": "2026-12-10T04:51:26.102Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300421,9 +300431,9 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "e32993b7c2642ee7a10af79b835aa902eb996e315eab0b048e16232b3c206d4d",
+      "content_hash": "665c68c3425d06290659beac9ac6d3adf64d1e5d42479eaa2fbe1e550e94a7a7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T13:02:21.743Z"
+      "persisted_at": "2026-12-10T04:51:46.197Z"
     },
     "candidate_directive-move-the-calendar-widget-to-ratatui-calendar": {
       "item_id": "candidate_directive-move-the-calendar-widget-to-ratatui-calendar",
@@ -465449,6 +465459,58 @@
       "content_hash": "6bff4ca8134e910244ef8c4ee776963b70703a32c34a30e192c3cd51be467db1",
       "domain_letter": "I",
       "persisted_at": "2026-12-10T04:41:04.782Z"
+    },
+    "rule-13274": {
+      "learning_id": "rule-13274",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13274,
+      "title": "styled span text overlaying text",
+      "source_url": "https://github.com/zenbu-labs/terminal-browser",
+      "source_version": "2acede05",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T04:51:27.140Z"
+    },
+    "candidate_directive-styled-span-text-overlaying-text": {
+      "item_id": "candidate_directive-styled-span-text-overlaying-text",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y5NL-styled-span-text-overlaying-text.md",
+      "title": "styled span text overlaying text",
+      "repository": "zenbu-labs-terminal-browser-learnings",
+      "source_version": "HEAD",
+      "content_hash": "64ee2f7c9acbe54afdecf1595f69ae5d6f389b09263af11ffc2b85b81378c0e1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T04:51:45.058Z"
+    },
+    "rule-13275": {
+      "learning_id": "rule-13275",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13275,
+      "title": "peer-review blockers — hybrid fusion score direction, IVF backend resolution",
+      "source_url": "https://github.com/StarTrail-org/LEANN",
+      "source_version": "2eca0edb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T04:51:40.201Z"
+    },
+    "candidate_directive-peer-review-blockers-hybrid-fusion-score-direction-ivf-backend-resolution": {
+      "item_id": "candidate_directive-peer-review-blockers-hybrid-fusion-score-direction-ivf-backend-resolution",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y76M-peer-review-blockers-hybrid-fusion-score-direction-ivf-backend-resolution.md",
+      "title": "peer-review blockers — hybrid fusion score direction, IVF backend resolution",
+      "repository": "startrail-org-leann-learnings",
+      "source_version": "HEAD",
+      "content_hash": "532b738517538a70d1dffe939adb15689a4e611331ad1e5fcb478b7bd4f49bc6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T04:51:47.042Z"
     }
   },
   "ai-builder-brain": {

@@ -17732,3 +17732,6 @@
 | `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T04:29:39.594Z` | `react-react-native-web` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7971793D` [Domain H] | Yes (`656eb1b5...`) |
 | `CYCLE-20261210-JZKN` | `2026-12-10T04:40:43.991Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`da7f51c0...`) |
 | `CYCLE-20261210-KAVY` | `2026-12-10T04:40:58.654Z` | `apache/incubator-pegasus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13273` | Yes (`eb638033...`) |
+| `CYCLE-20261210-XRAG` | `2026-12-10T04:51:26.440Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`be0c44a0...`) |
+| `CYCLE-20261210-XS3E` | `2026-12-10T04:51:27.482Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13274` | Yes (`d56a0276...`) |
+| `CYCLE-20261210-Y25Y` | `2026-12-10T04:51:40.534Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13275` | Yes (`acc60d5e...`) |

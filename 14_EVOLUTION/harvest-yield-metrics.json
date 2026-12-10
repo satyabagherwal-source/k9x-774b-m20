@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T04:40:58.667Z",
-  "total_cycles_completed": 16746,
-  "total_learnings_persisted": 16746,
-  "total_rules_promoted": 14373,
+  "last_updated": "2026-12-10T04:51:40.546Z",
+  "total_cycles_completed": 16749,
+  "total_learnings_persisted": 16749,
+  "total_rules_promoted": 14375,
   "history": [
-    {
-      "timestamp": "2026-12-09T13:47:14.262Z",
-      "repository": "SeaQL/sea-orm",
-      "learningId": "learn-github-seaql-sea-orm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T13:59:49.664Z",
-      "repository": "Qwen/Qwen3-4B-Instruct-2507",
-      "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T13:59:51.665Z",
-      "repository": "bilalgursen/liquid-glass",
-      "learningId": "learn-github-bilalgursen-liquid-glass",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T14:09:31.724Z",
       "repository": "inclusionAI/LingSante-3.1-flash",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-10T04:40:58.667Z",
       "repository": "apache/incubator-pegasus",
       "learningId": "learn-github-apache-incubator-pegasus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T04:51:26.452Z",
+      "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T04:51:27.494Z",
+      "repository": "zenbu-labs/terminal-browser",
+      "learningId": "learn-github-zenbu-labs-terminal-browser",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T04:51:40.546Z",
+      "repository": "StarTrail-org/LEANN",
+      "learningId": "learn-github-startrail-org-leann",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
