@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA",
   "source_version": "hf-ashmotv-h3-style-transfer-lora",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T15:10:51.348Z",
+  "timestamp": "2026-12-10T02:23:18.045Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-ashmotv-h3-style-transfer-lora",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Ashmotv/H3-Style-Transfer-LoRA](https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA) (Revision: `hf-ashmotv`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T15:10:51.348Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T02:23:18.045Z`  
 > **Learning ID**: `learn-huggingface-ashmotv-h3-style-transfer-lora`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA](https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:10:50.042Z  
+> **Harvest Timestamp**: 2026-12-10T02:23:16.894Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 8329 downloads | 103 likes
+- **Stars / Engagement**: 11601 downloads | 435 likes
 
 ---
 

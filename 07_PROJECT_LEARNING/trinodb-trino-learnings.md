@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `8ddf1dc2`  
+> **Source Version**: `7a14888e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T01:50:03.376Z  
+> **Timestamp**: 2026-12-10T02:23:31.153Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:50:03.371Z  
+> **Harvest Timestamp**: 2026-12-10T02:23:31.148Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1854,376 +1854,612 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `00dfd9da` (2026-12-07)
-**Commit Message**: Fix byte accounting in VariableWidthBlockBuilder
+### Incident Patch 1: `9a7c0e3c` (2026-12-09)
+**Commit Message**: Build dynamic filter domain without boxing values
 
-VariableWidthBlockBuilder.appendRange reported only per-position
-metadata to BlockBuilderStatus and omitted the copied value bytes.
-Callers such as MergePages that rely on PageBuilder.isFull() could
-over-buffer variable-width columns well past the configured page size,
-causing extra buffer reallocations and higher memory usage.
+Add ValueSet.copyOf(Type, Block), which creates a ValueSet from values
+already in a Block, and use it in JoinDomainBuilder instead of reading
+each value into an Object.
 
-VariableWidthBlockBuilder.appendPositions had the opposite defect: it
-accumulated copied value lengths into totalSize in both loops,
-double-counting the value bytes reported to BlockBuilderStatus.
-
-**File**: `core/trino-spi/src/main/java/io/trino/spi/block/VariableWidthBlockBuilder.java` (modified, +1/-2)
+**File**: `core/trino-main/src/main/java/io/trino/operator/JoinDomainBuilder.java` (modified, +13/-13)
 ```diff
-@@ -277,7 +277,7 @@ public void appendRange(ValueBlock block, int offset, int length)
-         positionCount += length;
+@@ -14,10 +14,10 @@
+ package io.trino.operator;
  
-         if (blockBuilderStatus != null) {
--            blockBuilderStatus.addBytes(length * SIZE_IN_BYTES_PER_POSITION);
-+            blockBuilderStatus.addBytes(length * SIZE_IN_BYTES_PER_POSITION + totalSize);
+ import com.google.common.base.Throwables;
+-import com.google.common.collect.ImmutableList;
+ import io.airlift.units.DataSize;
+ import io.trino.spi.TrinoException;
+ import io.trino.spi.block.Block;
++import io.trino.spi.block.BlockBuilder;
+ import io.trino.spi.block.DictionaryBlock;
+ import io.trino.spi.block.RunLengthEncodedBlock;
+ import io.trino.spi.block.ValueBlock;
+@@ -37,17 +37,16 @@
+ import static io.trino.spi.StandardErrorCode.GENERIC_INSUFFICIENT_RESOURCES;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.FLAT;
+ import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.VALUE_BLOCK_POSITION_NOT_NULL;
++import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.BLOCK_BUILDER;
+ import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.FAIL_ON_NULL;
+ import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.FLAT_RETURN;
+-import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.NULLABLE_RETURN;
+ import static io.trino.spi.function.InvocationConvention.simpleConvention;
+ import static io.trino.spi.predicate.Range.range;
+ import static io.trino.spi.type.DoubleType.DOUBLE;
+ import static io.trino.spi.type.NumberType.NUMBER;
+ import static io.trino.spi.type.RealType.REAL;
+ import static io.trino.spi.type.TypeUtils.isFloatingPointNaN;
+ import static io.trino.spi.type.TypeUtils.readNativeValue;
+-import static io.trino.spi.type.TypeUtils.writeNativeValue;
+ import static java.lang.Math.multiplyExact;
+ import static java.nio.ByteOrder.LITTLE_ENDIAN;
+ import static java.util.Objects.requireNonNull;
+@@ -125,9 +124,7 @@ public JoinDomainBuilder(
+         // Skipping REAL, DOUBLE and NUMBER in collectMinMaxValues to avoid dealing with NaN values
+         this.collectMinMax = minMaxEnabled && type.isOrderable() && type != REAL && type != DOUBLE && type != NUMBER;
+ 
+-        MethodHandle readOperator = typeOperators.getReadValueOperator(type, simpleConvention(NULLABLE_RETURN, FLAT));
+-        readOperator = readOperator.asType(readOperator.type().changeReturnType(Object.class));
+-        this.readFlat = readOperator;
++        this.readFlat = typeOperators.getReadValueOperator(type, simpleConvention(BLOCK_BUILDER, FLAT));
+         this.writeFlat = typeOperators.getReadValueOperator(type, simpleConvention(FLAT_RETURN, VALUE_BLOCK_POSITION_NOT_NULL));
+ 
+         this.hashFlat = typeOperators.getHashCodeOperator(type, simpleConvention(FAIL_ON_NULL, FLAT));
+@@ -295,13 +292,13 @@ public void disableMinMax()
+     public Domain build()
+     {
+         if (collectDistinctValues) {
+-            ImmutableList.Builder<Object> values = ImmutableList.builder();
++            BlockBuilder distinctValues = type.createBlockBuilder(null, distinctSize);
+             for (int i = 0; i < distinctCapacity; i++) {
+                 if (distinctControl[i] != 0) {
+-                    values.add(readValueToObject(i));
++                    writeValue(i, distinctValues);
+                 }
+             }
+-            return Domain.create(ValueSet.copyOf(type, values.build()), nullAllowed);
++            return Domain.create(ValueSet.copyOf(type, distinctValues.build()), nullAllowed);
          }
+         if (collectMinMax) {
+             if (minValue == null) {
+@@ -520,7 +517,7 @@ private int getRecordOffset(int bucket)
+         return bucket * distinctRecordSize;
      }
  
-@@ -318,7 +318,6 @@ public void appendPositions(ValueBlock block, int[] positions, int offset, int l
-             int sourceStart = rawOffsets[rawArrayBase + position];
-             int sourceLength = rawOffsets[rawArrayBase + position + 1] - sourceStart;
-             System.arraycopy(sourceBytes, sourceBytesOffset + sourceStart, bytes, offsets[positionCount + i], sourceLength);
--            totalSize += sourceLength;
-         }
+-    private Object readValueToObject(int position)
++    private void writeValue(int position, BlockBuilder blockBuilder)
+     {
+         int recordOffset = getRecordOffset(position);
  
-         // update nulls
+@@ -532,11 +529,12 @@ private Object readValueToObject(int position)
+                 variableChunkOffset = getChunkOffset(distinctRecords, recordOffset);
+             }
+ 
+-            return (Object) readFlat.invokeExact(
++            readFlat.invokeExact(
+                     distinctRecords,
+                     recordOffset + distinctRecordValueOffset,
+                     variableWidthChunk,
+-                    variableChunkOffset);
++                    variableChunkOffset,
++                    blockBuilder);
+         }
+         catch (Throwable throwable) {
+             Throwables.throwIfUnchecked(throwable);
+@@ -546,7 +544,9 @@ private Object readValueToObject(int position)
+ 
+     private ValueBlock readValueToBlock(int position)
+     {
+-        return writeNativeValue(type, readValueToObject(position));
++        BlockBuilder blockBuilder = type.createBlockBuilder(null, 1);
++        writeValue(position, blockBuilder);
++        return blockBuilder.buildValueBlock();
+     }
+ 
+     private long valueHashCode(byte[] values, int position)
 ```
 
-**File**: `core/trino-spi/src/test/java/io/trino/spi/block/TestVariableWidthBlockBuilder.java` (modified, +40/-0)
+**File**: `core/trino-spi/src/main/java/io/trino/spi/predicate/EquatableValueSet.java` (modified, +9/-0)
 ```diff
-@@ -47,6 +47,46 @@ public void testFixedBlockIsFull()
-         testIsFull(PageBuilder.withMaxPageSize(VARCHAR_ENTRY_SIZE * EXPECTED_ENTRY_COUNT, ImmutableList.of(VARCHAR)));
+@@ -115,6 +115,15 @@ static EquatableValueSet copyOf(Type type, Collection<?> values)
+                 .collect(toLinkedSet()), false);
      }
  
-+    @Test
-+    public void testAppendRangeUpdatesBlockBuilderStatus()
++    static EquatableValueSet copyOf(Type type, Block values)
 +    {
-+        VariableWidthBlockBuilder sourceBuilder = new VariableWidthBlockBuilder(null, 5, 64);
-+        sourceBuilder.writeEntry(utf8Slice("ignored"));
-+        sourceBuilder.writeEntry(utf8Slice("hello"));
-+        sourceBuilder.appendNull();
-+        sourceBuilder.writeEntry(utf8Slice("world!!"));
-+        sourceBuilder.writeEntry(utf8Slice("tail"));
-+        VariableWidthBlock source = sourceBuilder.buildValueBlock();
-+
-+        int expectedBytes = 3 * (Integer.BYTES + Byte.BYTES) + "hello".length() + "world!!".length();
-+        PageBuilderStatus pageBuilderStatus = new PageBuilderStatus(expectedBytes);
-+        VariableWidthBlockBuilder builder = new VariableWidthBlockBuilder(pageBuilderStatus.createBlockBuilderStatus(), 4, 0);
-+
-+        builder.appendRange(source, 1, 3);
-+        assertThat(pageBuilderStatus.getSizeInBytes()).isEqualTo(expectedBytes);
-+        assertThat(pageBuilderStatus.isFull()).isTrue();
-+    }
-+
-+    @Test
-+    public void testAppendPositionsUpdatesBlockBuilderStatus()
-+    {
-+        VariableWidthBlockBuilder sourceBuilder = new VariableWidthBlockBuilder(null, 5, 64);
-+        sourceBuilder.writeEntry(utf8Slice("ignored"));
-+        sourceBuilder.writeEntry(utf8Slice("hello"));
-+        sourceBuilder.appendNull();
-+        sourceBuilder.writeEntry(utf8Slice("world!!"));
-+        sourceBuilder.writeEntry(utf8Slice("tail"));
-+        VariableWidthBlock source = sourceBuilder.buildValueBlock();
-+
-+        int expectedBytes = 3 * (Integer.BYTES + Byte.BYTES) + "hello".length() + "world!!".length();
-+        PageBuilderStatus pageBuilderStatus = new PageBuilderStatus(expectedBytes);
-+        VariableWidthBlockBuilder builder = new VariableWidthBlockBuilder(pageBuilderStatus.createBlockBuilderStatus(), 4, 0);
-+
-+        builder.appendPositions(source, new int[] {-1, 3, 2, 1, -1}, 1, 3);
-+        assertThat(pageBuilderStatus.getSizeInBytes()).isEqualTo(expectedBytes);
-+        assertThat(pageBuilderStatus.isFull()).isTrue();
-+    }
-+
-     @Test
-     public void testInitialEntryCapacity()
-     {
-```
-
----
-
-### Incident Patch 2: `4c8e5b0e` (2026-12-08)
-**Commit Message**: Revert "Fix date_trunc around time zone offset changes"
-
-This reverts production code changes of commit
-5f3362965f44ff95de3743e9372715e56dba4ce4, but keeps its tests, with
-expected values adjusted to the restored behavior and TODOs linking to
-the issues describing the desired one.
-
-The implementation delivered desired properties for zones west of UTC
-only. The correct implementation requires understanding of desired
-date_trunc behavior around zone offset changes (what happens when
-midnight was not present? what happens when hour repeats? what happens
-when hour is non-contiguous (02:30 -> 01:30 switch)? what happens when
-day is non-contiguous (00:01 -> 23:01 switch)?). These problems weren't
-apparent enough when the change being reverted was landed.
-
-Revert restores original behavior as of last released version so that
-the proper fix can be reviewed as a single unified change.
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/timestamptz/DateTrunc.java` (modified, +12/-19)
-```diff
-@@ -19,17 +19,14 @@
- import io.trino.spi.function.ScalarFunction;
- import io.trino.spi.function.SqlType;
- import io.trino.spi.type.LongTimestampWithTimeZone;
--import org.joda.time.DateTimeField;
--import org.joda.time.DateTimeZone;
- import org.joda.time.chrono.ISOChronology;
- 
- import static io.trino.operator.scalar.DateTimeFunctions.getTimestampField;
- import static io.trino.spi.type.DateTimeEncoding.unpackMillisUtc;
- import static io.trino.spi.type.DateTimeEncoding.updateMillisUtc;
- import static io.trino.spi.type.TimeZoneKey.getTimeZoneKey;
--import static io.trino.spi.type.Timestamps.MILLISECONDS_PER_DAY;
--import static io.trino.util.DateTimeZoneIndex.getDateTimeZone;
--import static io.trino.util.DateTimeZoneIndex.unpackDateTimeZone;
-+import static io.trino.util.DateTimeZoneIndex.getChronology;
-+import static io.trino.util.DateTimeZoneIndex.unpackChronology;
- 
- @Description("Truncate to the specified precision")
- @ScalarFunction("date_trunc")
-@@ -43,7 +40,11 @@ public static long truncate(
-             @SqlType("varchar(x)") Slice unit,
-             @SqlType("timestamp(p) with time zone") long packedEpochMillis)
-     {
--        long epochMillis = truncateEpochMillis(unpackDateTimeZone(packedEpochMillis), unit, unpackMillisUtc(packedEpochMillis));
-+        ISOChronology chronology = unpackChronology(packedEpochMillis);
-+        long epochMillis = unpackMillisUtc(packedEpochMillis);
-+
-+        epochMillis = getTimestampField(chronology, unit).roundFloor(epochMillis);
-+
-         return updateMillisUtc(epochMillis, packedEpochMillis);
-     }
- 
-@@ -53,20 +54,12 @@ public static LongTimestampWithTimeZone truncate(
-             @SqlType("varchar(x)") Slice unit,
-             @SqlType("timestamp(p) with time zone") LongTimestampWithTimeZone timestamp)
-     {
--        long epochMillis = truncateEpochMillis(getDateTimeZone(getTimeZoneKey(timestamp.getTimeZoneKey())), unit, timestamp.getEpochMillis());
-+        ISOChronology chronology = getChronology(getTimeZoneKey(timestamp.getTimeZoneKey()));
-+        long epochMillis = timestamp.getEpochMillis();
-+
-+        epochMillis = getTimestampField(chronology, unit).roundFloor(epochMillis);
-+
-         // smallest unit of truncation is "millisecond", so the fraction is always 0
-         return LongTimestampWithTimeZone.fromEpochMillisAndFraction(epochMillis, 0, timestamp.getTimeZoneKey());
-     }
--
--    private static long truncateEpochMillis(DateTimeZone zone, Slice unit, long epochMillis)
--    {
--        DateTimeField field = getTimestampField(ISOChronology.getInstanceUTC(), unit);
--        long truncatedLocalMillis = field.roundFloor(zone.convertUTCToLocal(epochMillis));
--        if (field.getDurationField().getUnitMillis() < MILLISECONDS_PER_DAY) {
--            // A repeated wall-clock hour is two distinct hours, so prefer the instant with the input's offset
--            return zone.convertLocalToUTC(truncatedLocalMillis, false, epochMillis);
--        }
--        // A day whose start was observed twice starts at the first occurrence
--        return zone.convertLocalToUTC(truncatedLocalMillis, false);
--    }
- }
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/timestamptz/TestDateTrunc.java` (modified, +11/-8)
-```diff
-@@ -208,10 +208,11 @@ public void testDateTruncMilliSecond()
-     @Test
-     public void testDateTruncAmbiguousMidnight()
-     {
--        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 10:00 America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00 UTC' AT TIME ZONE 'America/Havana'");
--        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 10:00:00.123456 America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00:00.000000 UTC' AT TIME ZONE 'America/Havana'");
--        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 05:30 UTC' AT TIME ZONE 'America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00 UTC' AT TIME ZONE 'America/Havana'");
--        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 05:30:00.123456 UTC' AT TIME ZONE 'America/Havana')")).matches("TIMESTAMP '2025-11-02 04:00:00.000000 UTC' AT TIME ZONE 'America/Havana'");
-+        // TODO https://github.com/trinodb/trino/issues/32621 should be the first midnight: TIMESTAMP '2025-11-02 04:00 UTC' AT TIME ZONE 'America/Havana'
-+        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 10:00 America/Havana')")).matches("TIMESTAMP '2025-11-02 05:00 UTC' AT TIME ZONE 'America/Havana'");
-+        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 10:00:00.123456 America/Havana')")).matches("TIMESTAMP '2025-11-02 05:00:00.000000 UTC' AT TIME ZONE 'America/Havana'");
-+        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 05:30 UTC' AT TIME ZONE 'America/Havana')")).matches("TIMESTAMP '2025-11-02 05:00 UTC' AT TIME ZONE 'America/Havana'");
-+        assertThat(assertions.expression("date_trunc('day', TIMESTAMP '2025-11-02 05:30:00.123456 UTC' AT TIME ZONE 'America/Havana')")).matches("TIMESTAMP '2025-11-02 05:00:00.000000 UTC' AT TIME ZONE 'America/Havana'");
-     }
- 
-     @Test
-@@ -234,11 +235,13 @@ public void testDateTruncRepeatedHour()
-     @Test
-     public void testDateTruncHourAcrossHalfHourOffsetChange()
-     {
--        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-04-05 15:15 UTC' AT TIME ZONE 'Australia/Lord_Howe')")).matches("TIMESTAMP '2025-04-05 14:00 UTC' AT TIME ZONE 'Australia/Lord_Howe'");
--        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-04-05 15:15:00.123456 UTC' AT TIME ZONE 'Australia/Lord_Howe')")).matches("TIMESTAMP '2025-04-05 14:00:00.000000 UTC' AT TIME ZONE 'Australia/Lord_Howe'");
-+        // TODO https://github.com/trinodb/trino/issues/32621 should be a whole hour: TIMESTAMP '2025-04-05 14:00 UTC' AT TIME ZONE 'Australia/Lord_Howe'
-+        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-04-05 15:15 UTC' AT TIME ZONE 'Australia/Lord_Howe')")).matches("TIMESTAMP '2025-04-05 14:30 UTC' AT TIME ZONE 'Australia/Lord_Howe'");
-+        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-04-05 15:15:00.123456 UTC' AT TIME ZONE 'Australia/Lord_Howe')")).matches("TIMESTAMP '2025-04-05 14:30:00.000000 UTC' AT TIME ZONE 'Australia/Lord_Howe'");
- 
--        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-10-05 02:45 Australia/Lord_Howe')")).matches("TIMESTAMP '2025-10-05 02:30 Australia/Lord_Howe'");
--        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-10-05 02:45:00.123456 Australia/Lord_Howe')")).matches("TIMESTAMP '2025-10-05 02:30:00.000000 Australia/Lord_Howe'");
-+        // TODO https://github.com/trinodb/trino/issues/32621 should be TIMESTAMP '2025-10-05 02:30 Australia/Lord_Howe'
-+        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-10-05 02:45 Australia/Lord_Howe')")).matches("TIMESTAMP '2025-10-05 01:30 Australia/Lord_Howe'");
-+        assertThat(assertions.expression("date_trunc('hour', TIMESTAMP '2025-10-05 02:45:00.123456 Australia/Lord_Howe')")).matches("TIMESTAMP '2025-10-05 01:30:00.000000 Australia/Lord_Howe'");
-     }
- 
-     @Test
-```
-
----
-
-### Incident Patch 3: `8ddf1dc2` (2026-12-04)
-**Commit Message**: Handle nulls exceeding row count in stats merge
-
-**File**: `lib/trino-metastore/src/main/java/io/trino/metastore/StatisticsUpdateMode.java` (modified, +3/-3)
-```diff
-@@ -152,7 +152,7 @@ private static boolean isAllNull(PartitionStatistics stats, HiveColumnStatistics
-         if (stats.basicStatistics().getRowCount().isEmpty() || columnStats.getNullsCount().isEmpty()) {
-             return false;
-         }
--        return stats.basicStatistics().getRowCount().orElseThrow() == columnStats.getNullsCount().orElseThrow();
-+        return stats.basicStatistics().getRowCount().orElseThrow() <= columnStats.getNullsCount().orElseThrow();
-     }
- 
-     private static OptionalDouble mergeAverageColumnLength(String column, PartitionStatistics first, PartitionStatistics second)
-@@ -168,10 +168,10 @@ private static OptionalDouble mergeAverageColumnLength(String column, PartitionS
-         HiveColumnStatistics secondColumn = second.columnStatistics().get(column);
- 
-         // if one column is entirely null, return the average column length of the other column
--        if (firstRowCount == firstColumn.getNullsCount().orElse(0)) {
-+        if (firstRowCount <= firstColumn.getNullsCount().orElse(0)) {
-             return secondColumn.getAverageColumnLength();
-         }
--        if (secondRowCount == secondColumn.getNullsCount().orElse(0)) {
-+        if (secondRowCount <= secondColumn.getNullsCount().orElse(0)) {
-             return firstColumn.getAverageColumnLength();
-         }
- 
-```
-
-**File**: `plugin/trino-hive/src/main/java/io/trino/plugin/hive/metastore/glue/GlueConverter.java` (modified, +7/-1)
-```diff
-@@ -583,7 +583,7 @@ private static Optional<ColumnStatisticsData> toGlueColumnStatisticsData(HiveCol
-         return Optional.empty();
-     }
- 
--    // Glue will accept null as min/max values, but return 0 when reading
-+    // Glue will accept null as min/max values or invalid average lengths, but return 0 when reading
-     // to avoid incorrect statistics we skip writes for columns that have min/max null
-     // this can be removed once Glue fixes this behavior
-     private static boolean isGlueWritable(HiveColumnStatistics columnStatistics)
-@@ -604,6 +604,12 @@ private static boolean isGlueWritable(HiveColumnStatistics columnStatistics)
-             IntegerStatistics integerStatistics = columnStatistics.getIntegerStatistics().get();
-             return integerStatistics.getMin().isPresent() && integerStatistics.getMax().isPresent();
-         }
-+        if (columnStatistics.getAverageColumnLength().isPresent()) {
-+            double averageLength = columnStatistics.getAverageColumnLength().orElseThrow();
-+            return Double.isFinite(averageLength)
-+                    && averageLength >= 0
-+                    && (columnStatistics.getMaxValueSizeInBytes().isEmpty() || averageLength <= columnStatistics.getMaxValueSizeInBytes().orElseThrow());
++        Set<ValueEntry> entries = new LinkedHashSet<>();
++        for (int position = 0; position < values.getPositionCount(); position++) {
++            entries.add(new ValueEntry(type, values.getSingleValueBlock(position)));
 +        }
-         return true;
-     }
- 
-```
-
-**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/metastore/TestStatisticsUpdateMode.java` (modified, +30/-0)
-```diff
-@@ -268,6 +268,36 @@ void testMergeStringColumnStatistics()
-         assertThat(MERGE_INCREMENTAL.updatePartitionStatistics(firstStats, secondStats).columnStatistics().get("column_name").getAverageColumnLength()).hasValue(3.0);
-     }
- 
-+    @Test
-+    void testMergeNullsCountExceedingRowCount()
-+    {
-+        PartitionStatistics existingStats = new PartitionStatistics(
-+                new HiveBasicStatistics(1, 161, 0, 0),
-+                ImmutableMap.of("column_name", HiveColumnStatistics.builder()
-+                        .setMaxValueSizeInBytes(0)
-+                        .setAverageColumnLength(0.0)
-+                        .setNullsCount(162)
-+                        .setDistinctValuesWithNullCount(1)
-+                        .build()));
-+        PartitionStatistics insertStats = new PartitionStatistics(
-+                new HiveBasicStatistics(1, 1, 0, 0),
-+                ImmutableMap.of("column_name", HiveColumnStatistics.builder()
-+                        .setMaxValueSizeInBytes(2160)
-+                        .setAverageColumnLength(2160.0)
-+                        .setNullsCount(0)
-+                        .setDistinctValuesWithNullCount(1)
-+                        .build()));
-+
-+        HiveColumnStatistics expected = HiveColumnStatistics.builder()
-+                .setMaxValueSizeInBytes(2160)
-+                .setAverageColumnLength(2160.0)
-+                .setNullsCount(162)
-+                .setDistinctValuesWithNullCount(2)
-+                .build();
-+        assertThat(MERGE_INCREMENTAL.updatePartitionStatistics(existingStats, insertStats).columnStatistics().get("column_name")).isEqualTo(expected);
-+        assertThat(MERGE_INCREMENTAL.updatePartitionStatistics(insertStats, existingStats).columnStatistics().get("column_name")).isEqualTo(expected);
++        return new EquatableValueSet(type, true, entries, false);
 +    }
 +
-     @Test
-     void testMergeGenericColumnStatistics()
+     @JsonProperty
+     @Override
+     public Type getType()
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/predicate/FloatingPointValueSet.java` (modified, +16/-0)
+```diff
+@@ -15,6 +15,7 @@
+ 
+ import com.fasterxml.jackson.annotation.JsonCreator;
+ import com.fasterxml.jackson.annotation.JsonProperty;
++import io.trino.spi.block.Block;
+ import io.trino.spi.type.TrinoNumber;
+ import io.trino.spi.type.Type;
+ 
+@@ -101,6 +102,21 @@ public static FloatingPointValueSet copyOf(Type type, Collection<?> values)
+         return new FloatingPointValueSet(SortedRangeSet.of(type, ordered), nan, true);
+     }
+ 
++    static FloatingPointValueSet copyOf(Type type, Block values)
++    {
++        int[] orderedPositions = new int[values.getPositionCount()];
++        int orderedCount = 0;
++        for (int position = 0; position < values.getPositionCount(); position++) {
++            if (!isFloatingPointNaN(type, values, position)) {
++                orderedPositions[orderedCount] = position;
++                orderedCount++;
++            }
++        }
++        boolean nan = orderedCount < values.getPositionCount();
++        Block ordered = nan ? values.copyPositions(orderedPositions, 0, orderedCount) : values;
++        return new FloatingPointValueSet(SortedRangeSet.copyOfUnorderedValues(type, ordered), nan, true);
++    }
++
+     @Override
+     public Type getType()
      {
 ```
 
-**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/metastore/glue/TestGlueConverter.java` (modified, +26/-0)
+**File**: `core/trino-spi/src/main/java/io/trino/spi/predicate/SortedRangeSet.java` (modified, +33/-6)
+```diff
+@@ -233,7 +233,7 @@ static SortedRangeSet of(Type type, Object first, Object... rest)
+         }
+         Block block = blockBuilder.build();
+ 
+-        return fromUnorderedValuesBlock(type, block);
++        return copyOfUnorderedValues(type, block);
+     }
+ 
+     static SortedRangeSet of(Type type, Collection<?> values)
+@@ -269,13 +269,31 @@ static SortedRangeSet of(Type type, Collection<?> values)
+         }
+         Block block = blockBuilder.build();
+ 
+-        return fromUnorderedValuesBlock(type, block);
++        return copyOfUnorderedValues(type, block);
+     }
+ 
+-    private static SortedRangeSet fromUnorderedValuesBlock(Type type, Block block)
++    /// Provided non-null values, which must not be NaN, are unioned together to form the SortedRangeSet.
++    static SortedRangeSet copyOfUnorderedValues(Type type, Block block)
+     {
+-        checkArgument(!isDirectLongComparisonValidType(type), "Unexpected type in generic builder: %s", type);
+-        checkArgument(!isSliceOrderedType(type), "Unexpected type in generic builder: %s", type);
++        if (block.getPositionCount() == 0) {
++            return none(type);
++        }
++        if (isDirectLongComparisonValidType(type)) {
++            long[] values = new long[block.getPositionCount()];
++            for (int position = 0; position < block.getPositionCount(); position++) {
++                values[position] = type.getLong(block, position);
++            }
++            Arrays.sort(values);
++            return fromOrderedLongValues(type, values);
++        }
++        if (isSliceOrderedType(type)) {
++            Slice[] values = new Slice[block.getPositionCount()];
++            for (int position = 0; position < block.getPositionCount(); position++) {
++                values[position] = type.getSlice(block, position);
++            }
++            Arrays.sort(values);
++            return fromOrderedSliceValues(type, values);
++        }
+ 
+         // choice of placing unordered values first or last does not matter for this code
+         MethodHandle comparisonOperator = TUPLE_DOMAIN_TYPE_OPERATORS.getComparisonUnorderedLastOperator(type, simpleConvention(FAIL_ON_NULL, BLOCK_POSITION, BLOCK_POSITION));
+@@ -304,10 +322,19 @@ private static SortedRangeSet fromUnorderedValuesBlock(Type type, Block block)
+             dictionaryIndex++;
+         }
+ 
++        // point the dictionary at a copy of the distinct values
++        int distinctCount = dictionaryIndex / 2;
++        int[] distinctPositions = new int[distinctCount];
++        for (int i = 0; i < distinctCount; i++) {
++            distinctPositions[i] = dictionary[2 * i];
++            dictionary[2 * i] = i;
++            dictionary[2 * i + 1] = i;
++        }
++
+         return new SortedRangeSet(
+                 type,
+                 allInclusive(dictionaryIndex),
+-                DictionaryBlock.create(dictionaryIndex, block, dictionary),
++                DictionaryBlock.create(dictionaryIndex, block.copyPositions(distinctPositions, 0, distinctCount), dictionary),
+                 DISCRETE);
+     }
+ 
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/predicate/ValueSet.java` (modified, +19/-0)
+```diff
+@@ -15,13 +15,15 @@
+ 
+ import com.fasterxml.jackson.annotation.JsonSubTypes;
+ import com.fasterxml.jackson.annotation.JsonTypeInfo;
++import io.trino.spi.block.Block;
+ import io.trino.spi.type.Type;
+ 
+ import java.util.ArrayList;
+ import java.util.Collection;
+ import java.util.List;
+ import java.util.Optional;
+ 
++import static io.trino.spi.predicate.Preconditions.checkArgument;
+ import static io.trino.spi.type.TypeUtils.typeHasNaN;
+ import static java.util.Arrays.asList;
+ import static java.util.Objects.requireNonNull;
+@@ -96,6 +98,23 @@ static ValueSet copyOf(Type type, Collection<?> values)
+         throw new IllegalArgumentException("Cannot create discrete ValueSet with non-comparable type: " + type);
+     }
+ 
++    /// Same as [#copyOf(Type,Collection)] with a collection of the block's values as native values.
++    /// The block must not contain nulls.
++    static ValueSet copyOf(Type type, Block values)
++    {
++        checkArgument(!values.hasNull(), "values contain null");
++        if (typeHasNaN(type)) {
++            return FloatingPointValueSet.copyOf(type, values);
++        }
++        if (type.isOrderable()) {
++            return SortedRangeSet.copyOfUnorderedValues(type, values);
++        }
++        if (type.isComparable()) {
++            return EquatableValueSet.copyOf(type, values);
++        }
++        throw new IllegalArgumentException("Cannot create discrete ValueSet with non-comparable type: " + type);
++    }
++
+     static ValueSet ofRanges(Range first, Range... rest)
+     {
+         if (!typeHasNaN(first.getType())) {
+```
+
+**File**: `core/trino-spi/src/main/java/io/trino/spi/type/TypeUtils.java` (modified, +10/-0)
 ```diff
 @@ -19,6 +19,7 @@
- import io.trino.metastore.Column;
- import io.trino.metastore.Database;
- import io.trino.metastore.HiveBucketProperty;
-+import io.trino.metastore.HiveColumnStatistics;
- import io.trino.metastore.Partition;
- import io.trino.metastore.Storage;
- import io.trino.metastore.StorageFormat;
-@@ -28,6 +29,7 @@
- import io.trino.spi.function.LanguageFunction;
- import io.trino.spi.security.PrincipalType;
+ import io.trino.spi.block.ValueBlock;
+ import jakarta.annotation.Nullable;
+ 
++import java.util.Collection;
+ import java.util.function.Predicate;
+ 
+ import static io.trino.spi.type.DoubleType.DOUBLE;
+@@ -74,6 +75,15 @@ public static ValueBlock writeNativeValue(Type type, @Nullable Object value)
+         return blockBuilder.buildValueBlock();
+     }
+ 
++    public static ValueBlock writeNativeValues(Type type, Collection<?> values)
++    {
++        BlockBuilder blockBuilder = type.createBlockBuilder(null, values.size());
++        for (Object value : values) {
++            writeNativeValue(type, blockBuilder, value);
++        }
++        return blockBuilder.buildValueBlock();
++    }
++
+     /**
+      * Write a native value object to the current entry of {@code blockBuilder}.
+      */
+```
+
+**File**: `core/trino-spi/src/test/java/io/trino/spi/predicate/TestValueSet.java` (modified, +66/-0)
+```diff
+@@ -13,6 +13,9 @@
+  */
+ package io.trino.spi.predicate;
+ 
++import io.trino.spi.block.Block;
++import io.trino.spi.block.DictionaryBlock;
++import io.trino.spi.block.LongArrayBlock;
+ import io.trino.spi.block.SqlMap;
+ import io.trino.spi.block.SqlRow;
+ import io.trino.spi.type.ArrayType;
+@@ -27,6 +30,8 @@
  import org.junit.jupiter.api.Test;
-+import software.amazon.awssdk.services.glue.model.ColumnStatistics;
- import software.amazon.awssdk.services.glue.model.DatabaseInput;
- import software.amazon.awssdk.services.glue.model.PartitionInput;
- import software.amazon.awssdk.services.glue.model.SerDeInfo;
-@@ -54,6 +56,8 @@
- import static io.trino.plugin.hive.util.HiveUtil.ICEBERG_TABLE_TYPE_NAME;
- import static io.trino.plugin.hive.util.HiveUtil.ICEBERG_TABLE_TYPE_VALUE;
- import static io.trino.plugin.hive.util.HiveUtil.SPARK_TABLE_PROVIDER_KEY;
-+import static java.lang.Double.NaN;
-+import static java.lang.Double.POSITIVE_INFINITY;
+ 
+ import java.util.List;
++import java.util.Optional;
++import java.util.stream.LongStream;
+ 
+ import static io.airlift.slice.Slices.utf8Slice;
+ import static io.trino.spi.block.MapValueBuilder.buildMapValue;
+@@ -66,11 +71,13 @@
+ import static io.trino.spi.type.TimestampWithTimeZoneType.TIMESTAMP_TZ_SECONDS;
+ import static io.trino.spi.type.TinyintType.TINYINT;
+ import static io.trino.spi.type.TypeUtils.writeNativeValue;
++import static io.trino.spi.type.TypeUtils.writeNativeValues;
+ import static io.trino.spi.type.UuidType.UUID;
+ import static io.trino.spi.type.UuidType.javaUuidToTrinoUuid;
+ import static io.trino.spi.type.VarbinaryType.VARBINARY;
+ import static io.trino.spi.type.VarcharType.VARCHAR;
+ import static io.trino.spi.type.VarcharType.createVarcharType;
++import static java.lang.Double.doubleToRawLongBits;
+ import static java.lang.Double.longBitsToDouble;
+ import static java.lang.Float.floatToIntBits;
+ import static java.lang.Float.floatToRawIntBits;
+@@ -150,6 +157,25 @@ private static void testRejectNullOnCreate(Type type, Object exampleValueA, Obje
+                 .as("ValueSet.copyOf %s with non-null values and a null value", type)
+                 .isInstanceOf(NullPointerException.class)
+                 .hasMessage("value is null");
++
++        assertThatThrownBy(() -> ValueSet.copyOf(type, writeNativeValues(type, asList(exampleValueA, exampleValueB, null, exampleValueC))))
++                .as("ValueSet.copyOf %s with a block of non-null values and a null value", type)
++                .isInstanceOf(IllegalArgumentException.class)
++                .hasMessage("values contain null");
++
++        List<Object> values = List.of(exampleValueC, exampleValueA, exampleValueB, exampleValueA, exampleValueC);
++        assertThat(ValueSet.copyOf(type, writeNativeValues(type, values)))
++                .as("ValueSet.copyOf %s with a block", type)
++                .isEqualTo(ValueSet.copyOf(type, values));
++
++        Block dictionaryBlock = DictionaryBlock.create(5, writeNativeValues(type, List.of(exampleValueA, exampleValueB, exampleValueC)), new int[] {2, 0, 1, 0, 2});
++        assertThat(ValueSet.copyOf(type, dictionaryBlock))
++                .as("ValueSet.copyOf %s with a dictionary block", type)
++                .isEqualTo(ValueSet.copyOf(type, values));
++
++        assertThat(ValueSet.copyOf(type, writeNativeValues(type, List.of())))
++                .as("ValueSet.copyOf %s with an empty block", type)
++                .isEqualTo(ValueSet.none(type));
+     }
+ 
+     private static SqlRow rowValue(RowType rowType, long first, String second)
+@@ -168,6 +194,24 @@ private static SqlMap mapValue(MapType mapType, long key, String value)
+         });
+     }
+ 
++    @Test
++    public void testCopyOfBlockDoesNotRetainBlock()
++    {
++        testCopyOfBlockDoesNotRetainBlock(BIGINT, LongStream.range(0, 10_000).boxed().toList());
++        testCopyOfBlockDoesNotRetainBlock(DOUBLE, LongStream.range(0, 10_000).mapToObj(value -> (double) value).toList());
++        testCopyOfBlockDoesNotRetainBlock(VARCHAR, LongStream.range(0, 10_000).mapToObj(value -> utf8Slice("value " + value)).toList());
++        testCopyOfBlockDoesNotRetainBlock(TIMESTAMP_PICOS, LongStream.range(0, 10_000).mapToObj(value -> new LongTimestamp(value, 0)).toList());
++    }
++
++    private static void testCopyOfBlockDoesNotRetainBlock(Type type, List<?> dictionaryValues)
++    {
++        Block dictionary = writeNativeValues(type, dictionaryValues);
++        Block values = DictionaryBlock.create(3, dictionary, new int[] {7, 3, 7});
++        assertThat(ValueSet.copyOf(type, values).getRetainedSizeInBytes())
++                .as("ValueSet.copyOf %s retained size", type)
++                .isLessThan(dictionary.getRetainedSizeInBytes() / 10);
++    }
++
+     @Test
+     public void testDoubleNaNOnCreate()
+     {
+@@ -194,6 +238,10 @@ public void testDoubleNaNOnCreate()
+         // ValueSet.copyOf with NaN first, in case the method has a special treatment for first value
+         assertThat(ValueSet.copyOf(DOUBLE, List.of(Double.NaN, 42., 123., 127.)).containsValue(Double.NaN))
+                 .isTrue();
++
++        // ValueSet.copyOf with a block with different NaNs
++        assertThat(ValueSet.copyOf(DOUBLE, new LongArrayBlock(4, Optional.empty(), new long[] {doubleToRawLongBits(42.), 0x7FF8123412341234L, doubleToRawLongBits(123.), doubleToRawLongBits(Double.NaN)})))
++                .isEqualTo(ValueSet.copyOf(DOUBLE, List.of(42., 123., Double.NaN)));
+     }
+ 
+     @Test
+@@ -222,6 +270,24 @@ public void testRealNaNOnCreate()
+         // ValueSet.copyOf with NaN first, in case the method has a special treatment for first value
+  
+```
+
+---
+
+### Incident Patch 2: `7a14888e` (2026-12-08)
+**Commit Message**: Fix Lakehouse errors for corrupted table handles
+
+LakehouseMetadata did not route CorruptedIcebergTableHandle or
+CorruptedDeltaLakeTableHandle to their connector, so a table whose
+metadata cannot be read failed with "Unsupported table handle" and the
+original error was lost.
+
+**File**: `plugin/trino-lakehouse/src/main/java/io/trino/plugin/lakehouse/LakehouseMetadata.java` (modified, +6/-4)
+```diff
+@@ -18,6 +18,7 @@
+ import com.google.common.collect.Iterators;
+ import io.airlift.slice.Slice;
+ import io.trino.metastore.Table;
++import io.trino.plugin.deltalake.CorruptedDeltaLakeTableHandle;
+ import io.trino.plugin.deltalake.DeltaLakeInsertTableHandle;
+ import io.trino.plugin.deltalake.DeltaLakeMergeTableHandle;
+ import io.trino.plugin.deltalake.DeltaLakeMetadata;
+@@ -34,6 +35,7 @@
+ import io.trino.plugin.hive.TransactionalMetadata;
+ import io.trino.plugin.hudi.HudiMetadata;
+ import io.trino.plugin.hudi.HudiTableHandle;
++import io.trino.plugin.iceberg.CorruptedIcebergTableHandle;
+ import io.trino.plugin.iceberg.IcebergMergeTableHandle;
+ import io.trino.plugin.iceberg.IcebergMetadata;
+ import io.trino.plugin.iceberg.IcebergPartitioningHandle;
+@@ -1034,8 +1036,8 @@ private ConnectorMetadata forHandle(ConnectorTableHandle handle)
+     {
+         return switch (handle) {
+             case HiveTableHandle _ -> hiveMetadata;
+-            case IcebergTableHandle _ -> icebergMetadata;
+-            case DeltaLakeTableHandle _ -> deltaMetadata;
++            case IcebergTableHandle _, CorruptedIcebergTableHandle _ -> icebergMetadata;
++            case DeltaLakeTableHandle _, CorruptedDeltaLakeTableHandle _ -> deltaMetadata;
+             case HudiTableHandle _ -> hudiMetadata;
+             default -> throw new IllegalArgumentException("Unsupported table handle: " + handle.getClass().getName());
+         };
+@@ -1143,8 +1145,8 @@ private static TableType tableTypeForHandle(ConnectorTableHandle handle)
+     {
+         return switch (handle) {
+             case HiveTableHandle _ -> TableType.HIVE;
+-            case IcebergTableHandle _ -> TableType.ICEBERG;
+-            case DeltaLakeTableHandle _ -> TableType.DELTA;
++            case IcebergTableHandle _, CorruptedIcebergTableHandle _ -> TableType.ICEBERG;
++            case DeltaLakeTableHandle _, CorruptedDeltaLakeTableHandle _ -> TableType.DELTA;
+             case HudiTableHandle _ -> TableType.HUDI;
+             default -> throw new IllegalArgumentException("Unsupported table handle: " + handle.getClass().getName());
+         };
+```
+
+**File**: `plugin/trino-lakehouse/src/test/java/io/trino/plugin/lakehouse/BaseLakehouseConnectorSmokeTest.java` (modified, +2/-1)
+```diff
+@@ -37,6 +37,7 @@ public abstract class BaseLakehouseConnectorSmokeTest
+ {
+     protected final String bucketName = "test-bucket-" + randomNameSuffix();
+     protected final TableType tableType;
++    protected HiveFlociDataLake hiveFloci;
+ 
+     protected BaseLakehouseConnectorSmokeTest(TableType tableType)
+     {
+@@ -47,7 +48,7 @@ protected BaseLakehouseConnectorSmokeTest(TableType tableType)
+     protected QueryRunner createQueryRunner()
+             throws Exception
+     {
+-        HiveFlociDataLake hiveFloci = closeAfterClass(new Hive3FlociDataLake(bucketName));
++        hiveFloci = closeAfterClass(new Hive3FlociDataLake(bucketName));
+         hiveFloci.start();
+ 
+         return LakehouseQueryRunner.builder()
+```
+
+**File**: `plugin/trino-lakehouse/src/test/java/io/trino/plugin/lakehouse/TestLakehouseDeltaConnectorSmokeTest.java` (modified, +17/-0)
+```diff
+@@ -22,6 +22,7 @@
+ import static io.trino.plugin.deltalake.DeltaLakeTableType.PROPERTIES;
+ import static io.trino.plugin.deltalake.DeltaLakeTableType.TRANSACTIONS;
+ import static io.trino.plugin.lakehouse.TableType.DELTA;
++import static io.trino.testing.TestingNames.randomNameSuffix;
  import static org.assertj.core.api.Assertions.assertThat;
  import static org.assertj.core.api.Assertions.assertThatThrownBy;
  
-@@ -439,6 +443,28 @@ void testIcebergTableNullStorageDescriptor()
-         assertThat(trinoTable.getDataColumns()).hasSize(1);
+@@ -88,4 +89,20 @@ void testSelectMetadataTable()
+         assertThat(query("SELECT count(*) FROM lakehouse.tpch.\"region$timeline\""))
+                 .failure().hasMessageMatching(".* Table .* does not exist");
+     }
++
++    @Test
++    void testSelectCorruptedTableReportsCause()
++    {
++        String tableName = "test_corrupted_" + randomNameSuffix();
++        assertUpdate("CREATE TABLE " + tableName + " AS SELECT 1 x", 1);
++        String dataFile = (String) computeScalar("SELECT DISTINCT \"$path\" FROM " + tableName);
++        String tablePrefix = dataFile.substring(("s3://" + bucketName + "/").length(), dataFile.lastIndexOf('/') + 1);
++        hiveFloci.floci().deleteObjects(bucketName, tablePrefix + "_delta_log/");
++
++        assertThat(query("SELECT * FROM " + tableName))
++                .failure().hasMessage("Delta table tpch.%s has no commits", tableName);
++
++        assertUpdate("DROP TABLE " + tableName);
++        assertThat(query("SHOW TABLES LIKE '" + tableName + "'")).returnsEmptyResult();
++    }
+ }
+```
+
+**File**: `plugin/trino-lakehouse/src/test/java/io/trino/plugin/lakehouse/TestLakehouseIcebergConnectorSmokeTest.java` (modified, +17/-0)
+```diff
+@@ -29,6 +29,7 @@
+ import static io.trino.plugin.iceberg.TableType.REFS;
+ import static io.trino.plugin.iceberg.TableType.SNAPSHOTS;
+ import static io.trino.plugin.lakehouse.TableType.ICEBERG;
++import static io.trino.testing.TestingNames.randomNameSuffix;
+ import static org.assertj.core.api.Assertions.assertThat;
+ 
+ public class TestLakehouseIcebergConnectorSmokeTest
+@@ -93,4 +94,20 @@ void testSelectMetadataTable()
+         assertThat(query("SELECT count(*) FROM lakehouse.tpch.\"region$timeline\""))
+                 .failure().hasMessageMatching(".* Table .* does not exist");
+     }
++
++    @Test
++    void testSelectCorruptedTableReportsCause()
++    {
++        String tableName = "test_corrupted_" + randomNameSuffix();
++        assertUpdate("CREATE TABLE " + tableName + " AS SELECT 1 x", 1);
++        String metadataFile = (String) computeScalar("SELECT file FROM \"" + tableName + "$metadata_log_entries\"");
++        String metadataPrefix = metadataFile.substring(("s3://" + bucketName + "/").length(), metadataFile.lastIndexOf('/') + 1);
++        hiveFloci.floci().deleteObjects(bucketName, metadataPrefix);
++
++        assertThat(query("SELECT * FROM " + tableName))
++                .failure().hasMessageContaining("Metadata not found in metadata location for table");
++
++        assertUpdate("DROP TABLE " + tableName);
++        assertThat(query("SHOW TABLES LIKE '" + tableName + "'")).returnsEmptyResult();
++    }
+ }
+```
+
+---
+
+### Incident Patch 3: `99a212c5` (2026-12-01)
+**Commit Message**: Read required fields of Delta version checksum
+
+Model tableSizeBytes, numFiles, numMetadata and numProtocol, which the
+Delta protocol marks as required in the version checksum file.
+
+**File**: `plugin/trino-delta-lake/src/main/java/io/trino/plugin/deltalake/transactionlog/DeltaLakeVersionChecksum.java` (modified, +13/-2)
+```diff
+@@ -14,16 +14,27 @@
+ package io.trino.plugin.deltalake.transactionlog;
+ 
+ import java.util.Optional;
++import java.util.OptionalLong;
+ 
+ import static java.util.Objects.requireNonNull;
+ 
+ // Ref. https://github.com/delta-io/delta/blob/master/PROTOCOL.md#version-checksum-file
+-// Only the fields currently read by Trino are modeled. The spec marks both as required, but
++// Only the fields required by the specification are modeled. The spec marks all of them as required, but
+ // non-compliant writers may omit them; absent entries trigger fallback to the transaction log.
+-public record DeltaLakeVersionChecksum(Optional<MetadataEntry> metadata, Optional<ProtocolEntry> protocol)
++public record DeltaLakeVersionChecksum(
++        OptionalLong tableSizeBytes,
++        OptionalLong numFiles,
++        OptionalLong numMetadata,
++        OptionalLong numProtocol,
++        Optional<MetadataEntry> metadata,
++        Optional<ProtocolEntry> protocol)
+ {
+     public DeltaLakeVersionChecksum
+     {
++        requireNonNull(tableSizeBytes, "tableSizeBytes is null");
++        requireNonNull(numFiles, "numFiles is null");
++        requireNonNull(numMetadata, "numMetadata is null");
++        requireNonNull(numProtocol, "numProtocol is null");
+         requireNonNull(metadata, "metadata is null");
+         requireNonNull(protocol, "protocol is null");
+     }
+```
+
+**File**: `plugin/trino-delta-lake/src/test/java/io/trino/plugin/deltalake/transactionlog/TestTransactionLogParser.java` (modified, +4/-0)
+```diff
+@@ -117,6 +117,10 @@ public void testReadVersionChecksum()
+                 .containsEntry("delta.checkpointInterval", "1")
+                 .hasSize(1);
+         assertThat(checksum.protocol()).hasValue(new ProtocolEntry(1, 2, Optional.empty(), Optional.empty()));
++        assertThat(checksum.tableSizeBytes()).hasValue(475);
++        assertThat(checksum.numFiles()).hasValue(1);
++        assertThat(checksum.numMetadata()).hasValue(1);
++        assertThat(checksum.numProtocol()).hasValue(1);
      }
  
-+    @Test
-+    void testColumnStatisticsSkipInvalidAverageLength()
-+    {
-+        assertThat(toGlueStringColumnStatistics(100, 10.0)).hasSize(1);
-+        assertThat(toGlueStringColumnStatistics(100, 100.0)).hasSize(1);
-+        assertThat(toGlueStringColumnStatistics(100, 101.0)).isEmpty();
-+        assertThat(toGlueStringColumnStatistics(100, -1.0)).isEmpty();
-+        assertThat(toGlueStringColumnStatistics(100, POSITIVE_INFINITY)).isEmpty();
-+        assertThat(toGlueStringColumnStatistics(100, NaN)).isEmpty();
-+    }
-+
-+    private static List<ColumnStatistics> toGlueStringColumnStatistics(long maxValueSizeInBytes, double averageColumnLength)
-+    {
-+        return GlueConverter.toGlueColumnStatistics(ImmutableMap.of(
-+                new Column("column_name", HIVE_STRING, Optional.empty(), ImmutableMap.of()), HiveColumnStatistics.builder()
-+                        .setMaxValueSizeInBytes(maxValueSizeInBytes)
-+                        .setAverageColumnLength(averageColumnLength)
-+                        .setNullsCount(0)
-+                        .setDistinctValuesWithNullCount(1)
-+                        .build()));
-+    }
-+
-     @Test
-     void testIcebergTableNonNullStorageDescriptor()
-     {
+     /**
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32620** (2026-12-08): Revert "Fix date_trunc around time zone offset changes" (@findepi)
-- **PR #32613** (closed): Add oci filesystem (@prajithp13)
-- **PR #32611** (closed): Fix date_trunc near offset changes and range minimum (@findepi)
-- **PR #32607** (2026-12-08): Bump software.amazon.awssdk:bom from 2.59.12 to 2.59.14 (@dependabot[bot])
-- **PR #32606** (2026-12-08): Keep FixedString padding in forced varchar mapping in ClickHouse (@krvikash)
-- **PR #32605** (2026-12-08): Fix byte accounting in VariableWidthBlockBuilder (@wendigo)
+- **PR #32651** (2026-12-09): Update bytecode to 1.8 (@wendigo)
+- **PR #32645** (2026-12-09): Build dynamic filter domain without boxing values (@findepi)
+- **PR #32643** (2026-12-09): Delta Lake: Read required fields of Delta version checksum (@findinpath)
+- **PR #32642** (2026-12-09): Fix starvation of standard FTE node requests (@raunaqmorarka)
+- **PR #32638** (2026-12-09): Update project dependencies (@wendigo)
+- **PR #32637** (2026-12-09): Fix grouping set grand total on empty FTE scans (@raunaqmorarka)
 
 ---
 
@@ -2243,29 +2479,52 @@ the proper fix can be reviewed as a single unified change.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. byte accounting in VariableWidthBlockBuilder
+## X. Build dynamic filter domain without boxing values
 
 **RULE**:
-When implementing operations in `core/trino-spi/src/main/java/io/trino/spi/block/VariableWidthBlockBuilder.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-main/src/main/java/io/trino/operator/JoinDomainBuilder.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `00dfd9da`: byte accounting in VariableWidthBlockBuilder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9a7c0e3c`: Build dynamic filter domain without boxing values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-spi/src/main/java/io/trino/spi/block/VariableWidthBlockBuilder.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/JoinDomainBuilder.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-            blockBuilderStatus.addBytes(length * SIZE_IN_BYTES_PER_POSITION + totalSize);
+import io.trino.spi.block.BlockBuilder;
+import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.BLOCK_BUILDER;
+        this.readFlat = typeOperators.getReadValueOperator(type, simpleConvention(BLOCK_BUILDER, FLAT));
+            BlockBuilder distinctValues = type.createBlockBuilder(null, distinctSize);
+                    writeValue(i, distinctValues);
+            return Domain.create(ValueSet.copyOf(type, distinctValues.build()), nullAllowed);
+    private void writeValue(int position, BlockBuilder blockBuilder)
+            readFlat.invokeExact(
+                    variableChunkOffset,
+                    blockBuilder);
+        BlockBuilder blockBuilder = type.createBlockBuilder(null, 1);
+        writeValue(position, blockBuilder);
+        return blockBuilder.buildValueBlock();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            blockBuilderStatus.addBytes(length * SIZE_IN_BYTES_PER_POSITION);
-            totalSize += sourceLength;
+import com.google.common.collect.ImmutableList;
+import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.NULLABLE_RETURN;
+import static io.trino.spi.type.TypeUtils.writeNativeValue;
+        MethodHandle readOperator = typeOperators.getReadValueOperator(type, simpleConvention(NULLABLE_RETURN, FLAT));
+        readOperator = readOperator.asType(readOperator.type().changeReturnType(Object.class));
+        this.readFlat = readOperator;
+            ImmutableList.Builder<Object> values = ImmutableList.builder();
+                    values.add(readValueToObject(i));
+            return Domain.create(ValueSet.copyOf(type, values.build()), nullAllowed);
+    private Object readValueToObject(int position)
+            return (Object) readFlat.invokeExact(
+                    variableChunkOffset);
+        return writeNativeValue(type, readValueToObject(position));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `00dfd9da` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9a7c0e3c` are properly handled with clean fallback behavior.

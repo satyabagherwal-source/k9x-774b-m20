@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T02:12:51.164Z",
+  "last_updated": "2026-12-10T02:23:32.582Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5316,14 +5316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-okteto-okteto",
-      "content_hash": "429570765a6f5cf3ef23b15c9d36e212e018114846c5e4fabf4707623ab7f531",
-      "verified_at": "2026-12-01T18:22:16.514Z",
+      "content_hash": "449987766f6874a7ff25534093f601100bc70256ac9949ded538ab7bc7e9186f",
+      "verified_at": "2026-12-10T02:23:26.474Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T18:22:16.514Z"
+      "last_updated": "2026-12-10T02:23:26.474Z"
     },
     "supervc-stack/VectorChord": {
       "repository": "supervc-stack/VectorChord",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "5c3edde0e89adc39b031a8fcb89205b92becb5fa9ebe88d4d16974a0f1decaf0",
-      "verified_at": "2026-12-09T01:50:04.711Z",
+      "content_hash": "fd2cbbc467bec7697fca8c8fef0f0e7b4ad5fe8bd609d54efae9814808dea7a8",
+      "verified_at": "2026-12-10T02:23:32.581Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:50:04.711Z"
+      "last_updated": "2026-12-10T02:23:32.581Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -10296,14 +10296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "f3122059a7184044e17120b14149b6ab9a29fa7bf58891d4669865a2ac029379",
-      "verified_at": "2026-12-08T19:29:39.801Z",
+      "content_hash": "eca99fc6682c72fec066f81587e2a22c47875cea0e5358919e566f73b7d9f8dc",
+      "verified_at": "2026-12-10T02:23:19.257Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T19:29:39.802Z"
+      "last_updated": "2026-12-10T02:23:19.257Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",
@@ -20916,14 +20916,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ashmotv-h3-style-transfer-lora",
-      "content_hash": "aedab9dbe9a5188350458e64a23677fdedddd7e1bba119d54228591280dfae5d",
-      "verified_at": "2026-12-05T10:20:17.903Z",
+      "content_hash": "a61193a4aac91252b9e78bf55315e8525c3e85b6bf81d7bb53cc64ec00867076",
+      "verified_at": "2026-12-10T02:23:17.740Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T10:20:17.903Z"
+      "last_updated": "2026-12-10T02:23:17.740Z"
     },
     "ibm-granite/granite-docling-v2-500m": {
       "repository": "ibm-granite/granite-docling-v2-500m",

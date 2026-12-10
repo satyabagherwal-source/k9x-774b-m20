@@ -17728,3 +17728,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-10T02:12:34.742Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `15280ad3` | Multi-dimensional audit evidence | 2026-12-10T02:12:46.036Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `2ba354ed` | Multi-dimensional audit evidence | 2026-12-10T02:12:51.156Z |
+| `learn-huggingface-ashmotv-h3-style-transfer-lora` | `https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA` | `hf-ashmotv` | Multi-dimensional audit evidence | 2026-12-10T02:23:17.732Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `f1323472` | Multi-dimensional audit evidence | 2026-12-10T02:23:19.249Z |
+| `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `f942e95a` | Multi-dimensional audit evidence | 2026-12-10T02:23:26.466Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `7a14888e` | Multi-dimensional audit evidence | 2026-12-10T02:23:32.573Z |

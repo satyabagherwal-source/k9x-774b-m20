@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T02:12:57.668Z",
+  "last_updated": "2026-12-10T02:23:41.157Z",
   "total_records": 3750,
   "domains": {
     "A": {
@@ -14871,8 +14871,8 @@
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "repository": "domcyrus/rustnet",
-      "content_hash": "8e76f9fb861d9b7ba806cfba460f2d4185330d430dc9e2d596f399ab2c3ffd09",
-      "created_at": "2026-12-08T19:29:40.702Z"
+      "content_hash": "66217168c79e8a4360e00d1d176c56cdbe3f735df07e4da0f70ac5a110269044",
+      "created_at": "2026-12-10T02:23:19.830Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants",
@@ -14889,8 +14889,8 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-learnings-product-intelligence-domcyrus-rustnet-learnings-core-.md",
       "repository": "domcyrus-rustnet-learnings",
-      "content_hash": "2d762728c8527e8167a2eb10a21a698f55efc4448ab739c08dabd4116e2bd592",
-      "created_at": "2026-12-08T19:29:59.871Z"
+      "content_hash": "195d7093a343508652b24bc83ae1c5ba6f627666a2ba0db96538f8b4484fd853",
+      "created_at": "2026-12-10T02:23:37.652Z"
     },
     "DOM-D-2D29CC33": {
       "record_id": "DOM-D-2D29CC33",
@@ -16811,8 +16811,8 @@
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "repository": "okteto/okteto",
-      "content_hash": "0a0cb116eafb58ff2ea72adc97013f4ea319e05dfc3585651b6c25861944f373",
-      "created_at": "2026-12-01T18:22:17.217Z"
+      "content_hash": "25edf54ec6ceb18cee7d63b840bffb4a38375ed793d405b8550f0ca0b9db3341",
+      "created_at": "2026-12-10T02:23:27.044Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants",
@@ -16898,8 +16898,8 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-learnings-content-information-intelligence-okteto-okteto-learnings.md",
       "repository": "okteto-okteto-learnings",
-      "content_hash": "63002a78c73d86459f90ac02f518e00ace99dfffd95d4a0cbf5c678e545cb6a0",
-      "created_at": "2026-12-01T18:23:09.388Z"
+      "content_hash": "e3bf88575fff7aa39a3de67ea80cc42dda16770cb2952761789994a5f15f0602",
+      "created_at": "2026-12-10T02:23:41.157Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
@@ -18008,8 +18008,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "715ee7360003134373585773ecc9770c445b0b77251779bdbf5d68afc7472b77",
-      "created_at": "2026-12-09T01:50:05.353Z"
+      "content_hash": "d2d6597494ad4cecfcb2c6a2b7a2292af2521fa06e2514e7d9bb8176cb67e513",
+      "created_at": "2026-12-10T02:23:33.115Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -53738,8 +53738,8 @@
       "title": "Research & Knowledge Intelligence: Ashmotv/H3-Style-Transfer-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ashmotv-h3-style-transfer-lora-research-knowledge-intelligence-ashmotv-h3-sty.md",
       "repository": "Ashmotv/H3-Style-Transfer-LoRA",
-      "content_hash": "87263a4ecd457896e8e920d4cd1bf57b848688159a6439033f42ff7b5cf3e52d",
-      "created_at": "2026-12-01T15:10:51.349Z"
+      "content_hash": "0572414ed46bb705fd9d17d0099a25e9ebbb6d5ec88d5514188747e803c9f147",
+      "created_at": "2026-12-10T02:23:18.046Z"
     },
     "DOM-D-7CBB73C6": {
       "record_id": "DOM-D-7CBB73C6",
@@ -53789,8 +53789,8 @@
       "title": "Research & Knowledge Intelligence: hf-ashmotv-h3-style-transfer-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ashmotv-h3-style-transfer-lora-learnings-research-knowledge-intelligence-hf-a.md",
       "repository": "hf-ashmotv-h3-style-transfer-lora-learnings",
-      "content_hash": "9a307f3ee716ff62b6dfd2a85c6c2d0953d965d5f0a94d73d64fbc7653afc6cc",
-      "created_at": "2026-12-01T15:11:43.490Z"
+      "content_hash": "e580ee55ca933a2f40bf1044f265cde3cfea36d3af88f4426e325aad1aa272a7",
+      "created_at": "2026-12-10T02:23:38.414Z"
     },
     "domain_intelligence-content-information-intelligence-crate-crate-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crate-crate-core-invariants",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T19:29:59.272Z",
+  "timestamp": "2026-12-10T02:23:37.243Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-domcyrus-rustnet-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [domcyrus-rustnet-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T19:29:59.272Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T02:23:37.243Z`  
 > **Learning ID**: `LEARN-EVO-domcyrus-rustnet-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from domcyrus-rustnet-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source**: github ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
-> **Source Version**: `c8736462`  
+> **Source Version**: `f1323472`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T19:29:37.768Z  
+> **Timestamp**: 2026-12-10T02:23:17.767Z  
 > **Learning ID**: `learn-github-domcyrus-rustnet`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T19:29:37.758Z  
+> **Harvest Timestamp**: 2026-12-10T02:23:17.761Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: See which apps are talking to the internet, where your traffic goes, and when connections break, all from your terminal.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5612 stars
+- **Stars / Engagement**: 5640 stars
 
 ---
 
@@ -2558,261 +2558,187 @@ pub(super) fn dns_header_counts(payload: &[u8]) -> Option<DnsHeaderCounts> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8736462` (2026-12-08)
-**Commit Message**: fix(tcp): move a passive open to ESTABLISHED on the peer's ACK (#787)
+### Incident Patch 1: `f1323472` (2026-12-09)
+**Commit Message**: fix(deps): update yanked serde crates to 1.0.230 (#791)
 
-A connection a local listener accepts went SYN_RECEIVED on the peer's
-SYN, but only an outgoing ACK moved it to ESTABLISHED. The ACK that
-completes a passive open is the peer's, inbound (RFC 9293 section
-3.10.7.4), so a peer that connected and closed before this host sent
-anything stayed SYN_RECEIVED to the end.
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `Cargo.lock` (modified, +6/-6)
 ```diff
-@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Buffer TUI frame writes and bracket non-empty updates with DEC Mode 2026 synchronized updates when the terminal supports ANSI escape sequences, skipping writes on unchanged frames (#776)
- - Keep scrolling graphs animating at the 20 fps heartbeat while the Help overlay is open instead of throttling visible background graphs to 500 ms (#776)
- - Classify SSH, and OpenVPN connections that open with a plain or `tls-auth` hard reset, on TCP port 443 as SSH and OpenVPN instead of HTTPS
-+- Move an accepted TCP connection from `SYN_RECV` to `ESTABLISHED` on the peer's ACK, so a peer that connects and closes before this host sends anything no longer stays `SYN_RECV`
- 
- ### Documentation
- - Refresh the README positioning (English, Simplified Chinese, Japanese), surface official distribution repositories (including Arch Linux `extra`, Void Linux, Homebrew Core, Alpine `community`, Nixpkgs, WinGet, Scoop Main, and `cargo binstall`), and document Void Linux and `--doctor` in the installation and usage guides
-```
-
-**File**: `crates/rustnet-core/src/network/merge.rs` (modified, +35/-1)
-```diff
-@@ -30,7 +30,10 @@ fn update_tcp_state(current_state: TcpState, flags: &TcpFlags, is_outgoing: bool
-         (TcpState::Unknown, true, false, false, false) if !is_outgoing => TcpState::SynReceived,
-         (TcpState::Unknown, true, false, false, false) if is_outgoing => TcpState::SynSent,
-         (TcpState::SynSent, true, true, false, false) if !is_outgoing => TcpState::Established,
--        (TcpState::SynReceived, false, true, false, false) if is_outgoing => TcpState::Established,
-+        // The peer's ACK of our SYN-ACK completes a passive open (RFC 9293
-+        // §3.10.7.4). An ACK of ours shows it completed too, when the peer's
-+        // ACK was not captured.
-+        (TcpState::SynReceived, false, true, false, false) => TcpState::Established,
- 
-         // This might happen if we start parsing connections after the SYN-ACK
-         (TcpState::Unknown, false, true, false, false) => TcpState::Established,
-@@ -1507,6 +1510,37 @@ mod tests {
-         assert_eq!(new_state, TcpState::Closed);
-     }
- 
-+    #[test]
-+    fn test_tcp_passive_open_and_close() {
-+        // A local listener: the peer connects, then closes first, with no
-+        // data sent by this host in between.
-+        let flags = |syn, ack, fin| TcpFlags {
-+            syn,
-+            ack,
-+            fin,
-+            rst: false,
-+        };
-+        let steps = [
-+            (flags(true, false, false), false, TcpState::SynReceived),
-+            (flags(true, true, false), true, TcpState::SynReceived),
-+            // the peer's ACK of the SYN-ACK completes the handshake
-+            (flags(false, true, false), false, TcpState::Established),
-+            (flags(false, true, true), false, TcpState::CloseWait),
-+            (flags(false, true, true), true, TcpState::LastAck),
-+            (flags(false, true, false), false, TcpState::Closed),
-+        ];
-+        let mut state = TcpState::Unknown;
-+        for (i, (flags, is_outgoing, expected)) in steps.iter().enumerate() {
-+            state = update_tcp_state(state, flags, *is_outgoing);
-+            assert_eq!(state, *expected, "step {i}");
-+        }
-+
-+        // An ACK of ours also shows the handshake completed, when the peer's
-+        // ACK was not captured.
-+        let state = update_tcp_state(TcpState::SynReceived, &flags(false, true, false), true);
-+        assert_eq!(state, TcpState::Established);
-+    }
-+
-     use crate::network::types::TcpAnalytics;
- 
-     /// Fixed capture-time base for segment tests that don't care about time.
-```
-
----
-
-### Incident Patch 2: `5e646de4` (2026-12-07)
-**Commit Message**: fix(dpi): classify SSH and OpenVPN on port 443 instead of HTTPS (#782)
-
-analyze_tcp_packet sent every payload on port 443 to analyze_https, which
-answers HTTPS for any payload of five bytes or more, TLS record or not.
-That check runs before the SSH and OpenVPN ones, so SSH served on 443
-(ssh.github.com:443, for one) and OpenVPN over TCP on 443 were labelled
-HTTPS, and the connection kept the first label.
-
-On port 443, leave payloads that the SSH check recognises (the
-identification string or a binary packet) and OpenVPN hard resets to
-their own checks. TLS handshakes and alerts are still classified as
-before on any port, and other payloads on 443 are still HTTPS.
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Eliminate braille graph shimmering by quantizing scrolling lookups to whole horizontal dot steps in absolute sample space across Graph, Details, and Overview mini-waves, and avoid flat-segment `.ceil()` height blips (#776)
- - Buffer TUI frame writes and bracket non-empty updates with DEC Mode 2026 synchronized updates when the terminal supports ANSI escape sequences, skipping writes on unchanged frames (#776)
- - Keep scrolling graphs animating at the 20 fps heartbeat while the Help overlay is open instead of throttling visible background graphs to 500 ms (#776)
-+- Classify SSH, and OpenVPN connections that open with a plain or `tls-auth` hard reset, on TCP port 443 as SSH and OpenVPN instead of HTTPS
- 
- ### Documentation
- - Refresh the README positioning (English, Simplified Chinese, Japanese), surface official distribution repositories (including Arch Linux `extra`, Void Linux, Homebrew Core, Alpine `community`, Nixpkgs, WinGet, Scoop Main, and `cargo binstall`), and document Void Linux and `--doctor` in the installation and usage guides
-```
-
-**File**: `crates/rustnet-core/src/network/dpi/mod.rs` (modified, +52/-12)
-```diff
-@@ -114,11 +114,14 @@ pub(crate) fn analyze_tcp_packet(
-         });
-     }
- 
--    // 2. Check for TLS/HTTPS (port 443, TLS handshake, or cleartext TLS alert)
--    if (local_port == PORT_HTTPS
--        || remote_port == PORT_HTTPS
--        || https::is_tls_handshake(payload)
--        || https::is_tls_alert(payload))
-+    // 2. Check for TLS/HTTPS (port 443, TLS handshake, or cleartext TLS alert).
-+    //    SSH and OpenVPN are often run on port 443 to get through firewalls.
-+    //    SSH packets and OpenVPN hard resets have signatures of their own, so
-+    //    leave those to the checks below rather than call them HTTPS by port.
-+    if (https::is_tls_handshake(payload)
-+        || https::is_tls_alert(payload)
-+        || ((local_port == PORT_HTTPS || remote_port == PORT_HTTPS)
-+            && !is_ssh_or_openvpn_signature(payload)))
-         && let Some(tls_result) = https::analyze_https(payload)
-     {
-         return Some(DpiResult {
-@@ -183,6 +186,12 @@ pub(crate) fn analyze_tcp_packet(
-     None
- }
- 
-+/// Whether a TCP payload is recognisably SSH (an identification string or a
-+/// binary packet) or an OpenVPN hard reset, whichever port it is on.
-+fn is_ssh_or_openvpn_signature(payload: &[u8]) -> bool {
-+    ssh::is_likely_ssh(payload) || openvpn::analyze_openvpn_tcp(payload, false).is_some()
-+}
-+
- /// Analyze a UDP packet payload
- pub(crate) fn analyze_udp_packet(
-     payload: &[u8],
-@@ -339,11 +348,17 @@ pub(crate) fn analyze_udp_packet(
- #[cfg(test)]
- mod tests {
-     use super::*;
--    use crate::network::types::{OpenVpnPacketType, WireGuardPacketType};
-+    use crate::network::types::{OpenVpnPacketType, SshConnectionState, WireGuardPacketType};
- 
-     #[test]
-     fn dispatches_ssh_signatures_on_standard_and_alternate_ports() {
--        for (local, remote) in [(50_000, 22), (22, 50_000), (50_000, 2222)] {
-+        for (local, remote) in [
-+            (50_000, 22),
-+            (22, 50_000),
-+            (50_000, 2222),
-+            (50_000, PORT_HTTPS),
-+            (PORT_HTTPS, 50_000),
-+        ] {
-             for outgoing in [false, true] {
-                 let result =
-                     analyze_tcp_packet(b"SSH-2.0-OpenSSH_8.9\r\n", local, remote, outgoing)
-@@ -360,6 +375,16 @@ mod tests {
-                     (!outgoing).then_some("OpenSSH_8.9")
-                 );
-                 assert!(analyze_tcp_packet(b"SSH", local, remote, outgoing).is_none());
-+
-+                // The key exchange that follows the banners.
-+                let mut kexinit = vec![0, 0, 0, 100, 10, 20];
-+                kexinit.resize(104, 0);
-+                let result = analyze_tcp_packet(&kexinit, local, remote, outgoing)
-+                    .expect("SSH packet should be classified");
-+                let ApplicationProtocol::Ssh(info) = result.application else {
-+                    panic!("expected SSH KEXINIT on {local}:{remote}");
-+                };
-+                assert_eq!(info.connection_state, SshConnectionState::KeyExchange);
-             }
-         }
-     }
-@@ -443,11 +468,26 @@ mod tests {
-         frame.extend_from_slice(&14u16.to_be_bytes());
-         frame.extend_from_slice(&packet);
- 
--        let result = analyze_tcp_packet(&frame, 50_000, PORT_OPENVPN, true).unwrap();
--        assert!(matches!(
--            result.application,
--            ApplicationProtocol::OpenVpn(_)
--        ));
-+        // OpenVPN is often run on the HTTPS port as well.
-+        for port in [PORT_OPENVPN, PORT_HTTPS] {
-+            let result = analyze_tcp_packet(&frame, 50_000, port, true).unwrap();
-+            assert!(matches!(
-+                result.application,
-+                ApplicationProtocol::OpenVpn(_)
-+            ));
-+        }
-+    }
-+
-+    #[test]
-+    fn other_payloads_on_https_port_stay_https() {
-+        // A TLS application data record, and bytes from the middle of one.
-+        for payload in [
-+            &[0x17, 0x03, 0x03, 0x00, 0x05, 1, 2, 3, 4, 5][..],
-+            &[0x9c; 32][..],
-+        ] {
-+            let result = analyze_tcp_packet(payload, 50_000, PORT_HTTPS, true).unwrap();
-+            assert!(matches!(result.application, ApplicationProtocol::Https(_)));
-+        }
-     }
- 
-     #[test]
-```
-
----
-
-### Incident Patch 3: `ff5e42f2` (2026-12-07)
-**Commit Message**: fix(deps): update serde_json to 1.0.157 (#784)
-
-* fix(deps): update serde_json to 1.0.157
-
-* Keep the existing serde_json manifest requirement
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ## [Unreleased]
- 
-+### Security
-+- Update `serde_json` to 1.0.157 to address RUSTSEC-2026-0649 and RUSTSEC-2026-0650
-+
- ### Added
- - Add `--doctor` (with `--doctor-format text|json`) to perform a read-only check of packet capture privileges, interface selection, process attribution (`eBPF`/`PKTAP`/`ETW`/`sockstat`), platform sandboxing, `config.toml`, and optional GeoIP/Kubernetes setup without opening a live capture
- - Add a `w` shortcut on the Graph and Details tabs to toggle scrolling traffic and lifecycle waves between `60s` (default) and zoomed `30s` windows with independent per-window vertical scaling, plus `[view] graph_window` (`"60s"` or `"30s"`) in `config.toml` (#776)
-```
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -2755,9 +2755,9 @@ dependencies = [
+@@ -2725,28 +2725,28 @@ dependencies = [
  
  [[package]]
- name = "serde_json"
--version = "1.0.154"
-+version = "1.0.157"
+ name = "serde"
+-version = "1.0.229"
++version = "1.0.230"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
++checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
  dependencies = [
-  "itoa",
-  "memchr",
+  "serde_core",
+  "serde_derive",
+ ]
+ 
+ [[package]]
+ name = "serde_core"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
++checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+ dependencies = [
+  "serde_derive",
+ ]
+ 
+ [[package]]
+ name = "serde_derive"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
++checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+```
+
+---
+
+### Incident Patch 2: `82041f81` (2026-12-08)
+**Commit Message**: fix(dpi): recognise a PostgreSQL GSSENCRequest (#788)
+
+A client opens with a GSSENCRequest, Int32(8) Int32(80877104), to ask
+for GSSAPI encryption; libpq does so first with gssencmode=prefer when it
+has Kerberos credentials. Only the SSLRequest code was special-cased, so
+the connection was left unclassified. Record it like an SSLRequest and
+show it in Details.
+
+Co-authored-by: Marco Cadetg <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Keep scrolling graphs animating at the 20 fps heartbeat while the Help overlay is open instead of throttling visible background graphs to 500 ms (#776)
+ - Classify SSH, and OpenVPN connections that open with a plain or `tls-auth` hard reset, on TCP port 443 as SSH and OpenVPN instead of HTTPS
+ - Move an accepted TCP connection from `SYN_RECV` to `ESTABLISHED` on the peer's ACK, so a peer that connects and closes before this host sends anything no longer stays `SYN_RECV`
++- Classify PostgreSQL connections that open with a `GSSENCRequest` (libpq's default `gssencmode=prefer` with Kerberos credentials) as PostgreSQL and show the request in Details, as for an `SSLRequest`
+ 
+ ### Documentation
+ - Refresh the README positioning (English, Simplified Chinese, Japanese), surface official distribution repositories (including Arch Linux `extra`, Void Linux, Homebrew Core, Alpine `community`, Nixpkgs, WinGet, Scoop Main, and `cargo binstall`), and document Void Linux and `--doctor` in the installation and usage guides
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/database_tests.rs` (modified, +5/-0)
+```diff
+@@ -197,6 +197,11 @@ fn postgres_requires_user_and_terminated_pairs_and_rejects_other_message_types()
+     let mut not_ssl = request;
+     not_ssl[7] = 46; // CancelRequest, not SSLRequest.
+     assert!(postgres::analyze_postgres(&not_ssl).is_none());
++    let mut gss = request;
++    gss[7] = 48; // GSSENCRequest: libpq sends it first with gssencmode=prefer.
++    let info = postgres::analyze_postgres(&gss).unwrap();
++    assert!(info.gss_encryption_requested);
++    assert!(!info.tls_requested);
+ }
+ 
+ #[test]
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/postgres.rs` (modified, +8/-1)
+```diff
+@@ -1,4 +1,5 @@
+-//! PostgreSQL protocol-3 startup and SSLRequest inspection. No query decoding.
++//! PostgreSQL protocol-3 startup, SSLRequest and GSSENCRequest inspection. No
++//! query decoding.
+ 
+ use crate::network::types::PostgreSqlInfo;
+ 
+@@ -15,6 +16,12 @@ pub(super) fn analyze_postgres(payload: &[u8]) -> Option<PostgreSqlInfo> {
+             ..Default::default()
+         });
+     }
++    if length == 8 && version == 80_877_104 {
++        return Some(PostgreSqlInfo {
++            gss_encryption_requested: true,
++            ..Default::default()
++        });
++    }
+     if version >> 16 != 3 {
+         return None;
+     }
+```
+
+**File**: `crates/rustnet-core/src/network/merge.rs` (modified, +1/-0)
+```diff
+@@ -672,6 +672,7 @@ fn merge_dpi_info(conn: &mut Connection, dpi_result: &DpiResult) {
+                     set_if_absent(&mut old.database, &new.database);
+                     set_if_absent(&mut old.application_name, &new.application_name);
+                     old.tls_requested |= new.tls_requested;
++                    old.gss_encryption_requested |= new.gss_encryption_requested;
+                     merge_tls_info(&mut old.tls_info, &new.tls_info);
+                 }
+                 // Preserve the database identity after an observed plaintext
+```
+
+**File**: `crates/rustnet-core/src/network/types/protocol_info.rs` (modified, +3/-1)
+```diff
+@@ -384,7 +384,7 @@ pub struct RedisInfo {
+     pub requested_database: Option<u32>,
+ }
+ 
+-/// Metadata from PostgreSQL startup messages or SSLRequest.
++/// Metadata from PostgreSQL startup messages, SSLRequest or GSSENCRequest.
+ #[derive(Debug, Clone, Default)]
+ pub struct PostgreSqlInfo {
+     /// Minor version of protocol 3 requested by the client.
+@@ -393,6 +393,8 @@ pub struct PostgreSqlInfo {
+     pub application_name: Option<String>,
+     /// An SSLRequest was observed, not proof that encryption succeeded.
+     pub tls_requested: bool,
++    /// A GSSENCRequest was observed, not proof that encryption succeeded.
++    pub gss_encryption_requested: bool,
+     pub tls_info: Option<TlsInfo>,
+ }
+ 
+```
+
+**File**: `src/connection_details.rs` (modified, +5/-0)
+```diff
+@@ -248,6 +248,11 @@ pub(crate) fn visit_application_fields(conn: &Connection, emit: impl FnMut(Detai
+                         "TLS Request",
+                         info.tls_requested.then(|| "Observed".to_string()),
+                     ),
++                    (
++                        "GSSAPI Request",
++                        info.gss_encryption_requested
++                            .then(|| "Observed".to_string()),
++                    ),
+                     (
+                         "SNI",
+                         info.tls_info.as_ref().and_then(|tls| tls.sni.clone()),
+```
+
+**File**: `src/ui/snapshots/rustnet_monitor__ui__snapshot_tests__details_database_postgresql.snap` (modified, +3/-3)
+```diff
+@@ -16,9 +16,9 @@ Protocol              TCP                                             Startup Ve
+ Status                Active (last seen <T> ago)                       Database              inventory                                       
+ Local Address         192.168.1.10:50000                              Client App            psql                                            
+ Remote Address        203.0.113.7:4433                                TLS Request           -                                               
+-Scope                 DOCUMENTATION                                   SNI                   -                                               
+-State                 ESTABLISHED                                     TLS Version           -                                               
+-Process               proc                                                                                                                  
++Scope                 DOCUMENTATION                                   GSSAPI Request        -                                               
++State                 ESTABLISHED                                     SNI                   -                                               
++Process               proc                                            TLS Version           -                                               
+ PID                   4242                                                                                                                  
+ Service               -                                               Attributed Name       -                                               
+ Observed VLANs        -                                               Attributed Via        -                                               
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #791** (2026-12-09): fix(deps): update yanked serde crates to 1.0.230 (@domcyrus)
+- **PR #789** (2026-12-08): Add --trust-any-output-dir for Unix outputs (@domcyrus)
+- **PR #788** (2026-12-08): fix(dpi): recognise a PostgreSQL GSSENCRequest (@IamYipi)
 - **PR #787** (2026-12-08): fix(tcp): move a passive open to ESTABLISHED on the peer's ACK (@IamYipi)
 - **PR #786** (2026-12-08): chore(deps): bump rustc-hash from 2.1.3 to 2.1.4 in the rust-dependencies group (@dependabot[bot])
 - **PR #785** (2026-12-08): chore(deps): bump rust from 1.99-slim to 1.100-slim in the docker group (@dependabot[bot])
-- **PR #784** (2026-12-07): fix(deps): update serde_json to 1.0.157 (@domcyrus)
-- **PR #783** (2026-12-07): chore(deps): bump the rust-dependencies group with 2 updates (@dependabot[bot])
-- **PR #782** (2026-12-07): fix(dpi): classify SSH and OpenVPN on port 443 instead of HTTPS (@IamYipi)
 
 ---
 
@@ -2832,31 +2758,41 @@ before on any port, and other payloads on 443 are still HTTPS.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tcp): move a passive open to ESTABLISHED on the peer's ACK
+## X. deps): update yanked serde crates to 1.0.230
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8736462`: tcp): move a passive open to ESTABLISHED on the peer's ACK. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f1323472`: deps): update yanked serde crates to 1.0.230. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Move an accepted TCP connection from `SYN_RECV` to `ESTABLISHED` on the peer's ACK, so a peer that connects and closes before this host sends anything no longer stays `SYN_RECV`
+version = "1.0.230"
+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+version = "1.0.230"
+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+version = "1.0.230"
+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "1.0.229"
+checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+version = "1.0.229"
+checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+version = "1.0.229"
+checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8736462` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f1323472` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T02:12:51.161Z",
-  "total_cycles_completed": 16711,
-  "total_learnings_persisted": 16711,
-  "total_rules_promoted": 14352,
+  "last_updated": "2026-12-10T02:23:32.579Z",
+  "total_cycles_completed": 16715,
+  "total_learnings_persisted": 16715,
+  "total_rules_promoted": 14355,
   "history": [
-    {
-      "timestamp": "2026-12-09T11:48:26.745Z",
-      "repository": "Sentinel7/h3",
-      "learningId": "learn-huggingface-sentinel7-h3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T12:02:50.574Z",
-      "repository": "AngelSlim/Hy4-flash-GGUF",
-      "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T12:02:52.541Z",
-      "repository": "ratatui/ratatui",
-      "learningId": "learn-github-ratatui-ratatui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T12:02:58.960Z",
-      "repository": "mattermost/mattermost",
-      "learningId": "learn-github-mattermost-mattermost",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T12:03:05.308Z",
       "repository": "weaviate/weaviate",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-10T02:12:51.161Z",
       "repository": "arangodb/arangodb",
       "learningId": "learn-github-arangodb-arangodb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T02:23:17.738Z",
+      "repository": "Ashmotv/H3-Style-Transfer-LoRA",
+      "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T02:23:19.255Z",
+      "repository": "domcyrus/rustnet",
+      "learningId": "learn-github-domcyrus-rustnet",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T02:23:26.472Z",
+      "repository": "okteto/okteto",
+      "learningId": "learn-github-okteto-okteto",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T02:23:32.579Z",
+      "repository": "trinodb/trino",
+      "learningId": "learn-github-trinodb-trino",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

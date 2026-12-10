@@ -3463,10 +3463,10 @@
     "repository": "okteto/okteto",
     "platform": "github",
     "sourceUrl": "https://github.com/okteto/okteto",
-    "sourceVersion": "cb8b0d5f",
+    "sourceVersion": "f942e95a",
     "license": "Apache-2.0",
-    "contentHash": "429570765a6f5cf3ef23b15c9d36e212e018114846c5e4fabf4707623ab7f531",
-    "lastHarvestedAt": "2026-12-01T18:22:16.503Z",
+    "contentHash": "449987766f6874a7ff25534093f601100bc70256ac9949ded538ab7bc7e9186f",
+    "lastHarvestedAt": "2026-12-10T02:23:26.466Z",
     "learningId": "learn-github-okteto-okteto"
   },
   "supervc-stack-vectorchord": {
@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "8ddf1dc2",
+    "sourceVersion": "7a14888e",
     "license": "Apache-2.0",
-    "contentHash": "5c3edde0e89adc39b031a8fcb89205b92becb5fa9ebe88d4d16974a0f1decaf0",
-    "lastHarvestedAt": "2026-12-09T01:50:04.703Z",
+    "contentHash": "fd2cbbc467bec7697fca8c8fef0f0e7b4ad5fe8bd609d54efae9814808dea7a8",
+    "lastHarvestedAt": "2026-12-10T02:23:32.573Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -6823,10 +6823,10 @@
     "repository": "domcyrus/rustnet",
     "platform": "github",
     "sourceUrl": "https://github.com/domcyrus/rustnet",
-    "sourceVersion": "c8736462",
+    "sourceVersion": "f1323472",
     "license": "Apache-2.0",
-    "contentHash": "f3122059a7184044e17120b14149b6ab9a29fa7bf58891d4669865a2ac029379",
-    "lastHarvestedAt": "2026-12-08T19:29:39.788Z",
+    "contentHash": "eca99fc6682c72fec066f81587e2a22c47875cea0e5358919e566f73b7d9f8dc",
+    "lastHarvestedAt": "2026-12-10T02:23:19.249Z",
     "learningId": "learn-github-domcyrus-rustnet"
   },
   "futurice-pepperoni-app-kit": {
@@ -13835,8 +13835,8 @@
     "sourceUrl": "https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA",
     "sourceVersion": "hf-ashmotv-h3-style-transfer-lora",
     "license": "Open-Source",
-    "contentHash": "aedab9dbe9a5188350458e64a23677fdedddd7e1bba119d54228591280dfae5d",
-    "lastHarvestedAt": "2026-12-05T10:20:17.894Z",
+    "contentHash": "a61193a4aac91252b9e78bf55315e8525c3e85b6bf81d7bb53cc64ec00867076",
+    "lastHarvestedAt": "2026-12-10T02:23:17.732Z",
     "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora"
   },
   "hf-ibm-granite-granite-docling-v2-500m": {

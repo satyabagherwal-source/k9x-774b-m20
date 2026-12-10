@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T02:12:57.900Z",
+  "last_updated": "2026-12-10T02:23:41.389Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33340,
+  "total_items": 33345,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -102971,13 +102971,13 @@
       "rule_number": 6627,
       "title": "update vulnerable dependencies",
       "source_url": "https://github.com/okteto/okteto",
-      "source_version": "cb8b0d5f",
+      "source_version": "f942e95a",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T18:22:16.101Z"
+      "verified_at": "2026-12-10T02:23:26.171Z"
     },
     "rule-6628": {
       "learning_id": "rule-6628",
@@ -228836,8 +228836,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "c8736462",
-      "content_hash": "f3122059a7184044e17120b14149b6ab9a29fa7bf58891d4669865a2ac029379",
+      "source_version": "f1323472",
+      "content_hash": "eca99fc6682c72fec066f81587e2a22c47875cea0e5358919e566f73b7d9f8dc",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -228910,6 +228910,11 @@
           "number": 12971,
           "title": "move a passive open to ESTABLISHED on the peer's ACK",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13256,
+          "title": "update yanked serde crates to 1.0.230",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228917,7 +228922,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T19:29:39.358Z",
+      "verified_at": "2026-12-10T02:23:18.933Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228959,10 +228964,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "c8736462",
-      "content_hash": "8e76f9fb861d9b7ba806cfba460f2d4185330d430dc9e2d596f399ab2c3ffd09",
+      "source_version": "f1323472",
+      "content_hash": "66217168c79e8a4360e00d1d176c56cdbe3f735df07e4da0f70ac5a110269044",
       "domain_letter": "B",
-      "persisted_at": "2026-12-08T19:29:40.702Z"
+      "persisted_at": "2026-12-10T02:23:19.830Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -228971,10 +228976,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "c8736462",
-      "content_hash": "314a1e820f00474c813c90988a8b5c9e7e7b7d6d7d94c5a953a60c4f03532c35",
+      "source_version": "f1323472",
+      "content_hash": "d38efa8807c61c014210125b72010d755335562f3d50d28341dc7dd87b7f9086",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:29:41.054Z"
+      "persisted_at": "2026-12-10T02:23:20.069Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -229092,9 +229097,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d762728c8527e8167a2eb10a21a698f55efc4448ab739c08dabd4116e2bd592",
+      "content_hash": "195d7093a343508652b24bc83ae1c5ba6f627666a2ba0db96538f8b4484fd853",
       "domain_letter": "B",
-      "persisted_at": "2026-12-08T19:29:59.871Z"
+      "persisted_at": "2026-12-10T02:23:37.652Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -229104,9 +229109,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "339041b76817fccdbe6368b5c3d3b076add29773d9b1f9d392b6b954cd3befe7",
+      "content_hash": "dc4b9d801f9fdb5f1fe2fe52be20ddb6affdabc541dfcfe44877f6016b900f5e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:30:00.227Z"
+      "persisted_at": "2026-12-10T02:23:37.877Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -235098,8 +235103,8 @@
       "slug": "okteto-okteto",
       "platform": "github",
       "source_url": "https://github.com/okteto/okteto",
-      "source_version": "cb8b0d5f",
-      "content_hash": "429570765a6f5cf3ef23b15c9d36e212e018114846c5e4fabf4707623ab7f531",
+      "source_version": "f942e95a",
+      "content_hash": "449987766f6874a7ff25534093f601100bc70256ac9949ded538ab7bc7e9186f",
       "dossier_path": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "promoted_rules": [
@@ -235169,7 +235174,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T18:22:16.101Z",
+      "verified_at": "2026-12-10T02:23:26.171Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235211,10 +235216,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "repository": "okteto/okteto",
-      "source_version": "cb8b0d5f",
-      "content_hash": "0a0cb116eafb58ff2ea72adc97013f4ea319e05dfc3585651b6c25861944f373",
+      "source_version": "f942e95a",
+      "content_hash": "25edf54ec6ceb18cee7d63b840bffb4a38375ed793d405b8550f0ca0b9db3341",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T18:22:17.217Z"
+      "persisted_at": "2026-12-10T02:23:27.044Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto",
@@ -235223,10 +235228,10 @@
       "relative_path": "08_VERIFICATION/okteto-okteto-verification-protocol-empirical-defect-shield-for-okteto-okteto.md",
       "title": "Verification Protocol: Empirical Defect Shield for okteto/okteto",
       "repository": "okteto/okteto",
-      "source_version": "cb8b0d5f",
-      "content_hash": "9cb6975e9336c777d4923e25d57f152ecdbb8c7be8d643d8f85be5eddbd532ae",
+      "source_version": "f942e95a",
+      "content_hash": "a3252bcd113a04aff7e6bda1927bbe4bf2ca31c632be9099a1b3a644e11f80a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T18:22:17.571Z"
+      "persisted_at": "2026-12-10T02:23:27.292Z"
     },
     "learn-github-slatedb-slatedb": {
       "learning_id": "learn-github-slatedb-slatedb",
@@ -236043,9 +236048,9 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "63002a78c73d86459f90ac02f518e00ace99dfffd95d4a0cbf5c678e545cb6a0",
+      "content_hash": "e3bf88575fff7aa39a3de67ea80cc42dda16770cb2952761789994a5f15f0602",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T18:23:09.388Z"
+      "persisted_at": "2026-12-10T02:23:41.157Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings",
@@ -236055,9 +236060,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for okteto-okteto-learnings",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e7a1c49d39f04522601a8cc4103e625d8c608abbbf0fcec5e3e083025b4c1ae",
+      "content_hash": "ad57f41888e36d051609fa430b2245e8a1891b6760c7500cf650875be1a970e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T18:23:09.765Z"
+      "persisted_at": "2026-12-10T02:23:41.389Z"
     },
     "learn-huggingface-nomic-ai-nomic-embed-text-v1-5": {
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
@@ -240040,8 +240045,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "8ddf1dc2",
-      "content_hash": "5c3edde0e89adc39b031a8fcb89205b92becb5fa9ebe88d4d16974a0f1decaf0",
+      "source_version": "7a14888e",
+      "content_hash": "fd2cbbc467bec7697fca8c8fef0f0e7b4ad5fe8bd609d54efae9814808dea7a8",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -240169,6 +240174,11 @@
           "number": 13025,
           "title": "byte accounting in VariableWidthBlockBuilder",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13257,
+          "title": "Build dynamic filter domain without boxing values",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240176,7 +240186,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T01:50:04.357Z",
+      "verified_at": "2026-12-10T02:23:32.273Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240218,10 +240228,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "8ddf1dc2",
-      "content_hash": "715ee7360003134373585773ecc9770c445b0b77251779bdbf5d68afc7472b77",
+      "source_version": "7a14888e",
+      "content_hash": "d2d6597494ad4cecfcb2c6a2b7a2292af2521fa06e2514e7d9bb8176cb67e513",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T01:50:05.353Z"
+      "persisted_at": "2026-12-10T02:23:33.115Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -240230,10 +240240,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "8ddf1dc2",
-      "content_hash": "89226bbec3afbfd5d042f1eacf7af19ad5f75dbbf2bb02fdeda349318f635405",
+      "source_version": "7a14888e",
+      "content_hash": "7a2a734b90d9d181e891990206e3f8b6e969e282e7ca111fb01af3e0ed112989",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T01:50:05.595Z"
+      "persisted_at": "2026-12-10T02:23:33.350Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -401913,7 +401923,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA",
       "source_version": "hf-ashmotv-h3-style-transfer-lora",
-      "content_hash": "aedab9dbe9a5188350458e64a23677fdedddd7e1bba119d54228591280dfae5d",
+      "content_hash": "a61193a4aac91252b9e78bf55315e8525c3e85b6bf81d7bb53cc64ec00867076",
       "dossier_path": "07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md",
       "promoted_rules": [
@@ -401933,7 +401943,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T10:20:17.604Z",
+      "verified_at": "2026-12-10T02:23:17.430Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -401950,9 +401960,9 @@
       "title": "Research & Knowledge Intelligence: Ashmotv/H3-Style-Transfer-LoRA Core Invariants",
       "repository": "Ashmotv/H3-Style-Transfer-LoRA",
       "source_version": "hf-ashmotv-h3-style-transfer-lora",
-      "content_hash": "87263a4ecd457896e8e920d4cd1bf57b848688159a6439033f42ff7b5cf3e52d",
+      "content_hash": "0572414ed46bb705fd9d17d0099a25e9ebbb6d5ec88d5514188747e803c9f147",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T15:10:51.349Z"
+      "persisted_at": "2026-12-10T02:23:18.046Z"
     },
     "rule-11597": {
       "learning_id": "rule-11597",
@@ -401988,9 +401998,9 @@
       "title": "Research & Knowledge Intelligence: hf-ashmotv-h3-style-transfer-lora-learnings Core Invariants",
       "repository": "hf-ashmotv-h3-style-transfer-lora-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a307f3ee716ff62b6dfd2a85c6c2d0953d965d5f0a94d73d64fbc7653afc6cc",
+      "content_hash": "e580ee55ca933a2f40bf1044f265cde3cfea36d3af88f4426e325aad1aa272a7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T15:11:43.490Z"
+      "persisted_at": "2026-12-10T02:23:38.414Z"
     },
     "candidate_directive-query-restore-branch-free-runtime-bloom-check-on-aarch64": {
       "item_id": "candidate_directive-query-restore-branch-free-runtime-bloom-check-on-aarch64",
@@ -402685,13 +402695,13 @@
       "item_id": "candidate_directive-update-vulnerable-dependencies",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YYEC-update-vulnerable-dependencies.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NQLJ-update-vulnerable-dependencies.md",
       "title": "update vulnerable dependencies",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "9956ea147e51d2e9dfd4603bd2a328820df1c1299e9c8f349933050d6b8bb034",
+      "content_hash": "b0302589c84b74f2e96b3ebcc2c367964b4f8ea5d244238eec68cd1234ff5db0",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T18:23:08.977Z"
+      "persisted_at": "2026-12-10T02:23:40.903Z"
     },
     "rule-11619": {
       "learning_id": "rule-11619",
@@ -464579,6 +464589,70 @@
       "content_hash": "646fd8429540bf2525c690984ef25b24d6cbc23e2724f4b0de04c237e46b2e84",
       "domain_letter": "M",
       "persisted_at": "2026-12-10T02:12:55.986Z"
+    },
+    "rule-13256": {
+      "learning_id": "rule-13256",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13256,
+      "title": "update yanked serde crates to 1.0.230",
+      "source_url": "https://github.com/domcyrus/rustnet",
+      "source_version": "f1323472",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T02:23:18.933Z"
+    },
+    "candidate_directive-update-yanked-serde-crates-to-1-0-230": {
+      "item_id": "candidate_directive-update-yanked-serde-crates-to-1-0-230",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NA51-update-yanked-serde-crates-to-1-0-230.md",
+      "title": "update yanked serde crates to 1.0.230",
+      "repository": "domcyrus/rustnet",
+      "source_version": "f1323472",
+      "content_hash": "42459fec7ea8e269432c34ca51f81a1d73bac0a8877c946dc3f4555c67faa7a5",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-10T02:23:19.576Z"
+    },
+    "rule-13257": {
+      "learning_id": "rule-13257",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13257,
+      "title": "Build dynamic filter domain without boxing values",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "7a14888e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T02:23:32.273Z"
+    },
+    "candidate_directive-build-dynamic-filter-domain-without-boxing-values": {
+      "item_id": "candidate_directive-build-dynamic-filter-domain-without-boxing-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NKEE-build-dynamic-filter-domain-without-boxing-values.md",
+      "title": "Build dynamic filter domain without boxing values",
+      "repository": "trinodb/trino",
+      "source_version": "7a14888e",
+      "content_hash": "a264a07931cf4aa954ae6844f2f13c318d53ce5515247f2660a6c0b6b6c77b05",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T02:23:32.873Z"
+    },
+    "candidate_directive-deps-update-yanked-serde-crates-to-1-0-230": {
+      "item_id": "candidate_directive-deps-update-yanked-serde-crates-to-1-0-230",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NNVZ-deps-update-yanked-serde-crates-to-1-0-230.md",
+      "title": "deps): update yanked serde crates to 1.0.230",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3ef01d9ac4eaa752f69938b91702fa5cc325f8b01dddc7d8fb771b4cf57cb408",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-10T02:23:37.395Z"
     }
   },
   "ai-builder-brain": {

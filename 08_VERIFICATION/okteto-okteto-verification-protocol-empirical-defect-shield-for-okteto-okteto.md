@@ -4,22 +4,22 @@
 {
   "source_repository": "okteto/okteto",
   "source_url": "https://github.com/okteto/okteto",
-  "source_version": "cb8b0d5f",
+  "source_version": "f942e95a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T18:22:16.864Z",
+  "timestamp": "2026-12-10T02:23:26.789Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-okteto-okteto",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [okteto/okteto](https://github.com/okteto/okteto) (Revision: `cb8b0d5f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T18:22:16.864Z`  
+> **Provenance**: Harvested from [okteto/okteto](https://github.com/okteto/okteto) (Revision: `f942e95a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T02:23:26.789Z`  
 > **Learning ID**: `learn-github-okteto-okteto`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `okteto/okteto` (Commit: `cb8b0d5f`)
+- **Target Repository**: `okteto/okteto` (Commit: `f942e95a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/okteto-okteto-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/okteto/okteto](https://github.com/okteto/okteto))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T18:22:15.207Z  
+> **Harvest Timestamp**: 2026-12-10T02:23:25.494Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Develop your applications directly in your Kubernetes Cluster
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3559 stars
+- **Stars / Engagement**: 3558 stars
 
 ---
 
@@ -617,368 +617,6 @@ func doesAutocreateAppExist(ctx context.Context, dev *model.Dev, namespace strin
 
 ```
 
-### Core Architecture Module: `cmd/utils/displayer/collapse_tty.go`
-```
-// Copyright 2023 The Okteto Authors
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-// http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-package displayer
-
-import (
-	"bufio"
-	"bytes"
-	"context"
-	"errors"
-	"fmt"
-	"os"
-	"regexp"
-	"runtime"
-	"strings"
-	"sync"
-	"text/template"
-	"time"
-
-	"github.com/manifoldco/promptui"
-	"github.com/manifoldco/promptui/screenbuf"
-	oktetoLog "github.com/okteto/okteto/pkg/log"
-	"golang.org/x/term"
-)
-
-const ansi = "[\u001B\u009B][[\\]()#;?]*(?:(?:(?:[a-zA-Z\\d]*(?:;[a-zA-Z\\d]*)*)?\u0007)|(?:(?:\\d{1,4}(?:;\\d{0,4})*)?[\\dA-PRZcf-ntqry=><~]))"
-
-var (
-	spinnerChars = []string{"⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"}
-	cursorUp     = "\x1b[1A"
-	resetLine    = "\x1b[0G"
-	re           = regexp.MustCompile(ansi)
-)
-
-// TTYCollapseDisplayer displays with a screenbuf
-type TTYCollapseDisplayer struct {
-	err                   error
-	commandContext        context.Context
-	stdoutScanner         *bufio.Scanner
-	stderrScanner         *bufio.Scanner
-	screenbuf             *screenbuf.ScreenBuf
-	cancel                context.CancelFunc
-	command               string
-	linesToDisplay        []string
-	numberOfLines         int
-	buildingpreviousLines int
-	isBuilding            bool
-}
-
-// Display displays the command output
-func (d *TTYCollapseDisplayer) Display(commandName string) {
-	d.command = commandName
-
-	d.hideCursor()
-	d.commandContext, d.cancel = context.WithCancel(context.Background())
-	wg := &sync.WaitGroup{}
-	wgDelta := 0
-	if d.stdoutScanner != nil {
-		wgDelta++
-	}
-	if d.stderrScanner != nil {
-		wgDelta++
-	}
-	wg.Add(wgDelta)
-
-	commandChan := make(chan bool, 1)
-	go d.displayCommand(commandChan)
-	if d.stdoutScanner != nil {
-		go d.displayStdout(wg)
-	}
-	if d.stderrScanner != nil {
-		go d.displayStderr(wg)
-	}
-	wg.Wait()
-	d.cancel()
-	<-commandChan
-}
-
-func (d *TTYCollapseDisplayer) displayCommand(commandChan chan bool) {
-	t := time.NewTicker(50 * time.Millisecond)
-	shouldExit := false
-	for {
-		for i := 0; i < len(spinnerChars); i++ {
-			select {
-			case <-t.C:
-				width, _, err := term.GetSize(int(os.Stdout.Fd()))
-				if err != nil {
-					oktetoLog.Infof("Error getting terminal size: %s", err)
-				}
-				commandLines := renderCommand(spinnerChars[i], d.command, width)
-				for _, commandLine := range commandLines {
-					if _, err := d.screenbuf.Write(commandLine); err != nil {
-						oktetoLog.Infof("Error writing command line: %s", err)
-					}
-				}
-				lines := renderLines(d.linesToDisplay, width)
-				for _, line := range lines {
-					if _, err := d.screenbuf.Write(line); err != nil {
-						oktetoLog.Infof("Error writing line: %s", err)
-					}
-				}
-				d.screenbuf.Flush()
-			case <-d.commandContext.Done():
-				shouldExit = true
-			}
-			if shouldExit {
-				break
-			}
-		}
-		if shouldExit {
-			break
-		}
-	}
-	commandChan <- true
-}
-
-func (d *TTYCollapseDisplayer) displayStdout(wg *sync.WaitGroup) {
-	for d.stdoutScanner.Scan() {
-		select {
-		case <-d.commandContext.Done():
-		default:
-			line := strings.TrimSpace(d.stdoutScanner.Text())
-			if isTopDisplay(line) {
-				prevState := d.isBuilding
-				d.isBuilding = checkIfIsBuildingLine(line)
-				if d.isBuilding && d.isBuilding != prevState {
-					d.buildingpreviousLines = len(d.linesToDisplay)
-				}
-				sanitizedLine := strings.ReplaceAll(line, cursorUp, "")
-				sanitizedLine = strings.ReplaceAll(sanitizedLine, resetLine, "")
-				d.linesToDisplay = append(d.linesToDisplay[:d.buildingpreviousLines-1], sanitizedLine)
-			} else {
-				if len(d.linesToDisplay) >= d.numberOfLines {
-					d.linesToDisplay = d.linesToDisplay[1:]
-				}
-				d.linesToDisplay = append(d.linesToDisplay, line)
-			}
-			if os.Stdout == oktetoLog.GetOutput() {
-				oktetoLog.AddToBuffer(oktetoLog.InfoLevel, "%s", line)
-			}
-			continue
-		}
-		break
-	}
-	if d.stdoutScanner.Err() != nil {
-		oktetoLog.Infof("Error reading command output: %s", d.stdoutScanner.Err().Error())
-	}
-	wg.Done()
-}
-
-func checkIfIsBuildingLine(line string) bool {
-	if strings.Contains(line, "Building") {
-		return !strings.Contains(line, "FINISHED")
-	}
-	return false
-}
-
-func (d *TTYCollapseDisplayer) displayStderr(wg *sync.WaitGroup) {
-	for d.stderrScanner.Scan() {
-		select {
-		case <-d.commandContext.Done():
-		default:
-			line := strings.TrimSpace(d.stderrScanner.Text())
-			d.err = errors.New(line)
-			if len(d.linesToDisplay) >= d.numberOfLines {
-				d.linesToDisplay = d.linesToDisplay[1:]
-			}
-			d.linesToDisplay = append(d.linesToDisplay, line)
-			if os.Stdout == oktetoLog.GetOutput() {
-				oktetoLog.AddToBuffer(oktetoLog.WarningLevel, "%s", line)
-			}
-			continue
-		}
-		break
-	}
-	if d.stderrScanner.Err() != nil {
-		oktetoLog.Infof("Error reading command output: %s", d.stderrScanner.Err().Error())
-	}
-	wg.Done()
-}
-
-func isTopDisplay(line string) bool {
-	return strings.Contains(line, fmt.Sprintf("%s%s", cursorUp, resetLine))
-}
-
-// CleanUp collapses and stops displaying
-func (d *TTYCollapseDisplayer) CleanUp(err error) {
-	if d.screenbuf == nil {
-		return
-	}
-	if d.command == "" {
-		return
-	}
-
-	var message []byte
-	if err == nil {
-		message = renderSuccessCommand(d.command)
-		d.screenbuf.Reset()
-		if err := d.screenbuf.Clear(); err != nil {
-			oktetoLog.Infof("Error clearing screen: %s", err)
-		}
-		if err := d.screenbuf.Flush(); err != nil {
-			oktetoLog.Infof("Error flushing screen: %s", err)
-		}
-		if _, err := d.screenbuf.Write(message); err != nil {
-			oktetoLog.Infof("Error writing success message: %s", err)
-		}
-		d.screenbuf.Flush()
-	} else {
-		message = renderFailCommand(d.command, err)
-		d.screenbuf.Reset()
-		if err := d.screenbuf.Clear(); err != nil {
-			oktetoLog.Infof("Error clearing screen: %s", err)
-		}
-		if err := d.screenbuf.Flush(); err != nil {
-			oktetoLog.Infof("Error flushing screen: %s", err)
-		}
-		if _, err := d.screenbuf.Write(message); err != nil {
-			oktetoLog.Infof("Error writing fail message: %s", err)
-		}
-		width, _, err := term.GetSize(int(os.Stdout.Fd()))
-		if err != nil {
-			oktetoLog.Infof("Error getting terminal size: %s", err)
-		}
-		lines := renderLines(d.linesToDisplay, width)
-		for _, line := range lines {
-			if _, err := d.screenbuf.Write(line); err != nil {
-				oktetoLog.Infof("Error writing line: %s", err)
-			}
-		}
-		d.screenbuf.Flush()
-	}
-	d.cancel()
-	<-d.commandContext.Done()
-	d.reset()
-	d.showCursor()
-
-}
-
-func renderCommand(spinnerChar, command string, charsPerLine int) [][]byte {
-	firstLineCommandTemplate := fmt.Sprintf(` %s {{ . | oktetoblue }}`, spinnerChar)
-	otherLineCommandTemplate := `    {{ . | oktetoblue }}`
-	lastLineCommandTemplate := `    {{ . | oktetoblue }}:`
-	funcMap := promptui.FuncMap
-	funcMap["oktetoblue"] = oktetoLog.BlueString
-	firstLineTpl, err := template.New("").Funcs(funcMap).Parse(firstLineCommandTemplate)
-	if err != nil {
-		return [][]byte{}
-	}
-
-	otherLinesTpl, err := template.New("").Funcs(funcMap).Parse(otherLineCommandTemplate)
-	if err != nil {
-		return [][]byte{}
-	}
-
-	lastLineTpl, err := template.New("").Funcs(funcMap).Parse(lastLineCommandTemplate)
-	if err != nil {
-		return [][]byte{}
-	}
-
-	command = fmt.Sprintf(" Running '%s'", command)
-	result := [][]byte{}
-	if charsPerLine == 0 || charsPerLine < 5 {
-		result = append(result, render(firstLineTpl, command))
-		return result
-	}
-	iterations := (len(command) + 4) / charsPerLine
-	start := 0
-	end := charsPerLine - 5
-	for i := 0; i < iterations+1; i++ {
-		if i == iterations {
-			end = len(command) - 1
-		}
-		currentLine := command[start:end]
-		if i == 0 {
-			result = append(result, render(firstLineTpl, currentLine))
-		} else if i < iterations {
-			result = append(result, render(otherLinesTpl, currentLine))
-		} else {
-			result = append(result, render(lastLineTpl, currentLine))
-		}
-		start = end
-		end += charsPerLine - 5
-	}
-	return result
-}
-
-func renderSuccessCommand(command string) []byte {
-	commandTemplate := `{{ " ✓ " | bgGreen | black }} {{ . | green }}`
-	tpl, err := template.New("").Funcs(promptui.FuncMap).Parse(commandTemplate)
-	if err != nil {
-		return []byte{}
-	}
-
-	return render(tpl, command)
-}
-
-func renderFailCommand(command string, err error) []byte {
-	message := fmt.Sprintf("%s: %s", command, err.Error())
-	commandTemplate := `{{ " x " | bgRed | black }} {{ . | oktetored }}`
-	funcMap := promptui.FuncMap
-	funcMap["oktetored"] = oktetoLog.RedString
-	tpl, err := template.New("").Funcs(funcMap).Parse(commandTemplate)
-	if err != nil {
-		return []byte{}
-	}
-
-	return render(tpl, message)
-}
-
-func renderLines(queue []string, charsPerLine int) [][]byte {
-	lineTemplate := "{{ . | white }} "
-	tpl, err := template.New("").Funcs(promptui.FuncMap).Parse(lineTemplate)
-	if err != nil {
-		return [][]byte{}
-	}
-
-	result := [][]byte{}
-	for _, line := range queue {
-		lineWithoutColors := re.ReplaceAllString(line, "")
-		if len(line) == len(lineWithoutColors) {
-			result = append(result, renderLogWithoutColors(tpl, line, charsPerLine)...)
-		} else {
-			result = append(result, renderLogWithColors(tpl, line, charsPerLine)...)
-			continue
-		}
-	}
-	return result
-}
-
-func renderLogWithColors(tpl *template.Template, line string, charsPerLine int) [][]byte {
-	result := [][]byte{}
-	if charsPerLine > 4 && len(line)+2 > charsPerLine {
-		result = append(result, render(tpl, fmt.Sprintf("%s...", line[:charsPerLine-1])))
-	} else if line == "" {
-		result = append(result, []byte(""))
-	} else {
-		result = append(result, render(tpl, fmt.Sprintf("%s...", line)))
-	}
-	return result
-}
-
-func renderLogWithoutColors(tpl *template.Template, line string, charsPerLine int) [][]byte {
-	result := [][]byte{}
-	if line == "" {
-		result = append(result, []byte(""))
-	} else if charsPerLine == 0 {
-		line = strings.TrimSpace(lin
-```
-
 ### Core Architecture Module: `cmd/utils/displayer/displayer.go`
 ```
 // Copyright 2023 The Okteto Authors
@@ -1483,6 +1121,63 @@ func startCommand(cmd *exec.Cmd) error {
 
 ```
 
+### Core Architecture Module: `cmd/utils/executor/json.go`
+```
+// Copyright 2023 The Okteto Authors
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package executor
+
+import (
+	"os/exec"
+
+	"github.com/okteto/okteto/cmd/utils/displayer"
+	oktetoLog "github.com/okteto/okteto/pkg/log"
+)
+
+type jsonExecutor struct {
+	displayer displayer.Displayer
+}
+
+func newJSONExecutor() *jsonExecutor {
+	return &jsonExecutor{}
+}
+
+func (e *jsonExecutor) startCommand(cmd *exec.Cmd) error {
+	stdoutReader, err := cmd.StdoutPipe()
+	if err != nil {
+		return err
+	}
+
+	stderrReader, err := cmd.StderrPipe()
+	if err != nil {
+		return err
+	}
+	e.displayer = displayer.NewDisplayer(oktetoLog.GetOutputFormat(), stdoutReader, stderrReader)
+	return startCommand(cmd)
+}
+
+func (e *jsonExecutor) display(cmd string) {
+	e.displayer.Display(cmd)
+}
+func (e *jsonExecutor) cleanUp(err error) {
+	if e.displayer != nil {
+		e.displayer.CleanUp(err)
+	}
+}
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1513,594 +1208,543 @@ func startCommand(cmd *exec.Cmd) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `40cad7ad` (2026-12-01)
-**Commit Message**: fix: update vulnerable dependencies (#5305)
+### Incident Patch 1: `f942e95a` (2026-12-09)
+**Commit Message**: fix: update vulnerable dependencies (#5326)
 
-- Update helm 4 from 4.2.4 to 4.3.2 (fixes 19 HIGH: Go stdlib, x/net, x/crypto, x/text and oras-go CVEs)
-- Update git from 2.56.0 to 2.56.1 (fixes CVE-2026-111760, CVE-2026-113408, CVE-2026-114466, CVE-2026-114467, CVE-2026-114469, CVE-2026-105437)
-- Update kubectl from 1.35.10 to 1.35.11 (fixes CVE-2026-97054)
-- Update golang.org/x/crypto from v0.58.0 to v0.59.0 in the CLI and tools modules (fixes GO-2026-5932)
+- Update kubectl from 1.35.11 to 1.36.8 (fixes CVE-2026-39821, CVE-2026-78661, CVE-2026-78669, CVE-2026-56851)
+- Update syncthing from 2.1.3 to 2.2.0 in the image and the CLI download (fixes 16 HIGH: Go stdlib, x/crypto, x/net and x/text CVEs)
+- Update helm 3 from 3.22.1 to 3.22.2 (fixes CVE-2026-111943)
+- Update busybox from 1.36.1 to 1.37.0 (fixes CVE-2022-48174, CVE-2023-42363, CVE-2023-42364, CVE-2023-42365, CVE-2023-42366)
+- Update github.com/andybalholm/brotli from v1.2.0 to v1.2.8 (fixes GO-2026-6888)
+- Update golang.org/x/net from v0.62.0 to v0.64.0 (fixes CVE-2026-97044, CVE-2026-97047)
 
-Resolves 0 CRITICAL and 19 HIGH severity vulnerabilities reported by Trivy, plus the git CVEs Trivy does not detect.
+Resolves 22 HIGH severity vulnerabilities reported by Trivy, plus the busybox and brotli CVEs that Grype reports.
 
 Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `Dockerfile` (modified, +3/-3)
+**File**: `Dockerfile` (modified, +6/-6)
 ```diff
-@@ -1,8 +1,8 @@
+@@ -1,19 +1,19 @@
  # Base image versions - Centralized version control for easier updates
  # Kubernetes tools (kubectl, Helm 3, Helm 4, kustomize)
--ARG KUBECTL_VERSION=1.35.10
-+ARG KUBECTL_VERSION=1.35.11
- ARG HELM3_VERSION=3.22.1
--ARG HELM4_VERSION=4.2.4
-+ARG HELM4_VERSION=4.3.2
+-ARG KUBECTL_VERSION=1.35.11
+-ARG HELM3_VERSION=3.22.1
++ARG KUBECTL_VERSION=1.36.8
++ARG HELM3_VERSION=3.22.2
+ ARG HELM4_VERSION=4.3.2
  ARG KUSTOMIZE_VERSION=5.8.2
  # Okteto components
- ARG SYNCTHING_VERSION=2.1.3
-@@ -15,7 +15,7 @@ ARG ALPINE_SHA=sha256:85fe1e81d6758c208f3e1eed4338a1997e19d4be002d4dd32d3100c9a8
- ARG BUSYBOX_VERSION=1.36.1
- ARG BUSYBOX_SHA=sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+-ARG SYNCTHING_VERSION=2.1.3
+-ARG SYNCTHING_SHA=sha256:8c8ff37ab6aa8be23b700648a90fa9412e214852e9fd6ea8477c8334792daec0
++ARG SYNCTHING_VERSION=2.2.0
++ARG SYNCTHING_SHA=sha256:49a99e4b6c1304ecd7b726a0fc04c6481a51aa47b5b1cecfb7b595f2ef4f9078
+ # Base images
+ ARG GOLANG_VERSION=1.26.11
+ ARG GOLANG_SHA=sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52
+ ARG ALPINE_VERSION=3.23
+ ARG ALPINE_SHA=sha256:85fe1e81d6758c208f3e1eed4338a1997e19d4be002d4dd32d3100c9a8c010a0
+-ARG BUSYBOX_VERSION=1.36.1
+-ARG BUSYBOX_SHA=sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
++ARG BUSYBOX_VERSION=1.37.0
++ARG BUSYBOX_SHA=sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
  ARG DEBIAN_BOOKWORM_SLIM_SHA=sha256:0104b334637a5f19aa9c983a91b54c89887c0984081f2068983107a6f6c21eeb
--ARG GIT_VERSION=2.56.0
-+ARG GIT_VERSION=2.56.1
+ ARG GIT_VERSION=2.56.1
  # Minimum ca-certificates: 20261020-r0 drops the emSign roots behind the eMudhra compromise (CVE-2026-111943)
- ARG CA_CERTIFICATES_MIN_VERSION=20261020-r0
- 
 ```
 
 **File**: `go.mod` (modified, +3/-3)
 ```diff
-@@ -37,10 +37,10 @@ require (
+@@ -37,7 +37,7 @@ require (
  	github.com/spf13/cobra v1.10.2
  	github.com/src-d/enry/v2 v2.1.0
  	github.com/stern/stern v1.22.0
--	golang.org/x/crypto v0.58.0
-+	golang.org/x/crypto v0.59.0
+-	golang.org/x/crypto v0.59.0
++	golang.org/x/crypto v0.60.0
  	golang.org/x/oauth2 v0.37.0
  	golang.org/x/sync v0.25.0
--	golang.org/x/term v0.47.0
-+	golang.org/x/term v0.48.0
- 	google.golang.org/grpc v1.85.0
- 	gopkg.in/natefinch/lumberjack.v2 v2.2.1
- 	gopkg.in/yaml.v3 v3.0.1
-@@ -136,7 +136,7 @@ require (
+ 	golang.org/x/term v0.48.0
+@@ -62,7 +62,7 @@ require (
+ 	github.com/VividCortex/ewma v1.2.0 // indirect
+ 	github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d // indirect
+ 	github.com/agext/levenshtein v1.2.3
+-	github.com/andybalholm/brotli v1.2.0 // indirect
++	github.com/andybalholm/brotli v1.2.8 // indirect
+ 	github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be // indirect
+ 	github.com/bgentry/go-netrc v0.0.0-20140422174119-9fd32a8b3d3d // indirect
+ 	github.com/chai2010/gettext-go v1.0.2 // indirect
+@@ -134,7 +134,7 @@ require (
+ 	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
+ 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
  	go.opentelemetry.io/proto/otlp v1.11.1 // indirect
- 	golang.org/x/net v0.62.0 // indirect
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
  	golang.org/x/sys v0.50.0 // indirect
--	golang.org/x/text v0.43.0 // indirect
-+	golang.org/x/text v0.44.0 // indirect
+ 	golang.org/x/text v0.44.0 // indirect
  	golang.org/x/time v0.16.0 // indirect
- 	google.golang.org/api v0.299.0 // indirect
- 	google.golang.org/genproto v0.0.0-20260715232425-e75dac1f907d // indirect
 ```
 
-**File**: `go.sum` (modified, +8/-8)
+**File**: `go.sum` (modified, +6/-6)
 ```diff
+@@ -78,8 +78,8 @@ github.com/agext/levenshtein v1.2.3 h1:YB2fHEn0UJagG8T1rrWknE3ZQzWM06O8AMAatNn7l
+ github.com/agext/levenshtein v1.2.3/go.mod h1:JEDfjyjHDjOF/1e4FlBE/PkbqA9OfWu2ki2W0IB5558=
+ github.com/anchore/go-struct-converter v0.1.0 h1:2rDRssAl6mgKBSLNiVCMADgZRhoqtw9dedlWa0OhD30=
+ github.com/anchore/go-struct-converter v0.1.0/go.mod h1:rYqSE9HbjzpHTI74vwPvae4ZVYZd1lue2ta6xHPdblA=
+-github.com/andybalholm/brotli v1.2.0 h1:ukwgCxwYrmACq68yiUqwIWnGY0cTPox/M94sVwToPjQ=
+-github.com/andybalholm/brotli v1.2.0/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
++github.com/andybalholm/brotli v1.2.8 h1:H9F6r7RNwzSRsx/lytpIYkbjNFMt2yNBwsJ2+0gpx78=
++github.com/andybalholm/brotli v1.2.8/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=
+ github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be h1:9AeTilPcZAjCFIImctFaOjnTIavg87rW78vTPkQqLI8=
+ github.com/anmitsu/go-shlex v0.0.0-20200514113438-38f4b401e2be/go.mod h1:ySMOLuWl6zY27l47sB3qLNK6tF2fkHG55UZxx8oIVo4=
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPdPJAN/hZIm0C4OItdklCFmMRWYpio=
 @@ -742,8 +742,8 @@ golang.org/x/crypto v0.0.0-20190605123033-f99c8df09eb5/go.mod h1:yigFU9vqHzYiE8U
  golang.org/x/crypto v0.0.0-20191011191535-87dc89f01550/go.mod h1:yigFU9vqHzYiE8UmvKecakEJjdnWj3jj499lnFckfCI=
  golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
  golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
--golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
--golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
-+golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
-+golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
  golang.org/x/exp v0.0.0-20190121172915-509febef88a4/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
  golang.org/x/exp v0.0.0-20190306152737-a1d7652674e8/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
  golang.org/x/exp v0.0.0-20190510132918-efd6b22b2522/go.mod h1:ZjyILWgesfNpC6sMxTJOJm9Kp84zZh5NQWvqDGG3Qr8=
-@@ -845,8 +845,8 @@ golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
- golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQo2Wmx5Cou7ajbmo=
- golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=
- golang.org/x/term v0.5.0/go.mod h1:jMB1sMXY+tzblOD4FWmEbocvup2/aLOaQEp7JmGp78k=
--golang.org/x/term v0.47.0 h1:cpyOwQkr2Nzxe2p6KnrTG7Ei2wtzjsuSjhpXXepZ/BM=
--golang.org/x/term v0.47.0/go.mod h1:efAfAuG6RKABvg1ArGebRkvX6LXul14SM67o2e4mUCY=
-+golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
-+golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
- golang.org/x/text v0.0.0-20170915032832-14c0d48ead0c/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
- golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
- golang.org/x/text v0.3.1-0.20180807135948-17ff2d5776d2/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
-@@ -855,8 +855,8 @@ golang.org/x/text v0.3.3/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
- golang.org/x/text v0.3.6/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=
- golang.org/x/text v0.3.7/go.mod h1:u+2+/6zg+i71rQMx5EYifcz6MCKuco9NR6JIITiCfzQ=
- golang.org/x/text v0.7.0/go.mod h1:mrYo+phRRbMaCq/xk9113O4dZlRixOauAjOtrjsXDZ8=
--golang.org/x/text v0.43.0 h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=
--golang.org/x/text v0.43.0/go.mod h1:hbSIYA/amXcRXTFSZqh8tWHEoqRvvbKPJ2uz/KU+a+s=
-+golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
-+golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
- golang.org/x/time v0.0.0-20181108054448-85acf8d2951c/go.mod h1:tRJNPiyCQ0inRvYxbN9jk5I+vvW/OXSQhTDSoE431IQ=
- golang.org/x/time v0.0.0-20190308202827-9d24e82272b4/go.mod h1:tRJNPiyCQ0inRvYxbN9jk5I+vvW/OXSQhTDSoE431IQ=
- golang.org/x/time v0.16.0 h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
-@@ -886,8 +886,8 @@ golang.org/x/tools v0.0.0-20200130002326-2f3ba24bd6e7/go.mod h1:TB2adYChydJhpapK
- golang.org/x/tools v0.0.0-20200207183749-b753a1ba74fa/go.mod h1:TB2adYChydJhpapKDTa4BR/hXlZSLoq2Wpct/0txZ28=
- golang.org/x/tools v0.0.0-20200212150539-ea181f53ac56/go.mod h1:TB2adYChydJhpapKDTa4BR/hXlZSLoq2Wpct/0txZ28=
- golang.org/x/tools v0.1.12/go.mod h1:hNGJHUnrk76NpqgfD5Aqm5Crs+Hm0VOH/i9J2+nxYbc=
--golang.org/x/tools v0.51.0 h1:k4Xc/1Om9jwkBJBo4NVLMSARBoWtK10mx+W5BnXCeAI=
--golang.org/x/tools v0.51.0/go.mod h1:9eEncMayCV6zRMGhR5eZEC2iBx98qWcF1HZ9Z7wJOoA=
-+golang.org/x/tools v0.52.0 h1:ryxg4U63oaUYk7uOLTF37n43f4qgtGvqV4Ioit1BaEs=
-+golang.org/x/tools v0.52.0/go.mod h1:ItcP5UNaVGG+Yc4eIYmaFLNJ4soEopkx5Y2d4lcEurs=
- golang.org/x/xerrors v0.0.0-20190717185122-a985d3407aa7/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
- golang.org/x/xerrors v0.0.0-20191011141410-1b5146add898/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
- golang.org/x/xerrors v0.0.0-20191204190536-9bdfabe68543/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
+@@ -791,8 +791,8 @@ golang.org/x/net v0.0.0-20210226172049-e18ecbb05110/go.mod h1:m0MpNAwzfU5UDzcl9v
+ golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2/go.mod h1:9nx3DQGgdP8bBQD5qxJ1jj9UTztislL4KSBs9R2vV5Y=
+ golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug+ECip1KBveYUHfp+8e9klMJ9c=
+ golang.org/x/net v0.7.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
+ golang.org/x/oauth2 v0.0.0-20190226205417-e64efc72b421/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
+ golang.org/x/oauth2 v0.0.0-20190604053449-0f29369cfe45/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
 ```
 
-**File**: `tools/go.mod` (modified, +2/-2)
+**File**: `pkg/syncthing/install.go` (modified, +1/-1)
 ```diff
-@@ -12,7 +12,7 @@ require (
- 	github.com/shirou/gopsutil v3.21.11+incompatible
- 	github.com/shirou/gopsutil/v3 v3.24.5
- 	github.com/sirupsen/logrus v1.10.2
--	golang.org/x/crypto v0.58.0
-+	golang.org/x/crypto v0.59.0
+@@ -30,7 +30,7 @@ import (
  )
  
- require (
-@@ -25,5 +25,5 @@ require (
- 	github.com/tklauser/go-sysconf v0.3.16 // indirect
- 	github.com/tklauser/numcpus v0.11.0 // indirect
- 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
--	golang.org/x/sys v0.49.0 // indirect
-+	golang.org/x/sys v0.50.0 // indirect
+ const (
+-	syncthingVersion          = "2.1.3"
++	syncthingVersion          = "2.2.0"
+ 	syncthingVersionStringNew = 3
+ 	syncthingVersionStringOld = 2
  )
-```
-
-**File**: `tools/go.sum` (modified, +6/-6)
-```diff
-@@ -46,14 +46,14 @@ github.com/yusufpapurcu/wmi v1.2.4 h1:zFUKzehAFReQwLys1b/iSMl+JQGSCSjtVqQn9bBrPo
- github.com/yusufpapurcu/wmi v1.2.4/go.mod h1:SBZ9tNy3G9/m5Oi98Zks0QjeHVDvuK0qfxQmPyzfmi0=
- go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
- go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
--golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
--golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
-+golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
-+golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
- golang.org/x/sys v0.0.0-20190916202348-b4ddaad3f8a3/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
- golang.org/x/sys v0.0.0-20201204225414-ed752295db88/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
- golang.org/x/sys v0.1.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
- golang.org/x/sys v0.26.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
--golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
--golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
--golang.org/x/term v0.47.0 h1:cpyOwQkr2Nzxe2p6KnrTG7Ei2wtzjsuSjhpXXepZ/BM=
--golang.org/x/term v0.47.0/go.mod h1:efAfAuG6RKABvg1ArGebRkvX6LXul14SM67o2e4mUCY=
-+golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
-+golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
-+golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
-+golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
- golang.org/x/xerrors v0.0.0-20191204190536-9bdfabe68543/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
 ```
 
 ---
 
-### Incident Patch 2: `cb8b0d5f` (2026-12-01)
-**Commit Message**: test(configmaps): give TestWaitForStatus a 5s timeout (#5312)
+### Incident Patch 2: `222bc677` (2026-12-09)
+**Commit Message**: fix: clean up logging, command output and remote runner inputs (#5320)
 
-The 5ms timeout raced the 1ms ticker and the update goroutine, so
-run-windows-unit-test failed with "operation timed out" on master on
-2026-10-28, 2026-11-12 and 2026-12-01. WaitForStatus returns on the
-first tick that sees the new status, so the longer timeout adds no time.
-
-Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `pkg/k8s/configmaps/crud_test.go` (modified, +3/-1)
-```diff
-@@ -97,7 +97,9 @@ func TestWaitForStatus(t *testing.T) {
- 		}
- 	}()
- 
--	err := configmaps.WaitForStatus(ctx, mockCfgName, ns, "fake-final-status", ticker, 5*time.Millisecond, clientset)
-+	// WaitForStatus returns as soon as it sees the update, so a generous timeout costs nothing here.
-+	// With a few milliseconds, a stalled runner (Windows CI) can hit the timeout before a tick sees the update.
-+	err := configmaps.WaitForStatus(ctx, mockCfgName, ns, "fake-final-status", ticker, 5*time.Second, clientset)
- 	assert.Nil(t, err)
- }
- 
-```
-
----
-
-### Incident Patch 3: `0d151541` (2026-12-01)
-**Commit Message**: fix(analytics): stop a proxy that doesn't answer from stalling commands (#5309)
-
-* fix(analytics): stop a proxy that doesn't answer from stalling commands
-
-Since the analytics client honors HTTPS_PROXY, a proxy that drops packets
-or never answers made every analytics event wait for the 5s client
-timeout: `okteto context use` took 5s longer, and `okteto down -v` 10s.
-
-The client now gives up opening a connection after 1s. Once an analytics
-request times out, the next ones fail at once for a minute and the
-connections still being opened give up, so a command pays one timeout
-instead of one per event. Long commands such as `okteto up` try again for
-the events they send after that minute.
+* fix: clean up logging, command output and remote runner inputs
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
 
-* fix(analytics): detect the client timeout reliably
+* fix: address review feedback
 
-The http.Client timeout reaches a custom transport through two timers
-that fire at the same instant: the request context's deadline and
-req.Cancel. When req.Cancel won, the context didn't report the deadline
-yet, the timeout went unnoticed and the next events still waited 5s
-each behind a proxy that never answers.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
 
-Compare the time with the context d
+* fix: address review feedback
 
-**File**: `pkg/analytics/track.go` (modified, +12/-10)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
+
+* fix: address review feedback
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
+
+* test: tidy up the deploy variables test
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
+
+* chore: trigger CI
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
+
+* fix: address review feedback
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Javier Lopez <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.circleci/config.yml` (modified, +1/-0)
 ```diff
-@@ -14,7 +14,6 @@
- package analytics
+@@ -171,6 +171,7 @@ jobs:
+           command: |
+             export OKTETO_PATH=$(pwd)/artifacts/bin/okteto-Linux-x86_64
+             $(pwd)/artifacts/bin/okteto-Linux-x86_64 context use $OKTETO_CONTEXT --token ${OKTETO_API_INTEGRATION_TOKEN}
++            export OKTETO_TOKEN=${OKTETO_API_INTEGRATION_TOKEN}
+             make integration-actions
  
- import (
--	"net"
- 	"net/http"
- 	"os"
- 	"regexp"
-@@ -34,6 +33,14 @@ const (
- 	// This is mixpanel's public token, is needed to send analytics to the project
- 	mixpanelToken = "92fe782cdffa212d8f03861fbf1ea301"
+   e2e-build:
+```
+
+**File**: `cmd/build/v2/smartbuild/hasher.go` (modified, +1/-1)
+```diff
+@@ -174,7 +174,7 @@ func (sh *serviceHasher) hash(buildInfo *build.Info, commitHash string, diff str
+ 	fmt.Fprintf(&b, "image:%s;", buildInfo.Image)
  
-+	// analyticsConnectTimeout bounds opening a connection to analytics.okteto.com,
-+	// or to the HTTPS_PROXY in front of it, e.g. a proxy that drops packets. It covers
-+	// the DNS lookup too, and leaves room for one lost SYN, which TCP resends after 1s.
-+	analyticsConnectTimeout = 2 * time.Second
-+
-+	// analyticsSkipWindow is how long analytics requests are skipped after one times out.
-+	analyticsSkipWindow = time.Minute
-+
- 	downEvent                     = "Down"
- 	downVolumesEvent              = "DownVolumes"
- 	restartEvent                  = "Restart Services"
-@@ -69,17 +76,12 @@ func init() {
+ 	hashFrom := b.String()
+-	sh.ioCtrl.Logger().Infof("hashing build info: %s", hashFrom)
++	sh.ioCtrl.Logger().Infof("hashing build info: commit %s, target %s, image %s", commitHash, buildInfo.Target, buildInfo.Image)
+ 	oktetoBuildHash := sha256.Sum256([]byte(hashFrom))
+ 	return hex.EncodeToString(oktetoBuildHash[:])
+ }
+```
+
+**File**: `cmd/deploy/remote.go` (modified, +19/-13)
+```diff
+@@ -185,21 +185,27 @@ func (rd *remoteDeployer) Deploy(ctx context.Context, deployOptions *Options) er
  
- // newMixpanelHTTPClient returns the HTTP client used to send analytics. It honors
- // HTTPS_PROXY / NO_PROXY, so users who can only reach the internet through a proxy
--// still send events.
-+// still send events. Events are sent while the command runs, so after a request
-+// times out the next ones are skipped for a while (analyticsTransport).
- func newMixpanelHTTPClient() *http.Client {
- 	return &http.Client{
--		Timeout: time.Second * 5,
--		Transport: &http.Transport{
--			Proxy: http.ProxyFromEnvironment,
--			Dial: (&net.Dialer{
--				Timeout: 5 * time.Second,
--			}).Dial,
--			TLSHandshakeTimeout: 5 * time.Second,
--		},
-+		Timeout:   time.Second * 5,
-+		Transport: newAnalyticsTransport(analyticsConnectTimeout, analyticsSkipWindow),
+ // GetCommandFlags returns the remote-run flags with the name and the variables, quoted for the shell
+ func GetCommandFlags(name string, vars []string) ([]string, error) {
+-	var commandFlags []string
+-	commandFlags = append(commandFlags, remote.CommandFlag("name", name))
+-	if len(vars) > 0 {
+-		var varsToAddForDeploy []string
+-		variables, err := env.Parse(vars)
+-		if err != nil {
+-			return nil, err
+-		}
+-		for _, v := range variables {
+-			varsToAddForDeploy = append(varsToAddForDeploy, remote.CommandFlag("var", v.Name+"="+v.Value))
+-		}
+-		commandFlags = append(commandFlags, strings.Join(varsToAddForDeploy, " "))
++	varFlags, err := GetVarFlags(vars)
++	if err != nil {
++		return nil, err
+ 	}
++	return append([]string{remote.CommandFlag("name", name)}, varFlags...), nil
++}
+ 
+-	return commandFlags, nil
++// GetVarFlags returns the remote-run flags with the variables, quoted for the shell
++func GetVarFlags(vars []string) ([]string, error) {
++	if len(vars) == 0 {
++		return nil, nil
++	}
++	variables, err := env.Parse(vars)
++	if err != nil {
++		return nil, err
++	}
++	var varFlags []string
++	for _, v := range variables {
++		varFlags = append(varFlags, remote.CommandFlag("var", v.Name+"="+v.Value))
++	}
++	return []string{strings.Join(varFlags, " ")}, nil
+ }
+ 
+ func (*remoteDeployer) CleanUp(_ context.Context, _ error) {
+```
+
+**File**: `cmd/deploy/remote_test.go` (modified, +7/-0)
+```diff
+@@ -215,6 +215,13 @@ func TestGetCommandFlags(t *testing.T) {
  	}
  }
  
++func TestGetVarFlagsLeavesOutTheName(t *testing.T) {
++	flags, err := GetVarFlags([]string{"A=multi word value", "B=1"})
++
++	require.NoError(t, err)
++	assert.Equal(t, []string{"--var 'A=multi word value' --var B=1"}, flags)
++}
++
+ func Test_newRemoteDeployer(t *testing.T) {
+ 	getBuildEnvVars := func() map[string]string { return nil }
+ 	getDependencyEnvVars := func(_ environGetter) map[string]string { return nil }
 ```
 
-**File**: `pkg/analytics/track_test.go` (modified, +3/-1)
+**File**: `cmd/pipeline/deploy.go` (modified, +1/-1)
 ```diff
-@@ -140,7 +140,9 @@ func Test_disabledInOktetoCluster(t *testing.T) {
- // The proxy env vars are read once per process, so the test checks the function
- // the transport uses instead of setting HTTPS_PROXY.
- func TestNewMixpanelHTTPClient_UsesProxyFromEnvironment(t *testing.T) {
--	transport, ok := newMixpanelHTTPClient().Transport.(*http.Transport)
-+	at, ok := newMixpanelHTTPClient().Transport.(*analyticsTransport)
-+	require.True(t, ok)
-+	transport, ok := at.next.(*http.Transport)
- 	require.True(t, ok)
- 	require.NotNil(t, transport.Proxy)
- 	require.Equal(t, reflect.ValueOf(http.ProxyFromEnvironment).Pointer(), reflect.ValueOf(transport.Proxy).Pointer())
+@@ -370,7 +370,7 @@ func (pc *Command) deployPipeline(ctx context.Context, opts *DeployOptions, out
+ 		}
+ 		pipelineOpts.WorkflowID = opts.WorkflowID
+ 		pipelineOpts.ParentWorkflowID = opts.ParentWorkflowID
+-		oktetoLog.Infof("deploy pipeline %s defined on file='%s' repository=%s branch=%s on namespace=%s", opts.Name, opts.File, opts.Repository, opts.Branch, opts.Namespace)
++		oktetoLog.Infof("deploy pipeline %s defined on file='%s' repository=%s branch=%s on namespace=%s", opts.Name, opts.File, repository.NewRepository(opts.Repository).GetAnonymizedRepo(), opts.Branch, opts.Namespace)
+ 
+ 		resp, err = pc.okClient.Pipeline().Deploy(ctx, pipelineOpts)
+ 		exit <- err
 ```
 
-**File**: `pkg/analytics/transport.go` (added, +128/-0)
+**File**: `cmd/pipeline/deploy_test.go` (modified, +35/-0)
 ```diff
-@@ -0,0 +1,128 @@
-+// Copyright 2026 The Okteto Authors
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package analytics
-+
-+import (
-+	"context"
-+	"errors"
-+	"net"
-+	"net/http"
-+	"sync"
-+	"time"
-+
+@@ -14,6 +14,7 @@
+ package pipeline
+ 
+ import (
++	"bytes"
+ 	"context"
+ 	"encoding/base64"
+ 	"errors"
+@@ -29,9 +30,11 @@ import (
+ 	"github.com/okteto/okteto/pkg/analytics"
+ 	"github.com/okteto/okteto/pkg/cmd/pipeline"
+ 	"github.com/okteto/okteto/pkg/constants"
 +	oktetoLog "github.com/okteto/okteto/pkg/log"
-+)
+ 	"github.com/okteto/okteto/pkg/model/utils"
+ 	"github.com/okteto/okteto/pkg/okteto"
+ 	"github.com/okteto/okteto/pkg/types"
++	"github.com/sirupsen/logrus"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	apiv1 "k8s.io/api/core/v1"
+@@ -235,6 +238,38 @@ func TestDeployPipelineSuccessful(t *testing.T) {
+ 	assert.NoError(t, err)
+ }
+ 
++func TestDeployPipelineDoesNotLogTheRepositoryUserInfo(t *testing.T) {
++	out := &bytes.Buffer{}
++	oktetoLog.Init(logrus.InfoLevel)
++	oktetoLog.SetOutputFormat(oktetoLog.PlainFormat)
++	oktetoLog.SetOutput(out)
++	t.Cleanup(func() { oktetoLog.Init(logrus.InfoLevel) })
++	okteto.CurrentStore = &okteto.ContextStore{
++		CurrentContext: "test",
++		Contexts: map[string]*okteto.Context{
++			"test": {},
++		},
++	}
++	pc := &Command{
++		okClient: &client.FakeOktetoClient{
++			PipelineClient: client.NewFakePipelineClient(&client.FakePipelineResponses{
++				DeployResponse: &types.GitDeployResponse{Action: &types.Action{ID: "test", Name: "test"}},
++			}),
++		},
++		k8sClientProvider: test.NewFakeK8sProvider(),
++	}
++	opts := &DeployOptions{
++		Repository: "https://user:abc123@gitlab.example.com/group/repo.git",
++		Name:       "test",
++	}
 +
-+// errSkippedAfterTimeout is returned for the analytics requests skipped after one timed out.
-+var errSkippedAfterTimeout = errors.New("skipped: an analytics request timed out recently")
++	err := pc.ExecuteDeployPipeline(context.Background(), opts)
 +
-+// analyticsTransport sends the analytics requests. Once one times out, the
-+// requests of the next skipWindow fail at once and the connections still being
-+// opened give up, so an endpoint or proxy that doesn't answer costs a command one
-+// timeout instead of one per event. Long commands, such as okteto up, try again
-+// for the events they send after the window.
-+type analyticsTransport struct {
-+	next       http.RoundTripper
-+	dialer     func(ctx context.Context, network, addr string) (net.Conn, error)
-+	now        func() time.Time
-+	skipWindow time.Duration
-+
-+	mu        sync.Mutex
-+	skipUntil time.Time
-+	// dials is canceled when a request times out, which stops the dials in flight.
-+	dials       context.Context
-+	cancelDials context.CancelFunc
++	require.NoError(t, err)
++	require.Contains(t, out.String(), "repository=https://gitlab.example.com/group/repo")
++	require.NotContains(t, out.String(), "abc123")
 +}
 +
-+// newAnalyticsTransport returns an analyticsTransport that honors HTTPS_PROXY / NO_PROXY
-+// and gives up opening a connection, to the endpoint or to its proxy, after connectTimeout.
-+func newAnalyticsTransport(connectTimeout, skipWindow time.Duration) *analyticsTransport {
-+	t := &analyticsTransport{
-+		dialer:     (&net.Dialer{Timeout: connectTimeout}).DialContext,
-+		now:        time.Now,
-+		skipWindow: skipWindow,
-+	}
-+	t.dials, t.cancelDials = context.WithCancel(context.Background())
-+	t.next = &http.Transport{
-+		Proxy:               http.ProxyFromEnvironment,
-+		DialContext:         t.dial,
-+		TLSHandshakeTimeout: 5 * time.Second,
-+	}
-+	return t
-+}
-+
-+// RoundTrip sends req, or fails at once while requests are skipped.
-+func (t *analyticsTransport) RoundTrip(req *http.Request) (*http.Response, error) {
-+	if t.skipping() {
-+		if req.Body != nil {
-+			req.Body.Close()
-+		}
-+		return nil, errSkippedAfterTimeout
-+	}
-+	resp, err := t.next.RoundTrip(req)
-+	if err != nil && timedOut(req, err) {
-+		t.skip()
-+	}
-+	return resp, err
-+}
-+
-+// dial opens a connection for the wrapped transport. It fails at once while
-+// requests are skipped, and gives up when a request times out.
-+func (t *analyticsTransport) dial(ctx context.Context, network, addr string) (net.Conn, error) {
-+	if t.skipping() {
-+		return nil, errSkippedAfterTimeout
-+	}
-+	t.mu.Lock()
-+	dials := t.dials
-+	t.mu.Unlock()
-+
-+	ctx, cancel := context.WithCancel(ctx)
-+	defer cancel()
-+	stop := context.AfterFunc(dials, cancel)
-+	defer stop()
-+	return t.dialer(ctx, network, addr)
-+}
-+
-+func (t *analyticsTransport) skipping() bool {
-+	t.mu.Lock()
-+	defer t.mu.Unlock()
-+	return t.now().Before(t.skipUntil)
-+}
-+
-+// skip skips the requests of the next skipWindow and stops the dials in flight.
-+// A timeout while requests are already skipped doesn't extend the window.
-+func (t *analyticsTransport) skip() {
-+	t.mu.Lock()
-+	defer t.mu.Unlock()
-+	now := t.now()
-+	if now.Before(t.skipUntil) {
-+		return
-+	}
-+	t.skipUntil = now.Add(t.skipWindow)
-+	t.cancelDials()
-+	t.dials, t.cancelDials = context.WithCancel(context.Background())
-+	oktetoLog.Infof("analytics: a request timed out, skipping analytics for %s", t.skipWindow)
-+}
-+
-+// timedOut reports whether a request failed on a timeout. A connect timeout is a
-+// net.Error. The http.Client timeout can reach a custom transport as a cancellation
-+// before the request's context reports its deadline, so the deadline itself is checked.
-+func timedOut(req *http.Request, err error) bool {
-+	var netErr net.Error
-+	if errors.As(err, &netErr) && netErr.Timeout() {
-+		return true
-+	}
-+	deadline, ok := req.Context().Deadline()
-+	return ok && !time.Now().Before(deadline)
-+}
+ func TestDeployPipelineSuccessfulWithWait(t *testing.T) {
+ 	ctx := context.Background()
+ 	okteto.CurrentStore = &okteto.ContextStore{
 ```
 
-**File**: `pkg/analytics/transport_test.go` (added, +294/-0)
+**File**: `cmd/test/cmd.go` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,294 @@
-+// Copyright 2026 The Okteto Authors
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package analytics
-+
-+import (
-+	"context"
-+	"errors"
-+	"io"
-+	"net"
-+	"net/http"
-+	"net/url"
-+	"strings"
-+	"syscall"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+var errDialNotStopped = errors.New("dial was not stopped")
-+
-+// fakeRoundTripper returns err, or a 200 response when err is nil, and counts its calls.
-+type fakeRoundTripper struct {
-+	err   error
-+	calls int
-+}
-+
-+func (f *fakeRoundTripper) RoundTrip(*http.Request) (*http.Response, error) {
-+	f.calls++
-+	if f.err != nil {
-+		return nil, f.err
-+	}
-+	return &http.Response{StatusCode: http.StatusOK, Body: http.NoBody}, nil
-+}
-+
-+// closeRecorder is a request body that records whether it was closed.
-+type closeRecorder struct {
-+	io.Reader
-+	closed bool
-+}
-+
-+func (c *closeRecorder) Close() error {
-+	c.closed = true
-+	return nil
-+}
-+
-+// proxyConnectTimeout is the error the transport returns when connecting to the proxy times out.
-+func proxyConnectTimeout() error {
-+	return &net.OpError{Op: "proxyconnect", Net: "tcp", Err: &net.OpError{Op: "dial", Net: "tcp", Err: context.DeadlineExceeded}}
-+}
-+
-+// newTestTransport returns an analyticsTransport that sends through next, with a clock that reads *now.
-+func newTestTransport(next http.RoundTripper, now *time.Time) *analyticsTransport {
-+	t := newAnalyticsTransport(time.Second, time.Minute)
-+	t.next = next
-+	t.now = func() time.Time { return *now }
-+	return t
-+}
-+
-+func newRequest(t *testing.T, ctx context.Context) *http.Request {
-+	t.Helper()
-+	return newRequestTo(t, ctx, "https://analytics.okteto.com/track")
-+}
-+
-+func newRequestTo(t *testing.T, ctx context.Context, url string) *http.Request {
-+	t.Helper()
-+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
-+	require.NoError(t, err)
-+	return req
-+}
-+
-+// roundTrip sends req through rt and closes the response body, if any.
-+func roundTrip(rt http.RoundTripper, req *http.Request) error {
-+	resp, err := rt.RoundTrip(req)
-+	if resp != nil {
-+		resp.Body.Close()
-+	}
-+	return err
-+}
-+
-+// send sends req through client and closes the response body, if any.
-+func send(client *http.Client, req *http.Request) error {
-+	resp, err := client.Do(req)
-+	if resp != nil {
-+		resp.Body.Close()
-+	}
-+	return err
-+}
-+
-+// stalledProxy returns the URL of a proxy that accepts connections and never answers.
-+func stalledProxy(t *testing.T) *url.URL {
-+	t.Helper()
-+	l, err := net.Listen("tcp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+	t.Cleanup(func() { l.Close() })
-+	go func() {
-+		for {
-+			conn, err := l.Accept()
-+			if err != nil {
-+				return
-+			}
-+			go func() {
-+				defer conn.Close()
-+				_, _ = io.Copy(io.Discard, conn)
-+			}()
-+		}
-+	}()
-+	return &url.URL{Scheme: "http", Host: l.Addr().String()}
-+}
-+
-+// countingDialer returns a dialer that counts its calls and fails with err.
-+func countingDialer(calls *int, err error) func(ctx context.Context, network, addr string) (net.Conn, error) {
-+	return func(context.Context, string, string) (net.Conn, error) {
-+		*calls++
-+		return nil, err
-+	}
-+}
-+
-+// blockingDialer returns a dialer that closes started and then blocks until its
-+// context is done, or fails with errDialNotStopped after 10s.
-+func blockingDialer(started chan struct{}) func(ctx context.Context, network, addr string) (net.Conn, error) {
-+	return func(ctx context.Context, _, _ string) (net.Conn, error) {
-+		close(started)
-+		select {
-+		case <-ctx.Done():
-+			return nil, ctx.Err()
-+		case <-time.After(10 * time.Second):
-+			return nil, errDialNotStopped
-+		}
-+	}
-+}
-+
-+func TestAnalyticsTransport_SkipsRequestsAfterAConnectTimeout(t *testing.T) {
-+	now := time.Now()
-+	next := &fakeRoundTripper{err: proxyConnectTimeout()}
-+	tr := newTestTransport(next, &now)
-+
-+	err := roundTrip(tr, newRequest(t, context.Background()))
-+	require.ErrorIs(t, err, context.DeadlineExceeded)
-+
-+	err = roundTrip(tr, newRequest(t, context.Background()))
-+	require.ErrorIs(t, err, errSkippedAfterTimeout)
-+	require.Equal(t, 1, next.calls)
-+}
-+
-+func TestAnalyticsTransport_SkipsRequestsAfterTheClientTimeout(t *testing.T) {
-+	now := time.Now()
-+	next := &fakeRoundTripper{err: errors.New("net/http: request canceled while waiting for connection")}
-+	tr := newTestTransport(next, &now)
-+	ctx, cancel := context.WithDeadline(context.Background(), now.Add(-time.Second))
-+	t.Cleanup(cancel)
-+
-+	err := roundTrip(tr, newRequest(t, ctx))
-+	require
+@@ -400,7 +400,8 @@ func doRun(ctx context.Context, servicesToTest []string, options *Options, ioCtr
+ 
+ 		ctxCwd := path.Clean(path.Join(cwd, test.Context))
+ 
+-		commandFlags, err := deployCMD.GetCommandFlags(name, options.Variables)
++		// the test name reaches remote-run in the RUN line, through TestName
++		commandFlags, err := deployCMD.GetVarFlags(options.Variables)
+ 		if err != nil {
+ 			return metadata, err
+ 		}
+```
+
+**File**: `cmd/utils/displayer/collapse_tty.go` (removed, +0/-409)
+```diff
+@@ -1,409 +0,0 @@
+-// Copyright 2023 The Okteto Authors
+-// Licensed under the Apache License, Version 2.0 (the "License");
+-// you may not use this file except in compliance with the License.
+-// You may obtain a copy of the License at
+-//
+-// http://www.apache.org/licenses/LICENSE-2.0
+-//
+-// Unless required by applicable law or agreed to in writing, software
+-// distributed under the License is distributed on an "AS IS" BASIS,
+-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-// See the License for the specific language governing permissions and
+-// limitations under the License.
+-
+-package displayer
+-
+-import (
+-	"bufio"
+-	"bytes"
+-	"context"
+-	"errors"
+-	"fmt"
+-	"os"
+-	"regexp"
+-	"runtime"
+-	"strings"
+-	"sync"
+-	"text/template"
+-	"time"
+-
+-	"github.com/manifoldco/promptui"
+-	"github.com/manifoldco/promptui/screenbuf"
+-	oktetoLog "github.com/okteto/okteto/pkg/log"
+-	"golang.org/x/term"
+-)
+-
+-const ansi = "[\u001B\u009B][[\\]()#;?]*(?:(?:(?:[a-zA-Z\\d]*(?:;[a-zA-Z\\d]*)*)?\u0007)|(?:(?:\\d{1,4}(?:;\\d{0,4})*)?[\\dA-PRZcf-ntqry=><~]))"
+-
+-var (
+-	spinnerChars = []string{"⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"}
+-	cursorUp     = "\x1b[1A"
+-	resetLine    = "\x1b[0G"
+-	re           = regexp.MustCompile(ansi)
+-)
+-
+-// TTYCollapseDisplayer displays with a screenbuf
+-type TTYCollapseDisplayer struct {
+-	err                   error
+-	commandContext        context.Context
+-	stdoutScanner         *bufio.Scanner
+-	stderrScanner         *bufio.Scanner
+-	screenbuf             *screenbuf.ScreenBuf
+-	cancel                context.CancelFunc
+-	command               string
+-	linesToDisplay        []string
+-	numberOfLines         int
+-	buildingpreviousLines int
+-	isBuilding            bool
+-}
+-
+-// Display displays the command output
+-func (d *TTYCollapseDisplayer) Display(commandName string) {
+-	d.command = commandName
+-
+-	d.hideCursor()
+-	d.commandContext, d.cancel = context.WithCancel(context.Background())
+-	wg := &sync.WaitGroup{}
+-	wgDelta := 0
+-	if d.stdoutScanner != nil {
+-		wgDelta++
+-	}
+-	if d.stderrScanner != nil {
+-		wgDelta++
+-	}
+-	wg.Add(wgDelta)
+-
+-	commandChan := make(chan bool, 1)
+-	go d.displayCommand(commandChan)
+-	if d.stdoutScanner != nil {
+-		go d.displayStdout(wg)
+-	}
+-	if d.stderrScanner != nil {
+-		go d.displayStderr(wg)
+-	}
+-	wg.Wait()
+-	d.cancel()
+-	<-commandChan
+-}
+-
+-func (d *TTYCollapseDisplayer) displayCommand(commandChan chan bool) {
+-	t := time.NewTicker(50 * time.Millisecond)
+-	shouldExit := false
+-	for {
+-		for i := 0; i < len(spinnerChars); i++ {
+-			select {
+-			case <-t.C:
+-				width, _, err := term.GetSize(int(os.Stdout.Fd()))
+-				if err != nil {
+-					oktetoLog.Infof("Error getting terminal size: %s", err)
+-				}
+-				commandLines := renderCommand(spinnerChars[i], d.command, width)
+-				for _, commandLine := range commandLines {
+-					if _, err := d.screenbuf.Write(commandLine); err != nil {
+-						oktetoLog.Infof("Error writing command line: %s", err)
+-					}
+-				}
+-				lines := renderLines(d.linesToDisplay, width)
+-				for _, line := range lines {
+-					if _, err := d.screenbuf.Write(line); err != nil {
+-						oktetoLog.Infof("Error writing line: %s", err)
+-					}
+-				}
+-				d.screenbuf.Flush()
+-			case <-d.commandContext.Done():
+-				shouldExit = true
+-			}
+-			if shouldExit {
+-				break
+-			}
+-		}
+-		if shouldExit {
+-			break
+-		}
+-	}
+-	commandChan <- true
+-}
+-
+-func (d *TTYCollapseDisplayer) displayStdout(wg *sync.WaitGroup) {
+-	for d.stdoutScanner.Scan() {
+-		select {
+-		case <-d.commandContext.Done():
+-		default:
+-			line := strings.TrimSpace(d.stdoutScanner.Text())
+-			if isTopDisplay(line) {
+-				prevState := d.isBuilding
+-				d.isBuilding = checkIfIsBuildingLine(line)
+-				if d.isBuilding && d.isBuilding != prevState {
+-					d.buildingpreviousLines = len(d.linesToDisplay)
+-				}
+-				sanitizedLine := strings.ReplaceAll(line, cursorUp, "")
+-				sanitizedLine = strings.ReplaceAll(sanitizedLine, resetLine, "")
+-				d.linesToDisplay = append(d.linesToDisplay[:d.buildingpreviousLines-1], sanitizedLine)
+-			} else {
+-				if len(d.linesToDisplay) >= d.numberOfLines {
+-					d.linesToDisplay = d.linesToDisplay[1:]
+-				}
+-				d.linesToDisplay = append(d.linesToDisplay, line)
+-			}
+-			if os.Stdout == oktetoLog.GetOutput() {
+-				oktetoLog.AddToBuffer(oktetoLog.InfoLevel, "%s", line)
+-			}
+-			continue
+-		}
+-		break
+-	}
+-	if d.stdoutScanner.Err() != nil {
+-		oktetoLog.Infof("Error reading command output: %s", d.stdoutScanner.Err().Error())
+-	}
+-	wg.Done()
+-}
+-
+-func checkIfIsBuildingLine(line string) bool {
+-	if strings.Contains(line, "Building") {
+-		return !strings.Contains(line, "FINISHED")
+-	}
+-	return false
+-}
+-
+-func (d *TTYCollapseDisplayer) displayStderr(wg *sync.WaitGroup) {
+-	for d.stderrScanner.Scan() {
+-		select {
+-		case <-d.commandContext.Done():
+-		default:
+-			line := strings.TrimSpace(d.stderrScanner.Text())
+-			d.err = errors.New(line)
+-			if len(d.linesToDisplay) >= d.numberOfLines {
+-				d.linesToDisplay = d.linesToDisplay[1:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5327** (2026-12-09): [Backport release-3.26] fix: clean up logging, command output and remote runner inputs (@jLopezbarb)
+- **PR #5326** (2026-12-09): fix: update vulnerable dependencies (@jLopezbarb)
+- **PR #5320** (2026-12-09): fix: clean up logging, command output and remote runner inputs (@jLopezbarb)
 - **PR #5315** (2026-12-01): [Backport release-3.26] fix: update vulnerable dependencies (helm4 4.3.2, git 2.56.1, kubectl 1.35.11, x/crypto v0.59.0) (@github-actions[bot])
 - **PR #5313** (2026-12-01): [Backport release-3.26] fix(analytics): stop a proxy that doesn't answer from stalling commands (@github-actions[bot])
 - **PR #5312** (2026-12-01): test(configmaps): fix flaky TestWaitForStatus on Windows (@jLopezbarb)
-- **PR #5311** (2026-12-01): [Backport release-3.26] fix(build): name the image in registry push access errors (@github-actions[bot])
-- **PR #5310** (2026-12-01): build(deps): bump renovatebot/github-action from 46.3.15 to 48.0.0 (@dependabot[bot])
-- **PR #5309** (2026-12-01): fix(analytics): stop a proxy that doesn't answer from stalling commands (@jLopezbarb)
 
 ---
 
@@ -2126,7 +1770,7 @@ Compare the time with the context d
 When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in okteto/okteto. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `40cad7ad`: update vulnerable dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f942e95a`: update vulnerable dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
@@ -2134,21 +1778,27 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-ARG KUBECTL_VERSION=1.35.11
-ARG HELM4_VERSION=4.3.2
-ARG GIT_VERSION=2.56.1
+ARG KUBECTL_VERSION=1.36.8
+ARG HELM3_VERSION=3.22.2
+ARG SYNCTHING_VERSION=2.2.0
+ARG SYNCTHING_SHA=sha256:49a99e4b6c1304ecd7b726a0fc04c6481a51aa47b5b1cecfb7b595f2ef4f9078
+ARG BUSYBOX_VERSION=1.37.0
+ARG BUSYBOX_SHA=sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-ARG KUBECTL_VERSION=1.35.10
-ARG HELM4_VERSION=4.2.4
-ARG GIT_VERSION=2.56.0
+ARG KUBECTL_VERSION=1.35.11
+ARG HELM3_VERSION=3.22.1
+ARG SYNCTHING_VERSION=2.1.3
+ARG SYNCTHING_SHA=sha256:8c8ff37ab6aa8be23b700648a90fa9412e214852e9fd6ea8477c8334792daec0
+ARG BUSYBOX_VERSION=1.36.1
+ARG BUSYBOX_SHA=sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `40cad7ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f942e95a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

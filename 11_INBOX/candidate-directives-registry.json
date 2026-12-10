@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T02:12:57.406Z",
+  "last_updated": "2026-12-10T02:23:40.903Z",
   "directives": [
     {
       "id": "CD-001",
@@ -90516,14 +90516,14 @@
       "staged_date": "2026-12-01"
     },
     {
-      "id": "CD-YYEC",
+      "id": "CD-NQLJ",
       "directive_title": "update vulnerable dependencies",
       "source_repo": "okteto-okteto-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YYEC-update-vulnerable-dependencies.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-NQLJ-update-vulnerable-dependencies.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-01",
+      "date_staged": "2026-12-10",
       "domain_letter": "I"
     },
     {
@@ -129663,6 +129663,48 @@
       "source_repo": "arangodb-arangodb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4EB07F-empirical-invariant-guard-in-commtask-cp.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-NA51",
+      "directive_title": "update yanked serde crates to 1.0.230",
+      "source_repo": "domcyrus/rustnet",
+      "source_commit": "f1323472",
+      "staged_file": "11_INBOX/candidate-directives/CD-NA51-update-yanked-serde-crates-to-1-0-230.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-NKEE",
+      "directive_title": "Build dynamic filter domain without boxing values",
+      "source_repo": "trinodb/trino",
+      "source_commit": "7a14888e",
+      "staged_file": "11_INBOX/candidate-directives/CD-NKEE-build-dynamic-filter-domain-without-boxing-values.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NNVZ",
+      "directive_title": "deps): update yanked serde crates to 1.0.230",
+      "source_repo": "domcyrus-rustnet-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NNVZ-deps-update-yanked-serde-crates-to-1-0-230.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-B970B0",
+      "directive_title": "update vulnerable dependencies",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "okteto-okteto",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B970B0-update-vulnerable-dependencies.md",
       "staged_date": "2026-12-10"
     }
   ]

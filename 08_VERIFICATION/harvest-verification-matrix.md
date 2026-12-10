@@ -17695,3 +17695,7 @@
 | `CYCLE-20261210-9GKX` | `2026-12-10T02:12:34.737Z` | `ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`a5f54c4b...`) |
 | `CYCLE-20261210-9PAN` | `2026-12-10T02:12:46.031Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13254` | Yes (`41927fbe...`) |
 | `CYCLE-20261210-9T8V` | `2026-12-10T02:12:51.151Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13255` | Yes (`94206ebe...`) |
+| `CYCLE-20261210-N8PR` | `2026-12-10T02:23:17.727Z` | `Ashmotv/H3-Style-Transfer-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md` | Yes (`a61193a4...`) |
+| `CYCLE-20261210-N9VV` | `2026-12-10T02:23:19.243Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13256` | Yes (`eca99fc6...`) |
+| `CYCLE-20261210-NFGE` | `2026-12-10T02:23:26.462Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 6627` | Yes (`44998776...`) |
+| `CYCLE-20261210-NK60` | `2026-12-10T02:23:32.568Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13257` | Yes (`fd2cbbc4...`) |
