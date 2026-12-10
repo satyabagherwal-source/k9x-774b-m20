@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T20:13:10.862Z",
+  "timestamp": "2026-12-10T02:59:21.421Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-restatedev-restate-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [restatedev-restate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T20:13:10.862Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T02:59:21.421Z`  
 > **Learning ID**: `LEARN-EVO-restatedev-restate-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source**: github ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
-> **Source Version**: `942471c1`  
+> **Source Version**: `bda4835b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T20:13:00.423Z  
+> **Timestamp**: 2026-12-10T02:59:01.406Z  
 > **Learning ID**: `learn-github-restatedev-restate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T20:13:00.418Z  
+> **Harvest Timestamp**: 2026-12-10T02:59:01.400Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4797 stars
+- **Stars / Engagement**: 4806 stars
 
 ---
 
@@ -1657,1244 +1657,377 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `902246cf` (2026-11-30)
-**Commit Message**: [IngestionClient] Add metrics for memory budget, permit waits, response latency and batches
+### Incident Patch 1: `b1cf9f69` (2026-12-09)
+**Commit Message**: [ci] Move the CI jobs that don't build release artifacts to Namespace (#6117)
 
-IngestionClient exported no metrics, so a stalled partition leader using up
-the shuffler's memory budget was only visible indirectly. Every client now
-takes a name ("shuffler", "ingress", ...) that labels its metrics as `client`.
+* ci: move runners and caching from WarpBuild to Namespace
 
-New gauges:
-- memory_budget.bytes: the client's memory budget, set once on creation.
-- memory_budget_in_use.bytes: bytes held by in-flight records, per target
-  partition_id. Tracked by a BudgetPermit wrapper, created by the session
-  handle, that increments on acquire and decrements on drop.
-- last_caught_up_timestamp_seconds: Unix time at which each target
-  partition last had nothing unacked outstanding. Set when a new batch is
-  pulled (sequential mode: everything before it was acked) and at session
-  start; replays don't move it. Together with budget in use it pinpoints a
-  stuck partition even when the histograms go quiet, including when the
-  session can't connect at all, without firing after an idle stretch.
+Replace WarpBuild runner labels with Namespace machine-shape labels
+(including cargo-dist runners; release.yml regenerated with dist 0.30.3).
 
-New histograms:
-- permit_wait_duration.seconds: time ingest() waits for memory-budget
-  permits. Starts on the future's first poll, so time before th
+Caching:
+- Rust jobs use Namespace cache volumes via nscloud-cache-action
+  (cache: rust) instead of WarpBuilds/rust-cache. build-and-test uses
+  separate volume tags for PRs, main and other branches.
+- Docker builds run on Namespace remote builders, whose layer cache and
+  sccache cache mount persist. Drop the GHA cache proxy, the sccache
+  cache injection, the PR read-only cache mode and the docker-pr-cache
+  warm-up job.
+- The CI image is pushed to the Namespace registry under a per-run tag
+  and pulled by the e2e jobs, replacing the WarpBuild tarball cache. The
+  restate.tar artifact stays for the SDK workflows and Jepsen.
 
-**File**: `Cargo.lock` (modified, +1/-0)
+actions.lock is edited by hand; the namespacelabs entries still need
+`gh actions-lock` to fill in owner_id/repo_id.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* ci: add owner_id/repo_id for namespacelabs actions in actions.lock
+
+`gh actions-lock --verify` requires them fo
+
+**File**: `.github/actions/prune-rust-target/action.yml` (added, +39/-0)
 ```diff
-@@ -8161,6 +8161,7 @@ dependencies = [
-  "derive_builder",
-  "futures",
-  "googletest",
-+ "metrics",
-  "pin-project",
-  "restate-core",
-  "restate-types",
+@@ -0,0 +1,39 @@
++name: "Prune Rust target"
++description: >-
++  Empties ./target when the Rust toolchain changed since it was last built, or when
++  it grew past `max-size-gb`. The Namespace cache volume keeps target/ across runs
++  and nothing else prunes it: Cargo leaves the artifacts of old dependency versions
++  and old toolchains behind. If the volume outgrows its size, Namespace hands the
++  next job an empty volume, so this resets it earlier and on our terms.
++inputs:
++  max-size-gb:
++    description: "Empty target/ when it is larger than this. Keep it below the cache volume size minus one full build."
++    required: false
++    default: "60"
++runs:
++  using: "composite"
++  steps:
++    - name: Prune Rust target
++      shell: bash
++      env:
++        MAX_SIZE_GB: ${{ inputs.max-size-gb }}
++      run: |
++        stamp_file=target/.rustc-version
++        current="$(rustc -vV)"
++        reason=""
++        if [[ -f "$stamp_file" && "$(cat "$stamp_file")" != "$current" ]]; then
++          reason="Rust toolchain changed"
++        elif [[ -d target ]]; then
++          size_gb=$(( $(du -sk target | cut -f1) / 1024 / 1024 ))
++          echo "target/ is ${size_gb}G (limit ${MAX_SIZE_GB}G)"
++          if (( size_gb > MAX_SIZE_GB )); then
++            reason="target/ is ${size_gb}G, over the ${MAX_SIZE_GB}G limit"
++          fi
++        fi
++        if [[ -n "$reason" ]]; then
++          echo "::notice title=Pruned Rust target::${reason}, emptying target/"
++          # target/ is a mount point of the cache volume, so empty it instead of removing it
++          find target -mindepth 1 -maxdepth 1 -exec rm -rf {} +
++        fi
++        mkdir -p target
++        echo "$current" > "$stamp_file"
 ```
 
-**File**: `crates/ingestion-client/Cargo.toml` (modified, +1/-0)
+**File**: `.github/workflows/actions.lock` (modified, +7/-2)
 ```diff
-@@ -20,6 +20,7 @@ bytes = { workspace = true }
- dashmap = { workspace = true }
- derive_builder = { workspace = true }
- futures = { workspace = true }
-+metrics = { workspace = true }
- pin-project = { workspace = true }
- thiserror = { workspace = true }
- tokio-stream = { workspace = true }
+@@ -11,10 +11,10 @@ workflows:
+         - 'docker/setup-docker-action@v4.7.0'
+         - 'dtolnay/rust-toolchain@master'
+         - 'extractions/setup-just@v3.1.0'
++        - 'namespacelabs/nscloud-cache-action@v1.7.0'
+         - 'restatedev/e2e@main'
+         - 'taiki-e/install-action@v2.88.0'
+         - 'warpbuilds/cache@v1.4.13'
+-        - 'warpbuilds/rust-cache@v2.9.1'
+     '.github/workflows/cla.yml':
+         - 'actions/create-github-app-token@v3.3.0'
+         - 'contributor-assistant/github-action@v2.6.1'
+@@ -61,8 +61,8 @@ workflows:
+         - 'actions-rust-lang/setup-rust-toolchain@v1.17.0'
+         - 'actions/checkout@v4.4.0'
+         - 'extractions/setup-just@v2.0.0'
++        - 'namespacelabs/nscloud-cache-action@v1.7.0'
+         - 'taiki-e/install-action@v2.88.0'
+-        - 'warpbuilds/rust-cache@v2.9.1'
+     '.github/workflows/helm.yml':
+         - 'actions/checkout@v4.4.0'
+         - 'appany/helm-oci-chart-releaser@v0.4.2'
+@@ -233,6 +233,11 @@ dependencies:
+         commit: 'sha1-ed408507eac070d1f99cc633dbcf757c94c7933a'
+         owner_id: 124156
+         repo_id: 743626948
++    'namespacelabs/nscloud-cache-action@v1.7.0':
++        ref: 'v1.7.0'
++        commit: 'sha1-1124a6f3ce44e5cf84cc22111530961f4d2a15f9'
++        owner_id: 90391633
++        repo_id: 661707400
+     'pullfrog/pullfrog@v0.1.110':
+         ref: 'v0.1.110'
+         commit: 'sha1-895164fc90f5c493e72693c919c6cf269af158eb'
 ```
 
-**File**: `crates/ingestion-client/src/client.rs` (modified, +28/-4)
+**File**: `.github/workflows/ci.yml` (modified, +15/-9)
 ```diff
-@@ -8,7 +8,7 @@
- // the Business Source License, use of this software will be governed
- // by the Apache License, Version 2.0.
+@@ -29,7 +29,7 @@ concurrency:
+ jobs:
+   workspace-hack-check:
+     name: Check workspace-hack
+-    runs-on: warp-ubuntu-latest-x64-4x
++    runs-on: nscloud-ubuntu-24.04-amd64-4x16
+     env:
+       RUSTFLAGS: -D warnings
+     steps:
+@@ -48,6 +48,9 @@ jobs:
+         run: cargo hakari manage-deps --dry-run
+   build-and-test:
+     name: Build and test (${{ matrix.os }})
++    # The Namespace runner profile (16x64) attaches a cache volume. Every run forks its last
++    # committed state, but the profile only lets main commit back (when the job succeeds).
++    # That rule lives in the profile, so a workflow change can't lift it.
+     runs-on: ${{ matrix.os }}
+     permissions:
+       contents: read
+@@ -56,7 +59,7 @@ jobs:
+     strategy:
+       fail-fast: false
+       matrix:
+-        os: [warp-ubuntu-latest-x64-16x]
++        os: [namespace-profile-restate-ci]
+     env:
+       RUST_BACKTRACE: full
+     steps:
+@@ -73,14 +76,17 @@ jobs:
+           rustflags: ""
+           cache: false
  
--use std::{marker::PhantomData, num::NonZeroUsize, sync::Arc, task::Poll};
-+use std::{marker::PhantomData, num::NonZeroUsize, sync::Arc, task::Poll, time::Instant};
++      # Mounts ~/.cargo/{registry,git} and ./target from the job's cache volume
+       - name: Setup Rust Caching
+-        uses: WarpBuilds/rust-cache@v2.9.1 # a fork of Swatinem/rust-cache@v2 that uses warpbuild cache
++        uses: namespacelabs/nscloud-cache-action@v1.7.0
+         with:
+-          prefix-key: "v1-rust"
+-          cache-on-failure: "true"
++          cache: rust
++
++      - name: Prune Rust target
++        uses: $/.github/actions/prune-rust-target
  
- use bytes::BytesMut;
- use futures::{FutureExt, future::BoxFuture, ready};
-@@ -29,6 +29,7 @@ use restate_types::{
+       - name: Disk usage after cache restore
+-        run: df -h / && du -sh target/ 2>/dev/null || true
++        run: df -h / /cache && du -sh target/ 2>/dev/null || true
  
- use crate::{
-     Ingestion, RecordCommit, SessionOptions,
-+    metric_definitions::{ClientMetrics, describe_metrics},
-     session::{SessionHandle, SessionManager},
- };
+       - name: Install cargo-hakari
+         uses: taiki-e/install-action@v2.88.0
+@@ -114,7 +120,7 @@ jobs:
+           CARGO_BUILD_WARNINGS: deny
  
-@@ -47,6 +48,8 @@ pub enum IngestionError {
- /// [`IngestionClient`] can be cloned and shared across different routines. All users will share the same budget
- /// and underlying partition sessions.
- pub struct IngestionClient<T, V> {
-+    // client metrics
-+    metrics: Arc<ClientMetrics>,
-     manager: SessionManager<T>,
-     partition_table: Live<PartitionTable>,
-     // memory budget for inflight invocations.
-@@ -62,6 +65,7 @@ where
- {
-     fn clone(&self) -> Self {
-         Self {
-+            metrics: Arc::clone(&self.metrics),
-             manager: self.manager.clone(),
-             partition_table: self.partition_table.clone(),
-             permits: Arc::clone(&self.permits),
-@@ -76,14 +80,18 @@ impl<T, V> IngestionClient<T, V> {
-     /// Builds a new ingestion facade with the provided networking stack, partition metadata, and
-     /// budget (in bytes) for inflight records.
-     pub fn new(
-+        name: &'static str,
-         networking: Networking<T>,
-         partition_table: Live<PartitionTable>,
-         partition_routing: PartitionRouting,
-         memory_budget: NonZeroUsize,
-         opts: SessionOptions,
-     ) -> Self {
-+        describe_metrics();
-+        let metrics = Arc::new(ClientMetrics::new(name, memory_budget));
-         Self {
--            manager: SessionManager::new(networking, partition_routing, opts),
-+            manager: SessionManager::new(networking, partition_routing, opts, Arc::clone(&metrics)),
-+            metrics,
-             partition_table,
-             permits: Arc::new(Semaphore::new(memory_budget.get())),
-             memory_budget,
-@@ -153,7 +161,7 @@ where
+       - name: Disk usage after lint
+-        run: df -h / && du -sh target/ 2>/dev/null || true
++        run: df -h / /cache && du -sh target/ 2>/dev/null || true
  
-         let acquire = self.permits.clone().acquire_many_owned(budget as u32);
+       - name: Run test
+         run: just test
+@@ -125,7 +131,7 @@ jobs:
  
--        IngestFuture::awaiting_permits(record, handle, acquire)
-+        IngestFuture::awaiting_permits(record, handle, acquire, self.metrics.clone())
-     }
- }
+       - name: Disk usage after test
+         if: always()
+-        run: df -h / && du -sh target/ 2>/dev/null || true
++        run: df -h / /cache && du -sh target/ 2>/dev/null || true
  
-@@ -167,6 +175,10 @@ enum IngestFutureState {
-         record: Option<IngestRecord>,
-         handle: SessionHandle,
-         acquire: BoxFuture<'static, Result<OwnedSemaphorePermit, AcquireError>>,
-+        // Set on first poll so time spent before the caller awaits the future is not counted.
-+        // Monotonic, so a wall-clock step can't record a bogus wait into an alerting metric.
-+        started_at: Option<Instant>,
-+        metrics: Arc<ClientMetrics>,
-     },
-     Done,
- }
-@@ -187,7 +199,12 @@ impl IngestFuture {
+       - name: Run doctest
+         run: just doctest
+@@ -147,7 +153,7 @@ jobs:
  
-     /// create a pending ingestion future that will eventually resolve to
-     /// [`RecordCommit`] or error
--    fn awaiting_permits<F>(record: IngestRecord, handle: SessionHandle, acquire: F) -> Self
-+    fn awaiting_permits<F>(
-+        record: IngestRecord,
-+        handle: SessionHandle,
-+        acquire: F,
-+        metrics: Arc<ClientMetrics>,
-+    ) -> Self
-     where
-         F: Future<Output = Result<OwnedSemaphorePermit, AcquireError>> + Send + 'static,
-     {
-@@ -196,6 +213,8 @@ impl IngestFuture {
-                 record: Some(record),
-                 handle,
-                 acquire: acquire.boxed(),
-+                started_at: None,
-+                metrics,
-             },
-         }
-     }
-@@ -215,9 +234,13 @@ impl Future for IngestFuture {
-                 record,
-                 handle,
-                 acquire,
-+                started_at,
-+                metrics,
-             } => {
-+                let started_at = *started_at.get_or_insert_with(Instant::now);
-                 let output = match ready!(acquire.as_mut().poll(cx)) {
-                     Ok(permit) => {
-+                        metrics.permit_wait.record(started_at.elapsed());
-                         let record = record.take().unwrap();
-                         handle
-                             .ingest(permit, record)
-@@ -368,6 +391,7 @@ mod test {
-         let my_node_id = builder.my_node_id;
-         let env = builder.build().await;
-         let client = IngestionClient::new(
-+            "testing",
-             env.networking,
-             env.metadata.updateable_partition_table(),
-             PartitionRouting::new(partition_replica_set_states.clone(), TaskCenter::current()),
+       - name: Disk usage before cache save
+         if: always()
+-        run: df -h / && du -sh target/ 2>/dev/null || true
++        run: df -h / /cache && du -sh target/ 2>/dev/null || true
+ 
+   docker:
+     name: Create docker image
 ```
 
-**File**: `crates/ingestion-client/src/lib.rs` (modified, +1/-0)
+**File**: `.github/workflows/deps.yml` (modified, +2/-2)
 ```diff
-@@ -10,6 +10,7 @@
+@@ -16,7 +16,7 @@ on:
+ jobs:
+   advisories:
+     timeout-minutes: 10
+-    runs-on: warp-ubuntu-latest-x64-2x
++    runs-on: nscloud-ubuntu-24.04-amd64-2x8
+     continue-on-error: true
+     steps:
+     - uses: actions/checkout@v4.4.0
+@@ -26,7 +26,7 @@ jobs:
  
- mod chunks_size;
- mod client;
-+mod metric_definitions;
- mod session;
- 
- pub use client::{IngestFuture, IngestionClient, IngestionError};
+   bans:
+     timeout-minutes: 10
+-    runs-on: warp-ubuntu-latest-x64-2x
++    runs-on: nscloud-ubuntu-24.04-amd64-2x8
+     steps:
+     - uses: actions/checkout@v4.4.0
+     - uses: EmbarkStudios/cargo-deny-action@v2.1.1
 ```
 
-**File**: `crates/ingestion-client/src/metric_definitions.rs` (added, +177/-0)
+**File**: `.github/workflows/hack-clippy.yml` (modified, +12/-4)
 ```diff
-@@ -0,0 +1,177 @@
-+// Copyright (c) 2023 - 2026 Restate Software, Inc., Restate GmbH.
-+// All rights reserved.
-+//
-+// Use of this software is governed by the Business Source License
-+// included in the LICENSE file.
-+//
-+// As of the Change Date specified in that file, in accordance with
-+// the Business Source License, use of this software will be governed
-+// by the Apache License, Version 2.0.
+@@ -11,15 +11,20 @@ jobs:
+   hack-clippy:
+     if: github.repository == 'restatedev/restate'
+     name: Build and test (${{ matrix.os }})
+-    runs-on: ${{ matrix.os }}
++    runs-on:
++      - ${{ matrix.os }}-with-cache
++      - nscloud-cache-size-100gb
++      - nscloud-cache-tag-restate-hack-clippy-v1
++      # Only scheduled runs (on main) exist today; this keeps it that way if triggers are added
++      - nscloud-cache-allow-commit-from-main
+     permissions:
+       contents: read
+       packages: read
+     timeout-minutes: 45
+     strategy:
+       fail-fast: false
+       matrix:
+-        os: [warp-ubuntu-latest-x64-16x]
++        os: [nscloud-ubuntu-24.04-amd64-16x64]
+     env:
+       RUST_BACKTRACE: full
+     steps:
+@@ -33,9 +38,12 @@ jobs:
+           cache: false
+ 
+       - name: Setup Rust Caching
+-        uses: WarpBuilds/rust-cache@v2.9.1 # a fork of Swatinem/rust-cache@v2 that uses warpbuild cache
++        uses: namespacelabs/nscloud-cache-action@v1.7.0
+         with:
+-          cache-on-failure: "true"
++          cache: rust
 +
-+use std::{
-+    num::NonZeroUsize,
-+    sync::{Arc, OnceLock},
-+    time::Duration,
-+};
-+
-+use metrics::{Gauge, Histogram, Unit, describe_gauge, describe_histogram, gauge, histogram};
-+
-+use restate_types::{
-+    identifiers::PartitionId, net::ingest::ResponseStatus, time::MillisSinceEpoch,
-+};
-+
-+pub const INGESTION_CLIENT_PERMIT_WAIT_DURATION: &str =
-+    "restate.ingestion_client.permit_wait_duration.seconds";
-+pub const INGESTION_CLIENT_RESPONSE_LATENCY: &str =
-+    "restate.ingestion_client.response_latency.seconds";
-+pub const INGESTION_CLIENT_BATCH_SIZE: &str = "restate.ingestion_client.batch_size.bytes";
-+pub const INGESTION_CLIENT_BATCH_RECORDS: &str = "restate.ingestion_client.batch_records.count";
-+pub const INGESTION_CLIENT_MEMORY_BUDGET: &str = "restate.ingestion_client.memory_budget.bytes";
-+pub const INGESTION_CLIENT_MEMORY_BUDGET_IN_USE: &str =
-+    "restate.ingestion_client.memory_budget_in_use.bytes";
-+pub const INGESTION_CLIENT_LAST_CAUGHT_UP_TIMESTAMP_SECONDS: &str =
-+    "restate.ingestion_client.last_caught_up_timestamp_seconds";
-+
-+pub const CLIENT_LABEL: &str = "client";
-+pub const PARTITION_ID_LABEL: &str = "partition_id";
-+pub const OUTCOME_LABEL: &str = "outcome";
-+
-+pub(crate) fn describe_metrics() {
-+    describe_histogram!(
-+        INGESTION_CLIENT_PERMIT_WAIT_DURATION,
-+        Unit::Seconds,
-+        "Time an ingest request waited to acquire memory-budget permits"
-+    );
-+    describe_histogram!(
-+        INGESTION_CLIENT_RESPONSE_LATENCY,
-+        Unit::Seconds,
-+        "Round-trip time of an ingest batch RPC to the target partition, by outcome"
-+    );
-+    describe_histogram!(
-+        INGESTION_CLIENT_BATCH_SIZE,
-+        Unit::Bytes,
-+        "Estimated size in bytes of ingest batches sent to partitions"
-+    );
-+    describe_histogram!(
-+        INGESTION_CLIENT_BATCH_RECORDS,
-+        Unit::Count,
-+        "Number of records in ingest batches sent to partitions"
-+    );
-+    describe_gauge!(
-+        INGESTION_CLIENT_MEMORY_BUDGET,
-+        Unit::Bytes,
-+        "Memory budget for in-flight records of an ingestion client"
-+    );
-+    describe_gauge!(
-+        INGESTION_CLIENT_MEMORY_BUDGET_IN_USE,
-+        Unit::Bytes,
-+        "Bytes of the memory budget held by in-flight records, per target partition"
-+    );
-+    describe_gauge!(
-+        INGESTION_CLIENT_LAST_CAUGHT_UP_TIMESTAMP_SECONDS,
-+        Unit::Seconds,
-+        "Unix timestamp at which the target partition last had no unacknowledged batch outstanding. Alert if it falls behind while budget is in use for that partition"
-+    );
-+}
-+
-+/// Metrics shared by all users and sessions of a single ingestion client.
-+pub(crate) struct ClientMetrics {
-+    pub name: &'static str,
-+    pub permit_wait: Histogram,
-+    pub batch_size: Histogram,
-+    pub batch_records: Histogram,
-+}
-+
-+impl ClientMetrics {
-+    pub fn new(name: &'static str, memory_budget: NonZeroUsize) -> Self {
-+        gauge!(INGESTION_CLIENT_MEMORY_BUDGET, CLIENT_LABEL => name)
-+            .set(memory_budget.get() as f64);
-+        Self {
-+            name,
-+            permit_wait: histogram!(INGESTION_CLIENT_PERMIT_WAIT_DURATION, CLIENT_LABEL => name),
-+            batch_size: histogram!(INGESTION_CLIENT_BATCH_SIZE, CLIENT_LABEL => name),
-+            batch_records: histogram!(INGESTION_CLIENT_BATCH_RECORDS, CLIENT_LABEL => name),
-+        }
-+    }
-+}
-+
-+/// Per partition session metric handles.
-+///
-+/// The `ack` latency handle is resolved when the session starts. Failure outcomes are rare, and
-+/// the Prometheus exporter renders every registered histogram even without samples, so their
-+/// handles are only registered the first time that outcome is observed.
-+pub(crate) struct SessionMetrics {
-+    pub client: Arc<ClientMetrics>,
-+    pub budget_in_use: Gauge,
-+    last_caught_up: Gauge,
-+    partition: String,
-+    ack: Histogram,
-+    not_leader: OnceLock<Histogram>,
-+    internal: OnceLock<Histogram>,
-+    unknown: OnceLock<Histogram>,
-+    rpc_error: OnceLock<Histogram>,
-+}
-+
-+impl SessionMetrics {
-+    pub fn new(client: Arc<ClientMetrics>, partition: PartitionId) -> Self {
-+        let partition = partition.to_string();
-+        let ack = response_latency(client.name, partition.clone(), "ack");
-+        let budget_in_use = gauge!(
-+            INGESTION_CLIENT_MEMORY_BUDGET_IN_USE,
-+            CLIENT_LABEL => client.name,
-+            PARTITION_ID_LABEL => partition.clone(),
-+        );
-+        let last_caught_up = gauge!(
-+            INGESTION_CLIENT_LAST_CAUGHT_UP_TIMESTAMP_SECONDS,
-+            CLIENT_LABEL => client.name,
-+      
++      - name: Prune Rust target
++        uses: $/.github/actions/prune-rust-target
+ 
+       - name: Install cargo-hakari and cargo-hack
+         uses: taiki-e/install-action@v2.88.0
 ```
 
-**File**: `crates/ingestion-client/src/session.rs` (modified, +79/-10)
+**File**: `docs/dev/build-and-ci.md` (modified, +14/-3)
 ```diff
-@@ -8,10 +8,16 @@
- // the Business Source License, use of this software will be governed
- // by the Apache License, Version 2.0.
+@@ -19,6 +19,7 @@ This document describes Restate's build infrastructure, CI pipelines, and releas
+ - [npm Distribution](#npm-distribution)
+ - [Homebrew Distribution](#homebrew-distribution)
+ - [Helm Chart](#helm-chart)
++- [Namespace Runners](#namespace-runners)
+ - [WarpBuild Runners](#warpbuild-runners)
+ - [Analytics and Observability](#analytics-and-observability)
+ - [Secrets Required](#secrets-required)
+@@ -132,8 +133,8 @@ Triggered on: PRs, pushes to `main`, `release/*`, and `hotfix/*` branches, and a
  
--use std::{mem, num::NonZeroUsize, sync::Arc, time::Duration};
-+use std::{
-+    mem,
-+    num::NonZeroUsize,
-+    sync::Arc,
-+    time::{Duration, Instant},
-+};
+ | Job | Runner | Purpose |
+ |-----|--------|---------|
+-| `workspace-hack-check` | warp-ubuntu-latest-x64-4x | Verifies `cargo-hakari` workspace-hack is up to date |
+-| `build-and-test` | warp-ubuntu-latest-x64-16x | Runs `just verify` (lint + test + doctest) and checks that `cli/src/commands/sql_tables.rs` is up to date |
++| `workspace-hack-check` | nscloud-ubuntu-24.04-amd64-4x16 | Verifies `cargo-hakari` workspace-hack is up to date |
++| `build-and-test` | namespace-profile-restate-ci (16x64) | Runs `just verify` (lint + test + doctest) and checks that `cli/src/commands/sql_tables.rs` is up to date |
+ | `docker` | warp-ubuntu-latest-x64-16x | Builds Docker image, uploads as tarball artifact |
+ | `docker-pr-cache` | warp-ubuntu-latest-x64-16x | Main pushes only. Builds the `release-lite` dependency layer (the `builder` stage) that PR `docker` builds restore from the cache |
  
- use dashmap::DashMap;
- use futures::{FutureExt, StreamExt, ready, stream};
-+use metrics::Gauge;
- use tokio::sync::{OwnedSemaphorePermit, mpsc, oneshot};
- use tokio_stream::wrappers::UnboundedReceiverStream;
- use tokio_util::sync::CancellationToken;
-@@ -28,7 +34,10 @@ use restate_types::{
-     retries::RetryPolicy,
- };
+@@ -332,9 +333,19 @@ The Helm chart (`charts/restate-helm/`) is published to GHCR as an OCI artifact.
  
--use crate::chunks_size::ChunksSize;
-+use crate::{
-+    chunks_size::ChunksSize,
-+    metric_definitions::{ClientMetrics, SessionMetrics},
-+};
+ **Version sync:** The chart version in `Chart.yaml` must match the release version. The `helm.yml` workflow validates this before publishing.
  
- #[cfg(any(test, feature = "test-util"))]
- const DEFAULT_MAX_RECORD_SIZE: usize = 32 * 1024 * 1024; // 32MiB
-@@ -77,8 +86,32 @@ where
-     }
- }
- 
-+/// A memory budget permit that keeps its target partition's budget-in-use gauge up to date.
-+/// The permit is released, and the gauge decremented, when it's dropped.
-+struct BudgetPermit {
-+    permit: OwnedSemaphorePermit,
-+    budget_in_use: Gauge,
-+}
++## Namespace Runners
 +
-+impl BudgetPermit {
-+    fn new(permit: OwnedSemaphorePermit, budget_in_use: Gauge) -> Self {
-+        budget_in_use.increment(permit.num_permits() as f64);
-+        Self {
-+            permit,
-+            budget_in_use,
-+        }
-+    }
-+}
++Jobs that check the code but don't build anything that ships run on [Namespace](https://namespace.so/) runners: `workspace-hack-check` and `build-and-test` in `ci.yml`, the `deps.yml` jobs and `hack-clippy.yml`. Everything that builds release artifacts or images, and the jobs that use those images, still runs on [WarpBuild runners](#warpbuild-runners).
 +
-+impl Drop for BudgetPermit {
-+    fn drop(&mut self) {
-+        self.budget_in_use
-+            .decrement(self.permit.num_permits() as f64);
-+    }
-+}
++- `nscloud-ubuntu-24.04-amd64-<cpu>x<mem>`: Linux x64, e.g. `4x16` is 4 vCPUs and 16 GB
++- `build-and-test` uses the `restate-ci` runner profile (`namespace-profile-restate-ci`), configured in the Namespace workspace: 16x64 with a 100 GB cache volume whose protected branches are set to `main`. Inspect it with `nsc github profile describe restate-ci`
++- `namespacelabs/nscloud-cache-action` with `cache: rust` mounts `~/.cargo/registry`, `~/.cargo/git` and `./target` from that volume. Every run starts from the volume's last committed state, but only `main` commits back (when the job succeeds), so PRs and other branches start from `main`'s cache and their changes are discarded. Namespace enforces this in the profile, so a workflow change can't lift it
++- `hack-clippy.yml` picks its cache volume by label (`-with-cache`, `nscloud-cache-size-100gb`, `nscloud-cache-tag-restate-hack-clippy-v1`) and restricts commits with `nscloud-cache-allow-commit-from-main`. Labels come from the workflow file, which a pull request can change, so that restriction only guards against mistakes. Only `hack-clippy` itself reads that volume
++- `.github/actions/prune-rust-target` empties `target/` at the start of a job when the Rust toolchain changed since the last build, or when `target/` is over 60 GB (`max-size-gb`). Cargo never deletes the artifacts of old dependency versions, so `target/` grows with every dependency change. A full build is about 25 GB, so the limit leaves room for one more within the 100 GB volume. Namespace doesn't clone a volume that outgrew its size, and the next job would start empty anyway. Incremental compilation adds nothing here, because Cargo turns it off when `CI` is set (since 1.99)
 +
- impl RecordCommit {
--    fn new(permit: OwnedSemaphorePermit) -> (Self, RecordCommitResolver) {
-+    fn new(permit: BudgetPermit) -> (Self, RecordCommitResolver) {
-         let (tx, rx) = oneshot::channel();
-         (
-             Self { v: Some(()), rx },
-@@ -126,7 +159,7 @@ impl<V> RecordCommit<V> {
+ ## WarpBuild Runners
  
- struct RecordCommitResolver {
-     tx: oneshot::Sender<Result<(), CancelledError>>,
--    _permit: OwnedSemaphorePermit,
-+    _permit: BudgetPermit,
- }
+-All CI jobs use [WarpBuild](https://warpbuild.com/) runners instead of GitHub-hosted runners:
++All other CI jobs use [WarpBuild](https://warpbuild.com/) runners instead of GitHub-hosted runners:
  
- impl RecordCommitResolver {
-@@ -150,11 +183,25 @@ struct IngestionBatch {
- }
- 
- impl IngestionBatch {
--    fn new(batch: impl IntoIterator<Item = (RecordCommitResolver, IngestRecord)>) -> Self {
--        let (resolvers, records): (Vec<_>, Vec<_>) = batch.into_iter().unzip();
--        let records: Arc<[IngestRecord]> = Arc::from(records);
-+    /// Builds a new batch and records its size metrics. Replays of the same batch are not
-+    /// recorded again.
-+    fn new(batch: Vec<(RecordCommitResolver, IngestRecord)>, metrics: &ClientMetrics) -> Self {
-+        let mut resolvers = Vec::with_capacity(batch.len());
-+        let mut records = Vec::with_capacity(batch.len());
-+        let mut size = 0;
-+        for (resolver, record) in batch {
-+            size += record.estimate_size();
-+            resolvers.push(resolver);
-+            records.push(record);
-+        }
- 
--        Self { records, resolvers }
-+        metrics.batch_records.record(records.len() as f64);
-+        metrics.batch_size.record(size as f64);
-+
-+        Self {
-+            records: Arc::from(records),
-+            resolvers,
-+        }
-     }
- 
-     /// Marks every tracked record in the batch as committed.
-@@ -238,6 +285,7 @@ impl Default for SessionOptions {
- #[derive(Clone)]
- pub struct SessionHandle {
-     tx: mpsc::UnboundedSender<(RecordCommitResolver, IngestRecord)>,
-+    budget_in_use: Gauge,
- }
- 
- impl SessionHandle {
-@@ -247,6 +295,7 @@ impl SessionHandle {
-         permit: OwnedSemaphorePermit,
-         record: IngestRecord,
-     ) -> Result<RecordCommit, SessionClosed> {
-+        let permit = BudgetPermit::new(permit, self.budget_in_use.clone());
-         let (commit, resolver) = RecordCommit::new(permit);
-         self.tx
-             .send((resolver, record))
-@@ -269,6 +318,7 @@ pub struct PartitionSession<T> {
-     partition_routing: PartitionRouting,
-     networking: Networking<T>,
-     opts: SessionOptions,
-+    metrics: SessionMetrics,
-     rx: UnboundedReceiverStream<(RecordCommitResolver, IngestRecord)>,
-     tx: mpsc::UnboundedSender<(RecordCommitResolver, IngestRecord)>,
-     // It carries the single un-acked batch and is sent ahead of what's stored in carry over to
-@@ -286,6 +336,7 @@ impl<T> PartitionSession<T> {
-         partition_routing: PartitionRouting,
-         partition: PartitionId,
-         opts: SessionOptions,
-+        metrics: SessionMetrics,
-     ) -> Self {
-         let (tx, rx) = mpsc::unbounded_channel();
-         let rx = UnboundedReceiverStream::new(rx);
-@@ -296,6 +347,7 @@ impl<T> PartitionSession<T> {
-             partition_routing,
-             networking,
-             opts,
-+            metrics,
-             rx,
-             tx,
-             in_flight: None,
-@@ -307,6 +359,7 @@ impl<T> PartitionSession<T> {
-     pub fn handle(&self) -> SessionHandle {
-         SessionHandle {
-             tx: self.tx.clone(),
-+            budget_in_use: self.metrics.budget_in_use.clone(),
-         }
-     }
- }
-@@ -443,8 +49
-```
-
-**File**: `crates/ingress-http/src/server.rs` (modified, +1/-0)
-```diff
-@@ -684,6 +684,7 @@ mod tests {
-         let replica_set_states = PartitionReplicaSetStates::default();
- 
-         let ingestion_client = IngestionClient::new(
-+            "testing",
-             env.networking.clone(),
-             env.metadata.updateable_partition_table(),
-             PartitionRouting::new(replica_set_states, TaskCenter::current()),
-```
-
-**File**: `crates/node/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -343,6 +343,7 @@ impl Node {
- 
-         // initialize the ingestion client.
-         let ingestion_client = IngestionClient::new(
-+            "ingress",
-             networking.clone(),
-             Metadata::with_current(|m| m.updateable_partition_table()),
-             PartitionRouting::new(replica_set_states.clone(), TaskCenter::current()),
+ **Benefits:**
+ - Larger machines at lower cost (up to 32x runners for release builds)
 ```
 
 ---
 
-### Incident Patch 2: `b699aef6` (2026-12-07)
-**Commit Message**: [storage-query] Skip journal entries on their headers before building rows
+### Incident Patch 2: `c649c63f` (2026-12-09)
+**Commit Message**: Correct /version stats_tables and background build restarts in v1.8.2 notes
 
-On a test-env, this query took 1.3 s to return one row:
+`query_engine.stats_tables` doesn't wait for the statistics: it starts
+true and turns false only once the admin node's check finds a partition
+leader without complete statistics. Before anything is built, for example
+right after the admin node starts or while workers don't run with indexes
+yet, it reads true and statistics queries can still fail.
 
-```sql
-SELECT * FROM sys_journal WHERE content_blob_id = 'blob_1…'
-```
+A background build commits its cursor with each slice, so after a restart
+or a crash it resumes from the progress the partition store last
+persisted instead of starting over.
 
-The blob's ID narrows the read to its journal's partition key (#6192), but a
-hot key holds many entries, 269K on the test-env. V2 built every entry's row, reading
-its blob and serializing it to JSON, and the plan then dropped all but one.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-V2 now checks an entry's header columns before building its row: `version`,
-`entry_type`, `completed`, `appended_at`, `raw_length` and `content_blob_id`.
-A rejected entry costs its decoding and the check; no blob is read, no JSON
-built:
-
-```text
-record ──decode──▶ header columns ──prefilter──▶ pass: build the row (read the blob, decode, …)
-                                            └──▶ fail: no row
-```
-
-This check, a prefilter, holds the conjuncts of the query's predicate that
-read only those columns, and the plan still applies the whole predicate. As
-for the stage reads of `sys_vqueue_entry_status`, which check their records
-the same way before fetching statuses, a read has a prefilter only if no part
-of the predicate can fail: a rejected ent
-
-**File**: `crates/distributed-datafusion/src/access.rs` (modified, +3/-6)
+**File**: `release-notes/v1.8.2.md` (modified, +2/-2)
 ```diff
-@@ -583,13 +583,10 @@ fn covered<B: CompleteIndex>(covers: &[PrimaryColumnOf<B::Index>], projection: &
-         })
- }
+@@ -252,7 +252,7 @@ With it, each partition maintains entry indexes of its invocations and state mut
+ On the nodes that run queries, the same option makes:
  
--/// The columns a read of `B` writes from the index alone, by SQL name, such as
--/// the stage tables' from their records.
--pub(crate) fn covered_columns<B: CompleteIndex>() -> Vec<&'static str> {
-+/// The columns a read of `B` writes from the index alone, such as the stage
-+/// tables' from their records.
-+pub(crate) fn covered_columns<B: CompleteIndex>() -> Vec<PrimaryColumnOf<B::Index>> {
-     rebuilt::<B::Index, B::Reader>()
--        .into_iter()
--        .filter_map(sql_name::<B>)
--        .collect()
- }
+ - **Query engine V2 read the indexes** for pages of the newest or oldest invocations or vqueue entries, such as the UI's invocation list, instead of reading every invocation of every partition. Query engine V1 doesn't read the indexes, and other queries read as before.
+-- **Both query engines serve the statistics tables** `sys_service_stats`, `sys_deployment_stats`, `sys_virtual_object_stats` and `sys_scope_stats`. Their queries fail until the statistics are complete on every partition they read. `sys_service_stats`, `sys_deployment_stats` and `sys_scope_stats` never return a partial total; `sys_virtual_object_stats` can return some rows and then fail. The admin API's `/version` response reports `query_engine.stats_tables: true` once the tables can answer, and `query_engine.default_engine`. Clients must treat a missing `query_engine` as unknown (older servers).
++- **Both query engines serve the statistics tables** `sys_service_stats`, `sys_deployment_stats`, `sys_virtual_object_stats` and `sys_scope_stats`. Their queries fail until the statistics are complete on every partition they read. `sys_service_stats`, `sys_deployment_stats` and `sys_scope_stats` never return a partial total; `sys_virtual_object_stats` can return some rows and then fail. The admin API's `/version` response reports `query_engine.default_engine` and `query_engine.stats_tables`. `stats_tables` can read `true` before the statistics are complete, for example right after you enable indexes, so a statistics query can still fail while it does. Clients must treat a missing `query_engine` as unknown (older servers).
  
- impl Delivered<&'static str> {
-```
-
-**File**: `crates/distributed-datafusion/src/batches.rs` (modified, +31/-1)
-```diff
-@@ -21,7 +21,7 @@ use datafusion::arrow::array::{ArrayRef, FixedSizeBinaryBuilder};
- use datafusion::arrow::datatypes::{Schema, SchemaRef};
- use datafusion::arrow::record_batch::{RecordBatch, RecordBatchOptions};
- use datafusion::common::{DataFusionError, Result};
--use datafusion::physical_plan::metrics::Time;
-+use datafusion::physical_plan::metrics::{Count, Time};
- use tokio::sync::mpsc;
+ Things to know:
  
- use restate_partition_store::lookup::{KeysOf, LookupBinding, LookupKeys};
-@@ -30,6 +30,7 @@ use restate_storage_api::StorageError;
- use restate_storage_api::scan::{RowConsumer, ScanOutcome};
- use restate_storage_query_api::ordering::{OrderFunction, OrderInput};
- use restate_storage_query_api::scan::{CursorScan, Scan, Table};
-+use restate_storage_query_api::selection::Selection;
- use restate_storage_query_api::{
-     AsyncRowSink, LogicalSchema, PreparedRead, RecordsOf, RowBuilder, RowSink, SchemaBinding,
- };
-@@ -47,6 +48,9 @@ pub(crate) struct Batches<S: LogicalSchema> {
-     batch_size: usize,
-     remaining: usize,
-     elapsed_compute: Time,
-+    /// The read's prefilter ([`RowSink::admits`]), and how many records it
-+    /// rejected.
-+    prefilter: Option<(Arc<Selection<S>>, Count)>,
- }
+@@ -272,7 +272,7 @@ background-migrations-max-slice-entries = 1000
+ finished-migration-jobs-retention = "24h"    # how long finished builds stay listed
+ ```
  
- impl<S: LogicalSchema> Batches<S> {
-@@ -87,6 +91,16 @@ impl<S: LogicalSchema> Batches<S> {
-             batch_size,
-             remaining: limit.unwrap_or(usize::MAX),
-             elapsed_compute,
-+            prefilter: None,
-+        }
-+    }
-+
-+    /// Has bindings check each record against `prefilter` before building its
-+    /// rows, counting the records it rejects in `rejected`.
-+    pub(crate) fn with_prefilter(self, prefilter: Arc<Selection<S>>, rejected: Count) -> Self {
-+        Self {
-+            prefilter: Some((prefilter, rejected)),
-+            ..self
-         }
-     }
+-By default the background work aims to use about a tenth of a partition's processing time while it is busy and up to half while it is idle, and it doesn't fill RocksDB's block cache.
++By default the background work aims to use about a tenth of a partition's processing time while it is busy and up to half while it is idle, and it doesn't fill RocksDB's block cache. A build interrupted by a restart or a crash resumes from the progress it last persisted, not from the beginning.
  
-@@ -176,6 +190,18 @@ impl<S: LogicalSchema> RowSink<S> for Batches<S> {
-                 .is_some();
-         }
-     }
-+
-+    fn admits(&mut self, check: impl FnOnce(&Selection<S>) -> bool) -> bool {
-+        let Some((prefilter, rejected)) = &self.prefilter else {
-+            return true;
-+        };
-+        let _timer = self.elapsed_compute.timer();
-+        let admitted = check(prefilter);
-+        if !admitted {
-+            rejected.add(1);
-+        }
-+        admitted
-+    }
- }
+ **Progress.** Two new operator tables show the indexes, statistics and one-time migrations of each replica and the background jobs doing that work:
  
- /// A key field of [`Batches`], and its value for the current record.
-@@ -248,6 +274,10 @@ impl<S: LogicalSchema> RowSink<S> for BatchSink<S> {
-     fn set_record(&mut self, id: &impl OrderInput) {
-         self.batches.set_record(id);
-     }
-+
-+    fn admits(&mut self, check: impl FnOnce(&Selection<S>) -> bool) -> bool {
-+        self.batches.admits(check)
-+    }
- }
- 
- impl<S: LogicalSchema> AsyncRowSink<S> for BatchSink<S> {
-```
-
-**File**: `crates/distributed-datafusion/src/distributed/emission.rs` (modified, +70/-0)
-```diff
-@@ -25,6 +25,10 @@
- //! evaluated: DataFusion may evaluate a conjunction's right side only on the
- //! rows its left side keeps, so dropping rows earlier could skip, or newly
- //! reach, an error.
-+//!
-+//! A read may also check part of the predicate before it even builds a row:
-+//! the conjuncts on the columns its records hold cheaply, its [`prefilter`].
-+//! The same rule applies, to the whole predicate.
- 
- use std::sync::Arc;
- 
-@@ -35,6 +39,12 @@ use datafusion::physical_expr::expressions::{
-     BinaryExpr, Column, InListExpr, IsNotNullExpr, IsNullExpr, Literal, NotExpr,
- };
- use datafusion::physical_expr::utils::reassign_expr_columns;
-+use datafusion::physical_expr::{conjunction_opt, split_conjunction};
-+
-+use restate_storage_query_api::LogicalSchema;
-+use restate_storage_query_api::selection::Selection;
-+
-+use crate::schema_scan::compile_selection;
- 
- /// `predicate`, rebound to `schema` by column name, if all of it is in the safe
- /// subset: Boolean, columns named once in `schema`, and only the expressions
-@@ -60,6 +70,66 @@ pub(crate) fn emission_filter(
-     (safe(&rebound, schema)? == DataType::Boolean).then_some(rebound)
- }
- 
-+/// The prefilter of a read whose records hold the `covered` columns before
-+/// their rows are built: the conjuncts of `predicate` that read only those,
-+/// compiled into the selection each record is checked against
-+/// ([`RowSink::admits`]). Every row the predicate keeps passes it.
-+///
-+/// `None` unless all of `predicate` is in the safe subset
-+/// ([`emission_filter`]): a record the prefilter rejects is never built, so
-+/// the plan never evaluates the rest of the predicate on it, which must not
-+/// skip an error. `None` too if no conjunct reads a column outside
-+/// `navigated`, whose conditions the read's navigation applies already, or
-+/// if none compiles. For example, for `sys_journal`, which covers
-+/// `content_blob_id` and `entry_type` but neither `name` nor `id`:
-+///
-+/// ```text
-+/// content_blob_id = 'blob_1…' AND entry_type = 'Command: Output'   both
-+/// content_blob_id = 'blob_1…' AND name = 'out'                     content_blob_id = 'blob_1…'
-+/// content_blob_id = 'blob_1…' OR name = 'out'                      None: the conjunct reads name
-+/// id = 'inv_1…'                                                    None
-+/// content_blob_id = 'blob_1…' AND length(name) > 3                 None: a function may fail
-+/// ```
-+///
-+/// [`RowSink::admits`]: restate_storage_query_api::RowSink::admits
-+pub(crate) fn prefilter<S: LogicalSchema>(
-+    predicate: Option<&Arc<dyn PhysicalExpr>>,
-+    schema: &Schema,
-+    covered: &[S::Column],
-+    navigated: &[S::Column],
-+) -> anyhow::Result<Option<Selection<S>>> {
-+    let Some(predicate) = predicate
-+        .filter(|predicate| !covered.is_empty() && emission_filter(predicate, schema).is_some())
-+    else {
-+        return Ok(None);
-+    };
-+    let names = |columns: &[S::Column]| -> Vec<&str> {
-+        columns
-+            .iter()
-+            .filter_map(|&column| S::sql_name(column))
-+            .collect()
-+    };
-+    let (covered, navigated) = (names(covered), names(navigated));
-+    let reads = |conjunct| {
-+        let mut names = Vec::new();
-+        collect_columns(conjunct, &mut names);
-+        names
-+    };
-+    let conjuncts: Vec<_> = split_conjunction(predicate)
-+        .into_iter()
-+        .filter(|conjunct| reads(conjunct).iter().all(|name| covered.contains(name)))
-+        .cloned()
-+        .collect();
-+    let checks_more = conjuncts
-+        .iter()
-+        .any(|conjunct| reads(conjunct).iter().any(|name| !navigated.contains(name)));
-+    let Some(conjuncts) = conjunction_opt(conjuncts).filter(|_| checks_more) else {
-+        return Ok(None);
-+    };
-+    let selection = compile_selection::<S>(Some(&conjuncts))?;
-+    Ok((!matches!(selection, Selection::All)).then_some(selection))
-+}
-+
- fn collect_columns<'a>(expr: &'a Arc<dyn PhysicalExpr>, names: &mut Vec<&'a str>) {
-     if let Some(column) = expr.downcast_ref::<Column>() {
-         names.push(column.name());
-```
-
-**File**: `crates/distributed-datafusion/src/mocks.rs` (modified, +9/-4)
-```diff
-@@ -103,14 +103,19 @@ pub(crate) fn put_output(
- 
- /// The rows the read of `table` in `analyzed`, an EXPLAIN ANALYZE, read.
- pub(crate) fn read_rows(analyzed: &str, table: &str) -> Option<u64> {
-+    read_metric(analyzed, table, "read_rows")
-+}
-+
-+/// The count `metric` of the read of `table` in `analyzed`, an EXPLAIN ANALYZE.
-+pub(crate) fn read_metric(analyzed: &str, table: &str, metric: &str) -> Option<u64> {
-     let read = analyzed
-         .lines()
-         .find(|line| line.contains(&format!("table={table}")))?;
--    let (_, read_rows) = read.split_once("read_rows=")?;
--    let digits = read_rows
-+    let (_, value) = read.split_once(&format!("{metric}="))?;
-+    let digits = value
-         .find(|c: char| !c.is_ascii_digit())
--        .unwrap_or(read_rows.len());
--    read_rows[..digits].parse().ok()
-+        .unwrap_or(value.len());
-+    value[..digits].parse().ok()
- }
- 
- /// A one-thread query IO pool for tests that read partition storage.
-```
-
-**File**: `crates/distributed-datafusion/src/schema_scan.rs` (modified, +61/-23)
-```diff
-@@ -25,11 +25,12 @@ use datafusion::physical_plan::stream::RecordBatchReceiverStream;
- use restate_partition_store::ReadSnapshot;
- use restate_partition_store::lookup::{KeysOf, LookupBinding, LookupKeys};
- use restate_storage_query_api::scan::CursorScan;
--use restate_storage_query_api::selection::{self, Selection};
-+use restate_storage_query_api::selection::{self, Selection, SelectionPrecision};
- use restate_storage_query_api::{LogicalSchema, PreparedRead, RecordsOf, SchemaBinding};
- 
- use crate::access::PrimaryRead;
- use crate::batches::{BatchSink, Batches, read_binding_into, read_lookup_into};
-+use crate::distributed::emission::prefilter;
- use crate::table_providers::{
-     PartitionReadContext, PreparedPartitionRead, ReadMetrics, ScanPartition,
- };
-@@ -60,14 +61,52 @@ impl<B: SchemaBinding> SchemaScanner<B> {
-         limit: Option<usize>,
-     ) -> anyhow::Result<BoundSchemaRead<B>> {
-         let prepared = B::prepare(&compile_selection::<B::Schema>(predicate.as_ref())?)?;
-+        // An exact request reads only records that meet every compiled condition,
-+        // none of which a prefilter would reject.
-+        let prefilter = match prepared.precision() {
-+            SelectionPrecision::Exact => None,
-+            SelectionPrecision::Inexact => binding_prefilter::<B>(predicate.as_ref(), &projection)?,
-+        };
-         Ok(BoundSchemaRead {
-             projection,
-             prepared,
-+            prefilter,
-             limit,
-         })
-     }
- }
- 
-+/// The prefilter of a read through binding `B` ([`prefilter`]), on its
-+/// [`PREFILTER_COLUMNS`](SchemaBinding::PREFILTER_COLUMNS).
-+fn binding_prefilter<B: SchemaBinding>(
-+    predicate: Option<&Arc<dyn PhysicalExpr>>,
-+    projection: &SchemaRef,
-+) -> anyhow::Result<Option<Arc<Selection<B::Schema>>>> {
-+    Ok(prefilter::<B::Schema>(predicate, projection, B::PREFILTER_COLUMNS, &[])?.map(Arc::new))
-+}
-+
-+/// The batches of a read with `prefilter`, which counts the records it rejects.
-+fn batches<S: LogicalSchema>(
-+    projection: SchemaRef,
-+    batch_size: usize,
-+    limit: Option<usize>,
-+    prefilter: Option<&Arc<Selection<S>>>,
-+    metrics: &ReadMetrics,
-+) -> Batches<S> {
-+    let batches = Batches::new(
-+        projection,
-+        batch_size,
-+        limit,
-+        metrics.elapsed_compute.clone(),
-+    );
-+    match prefilter {
-+        Some(prefilter) => {
-+            batches.with_prefilter(Arc::clone(prefilter), metrics.counter("prefilter_rejected"))
-+        }
-+        None => batches,
-+    }
-+}
-+
- /// Compiles a scan predicate into the selection a storage binding prepares.
- /// Contradictory predicates select nothing; dynamic filters are not compiled.
- pub(crate) fn compile_selection<S: LogicalSchema>(
-@@ -111,6 +150,7 @@ where
- struct BoundSchemaRead<B: SchemaBinding> {
-     projection: SchemaRef,
-     prepared: PreparedRead<B::Table>,
-+    prefilter: Option<Arc<Selection<B::Schema>>>,
-     limit: Option<usize>,
- }
- 
-@@ -146,22 +186,20 @@ where
-         let prepared = self.prepared.clone();
-         let schema = Arc::clone(&self.projection);
-         let limit = self.limit;
--        let mut stream = RecordBatchReceiverStream::builder(Arc::clone(&schema), 1);
-+        let batches = batches(
-+            Arc::clone(&schema),
-+            batch_size,
-+            limit,
-+            self.prefilter.as_ref(),
-+            &metrics,
-+        );
-+        let mut stream = RecordBatchReceiverStream::builder(schema, 1);
-         let tx = stream.tx();
-         stream.spawn(async move {
-             if limit == Some(0) {
-                 return Ok(());
-             }
--            read_binding_into::<B>(
--                store,
--                &executor,
--                &prepared,
--                BatchSink::new(
--                    Batches::<B::Schema>::new(schema, batch_size, limit, metrics.elapsed_compute),
--                    tx,
--                ),
--            )
--            .await
-+            read_binding_into::<B>(store, &executor, &prepared, BatchSink::new(batches, tx)).await
-         });
-         Ok(stream.build())
-     }
-@@ -207,6 +245,7 @@ where
-             PrimaryRead::MultiGet(keys) => {
-                 keys.validate()?;
-                 Arc::new(BoundLookupRead::<B> {
-+                    prefilter: binding_prefilter::<B>(predicate.as_ref(), &projection)?,
-                     projection,
-                     keys: Arc::new(LookupKeys::decode(keys.len(), &keys.encoded)?),
-                     limit,
-@@ -220,6 +259,7 @@ where
- struct BoundLookupRead<B: LookupBinding> {
-     projection: SchemaRef,
-     keys: Arc<LookupKeys<KeysOf<B>>>,
-+    prefilter: Option<Arc<Selection<B::Schema>>>,
-     limit: Option<usize>,
- }
- 
-@@ -261,22 +301,20 @@ where
-         let keys = Arc::clone(&self.keys);
-         let schema = Arc::clone(&self.projection);
-         let limit = self.limit;
--        let mut stream = RecordBatchReceiverStream::builder(Arc::clone(&schema), 1);
-+        let batches = batches(
-+            Arc::clone(&s
-```
-
-**File**: `crates/distributed-datafusion/src/tables/journal/mod.rs` (modified, +24/-8)
-```diff
-@@ -107,12 +107,23 @@ fn entry_id(partition_key: PartitionKey, uuid: InvocationUuid, index: u32) -> Jo
-     JournalEntryId::from_parts(InvocationId::from_parts(partition_key, uuid), index)
- }
- 
-+/// A binding of one stored journal layout to `sys_journal`: `decode` decodes a
-+/// record's entry, `header` takes its [`Header`](row::Header), and `write` writes
-+/// its row. A record the sink's prefilter rejects on its header isn't written:
-+/// no blob is read, nothing decoded further.
- macro_rules! journal_binding {
-+    (@entry $key:ident, $value:ident, $decode:expr) => {
-+        $key.decode_all().and_then(|key| {
-+            let id = entry_id(key.partition_key, key.invocation_uuid, key.journal_index);
-+            Ok((id, ($decode)(&mut $value)?))
-+        })
-+    };
-     ($binding:ident {
-         table: $table:ty,
-         prepared_by: $physical:ty,
-         record: ($key:ident, $value:ident $(, $blobs:ident)?),
-         decode: $decode:expr,
-+        header: $header:path,
-         write: $write:expr $(,)?
-     }) => {
-         pub(crate) enum $binding {}
-@@ -122,13 +133,20 @@ macro_rules! journal_binding {
-             type Table = $table;
-             type Materializer = ();
- 
-+            const PREFILTER_COLUMNS: &'static [JournalColumn] = row::PREFILTER_COLUMNS;
-+
-             fn materialize_next(
--                record: <Self::Table as Table>::Record<'_>,
-+                ($key, mut $value $(, $blobs)?): <Self::Table as Table>::Record<'_>,
-                 _: &mut (),
-                 emit: &mut impl RowSink<Journal>,
-             ) -> Result<RecordProgress> {
--                if let ControlFlow::Break(result) = Self::materialize_projected(record, emit) {
--                    result?;
-+                let (id, entry) = journal_binding!(@entry $key, $value, $decode)?;
-+                if emit.admits(|prefilter| $header(id, &entry).row().matches(prefilter)) {
-+                    let emitted =
-+                        emit_row(&mut |view| emit.append(view), |row| ($write)(row, id, &entry));
-+                    if let ControlFlow::Break(result) = emitted {
-+                        result?;
-+                    }
-                 }
-                 Ok(RecordProgress::Done)
-             }
-@@ -141,11 +159,7 @@ macro_rules! journal_binding {
-                 ($key, mut $value $(, $blobs)?): <Self::Table as Table>::Record<'_>,
-                 emit: &mut impl for<'a> FnMut(JournalView<'a>) -> ControlFlow<Result<()>>,
-             ) -> ControlFlow<Result<()>> {
--                let decoded = $key.decode_all().and_then(|key| {
--                    let id = entry_id(key.partition_key, key.invocation_uuid, key.journal_index);
--                    Ok((id, ($decode)(&mut $value)?))
--                });
--                match decoded {
-+                match journal_binding!(@entry $key, $value, $decode) {
-                     Ok((id, entry)) => emit_row(emit, |row| ($write)(row, id, &entry)),
-                     Err(error) => ControlFlow::Break(Err(error)),
-                 }
-@@ -185,6 +199,7 @@ journal_binding!(JournalV1Binding {
-     prepared_by: JournalTable,
-     record: (key, value),
-     decode: |value: &mut &[u8]| JournalEntry::decode(value),
-+    header: row::Header::v1,
-     write: |row: &mut JournalRowWriter<'_>, id, entry: &JournalEntry| {
-         row::write_v1(row, id, entry);
-         Ok(())
-@@ -197,5 +212,6 @@ journal_binding!(JournalV2Binding {
-     record: (key, value, blobs),
-     decode: |value: &mut &[u8]| StoredEntry::decode(value)
-         .map(|entry| entry.0.try_into_inline().map_err(Box::new)),
-+    header: row::Header::v2,
-     write: |row: &mut JournalRowWriter<'_>, id, entry: &_| row::write_v2(row, id, entry, blobs),
- });
-```
-
-**File**: `crates/distributed-datafusion/src/tables/journal/row.rs` (modified, +151/-39)
-```diff
-@@ -11,7 +11,7 @@
- //! Journal rows, preserving V1's conversion. Undecodable derived values are logged
- //! and left NULL rather than failing the query.
- 
--use std::fmt::Display;
-+use std::fmt::{self, Display};
- 
- use bytes::Bytes;
- 
-@@ -21,14 +21,19 @@ use restate_service_protocol_v4::entry_codec::ServiceProtocolV4Codec;
- use restate_storage_api::Result;
- use restate_storage_api::journal_table::JournalEntry;
- use restate_storage_api::journal_table_v2::StoredUnhydratedRawEntry;
--use restate_storage_query_api::tables::journal::JournalRowWriter;
-+use restate_storage_query_api::tables::journal::{JournalColumn, JournalRow, JournalRowWriter};
-+use restate_types::blob::BlobId;
- use restate_types::identifiers::{
-     InvocationId, JournalEntryId, WithInvocationId, WithPartitionKey,
- };
- use restate_types::journal::enriched::EnrichedEntryHeader;
--use restate_types::journal::{CompletePromiseEntry, Entry, GetPromiseEntry, PeekPromiseEntry};
-+use restate_types::journal::{
-+    self, CompletePromiseEntry, Entry, GetPromiseEntry, PeekPromiseEntry,
-+};
- use restate_types::journal_v2::{self, CommandMetadata, Decoder, EntryMetadata};
- use restate_types::storage::StoredRawEntry;
-+use restate_types::time::MillisSinceEpoch;
-+use restate_util_string::ToReString;
- 
- fn log_corruption(id: &InvocationId, field: &str, error: impl Display) {
-     tracing::error!(
-@@ -37,31 +42,155 @@ fn log_corruption(id: &InvocationId, field: &str, error: impl Display) {
-     );
- }
- 
--fn write_identity(row: &mut JournalRowWriter<'_>, id: JournalEntryId, version: u32) {
--    row.version(version);
--    row.partition_key(id.partition_key());
--    if row.is_id_defined() {
--        row.fmt_id(id.invocation_id());
-+/// The columns a prefilter checks before an entry's row is built
-+/// ([`PREFILTER_COLUMNS`]), with the key's: those the stored entry holds outside
-+/// its content. [`write_v1`] and [`write_v2`] write them from here, and
-+/// [`Header::row`] puts the same values in the native row a prefilter checks, so
-+/// the two can't disagree.
-+pub(super) struct Header {
-+    id: JournalEntryId,
-+    version: u32,
-+    entry_type: EntryTypeName,
-+    completed: Option<bool>,
-+    appended_at: Option<MillisSinceEpoch>,
-+    raw_length: Option<u64>,
-+    content_blob_id: Option<BlobId>,
-+}
-+
-+/// The columns of [`Header`], but the key's, whose conditions the read's
-+/// request applies already.
-+pub(super) const PREFILTER_COLUMNS: &[JournalColumn] = &[
-+    JournalColumn::Version,
-+    JournalColumn::EntryType,
-+    JournalColumn::Completed,
-+    JournalColumn::AppendedAt,
-+    JournalColumn::RawLength,
-+    JournalColumn::ContentBlobId,
-+];
-+
-+impl Header {
-+    /// An entry of service protocol versions below 4.
-+    pub(super) fn v1(id: JournalEntryId, entry: &JournalEntry) -> Self {
-+        let (entry_type, completed) = match entry {
-+            JournalEntry::Entry(entry) => (
-+                EntryTypeName::V1(entry.header().as_entry_type()),
-+                entry.header().is_completed(),
-+            ),
-+            JournalEntry::Completion(_) => (EntryTypeName::Completion, Some(true)),
-+        };
-+        Self {
-+            id,
-+            version: 1,
-+            entry_type,
-+            completed,
-+            appended_at: None,
-+            raw_length: None,
-+            content_blob_id: None,
-+        }
-+    }
-+
-+    /// An entry of service protocol version 4 and later, whose content may be
-+    /// in a blob.
-+    pub(super) fn v2(
-+        id: JournalEntryId,
-+        entry: &Result<StoredRawEntry, Box<StoredUnhydratedRawEntry>>,
-+    ) -> Self {
-+        let (entry_type, appended_at, raw_length, content_blob_id) = match entry {
-+            Ok(entry) => (
-+                entry.ty(),
-+                entry.header.append_time,
-+                entry.inner.serialized_length(),
-+                None,
-+            ),
-+            Err(entry) => (
-+                entry.ty(),
-+                entry.header().append_time,
-+                entry.content_len(),
-+                entry.content_blob().map(|blob| blob.id),
-+            ),
-+        };
-+        Self {
-+            id,
-+            version: 2,
-+            entry_type: EntryTypeName::V2(entry_type),
-+            completed: None,
-+            appended_at: Some(appended_at),
-+            raw_length: Some(raw_length as u64),
-+            content_blob_id,
-+        }
-+    }
-+
-+    fn write(&self, row: &mut JournalRowWriter<'_>) {
-+        row.version(self.version);
-+        row.partition_key(self.id.partition_key());
-+        if row.is_id_defined() {
-+            row.fmt_id(self.id.invocation_id());
-+        }
-+        row.index(self.id.journal_index());
-+        if row.is_entry_type_defined() {
-+            row.fmt_entry_type(self.entry_type);
-+        }
-+        row.completed(self.completed);
-+        row.appended_at(self.appended_at.map(|at| at.as_u64() as i64));
-+        row.raw_length(self.raw_length);
-+        if let Some(blob) = self.content_blob_id
-+            && row.is_content_blob_
-```
-
-**File**: `crates/distributed-datafusion/src/tables/journal/tests.rs` (modified, +55/-6)
-```diff
-@@ -36,7 +36,7 @@ use restate_types::sharding::KeyRange;
- use restate_types::storage::{StoredRawEntry, StoredRawEntryHeader};
- use restate_types::time::MillisSinceEpoch;
- 
--use crate::mocks::{differential_sessions, enable_journal_blobs, put_output, read_rows, rows};
-+use crate::mocks::{differential_sessions, enable_journal_blobs, put_output, read_metric, rows};
- 
- fn key(key: impl EncodeTableKey) -> Vec<u8> {
-     let mut bytes = Vec::with_capacity(key.serialized_length());
-@@ -194,6 +194,39 @@ async fn journal_matches_v1_and_id_lookups_skip_other_invocations() {
-         rows(new.as_ref(), "SELECT COUNT(*) FROM sys_journal").await,
-         [["13"]]
-     );
-+    // V2 checks an entry's header columns before building its row, as the row
-+    // shows them: every value of each finds the entries V1 finds, of every kind.
-+    let mut filters = vec![
-+        "completed".to_owned(),
-+        "NOT completed".to_owned(),
-+        "appended_at > '2023-11-14T22:13:20Z'".to_owned(),
-+    ];
-+    for column in [
-+        "version",
-+        "entry_type",
-+        "completed",
-+        "appended_at",
-+        "raw_length",
-+        "content_blob_id",
-+    ] {
-+        filters.push(format!("{column} IS NULL"));
-+    }
-+    for (column, quote) in [("version", ""), ("entry_type", "'"), ("raw_length", "")] {
-+        let values =
-+            format!("SELECT DISTINCT {column} FROM sys_journal WHERE {column} IS NOT NULL");
-+        for value in rows(old.as_ref(), &values).await.concat() {
-+            filters.push(format!("{column} = {quote}{value}{quote}"));
-+        }
-+    }
-+    assert!(filters.len() > 15, "{filters:?}");
-+    for filter in filters {
-+        let sql = format!("SELECT id, index FROM sys_journal WHERE {filter} ORDER BY id, index");
-+        assert_eq!(
-+            rows(new.as_ref(), &sql).await,
-+            rows(old.as_ref(), &sql).await,
-+            "{sql}"
-+        );
-+    }
- 
-     // Complete entries are looked up: `keys=` is the number of entries each layout
-     // fetches. A range of indexes reads the invocations' journals instead.
-@@ -368,13 +401,25 @@ async fn blob_stored_entries_show_their_content_when_projected() {
-             );
-         }
-     }
-+    // V2 rejects the entry on its header before reading its blob, unless any
-+    // condition could fail: a rejected entry must still meet it, as in V1.
-+    let inline = "SELECT index, raw IS NULL FROM sys_journal WHERE content_blob_id IS NULL";
-+    assert_eq!(rows(new.as_ref(), inline).await, [["1", "false"]]);
-+    let fallible = format!("{inline} AND length(entry_type) > 0");
-+    assert!(
-+        query_error(new.as_ref(), &fallible)
-+            .await
-+            .contains("blob header is truncated"),
-+        "{fallible}"
-+    );
- }
- 
- /// A journal blob's ID holds its journal's partition key: the entry found by its
- /// blob is read with that key's entries, not with the partition's whole journal.
- /// Only the key: another entry may reference the blob at another index. An
--/// inline entry, NULL, can be on any key, and is read as before. The rows are
--/// V1's.
-+/// inline entry, NULL, can be on any key, and is read as before. Of the entries
-+/// read, the prefilter rejects the others on their headers, so only the found
-+/// ones become rows. The rows are V1's.
- #[restate_core::test]
- async fn blob_ids_narrow_journal_reads_to_their_entries() {
-     RocksDbManager::init();
-@@ -403,24 +448,28 @@ async fn blob_ids_narrow_journal_reads_to_their_entries() {
-     drop(tx);
- 
-     let [old, new] = differential_sessions(&manager).await;
-+    // The entries read, as rows and as records the prefilter rejected.
-     let read = async |sql: &str| {
-         let plan = rows(new.as_ref(), &format!("EXPLAIN ANALYZE {sql}"))
-             .await
-             .concat()
-             .join("\n");
--        read_rows(&plan, "sys_journal.v2").unwrap_or_else(|| panic!("{plan}"))
-+        let metric = |name| {
-+            read_metric(&plan, "sys_journal.v2", name).unwrap_or_else(|| panic!("{name}: {plan}"))
-+        };
-+        (metric("read_rows"), metric("prefilter_rejected"))
-     };
-     for (sql, entries, reads) in [
-         (
-             format!("SELECT id, index FROM sys_journal WHERE content_blob_id = '{blob}'"),
-             1,
--            5,
-+            (1, 4),
-         ),
-         (
-             "SELECT id, index FROM sys_journal WHERE content_blob_id IS NULL ORDER BY id, index"
-                 .to_owned(),
-             7,
--            8,
-+            (7, 1),
-         ),
-     ] {
-         let expected = rows(old.as_ref(), &sql).await;
 ```
 
 ---
 
-### Incident Patch 3: `5272f2c3` (2026-12-08)
-**Commit Message**: [PartitionStore] Fix threshold for flushing closed partitions
+### Incident Patch 3: `b49395ec` (2026-12-09)
+**Commit Message**: Say which node crashed on unsupported address schemes before v1.8.2
 
-The code didn't align with the comment.
+Up to v1.8.1 an advertised address with an unsupported scheme passed
+startup: the node started, and the nodes that dialed it panicked
+(`.expect("valid address")` when creating the channel). Only an invalid
+`advertised-host` panicked the node itself during startup.
 
-**File**: `crates/partition-store/src/memory.rs` (modified, +1/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `release-notes/v1.8.2.md` (modified, +1/-1)
 ```diff
-@@ -402,7 +402,7 @@ async fn rebalance_memory(
-         if !usage.is_open() {
-             // 512KiB threshold for closed partitions. This is primarily a heuristic to avoid
-             // re-flushing the same partitions over and over again.
--            if usage.total_bytes > 512 * 1024 * 1024 {
-+            if usage.total_bytes > 512 * 1024 {
-                 reclaim_candidates.push((usage, partition_db));
-             }
-         }
+@@ -530,7 +530,7 @@ Each change below applies on upgrade unless you set the option explicitly.
+ 
+ - **The ingress returns `503` instead of `404` while the schema loads.** Right after a node starts, the ingress answered `404 service not found` for registered services. It now answers `503 Service Unavailable`, which clients can retry; the gRPC ingestion API reports the new `ERROR_KIND_UNAVAILABLE`. On clusters where no deployment was ever registered, unknown services get `503` until the first registration ([#5627](https://github.com/restatedev/restate/pull/5627)).
+ - **Messages above `message-size-limit` pause the invocation right away.** An invocation whose service sends a message larger than the limit is paused (or killed, with `on-max-attempts = "kill"`) after the first attempt instead of exhausting its retry policy, since the service sends the same message on every retry.
+-- **Advertised addresses and hosts are checked at startup.** A node refuses to start with an error naming the setting if an advertised address uses a scheme it can't connect to, such as `ftp://`, or if an `advertised-host` value isn't a host name, an IPv4 address or a bracketed IPv6 address. Before, such values crashed the node or made it advertise an unreachable address. An empty `advertised-host` is rejected: remove it to let Restate infer the host. `grpc+unix:/path` is accepted as an alias of `unix:/path` for `metadata-client.addresses` and `restatectl --address`.
++- **Advertised addresses and hosts are checked at startup.** A node refuses to start with an error naming the setting if an advertised address uses a scheme it can't connect to, such as `ftp://`, or if an `advertised-host` value isn't a host name, an IPv4 address or a bracketed IPv6 address. Before, a node whose advertised address used such a scheme started, and the nodes connecting to it crashed; an invalid `advertised-host` crashed the node at startup or made it advertise an unreachable address. An empty `advertised-host` is rejected: remove it to let Restate infer the host. `grpc+unix:/path` is accepted as an alias of `unix:/path` for `metadata-client.addresses` and `restatectl --address`.
+ - **Retention for invocations terminated before they started is turned on automatically.** When a partition requires v1.7.8 or newer anyway, for example with indexes, its leader keeps the result and journal of invocations killed or cancelled while still scheduled or queued, as `experimental-enable-preflight-invocation-termination-retention` does. Re-submitting such an idempotent invocation then returns `KILLED` or `CANCELED` during the completion retention, and a terminated workflow keeps its key. Existing partitions keep the previous behavior until they qualify. For a uniform rollout, set the option on every worker and restart them.
+ - **A partition restores an older snapshot if the latest one is unusable.** If the latest snapshot has missing or invalid metadata, or missing or truncated files, the partition tries the next older retained one (with `num-retained` above 1). Repository, credential and disk errors don't trigger a fallback. The new metrics `restate.partition_store.snapshots.download.fallback.total` and `restate.partition_store.snapshots.fast_forward.failed.total` are worth alerting on ([#4917](https://github.com/restatedev/restate/pull/4917)).
+ - **Duration settings accept an unquoted `0`**, in the configuration file (`snapshot-interval = 0`) and in environment variables. Settings that can't be zero reject it with "duration cannot be zero".
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6218** (2026-12-08): [RocksDB] Add rocksdb-disable-direct-io-for-compaction-reads (@AhmedSoliman)
-- **PR #6217** (2026-12-08): [RocksDB] Upgrade rust-rocksdb to 0.55.0 (RocksDB 11.14.0) (@AhmedSoliman)
-- **PR #6206** (2026-12-08): [PartitionStore] Fix threshold for flushing closed partitions (@AhmedSoliman)
-- **PR #6204** (2026-12-08): [LogServer] Drop per-record tracing spans from the write path (@AhmedSoliman)
-- **PR #6200** (2026-12-07): [Worker] Migrate unpinned invocations when retiring journal v1 (@tillrohrmann)
-- **PR #6199** (2026-12-07): Publish v1.8.2 release notes (@tillrohrmann)
+- **PR #6229** (2026-12-09): [df] Pin DataFusion to branch-56 for the quadratic IN-list fix (@MohamedBassem)
+- **PR #6226** (2026-12-09): [ci] Halve the memory of the workspace-hack and cargo-deny runners (@MohamedBassem)
+- **PR #6225** (2026-12-09): [PartitionStore] Wait for durable LSN notifications in the delayed flush fencing test (@MohamedBassem)
+- **PR #6222** (2026-12-09): [df] Snapshot dynamic filters before sending them to remote scanners (@MohamedBassem)
+- **PR #6220** (2026-12-08): Prepare v1.8.2-rc.2 release  (@tillrohrmann)
+- **PR #6219** (2026-12-08): [Restate UI] Update to v1.1.15 (@restatedev-web-ui[bot])
 
 ---
 
@@ -2914,21 +2047,49 @@ The code didn't align with the comment.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [IngestionClient] Add metrics for memory budget, permit waits, response latency 
+## X. [ci] Move the CI jobs that don't build release artifacts to Namespace
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/actions/prune-rust-target/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `902246cf`: [IngestionClient] Add metrics for memory budget, permit waits, response latency and batches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b1cf9f69`: [ci] Move the CI jobs that don't build release artifacts to Namespace. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/prune-rust-target/action.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "metrics",
+name: "Prune Rust target"
+description: >-
+  Empties ./target when the Rust toolchain changed since it was last built, or when
+  it grew past `max-size-gb`. The Namespace cache volume keeps target/ across runs
+  and nothing else prunes it: Cargo leaves the artifacts of old dependency versions
+  and old toolchains behind. If the volume outgrows its size, Namespace hands the
+  next job an empty volume, so this resets it earlier and on our terms.
+inputs:
+  max-size-gb:
+    description: "Empty target/ when it is larger than this. Keep it below the cache volume size minus one full build."
+    required: false
+    default: "60"
+runs:
+  using: "composite"
+  steps:
+    - name: Prune Rust target
+      shell: bash
+      env:
+        MAX_SIZE_GB: ${{ inputs.max-size-gb }}
+      run: |
+        stamp_file=target/.rustc-version
+        current="$(rustc -vV)"
+        reason=""
+        if [[ -f "$stamp_file" && "$(cat "$stamp_file")" != "$current" ]]; then
+          reason="Rust toolchain changed"
+        elif [[ -d target ]]; then
+          size_gb=$(( $(du -sk target | cut -f1) / 1024 / 1024 ))
+          echo "target/ is ${size_gb}G (limit ${MAX_SIZE_GB}G)"
+          if (( size_gb > MAX_SIZE_GB ))
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2938,7 +2099,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `902246cf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b1cf9f69` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

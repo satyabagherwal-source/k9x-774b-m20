@@ -17704,3 +17704,6 @@
 | `CYCLE-20261210-GXHW` | `2026-12-10T02:46:22.868Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md` | Yes (`1a537384...`) |
 | `CYCLE-20261210-H4GZ` | `2026-12-10T02:46:31.907Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13259` | Yes (`4edfb09f...`) |
 | `CYCLE-20261210-H8KV` | `2026-12-10T02:46:37.231Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13260` | Yes (`c7d9709a...`) |
+| `CYCLE-20261210-X5W7` | `2026-12-10T02:59:00.247Z` | `Comfy-Org/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md` | Yes (`f503ee3a...`) |
+| `CYCLE-20261210-X7YG` | `2026-12-10T02:59:02.920Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13261` | Yes (`2d3106ae...`) |
+| `CYCLE-20261210-XIH7` | `2026-12-10T02:59:16.555Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13262` | Yes (`13f9c23b...`) |

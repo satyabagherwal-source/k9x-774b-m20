@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T02:46:45.312Z",
+  "last_updated": "2026-12-10T02:59:24.292Z",
   "total_records": 3750,
   "domains": {
     "A": {
@@ -10309,8 +10309,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Qwen-Image-2.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-research-knowledge-intelligence-comfy-org-qwen-image.md",
       "repository": "Comfy-Org/Qwen-Image-2.1",
-      "content_hash": "0b4a006d9a105318f2ddb2eecd1bdc10980553b7e9d151f78ef45619dae36970",
-      "created_at": "2026-12-05T11:00:38.255Z"
+      "content_hash": "b56c4301bcfdedbcf3993bee34931000ee39bd6ef53c78f5102371d8fa7c3e3c",
+      "created_at": "2026-12-10T02:59:00.548Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants",
@@ -10378,8 +10378,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-qwen-image-2.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-learnings-research-knowledge-intelligence-hf-comfy-o.md",
       "repository": "hf-comfy-org-qwen-image-2.1-learnings",
-      "content_hash": "a9b6a6db007e03515a0b39c6090f752fa0965893b1df440e7b944e4d692a6de9",
-      "created_at": "2026-12-05T11:02:30.685Z"
+      "content_hash": "c0adb3e9023028a5497e7be71499c13d6512a471f18575f5ee9d9a125b8cdc02",
+      "created_at": "2026-12-10T02:59:22.724Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants",
@@ -15208,8 +15208,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "272a512ec5aeff7241e42be581827d64bd7b927540ae762a2e010f32839891e3",
-      "created_at": "2026-12-08T20:13:02.547Z"
+      "content_hash": "c9a1038464ddef6ee002003d2679da35fc426e91b0cd8870f16388d6703b381a",
+      "created_at": "2026-12-10T02:59:03.527Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -15285,8 +15285,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "41b0011308e65fe2443466f0bbde184ec4f44a6dfae39f9fa89c21c242c64e3c",
-      "created_at": "2026-12-08T20:13:11.298Z"
+      "content_hash": "2e88888cd30d93b4bfe62be9d89dd85d4612e63c864b52f7b6f55ef5fe7d7c2c",
+      "created_at": "2026-12-10T02:59:21.868Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -18311,8 +18311,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "3f8787472ac6828291f446ad146899180e724b21ba6f3531d330fec2b5544724",
-      "created_at": "2026-12-09T02:22:53.704Z"
+      "content_hash": "e340647953d781a802c06a5278784cd48cfc944ca4da7363a1ed83ab2300903d",
+      "created_at": "2026-12-10T02:59:17.140Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -18389,8 +18389,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "75353dbd2855ca05ec89acdc42ad11bf924f6203a5faa9eb451230391b243898",
-      "created_at": "2026-12-08T00:55:58.064Z"
+      "content_hash": "13582883999fd053d3ff97c0050428c9f1d0ac19ca3730656923dc75a1966199",
+      "created_at": "2026-12-10T02:59:24.292Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",

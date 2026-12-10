@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T02:46:37.244Z",
-  "total_cycles_completed": 16720,
-  "total_learnings_persisted": 16720,
-  "total_rules_promoted": 14358,
+  "last_updated": "2026-12-10T02:59:16.567Z",
+  "total_cycles_completed": 16723,
+  "total_learnings_persisted": 16723,
+  "total_rules_promoted": 14360,
   "history": [
-    {
-      "timestamp": "2026-12-09T12:27:03.852Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T12:27:08.543Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T12:38:20.779Z",
-      "repository": "thinkingmachines/Inkling-2-Mini",
-      "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T12:38:22.192Z",
       "repository": "Orange-OpenSource/hurl",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-10T02:46:37.244Z",
       "repository": "citusdata/citus",
       "learningId": "learn-github-citusdata-citus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T02:59:00.258Z",
+      "repository": "Comfy-Org/Qwen-Image-2.1",
+      "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T02:59:02.932Z",
+      "repository": "restatedev/restate",
+      "learningId": "learn-github-restatedev-restate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T02:59:16.567Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

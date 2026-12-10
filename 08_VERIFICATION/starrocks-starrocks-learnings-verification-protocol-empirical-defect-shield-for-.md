@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T00:55:57.520Z",
+  "timestamp": "2026-12-10T02:59:23.845Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-starrocks-starrocks-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [starrocks-starrocks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T00:55:57.520Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T02:59:23.845Z`  
 > **Learning ID**: `LEARN-EVO-starrocks-starrocks-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `f25ec0f1`  
+> **Source Version**: `cb4c6cc6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T00:55:46.245Z  
+> **Timestamp**: 2026-12-10T02:59:15.026Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T00:55:46.239Z  
+> **Harvest Timestamp**: 2026-12-10T02:59:15.020Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12331 stars
+- **Stars / Engagement**: 12336 stars
 
 ---
 
@@ -1839,675 +1839,612 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2d9217a2` (2026-12-07)
-**Commit Message**: [BugFix] Reject data-volume values that overflow on unit conversion (#82385)
+### Incident Patch 1: `b0a2175f` (2026-12-09)
+**Commit Message**: [BugFix] Make ThreadPoolToken::wait() report tasks dropped by a shutdown (#86326)
 
-Signed-off-by: senthh <[REDACTED_EMAIL]>
+Signed-off-by: Yixin Luo <[REDACTED_EMAIL]>
+Co-authored-by: code-factory <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/common/util/ParseUtil.java` (modified, +5/-1)
+**File**: `be/src/common/thread/threadpool.cpp` (modified, +30/-19)
 ```diff
-@@ -74,7 +74,11 @@ public static long analyzeDataVolume(String dataVolumeStr) throws AnalysisExcept
-                 unit = tmpUnit.toUpperCase();
-             }
-             if (validDataVolumnUnitMultiplier.containsKey(unit)) {
--                dataVolumn = dataVolumn * validDataVolumnUnitMultiplier.get(unit);
-+                try {
-+                    dataVolumn = Math.multiplyExact(dataVolumn, validDataVolumnUnitMultiplier.get(unit));
-+                } catch (ArithmeticException e) {
-+                    throw new AnalysisException("data volume overflow: " + dataVolumeStr);
-+                }
-             } else {
-                 throw new AnalysisException("invalid unit:" + tmpUnit);
-             }
+@@ -103,6 +103,16 @@ void log_task_exception(const std::string& pool_name, const char* kind, const ch
+     } catch (...) {
+     }
+ }
++
++// What a finished wait reports when a shutdown discarded 'num_dropped_tasks' queued tasks. Built after the pool lock
++// is released, since a non-OK status allocates.
++Status dropped_tasks_status(int64_t num_dropped_tasks) {
++    if (num_dropped_tasks > 0) {
++        return Status::Aborted(strings::Substitute(
++                "$0 queued tasks were dropped by a thread pool shutdown without running", num_dropped_tasks));
++    }
++    return Status::OK();
++}
+ } // namespace
+ 
+ using std::string;
+@@ -250,28 +260,29 @@ void ThreadPoolToken::shutdown() {
+     }
+ }
+ 
+-void ThreadPoolToken::wait() {
+-    std::unique_lock l(_pool->_lock);
+-    _pool->check_not_pool_thread_unlocked();
+-    _not_running_cond.wait(l, [&]() { return !is_active(); });
+-}
+-
+-Status ThreadPoolToken::wait_and_check_dropped() {
+-    std::unique_lock l(_pool->_lock);
+-    _pool->check_not_pool_thread_unlocked();
+-    _not_running_cond.wait(l, [&]() { return !is_active(); });
+-    if (_num_dropped_tasks > 0) {
+-        return Status::Aborted(Substitute("$0 queued tasks were dropped by a thread pool shutdown without running",
+-                                          _num_dropped_tasks));
++Status ThreadPoolToken::wait() {
++    int64_t num_dropped_tasks = 0;
++    {
++        std::unique_lock l(_pool->_lock);
++        _pool->check_not_pool_thread_unlocked();
++        _not_running_cond.wait(l, [&]() { return !is_active(); });
++        num_dropped_tasks = _num_dropped_tasks;
+     }
+-    return Status::OK();
++    return dropped_tasks_status(num_dropped_tasks);
+ }
+ 
+-bool ThreadPoolToken::wait_for(const MonoDelta& delta) {
+-    std::unique_lock l(_pool->_lock);
+-    _pool->check_not_pool_thread_unlocked();
+-    return _not_running_cond.wait_for(l, std::chrono::nanoseconds(delta.ToNanoseconds()),
+-                                      [&]() { return !is_active(); });
++ThreadPoolToken::WaitResult ThreadPoolToken::wait_for(const MonoDelta& delta) {
++    int64_t num_dropped_tasks = 0;
++    {
++        std::unique_lock l(_pool->_lock);
++        _pool->check_not_pool_thread_unlocked();
++        if (!_not_running_cond.wait_for(l, std::chrono::nanoseconds(delta.ToNanoseconds()),
++                                        [&]() { return !is_active(); })) {
++            return WaitResult{false, Status::OK()};
++        }
++        num_dropped_tasks = _num_dropped_tasks;
++    }
++    return WaitResult{true, dropped_tasks_status(num_dropped_tasks)};
+ }
+ 
+ void ThreadPoolToken::transition(State new_state) {
 ```
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/load/pipe/Pipe.java` (modified, +59/-2)
+**File**: `be/src/common/thread/threadpool.h` (modified, +19/-14)
 ```diff
-@@ -18,6 +18,7 @@
- import com.google.gson.Gson;
- import com.google.gson.annotations.SerializedName;
- import com.starrocks.catalog.TableName;
-+import com.starrocks.common.AnalysisException;
- import com.starrocks.common.CloseableLock;
- import com.starrocks.common.Config;
- import com.starrocks.common.Pair;
-@@ -86,6 +87,9 @@ public class Pipe implements GsonPostProcessable {
+@@ -482,21 +482,26 @@ class ThreadPoolToken {
+     // on their completion before returning.
+     void shutdown();
  
-     private ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
-     private ErrorInfo lastErrorInfo = new ErrorInfo();
-+    // Not persisted. Image load and ALTER replay set it from the stored batch_size string, and
-+    // applying a valid batch_size clears it, so every FE shows the same message.
-+    private transient String ignoredBatchSizeError;
-     private int pollIntervalSecond = Config.pipe_default_poll_interval_s;
-     // The loading loop of a file pipe; null for other types.
-     private transient FilePipeRunner fileRunner;
-@@ -168,6 +172,19 @@ private void validateProperties(Map<String, String> properties) {
+-    // Waits until all the tasks submitted via this token are completed.
++    // Blocks until the token is idle: no task submitted through it is queued or running. That always happens, so
++    // the wait itself cannot fail.
+     //
+-    // Also returns once the pool or this token is shut down, and a shutdown discards the queued tasks without
+-    // running them. A caller that uses the results of its tasks should call wait_and_check_dropped() instead.
+-    void wait();
+-
+-    // Like wait(), but returns Aborted if a shutdown of the pool or of this token discarded any task queued
+-    // on this token without running it.
+-    Status wait_and_check_dropped();
++    // The status says whether every task submitted through the token ran: Aborted if a shutdown of the pool or of
++    // this token discarded queued tasks without running them, OK otherwise. That is a fact about the token's past,
++    // so every later call returns it too. A caller that only needs the tasks to be gone, such as a destructor, may
++    // ignore it. A non-OK status allocates, which only happens after such a shutdown.
++    Status wait();
++
++    // What wait_for() found.
++    struct [[nodiscard]] WaitResult {
++        // Whether the token became idle before the time ran out.
++        bool idle = false;
++        // What wait() would return. Always OK while the token is not idle: until then a task may still be running,
++        // and it may use what a caller would release on an error.
++        Status status;
++    };
+ 
+-    // Waits for all submissions using this token are complete, or until 'delta'
+-    // time elapses.
+-    //
+-    // Returns true if all submissions are complete, false otherwise.
+-    [[nodiscard]] bool wait_for(const MonoDelta& delta);
++    // Like wait(), but gives up once 'delta' time elapses.
++    WaitResult wait_for(const MonoDelta& delta);
+ 
+ private:
+     // All possible token states. Legal state transitions:
+@@ -572,7 +577,7 @@ class ThreadPoolToken {
+     int _active_threads{0};
+ 
+     // Number of queued tasks that a shutdown of the pool or of this token discarded without running them.
+-    // Updated in the same critical section that quiesces the token, so it is final when wait() returns.
++    // Updated in the same critical section that quiesces the token, so it is final when a wait ends.
+     int64_t _num_dropped_tasks{0};
+ 
+     // Whether ThreadPool::new_token() added this token to its pool's set. Set under the pool lock before the token is
+```
+
+**File**: `be/src/connector/common/spill_partition_chunk_writer.cpp` (modified, +19/-5)
+```diff
+@@ -176,7 +176,10 @@ Status SpillPartitionChunkWriter::flush() {
+ }
+ 
+ Status SpillPartitionChunkWriter::wait_flush() {
+-    _chunk_spill_token->wait();
++    // A spill that a shutdown dropped lost its chunks. Report it through the error handler, like the merge does, so
++    // that the sink fails while finish() still runs and closes the output stream: returning the error here would
++    // skip finish() and leave the driver waiting on a stream nobody closes.
++    _handle_err(_chunk_spill_token->wait());
+     return Status::OK();
+ }
+ 
+@@ -207,14 +210,25 @@ Status SpillPartitionChunkWriter::finish() {
+ const int64_t SpillPartitionChunkWriter::kWaitMilliseconds = 10;
+ 
+ bool SpillPartitionChunkWriter::is_finished() {
+-    bool finished = _chunk_spill_token->wait_for(MonoDelta::FromMilliseconds(kWaitMilliseconds)) &&
+-                    _block_merge_token->wait_for(MonoDelta::FromMilliseconds(kWaitMilliseconds));
+-    return finished;
++    auto spilled = _chunk_spill_token->wait_for(MonoDelta::FromMilliseconds(kWaitMilliseconds));
++    if (!spilled.idle) {
++        return false;
++    }
++    auto merged = _block_merge_token->wait_for(MonoDelta::FromMilliseconds(kWaitMilliseconds));
++    if (!merged.idle) {
++        return false;
++    }
++    // Both tokens are idle. Spill or merge tasks that a shutdown dropped lost their data; report it like the other
++    // asynchronous failures.
++    _handle_err(spilled.status);
++    _handle_err(merged.status);
++    return true;
+ }
+ 
+ Status SpillPartitionChunkWriter::merge_blocks() {
+     SCOPED_TIMER(_sink_profile ? _sink_profile->merge_blocks_timer : nullptr);
+-    _chunk_spill_token->wait();
++    // Merging without the spill tasks a shutdown dropped would lose their chunks.
++    RETURN_IF_ERROR(_chunk_spill_token->wait());
+     auto write_func = [this](Chunk* chunk) { return _flush_chunk(chunk, false); };
+     auto flush_func = [this]() {
+         // Commit file after each merge function to ensure the data written to one file is ordered,
+```
+
+**File**: `be/src/data_sink/tablet/olap_table_sink.cpp` (modified, +2/-1)
+```diff
+@@ -875,7 +875,8 @@ Status OlapTableSink::_send_chunk(RuntimeState* state, Chunk* chunk, bool nonblo
+                         _has_automatic_partition = true;
+                         return Status::EAgain("");
+                     } else {
+-                        _automatic_partition_token->wait();
++                        // A shutdown that dropped the task leaves _automatic_partition_status untouched.
++                        RETURN_IF_ERROR(_automatic_partition_token->wait());
+                         RETURN_IF_ERROR(this->_automatic_partition_status);
+                         // after the partition is created, go through the data again
+                         RETURN_IF_ERROR(_vectorized_partition->find_tablets(chunk, &_partitions, &_record_hashes,
+```
+
+**File**: `be/src/storage/lake/lake_persistent_index_parallel_compact_mgr.cpp` (modified, +8/-2)
+```diff
+@@ -328,10 +328,15 @@ StatusOr<bool> AsyncCompactCB::wait_for(int timeout_ms) {
+         return true;
      }
- 
-     public void processProperties(Map<String, String> properties) {
-+        applyProperties(properties, false);
-+    }
-+
-+    /**
-+     * Image load and ALTER PIPE replay. An older FE may have stored a batch_size that no longer
-+     * parses, such as one that overflows a long. It is ignored with an error instead of failing
-+     * startup.
-+     */
-+    void replayProperties(Map<String, String> properties) {
-+        applyProperties(properties, true);
-+    }
-+
-+    private void applyProperties(Map<String, String> properties, boolean replay) {
-         for (Map.Entry<String, String> entry : properties.entrySet()) {
-             String key = entry.getKey().toLowerCase();
-             String value = entry.getValue();
-@@ -181,7 +198,7 @@ public void processProperties(Map<String, String> properties) {
-                     break;
-                 }
-                 case PipeAnalyzer.PROPERTY_BATCH_SIZE: {
--                    pipeSource.setBatchSize(ParseUtil.parseDataVolumeStr(value));
-+                    applyBatchSize(value, replay);
-                     break;
-                 }
-                 case PipeAnalyzer.PROPERTY_BATCH_FILES: {
-@@ -209,6 +226,25 @@ public void processProperties(Map<String, String> properties) {
+     bool succ = true;
++    // Aborted when a shutdown dropped tasks. The status their cancellation sets and the counts below already catch
++    // those tasks with more precise messages, so this only takes effect if they do not.
++    Status dropped;
+     if (timeout_ms < 0) {
+-        _thread_pool_token->wait();
++        dropped = _thread_pool_token->wait();
+     } else {
+-        succ = _thread_pool_token->wait_for(MonoDelta::FromMilliseconds(timeout_ms));
++        auto waited = _thread_pool_token->wait_for(MonoDelta::FromMilliseconds(timeout_ms));
++        succ = waited.idle;
++        dropped = std::move(waited.status);
+     }
+     if (succ) {
+         ADOPT_TRACE(_trace_guard.get());
+@@ -351,6 +356,7 @@ StatusOr<bool> AsyncCompactCB::wait_for(int timeout_ms) {
+                                             "down",
+                                             _num_submitted - _num_done, _num_submitted)));
+             }
++            _status.update(dropped);
+             status = _status;
+         }
+         RETURN_IF_ERROR(status);
+```
+
+**File**: `be/src/storage/lake/lake_replication_txn_manager.cpp` (modified, +4/-1)
+```diff
+@@ -848,8 +848,11 @@ Status LakeReplicationTxnManager::execute_file_copy_tasks(std::vector<Replicatio
+             submit_status = std::move(st);
          }
      }
+-    token->wait();
++    // A worker that a pool shutdown dropped can leave tasks that no worker ran, and their results still hold the
++    // OK they start with. Fail rather than count those files as copied.
++    Status dropped = token->wait();
+     RETURN_IF_ERROR(submit_status);
++    RETURN_IF_ERROR(dropped);
+     for (const auto& result : task_results) {
+         RETURN_IF_ERROR(result);
+     }
+```
+
+**File**: `be/src/storage/lake/load_spill_pipeline_merge_context.cpp` (modified, +3/-1)
+```diff
+@@ -68,7 +68,9 @@ Status LoadSpillPipelineMergeContext::merge_task_results() {
+     // all tasks complete, so no new tasks should be added anyway.
+     std::lock_guard<std::mutex> lg(_merge_tasks_mutex);
+     if (_token != nullptr) {
+-        _token->wait();
++        // A merge task that a pool shutdown dropped never produced its segments; merging the others would lose
++        // its rows.
++        RETURN_IF_ERROR(_token->wait());
+     }
  
-+    private void applyBatchSize(String value, boolean replay) {
-+        if (!replay) {
-+            pipeSource.setBatchSize(ParseUtil.parseDataVolumeStr(value));
-+            ignoredBatchSizeError = null;
-+            return;
-+        }
+     // Consolidate in flush (slot) order. Tasks are registered via add_merge_task() from concurrent eager
+```
+
+**File**: `be/src/storage/lake/parallel_task_runner.cpp` (modified, +17/-6)
+```diff
+@@ -15,6 +15,7 @@
+ #include "storage/lake/parallel_task_runner.h"
+ 
+ #include <memory>
++#include <new>
+ #include <utility>
+ 
+ #include "base/debug/trace.h"
+@@ -29,7 +30,8 @@ ParallelTaskRunner::ParallelTaskRunner(ThreadPoolToken* token)
+ 
+ ParallelTaskRunner::~ParallelTaskRunner() {
+     // A task still in flight would write into _mutex / _status as they are destroyed. wait() rather than
+-    // join(): join() allocates the status it reports, and a destructor must not throw.
++    // join(): join() copies the status it reports, which allocates when it is an error, and a destructor must
++    // not throw; wait() does not throw.
+     wait();
+ }
+ 
+@@ -60,19 +62,28 @@ void ParallelTaskRunner::run(std::function<Status()> task) {
+ void ParallelTaskRunner::wait() {
+     if (_token != nullptr) {
+         // Cheap on an already-idle token, so no need to track whether we have waited before; that also
+-        // keeps a runner reusable across two phases sharing one token.
+-        _token->wait();
++        // keeps a runner reusable across two phases sharing one token. The caller only needs the tasks gone,
++        // so the dropped-task error is join()'s to report.
++        //
++        // That error is built only after the wait has finished, and building it allocates. This runs in the
++        // destructor and in unwind guards, where a std::bad_alloc would terminate the process, so it is
++        // swallowed: the tasks are gone either way.
 +        try {
-+            pipeSource.setBatchSize(ParseUtil.analyzeDataVolume(value));
-+            ignoredBatchSizeError = null;
-+        } catch (AnalysisException e) {
-+            // The raw string stays in the properties; only the effective batch size falls back.
-+            pipeSource.setBatchSize(DEFAULT_BATCH_SIZE);
-+            ignoredBatchSizeError = String.format(
-+                    "batch_size '%s' is ignored and the default 1GB is used: %s. Fix it with ALTER PIPE",
-+                    value, e.getMessage());
-+            LOG.error("pipe {}: {}", name, ignoredBatchSizeError);
++            (void)_token->wait();
++        } catch (const std::bad_alloc&) {
++            // Nothing to do: see above.
 +        }
+     }
+ }
+ 
+ Status ParallelTaskRunner::join() {
+     Status dropped;
+     if (_token != nullptr) {
+-        // A plain wait() also returns once a shutdown has dropped queued tasks without running them.
+-        // Returning OK then would hand the caller results that were never computed: a null sstable that
++        // The wait also ends once a shutdown has dropped queued tasks without running them. Returning OK
++        // then would hand the caller results that were never computed: a null sstable that
+         // LakePersistentIndex::init dereferences, or a PK index rebuilt without the rows of the dropped
+         // segment scans, which then lets a publish commit duplicate keys.
+-        dropped = _token->wait_and_check_dropped();
++        dropped = _token->wait();
+     }
+     std::lock_guard<std::mutex> l(_mutex);
+     _status.update(dropped);
+```
+
+---
+
+### Incident Patch 2: `ffe184d1` (2026-12-09)
+**Commit Message**: [BugFix] Fail the storage volume access check when the temp file cannot be deleted (#85102)
+
+Signed-off-by: Yongbing Wang <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `docs/en/faq/shared_data_faq.md` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ Check the BE log (`be.INFO`) to identify the exact cause. Common causes include:
+ 
+ - Misconfigured object storage settings (for example, `aws_s3_path`, `endpoint`, `authentication`).
+ - Object storage service instability or exceptions.
+-- For `CREATE STORAGE VOLUME` or `ALTER STORAGE VOLUME`, StarRocks validates storage accessibility in shared-data mode when the FE configuration `enable_storage_volume_access_check` is enabled (enabled by default). If this check is disabled, validation is skipped. If validation fails, fix credentials, endpoint, or network access first, and then retry.
++- For `CREATE STORAGE VOLUME` or `ALTER STORAGE VOLUME`, StarRocks validates storage accessibility in shared-data mode when the FE configuration `enable_storage_volume_access_check` is enabled (enabled by default). If this check is disabled, validation is skipped. The check writes a temporary file to each location and then deletes it, so the credential needs permission to delete objects as well as to write them. If validation fails, fix credentials, endpoint, or network access first, and then retry.
+ 
+ Other errors:
+ 
+```
+
+**File**: `docs/en/sql-reference/sql-statements/cluster-management/storage_volume/ALTER_STORAGE_VOLUME.md` (modified, +1/-1)
+```diff
+@@ -13,7 +13,7 @@ ALTER STORAGE VOLUME alters the credential properties, comment, or status (`enab
+ > - Only users with the ALTER privilege on a specific storage volume can perform this operation.
+ > - The `TYPE` and `LOCATIONS` of an existing storage volume, and the properties `aws.s3.enable_partitioned_prefix` and `aws.s3.num_partitioned_prefix`, cannot be altered. StarRocks does not block changes to other properties such as the endpoint or region, and the new values apply to all existing databases and tables that use the storage volume. Alter these properties only to access the same storage, for example, to rotate credentials. If the new values point to different storage, the data of the existing databases and tables becomes inaccessible.
+ > - When `enabled` is `false`, the corresponding storage volume cannot be referenced.
+-> - In shared-data mode, StarRocks performs a storage accessibility check during `ALTER STORAGE VOLUME` only when the `enable_storage_volume_access_check` configuration is enabled (enabled by default). If this check is enabled and the updated credentials or endpoint cannot access remote storage, the statement fails. You can turn off this check by disabling `enable_storage_volume_access_check`.
++> - In shared-data mode, StarRocks performs a storage accessibility check during `ALTER STORAGE VOLUME` only when the `enable_storage_volume_access_check` configuration is enabled (enabled by default). If this check is enabled and the updated credentials or endpoint cannot access remote storage, the statement fails. The check writes a temporary file to each location and then deletes it, so the statement also fails if the updated credentials can write objects but cannot delete them. You can turn off this check by disabling `enable_storage_volume_access_check`.
+ 
+ ## Syntax
+ 
+```
+
+**File**: `docs/en/sql-reference/sql-statements/cluster-management/storage_volume/CREATE_STORAGE_VOLUME.md` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ A storage volume consists of the properties and credential information of the re
+ >
+ > Only users with the CREATE STORAGE VOLUME privilege on the SYSTEM level can perform this operation.
+ >
+-> In shared-data mode, StarRocks performs a storage accessibility check for each `LOCATION` during `CREATE STORAGE VOLUME` when the FE configuration item `enable_storage_volume_access_check` is enabled (enabled by default). If this check is enabled and credential, endpoint, or network access is invalid, the statement fails immediately. You can turn off this check by disabling `enable_storage_volume_access_check`.
++> In shared-data mode, StarRocks performs a storage accessibility check for each `LOCATION` during `CREATE STORAGE VOLUME` when the FE configuration item `enable_storage_volume_access_check` is enabled (enabled by default). If this check is enabled and credential, endpoint, or network access is invalid, the statement fails immediately. The check writes a temporary file to each `LOCATION` and then deletes it, so the statement also fails if the credential can write objects but cannot delete them. You can turn off this check by disabling `enable_storage_volume_access_check`.
+ 
+ ## Syntax
+ 
+```
+
+**File**: `docs/ja/faq/shared_data_faq.md` (modified, +1/-0)
+```diff
+@@ -15,6 +15,7 @@ BE ログ (`be.INFO`) を確認して、正確な原因を特定してくださ
+ 
+ - オブジェクトストレージ設定の誤設定（例：`aws_s3_path`、`endpoint`、`authentication`）。
+ - オブジェクトストレージサービスの不安定性や例外。
++- `CREATE STORAGE VOLUME` または `ALTER STORAGE VOLUME` では、FE 設定 `enable_storage_volume_access_check` が有効な場合（デフォルトで有効）、StarRocks は共有データモードでストレージのアクセス可能性を検証します。このチェックが無効な場合、検証はスキップされます。チェックでは各ストレージパスに一時ファイルを書き込んでから削除するため、認証情報にはオブジェクトの書き込み権限に加えて削除権限も必要です。検証に失敗した場合は、まず認証情報、エンドポイント、またはネットワークアクセスを修正してから再試行してください。
+ 
+ その他のエラー：
+ 
+```
+
+**File**: `docs/ja/sql-reference/sql-statements/cluster-management/storage_volume/ALTER_STORAGE_VOLUME.md` (modified, +1/-0)
+```diff
+@@ -15,6 +15,7 @@ products: [oss, enterprise, cloud, anywhere]
+ > - 特定のストレージボリュームに対して ALTER 権限を持つユーザーのみがこの操作を実行できます。
+ > - 既存のストレージボリュームの `TYPE` と `LOCATIONS`、およびプロパティ `aws.s3.enable_partitioned_prefix` と `aws.s3.num_partitioned_prefix` は変更できません。StarRocks はエンドポイントやリージョンなどその他のプロパティの変更をブロックせず、新しい値はそのストレージボリュームを使用する既存のすべてのデータベースとテーブルに適用されます。これらのプロパティは、同じストレージにアクセスする場合（例：クレデンシャルのローテーション）にのみ変更してください。新しい値が別のストレージを指す場合、既存のデータベースとテーブルのデータにアクセスできなくなります。
+ > - `enabled` が `false` の場合、対応するストレージボリュームは参照できません。
++> - 共有データモードでは、`enable_storage_volume_access_check` 設定が有効な場合（デフォルトで有効）にのみ、StarRocks は `ALTER STORAGE VOLUME` の実行時にストレージのアクセス可能性チェックを実行します。このチェックが有効で、更新後のクレデンシャルまたはエンドポイントでリモートストレージにアクセスできない場合、ステートメントは失敗します。チェックでは各ストレージパスに一時ファイルを書き込んでから削除するため、更新後のクレデンシャルでオブジェクトを書き込めても削除できない場合もステートメントは失敗します。`enable_storage_volume_access_check` を無効にすると、このチェックをオフにできます。
+ 
+ ## 構文
+ 
+```
+
+**File**: `docs/ja/sql-reference/sql-statements/cluster-management/storage_volume/CREATE_STORAGE_VOLUME.md` (modified, +2/-0)
+```diff
+@@ -15,6 +15,8 @@ products: [oss, enterprise, cloud, anywhere]
+ > **注意**
+ >
+ > SYSTEM レベルで CREATE STORAGE VOLUME 権限を持つユーザーのみがこの操作を実行できます。
++>
++> 共有データモードでは、FE 設定項目 `enable_storage_volume_access_check` が有効な場合（デフォルトで有効）、StarRocks は `CREATE STORAGE VOLUME` の実行時に各 `LOCATION` に対してストレージのアクセス可能性チェックを実行します。このチェックが有効で、認証情報、エンドポイント、またはネットワークアクセスが無効な場合、ステートメントは即座に失敗します。チェックでは各 `LOCATION` に一時ファイルを書き込んでから削除するため、認証情報でオブジェクトを書き込めても削除できない場合もステートメントは失敗します。`enable_storage_volume_access_check` を無効にすると、このチェックをオフにできます。
+ 
+ ## 構文
+ 
+```
+
+**File**: `docs/zh/faq/shared_data_faq.md` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ products: [oss, enterprise]
+ 
+ - 对象存储设置错误（例如，`aws_s3_path`、`endpoint`、`authentication`）。
+ - 对象存储服务不稳定或异常。
+-- 对于 `CREATE STORAGE VOLUME` 和 `ALTER STORAGE VOLUME`，shared_data 模式下默认会执行存储可访问性校验；该行为受 FE 配置项 `enable_storage_volume_access_check` 控制，可通过关闭该配置禁用校验。若校验失败，请先修复凭证、端点或网络连通性后再重试。
++- 对于 `CREATE STORAGE VOLUME` 和 `ALTER STORAGE VOLUME`，shared_data 模式下默认会执行存储可访问性校验；该行为受 FE 配置项 `enable_storage_volume_access_check` 控制，可通过关闭该配置禁用校验。校验会在每个存储路径下写入一个临时文件再将其删除，因此凭证需要同时具备写入和删除对象的权限。若校验失败，请先修复凭证、端点或网络连通性后再重试。
+ 
+ 其他错误：
+ 
+```
+
+**File**: `docs/zh/sql-reference/sql-statements/cluster-management/storage_volume/ALTER_STORAGE_VOLUME.md` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@ products: [oss, enterprise, cloud, anywhere]
+ > - 仅拥有特定存储卷 ALTER 权限的用户可以执行该操作。
+ > - 已有存储卷的 `TYPE`、`LOCATIONS` 以及属性 `aws.s3.enable_partitioned_prefix` 和 `aws.s3.num_partitioned_prefix` 无法更改。StarRocks 不会阻止更改 Endpoint、Region 等其他属性，新值会作用于所有使用该存储卷的已有数据库和表。仅应在访问同一存储时更改这些属性，例如轮换认证信息。如果新值指向其他存储，已有数据库和表的数据将无法访问。
+ > - `enabled` 为 `false` 的存储卷无法被引用。
+-> - 在 shared_data 模式下，执行 `ALTER STORAGE VOLUME` 时默认会进行存储可访问性校验；该行为受 FE 配置项 `enable_storage_volume_access_check` 控制，可通过关闭该配置禁用校验。如果更新后的凭证或端点无法访问远端存储，语句会失败。
++> - 在 shared_data 模式下，执行 `ALTER STORAGE VOLUME` 时默认会进行存储可访问性校验；该行为受 FE 配置项 `enable_storage_volume_access_check` 控制，可通过关闭该配置禁用校验。如果更新后的凭证或端点无法访问远端存储，语句会失败。校验会在每个存储路径下写入一个临时文件再将其删除，因此如果更新后的凭证可以写入对象但无法删除对象，语句同样会失败。
+ 
+ ## 语法
+ 
+```
+
+---
+
+### Incident Patch 3: `e7bee3a9` (2026-12-10)
+**Commit Message**: [BugFix] Do not mark the shared TRUE constant as estimated in list partition cardinality estimation (#86467)
+
+Signed-off-by: tqqq <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/statistics/StatisticsCalculator.java` (modified, +33/-17)
+```diff
+@@ -260,6 +260,13 @@ public void estimatorStats() {
+ 
+     @Override
+     public Void visitOperator(Operator node, ExpressionContext context) {
++        return visitOperator(node, context, false);
 +    }
 +
-     void recordPipeError(String error) {
-         lastErrorInfo.errorMessage = error;
-         lastErrorInfo.errorTime = LocalDateTime.now(ZoneId.systemDefault());
-@@ -329,6 +365,27 @@ public ErrorInfo getLastErrorInfo() {
-         return lastErrorInfo;
++    // predicateEstimated: the scan's row count already applied its whole predicate (the per-partition estimate of a
++    // list partitioned table), so a predicate that is TRUE once the partition conjuncts are removed is not estimated
++    // again. It is passed per call instead of marked on the shared ConstantOperator.TRUE.
++    private Void visitOperator(Operator node, ExpressionContext context, boolean predicateEstimated) {
+         ScalarOperator predicate = null;
+         long limit = Operator.DEFAULT_LIMIT;
+ 
+@@ -278,7 +285,8 @@ public Void visitOperator(Operator node, ExpressionContext context) {
+ 
+         Statistics statistics = context.getStatistics();
+         ScalarOperator selectivityPredicate = removePartitionPredicate(predicate, node, statistics);
+-        if (null != selectivityPredicate && !selectivityPredicate.isNotEvalEstimate()) {
++        if (null != selectivityPredicate && !selectivityPredicate.isNotEvalEstimate()
++                && !(predicateEstimated && selectivityPredicate.isConstantTrue())) {
+             Statistics scanStatistics = statistics;
+             if (selectivityPredicate != predicate
+                     && scanStatistics.getStatsSource() == Statistics.StatsSource.ANALYZE_PARTITIONS) {
+@@ -435,7 +443,8 @@ private Void computeOlapScanNode(Operator node, ExpressionContext context, Table
+         builder.setOutputRowCount(tableRowCount);
+ 
+         // 5. deal with predicate cardinality for list partition table
+-        adjustPredicateCardinality(olapTable, selectedPartitionIds, node, colRefToColumnMetaMap, builder);
++        boolean predicateEstimated =
++                adjustPredicateCardinality(olapTable, selectedPartitionIds, node, colRefToColumnMetaMap, builder);
+ 
+         // 6. deal with OlapScan which is generated by MV
+         if (isRewrittenMvGE(node, table, context)) {
+@@ -446,44 +455,46 @@ private Void computeOlapScanNode(Operator node, ExpressionContext context, Table
+         }
+         context.setStatistics(builder.build());
+ 
+-        return visitOperator(node, context);
++        return visitOperator(node, context, predicateEstimated);
      }
  
-+    /**
-+     * The LAST_ERROR column of SHOW PIPES and information_schema.pipes. An ignored batch_size
-+     * comes first and the latest runtime error follows it, so neither hides the other.
-+     */
-+    public String getLastErrorJson() {
-+        String ignored = ignoredBatchSizeError;
-+        if (ignored == null) {
-+            return lastErrorInfo.toJson();
-+        }
-+        ErrorInfo shown = new ErrorInfo();
-+        shown.errorMessage = StringUtils.isEmpty(lastErrorInfo.errorMessage)
-+                ? ignored
-+                : ignored + "; " + lastErrorInfo.errorMessage;
-+        shown.errorTime = lastErrorInfo.errorTime;
-+        return shown.toJson();
-+    }
-+
-+    String getIgnoredBatchSizeError() {
-+        return ignoredBatchSizeError;
-+    }
-+
      /**
-      * Unix timestamp in seconds
+      * For LIST partition table, we cannot use the table_rows * predicate_selectivity to estimate the output rows of
+      * ScanOperator, since the predicate selectivity is calculated with the table-level NDV, which may not be able
+      * to represent partition-level NDV.
+      * So here we use SUM(partition_rows * partition predicate_selectivity)  to estimate output rows of ScanOperator
++     *
++     * @return whether the output rows now reflect the scan's whole predicate
       */
-@@ -374,7 +431,7 @@ public void gsonPostProcess() throws IOException {
-         this.lock = new ReentrantReadWriteLock();
-         this.lastErrorInfo = new ErrorInfo();
-         pipeSource.initPipeId(id);
--        processProperties(this.properties);
-+        replayProperties(this.properties);
+-    private void adjustPredicateCardinality(OlapTable table,
+-                                            Collection<Long> partitions,
+-                                            Operator node,
+-                                            Map<ColumnRefOperator, Column> columnMap,
+-                                            Statistics.Builder statistics) {
++    private boolean adjustPredicateCardinality(OlapTable table,
++                                               Collection<Long> partitions,
++                                               Operator node,
++                                               Map<ColumnRefOperator, Column> columnMap,
++                                               Statistics.Builder statistics) {
+         if (optimizerContext != null &&
+                 !optimizerContext.getSessionVariable().isEnablePartitionLevelCardinalityEstimation()) {
+-            return;
++            return false;
+         }
+         if (node.getPredicate() == null) {
+-            return;
++            return false;
+         }
+         PartitionInfo partitionInfo = table.getPartitionInfo();
+         if (!partitionInfo.isListPartition() || CollectionUtils.isEmpty(partitions)) {
+-            return;
++            return false;
+         }
+         ListPartitionInfo listPartitionInfo = (ListPartitionInfo) partitionInfo;
+         long totalPartitions = listPartitionInfo.getPartitionIds(false).size();
+         double selectedRatio = 1.0 * partitions.size() / totalPartitions;
+         if (selectedRatio > 0.3 || partitions.size() > 128) {
+             // if select most partitions, usually the table-level statistics is good enough
+-            return;
++            return false;
+         }
+ 
+         ScalarOperator predicate = node.getPredicate();
+         Map<Long, Statistics> partitionStatistics =
+                 StatisticsCalcUtils.getPartitionStatistics(node, table, columnMap, statistics);
+         if (MapUtils.isEmpty(partitionStatistics)) {
+-            return;
++            return false;
+         }
+         long tableRows = 0;
+ 
+@@ -495,12 +506,15 @@ private void adjustPredicateCardinality(OlapTable table,
+             Stati
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/optimizer/statistics/StatisticsCalculatorTest.java` (modified, +58/-0)
+```diff
+@@ -54,6 +54,7 @@
+ import com.starrocks.sql.optimizer.dump.MockDumpInfo;
+ import com.starrocks.sql.optimizer.dump.QueryDumpInfo;
+ import com.starrocks.sql.optimizer.operator.AggType;
++import com.starrocks.sql.optimizer.operator.Operator;
+ import com.starrocks.sql.optimizer.operator.Projection;
+ import com.starrocks.sql.optimizer.operator.UKFKConstraints;
+ import com.starrocks.sql.optimizer.operator.logical.LogicalAggregationOperator;
+@@ -821,6 +822,63 @@ public Statistics getTableStatistics(OptimizerContext session, String catalogNam
+         Assertions.assertEquals(2, statistics.getColumnStatistic(date).getDistinctValuesCount(), 0.001);
      }
  
-     public String toJson() {
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/load/pipe/PipeRepo.java` (modified, +1/-1)
-```diff
-@@ -79,7 +79,7 @@ public void replayAlterPipe(AlterPipeLog alterPipeLog) {
-             }
- 
-             if (alterPipeLog.getChangeProps() != null) {
--                pipe.processProperties(alterPipeLog.getChangeProps());
-+                pipe.replayProperties(alterPipeLog.getChangeProps());
-             }
- 
-             if (alterPipeLog.getLoadStatus() != null) {
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/service/FrontendServiceImpl.java` (modified, +1/-1)
-```diff
-@@ -693,7 +693,7 @@ public TListPipesResult listPipes(TListPipesParams params) throws TException {
-             row.setDatabase_name(databaseName);
-             row.setState(pipe.getState().toString());
-             row.setTable_name(Optional.ofNullable(pipe.getTargetTable()).map(TableName::toString).orElse(""));
--            row.setLast_error(pipe.getLastErrorInfo().toJson());
-+            row.setLast_error(pipe.getLastErrorJson());
-             row.setCreated_time(pipe.getCreatedTime());
- 
-             row.setLoad_status(pipe.getLoadStatus().toJson());
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/PipeAnalyzer.java` (modified, +4/-6)
-```diff
-@@ -20,6 +20,7 @@
- import com.google.common.collect.ImmutableSortedSet;
- import com.starrocks.catalog.Table;
- import com.starrocks.catalog.TableFunctionTable;
-+import com.starrocks.common.AnalysisException;
- import com.starrocks.common.ErrorCode;
- import com.starrocks.common.ErrorReport;
- import com.starrocks.common.util.ParseUtil;
-@@ -131,14 +132,11 @@ private static void analyzeProperties(Map<String, String> properties) {
-                     break;
-                 }
-                 case PROPERTY_BATCH_SIZE: {
--                    long value = -1;
-                     try {
--                        value = ParseUtil.parseDataVolumeStr(valueStr);
--                    } catch (Exception ignored) {
--                    }
--                    if (value < 0) {
-+                        ParseUtil.analyzeDataVolume(valueStr);
-+                    } catch (AnalysisException e) {
-                         ErrorReport.reportSemanticException(ErrorCode.ERR_INVALID_PARAMETER,
--                                PROPERTY_BATCH_SIZE + " should be greater than 0");
-+                                PROPERTY_BATCH_SIZE + ": " + e.getMessage());
-                     }
-                     break;
-                 }
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/ast/pipe/ShowPipeStmt.java` (modified, +1/-1)
-```diff
-@@ -72,7 +72,7 @@ public static void handleShow(List<Comparable> row, Pipe pipe) {
-                 .map(tableName -> tableName.toString())
-                 .orElse(""));
-         row.add(pipe.getLoadStatus().toJson());
--        row.add(pipe.getLastErrorInfo().toJson());
-+        row.add(pipe.getLastErrorJson());
-         row.add(DateUtils.formatTimestampInSeconds(pipe.getCreatedTime()));
-     }
- 
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/common/util/ParseUtilTest.java` (modified, +39/-0)
-```diff
-@@ -14,6 +14,7 @@
- 
- package com.starrocks.common.util;
- 
-+import com.starrocks.common.AnalysisException;
- import com.starrocks.sql.analyzer.SemanticException;
- import org.junit.jupiter.api.Assertions;
- import org.junit.jupiter.api.Test;
-@@ -48,4 +49,42 @@ public void testBackquoteEscapesInnerBackticks() {
-         Assertions.assertEquals("```ab```", ParseUtil.backquote("`ab`"));
-         Assertions.assertEquals("`ab`", ParseUtil.backquote("ab"));
-     }
-+
 +    @Test
-+    public void testAnalyzeDataVolumeNormal() throws Exception {
-+        Assertions.assertEquals(1L, ParseUtil.analyzeDataVolume("1B"));
-+        Assertions.assertEquals(1024L, ParseUtil.analyzeDataVolume("1K"));
-+        Assertions.assertEquals(1024L * 1024, ParseUtil.analyzeDataVolume("1MB"));
-+        Assertions.assertEquals(10L * 1024 * 1024 * 1024, ParseUtil.analyzeDataVolume("10G"));
-+        Assertions.assertEquals(8L * 1024 * 1024 * 1024 * 1024, ParseUtil.analyzeDataVolume("8t"));
-+        Assertions.assertEquals(2L * 1024 * 1024 * 1024 * 1024 * 1024, ParseUtil.analyzeDataVolume("2P"));
-+    }
++    public void testListPartitionEstimateDoesNotMarkSharedTrue() throws Exception {
++        // A list partition scan whose predicate is only partition conjuncts leaves ConstantOperator.TRUE once they are
++        // removed. Its per-partition estimate must not mark the shared TRUE as estimated: the mark would make a later
++        // scan with an already-applied predicate skip its column refinement.
++        starRocksAssert.withTable("CREATE TABLE `test_list_partition_true` (\n" +
++                "  `k1` int NOT NULL,\n" +
++                "  `v1` int NULL\n" +
++                ") ENGINE=OLAP\n" +
++                "DUPLICATE KEY(`k1`)\n" +
++                "PARTITION BY LIST (k1) (\n" +
++                "PARTITION p1 VALUES IN (\"1\"),\n" +
++                "PARTITION p2 VALUES IN (\"2\"),\n" +
++                "PARTITION p3 VALUES IN (\"3\"),\n" +
++                "PARTITION p4 VALUES IN (\"4\")\n" +
++                ")\n" +
++                "DISTRIBUTED BY HASH(`k1`) BUCKETS 1\n" +
++                "PROPERTIES (\"replication_num\" = \"1\");");
++        OlapTable table = (OlapTable) connectContext.getGlobalStateMgr().getLocalMetastore()
++                .getDb("statistics_test").getTable("test_list_partition_true");
++        table.getPartitions().forEach(partition ->
++                partition.getDefaultPhysicalPartition().getLatestBaseIndex().setRowCount(1000));
++        Partition p1 = table.getPartition("p1");
++        ColumnRefOperator k1 = columnRefFactory.create("k1", IntegerType.INT, false);
++        Column k1Column = table.getColumn("k1");
++        new MockUp<StatisticsCalcUtils>() {
++            @Mock
++            public Map<Long, Statistics> getPartitionStatistics(Operator node, OlapTable olapTable,
++                                                                Map<ColumnRefOperator, Column> columns,
++                                                                Statistics.Builder statistics) {
++                return Map.of(p1.getId(), Statistics.builder().setOutputRowCount(100)
++                        .addColumnStatistic(k1, new ColumnStatistic(1, 1, 0, 4, 1)).build());
++            }
++        };
++        LogicalOlapScanOperator olapScan = new LogicalOlapScanOperator(table, ImmutableMap.of(k1, k1Column),
++                ImmutableMap.of(k1Column, k1), null, -1,
++                new BinaryPredicateOperator(BinaryType.EQ, k1, ConstantOperator.createInt(1)),
++                table.getBaseIndexMetaId(), List.of(p1.getId()), null, false, Lists.newArrayList(),
++                Lists.newArrayList(), Lists.newArrayList(), false);
++        try {
++            GroupExpression groupExpression = new GroupExpression(olapScan, Lists.newArrayList());
++            groupExpression.setGroup(new Group(0));
++            ExpressionContext expressionContext = new ExpressionContext(groupExpression);
++            new StatisticsCalculator(expressionContext, columnRefFactory, optimizerContext).estimatorStats();
 +
-+    @Test
-+    public void testAnalyzeDataVolumeOverflow() {
-+        // Each of these parses fine but its product with the byte-unit multiplier
-+        // overflows a long (into negative, 0, or an unrelated positive value).
-+        // They must all be rejected at analysis time.
-+        for (String s : new String[] {"8589934592G", "17179869184G", "17179869185G", "9223372036854775807G"}) {
-+            AnalysisException e = assertThrows(AnalysisException.class, () -> ParseUtil.analyzeDataVolume(s));
-+            Assertions.assertTrue(e.getMessage().contains("overflow"),
-+                    "unexpected message for " + s + ": " + e.getMessage());
++            Statistics statistics = expressionContext.getStatistics();
++            Assertions.assertEquals(100, statistics.getOutputRowCount(), 0.001);
++            Assertions.assertEquals(1, statistics.getColumnStatistic(k1).getDistinctValuesCount(), 0.001);
++            Assertions.assertFalse(ConstantOperator.TRUE.isNotEvalEstimate());
++
++            // a later scan whose predicate is TRUE once its applied conjuncts are removed still refines their columns
++            testAnalyzedPartitionRowsDoNotFilterRemovedColumnsTwice();
++        } finally {
++            ConstantOperator.TRUE.setNotEvalEstimate(false);
 +        }
 +    }
 +
-+    @Test
-+    public void testParseDataVolumeStrRejectsOverflow() {
-+        // Statement analysis uses this entry point and must still fail closed.
-+        RuntimeException e = assertThrows(RuntimeException.class,
-+                () -> ParseUtil.parseDataVolumeStr("17179869184G"));
-+        Assertions.assertTrue(e.getCause() instanceof AnalysisException);
-+        Assertions.assertTrue(e.getCause().getMessage().contains("overflow"));
-+    }
-+
-+    @Test
-+    public void testAnalyzeDataVolumeInvalidInput() {
-+        for (String s : new String[] {"0G", "-1G", "abc", "", "1XB"}) {
-+            assertThrows(AnalysisException.class, () -> ParseUtil.analyzeDataVolume(s));
-+        }
-+    }
- }
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/load/pipe/PipeBatchSizeReplayTest.java` (added, +124/-0)
-```diff
-@@ -0,0 +1,124 @@
-+// Copyright 2021-present StarRocks, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package com.starrocks.load.pipe;
-+
-+import com.starrocks.catalog.TableName;
-+import org.junit.jupiter.api.Assertions;
-+import org.junit.jupiter.api.Test;
-+
-+import java.util.HashMap;
-+import java.util.Map;
-+
-+class PipeBatchSizeReplayTest {
-+
-+    private static final String OVERFLOWING = "17179869184G";
-+
-+    @Test
-+    void testImageRoundTripUsesTheDefaultForAnOverflowingBatchSize() {
-+        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
-+        // What an older FE stored: the raw string and the wrapped product.
-+        source.setBatchSize(0L);
-+        Pipe pipe = newPipe(source);
-+        pipe.getProperties().put("batch_size", OVERFLOWING);
-+
-+        Pipe loaded = Pipe.fromJson(pipe.toJson());
-+
-+        Assertions.assertEquals(Pipe.DEFAULT_BATCH_SIZE, loaded.getPipeSource().getBatchSize());
-+        Assertions.assertEquals(OVERFLOWING, loaded.getProperties().get("batch_size"));
-+        Assertions.assertNotNull(loaded.getIgnoredBatchSizeError());
-+        Assertions.assertTrue(loaded.getLastErrorJson().contains("is ignored and the default 1GB is used"));
-+        Assertions.assertFalse(loaded.toJson().contains("ignoredBatchSizeError"));
-+    }
-+
-+    @Test
-+    void testAlterReplayUsesTheDefaultForAnOverflowingBatchSize() {
-+        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
-+        source.setBatchSize(2L * 1024 * 1024);
-+        Pipe pipe = newPipe(source);
-+
-+        pipe.replayProperties(Map.of("batch_size", OVERFLOWING));
-+
-+        Assertions.assertEquals(Pipe.DEFAULT_BATCH_SIZE, source.getBatchSize());
-+        Assertions.assertEquals(OVERFLOWING, pipe.getProperties().get("batch_size"));
-+        Assertions.assertNotNull(pipe.getIgnoredBatchSizeError());
-+    }
-+
-+    @Test
-+    void testValidAlterClearsTheIgnoredBatchSizeError() {
-+        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
-+        Pipe pipe = newPipe(source);
-+        pipe.replayProperties(Map.of("batch_size", OVERFLOWING));
-+        Assertions.assertNotNull(pipe.getIgnoredBatchSizeError());
-+
-+        pipe.processProperties(Map.of("batch_size", "2MB"));
-+
-+        Assertions.assertEquals(2L * 1024 * 1024, source.getBatchSize());
-+        Assertions.assertNull(pipe.getIgnoredBatchSizeError());
-+        Assertions.assertNull(pipe.getLastErrorJson());
-+    }
-+
-+    @Test
-+    void testReplayOfAValidAlterAlsoClearsTheError() {
-+        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
-+        Pipe pipe = newPipe(source);
-+        pipe.replayProperties(Map.of("batch_size", OVERFLOWING));
-+
-+        pipe.replayProperties(Map.of("batch_size", "2MB"));
-+
-+        Assertions.assertEquals(2L * 1024 * 1024, source.getBatchSize());
-+        Assertions.assertNull(pipe.getIgnoredBatchSizeError());
-+    }
-+
-+    @Test
-+    void testLastErrorShowsTheIgnoredBatchSizeAndTheRuntimeError() {
-+        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
-+        Pipe pipe = newPipe(source);
-+        pipe.replayProperties(Map.of("batch_size", OVERFLOWING));
-+        pipe.recordPipeError("poll from source failed: boom");
-+
-+        String lastError = pipe.getLastErrorJson();
-+
-+        Assertions.assertTrue(lastError.contains("is ignored and the default 1GB is used"));
-+        Assertions.assertTrue(lastError.contains("poll from source failed: boom"));
-+    }
-+
-+    @Test
-+    void testStatementPathStillRejectsAnOverflowingBatchSize() {
-+        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
-+        source.setBatchSize(Pipe.DEFAULT_BATCH_SIZE);
-+        Pipe pipe = newPipe(source);
-+
-+        Map<String, String> properties = Map.of("batch_size", OVERFLOWING);
-+        Assertions.assertThrows(RuntimeException.class, () -> pipe.processProperties(properties));
-+        Assertions.assertEquals(Pipe.DEFAULT_BATCH_SIZE, source.getBatchSize());
-+    }
-+
-+    @Test
-+    void testReplayUsesTheDefaultForAMalformedBatchSize() {
-+        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
-+        source.setBatchSize(1L);
-+        Pipe pipe = newPipe(source);
-+
-+        pipe.replayProperties(Map.of("batch_size", "abc"));
-+
-+        Assertion
-```
-
----
-
-### Incident Patch 2: `a4b5280e` (2026-12-07)
-**Commit Message**: [UT] Fix flaky ObjectStorageSharedDnsTest.a_lost_query_holds_the_others_for_one_connect_timeout (#85968)
-
-Signed-off-by: trueeyu <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `be/test/platform/object_storage_shared_dns_test.cpp` (modified, +7/-7)
-```diff
-@@ -379,11 +379,14 @@ TEST_F(ObjectStorageSharedDnsTest, a_lost_query_holds_the_others_for_one_connect
-     DelayingHttpServer server([](size_t, const ReceivedRequest&) -> int64_t { return 0; });
-     const std::string url = std::string("http://") + shared_dns_test::kSlowDnsHost + ":" +
-                             std::to_string(server.port()) + "/bucket/key";
--    SharedDnsCurlHttpClient client(client_config());
- 
-     std::atomic<int> failures{0};
-     std::atomic<int64_t> slowest_ok_ms{0};
-     auto send = [&] {
-+        // Each request has a client of its own, with no connection that another request has opened and given back
-+        // already: on a shared client, a shard's first request could send on such a connection without a lookup,
-+        // depending on how the threads are scheduled. The shards and their gates are shared by all clients.
-+        SharedDnsCurlHttpClient client(client_config());
-         const auto start = std::chrono::steady_clock::now();
-         auto response = client.MakeRequest(head_request(url));
-         const int64_t ms =
-@@ -414,12 +417,9 @@ TEST_F(ObjectStorageSharedDnsTest, a_lost_query_holds_the_others_for_one_connect
-     EXPECT_EQ(1, failures.load());
-     // The others got through after about one connect timeout, not after the stall.
-     EXPECT_LT(slowest_ok_ms.load(), shared_dns_test::kStallMs - 500);
--    // One lookup per shard, plus the one that took over in the stalled shard; the rest came from the shared caches.
--    // The request that took over may also have sent on a connection that another shard's request had opened already,
--    // without a lookup.
--    const int lookups = shared_dns_test::slow_dns_lookups.load();
--    EXPECT_GE(lookups, static_cast<int>(ObjectStorageSharedDns::kCacheShards));
--    EXPECT_LE(lookups, static_cast<int>(ObjectStorageSharedDns::kCacheShards) + 1);
-+    // One lookup per shard, plus the one that took over in the stalled shard, whose cache had no answer yet; the rest
-+    // came from the shared caches.
-+    EXPECT_EQ(static_cast<int>(ObjectStorageSharedDns::kCacheShards) + 1, shared_dns_test::slow_dns_lookups.load());
-     // libcurl reports no lookup time for the send whose lookup failed, and it still counts as a slow lookup.
-     EXPECT_EQ(1, ObjectStorageSharedDns::instance()->slow_lookups() - slow_lookups_before);
- }
-```
-
----
-
-### Incident Patch 3: `f25ec0f1` (2026-12-07)
-**Commit Message**: [BugFix] Keep the CHAR output of a JSON path cast out of the low-cardinality dict columns (#86093)
-
-Co-authored-by: mervinsr <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/tree/lowcardinality/DecodeCollector.java` (modified, +12/-2)
-```diff
-@@ -1497,8 +1497,11 @@ private void collectProjection(Operator operator, DecodeInfo info) {
-                 }
- 
-                 // whole expression support dictionary, define new dict column
--                // only support varchar/array<varchar> column
--                if (exprs.contains(value) && supportLowCardinality(value.getType())) {
-+                // only support varchar/array<varchar> column. The output column has to be one too: the JSON path
-+                // rewrite assigns the VARCHAR sub-column to the CHAR output of CAST(j->'$.k' AS CHAR), and
-+                // DecodeContext does not handle a CHAR dict column
-+                if (exprs.contains(value) && supportLowCardinality(value.getType())
-+                        && supportLowCardinality(key.getType())) {
-                     setDefineExpr(key, value, 0);
-                     info.outputStringColumns.union(key.getId());
-                 }
-@@ -1704,6 +1707,13 @@ public ScalarOperator visitCall(CallOperator call, Void context) {
-                     if (!newChild.isConstant()) {
-                         if (newChild.isColumnRef()) {
-                             int idx = FunctionSet.NAMED_STRUCT.equals(call.getFnName()) ? i / 2 : i;
-+                            // the field has to support low cardinality too, like a projection output: the JSON path
-+                            // rewrite passes the VARCHAR sub-column to the CHAR field of
-+                            // named_struct('k', CAST(j->'$.k' AS CHAR)), and a CHAR field cannot hold the codes.
-+                            // Decode the arguments instead of encoding the struct
-+                            if (!supportLowCardinality(structType.getField(idx).getType())) {
-+                                return forbidden(newChildren, call);
-+                            }
-                             fieldMap.put(structType.getField(idx).getName(), (ColumnRefOperator) newChild);
-                         }
-                     }
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/JsonPathRewriteTest.java` (modified, +67/-0)
-```diff
-@@ -348,6 +348,73 @@ private static Stream<Arguments> globalDictRewriteCases() {
-         );
-     }
- 
-+    /*
-+     * CAST(c2->'$.k' AS CHAR) is normalized to a CHAR get_json_string, and the v2 rewrite replaces that by the
-+     * VARCHAR extended column, so a CHAR output column is assigned a VARCHAR column that has a global dict. The CHAR
-+     * output became a dict column, which DecodeContext does not handle: one that decodes VARCHAR dict columns only
-+     * failed the plan, and one that decodes any column ref rewrote an expression over the column onto its codes,
-+     * so upper() and concat() crashed the CN, a LIKE above a TopN dropped rows and max(upper()) failed the plan.
-+     * The CHAR output is decoded in the projection now, and the sub-column still reads through its dict.
-+     */
-+    @ParameterizedTest
-+    @MethodSource("charCastOfJsonPathCases")
-+    public void testCharCastOfJsonPathWithGlobalDict(String sql) throws Exception {
-+        connectContext.getSessionVariable().setEnableJSONV2Rewrite(true);
-+        connectContext.getSessionVariable().setEnableJSONV2DictOpt(true);
-+        connectContext.getSessionVariable().setUseLowCardinalityOptimizeV2(true);
-+        connectContext.getSessionVariable().setEnableLowCardinalityOptimize(true);
-+        String plan = getFragmentPlan(sql);
-+        assertContains(plan, "c2.f30", "DictDecode(");
-+        assertNotContains(plan, "DictDefine(");
-+    }
-+
-+    private static Stream<Arguments> charCastOfJsonPathCases() {
-+        return of(
-+                Arguments.of("select cast(c2->'$.f30' as char) s from extend_predicate2 order by s"),
-+                Arguments.of("select cast(c2->'$.f30' as char) s, count(*) from extend_predicate2 group by s"),
-+                Arguments.of("select min(cast(c2->'$.f30' as char)), max(cast(c2->'$.f30' as char)) " +
-+                        "from extend_predicate2"),
-+                Arguments.of("select c1, cast(c2->'$.f30' as char) s from extend_predicate2 order by c1"),
-+                Arguments.of("select upper(s) from (select cast(c2->'$.f30' as char) s from extend_predicate2 " +
-+                        "group by s) x"),
-+                Arguments.of("select concat(s, '_x'), length(s) from (select cast(c2->'$.f30' as char) s " +
-+                        "from extend_predicate2 group by s) x"),
-+                Arguments.of("select s from (select cast(c2->'$.f30' as char) s from extend_predicate2 order by s " +
-+                        "limit 5) x where s like 'a%'"),
-+                Arguments.of("select s, case when s = 'x' then 1 else 0 end from (select cast(c2->'$.f30' as char) s " +
-+                        "from extend_predicate2 group by s) x"),
-+                Arguments.of("select max(upper(s)) from (select cast(c2->'$.f30' as char) s from extend_predicate2 " +
-+                        "group by s) x")
-+        );
-+    }
-+
-+    /*
-+     * The same cast as a struct field: named_struct('k', CAST(c2->'$.k' AS CHAR)) gets the VARCHAR sub-column as the
-+     * argument of a CHAR field. The struct used to be encoded with that field as an INT code, and BE then wrote the
-+     * codes into the CHAR field when it rebuilt the struct. The argument is decoded before the struct is built now.
-+     */
-+    @ParameterizedTest
-+    @MethodSource("charCastOfJsonPathInStructCases")
-+    public void testCharCastOfJsonPathInStructWithGlobalDict(String sql, String encodedStructType) throws Exception {
-+        connectContext.getSessionVariable().setEnableJSONV2Rewrite(true);
-+        connectContext.getSessionVariable().setEnableJSONV2DictOpt(true);
-+        connectContext.getSessionVariable().setUseLowCardinalityOptimizeV2(true);
-+        connectContext.getSessionVariable().setEnableLowCardinalityOptimize(true);
-+        connectContext.getSessionVariable().setEnableStructLowCardinalityOptimize(true);
-+        String plan = getVerboseExplain(sql);
-+        assertContains(plan, "c2.f30", "DictDecode(");
-+        assertNotContains(plan, encodedStructType);
-+    }
-+
-+    private static Stream<Arguments> charCastOfJsonPathInStructCases() {
-+        return of(
-+                Arguments.of("select named_struct('k', cast(c2->'$.f30' as char)) from extend_predicate2",
-+                        "struct<`k` int(11)>"),
-+                Arguments.of("select row(cast(c2->'$.f30' as char), c1) from extend_predicate2",
-+                        "struct<`col1` int(11)")
-+        );
-+    }
-+
-     /*
-      * @see https://github.com/StarRocks/starrocks/issues/64124
-      * Test case for issue: transparent_mv_rewrite_mode conflicts with cbo_json_v2_rewrite
-```
-
-**File**: `test/sql/test_json/R/test_json_subfield_char_type_leak` (modified, +67/-0)
-```diff
-@@ -251,6 +251,10 @@ char
- select distinct typeof(cast(j->'$.s' as varchar)) from agg_${uuid0};
- -- result:
- varchar
-+-- !result
-+function: wait_global_dict_ready("get_json_string(j, '$.s')", 'agg_${uuid0}')
-+-- result:
-+
- -- !result
- [ORDER]select cast(j->'$.s' as char) as s from agg_${uuid0} order by s;
- -- result:
-@@ -267,6 +271,69 @@ select min(cast(j->'$.s' as char)), max(cast(j->'$.s' as char)) from agg_${uuid0
- -- result:
- alpha	world
- -- !result
-+[ORDER]select upper(s) from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x order by 1;
-+-- result:
-+ALPHA
-+BRAVO
-+CHARLIE
-+DELTA
-+ECHO
-+FOXTROT
-+HELLO
-+WORLD
-+-- !result
-+[ORDER]select concat(s, '_x'), length(s) from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x order by 1;
-+-- result:
-+alpha_x	5
-+bravo_x	5
-+charlie_x	7
-+delta_x	5
-+echo_x	4
-+foxtrot_x	7
-+hello_x	5
-+world_x	5
-+-- !result
-+[ORDER]select s from (select cast(j->'$.s' as char) as s from agg_${uuid0} order by s limit 5) x where s like 'a%' order by s;
-+-- result:
-+alpha
-+-- !result
-+[ORDER]select s, case when s = 'hello' then 1 else 0 end from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x order by s;
-+-- result:
-+alpha	0
-+bravo	0
-+charlie	0
-+delta	0
-+echo	0
-+foxtrot	0
-+hello	1
-+world	0
-+-- !result
-+select max(upper(s)) from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x;
-+-- result:
-+WORLD
-+-- !result
-+[ORDER]select id, named_struct('k', cast(j->'$.s' as char)) from agg_${uuid0} order by id;
-+-- result:
-+1	{"k":"hello"}
-+2	{"k":"world"}
-+3	{"k":"alpha"}
-+4	{"k":"bravo"}
-+5	{"k":"charlie"}
-+6	{"k":"delta"}
-+7	{"k":"echo"}
-+8	{"k":"foxtrot"}
-+-- !result
-+[ORDER]select id, row(cast(j->'$.s' as char), id) from agg_${uuid0} order by id;
-+-- result:
-+1	{"col1":"hello","col2":1}
-+2	{"col1":"world","col2":2}
-+3	{"col1":"alpha","col2":3}
-+4	{"col1":"bravo","col2":4}
-+5	{"col1":"charlie","col2":5}
-+6	{"col1":"delta","col2":6}
-+7	{"col1":"echo","col2":7}
-+8	{"col1":"foxtrot","col2":8}
-+-- !result
- drop table agg_${uuid0};
- -- result:
- -- !result
-```
-
-**File**: `test/sql/test_json/T/test_json_subfield_char_type_leak` (modified, +17/-0)
-```diff
-@@ -88,12 +88,29 @@ select distinct typeof(cast(j->'$.s' as char)) from agg_${uuid0};
- select distinct typeof(cast(j->'$.s' as char(3))) from agg_${uuid0};
- select distinct typeof(cast(j->'$.s' as varchar)) from agg_${uuid0};
- 
-+-- The queries below have to run with the sub-column's global dict, which is collected asynchronously.
-+function: wait_global_dict_ready("get_json_string(j, '$.s')", 'agg_${uuid0}')
-+
- -- Ordering by the subfield exercises the sub-column read on its own, without a cast wrapper in the
- -- way: the value type is now VARCHAR, so the reader is used directly instead of through a cast
- -- iterator, and the order must be the storage order.
- [ORDER]select cast(j->'$.s' as char) as s from agg_${uuid0} order by s;
- select min(cast(j->'$.s' as char)), max(cast(j->'$.s' as char)) from agg_${uuid0};
- 
-+-- An expression over the CHAR cast above the operator that keeps it encoded. The CHAR output of the cast
-+-- must not become a low-cardinality dict column, which the decoding does not handle: the plan failed, or
-+-- upper() and concat() ran on its codes and crashed the CN and the LIKE above the TopN dropped rows.
-+[ORDER]select upper(s) from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x order by 1;
-+[ORDER]select concat(s, '_x'), length(s) from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x order by 1;
-+[ORDER]select s from (select cast(j->'$.s' as char) as s from agg_${uuid0} order by s limit 5) x where s like 'a%' order by s;
-+[ORDER]select s, case when s = 'hello' then 1 else 0 end from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x order by s;
-+select max(upper(s)) from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x;
-+
-+-- The CHAR cast as a struct field: the struct must not be encoded with that field, or the codes go into
-+-- the CHAR field when the struct is built and the CN aborts.
-+[ORDER]select id, named_struct('k', cast(j->'$.s' as char)) from agg_${uuid0} order by id;
-+[ORDER]select id, row(cast(j->'$.s' as char), id) from agg_${uuid0} order by id;
-+
- drop table agg_${uuid0};
- drop table uniq_${uuid0};
- drop table dup_${uuid0};
+     @Test
+     public void testAnalyzedPartitionRowsAlreadyDropNulls() {
+         LogicalIcebergScanOperator scan = icebergScan("partitioned_db", "t1");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #86101** (2026-12-08): [BugFix] Store a placeholder histogram bucket for string columns so getTotalRows() stays accurate (backport #76670) (@mergify[bot])
-- **PR #86099** (2026-12-08): [Enhancement] supporting dictification of union all with constants (backport #68302) (@mergify[bot])
-- **PR #86096** (2026-12-08): [BugFix] Keep the CHAR output of a JSON path cast out of the low-cardinality dict columns (backport #86093) (@mergify[bot])
-- **PR #86095** (2026-12-08): [BugFix] Remove enable_load_segment_parallel and read lake rowsets serially (backport #85969) (@mergify[bot])
-- **PR #86094** (2026-12-07): [Enhancement] Support explicit skew hint for window functions (backport #68739) (backport #69601) (@mergify[bot])
-- **PR #86093** (2026-12-07): [BugFix] Keep the CHAR output of a JSON path cast out of the low-cardinality dict columns (@starrocks-bot[bot])
+- **PR #86470** (2026-12-10): [Doc] Remove the deleted pipeline_analytic_enable_ignore_nulls_streaming BE config (@trueeyu)
+- **PR #86468** (2026-12-10): [Refactor] Restructure the external table scan statistics code (@starrocks-bot[bot])
+- **PR #86467** (2026-12-10): [BugFix] Do not mark the shared TRUE constant as estimated in list partition cardinality estimation (@starrocks-bot[bot])
+- **PR #86466** (2026-12-10): [BugFix] Fix optimizer not correctly setting NDV for outer joins (backport #82205) (backport #84701) (@mergify[bot])
+- **PR #86465** (2026-12-10): [Enhancement] Make BROADCAST_JOIN_MEM_EXCEED_PENALTY factor configurable through session variables (backport #80941) (@mergify[bot])
+- **PR #86464** (2026-12-10): [Enhancement] Implement lead operator streaming (backport #79333) (@mergify[bot])
 
 ---
 
@@ -2527,35 +2464,74 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Reject data-volume values that overflow on unit conversion
+## X. [BugFix] Make ThreadPoolToken::wait() report tasks dropped by a shutdown
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/main/java/com/starrocks/common/util/ParseUtil.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `be/src/common/thread/threadpool.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2d9217a2`: [BugFix] Reject data-volume values that overflow on unit conversion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0a2175f`: [BugFix] Make ThreadPoolToken::wait() report tasks dropped by a shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/common/util/ParseUtil.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/common/thread/threadpool.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                try {
-                    dataVolumn = Math.multiplyExact(dataVolumn, validDataVolumnUnitMultiplier.get(unit));
-                } catch (ArithmeticException e) {
-                    throw new AnalysisException("data volume overflow: " + dataVolumeStr);
-                }
+
+// What a finished wait reports when a shutdown discarded 'num_dropped_tasks' queued tasks. Built after the pool lock
+// is released, since a non-OK status allocates.
+Status dropped_tasks_status(int64_t num_dropped_tasks) {
+    if (num_dropped_tasks > 0) {
+        return Status::Aborted(strings::Substitute(
+                "$0 queued tasks were dropped by a thread pool shutdown without running", num_dropped_tasks));
+    }
+    return Status::OK();
+}
+Status ThreadPoolToken::wait() {
+    int64_t num_dropped_tasks = 0;
+    {
+        std::unique_lock l(_pool->_lock);
+        _pool->check_not_pool_thread_unlocked();
+        _not_running_cond.wait(l, [&]() { return !is_active(); });
+        num_dropped_tasks = _num_dropped_tasks;
+    return dropped_tasks_status(num_dropped_tasks);
+ThreadPoolToken::WaitResult ThreadPoolToken::wait_for(const MonoDelta& delta) {
+    int64_t num_dropped_tasks = 0;
+    {
+        std::unique_lock l(_pool->_lock);
+        _pool->check_not_pool_thread_unlocked();
+        if (!_not_running_cond.wait_for(l, std::chrono::nanoseconds(delta.ToNanoseconds()),
+                                        [&]() { return !is_active(); })) {
+            return WaitResult{false
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-                dataVolumn = dataVolumn * validDataVolumnUnitMultiplier.get(unit);
+void ThreadPoolToken::wait() {
+    std::unique_lock l(_pool->_lock);
+    _pool->check_not_pool_thread_unlocked();
+    _not_running_cond.wait(l, [&]() { return !is_active(); });
+}
+
+Status ThreadPoolToken::wait_and_check_dropped() {
+    std::unique_lock l(_pool->_lock);
+    _pool->check_not_pool_thread_unlocked();
+    _not_running_cond.wait(l, [&]() { return !is_active(); });
+    if (_num_dropped_tasks > 0) {
+        return Status::Aborted(Substitute("$0 queued tasks were dropped by a thread pool shutdown without running",
+                                          _num_dropped_tasks));
+    return Status::OK();
+bool ThreadPoolToken::wait_for(const MonoDelta& delta) {
+    std::unique_lock l(_pool->_lock);
+    _pool->check_not_pool_thread_unlocked();
+    return _not_running_cond.wait_for(l, std::chrono::nanoseconds(delta.ToNanoseconds()),
+                                      [&]() { return !is_active(); });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2d9217a2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0a2175f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

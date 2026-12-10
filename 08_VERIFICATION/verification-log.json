@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-HRXZ",
-    "timestamp": "2026-12-08T15:19:31.511Z",
-    "repository": "nolabs-ai/nono",
-    "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "292c0ac95f5deccaa08e8f6d0bde5f0e8c3de537fb7b05409b682f8f95b0096b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-XQY9",
-    "timestamp": "2026-12-08T15:31:56.721Z",
-    "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
-    "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
-    "contentHash": "3f0c1551160a7f395cd6ccf5a2d953cd1ca087c11a4fbebb591661c455c777db",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-Y2N3",
-    "timestamp": "2026-12-08T15:32:11.871Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "d6ad169e9d2ddfd33d30bf9aa53be4c4203c214f30b8facc9a54e6213a032a3b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-K79S",
     "timestamp": "2026-12-08T15:49:24.304Z",
     "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "citusdata/citus",
     "learningId": "learn-github-citusdata-citus",
     "contentHash": "c7d9709ae1e69eb38f572a272fd92a1598cf6ae79e4b0660080af0277330f338",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-X5W7",
+    "timestamp": "2026-12-10T02:59:00.247Z",
+    "repository": "Comfy-Org/Qwen-Image-2.1",
+    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+    "contentHash": "f503ee3a12cfc3fcd7311c620c73405125be8b55e4c56e5b88c266bfacfdba8f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-X7YG",
+    "timestamp": "2026-12-10T02:59:02.920Z",
+    "repository": "restatedev/restate",
+    "learningId": "learn-github-restatedev-restate",
+    "contentHash": "2d3106ae920581173e945f1f3bf655912e22fa8087ec48be0c96ec07e497c67b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-XIH7",
+    "timestamp": "2026-12-10T02:59:16.555Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "13f9c23b6a6244a5939062967e9309806600c96761564449a9c4817d8b9c9cb7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

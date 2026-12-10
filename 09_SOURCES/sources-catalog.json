@@ -475,8 +475,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
     "sourceVersion": "hf-comfy-org-qwen-image-2.1",
     "license": "Open-Source",
-    "contentHash": "961dcb33e9e63e8f0496ffe7f031bc2a04df3ac5b6719b9cd6e3dcd0d6ef3b14",
-    "lastHarvestedAt": "2026-12-05T11:00:37.873Z",
+    "contentHash": "f503ee3a12cfc3fcd7311c620c73405125be8b55e4c56e5b88c266bfacfdba8f",
+    "lastHarvestedAt": "2026-12-10T02:59:00.252Z",
     "learningId": "learn-huggingface-comfy-org-qwen-image-2-1"
   },
   "hf-akhilaaa3-jev-omni": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "0bc28a4a",
+    "sourceVersion": "cb4c6cc6",
     "license": "Apache-2.0",
-    "contentHash": "89cd29bd14d1495f1ba451be37ae957e5c534e28a72d5c03f619a21a370e7651",
-    "lastHarvestedAt": "2026-12-09T02:22:52.976Z",
+    "contentHash": "13f9c23b6a6244a5939062967e9309806600c96761564449a9c4817d8b9c9cb7",
+    "lastHarvestedAt": "2026-12-10T02:59:16.561Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "942471c1",
+    "sourceVersion": "bda4835b",
     "license": "NOASSERTION",
-    "contentHash": "9e0aba0cfc02ad880c4c441afb136d0ec2a48f016c78c9804f360c632aee0a67",
-    "lastHarvestedAt": "2026-12-08T20:13:01.939Z",
+    "contentHash": "2d3106ae920581173e945f1f3bf655912e22fa8087ec48be0c96ec07e497c67b",
+    "lastHarvestedAt": "2026-12-10T02:59:02.926Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {

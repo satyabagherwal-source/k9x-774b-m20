@@ -17737,3 +17737,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-12-10T02:46:22.874Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `383cb885` | Multi-dimensional audit evidence | 2026-12-10T02:46:31.913Z |
 | `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `9f1b87b8` | Multi-dimensional audit evidence | 2026-12-10T02:46:37.236Z |
+| `learn-huggingface-comfy-org-qwen-image-2-1` | `https://huggingface.co/Comfy-Org/Qwen-Image-2.1` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-10T02:59:00.252Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `bda4835b` | Multi-dimensional audit evidence | 2026-12-10T02:59:02.926Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `cb4c6cc6` | Multi-dimensional audit evidence | 2026-12-10T02:59:16.561Z |

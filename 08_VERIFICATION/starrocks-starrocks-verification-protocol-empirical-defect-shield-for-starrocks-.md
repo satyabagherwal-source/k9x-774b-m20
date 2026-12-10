@@ -4,22 +4,22 @@
 {
   "source_repository": "StarRocks/starrocks",
   "source_url": "https://github.com/StarRocks/starrocks",
-  "source_version": "0bc28a4a",
+  "source_version": "cb4c6cc6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T02:22:53.366Z",
+  "timestamp": "2026-12-10T02:59:16.876Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-starrocks-starrocks",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `0bc28a4a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T02:22:53.366Z`  
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `cb4c6cc6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T02:59:16.876Z`  
 > **Learning ID**: `learn-github-starrocks-starrocks`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `StarRocks/starrocks` (Commit: `0bc28a4a`)
+- **Target Repository**: `StarRocks/starrocks` (Commit: `cb4c6cc6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T02:22:51.316Z  
+> **Harvest Timestamp**: 2026-12-10T02:59:15.020Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12334 stars
+- **Stars / Engagement**: 12336 stars
 
 ---
 
@@ -1825,716 +1825,612 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d1dac8f5` (2026-12-08)
-**Commit Message**: [BugFix] Fail ParallelTaskRunner::join() when a pool shutdown drops queued tasks (#86034)
+### Incident Patch 1: `b0a2175f` (2026-12-09)
+**Commit Message**: [BugFix] Make ThreadPoolToken::wait() report tasks dropped by a shutdown (#86326)
 
 Signed-off-by: Yixin Luo <[REDACTED_EMAIL]>
 Co-authored-by: code-factory <[REDACTED_EMAIL]>
 
-**File**: `be/src/common/thread/threadpool.cpp` (modified, +13/-0)
+**File**: `be/src/common/thread/threadpool.cpp` (modified, +30/-19)
 ```diff
-@@ -208,6 +208,7 @@ void ThreadPoolToken::shutdown() {
-         to_release.emplace();
-         *to_release = std::move(_entries);
-         _pool->_total_queued_tasks -= to_release->size();
-+        _num_dropped_tasks += to_release->size();
+@@ -103,6 +103,16 @@ void log_task_exception(const std::string& pool_name, const char* kind, const ch
+     } catch (...) {
      }
- 
-     switch (state()) {
-@@ -255,6 +256,17 @@ void ThreadPoolToken::wait() {
-     _not_running_cond.wait(l, [&]() { return !is_active(); });
  }
- 
-+Status ThreadPoolToken::wait_and_check_dropped() {
-+    std::unique_lock l(_pool->_lock);
-+    _pool->check_not_pool_thread_unlocked();
-+    _not_running_cond.wait(l, [&]() { return !is_active(); });
-+    if (_num_dropped_tasks > 0) {
-+        return Status::Aborted(Substitute("$0 queued tasks were dropped by a thread pool shutdown without running",
-+                                          _num_dropped_tasks));
++
++// What a finished wait reports when a shutdown discarded 'num_dropped_tasks' queued tasks. Built after the pool lock
++// is released, since a non-OK status allocates.
++Status dropped_tasks_status(int64_t num_dropped_tasks) {
++    if (num_dropped_tasks > 0) {
++        return Status::Aborted(strings::Substitute(
++                "$0 queued tasks were dropped by a thread pool shutdown without running", num_dropped_tasks));
 +    }
 +    return Status::OK();
 +}
-+
- bool ThreadPoolToken::wait_for(const MonoDelta& delta) {
-     std::unique_lock l(_pool->_lock);
-     _pool->check_not_pool_thread_unlocked();
-@@ -424,6 +436,7 @@ void ThreadPool::shutdown() {
-     size_t queues_released = 0;
-     for (auto* t : _tokens) {
-         if (!t->_entries.empty()) {
-+            t->_num_dropped_tasks += t->_entries.size();
-             to_release[queues_released++] = std::move(t->_entries);
-         }
-         switch (t->state()) {
+ } // namespace
+ 
+ using std::string;
+@@ -250,28 +260,29 @@ void ThreadPoolToken::shutdown() {
+     }
+ }
+ 
+-void ThreadPoolToken::wait() {
+-    std::unique_lock l(_pool->_lock);
+-    _pool->check_not_pool_thread_unlocked();
+-    _not_running_cond.wait(l, [&]() { return !is_active(); });
+-}
+-
+-Status ThreadPoolToken::wait_and_check_dropped() {
+-    std::unique_lock l(_pool->_lock);
+-    _pool->check_not_pool_thread_unlocked();
+-    _not_running_cond.wait(l, [&]() { return !is_active(); });
+-    if (_num_dropped_tasks > 0) {
+-        return Status::Aborted(Substitute("$0 queued tasks were dropped by a thread pool shutdown without running",
+-                                          _num_dropped_tasks));
++Status ThreadPoolToken::wait() {
++    int64_t num_dropped_tasks = 0;
++    {
++        std::unique_lock l(_pool->_lock);
++        _pool->check_not_pool_thread_unlocked();
++        _not_running_cond.wait(l, [&]() { return !is_active(); });
++        num_dropped_tasks = _num_dropped_tasks;
+     }
+-    return Status::OK();
++    return dropped_tasks_status(num_dropped_tasks);
+ }
+ 
+-bool ThreadPoolToken::wait_for(const MonoDelta& delta) {
+-    std::unique_lock l(_pool->_lock);
+-    _pool->check_not_pool_thread_unlocked();
+-    return _not_running_cond.wait_for(l, std::chrono::nanoseconds(delta.ToNanoseconds()),
+-                                      [&]() { return !is_active(); });
++ThreadPoolToken::WaitResult ThreadPoolToken::wait_for(const MonoDelta& delta) {
++    int64_t num_dropped_tasks = 0;
++    {
++        std::unique_lock l(_pool->_lock);
++        _pool->check_not_pool_thread_unlocked();
++        if (!_not_running_cond.wait_for(l, std::chrono::nanoseconds(delta.ToNanoseconds()),
++                                        [&]() { return !is_active(); })) {
++            return WaitResult{false, Status::OK()};
++        }
++        num_dropped_tasks = _num_dropped_tasks;
++    }
++    return WaitResult{true, dropped_tasks_status(num_dropped_tasks)};
+ }
+ 
+ void ThreadPoolToken::transition(State new_state) {
 ```
 
-**File**: `be/src/common/thread/threadpool.h` (modified, +11/-0)
+**File**: `be/src/common/thread/threadpool.h` (modified, +19/-14)
 ```diff
-@@ -483,8 +483,15 @@ class ThreadPoolToken {
+@@ -482,21 +482,26 @@ class ThreadPoolToken {
+     // on their completion before returning.
      void shutdown();
  
-     // Waits until all the tasks submitted via this token are completed.
-+    //
-+    // Also returns once the pool or this token is shut down, and a shutdown discards the queued tasks without
-+    // running them. A caller that uses the results of its tasks should call wait_and_check_dropped() instead.
-     void wait();
- 
-+    // Like wait(), but returns Aborted if a shutdown of the pool or of this token discarded any task queued
-+    // on this token without running it.
-+    Status wait_and_check_dropped();
-+
-     // Waits for all submissions using this token are complete, or until 'delta'
-     // time elapses.
+-    // Waits until all the tasks submitted via this token are completed.
++    // Blocks until the token is idle: no task submitted through it is queued or running. That always happens, so
++    // the wait itself cannot fail.
      //
-@@ -564,6 +571,10 @@ class ThreadPoolToken {
-     // token.
+-    // Also returns once the pool or this token is shut down, and a shutdown discards the queued tasks without
+-    // running them. A caller that uses the results of its tasks should call wait_and_check_dropped() instead.
+-    void wait();
+-
+-    // Like wait(), but returns Aborted if a shutdown of the pool or of this token discarded any task queued
+-    // on this token without running it.
+-    Status wait_and_check_dropped();
++    // The status says whether every task submitted through the token ran: Aborted if a shutdown of the pool or of
++    // this token discarded queued tasks without running them, OK otherwise. That is a fact about the token's past,
++    // so every later call returns it too. A caller that only needs the tasks to be gone, such as a destructor, may
++    // ignore it. A non-OK status allocates, which only happens after such a shutdown.
++    Status wait();
++
++    // What wait_for() found.
++    struct [[nodiscard]] WaitResult {
++        // Whether the token became idle before the time ran out.
++        bool idle = false;
++        // What wait() would return. Always OK while the token is not idle: until then a task may still be running,
++        // and it may use what a caller would release on an error.
++        Status status;
++    };
+ 
+-    // Waits for all submissions using this token are complete, or until 'delta'
+-    // time elapses.
+-    //
+-    // Returns true if all submissions are complete, false otherwise.
+-    [[nodiscard]] bool wait_for(const MonoDelta& delta);
++    // Like wait(), but gives up once 'delta' time elapses.
++    WaitResult wait_for(const MonoDelta& delta);
+ 
+ private:
+     // All possible token states. Legal state transitions:
+@@ -572,7 +577,7 @@ class ThreadPoolToken {
      int _active_threads{0};
  
-+    // Number of queued tasks that a shutdown of the pool or of this token discarded without running them.
-+    // Updated in the same critical section that quiesces the token, so it is final when wait() returns.
-+    int64_t _num_dropped_tasks{0};
-+
+     // Number of queued tasks that a shutdown of the pool or of this token discarded without running them.
+-    // Updated in the same critical section that quiesces the token, so it is final when wait() returns.
++    // Updated in the same critical section that quiesces the token, so it is final when a wait ends.
+     int64_t _num_dropped_tasks{0};
+ 
      // Whether ThreadPool::new_token() added this token to its pool's set. Set under the pool lock before the token is
-     // handed out; a token that failed to register is destroyed without being removed from the set.
-     bool _registered{false};
 ```
 
-**File**: `be/src/storage/lake/lake_persistent_index.cpp` (modified, +6/-5)
+**File**: `be/src/connector/common/spill_partition_chunk_writer.cpp` (modified, +19/-5)
 ```diff
-@@ -2225,12 +2225,13 @@ Status LakePersistentIndex::parallel_upsert(ThreadPoolToken* token, uint32_t rss
-     // avoid.
-     std::vector<std::unique_ptr<ParallelPublishSlot>> slots;
+@@ -176,7 +176,10 @@ Status SpillPartitionChunkWriter::flush() {
+ }
  
--    // Every exit from this function has to join first. The deferred lookups hold pointers into
--    // `slots` and `context`, and those are destroyed BEFORE `runner` on scope exit -- reverse
--    // declaration order -- so the runner destructor's own join would come too late. `context` needs
-+    // Every exit from this function has to wait for the tasks first. The deferred lookups hold pointers
-+    // into `slots` and `context`, and those are destroyed BEFORE `runner` on scope exit -- reverse
-+    // declaration order -- so the runner destructor's own wait would come too late. `context` needs
-     // `runner` to exist before it, so the cycle is broken here instead: declared last, this runs
--    // first. Covers the RETURN_IF_ERROR paths inside the loop below.
--    DeferOp join_before_unwind([&] { (void)runner.join(); });
-+    // first. Covers the RETURN_IF_ERROR paths inside the loop below. wait(), not join(): this may run
-+    // while unwinding, where building join()'s status could throw.
-+    DeferOp wait_before_unwind([&] { runner.wait(); });
+ Status SpillPartitionChunkWriter::wait_flush() {
+-    _chunk_spill_token->wait();
++    // A spill that a shutdown dropped lost its chunks. Report it through the error handler, like the merge does, so
++    // that the sink fails while finish() still runs and closes the output stream: returning the error here would
++    // skip finish() and leave the driver waiting on a stream nobody closes.
++    _handle_err(_chunk_spill_token->wait());
+     return Status::OK();
+ }
  
-     // Each chunk's absolute physical rowid is current.physical_rowid_offset + i_in_chunk (see
-     // SegmentPKChunkRef).
+@@ -207,14 +210,25 @@ Status SpillPartitionChunkWriter::finish() {
+ const int64_t SpillPartitionChunkWriter::kWaitMilliseconds = 10;
+ 
+ bool SpillPartitionChunkWriter::is_finished() {
+-    bool finished = _chunk_spill_token->wait_for(MonoDelta::FromMilliseconds(kWaitMilliseconds)) &&
+-                    _block_merge_token->wait_for(MonoDelta::FromMilliseconds(kWaitMilliseconds));
+-    return finished;
++    auto spilled = _chunk_spill_token->wait_for(MonoDelta::FromMilliseconds(kWaitMilliseconds));
++    if (!spilled.idle) {
++        return false;
++    }
++    auto merged = _block_merge_token->wait_for(MonoDelta::FromMilliseconds(kWaitMilliseconds));
++    if (!merged.idle) {
++        return false;
++    }
++    // Both tokens are idle. Spill or merge tasks that a shutdown dropped lost their data; report it like the other
++    // asynchronous failures.
++    _handle_err(spilled.status);
++    _handle_err(merged.status);
++    return true;
+ }
+ 
+ Status SpillPartitionChunkWriter::merge_blocks() {
+     SCOPED_TIMER(_sink_profile ? _sink_profile->merge_blocks_timer : nullptr);
+-    _chunk_spill_token->wait();
++    // Merging without the spill tasks a shutdown dropped would lose their chunks.
++    RETURN_IF_ERROR(_chunk_spill_token->wait());
+     auto write_func = [this](Chunk* chunk) { return _flush_chunk(chunk, false); };
+     auto flush_func = [this]() {
+         // Commit file after each merge function to ensure the data written to one file is ordered,
 ```
 
-**File**: `be/src/storage/lake/parallel_task_runner.cpp` (modified, +17/-4)
+**File**: `be/src/data_sink/tablet/olap_table_sink.cpp` (modified, +2/-1)
 ```diff
-@@ -28,8 +28,9 @@ ParallelTaskRunner::ParallelTaskRunner(ThreadPoolToken* token)
-           _remote_read(ScopedRemoteReadContext::or_current(RemoteReadContext{})) {}
- 
- ParallelTaskRunner::~ParallelTaskRunner() {
--    // A task still in flight would write into _mutex / _status as they are destroyed.
--    (void)join();
-+    // A task still in flight would write into _mutex / _status as they are destroyed. wait() rather than
-+    // join(): join() allocates the status it reports, and a destructor must not throw.
-+    wait();
- }
- 
- void ParallelTaskRunner::run(std::function<Status()> task) {
-@@ -56,13 +57,25 @@ void ParallelTaskRunner::run(std::function<Status()> task) {
+@@ -875,7 +875,8 @@ Status OlapTableSink::_send_chunk(RuntimeState* state, Chunk* chunk, bool nonblo
+                         _has_automatic_partition = true;
+                         return Status::EAgain("");
+                     } else {
+-                        _automatic_partition_token->wait();
++                        // A shutdown that dropped the task leaves _automatic_partition_status untouched.
++                        RETURN_IF_ERROR(_automatic_partition_token->wait());
+                         RETURN_IF_ERROR(this->_automatic_partition_status);
+                         // after the partition is created, go through the data again
+                         RETURN_IF_ERROR(_vectorized_partition->find_tablets(chunk, &_partitions, &_record_hashes,
+```
+
+**File**: `be/src/storage/lake/lake_persistent_index_parallel_compact_mgr.cpp` (modified, +8/-2)
+```diff
+@@ -328,10 +328,15 @@ StatusOr<bool> AsyncCompactCB::wait_for(int timeout_ms) {
+         return true;
      }
- }
- 
--Status ParallelTaskRunner::join() {
-+void ParallelTaskRunner::wait() {
-     if (_token != nullptr) {
--        // Cheap on an already-idle token, so no need to track whether we have joined before; that also
-+        // Cheap on an already-idle token, so no need to track whether we have waited before; that also
-         // keeps a runner reusable across two phases sharing one token.
-         _token->wait();
-     }
-+}
-+
-+Status ParallelTaskRunner::join() {
+     bool succ = true;
++    // Aborted when a shutdown dropped tasks. The status their cancellation sets and the counts below already catch
++    // those tasks with more precise messages, so this only takes effect if they do not.
 +    Status dropped;
-+    if (_token != nullptr) {
-+        // A plain wait() also returns once a shutdown has dropped queued tasks without running them.
-+        // Returning OK then would hand the caller results that were never computed: a null sstable that
-+        // LakePersistentIndex::init dereferences, or a PK index rebuilt without the rows of the dropped
-+        // segment scans, which then lets a publish commit duplicate keys.
-+        dropped = _token->wait_and_check_dropped();
-+    }
-     std::lock_guard<std::mutex> l(_mutex);
-+    _status.update(dropped);
-     return _status;
- }
- 
+     if (timeout_ms < 0) {
+-        _thread_pool_token->wait();
++        dropped = _thread_pool_token->wait();
+     } else {
+-        succ = _thread_pool_token->wait_for(MonoDelta::FromMilliseconds(timeout_ms));
++        auto waited = _thread_pool_token->wait_for(MonoDelta::FromMilliseconds(timeout_ms));
++        succ = waited.idle;
++        dropped = std::move(waited.status);
+     }
+     if (succ) {
+         ADOPT_TRACE(_trace_guard.get());
+@@ -351,6 +356,7 @@ StatusOr<bool> AsyncCompactCB::wait_for(int timeout_ms) {
+                                             "down",
+                                             _num_submitted - _num_done, _num_submitted)));
+             }
++            _status.update(dropped);
+             status = _status;
+         }
+         RETURN_IF_ERROR(status);
 ```
 
-**File**: `be/src/storage/lake/parallel_task_runner.h` (modified, +15/-3)
+**File**: `be/src/storage/lake/lake_replication_txn_manager.cpp` (modified, +4/-1)
 ```diff
-@@ -49,6 +49,11 @@ namespace starrocks::lake {
- // degrades when the work is too small to be worth a pool round-trip, so it is a first-class mode
- // rather than an error.
- //
-+// A task the token accepted but never ran fails join(). ThreadPool::shutdown() and
-+// ThreadPoolToken::shutdown() discard queued tasks without running them and still let the token's
-+// wait() return; the token counts those tasks, and join() waits with wait_and_check_dropped(), the
-+// same check the hand-written waits on branch-4.1 use.
-+//
- // A task that fails does not cancel the tasks after it: several callers depend on side effects --
- // releasing per-segment state, accumulating IO stats -- that must still happen on a publish that is
- // going to fail. The first error is kept and returned from join().
-@@ -57,13 +62,14 @@ namespace starrocks::lake {
- // join() or destroying the runner; otherwise a new task could be submitted after the wait returns.
- // When producers and their tasks share a pool, join from outside that pool after the producers
- // finish, so no worker waits for queued work in its own pool. The runner must outlive its tasks;
--// the destructor joins them to keep them from writing into a destroyed mutex.
-+// the destructor waits for them to keep them from writing into a destroyed mutex.
- class ParallelTaskRunner {
- public:
-     // `token` may be null (inline mode). When non-null it must outlive this runner.
-     explicit ParallelTaskRunner(ThreadPoolToken* token);
- 
--    // Joins any still-running task. Prefer calling join() explicitly so the error is observed.
-+    // Waits for any still-running task (wait(), not join()). Prefer calling join() explicitly so the
-+    // error is observed.
-     ~ParallelTaskRunner();
- 
-     ParallelTaskRunner(const ParallelTaskRunner&) = delete;
-@@ -73,9 +79,15 @@ class ParallelTaskRunner {
-     // until join() returns.
-     void run(std::function<Status()> task);
- 
--    // Wait for every task submitted so far and return the first error, or OK. Idempotent.
-+    // Wait for every task submitted so far and return the first error, or OK. Idempotent. Returns
-+    // Aborted when a shutdown of the pool or the token dropped a queued task without running it.
-     Status join();
- 
-+    // Wait for every task submitted so far, and nothing else: it builds no status, so it does not
-+    // allocate. For cleanup that only needs the tasks gone before their captured state is destroyed
-+    // (the destructor, scope guards that run while unwinding); callers that use the results call join().
-+    void wait();
-+
- private:
-     void record(const Status& st);
- 
+@@ -848,8 +848,11 @@ Status LakeReplicationTxnManager::execute_file_copy_tasks(std::vector<Replicatio
+             submit_status = std::move(st);
+         }
+     }
+-    token->wait();
++    // A worker that a pool shutdown dropped can leave tasks that no worker ran, and their results still hold the
++    // OK they start with. Fail rather than count those files as copied.
++    Status dropped = token->wait();
+     RETURN_IF_ERROR(submit_status);
++    RETURN_IF_ERROR(dropped);
+     for (const auto& result : task_results) {
+         RETURN_IF_ERROR(result);
+     }
 ```
 
-**File**: `be/src/storage/lake/primary_key_manager.cpp` (modified, +5/-4)
+**File**: `be/src/storage/lake/load_spill_pipeline_merge_context.cpp` (modified, +3/-1)
 ```diff
-@@ -1665,10 +1665,11 @@ Status PrimaryKeyManager::_do_update_with_condition(const RowsetUpdateStateParam
-         // One slot per upserted chunk; each owns the compacted key bytes its deferred lookup reads,
-         // so they all have to stay alive until the join below.
-         std::vector<std::unique_ptr<ParallelPublishSlot>> slots;
--        // Join before unwinding: the deferred lookups point into `slots` and `upsert_ctx`, which are
--        // destroyed before `upsert_runner` on scope exit, so its own destructor would join too late.
--        // Declared last so it runs first. Covers the RETURN_IF_ERROR inside the loop.
--        DeferOp join_before_unwind([&] { (void)upsert_runner.join(); });
-+        // Wait before unwinding: the deferred lookups point into `slots` and `upsert_ctx`, which are
-+        // destroyed before `upsert_runner` on scope exit, so its own destructor would wait too late.
-+        // Declared last so it runs first. Covers the RETURN_IF_ERROR inside the loop. wait(), not
-+        // join(): this may run while unwinding, where building join()'s status could throw.
-+        DeferOp wait_before_unwind([&] { upsert_runner.wait(); });
-         for (const auto& result : chunk_results) {
-             // pk_column is guaranteed non-null when the compare task returned OK; if any task
-             // had failed we would have bailed at the RETURN_IF_ERROR(status) above the barrier.
+@@ -68,7 +68,9 @@ Status LoadSpillPipelineMergeContext::merge_task_results() {
+     // all tasks complete, so no new tasks should be added anyway.
+     std::lock_guard<std::mutex> lg(_merge_tasks_mutex);
+     if (_token != nullptr) {
+-        _token->wait();
++        // A merge task that a pool shutdown dropped never produced its segments; merging the others would lose
++        // its rows.
++        RETURN_IF_ERROR(_token->wait());
+     }
+ 
+     // Consolidate in flush (slot) order. Tasks are registered via add_merge_task() from concurrent eager
 ```
 
-**File**: `be/test/common/thread/threadpool_test.cpp` (modified, +64/-0)
+**File**: `be/src/storage/lake/parallel_task_runner.cpp` (modified, +17/-6)
 ```diff
-@@ -1004,6 +1004,70 @@ TEST_F(ThreadPoolTest, ThreadPoolShutdownWithTaskAbandoned) {
-     EXPECT_EQ(cancel_count + run_count, task_num * 2);
- }
+@@ -15,6 +15,7 @@
+ #include "storage/lake/parallel_task_runner.h"
  
-+// ThreadPool::shutdown() discards the tasks still queued on a token and then lets the token's wait() return as
-+// usual, which callers took to mean every task ran (#84549). wait_and_check_dropped() must report the dropped ones.
-+TEST_F(ThreadPoolTest, TokenWaitAndCheckDroppedAfterPoolShutdown) {
-+    ASSERT_TRUE(rebuild_pool_with_min_max(1, 1).ok());
-+    auto token = _pool->new_token(ThreadPool::ExecutionMode::CONCURRENT);
-+    CountDownLatch started(1), release(1);
-+    std::atomic<int> ran{0};
-+    // Holds the only worker, so the tasks below stay queued.
-+    ASSERT_TRUE(token->submit_func([&] {
-+                         started.count_down();
-+                         release.wait();
-+                         ++ran;
-+                     }).ok());
-+    started.wait();
-+    for (int i = 0; i < 4; ++i) {
-+        ASSERT_TRUE(token->submit_func([&] { ++ran; }).ok());
-+    }
-+
-+    // shutdown() waits for the running task, so it has to run on another thread.
-+    std::thread stop_async([&] { _pool->shutdown(); });
-+    // The pool status changes in the same critical section that discards the queued tasks.
-+    Awaitility().timeout(10 * 1000 * 1000).until([&] { return !_pool->is_pool_status_ok(); });
-+    release.count_down();
-+    stop_async.join();
-+
-+    auto st = token->wait_and_check_dropped();
-+    ASSERT_TRUE(st.is_aborted()) << st;
-+    ASSERT_NE(std::string::npos, st.to_string().find("4 queued tasks were dropped")) << st;
-+    ASSERT_EQ(1, ran.load());
-+}
-+
-+TEST_F(ThreadPoolTest, TokenWaitAndCheckDroppedAfterTokenShutdown) {
-+    ASSERT_TRUE(rebuild_pool_with_min_max(1, 1).ok());
-+    auto token = _pool->new_token(ThreadPool::ExecutionMode::CONCURRENT);
-+    std::atomic<int> ran{0};
-+    for (int i = 0; i < 3; ++i) {
-+        ASSERT_TRUE(token->submit_func([&] { ++ran; }).ok());
-+    }
-+    // Nothing dropped: same as wait().
-+    ASSERT_TRUE(token->wait_and_check_dropped().ok());
-+    ASSERT_EQ(3, ran.load());
-+
-+    CountDownLatch started(1), release(1);
-+    ASSERT_TRUE(token->submit_func([&] {
-+                         started.count_down();
-+                         release.wait();
-+                         ++ran;
-+                     }).ok());
-+    started.wait();
-+    ASSERT_TRUE(token->submit_func([&] { ++ran; }).ok());
-+    ASSERT_EQ(1, _pool->num_queued_tasks());
-+    // ThreadPoolToken::shutdown() also waits for the running task. It takes the queued task off the pool's count
-+    // in the same critical section that discards it.
-+    std::thread stop_async([&] { token->shutdown(); });
-+    Awaitility().timeout(10 * 1000 * 1000).until([&] { return _pool->num_queued_tasks() == 0; });
-+    release.count_down();
-+    stop_async.join();
-+
-+    auto st = token->wait_and_check_dropped();
-+    ASSERT_TRUE(st.is_aborted()) << st;
-+    ASSERT_NE(std::string::npos, st.to_string().find("1 queued tasks were dropped")) << st;
-+    ASSERT_EQ(4, ran.load());
-+}
-+
- /*
- TEST_F(ThreadPoolTest, TestLIFOThreadWakeUps) {
-     const int kNumThreads = 10;
-```
-
-**File**: `be/test/storage/lake/parallel_task_runner_test.cpp` (modified, +144/-0)
-```diff
-@@ -17,11 +17,16 @@
- #include <gtest/gtest.h>
- 
- #include <atomic>
-+#include <chrono>
  #include <memory>
 +#include <new>
- #include <string>
-+#include <thread>
+ #include <utility>
  
  #include "base/debug/trace.h"
- #include "base/testutil/assert.h"
-+#include "base/testutil/sync_point.h"
-+#include "base/utility/defer_op.h"
- #include "common/thread/threadpool.h"
- #include "fs/remote_read_context.h"
+@@ -29,7 +30,8 @@ ParallelTaskRunner::ParallelTaskRunner(ThreadPoolToken* token)
  
-@@ -234,6 +239,145 @@ TEST(ParallelTaskRunnerTest, async_tasks_read_under_the_callers_remote_read_cont
-     ASSERT_EQ(8, unattributed.load());
+ ParallelTaskRunner::~ParallelTaskRunner() {
+     // A task still in flight would write into _mutex / _status as they are destroyed. wait() rather than
+-    // join(): join() allocates the status it reports, and a destructor must not throw.
++    // join(): join() copies the status it reports, which allocates when it is an error, and a destructor must
++    // not throw; wait() does not throw.
+     wait();
  }
  
-+// ThreadPool::shutdown() discards the tasks still queued on a token without running them, and the
-+// token's wait() then returns as usual. This is what a CN does on graceful exit while publishes are
-+// still loading PK indexes (#84549). join() must fail instead of reporting OK for work that never ran.
-+TEST(ParallelTaskRunnerTest, join_fails_when_pool_shutdown_drops_queued_tasks) {
-+    auto pool = make_pool(1);
-+    auto token = pool->new_token(ThreadPool::ExecutionMode::CONCURRENT);
-+    std::atomic<bool> worker_busy{false};
-+    std::atomic<bool> release_worker{false};
-+    std::atomic<int> ran{0};
-+    ParallelTaskRunner runner(token.get());
-+    // Holds the only worker, so the tasks below stay queued.
-+    runner.run([&]() {
-+        worker_busy = true;
-+        while (!release_worker) {
-+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+@@ -60,19 +62,28 @@ void ParallelTaskRunner::run(std::function<Status()> task) {
+ void ParallelTaskRunner::wait() {
+     if (_token != nullptr) {
+         // Cheap on an already-idle token, so no need to track whether we have waited before; that also
+-        // keeps a runner reusable across two phases sharing one token.
+-        _token->wait();
++        // keeps a runner reusable across two phases sharing one token. The caller only needs the tasks gone,
++        // so the dropped-task error is join()'s to report.
++        //
++        // That error is built only after the wait has finished, and building it allocates. This runs in the
++        // destructor and in unwind guards, where a std::bad_alloc would terminate the process, so it is
++        // swallowed: the tasks are gone either way.
++        try {
++            (void)_token->wait();
++        } catch (const std::bad_alloc&) {
++            // Nothing to do: see above.
 +        }
-+        ran++;
-+        return Status::OK();
-+    });
-+    while (!worker_busy) {
-+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
-+    }
-+    for (int i = 0; i < 4; ++i) {
-+        runner.run([&ran]() {
-+            ran++;
-+            return Status::OK();
-+        });
-+    }
-+
-+    // shutdown() waits for the running task, so it has to run on another thread.
-+    std::thread shutdown_thread([&pool]() { pool->shutdown(); });
-+    // The pool status changes in the same critical section that discards the queued tasks.
-+    while (pool->is_pool_status_ok()) {
-+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
-+    }
-+    release_worker = true;
-+    shutdown_thread.join();
-+
-+    // wait() only waits; the dropped tasks are still reported by the next join().
-+    runner.wait();
-+    auto st = runner.join();
-+    ASSERT_TRUE(st.is_aborted()) << st;
-+    ASSERT_NE(std::string::npos, st.to_string().find("4 queued tasks were dropped")) << st;
-+    ASSERT_EQ(1, ran.load());
-+    // Still failing on a second join.
-+    ASSERT_TRUE(runner.join().is_aborted());
-+}
-+
-+// ThreadPool::shutdown() quiesces a token whose tasks are only queued at once, waking its waiters, and
-+// cancels those tasks only after the pool's workers -- here busy with another token's task -- have exited.
-+// The token counts the dropped tasks when it quiesces, so join() fails right away instead of reporting OK
-+// before the cancellations arrive.
-+TEST(ParallelTaskRunnerTest, join_fails_before_the_shutdown_cancels_the_dropped_tasks) {
-+    auto pool = make_pool(1);
-+    auto busy_token = pool->new_token(ThreadPool::ExecutionMode::CONCURRENT);
-+    auto token = pool->new_token(ThreadPool::ExecutionMode::CONCURRENT);
-+    std::atomic<bool> worker_busy{false};
-+    std::atomic<bool> release_worker{false};
-+    // Holds the only worker on another token, so this runner's tasks stay queued and its token has no
-+    // running task when the pool shuts down.
-+    ASSERT_OK(busy_token->submit_func([&]() {
-+        worker_busy = true;
-+        while (!release_worker) {
-+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
-+        }
-+    }));
-+    while (!worker_busy) {
-+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
-+    }
-+    std::atomic<int> ran{0};
-+    ParallelTaskRunner runner(token.get());
-+    for (int i = 0; i < 3; ++i) {
-+        runner.run([&ran]() {
-+            ran++;
-+            return Status::OK();
-+        });
-+    }
-+
-+    std::thread shutdown_thread([&pool]() { pool->shutdown(); });
-+    while (pool->is_pool_status_ok()) {
-+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
-+    }
-+    // The token is quiesced now, while the shutdown still waits for the busy worker and has not cancelled
-+    // anything yet.
-+    auto st = runner.join();
-+    release_worker = true;
-+    shutdown_thread.join();
-+
-+    ASSERT_TRUE(st.is_aborted()) << st;
-+    ASSERT_NE(std::string::npos, st.to_string().find("3 queued tasks were dropped")) << st;
-+    ASSERT_EQ(0, ran.load());
-+}
-+
-+// After shutdown the token refuses new tasks, and run() executes them inline. They did run, so they
-+// must not count as dropped.
-+TEST(ParallelTaskRunnerTest, task_refused_after_pool_shutdown_runs_inline) {
-+    auto pool = make_pool(1);
-+    auto token = pool->new_token(ThreadPool::ExecutionMode::CONCURRENT);
-+    pool->shutdown();
-+    std::atomic<int> ran{0};
-+    ParallelTaskRunner runner(token.get());
-+    for (int i = 0; i < 3; ++i) {
-+        runner.run([&ran]() {
-+            ran++;
-+  
+     }
+ }
+ 
+ Status ParallelTaskRunner::join() {
+     Status dropped;
+     if (_token != nullptr) {
+-        // A plain wait() also returns once a shutdown has dropped queued tasks without running them.
+-        // Returning OK then would hand the caller results that were never computed: a null sstable that
++        // The wait also ends once a shutdown has dropped queued tasks without running them. Returning OK
++        // then would hand the caller results that were never computed: a null sstable that
+         // LakePersistentIndex::init dereferences, or a PK index rebuilt without the rows of the dropped
+         // segment scans, which then lets a publish commit duplicate keys.
+-        dropped = _token->wait_and_check_dropped();
++        dropped = _token->wait();
+     }
+     std::lock_guard<std::mutex> l(_mutex);
+     _status.update(dropped);
 ```
 
 ---
 
-### Incident Patch 2: `0bc28a4a` (2026-12-09)
-**Commit Message**: [UT] Fix flaky DnsCacheTest refresh cases racing the async write time (#86200)
+### Incident Patch 2: `ffe184d1` (2026-12-09)
+**Commit Message**: [BugFix] Fail the storage volume access check when the temp file cannot be deleted (#85102)
 
-Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
+Signed-off-by: Yongbing Wang <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/common/util/DnsCacheTest.java` (modified, +25/-3)
+**File**: `docs/en/faq/shared_data_faq.md` (modified, +1/-1)
 ```diff
-@@ -41,6 +41,7 @@ public class DnsCacheTest {
+@@ -15,7 +15,7 @@ Check the BE log (`be.INFO`) to identify the exact cause. Common causes include:
  
-     private final AtomicLong nanos = new AtomicLong();
-     private final AtomicInteger resolveCount = new AtomicInteger();
-+    private final AtomicInteger runningTasks = new AtomicInteger();
-     private final AtomicReference<DnsCache.Resolver> dns = new AtomicReference<>();
-     private int savedTtl;
+ - Misconfigured object storage settings (for example, `aws_s3_path`, `endpoint`, `authentication`).
+ - Object storage service instability or exceptions.
+-- For `CREATE STORAGE VOLUME` or `ALTER STORAGE VOLUME`, StarRocks validates storage accessibility in shared-data mode when the FE configuration `enable_storage_volume_access_check` is enabled (enabled by default). If this check is disabled, validation is skipped. If validation fails, fix credentials, endpoint, or network access first, and then retry.
++- For `CREATE STORAGE VOLUME` or `ALTER STORAGE VOLUME`, StarRocks validates storage accessibility in shared-data mode when the FE configuration `enable_storage_volume_access_check` is enabled (enabled by default). If this check is disabled, validation is skipped. The check writes a temporary file to each location and then deletes it, so the credential needs permission to delete objects as well as to write them. If validation fails, fix credentials, endpoint, or network access first, and then retry.
  
-@@ -59,19 +60,40 @@ private void useCache(Executor resolveExecutor) {
-         DnsCache.useResolver(hostname -> {
-             resolveCount.incrementAndGet();
-             return dns.get().resolve(hostname);
--        }, nanos::get, resolveExecutor);
-+        }, nanos::get, task -> {
-+            runningTasks.incrementAndGet();
-+            try {
-+                resolveExecutor.execute(() -> {
-+                    try {
-+                        task.run();
-+                    } finally {
-+                        runningTasks.decrementAndGet();
-+                    }
-+                });
-+            } catch (RuntimeException e) {
-+                runningTasks.decrementAndGet();
-+                throw e;
-+            }
-+        });
-     }
+ Other errors:
  
-     private void passTtl() {
-         nanos.addAndGet(TimeUnit.SECONDS.toNanos(Config.dns_cache_ttl_seconds + 1));
-     }
+```
+
+**File**: `docs/en/sql-reference/sql-statements/cluster-management/storage_volume/ALTER_STORAGE_VOLUME.md` (modified, +1/-1)
+```diff
+@@ -13,7 +13,7 @@ ALTER STORAGE VOLUME alters the credential properties, comment, or status (`enab
+ > - Only users with the ALTER privilege on a specific storage volume can perform this operation.
+ > - The `TYPE` and `LOCATIONS` of an existing storage volume, and the properties `aws.s3.enable_partitioned_prefix` and `aws.s3.num_partitioned_prefix`, cannot be altered. StarRocks does not block changes to other properties such as the endpoint or region, and the new values apply to all existing databases and tables that use the storage volume. Alter these properties only to access the same storage, for example, to rotate credentials. If the new values point to different storage, the data of the existing databases and tables becomes inaccessible.
+ > - When `enabled` is `false`, the corresponding storage volume cannot be referenced.
+-> - In shared-data mode, StarRocks performs a storage accessibility check during `ALTER STORAGE VOLUME` only when the `enable_storage_volume_access_check` configuration is enabled (enabled by default). If this check is enabled and the updated credentials or endpoint cannot access remote storage, the statement fails. You can turn off this check by disabling `enable_storage_volume_access_check`.
++> - In shared-data mode, StarRocks performs a storage accessibility check during `ALTER STORAGE VOLUME` only when the `enable_storage_volume_access_check` configuration is enabled (enabled by default). If this check is enabled and the updated credentials or endpoint cannot access remote storage, the statement fails. The check writes a temporary file to each location and then deletes it, so the statement also fails if the updated credentials can write objects but cannot delete them. You can turn off this check by disabling `enable_storage_volume_access_check`.
  
--    private static void waitUntilResolvedTo(String ip) throws InterruptedException {
-+    // Also waits for the tasks of the resolve executor to finish: Caffeine completes the lookup before it records
-+    // the write time of the entry, on the resolve thread, so a test that moves the ticker as soon as the IP shows up
-+    // may have the entry written at the new time and see no refresh.
-+    private void waitUntilResolvedTo(String ip) throws InterruptedException {
-         long deadline = System.currentTimeMillis() + 5000;
--        while (!ip.equals(DnsCache.tryLookup(HOST)) && System.currentTimeMillis() < deadline) {
-+        while (System.currentTimeMillis() < deadline) {
-+            if (ip.equals(DnsCache.tryLookup(HOST)) && runningTasks.get() == 0) {
-+                return;
-+            }
-             Thread.sleep(10);
-         }
-         Assertions.assertEquals(ip, DnsCache.tryLookup(HOST));
-+        Assertions.fail("resolve tasks still running");
-     }
+ ## Syntax
  
-     @Test
+```
+
+**File**: `docs/en/sql-reference/sql-statements/cluster-management/storage_volume/CREATE_STORAGE_VOLUME.md` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ A storage volume consists of the properties and credential information of the re
+ >
+ > Only users with the CREATE STORAGE VOLUME privilege on the SYSTEM level can perform this operation.
+ >
+-> In shared-data mode, StarRocks performs a storage accessibility check for each `LOCATION` during `CREATE STORAGE VOLUME` when the FE configuration item `enable_storage_volume_access_check` is enabled (enabled by default). If this check is enabled and credential, endpoint, or network access is invalid, the statement fails immediately. You can turn off this check by disabling `enable_storage_volume_access_check`.
++> In shared-data mode, StarRocks performs a storage accessibility check for each `LOCATION` during `CREATE STORAGE VOLUME` when the FE configuration item `enable_storage_volume_access_check` is enabled (enabled by default). If this check is enabled and credential, endpoint, or network access is invalid, the statement fails immediately. The check writes a temporary file to each `LOCATION` and then deletes it, so the statement also fails if the credential can write objects but cannot delete them. You can turn off this check by disabling `enable_storage_volume_access_check`.
+ 
+ ## Syntax
+ 
+```
+
+**File**: `docs/ja/faq/shared_data_faq.md` (modified, +1/-0)
+```diff
+@@ -15,6 +15,7 @@ BE ログ (`be.INFO`) を確認して、正確な原因を特定してくださ
+ 
+ - オブジェクトストレージ設定の誤設定（例：`aws_s3_path`、`endpoint`、`authentication`）。
+ - オブジェクトストレージサービスの不安定性や例外。
++- `CREATE STORAGE VOLUME` または `ALTER STORAGE VOLUME` では、FE 設定 `enable_storage_volume_access_check` が有効な場合（デフォルトで有効）、StarRocks は共有データモードでストレージのアクセス可能性を検証します。このチェックが無効な場合、検証はスキップされます。チェックでは各ストレージパスに一時ファイルを書き込んでから削除するため、認証情報にはオブジェクトの書き込み権限に加えて削除権限も必要です。検証に失敗した場合は、まず認証情報、エンドポイント、またはネットワークアクセスを修正してから再試行してください。
+ 
+ その他のエラー：
+ 
+```
+
+**File**: `docs/ja/sql-reference/sql-statements/cluster-management/storage_volume/ALTER_STORAGE_VOLUME.md` (modified, +1/-0)
+```diff
+@@ -15,6 +15,7 @@ products: [oss, enterprise, cloud, anywhere]
+ > - 特定のストレージボリュームに対して ALTER 権限を持つユーザーのみがこの操作を実行できます。
+ > - 既存のストレージボリュームの `TYPE` と `LOCATIONS`、およびプロパティ `aws.s3.enable_partitioned_prefix` と `aws.s3.num_partitioned_prefix` は変更できません。StarRocks はエンドポイントやリージョンなどその他のプロパティの変更をブロックせず、新しい値はそのストレージボリュームを使用する既存のすべてのデータベースとテーブルに適用されます。これらのプロパティは、同じストレージにアクセスする場合（例：クレデンシャルのローテーション）にのみ変更してください。新しい値が別のストレージを指す場合、既存のデータベースとテーブルのデータにアクセスできなくなります。
+ > - `enabled` が `false` の場合、対応するストレージボリュームは参照できません。
++> - 共有データモードでは、`enable_storage_volume_access_check` 設定が有効な場合（デフォルトで有効）にのみ、StarRocks は `ALTER STORAGE VOLUME` の実行時にストレージのアクセス可能性チェックを実行します。このチェックが有効で、更新後のクレデンシャルまたはエンドポイントでリモートストレージにアクセスできない場合、ステートメントは失敗します。チェックでは各ストレージパスに一時ファイルを書き込んでから削除するため、更新後のクレデンシャルでオブジェクトを書き込めても削除できない場合もステートメントは失敗します。`enable_storage_volume_access_check` を無効にすると、このチェックをオフにできます。
+ 
+ ## 構文
+ 
+```
+
+**File**: `docs/ja/sql-reference/sql-statements/cluster-management/storage_volume/CREATE_STORAGE_VOLUME.md` (modified, +2/-0)
+```diff
+@@ -15,6 +15,8 @@ products: [oss, enterprise, cloud, anywhere]
+ > **注意**
+ >
+ > SYSTEM レベルで CREATE STORAGE VOLUME 権限を持つユーザーのみがこの操作を実行できます。
++>
++> 共有データモードでは、FE 設定項目 `enable_storage_volume_access_check` が有効な場合（デフォルトで有効）、StarRocks は `CREATE STORAGE VOLUME` の実行時に各 `LOCATION` に対してストレージのアクセス可能性チェックを実行します。このチェックが有効で、認証情報、エンドポイント、またはネットワークアクセスが無効な場合、ステートメントは即座に失敗します。チェックでは各 `LOCATION` に一時ファイルを書き込んでから削除するため、認証情報でオブジェクトを書き込めても削除できない場合もステートメントは失敗します。`enable_storage_volume_access_check` を無効にすると、このチェックをオフにできます。
+ 
+ ## 構文
+ 
+```
+
+**File**: `docs/zh/faq/shared_data_faq.md` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ products: [oss, enterprise]
+ 
+ - 对象存储设置错误（例如，`aws_s3_path`、`endpoint`、`authentication`）。
+ - 对象存储服务不稳定或异常。
+-- 对于 `CREATE STORAGE VOLUME` 和 `ALTER STORAGE VOLUME`，shared_data 模式下默认会执行存储可访问性校验；该行为受 FE 配置项 `enable_storage_volume_access_check` 控制，可通过关闭该配置禁用校验。若校验失败，请先修复凭证、端点或网络连通性后再重试。
++- 对于 `CREATE STORAGE VOLUME` 和 `ALTER STORAGE VOLUME`，shared_data 模式下默认会执行存储可访问性校验；该行为受 FE 配置项 `enable_storage_volume_access_check` 控制，可通过关闭该配置禁用校验。校验会在每个存储路径下写入一个临时文件再将其删除，因此凭证需要同时具备写入和删除对象的权限。若校验失败，请先修复凭证、端点或网络连通性后再重试。
+ 
+ 其他错误：
+ 
+```
+
+**File**: `docs/zh/sql-reference/sql-statements/cluster-management/storage_volume/ALTER_STORAGE_VOLUME.md` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@ products: [oss, enterprise, cloud, anywhere]
+ > - 仅拥有特定存储卷 ALTER 权限的用户可以执行该操作。
+ > - 已有存储卷的 `TYPE`、`LOCATIONS` 以及属性 `aws.s3.enable_partitioned_prefix` 和 `aws.s3.num_partitioned_prefix` 无法更改。StarRocks 不会阻止更改 Endpoint、Region 等其他属性，新值会作用于所有使用该存储卷的已有数据库和表。仅应在访问同一存储时更改这些属性，例如轮换认证信息。如果新值指向其他存储，已有数据库和表的数据将无法访问。
+ > - `enabled` 为 `false` 的存储卷无法被引用。
+-> - 在 shared_data 模式下，执行 `ALTER STORAGE VOLUME` 时默认会进行存储可访问性校验；该行为受 FE 配置项 `enable_storage_volume_access_check` 控制，可通过关闭该配置禁用校验。如果更新后的凭证或端点无法访问远端存储，语句会失败。
++> - 在 shared_data 模式下，执行 `ALTER STORAGE VOLUME` 时默认会进行存储可访问性校验；该行为受 FE 配置项 `enable_storage_volume_access_check` 控制，可通过关闭该配置禁用校验。如果更新后的凭证或端点无法访问远端存储，语句会失败。校验会在每个存储路径下写入一个临时文件再将其删除，因此如果更新后的凭证可以写入对象但无法删除对象，语句同样会失败。
+ 
+ ## 语法
+ 
 ```
 
 ---
 
-### Incident Patch 3: `74a5d62c` (2026-12-09)
-**Commit Message**: [BugFix] Resolve a user variable in the LIMIT / OFFSET of a SHOW statement (#86035)
+### Incident Patch 3: `e7bee3a9` (2026-12-10)
+**Commit Message**: [BugFix] Do not mark the shared TRUE constant as estimated in list partition cardinality estimation (#86467)
 
-Co-authored-by: stdpain <[REDACTED_EMAIL]>
-Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: tqqq <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/ShowStmtAnalyzer.java` (modified, +27/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/statistics/StatisticsCalculator.java` (modified, +33/-17)
 ```diff
-@@ -84,9 +84,12 @@
- import com.starrocks.sql.ast.expression.Expr;
- import com.starrocks.sql.ast.expression.ExprCastFunction;
- import com.starrocks.sql.ast.expression.ExprToSql;
-+import com.starrocks.sql.ast.expression.IntLiteral;
- import com.starrocks.sql.ast.expression.LikePredicate;
-+import com.starrocks.sql.ast.expression.LimitElement;
- import com.starrocks.sql.ast.expression.SlotRef;
- import com.starrocks.sql.ast.expression.StringLiteral;
-+import com.starrocks.sql.ast.expression.UserVariableExpr;
- import com.starrocks.sql.ast.spm.ShowBaselinePlanStmt;
- import com.starrocks.sql.common.MetaUtils;
- import com.starrocks.type.DateType;
-@@ -113,11 +116,35 @@ static class ShowStmtAnalyzerVisitor implements AstVisitorExtendInterface<Void,
-         private static final Logger LOGGER = LoggerFactory.getLogger(ShowStmtAnalyzerVisitor.class);
+@@ -260,6 +260,13 @@ public void estimatorStats() {
  
-         public void analyze(ShowStmt statement, ConnectContext session) {
-+            analyzeShowLimit(statement, session);
-             analyzeShowPredicateClause(statement, session);
-             analyzeShowPredicate(statement);
-             visit(statement, session);
-         }
- 
-+        // The LIMIT / OFFSET of a SHOW is read through LimitElement.getLimit() / getOffset(). A user variable there
-+        // used to reach the executor unanalyzed and fail with a bare IllegalStateException ("Unknown error")
-+        // (RB-1074). Analyze it like SelectAnalyzer.analyzeLimit does, which fills in its value, and check that the
-+        // value is an integer; the parsed LimitElement is left as it is.
-+        private static void analyzeShowLimit(ShowStmt statement, ConnectContext session) {
-+            LimitElement limitElement = statement.getLimitElement();
-+            if (limitElement == null) {
-+                return;
-+            }
-+            analyzeLimitUserVariable(limitElement.getLimitExpr(), "LIMIT", session);
-+            analyzeLimitUserVariable(limitElement.getOffsetExpr(), "OFFSET", session);
-+        }
-+
-+        private static void analyzeLimitUserVariable(Expr expr, String clause, ConnectContext session) {
-+            if (!(expr instanceof UserVariableExpr)) {
-+                return;
-+            }
-+            ExpressionAnalyzer.analyzeExpressionIgnoreSlot(expr, session);
-+            if (!(((UserVariableExpr) expr).getValue() instanceof IntLiteral)) {
-+                throw new SemanticException("%s clause %s must be number", clause, ExprToSql.toMySql(expr));
-+            }
-+        }
-+
-         @Override
-         public Void visitShowTableStatement(ShowTableStmt node, ConnectContext context) {
-             String catalogName;
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/ast/ShowRoutineLoadStmt.java` (modified, +0/-1)
-```diff
-@@ -93,7 +93,6 @@ public class ShowRoutineLoadStmt extends ShowStmt {
-     private RoutineLoadFunctionalExprProvider functionalExprProvider;
-     private Expr whereClause;
-     private List<OrderByElement> orderElements;
--    private LimitElement limitElement;
- 
- 
-     public ShowRoutineLoadStmt(LabelName labelName, boolean includeHistory) {
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/ast/ShowStreamLoadStmt.java` (modified, +0/-1)
-```diff
-@@ -90,7 +90,6 @@ public class ShowStreamLoadStmt extends ShowStmt {
-     private StreamLoadFunctionalExprProvider functionalExprProvider;
-     private Expr whereClause;
-     private List<OrderByElement> orderElements;
--    private LimitElement limitElement;
- 
-     public ShowStreamLoadStmt(LabelName labelName, boolean includeHistory) {
-         this(labelName, includeHistory, null, null, null, NodePosition.ZERO);
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/ShowLimitUserVariableTest.java` (added, +102/-0)
-```diff
-@@ -0,0 +1,102 @@
-+// Copyright 2021-present StarRocks, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package com.starrocks.sql.plan;
-+
-+import com.starrocks.common.AnalysisException;
-+import com.starrocks.qe.SetExecutor;
-+import com.starrocks.sql.analyzer.Analyzer;
-+import com.starrocks.sql.ast.SetStmt;
-+import com.starrocks.sql.ast.ShowLoadWarningsStmt;
-+import com.starrocks.sql.ast.ShowRoutineLoadStmt;
-+import com.starrocks.sql.ast.ShowStmt;
-+import com.starrocks.sql.ast.ShowStreamLoadStmt;
-+import com.starrocks.sql.ast.expression.LimitElement;
-+import com.starrocks.sql.ast.expression.UserVariableExpr;
-+import com.starrocks.utframe.UtFrameUtils;
-+import org.junit.jupiter.api.Assertions;
-+import org.junit.jupiter.api.Test;
-+
-+// RB-1074: a user variable in the LIMIT / OFFSET of a SHOW reached the executor unanalyzed and failed with a bare
-+// IllegalStateException ("Unknown error")
-+public class ShowLimitUserVariableTest extends PlanTestBase {
-+
-+    private static void set(String sql) throws Exception {
-+        SetStmt stmt = (SetStmt) UtFrameUtils.parseStmtWithNewParser(sql, connectContext);
-+        new SetExecutor(connectContext, stmt).execute();
+     @Override
+     public Void visitOperator(Operator node, ExpressionContext context) {
++        return visitOperator(node, context, false);
 +    }
 +
++    // predicateEstimated: the scan's row count already applied its whole predicate (the per-partition estimate of a
++    // list partitioned table), so a predicate that is TRUE once the partition conjuncts are removed is not estimated
++    // again. It is passed per call instead of marked on the shared ConstantOperator.TRUE.
++    private Void visitOperator(Operator node, ExpressionContext context, boolean predicateEstimated) {
+         ScalarOperator predicate = null;
+         long limit = Operator.DEFAULT_LIMIT;
+ 
+@@ -278,7 +285,8 @@ public Void visitOperator(Operator node, ExpressionContext context) {
+ 
+         Statistics statistics = context.getStatistics();
+         ScalarOperator selectivityPredicate = removePartitionPredicate(predicate, node, statistics);
+-        if (null != selectivityPredicate && !selectivityPredicate.isNotEvalEstimate()) {
++        if (null != selectivityPredicate && !selectivityPredicate.isNotEvalEstimate()
++                && !(predicateEstimated && selectivityPredicate.isConstantTrue())) {
+             Statistics scanStatistics = statistics;
+             if (selectivityPredicate != predicate
+                     && scanStatistics.getStatsSource() == Statistics.StatsSource.ANALYZE_PARTITIONS) {
+@@ -435,7 +443,8 @@ private Void computeOlapScanNode(Operator node, ExpressionContext context, Table
+         builder.setOutputRowCount(tableRowCount);
+ 
+         // 5. deal with predicate cardinality for list partition table
+-        adjustPredicateCardinality(olapTable, selectedPartitionIds, node, colRefToColumnMetaMap, builder);
++        boolean predicateEstimated =
++                adjustPredicateCardinality(olapTable, selectedPartitionIds, node, colRefToColumnMetaMap, builder);
+ 
+         // 6. deal with OlapScan which is generated by MV
+         if (isRewrittenMvGE(node, table, context)) {
+@@ -446,44 +455,46 @@ private Void computeOlapScanNode(Operator node, ExpressionContext context, Table
+         }
+         context.setStatistics(builder.build());
+ 
+-        return visitOperator(node, context);
++        return visitOperator(node, context, predicateEstimated);
+     }
+ 
+     /**
+      * For LIST partition table, we cannot use the table_rows * predicate_selectivity to estimate the output rows of
+      * ScanOperator, since the predicate selectivity is calculated with the table-level NDV, which may not be able
+      * to represent partition-level NDV.
+      * So here we use SUM(partition_rows * partition predicate_selectivity)  to estimate output rows of ScanOperator
++     *
++     * @return whether the output rows now reflect the scan's whole predicate
+      */
+-    private void adjustPredicateCardinality(OlapTable table,
+-                                            Collection<Long> partitions,
+-                                            Operator node,
+-                                            Map<ColumnRefOperator, Column> columnMap,
+-                                            Statistics.Builder statistics) {
++    private boolean adjustPredicateCardinality(OlapTable table,
++                                               Collection<Long> partitions,
++                                               Operator node,
++                                               Map<ColumnRefOperator, Column> columnMap,
++                                               Statistics.Builder statistics) {
+         if (optimizerContext != null &&
+                 !optimizerContext.getSessionVariable().isEnablePartitionLevelCardinalityEstimation()) {
+-            return;
++            return false;
+         }
+         if (node.getPredicate() == null) {
+-            return;
++            return false;
+         }
+         PartitionInfo partitionInfo = table.getPartitionInfo();
+         if (!partitionInfo.isListPartition() || CollectionUtils.isEmpty(partitions)) {
+-            return;
++            return false;
+         }
+         ListPartitionInfo listPartitionInfo = (ListPartitionInfo) partitionInfo;
+         long totalPartitions = listPartitionInfo.getPartitionIds(false).size();
+         double selectedRatio = 1.0 * partitions.size() / totalPartitions;
+         if (selectedRatio > 0.3 || partitions.size() > 128) {
+             // if select most partitions, usually the table-level statistics is good enough
+-            return;
++            return false;
+         }
+ 
+         ScalarOperator predicate = node.getPredicate();
+         Map<Long, Statistics> partitionStatistics =
+                 StatisticsCalcUtils.getPartitionStatistics(node, table, columnMap, statistics);
+         if (MapUtils.isEmpty(partitionStatistics)) {
+-            return;
++            return false;
+         }
+         long tableRows = 0;
+ 
+@@ -495,12 +506,15 @@ private void adjustPredicateCardinality(OlapTable table,
+             Stati
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/optimizer/statistics/StatisticsCalculatorTest.java` (modified, +58/-0)
+```diff
+@@ -54,6 +54,7 @@
+ import com.starrocks.sql.optimizer.dump.MockDumpInfo;
+ import com.starrocks.sql.optimizer.dump.QueryDumpInfo;
+ import com.starrocks.sql.optimizer.operator.AggType;
++import com.starrocks.sql.optimizer.operator.Operator;
+ import com.starrocks.sql.optimizer.operator.Projection;
+ import com.starrocks.sql.optimizer.operator.UKFKConstraints;
+ import com.starrocks.sql.optimizer.operator.logical.LogicalAggregationOperator;
+@@ -821,6 +822,63 @@ public Statistics getTableStatistics(OptimizerContext session, String catalogNam
+         Assertions.assertEquals(2, statistics.getColumnStatistic(date).getDistinctValuesCount(), 0.001);
+     }
+ 
 +    @Test
-+    public void testShowLimitUserVariable() throws Exception {
-+        set("set @show_limit = 2");
-+        set("set @show_offset = 1");
-+        String[] sqls = {
-+                "show databases limit @show_limit",
-+                "show engines limit @show_limit offset @show_offset",
-+                "show variables where variable_name like 'x%' limit @show_offset, @show_limit",
-+                "show tables from test limit @show_limit",
++    public void testListPartitionEstimateDoesNotMarkSharedTrue() throws Exception {
++        // A list partition scan whose predicate is only partition conjuncts leaves ConstantOperator.TRUE once they are
++        // removed. Its per-partition estimate must not mark the shared TRUE as estimated: the mark would make a later
++        // scan with an already-applied predicate skip its column refinement.
++        starRocksAssert.withTable("CREATE TABLE `test_list_partition_true` (\n" +
++                "  `k1` int NOT NULL,\n" +
++                "  `v1` int NULL\n" +
++                ") ENGINE=OLAP\n" +
++                "DUPLICATE KEY(`k1`)\n" +
++                "PARTITION BY LIST (k1) (\n" +
++                "PARTITION p1 VALUES IN (\"1\"),\n" +
++                "PARTITION p2 VALUES IN (\"2\"),\n" +
++                "PARTITION p3 VALUES IN (\"3\"),\n" +
++                "PARTITION p4 VALUES IN (\"4\")\n" +
++                ")\n" +
++                "DISTRIBUTED BY HASH(`k1`) BUCKETS 1\n" +
++                "PROPERTIES (\"replication_num\" = \"1\");");
++        OlapTable table = (OlapTable) connectContext.getGlobalStateMgr().getLocalMetastore()
++                .getDb("statistics_test").getTable("test_list_partition_true");
++        table.getPartitions().forEach(partition ->
++                partition.getDefaultPhysicalPartition().getLatestBaseIndex().setRowCount(1000));
++        Partition p1 = table.getPartition("p1");
++        ColumnRefOperator k1 = columnRefFactory.create("k1", IntegerType.INT, false);
++        Column k1Column = table.getColumn("k1");
++        new MockUp<StatisticsCalcUtils>() {
++            @Mock
++            public Map<Long, Statistics> getPartitionStatistics(Operator node, OlapTable olapTable,
++                                                                Map<ColumnRefOperator, Column> columns,
++                                                                Statistics.Builder statistics) {
++                return Map.of(p1.getId(), Statistics.builder().setOutputRowCount(100)
++                        .addColumnStatistic(k1, new ColumnStatistic(1, 1, 0, 4, 1)).build());
++            }
 +        };
-+        for (String sql : sqls) {
-+            ShowStmt stmt = (ShowStmt) UtFrameUtils.parseStmtWithNewParser(sql, connectContext);
-+            Assertions.assertEquals(2, stmt.getLimitElement().getLimit(), sql);
-+            long offset = sql.contains("offset") || sql.contains("@show_offset,") ? 1 : 0;
-+            Assertions.assertEquals(offset, stmt.getLimitElement().getOffset(), sql);
++        LogicalOlapScanOperator olapScan = new LogicalOlapScanOperator(table, ImmutableMap.of(k1, k1Column),
++                ImmutableMap.of(k1Column, k1), null, -1,
++                new BinaryPredicateOperator(BinaryType.EQ, k1, ConstantOperator.createInt(1)),
++                table.getBaseIndexMetaId(), List.of(p1.getId()), null, false, Lists.newArrayList(),
++                Lists.newArrayList(), Lists.newArrayList(), false);
++        try {
++            GroupExpression groupExpression = new GroupExpression(olapScan, Lists.newArrayList());
++            groupExpression.setGroup(new Group(0));
++            ExpressionContext expressionContext = new ExpressionContext(groupExpression);
++            new StatisticsCalculator(expressionContext, columnRefFactory, optimizerContext).estimatorStats();
++
++            Statistics statistics = expressionContext.getStatistics();
++            Assertions.assertEquals(100, statistics.getOutputRowCount(), 0.001);
++            Assertions.assertEquals(1, statistics.getColumnStatistic(k1).getDistinctValuesCount(), 0.001);
++            Assertions.assertFalse(ConstantOperator.TRUE.isNotEvalEstimate());
++
++            // a later scan whose predicate is TRUE once its applied conjuncts are removed still refines their columns
++            testAnalyzedPartitionRowsDoNotFilterRemovedColumnsTwice();
++        } finally {
++            ConstantOperator.TRUE.setNotEvalEstimate(false);
 +        }
-+
-+        set("set @show_limit_str = 'a'");
-+        // UtFrameUtils reports the SemanticException as an AnalysisException
-+        AnalysisException e = Assertions.assertThrows(AnalysisException.class,
-+                () -> UtFrameUtils.parseStmtWithNewParser("show databases limit @show_limit_str", connectContext));
-+        assertContains(e.getMessage(), "LIMIT clause");
 +    }
 +
-+    // SHOW ROUTINE LOAD / SHOW STREAM LOAD apply the limit through their FunctionalExprProvider, and SHOW LOAD
-+    // WARNINGS through getLimitNum()
-+    @Test
-+    public void testLoadShowLimitUserVariable() throws Exception {
-+        set("set @show_limit = 2");
-+        set("set @show_offset = 1");
-+        ShowRoutineLoadStmt routineLoad = (ShowRoutineLoadStmt) UtFrameUtils.parseStmtWithNewParser(
-+                "show routine load from test limit @show_offset, @show_limit", connectContext);
-+        Assertions.assertEquals(2, routineLoad.getFunctionalExprProvider(connectContext).getLimitCount());
-+        Assertions.assertEquals(1, routineLoad.getFunctionalExprProvider(connectContext).getSkipCount());
-+
-+        ShowStreamLoadStmt streamLoad = (ShowStreamLoadStmt) UtFrameUtils.parseStmtWithNewParser(
-+                "show stream load from test limit @show_limit offset @show_offset", connectContext);
-+        Assertions.assertEquals(2, streamLoad.getFunctionalExprProvider(connectContext).getLimitCount());
-+        Assertions.assertEquals(1, streamLoad.getFunctionalExprProvider(connectContext).getSkipCount());
-+
-+        ShowLoadWarningsStmt warnings = (ShowLoadWarningsStmt) UtFrameUtils.parseStmtWithNewParser(
-+                "show load warnings from test where label = 'abc' limit @show_limit", connectContext);
-+        Assertions.assertEquals(2, warnings.getLimitNum());
-+    }
-+
-+    // The parsed LIMIT is not replaced by the analyzed value: analyzing the same statement again reads the
-+    // variable again
-+    @Test
-+    public void testShowLimitUserVariableIsNotFrozenIntoAst() throws Exception {
-+        set("set @show_limit = 2");
-+        ShowStmt stmt = (ShowStmt) UtFrameUtils.parseStmtWithNewParser("show databases limit @show_limit",
-+                connectContext);
-+        LimitElement parsed = stmt.getLimitElement();
-+        Assertions.assertInstanceOf(UserVariableExpr.class, parsed.getLimitExpr());
-+        Assertions.assertEquals(2, parsed.getL
-```
-
-**File**: `fe/fe-parser/src/main/java/com/starrocks/sql/ast/expression/LimitElement.java` (modified, +15/-4)
-```diff
-@@ -74,8 +74,7 @@ public LimitElement clone() {
-      * first. If no limit was set, then -1 is returned.
-      */
-     public long getLimit() {
--        Preconditions.checkState(limit instanceof LiteralExpr);
--        return ((LiteralExpr) limit).getLongValue();
-+        return toLongValue(limit);
-     }
- 
-     public boolean hasLimit() {
-@@ -87,8 +86,20 @@ public boolean hasLimit() {
-      * analyze() first. If no offsetExpr exists, then 0 (the default offset) is returned.
-      */
-     public long getOffset() {
--        Preconditions.checkState(offset instanceof LiteralExpr);
--        return ((LiteralExpr) offset).getLongValue();
-+        return toLongValue(offset);
-+    }
-+
-+    // A user variable (LIMIT @v) has its value filled in by the analyzer, which also checks that it is an
-+    // integer; the expression itself stays as parsed, so every analysis reads the current value
-+    private static long toLongValue(Expr expr) {
-+        if (expr instanceof UserVariableExpr) {
-+            Expr value = ((UserVariableExpr) expr).getValue();
-+            Preconditions.checkState(value instanceof IntLiteral, "LIMIT/OFFSET user variable %s is not analyzed",
-+                    ((UserVariableExpr) expr).getName());
-+            return ((IntLiteral) value).getLongValue();
-+        }
-+        Preconditions.checkState(expr instanceof LiteralExpr);
-+        return ((LiteralExpr) expr).getLongValue();
-     }
- 
-     public boolean hasOffset() {
+     @Test
+     public void testAnalyzedPartitionRowsAlreadyDropNulls() {
+         LogicalIcebergScanOperator scan = icebergScan("partitioned_db", "t1");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #86297** (2026-12-09): [BugFix] Narrow non-partition predicate columns to the counted Iceberg files under ANALYZE (backport #86293) (@mergify[bot])
-- **PR #86294** (2026-12-09): [Refactor] Remove the parallel prepare metadata path (backport #86270) (@mergify[bot])
-- **PR #86293** (2026-12-09): [BugFix] Narrow non-partition predicate columns to the counted Iceberg files under ANALYZE (@starrocks-bot[bot])
-- **PR #86292** (2026-12-09): [Enhancement] Keep no Delta Lake file list for scan statistics and stop double-counting Paimon partition conjuncts (@starrocks-bot[bot])
-- **PR #86290** (2026-12-09): [BugFix] Keep NaN out of the min/max runtime filter bounds (backport #86274) (@mergify[bot])
-- **PR #86288** (2026-12-08): [Enhancement] Bound Iceberg file-level scan statistics by a planning time budget (backport #86258) (@mergify[bot])
+- **PR #86470** (2026-12-10): [Doc] Remove the deleted pipeline_analytic_enable_ignore_nulls_streaming BE config (@trueeyu)
+- **PR #86468** (2026-12-10): [Refactor] Restructure the external table scan statistics code (@starrocks-bot[bot])
+- **PR #86467** (2026-12-10): [BugFix] Do not mark the shared TRUE constant as estimated in list partition cardinality estimation (@starrocks-bot[bot])
+- **PR #86466** (2026-12-10): [BugFix] Fix optimizer not correctly setting NDV for outer joins (backport #82205) (backport #84701) (@mergify[bot])
+- **PR #86465** (2026-12-10): [Enhancement] Make BROADCAST_JOIN_MEM_EXCEED_PENALTY factor configurable through session variables (backport #80941) (@mergify[bot])
+- **PR #86464** (2026-12-10): [Enhancement] Implement lead operator streaming (backport #79333) (@mergify[bot])
 
 ---
 
@@ -2554,13 +2450,13 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Fail ParallelTaskRunner::join() when a pool shutdown drops queued tasks
+## X. [BugFix] Make ThreadPoolToken::wait() report tasks dropped by a shutdown
 
 **RULE**:
 When implementing operations in `be/src/common/thread/threadpool.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d1dac8f5`: [BugFix] Fail ParallelTaskRunner::join() when a pool shutdown drops queued tasks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0a2175f`: [BugFix] Make ThreadPoolToken::wait() report tasks dropped by a shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/common/thread/threadpool.cpp`.
@@ -2568,7 +2464,43 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        _num_dropped_tasks += to_release->size();
+
+// What a finished wait reports when a shutdown discarded 'num_dropped_tasks' queued tasks. Built after the pool lock
+// is released, since a non-OK status allocates.
+Status dropped_tasks_status(int64_t num_dropped_tasks) {
+    if (num_dropped_tasks > 0) {
+        return Status::Aborted(strings::Substitute(
+                "$0 queued tasks were dropped by a thread pool shutdown without running", num_dropped_tasks));
+    }
+    return Status::OK();
+}
+Status ThreadPoolToken::wait() {
+    int64_t num_dropped_tasks = 0;
+    {
+        std::unique_lock l(_pool->_lock);
+        _pool->check_not_pool_thread_unlocked();
+        _not_running_cond.wait(l, [&]() { return !is_active(); });
+        num_dropped_tasks = _num_dropped_tasks;
+    return dropped_tasks_status(num_dropped_tasks);
+ThreadPoolToken::WaitResult ThreadPoolToken::wait_for(const MonoDelta& delta) {
+    int64_t num_dropped_tasks = 0;
+    {
+        std::unique_lock l(_pool->_lock);
+        _pool->check_not_pool_thread_unlocked();
+        if (!_not_running_cond.wait_for(l, std::chrono::nanoseconds(delta.ToNanoseconds()),
+                                        [&]() { return !is_active(); })) {
+            return WaitResult{false
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+void ThreadPoolToken::wait() {
+    std::unique_lock l(_pool->_lock);
+    _pool->check_not_pool_thread_unlocked();
+    _not_running_cond.wait(l, [&]() { return !is_active(); });
+}
+
 Status ThreadPoolToken::wait_and_check_dropped() {
     std::unique_lock l(_pool->_lock);
     _pool->check_not_pool_thread_unlocked();
@@ -2576,21 +2508,16 @@ Status ThreadPoolToken::wait_and_check_dropped() {
     if (_num_dropped_tasks > 0) {
         return Status::Aborted(Substitute("$0 queued tasks were dropped by a thread pool shutdown without running",
                                           _num_dropped_tasks));
-    }
     return Status::OK();
-}
-
-            t->_num_dropped_tasks += t->_entries.size();
-```
-
-**NEGATIVE CONSTRAINT**:
-```java
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
+bool ThreadPoolToken::wait_for(const MonoDelta& delta) {
+    std::unique_lock l(_pool->_lock);
+    _pool->check_not_pool_thread_unlocked();
+    return _not_running_cond.wait_for(l, std::chrono::nanoseconds(delta.ToNanoseconds()),
+                                      [&]() { return !is_active(); });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d1dac8f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0a2175f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
