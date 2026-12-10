@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T00:10:13.266Z",
-  "total_cycles_completed": 16685,
-  "total_learnings_persisted": 16685,
-  "total_rules_promoted": 14339,
+  "last_updated": "2026-12-10T00:20:59.453Z",
+  "total_cycles_completed": 16689,
+  "total_learnings_persisted": 16689,
+  "total_rules_promoted": 14342,
   "history": [
-    {
-      "timestamp": "2026-12-09T09:34:31.029Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T09:34:36.903Z",
-      "repository": "google/medgemma-2-E4B-it",
-      "learningId": "learn-huggingface-google-medgemma-2-e4b-it",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T09:55:14.858Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T09:55:19.063Z",
-      "repository": "storybookjs/storybook",
-      "learningId": "learn-github-storybookjs-storybook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T09:56:35.977Z",
       "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-10T00:10:13.266Z",
       "repository": "sigstore/cosign",
       "learningId": "learn-github-sigstore-cosign",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T00:20:46.472Z",
+      "repository": "Contrastive-LM/CLM-v0.1-8B",
+      "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T00:20:53.280Z",
+      "repository": "react/metro",
+      "learningId": "learn-github-react-metro",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T00:20:56.681Z",
+      "repository": "karmada-io/karmada",
+      "learningId": "learn-github-karmada-io-karmada",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T00:20:59.453Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

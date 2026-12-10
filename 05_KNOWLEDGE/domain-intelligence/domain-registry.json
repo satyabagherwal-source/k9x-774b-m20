@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T00:10:20.355Z",
+  "last_updated": "2026-12-10T00:21:07.201Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -9490,8 +9490,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "802862ef429e2ab9e4077b338b6d8314abea1f77f677b8b4b3008838e237879d",
-      "created_at": "2026-12-09T18:57:39.514Z"
+      "content_hash": "3bfeae4de18a9da8cf0c77f032aa9caf49226b801611d18552f659db3db39bd0",
+      "created_at": "2026-12-10T00:21:00.042Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -17363,8 +17363,8 @@
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "repository": "react/metro",
-      "content_hash": "481ae9429ddb8b2c8c6216933d49f5ff98ecb5ff0462b0e85b4ad0817fb4f414",
-      "created_at": "2026-12-07T01:21:49.608Z"
+      "content_hash": "ee643763ed08224b49d66d71dee3334b4b44bd09020a038faa1468e7099340ea",
+      "created_at": "2026-12-10T00:20:53.874Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-vit-base-patch16-224-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-vit-base-patch16-224-core-invariants",
@@ -17432,8 +17432,8 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-learnings-technical-construction-intelligence-react-metro-learnings-.md",
       "repository": "react-metro-learnings",
-      "content_hash": "9fa791f5845ef9c2088bf93d9673052676bf896927082aae46ee348a463c4fba",
-      "created_at": "2026-12-07T01:21:56.224Z"
+      "content_hash": "a0f495a0fecdbec0bd3d5f86fbc7ee1d1086594af35d323e1742465663b2658b",
+      "created_at": "2026-12-10T00:21:05.367Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-base-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-base-en-v1-5-core-invariants",
@@ -30988,8 +30988,8 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-research-knowledge-intelligence-contrastive-lm-clm.md",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
-      "content_hash": "ff487081acc4b1340cc7e015641b74499e03099121f44d72f5ec62f23f2159d2",
-      "created_at": "2026-12-05T07:44:45.800Z"
+      "content_hash": "23b15ba1e2c05b34b56b3b277c4ce8dbebfb2106e0c3aba12602328edc00de1e",
+      "created_at": "2026-12-10T00:20:46.767Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv",
@@ -30997,8 +30997,8 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-learnings-research-knowledge-intelligence-hf-contr.md",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
-      "content_hash": "6985dfa569a660d70dcabdf523ea274f40da1b9bcb535ec936b361b6e164a5f9",
-      "created_at": "2026-12-05T07:44:59.608Z"
+      "content_hash": "4969ea03f80a4f38d60d68654166b7cf4b84f7245a0228e849e608716271f376",
+      "created_at": "2026-12-10T00:21:03.604Z"
     },
     "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants",
@@ -33086,8 +33086,8 @@
       "title": "Architecture Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-architecture-intelligence-karmada-io-karmada-core-invariants.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "422f5d0d3e630a726a9c03b675d4983fd0673f2319a00cf4c5e0ad8e40b96299",
-      "created_at": "2026-12-05T01:30:13.343Z"
+      "content_hash": "f035c35002dccf79bfa59320f0f57bbcfdad3c162451bbf44052a67ab68de18d",
+      "created_at": "2026-12-10T00:20:57.311Z"
     },
     "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -33095,8 +33095,8 @@
       "title": "Architecture Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-learnings-architecture-intelligence-karmada-io-karmada-learni.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "d3b28ed043bcf09b41a1622950a915e0a83aaae03a7dd560c908f0c55ee08e77",
-      "created_at": "2026-12-05T01:31:00.070Z"
+      "content_hash": "bb221cb2fdcff552d3222af5a5ee86b5907cf5a0280d7f97159d92a9880f8ff6",
+      "created_at": "2026-12-10T00:21:07.201Z"
     },
     "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-": {
       "record_id": "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-reanimated-core-",

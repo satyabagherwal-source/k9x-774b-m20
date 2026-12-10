@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T00:10:19.656Z",
+  "updated_at": "2026-12-10T00:21:04.703Z",
   "stats": {
-    "total_discovered": 16538,
-    "approved_pending_harvest": 15718,
+    "total_discovered": 16540,
+    "approved_pending_harvest": 15720,
     "harvested_count": 0,
     "rejected_count": 820,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15690,
+      "COMMUNITY_AND_EXPERT": 15692,
       "OFFICIAL_DOCUMENTATION": 503,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -358126,6 +358126,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
         "fileName": "sigstore-cosign-learnings.md"
+      }
+    },
+    "SRC-95594CDDC331": {
+      "id": "SRC-95594CDDC331",
+      "url": "https://github.com/expo/expo/issues/54420",
+      "title": "https://github.com/expo/expo/issues/54420",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T00:21:04.571Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-metro-learnings.md",
+        "fileName": "react-metro-learnings.md"
+      }
+    },
+    "SRC-FE5B16EDBDE3": {
+      "id": "SRC-FE5B16EDBDE3",
+      "url": "https://github.com/react/metro/pull/2289",
+      "title": "https://github.com/react/metro/pull/2289",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T00:21:04.703Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-metro-learnings.md",
+        "fileName": "react-metro-learnings.md"
       }
     }
   }

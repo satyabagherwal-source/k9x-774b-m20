@@ -17668,3 +17668,7 @@
 | `CYCLE-20261210-VV6C` | `2026-12-10T00:10:02.004Z` | `Qwen/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md` | Yes (`137656cd...`) |
 | `CYCLE-20261210-VVYJ` | `2026-12-10T00:10:03.019Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`c1207b2a...`) |
 | `CYCLE-20261210-W3UW` | `2026-12-10T00:10:13.256Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13243` | Yes (`62c8253c...`) |
+| `CYCLE-20261210-9OFW` | `2026-12-10T00:20:46.460Z` | `Contrastive-LM/CLM-v0.1-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md` | Yes (`9633b840...`) |
+| `CYCLE-20261210-9TP0` | `2026-12-10T00:20:53.268Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13244` | Yes (`78b915ea...`) |
+| `CYCLE-20261210-9WBF` | `2026-12-10T00:20:56.667Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13245` | Yes (`5ffd3f50...`) |
+| `CYCLE-20261210-9YGG` | `2026-12-10T00:20:59.440Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13246` | Yes (`36202326...`) |

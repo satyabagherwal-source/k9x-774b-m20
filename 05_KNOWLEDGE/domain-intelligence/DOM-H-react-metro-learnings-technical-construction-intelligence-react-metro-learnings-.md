@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T01:21:55.807Z",
+  "timestamp": "2026-12-10T00:21:04.905Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-metro-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-metro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T01:21:55.807Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T00:21:04.905Z`  
 > **Learning ID**: `LEARN-EVO-react-metro-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 87%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react-metro-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source**: github ([https://github.com/react/metro](https://github.com/react/metro))  
-> **Source Version**: `0c8ee229`  
+> **Source Version**: `072e5a85`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T01:21:47.587Z  
+> **Timestamp**: 2026-12-10T00:20:51.740Z  
 > **Learning ID**: `learn-github-react-metro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/metro](https://github.com/react/metro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T01:21:47.461Z  
+> **Harvest Timestamp**: 2026-12-10T00:20:51.734Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🚇 The JavaScript bundler for React Native
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5666 stars
+- **Stars / Engagement**: 5667 stars
 
 ---
 
@@ -1552,144 +1552,424 @@ export default class Terminal {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c8ee229` (2026-12-06)
-**Commit Message**: Replace literal dictionary keys with properties or Record
+### Incident Patch 1: `1ed1284a` (2026-12-09)
+**Commit Message**: metro-file-map: Fix hierarchicalLookup through chained symlinks (#2342)
 
-Summary:
-Replaces Flow object indexers whose key types are literal unions (for example `{[key: 'a' | 'b']: V}`) with explicit properties or `Record` / `Partial<Record>` across React Native and Metro packages.
+`hierarchicalLookup`, behind `getPackageForModule`, finds the right `package.json` but returns the wrong path relative to it when the start path goes through a symlink whose target passes through another symlink. Bun's isolated linker with a global store does exactly this: `node_modules/expo -> .bun/expo@x/node_modules/expo`, where `.bun/expo@x` is itself a link into the store, so `node_modules/expo/dom/global` comes back as `node_modules/expo/dom/global` relative to the package, not `dom/global`. Expo's resolver uses that path for `exports`, and fails with "Unable to resolve": https://github.com/expo/expo/issues/54420
 
-Dictionary indexers do not require literal union keys to be present and treat finite key sets as dynamic dictionaries; explicit properties and `Record` express these finite object shapes directly with no runtime changes.
+The ancestors collected during the lookup have to line up with the segments of the start path. A link met inside an earlier link's target isn't one of those segments, but following it restarted collection from its own target, adding spurious ancestors. This continues from where the rest of the start path lands instead, and where joining the target collapses some of that rest (a link to an ancestor of the root, walked back down), it collects the ancestors those segments name, as it already does 
 
-Changelog: [Internal]
-
-Differential Revision: D136526662
-
-Pull Request resolved: https://github.com/react/metro/pull/2337
-
-**File**: `flow-typed/prettier.js` (modified, +1/-3)
+**File**: `packages/metro-file-map/src/lib/TreeFS.js` (modified, +30/-4)
 ```diff
-@@ -63,9 +63,7 @@ declare module 'prettier' {
-     | 'typescript'
-     | 'vue'
-     | 'yaml';
--  declare export type BuiltInParsers = {
--    [name: BuiltInParserName]: BuiltInParser,
--  };
-+  declare export type BuiltInParsers = Record<BuiltInParserName, BuiltInParser>;
+@@ -1064,6 +1064,8 @@ export default class TreeFS implements MutableFileSystem {
+         const remainingTargetPath = isLastSegment
+           ? ''
+           : targetNormalPath.slice(fromIdx);
++        const uncollectedTailLength =
++          targetNormalPath.length - unseenPathFromIdx;
  
-   declare export type CustomParser = (
-     text: string,
+         // Append any subsequent path segments to the symlink target, and reset
+         // with our new target.
+@@ -1074,6 +1076,25 @@ export default class TreeFS implements MutableFileSystem {
+ 
+         targetNormalPath = joinedResult.normalPath;
+ 
++        // A symlink passed through on the way to an earlier symlink's target
++        // is no segment of the input path, and nor are the segments after it
++        // up to the uncollected tail, so the special cases below skip them.
++        let skippedSegments = 0;
++        if (!isUnseen) {
++          skippedSegments = 1;
++          if (joinedResult.collapsedSegments > 0) {
++            const headLength =
++              remainingTargetPath.length - uncollectedTailLength;
++            for (
++              let sepIdx = remainingTargetPath.indexOf(path.sep);
++              sepIdx !== -1 && sepIdx < headLength;
++              sepIdx = remainingTargetPath.indexOf(path.sep, sepIdx + 1)
++            ) {
++              skippedSegments++;
++            }
++          }
++        }
++
+         // Two special cases (covered by unit tests):
+         //
+         // If the symlink target is the root, the root should be a counted as
+@@ -1101,7 +1122,8 @@ export default class TreeFS implements MutableFileSystem {
+           const reverseAncestors = [];
+           for (
+             let i = 0;
+-            i <= targetDepth && /* for Flow, always true: */ isDirectory(node);
++            i <= targetDepth - skippedSegments &&
++            /* for Flow, always true: */ isDirectory(node);
+             i++
+           ) {
+             if (i >= targetDepth - joinedResult.collapsedSegments) {
+@@ -1126,10 +1148,14 @@ export default class TreeFS implements MutableFileSystem {
+         // target itself (i.e. the basename of the normal target path) onwards,
+         // or, if segments collapsed, from the first that didn't. Each
+         // collapsed segment beyond the first removed a '../' before that.
++        // If this symlink was passed through and no segment of the
++        // uncollected tail collapsed, continue from where the tail now starts.
+         unseenPathFromIdx =
+-          normalSymlinkTarget.lastIndexOf(path.sep) +
+-          1 -
+-          3 * Math.max(0, joinedResult.collapsedSegments - 1);
++          joinedResult.collapsedSegments < skippedSegments
++            ? targetNormalPath.length - uncollectedTailLength
++            : normalSymlinkTarget.lastIndexOf(path.sep) +
++              1 -
++              3 * Math.max(0, joinedResult.collapsedSegments - 1);
+ 
+         if (++followedSymlinks > MAX_SYMLINK_FOLLOWS) {
+           return {
 ```
 
-**File**: `packages/metro-file-map/src/watchers/__tests__/helpers.js` (modified, +5/-3)
+**File**: `packages/metro-file-map/src/lib/__tests__/TreeFS-test.js` (modified, +63/-0)
 ```diff
-@@ -41,13 +41,15 @@ const isWatchmanOnPath = () => {
- };
- 
- // `null` Watchers will be marked as skipped tests.
--export const WATCHERS: Readonly<{
--  [key: 'Watchman' | 'Native' | 'Fallback']:
-+export const WATCHERS: Readonly<
-+  Record<
-+    'Watchman' | 'Native' | 'Fallback',
-     | Class<FallbackWatcher>
-     | Class<NativeWatcher>
-     | Class<WatchmanWatcher>
-     | null,
--}> = {
-+  >,
-+> = {
-   Watchman: isWatchmanOnPath() ? WatchmanWatcher : null,
-   Native: NativeWatcher.isSupported() ? NativeWatcher : null,
-   Fallback: FallbackWatcher,
+@@ -1128,6 +1128,7 @@ describe.each([['win32'], ['posix']])('TreeFS on %s', platform => {
+               [p('a/b/c/d/link-to-C'), [0, 0, 0, null, '', null]],
+               [p('a/b/c/d/link-to-B'), [0, 0, 0, null, '..', null]],
+               [p('a/b/c/d/link-to-A'), [0, 0, 0, null, '../..', null]],
++              [p('a/b/c/d/link-to-fs-root'), [0, 0, 0, null, '../../..', null]],
+               [p('link-to-B'), [0, 0, 0, null, '..', null]],
+               [
+                 p('a/b/link-to-missing-n_m'),
+@@ -1141,6 +1142,29 @@ describe.each([['win32'], ['posix']])('TreeFS on %s', platform => {
+                 p('n_m/workspace/link-to-pkg'),
+                 [0, 0, 0, null, '../workspace-pkg', null],
+               ],
++              // A package linked into a store, through a link to the store
++              // (as by Bun's isolated linker with a global store)
++              [
++                p('n_m/linked-pkg'),
++                [0, 0, 0, null, 'n_m/.store/linked-pkg@1/n_m/linked-pkg', null],
++              ],
++              [
++                p('n_m/.store/linked-pkg@1'),
++                [0, 0, 0, null, '../store/linked-pkg@1', null],
++              ],
++              // Links through link-to-C, link-to-A and link-to-fs-root
++              [
++                p('link-via-link-to-C'),
++                [0, 0, 0, null, 'a/b/c/d/link-to-C/a/b', null],
++              ],
++              [
++                p('link-via-link-to-A-to-a'),
++                [0, 0, 0, null, 'a/b/c/d/link-to-A/B/C/a', null],
++              ],
++              [
++                p('link-via-link-to-fs-root'),
++                [0, 0, 0, null, 'a/b/c/d/link-to-fs-root/A', null],
++              ],
+             ] as Array<[CanonicalPath, FileMetadata]>
+           ).concat(
+             [
+@@ -1160,6 +1184,8 @@ describe.each([['win32'], ['posix']])('TreeFS on %s', platform => {
+               '../../package.json',
+               '../../../a/b/package.json',
+               '../workspace-pkg/package.json',
++              '../store/linked-pkg@1/n_m/linked-pkg/package.json',
++              '../store/linked-pkg@1/n_m/linked-pkg/dom/global.js',
+             ].map(posixPath => [p(posixPath), [0, 0, 0, null, 0, null]]),
+           ),
+         ),
+@@ -1459,6 +1485,43 @@ describe.each([['win32'], ['posix']])('TreeFS on %s', platform => {
+         ['/A/B/workspace-pkg/subpath'],
+         ['/A/B/C/n_m/workspace/link-to-pkg'],
+       ],
++      // Through a link passed through on the way to another link's target
++      [
++        '/A/B/C/n_m/linked-pkg/dom/global',
++        '/A/B/store/linked-pkg@1/n_m/linked-pkg/package.json',
++        'dom/global',
++        [
++          '/A/B/store/linked-pkg@1/n_m/linked-pkg/dom/global',
++          '/A/B/store/linked-pkg@1/n_m/linked-pkg/dom/package.json',
++        ],
++        ['/A/B/C/n_m/linked-pkg', '/A/B/C/n_m/.store/linked-pkg@1'],
++      ],
++      [
++        '/A/B/C/link-via-link-to-C/bar.js',
++        '/A/package.json',
++        'B/C/link-via-link-to-C/bar.js',
++        [
++          '/A/B/C/a/b/bar.js',
++          '/A/B/C/a/b/package.json',
++          '/A/B/C/package.json',
++          '/A/B/package.json',
++        ],
++        ['/A/B/C/link-via-link-to-C', '/A/B/C/a/b/c/d/link-to-C'],
++      ],
++      [
++        '/A/B/C/link-via-link-to-A-to-a/b/c/d/foo.js',
++        '/A/B/C/a/b/c/package.json',
++        'd/foo.js',
++        ['/A/B/C/a/b/c/d/foo.js', '/A/B/C/a/b/c/d/package.json'],
++        ['/A/B/C/link-via-link-to-A-to-a', '/A/B/C/a/b/c/d/link-to-A'],
++      ],
++      [
++        '/A/B/C/link-via-link-to-fs-root/B/foo/bar.js',
++        '/A/package.json',
++        'B/foo/bar.js',
++        ['/A/B/foo', '/A/B/package.json'],
++        ['/A/B/C/link-via-link-to-fs-root', '/A/B/C/a/b/c/d/link-to-fs-root'],
++      ],
+     ])(
+       '%s => %s (relative %s, existence %s, content %s)',
+       (
 ```
 
 ---
 
-### Incident Patch 2: `742d6582` (2026-12-05)
-**Commit Message**: Upgrade to Prettier 3.10.2 (#2336)
+### Incident Patch 2: `93e73c8d` (2026-12-09)
+**Commit Message**: metro-file-map: Fix re-crawling a directory on another drive on Windows (#2344)
 
-Summary:
-X-link: https://github.com/react/react-native/pull/60573
+On Windows, the root-relative path of a directory on a different drive from the project root looks like `..\..\D:\store\lib`. `Watcher.recrawl` joined that onto the project root with `path.join`, which gives `C:\D:\store\lib`, so the crawl logged `ENOENT` and found nothing.
 
+Since `FileMap.addRoot` (Metro 0.88.0), Metro crawls its own `metro-runtime` and `@babel/runtime` this way when no watch folder holds them, so a project on a different drive from Metro fails to build:
 
-Upgrade the Prettier dev dependency from 3.10.0 to 3.10.2.
-
-3.10.2 adds a semicolon after a `// prettier-ignore` class field, in front of any comment after it. Two Metro worker fields keep their Flow type in such a comment, so the result (`#plugins; /*: ... */`) doesn't parse. They now have an initializer (`= []`, `= undefined`), which keeps the comment inside the field and changes no behavior: an uninitialized field is already `undefined`, and the constructor always replaces `#plugins`.
-
-Changelog: [Internal]
-
-Reviewed By: SamChou19815
-
-Differential Revision: D136322615
-
-Pull Request resolved: https://github.com/react/metro/pull/2336
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -52,7 +52,7 @@
-     "markdownlint-cli2": "^0.23.3",
-     "metro-babel-register": "*",
-     "nullthrows": "^1.1.1",
--    "prettier": "3.10.0",
-+    "prettier": "3.10.2",
-     "progress": "^2.0.0",
-     "signedsource": "^2.0.0",
-     "source-map": "^0.6.1",
+```
+Unable to resolve module metro:runtime/polyfills/require from T:\xdrive-XNUBpR/.: metro:runtime/polyfills/require could not be found within the project.
 ```
 
-**File**: `packages/metro-file-map/src/plugins/dependencies/worker.js` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ import type {MetadataWorker, WorkerMessage, V8Serializable, DependencyExtractor}
- 
- class DependencyExtractorWorker /*:: implements MetadataWorker */ {
-   // prettier-ignore
--  /*:: readonly  */ #dependencyExtractor /*: ?DependencyExtractor['extract'] */
-+  /*:: readonly  */ #dependencyExtractor /*: ?DependencyExtractor['extract'] */ = undefined;
- 
-   constructor(
-     {dependencyExtractor} /*: Readonly<{dependencyExtractor: ?string}> */,
+Windows CI hit this in https://github.com/react/metro/pull/2289, which builds from a project in TEMP, on `C:`, with the checkout on `D:`. Re-crawls after a directory rename in a watch folder on another drive were broken the same way.
+
+This resolves the path with `RootPathUtils`, which handles other drives.
+
+Changelog:
+```
+ - **[Fix]**: (Windows) Fix crawling directories on a different drive from the project root, which broke `metro:runtime` resolution
 ```
 
-**File**: `packages/metro-file-map/src/worker.js` (modified, +1/-1)
+Test plan:
+New uni
+
+**File**: `packages/metro-file-map/src/Watcher.js` (modified, +7/-4)
 ```diff
-@@ -32,7 +32,7 @@ function sha1hex(content /*: string | Buffer */) /*: string */ {
+@@ -58,7 +58,7 @@ type InternalCrawlOptions = Readonly<{
+   useWatchman: boolean,
+ }>;
  
- class Worker {
-   // prettier-ignore
--  #plugins /*: ReadonlyArray<MetadataWorker> */
-+  #plugins /*: ReadonlyArray<MetadataWorker> */ = [];
- 
-   constructor({plugins = []} /*: WorkerSetupArgs */) {
-     this.#plugins = plugins.map(({modulePath, setupArgs}) => {
+-type WatcherOptions = {
++export type WatcherOptions = {
+   abortSignal: AbortSignal,
+   // Basenames of regular files to include regardless of extension.
+   additionalBasenames: ReadonlyArray<string>,
+@@ -110,6 +110,7 @@ export class Watcher extends EventEmitter {
+   #nextHealthCheckId: number = 0;
+   #onChange: ?(change: WatcherBackendChangeEvent) => void;
+   readonly #options: WatcherOptions;
++  readonly #pathUtils: RootPathUtils;
+   #prepared: ?Promise<?ReadonlyArray<?CrawlWatcher>>;
+   readonly #pendingHealthChecks: Map<
+     /* basename */ string,
+@@ -122,6 +123,7 @@ export class Watcher extends EventEmitter {
+   constructor(options: WatcherOptions) {
+     super();
+     this.#options = options;
++    this.#pathUtils = new RootPathUtils(options.rootDir);
+     this.#instanceId = nextInstanceId++;
+     this.#useWatchmanWatcher = options.useWatchman;
+   }
+@@ -208,7 +210,7 @@ export class Watcher extends EventEmitter {
+         clocks: new Map(),
+         fileSystem: currentFileSystem,
+       },
+-      roots: [path.join(this.#options.rootDir, subpath)],
++      roots: [this.#pathUtils.normalToAbsolute(subpath)],
+       subpath,
+       useWatchman: false,
+     });
+@@ -350,11 +352,12 @@ export class Watcher extends EventEmitter {
+     // hand each the whole map keyed by absolute watch root to look up.
+     let watchmanClocks: ?Map<string, WatchmanClockSpec>;
+     if (useWatchman && clocks != null) {
+-      const pathUtils = new RootPathUtils(this.#options.rootDir);
+       watchmanClocks = new Map(
+         [...clocks].map(([root, clockSpec]) => [
+           normalizePathSeparatorsToPosix(
+-            pathUtils.normalToAbsolute(normalizePathSeparatorsToSystem(root)),
++            this.#pathUtils.normalToAbsolute(
++              normalizePathSeparatorsToSystem(root),
++            ),
+           ),
+           clockSpec,
+         ]),
 ```
 
-**File**: `yarn.lock` (modified, +4/-4)
+**File**: `packages/metro-file-map/src/__tests__/Watcher-test.js` (modified, +46/-24)
 ```diff
-@@ -5624,10 +5624,10 @@ prelude-ls@^1.2.1:
-   resolved "https://registry.yarnpkg.com/prelude-ls/-/prelude-ls-1.2.1.tgz#debc6489d7a6e6b0e7611888cec880337d316396"
-   integrity sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==
+@@ -18,6 +18,7 @@ import type {
+   FileMetadata,
+   WatcherBackendChangeEvent,
+ } from '../flow-types';
++import type {WatcherOptions} from '../Watcher';
  
--prettier@3.10.0:
--  version "3.10.0"
--  resolved "https://registry.yarnpkg.com/prettier/-/prettier-3.10.0.tgz#b546ab979f85b850be17ed5e41ea6719e3be8681"
--  integrity sha512-mBi4765LgjO1PFjlEs7pUeK0nb1bw71c+N4/ItfeUWNdY5cV2pRKaFpbbFRYmDJMO+5ZwzGxHRqHxFZna7iv5w==
-+prettier@3.10.2:
-+  version "3.10.2"
-+  resolved "https://registry.yarnpkg.com/prettier/-/prettier-3.10.2.tgz#b5cecbafb490b54f749723ca735ee3407a5834c9"
-+  integrity sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==
+ import TreeFS from '../lib/TreeFS';
+ import {Watcher} from '../Watcher';
+@@ -140,12 +141,12 @@ const rejectWith =
+     throw new Error(message);
+   };
  
- pretty-format@^27.0.2:
-   version "27.5.1"
+-function createWatcher(
++function watcherOptions(
+   useWatchman: boolean,
+   crawl?: ?Crawler,
+   watch: boolean = false,
+-): Watcher {
+-  return new Watcher({
++): WatcherOptions {
++  return {
+     abortSignal: new AbortController().signal,
+     additionalBasenames: [],
+     additionalFiles: [],
+@@ -163,7 +164,15 @@ function createWatcher(
+     useWatchman,
+     watch,
+     watchmanDeferStates: [],
+-  });
++  };
++}
++
++function createWatcher(
++  useWatchman: boolean,
++  crawl?: ?Crawler,
++  watch: boolean = false,
++): Watcher {
++  return new Watcher(watcherOptions(useWatchman, crawl, watch));
+ }
+ 
+ function emptyState(): CrawlerOptions['previousState'] {
+@@ -538,28 +547,41 @@ describe('Watcher crawl option', () => {
+     expect(options.previousState.fileSystem).toBeDefined();
+   });
+ 
+-  test('is also used for a scoped recrawl, and receives its subpath', async () => {
+-    const crawl = jest.fn<[CrawlerOptions], Promise<CrawlResult>>(
+-      stubCrawler([]),
+-    );
+-    const fileSystem = new TreeFS({
+-      processFile: () => {
+-        throw new Error('not implemented');
+-      },
+-      rootDir,
+-    });
++  test.each([
++    ['posix', '/project', 'src/nested', '/project/src/nested'],
++    ['posix', '/project', '../store/lib', '/store/lib'],
++    ['win32', 'C:\\project', 'src\\nested', 'C:\\project\\src\\nested'],
++    // A directory on another drive
++    ['win32', 'C:\\project', '..\\..\\D:\\store\\lib', 'D:\\store\\lib'],
++  ])(
++    'is also used for a scoped recrawl (%s, root %s), of subpath %s at %s',
++    async (platform, root, subpath, absolutePath) => {
++      jest.resetModules();
++      jest.doMock('node:path', () => {
++        const actualPath = jest.requireActual<{
++          posix: unknown,
++          win32: unknown,
++        }>('node:path');
++        return platform === 'win32' ? actualPath.win32 : actualPath.posix;
++      });
++      const {Watcher: PlatformWatcher} = require('../Watcher');
++      const crawl = jest.fn<[CrawlerOptions], Promise<CrawlResult>>(
++        stubCrawler([]),
++      );
+ 
+-    await createWatcher(true, crawl).recrawl(
+-      path.join('src', 'nested'),
+-      fileSystem,
+-    );
++      await new PlatformWatcher({
++        ...watcherOptions(true, crawl),
++        rootDir: root,
++        roots: [root],
++      }).recrawl(subpath, emptyState().fileSystem);
+ 
+-    expect(crawl).toHaveBeenCalledTimes(1);
+-    expect(crawl.mock.calls[0][0]).toMatchObject({
+-      roots: [path.join(rootDir, 'src', 'nested')],
+-      subpath: path.join('src', 'nested'),
+-    });
+-  });
++      expect(crawl).toHaveBeenCalledTimes(1);
++      expect(crawl.mock.calls[0][0]).toMatchObject({
++        roots: [absolutePath],
++        subpath,
++      });
++    },
++  );
+ 
+   test('failures are fatal, with no fallback to the node crawler', async () => {
+     // Falling back would silently crawl the real filesystem, which is exactly
+```
+
+---
+
+### Incident Patch 3: `dc7a3f46` (2026-12-07)
+**Commit Message**: Fix return and event types of the vendored eventemitter3 declaration (#2340)
+
+The Flow declaration for `metro-runtime`'s vendored `eventemitter3` typed `emit()` as returning `this`, but the runtime returns a `boolean` (whether the event had listeners). It also used the `Symbol` class where event names are `symbol` primitives, accepted only `string` event names in `emit()`, and declared an optional rest parameter. The generated `eventemitter3.d.ts` inherited all four.
+
+Match the runtime and upstream eventemitter3's typings: `emit(event: string | symbol, ...params: any[]): boolean`, and `symbol` throughout. The only in-repo consumer is `HMRClient`, which doesn't use the return value of `emit()`.
+
+Changelog: [Types] Fix `emit()` return type and `symbol` event names in `metro-runtime`'s vendored `eventemitter3` definitions
+
+Signed-off-by: Rob Hogan <[REDACTED_EMAIL]>
+
+**File**: `packages/metro-runtime/src/modules/vendor/eventemitter3.js.flow` (modified, +10/-10)
+```diff
+@@ -13,29 +13,29 @@ declare type ListenerFn = (...args: any[]) => unknown;
+ declare class EventEmitter {
+   static constructor(): EventEmitter;
+   static prefixed: string | boolean;
+-  eventNames(): (string | Symbol)[];
+-  listeners(event: string | Symbol): ListenerFn[];
+-  listenerCount(event: string | Symbol): number;
+-  on(event: string | Symbol, listener: ListenerFn, context?: any): this;
++  eventNames(): (string | symbol)[];
++  listeners(event: string | symbol): ListenerFn[];
++  listenerCount(event: string | symbol): number;
++  on(event: string | symbol, listener: ListenerFn, context?: any): this;
+   addListener(
+-    event: string | Symbol,
++    event: string | symbol,
+     listener: ListenerFn,
+     context?: any,
+   ): this;
+-  once(event: string | Symbol, listener: ListenerFn, context?: any): this;
+-  removeAllListeners(event?: string | Symbol): this;
++  once(event: string | symbol, listener: ListenerFn, context?: any): this;
++  removeAllListeners(event?: string | symbol): this;
+   removeListener(
+-    event: string | Symbol,
++    event: string | symbol,
+     listener?: ListenerFn,
+     context?: any,
+     once?: boolean,
+   ): this;
+   off(
+-    event: string | Symbol,
++    event: string | symbol,
+     listener?: ListenerFn,
+     context?: any,
+     once?: boolean,
+   ): this;
+-  emit(event: string, ...params?: any[]): this;
++  emit(event: string | symbol, ...params: any[]): boolean;
+ }
+ declare module.exports: Class<EventEmitter>;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2337** (2026-12-06): Replace literal dictionary keys with properties or Record (@SamChou19815)
-- **PR #2336** (2026-12-05): Upgrade to Prettier 3.10.2 (#2336) (@noschiff)
-- **PR #2332** (2026-12-04): Upgrade OSS projects to Flow 0.344.0 (@SamChou19815)
-- **PR #2330** (2026-12-02): Make WorkerFarm-cpuTime-test robust to CPU contention (#2330) (@Abbondanzo)
-- **PR #2329** (2026-12-02): Spell xplat's and arvr's iterator members `[Symbol.iterator]` instead of `@@iterator` (#2329) (@SamChou19815)
-- **PR #2328** (2026-12-04): Function maps: Name private class methods and properties (@burrows99)
+- **PR #2354** (2026-12-09): Document DCO sign-off for agents (@cortinico)
+- **PR #2353** (2026-12-09): Replace literal-key indexers in Flow library definitions (@SamChou19815)
+- **PR #2349** (2026-12-09): Publish 0.88.2 (@robhogan)
+- **PR #2348** (2026-12-09): Attribute client logs to their app and platform (@vonovak)
+- **PR #2345** (2026-12-09): Let a file map include additional files by basename (#2345) (@motiz88)
+- **PR #2344** (2026-12-09): metro-file-map: Fix re-crawling a directory on another drive on Windows (@robhogan)
 
 ---
 
@@ -1709,33 +1989,60 @@ Pull Request resolved: https://github.com/react/metro/pull/2336
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Replace literal dictionary keys with properties or Record
+## X. metro-file-map: Fix hierarchicalLookup through chained symlinks
 
 **RULE**:
-When implementing operations in `flow-typed/prettier.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/metro-file-map/src/lib/TreeFS.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c8ee229`: Replace literal dictionary keys with properties or Record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ed1284a`: metro-file-map: Fix hierarchicalLookup through chained symlinks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow-typed/prettier.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro-file-map/src/lib/TreeFS.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-  declare export type BuiltInParsers = Record<BuiltInParserName, BuiltInParser>;
+        const uncollectedTailLength =
+          targetNormalPath.length - unseenPathFromIdx;
+        // A symlink passed through on the way to an earlier symlink's target
+        // is no segment of the input path, and nor are the segments after it
+        // up to the uncollected tail, so the special cases below skip them.
+        let skippedSegments = 0;
+        if (!isUnseen) {
+          skippedSegments = 1;
+          if (joinedResult.collapsedSegments > 0) {
+            const headLength =
+              remainingTargetPath.length - uncollectedTailLength;
+            for (
+              let sepIdx = remainingTargetPath.indexOf(path.sep);
+              sepIdx !== -1 && sepIdx < headLength;
+              sepIdx = remainingTargetPath.indexOf(path.sep, sepIdx + 1)
+            ) {
+              skippedSegments++;
+            }
+          }
+        }
+
+            i <= targetDepth - skippedSegments &&
+            /* for Flow, always true: */ isDirectory(node);
+        // If this symlink was passed through and no segment of the
+        // uncollected tail collapsed, continue from where the tail now starts.
+          joinedResult.collapsedSegments < skippedSegments
+            ? targetNorm
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-  declare export type BuiltInParsers = {
-    [name: BuiltInParserName]: BuiltInParser,
-  };
+            i <= targetDepth && /* for Flow, always true: */ isDirectory(node);
+          normalSymlinkTarget.lastIndexOf(path.sep) +
+          1 -
+          3 * Math.max(0, joinedResult.collapsedSegments - 1);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c8ee229` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ed1284a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

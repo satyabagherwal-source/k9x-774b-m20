@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T00:10:20.591Z",
+  "last_updated": "2026-12-10T00:21:07.698Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33308,
+  "total_items": 33315,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "3d402d9e",
-      "content_hash": "802862ef429e2ab9e4077b338b6d8314abea1f77f677b8b4b3008838e237879d",
+      "source_version": "1b17058c",
+      "content_hash": "3bfeae4de18a9da8cf0c77f032aa9caf49226b801611d18552f659db3db39bd0",
       "domain_letter": "B",
-      "persisted_at": "2026-12-09T18:57:39.514Z"
+      "persisted_at": "2026-12-10T00:21:00.042Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "3d402d9e",
-      "content_hash": "b6475c8535c502be9cf766056c624a1fc080592c70052c52c6f9b495b917d3ad",
+      "source_version": "1b17058c",
+      "content_hash": "46c84a119a9717e8d8d3ff7a8b13886681c8bce9293eaa4775d01e1fa7cc8c17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:57:39.744Z"
+      "persisted_at": "2026-12-10T00:21:00.302Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -215028,8 +215028,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "3d402d9e",
-      "content_hash": "e4e5d35022262ad85e8ed1cdce33336b86d0453ec9ff83f0062f875446262632",
+      "source_version": "1b17058c",
+      "content_hash": "36202326bfce17d2a3b78c241125e3563c187d067df340c98157b75dbec05591",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215322,6 +215322,11 @@
           "number": 13202,
           "title": "Use vendored Go test formatters by default",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13246,
+          "title": "Report unsupported group references in policy status",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215329,7 +215334,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T18:57:38.577Z",
+      "verified_at": "2026-12-10T00:20:59.110Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237579,8 +237584,8 @@
       "slug": "react-metro",
       "platform": "github",
       "source_url": "https://github.com/react/metro",
-      "source_version": "0c8ee229",
-      "content_hash": "b861a962fda3886544887a1fc1544c0940e66b081f2298b6b2cfb66bf478b688",
+      "source_version": "072e5a85",
+      "content_hash": "78b915ea69316d09cee9951b0c2b8b182fdf05bf1df1fccce675d2f330b8a02a",
       "dossier_path": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "promoted_rules": [
@@ -237638,6 +237643,11 @@
           "number": 12683,
           "title": "Replace literal dictionary keys with properties or Record",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13244,
+          "title": "Fix hierarchicalLookup through chained symlinks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237645,7 +237655,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T01:21:48.729Z",
+      "verified_at": "2026-12-10T00:20:52.936Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237687,10 +237697,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "repository": "react/metro",
-      "source_version": "0c8ee229",
-      "content_hash": "481ae9429ddb8b2c8c6216933d49f5ff98ecb5ff0462b0e85b4ad0817fb4f414",
+      "source_version": "072e5a85",
+      "content_hash": "ee643763ed08224b49d66d71dee3334b4b44bd09020a038faa1468e7099340ea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T01:21:49.608Z"
+      "persisted_at": "2026-12-10T00:20:53.874Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro",
@@ -237699,10 +237709,10 @@
       "relative_path": "08_VERIFICATION/react-metro-verification-protocol-empirical-defect-shield-for-react-metro.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/metro",
       "repository": "react/metro",
-      "source_version": "0c8ee229",
-      "content_hash": "eafb1b2cf3f325f6aea0a4b0bd98e9a575ce5a41e4fe5ba8aa6bd9add028a68a",
+      "source_version": "072e5a85",
+      "content_hash": "3bf9b4120809533f09a371cab59e84990a4d3f32385cddcae86fedaf53773635",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:21:49.848Z"
+      "persisted_at": "2026-12-10T00:20:54.152Z"
     },
     "learn-huggingface-google-vit-base-patch16-224": {
       "learning_id": "learn-huggingface-google-vit-base-patch16-224",
@@ -237801,9 +237811,9 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fa791f5845ef9c2088bf93d9673052676bf896927082aae46ee348a463c4fba",
+      "content_hash": "a0f495a0fecdbec0bd3d5f86fbc7ee1d1086594af35d323e1742465663b2658b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T01:21:56.224Z"
+      "persisted_at": "2026-12-10T00:21:05.367Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings",
@@ -237813,9 +237823,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-metro-learnings",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a9505674d9fd3c2ed98bd2626c5c926d545e8e94efc66f5230b0ce0315f6d6d",
+      "content_hash": "7468cba9ab58df9955e3d45d9720b7d89b1cf0e6bdfc245beaf59f7d3df615d6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:21:56.466Z"
+      "persisted_at": "2026-12-10T00:21:05.631Z"
     },
     "candidate_directive-clippy-unnecessary-to-owned": {
       "item_id": "candidate_directive-clippy-unnecessary-to-owned",
@@ -278162,8 +278172,8 @@
       "slug": "karmada-io-karmada",
       "platform": "github",
       "source_url": "https://github.com/karmada-io/karmada",
-      "source_version": "234dd595",
-      "content_hash": "2b8dd496e110fc4c41a1458eb1b3d3bffe77a64706e8f736456192b668db42c4",
+      "source_version": "29a1f318",
+      "content_hash": "5ffd3f507ce53999068bc20eb5c58eb91f9335eb2916c0ae21d72d3f43ae0dc6",
       "dossier_path": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "promoted_rules": [
@@ -278226,6 +278236,11 @@
           "number": 12337,
           "title": "Empirical Invariant Guard in binding-preemption.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13245,
+          "title": "Empirical Invariant Guard in accurate.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278233,7 +278248,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T01:40:11.752Z",
+      "verified_at": "2026-12-10T00:20:56.336Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278287,10 +278302,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/karmada-io-karmada-agent-contract-karmada-io-karmada-autonomous-specialist-perso.md",
       "title": "Agent Contract: karmada-io/karmada Autonomous Specialist Persona",
       "repository": "karmada-io/karmada",
-      "source_version": "234dd595",
-      "content_hash": "973df2e91dc5d17aa9182214c60ce0b043f81d88da5fff422a334281f0723b82",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-09T01:40:12.943Z"
+      "source_version": "29a1f318",
+      "content_hash": "bfc4fe7b39f8faeada96448e127f04d7369c47ac81346b88f10ed6a7e2090957",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T00:20:57.576Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada",
@@ -278299,10 +278314,10 @@
       "relative_path": "08_VERIFICATION/karmada-io-karmada-verification-protocol-empirical-defect-shield-for-karmada-io-.md",
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io/karmada",
       "repository": "karmada-io/karmada",
-      "source_version": "234dd595",
-      "content_hash": "9136cb4fa931f6b81cf10943b22ed116db2eb481060aa944690053bed6e071b3",
+      "source_version": "29a1f318",
+      "content_hash": "16e5b7b7b5afc62e392e0fa83c351d21e1e875798e447d703c5b6087eac9c6b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T01:40:13.181Z"
+      "persisted_at": "2026-12-10T00:20:57.819Z"
     },
     "rule-8831": {
       "learning_id": "rule-8831",
@@ -278350,9 +278365,9 @@
       "title": "Agent Contract: karmada-io-karmada-learnings Autonomous Specialist Persona",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "7200491e6c1a18a0da7ed1ddbe895f4085ebff69683b193d211a98a9abd55ee6",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-09T01:40:24.504Z"
+      "content_hash": "0709f67f15023f4f29231299d76c5c26d1be3609c45ecabc71525b9640d76a50",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T00:21:07.463Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings",
@@ -278362,9 +278377,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io-karmada-learnings",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fb9ed7fa1ef3f2ba74444d1843120c941b5cfd9675608e4665e5f319150179a",
+      "content_hash": "a29f24b9ea12e19c862e99174ef576dfbc42eb88464c66cbd1778fc495caf6e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T01:40:24.735Z"
+      "persisted_at": "2026-12-10T00:21:07.698Z"
     },
     "learn-github-digitalbazaar-pyld": {
       "learning_id": "learn-github-digitalbazaar-pyld",
@@ -296882,7 +296897,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "5578f7ae76b268060cfafaabbd1e7ecf90ab81b02c92b3e72ef9eb0b48d6b50d",
+      "content_hash": "9633b84025852355d9c1d5a59ca4a3f82197e764df96535ccde01a7fb07e3f72",
       "dossier_path": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "promoted_rules": [],
@@ -296891,7 +296906,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T07:44:45.213Z",
+      "verified_at": "2026-12-10T00:20:46.142Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296908,9 +296923,9 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "ff487081acc4b1340cc7e015641b74499e03099121f44d72f5ec62f23f2159d2",
+      "content_hash": "23b15ba1e2c05b34b56b3b277c4ce8dbebfb2106e0c3aba12602328edc00de1e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T07:44:45.800Z"
+      "persisted_at": "2026-12-10T00:20:46.767Z"
     },
     "rule-9092": {
       "learning_id": "rule-9092",
@@ -296946,9 +296961,9 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "6985dfa569a660d70dcabdf523ea274f40da1b9bcb535ec936b361b6e164a5f9",
+      "content_hash": "4969ea03f80a4f38d60d68654166b7cf4b84f7245a0228e849e608716271f376",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T07:44:59.608Z"
+      "persisted_at": "2026-12-10T00:21:03.604Z"
     },
     "rule-9093": {
       "learning_id": "rule-9093",
@@ -305580,10 +305595,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-architecture-intelligence-karmada-io-karmada-core-invariants.md",
       "title": "Architecture Intelligence: karmada-io/karmada Core Invariants",
       "repository": "karmada-io/karmada",
-      "source_version": "2e556991",
-      "content_hash": "422f5d0d3e630a726a9c03b675d4983fd0673f2319a00cf4c5e0ad8e40b96299",
+      "source_version": "29a1f318",
+      "content_hash": "f035c35002dccf79bfa59320f0f57bbcfdad3c162451bbf44052a67ab68de18d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T01:30:13.343Z"
+      "persisted_at": "2026-12-10T00:20:57.311Z"
     },
     "candidate_directive-helm-allow-initial-cert-provisioning-on-upgrade-in-auto-cert-mode": {
       "item_id": "candidate_directive-helm-allow-initial-cert-provisioning-on-upgrade-in-auto-cert-mode",
@@ -305605,9 +305620,9 @@
       "title": "Architecture Intelligence: karmada-io-karmada-learnings Core Invariants",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3b28ed043bcf09b41a1622950a915e0a83aaae03a7dd560c908f0c55ee08e77",
+      "content_hash": "bb221cb2fdcff552d3222af5a5ee86b5907cf5a0280d7f97159d92a9880f8ff6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T01:31:00.070Z"
+      "persisted_at": "2026-12-10T00:21:07.201Z"
     },
     "rule-9249": {
       "learning_id": "rule-9249",
@@ -464111,6 +464126,96 @@
       "content_hash": "94cdff169ca24bb05a53ee11f21a52f7c3f0ad0cad59b75687d6e62bd2b0ceae",
       "domain_letter": "H",
       "persisted_at": "2026-12-10T00:10:20.092Z"
+    },
+    "rule-13244": {
+      "learning_id": "rule-13244",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13244,
+      "title": "Fix hierarchicalLookup through chained symlinks",
+      "source_url": "https://github.com/react/metro",
+      "source_version": "072e5a85",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T00:20:52.936Z"
+    },
+    "candidate_directive-fix-hierarchicallookup-through-chained-symlinks": {
+      "item_id": "candidate_directive-fix-hierarchicallookup-through-chained-symlinks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9TY6-fix-hierarchicallookup-through-chained-symlinks.md",
+      "title": "Fix hierarchicalLookup through chained symlinks",
+      "repository": "react/metro",
+      "source_version": "072e5a85",
+      "content_hash": "5b0e05a9ddff44a41825a508115c3e2571ee406c11064e654fd1b8398d9f7984",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T00:20:53.602Z"
+    },
+    "rule-13245": {
+      "learning_id": "rule-13245",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13245,
+      "title": "Empirical Invariant Guard in accurate.go",
+      "source_url": "https://github.com/karmada-io/karmada",
+      "source_version": "29a1f318",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T00:20:56.336Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-accurate-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-accurate-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A47U-empirical-invariant-guard-in-accurate-go.md",
+      "title": "Empirical Invariant Guard in accurate.go",
+      "repository": "karmada-io-karmada-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4719f6c94aa366572133f9826e1c56f79a7e2555c50c28d4ddbb1addd018b344",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T00:21:06.906Z"
+    },
+    "rule-13246": {
+      "learning_id": "rule-13246",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13246,
+      "title": "Report unsupported group references in policy status",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "1b17058c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T00:20:59.110Z"
+    },
+    "candidate_directive-report-unsupported-group-references-in-policy-status": {
+      "item_id": "candidate_directive-report-unsupported-group-references-in-policy-status",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9YPI-report-unsupported-group-references-in-policy-status.md",
+      "title": "Report unsupported group references in policy status",
+      "repository": "cilium/cilium",
+      "source_version": "1b17058c",
+      "content_hash": "d23b53ef0738dd371731f6817c15e998d4f3e46c98909079d38e83de2a9c8805",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-10T00:20:59.767Z"
+    },
+    "candidate_directive-metro-file-map-fix-hierarchicallookup-through-chained-symlinks": {
+      "item_id": "candidate_directive-metro-file-map-fix-hierarchicallookup-through-chained-symlinks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A2SW-metro-file-map-fix-hierarchicallookup-through-chained-symlinks.md",
+      "title": "metro-file-map: Fix hierarchicalLookup through chained symlinks",
+      "repository": "react-metro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a82c5b86fe37723231a3a7ca064fce24de077961e37a729fb8255c61025c32c2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T00:21:05.072Z"
     }
   },
   "ai-builder-brain": {

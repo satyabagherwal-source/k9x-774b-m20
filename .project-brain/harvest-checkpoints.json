@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T00:10:13.269Z",
+  "last_updated": "2026-12-10T00:20:59.456Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -380,14 +380,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-      "content_hash": "5578f7ae76b268060cfafaabbd1e7ecf90ab81b02c92b3e72ef9eb0b48d6b50d",
-      "verified_at": "2026-12-05T07:44:45.526Z",
+      "content_hash": "9633b84025852355d9c1d5a59ca4a3f82197e764df96535ccde01a7fb07e3f72",
+      "verified_at": "2026-12-10T00:20:46.474Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T07:44:45.526Z"
+      "last_updated": "2026-12-10T00:20:46.474Z"
     },
     "nvidia/Nemotron-3-Diarization": {
       "repository": "nvidia/Nemotron-3-Diarization",
@@ -4341,14 +4341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karmada-io-karmada",
-      "content_hash": "2b8dd496e110fc4c41a1458eb1b3d3bffe77a64706e8f736456192b668db42c4",
-      "verified_at": "2026-12-09T01:40:12.093Z",
+      "content_hash": "5ffd3f507ce53999068bc20eb5c58eb91f9335eb2916c0ae21d72d3f43ae0dc6",
+      "verified_at": "2026-12-10T00:20:56.684Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:40:12.093Z"
+      "last_updated": "2026-12-10T00:20:56.684Z"
     },
     "milvus-io/bootcamp": {
       "repository": "milvus-io/bootcamp",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "e4e5d35022262ad85e8ed1cdce33336b86d0453ec9ff83f0062f875446262632",
-      "verified_at": "2026-12-09T18:57:38.929Z",
+      "content_hash": "36202326bfce17d2a3b78c241125e3563c187d067df340c98157b75dbec05591",
+      "verified_at": "2026-12-10T00:20:59.455Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T18:57:38.929Z"
+      "last_updated": "2026-12-10T00:20:59.455Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -8361,14 +8361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-metro",
-      "content_hash": "b861a962fda3886544887a1fc1544c0940e66b081f2298b6b2cfb66bf478b688",
-      "verified_at": "2026-12-07T01:21:49.060Z",
+      "content_hash": "78b915ea69316d09cee9951b0c2b8b182fdf05bf1df1fccce675d2f330b8a02a",
+      "verified_at": "2026-12-10T00:20:53.282Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T01:21:49.060Z"
+      "last_updated": "2026-12-10T00:20:53.282Z"
     },
     "Checkmarx/kics": {
       "repository": "Checkmarx/kics",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T01:30:59.550Z",
+  "timestamp": "2026-12-10T00:21:06.737Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-karmada-io-karmada-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [karmada-io-karmada-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T01:30:59.550Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T00:21:06.737Z`  
 > **Learning ID**: `LEARN-EVO-karmada-io-karmada-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from karmada-io-karmada-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source**: github ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
-> **Source Version**: `2e556991`  
+> **Source Version**: `29a1f318`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T01:30:10.861Z  
+> **Timestamp**: 2026-12-10T00:20:55.105Z  
 > **Learning ID**: `learn-github-karmada-io-karmada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T01:30:10.854Z  
+> **Harvest Timestamp**: 2026-12-10T00:20:55.100Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5785 stars
+- **Stars / Engagement**: 5789 stars
 
 ---
 
@@ -1012,11 +1012,11 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8134** (2026-12-04): **Unify scheduler capacity errors with `InsufficientCapacityError`**
-  *Symptoms*: **What type of PR is this?** /kind cleanup <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: Replica assignment still returns `UnschedulableError`, while cluster selection uses `InsufficientCapacityError`. This change consolidates both stages on `InsufficientCapacityError`.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Part of #7943  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note NONE ```  
+- **Issue #8162** (2026-12-07): **build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5**
+  *Symptoms*: Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.4 to 3.0.5. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/softprops/action-gh-release/releases">softprops/action-gh-release's releases</a>.</em></p> <blockquote> <h2>v3.0.5</h2> <p>Release reruns now replace generated notes instead of duplicating them, and asset-only runs skip unchanged release metadata. Explicitly requested edits still fail if GitHub denies them. Draft discovery avoids downloading unrelated releases' asset lists, and overlapping file patterns upload each matched path once.</p> <ul> <li>Notes and metadata: <a href="https://github.com/ump45nose"><code>@​ump45nose</code></a> (<a href="https://redirect.github.com/softprops/action-gh-release/issues/844">#844</a>) and <a href="https://github.com/danoli3"><code>@​danoli3</code></a> (<a href="https://redirect.github.com/softprops/action-gh-release/issues/852">#852</a>), integrated in <a href="https://redirect.github.com/softprops/action-gh-release/issues/872">#872</a>. With <code>generate_release_notes: true</code>, reruns replace existing notes, including manual edits. Supply <code>body</code> or <code>body_path</code> on each run to keep an introduction. Set <code>append_body: true</code> only if you want the old text and another generated block.</li> <li>Draft lookup: <a href="https://github.com/cxzhong"><code>@​cxzhong</code></a> (<a href="https://redirect.github.com/softprops
 
-- **Issue #8133** (2026-12-04): **Chore: update the release note**
-  *Symptoms*: **What type of PR is this?** /kind cleanup <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: Refer to https://github.com/karmada-io/karmada/pull/8132#discussion_r4739236890, optimizing the release-note skill.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Fixes #  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note None ```  
+- **Issue #8160** (2026-12-07): **fix: preserve user-set Service clusterIP when pruning irrelevant fields**
+  *Symptoms*: **What type of PR is this?**  /kind bug  **What this PR does / why we need it**:  `removeServiceIrrelevantField` dropped `spec.clusterIP`/`spec.clusterIPs` from every non-headless Service before it reached the member clusters, so a clusterIP the user set explicitly (e.g. the cluster DNS Service IP, fixed in every kubelet's `--cluster-dns`) was silently replaced by a member-allocated one. Because the pruning runs after OverridePolicy, an override could not set it either.  Kubernetes records a field in `managedFields` only when a client submitted it: an API-server-allocated `clusterIP` has no field-manager owner, while a user-set one is owned by the submitting manager. The pruner now uses that ownership as the discriminator: it keeps `clusterIP`/`clusterIPs` when a field manager owns that path and keeps stripping them otherwise. `None` (headless) is untouched.  When `managedFields` are absent entirely (the Work mutating webhook re-prunes a workload the binding controller already pruned), ownership cannot be determined, so the value is preserved; a controller-allocated IP is already gone at that point.  To let the Service pruner inspect `managedFields`, the kind-specific pruners now run before `RemoveIrrelevantFields` removes it. The other pruners do not read metadata fields, so the reorder is behavior-neutral for them.  **Trade-offs**:  - **Absent `managedFields` means preserve.** Ownership cannot be read on the second prune pass, so a `clusterIP` that looks allocated is kept. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1033,354 +1033,517 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e556991` (2026-12-04)
-**Commit Message**: Merge pull request #8134 from asarj/refactor/unify-capacity-errors
+### Incident Patch 1: `29a1f318` (2026-12-09)
+**Commit Message**: Merge pull request #8140 from zhzhuang-zju/multi-template-reschedule
 
-Unify scheduler capacity errors with `InsufficientCapacityError`
+feat: support rescheduling multi-template workloads on scale changes
 
-**File**: `docs/proposals/scheduling/binding-preemption/binding-preemption.md` (modified, +1/-1)
+**File**: `pkg/estimator/client/accurate.go` (modified, +6/-1)
 ```diff
-@@ -167,7 +167,7 @@ ResourceBinding enqueued → Pop (priority-ordered) → findClustersThatFit (Fil
- 
- There is no preemption phase. If scheduling fails, the binding enters `backoffQ` or `unschedulableBindings`.
- 
--**Where capacity is checked**: Filter plugins do **not** check resource capacity. Capacity is first evaluated in `selectClusters` via `calAvailableReplicas` (which queries the general-estimator and/or scheduler-estimator for `AllocatableReplicas`). Since #6597, `assignReplicas` no longer needs to be the authoritative capacity check. Cluster selection will return a typed `InsufficientCapacityError` when clusters pass non-capacity filters and placement constraints but do not have enough capacity. Affinity, taint, spread, and other non-capacity failures do not trigger preemption.
-+**Where capacity is checked**: Filter plugins do **not** check resource capacity. Capacity is first evaluated in `selectClusters` via `calAvailableReplicas` (which queries the general-estimator and/or scheduler-estimator for `AllocatableReplicas`). Both cluster selection and replica assignment can return a typed `InsufficientCapacityError` when clusters pass non-capacity filters and placement constraints but do not have enough capacity. Assignment checks include dynamic replica division and exhausted overflow tiers. Affinity, taint, spread, and other non-capacity failures do not trigger preemption. The error type does not override the preemption applicability checks below.
- 
- ### Existing Priority Scheduling
- 
-```
-
-**File**: `pkg/scheduler/core/assignment_test.go` (modified, +7/-7)
-```diff
-@@ -941,13 +941,13 @@ func Test_assignByDuplicatedStrategy(t *testing.T) {
- 	}
+@@ -72,7 +72,12 @@ func (se *SchedulerEstimator) MaxAvailableComponentSets(
+ 	req ComponentSetEstimationRequest,
+ ) ([]ComponentSetEstimationResponse, error) {
+ 	return getClusterComponentSetsConcurrently(parentCtx, req.Clusters, se.timeout, func(ctx context.Context, cluster string) (int32, error) {
+-		return se.maxAvailableComponentSets(ctx, cluster, req.Namespace, req.Components, req.AssumedWorkloads[cluster])
++		components := getScaleUpComponentDeltas(req.Components, req.ScheduledClusters, cluster)
++		if len(components) == 0 {
++			// No additional replicas need to be placed.
++			return 1, nil
++		}
++		return se.maxAvailableComponentSets(ctx, cluster, req.Namespace, components, req.AssumedWorkloads[cluster])
+ 	})
  }
  
--// Test_assignByDynamicStrategy_UnschedulableErrorPreserved verifies that when
--// assignByDynamicStrategy returns an error originating from an UnschedulableError,
-+// Test_assignByDynamicStrategy_InsufficientCapacityErrorPreserved verifies that when
-+// assignByDynamicStrategy returns an error originating from an InsufficientCapacityError,
- // the error type is preserved through fmt.Errorf wrapping so that callers can
- // detect it via errors.As.
--func Test_assignByDynamicStrategy_UnschedulableErrorPreserved(t *testing.T) {
-+func Test_assignByDynamicStrategy_InsufficientCapacityErrorPreserved(t *testing.T) {
- 	// Set up a state where available replicas (3) < requested replicas (10),
--	// which triggers UnschedulableError in dynamicDivideReplicas.
-+	// which triggers InsufficientCapacityError in dynamicDivideReplicas.
- 	candidates := []spreadconstraint.ClusterDetailInfo{
- 		{
- 			Name: ClusterMember1,
-@@ -973,8 +973,8 @@ func Test_assignByDynamicStrategy_UnschedulableErrorPreserved(t *testing.T) {
- 		t.Fatal("assignByDynamicStrategy() expected error, got nil")
- 	}
- 
--	var unschedulableErr *framework.UnschedulableError
--	if !errors.As(err, &unschedulableErr) {
--		t.Errorf("assignByDynamicStrategy() error type not preserved: errors.As(*UnschedulableError) = false, error = %v", err)
-+	var capacityErr *framework.InsufficientCapacityError
-+	if !errors.As(err, &capacityErr) {
-+		t.Errorf("assignByDynamicStrategy() error type not preserved: errors.As(*InsufficientCapacityError) = false, error = %v", err)
- 	}
- }
 ```
 
-**File**: `pkg/scheduler/core/common.go` (modified, +8/-1)
+**File**: `pkg/estimator/client/accurate_test.go` (modified, +53/-5)
 ```diff
-@@ -130,7 +130,14 @@ func assignWorkloadReplicas(clusters []spreadconstraint.ClusterDetailInfo, spec
- 		}
- 
- 		if remaining > 0 {
--			return nil, &framework.UnschedulableError{Message: "Clusters available replicas are not enough to schedule."}
-+			candidates := make([]*clusterv1alpha1.Cluster, len(clusters))
-+			for i, cluster := range clusters {
-+				candidates[i] = cluster.Cluster
-+			}
-+			return nil, &framework.InsufficientCapacityError{
-+				Message:           "Clusters available replicas are not enough to schedule.",
-+				CandidateClusters: candidates,
-+			}
- 		}
- 		return finalResults, nil
- 	}
-```
-
-**File**: `pkg/scheduler/core/common_test.go` (modified, +26/-12)
-```diff
-@@ -263,13 +263,14 @@ func TestAssignComponentSchedulingResults(t *testing.T) {
- 
- func TestAssignReplicas(t *testing.T) {
- 	tests := []struct {
--		name           string
--		clusters       []spreadconstraint.ClusterDetailInfo
--		spec           *workv1alpha2.ResourceBindingSpec
--		status         *workv1alpha2.ResourceBindingStatus
--		expectedResult []workv1alpha2.TargetCluster
--		expectedError  bool
--		expectedErrMsg string
-+		name                  string
-+		clusters              []spreadconstraint.ClusterDetailInfo
-+		spec                  *workv1alpha2.ResourceBindingSpec
-+		status                *workv1alpha2.ResourceBindingStatus
-+		expectedResult        []workv1alpha2.TargetCluster
-+		expectedError         bool
-+		expectedErrMsg        string
-+		expectedCapacityError bool
- 	}{
- 		{
- 			name: "Assign replicas to single cluster",
-@@ -397,8 +398,8 @@ func TestAssignReplicas(t *testing.T) {
- 		{
- 			name: "Overflow: all tiers exhausted, scheduling fails",
- 			clusters: []spreadconstraint.ClusterDetailInfo{
--				{Name: ClusterMember1, Cluster: helper.NewCluster(ClusterMember1), OverflowOrder: 0, AvailableReplicas: 2, AllocatableReplicas: 2},
- 				{Name: ClusterMember2, Cluster: helper.NewCluster(ClusterMember2), OverflowOrder: 1, AvailableReplicas: 2, AllocatableReplicas: 2},
-+				{Name: ClusterMember1, Cluster: helper.NewCluster(ClusterMember1), OverflowOrder: 0, AvailableReplicas: 2, AllocatableReplicas: 2},
- 			},
- 			spec: &workv1alpha2.ResourceBindingSpec{
- 				Replicas: 10,
-@@ -431,9 +432,10 @@ func TestAssignReplicas(t *testing.T) {
- 			status: &workv1alpha2.ResourceBindingStatus{
- 				SchedulerObservedAffinityName: "affinity1",
- 			},
--			expectedResult: nil,
--			expectedError:  true,
--			expectedErrMsg: "Clusters available replicas are not enough to schedule",
-+			expectedResult:        nil,
-+			expectedError:         true,
-+			expectedErrMsg:        "Clusters available replicas are not enough to schedule",
-+			expectedCapacityError: true,
- 		},
- 		{
- 			name: "Overflow: AvailableReplicas greater than AllocatableReplicas due to previously assigned replicas",
-@@ -512,7 +514,19 @@ func TestAssignReplicas(t *testing.T) {
- 			result, err := AssignReplicas(tt.clusters, tt.spec, tt.status)
- 
- 			if tt.expectedError {
--				assert.Error(t, err)
-+				if !assert.Error(t, err) {
-+					return
-+				}
-+				if tt.expectedCapacityError {
-+					var capacityErr *framework.InsufficientCapacityError
-+					if assert.ErrorAs(t, err, &capacityErr) {
-+						expectedClusters := make([]*clusterv1alpha1.Cluster, len(tt.clusters))
-+						for i, cluster := range tt.clusters {
-+							expectedClusters[i] = cluster.Cluster
-+						}
-+						assert.Equal(t, expectedClusters, capacityErr.CandidateClusters)
-+					}
-+				}
- 				if tt.expectedErrMsg != "" {
- 					assert.Contains(t, err.Error(), tt.expectedErrMsg)
- 				}
-```
-
-**File**: `pkg/scheduler/core/division_algorithm.go` (modified, +9/-1)
-```diff
-@@ -20,6 +20,7 @@ import (
- 	"fmt"
- 	"sort"
+@@ -29,6 +29,7 @@ import (
+ 	corev1 "k8s.io/api/core/v1"
+ 	"k8s.io/apimachinery/pkg/api/resource"
  
 +	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
  	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
- 	"github.com/karmada-io/karmada/pkg/scheduler/core/spreadconstraint"
-@@ -74,7 +75,14 @@ func getStaticWeightInfoList(clusters []spreadconstraint.ClusterDetailInfo, weig
- // dynamicDivideReplicas assigns a total number of replicas to the selected clusters by preference according to the resource.
- func dynamicDivideReplicas(state *assignState) ([]workv1alpha2.TargetCluster, error) {
- 	if state.availableReplicas < state.targetReplicas {
--		return nil, &framework.UnschedulableError{Message: fmt.Sprintf("Clusters available replicas %d are not enough to schedule.", state.availableReplicas)}
-+		candidates := make([]*clusterv1alpha1.Cluster, len(state.candidates))
-+		for i, candidate := range state.candidates {
-+			candidates[i] = candidate.Cluster
-+		}
-+		return nil, &framework.InsufficientCapacityError{
-+			Message:           fmt.Sprintf("Clusters available replicas %d are not enough to schedule.", state.availableReplicas),
-+			CandidateClusters: candidates,
-+		}
- 	}
- 
- 	switch state.strategyType {
-```
-
-**File**: `pkg/scheduler/core/division_algorithm_test.go` (modified, +26/-0)
-```diff
-@@ -19,7 +19,12 @@ package core
- import (
- 	"testing"
- 
-+	"github.com/stretchr/testify/assert"
-+
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	"github.com/karmada-io/karmada/pkg/scheduler/core/spreadconstraint"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
- 	"github.com/karmada-io/karmada/test/helper"
- )
- 
-@@ -148,3 +153,24 @@ func Test_dynamicDivideReplicas(t *testing.T) {
- 		})
- 	}
+ 	"github.com/karmada-io/karmada/pkg/estimator/pb"
+ 	estimatorservice "github.com/karmada-io/karmada/pkg/estimator/service"
+@@ -38,9 +39,10 @@ import (
+ // It avoids testify/mock's Arguments.Diff, which formats proto messages via %v and
+ // triggers a lazyInitOnce deadlock caused by the incomplete rawDescGZIP in estimator.pb.go.
+ type fakeEstimatorClient struct {
+-	capturedReq *pb.MaxAvailableReplicasRequest
+-	maxReplicas int32
+-	err         error
++	capturedReq          *pb.MaxAvailableReplicasRequest
++	capturedComponentReq *pb.MaxAvailableComponentSetsRequest
++	maxReplicas          int32
++	err                  error
  }
-+
-+func Test_dynamicDivideReplicas_InsufficientCapacity(t *testing.T) {
-+	candidates := []spreadconstraint.ClusterDetailInfo{
-+		{Name: ClusterMember2, Cluster: helper.NewCluster(ClusterMember2), AllocatableReplicas: 1},
-+		{Name: ClusterMember1, Cluster: helper.NewCluster(ClusterMember1)},
-+		{Name: ClusterMember3, Cluster: helper.NewCluster(ClusterMember3), AllocatableReplicas: 2},
-+	}
-+	result, err := dynamicDivideReplicas(&assignState{
-+		candidates:        candidates,
-+		availableReplicas: 3,
-+		targetReplicas:    4,
-+		strategyType:      DynamicWeightStrategy,
-+	})
-+	if result != nil {
-+		t.Fatalf("dynamicDivideReplicas() result = %v, want nil", result)
-+	}
-+	var capacityErr *framework.InsufficientCapacityError
-+	if assert.ErrorAs(t, err, &capacityErr) {
-+		assert.Equal(t, []*clusterv1alpha1.Cluster{candidates[0].Cluster, candidates[1].Cluster, candidates[2].Cluster}, capacityErr.CandidateClusters)
+ 
+ func (f *fakeEstimatorClient) MaxAvailableReplicas(_ context.Context, in *pb.MaxAvailableReplicasRequest, _ ...grpc.CallOption) (*pb.MaxAvailableReplicasResponse, error) {
+@@ -51,8 +53,9 @@ func (f *fakeEstimatorClient) MaxAvailableReplicas(_ context.Context, in *pb.Max
+ 	return &pb.MaxAvailableReplicasResponse{MaxReplicas: f.maxReplicas}, nil
+ }
+ 
+-func (f *fakeEstimatorClient) MaxAvailableComponentSets(_ context.Context, _ *pb.MaxAvailableComponentSetsRequest, _ ...grpc.CallOption) (*pb.MaxAvailableComponentSetsResponse, error) {
+-	return nil, nil
++func (f *fakeEstimatorClient) MaxAvailableComponentSets(_ context.Context, in *pb.MaxAvailableComponentSetsRequest, _ ...grpc.CallOption) (*pb.MaxAvailableComponentSetsResponse, error) {
++	f.capturedComponentReq = in
++	return &pb.MaxAvailableComponentSetsResponse{MaxSets: 2}, nil
+ }
+ 
+ func (f *fakeEstimatorClient) GetUnschedulableReplicas(_ context.Context, _ *pb.UnschedulableReplicasRequest, _ ...grpc.CallOption) (*pb.UnschedulableReplicasResponse, error) {
+@@ -66,6 +69,51 @@ func (f *fakeEstimatorClient) SelectVictims(_ context.Context, _ *pb.SelectVicti
+ // compile-time check
+ var _ estimatorservice.EstimatorClient = (*fakeEstimatorClient)(nil)
+ 
++func TestSchedulerEstimator_MaxAvailableComponentSets(t *testing.T) {
++	for _, tt := range []struct {
++		name             string
++		assignedReplicas int32
++		wantDelta        int32
++		wantAssignedSets int32
++	}{
++		{name: "scale up sends only the delta", assignedReplicas: 2, wantDelta: 1, wantAssignedSets: 2},
++		{name: "scale down skips the RPC", assignedReplicas: 4, wantAssignedSets: 1},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			assignedClient, otherClient := &fakeEstimatorClient{}, &fakeEstimatorClient{}
++			cache := NewSchedulerEstimatorCache()
++			cache.AddCluster("assigned", nil, assignedClient)
++			cache.AddCluster("other", nil, otherClient)
++			assigned, other := &clusterv1alpha1.Cluster{}, &clusterv1alpha1.Cluster{}
++			assigned.Name, other.Name = "assigned", "other"
++			estimator := NewSchedulerEstimator(cache, 5*time.Second)
++			got, err := estimator.MaxAvailableComponentSets(context.Background(), ComponentSetEstimationRequest{
++				Clusters:   []*clusterv1alpha1.Cluster{assigned, other},
++				Components: []workv1alpha2.Component{{Name: "worker", Replicas: 3}},
++				ScheduledClusters: []workv1alpha2.TargetCluster{{
++					Name:       assigned.Name,
++					Components: []workv1alpha2.TargetComponent{{Name: "worker", Replicas: tt.assignedReplicas}},
++				}},
++			})
++			require.NoError(t, err)
++			assert.ElementsMatch(t, []ComponentSetEstimationResponse{
++				{Name: assigned.Name, Sets: tt.wantAssignedSets},
++				{Name: other.Name, Sets: 2},
++			}, got)
++			require.NotNil(t, otherClient.capturedComponentReq)
++			require.Len(t, otherClient.capturedComponentReq.Components, 1)
++			assert.EqualValues(t, 3, otherClient.capturedComponentReq.Components[0].Replicas)
++			if tt.wantDelta == 0 {
++				assert.Nil(t, assignedClient.capturedComponentReq)
++			} else {
++				require.NotNil(t, assignedClient.capturedComponentReq)
++				require.Len(t, assignedClient.capturedComponentReq.Components, 1)
++				assert.Equal(t, tt.wantDelta, assignedClient.capturedComponentReq.Components[0].Replicas)
++			}
++		})
 +	}
 +}
++
+ func Test_toAssumedWorkload(t *testing.T) {
+ 	tests := []struct {
+ 		name           string
 ```
 
-**File**: `pkg/scheduler/framework/types.go` (modified, +5/-12)
+**File**: `pkg/estimator/client/general.go` (modified, +30/-1)
 ```diff
-@@ -89,21 +89,14 @@ func (f *FitError) Error() string {
- 	return reasonMsg
- }
- 
--// UnschedulableError describes a unschedulable error, for example due to insufficient resources.
--type UnschedulableError struct {
--	Message string
--}
--
--func (u *UnschedulableError) Error() string {
--	return u.Message
--}
--
- // InsufficientCapacityError indicates that otherwise feasible clusters lack enough capacity.
- type InsufficientCapacityError struct {
- 	Message string
--	// CandidateClusters are the clusters that satisfy every scheduling
--	// constraint except capacity, ordered by scheduler preference (score
--	// descending). They are the scope where preemption could free resources.
-+	// CandidateClusters are the otherwise feasible clusters supplied to the
-+	// failing selection or replica-assignment stage, in that stage's input order.
-+	// Selection orders candidates by scheduler preference; assignment preserves
-+	// its supplied order, including overflow tiers. Preemption applicability
-+	// must be checked separately.
- 	CandidateClusters []*clusterv1alpha1.Cluster
- }
- 
-```
-
-**File**: `pkg/scheduler/framework/types_test.go` (modified, +0/-23)
-```diff
-@@ -159,29 +159,6 @@ func TestFitError_Error(t *testing.T) {
+@@ -154,12 +154,41 @@ func deductAssumedWorkloadsFromSummary(resourceSummary *clusterv1alpha1.Resource
+ func (ge *GeneralEstimator) MaxAvailableComponentSets(_ context.Context, req ComponentSetEstimationRequest) ([]ComponentSetEstimationResponse, error) {
+ 	responses := make([]ComponentSetEstimationResponse, len(req.Clusters))
+ 	for i, cluster := range req.Clusters {
+-		maxComponentSets := ge.maxAvailableComponentSets(cluster, req.Components, req.AssumedWorkloads[cluster.Name])
++		components := getScaleUpComponentDeltas(req.Components, req.ScheduledClusters, cluster.Name)
++		if len(components) == 0 {
++			// If there are no scale-up components, the cluster can accommodate at least one complete component set.
++			responses[i] = ComponentSetEstimationResponse{Name: cluster.Name, Sets: 1}
++			continue
++		}
++		maxComponentSets := ge.maxAvailableComponentSets(cluster, components, req.AssumedWorkloads[cluster.Name])
+ 		responses[i] = ComponentSetEstimationResponse{Name: cluster.Name, Sets: maxComponentSets}
  	}
+ 	return responses, nil
  }
  
--func TestUnschedulableError_Error(t *testing.T) {
--	testCases := []struct {
--		name    string
--		message string
--	}{
--		{
--			name:    "Unschedulable due to insufficient resources",
--			message: "Insufficient CPU in all clusters",
--		},
--		{
--			name:    "Unschedulable due to taint mismatch",
--			message: "No cluster matches required tolerations",
--		},
--	}
--
--	for _, tc := range testCases {
--		t.Run(tc.name, func(t *testing.T) {
--			unschedulableErr := UnschedulableError{Message: tc.message}
--			assert.Equal(t, tc.message, unschedulableErr.Error())
--		})
--	}
--}
--
- func TestInsufficientCapacityError_Error(t *testing.T) {
- 	testCases := []struct {
- 		name    string
++// getScaleUpComponentDeltas returns new or increased components relative to the
++// sole scheduled cluster. Without a single scheduled cluster, it returns the full desired set.
++func getScaleUpComponentDeltas(components []workv1alpha2.Component, scheduledClusters []workv1alpha2.TargetCluster, targetCluster string) []workv1alpha2.Component {
++	if len(scheduledClusters) != 1 || targetCluster != scheduledClusters[0].Name {
++		return components
++	}
++	assignedReplicasByName := make(map[string]int32, len(scheduledClusters[0].Components))
++	for _, component := range scheduledClusters[0].Components {
++		assignedReplicasByName[component.Name] = component.Replicas
++	}
++
++	deltaComponents := make([]workv1alpha2.Component, 0)
++	for _, desired := range components {
++		assignedReplicas, wasAssigned := assignedReplicasByName[desired.Name]
++		if wasAssigned && desired.Replicas <= assignedReplicas {
++			continue
++		}
++		desired.Replicas -= assignedReplicas
++		deltaComponents = append(deltaComponents, desired)
++	}
++	return deltaComponents
++}
++
+ func (ge *GeneralEstimator) maxAvailableComponentSets(cluster *clusterv1alpha1.Cluster, components []workv1alpha2.Component, assumedWorkloads []AssumedWorkload) int32 {
+ 	resourceSummary := cluster.Status.ResourceSummary.DeepCopy()
+ 	if resourceSummary == nil {
+```
+
+**File**: `pkg/estimator/client/interface.go` (modified, +4/-0)
+```diff
+@@ -87,6 +87,10 @@ type ComponentSetEstimationRequest struct {
+ 	// to avoid over-commitment during back-to-back scheduling cycles.
+ 	// +optional
+ 	AssumedWorkloads map[string][]AssumedWorkload
++	// ScheduledClusters represents the clusters that the workload has already been scheduled to.
++	// In scale-up scenarios, we only need to consider the components that have not yet been assigned.
++	// +optional
++	ScheduledClusters []workv1alpha2.TargetCluster
+ }
+ 
+ // ComponentSetEstimationResponse represents how many complete component sets a cluster can accommodate.
+```
+
+**File**: `pkg/scheduler/core/estimation.go` (modified, +5/-4)
+```diff
+@@ -76,10 +76,11 @@ type multiTemplateEstimationContext struct {
+ // It uses MaxAvailableComponentSets to estimate capacity for workloads with multiple pod templates.
+ func calculateMultiTemplateAvailableSets(ctx context.Context, estCtx multiTemplateEstimationContext) ([]workv1alpha2.TargetCluster, error) {
+ 	req := estimatorclient.ComponentSetEstimationRequest{
+-		Clusters:         estCtx.clusters,
+-		Components:       estCtx.spec.Components,
+-		Namespace:        estCtx.spec.Resource.Namespace,
+-		AssumedWorkloads: estCtx.assumedWorkloads,
++		Clusters:          estCtx.clusters,
++		Components:        estCtx.spec.Components,
++		Namespace:         estCtx.spec.Resource.Namespace,
++		AssumedWorkloads:  estCtx.assumedWorkloads,
++		ScheduledClusters: estCtx.spec.Clusters,
+ 	}
+ 
+ 	namespacedKey := names.NamespacedKey(estCtx.spec.Resource.Namespace, estCtx.spec.Resource.Name)
+```
+
+**File**: `test/e2e/suites/base/schedule_multi_template_test.go` (modified, +160/-1)
+```diff
+@@ -30,7 +30,9 @@ import (
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
++	"k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/apimachinery/pkg/util/rand"
++	"k8s.io/client-go/dynamic"
+ 	"sigs.k8s.io/yaml"
+ 
+ 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
+@@ -76,7 +78,8 @@ var _ = ginkgo.Describe("[ScheduleMultiTemplate] schedule multi template resourc
+ 		}))
+ 	}
+ 
+-	ginkgo.Context("FlinkDeployment scheduling", func() {
++	// These specs share a cluster-scoped CRD and its propagation policy.
++	ginkgo.Context("FlinkDeployment scheduling", ginkgo.Serial, func() {
+ 		var (
+ 			flinkDeploymentCRD       apiextensionsv1.CustomResourceDefinition
+ 			flinkDeploymentNamespace string
+@@ -239,6 +242,162 @@ var _ = ginkgo.Describe("[ScheduleMultiTemplate] schedule multi template resourc
+ 				}, framework.PollTimeout, framework.PollInterval).Should(gomega.Succeed())
+ 			})
+ 		})
++
++		ginkgo.It("moves a FlinkDeployment when its current cluster cannot fit the scale-up", func(ctx context.Context) {
++			source := framework.ClusterNames()[0]
++			destination := framework.ClusterNames()[1]
++			namespace := fmt.Sprintf("flink-scale-%s", rand.String(RandomStrLength))
++			gomega.Expect(setupTestNamespace(namespace, kubeClient)).To(gomega.Succeed())
++			ginkgo.DeferCleanup(framework.RemoveNamespace, kubeClient, namespace)
++			framework.WaitNamespacePresentOnClusters([]string{source, destination}, namespace)
++
++			ginkgo.By("limiting CPU quota on the preferred cluster", func() {
++				// The initial set needs 150m (50m + 100m).
++				sourceClient := framework.GetClusterClient(source)
++				gomega.Expect(sourceClient).NotTo(gomega.BeNil())
++				cpuLimit := resource.MustParse("150m")
++				quota := &corev1.ResourceQuota{
++					ObjectMeta: metav1.ObjectMeta{Name: "flink-scale-up", Namespace: namespace},
++					Spec:       corev1.ResourceQuotaSpec{Hard: corev1.ResourceList{corev1.ResourceRequestsCPU: cpuLimit}},
++				}
++				framework.CreateResourceQuota(sourceClient, quota)
++				ginkgo.DeferCleanup(framework.RemoveResourceQuota, sourceClient, namespace, quota.Name)
++				gomega.Eventually(func(g gomega.Gomega) {
++					observed, err := sourceClient.CoreV1().ResourceQuotas(namespace).Get(ctx, quota.Name, metav1.GetOptions{})
++					g.Expect(err).NotTo(gomega.HaveOccurred())
++					g.Expect(observed.Status.Hard).To(gomega.HaveKey(corev1.ResourceRequestsCPU))
++					g.Expect(observed.Status.Used).To(gomega.HaveKey(corev1.ResourceRequestsCPU))
++				}, framework.PollTimeout, framework.PollInterval).Should(gomega.Succeed())
++			})
++
++			var obj *unstructured.Unstructured
++			var gvr schema.GroupVersionResource
++			var workloads dynamic.ResourceInterface
++			var waitForAssignment func(cluster string, taskManagers int32)
++
++			ginkgo.By("scheduling the initial workload on the preferred cluster", func() {
++				obj = &unstructured.Unstructured{}
++				gomega.Expect(yaml.Unmarshal([]byte(flinkDeploymentCRYAML), obj)).To(gomega.Succeed())
++				obj.SetNamespace(namespace)
++				obj.SetName("flink-scale-up")
++				gvr = obj.GroupVersionKind().GroupVersion().WithResource("flinkdeployments")
++				workloads = dynamicClient.Resource(gvr).Namespace(namespace)
++
++				policy := testhelper.NewPropagationPolicy(namespace, obj.GetName(), []policyv1alpha1.ResourceSelector{{
++					APIVersion: obj.GetAPIVersion(),
++					Kind:       obj.GetKind(),
++					Name:       obj.GetName(),
++				}}, policyv1alpha1.Placement{
++					ClusterAffinities: []policyv1alpha1.ClusterAffinityTerm{
++						{AffinityName: "preferred", ClusterAffinity: policyv1alpha1.ClusterAffinity{ClusterNames: []string{source}}},
++						{AffinityName: "fallback", ClusterAffinity: policyv1alpha1.ClusterAffinity{ClusterNames: []string{destination}}},
++					},
++					SpreadConstraints: []policyv1alpha1.SpreadConstraint{{
++						SpreadByField: policyv1alpha1.SpreadByFieldCluster,
++						MinGroups:     1,
++						MaxGroups:     1,
++					}},
++					ReplicaScheduling: &policyv1alpha1.ReplicaSchedulingStrategy{
++						ReplicaSchedulingType:     policyv1alpha1.ReplicaSchedulingTypeDivided,
++						ReplicaDivisionPreference: policyv1alpha1.ReplicaDivisionPreferenceAggregated,
++					},
++				})
++				framework.CreatePropagationPolicy(karmadaClient, policy)
++				ginkgo.DeferCleanup(framework.RemovePropagationPolicy, karmadaClient, namespace, policy.Name)
++				_, err := workloads.Create(ctx, obj, metav1.CreateOptions{})
++				gomega.Expect(err).NotTo(gomega.HaveOccurred())
++				ginkgo.DeferCleanup(workloads.Delete, obj.GetName(), metav1.DeleteOptions{})
++
++				bindings := karmadaClient.WorkV1alpha2().ResourceBindings(namespace)
++				bindingName := names.GenerateBindingName(obj.GetKind(), obj.GetName())
++				waitForAssignment = func(cluster string, taskManagers int32) {
++					gomega.Eventually(func(g gomega.Gomega) {
++						binding, err := bindings.Get(ctx, bindingName, metav1.GetOptions{})
++						g.Expect(err).NotTo(gomega.
 ```
 
 ---
 
-### Incident Patch 2: `c2079217` (2026-12-04)
-**Commit Message**: Merge pull request #8133 from zhzhuang-zju/releasenote-new
+### Incident Patch 2: `9f622bb5` (2026-12-09)
+**Commit Message**: Merge pull request #8138 from asarj/feature/preemption-eligibility-helpers
 
-Chore: update the release note
+feat(karmada-scheduler): Add preemption eligibility helpers
 
-**File**: `docs/CHANGELOG/CHANGELOG-1.17.md` (modified, +1/-2)
+**File**: `pkg/scheduler/core/preemption.go` (added, +50/-0)
 ```diff
-@@ -143,8 +143,7 @@ Download v1.17.8 from the [v1.17.8 release page](https://github.com/karmada-io/k
- ### Changes by Kind
- 
- #### Bug Fixes
--- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`. ([#8080](https://github.com/karmada-io/karmada/pull/8080), @karmada-bot)
--- `karmada-search`: Corrected the scope labels for proxied requests in request metrics. ([#8080](https://github.com/karmada-io/karmada/pull/8080), @karmada-bot)
-+- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`, and corrected the scope labels for proxied requests. ([#8080](https://github.com/karmada-io/karmada/pull/8080), @karmada-bot)
- 
- #### Others
- - `Karmada`: Removed the workflow for publishing images to Huawei Cloud SWR (`swr.ap-southeast-1.myhuaweicloud.com/karmada`). Pull images for this release from Docker Hub (`docker.io/karmada`) instead. ([#8006](https://github.com/karmada-io/karmada/pull/8006), @RainbowMango)
+@@ -0,0 +1,50 @@
++/*
++Copyright 2026 The Karmada Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package core
++
++import (
++	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
++	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
++	"github.com/karmada-io/karmada/pkg/features"
++)
++
++// isPreemptionApplicable reports whether a binding is a single-component workload
++// with explicit single-cluster placement.
++func isPreemptionApplicable(spec *workv1alpha2.ResourceBindingSpec) bool {
++	if spec == nil || !spec.IsWorkload() || len(spec.Components) > 1 {
++		return false
++	}
++	if spec.Placement == nil || spec.Placement.ClusterAffinities != nil {
++		return false
++	}
++	for _, constraint := range spec.Placement.SpreadConstraints {
++		if constraint.SpreadByField == policyv1alpha1.SpreadByFieldCluster && constraint.MaxGroups == 1 {
++			return true
++		}
++	}
++	return false
++}
++
++// preemptionEnabled reports whether the feature gates, policy and binding scope
++// allow preemption. Scheduling must still fail with an insufficient-capacity error.
++func preemptionEnabled(spec *workv1alpha2.ResourceBindingSpec) bool {
++	return features.PriorityBasedPreemptiveSchedulingEnabled() &&
++		isPreemptionApplicable(spec) &&
++		spec.SchedulePriority != nil &&
++		spec.SchedulePriority.PreemptionPolicy != nil &&
++		*spec.SchedulePriority.PreemptionPolicy == workv1alpha2.PreemptLowerPriority
++}
 ```
 
-**File**: `docs/CHANGELOG/CHANGELOG-1.18.md` (modified, +1/-2)
+**File**: `pkg/scheduler/core/preemption_test.go` (added, +247/-0)
 ```diff
-@@ -123,8 +123,7 @@ Download v1.18.5 from the [v1.18.5 release page](https://github.com/karmada-io/k
- ### Changes by Kind
- 
- #### Bug Fixes
--- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`. ([#8081](https://github.com/karmada-io/karmada/pull/8081), @karmada-bot)
--- `karmada-search`: Corrected the scope labels for proxied requests in request metrics. ([#8081](https://github.com/karmada-io/karmada/pull/8081), @karmada-bot)
-+- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`, and corrected the scope labels for proxied requests. ([#8081](https://github.com/karmada-io/karmada/pull/8081), @karmada-bot)
- 
- #### Others
- - `Karmada`: Removed the workflow for publishing images to Huawei Cloud SWR (`swr.ap-southeast-1.myhuaweicloud.com/karmada`). Pull images for this release from Docker Hub (`docker.io/karmada`) instead. ([#8007](https://github.com/karmada-io/karmada/pull/8007), @RainbowMango)
-```
-
-**File**: `docs/CHANGELOG/CHANGELOG-1.19.md` (modified, +1/-2)
-```diff
-@@ -92,8 +92,7 @@ Download v1.19.2 from the [v1.19.2 release page](https://github.com/karmada-io/k
- ### Changes by Kind
- 
- ### Bug Fixes
--- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
--- `karmada-search`: Corrected the scope labels for proxied requests in request metrics. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
-+- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`, and corrected the scope labels for proxied requests. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
- 
- ### Others
- - `Karmada`: Removed the workflow for publishing images to Huawei Cloud SWR (`swr.ap-southeast-1.myhuaweicloud.com/karmada`). Pull images for this release from Docker Hub (`docker.io/karmada`) instead. ([#8008](https://github.com/karmada-io/karmada/pull/8008), @RainbowMango)
-```
-
-**File**: `docs/CHANGELOG/CHANGELOG-1.20.md` (modified, +1/-2)
-```diff
-@@ -73,8 +73,7 @@ None.
- 
- ### Bug Fixes
- - `karmada-scheduler`: Fixed the handling of insufficient cluster capacity so that bindings are marked as unschedulable and enter the unschedulable queue when priority-based scheduling is enabled. ([#8024](https://github.com/karmada-io/karmada/pull/8024), @asarj)
--- `karmada-search`: Fixed the verb labels for proxied LIST requests in request count and latency metrics, which previously reported them as GET requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
--- `karmada-search`: Corrected the scope labels for proxied requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
-+- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`, and corrected the scope labels for proxied requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
- - `karmada-controller-manager`: Fixed Ingress dependency propagation when a `spec.tls` entry omits `secretName`. ([#8029](https://github.com/karmada-io/karmada/pull/8029), @lbarrosby)
- 
- ### Security
+@@ -0,0 +1,247 @@
++/*
++Copyright 2026 The Karmada Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package core
++
++import (
++	"fmt"
++	"testing"
++
++	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
++	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
++	"github.com/karmada-io/karmada/pkg/features"
++)
++
++func TestIsPreemptionApplicable(t *testing.T) {
++	singleCluster := &policyv1alpha1.Placement{
++		SpreadConstraints: []policyv1alpha1.SpreadConstraint{{
++			SpreadByField: policyv1alpha1.SpreadByFieldCluster,
++			MaxGroups:     1,
++		}},
++	}
++	tests := []struct {
++		name string
++		spec *workv1alpha2.ResourceBindingSpec
++		want bool
++	}{
++		{
++			name: "nil spec",
++		},
++		{
++			name: "non-workload",
++			spec: &workv1alpha2.ResourceBindingSpec{Placement: singleCluster},
++		},
++		{
++			name: "workload with replicas",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: singleCluster},
++			want: true,
++		},
++		{
++			name: "zero replicas with requirements",
++			spec: &workv1alpha2.ResourceBindingSpec{ReplicaRequirements: &workv1alpha2.ReplicaRequirements{}, Placement: singleCluster},
++			want: true,
++		},
++		{
++			name: "single component",
++			spec: &workv1alpha2.ResourceBindingSpec{Components: []workv1alpha2.Component{{Name: "worker"}}, Placement: singleCluster},
++			want: true,
++		},
++		{
++			name: "legacy workload also has one component",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Components: []workv1alpha2.Component{{Name: "worker"}}, Placement: singleCluster},
++			want: true,
++		},
++		{
++			name: "multiple components even with legacy replicas",
++			spec: &workv1alpha2.ResourceBindingSpec{
++				Replicas:   1,
++				Components: []workv1alpha2.Component{{Name: "manager"}, {Name: "worker"}},
++				Placement:  singleCluster,
++			},
++		},
++		{
++			name: "missing placement",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1},
++		},
++		{
++			name: "cluster affinities",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				ClusterAffinities: []policyv1alpha1.ClusterAffinityTerm{{AffinityName: "preferred"}},
++				SpreadConstraints: singleCluster.SpreadConstraints,
++			}},
++		},
++		{
++			name: "missing spread constraints",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{}},
++		},
++		{
++			name: "one cluster name does not establish single-cluster intent",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				ClusterAffinity: &policyv1alpha1.ClusterAffinity{ClusterNames: []string{"member1"}},
++			}},
++		},
++		{
++			name: "unset max groups",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				SpreadConstraints: []policyv1alpha1.SpreadConstraint{{SpreadByField: policyv1alpha1.SpreadByFieldCluster}},
++			}},
++		},
++		{
++			name: "multiple cluster groups",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				SpreadConstraints: []policyv1alpha1.SpreadConstraint{{SpreadByField: policyv1alpha1.SpreadByFieldCluster, MaxGroups: 2}},
++			}},
++		},
++		{
++			name: "one region is not one cluster",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				SpreadConstraints: []policyv1alpha1.SpreadConstraint{{SpreadByField: policyv1alpha1.SpreadByFieldRegion, MaxGroups: 1}},
++			}},
++		},
++		{
++			name: "one label group is not one cluster",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				SpreadConstraints: []policyv1alpha1.SpreadConstraint{{SpreadByLabel: "region", MaxGroups: 1}},
++			}},
++		},
++		{
++			name: "cluster constraint follows another spread constraint",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				SpreadConstraints: []policyv1alpha1.SpreadConstraint{
++					{SpreadByField: policyv1alpha1.SpreadByFieldRegion, MaxGroups: 1},
++					{SpreadByField: policyv1alpha1.SpreadByFieldCluster, MaxGroups: 1},
++				},
++			}},
++			want: true,
++		},
++	}
++	for _, test := range tests {
++		t.Run(test.name, func(t *testing.T) {
++			if got := isPreemptionApplicable(test.spec); got != test.want {
++				t.Errorf("isPreemptionApplicable() = %t, want %t", got, test.want)
++			}
++		})
++	}
++}
++
++func TestPreemptionEnabled(t *testing.T) {
++	preemptLowerPriority := workv1alpha2.PreemptLowerPriority
++	spec := &workv1alp
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8134** (2026-12-04): Unify scheduler capacity errors with `InsufficientCapacityError` (@asarj)
-- **PR #8133** (2026-12-04): Chore: update the release note (@zhzhuang-zju)
-- **PR #8132** (2026-11-30): publish release note for v1.20.0-rc.0,v1.19.2,v1.18.5,v1.17.8 (@zhzhuang-zju)
-- **PR #8131** (2026-11-30): build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 (@dependabot[bot])
-- **PR #8130** (2026-11-30): build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5 (@dependabot[bot])
-- **PR #8122** (2026-12-02): Revise binding preemption proposal to deliver in phases (@RainbowMango)
+- **PR #8162** (2026-12-07): build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 (@dependabot[bot])
+- **PR #8160** (closed): fix: preserve user-set Service clusterIP when pruning irrelevant fields (@pingxin403)
+- **PR #8155** (closed): docs: fix broken TOC anchors in CONTRIBUTING.md (@AnshikaGupta1602)
+- **PR #8140** (2026-12-09): feat: support rescheduling multi-template workloads on scale changes (@zhzhuang-zju)
+- **PR #8139** (2026-12-09): feat(karmada-scheduler-estimator): add `SelectVictims` RPC definitions (@asarj)
+- **PR #8138** (2026-12-09): feat(karmada-scheduler): Add preemption eligibility helpers (@asarj)
 
 ---
 
@@ -1400,31 +1563,36 @@ Chore: update the release note
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in binding-preemption.md
+## X. Empirical Invariant Guard in accurate.go
 
 **RULE**:
-When implementing operations in `docs/proposals/scheduling/binding-preemption/binding-preemption.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/estimator/client/accurate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e556991`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29a1f318`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/proposals/scheduling/binding-preemption/binding-preemption.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/estimator/client/accurate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-**Where capacity is checked**: Filter plugins do **not** check resource capacity. Capacity is first evaluated in `selectClusters` via `calAvailableReplicas` (which queries the general-estimator and/or scheduler-estimator for `AllocatableReplicas`). Both cluster selection and replica assignment can return a typed `InsufficientCapacityError` when clusters pass non-capacity filters and placement constraints but do not have enough capacity. Assignment checks include dynamic replica division and exhausted overflow tiers. Affinity, taint, spread, and other non-capacity failures do not trigger preemption. The error type does not override the preemption applicability checks below.
+		components := getScaleUpComponentDeltas(req.Components, req.ScheduledClusters, cluster)
+		if len(components) == 0 {
+			// No additional replicas need to be placed.
+			return 1, nil
+		}
+		return se.maxAvailableComponentSets(ctx, cluster, req.Namespace, components, req.AssumedWorkloads[cluster])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-**Where capacity is checked**: Filter plugins do **not** check resource capacity. Capacity is first evaluated in `selectClusters` via `calAvailableReplicas` (which queries the general-estimator and/or scheduler-estimator for `AllocatableReplicas`). Since #6597, `assignReplicas` no longer needs to be the authoritative capacity check. Cluster selection will return a typed `InsufficientCapacityError` when clusters pass non-capacity filters and placement constraints but do not have enough capacity. Affinity, taint, spread, and other non-capacity failures do not trigger preemption.
+		return se.maxAvailableComponentSets(ctx, cluster, req.Namespace, req.Components, req.AssumedWorkloads[cluster])
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e556991` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29a1f318` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

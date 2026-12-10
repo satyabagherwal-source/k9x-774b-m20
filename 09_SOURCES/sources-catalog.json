@@ -325,8 +325,8 @@
     "sourceUrl": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
     "sourceVersion": "hf-contrastive-lm-clm-v0.1-8b",
     "license": "Open-Source",
-    "contentHash": "5578f7ae76b268060cfafaabbd1e7ecf90ab81b02c92b3e72ef9eb0b48d6b50d",
-    "lastHarvestedAt": "2026-12-05T07:44:45.517Z",
+    "contentHash": "9633b84025852355d9c1d5a59ca4a3f82197e764df96535ccde01a7fb07e3f72",
+    "lastHarvestedAt": "2026-12-10T00:20:46.466Z",
     "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b"
   },
   "hf-nvidia-nemotron-3-diarization": {
@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "234dd595",
+    "sourceVersion": "29a1f318",
     "license": "Apache-2.0",
-    "contentHash": "2b8dd496e110fc4c41a1458eb1b3d3bffe77a64706e8f736456192b668db42c4",
-    "lastHarvestedAt": "2026-12-09T01:40:12.084Z",
+    "contentHash": "5ffd3f507ce53999068bc20eb5c58eb91f9335eb2916c0ae21d72d3f43ae0dc6",
+    "lastHarvestedAt": "2026-12-10T00:20:56.673Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "3d402d9e",
+    "sourceVersion": "1b17058c",
     "license": "Apache-2.0",
-    "contentHash": "e4e5d35022262ad85e8ed1cdce33336b86d0453ec9ff83f0062f875446262632",
-    "lastHarvestedAt": "2026-12-09T18:57:38.921Z",
+    "contentHash": "36202326bfce17d2a3b78c241125e3563c187d067df340c98157b75dbec05591",
+    "lastHarvestedAt": "2026-12-10T00:20:59.446Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -5493,10 +5493,10 @@
     "repository": "react/metro",
     "platform": "github",
     "sourceUrl": "https://github.com/react/metro",
-    "sourceVersion": "0c8ee229",
+    "sourceVersion": "072e5a85",
     "license": "MIT",
-    "contentHash": "b861a962fda3886544887a1fc1544c0940e66b081f2298b6b2cfb66bf478b688",
-    "lastHarvestedAt": "2026-12-07T01:21:49.050Z",
+    "contentHash": "78b915ea69316d09cee9951b0c2b8b182fdf05bf1df1fccce675d2f330b8a02a",
+    "lastHarvestedAt": "2026-12-10T00:20:53.274Z",
     "learningId": "learn-github-react-metro"
   },
   "checkmarx-kics": {

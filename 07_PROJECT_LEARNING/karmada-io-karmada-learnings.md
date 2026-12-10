@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source**: github ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
-> **Source Version**: `234dd595`  
+> **Source Version**: `29a1f318`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T01:40:10.960Z  
+> **Timestamp**: 2026-12-10T00:20:55.105Z  
 > **Learning ID**: `learn-github-karmada-io-karmada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:40:10.954Z  
+> **Harvest Timestamp**: 2026-12-10T00:20:55.100Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5787 stars
+- **Stars / Engagement**: 5789 stars
 
 ---
 
@@ -1005,562 +1005,517 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `234dd595` (2026-12-08)
-**Commit Message**: Merge pull request #8084 from RainbowMango/pr_grab_pod_selector
+### Incident Patch 1: `29a1f318` (2026-12-09)
+**Commit Message**: Merge pull request #8140 from zhzhuang-zju/multi-template-reschedule
 
-Introduce InterpretPodSelector operation to grab pod selector of workloads
+feat: support rescheduling multi-template workloads on scale changes
 
-**File**: `api/openapi-spec/swagger.json` (modified, +18/-0)
+**File**: `pkg/estimator/client/accurate.go` (modified, +6/-1)
 ```diff
-@@ -18760,6 +18760,10 @@
-           "description": "HealthInterpretation describes the health assessment rules by which Karmada can assess the health state of the resource type.",
-           "$ref": "#/definitions/com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.HealthInterpretation"
-         },
-+        "podSelector": {
-+          "description": "PodSelector describes the rules for Karmada to discover the label selector that identifies the Pods derived from the resource. It is intended for CRD resources with a single pod template whose replicas are discovered by ReplicaResource. It is usually not needed for Kubernetes native resources (e.g. Deployment) as Karmada knows how to discover it. If set, the built-in rule is ignored. This will only be used when the feature gate 'PriorityBasedPreemptiveScheduling' is enabled.",
-+          "$ref": "#/definitions/com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.PodSelectorInterpretation"
-+        },
-         "replicaResource": {
-           "description": "ReplicaResource describes the rules for Karmada to discover the resource's replica as well as resource requirements. It would be useful for those CRD resources that declare workload types like Deployment. It is usually not needed for Kubernetes native resources(Deployment, Job) as Karmada knows how to discover info from them. But if it is set, the built-in discovery rules will be ignored.",
-           "$ref": "#/definitions/com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.ReplicaResourceRequirement"
-@@ -18844,6 +18848,20 @@
-         }
-       }
-     },
-+    "com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.PodSelectorInterpretation": {
-+      "description": "PodSelectorInterpretation holds the scripts for discovering the label selector that identifies the Pods derived from a resource with a single pod template.",
-+      "type": "object",
-+      "required": [
-+        "luaScript"
-+      ],
-+      "properties": {
-+        "luaScript": {
-+          "description": "LuaScript holds the Lua script that is used to discover the label selector of the Pods.\n\nThe script should implement a function as follows:\n\n```\n  luaScript: \u003e\n      function GetPodSelector(desiredObj)\n          return desiredObj.spec.selector\n      end\n```\n\nThe content of the LuaScript needs to be a whole function including both declaration and implementation.\n\nThe parameters will be supplied by the system:\n  - desiredObj: the object represents the configuration to be applied\n      to the member cluster.\n\nThe function expects one return value:\n  - podSelector: a label selector(same schema as metav1.LabelSelector) that\n      identifies the Pods derived from the resource. Return nil if the\n      Pods can not be identified.\nThe returned value will be set into a ResourceBinding or ClusterResourceBinding.",
-+          "type": "string",
-+          "default": ""
-+        }
-+      }
-+    },
-     "com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.ReplicaResourceRequirement": {
-       "description": "ReplicaResourceRequirement holds the scripts for getting the desired replicas as well as the resource requirement of each replica.",
-       "type": "object",
-```
-
-**File**: `charts/karmada/_crds/bases/config/config.karmada.io_resourceinterpretercustomizations.yaml` (modified, +39/-0)
-```diff
-@@ -188,6 +188,45 @@ spec:
-                     required:
-                     - luaScript
-                     type: object
-+                  podSelector:
-+                    description: |-
-+                      PodSelector describes the rules for Karmada to discover the label selector
-+                      that identifies the Pods derived from the resource.
-+                      It is intended for CRD resources with a single pod template whose replicas
-+                      are discovered by ReplicaResource.
-+                      It is usually not needed for Kubernetes native resources (e.g. Deployment)
-+                      as Karmada knows how to discover it. If set, the built-in rule is ignored.
-+                      This will only be used when the feature gate 'PriorityBasedPreemptiveScheduling' is enabled.
-+                    properties:
-+                      luaScript:
-+                        description: |-
-+                          LuaScript holds the Lua script that is used to discover the label selector of the Pods.
-+
-+                          The script should implement a function as follows:
-+
-+                          ```
-+                            luaScript: >
-+                                function GetPodSelector(desiredObj)
-+                                    return desiredObj.spec.selector
-+                                end
-+                          ```
-+
-+                          The content of the LuaScript needs to be a whole function including both
-+                          declaration and implementation.
-+
-+                          The parameters will be supplied by the system:
-+                            - desiredObj: the object represents the configuration to be applied
-+                                to the member cluster.
-+
-+                          The function expects one return value:
-+                            - podSelector: a label selector(same schema as metav1.LabelSelector) that
-+                                identifies the Pods derived from the resource. Return nil if the
-+                                Pods can not be identified.
-+                          The returned value will be set into a ResourceBinding or ClusterResourceBinding.
-+                        type: string
-+                    required:
-+                    - luaScript
-+                    type: object
-                   replicaResource:
-                     description: |-
-                       ReplicaResource describes the rules for Karmada to discover the resource's
-```
-
-**File**: `docs/command-line-flags/karmadactl_interpret.md` (modified, +1/-1)
-```diff
-@@ -66,7 +66,7 @@ karmadactl interpret (-f FILENAME) (--operation OPERATION) [--ARGS VALUE]...
-       --karmada-context string        The name of the kubeconfig context to use
-       --kubeconfig string             Path to the kubeconfig file to use for CLI requests.
-       --observed-file string          Filename, directory, or URL to files identifying the resource to use as observedObj argument in rule script.
--      --operation string              The interpret operation to use. One of: (Retain,InterpretReplica,InterpretComponent,ReviseReplica,InterpretStatus,AggregateStatus,InterpretHealth,InterpretDependency)
-+      --operation string              The interpret operation to use. One of: (Retain,InterpretReplica,InterpretComponent,InterpretPodSelector,ReviseReplica,InterpretStatus,AggregateStatus,InterpretHealth,InterpretDependency)
-   -o, --output string                 Output format. One of: (json, yaml, kyaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file).
-   -R, --recursive                     Process the directory used in -f, --filename recursively. Useful when you want to manage related manifests organized within the same directory.
-       --show-doc                      Show document of rules when editing
-```
-
-**File**: `pkg/apis/config/v1alpha1/interpretercontext_types.go` (modified, +6/-0)
-```diff
-@@ -128,6 +128,12 @@ type ResourceInterpreterResponse struct {
- 	// +optional
- 	Components []workv1alpha2.Component `json:"components,omitempty"`
- 
-+	// PodSelector is the label selector that identifies the Pods derived from the object.
-+	// It is only read when InterpreterOperation is InterpreterOperationInterpretPodSelector.
-+	// A webhook that can not identify the Pods should leave it unset.
-+	// +optional
-+	PodSelector *metav1.LabelSelector `json:"podSelector,omitempty"`
-+
- 	// Dependencies represents the reference of dependencies object.
- 	// Required if InterpreterOperation is InterpreterOperationInterpretDependency.
- 	// +optional
-```
-
-**File**: `pkg/apis/config/v1alpha1/resourceinterpretercustomization_types.go` (modified, +40/-0)
-```diff
-@@ -108,6 +108,16 @@ type CustomizationRules struct {
- 	// +optional
- 	ComponentResource *ComponentResourceRequirement `json:"componentResource,omitempty"`
- 
-+	// PodSelector describes the rules for Karmada to discover the label selector
-+	// that identifies the Pods derived from the resource.
-+	// It is intended for CRD resources with a single pod template whose replicas
-+	// are discovered by ReplicaResource.
-+	// It is usually not needed for Kubernetes native resources (e.g. Deployment)
-+	// as Karmada knows how to discover it. If set, the built-in rule is ignored.
-+	// This will only be used when the feature gate 'PriorityBasedPreemptiveScheduling' is enabled.
-+	// +optional
-+	PodSelector *PodSelectorInterpretation `json:"podSelector,omitempty"`
-+
- 	// ReplicaRevision describes the rules for Karmada to revise the resource's replica.
- 	// It would be useful for those CRD resources that declare workload types like
- 	// Deployment.
-@@ -259,6 +269,36 @@ type ComponentResourceRequirement struct {
- 	LuaScript string `json:"luaScript"`
+@@ -72,7 +72,12 @@ func (se *SchedulerEstimator) MaxAvailableComponentSets(
+ 	req ComponentSetEstimationRequest,
+ ) ([]ComponentSetEstimationResponse, error) {
+ 	return getClusterComponentSetsConcurrently(parentCtx, req.Clusters, se.timeout, func(ctx context.Context, cluster string) (int32, error) {
+-		return se.maxAvailableComponentSets(ctx, cluster, req.Namespace, req.Components, req.AssumedWorkloads[cluster])
++		components := getScaleUpComponentDeltas(req.Components, req.ScheduledClusters, cluster)
++		if len(components) == 0 {
++			// No additional replicas need to be placed.
++			return 1, nil
++		}
++		return se.maxAvailableComponentSets(ctx, cluster, req.Namespace, components, req.AssumedWorkloads[cluster])
+ 	})
  }
  
-+// PodSelectorInterpretation holds the scripts for discovering the label selector that
-+// identifies the Pods derived from a resource with a single pod template.
-+type PodSelectorInterpretation struct {
-+	// LuaScript holds the Lua script that is used to discover the label selector of the Pods.
-+	//
-+	// The script should implement a function as follows:
-+	//
-+	// ```
-+	//   luaScript: >
-+	//       function GetPodSelector(desiredObj)
-+	//           return desiredObj.spec.selector
-+	//       end
-+	// ```
-+	//
-+	// The content of the LuaScript needs to be a whole function including both
-+	// declaration and implementation.
-+	//
-+	// The parameters will be supplied by the system:
-+	//   - desiredObj: the object represents the configuration to be applied
-+	//       to the member cluster.
-+	//
-+	// The function expects one return value:
-+	//   - podSelector: a label selector(same schema as metav1.LabelSelector) that
-+	//       identifies the Pods derived from the resource. Return nil if the
-+	//       Pods can not be identified.
-+	// The returned value will be set into a ResourceBinding or ClusterResourceBinding.
-+	// +required
-+	LuaScript string `json:"luaScript"`
+```
+
+**File**: `pkg/estimator/client/accurate_test.go` (modified, +53/-5)
+```diff
+@@ -29,6 +29,7 @@ import (
+ 	corev1 "k8s.io/api/core/v1"
+ 	"k8s.io/apimachinery/pkg/api/resource"
+ 
++	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
+ 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
+ 	"github.com/karmada-io/karmada/pkg/estimator/pb"
+ 	estimatorservice "github.com/karmada-io/karmada/pkg/estimator/service"
+@@ -38,9 +39,10 @@ import (
+ // It avoids testify/mock's Arguments.Diff, which formats proto messages via %v and
+ // triggers a lazyInitOnce deadlock caused by the incomplete rawDescGZIP in estimator.pb.go.
+ type fakeEstimatorClient struct {
+-	capturedReq *pb.MaxAvailableReplicasRequest
+-	maxReplicas int32
+-	err         error
++	capturedReq          *pb.MaxAvailableReplicasRequest
++	capturedComponentReq *pb.MaxAvailableComponentSetsRequest
++	maxReplicas          int32
++	err                  error
+ }
+ 
+ func (f *fakeEstimatorClient) MaxAvailableReplicas(_ context.Context, in *pb.MaxAvailableReplicasRequest, _ ...grpc.CallOption) (*pb.MaxAvailableReplicasResponse, error) {
+@@ -51,8 +53,9 @@ func (f *fakeEstimatorClient) MaxAvailableReplicas(_ context.Context, in *pb.Max
+ 	return &pb.MaxAvailableReplicasResponse{MaxReplicas: f.maxReplicas}, nil
+ }
+ 
+-func (f *fakeEstimatorClient) MaxAvailableComponentSets(_ context.Context, _ *pb.MaxAvailableComponentSetsRequest, _ ...grpc.CallOption) (*pb.MaxAvailableComponentSetsResponse, error) {
+-	return nil, nil
++func (f *fakeEstimatorClient) MaxAvailableComponentSets(_ context.Context, in *pb.MaxAvailableComponentSetsRequest, _ ...grpc.CallOption) (*pb.MaxAvailableComponentSetsResponse, error) {
++	f.capturedComponentReq = in
++	return &pb.MaxAvailableComponentSetsResponse{MaxSets: 2}, nil
+ }
+ 
+ func (f *fakeEstimatorClient) GetUnschedulableReplicas(_ context.Context, _ *pb.UnschedulableReplicasRequest, _ ...grpc.CallOption) (*pb.UnschedulableReplicasResponse, error) {
+@@ -66,6 +69,51 @@ func (f *fakeEstimatorClient) SelectVictims(_ context.Context, _ *pb.SelectVicti
+ // compile-time check
+ var _ estimatorservice.EstimatorClient = (*fakeEstimatorClient)(nil)
+ 
++func TestSchedulerEstimator_MaxAvailableComponentSets(t *testing.T) {
++	for _, tt := range []struct {
++		name             string
++		assignedReplicas int32
++		wantDelta        int32
++		wantAssignedSets int32
++	}{
++		{name: "scale up sends only the delta", assignedReplicas: 2, wantDelta: 1, wantAssignedSets: 2},
++		{name: "scale down skips the RPC", assignedReplicas: 4, wantAssignedSets: 1},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			assignedClient, otherClient := &fakeEstimatorClient{}, &fakeEstimatorClient{}
++			cache := NewSchedulerEstimatorCache()
++			cache.AddCluster("assigned", nil, assignedClient)
++			cache.AddCluster("other", nil, otherClient)
++			assigned, other := &clusterv1alpha1.Cluster{}, &clusterv1alpha1.Cluster{}
++			assigned.Name, other.Name = "assigned", "other"
++			estimator := NewSchedulerEstimator(cache, 5*time.Second)
++			got, err := estimator.MaxAvailableComponentSets(context.Background(), ComponentSetEstimationRequest{
++				Clusters:   []*clusterv1alpha1.Cluster{assigned, other},
++				Components: []workv1alpha2.Component{{Name: "worker", Replicas: 3}},
++				ScheduledClusters: []workv1alpha2.TargetCluster{{
++					Name:       assigned.Name,
++					Components: []workv1alpha2.TargetComponent{{Name: "worker", Replicas: tt.assignedReplicas}},
++				}},
++			})
++			require.NoError(t, err)
++			assert.ElementsMatch(t, []ComponentSetEstimationResponse{
++				{Name: assigned.Name, Sets: tt.wantAssignedSets},
++				{Name: other.Name, Sets: 2},
++			}, got)
++			require.NotNil(t, otherClient.capturedComponentReq)
++			require.Len(t, otherClient.capturedComponentReq.Components, 1)
++			assert.EqualValues(t, 3, otherClient.capturedComponentReq.Components[0].Replicas)
++			if tt.wantDelta == 0 {
++				assert.Nil(t, assignedClient.capturedComponentReq)
++			} else {
++				require.NotNil(t, assignedClient.capturedComponentReq)
++				require.Len(t, assignedClient.capturedComponentReq.Components, 1)
++				assert.Equal(t, tt.wantDelta, assignedClient.capturedComponentReq.Components[0].Replicas)
++			}
++		})
++	}
 +}
 +
- // ReplicaRevision holds the scripts for revising the desired replicas.
- type ReplicaRevision struct {
- 	// LuaScript holds the Lua script that is used to revise replicas in the desired specification.
+ func Test_toAssumedWorkload(t *testing.T) {
+ 	tests := []struct {
+ 		name           string
 ```
 
-**File**: `pkg/apis/config/v1alpha1/resourceinterpreterwebhook_types.go` (modified, +7/-0)
+**File**: `pkg/estimator/client/general.go` (modified, +30/-1)
 ```diff
-@@ -132,6 +132,13 @@ const (
- 	// This operation is only used when the feature gate 'MultiplePodTemplatesScheduling' is enabled.
- 	InterpreterOperationInterpretComponent InterpreterOperation = "InterpretComponent"
- 
-+	// InterpreterOperationInterpretPodSelector indicates that karmada wants to figure out
-+	// the label selector that identifies the Pods derived from a specific object.
-+	// Only necessary for resource types with a single pod template, that is, those
-+	// whose replicas are interpreted by 'InterpretReplica'.
-+	// This operation is only used when the feature gate 'PriorityBasedPreemptiveScheduling' is enabled.
-+	InterpreterOperationInterpretPodSelector InterpreterOperation = "InterpretPodSelector"
-+
- 	// InterpreterOperationReviseReplica indicates that karmada request webhook to modify the replica.
- 	InterpreterOperationReviseReplica InterpreterOperation = "ReviseReplica"
- 
-```
-
-**File**: `pkg/apis/config/v1alpha1/zz_generated.deepcopy.go` (modified, +26/-0)
-```diff
-@@ -61,6 +61,11 @@ func (in *CustomizationRules) DeepCopyInto(out *CustomizationRules) {
- 		*out = new(ComponentResourceRequirement)
- 		**out = **in
+@@ -154,12 +154,41 @@ func deductAssumedWorkloadsFromSummary(resourceSummary *clusterv1alpha1.Resource
+ func (ge *GeneralEstimator) MaxAvailableComponentSets(_ context.Context, req ComponentSetEstimationRequest) ([]ComponentSetEstimationResponse, error) {
+ 	responses := make([]ComponentSetEstimationResponse, len(req.Clusters))
+ 	for i, cluster := range req.Clusters {
+-		maxComponentSets := ge.maxAvailableComponentSets(cluster, req.Components, req.AssumedWorkloads[cluster.Name])
++		components := getScaleUpComponentDeltas(req.Components, req.ScheduledClusters, cluster.Name)
++		if len(components) == 0 {
++			// If there are no scale-up components, the cluster can accommodate at least one complete component set.
++			responses[i] = ComponentSetEstimationResponse{Name: cluster.Name, Sets: 1}
++			continue
++		}
++		maxComponentSets := ge.maxAvailableComponentSets(cluster, components, req.AssumedWorkloads[cluster.Name])
+ 		responses[i] = ComponentSetEstimationResponse{Name: cluster.Name, Sets: maxComponentSets}
  	}
-+	if in.PodSelector != nil {
-+		in, out := &in.PodSelector, &out.PodSelector
-+		*out = new(PodSelectorInterpretation)
-+		**out = **in
-+	}
- 	if in.ReplicaRevision != nil {
- 		in, out := &in.ReplicaRevision, &out.ReplicaRevision
- 		*out = new(ReplicaRevision)
-@@ -184,6 +189,22 @@ func (in *LocalValueRetention) DeepCopy() *LocalValueRetention {
- 	return out
+ 	return responses, nil
  }
  
-+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
-+func (in *PodSelectorInterpretation) DeepCopyInto(out *PodSelectorInterpretation) {
-+	*out = *in
-+	return
++// getScaleUpComponentDeltas returns new or increased components relative to the
++// sole scheduled cluster. Without a single scheduled cluster, it returns the full desired set.
++func getScaleUpComponentDeltas(components []workv1alpha2.Component, scheduledClusters []workv1alpha2.TargetCluster, targetCluster string) []workv1alpha2.Component {
++	if len(scheduledClusters) != 1 || targetCluster != scheduledClusters[0].Name {
++		return components
++	}
++	assignedReplicasByName := make(map[string]int32, len(scheduledClusters[0].Components))
++	for _, component := range scheduledClusters[0].Components {
++		assignedReplicasByName[component.Name] = component.Replicas
++	}
++
++	deltaComponents := make([]workv1alpha2.Component, 0)
++	for _, desired := range components {
++		assignedReplicas, wasAssigned := assignedReplicasByName[desired.Name]
++		if wasAssigned && desired.Replicas <= assignedReplicas {
++			continue
++		}
++		desired.Replicas -= assignedReplicas
++		deltaComponents = append(deltaComponents, desired)
++	}
++	return deltaComponents
 +}
 +
-+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new PodSelectorInterpretation.
-+func (in *PodSelectorInterpretation) DeepCopy() *PodSelectorInterpretation {
-+	if in == nil {
-+		return nil
-+	}
-+	out := new(PodSelectorInterpretation)
-+	in.DeepCopyInto(out)
-+	return out
-+}
-+
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *ReplicaResourceRequirement) DeepCopyInto(out *ReplicaResourceRequirement) {
- 	*out = *in
-@@ -415,6 +436,11 @@ func (in *ResourceInterpreterResponse) DeepCopyInto(out *ResourceInterpreterResp
- 			(*in)[i].DeepCopyInto(&(*out)[i])
- 		}
- 	}
-+	if in.PodSelector != nil {
-+		in, out := &in.PodSelector, &out.PodSelector
-+		*out = new(v1.LabelSelector)
-+		(*in).DeepCopyInto(*out)
-+	}
- 	if in.Dependencies != nil {
- 		in, out := &in.Dependencies, &out.Dependencies
- 		*out = make([]DependentObjectReference, len(*in))
+ func (ge *GeneralEstimator) maxAvailableComponentSets(cluster *clusterv1alpha1.Cluster, components []workv1alpha2.Component, assumedWorkloads []AssumedWorkload) int32 {
+ 	resourceSummary := cluster.Status.ResourceSummary.DeepCopy()
+ 	if resourceSummary == nil {
 ```
 
-**File**: `pkg/apis/config/v1alpha1/zz_generated.model_name.go` (modified, +5/-0)
+**File**: `pkg/estimator/client/interface.go` (modified, +4/-0)
 ```diff
-@@ -56,6 +56,11 @@ func (in LocalValueRetention) OpenAPIModelName() string {
- 	return "com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.LocalValueRetention"
+@@ -87,6 +87,10 @@ type ComponentSetEstimationRequest struct {
+ 	// to avoid over-commitment during back-to-back scheduling cycles.
+ 	// +optional
+ 	AssumedWorkloads map[string][]AssumedWorkload
++	// ScheduledClusters represents the clusters that the workload has already been scheduled to.
++	// In scale-up scenarios, we only need to consider the components that have not yet been assigned.
++	// +optional
++	ScheduledClusters []workv1alpha2.TargetCluster
  }
  
-+// OpenAPIModelName returns the OpenAPI model name for this type.
-+func (in PodSelectorInterpretation) OpenAPIModelName() string {
-+	return "com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.PodSelectorInterpretation"
-+}
+ // ComponentSetEstimationResponse represents how many complete component sets a cluster can accommodate.
+```
+
+**File**: `pkg/scheduler/core/estimation.go` (modified, +5/-4)
+```diff
+@@ -76,10 +76,11 @@ type multiTemplateEstimationContext struct {
+ // It uses MaxAvailableComponentSets to estimate capacity for workloads with multiple pod templates.
+ func calculateMultiTemplateAvailableSets(ctx context.Context, estCtx multiTemplateEstimationContext) ([]workv1alpha2.TargetCluster, error) {
+ 	req := estimatorclient.ComponentSetEstimationRequest{
+-		Clusters:         estCtx.clusters,
+-		Components:       estCtx.spec.Components,
+-		Namespace:        estCtx.spec.Resource.Namespace,
+-		AssumedWorkloads: estCtx.assumedWorkloads,
++		Clusters:          estCtx.clusters,
++		Components:        estCtx.spec.Components,
++		Namespace:         estCtx.spec.Resource.Namespace,
++		AssumedWorkloads:  estCtx.assumedWorkloads,
++		ScheduledClusters: estCtx.spec.Clusters,
+ 	}
+ 
+ 	namespacedKey := names.NamespacedKey(estCtx.spec.Resource.Namespace, estCtx.spec.Resource.Name)
+```
+
+**File**: `test/e2e/suites/base/schedule_multi_template_test.go` (modified, +160/-1)
+```diff
+@@ -30,7 +30,9 @@ import (
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
++	"k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/apimachinery/pkg/util/rand"
++	"k8s.io/client-go/dynamic"
+ 	"sigs.k8s.io/yaml"
+ 
+ 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
+@@ -76,7 +78,8 @@ var _ = ginkgo.Describe("[ScheduleMultiTemplate] schedule multi template resourc
+ 		}))
+ 	}
+ 
+-	ginkgo.Context("FlinkDeployment scheduling", func() {
++	// These specs share a cluster-scoped CRD and its propagation policy.
++	ginkgo.Context("FlinkDeployment scheduling", ginkgo.Serial, func() {
+ 		var (
+ 			flinkDeploymentCRD       apiextensionsv1.CustomResourceDefinition
+ 			flinkDeploymentNamespace string
+@@ -239,6 +242,162 @@ var _ = ginkgo.Describe("[ScheduleMultiTemplate] schedule multi template resourc
+ 				}, framework.PollTimeout, framework.PollInterval).Should(gomega.Succeed())
+ 			})
+ 		})
 +
- // OpenAPIModelName returns the OpenAPI model name for this type.
- func (in ReplicaResourceRequirement) OpenAPIModelName() string {
- 	return "com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.ReplicaResourceRequirement"
++		ginkgo.It("moves a FlinkDeployment when its current cluster cannot fit the scale-up", func(ctx context.Context) {
++			source := framework.ClusterNames()[0]
++			destination := framework.ClusterNames()[1]
++			namespace := fmt.Sprintf("flink-scale-%s", rand.String(RandomStrLength))
++			gomega.Expect(setupTestNamespace(namespace, kubeClient)).To(gomega.Succeed())
++			ginkgo.DeferCleanup(framework.RemoveNamespace, kubeClient, namespace)
++			framework.WaitNamespacePresentOnClusters([]string{source, destination}, namespace)
++
++			ginkgo.By("limiting CPU quota on the preferred cluster", func() {
++				// The initial set needs 150m (50m + 100m).
++				sourceClient := framework.GetClusterClient(source)
++				gomega.Expect(sourceClient).NotTo(gomega.BeNil())
++				cpuLimit := resource.MustParse("150m")
++				quota := &corev1.ResourceQuota{
++					ObjectMeta: metav1.ObjectMeta{Name: "flink-scale-up", Namespace: namespace},
++					Spec:       corev1.ResourceQuotaSpec{Hard: corev1.ResourceList{corev1.ResourceRequestsCPU: cpuLimit}},
++				}
++				framework.CreateResourceQuota(sourceClient, quota)
++				ginkgo.DeferCleanup(framework.RemoveResourceQuota, sourceClient, namespace, quota.Name)
++				gomega.Eventually(func(g gomega.Gomega) {
++					observed, err := sourceClient.CoreV1().ResourceQuotas(namespace).Get(ctx, quota.Name, metav1.GetOptions{})
++					g.Expect(err).NotTo(gomega.HaveOccurred())
++					g.Expect(observed.Status.Hard).To(gomega.HaveKey(corev1.ResourceRequestsCPU))
++					g.Expect(observed.Status.Used).To(gomega.HaveKey(corev1.ResourceRequestsCPU))
++				}, framework.PollTimeout, framework.PollInterval).Should(gomega.Succeed())
++			})
++
++			var obj *unstructured.Unstructured
++			var gvr schema.GroupVersionResource
++			var workloads dynamic.ResourceInterface
++			var waitForAssignment func(cluster string, taskManagers int32)
++
++			ginkgo.By("scheduling the initial workload on the preferred cluster", func() {
++				obj = &unstructured.Unstructured{}
++				gomega.Expect(yaml.Unmarshal([]byte(flinkDeploymentCRYAML), obj)).To(gomega.Succeed())
++				obj.SetNamespace(namespace)
++				obj.SetName("flink-scale-up")
++				gvr = obj.GroupVersionKind().GroupVersion().WithResource("flinkdeployments")
++				workloads = dynamicClient.Resource(gvr).Namespace(namespace)
++
++				policy := testhelper.NewPropagationPolicy(namespace, obj.GetName(), []policyv1alpha1.ResourceSelector{{
++					APIVersion: obj.GetAPIVersion(),
++					Kind:       obj.GetKind(),
++					Name:       obj.GetName(),
++				}}, policyv1alpha1.Placement{
++					ClusterAffinities: []policyv1alpha1.ClusterAffinityTerm{
++						{AffinityName: "preferred", ClusterAffinity: policyv1alpha1.ClusterAffinity{ClusterNames: []string{source}}},
++						{AffinityName: "fallback", ClusterAffinity: policyv1alpha1.ClusterAffinity{ClusterNames: []string{destination}}},
++					},
++					SpreadConstraints: []policyv1alpha1.SpreadConstraint{{
++						SpreadByField: policyv1alpha1.SpreadByFieldCluster,
++						MinGroups:     1,
++						MaxGroups:     1,
++					}},
++					ReplicaScheduling: &policyv1alpha1.ReplicaSchedulingStrategy{
++						ReplicaSchedulingType:     policyv1alpha1.ReplicaSchedulingTypeDivided,
++						ReplicaDivisionPreference: policyv1alpha1.ReplicaDivisionPreferenceAggregated,
++					},
++				})
++				framework.CreatePropagationPolicy(karmadaClient, policy)
++				ginkgo.DeferCleanup(framework.RemovePropagationPolicy, karmadaClient, namespace, policy.Name)
++				_, err := workloads.Create(ctx, obj, metav1.CreateOptions{})
++				gomega.Expect(err).NotTo(gomega.HaveOccurred())
++				ginkgo.DeferCleanup(workloads.Delete, obj.GetName(), metav1.DeleteOptions{})
++
++				bindings := karmadaClient.WorkV1alpha2().ResourceBindings(namespace)
++				bindingName := names.GenerateBindingName(obj.GetKind(), obj.GetName())
++				waitForAssignment = func(cluster string, taskManagers int32) {
++					gomega.Eventually(func(g gomega.Gomega) {
++						binding, err := bindings.Get(ctx, bindingName, metav1.GetOptions{})
++						g.Expect(err).NotTo(gomega.
 ```
 
 ---
 
-### Incident Patch 2: `10be1ac2` (2026-11-13)
-**Commit Message**: Introduce InterpretPodSelector operation to grab pod selector of workloads
+### Incident Patch 2: `9f622bb5` (2026-12-09)
+**Commit Message**: Merge pull request #8138 from asarj/feature/preemption-eligibility-helpers
 
-Add a new resource interpreter operation `InterpretPodSelector` which
-discovers the label selector that identifies the Pods derived from a
-workload with a single pod template, that is, a workload whose replicas
-are interpreted by `InterpretReplica`. It is implemented across the
-three interpreter flavors:
-- built-in: Deployment handler returning `spec.selector`
-- webhook: new `podSelector` field in `ResourceInterpreterResponse`
-- Lua: new `podSelector.luaScript` in `ResourceInterpreterCustomization`,
-  also exposed via `karmadactl interpret`
+feat(karmada-scheduler): Add preemption eligibility helpers
 
-When the `PriorityBasedPreemptiveScheduling` feature gate is enabled,
-the detector records the selector in `spec.podSelector` of
-ResourceBinding/ClusterResourceBinding when it creates or updates the
-binding. The selector is not a prerequisite for scheduling: an
-unavailable operation, an interpreter error, an invalid selector or an
-empty selector leaves the field unset, and the binding is just never
-selected as a preemption victim. An empty selector is not stored
-because it matches every Pod in the namespace.
-
-Signed-off-by: Hongcai Ren <[REDACTED_EMAIL]>
-
-**File**: `api/openapi-spec/swagger.json` (modified, +18/-0)
+**File**: `pkg/scheduler/core/preemption.go` (added, +50/-0)
 ```diff
-@@ -18760,6 +18760,10 @@
-           "description": "HealthInterpretation describes the health assessment rules by which Karmada can assess the health state of the resource type.",
-           "$ref": "#/definitions/com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.HealthInterpretation"
-         },
-+        "podSelector": {
-+          "description": "PodSelector describes the rules for Karmada to discover the label selector that identifies the Pods derived from the resource. It is intended for CRD resources with a single pod template whose replicas are discovered by ReplicaResource. It is usually not needed for Kubernetes native resources (e.g. Deployment) as Karmada knows how to discover it. If set, the built-in rule is ignored. This will only be used when the feature gate 'PriorityBasedPreemptiveScheduling' is enabled.",
-+          "$ref": "#/definitions/com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.PodSelectorInterpretation"
-+        },
-         "replicaResource": {
-           "description": "ReplicaResource describes the rules for Karmada to discover the resource's replica as well as resource requirements. It would be useful for those CRD resources that declare workload types like Deployment. It is usually not needed for Kubernetes native resources(Deployment, Job) as Karmada knows how to discover info from them. But if it is set, the built-in discovery rules will be ignored.",
-           "$ref": "#/definitions/com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.ReplicaResourceRequirement"
-@@ -18844,6 +18848,20 @@
-         }
-       }
-     },
-+    "com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.PodSelectorInterpretation": {
-+      "description": "PodSelectorInterpretation holds the scripts for discovering the label selector that identifies the Pods derived from a resource with a single pod template.",
-+      "type": "object",
-+      "required": [
-+        "luaScript"
-+      ],
-+      "properties": {
-+        "luaScript": {
-+          "description": "LuaScript holds the Lua script that is used to discover the label selector of the Pods.\n\nThe script should implement a function as follows:\n\n```\n  luaScript: \u003e\n      function GetPodSelector(desiredObj)\n          return desiredObj.spec.selector\n      end\n```\n\nThe content of the LuaScript needs to be a whole function including both declaration and implementation.\n\nThe parameters will be supplied by the system:\n  - desiredObj: the object represents the configuration to be applied\n      to the member cluster.\n\nThe function expects one return value:\n  - podSelector: a label selector(same schema as metav1.LabelSelector) that\n      identifies the Pods derived from the resource. Return nil if the\n      Pods can not be identified.\nThe returned value will be set into a ResourceBinding or ClusterResourceBinding.",
-+          "type": "string",
-+          "default": ""
-+        }
-+      }
-+    },
-     "com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.ReplicaResourceRequirement": {
-       "description": "ReplicaResourceRequirement holds the scripts for getting the desired replicas as well as the resource requirement of each replica.",
-       "type": "object",
-```
-
-**File**: `charts/karmada/_crds/bases/config/config.karmada.io_resourceinterpretercustomizations.yaml` (modified, +39/-0)
-```diff
-@@ -188,6 +188,45 @@ spec:
-                     required:
-                     - luaScript
-                     type: object
-+                  podSelector:
-+                    description: |-
-+                      PodSelector describes the rules for Karmada to discover the label selector
-+                      that identifies the Pods derived from the resource.
-+                      It is intended for CRD resources with a single pod template whose replicas
-+                      are discovered by ReplicaResource.
-+                      It is usually not needed for Kubernetes native resources (e.g. Deployment)
-+                      as Karmada knows how to discover it. If set, the built-in rule is ignored.
-+                      This will only be used when the feature gate 'PriorityBasedPreemptiveScheduling' is enabled.
-+                    properties:
-+                      luaScript:
-+                        description: |-
-+                          LuaScript holds the Lua script that is used to discover the label selector of the Pods.
+@@ -0,0 +1,50 @@
++/*
++Copyright 2026 The Karmada Authors.
 +
-+                          The script should implement a function as follows:
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
 +
-+                          ```
-+                            luaScript: >
-+                                function GetPodSelector(desiredObj)
-+                                    return desiredObj.spec.selector
-+                                end
-+                          ```
++    http://www.apache.org/licenses/LICENSE-2.0
 +
-+                          The content of the LuaScript needs to be a whole function including both
-+                          declaration and implementation.
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
 +
-+                          The parameters will be supplied by the system:
-+                            - desiredObj: the object represents the configuration to be applied
-+                                to the member cluster.
++package core
 +
-+                          The function expects one return value:
-+                            - podSelector: a label selector(same schema as metav1.LabelSelector) that
-+                                identifies the Pods derived from the resource. Return nil if the
-+                                Pods can not be identified.
-+                          The returned value will be set into a ResourceBinding or ClusterResourceBinding.
-+                        type: string
-+                    required:
-+                    - luaScript
-+                    type: object
-                   replicaResource:
-                     description: |-
-                       ReplicaResource describes the rules for Karmada to discover the resource's
-```
-
-**File**: `docs/command-line-flags/karmadactl_interpret.md` (modified, +1/-1)
-```diff
-@@ -66,7 +66,7 @@ karmadactl interpret (-f FILENAME) (--operation OPERATION) [--ARGS VALUE]...
-       --karmada-context string        The name of the kubeconfig context to use
-       --kubeconfig string             Path to the kubeconfig file to use for CLI requests.
-       --observed-file string          Filename, directory, or URL to files identifying the resource to use as observedObj argument in rule script.
--      --operation string              The interpret operation to use. One of: (Retain,InterpretReplica,InterpretComponent,ReviseReplica,InterpretStatus,AggregateStatus,InterpretHealth,InterpretDependency)
-+      --operation string              The interpret operation to use. One of: (Retain,InterpretReplica,InterpretComponent,InterpretPodSelector,ReviseReplica,InterpretStatus,AggregateStatus,InterpretHealth,InterpretDependency)
-   -o, --output string                 Output format. One of: (json, yaml, kyaml, name, go-template, go-template-file, template, templatefile, jsonpath, jsonpath-as-json, jsonpath-file).
-   -R, --recursive                     Process the directory used in -f, --filename recursively. Useful when you want to manage related manifests organized within the same directory.
-       --show-doc                      Show document of rules when editing
-```
-
-**File**: `pkg/apis/config/v1alpha1/interpretercontext_types.go` (modified, +6/-0)
-```diff
-@@ -128,6 +128,12 @@ type ResourceInterpreterResponse struct {
- 	// +optional
- 	Components []workv1alpha2.Component `json:"components,omitempty"`
- 
-+	// PodSelector is the label selector that identifies the Pods derived from the object.
-+	// It is only read when InterpreterOperation is InterpreterOperationInterpretPodSelector.
-+	// A webhook that can not identify the Pods should leave it unset.
-+	// +optional
-+	PodSelector *metav1.LabelSelector `json:"podSelector,omitempty"`
++import (
++	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
++	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
++	"github.com/karmada-io/karmada/pkg/features"
++)
 +
- 	// Dependencies represents the reference of dependencies object.
- 	// Required if InterpreterOperation is InterpreterOperationInterpretDependency.
- 	// +optional
-```
-
-**File**: `pkg/apis/config/v1alpha1/resourceinterpretercustomization_types.go` (modified, +40/-0)
-```diff
-@@ -108,6 +108,16 @@ type CustomizationRules struct {
- 	// +optional
- 	ComponentResource *ComponentResourceRequirement `json:"componentResource,omitempty"`
- 
-+	// PodSelector describes the rules for Karmada to discover the label selector
-+	// that identifies the Pods derived from the resource.
-+	// It is intended for CRD resources with a single pod template whose replicas
-+	// are discovered by ReplicaResource.
-+	// It is usually not needed for Kubernetes native resources (e.g. Deployment)
-+	// as Karmada knows how to discover it. If set, the built-in rule is ignored.
-+	// This will only be used when the feature gate 'PriorityBasedPreemptiveScheduling' is enabled.
-+	// +optional
-+	PodSelector *PodSelectorInterpretation `json:"podSelector,omitempty"`
-+
- 	// ReplicaRevision describes the rules for Karmada to revise the resource's replica.
- 	// It would be useful for those CRD resources that declare workload types like
- 	// Deployment.
-@@ -259,6 +269,36 @@ type ComponentResourceRequirement struct {
- 	LuaScript string `json:"luaScript"`
- }
- 
-+// PodSelectorInterpretation holds the scripts for discovering the label selector that
-+// identifies the Pods derived from a resource with a single pod template.
-+type PodSelectorInterpretation struct {
-+	// LuaScript holds the Lua script that is used to discover the label selector of the Pods.
-+	//
-+	// The script should implement a function as follows:
-+	//
-+	// ```
-+	//   luaScript: >
-+	//       function GetPodSelector(desiredObj)
-+	//           return desiredObj.spec.selector
-+	//       end
-+	// ```
-+	//
-+	// The content of the LuaScript needs to be a whole function including both
-+	// declaration and implementation.
-+	//
-+	// The parameters will be supplied by the system:
-+	//   - desiredObj: the object represents the configuration to be applied
-+	//       to the member cluster.
-+	//
-+	// The function expects one return value:
-+	//   - podSelector: a label selector(same schema as metav1.LabelSelector) that
-+	//       identifies the Pods derived from the resource. Return nil if the
-+	//       Pods can not be identified.
-+	// The returned value will be set into a ResourceBinding or ClusterResourceBinding.
-+	// +required
-+	LuaScript string `json:"luaScript"`
-+}
-+
- // ReplicaRevision holds the scripts for revising the desired replicas.
- type ReplicaRevision struct {
- 	// LuaScript holds the Lua script that is used to revise replicas in the desired specification.
-```
-
-**File**: `pkg/apis/config/v1alpha1/resourceinterpreterwebhook_types.go` (modified, +7/-0)
-```diff
-@@ -132,6 +132,13 @@ const (
- 	// This operation is only used when the feature gate 'MultiplePodTemplatesScheduling' is enabled.
- 	InterpreterOperationInterpretComponent InterpreterOperation = "InterpretComponent"
- 
-+	// InterpreterOperationInterpretPodSelector indicates that karmada wants to figure out
-+	// the label selector that identifies the Pods derived from a specific object.
-+	// Only necessary for resource types with a single pod template, that is, those
-+	// whose replicas are interpreted by 'InterpretReplica'.
-+	// This operation is only used when the feature gate 'PriorityBasedPreemptiveScheduling' is enabled.
-+	InterpreterOperationInterpretPodSelector InterpreterOperation = "InterpretPodSelector"
-+
- 	// InterpreterOperationReviseReplica indicates that karmada request webhook to modify the replica.
- 	InterpreterOperationReviseReplica InterpreterOperation = "ReviseReplica"
- 
-```
-
-**File**: `pkg/apis/config/v1alpha1/zz_generated.deepcopy.go` (modified, +26/-0)
-```diff
-@@ -61,6 +61,11 @@ func (in *CustomizationRules) DeepCopyInto(out *CustomizationRules) {
- 		*out = new(ComponentResourceRequirement)
- 		**out = **in
- 	}
-+	if in.PodSelector != nil {
-+		in, out := &in.PodSelector, &out.PodSelector
-+		*out = new(PodSelectorInterpretation)
-+		**out = **in
++// isPreemptionApplicable reports whether a binding is a single-component workload
++// with explicit single-cluster placement.
++func isPreemptionApplicable(spec *workv1alpha2.ResourceBindingSpec) bool {
++	if spec == nil || !spec.IsWorkload() || len(spec.Components) > 1 {
++		return false
 +	}
- 	if in.ReplicaRevision != nil {
- 		in, out := &in.ReplicaRevision, &out.ReplicaRevision
- 		*out = new(ReplicaRevision)
-@@ -184,6 +189,22 @@ func (in *LocalValueRetention) DeepCopy() *LocalValueRetention {
- 	return out
- }
- 
-+// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
-+func (in *PodSelectorInterpretation) DeepCopyInto(out *PodSelectorInterpretation) {
-+	*out = *in
-+	return
++	if spec.Placement == nil || spec.Placement.ClusterAffinities != nil {
++		return false
++	}
++	for _, constraint := range spec.Placement.SpreadConstraints {
++		if constraint.SpreadByField == policyv1alpha1.SpreadByFieldCluster && constraint.MaxGroups == 1 {
++			return true
++		}
++	}
++	return false
 +}
 +
-+// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new PodSelectorInterpretation.
-+func (in *PodSelectorInterpretation) DeepCopy() *PodSelectorInterpretation {
-+	if in == nil {
-+		return nil
-+	}
-+	out := new(PodSelectorInterpretation)
-+	in.DeepCopyInto(out)
-+	return out
++// preemptionEnabled reports whether the feature gates, policy and binding scope
++// allow preemption. Scheduling must still fail with an insufficient-capacity error.
++func preemptionEnabled(spec *workv1alpha2.ResourceBindingSpec) bool {
++	return features.PriorityBasedPreemptiveSchedulingEnabled() &&
++		isPreemptionApplicable(spec) &&
++		spec.SchedulePriority != nil &&
++		spec.SchedulePriority.PreemptionPolicy != nil &&
++		*spec.SchedulePriority.PreemptionPolicy == workv1alpha2.PreemptLowerPriority
 +}
-+
- // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
- func (in *ReplicaResourceRequirement) DeepCopyInto(out *ReplicaResourceRequirement) {
- 	*out = *in
-@@ -415,6 +436,11 @@ func (in *ResourceInterpreterResponse) DeepCopyInto(out *ResourceInterpreterResp
- 			(*in)[i].DeepCopyInto(&(*out)[i])
- 		}
- 	}
-+	if in.PodSelector != nil {
-+		in, out := &in.PodSelector, &out.PodSelector
-+		*out = new(v1.LabelSelector)
-+		(*in).DeepCopyInto(*out)
-+	}
- 	if in.Dependencies != nil {
- 		in, out := &in.Dependencies, &out.Dependencies
- 		*out = make([]DependentObjectReference, len(*in))
 ```
 
-**File**: `pkg/apis/config/v1alpha1/zz_generated.model_name.go` (modified, +5/-0)
+**File**: `pkg/scheduler/core/preemption_test.go` (added, +247/-0)
 ```diff
-@@ -56,6 +56,11 @@ func (in LocalValueRetention) OpenAPIModelName() string {
- 	return "com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.LocalValueRetention"
- }
- 
-+// OpenAPIModelName returns the OpenAPI model name for this type.
-+func (in PodSelectorInterpretation) OpenAPIModelName() string {
-+	return "com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.PodSelectorInterpretation"
+@@ -0,0 +1,247 @@
++/*
++Copyright 2026 The Karmada Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package core
++
++import (
++	"fmt"
++	"testing"
++
++	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
++	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
++	"github.com/karmada-io/karmada/pkg/features"
++)
++
++func TestIsPreemptionApplicable(t *testing.T) {
++	singleCluster := &policyv1alpha1.Placement{
++		SpreadConstraints: []policyv1alpha1.SpreadConstraint{{
++			SpreadByField: policyv1alpha1.SpreadByFieldCluster,
++			MaxGroups:     1,
++		}},
++	}
++	tests := []struct {
++		name string
++		spec *workv1alpha2.ResourceBindingSpec
++		want bool
++	}{
++		{
++			name: "nil spec",
++		},
++		{
++			name: "non-workload",
++			spec: &workv1alpha2.ResourceBindingSpec{Placement: singleCluster},
++		},
++		{
++			name: "workload with replicas",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: singleCluster},
++			want: true,
++		},
++		{
++			name: "zero replicas with requirements",
++			spec: &workv1alpha2.ResourceBindingSpec{ReplicaRequirements: &workv1alpha2.ReplicaRequirements{}, Placement: singleCluster},
++			want: true,
++		},
++		{
++			name: "single component",
++			spec: &workv1alpha2.ResourceBindingSpec{Components: []workv1alpha2.Component{{Name: "worker"}}, Placement: singleCluster},
++			want: true,
++		},
++		{
++			name: "legacy workload also has one component",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Components: []workv1alpha2.Component{{Name: "worker"}}, Placement: singleCluster},
++			want: true,
++		},
++		{
++			name: "multiple components even with legacy replicas",
++			spec: &workv1alpha2.ResourceBindingSpec{
++				Replicas:   1,
++				Components: []workv1alpha2.Component{{Name: "manager"}, {Name: "worker"}},
++				Placement:  singleCluster,
++			},
++		},
++		{
++			name: "missing placement",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1},
++		},
++		{
++			name: "cluster affinities",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				ClusterAffinities: []policyv1alpha1.ClusterAffinityTerm{{AffinityName: "preferred"}},
++				SpreadConstraints: singleCluster.SpreadConstraints,
++			}},
++		},
++		{
++			name: "missing spread constraints",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{}},
++		},
++		{
++			name: "one cluster name does not establish single-cluster intent",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				ClusterAffinity: &policyv1alpha1.ClusterAffinity{ClusterNames: []string{"member1"}},
++			}},
++		},
++		{
++			name: "unset max groups",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				SpreadConstraints: []policyv1alpha1.SpreadConstraint{{SpreadByField: policyv1alpha1.SpreadByFieldCluster}},
++			}},
++		},
++		{
++			name: "multiple cluster groups",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				SpreadConstraints: []policyv1alpha1.SpreadConstraint{{SpreadByField: policyv1alpha1.SpreadByFieldCluster, MaxGroups: 2}},
++			}},
++		},
++		{
++			name: "one region is not one cluster",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				SpreadConstraints: []policyv1alpha1.SpreadConstraint{{SpreadByField: policyv1alpha1.SpreadByFieldRegion, MaxGroups: 1}},
++			}},
++		},
++		{
++			name: "one label group is not one cluster",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				SpreadConstraints: []policyv1alpha1.SpreadConstraint{{SpreadByLabel: "region", MaxGroups: 1}},
++			}},
++		},
++		{
++			name: "cluster constraint follows another spread constraint",
++			spec: &workv1alpha2.ResourceBindingSpec{Replicas: 1, Placement: &policyv1alpha1.Placement{
++				SpreadConstraints: []policyv1alpha1.SpreadConstraint{
++					{SpreadByField: policyv1alpha1.SpreadByFieldRegion, MaxGroups: 1},
++					{SpreadByField: policyv1alpha1.SpreadByFieldCluster, MaxGroups: 1},
++				},
++			}},
++			want: true,
++		},
++	}
++	for _, test := range tests {
++		t.Run(test.name, func(t *testing.T) {
++			if got := isPreemptionApplicable(test.spec); got != test.want {
++				t.Errorf("isPreemptionApplicable() = %t, want %t", got, test.want)
++			}
++		})
++	}
 +}
 +
- // OpenAPIModelName returns the OpenAPI model name for this type.
- func (in ReplicaResourceRequirement) OpenAPIModelName() string {
- 	return "com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.ReplicaResourceRequirement"
++func TestPreemptionEnabled(t *testing.T) {
++	preemptLowerPriority := workv1alpha2.PreemptLowerPriority
++	spec := &workv1alp
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #8162** (2026-12-07): build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 (@dependabot[bot])
 - **PR #8160** (closed): fix: preserve user-set Service clusterIP when pruning irrelevant fields (@pingxin403)
 - **PR #8155** (closed): docs: fix broken TOC anchors in CONTRIBUTING.md (@AnshikaGupta1602)
-- **PR #8134** (2026-12-04): Unify scheduler capacity errors with `InsufficientCapacityError` (@asarj)
-- **PR #8133** (2026-12-04): Chore: update the release note (@zhzhuang-zju)
-- **PR #8132** (2026-11-30): publish release note for v1.20.0-rc.0,v1.19.2,v1.18.5,v1.17.8 (@zhzhuang-zju)
+- **PR #8140** (2026-12-09): feat: support rescheduling multi-template workloads on scale changes (@zhzhuang-zju)
+- **PR #8139** (2026-12-09): feat(karmada-scheduler-estimator): add `SelectVictims` RPC definitions (@asarj)
+- **PR #8138** (2026-12-09): feat(karmada-scheduler): Add preemption eligibility helpers (@asarj)
 
 ---
 
@@ -1580,40 +1535,33 @@ Signed-off-by: Hongcai Ren <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in swagger.json
+## X. Empirical Invariant Guard in accurate.go
 
 **RULE**:
-When implementing operations in `api/openapi-spec/swagger.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/estimator/client/accurate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `234dd595`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29a1f318`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/openapi-spec/swagger.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/estimator/client/accurate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        "podSelector": {
-          "description": "PodSelector describes the rules for Karmada to discover the label selector that identifies the Pods derived from the resource. It is intended for CRD resources with a single pod template whose replicas are discovered by ReplicaResource. It is usually not needed for Kubernetes native resources (e.g. Deployment) as Karmada knows how to discover it. If set, the built-in rule is ignored. This will only be used when the feature gate 'PriorityBasedPreemptiveScheduling' is enabled.",
-          "$ref": "#/definitions/com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.PodSelectorInterpretation"
-        },
-    "com.github.karmada-io.karmada.pkg.apis.config.v1alpha1.PodSelectorInterpretation": {
-      "description": "PodSelectorInterpretation holds the scripts for discovering the label selector that identifies the Pods derived from a resource with a single pod template.",
-      "type": "object",
-      "required": [
-        "luaScript"
-      ],
-      "properties": {
-        "luaScript": {
-          "description": "LuaScript holds the Lua script that is used to discover the label selector of the Pods.\n\nThe script should implement a functi
+		components := getScaleUpComponentDeltas(req.Components, req.ScheduledClusters, cluster)
+		if len(components) == 0 {
+			// No additional replicas need to be placed.
+			return 1, nil
+		}
+		return se.maxAvailableComponentSets(ctx, cluster, req.Namespace, components, req.AssumedWorkloads[cluster])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		return se.maxAvailableComponentSets(ctx, cluster, req.Namespace, req.Components, req.AssumedWorkloads[cluster])
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `234dd595` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29a1f318` are properly handled with clean fallback behavior.

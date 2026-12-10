@@ -17701,3 +17701,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-10T00:10:02.010Z |
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `0c60f094` | Multi-dimensional audit evidence | 2026-12-10T00:10:03.024Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `1c23e725` | Multi-dimensional audit evidence | 2026-12-10T00:10:13.260Z |
+| `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-12-10T00:20:46.466Z |
+| `learn-github-react-metro` | `https://github.com/react/metro` | `072e5a85` | Multi-dimensional audit evidence | 2026-12-10T00:20:53.274Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `29a1f318` | Multi-dimensional audit evidence | 2026-12-10T00:20:56.673Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `1b17058c` | Multi-dimensional audit evidence | 2026-12-10T00:20:59.446Z |
