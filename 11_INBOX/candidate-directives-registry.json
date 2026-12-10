@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T07:02:09.882Z",
+  "last_updated": "2026-12-10T07:12:55.336Z",
   "directives": [
     {
       "id": "CD-001",
@@ -130706,6 +130706,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-ZNWI",
+      "directive_title": "Update chacha20 to 0.10.2 to fix illegal instruction crash on Linux",
+      "source_repo": "zed-industries-zed-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZNWI-update-chacha20-to-0-10-2-to-fix-illegal-instruction-crash-on-linux.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-ZPD0",
+      "directive_title": "Switch test_ssh.py SSH-to-github tests from ssh-rsa to ssh-ed25519",
+      "source_repo": "saltstack-salt-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZPD0-switch-test_ssh-py-ssh-to-github-tests-from-ssh-rsa-to-ssh-ed25519.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ZKB5",
+      "directive_title": "agentmesh/identity): guard AgentIdentity.Verify against bad key length",
+      "source_repo": "microsoft/agent-governance-toolkit",
+      "source_commit": "c80f7654",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZKB5-agentmesh-identity-guard-agentidentity-verify-against-bad-key-length.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-9FC532",
+      "directive_title": "Update chacha20 to 0.10.2 to fix illegal instruction crash on Linux",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zed-industries-zed",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9FC532-update-chacha20-to-0-10-2-to-fix-illegal.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-60C9CA",
+      "directive_title": "Switch test_ssh.py SSH-to-github tests from ssh-rsa to ssh-ed25519",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "saltstack-salt",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-60C9CA-switch-test-ssh-py-ssh-to-github-tests-f.md",
+      "staged_date": "2026-12-10"
     }
   ]
 }

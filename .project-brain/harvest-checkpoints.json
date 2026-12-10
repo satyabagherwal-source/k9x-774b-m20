@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T07:02:02.503Z",
+  "last_updated": "2026-12-10T07:12:48.473Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3321,14 +3321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
-      "content_hash": "e5d72ec2001f76f27d6753bc098843c8e482c14f5e9d87cf286389ba3f16f88f",
-      "verified_at": "2026-12-08T20:42:21.177Z",
+      "content_hash": "db5d4683e49e6c66dddca20ee1c25fc446b23b9ae6ac5cf9dd5b4bcd41092589",
+      "verified_at": "2026-12-10T07:12:48.472Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T20:42:21.177Z"
+      "last_updated": "2026-12-10T07:12:48.472Z"
     },
     "SynaLinks/synalinks-skills": {
       "repository": "SynaLinks/synalinks-skills",
@@ -7266,14 +7266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-saltstack-salt",
-      "content_hash": "6e43838bed0435e5aa417a3e2be632fc21d60fd14648afff04d8f4a56eaffc6a",
-      "verified_at": "2026-12-09T09:08:24.890Z",
+      "content_hash": "94d6de6bc4f0c90bc6277101fa4f6c41fc2069dad7b808673ab7e4e23bf8388f",
+      "verified_at": "2026-12-10T07:12:45.722Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T09:08:24.890Z"
+      "last_updated": "2026-12-10T07:12:45.722Z"
     },
     "etcd-io/etcd": {
       "repository": "etcd-io/etcd",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "66cde5c9ec381ba50b1555694c4d5fcba57c8d0f7161ee32cfcf20e7c754243b",
-      "verified_at": "2026-12-09T00:15:15.558Z",
+      "content_hash": "1eaa3b53455c41800ad9a53d73014ff094d3f69b4338a0e37d2cc6e60c83fe07",
+      "verified_at": "2026-12-10T07:12:38.658Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:15:15.558Z"
+      "last_updated": "2026-12-10T07:12:38.658Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",
@@ -20946,14 +20946,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-amazon-fmr-ergo",
-      "content_hash": "8f4a855e9946beaadce1bd68b065916d3a0b519aa53d2d972b2221ab9e331c94",
-      "verified_at": "2026-12-05T15:26:48.600Z",
+      "content_hash": "12e4033a3de29fa80a5f4da34cebdaa1b6ae954ee14b09b96af69ca7e657abf3",
+      "verified_at": "2026-12-10T07:12:36.697Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T15:26:48.600Z"
+      "last_updated": "2026-12-10T07:12:36.697Z"
     },
     "gary23w/f-ck_data_brokers": {
       "repository": "gary23w/f-ck_data_brokers",

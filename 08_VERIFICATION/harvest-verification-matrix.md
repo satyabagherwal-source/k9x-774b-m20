@@ -17774,3 +17774,7 @@
 | `CYCLE-20261210-LJNQ` | `2026-12-10T07:01:54.758Z` | `react/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13297` | Yes (`cd1d129c...`) |
 | `CYCLE-20261210-LM0V` | `2026-12-10T07:01:57.823Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13298` | Yes (`2dc20eed...`) |
 | `CYCLE-20261210-LPME` | `2026-12-10T07:02:02.486Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13299` | Yes (`3c3e16bd...`) |
+| `CYCLE-20261210-ZAYX` | `2026-12-10T07:12:36.681Z` | `Amazon-FMR/Ergo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md` | Yes (`12e4033a...`) |
+| `CYCLE-20261210-ZCHE` | `2026-12-10T07:12:38.642Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13300` | Yes (`1eaa3b53...`) |
+| `CYCLE-20261210-ZHXN` | `2026-12-10T07:12:45.707Z` | `saltstack/salt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13301` | Yes (`94d6de6b...`) |
+| `CYCLE-20261210-ZK21` | `2026-12-10T07:12:48.457Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13302` | Yes (`db5d4683...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T07:02:10.787Z",
+  "last_updated": "2026-12-10T07:12:56.167Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T03:55:57.701Z",
@@ -63,7 +63,7 @@
       "staged_for_review": 1
     },
     "zed-industries-zed-learnings.md": {
-      "processed_at": "2026-12-09T00:15:24.425Z",
+      "processed_at": "2026-12-10T07:12:52.595Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3133,8 +3133,8 @@
       "staged_for_review": 1
     },
     "saltstack-salt-learnings.md": {
-      "processed_at": "2026-12-09T09:10:07.353Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-10T07:12:54.970Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "crawlcove-crawlcove-robots-txt-tester-learnings.md": {
@@ -4208,7 +4208,7 @@
       "staged_for_review": 0
     },
     "hf-amazon-fmr-ergo-learnings.md": {
-      "processed_at": "2026-12-05T15:27:01.651Z",
+      "processed_at": "2026-12-10T07:12:54.277Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4693,7 +4693,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9504,
+  "total_dossiers_evaluated": 9507,
   "total_canonical_promoted": 862,
-  "total_staged_for_review": 7097
+  "total_staged_for_review": 7099
 }

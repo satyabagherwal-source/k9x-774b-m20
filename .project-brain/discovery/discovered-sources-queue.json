@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T07:02:07.439Z",
+  "updated_at": "2026-12-10T07:12:53.020Z",
   "stats": {
-    "total_discovered": 16662,
-    "approved_pending_harvest": 15839,
+    "total_discovered": 16663,
+    "approved_pending_harvest": 15840,
     "harvested_count": 0,
     "rejected_count": 823,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15800,
+      "COMMUNITY_AND_EXPERT": 15801,
       "OFFICIAL_DOCUMENTATION": 505,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
@@ -360833,6 +360833,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
         "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-AA1DB9585A0E": {
+      "id": "SRC-AA1DB9585A0E",
+      "url": "https://crates.io/api/v1/crates/$CRATE_NAME/$version",
+      "title": "https://crates.io/api/v1/crates/$CRATE_NAME/$version",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T07:12:53.020Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
+        "fileName": "zed-industries-zed-learnings.md"
       }
     }
   }

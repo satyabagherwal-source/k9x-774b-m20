@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T07:02:10.230Z",
+  "last_updated": "2026-12-10T07:12:55.620Z",
   "total_records": 3763,
   "domains": {
     "A": {
@@ -18108,8 +18108,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "c5be9efa28b24ac25a63fc684398d65ab79c52a65714931e4c541fd52c93c084",
-      "created_at": "2026-12-09T00:15:16.127Z"
+      "content_hash": "b23b9272fe82e37b7d4b2c409cb10f35635147c398afd70016348193ac0de838",
+      "created_at": "2026-12-10T07:12:39.268Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -18117,8 +18117,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "3f2172479fd9b315959733d5f40b00b06f29f08ded88194f105b3492636a3f88",
-      "created_at": "2026-12-09T00:15:25.655Z"
+      "content_hash": "bd730703eb1d9a9fae3b1395641f55f4f85f75f766804fc783ef1391e3cca3de",
+      "created_at": "2026-12-10T07:12:53.730Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",
@@ -24838,8 +24838,8 @@
       "title": "Architecture Intelligence: saltstack/salt Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-saltstack-salt-architecture-intelligence-saltstack-salt-core-invariants.md",
       "repository": "saltstack/salt",
-      "content_hash": "899204712c84849c6eaaa1f5dd90d44ca0ca40e5e4b5cca164e5d26f6676d7e0",
-      "created_at": "2026-12-09T09:08:25.964Z"
+      "content_hash": "7d951471e91d20b8e3c9071fab190bcaa6885bc125d7d821eaffbd70b6f94ce6",
+      "created_at": "2026-12-10T07:12:46.318Z"
     },
     "domain_intelligence-product-intelligence-crate-ci-typos-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-crate-ci-typos-learnings-core-invariants",
@@ -24907,8 +24907,8 @@
       "title": "Architecture Intelligence: saltstack-salt-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-saltstack-salt-learnings-architecture-intelligence-saltstack-salt-learnings-core.md",
       "repository": "saltstack-salt-learnings",
-      "content_hash": "504358ca7e27543b52d64d123026b90e1acfc0641f8b3c1b7db83902812ec955",
-      "created_at": "2026-12-09T09:10:09.532Z"
+      "content_hash": "050e842383dbeb3c7c6ef9f509020b3ea3e9c8835e78edce7dd97eb34dfac9b9",
+      "created_at": "2026-12-10T07:12:55.620Z"
     },
     "domain_intelligence-technical-construction-intelligence-ydb-platform-ydb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ydb-platform-ydb-learnings-core-invariants",
@@ -52491,8 +52491,8 @@
       "title": "Technical Construction Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-agent-governance-toolkit-technical-construction-intelligence-microsoft.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "2c5a9c17322e669c63ea60aa38c05c7952d88dbb60f25f40a0bc6ac0f54444d3",
-      "created_at": "2026-12-03T01:28:22.320Z"
+      "content_hash": "dc79b39059ea40128be1f276e8594f9d629004283a46777f472e75ee38cd9177",
+      "created_at": "2026-12-10T07:12:49.071Z"
     },
     "DOM-F-FF6C8BD3": {
       "record_id": "DOM-F-FF6C8BD3",
@@ -53979,8 +53979,8 @@
       "title": "Research & Knowledge Intelligence: Amazon-FMR/Ergo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-fmr-ergo-research-knowledge-intelligence-amazon-fmr-ergo-core-invarian.md",
       "repository": "Amazon-FMR/Ergo",
-      "content_hash": "8c7687daa28c8ee9b9a4f10b82d0c9a6180a7e6bfb1f0a54f2bacb60ee0a58b8",
-      "created_at": "2026-12-05T15:26:48.887Z"
+      "content_hash": "8cb6c9fcb4fd1cb57b31cb70a10b882fb3f431f9349448d57cb6633661c442d6",
+      "created_at": "2026-12-10T07:12:37.009Z"
     },
     "DOM-D-FC46EB35": {
       "record_id": "DOM-D-FC46EB35",
@@ -54030,8 +54030,8 @@
       "title": "Research & Knowledge Intelligence: hf-amazon-fmr-ergo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-fmr-ergo-learnings-research-knowledge-intelligence-hf-amazon-fmr-ergo-.md",
       "repository": "hf-amazon-fmr-ergo-learnings",
-      "content_hash": "fca0d39674e7fc8eb051569c28e665068cb5018b03c8f32f853979110a00cbc1",
-      "created_at": "2026-12-05T15:27:01.959Z"
+      "content_hash": "ad14f7bca6afa7de1b20df63ec1c085189d5fbe09540ab464a09c8e587970d13",
+      "created_at": "2026-12-10T07:12:54.633Z"
     },
     "DOM-H-91A47097": {
       "record_id": "DOM-H-91A47097",

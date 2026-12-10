@@ -2123,10 +2123,10 @@
     "repository": "microsoft/agent-governance-toolkit",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "sourceVersion": "2a3d2529",
+    "sourceVersion": "c80f7654",
     "license": "MIT",
-    "contentHash": "e5d72ec2001f76f27d6753bc098843c8e482c14f5e9d87cf286389ba3f16f88f",
-    "lastHarvestedAt": "2026-12-08T20:42:21.167Z",
+    "contentHash": "db5d4683e49e6c66dddca20ee1c25fc446b23b9ae6ac5cf9dd5b4bcd41092589",
+    "lastHarvestedAt": "2026-12-10T07:12:48.463Z",
     "learningId": "learn-github-microsoft-agent-governance-toolkit"
   },
   "synalinks-synalinks-skills": {
@@ -4763,10 +4763,10 @@
     "repository": "saltstack/salt",
     "platform": "github",
     "sourceUrl": "https://github.com/saltstack/salt",
-    "sourceVersion": "e47a6ed4",
+    "sourceVersion": "308adc9d",
     "license": "Apache-2.0",
-    "contentHash": "6e43838bed0435e5aa417a3e2be632fc21d60fd14648afff04d8f4a56eaffc6a",
-    "lastHarvestedAt": "2026-12-09T09:08:24.881Z",
+    "contentHash": "94d6de6bc4f0c90bc6277101fa4f6c41fc2069dad7b808673ab7e4e23bf8388f",
+    "lastHarvestedAt": "2026-12-10T07:12:45.713Z",
     "learningId": "learn-github-saltstack-salt"
   },
   "etcd-io-etcd": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "9c4be021",
+    "sourceVersion": "1ca4abb3",
     "license": "NOASSERTION",
-    "contentHash": "66cde5c9ec381ba50b1555694c4d5fcba57c8d0f7161ee32cfcf20e7c754243b",
-    "lastHarvestedAt": "2026-12-09T00:15:15.550Z",
+    "contentHash": "1eaa3b53455c41800ad9a53d73014ff094d3f69b4338a0e37d2cc6e60c83fe07",
+    "lastHarvestedAt": "2026-12-10T07:12:38.648Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {
@@ -13855,8 +13855,8 @@
     "sourceUrl": "https://huggingface.co/Amazon-FMR/Ergo",
     "sourceVersion": "hf-amazon-fmr-ergo",
     "license": "Open-Source",
-    "contentHash": "8f4a855e9946beaadce1bd68b065916d3a0b519aa53d2d972b2221ab9e331c94",
-    "lastHarvestedAt": "2026-12-05T15:26:48.590Z",
+    "contentHash": "12e4033a3de29fa80a5f4da34cebdaa1b6ae954ee14b09b96af69ca7e657abf3",
+    "lastHarvestedAt": "2026-12-10T07:12:36.687Z",
     "learningId": "learn-huggingface-amazon-fmr-ergo"
   },
   "gary23w-f-ck_data_brokers": {

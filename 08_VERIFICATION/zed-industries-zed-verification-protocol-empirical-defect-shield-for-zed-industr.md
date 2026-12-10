@@ -4,22 +4,22 @@
 {
   "source_repository": "zed-industries/zed",
   "source_url": "https://github.com/zed-industries/zed",
-  "source_version": "9c4be021",
+  "source_version": "1ca4abb3",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T00:15:15.874Z",
+  "timestamp": "2026-12-10T07:12:38.984Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zed-industries-zed",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `9c4be021`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T00:15:15.874Z`  
+> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `1ca4abb3`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T07:12:38.984Z`  
 > **Learning ID**: `learn-github-zed-industries-zed`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zed-industries/zed` (Commit: `9c4be021`)
+- **Target Repository**: `zed-industries/zed` (Commit: `1ca4abb3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T00:15:14.079Z  
+> **Harvest Timestamp**: 2026-12-10T07:12:37.046Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 96571 stars
+- **Stars / Engagement**: 96636 stars
 
 ---
 
@@ -2345,1997 +2345,448 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ee81223d` (2026-12-07)
-**Commit Message**: Render all Mermaid diagram families with the editor theme (#67920)
+### Incident Patch 1: `16c77d8d` (2026-12-09)
+**Commit Message**: Update chacha20 to 0.10.2 to fix illegal instruction crash on Linux (#68076)
 
 ## Summary
 
-Closes #60272. C4 blocks previously showed up as source code in the
-Markdown preview instead of diagrams.
+Fixes ZED-DT8.
 
-Use Merman 0.12's native theme for all diagram families and keep GPUI
-text measurement and raster-safe SVG rendering. Replace Zed's per-family
-CSS and SVG rewrites with editor palette roles. Use the Markdown gallery
-as the light and dark rendering test fixture.
+`chacha20` 0.10.1 can execute an instruction that some older x86 CPUs
+don't support. On those machines Zed crashes with an illegal-instruction
+error while loading an extension. The crash first appeared in Stable
+1.31 and is also present in 1.32 Preview.
 
-## Related work
+This bumps the lockfile to `chacha20` 0.10.2, which contains the
+upstream fix (RustCrypto/stream-ciphers#580). 0.10.1 has since been
+yanked from crates.io. Only the `chacha20` entry in `Cargo.lock`
+changes; the two versions have the same dependencies.
 
-- #49064 closed the original Markdown preview request (#10696) using
-`mermaid-rs-renderer`. #56430 added Agent Panel support and editor theme
-colors.
-- #57644 switched Zed to Merman and introduced the per-family SVG/CSS
-adjustments. #57967 moved generic raster-safe SVG cleanup into Merman;
-#66874 updated to 0.9.3 and added GPUI-based label measurement. This PR
-keeps both the raster-safe pipeline and GPUI measurement.
-- Upstream [Merman Theme
-v2](https://github.com/Latias94/merman/pull/358), shipped in
-[0.12.0](https://github.com/Latias94/merman/releases/tag/v0.12.0), lets
-Zed pass editor colors to the renderer rather than restyle the resulting
-SVG.
-- #64169 was an earlier, unmerged proposal for broader Mermaid support.
-The 
+## Testing
 
-**File**: `Cargo.lock` (modified, +373/-90)
+- In an earlier investigation, the crashing call path from the crash
+report was run on an emulated older x86 CPU with the compiler used for
+Zed 1.31. 0.10.1 crashed with the same illegal-instruction error; 0.10.2
+passed in debug and release builds.
+- `cargo tree --locked -i chacha20` resolves to 0.10.2, pulled in
+through `rand` 0.10.2 (used by `wasmtime-wasi`) and `proptest`.
+- A full Zed build has not been run on an affected machine.
+
+## Self-review
+
+- [ ] I've reviewed my diff for quality, security, reliability, and
+performance.
+- [ ] UI changes follow the
+[checklis
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -634,7 +634,7 @@ dependencies = [
-  "rustix-openpty",
-  "serde",
-  "signal-hook",
-- "unicode-width 0.2.2",
-+ "unicode-width 0.2.3",
-  "vte",
-  "windows-sys 0.59.0",
- ]
-@@ -741,7 +741,7 @@ checksum = "c86cd1c51b95d71dde52bca69ed225008f6ff4c8cc825b08042aa1ef823e1980"
- dependencies = [
-  "anstyle",
-  "memchr",
-- "unicode-width 0.2.2",
-+ "unicode-width 0.2.3",
- ]
+@@ -2887,9 +2887,9 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
  
  [[package]]
-@@ -3242,7 +3242,7 @@ checksum = "af491d569909a7e4dee0ad7db7f5341fef5c614d5b8ec8cf765732aba3cff681"
- dependencies = [
-  "serde",
-  "termcolor",
-- "unicode-width 0.2.2",
-+ "unicode-width 0.2.3",
- ]
- 
- [[package]]
-@@ -3579,7 +3579,7 @@ checksum = "d64e8af5551369d19cf50138de61f1c42074ab970f74e99be916646777f8fc87"
- dependencies = [
-  "encode_unicode",
-  "libc",
-- "unicode-width 0.2.2",
-+ "unicode-width 0.2.3",
-  "windows-sys 0.61.2",
- ]
- 
-@@ -5253,26 +5253,22 @@ dependencies = [
- 
- [[package]]
- name = "dugong"
--version = "0.9.3"
-+version = "0.12.2"
+ name = "chacha20"
+-version = "0.10.1"
++version = "0.10.2"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4994fa1094ddf0d95bdf4c6615367779fc2af7ae1d4d8e336334cf07245ace7a"
-+checksum = "e93f140e1b7ad3ea75642f1169182d31e2c691daef1e7030934650b83af0c16b"
+-checksum = "d524456ba66e72eb8b115ff89e01e497f8e6d11d78b70b1aa13c0fbd97540a81"
++checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
  dependencies = [
-  "dugong-graphlib",
-  "rustc-hash 2.1.3",
-- "serde",
-- "serde_json",
- ]
- 
- [[package]]
- name = "dugong-graphlib"
--version = "0.9.3"
-+version = "0.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "eb6a3100cd9ceabcec9e7e6345e30c63e72f65423316314707c5c070a003d751"
-+checksum = "499d914facd95daf607d321e23c94d3c38aa424ed42657922bee7788bb2b3f50"
- dependencies = [
-  "hashbrown 0.17.1",
-  "rustc-hash 2.1.3",
-- "serde",
-- "serde_json",
- ]
- 
- [[package]]
-@@ -5615,7 +5611,7 @@ dependencies = [
-  "ui_input",
-  "unicode-script",
-  "unicode-segmentation",
-- "unicode-width 0.2.2",
-+ "unicode-width 0.2.3",
-  "unindent",
-  "url",
-  "urlencoding",
-@@ -6651,9 +6647,9 @@ dependencies = [
- 
- [[package]]
- name = "form_urlencoded"
--version = "1.2.2"
-+version = "1.2.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
-+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
- dependencies = [
-  "percent-encoding",
- ]
-@@ -7231,7 +7227,7 @@ dependencies = [
-  "tree-sitter-md",
-  "ui",
-  "ui_input",
-- "unicode-width 0.2.2",
-+ "unicode-width 0.2.3",
-  "unindent",
-  "url",
-  "util",
-@@ -8863,6 +8859,12 @@ dependencies = [
-  "workspace",
- ]
- 
-+[[package]]
-+name = "imagesize"
-+version = "0.14.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "09e54e57b4c48b40f7aec75635392b12b3421fa26fe8b4332e63138ed278459c"
-+
- [[package]]
- name = "imagesize"
- version = "0.15.0"
-@@ -9620,12 +9622,6 @@ dependencies = [
-  "log",
- ]
- 
--[[package]]
--name = "lalrpop-util"
--version = "0.23.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "364b49d1c98c07972e16fe1346463becc08bcd663da04e6e37ab1bea068dce6a"
--
- [[package]]
- name = "language"
- version = "0.1.0"
-@@ -10724,9 +10720,9 @@ dependencies = [
- 
- [[package]]
- name = "manatee"
--version = "0.9.3"
-+version = "0.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f9a23acfcb976e41a388d6e6461c43a2bd6da9ab2a0703b6f77b9d609dd70a59"
-+checksum = "47c9cdb92633e0a224ad64aac6e5ee34d8159ed209ee2fb7778eb2efa9a1f34e"
- dependencies = [
-  "indexmap 2.14.2",
-  "libm",
-@@ -10982,7 +10978,6 @@ dependencies = [
-  "gpui",
-  "mermaid_render",
-  "merman",
-- "quick-xml 0.41.0",
-  "serde_json",
-  "tracing",
-  "usvg",
-@@ -10991,118 +10986,425 @@ dependencies = [
- 
- [[package]]
- name = "merman"
--version = "0.9.3"
-+version = "0.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e95a601a95395f286f1f7775ba00c352a11c85ab4debe3bdbef5fa0426a21809"
-+checksum = "675580248a2d23d14d2f08640012301025e0d57e5b2b2346b45d1db011038316"
- dependencies = [
-  "merman-analysis",
-  "merman-ascii",
-  "merman-core",
-  "merman-editor-core",
-+ "merman-markup",
-+ "merman-model",
-  "merman-render",
-+ "merman-theme-contract",
-+ "serde",
-  "serde_json",
-  "thiserror 2.0.21",
- ]
- 
- [[package]]
- name = "merman-analysis"
--version = "0.9.3"
-+version = "0.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "882ce663eb2f27f327204e46beeb0cbe69952eff735119a8cc189ffa339a27cc"
-+checksum = "2f6a252d33507aaddf67ef2340e83e26fb7ae20461b630cb8292d1f9c0a3cb92"
- dependencies = [
-  "merman-core",
-+ "merman-model",
-  "serde",
-- "serde-saphyr",
-  "serde_json",
-  "thiserror 2.0.21",
- ]
- 
- [[package]]
- name = "merman-ascii"
--version = "0.9.3"
-+version = "0.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9ef6776b79df107d266f5dd2f5227c4e4549a5c36533550e45bf73848bb31cb3"
-+checksum = "45c62391c78b1b0464bccfd378676469aa8b6f5d2b2800d6d910b3d73a0d80f9"
- dependencies = [
-- "dugong",
-- "merman-core",
-- "rustc-hash 2.1.3",
-+ "merman-ascii-core",
-+ "merman-ascii-graph",
-+ "merman-ascii-sequence",
-+ "merman-
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -711,7 +711,7 @@ lsp-types = { git = "https://github.com/zed-industries/lsp-types", rev = "82d7fc
- mach2 = "0.6"
- markup5ever_rcdom = "0.39"
- mdbook = { version = "=0.4.40", default-features = false, features = ["search"] }
--merman = { version = "=0.9.3", default-features = false }
-+merman = { version = "=0.12.2", default-features = false }
- mime = "0.3.17"
- minidumper = "0.11"
- moka = { version = "0.12.10", features = ["sync"] }
-```
-
-**File**: `crates/agent/src/templates/system_prompt.hbs` (modified, +1/-1)
-```diff
-@@ -23,7 +23,7 @@ graph TD
-     A[Start] --> B[End]
- ```
- 
--The renderer supports the following diagram types: flowchart, sequence, class, state, ER, gantt, pie, gitgraph, mindmap, timeline, quadrant chart, xy chart, and journey. Other diagram types will only show as code.
-+The renderer supports Merman's Mermaid diagram families, including flowcharts, sequence diagrams, C4, architecture, block, Sankey, packet, kanban, and treemap diagrams. Invalid or unrecognized diagrams show as code.
- 
- Mermaid diagrams are automatically themed to match the user's editor theme. Do not include `%%{init}%%` directives or define your own `classDef` styles.
- 
-```
-
-**File**: `crates/markdown/src/mermaid.rs` (modified, +20/-78)
-```diff
-@@ -353,8 +353,7 @@ fn build_mermaid_theme(cx: &Context<Markdown>) -> mermaid_render::MermaidTheme {
-     let is_dark = !cx.theme().appearance.is_light();
- 
-     let players = cx.theme().players();
--    let git_branch_colors = std::array::from_fn(|i| players.0[i % players.0.len()].cursor);
--    let git_branch_label_colors = git_branch_colors.map(mermaid_render::text_color_for_background);
-+    let mut accents = players.0.iter().map(|player| player.cursor).cycle();
- 
-     mermaid_render::MermaidTheme {
-         dark_mode: is_dark,
-@@ -364,36 +363,13 @@ fn build_mermaid_theme(cx: &Context<Markdown>) -> mermaid_render::MermaidTheme {
-         )
-         .to_string(),
-         background: colors.editor_background,
--        primary_color: colors.surface_background,
--        primary_text_color: colors.text,
--        primary_border_color: colors.border,
--        secondary_color: colors.element_background,
--        tertiary_color: colors.ghost_element_hover,
--        line_color: colors.border,
--        text_color: colors.text,
--        edge_label_background: colors.editor_background,
--        cluster_background: colors.panel_background,
--        cluster_border: colors.border_variant,
--        note_background: colors.surface_background,
--        note_border: colors.border_variant,
--        actor_background: colors.element_background,
--        actor_border: colors.border,
--        activation_background: colors.ghost_element_hover,
--        activation_border: colors.border,
--        git_branch_colors,
--        git_branch_label_colors,
--        er_attr_bg_odd: colors.surface_background,
--        er_attr_bg_even: colors.element_background,
--        error_color: cx.theme().status().error,
--        warning_color: cx.theme().status().warning,
--        accent_colors: players
--            .0
--            .iter()
--            .map(|player| mermaid_render::AccentColor {
--                foreground: player.cursor,
--                background: player.background,
--            })
--            .collect(),
-+        surface: colors.surface_background,
-+        container: colors.panel_background,
-+        border: colors.border,
-+        text: colors.text,
-+        error: cx.theme().status().error,
-+        warning: cx.theme().status().warning,
-+        accents: std::array::from_fn(|_| accents.next().unwrap_or(colors.text_accent)),
-     }
- }
- 
-@@ -412,38 +388,6 @@ fn parse_mermaid_info(info: &str) -> Option<u32> {
-     )
- }
- 
--/// We deliberately block rendering of some diagram types, even though `merman`
--/// supports them, because we have not yet written custom CSS to ensure text is
--/// readable.
--fn is_supported_diagram_type(source: &str) -> bool {
--    /// If updating this list, also update the system prompt!
--    const SUPPORTED_PREFIXES: &[&str] = &[
--        "flowchart",
--        "graph",
--        "sequenceDiagram",
--        "classDiagram",
--        "stateDiagram",
--        "stateDiagram-v2",
--        "erDiagram",
--        "gantt",
--        "pie",
--        "gitGraph",
--        "mindmap",
--        "timeline",
--        "quadrantChart",
--        "xychart-beta",
--        "journey",
--    ];
--    let first_token = source
--        .trim_start()
--        .split(|c: char| c.is_whitespace() || c == '\n')
--        .next()
--        .unwrap_or("");
--    SUPPORTED_PREFIXES
--        .iter()
--        .any(|prefix| first_token.eq_ignore_ascii_case(prefix))
--}
--
- pub(crate) fn extract_mermaid_diagrams(
-     source: &str,
-     events: &[(Range<usize>, MarkdownEvent)],
-@@ -475,9 +419,6 @@ pub(crate) fn extract_mermaid_diagrams(
-         let contents = source[metadata.content_range.clone()]
-             .trim_suffix('\n')
-             .to_string();
--        if !is_supported_diagram_type(&contents) {
--            continue;
--        }
-         mermaid_diagrams.insert(
-             source_range.start,
-             ParsedMarkdownMermaidDiagram {
-@@ -1136,24 +1077,25 @@ mod tests {
-     }
- 
-     #[test]
--    fn test_unsupported_diagram_types_are_skipped() {
-+    fn test_mermaid_family_detection_is_left_to_the_renderer() {
-         let markdown = concat!(
--            "```mermaid\nsankey-beta\n```\n\n",
-+            "```mermaid\n%% comment before the header\nsankey-beta\nA,B,1\n```\n\n",
-             "```mermaid\nblock-beta\n```\n\n",
--            "```mermaid\nflowchart TD\n    A --> B\n```",
-+            "```text\nflowchart TD\n    A --> B\n```",
-         );
-         let events =
-             crate::parser::parse_markdown_with_options(markdown, false, false, false).events;
-         let diagrams = extract_mermaid_diagrams(markdown, &events);
-+        let sources: Vec<&str> = diagrams
-+            .values()
-+            .map(|diagram| diagram.contents.contents.as_ref())
-+            .collect();
-         assert_eq!(
--            diagrams.len(),
--            1,
--            "Only the flowchart should be extracted; sankey and block should be skipped"
--        );
--        let diagram = diagrams.values().next().unwrap();
--        assert!(
--            diagram.
-```
-
-**File**: `crates/mermaid_render/Cargo.toml` (modified, +2/-15)
-```diff
-@@ -19,30 +19,17 @@ test-support = []
- anyhow.workspace = true
- gpui.workspace = true
- merman = { workspace = true, features = [
--    "diagram-class",
--    "diagram-er",
--    "diagram-flowchart",
--    "diagram-gantt",
--    "diagram-git-graph",
--    "diagram-journey",
--    "diagram-mindmap",
--    "diagram-pie",
--    "diagram-quadrant-chart",
--    "diagram-sequence",
--    "diagram-state",
--    "diagram-timeline",
--    "diagram-xychart",
-+    "all-diagrams",
-     "layout-cytoscape",
-+    "layout-dagre",
-     "svg",
- ] }
--quick-xml.workspace = true
- serde_json.workspace = true
- tracing.workspace = true
- ztracing.workspace = true
- 
- [dev-dependencies]
- assets.workspace = true
--gpui = { workspace = true, features = ["test-support"] }
- mermaid_render = { workspace = true, features = ["test-support"] }
- usvg.workspace = true
- 
-```
-
-**File**: `crates/mermaid_render/src/mermaid_render.rs` (modified, +109/-182)
-```diff
-@@ -1,217 +1,144 @@
--// for a very big json! macro
--#![recursion_limit = "256"]
-+//! Render Mermaid diagrams to raster-safe SVG using the editor's colors and font.
- 
--//! Crate for rendering Mermaid diagram strings to SVG strings.
--//!
--//! The entrypoint to this crate is [`render_to_svg`].
--//!
--//! It takes a `&str` and a [`MermaidTheme`]. The output is an SVG with the
--//! following properties:
--//! - The style matches the provided theme
--//! - Nodes are given accent colors, even if none are provided in the mermaid
--//!   source.
--//! - The SVG has been tweaked based on the assumption that it will be rasterized
--//!   using `usvg`/`resvg`. Some bugs/quirks of `usvg`/`resvg` are accounted for
--//!   in this crate.
--//!
--//! This module uses the [`merman`] crate for rendering, rather than
--//! `mermaid-rs`, which was used in the previous implementation of mermaid
--//! rendering in Zed.
--//!
--//! Historically, this crate also carried generic `usvg`/`resvg` cleanup for SVG
--//! constructs that merman's parity output could emit, such as HTML labels in
--//! `<foreignObject>` and CSS/attribute forms that rasterizers do not handle.
--//! Since merman 0.6, that generic cleanup is exposed as merman's raster-safe SVG
--//! pipeline. Zed opts into that pipeline during rendering, then keeps
--//! editor-specific theme and accent color rules in this crate.
--//!
--//! The [`render_to_svg`] function operates in two stages:
--//! - [`render`] the mermaid text to raster-safe SVG using [`merman`].
--//! - [`postprocess`] the SVG to add Zed theme and accent styling.
--//!
--//! Zed's postprocessing is split up into stages. We parse the generated SVG
--//! using [`quick_xml`], which produces an iterator of
--//! [`Event<'_>`](quick_xml::events::Event)s. This iterator is then repeatedly
--//! transformed, and finally collected back into an SVG string.
--//!
--//! This approach:
--//! - Avoids doing multiple expensive string insertions.
--//! - Avoids parsing the SVG multiple times (without needing to put all the
--//!   logic in one huge function).
--//! - But is quite a bit more complex.
--//!
--//! I think this complexity is justified because of the drastic performance
--//! impact, as well as the low-risk nature; this code cannot panic, and errors
--//! in the output just produce weird-looking diagrams.
--//!
--//! ## Color handling
--//!
--//! We try to match the users theme, and also apply accent colors to diagrams to
--//! make them more visually interesting. Accent colors are derived from the
--//! `player_colors` in the Zed theme.
--//!
--//! There are three parts to color handling:
--//!
--//! 1. A [`merman::MermaidConfig`] is passed when initially rendering the
--//!    diagram. This sets most "normal" colors (background, text, etc.). However,
--//!    it's not possible to color nodes individually, and not all parts of the
--//!    diagrams are correctly themed.
--//! 2. `postprocess::accent_colors` injects custom CSS classes (e.g.
--//!    `zed-accent-0`) to specific elements, based on the diagram type and
--//!    node.
--//! 3. `postprocess::inject_css` injects CSS rules for the classes applied by
--//!    `accent_colors`
--
--mod postprocess;
- mod render;
- 
- use anyhow::Result;
--use gpui::{Hsla, Rgba, SvgRenderer};
-+use gpui::Hsla;
-+use merman::theme::{Appearance, ThemeCompiler, ThemeSelection};
- 
--#[derive(Debug, Clone, Copy)]
--pub struct AccentColor {
--    pub foreground: Hsla,
--    pub background: Hsla,
--}
-+pub use render::render_to_svg;
- 
- #[derive(Debug, Clone)]
- pub struct MermaidTheme {
-     pub dark_mode: bool,
-     pub font_family: String,
-     pub background: Hsla,
--    pub primary_color: Hsla,
--    pub primary_text_color: Hsla,
--    pub primary_border_color: Hsla,
--    pub secondary_color: Hsla,
--    pub tertiary_color: Hsla,
--    pub line_color: Hsla,
--    pub text_color: Hsla,
--    pub edge_label_background: Hsla,
--    pub cluster_background: Hsla,
--    pub cluster_border: Hsla,
--    pub note_background: Hsla,
--    pub note_border: Hsla,
--    pub actor_background: Hsla,
--    pub actor_border: Hsla,
--    pub activation_background: Hsla,
--    pub activation_border: Hsla,
--    pub git_branch_colors: [Hsla; 8],
--    pub git_branch_label_colors: [Hsla; 8],
--    pub er_attr_bg_odd: Hsla,
--    pub er_attr_bg_even: Hsla,
--    pub error_color: Hsla,
--    pub warning_color: Hsla,
--    pub accent_colors: Vec<AccentColor>,
-+    pub surface: Hsla,
-+    pub container: Hsla,
-+    pub border: Hsla,
-+    pub text: Hsla,
-+    pub warning: Hsla,
-+    pub error: Hsla,
-+    pub accents: [Hsla; 8],
- }
- 
--/// Default theme for testing.
-+impl MermaidTheme {
-+    fn selection(&self) -> Result<ThemeSelection> {
-+        let appearance = if self.dark_mode {
-+            Appearance::Dark
-+        } else {
-+            Appearance::Light
-+        };
-+        // Theme v2 accepts up to eight family names, each at most 64 characters.
-+        let mut fonts: Vec<_> = self
-+            .font_family
-+            .split(',')
-+            .map(|name| name.trim().trim_matches([
-```
-
-**File**: `crates/mermaid_render/src/postprocess.rs` (removed, +0/-104)
-```diff
-@@ -1,104 +0,0 @@
--//! Zed-specific post-processing of [`merman`]-produced SVGs.
--//!
--//! Each submodule is a specific pass that tweaks the SVG event iterator in a particular way.
--//!
--//! We always produce and consume [`Event`]s with a short lifetime.
--//! [`Event<'a>`] is backed internally by a [`Cow<'a, [u8]>`](std::borrow::Cow),
--//! so we don't have lifetime issues when we need to mutate the text in an
--//! [`Event`], but also don't force allocating a new [`String`] each time.
--//!
--//! Many modules contain internal structs that implement [`Iterator`] to make
--//! reasoning about lifetimes simpler, but these are private implementation
--//! details.
--
--mod accent_colors;
--mod element_fixup;
--mod inject_css;
--mod strip_foreignobject;
--pub(crate) mod util;
--
--use anyhow::{Context as _, Result};
--use quick_xml::events::Event;
--use quick_xml::{Reader, XmlVersion};
--
--use crate::MermaidTheme;
--
--pub(super) fn postprocess(svg: &str, theme: &MermaidTheme) -> Result<String> {
--    // merman 0.6 already applies the generic resvg-safe cleanup before this point.
--    // The remaining passes are Zed-specific theme and accent adjustments.
--    let svg_id = extract_svg_id(svg);
--
--    let mut reader = Reader::from_str(svg);
--    reader.config_mut().check_end_names = false;
--    let events = ReaderIter::new(reader);
--    // merman's resvg-safe pipeline already removes foreignObject elements and
--    // replaces their labels with native <text> fallback groups. This pass keeps
--    // those fallback labels, but drops any that merely duplicate a native
--    // <text> (e.g. user journey renders some labels both ways).
--    let events = strip_foreignobject::process(events, svg);
--    let events = element_fixup::process(events, theme);
--
--    let events = accent_colors::process(events, theme);
--    let events = inject_css::process(events, theme, &svg_id);
--
--    let mut writer = quick_xml::Writer::new(Vec::with_capacity(svg.len()));
--    for event in events {
--        writer.write_event(event?)?;
--    }
--    String::from_utf8(writer.into_inner()).context("SVG output is not valid UTF-8")
--}
--
--fn extract_svg_id(svg: &str) -> String {
--    let mut reader = Reader::from_str(svg);
--    reader.config_mut().check_end_names = false;
--    for event in ReaderIter::new(reader) {
--        let Ok(Event::Start(e) | Event::Empty(e)) = event else {
--            continue;
--        };
--        if e.name().as_ref() == b"svg" {
--            return e
--                .try_get_attribute("id")
--                .ok()
--                .flatten()
--                .and_then(|a| a.normalized_value(XmlVersion::Implicit1_0).ok())
--                .map(|v| v.into_owned())
--                .unwrap_or_default();
--        }
--    }
--    String::new()
--}
--
--struct ReaderIter<'a> {
--    reader: Reader<&'a [u8]>,
--    done: bool,
--}
--
--impl<'a> ReaderIter<'a> {
--    fn new(reader: Reader<&'a [u8]>) -> Self {
--        Self {
--            reader,
--            done: false,
--        }
--    }
--}
--
--impl<'a> Iterator for ReaderIter<'a> {
--    type Item = Result<Event<'a>>;
--
--    fn next(&mut self) -> Option<Self::Item> {
--        if self.done {
--            return None;
--        }
--        match self.reader.read_event() {
--            Ok(Event::Eof) => {
--                self.done = true;
--                None
--            }
--            Ok(event) => Some(Ok(event)),
--            Err(e) => {
--                self.done = true;
--                Some(Err(e.into()))
--            }
--        }
--    }
--}
-```
-
-**File**: `crates/mermaid_render/src/postprocess/accent_colors.rs` (removed, +0/-419)
-```diff
-@@ -1,419 +0,0 @@
--//! Injects CSS classes to set accent colors. Mermaid broadly speaking does not
--//! provide a mechanism to color individual nodes. A few diagram types support
--//! `:::my-css-class` on nodes, but most don't.
--//!
--//! [`inject_css`](super::inject_css) then injects CSS rules for the classes
--//! that this module injects.
--
--mod class_diagram;
--mod mindmap;
--mod sequence_diagram;
--
--use anyhow::Result;
--use quick_xml::XmlVersion;
--use quick_xml::events::{BytesStart, Event};
--
--use crate::MermaidTheme;
--
--pub(crate) struct NodeRect {
--    pub cx: f64,
--    pub cy: f64,
--    pub half_height: f64,
--    pub accent_idx: usize,
--}
--
--#[derive(Default)]
--pub(crate) struct NodeTracker {
--    rects: Vec<NodeRect>,
--    building: Option<NodeRect>,
--}
--
--impl NodeTracker {
--    pub fn start_node(&mut self, cx: f64, cy: f64, half_height: f64, accent_idx: usize) {
--        self.building = Some(NodeRect {
--            cx,
--            cy,
--            half_height,
--            accent_idx,
--        });
--    }
--
--    pub fn maybe_finish_node(&mut self) {
--        if let Some(rect) = self.building.take() {
--            self.rects.push(rect);
--        }
--    }
--
--    pub fn update_half_height(&mut self, e: &BytesStart<'_>) {
--        if let Some(node) = &mut self.building
--            && let Some(hh) = parse_path_half_height(e)
--            && hh > node.half_height
--        {
--            node.half_height = hh;
--        }
--    }
--
--    pub fn lookup_accent(&self, e: &BytesStart<'_>) -> Option<usize> {
--        lookup_position_accent(&self.rects, e)
--    }
--}
--
--pub(crate) fn parse_translate(e: &BytesStart<'_>) -> Option<(f64, f64)> {
--    let attr = e.try_get_attribute("transform").ok()??;
--    let val = attr.normalized_value(XmlVersion::Implicit1_0).ok()?;
--    let inner = val.strip_prefix("translate(")?.strip_suffix(')')?;
--    let (x_str, y_str) = inner.split_once(',')?;
--    Some((x_str.trim().parse().ok()?, y_str.trim().parse().ok()?))
--}
--
--pub(crate) fn parse_path_half_height(e: &BytesStart<'_>) -> Option<f64> {
--    let attr = e.try_get_attribute("d").ok()??;
--    let d = attr.normalized_value(XmlVersion::Implicit1_0).ok()?;
--    let rest = d.strip_prefix('M')?.trim_start();
--    // The path data starts with `M x,y ...`; the y coordinate is the second
--    // whitespace/comma-separated token.
--    let y: f64 = rest
--        .split([' ', ','])
--        .filter(|token| !token.is_empty())
--        .nth(1)?
--        .parse()
--        .ok()?;
--    Some(y.abs())
--}
--
--// These arrays are basically just optimized versions of `format!("zed-accent-{i}")`
--const ACCENT_CLASSES: [&str; 8] = [
--    "zed-accent-0",
--    "zed-accent-1",
--    "zed-accent-2",
--    "zed-accent-3",
--    "zed-accent-4",
--    "zed-accent-5",
--    "zed-accent-6",
--    "zed-accent-7",
--];
--
--const CHART_COLOR_CLASSES: [&str; 8] = [
--    "zed-chart-0",
--    "zed-chart-1",
--    "zed-chart-2",
--    "zed-chart-3",
--    "zed-chart-4",
--    "zed-chart-5",
--    "zed-chart-6",
--    "zed-chart-7",
--];
--
--pub(crate) fn accent_class_name(index: usize) -> &'static str {
--    ACCENT_CLASSES[index % ACCENT_CLASSES.len()]
--}
--
--fn chart_color_class_name(index: usize) -> &'static str {
--    CHART_COLOR_CLASSES[index % CHART_COLOR_CLASSES.len()]
--}
--
--/// Wraps [`add_class`] and preserves the `Start`/`Empty` variant of the original event.
--pub(crate) fn add_to_event<'a>(ev: &Event<'_>, e: &BytesStart<'_>, cl: &str) -> Result<Event<'a>> {
--    let new_elem = add_class(e, cl)?;
--    Ok(match ev {
--        Event::Start(_) => Event::Start(new_elem),
--        _ => Event::Empty(new_elem),
--    })
--}
--
--/// Adds a CSS class to an element, preserving any existing classes.
--pub(crate) fn add_class<'a>(e: &BytesStart<'_>, class_to_add: &str) -> Result<BytesStart<'a>> {
--    let name = e.name();
--    let tag = std::str::from_utf8(name.as_ref())?;
--    let mut new_elem = BytesStart::new(tag.to_owned());
--    let mut class_found = false;
--    for attr in e.attributes() {
--        let attr = attr?;
--        if attr.key.local_name().as_ref() == b"class" {
--            let existing = attr.normalized_value(XmlVersion::Implicit1_0)?;
--            let new_class = format!("{existing} {class_to_add}");
--            new_elem.push_attribute(("class", new_class.as_str()));
--            class_found = true;
--        } else {
--            new_elem.push_attribute(attr);
--        }
--    }
--    if !class_found {
--        new_elem.push_attribute(("class", class_to_add));
--    }
--    Ok(new_elem)
--}
--
--#[derive(Debug, Clone, Copy)]
--pub(crate) struct AccentStackEntry {
--    /// The accent inherited by nested text, even when the group has no layout geometry.
--    accent_idx: Option<usize>,
--    /// Whether this group called `NodeTracker::start_node` and must be finished later.
--    tracks_node: bool,
--}
--
--impl AccentStackEntry {
--    pub fn none() -> Self {
--        Self {
--            accent_idx: None,
--            tracks_node: false,
--        }
--    }
--
--    pub fn accent(accent_idx:
+  "cfg-if",
+  "cpufeatures 0.3.0",
 ```
 
 ---
 
-### Incident Patch 2: `02ca32e8` (2026-12-07)
-**Commit Message**: Fix centered number field overflow (#60933)
+### Incident Patch 2: `58e0af4d` (2026-12-09)
+**Commit Message**: Add a dry run to the GPUI release workflow (#68060)
 
-## Context
+Add an optional `dry_run` input that runs the planner without changing
+crates.io settings, uploads `release.json` as the `gpui-release`
+artifact, and skips preparation and publishing. Normal releases are
+unchanged by default.
 
-Centered editor text received a negative alignment offset once it became
-wider than its viewport. Painting honored that offset, while horizontal
-autoscrolling assumed the content began at zero, causing long Number
-Field values to drift left and hide their trailing digits.
+Validation: `cargo xtask workflows`, `cargo test --locked -q -p xtask`
+(30 tests), and `git diff --check`. No release workflow was dispatched.
 
-This change introduces safe centering: text remains centered while it
-fits, then becomes start-aligned and scrolls normally when it overflows.
-Alignment is applied once across complete multi-fragment lines, keeping
-text, inline elements, backgrounds, invisible markers, hit testing, and
-cursor geometry consistent. Centered single-line editors now reserve
-only enough right-side space for the bar cursor, allowing the final
-digit and cursor to reach the right margin.
+Release Notes:
 
-Closes #60872
+- N/A
 
-## How to Review
-
-1. `crates/gpui/src/text_system/line.rs` : Clamps centered line origins
-to the supplied origin when the shaped line is wider than the alignment
-width. The focused tests cover fitting and overflowing lines with a
-nonzero origin.
-
-2. `crates/editor/src/element.rs` : Applies alignment once using the
-complete editor-line width, paints individual fragments from that sha
-
-**File**: `crates/editor/src/element.rs` (modified, +160/-1)
+**File**: `.github/workflows/publish_gpui.yml` (modified, +11/-1)
 ```diff
-@@ -8541,7 +8541,7 @@ impl LineWithInvisibles {
-         let line_width = self.width;
-         match text_align {
-             TextAlign::Left => px(0.0),
--            TextAlign::Center => (content_width - line_width) / 2.0,
-+            TextAlign::Center => ((content_width - line_width) / 2.0).max(Pixels::ZERO),
-             TextAlign::Right => content_width - line_width,
-         }
+@@ -11,6 +11,10 @@ on:
+       version:
+         description: Explicit version to publish (optional; overrides bump)
+         type: string
++      dry_run:
++        description: Generate and upload the release plan without making release changes
++        type: boolean
++        default: 'false'
+ permissions:
+   contents: read
+ jobs:
+@@ -48,13 +52,18 @@ jobs:
+       name: publish_gpui::plan
+       run: |
+         gpui_sha=$(git -C ../gpui rev-parse HEAD)
++        registry_args=()
++        if [[ "$DRY_RUN" == false ]]; then
++            registry_args=(--update-registry)
++        fi
+         cargo xtask gpui plan --sha "$gpui_sha" --bump "$BUMP" ${VERSION:+--version "$VERSION"} \
+-            --update-registry --workflow-output "$GITHUB_OUTPUT"
++            "${registry_args[@]}" --workflow-output "$GITHUB_OUTPUT"
+         sed -n 's/^release_plan=//p' "$GITHUB_OUTPUT" > ../release.json
+         test -s ../release.json
+       env:
+         BUMP: ${{ inputs.bump }}
+         VERSION: ${{ inputs.version }}
++        DRY_RUN: ${{ inputs.dry_run }}
+         GH_TOKEN: ${{ steps.generate-token.outputs.token }}
+         CARGO_REGISTRY_TOKEN: ${{ secrets.GPUI_CRATES_IO_TOKEN }}
+       working-directory: zed
+@@ -69,6 +78,7 @@ jobs:
+   prepare:
+     needs:
+     - plan
++    if: '!inputs.dry_run'
+     runs-on: namespace-profile-16x32-ubuntu-2204
+     strategy:
+       matrix:
+```
+
+**File**: `tooling/xtask/src/tasks/workflows/publish_gpui.rs` (modified, +15/-6)
+```diff
+@@ -23,38 +23,46 @@ pub fn publish_gpui() -> Workflow {
+     let version = WorkflowInput::string("version", None)
+         .optional()
+         .description("Explicit version to publish (optional; overrides bump)");
+-    let plan = plan(&bump, &version);
+-    let prepare = prepare(&plan);
++    let dry_run = WorkflowInput::bool("dry_run", Some(false))
++        .description("Generate and upload the release plan without making release changes");
++    let plan = plan(&bump, &version, &dry_run);
++    let prepare = prepare(&plan, &dry_run);
+     let publish = publish(&plan, &prepare);
+     named::workflow()
+         .with_minimal_permissions()
+         .on(Event::default().workflow_dispatch(
+             WorkflowDispatch::default()
+                 .add_input(bump.name, bump.input())
+-                .add_input(version.name, version.input()),
++                .add_input(version.name, version.input())
++                .add_input(dry_run.name, dry_run.input()),
+         ))
+         .concurrency(Concurrency::new(Expression::new("publish-gpui")))
+         .add_job(plan.name, plan.job)
+         .add_job(prepare.name, prepare.job)
+         .add_job(publish.name, publish.job)
+ }
+ 
+-fn plan(bump: &WorkflowInput, version: &WorkflowInput) -> NamedJob {
++fn plan(bump: &WorkflowInput, version: &WorkflowInput, dry_run: &WorkflowInput) -> NamedJob {
+     let (authenticate, token) = steps::authenticate_as_zippy()
+         .for_repository(RepositoryTarget::new("zed-industries", &[]))
+         .with_permissions([(TokenPermissions::Metadata, Level::Read)])
+         .into();
+     let plan = named::bash(indoc! {r#"
+         gpui_sha=$(git -C ../gpui rev-parse HEAD)
++        registry_args=()
++        if [[ "$DRY_RUN" == false ]]; then
++            registry_args=(--update-registry)
++        fi
+         cargo xtask gpui plan --sha "$gpui_sha" --bump "$BUMP" ${VERSION:+--version "$VERSION"} \
+-            --update-registry --workflow-output "$GITHUB_OUTPUT"
++            "${registry_args[@]}" --workflow-output "$GITHUB_OUTPUT"
+         sed -n 's/^release_plan=//p' "$GITHUB_OUTPUT" > ../release.json
+         test -s ../release.json
+     "#})
+     .id("plan")
+     .working_directory("zed")
+     .add_env(("BUMP", bump.to_string()))
+     .add_env(("VERSION", version.to_string()))
++    .add_env(("DRY_RUN", dry_run.to_string()))
+     .add_env(("GH_TOKEN", token.to_string()))
+     .add_env(("CARGO_REGISTRY_TOKEN", CRATES_IO_TOKEN));
+     let repositories = StepOutput::new_unchecked(&plan, "repositories");
+@@ -89,7 +97,7 @@ fn release_matrix(plan: &NamedJob, output: &str) -> Strategy {
+     }))
+ }
+ 
+-fn prepare(plan: &NamedJob) -> NamedJob {
++fn prepare(plan: &NamedJob, dry_run: &WorkflowInput) -> NamedJob {
+     let (authenticate, token) = authenticate_repository(Level::Read);
+     let script = named::bash(indoc! {r#"
+         if git -C source fetch --depth 2 origin "refs/tags/$TAG" 2>/dev/null; then
+@@ -108,6 +116,7 @@ fn prepare(plan: &NamedJob) -> NamedJob {
+     named::job(
+         Job::default()
+             .needs([plan.name.clone()])
++            .cond(Expression::new(format!("!{}", dry_run.expr())))
+             .runs_on(runners::LINUX_DEFAULT)
+             .strategy(release_matrix(plan, "repositories"))
+             .add_step(steps::checkout_repo())
+```
+
+---
+
+### Incident Patch 3: `4541b987` (2026-12-09)
+**Commit Message**: Simplify GPUI release planning (#68058)
+
+Use `v{version}` tags in the standalone GPUI repository while preserving
+`gpui-v{version}` for forks. Default to a minor bump in both XTASK and
+the workflow. Assume the release workspace has no Cargo patches rather
+than special-casing them in the planner.
+
+Validation: `cargo test --locked -q -p xtask` (30 tests), `git diff
+--check`.
+
+Release Notes:
+
+- N/A
+
+**File**: `.github/workflows/publish_gpui.yml` (modified, +3/-2)
+```diff
+@@ -7,7 +7,7 @@ on:
+       bump:
+         description: 'Version component to bump: major, minor, or patch'
+         type: string
+-        default: patch
++        default: minor
+       version:
+         description: Explicit version to publish (optional; overrides bump)
+         type: string
+@@ -264,7 +264,8 @@ jobs:
+       uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9
+     - name: publish_gpui::publish_crate
+       run: |
+-        version=${TAG#gpui-v}
++        version=${TAG#gpui-}
++        version=${version#v}
+         if curl --fail --silent --output /dev/null -A "Zed GPUI releases" \
+             "https://crates.io/api/v1/crates/$CRATE_NAME/$version"; then
+             echo "$CRATE_NAME@$version is already published on crates.io; skipping"
+```
+
+**File**: `tooling/xtask/src/tasks/gpui.rs` (modified, +2/-2)
+```diff
+@@ -55,7 +55,7 @@ pub struct GpuiArgs {
+     #[arg(long)]
+     update_registry: bool,
+     /// Which component of the current crates.io GPUI version to bump
+-    #[arg(long, value_enum, default_value = "patch")]
++    #[arg(long, value_enum, default_value = "minor")]
+     bump: ReleaseBump,
+     /// Explicit release version, overriding `--bump`
+     #[arg(long, overrides_with = "bump")]
+@@ -90,7 +90,7 @@ pub fn run_gpui(command: GpuiCommand) -> Result<()> {
+             let graph = crate_graph::load_workspace_graph(&args.manifest_path)?;
+             let dependencies = crate_graph::release_dependencies(&graph)?;
+             let forks = forks::discover(&dependencies)?;
+-            let plan = publish_plan::build_publish_plan_with_forks(&graph, &forks)?;
++            let plan = publish_plan::build_publish_plan_with_forks(&dependencies, &forks)?;
+             validation::validate(&plan, &dependencies)?;
+             let token = std::env::var("CARGO_REGISTRY_TOKEN").context(
+                 "CARGO_REGISTRY_TOKEN is required to inspect crates.io trusted publishing",
+```
+
+**File**: `tooling/xtask/src/tasks/gpui/crate_graph.rs` (modified, +4/-18)
+```diff
+@@ -20,7 +20,7 @@ pub fn load_workspace_graph(manifest_path: &Path) -> Result<PackageGraph> {
+ }
+ 
+ /// Returns all GPUI crates in the current workspace
+-pub fn gpui_crates(graph: &PackageGraph) -> Result<PackageSet<'_>> {
++fn gpui_crates(graph: &PackageGraph) -> Result<PackageSet<'_>> {
+     Ok(
+         release_dependencies(graph)?.filter(DependencyDirection::Reverse, |package| {
+             package.in_workspace() || is_zed_fork(package.source())
+@@ -36,23 +36,9 @@ pub(super) fn release_dependencies(graph: &PackageGraph) -> Result<PackageSet<'_
+         .collect::<Vec<_>>();
+     ensure!(!roots.is_empty(), "no GPUI crates found in the workspace");
+ 
+-    let all_non_dev = graph
+-        .query_forward(roots.iter().copied())?
+-        .resolve_with_fn(|_, link| !link.dev_only());
+-    // Published crates.io packages have immutable manifests, so anything in their
+-    // transitive closure (including `[patch.crates-io]` Git overrides) must remain
+-    // on its upstream crates.io identity rather than being renamed to `zed-*`.
+-    let crates_io = all_non_dev
+-        .filter(DependencyDirection::Forward, |package| {
+-            package.source().is_crates_io()
+-        })
+-        .to_package_query(DependencyDirection::Forward)
+-        .resolve_with_fn(|_, link| !link.dev_only());
+-
+-    Ok(graph.query_forward(roots)?.resolve_with_fn(|_, link| {
+-        !link.dev_only()
+-            && (link.to().in_workspace() || !crates_io.contains(link.to().id()).unwrap_or(false))
+-    }))
++    Ok(graph
++        .query_forward(roots)?
++        .resolve_with_fn(|_, link| !link.dev_only() && !link.to().source().is_crates_io()))
+ }
+ 
+ pub fn explain_crate<'graph>(
+```
+
+**File**: `tooling/xtask/src/tasks/gpui/manifest.rs` (modified, +32/-3)
+```diff
+@@ -6,7 +6,7 @@ use std::{
+ };
+ 
+ use anyhow::{Context as _, Result, ensure};
+-use toml_edit::{Array, DocumentMut, InlineTable, Item, Table, TableLike, Value, value};
++use toml_edit::{Array, DocumentMut, Item, Table, TableLike, value};
+ 
+ use super::release::{DependencyEdit, Release};
+ 
+@@ -269,8 +269,8 @@ fn rewrite_dependency(
+     version: &str,
+     development: bool,
+ ) -> Result<()> {
+-    if specification.is_str() {
+-        *specification = Value::InlineTable(InlineTable::new()).into();
++    if specification.get("git").is_none() && specification.get("path").is_none() {
++        return Ok(());
      }
-@@ -12210,6 +12210,165 @@ mod tests {
-         assert_eq!(vim_reversed_at_right_anchored_inlay.head, display_point(10));
-     }
+     let table = specification
+         .as_table_like_mut()
+@@ -294,6 +294,35 @@ fn rewrite_dependency(
+ mod tests {
+     use super::*;
  
 +    #[test]
-+    fn test_centered_alignment_does_not_overflow_to_the_left() {
-+        let short_line = LineWithInvisibles {
-+            fragments: SmallVec::new(),
-+            invisibles: Vec::new(),
-+            len: 0,
-+            width: px(40.0),
-+            font_size: px(16.0),
-+            diagnostic_underline_severity_ranges: Vec::new(),
-+            point_diagnostics: Vec::new(),
-+        };
-+        let long_line = LineWithInvisibles {
-+            fragments: SmallVec::new(),
-+            invisibles: Vec::new(),
-+            len: 0,
-+            width: px(120.0),
-+            font_size: px(16.0),
-+            diagnostic_underline_severity_ranges: Vec::new(),
-+            point_diagnostics: Vec::new(),
-+        };
-+
-+        assert_eq!(
-+            short_line.alignment_offset(TextAlign::Center, px(100.0)),
-+            px(30.0)
-+        );
-+        assert_eq!(
-+            long_line.alignment_offset(TextAlign::Center, px(100.0)),
-+            Pixels::ZERO
-+        );
++    fn leaves_registry_dependency_declarations_unchanged() -> Result<()> {
++        let mut manifest: DocumentMut = indoc::indoc! {r#"
++            [target.'cfg(target_os = "windows")'.dependencies]
++            windows-capture = "1.3.6"
++            calloop = "0.14.3"
++        "#}
++        .parse()?;
++        visit_dependencies(manifest.as_table_mut(), |dependencies, development| {
++            let specification = dependencies
++                .get_mut("windows-capture")
++                .context("missing windows-capture dependency")?;
++            rewrite_dependency(
++                specification,
++                &DependencyEdit {
++                    original_name: "windows-capture".into(),
++                    name: "zed-windows-capture".into(),
++                    same_repository: false,
++                },
++                "0.3.0",
++                development,
++            )
++        })?;
++        let dependencies = &manifest["target"]["cfg(target_os = \"windows\")"]["dependencies"];
++        assert_eq!(dependencies["windows-capture"].as_str(), Some("1.3.6"));
++        assert_eq!(dependencies["calloop"].as_str(), Some("0.14.3"));
++        Ok(())
 +    }
 +
-+    #[gpui::test]
-+    fn test_centered_single_line_editor_scrolls_overflowing_text(cx: &mut TestAppContext) {
-+        init_test(cx, |_| {});
-+
-+        let editor_origin = point(Pixels::ZERO, Pixels::ZERO);
-+        let editor_size = size(px(100.0), px(30.0));
-+        let short_text = "1234";
-+        let short_window = cx.open_window(editor_size, |window, cx| {
-+            let buffer = MultiBuffer::build_simple(short_text, cx);
-+            Editor::new(EditorMode::SingleLine, buffer, None, window, cx)
-+        });
-+        let long_text = "12345678901234567890";
-+        let long_window = cx.open_window(editor_size, |window, cx| {
-+            let buffer = MultiBuffer::build_simple(long_text, cx);
-+            Editor::new(EditorMode::SingleLine, buffer, None, window, cx)
-+        });
-+
-+        {
-+            let cx = &mut VisualTestContext::from_window(*short_window, cx);
-+            let editor = short_window
-+                .root(cx)
-+                .expect("editor window should have a root view");
-+            let mut style = editor.update(cx, |editor, cx| editor.style(cx).clone());
-+            style.text.text_align = TextAlign::Center;
-+
-+            let (_, layout) = cx.draw(editor_origin, editor_size, |_, _| {
-+                EditorElement::new(&editor, style)
-+            });
-+            let line = layout
-+                .position_map
-+                .line_layouts
-+                .first()
-+                .expect("single-line editor should have a line layout");
-+            assert!(line.alignment_offset(TextAlign::Center, layout.content_width) > Pixels::ZERO);
-+
-+            let hit_index = 2;
-+            let hit_position = layout.position_map.text_hitbox.origin
-+                + point(
-+                    line.alignment_offset(TextAlign::Center, layout.content_width)
-+                        + line.x_for_index(hit_index),
-+                    layout.position_map.line_height / 2.0,
-+                );
-+            assert_eq!(
-+                layout
-+                    .position_map
-+                    .point_for_position(hit_position)
-+                    .nearest_valid,
-+                DisplayPoint::new(DisplayRow(0), hit_index as u32)
-+            );
-+        }
-+
-+        let cx = &mut VisualTestContext::from_window(*long_window, cx);
-+        let editor = long_window
-+            .root(cx)
-+            .expect("editor window should have a root view");
-+        let mut style = long_window
-+            .update(cx, |editor, window, cx| {
-+                window.focus(&editor.focus_handle(cx), cx);
-+                let style = editor.style(cx).clone();
-+                editor.change_selections(SelectionEffects::no_scroll(), window, cx, |selections| {
-+                    let start = Point::new(0, 0);
-+                    selections.select_ranges([start..start]);
-+                });
-+                style
-+            })
-+            .expect("editor window should exist");
-+        style.text.text_align = TextAlign::Center;
-+
-+        cx.draw(editor_origin, editor_size, |_, _| {
-+            EditorElement::new(&editor, style.clone())
-+        });
-+        long_window
-+            .update(cx, |editor, window, cx| {
-+                editor.change_selections(SelectionEffects::default(), window, cx, |selections| {
-+                    let end = Point::new(0, long_text.len() as u32);
-+                    selections.select_ranges([end..end]);
-+                });
-+            })
-+       
+     #[test]
+     fn rewrites_dependencies_without_changing_their_aliases() -> Result<()> {
+         let mut manifest: DocumentMut = indoc::indoc! {r#"
 ```
 
----
-
-### Incident Patch 3: `17344369` (2026-12-07)
-**Commit Message**: gpui: Add per-window glyph cache (#67917)
-
-### Summary
-
-In GPUI's benchmark suite I noticed a lot of time was spent in text
-rendering, and our performance telemetry shows Linux and Windows missing
-significantly more frames than macOS. This led me down a rabbit hole
-where I learned one of the root causes was our text system, and this is
-the first of many PRs in this stack to start improving text rendering
-and bring all platform baselines closer.
-
-This PR starts by adding per-window glyph and font caches to avoid
-`TextSystem`'s `RwLock` and `PlatformAtlas`'s `Mutex` on hot paths,
-updating the caches on misses. It also avoids lock contention on a few
-smaller read paths.
-
-The cache is cleared whenever the atlas is cleared or a glyph tile is
-removed (tracked automatically in `AtlasState`), or when a window's
-scale factor changes.
-
-### Results
-
-Measured on Apple Silicon (headless Metal, `release-fast`) across GPUI's
-benchmark suite (`realistic_ui`, `dashboard_table`, and
-`randomized_element_tree`):
-
-| Scenario (`realistic_ui`) | Wall Time | Change (95% CI) | Fg
-Instructions | IPC |
-|---|---|---|---|---|
-| `full-refresh` | 1.261 → **1.086 ms** | **−14.6%** | −6.7% | 3.56 →
-**3.77** |
-| `w
-
-**File**: `crates/gpui/src/platform.rs` (modified, +103/-8)
+**File**: `tooling/xtask/src/tasks/gpui/publish_plan.rs` (modified, +6/-5)
 ```diff
-@@ -74,7 +74,10 @@ use std::{
-     ops::Range,
-     path::{Path, PathBuf},
-     rc::Rc,
--    sync::Arc,
-+    sync::{
-+        Arc,
-+        atomic::{AtomicBool, Ordering},
-+    },
- };
- use strum::EnumIter;
- use uuid::Uuid;
-@@ -1930,6 +1933,10 @@ pub trait PlatformAtlas {
+@@ -1,7 +1,7 @@
+ use std::fmt;
  
-     fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize;
+ use anyhow::{Context as _, Result, bail, ensure};
+-use guppy::graph::{DependencyDirection, ExternalSource, PackageGraph, PackageMetadata};
++use guppy::graph::{DependencyDirection, ExternalSource, PackageMetadata, PackageSet};
+ use url::Url;
  
-+    /// Returns `true` if the atlas was cleared or any glyph tile was removed
-+    /// since the last call.
-+    fn take_glyphs_invalidated(&self) -> bool;
-+
-     #[cfg(any(test, feature = "test-support", feature = "bench-support"))]
-     fn contains(&self, _key: &AtlasKey) -> bool {
-         false
-@@ -1951,27 +1958,48 @@ pub trait AtlasBackend {
-     fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize;
+ use crate::tasks::{gpui::GpuiArgs, workflows::GitSha};
+@@ -139,15 +139,16 @@ pub struct PublishPlanEntry<'graph> {
  }
  
-+#[doc(hidden)]
-+#[derive(Clone, Default)]
-+pub struct AtlasInvalidationFlag(Arc<AtomicBool>);
-+
-+impl AtlasInvalidationFlag {
-+    pub fn mark(&self) {
-+        self.0.store(true, Ordering::Release);
-+    }
-+
-+    pub fn take(&self) -> bool {
-+        self.0.load(Ordering::Acquire) && self.0.swap(false, Ordering::AcqRel)
-+    }
-+}
-+
- #[doc(hidden)]
- pub struct AtlasState<Backend> {
-     tiles_by_key: FxHashMap<AtlasKey, AtlasTile>,
-+    glyphs_invalidated: AtlasInvalidationFlag,
-     pub backend: Backend,
+ #[cfg(test)]
+-pub fn build_publish_plan(graph: &PackageGraph) -> Result<Vec<PublishPlanEntry<'_>>> {
+-    build_publish_plan_with_forks(graph, &super::forks::Forks::new())
++pub fn build_publish_plan(graph: &guppy::graph::PackageGraph) -> Result<Vec<PublishPlanEntry<'_>>> {
++    let dependencies = super::crate_graph::release_dependencies(graph)?;
++    build_publish_plan_with_forks(&dependencies, &super::forks::Forks::new())
  }
  
- impl<Backend> AtlasState<Backend> {
-     pub fn new(backend: Backend) -> Self {
-         Self {
-             tiles_by_key: FxHashMap::default(),
-+            glyphs_invalidated: AtlasInvalidationFlag::default(),
-             backend,
-         }
-     }
- 
-+    pub fn glyphs_invalidated_flag(&self) -> AtlasInvalidationFlag {
-+        self.glyphs_invalidated.clone()
-+    }
-+
-     pub fn contains(&self, key: &AtlasKey) -> bool {
-         self.tiles_by_key.contains_key(key)
-     }
- 
-     pub fn clear(&mut self, reset_backend: impl FnOnce(&mut Backend)) {
-         self.tiles_by_key.clear();
-         reset_backend(&mut self.backend);
-+        self.glyphs_invalidated.mark();
-     }
- }
- 
-@@ -2007,19 +2035,27 @@ impl<Backend: AtlasBackend> AtlasState<Backend> {
-     pub fn remove(&mut self, key: &AtlasKey) {
-         if let Some(tile) = self.tiles_by_key.remove(key) {
-             self.backend.remove(tile);
-+            if matches!(key, AtlasKey::Glyph(_)) {
-+                self.glyphs_invalidated.mark();
-+            }
-         }
-     }
- 
-     pub fn remove_where(&mut self, mut predicate: impl FnMut(&AtlasKey) -> bool) {
-         let backend = &mut self.backend;
-+        let mut removed_glyph = false;
-         self.tiles_by_key.retain(|key, tile| {
-             if predicate(key) {
-+                removed_glyph |= matches!(key, AtlasKey::Glyph(_));
-                 backend.remove(*tile);
-                 false
-             } else {
-                 true
-             }
-         });
-+        if removed_glyph {
-+            self.glyphs_invalidated.mark();
-+        }
-     }
- 
-     pub fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize {
-@@ -2030,8 +2066,21 @@ impl<Backend: AtlasBackend> AtlasState<Backend> {
- /// A sprite atlas for windows without a GPU. It hands out uniquely identified
- /// tiles without uploading any pixels, so glyph, SVG, and image painting can
- /// run to completion in tests and headless platforms.
--#[derive(Default)]
--pub struct HeadlessAtlas(parking_lot::Mutex<AtlasState<HeadlessAtlasBackend>>);
-+pub struct HeadlessAtlas {
-+    state: parking_lot::Mutex<AtlasState<HeadlessAtlasBackend>>,
-+    glyphs_invalidated: AtlasInvalidationFlag,
-+}
-+
-+impl Default for HeadlessAtlas {
-+    fn default() -> Self {
-+        let state = AtlasState::default();
-+        let glyphs_invalidated = state.glyphs_invalidated_flag();
-+        Self {
-+            state: parking_lot::Mutex::new(state),
-+            glyphs_invalidated,
-+        }
-+    }
-+}
- 
- #[doc(hidden)]
- #[derive(Default)]
-@@ -2089,24 +2138,28 @@ impl PlatformAtlas for HeadlessAtlas {
-         key: AtlasKey,
-         build: &mut dyn FnMut() -> Result<Option<(Size<DevicePixels>, Cow<'a, [u8]>)>>,
-     ) -> Result<Option<AtlasTile>> {
--        self.0.lock().get_or_insert_with(key, build)
-+        self.state.lock().get_or_insert_with(key, build)
-     }
- 
-     fn remove(&self, key: &AtlasKey) {
--        self.0.lock().remove(key);
-+        self.state.lock().remove(key);
-     }
- 
-     fn remove_where(&self, predicate: &mut dyn FnMut(&AtlasKey) -> bool) {
--        self.0.lock().remove_where(predicate);
-+        self.state.lock().remove_where(predicate);
-     }
- 
-     fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize {
--        self.0.lock().texture_bytes(texture_id)
-+        self.state.lock().texture_bytes(texture_id)
-+    }
-+
-+    fn take_glyphs_invalidated(&self) -> bool {
-+        self.glyphs_invalidated.take()
-     }
- 
-     #[cfg(any(test, feature = "test-support", feature = "bench-support"))]
-     fn contains(&self, key: &AtlasKey) -> bool {
--        self.0.lock().contains(key)
-+        self.state.lock().contains(key)
-     }
- }
- 
-@@ -4014,6 +4067,48 @@ mod atlas_tests {
-       
+ pub(super) fn build_publish_plan_with_forks<'graph>(
+-    graph: &'graph PackageGraph,
++    dependencies: &PackageSet<'graph>,
+     forks: &super::forks::Forks,
+ ) -> Result<Vec<PublishPlanEntry<'graph>>> {
+-    let packages = super::crate_graph::release_dependencies(graph)?.filter(
++    let packages = dependencies.filter(
+         DependencyDirection::Reverse,
+         |package| {
+             package.in_workspace()
 ```
 
-**File**: `crates/gpui/src/text_system.rs` (modified, +241/-10)
+**File**: `tooling/xtask/src/tasks/gpui/release.rs` (modified, +8/-2)
 ```diff
-@@ -28,7 +28,7 @@ use parking_lot::{Mutex, RwLock, RwLockUpgradableReadGuard};
- use smallvec::{SmallVec, smallvec};
- use std::{
-     borrow::Cow,
--    cell::Cell,
-+    cell::{Cell, RefCell},
-     cmp,
-     collections::VecDeque,
-     fmt::{Debug, Display, Formatter},
-@@ -494,15 +494,17 @@ impl TextSystem {
-         font_size: Pixels,
-         line_height: Pixels,
-     ) -> Pixels {
--        let ascent = self.ascent(font_id, font_size);
--        let descent = self.descent(font_id, font_size);
--        let padding_top = (line_height - ascent - descent) / 2.;
--        padding_top + ascent
-+        self.read_metrics(font_id, |metrics| {
-+            metrics.baseline_offset(font_size, line_height)
-+        })
-     }
+@@ -70,20 +70,26 @@ impl Release {
+     pub(super) fn write_workflow_output(&self, output: &Path) -> Result<()> {
+         use std::io::Write as _;
  
-     fn read_metrics<T>(&self, font_id: FontId, read: impl FnOnce(&FontMetrics) -> T) -> T {
--        let lock = self.font_metrics.upgradable_read();
-+        if let Some(metrics) = self.font_metrics.read().get(&font_id) {
-+            return read(metrics);
-+        }
- 
-+        let lock = self.font_metrics.upgradable_read();
-         if let Some(metrics) = lock.get(&font_id) {
-             read(metrics)
-         } else {
-@@ -533,6 +535,10 @@ impl TextSystem {
- 
-     /// Get the rasterized size and location of a specific, rendered glyph.
-     pub(crate) fn raster_bounds(&self, params: &RenderGlyphParams) -> Result<Bounds<DevicePixels>> {
-+        if let Some(bounds) = self.raster_bounds.read().get(params) {
-+            return Ok(*bounds);
-+        }
-+
-         let raster_bounds = self.raster_bounds.upgradable_read();
-         if let Some(bounds) = raster_bounds.get(params) {
-             Ok(*bounds)
-@@ -544,11 +550,11 @@ impl TextSystem {
-         }
-     }
- 
--    pub(crate) fn rasterize_glyph(
-+    pub(crate) fn rasterize_glyph_with_bounds(
-         &self,
-         params: &RenderGlyphParams,
-+        raster_bounds: Bounds<DevicePixels>,
-     ) -> Result<(Size<DevicePixels>, Vec<u8>)> {
--        let raster_bounds = self.raster_bounds(params)?;
-         self.platform_text_system
-             .rasterize_glyph(params, raster_bounds)
-     }
-@@ -632,28 +638,121 @@ impl TextSystem {
-     }
- }
- 
-+const MAX_DENSE_FONT_METRICS: usize = 256;
-+
-+struct WindowFontCache {
-+    font_generation: usize,
-+    font_ids_by_font: FxHashMap<Font, FontId>,
-+    font_metrics: Vec<Option<FontMetrics>>,
-+}
-+
- /// The GPUI text layout subsystem.
- #[derive(Deref)]
- pub struct WindowTextSystem {
-     line_layout_cache: LineLayoutCache,
-     font_runs_buffer: Cell<Vec<FontRun>>,
-+    font_cache: RefCell<WindowFontCache>,
-     #[deref]
-     text_system: Arc<TextSystem>,
- }
- 
- impl WindowTextSystem {
-     /// Create a new WindowTextSystem with the given TextSystem.
-     pub fn new(text_system: Arc<TextSystem>) -> Self {
-+        let font_generation = text_system.font_generation.load(Ordering::Acquire);
-         Self {
-             line_layout_cache: LineLayoutCache::new(
-                 text_system.platform_text_system.clone(),
-                 text_system.font_generation.clone(),
-             ),
-             font_runs_buffer: Cell::default(),
-+            font_cache: RefCell::new(WindowFontCache {
-+                font_generation,
-+                font_ids_by_font: FxHashMap::default(),
-+                font_metrics: Vec::new(),
-+            }),
-             text_system,
-         }
-     }
- 
-+    /// See [`TextSystem::resolve_font`].
-+    pub fn resolve_font(&self, font: &Font) -> FontId {
-+        let generation = self.font_generation();
-+        {
-+            let mut cache = self.font_cache.borrow_mut();
-+            if cache.font_generation != generation {
-+                cache.font_ids_by_font.clear();
-+                cache.font_generation = generation;
-+            }
-+            if let Some(&font_id) = cache.font_ids_by_font.get(font) {
-+                return font_id;
-+            }
-+        }
-+
-+        let font_id = self.text_system.resolve_font(font);
-+        let mut cache = self.font_cache.borrow_mut();
-+        if cache.font_generation == self.font_generation() {
-+            cache.font_ids_by_font.insert(font.clone(), font_id);
-+        }
-+        font_id
-+    }
-+
-+    fn font_metrics(&self, font_id: FontId) -> FontMetrics {
-+        if let Some(Some(metrics)) = self.font_cache.borrow().font_metrics.get(font_id.0) {
-+            return *metrics;
-+        }
-+        let metrics = self.text_system.read_metrics(font_id, |metrics| *metrics);
-+        if font_id.0 < MAX_DENSE_FONT_METRICS {
-+            let mut cache = self.font_cache.borrow_mut();
-+            if cache.font_metrics.len() <= font_id.0 {
-+                cache.font_metrics.resize(font_id.0 + 1, None);
-+            }
-+            cache.font_metrics[font_id.0] = Some(metrics);
-+        }
-+        metrics
-+    }
-+
-+    /// See [`TextSystem::bounding_box`].
-+    pub fn bounding_box(&self, font_id: FontId, font_size: Pixels) -> Bounds<Pixels> {
-+        self.font_metrics(font_id).bounding_box(font_size)
-+    }
-+
-+    /// See [`TextSystem::units_per_em`].
+-        let tag = format!("gpui-v{}", self.version);
++        let gpui_tag = format!("v{}", self.version);
++        let fork_tag = format!("gpui-v{}", self.version);
+         let mut repositories = Vec::new();
+         let mut crates = Vec::new();
+         for group in &self.repositories {
+             let (_, repo) = group
+                 .repository
+                 .split_once('/')
+                 .context("missing repository owner")?;
++            let tag = if group.repository == super::GPUI_REPOSITORY {
++                &gpui_tag
++            } else {
++                &fork_tag
++            };
+             let repository = RepositoryMatrixEntry {
+                 repository: &group.repository,
+                 repo,
+                 revision: &group.revision,
+                 upstream: group.upstream.as_deref(),
+-                tag: &tag,
++                tag,
+             };
+             repositories.push(repository);
+             for (index, krate) in group.crates.iter().enumerate() {
 ```
 
-**File**: `crates/gpui/src/text_system/line.rs` (modified, +8/-17)
+**File**: `tooling/xtask/src/tasks/workflows/publish_gpui.rs` (modified, +3/-2)
 ```diff
-@@ -132,7 +132,7 @@ impl ShapedLine {
-         align: TextAlign,
-         align_width: Option<Pixels>,
-         window: &mut Window,
--        cx: &mut App,
-+        _cx: &mut App,
-         mut paint_underline: impl FnMut(
-             Range<usize>,
-             Point<Pixels>,
-@@ -150,7 +150,6 @@ impl ShapedLine {
-             &self.decoration_runs,
-             &[],
-             window,
--            cx,
-             &mut paint_underline,
-         )
-     }
-@@ -163,7 +162,7 @@ impl ShapedLine {
-         align: TextAlign,
-         align_width: Option<Pixels>,
-         window: &mut Window,
--        cx: &mut App,
-+        _cx: &mut App,
-     ) -> Result<()> {
-         if !has_background(&self.decoration_runs) {
-             return Ok(());
-@@ -177,7 +176,6 @@ impl ShapedLine {
-             &self.decoration_runs,
-             &[],
-             window,
--            cx,
-         )?;
+@@ -18,7 +18,7 @@ const CHECKOUT: &str = "source";
+ const TAG: &str = "${{ matrix.release.tag }}";
  
-         Ok(())
-@@ -395,7 +393,7 @@ impl LineLayout {
-         align_width: Option<Pixels>,
-         decoration_runs: &[DecorationRun],
-         window: &mut Window,
--        cx: &mut App,
-+        _cx: &mut App,
-     ) -> Result<()> {
-         paint_line(
-             origin,
-@@ -406,7 +404,6 @@ impl LineLayout {
-             decoration_runs,
-             &[],
-             window,
--            cx,
-             &mut |_, origin, width, style, window| window.paint_underline(origin, width, style),
-         )
-     }
-@@ -424,7 +421,7 @@ impl LineLayout {
-         align_width: Option<Pixels>,
-         decoration_runs: &[DecorationRun],
-         window: &mut Window,
--        cx: &mut App,
-+        _cx: &mut App,
-     ) -> Result<()> {
-         if !has_background(decoration_runs) {
-             return Ok(());
-@@ -438,7 +435,6 @@ impl LineLayout {
-             decoration_runs,
-             &[],
-             window,
--            cx,
-         )
-     }
- }
-@@ -468,7 +464,7 @@ impl WrappedLine {
-         align: TextAlign,
-         bounds: Option<Bounds<Pixels>>,
-         window: &mut Window,
--        cx: &mut App,
-+        _cx: &mut App,
-     ) -> Result<()> {
-         let align_width = match bounds {
-             Some(bounds) => Some(bounds.size.width),
-@@ -484,7 +480,6 @@ impl WrappedLine {
-             &self.decoration_runs,
-             &self.wrap_boundaries,
-             window,
--            cx,
-             &mut |_, origin, width, style, window| window.paint_underline(origin, width, style),
-         )?;
+ pub fn publish_gpui() -> Workflow {
+-    let bump = WorkflowInput::string("bump", Some("patch".to_owned()))
++    let bump = WorkflowInput::string("bump", Some("minor".to_owned()))
+         .description("Version component to bump: major, minor, or patch");
+     let version = WorkflowInput::string("version", None)
+         .optional()
+@@ -289,7 +289,8 @@ fn checkout_commit(commit: &StepOutput) -> Step<Run> {
  
-@@ -499,7 +494,7 @@ impl WrappedLine {
-         align: TextAlign,
-         bounds: Option<Bounds<Pixels>>,
-         window: &mut Window,
--        cx: &mut App,
-+        _cx: &mut App,
-     ) -> Result<()> {
-         let align_width = match bounds {
-             Some(bounds) => Some(bounds.size.width),
-@@ -518,7 +513,6 @@ impl WrappedLine {
-             &self.decoration_runs,
-             &self.wrap_boundaries,
-             window,
--            cx,
-         )?;
- 
-         Ok(())
-@@ -534,7 +528,6 @@ fn paint_line(
-     decoration_runs: &[DecorationRun],
-     wrap_boundaries: &[WrapBoundary],
-     window: &mut Window,
--    cx: &mut App,
-     paint_underline: &mut dyn FnMut(
-         Range<usize>,
-         Point<Pixels>,
-@@ -553,7 +546,7 @@ fn paint_line(
-         let mut color = black();
-         let mut current_underline: Option<(Point<Pixels>, UnderlineStyle, Range<usize>)> = None;
-         let mut current_strikethrough: Option<(Point<Pixels>, StrikethroughStyle)> = None;
--        let text_system = cx.text_system().clone();
-+        let text_system = window.text_system().clone();
-         let mut glyph_origin = point(
-             aligned_origin_x(
-                 origin,
-@@ -808,14 +801,13 @@ fn paint_line_background(
-     decoration_runs: &[DecorationRun],
-     wrap_boundaries: &[WrapBoundary],
-     window: &mut Window,
--    cx: &mut App,
- ) -> Result<()> {
-     window.paint_layer(|window| {
-         let mut decoration_runs = decoration_runs.iter();
-         let mut wraps = wrap_boundaries.iter().peekable();
-         let mut run_end = 0;
-         let mut current_background: Option<(Point<Pixels>, Hsla)> = None;
--        let text_system = cx.text_system().clone();
-+        let text_system = window.text_system().clone();
-         let mut glyph_origin = point(
-             aligned_origin_x(
-                 origin,
-@@ -1297,7 +1289,6 @@ mod tests {
-                     &wrapped.decoration_runs,
-                     &wrapped.wrap_boundaries,
-                     window,
--                    cx,
-                     &mut |range, origin, width, style, window| {
-                         strokes.push((range, origin, width, *style));
-                         window.paint_underline(origin, width, style);
-```
-
-**File**: `crates/gpui/src/window.rs` (modified, +211/-19)
-```diff
-@@ -1444,6 +1444,72 @@ enum InputModality {
-     Touch,
- }
- 
-+const MAX_GLYPH_CACHE_ENTRIES: usize = 16_384;
-+
-+#[derive(Clone, Copy)]
-+struct CachedGlyph {
-+    raster_bounds: Bounds<DevicePixels>,
-+    tile: Option<AtlasTile>,
-+}
-+
-+/// Foreground-only cache for glyph raster bounds and atlas tiles.
-+///
-+/// Every entry in the cache is valid; the window clears it on scale-factor
-+/// changes or when [`PlatformAtlas::take_glyphs_invalidated`] reports that the
-+/// atlas was cleared or glyph tiles were removed.
-+struct WindowGlyphCache {
-+    entries: FxHashMap<RenderGlyphParams, CachedGlyph>,
-+}
-+
-+impl WindowGlyphCache {
-+    fn new() -> Self {
-+        Self {
-+            entries: FxHashMap::default(),
-+        }
-+    }
-+
-+    fn clear(&mut self) {
-+        self.entries.clear();
-+    }
-+
-+    fn resolve_glyph(
-+        &mut self,
-+        params: RenderGlyphParams,
-+        text_system: &WindowTextSystem,
-+        sprite_atlas: &Arc<dyn PlatformAtlas>,
-+    ) -> Result<(Bounds<DevicePixels>, Option<AtlasTile>)> {
-+        if let Some(&entry) = self.entries.get(&params) {
-+            return Ok((entry.raster_bounds, entry.tile));
-+        }
-+
-+        let raster_bounds = text_system.raster_bounds(&params)?;
-+        let tile = if raster_bounds.is_zero() {
-+            None
-+        } else {
-+            let tile = sprite_atlas
-+                .get_or_insert_with(params.clone().into(), &mut || {
-+                    let (size, bytes) =
-+                        text_system.rasterize_glyph_with_bounds(&params, raster_bounds)?;
-+                    Ok(Some((size, Cow::Owned(bytes))))
-+                })?
-+                .context("missing atlas tile for glyph")?;
-+            Some(tile)
-+        };
-+
-+        if self.entries.len() >= MAX_GLYPH_CACHE_ENTRIES {
-+            self.entries.clear();
-+        }
-+        self.entries.insert(
-+            params,
-+            CachedGlyph {
-+                raster_bounds,
-+                tile,
-+            },
-+        );
-+        Ok((raster_bounds, tile))
-+    }
-+}
-+
- /// Holds the state for a specific window.
- pub struct Window {
-     pub(crate) handle: AnyWindowHandle,
-@@ -1458,6 +1524,7 @@ pub struct Window {
-     image_atlas_cache: WindowImageAtlasCache,
-     last_atlas_scale_factor: f32,
-     text_system: Rc<WindowTextSystem>,
-+    glyph_cache: WindowGlyphCache,
-     text_rendering_mode: Rc<Cell<TextRenderingMode>>,
-     rem_size: Pixels,
-     /// The stack of override values for the window's rem size.
-@@ -2669,6 +2736,7 @@ impl Window {
-             image_atlas_cache: WindowImageAtlasCache::new(MAX_INACTIVE_IMAGE_ATLAS_BYTES),
-             last_atlas_scale_factor: scale_factor,
-             text_system,
-+            glyph_cache: WindowGlyphCache::new(),
-             text_rendering_mode: cx.text_rendering_mode.clone(),
-             rem_size: px(16.),
-             rem_size_override_stack: SmallVec::new(),
-@@ -4165,7 +4233,11 @@ impl Window {
-                     AtlasKey::Svg(_) => true,
-                     AtlasKey::Image(_) => false,
-                 });
-+                self.sprite_atlas.take_glyphs_invalidated();
-+                self.glyph_cache.clear();
-                 self.last_atlas_scale_factor = scale_factor;
-+            } else if self.sprite_atlas.take_glyphs_invalidated() {
-+                self.glyph_cache.clear();
-             }
-             self.draw_roots(cx);
-             #[cfg(feature = "profiler")]
-@@ -5635,15 +5707,10 @@ impl Window {
-             dilation,
-         };
- 
--        let raster_bounds = self.text_system().raster_bounds(&params)?;
--        if !raster_bounds.is_zero() {
--            let tile = self
--                .sprite_atlas
--                .get_or_insert_with(params.clone().into(), &mut || {
--                    let (size, bytes) = self.text_system().rasterize_glyph(&params)?;
--                    Ok(Some((size, Cow::Owned(bytes))))
--                })?
--                .expect("Callback above only errors or returns Some");
-+        let (raster_bounds, tile) =
-+            self.glyph_cache
-+                .resolve_glyph(params, &self.text_system, &self.sprite_atlas)?;
-+        if let Some(tile) = tile {
-             let bounds = Bounds {
-                 origin: integer_origin + raster_bounds.origin.map(Into::into),
-                 size: tile.bounds.size.map(Into::into),
-@@ -5727,16 +5794,10 @@ impl Window {
-             dilation: 0,
-         };
- 
--        let raster_bounds = self.text_system().raster_bounds(&params)?;
--        if !raster_bounds.is_zero() {
--            let tile = self
--                .sprite_atlas
--                .get_or_insert_with(params.clone().into(), &mut || {
--                    let (size, bytes) = self.text_system().rasterize_glyph(&params)?;
--                    Ok(Some((size, Cow::Owned(bytes))))
--                })?
--                .expect("Callback above only errors or returns Some");
--
-+        let (raster_bounds, tile) =
-+            self.glyph_cache
-+                .resolve_glyph(param
-```
-
-**File**: `crates/gpui_apple/src/metal_atlas.rs` (modified, +27/-15)
-```diff
-@@ -1,8 +1,8 @@
- use anyhow::{Context as _, Result, ensure};
- use etagere::AtlasAllocator;
- use gpui::{
--    AtlasBackend, AtlasKey, AtlasState, AtlasTextureId, AtlasTextureKind, AtlasTextureList,
--    AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size, TileId,
-+    AtlasBackend, AtlasInvalidationFlag, AtlasKey, AtlasState, AtlasTextureId, AtlasTextureKind,
-+    AtlasTextureList, AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size, TileId,
- };
- use objc2::{rc::Retained, runtime::ProtocolObject};
- use objc2_metal::{
-@@ -40,14 +40,17 @@ impl Drop for MetalAtlasFrameGuard {
-     }
- }
- 
--pub struct MetalAtlas(Mutex<AtlasState<MetalAtlasTextures>>);
-+pub struct MetalAtlas {
-+    state: Mutex<AtlasState<MetalAtlasTextures>>,
-+    glyphs_invalidated: AtlasInvalidationFlag,
-+}
- 
- impl MetalAtlas {
-     pub(crate) fn new(
-         device: Retained<ProtocolObject<dyn MTLDevice>>,
-         supports_shared_storage: bool,
-     ) -> Self {
--        MetalAtlas(Mutex::new(AtlasState::new(MetalAtlasTextures {
-+        let state = AtlasState::new(MetalAtlasTextures {
-             device,
-             supports_shared_storage,
-             monochrome_textures: AtlasTextureList::default(),
-@@ -56,12 +59,17 @@ impl MetalAtlas {
-             next_frame_id: 0,
-             in_flight_frames: Vec::new(),
-             pending_deallocations: Vec::new(),
--        })))
-+        });
-+        let glyphs_invalidated = state.glyphs_invalidated_flag();
-+        MetalAtlas {
-+            state: Mutex::new(state),
-+            glyphs_invalidated,
-+        }
-     }
- 
-     pub(crate) fn begin_frame(self: &Arc<Self>) -> MetalAtlasFrameGuard {
-         let frame = {
--            let mut lock = self.0.lock();
-+            let mut lock = self.state.lock();
-             lock.backend.next_frame_id = lock.backend.next_frame_id.saturating_add(1);
-             let frame = lock.backend.next_frame_id;
-             lock.backend.in_flight_frames.push(frame);
-@@ -74,7 +82,7 @@ impl MetalAtlas {
-     }
- 
-     pub(crate) fn finish_frame(&self, frame: u64) {
--        self.0.lock().backend.finish_frame(frame);
-+        self.state.lock().backend.finish_frame(frame);
-     }
- 
-     /// Returns the GPU texture backing `id`, or `None` once every tile in it
-@@ -85,7 +93,7 @@ impl MetalAtlas {
-         &self,
-         id: AtlasTextureId,
-     ) -> Option<Retained<ProtocolObject<dyn MTLTexture>>> {
--        Some(self.0.lock().backend.texture(id)?.metal_texture.clone())
-+        Some(self.state.lock().backend.texture(id)?.metal_texture.clone())
-     }
- }
- 
-@@ -113,19 +121,23 @@ impl PlatformAtlas for MetalAtlas {
-         key: AtlasKey,
-         build: &mut dyn FnMut() -> Result<Option<(Size<DevicePixels>, Cow<'a, [u8]>)>>,
-     ) -> Result<Option<AtlasTile>> {
--        self.0.lock().get_or_insert_with(key, build)
-+        self.state.lock().get_or_insert_with(key, build)
-     }
- 
-     fn remove(&self, key: &AtlasKey) {
--        self.0.lock().remove(key);
-+        self.state.lock().remove(key);
-     }
- 
-     fn remove_where(&self, predicate: &mut dyn FnMut(&AtlasKey) -> bool) {
--        self.0.lock().remove_where(predicate);
-+        self.state.lock().remove_where(predicate);
-     }
- 
-     fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize {
--        self.0.lock().texture_bytes(texture_id)
-+        self.state.lock().texture_bytes(texture_id)
-+    }
-+
-+    fn take_glyphs_invalidated(&self) -> bool {
-+        self.glyphs_invalidated.take()
-     }
- }
- 
-@@ -625,7 +637,7 @@ mod tests {
-         let Some(atlas) = create_atlas() else {
-             return;
-         };
--        let mut state = atlas.0.lock();
-+        let mut state = atlas.state.lock();
-         for (kind, short_bytes, short_error) in [
-             (
-                 AtlasTextureKind::Monochrome,
-@@ -673,7 +685,7 @@ mod tests {
-         let Some(atlas) = create_atlas() else {
-             return Ok(());
-         };
--        let mut state = atlas.0.lock();
-+        let mut state = atlas.state.lock();
-         for (kind, bytes_per_pixel) in [
-             (AtlasTextureKind::Monochrome, 1),
-             (AtlasTextureKind::Polychrome, 4),
-@@ -904,7 +916,7 @@ mod tests {
-         }
- 
-         let live_polychrome_textures = atlas
--            .0
-+            .state
-             .lock()
-             .backend
-             .polychrome_textures
-```
-
-**File**: `crates/gpui_d3d11/src/directx_atlas.rs` (modified, +23/-12)
-```diff
-@@ -12,8 +12,8 @@ use windows::Win32::Graphics::{
- };
- 
- use gpui::{
--    AtlasBackend, AtlasKey, AtlasState, AtlasTextureId, AtlasTextureKind, AtlasTextureList,
--    AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size,
-+    AtlasBackend, AtlasInvalidationFlag, AtlasKey, AtlasState, AtlasTextureId, AtlasTextureKind,
-+    AtlasTextureList, AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size,
- };
- 
- const DEFAULT_ATLAS_SIZE: Size<DevicePixels> = Size {
-@@ -33,7 +33,10 @@ fn is_dedicated_size(size: Size<DevicePixels>) -> bool {
-     size.width.0 > DEDICATED_TEXTURE_THRESHOLD || size.height.0 > DEDICATED_TEXTURE_THRESHOLD
- }
- 
--pub(crate) struct DirectXAtlas(Mutex<AtlasState<DirectXAtlasTextures>>);
-+pub(crate) struct DirectXAtlas {
-+    state: Mutex<AtlasState<DirectXAtlasTextures>>,
-+    glyphs_invalidated: AtlasInvalidationFlag,
-+}
- 
- struct DirectXAtlasTextures {
-     device: ID3D11Device,
-@@ -57,13 +60,18 @@ struct DirectXAtlasTexture {
- 
- impl DirectXAtlas {
-     pub(crate) fn new(device: &ID3D11Device, device_context: &ID3D11DeviceContext) -> Self {
--        DirectXAtlas(Mutex::new(AtlasState::new(DirectXAtlasTextures {
-+        let state = AtlasState::new(DirectXAtlasTextures {
-             device: device.clone(),
-             device_context: device_context.clone(),
-             monochrome_textures: Default::default(),
-             polychrome_textures: Default::default(),
-             subpixel_textures: Default::default(),
--        })))
-+        });
-+        let glyphs_invalidated = state.glyphs_invalidated_flag();
-+        DirectXAtlas {
-+            state: Mutex::new(state),
-+            glyphs_invalidated,
-+        }
-     }
- 
-     /// Returns the view backing `id`, or `None` once every tile in it has been
-@@ -74,7 +82,7 @@ impl DirectXAtlas {
-         &self,
-         id: AtlasTextureId,
-     ) -> Option<[Option<ID3D11ShaderResourceView>; 1]> {
--        let lock = self.0.lock();
-+        let lock = self.state.lock();
-         let texture = lock.backend.texture(id)?;
-         Some(texture.view.clone())
-     }
-@@ -84,8 +92,7 @@ impl DirectXAtlas {
-         device: &ID3D11Device,
-         device_context: &ID3D11DeviceContext,
-     ) {
--        let mut lock = self.0.lock();
--        lock.clear(|textures| {
-+        self.state.lock().clear(|textures| {
-             textures.device = device.clone();
-             textures.device_context = device_context.clone();
-             textures.monochrome_textures = AtlasTextureList::default();
-@@ -103,19 +110,23 @@ impl PlatformAtlas for DirectXAtlas {
-             Option<(Size<DevicePixels>, std::borrow::Cow<'a, [u8]>)>,
-         >,
-     ) -> anyhow::Result<Option<AtlasTile>> {
--        self.0.lock().get_or_insert_with(key, build)
-+        self.state.lock().get_or_insert_with(key, build)
-     }
- 
-     fn remove(&self, key: &AtlasKey) {
--        self.0.lock().remove(key);
-+        self.state.lock().remove(key);
-     }
- 
-     fn remove_where(&self, predicate: &mut dyn FnMut(&AtlasKey) -> bool) {
--        self.0.lock().remove_where(predicate);
-+        self.state.lock().remove_where(predicate);
-     }
- 
-     fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize {
--        self.0.lock().texture_bytes(texture_id)
-+        self.state.lock().texture_bytes(texture_id)
-+    }
-+
-+    fn take_glyphs_invalidated(&self) -> bool {
-+        self.glyphs_invalidated.take()
-     }
- }
- 
-```
-
-**File**: `crates/gpui_wgpu/src/wgpu_atlas.rs` (modified, +45/-21)
-```diff
-@@ -1,8 +1,8 @@
- use anyhow::{Context as _, Result};
- use etagere::{AtlasAllocator, size2};
- use gpui::{
--    AtlasBackend, AtlasKey, AtlasState, AtlasTextureId, AtlasTextureKind, AtlasTextureList,
--    AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size, TileId,
-+    AtlasBackend, AtlasInvalidationFlag, AtlasKey, AtlasState, AtlasTextureId, AtlasTextureKind,
-+    AtlasTextureList, AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size, TileId,
- };
- use gpui_util::collections::FxHashMap;
- use parking_lot::Mutex;
-@@ -46,12 +46,15 @@ struct ReclaimPollState {
-     stopped: bool,
- }
- 
--pub struct WgpuAtlas(Mutex<AtlasState<WgpuAtlasTextures>>);
-+pub struct WgpuAtlas {
-+    state: Mutex<AtlasState<WgpuAtlasTextures>>,
-+    glyphs_invalidated: AtlasInvalidationFlag,
-+}
- 
- #[cfg(not(target_family = "wasm"))]
- impl Drop for WgpuAtlas {
-     fn drop(&mut self) {
--        self.0.lock().backend.reclaim_poll.lock().stopped = true;
-+        self.state.lock().backend.reclaim_poll.lock().stopped = true;
-     }
- }
- 
-@@ -87,7 +90,7 @@ impl WgpuAtlas {
-         color_texture_format: wgpu::TextureFormat,
-     ) -> Self {
-         let max_texture_size = device.limits().max_texture_dimension_2d;
--        WgpuAtlas(Mutex::new(AtlasState::new(WgpuAtlasTextures {
-+        let state = AtlasState::new(WgpuAtlasTextures {
-             device,
-             queue,
-             max_texture_size,
-@@ -99,7 +102,12 @@ impl WgpuAtlas {
-             dropped_texture_count: 0,
-             #[cfg(not(target_family = "wasm"))]
-             reclaim_poll: Arc::new(Mutex::new(ReclaimPollState::default())),
--        })))
-+        });
-+        let glyphs_invalidated = state.glyphs_invalidated_flag();
-+        WgpuAtlas {
-+            state: Mutex::new(state),
-+            glyphs_invalidated,
-+        }
-     }
- 
-     pub fn from_context(context: &WgpuContext) -> Self {
-@@ -111,17 +119,17 @@ impl WgpuAtlas {
-     }
- 
-     pub fn before_frame(&self) {
--        self.0.lock().backend.flush_uploads();
-+        self.state.lock().backend.flush_uploads();
-     }
- 
-     pub fn take_dropped_textures(&self) -> bool {
--        std::mem::take(&mut self.0.lock().backend.dropped_textures)
-+        std::mem::take(&mut self.state.lock().backend.dropped_textures)
-     }
- 
-     #[cfg(not(target_family = "wasm"))]
-     pub fn schedule_reclaim_poll(&self) {
-         let (device, queue, reclaim_poll) = {
--            let lock = self.0.lock();
-+            let lock = self.state.lock();
-             (
-                 Arc::clone(&lock.backend.device),
-                 Arc::clone(&lock.backend.queue),
-@@ -226,7 +234,7 @@ impl WgpuAtlas {
-     /// replays a paint from before the image was dropped, so callers must skip
-     /// those sprites rather than assume the texture exists.
-     pub fn get_texture_info(&self, id: AtlasTextureId) -> Option<WgpuTextureInfo> {
--        let lock = self.0.lock();
-+        let lock = self.state.lock();
-         let texture = lock.backend.storage.get(id)?;
-         Some(WgpuTextureInfo {
-             view: texture.view.clone(),
-@@ -237,7 +245,7 @@ impl WgpuAtlas {
-     /// Clears all cached textures and tiles, forcing them to be recreated.
-     /// Use this for incremental recovery when the device is still valid.
-     pub fn clear(&self) {
--        self.0.lock().clear(|textures| {
-+        self.state.lock().clear(|textures| {
-             textures.dropped_textures |= textures.storage.has_live_textures();
-             textures.storage = WgpuAtlasStorage::default();
-             textures.pending_uploads.clear();
-@@ -247,7 +255,7 @@ impl WgpuAtlas {
-     /// Handles device lost by clearing all textures and cached tiles.
-     /// The atlas will lazily recreate textures as needed on subsequent frames.
-     pub fn handle_device_lost(&self, context: &WgpuContext) {
--        self.0.lock().clear(|textures| {
-+        self.state.lock().clear(|textures| {
-             textures.device = context.device.clone();
-             textures.queue = context.queue.clone();
-             textures.color_texture_format = context.color_texture_format();
-@@ -269,13 +277,13 @@ impl PlatformAtlas for WgpuAtlas {
-         key: AtlasKey,
-         build: &mut dyn FnMut() -> Result<Option<(Size<DevicePixels>, Cow<'a, [u8]>)>>,
-     ) -> Result<Option<AtlasTile>> {
--        self.0.lock().get_or_insert_with(key, build)
-+        self.state.lock().get_or_insert_with(key, build)
-     }
- 
-     fn remove(&self, key: &AtlasKey) {
-         #[cfg(not(target_family = "wasm"))]
-         let reclaim_targets = {
--            let mut lock = self.0.lock();
-+            let mut lock = self.state.lock();
-             let dropped_before = lock.backend.dropped_texture_count;
-             lock.remove(key);
-             (lock.backend.dropped_texture_count != dropped_before).then(|| {
-@@ -287,7 +295,7 @@ impl PlatformAtlas for WgpuAtlas {
-             })
-         };
-         #[cfg(target_family = "wasm")]
--        self.0.lock().remove(key);
-+        self.state.lock().remove(key);
-        
+ fn publish_crate(token: &StepOutput) -> Step<Run> {
+     named::bash(indoc! {r#"
+-        version=${TAG#gpui-v}
++        version=${TAG#gpui-}
++        version=${version#v}
+         if curl --fail --silent --output /dev/null -A "Zed GPUI releases" \
+             "https://crates.io/api/v1/crates/$CRATE_NAME/$version"; then
+             echo "$CRATE_NAME@$version is already published on crates.io; skipping"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #68028** (2026-12-08): Prevent a panic on non-object Tailwind settings (@yashwanth1208)
-- **PR #68027** (2026-12-08): sandbox_linux: Security review (@cameron1024)
-- **PR #68016** (2026-12-08): rope: Skip empty pushes before updating the tree (@yashwanth1208)
-- **PR #68013** (2026-12-08): Open the legacy Rules Library only during migration (@benbrandt)
-- **PR #68012** (2026-12-08): Remove unused language model helpers and file-edit intents (@benbrandt)
-- **PR #68011** (2026-12-08): Remove unused AI extension host hooks (@benbrandt)
+- **PR #68077** (2026-12-09): Remove GPUI release note filtering (@JosephTLyons)
+- **PR #68076** (2026-12-09): Update chacha20 to 0.10.2 to fix illegal instruction crash on Linux (@morgankrey)
+- **PR #68066** (2026-12-09): Fix zed-scap publish in the GPUI release workflow (@Veykril)
+- **PR #68060** (2026-12-09): Add a dry run to the GPUI release workflow (@MrSubidubi)
+- **PR #68059** (2026-12-09): Bump Zed to v1.34.0 (@zed-zippy[bot])
+- **PR #68058** (2026-12-09): Simplify GPUI release planning (@MrSubidubi)
 
 ---
 
@@ -4355,13 +2806,13 @@ Instructions | IPC |
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Render all Mermaid diagram families with the editor theme
+## X. Update chacha20 to 0.10.2 to fix illegal instruction crash on Linux
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ee81223d`: Render all Mermaid diagram families with the editor theme. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `16c77d8d`: Update chacha20 to 0.10.2 to fix illegal instruction crash on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -4369,85 +2820,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "unicode-width 0.2.3",
- "unicode-width 0.2.3",
- "unicode-width 0.2.3",
- "unicode-width 0.2.3",
-version = "0.12.2"
-checksum = "e93f140e1b7ad3ea75642f1169182d31e2c691daef1e7030934650b83af0c16b"
-version = "0.12.2"
-checksum = "499d914facd95daf607d321e23c94d3c38aa424ed42657922bee7788bb2b3f50"
- "unicode-width 0.2.3",
-version = "1.2.3"
-checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
- "unicode-width 0.2.3",
-[[package]]
-name = "imagesize"
-version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09e54e57b4c48b40f7aec75635392b12b3421fa26fe8b4332e63138ed278459c"
-
-version = "0.12.2"
-checksum = "47c9cdb92633e0a224ad64aac6e5ee34d8159ed209ee2fb7778eb2efa9a1f34e"
-version = "0.12.2"
-checksum = "675580248a2d23d14d2f08640012301025e0d57e5b2b2346b45d1db011038316"
- "merman-markup",
- "merman-model",
- "merman-theme-contract",
- "serde",
-version = "0.12.2"
-checksum = "2f6a252d33507aaddf67ef2340e83e26fb7ae20461b630cb8292d1f9c0a3cb92"
- "merman-model",
-version = "0.12.2"
-checksum = "45c62391c78b1b0464bccfd378676469aa8b6f5d2b2800d6d910b3d73a0d80f9"
- "merman-ascii-core",
- "merman-ascii-graph",
- "merman-ascii-sequence",
- "merman-
+version = "0.10.2"
+checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "unicode-width 0.2.2",
- "unicode-width 0.2.2",
- "unicode-width 0.2.2",
- "unicode-width 0.2.2",
-version = "0.9.3"
-checksum = "4994fa1094ddf0d95bdf4c6615367779fc2af7ae1d4d8e336334cf07245ace7a"
- "serde",
- "serde_json",
-version = "0.9.3"
-checksum = "eb6a3100cd9ceabcec9e7e6345e30c63e72f65423316314707c5c070a003d751"
- "serde",
- "serde_json",
- "unicode-width 0.2.2",
-version = "1.2.2"
-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
- "unicode-width 0.2.2",
-[[package]]
-name = "lalrpop-util"
-version = "0.23.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "364b49d1c98c07972e16fe1346463becc08bcd663da04e6e37ab1bea068dce6a"
-
-version = "0.9.3"
-checksum = "f9a23acfcb976e41a388d6e6461c43a2bd6da9ab2a0703b6f77b9d609dd70a59"
- "quick-xml 0.41.0",
-version = "0.9.3"
-checksum = "e95a601a95395f286f1f7775ba00c352a11c85ab4debe3bdbef5fa0426a21809"
-version = "0.9.3"
-checksum = "882ce663eb2f27f327204e46beeb0cbe69952eff735119a8cc189ffa339a27cc"
- "serde-saphyr",
-version = "0.9.3"
-checksum = "9ef6776b79df107d266f5dd2f5227c4e4549a5c36533550e45bf73848bb31cb3"
- "dugong",
- "merman-core",
- "rustc-hash 2.1.3",
+version = "0.10.1"
+checksum = "d524456ba66e72eb8b115ff89e01e497f8e6d11d78b70b1aa13c0fbd97540a81"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ee81223d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `16c77d8d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

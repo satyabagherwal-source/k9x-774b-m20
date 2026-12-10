@@ -17807,3 +17807,7 @@ Every entry in this ledger must capture:
 | `learn-github-react-react-native-web` | `https://github.com/necolas/react-native-web` | `47df2c69` | Multi-dimensional audit evidence | 2026-12-10T07:01:54.765Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `8623edb3` | Multi-dimensional audit evidence | 2026-12-10T07:01:57.829Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `aa1c52fc` | Multi-dimensional audit evidence | 2026-12-10T07:02:02.492Z |
+| `learn-huggingface-amazon-fmr-ergo` | `https://huggingface.co/Amazon-FMR/Ergo` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-10T07:12:36.687Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `1ca4abb3` | Multi-dimensional audit evidence | 2026-12-10T07:12:38.648Z |
+| `learn-github-saltstack-salt` | `https://github.com/saltstack/salt` | `308adc9d` | Multi-dimensional audit evidence | 2026-12-10T07:12:45.713Z |
+| `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `c80f7654` | Multi-dimensional audit evidence | 2026-12-10T07:12:48.463Z |

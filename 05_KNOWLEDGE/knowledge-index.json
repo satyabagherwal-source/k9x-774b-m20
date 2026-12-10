@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T07:02:10.533Z",
+  "last_updated": "2026-12-10T07:12:55.896Z",
   "total_verified_learnings": 9277,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33464,
+  "total_items": 33470,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113426,22 +113426,22 @@
       "relative_path": "12_DECISIONS/ADR-microsoft-agent-governance-toolkit-adr-subsystem-boundary-modular-decoupling-in-.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft/agent-governance-toolkit",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "2a3d2529",
-      "content_hash": "b760e47c6267a14928569cf2eb361f0059ebefa12f36d3534b6a157e3f8a122c",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-08T20:42:22.118Z"
+      "source_version": "c80f7654",
+      "content_hash": "f1fa601e8011649e116b663a54e6c61649f801d8e72c428f91b86fea6d8245a2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T07:12:49.345Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/microsoft-agent-governance-toolkit-learnings-verification-protocol-empirical-def.md",
-      "title": "Verification Protocol: Empirical Defect Shield for microsoft-agent-governance-toolkit-learnings",
-      "repository": "microsoft-agent-governance-toolkit-learnings",
-      "source_version": "HEAD",
-      "content_hash": "d38b515ec303a10fd5a55a4f8bed11db5fee30b442834322741e052890979b5a",
+      "relative_path": "08_VERIFICATION/microsoft-agent-governance-toolkit-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for microsoft/agent-governance-toolkit",
+      "repository": "microsoft/agent-governance-toolkit",
+      "source_version": "c80f7654",
+      "content_hash": "6d4d4d1c1f73e1ce70568f8f72326ed7a8c7901ec7a049444baee282c3dc8a2f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T20:42:32.501Z"
+      "persisted_at": "2026-12-10T07:12:49.585Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari",
@@ -219289,8 +219289,8 @@
       "slug": "microsoft-agent-governance-toolkit",
       "platform": "github",
       "source_url": "https://github.com/microsoft/agent-governance-toolkit",
-      "source_version": "2a3d2529",
-      "content_hash": "e5d72ec2001f76f27d6753bc098843c8e482c14f5e9d87cf286389ba3f16f88f",
+      "source_version": "c80f7654",
+      "content_hash": "db5d4683e49e6c66dddca20ee1c25fc446b23b9ae6ac5cf9dd5b4bcd41092589",
       "dossier_path": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "promoted_rules": [
@@ -219333,6 +219333,11 @@
           "number": 12979,
           "title": "Update uvicorn requirement",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13302,
+          "title": "agentmesh/identity): guard AgentIdentity.Verify against bad key length",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219340,7 +219345,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T20:42:20.826Z",
+      "verified_at": "2026-12-10T07:12:48.114Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240456,8 +240461,8 @@
       "slug": "zed-industries-zed",
       "platform": "github",
       "source_url": "https://github.com/zed-industries/zed",
-      "source_version": "9c4be021",
-      "content_hash": "66cde5c9ec381ba50b1555694c4d5fcba57c8d0f7161ee32cfcf20e7c754243b",
+      "source_version": "1ca4abb3",
+      "content_hash": "1eaa3b53455c41800ad9a53d73014ff094d3f69b4338a0e37d2cc6e60c83fe07",
       "dossier_path": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "promoted_rules": [
@@ -240560,6 +240565,11 @@
           "number": 13004,
           "title": "Render all Mermaid diagram families with the editor theme",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13300,
+          "title": "Update chacha20 to 0.10.2 to fix illegal instruction crash on Linux",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240567,7 +240577,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T00:15:15.225Z",
+      "verified_at": "2026-12-10T07:12:38.303Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240609,10 +240619,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "repository": "zed-industries/zed",
-      "source_version": "9c4be021",
-      "content_hash": "c5be9efa28b24ac25a63fc684398d65ab79c52a65714931e4c541fd52c93c084",
+      "source_version": "1ca4abb3",
+      "content_hash": "b23b9272fe82e37b7d4b2c409cb10f35635147c398afd70016348193ac0de838",
       "domain_letter": "I",
-      "persisted_at": "2026-12-09T00:15:16.127Z"
+      "persisted_at": "2026-12-10T07:12:39.268Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed",
@@ -240621,10 +240631,10 @@
       "relative_path": "08_VERIFICATION/zed-industries-zed-verification-protocol-empirical-defect-shield-for-zed-industr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries/zed",
       "repository": "zed-industries/zed",
-      "source_version": "9c4be021",
-      "content_hash": "f0e86a1189f2c36d58505e607b1ddeba44ad87e7f66b55dc446abf6f5dee8922",
+      "source_version": "1ca4abb3",
+      "content_hash": "0ce1a0edc09ffd4f74c145aaf3480e20516ce3d793c09824cebf9ae46a2c8768",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T00:15:16.364Z"
+      "persisted_at": "2026-12-10T07:12:39.543Z"
     },
     "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp": {
       "item_id": "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp",
@@ -240646,9 +240656,9 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f2172479fd9b315959733d5f40b00b06f29f08ded88194f105b3492636a3f88",
+      "content_hash": "bd730703eb1d9a9fae3b1395641f55f4f85f75f766804fc783ef1391e3cca3de",
       "domain_letter": "I",
-      "persisted_at": "2026-12-09T00:15:25.655Z"
+      "persisted_at": "2026-12-10T07:12:53.730Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings",
@@ -240658,9 +240668,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries-zed-learnings",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "99f437d8c3594bc236e76e79959b139c8737633e72d66b6385af137db4ee0191",
+      "content_hash": "da1135afe365399e306cdedb8a8b2a455bc8f5eafa02d6d0f7ef2ea9fbc3c576",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T00:15:25.892Z"
+      "persisted_at": "2026-12-10T07:12:54.017Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor",
@@ -266459,8 +266469,8 @@
       "slug": "saltstack-salt",
       "platform": "github",
       "source_url": "https://github.com/saltstack/salt",
-      "source_version": "e47a6ed4",
-      "content_hash": "6e43838bed0435e5aa417a3e2be632fc21d60fd14648afff04d8f4a56eaffc6a",
+      "source_version": "308adc9d",
+      "content_hash": "94d6de6bc4f0c90bc6277101fa4f6c41fc2069dad7b808673ab7e4e23bf8388f",
       "dossier_path": "07_PROJECT_LEARNING/saltstack-salt-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/saltstack-salt-learnings.md",
       "promoted_rules": [
@@ -266518,6 +266528,11 @@
           "number": 13112,
           "title": "Asynchronous Engine Transport Startup Synchronization",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13301,
+          "title": "Switch test_ssh.py SSH-to-github tests from ssh-rsa to ssh-ed25519",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -266525,7 +266540,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T09:08:24.564Z",
+      "verified_at": "2026-12-10T07:12:45.369Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266541,10 +266556,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-saltstack-salt-architecture-intelligence-saltstack-salt-core-invariants.md",
       "title": "Architecture Intelligence: saltstack/salt Core Invariants",
       "repository": "saltstack/salt",
-      "source_version": "e47a6ed4",
-      "content_hash": "899204712c84849c6eaaa1f5dd90d44ca0ca40e5e4b5cca164e5d26f6676d7e0",
+      "source_version": "308adc9d",
+      "content_hash": "7d951471e91d20b8e3c9071fab190bcaa6885bc125d7d821eaffbd70b6f94ce6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T09:08:25.964Z"
+      "persisted_at": "2026-12-10T07:12:46.318Z"
     },
     "rule-8693": {
       "learning_id": "rule-8693",
@@ -266640,9 +266655,9 @@
       "title": "Architecture Intelligence: saltstack-salt-learnings Core Invariants",
       "repository": "saltstack-salt-learnings",
       "source_version": "HEAD",
-      "content_hash": "504358ca7e27543b52d64d123026b90e1acfc0641f8b3c1b7db83902812ec955",
+      "content_hash": "050e842383dbeb3c7c6ef9f509020b3ea3e9c8835e78edce7dd97eb34dfac9b9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T09:10:09.532Z"
+      "persisted_at": "2026-12-10T07:12:55.620Z"
     },
     "candidate_directive-document-extended-dates-and-decimal-precision-for-hibernate-and-liquibase": {
       "item_id": "candidate_directive-document-extended-dates-and-decimal-precision-for-hibernate-and-liquibase",
@@ -316979,10 +316994,10 @@
       "relative_path": "08_VERIFICATION/saltstack-salt-verification-protocol-empirical-defect-shield-for-saltstack-salt.md",
       "title": "Verification Protocol: Empirical Defect Shield for saltstack/salt",
       "repository": "saltstack/salt",
-      "source_version": "e47a6ed4",
-      "content_hash": "78c4d3f2e65835369afd968a582a852db1c51a6e994441c85b204e060ade9e69",
+      "source_version": "308adc9d",
+      "content_hash": "121600cc3f9077fc554719a95f38263eee951b7699cd418773279467cdcee474",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T09:08:26.210Z"
+      "persisted_at": "2026-12-10T07:12:46.585Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-saltstack-salt-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-saltstack-salt-learnings",
@@ -316992,9 +317007,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for saltstack-salt-learnings",
       "repository": "saltstack-salt-learnings",
       "source_version": "HEAD",
-      "content_hash": "8278fbac3f254e1a6559cb8939d939e41b4d303aa5ed5894b565b9d8da114e5e",
+      "content_hash": "76f542f96a9ddbc691e65d20f40ad73e33fd8830c21876d4d524e79f301d85ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T09:10:09.795Z"
+      "persisted_at": "2026-12-10T07:12:55.896Z"
     },
     "rule-9499": {
       "learning_id": "rule-9499",
@@ -396052,10 +396067,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-agent-governance-toolkit-technical-construction-intelligence-microsoft.md",
       "title": "Technical Construction Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "3483c7f1",
-      "content_hash": "2c5a9c17322e669c63ea60aa38c05c7952d88dbb60f25f40a0bc6ac0f54444d3",
+      "source_version": "c80f7654",
+      "content_hash": "dc79b39059ea40128be1f276e8594f9d629004283a46777f472e75ee38cd9177",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T01:28:22.320Z"
+      "persisted_at": "2026-12-10T07:12:49.071Z"
     },
     "rule-11438": {
       "learning_id": "rule-11438",
@@ -403074,7 +403089,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
       "source_version": "hf-amazon-fmr-ergo",
-      "content_hash": "8f4a855e9946beaadce1bd68b065916d3a0b519aa53d2d972b2221ab9e331c94",
+      "content_hash": "12e4033a3de29fa80a5f4da34cebdaa1b6ae954ee14b09b96af69ca7e657abf3",
       "dossier_path": "07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md",
       "promoted_rules": [],
@@ -403083,7 +403098,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T15:26:48.253Z",
+      "verified_at": "2026-12-10T07:12:36.342Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -403100,9 +403115,9 @@
       "title": "Research & Knowledge Intelligence: Amazon-FMR/Ergo Core Invariants",
       "repository": "Amazon-FMR/Ergo",
       "source_version": "hf-amazon-fmr-ergo",
-      "content_hash": "8c7687daa28c8ee9b9a4f10b82d0c9a6180a7e6bfb1f0a54f2bacb60ee0a58b8",
+      "content_hash": "8cb6c9fcb4fd1cb57b31cb70a10b882fb3f431f9349448d57cb6633661c442d6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T15:26:48.887Z"
+      "persisted_at": "2026-12-10T07:12:37.009Z"
     },
     "rule-11623": {
       "learning_id": "rule-11623",
@@ -403190,9 +403205,9 @@
       "title": "Research & Knowledge Intelligence: hf-amazon-fmr-ergo-learnings Core Invariants",
       "repository": "hf-amazon-fmr-ergo-learnings",
       "source_version": "HEAD",
-      "content_hash": "fca0d39674e7fc8eb051569c28e665068cb5018b03c8f32f853979110a00cbc1",
+      "content_hash": "ad14f7bca6afa7de1b20df63ec1c085189d5fbe09540ab464a09c8e587970d13",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T15:27:01.959Z"
+      "persisted_at": "2026-12-10T07:12:54.633Z"
     },
     "rule-11626": {
       "learning_id": "rule-11626",
@@ -466431,6 +466446,84 @@
       "content_hash": "53c1fc633293f387ef15d42d4a53ddaa218ab8bd517e502d0f28d38c7e354b57",
       "domain_letter": "I",
       "persisted_at": "2026-12-10T07:02:09.882Z"
+    },
+    "rule-13300": {
+      "learning_id": "rule-13300",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13300,
+      "title": "Update chacha20 to 0.10.2 to fix illegal instruction crash on Linux",
+      "source_url": "https://github.com/zed-industries/zed",
+      "source_version": "1ca4abb3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T07:12:38.303Z"
+    },
+    "candidate_directive-update-chacha20-to-0-10-2-to-fix-illegal-instruction-crash-on-linux": {
+      "item_id": "candidate_directive-update-chacha20-to-0-10-2-to-fix-illegal-instruction-crash-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZNWI-update-chacha20-to-0-10-2-to-fix-illegal-instruction-crash-on-linux.md",
+      "title": "Update chacha20 to 0.10.2 to fix illegal instruction crash on Linux",
+      "repository": "zed-industries-zed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "93dfc7e0082ab7c503642915308ceab86febdaafb774c402fe7867c429a590db",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-10T07:12:53.447Z"
+    },
+    "rule-13301": {
+      "learning_id": "rule-13301",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13301,
+      "title": "Switch test_ssh.py SSH-to-github tests from ssh-rsa to ssh-ed25519",
+      "source_url": "https://github.com/saltstack/salt",
+      "source_version": "308adc9d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T07:12:45.369Z"
+    },
+    "candidate_directive-switch-test_ssh-py-ssh-to-github-tests-from-ssh-rsa-to-ssh-ed25519": {
+      "item_id": "candidate_directive-switch-test_ssh-py-ssh-to-github-tests-from-ssh-rsa-to-ssh-ed25519",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZPD0-switch-test_ssh-py-ssh-to-github-tests-from-ssh-rsa-to-ssh-ed25519.md",
+      "title": "Switch test_ssh.py SSH-to-github tests from ssh-rsa to ssh-ed25519",
+      "repository": "saltstack-salt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2c901a77e8f2d9a593b55ab3bde4a24f02ea382257f3db211c73a556427667a6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T07:12:55.336Z"
+    },
+    "rule-13302": {
+      "learning_id": "rule-13302",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13302,
+      "title": "agentmesh/identity): guard AgentIdentity.Verify against bad key length",
+      "source_url": "https://github.com/microsoft/agent-governance-toolkit",
+      "source_version": "c80f7654",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T07:12:48.114Z"
+    },
+    "candidate_directive-agentmesh-identity-guard-agentidentity-verify-against-bad-key-length": {
+      "item_id": "candidate_directive-agentmesh-identity-guard-agentidentity-verify-against-bad-key-length",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZKB5-agentmesh-identity-guard-agentidentity-verify-against-bad-key-length.md",
+      "title": "agentmesh/identity): guard AgentIdentity.Verify against bad key length",
+      "repository": "microsoft/agent-governance-toolkit",
+      "source_version": "c80f7654",
+      "content_hash": "d52a2db6385343c52fffa86d8f47c4dba7cb122541fb81fad2e63d01d333b3fa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T07:12:48.787Z"
     }
   },
   "ai-builder-brain": {
