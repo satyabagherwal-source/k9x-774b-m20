@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T12:09:26.410Z",
-  "total_records": 3774,
+  "last_updated": "2026-12-10T12:20:35.427Z",
+  "total_records": 3776,
   "domains": {
     "A": {
       "total": 38,
@@ -1604,7 +1604,7 @@
       ]
     },
     "G": {
-      "total": 596,
+      "total": 598,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2201,7 +2201,9 @@
         "domain_intelligence-architecture-intelligence-kividbio-kividb-core-invariants",
         "domain_intelligence-architecture-intelligence-kividbio-kividb-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-indexable-inc-blaze-core-invariants",
-        "domain_intelligence-architecture-intelligence-indexable-inc-blaze-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-indexable-inc-blaze-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-core-invariants",
+        "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invari"
       ]
     },
     "H": {
@@ -14610,8 +14612,8 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-research-knowledge-intelligence-bigscience-bloom-core-invari.md",
       "repository": "bigscience/bloom",
-      "content_hash": "6f4e8bcf2dba09dfaafb014761be78ba0fa5e0e6391b9532b385264a668cf87c",
-      "created_at": "2026-12-05T19:50:22.294Z"
+      "content_hash": "01fbbc7fd4b646688d43c69e97dbc2788b5d2e57fe45fe241dc3321506b467d9",
+      "created_at": "2026-12-10T12:20:13.758Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-core-invariants",
@@ -14670,8 +14672,8 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bigscience-bloom-learnings-research-knowledge-intelligence-hf-bigscience-bloo.md",
       "repository": "hf-bigscience-bloom-learnings",
-      "content_hash": "95d14b6e3788bd766e895f00c3396c23579c17223b6b648cfa9d3042e0594ec8",
-      "created_at": "2026-12-05T19:50:41.419Z"
+      "content_hash": "c350b2dcaf015580e8e2815275f049cc625f120c28e95146352f2725e541fae1",
+      "created_at": "2026-12-10T12:20:34.408Z"
     },
     "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-moby-buildkit-learnings-core-invariants",
@@ -35618,8 +35620,8 @@
       "title": "Technical Construction Intelligence: rtk-ai/rtk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rtk-ai-rtk-technical-construction-intelligence-rtk-ai-rtk-core-invariants.md",
       "repository": "rtk-ai/rtk",
-      "content_hash": "23cdcb3ae6e308e81eaf0272a69e6da22ec862f951ede9c3d85880fe6a43d1e0",
-      "created_at": "2026-11-19T20:33:57.341Z"
+      "content_hash": "be42b3ee92cb21c20542f6951174ef9bf7f279ec3e83d90d47d216a0d3593995",
+      "created_at": "2026-12-10T12:20:15.626Z"
     },
     "DOM-H-E8006564": {
       "record_id": "DOM-H-E8006564",
@@ -35661,8 +35663,8 @@
       "title": "Technical Construction Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rtk-ai-rtk-learnings-technical-construction-intelligence-rtk-ai-rtk-learnings-co.md",
       "repository": "rtk-ai-rtk-learnings",
-      "content_hash": "da816d202aeb0eac83153df2434563373a274d75e4f4ccca9413276a00efd164",
-      "created_at": "2026-11-19T20:34:29.970Z"
+      "content_hash": "c440575d7ad6de10c3ca02f05e80b9ff01b981156577e9647bdfe3febcb0e2c4",
+      "created_at": "2026-12-10T12:20:33.543Z"
     },
     "domain_intelligence-technical-construction-intelligence-tableproapp-tablepro-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tableproapp-tablepro-learnings-core-invarian",
@@ -40050,8 +40052,8 @@
       "title": "Quality & Verification Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-clockworklabs-spacetimedb-quality-verification-intelligence-clockworklabs-spacet.md",
       "repository": "clockworklabs/SpacetimeDB",
-      "content_hash": "bdc621a1a595049a246c79e464225a052cf49febfad587e3137ea9ee342c215d",
-      "created_at": "2026-11-21T23:06:14.814Z"
+      "content_hash": "9f147ea67d6dbc94e5ec561768a2cfdc8dd31e80a7ebe68cba814b9a8a836142",
+      "created_at": "2026-12-10T12:20:29.534Z"
     },
     "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-learnings-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-learnings-core-invar",
@@ -42117,8 +42119,8 @@
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "repository": "argoproj/argo-workflows",
-      "content_hash": "078262284f4c2e8dd65627a28c9de7596fab5e5e0cfb2d0925a9e6756d828005",
-      "created_at": "2026-12-09T14:46:29.431Z"
+      "content_hash": "ef4f81f3b6dfa5555cc4e647f5e784c649782261ad349c9b31ae1c82e9ff9939",
+      "created_at": "2026-12-10T12:20:23.900Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -66194,6 +66196,24 @@
       "repository": "indexable-inc-blaze-learnings",
       "content_hash": "f8380b6f2935edbc0f500371de61017e68cac814fdd15732b7cbd3492ac4b3fb",
       "created_at": "2026-12-10T12:09:24.100Z"
+    },
+    "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: MohamedRejeb/compose-rich-editor Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mohamedrejeb-compose-rich-editor-architecture-intelligence-mohamedrejeb-compose-.md",
+      "repository": "MohamedRejeb/compose-rich-editor",
+      "content_hash": "a48634d7fcecc5edc6743b10105239001b76b7bcc02cdb444dca2ca21269ad16",
+      "created_at": "2026-12-10T12:20:22.056Z"
+    },
+    "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invari": {
+      "record_id": "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invari",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: mohamedrejeb-compose-rich-editor-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mohamedrejeb-compose-rich-editor-learnings-architecture-intelligence-mohamedreje.md",
+      "repository": "mohamedrejeb-compose-rich-editor-learnings",
+      "content_hash": "44fdff9517cdfcfcc2d2303c1daf9bc8c9f6df67fa98eff9bf7b6140492b26d4",
+      "created_at": "2026-12-10T12:20:35.427Z"
     }
   }
 }

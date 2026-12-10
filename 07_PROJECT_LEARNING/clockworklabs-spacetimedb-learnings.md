@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `ee46ac0a`  
+> **Source Version**: `46478461`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T12:38:34.089Z  
+> **Timestamp**: 2026-12-10T12:20:27.321Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T12:38:34.084Z  
+> **Harvest Timestamp**: 2026-12-10T12:20:27.316Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25585 stars
+- **Stars / Engagement**: 25588 stars
 
 ---
 
@@ -953,20 +953,486 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ee46ac0a` (2026-12-08)
-**Commit Message**: Flush subscription output before the CLI exits (#6755)
+### Incident Patch 1: `d14e92dc` (2026-12-09)
+**Commit Message**: Fork seeded TestContexts: 64% faster native Rust module test suite (#6723)
 
 # Description of Changes
 
-`spacetime subscribe` can reach its update limit while its final write
-to stdout is still queued. If the runtime shuts down first, the command
-can exit successfully with an update missing from its output.
+Native Rust module tests can now seed a world once and give every test
+its own copy. On our module's suite of 3,133 native tests this cut the
+run from 66.9 s to 24.0 s (−64%), with no change to the tests
+themselves.
 
-Use a single stdout handle for the initial snapshot and transaction
-updates. Flush it before returning so callers receive the final update
-or see an I/O error.
+| Our module's native test suite | Before | After | Change |
+| --- | --- | --- | --- |
+| One test module, 1 thread | 4.29 s | 1.40 s | **−67%** |
+| Full suite (3,133 tests), 10 threads | 66.9 s | 24.0 s | **−64%** |
 
-Addresses #6391
+These numbers come from our own private module, measured on one machine
+(Apple M4, 10 cores) with the same target directory and build settings
+before and after switching the fixtures to `template()` + `fork()`. Only
+the fixture setup changed.
+
+## Why it is slow today
+
+For a module with a large schema, most of each test's time goes into
+`TestContext::new()`: validating the module definition, bootstrapping a
+fresh `RelationalDB` and creating every table through system-table
+transactions. `Clone` cannot help, because clones share the datastore,
+so each test builds its world from scratch.
+
+One representative test module, one thread, unoptimized dev build:
+
+| P
+
+**File**: `codex-plugin/plugins/spacetimedb/skills/rust-server/SKILL.md` (modified, +1/-1)
+```diff
+@@ -505,7 +505,7 @@ mod tests {
+ }
+ ```
+ 
+-`with_reducer_tx` commits on `Ok` and rolls back on `Err` or panic unwinding; propagate reducer errors with `?` when the reducer returns `Result`. Create a new `TestContext` for each test: cloning shares the database. Use `TestAuth::from_jwt_payload(payload, connection_id)?` for client calls and `TestAuth::internal()` for the database itself. The harness exposes `clock`, `rng`, procedure/view contexts, and query execution. It does not simulate subscriptions, RLS, lifecycle calls, or timers. Invoke lifecycle/scheduled reducers explicitly and retain integration tests for host behavior.
++`with_reducer_tx` commits on `Ok` and rolls back on `Err` or panic unwinding; propagate reducer errors with `?` when the reducer returns `Result`. Create a new `TestContext` for each test: cloning shares the database. To reuse a seeded fixture, call `TestContext::fork()` for an independent copy or capture a shareable template with `TestContext::template()` and fork it in each test. Use `TestAuth::from_jwt_payload(payload, connection_id)?` for client calls and `TestAuth::internal()` for the database itself. The harness exposes `clock`, `rng`, procedure/view contexts, and query execution. It does not simulate subscriptions, RLS, lifecycle calls, or timers. Invoke lifecycle/scheduled reducers explicitly and retain integration tests for host behavior.
+ 
+ In SDK 2.13+, native tests support `ProcedureContext::with_tx` and environment reads. Use `TestContext::set_env` / `unset_env` for module-declared environment keys; undeclared keys and disallowed values are rejected. Clones share the same test environment. The `with_tx` panic workaround applies only to SDK 2.12.
+ 
+```
+
+**File**: `crates/bindings/src/test_utils.rs` (modified, +94/-1)
+```diff
+@@ -82,6 +82,7 @@ pub struct TestRng {
+ }
+ 
+ #[cfg(all(feature = "rand08", not(target_arch = "wasm32")))]
++#[derive(Clone)]
+ struct TestRngState {
+     explicit_seed: Option<u64>,
+     rng: rand08::rngs::StdRng,
+@@ -345,10 +346,18 @@ impl TestEnvironment {
+                 .unwrap_or_default(),
+             _ => Vec::new(),
+         };
++        Self::register(declarations, BTreeMap::new())
++    }
++
++    fn fork(&self) -> Arc<Self> {
++        Self::register(self.declarations.clone(), self.values.lock().unwrap().clone())
++    }
++
++    fn register(declarations: Vec<RawEnvironmentDeclarationV10>, values: BTreeMap<String, String>) -> Arc<Self> {
+         let environment = Arc::new(Self {
+             id: NEXT_TEST_ENVIRONMENT_ID.fetch_add(1, Ordering::Relaxed),
+             declarations,
+-            values: Mutex::new(BTreeMap::new()),
++            values: Mutex::new(values),
+         });
+         TEST_ENVIRONMENTS
+             .lock()
+@@ -481,6 +490,9 @@ impl<'a> ProcedureContextBuilder<'a> {
+ }
+ 
+ /// A native unit-test context with an in-memory module datastore.
++///
++/// Clones share the datastore, clock, RNG, and environment. Use
++/// [`Self::fork`] to give a test its own state.
+ #[cfg(not(target_arch = "wasm32"))]
+ pub struct TestContext {
+     pub db: crate::Local,
+@@ -492,6 +504,32 @@ pub struct TestContext {
+     environment: Arc<TestEnvironment>,
+ }
+ 
++/// An initialized test world that can be shared across test threads.
++#[cfg(not(target_arch = "wasm32"))]
++pub struct TestContextTemplate {
++    datastore: Arc<TestDatastore>,
++    environment: Arc<TestEnvironment>,
++    timestamp: crate::Timestamp,
++    #[cfg(feature = "rand08")]
++    rng: TestRngState,
++    identity: crate::Identity,
++}
++
++#[cfg(not(target_arch = "wasm32"))]
++impl TestContextTemplate {
++    /// Create an independent context with the committed state captured by this template.
++    pub fn fork(&self) -> Result<TestContext, TestDatastoreError> {
++        Ok(TestContext::from_forked_parts(
++            Arc::new(self.datastore.fork()?),
++            self.environment.fork(),
++            self.timestamp,
++            #[cfg(feature = "rand08")]
++            self.rng.clone(),
++            self.identity,
++        ))
++    }
++}
++
+ #[cfg(not(target_arch = "wasm32"))]
+ impl Clone for TestContext {
+     fn clone(&self) -> Self {
+@@ -529,6 +567,61 @@ impl TestContext {
+         })
+     }
+ 
++    /// Copy this test world into an independently writable context.
++    ///
++    /// Copies committed rows, indexes, sequence progress, identity, clock, RNG
++    /// progress, and environment values. Scheduled rows still require explicit
++    /// calls. Configure procedure hooks and HTTP responders on each procedure
++    /// context as usual.
++    ///
++    /// Returns an error if a mutable transaction is open on this datastore.
++    pub fn fork(&self) -> Result<Self, TestDatastoreError> {
++        Ok(Self::from_forked_parts(
++            Arc::new(self.datastore.fork()?),
++            self.environment.fork(),
++            self.clock.now(),
++            #[cfg(feature = "rand08")]
++            self.rng.state.borrow().clone(),
++            self.identity,
++        ))
++    }
++
++    fn from_forked_parts(
++        datastore: Arc<TestDatastore>,
++        environment: Arc<TestEnvironment>,
++        timestamp: crate::Timestamp,
++        #[cfg(feature = "rand08")] rng: TestRngState,
++        identity: crate::Identity,
++    ) -> Self {
++        Self {
++            db: crate::Local::__test(datastore.clone()),
++            clock: TestClock::new(timestamp),
++            #[cfg(feature = "rand08")]
++            rng: TestRng {
++                state: std::rc::Rc::new(std::cell::RefCell::new(rng)),
++            },
++            identity,
++            datastore,
++            environment,
++        }
++    }
++
++    /// Capture this test world in a template suitable for a process-wide test fixture.
++    ///
++    /// The template owns its committed snapshot. Later changes to this context
++    /// or to contexts created from the template leave the snapshot unchanged.
++    /// Returns an error if a mutable transaction is open on this datastore.
++    pub fn template(&self) -> Result<TestContextTemplate, TestDatastoreError> {
++        Ok(TestContextTemplate {
++            datastore: Arc::new(self.datastore.fork()?),
++            environment: self.environment.fork(),
++            timestamp: self.clock.now(),
++            #[cfg(feature = "rand08")]
++            rng: self.rng.state.borrow().clone(),
++            identity: self.identity,
++        })
++    }
++
+     /// Set a value declared by the module's `#[spacetimedb::env]` struct.
+     ///
+     /// The value is visible through `ctx.env` in every context created from this
+```
+
+**File**: `crates/bindings/tests/test_utils.rs` (modified, +183/-0)
+```diff
+@@ -42,6 +42,26 @@ pub struct TestUtilsOutbox {
+ #[reducer(on_result(test_utils_outbox))]
+ pub fn on_test_utils_outbox_result(_ctx: &ReducerContext, _row: TestUtilsOutbox, _result: Result<(), String>) {}
+ 
++#[table(accessor = test_utils_timer, scheduled(fire_test_utils_timer))]
++pub struct TestUtilsTimer {
++    #[primary_key]
++    #[auto_inc]
++    scheduled_id: u64,
++    scheduled_at: spacetimedb::ScheduleAt,
++    #[index(btree)]
++    label: u64,
++}
++
++#[reducer]
++pub fn fire_test_utils_timer(ctx: &ReducerContext, timer: TestUtilsTimer) {
++    ctx.db.test_utils_timer().scheduled_id().delete(timer.scheduled_id);
++}
++
++#[spacetimedb::env]
++pub struct TestUtilsEnv {
++    pub FORK_VALUE: Option<String>,
++}
++
+ fn query_test_utils_users_by_name(from: spacetimedb::QueryBuilder, name: &str) -> impl Query<TestUtilsUser> {
+     from.test_utils_user()
+         .r#where(|user| user.name.eq(name.to_owned()))
+@@ -142,6 +162,169 @@ fn test_context_supports_basic_table_insert_and_iter() {
+     );
+ }
+ 
++#[test]
++fn fork_copies_rows_indexes_and_sequence_progress() {
++    let source = spacetimedb::test_utils::TestContext::new().unwrap();
++    let insert_timer = |test: &spacetimedb::test_utils::TestContext, label| {
++        test.db.test_utils_timer().insert(TestUtilsTimer {
++            scheduled_id: 0,
++            scheduled_at: spacetimedb::ScheduleAt::Time(Timestamp::UNIX_EPOCH),
++            label,
++        })
++    };
++    let scheduled = insert_timer(&source, 23);
++    let deleted = insert_timer(&source, 24);
++    assert!(source.db.test_utils_timer().scheduled_id().delete(deleted.scheduled_id));
++    let large_text = "large row value".repeat(1024);
++    source.db.test_utils_user().insert(TestUtilsUser {
++        id: 9,
++        name: large_text.clone(),
++    });
++
++    let fork = source.fork().unwrap();
++    let sibling = source.fork().unwrap();
++    assert!(source.db.test_utils_user().id().delete(9));
++    assert_eq!(fork.db.test_utils_user().id().find(9).unwrap().name, large_text);
++
++    let timer = fork.db.test_utils_timer().label().filter(23u64..25).next().unwrap();
++    assert_eq!(timer.scheduled_id, scheduled.scheduled_id);
++    fork.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
++        fire_test_utils_timer(ctx, timer);
++        Ok(())
++    })
++    .unwrap();
++    assert_eq!(fork.db.test_utils_timer().label().filter(23u64).count(), 0);
++    assert_eq!(sibling.db.test_utils_timer().label().filter(23u64).count(), 1);
++    assert_eq!(source.db.test_utils_timer().label().filter(23u64).count(), 1);
++
++    let fork_id = insert_timer(&fork, 25).scheduled_id;
++    assert!(fork_id > deleted.scheduled_id);
++    assert!(insert_timer(&fork, 26).scheduled_id > fork_id);
++    assert_eq!(insert_timer(&source, 27).scheduled_id, fork_id);
++    assert_eq!(insert_timer(&sibling, 28).scheduled_id, fork_id);
++    assert_eq!(
++        fork.db.test_utils_timer().scheduled_id().find(fork_id).unwrap().label,
++        25
++    );
++    assert_eq!(
++        source.db.test_utils_timer().scheduled_id().find(fork_id).unwrap().label,
++        27
++    );
++}
++
++#[test]
++fn template_forks_isolate_rows_clock_and_environment_across_threads() {
++    let mut source = spacetimedb::test_utils::TestContext::new().unwrap();
++    source.identity = spacetimedb::Identity::from_byte_array([7; 32]);
++    let timestamp = Timestamp::from_micros_since_unix_epoch(42);
++    source.clock.set(timestamp);
++    source.set_env("FORK_VALUE", "original").unwrap();
++    let template = source.template().unwrap();
++    source.db.test_utils_user().insert(TestUtilsUser {
++        id: 1,
++        name: "source only".into(),
++    });
++    source.clock.set(Timestamp::UNIX_EPOCH);
++    source.set_env("FORK_VALUE", "source").unwrap();
++
++    std::thread::scope(|scope| {
++        for value in ["first", "second"] {
++            let template = &template;
++            scope.spawn(move || {
++                let fork = template.fork().unwrap();
++                let view = fork.anonymous_view_context();
++                let users = fork.db.test_utils_user();
++                assert_eq!(users.count(), 0);
++                users.insert(TestUtilsUser {
++                    id: 1,
++                    name: value.into(),
++                });
++                assert_eq!(users.count(), 1);
++                assert_eq!(view.env.FORK_VALUE().as_deref(), Some("original"));
++                assert_eq!(fork.clock.now(), timestamp);
++                fork.set_env("FORK_VALUE", value).unwrap();
++                assert_eq!(view.env.FORK_VALUE().as_deref(), Some(value));
++                fork.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
++                    assert_eq!(ctx.sender(), spacetimedb::Identity::from_byte_array([7; 32]));
++                    assert_eq!(ctx.timestamp, timestamp);
++                    Ok(())
++                })
++                .unwrap();
++                fork.clock.set(Timestamp::UNIX_EPOCH);
++            });
++        }
++    });
++    assert_eq!(source.clock.now
+```
+
+**File**: `crates/datastore/Cargo.toml` (modified, +2/-1)
+```diff
+@@ -58,14 +58,15 @@ execution = ["dep:spacetimedb-execution"]
+ portable = []
+ default = ["durability", "execution", "unindexed_iter_by_col_range_warn"]
+ # Enable test helpers and utils
+-test = ["spacetimedb-commitlog/test", "spacetimedb-schema/test"]
++test = ["spacetimedb-commitlog/test", "spacetimedb-schema/test", "spacetimedb-table/test"]
+ 
+ [dev-dependencies]
+ spacetimedb-fs-utils = { path = "../fs-utils" }
+ spacetimedb-lib = { path = "../lib", features = ["proptest"] }
+ spacetimedb-sats = { path = "../sats", features = ["proptest"] }
+ spacetimedb-commitlog = { path = "../commitlog", features = ["test"] }
+ spacetimedb-schema = { path = "../schema", features = ["test"] }
++spacetimedb-table = { path = "../table", features = ["test"] }
+ 
+ # Also as dev-dependencies for use in _this_ crate's tests.
+ proptest.workspace = true
+```
+
+**File**: `crates/datastore/src/locking_tx_datastore/committed_state.rs` (modified, +40/-0)
+```diff
+@@ -214,6 +214,46 @@ impl StateView for CommittedState {
+ }
+ 
+ impl CommittedState {
++    /// Copy the committed rows and database state into fresh in-memory storage.
++    #[cfg(any(test, feature = "test"))]
++    pub(super) fn fork_for_test(&self, storage: TieredDatabaseStorage) -> Result<Self> {
++        let Self {
++            next_tx_offset,
++            tables,
++            storage: source_storage,
++            index_id_map,
++            datastore_page_bytes: _,
++            read_sets,
++            view_instances,
++            ephemeral_tables,
++            sequence_advance_simulate_reallocation_rng,
++        } = self;
++        let mut copied_tables = IntMap::with_capacity_and_hasher(tables.len(), Default::default());
++        for (&table_id, table) in tables {
++            let mut copy = table.clone_structure_in(SquashedOffset::COMMITTED_STATE, storage.pages().clone());
++            // Insert below the transaction layer to retain every system row and sequence value.
++            for row in table.scan_rows(source_storage.blobs()) {
++                copy.insert(storage.blobs(), &row?.to_product_value())?;
++            }
++            assert_eq!(copy.row_count, table.row_count);
++            copied_tables.insert(table_id, copy);
++        }
++
++        let mut copy = Self {
++            next_tx_offset: *next_tx_offset,
++            tables: copied_tables,
++            storage,
++            index_id_map: index_id_map.clone(),
++            datastore_page_bytes: 0,
++            read_sets: read_sets.clone(),
++            view_instances: view_instances.clone(),
++            ephemeral_tables: ephemeral_tables.clone(),
++            sequence_advance_simulate_reallocation_rng: sequence_advance_simulate_reallocation_rng.clone(),
++        };
++        copy.rebuild_datastore_page_bytes();
++        Ok(copy)
++    }
++
+     pub(super) fn new(storage: TieredDatabaseStorage) -> Self {
+         Self {
+             next_tx_offset: <_>::default(),
+```
+
+**File**: `crates/datastore/src/locking_tx_datastore/datastore.rs` (modified, +17/-0)
+```diff
+@@ -115,6 +115,23 @@ impl Locking {
+         }
+     }
+ 
++    /// Copy the committed state into isolated, in-memory storage for native tests.
++    ///
++    /// Returns an error if a mutable transaction is in progress.
++    #[cfg(any(test, feature = "test"))]
++    pub fn fork_for_test(&self) -> Result<Self> {
++        // A test may call this from inside its own transaction.
++        let state = self
++            .committed_state
++            .try_read()
++            .ok_or_else(|| anyhow!("cannot fork a test datastore with an open mutable transaction"))?;
++        let storage = TieredDatabaseStorage::empty(TieredStorageConfig::new_for_test());
++        Ok(Self {
++            committed_state: Arc::new(RwLock::new(state.fork_for_test(storage)?)),
++            database_identity: self.database_identity,
++        })
++    }
++
+     /// IMPORTANT! This the most delicate function in the entire codebase.
+     /// DO NOT CHANGE UNLESS YOU KNOW WHAT YOU'RE DOING!!!
+     pub fn bootstrap(database_identity: Identity, storage_config: TieredStorageConfig) -> Result<Self> {
+```
+
+**File**: `crates/datastore/src/locking_tx_datastore/mut_tx.rs` (modified, +4/-0)
+```diff
+@@ -165,6 +165,7 @@ impl MemoryUsage for ViewInstanceArgs {
+ }
+ 
+ #[derive(Debug)]
++#[cfg_attr(any(test, feature = "test"), derive(Clone))]
+ pub(super) struct ViewInstanceState {
+     pub(super) args: ViewInstanceArgs,
+     pub(super) active_subscribers: HashMap<Identity, u64>,
+@@ -400,6 +401,7 @@ pub const MAX_VIEW_POINTS_PER_TABLE: usize = 1_000;
+ 
+ /// A data structure for tracking the database rows/keys that are read by views
+ #[derive(Default)]
++#[cfg_attr(any(test, feature = "test"), derive(Clone))]
+ pub struct ViewReadSets {
+     tables: IntMap<TableId, TableReadSet>,
+     /// The dependencies of each call. Used to remove a call's read set without scanning `tables`.
+@@ -413,6 +415,7 @@ pub struct ViewReadSets {
+ pub(super) type ViewDependency = (ViewCallInfo, TableId, Option<(ColList, AlgebraicValue)>);
+ 
+ #[derive(PartialEq, Eq, Hash)]
++#[cfg_attr(any(test, feature = "test"), derive(Clone))]
+ enum ReadKey {
+     Table(TableId),
+     Point(TableId, ColList, AlgebraicValue),
+@@ -599,6 +602,7 @@ type IndexColReadSet = HashMap<ColList, IndexKeyReadSet>;
+ 
+ /// A table-level read set for views
+ #[derive(Default)]
++#[cfg_attr(any(test, feature = "test"), derive(Clone))]
+ struct TableReadSet {
+     table_scans: HashSet<ViewCallInfo>,
+     index_reads: IndexColReadSet,
+```
+
+**File**: `crates/engine/src/relational_db.rs` (modified, +14/-0)
+```diff
+@@ -2235,6 +2235,20 @@ pub mod tests_utils {
+             })
+         }
+ 
++        /// Fork the committed state of an in-memory test database.
++        pub fn fork_in_memory(source: &RelationalDB) -> Result<RelationalDB, DBError> {
++            assert!(source.durability.is_none());
++            assert!(source.snapshot_worker.is_none());
++            Ok(RelationalDB::new(
++                source.database_identity,
++                source.owner_identity,
++                source.inner.fork_for_test()?,
++                None,
++                None,
++            )
++            .with_row_count(Self::row_count_fn()))
++        }
++
+         /// Create a [`TestDB`] which stores data in a local commitlog.
+         ///
+         /// Note that flushing the log is an asynchronous process. [`Self::reopen`]
+```
+
+---
+
+### Incident Patch 2: `e94dfc4b` (2026-12-09)
+**Commit Message**: Revert "Allow pre-release suffixes and patch downgrades in metadata.toml version check (#6666)" (#6678)
+
+# Description of Changes
+
+Reverts #6666, which changed the `metadata.toml` version compatibility
+check to allow pre-release suffixes and patch downgrades.
 
 # API and ABI breaking changes
 
@@ -978,634 +1444,102 @@ n/a
 
 # Expected complexity level and risk
 
-2
+1
+
+This restores the previous `semver::Comparator`-based check.
 
 # Testing
 
-- Indexed join subscriptions receive updates after a server restart and
-after adding indexes.
-- DML subscriptions print two inserts in order.
-- A snapshot-only subscription prints its initial output.
-- A subscription with an unmet update limit fails at its timeout.
-- Closing stdout after the initial snapshot surfaces the write error on
-the next update.
+Not tested.
 
-**File**: `crates/cli/src/subcommands/subscribe.rs` (modified, +24/-13)
+Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
+
+**File**: `crates/core/src/config.rs` (modified, +11/-39)
 ```diff
-@@ -19,7 +19,7 @@ use std::io;
- use std::sync::atomic::AtomicU32;
- use std::time::Duration;
- use thiserror::Error;
--use tokio::io::AsyncWriteExt;
-+use tokio::io::{AsyncWriteExt, Stdout};
- use tokio::net::TcpStream;
- use tokio_tungstenite::tungstenite::client::IntoClientRequest;
- use tokio_tungstenite::tungstenite::handshake::client::Request as WsRequest;
-@@ -117,10 +117,10 @@ impl SubscribeConnection {
-     }
- 
-     /// Wait for the initial subscription result and optionally print it.
--    async fn await_initial_update(&mut self, module_def: Option<&ModuleDef>) -> Result<(), Error> {
-+    async fn await_initial_update(&mut self, module_def: Option<&ModuleDef>, stdout: &mut Stdout) -> Result<(), Error> {
-         match self {
--            Self::V3 { ws, pending } => await_initial_update_v3(ws, pending, module_def).await,
--            Self::V1 { ws } => await_initial_update_v1(ws, module_def).await,
-+            Self::V3 { ws, pending } => await_initial_update_v3(ws, pending, module_def, stdout).await,
-+            Self::V1 { ws } => await_initial_update_v1(ws, module_def, stdout).await,
+@@ -83,22 +83,16 @@ impl MetadataFile {
+             return Ok(());
          }
-     }
  
-@@ -130,12 +130,13 @@ impl SubscribeConnection {
-         num: Option<u32>,
-         module_def: &ModuleDef,
-         num_received: &UpdateCounter,
-+        stdout: &mut Stdout,
-     ) -> Result<(), Error> {
-         match self {
-             Self::V3 { ws, pending } => {
--                consume_transaction_updates_v3(ws, pending, num, module_def, num_received).await
-+                consume_transaction_updates_v3(ws, pending, num, module_def, num_received, stdout).await
-             }
--            Self::V1 { ws } => consume_transaction_updates_v1(ws, num, module_def, num_received).await,
-+            Self::V1 { ws } => consume_transaction_updates_v1(ws, num, module_def, num_received, stdout).await,
-         }
-     }
- 
-@@ -187,13 +188,15 @@ pub async fn exec(config: Config, args: &ArgMatches) -> Result<(), anyhow::Error
-     let module_def: ModuleDef = api.module_def().await?.try_into()?;
-     let mut conn = connect_with_fallback(&api, confirmed).await?;
-     let num_received = UpdateCounter::new();
-+    let mut stdout = tokio::io::stdout();
- 
-     let task = async {
-         conn.subscribe(queries.iter().cloned().map(Into::into).collect())
-             .await?;
--        conn.await_initial_update(print_initial_update.then_some(&module_def))
-+        conn.await_initial_update(print_initial_update.then_some(&module_def), &mut stdout)
-             .await?;
--        conn.consume_transaction_updates(num, &module_def, &num_received).await
-+        conn.consume_transaction_updates(num, &module_def, &num_received, &mut stdout)
-+            .await
-     };
- 
-     let res = if let Some(timeout) = timeout {
-@@ -222,6 +225,8 @@ pub async fn exec(config: Config, args: &ArgMatches) -> Result<(), anyhow::Error
-     // or the connection is in a bad state.
-     // The error (if any) relevant to the user is already stored in `res`.
-     conn.close().await;
-+    // Wait for the final Tokio stdout write before the runtime shuts down.
-+    let flush = stdout.flush().await;
-     // The server closing the connection is not considered an error
-     // if `-n` is not set, but any other error is. When `-n` is set,
-     // an early close or timeout from the update loop is reported as an error.
-@@ -232,6 +237,7 @@ pub async fn exec(config: Config, args: &ArgMatches) -> Result<(), anyhow::Error
-             Err(e)
-         }
-     })
-+    .and(flush.map_err(Error::from))
-     .map_err(anyhow::Error::from)
- }
- 
-@@ -451,7 +457,11 @@ fn parse_msg_json(msg: &WsMessage) -> Option<ws_v1::ServerMessage<ws_v1::JsonFor
- 
- /// Await the initial v1 [`ws_v1::ServerMessage::InitialSubscription`].
- /// If `module_def` is `Some`, print a JSON representation to stdout.
--async fn await_initial_update_v1<S>(ws: &mut S, module_def: Option<&ModuleDef>) -> Result<(), Error>
-+async fn await_initial_update_v1<S>(
-+    ws: &mut S,
-+    module_def: Option<&ModuleDef>,
-+    stdout: &mut Stdout,
-+) -> Result<(), Error>
- where
-     S: TryStream<Ok = WsMessage, Error = WsError> + Unpin,
- {
-@@ -463,7 +473,7 @@ where
-             ws_v1::ServerMessage::InitialSubscription(sub) => {
-                 if let Some(module_def) = module_def {
-                     let output = format_output_json_v1(&sub.database_update, module_def)?;
--                    tokio::io::stdout().write_all(output.as_bytes()).await?
-+                    stdout.write_all(output.as_bytes()).await?;
-                 }
-                 break;
-             }
-@@ -496,6 +506,7 @@ async fn await_initial_update_v3<S>(
-     ws: &mut S,
-     pending: &mut VecDeque<ws_v2::ServerMessage>,
-     module_def: Option<&ModuleDef>,
-+    stdout: &mut Stdout,
- ) -> Result<(), Error>
- where
-     S: TryStream<Ok = WsMessage, Error = WsError> + Unpin,
-@@ -507,7 +518,7 @@ where
-             ws_v2::ServerMessage::SubscribeApplied(sub) => {
-                 if let Some(module_def) = module_def {
-                     let outp
-```
-
----
-
-### Incident Patch 2: `862a3c20` (2026-12-08)
-**Commit Message**: Migrations: Host implementation (#6322)
-
-# Description of Changes
-
-The last part of this stack - implements the actual machinery for
-migrations.
-
-Codegen for migrations still isn't implemented, but that could possibly
-be separate.
-
-# Rollback safety impact
-
-n/a
-
-# Expected complexity level and risk
-
-4 - touches automigration code, and it would be bad if the behavior of
-that changed.
-
-# Testing
-
-- [ ] Manually test that it works
-- [ ] <!-- maybe a test you want a reviewer to do, so they can check it
-off when they're satisfied. -->
-
----
-
-<sub>Stack created with <a
-href="https://github.com/github/gh-stack">GitHub Stacks CLI</a> • <a
-href="https://gh.io/stacks-feedback">Give Feedback 💬</a></sub>
-
----------
-
-Co-authored-by: Alessandro Asoni <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `crates/client-api/src/routes/database.rs` (modified, +27/-8)
-```diff
-@@ -34,8 +34,8 @@ use serde::{Deserialize, Serialize};
- use spacetimedb::auth::identity::ConnectionAuthCtx;
- use spacetimedb::database_logger::DatabaseLogger;
- use spacetimedb::host::module_host::{
--    ClientConnectedError, DurabilityExited, DurableOffset, TransactionOffset, UpdateEnvironmentResult,
--    TRANSACTION_CONFIRMATION_TIMEOUT,
-+    ClientConnectedError, DurabilityExited, DurableOffset, MigrationExecutionError, TransactionOffset,
-+    UpdateEnvironmentResult, TRANSACTION_CONFIRMATION_TIMEOUT,
- };
- use spacetimedb::host::{CallResult, UpdateDatabaseResult};
- use spacetimedb::host::{FunctionArgs, MigratePlanResult};
-@@ -848,8 +848,13 @@ fn publish_error(error: anyhow::Error) -> axum::response::ErrorResponse {
-     environment_error_response(error, PublishResult::EnvironmentError, log_and_500)
- }
- 
--fn publish_migration_error(error: anyhow::Error) -> axum::response::ErrorResponse {
--    environment_error_response(error, PublishResult::EnvironmentError, migration_error_fallback)
-+fn publish_migration_error(error: MigrationExecutionError) -> axum::response::ErrorResponse {
-+    match error {
-+        MigrationExecutionError::User(error) => bad_request(error.to_string().into()),
-+        MigrationExecutionError::Other(error) => {
-+            environment_error_response(error, PublishResult::EnvironmentError, migration_error_fallback)
-+        }
-+    }
- }
- 
- pub async fn environment_metadata<S>(
-@@ -2394,25 +2399,39 @@ mod tests {
-         }
-     }
- 
-+    #[tokio::test]
-+    async fn publish_migration_user_error_is_a_bad_request() {
-+        let error = MigrationExecutionError::User(Box::<str>::from("rows of `person` have not been migrated").into());
-+        let response = Err::<(), _>(publish_migration_error(error)).into_response();
-+        assert_eq!(response.status(), StatusCode::BAD_REQUEST);
-+        let body = axum::body::to_bytes(response.into_body(), 1024).await.unwrap();
-+        assert_eq!(
-+            std::str::from_utf8(&body).unwrap(),
-+            "the migration returned an error: rows of `person` have not been migrated"
-+        );
-+    }
-+
-     #[tokio::test]
-     async fn publish_environment_error_identifies_only_typed_missing_required_keys() {
-         use spacetimedb_lib::environment::EnvironmentSchemaError;
-         let missing = || EnvironmentSchemaError::MissingRequired { key: "API_KEY".into() };
-         for response in [
-             publish_error(anyhow::Error::new(missing()).context("publication failed")),
--            publish_migration_error(spacetimedb::db::environment::EnvironmentError::Schema(missing()).into()),
-+            publish_migration_error(MigrationExecutionError::Other(
-+                spacetimedb::db::environment::EnvironmentError::Schema(missing()).into(),
-+            )),
-             publish_error(
-                 spacetimedb::host::module_host::InitDatabaseError::Other(
-                     spacetimedb::db::environment::EnvironmentError::Schema(missing()).into(),
-                 )
-                 .into(),
-             ),
--            publish_migration_error(
-+            publish_migration_error(MigrationExecutionError::Other(
-                 spacetimedb::host::module_host::InitDatabaseError::Other(
-                     spacetimedb::db::environment::EnvironmentError::Schema(missing()).into(),
-                 )
-                 .into(),
--            ),
-+            )),
-         ] {
-             let response = Err::<(), _>(response).into_response();
-             assert_eq!(response.status(), StatusCode::BAD_REQUEST);
-@@ -2447,7 +2466,7 @@ mod tests {
-             anyhow::anyhow!("environment key API_KEY: required value is missing"),
-             EnvironmentSchemaError::ConstraintMismatch { key: "API_KEY".into() }.into(),
-         ] {
--            let response = Err::<(), _>(publish_migration_error(error)).into_response();
-+            let response = Err::<(), _>(publish_migration_error(error.into())).into_response();
-             assert_eq!(response.status(), StatusCode::BAD_REQUEST);
-             assert_ne!(response.headers()[http::header::CONTENT_TYPE], "application/json");
-         }
-```
-
-**File**: `crates/core/src/host/host_controller.rs` (modified, +6/-1)
-```diff
-@@ -1184,7 +1184,12 @@ fn repair_stale_view_backing_tables_on_launch(launched: &LaunchedModule) -> anyh
- 
-     let auth_ctx = AuthCtx::for_current(info.owner_identity);
-     stdb.with_auto_commit(Workload::Internal, |tx| -> anyhow::Result<()> {
--        match db::update::update_database(stdb.as_ref(), tx, auth_ctx, plan, system_logger)? {
-+        let db::update::UpdateStep::Done(result) =
-+            db::update::update_database(stdb.as_ref(), tx, auth_ctx, plan, system_logger)?
-+        else {
-+            unreachable!("this plan never has a manual component")
+-        // Pre-releases of a major version (e.g. 3.0.0-rc1) are distinct from everything else:
+-        // they may only run against exactly the same version (handled above).
+-        if !current.version.pre.is_empty() && current.version.minor == 0 && current.version.patch == 0 {
+-            anyhow::bail!(
+-                "metadata.toml indicates that this database is from {:?}, which is not compatible with the running major pre-release {:?}.",
+-                previous.version,
+-                current.version,
+-            );
+-        }
++        let cmp = semver::Comparator {
++            op: semver::Op::Caret,
++            major: previous.version.major,
++            minor: Some(previous.version.minor),
++            patch: None,
++            // We deal with pre-releases separately above.
++            pre: semver::Prerelease::new("").unwrap(),
 +        };
-+        match result {
-             db::update::UpdateResult::Success | db::update::UpdateResult::RequiresClientDisconnect => Ok(()),
-             db::update::UpdateResult::EvaluateSubscribedViews => {
-                 bail!("startup view backing table repair unexpectedly requested view evaluation")
-```
-
-**File**: `crates/core/src/host/module_host.rs` (modified, +25/-2)
-```diff
-@@ -1641,8 +1641,31 @@ pub enum UpdateDatabaseResult {
-         durable_offset: Option<DurableOffset>,
-     },
-     AutoMigrateError(Box<ErrorStream<AutoMigrateError>>),
--    ErrorExecutingMigration(anyhow::Error),
-+    ErrorExecutingMigration(MigrationExecutionError),
-+}
-+
-+#[derive(Debug)]
-+pub enum MigrationExecutionError {
-+    User(UserMigrationExecutionError),
-+    Other(anyhow::Error),
-+}
-+
-+#[derive(Debug, thiserror::Error)]
-+#[error("the migration returned an error: {0}")]
-+pub struct UserMigrationExecutionError(pub Box<str>);
-+
-+impl From<Box<str>> for UserMigrationExecutionError {
-+    fn from(msg: Box<str>) -> Self {
-+        Self(msg)
-+    }
- }
-+
-+impl From<anyhow::Error> for MigrationExecutionError {
-+    fn from(e: anyhow::Error) -> Self {
-+        Self::Other(e)
-+    }
-+}
-+
- impl UpdateDatabaseResult {
-     /// Check if a database update was successful.
-     pub fn was_successful(&self) -> bool {
-@@ -1685,7 +1708,7 @@ impl From<UpdateEnvironmentResult> for UpdateDatabaseResult {
-                 tx_offset,
-                 durable_offset,
-             },
--            UpdateEnvironmentResult::ErrorExecutingMigration(e) => Self::ErrorExecutingMigration(e),
-+            UpdateEnvironmentResult::ErrorExecutingMigration(e) => Self::ErrorExecutingMigration(e.into()),
+ 
+-        // Compatible if the major version matches and the running minor is not older.
+-        // Patch versions and (non-major) pre-release suffixes are ignored, so patch
+-        // downgrades and running minor/patch pre-releases are allowed.
+-        // (`semver::Comparator::matches` can't be used here: it rejects every
+-        // pre-release unless the comparator names the same major.minor.patch.)
+-        if previous.version.major == current.version.major && previous.version.minor <= current.version.minor {
++        if cmp.matches(&current.version) {
+             return Ok(());
          }
-     }
- }
-```
-
-**File**: `crates/core/src/host/v8/mod.rs` (modified, +13/-2)
-```diff
-@@ -81,8 +81,9 @@ use crate::host::scheduler::{CallScheduledFunctionResult, ScheduledFunctionParam
- use crate::host::wasm_common::instrumentation::CallTimes;
- use crate::host::wasm_common::module_host_actor::{
-     AnonymousViewOp, DescribeError, EnergyStats, ExecutionError, ExecutionResult, ExecutionStats, ExecutionTimings,
--    HttpHandlerExecuteResult, HttpHandlerOp, InstanceCommon, InstanceOp, ProcedureExecuteResult, ProcedureOp,
--    ReducerExecuteResult, ReducerOp, ReducerSuccessAction, ViewExecuteResult, ViewOp, WasmInstance,
-+    HttpHandlerExecuteResult, HttpHandlerOp, InstanceCommon, InstanceOp, MigrationExecuteResult, MigrationOp,
-+    ProcedureExecuteResult, ProcedureOp, ReducerExecuteResult, ReducerOp, ReducerSuccessAction, ViewExecuteResult,
-+    ViewOp, WasmInstance,
- };
- use crate::host::wasm_common::{RowIters, TimingSpanSet};
- use crate::host::{
-@@ -2070,6 +2071,16 @@ impl WasmInstance for V8Instance<'_, '_, '_> {
-         });
-         (result, None)
-     }
-+
-+    // TODO: migrations aren't supported in JS modules yet.
-+    fn call_migration(&mut self, _op: MigrationOp<'_>, _budget: FunctionBudget) -> MigrationExecuteResult {
-+        ExecutionResult {
-+            stats: ExecutionStats::default(),
-+            call_result: Err(ExecutionError::Trap(anyhow::anyhow!(
-+                "migrations are not supported in JS modules"
-+            ))),
-+        }
-+    }
- }
  
- #[derive(thiserror::Error, Debug)]
-```
-
-**File**: `crates/core/src/host/wasm_common.rs` (modified, +2/-0)
-```diff
-@@ -22,6 +22,8 @@ pub const CALL_VIEW_DUNDER: &str = "__call_view__";
+@@ -567,40 +561,18 @@ mod tests {
+             .check_compatibility_and_update(mkmeta(2, 0, 0), Path::new("metadata.toml"))
+             .unwrap();
  
- pub const CALL_VIEW_ANON_DUNDER: &str = "__call_view_anon__";
- 
-+pub const CALL_MIGRATION_DUNDER: &str = "__call_migration__";
-+
- pub const DESCRIBE_MODULE_DUNDER: &str = "__describe_module__";
- 
- /// functions with this prefix run prior to __setup__, initializing global variables and the like
-```
-
-**File**: `crates/core/src/host/wasm_common/module_host_actor.rs` (modified, +106/-13)
-```diff
-@@ -12,9 +12,9 @@ use crate::host::module_common::{build_common_module_from_raw, ModuleCommon};
- use crate::host::module_host::{
-     call_identity_connected, init_database, CallHttpHandlerParams, CallProcedureParams, CallReducerParams,
-     CallViewParams, ClientConnectedError, DatabaseUpdate, EventStatus, HttpHandlerCallError, IdcDeliveryFailure,
--    IdcMessageParams, IdcReducerCallOutcome, InitDatabaseResult, ModuleEvent, ModuleFunctionCall, ModuleInfo,
--    RefInstance, SqlCommand, SqlCommandResult, UpdateEnvironmentResult, ViewCallResult, ViewCommand, ViewCommandResult,
--    ViewOutcome,
-+    IdcMessageParams, IdcReducerCallOutcome, InitDatabaseResult, MigrationExecutionError, ModuleEvent,
-+    ModuleFunctionCall, ModuleInfo, RefInstance, SqlCommand, SqlCommandResult, UpdateEnvironmentResult, ViewCallResult,
-+    ViewCommand, ViewCommandResult, ViewOutcome,
- };
- use crate::host::scheduler::{CallScheduledFunctionResult, ScheduledFunctionParams};
- use crate::host::{
-@@ -42,6 +42,7 @@ use spacetimedb_datastore::locking_tx_datastore::state_view::StateView;
- use spacetimedb_datastore::locking_tx_datastore::{FuncCallType, MutTxId, ViewCallInfo, ViewInstanceArgs};
- use spacetimedb_datastore::system_tables::StInboundMsgResultStatus;
- use spacetimedb_datastore::traits::{IsolationLevel, Program};
-+use spacetimedb_engine::update;
- use spacetimedb_execution::ExecutionParams;
- use spacetimedb_lib::buffer::DecodeError;
- use spacetimedb_lib::db::raw_def::v9::{Lifecycle, ViewResultHeader};
-@@ -50,7 +51,7 @@ use spacetimedb_lib::identity::AuthCtx;
- use spacetimedb_lib::metrics::ExecutionMetrics;
- use spacetimedb_lib::{bsatn, http as st_http, ConnectionId, Hash, ProductType, RawModuleDef, Timestamp};
- use spacetimedb_metrics::utils::{HistogramExt, TimerGuard};
--use spacetimedb_primitives::{HttpHandlerId, ProcedureId, TableId, ViewFnPtr, ViewId};
-+use spacetimedb_primitives::{HttpHandlerId, MigrationId, ProcedureId, TableId, ViewFnPtr, ViewId};
- use spacetimedb_sats::algebraic_type::fmt::fmt_algebraic_type;
- use spacetimedb_sats::{AlgebraicType, AlgebraicTypeRef, Deserialize, ProductValue, Typespace, WithTypespace};
- use spacetimedb_schema::auto_migrate::{MigratePlan, MigrationPolicy, MigrationPolicyError};
-@@ -113,6 +114,8 @@ pub trait WasmInstance {
-         op: HttpHandlerOp,
-         budget: FunctionBudget,
-     ) -> impl Future<Output = (HttpHandlerExecuteResult, Option<TransactionOffset>)>;
-+
-+    fn call_migration(&mut self, op: MigrationOp, budget: FunctionBudget) -> MigrationExecuteResult;
- }
- 
- pub struct EnergyStats {
-@@ -348,6 +351,8 @@ pub type ProcedureExecuteResult = ExecutionResult<Bytes, anyhow::Error>;
- 
- pub type HttpHandlerExecuteResult = ExecutionResult<(Bytes, Bytes), anyhow::Error>;
- 
-+pub type MigrationExecuteResult = ExecutionResult<(), ExecutionError>;
-+
- pub struct WasmModuleHostActor<T: WasmModule> {
-     module: T::InstancePre,
-     common: ModuleCommon,
-@@ -757,6 +762,8 @@ impl InstanceCommon {
-         let system_logger = replica_ctx.logger.system_logger();
-         let stdb = &replica_ctx.relational_db();
- 
-+        let timestamp = Timestamp::now();
-+
-         let plan: MigratePlan = match policy.try_migrate(
-             self.info.database_identity,
-             old_module_info.module_hash,
-@@ -768,7 +775,9 @@ impl InstanceCommon {
-             Err(e) => {
-                 return match e {
-                     MigrationPolicyError::AutoMigrateFailure(e) => Ok(UpdateDatabaseResult::AutoMigrateError(e.into())),
--                    _ => Ok(UpdateDatabaseResult::ErrorExecutingMigration(e.into())),
-+                    _ => Ok(UpdateDatabaseResult::ErrorExecutingMigration(
-+                        anyhow::Error::from(e).into(),
-+                    )),
-                 }
-             }
-         };
-@@ -797,12 +806,43 @@ impl InstanceCommon {
- 
-         let auth_ctx = AuthCtx::for_current(replica_ctx.database.owner_identity);
-         let res = crate::db::update::update_database(stdb, &mut tx, auth_ctx, plan, system_logger);
-+        let res = match res {
-+            Ok(update::UpdateStep::Done(res)) => Ok(res),
-+            Err(e) => Err(e.into()),
-+            Ok(update::UpdateStep::RunManual(inflight)) => {
-+                let mut tx_slot = inst.tx_slot();
-+                let op = MigrationOp {
-+                    name: inflight.migration_name(),
-+                    id: inflight.migration_id(),
-+                    hash: inflight.migration_hash(),
-+                    timestamp,
-+                };
-+                let res;
-+                (tx, res) = tx_slot.set(tx, || inst.call_migration(op, FunctionBudget::DEFAULT_BUDGET));
-+                match res.call_result {
-+                    Ok(()) => inflight
-+                        .finish(stdb, &mut tx, system_logger)
-+                        .map_err(MigrationExecutionError::Other),
-+                    Err(e) => Err(match e {
-+                        ExecutionError::User(user) => MigrationExecutionError::User(user.into()),
-+        
-```
-
-**File**: `crates/core/src/host/wasmtime/wasm_instance_env.rs` (modified, +5/-10)
-```diff
-@@ -9,7 +9,7 @@ use crate::error::NodesError;
- use crate::host::instance_env::{ChunkPool, InstanceEnv};
- use crate::host::wasm_common::instrumentation::{span, CallTimes};
- use crate::host::wasm_common::module_host_actor::{
--    deserialize_view_rows, run_query_for_view, ExecutionTimings, ViewResult, ViewReturnData,
-+    deserialize_view_rows, run_query_for_view, ExecutionTimings, InstanceOp, ViewResult, ViewReturnData,
- };
- use crate::host::wasm_common::{err_to_errno_and_log, RowIterIdx, RowIters, TimingSpan, TimingSpanIdx, TimingSpanSet};
- use crate::host::AbiCall;
-@@ -349,21 +349,16 @@ impl WasmInstanceEnv {
-     ///
-     /// Returns the handle used by reducers and procedures to read from `args`
-     /// as well as the handle used to write the reducer error message or procedure return value.
--    pub fn start_funcall(
--        &mut self,
--        name: NamespacedIdentifier,
--        args: bytes::Bytes,
--        ts: Timestamp,
--        func_type: FuncCallType,
--    ) -> (BytesSourceId, u32) {
-+    pub fn start_funcall<O: InstanceOp>(&mut self, op: &O) -> (BytesSourceId, u32) {
-         // Create the output sink.
-         // Reducers which fail will write their error message here.
-         // Procedures will write their result here.
-         let result_sink = self.create_bytes_sink();
- 
--        let args = self.create_bytes_source(args).unwrap();
-+        let args = self.create_bytes_source(op.args()).unwrap();
- 
--        self.instance_env.start_funcall(name, ts, func_type);
-+        self.instance_env
-+            .start_funcall(op.name().clone(), op.timestamp(), op.call_type());
- 
-         (args, result_sink)
-     }
-```
-
-**File**: `crates/core/src/host/wasmtime/wasmtime_module.rs` (modified, +60/-30)
-```diff
-@@ -8,15 +8,14 @@ use crate::energy::FunctionBudget;
- use crate::host::instance_env::{InstanceEnv, TxSlot};
- use crate::host::module_common::run_describer;
- use crate::host::wasm_common::module_host_actor::{
--    AnonymousViewOp, DescribeError, ExecutionError, ExecutionStats, InitializationError, InstanceOp, ViewOp,
-+    AnonymousViewOp, DescribeError, ExecutionError, ExecutionStats, InitializationError, MigrationOp, ViewOp,
-     ViewReturnData,
- };
- use crate::host::wasm_common::*;
- use crate::replica_context::ReplicaContext;
- use crate::subscription::module_subscription_manager::TransactionOffset;
- use crate::util::string_from_utf8_lossy_owned;
- use futures_util::FutureExt;
--use spacetimedb_datastore::locking_tx_datastore::FuncCallType;
- use spacetimedb_lib::{bsatn, ConnectionId, Identity, RawModuleDef};
- use spacetimedb_primitives::errno::HOST_CALL_FAILURE;
- use spacetimedb_schema::def::ModuleDef;
-@@ -426,6 +425,7 @@ fn instantiate_wasmtime_instance(
-         .data_mut()
-         .set_call_view_exports(call_view.clone(), call_view_anon.clone());
-     let call_http_handler = get_call_http_handler(&mut store, &instance);
-+    let call_migration = get_call_migration(&mut store, &instance);
- 
-     Ok(WasmtimeInstance {
-         store,
-@@ -435,6 +435,7 @@ fn instantiate_wasmtime_instance(
-         call_view,
-         call_view_anon,
-         call_http_handler,
-+        call_migration,
-         supports_async,
-     })
- }
-@@ -511,6 +512,20 @@ fn get_call_http_handler(store: &mut Store<WasmInstanceEnv>, instance: &Instance
-     })
- }
- 
-+/// Look up the `instance`'s export named by [`CALL_MIGRATION_DUNDER`].
-+///
-+/// Similar to [`get_call_migration`], but for HTTP handlers.
-+fn get_call_migration(store: &mut Store<WasmInstanceEnv>, instance: &Instance) -> Option<CallMigrationType> {
-+    let export = instance.get_export(store.as_context_mut(), CALL_MIGRATION_DUNDER)?;
-+    Some(
-+        export
-+            .into_func()
-+            .unwrap_or_else(|| panic!("{CALL_MIGRATION_DUNDER} export is not a function"))
-+            .typed(store)
-+            .unwrap_or_else(|err| panic!("{CALL_MIGRATION_DUNDER} export is a function with incorrect type: {err}")),
-+    )
-+}
-+
- // `__call_procedure__` takes the same arguments as `__call_reducer__`.
- type CallProcedureType = CallReducerType;
- 
-@@ -630,6 +645,19 @@ pub(super) type CallHttpHandlerWithoutSenderType = TypedFunc<
-     i32,
- >;
- 
-+/// The function signature of `__call_migration__`
-+pub(super) type CallMigrationType = TypedFunc<
-+    (
-+        // MigrationId
-+        u32,
-+        // byte source id for args
-+        u32,
-+        // byte sink id for return
-+        u32,
-+    ),
-+    i32,
-+>;
-+
- pub struct WasmtimeInstance {
-     store: Store<WasmInstanceEnv>,
-     instance: Instance,
-@@ -638,6 +666,7 @@ pub struct WasmtimeInstance {
-     call_view: Option<CallViewType>,
-     call_view_anon: Option<CallViewAnonType>,
-     call_http_handler: Option<CallHttpHandlerType>,
-+    call_migration: Option<CallMigrationType>,
-     supports_async: bool,
- }
- 
-@@ -687,13 +716,7 @@ impl module_host_actor::WasmInstance for WasmtimeInstance {
-         let [conn_id_0, conn_id_1] = prepare_connection_id_for_call(*op.caller_connection_id);
- 
-         // Prepare arguments to the reducer + the error sink & start timings.
--        let args_bytes = op.args.get_bsatn().clone();
+-        // Pre-release suffixes and patch downgrades are fine within a major.minor.
+-        mkmeta(2, 16, 2)
+-            .check_compatibility_and_update(mkmeta_pre(2, 16, 0, "rc1"), Path::new("metadata.toml"))
+-            .unwrap();
+-        mkmeta(2, 1, 0)
+-            .check_compatibility_and_update(mkmeta_pre(2, 1, 0, "rc1"), Path::new("metadata.toml"))
+-            .unwrap();
+-        mkmeta(2, 0, 0)
+-            .check_compatibility_and_update(mkmeta_pre(2, 1, 0, "rc1"), Path::new("metadata.toml"))
+-            .unwrap();
 -
--        let reducer_name: NamespacedIdentifier = op.name().clone();
--        let (args_source, errors_sink) =
--            store
--                .data_mut()
--                .start_funcall(reducer_name, args_bytes, op.timestamp, op.call_type());
-+        let (args_source, errors_sink) = store.data_mut().start_funcall(&op);
+         // Now check some failures..
  
-         let call_result = call_sync_typed_func(
-             &self.call_reducer,
-@@ -728,12 +751,7 @@ impl module_host_actor::WasmInstance for WasmtimeInstance {
-         prepare_store_for_call(store, budget);
+-        // Major pre-releases are distinct: only the identical version is allowed.
+         mkmeta_pre(2, 0, 0, "rc1")
+             .check_compatibility_and_update(mkmeta_pre(2, 0, 0, "rc2"), Path::new("metadata.toml"))
+             .unwrap_err();
  
-         // Prepare arguments to the reducer + the error sink & start timings.
--        let args_bytes = op.args.get_bsatn().clone();
+         mkmeta_pre(2, 0, 0, "rc2")
+             .check_compatibility_and_update(mkmeta_pre(2, 0, 0, "rc1"), Path::new("metadata.toml"))
+             .unwrap_err();
+-        mkmeta(3, 0, 0)
+-            .check_compatibility_and_update(mkmeta_pre(3, 0, 0, "rc1"), Path::new("metadata.toml"))
+-            .unwrap_err();
+-        mkmeta_pre(3, 0, 0, "rc1")
+-            .check_compatibility_and_update(mkmeta_pre(3, 0, 0, "rc2"), Path::new("metadata.toml"))
+-            .unwrap_err();
+ 
+-        mkmeta_pre(2, 1, 0, "rc1")
+-            .check_compatibility_and_update(mkmeta_pre(2, 0, 5, "rc1"), Path::new("metadata.toml"))
+-            .unwrap_err();
 -
--        let (args_source, errors_sink) =
--            store
--                .data_mut()
--                .start_funcall(op.name().clone(), args_bytes, op.timestamp, op.call_type());
-+        let (args_source, errors_sink) = store.data_mut().start_funcall(&op);
+-        mkmeta(3, 0, 0)
+-            .check_compatibility_and_update(mkmeta_pre(2, 9, 0, "rc1"), Path::new("metadata.toml"))
++        mkmeta(2, 0, 0)
++            .check_compatibility_and_update(mkmeta_pre(2, 1, 0, "rc1"), Path::new("metadata.toml"))
+             .unwrap_err();
+     }
  
-         let call_result = call_view_export(
-             &mut *store,
-@@ -765,12 +783,7 @@ impl module_host_actor::WasmInstance for WasmtimeInstance {
-         prepare_store_for_call(store, budget);
- 
-         // Prepare arguments to the reducer + the error sink & start timings.
--        let args_bytes = op.args.get_bsatn().clone();
--
--        let (args_source, errors_sink) =
--            store
--                .data_mut()
--                .start_funcall(op.name().clone(), args_bytes, op.timestamp, op.call_type());
-+        let (args_source, errors_sink) = store.data_mut().start_funcall(&op);
- 
-         let call_result = call_view_export(
-             &mut *store,
-@@ -813,10 +826,7 @@ im
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6822** (2026-12-09): CI: pin .NET 10 workload updates to a coordinated set (@clockwork-labs-bot)
+- **PR #6819** (2026-12-09): CI - Ignore stale 'Based on master' check in merge notification (@bfops)
+- **PR #6805** (2026-12-10): Keep a running total of resident blob bytes (@j-j-m)
 - **PR #6803** (2026-12-07): CODEOWNERS: add Joshua as owner of the PR template (@bfops)
 - **PR #6802** (2026-12-07): Bump versions to 2.18.0 (@rekhoff)
 - **PR #6799** (2026-12-07): Bump versions to 2.17.1 (@rekhoff)
-- **PR #6767** (2026-12-05): PR template: call out module API changes in rollback safety (@bfops)
-- **PR #6760** (2026-12-04): Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dependabot security updates (@cloutiertyler)
-- **PR #6759** (2026-12-03): write-pull-requests: add Description of Changes guidance (@bfops)
 
 ---
 
@@ -1625,57 +1559,28 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Flush subscription output before the CLI exits
+## X. Fork seeded TestContexts: 64% faster native Rust module test suite
 
 **RULE**:
-When implementing operations in `crates/cli/src/subcommands/subscribe.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `codex-plugin/plugins/spacetimedb/skills/rust-server/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ee46ac0a`: Flush subscription output before the CLI exits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d14e92dc`: Fork seeded TestContexts: 64% faster native Rust module test suite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/subcommands/subscribe.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `codex-plugin/plugins/spacetimedb/skills/rust-server/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use tokio::io::{AsyncWriteExt, Stdout};
-    async fn await_initial_update(&mut self, module_def: Option<&ModuleDef>, stdout: &mut Stdout) -> Result<(), Error> {
-            Self::V3 { ws, pending } => await_initial_update_v3(ws, pending, module_def, stdout).await,
-            Self::V1 { ws } => await_initial_update_v1(ws, module_def, stdout).await,
-        stdout: &mut Stdout,
-                consume_transaction_updates_v3(ws, pending, num, module_def, num_received, stdout).await
-            Self::V1 { ws } => consume_transaction_updates_v1(ws, num, module_def, num_received, stdout).await,
-    let mut stdout = tokio::io::stdout();
-        conn.await_initial_update(print_initial_update.then_some(&module_def), &mut stdout)
-        conn.consume_transaction_updates(num, &module_def, &num_received, &mut stdout)
-            .await
-    // Wait for the final Tokio stdout write before the runtime shuts down.
-    let flush = stdout.flush().await;
-    .and(flush.map_err(Error::from))
-async fn await_initial_update_v1<S>(
-    ws: &mut S,
-    module_def: Option<&ModuleDef>,
-    stdout: &mut Stdout,
-) -> Result<(), Error>
-                    stdout.write_all(output.as_bytes()).await?;
-    stdout:
+`with_reducer_tx` commits on `Ok` and rolls back on `Err` or panic unwinding; propagate reducer errors with `?` when the reducer returns `Result`. Create a new `TestContext` for each test: cloning shares the database. To reuse a seeded fixture, call `TestContext::fork()` for an independent copy or capture a shareable template with `TestContext::template()` and fork it in each test. Use `TestAuth::from_jwt_payload(payload, connection_id)?` for client calls and `TestAuth::internal()` for the database itself. The harness exposes `clock`, `rng`, procedure/view contexts, and query execution. It does not simulate subscriptions, RLS, lifecycle calls, or timers. Invoke lifecycle/scheduled reducers explicitly and retain integration tests for host behavior.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use tokio::io::AsyncWriteExt;
-    async fn await_initial_update(&mut self, module_def: Option<&ModuleDef>) -> Result<(), Error> {
-            Self::V3 { ws, pending } => await_initial_update_v3(ws, pending, module_def).await,
-            Self::V1 { ws } => await_initial_update_v1(ws, module_def).await,
-                consume_transaction_updates_v3(ws, pending, num, module_def, num_received).await
-            Self::V1 { ws } => consume_transaction_updates_v1(ws, num, module_def, num_received).await,
-        conn.await_initial_update(print_initial_update.then_some(&module_def))
-        conn.consume_transaction_updates(num, &module_def, &num_received).await
-async fn await_initial_update_v1<S>(ws: &mut S, module_def: Option<&ModuleDef>) -> Result<(), Error>
-                    tokio::io::stdout().write_all(output.as_bytes()).await?
+`with_reducer_tx` commits on `Ok` and rolls back on `Err` or panic unwinding; propagate reducer errors with `?` when the reducer returns `Result`. Create a new `TestContext` for each test: cloning shares the database. Use `TestAuth::from_jwt_payload(payload, connection_id)?` for client calls and `TestAuth::internal()` for the database itself. The harness exposes `clock`, `rng`, procedure/view contexts, and query execution. It does not simulate subscriptions, RLS, lifecycle calls, or timers. Invoke lifecycle/scheduled reducers explicitly and retain integration tests for host behavior.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ee46ac0a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d14e92dc` are properly handled with clean fallback behavior.

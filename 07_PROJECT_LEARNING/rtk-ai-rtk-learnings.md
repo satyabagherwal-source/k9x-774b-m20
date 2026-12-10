@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source**: github ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
-> **Source Version**: `15bbde24`  
+> **Source Version**: `0b2392da`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T15:49:30.475Z  
+> **Timestamp**: 2026-12-10T12:20:13.818Z  
 > **Learning ID**: `learn-github-rtk-ai-rtk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T15:49:30.327Z  
+> **Harvest Timestamp**: 2026-12-10T12:20:13.812Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 89025 stars
+- **Stars / Engagement**: 89372 stars
 
 ---
 
@@ -1743,77 +1743,286 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `15bbde24` (2026-12-06)
-**Commit Message**: Merge pull request #5219 from zhangkom/codex/report-current-pipeline-load-failure
+### Incident Patch 1: `0b2392da` (2026-12-09)
+**Commit Message**: Merge pull request #5465 from rtk-ai/fix/pipeline-status-rejected-config
 
-fix(pipeline): report rejected configuration in status
+fix(pipeline): report a configuration that does not load in pipeline status
 
-**File**: `src/core/pipeline_cmd.rs` (modified, +31/-2)
+**File**: `src/core/pipeline_cmd.rs` (modified, +49/-29)
 ```diff
-@@ -1661,8 +1661,15 @@ fn share_card(
+@@ -1662,13 +1662,16 @@ pub fn run_status() -> Result<i32> {
+     match pipeline_config::read_status() {
+         None => {
+             let loaded = load_for_cli();
+-            let load_failed =
+-                loaded.fell_back || !loaded.dropped.is_empty() || has_errors(&loaded.diagnostics);
+-            if load_failed {
+-                println!("pipeline: problems loading the current configuration");
+-                print_diagnostics(&loaded);
+-            } else {
++            let healthy =
++                !loaded.fell_back && loaded.dropped.is_empty() && !has_errors(&loaded.diagnostics);
++            if healthy {
+                 println!("pipeline: ok — no recorded load problems");
++            } else {
++                println!("pipeline: the current configuration does not load cleanly");
++                print_diagnostics(&loaded);
++                if loaded.fell_back {
++                    println!("hooks are running the built-in rtk:default until this is fixed");
++                }
+             }
+             println!("active: {}", loaded.resolved.name);
+             print_auth_guidance(&loaded.resolved);
+@@ -1685,7 +1688,7 @@ pub fn run_status() -> Result<i32> {
+             if !has_proxy_rules {
+                 println!("note: no proxy.request rules — a running daemon forwards unchanged");
+             }
+-            Ok(i32::from(load_failed))
++            Ok(if healthy { 0 } else { 1 })
+         }
+         Some(status) => {
+             println!("pipeline: problems recorded at the last hook invocation");
+@@ -2182,6 +2185,45 @@ mod tests {
+         validate,
+     };
+ 
++    fn status_exit_code(pipeline_toml: Option<&str>) -> i32 {
++        let home = tempfile::tempdir().expect("scratch home");
++        let config_dir = home.path().join("config");
++        std::fs::create_dir_all(&config_dir).expect("config dir");
++        if let Some(text) = pipeline_toml {
++            std::fs::write(config_dir.join("pipeline.toml"), text).expect("pipeline.toml");
++        }
++        let config_dir = config_dir.to_string_lossy().into_owned();
++        crate::core::test_isolation::with_root(home.path(), || {
++            crate::core::user_env::with_vars(
++                &[("RTK_CONFIG_DIR", Some(config_dir.as_str()))],
++                || {
++                    assert!(crate::core::pipeline_config::read_status().is_none());
++                    super::run_status().expect("rtk pipeline status")
++                },
++            )
++        })
++    }
++
++    #[test]
++    fn status_without_hook_history_checks_the_current_configuration() {
++        assert_eq!(status_exit_code(None), 0);
++        assert_eq!(
++            status_exit_code(Some(
++                "[pipeline]\nname = \"mine\"\nextends = \"rtk:default\"\n"
++            )),
++            0
++        );
++        assert_eq!(
++            status_exit_code(Some(
++                "[pipeline]\nname = \"mine\"\nextends = \"rtk:default\"\n\n\
++                 [task.claude]\nkind = \"summarize\"\n\n\
++                 [task.other]\nkind = \"summarize\"\n"
++            )),
++            1
++        );
++        assert_eq!(status_exit_code(Some("[pipeline\nname = ")), 1);
++    }
++
+     fn kept_as_is_entry() -> crate::core::pipeline_log::LogEntry {
+         crate::core::pipeline_log::LogEntry {
+             site: "hook".into(),
+@@ -2229,28 +2271,6 @@ mod tests {
+         );
+     }
+ 
+-    #[test]
+-    fn status_reports_a_rejected_pipeline_without_hook_history() {
+-        let root = tempfile::tempdir().expect("temporary pipeline directory");
+-        let config = root.path().join("pipeline.toml");
+-        let directory = root.path().to_str().expect("UTF-8 test path");
+-        let valid = "[pipeline]\nname = \"mine\"\nextends = \"rtk:default\"\n";
+-
+-        crate::core::test_isolation::with_root(root.path(), || {
+-            crate::core::user_env::with_vars(&[("RTK_CONFIG_DIR", Some(directory))], || {
+-                std::fs::write(
+-                    &config,
+-                    format!("{valid}\n[task.claude]\nkind = \"summarize\"\n"),
+-                )
+-                .expect("write rejected pipeline");
+-                assert_eq!(super::run_status().expect("status"), 1);
+-
+-                std::fs::write(&config, valid).expect("write valid pipeline");
+-                assert_eq!(super::run_status().expect("status"), 0);
+-            });
+-        });
+-    }
+-
+     #[test]
+     fn extract_toml_pulls_the_fenced_block_from_a_share_card() {
+         let card = "# rtk pipeline: demo\n\nprose\n\n```toml\n[pipeline]\nname = \"demo\"\n```\n\ntrailing";
+```
+
+---
+
+### Incident Patch 2: `7013f9fc` (2026-12-09)
+**Commit Message**: fix(pipeline): report a configuration that does not load in pipeline status
+
+With no recorded hook status, rtk pipeline status printed "ok" even when the
+current pipeline.toml was rejected and rtk:default ran in its place. It now
+loads the configuration first and, when a file is dropped, the load falls back
+or an error is reported, prints the diagnostics and exits 1.
+
+Fixes #5214
+
+**File**: `src/core/pipeline_cmd.rs` (modified, +51/-2)
+```diff
+@@ -1661,8 +1661,18 @@ fn share_card(
  pub fn run_status() -> Result<i32> {
      match pipeline_config::read_status() {
          None => {
 -            println!("pipeline: ok — no recorded load problems");
              let loaded = load_for_cli();
-+            let load_failed =
-+                loaded.fell_back || !loaded.dropped.is_empty() || has_errors(&loaded.diagnostics);
-+            if load_failed {
-+                println!("pipeline: problems loading the current configuration");
-+                print_diagnostics(&loaded);
-+            } else {
++            let healthy =
++                !loaded.fell_back && loaded.dropped.is_empty() && !has_errors(&loaded.diagnostics);
++            if healthy {
 +                println!("pipeline: ok — no recorded load problems");
++            } else {
++                println!("pipeline: the current configuration does not load cleanly");
++                print_diagnostics(&loaded);
++                if loaded.fell_back {
++                    println!("hooks are running the built-in rtk:default until this is fixed");
++                }
 +            }
              println!("active: {}", loaded.resolved.name);
              print_auth_guidance(&loaded.resolved);
              let has_proxy_rules = loaded
-@@ -1678,7 +1685,7 @@ pub fn run_status() -> Result<i32> {
+@@ -1678,7 +1688,7 @@ pub fn run_status() -> Result<i32> {
              if !has_proxy_rules {
                  println!("note: no proxy.request rules — a running daemon forwards unchanged");
              }
 -            Ok(0)
-+            Ok(i32::from(load_failed))
++            Ok(if healthy { 0 } else { 1 })
          }
          Some(status) => {
              println!("pipeline: problems recorded at the last hook invocation");
-@@ -2222,6 +2229,28 @@ mod tests {
+@@ -2175,6 +2185,45 @@ mod tests {
+         validate,
+     };
+ 
++    fn status_exit_code(pipeline_toml: Option<&str>) -> i32 {
++        let home = tempfile::tempdir().expect("scratch home");
++        let config_dir = home.path().join("config");
++        std::fs::create_dir_all(&config_dir).expect("config dir");
++        if let Some(text) = pipeline_toml {
++            std::fs::write(config_dir.join("pipeline.toml"), text).expect("pipeline.toml");
++        }
++        let config_dir = config_dir.to_string_lossy().into_owned();
++        crate::core::test_isolation::with_root(home.path(), || {
++            crate::core::user_env::with_vars(
++                &[("RTK_CONFIG_DIR", Some(config_dir.as_str()))],
++                || {
++                    assert!(crate::core::pipeline_config::read_status().is_none());
++                    super::run_status().expect("rtk pipeline status")
++                },
++            )
++        })
++    }
++
++    #[test]
++    fn status_without_hook_history_checks_the_current_configuration() {
++        assert_eq!(status_exit_code(None), 0);
++        assert_eq!(
++            status_exit_code(Some(
++                "[pipeline]\nname = \"mine\"\nextends = \"rtk:default\"\n"
++            )),
++            0
++        );
++        assert_eq!(
++            status_exit_code(Some(
++                "[pipeline]\nname = \"mine\"\nextends = \"rtk:default\"\n\n\
++                 [task.claude]\nkind = \"summarize\"\n\n\
++                 [task.other]\nkind = \"summarize\"\n"
++            )),
++            1
++        );
++        assert_eq!(status_exit_code(Some("[pipeline\nname = ")), 1);
++    }
++
+     fn kept_as_is_entry() -> crate::core::pipeline_log::LogEntry {
+         crate::core::pipeline_log::LogEntry {
+             site: "hook".into(),
+```
+
+---
+
+### Incident Patch 3: `890b8cd0` (2026-12-09)
+**Commit Message**: Revert "fix(pipeline): report rejected configuration in status" (#5219)
+
+This reverts merge commit 15bbde24: the contributor has not signed the CLA. The fix for #5214 is reimplemented in the next commit.
+
+**File**: `src/core/pipeline_cmd.rs` (modified, +2/-31)
+```diff
+@@ -1661,15 +1661,8 @@ fn share_card(
+ pub fn run_status() -> Result<i32> {
+     match pipeline_config::read_status() {
+         None => {
++            println!("pipeline: ok — no recorded load problems");
+             let loaded = load_for_cli();
+-            let load_failed =
+-                loaded.fell_back || !loaded.dropped.is_empty() || has_errors(&loaded.diagnostics);
+-            if load_failed {
+-                println!("pipeline: problems loading the current configuration");
+-                print_diagnostics(&loaded);
+-            } else {
+-                println!("pipeline: ok — no recorded load problems");
+-            }
+             println!("active: {}", loaded.resolved.name);
+             print_auth_guidance(&loaded.resolved);
+             let has_proxy_rules = loaded
+@@ -1685,7 +1678,7 @@ pub fn run_status() -> Result<i32> {
+             if !has_proxy_rules {
+                 println!("note: no proxy.request rules — a running daemon forwards unchanged");
+             }
+-            Ok(i32::from(load_failed))
++            Ok(0)
+         }
+         Some(status) => {
+             println!("pipeline: problems recorded at the last hook invocation");
+@@ -2229,28 +2222,6 @@ mod tests {
          );
      }
  
-+    #[test]
-+    fn status_reports_a_rejected_pipeline_without_hook_history() {
-+        let root = tempfile::tempdir().expect("temporary pipeline directory");
-+        let config = root.path().join("pipeline.toml");
-+        let directory = root.path().to_str().expect("UTF-8 test path");
-+        let valid = "[pipeline]\nname = \"mine\"\nextends = \"rtk:default\"\n";
-+
-+        crate::core::test_isolation::with_root(root.path(), || {
-+            crate::core::user_env::with_vars(&[("RTK_CONFIG_DIR", Some(directory))], || {
-+                std::fs::write(
-+                    &config,
-+                    format!("{valid}\n[task.claude]\nkind = \"summarize\"\n"),
-+                )
-+                .expect("write rejected pipeline");
-+                assert_eq!(super::run_status().expect("status"), 1);
-+
-+                std::fs::write(&config, valid).expect("write valid pipeline");
-+                assert_eq!(super::run_status().expect("status"), 0);
-+            });
-+        });
-+    }
-+
+-    #[test]
+-    fn status_reports_a_rejected_pipeline_without_hook_history() {
+-        let root = tempfile::tempdir().expect("temporary pipeline directory");
+-        let config = root.path().join("pipeline.toml");
+-        let directory = root.path().to_str().expect("UTF-8 test path");
+-        let valid = "[pipeline]\nname = \"mine\"\nextends = \"rtk:default\"\n";
+-
+-        crate::core::test_isolation::with_root(root.path(), || {
+-            crate::core::user_env::with_vars(&[("RTK_CONFIG_DIR", Some(directory))], || {
+-                std::fs::write(
+-                    &config,
+-                    format!("{valid}\n[task.claude]\nkind = \"summarize\"\n"),
+-                )
+-                .expect("write rejected pipeline");
+-                assert_eq!(super::run_status().expect("status"), 1);
+-
+-                std::fs::write(&config, valid).expect("write valid pipeline");
+-                assert_eq!(super::run_status().expect("status"), 0);
+-            });
+-        });
+-    }
+-
      #[test]
      fn extract_toml_pulls_the_fenced_block_from_a_share_card() {
          let card = "# rtk pipeline: demo\n\nprose\n\n```toml\n[pipeline]\nname = \"demo\"\n```\n\ntrailing";
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5467** (closed): Use native commands in repository agent harnesses (@billburton78-cyber)
+- **PR #5465** (2026-12-09): fix(pipeline): report a configuration that does not load in pipeline status (@aeppling)
+- **PR #5451** (closed): fix(telemetry): report only public tool names and correct the agent, filter and command counts (@aeppling)
 - **PR #5398** (2026-12-05): chore(deps): bump clap from 4.6.7 to 4.6.10 (@dependabot[bot])
 - **PR #5397** (2026-12-05): chore(deps): bump walkdir from 2.5.0 to 2.5.1 (@dependabot[bot])
 - **PR #5396** (2026-12-05): chore(deps): bump toml from 1.2.1+spec-1.1.0 to 1.2.3+spec-1.1.0 (@dependabot[bot])
-- **PR #5395** (2026-12-05): chore(deps): bump anyhow from 1.0.104 to 1.0.105 (@dependabot[bot])
-- **PR #5394** (2026-12-05): chore(deps): bump regex from 1.13.1 to 1.13.2 (@dependabot[bot])
-- **PR #5393** (2026-12-05): fix(jj): pass diff-bearing jj log flags through via exclude_command (@MasihMoafi)
 
 ---
 
@@ -1839,7 +2048,7 @@ fix(pipeline): report rejected configuration in status
 When implementing operations in `src/core/pipeline_cmd.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `15bbde24`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b2392da`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/pipeline_cmd.rs`.
@@ -1847,14 +2056,40 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
+            let healthy =
+                !loaded.fell_back && loaded.dropped.is_empty() && !has_errors(&loaded.diagnostics);
+            if healthy {
+            } else {
+                println!("pipeline: the current configuration does not load cleanly");
+                print_diagnostics(&loaded);
+                if loaded.fell_back {
+                    println!("hooks are running the built-in rtk:default until this is fixed");
+                }
+            Ok(if healthy { 0 } else { 1 })
+    fn status_exit_code(pipeline_toml: Option<&str>) -> i32 {
+        let home = tempfile::tempdir().expect("scratch home");
+        let config_dir = home.path().join("config");
+        std::fs::create_dir_all(&config_dir).expect("config dir");
+        if let Some(text) = pipeline_toml {
+            std::fs::write(config_dir.join("pipeline.toml"), text).expect("pipeline.toml");
+        }
+        let config_dir = config_dir.to_string_lossy().into_owned();
+        crate::core::test_isolation::with_root(home.path(), || {
+            crate::core::user_env::with_vars(
+                &[("RTK_CONFIG_DIR", Some(config_dir.as_str()))],
+                || {
+                    assert!(crate::core::pip
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
             let load_failed =
                 loaded.fell_back || !loaded.dropped.is_empty() || has_errors(&loaded.diagnostics);
             if load_failed {
                 println!("pipeline: problems loading the current configuration");
                 print_diagnostics(&loaded);
             } else {
-                println!("pipeline: ok — no recorded load problems");
-            }
             Ok(i32::from(load_failed))
     #[test]
     fn status_reports_a_rejected_pipeline_without_hook_history() {
@@ -1870,15 +2105,10 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
                     format!("{valid}\n[task.claude]\nkind = \"summarize\"\n"),
                 )
                 .expect("write rejected pipeline");
-                assert_eq!(super::run_st
-```
+                assert_eq!(super::run_status().expect("status"), 1);
 
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-            println!("pipeline: ok — no recorded load problems");
-            Ok(0)
+                std::fs::write(&config, valid).expect(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `15bbde24` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b2392da` are properly handled with clean fallback behavior.

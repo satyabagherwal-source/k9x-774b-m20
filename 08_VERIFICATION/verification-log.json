@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-VWBS",
-    "timestamp": "2026-12-09T01:18:22.312Z",
-    "repository": "Zyphra/ZONOS3-Mini",
-    "learningId": "learn-huggingface-zyphra-zonos3-mini",
-    "contentHash": "7467e3832b99b8917dd4cd48b352005164886c2bff2c87c4f8903b997124bd26",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-VXU0",
-    "timestamp": "2026-12-09T01:18:24.264Z",
-    "repository": "pola-rs/polars",
-    "learningId": "learn-github-pola-rs-polars",
-    "contentHash": "272075058d669177fa2457f825b247539742658315b94fa58a230537547dea1a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-W1MH",
-    "timestamp": "2026-12-09T01:18:29.177Z",
-    "repository": "TypeWhisper/typewhisper-mac",
-    "learningId": "learn-github-typewhisper-typewhisper-mac",
-    "contentHash": "ec65d16c3ef3ea2c654097eaf9cfa826554790c93343f951ac503870fded4aed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-W37N",
-    "timestamp": "2026-12-09T01:18:31.235Z",
-    "repository": "Permify/permify",
-    "learningId": "learn-github-permify-permify",
-    "contentHash": "ec83b1abb126eb93bf0e372131aa819ab34e74037ea1e2ed673590198f6255ff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-W77I",
-    "timestamp": "2026-12-09T01:18:36.414Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "141253f51490cef28d54650558f9aaf6af1698e34790d80b4411badf608a53e6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-A33D",
     "timestamp": "2026-12-09T01:29:24.265Z",
     "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
@@ -7490,6 +7415,81 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "2f8dff84049125dfda64f522a6f87392cb49862b10a4ac293f35700907ae23ec",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-YWAE",
+    "timestamp": "2026-12-10T12:20:13.430Z",
+    "repository": "bigscience/bloom",
+    "learningId": "learn-huggingface-bigscience-bloom",
+    "contentHash": "14f7277cfcc70a92c20ce62c4a7b4e061cb690cd67d57afb6209d625e5f755d3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-YXH5",
+    "timestamp": "2026-12-10T12:20:14.969Z",
+    "repository": "rtk-ai/rtk",
+    "learningId": "learn-github-rtk-ai-rtk",
+    "contentHash": "3681aaabf2a72c795f48d9ffbb5bfe459bba9b7725018d85642d487f1e77daaa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-Z2GE",
+    "timestamp": "2026-12-10T12:20:21.422Z",
+    "repository": "MohamedRejeb/compose-rich-editor",
+    "learningId": "learn-github-mohamedrejeb-compose-rich-editor",
+    "contentHash": "bb8ed46f818747de0facdcc27b96f4fc5b9d0617c0eb48d4405f78486784f5cf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-Z3VD",
+    "timestamp": "2026-12-10T12:20:23.257Z",
+    "repository": "argoproj/argo-workflows",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "4aa16ac152f48ff6486074b7573440b5d9bcd9f8078fca40e1a75443dd9d7117",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-Z889",
+    "timestamp": "2026-12-10T12:20:28.905Z",
+    "repository": "clockworklabs/SpacetimeDB",
+    "learningId": "learn-github-clockworklabs-spacetimedb",
+    "contentHash": "0d4d2aaccf5186793e0b6c7a002b19e8238b398be5de8c7bcde7c005df3e141d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

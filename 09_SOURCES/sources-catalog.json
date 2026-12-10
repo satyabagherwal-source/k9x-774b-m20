@@ -945,8 +945,8 @@
     "sourceUrl": "https://huggingface.co/bigscience/bloom",
     "sourceVersion": "hf-bigscience-bloom",
     "license": "Open-Source",
-    "contentHash": "55385af0878327105bd7c63d48edbac8312364b9a35caba9dfc8cef0ec4b4255",
-    "lastHarvestedAt": "2026-12-05T19:50:22.030Z",
+    "contentHash": "14f7277cfcc70a92c20ce62c4a7b4e061cb690cd67d57afb6209d625e5f755d3",
+    "lastHarvestedAt": "2026-12-10T12:20:13.437Z",
     "learningId": "learn-huggingface-bigscience-bloom"
   },
   "hf-openai-gpt-oss-20b": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "bbf80a4d",
+    "sourceVersion": "f072da80",
     "license": "Apache-2.0",
-    "contentHash": "e71c749a684aa6b91e3f48123b09e4e3bb244fa87daca88a3bbf5d093a8a88fd",
-    "lastHarvestedAt": "2026-12-09T14:46:28.628Z",
+    "contentHash": "4aa16ac152f48ff6486074b7573440b5d9bcd9f8078fca40e1a75443dd9d7117",
+    "lastHarvestedAt": "2026-12-10T12:20:23.262Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "ee46ac0a",
+    "sourceVersion": "46478461",
     "license": "NOASSERTION",
-    "contentHash": "27c23a07be908f19086756c963ad440d11a7947658fe72317302c56c3865d120",
-    "lastHarvestedAt": "2026-12-09T12:38:35.627Z",
+    "contentHash": "0d4d2aaccf5186793e0b6c7a002b19e8238b398be5de8c7bcde7c005df3e141d",
+    "lastHarvestedAt": "2026-12-10T12:20:28.912Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {
@@ -7793,10 +7793,10 @@
     "repository": "MohamedRejeb/compose-rich-editor",
     "platform": "github",
     "sourceUrl": "https://github.com/MohamedRejeb/compose-rich-editor",
-    "sourceVersion": "3254ff75",
+    "sourceVersion": "506ec65e",
     "license": "Apache-2.0",
-    "contentHash": "0abf8a1babb8ae033e462bd814c63bec2429d3f2c3f8da89bfacb26271c5268a",
-    "lastHarvestedAt": "2026-11-11T20:23:08.756Z",
+    "contentHash": "bb8ed46f818747de0facdcc27b96f4fc5b9d0617c0eb48d4405f78486784f5cf",
+    "lastHarvestedAt": "2026-12-10T12:20:21.428Z",
     "learningId": "learn-github-mohamedrejeb-compose-rich-editor"
   },
   "codewhale-hq-codewhale": {
@@ -7843,10 +7843,10 @@
     "repository": "rtk-ai/rtk",
     "platform": "github",
     "sourceUrl": "https://github.com/rtk-ai/rtk",
-    "sourceVersion": "15bbde24",
+    "sourceVersion": "0b2392da",
     "license": "Apache-2.0",
-    "contentHash": "816e8db5a4ca2acaa29e36888cb455943d1f9b33ca468d1a7f0c914cb20b3c8f",
-    "lastHarvestedAt": "2026-12-07T15:49:31.948Z",
+    "contentHash": "3681aaabf2a72c795f48d9ffbb5bfe459bba9b7725018d85642d487f1e77daaa",
+    "lastHarvestedAt": "2026-12-10T12:20:14.976Z",
     "learningId": "learn-github-rtk-ai-rtk"
   },
   "gao-sun-eul": {

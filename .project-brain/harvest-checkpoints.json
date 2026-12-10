@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T12:08:51.522Z",
+  "last_updated": "2026-12-10T12:20:28.922Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1235,14 +1235,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-bigscience-bloom",
-      "content_hash": "55385af0878327105bd7c63d48edbac8312364b9a35caba9dfc8cef0ec4b4255",
-      "verified_at": "2026-12-05T19:50:22.038Z",
+      "content_hash": "14f7277cfcc70a92c20ce62c4a7b4e061cb690cd67d57afb6209d625e5f755d3",
+      "verified_at": "2026-12-10T12:20:13.446Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T19:50:22.038Z"
+      "last_updated": "2026-12-10T12:20:13.446Z"
     },
     "openai/gpt-oss-20b": {
       "repository": "openai/gpt-oss-20b",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "e71c749a684aa6b91e3f48123b09e4e3bb244fa87daca88a3bbf5d093a8a88fd",
-      "verified_at": "2026-12-09T14:46:28.642Z",
+      "content_hash": "4aa16ac152f48ff6486074b7573440b5d9bcd9f8078fca40e1a75443dd9d7117",
+      "verified_at": "2026-12-10T12:20:23.271Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T14:46:28.642Z"
+      "last_updated": "2026-12-10T12:20:23.271Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -10626,14 +10626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clockworklabs-spacetimedb",
-      "content_hash": "27c23a07be908f19086756c963ad440d11a7947658fe72317302c56c3865d120",
-      "verified_at": "2026-12-09T12:38:35.636Z",
+      "content_hash": "0d4d2aaccf5186793e0b6c7a002b19e8238b398be5de8c7bcde7c005df3e141d",
+      "verified_at": "2026-12-10T12:20:28.921Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:38:35.636Z"
+      "last_updated": "2026-12-10T12:20:28.921Z"
     },
     "apollographql/apollo-kotlin": {
       "repository": "apollographql/apollo-kotlin",
@@ -11736,14 +11736,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mohamedrejeb-compose-rich-editor",
-      "content_hash": "0abf8a1babb8ae033e462bd814c63bec2429d3f2c3f8da89bfacb26271c5268a",
-      "verified_at": "2026-11-11T20:23:08.779Z",
+      "content_hash": "bb8ed46f818747de0facdcc27b96f4fc5b9d0617c0eb48d4405f78486784f5cf",
+      "verified_at": "2026-12-10T12:20:21.437Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-11T20:23:08.779Z"
+      "last_updated": "2026-12-10T12:20:21.437Z"
     },
     "meshtastic/Meshtastic-Android": {
       "repository": "meshtastic/Meshtastic-Android",
@@ -11796,14 +11796,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rtk-ai-rtk",
-      "content_hash": "816e8db5a4ca2acaa29e36888cb455943d1f9b33ca468d1a7f0c914cb20b3c8f",
-      "verified_at": "2026-12-07T15:49:31.957Z",
+      "content_hash": "3681aaabf2a72c795f48d9ffbb5bfe459bba9b7725018d85642d487f1e77daaa",
+      "verified_at": "2026-12-10T12:20:14.987Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:49:31.957Z"
+      "last_updated": "2026-12-10T12:20:14.987Z"
     },
     "gao-sun/eul": {
       "repository": "gao-sun/eul",

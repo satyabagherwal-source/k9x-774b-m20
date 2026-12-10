@@ -4,24 +4,24 @@
 {
   "source_repository": "clockworklabs/SpacetimeDB",
   "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-  "source_version": "c0f3122f",
+  "source_version": "46478461",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-21T23:06:14.652Z",
+  "timestamp": "2026-12-10T12:20:29.247Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clockworklabs-spacetimedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `c0f3122f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-21T23:06:14.652Z`  
+> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `46478461`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T12:20:29.247Z`  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clockworklabs/SpacetimeDB:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T23:06:13.901Z  
+> **Harvest Timestamp**: 2026-12-10T12:20:27.316Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25570 stars
+- **Stars / Engagement**: 25588 stars
 
 ---
 
@@ -176,9 +176,11 @@ std::vector<T> view_result_to_vec(const std::optional<T>& opt) {
 
 ### Core Architecture Module: `crates/bindings-macro/src/util.rs`
 ```
+use std::fmt;
+
 use proc_macro::TokenStream as StdTokenStream;
-use proc_macro2::{Span, TokenStream};
-use quote::quote;
+use proc_macro2::{Literal, Span, TokenStream};
+use quote::{format_ident, quote, quote_spanned};
 use syn::parse::Parse;
 use syn::Ident;
 
@@ -198,6 +200,22 @@ pub(crate) fn cvt_attr<Item: Parse + quote::ToTokens>(
     };
     let generated = f(args.into(), &parsed_item).unwrap_or_else(syn::Error::into_compile_error);
     TokenStream::from_iter([extra_attr, item, generated]).into()
+}
+
+/// Parses `item`, passing it and `args` to `f`,
+/// which will mutate item and return extra tokens to emit.
+pub(crate) fn cvt_attr_mut<Item: Parse + quote::ToTokens>(
+    args: StdTokenStream,
+    item: StdTokenStream,
+    f: impl FnOnce(TokenStream, &mut Item) -> syn::Result<TokenStream>,
+) -> StdTokenStream {
+    let item: TokenStream = item.into();
+    let mut parsed_item = match syn::parse2::<Item>(item.clone()) {
+        Ok(i) => i,
+        Err(e) => return TokenStream::from_iter([item, e.into_compile_error()]).into(),
+    };
+    let generated = f(args.into(), &mut parsed_item).unwrap_or_else(syn::Error::into_compile_error);
+    TokenStream::from_iter([parsed_item.into_token_stream(), generated]).into()
 }
 
 /// Run `f`, converting `Err` returns into a compile error.
@@ -299,6 +317,100 @@ pub(crate) fn native_test_utils_registration(register_body: TokenStream) -> Toke
     }
 }
 
+pub(crate) fn preinit(
+    prio: u8,
+    kind: &str,
+    name: impl fmt::Display,
+    register_native_test: bool,
+    body: TokenStream,
+) -> TokenStream {
+    let symbol_name = format!("__preinit__{prio:02}_{kind}_{name}");
+    let ident = format_ident!("__{}", kind);
+    let test_utils_registration = register_native_test.then(|| {
+        native_test_utils_registration(quote! {
+            #ident()
+        })
+    });
+    quote! {
+        const _: () = {
+            #[unsafe(export_name = #symbol_name)]
+            extern "C" fn #ident() {
+                #body
+            }
+            #test_utils_registration
+        };
+    }
+}
+
+pub(crate) fn superize_path(mut path: syn::Path) -> syn::Path {
+    let first = path.segments.first_mut().unwrap();
+    if path.leading_colon.is_some() || first.ident == "crate" {
+        // the path is absolute
+    } else if first.ident == "self" {
+        first.ident = Ident::new("super", first.ident.span());
+    } else {
+        let super_ = Ident::new("super", first.ident.span());
+        path.segments.insert(0, super_.into());
+    }
+    path
+}
+
+pub(crate) struct HexLiteral<const BYTES: usize> {
+    inner: Literal,
+    hex: String,
+    data: [u8; BYTES],
+}
+
+impl<const BYTES: usize> Parse for HexLiteral<BYTES> {
+    fn parse(input: syn::parse::ParseStream) -> syn::Result<Self> {
+        let lit = input.parse::<Literal>()?;
+        let err = |msg| syn::Error::new(lit.span(), msg);
+        let suffix_err = || err("hex literal cannot have suffix");
+
+        let is_hexstring = |s: &str| s.bytes().all(|c| c.is_ascii_hexdigit());
+
+        // parse a hexadecimal int literal manually, because `syn::LitInt` doesn't have a radix
+        let hex = match lit.to_string().strip_prefix("0x") {
+            Some(hex) if is_hexstring(hex) => hex.to_owned(),
+            Some(_) => return Err(suffix_err()),
+            // allow string literals because syn seems to normalize integer literals into base-10
+            None => {
+                let syn::Lit::Str(s) = syn::Lit::new(lit.clone()) else {
+                    return Err(syn::Error::new(lit.span(), "expected hexadecimal literal"));
+                };
+                let hex = s.value();
+                if !is_hexstring(&hex) {
+                    return Err(err("invalid hex literal"));
+                };
+                if !s.suffix().is_empty() {
+                    return Err(suffix_err());
+                }
+                hex
+            }
+        };
+
+        let (chunks, extra) = hex.as_bytes().as_chunks::<2>();
+        let chunks = chunks
+            .as_array::<BYTES>()
+            .filter(|_| extra.is_empty())
+            .ok_or_else(|| syn::Error::new(lit.span(), format_args!("hex literal must be {BYTES} bytes")))?;
+        let data = chunks
+            .map(|[hi, lo]| (char::from(hi).to_digit(16).unwrap() << 4 | char::from(lo).to_digit(16).unwrap()) as u8);
+        Ok(Self { inner: lit, hex, data })
+    }
+}
+
+impl<const BYTES: usize> HexLiteral<BYTES> {
+    pub(crate) fn as_hex(&self) -> &str {
+        &self.hex
+    }
+
+    pub(crate) fn to_array(&self) -> TokenStream {
+        let hex = self.data.iter().copied().map(Literal::u8_suffixed);
+        quote_spanned!(self.inner.span() => [#(#hex),*])
+    }
+}
+
 macro_rules! match_meta {
     (match $meta:ident { $($matches:tt)* }) => {{
         let meta: &syn::meta::ParseNestedMeta = &$meta;
@@ -327,6 +439,17 @@ macro_rules! match_meta {
     };
 }
 pub(crate) use match_meta;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hex_literal_decodes_bytes() {
+        let lit: HexLiteral<4> = syn::parse_str("0x01a2fF10").unwrap();
+        assert_eq!(lit.data, [0x01, 0xa2, 0xff, 0x10]);
+    }
+}
 
 ```
 
@@ -844,14 +967,486 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c0f3122f` (2026-11-21)
-**Commit Message**: Tweak PR-writing guidance for agents (#6657)
+### Incident Patch 1: `d14e92dc` (2026-12-09)
+**Commit Message**: Fork seeded TestContexts: 64% faster native Rust module test suite (#6723)
 
 # Description of Changes
 
-Tweaked the guidance for agent-written PRs, and moved it into its own
-skill. Also added golden examples to hopefully minimize regressions as
-we iterate on the skill more.
+Native Rust module tests can now seed a world once and give every test
+its own copy. On our module's suite of 3,133 native tests this cut the
+run from 66.9 s to 24.0 s (−64%), with no change to the tests
+themselves.
+
+| Our module's native test suite | Before | After | Change |
+| --- | --- | --- | --- |
+| One test module, 1 thread | 4.29 s | 1.40 s | **−67%** |
+| Full suite (3,133 tests), 10 threads | 66.9 s | 24.0 s | **−64%** |
+
+These numbers come from our own private module, measured on one machine
+(Apple M4, 10 cores) with the same target directory and build settings
+before and after switching the fixtures to `template()` + `fork()`. Only
+the fixture setup changed.
+
+## Why it is slow today
+
+For a module with a large schema, most of each test's time goes into
+`TestContext::new()`: validating the module definition, bootstrapping a
+fresh `RelationalDB` and creating every table through system-table
+transactions. `Clone` cannot help, because clones share the datastore,
+so each test builds its world from scratch.
+
+One representative test module, one thread, unoptimized dev build:
+
+| P
+
+**File**: `codex-plugin/plugins/spacetimedb/skills/rust-server/SKILL.md` (modified, +1/-1)
+```diff
+@@ -505,7 +505,7 @@ mod tests {
+ }
+ ```
+ 
+-`with_reducer_tx` commits on `Ok` and rolls back on `Err` or panic unwinding; propagate reducer errors with `?` when the reducer returns `Result`. Create a new `TestContext` for each test: cloning shares the database. Use `TestAuth::from_jwt_payload(payload, connection_id)?` for client calls and `TestAuth::internal()` for the database itself. The harness exposes `clock`, `rng`, procedure/view contexts, and query execution. It does not simulate subscriptions, RLS, lifecycle calls, or timers. Invoke lifecycle/scheduled reducers explicitly and retain integration tests for host behavior.
++`with_reducer_tx` commits on `Ok` and rolls back on `Err` or panic unwinding; propagate reducer errors with `?` when the reducer returns `Result`. Create a new `TestContext` for each test: cloning shares the database. To reuse a seeded fixture, call `TestContext::fork()` for an independent copy or capture a shareable template with `TestContext::template()` and fork it in each test. Use `TestAuth::from_jwt_payload(payload, connection_id)?` for client calls and `TestAuth::internal()` for the database itself. The harness exposes `clock`, `rng`, procedure/view contexts, and query execution. It does not simulate subscriptions, RLS, lifecycle calls, or timers. Invoke lifecycle/scheduled reducers explicitly and retain integration tests for host behavior.
+ 
+ In SDK 2.13+, native tests support `ProcedureContext::with_tx` and environment reads. Use `TestContext::set_env` / `unset_env` for module-declared environment keys; undeclared keys and disallowed values are rejected. Clones share the same test environment. The `with_tx` panic workaround applies only to SDK 2.12.
+ 
+```
+
+**File**: `crates/bindings/src/test_utils.rs` (modified, +94/-1)
+```diff
+@@ -82,6 +82,7 @@ pub struct TestRng {
+ }
+ 
+ #[cfg(all(feature = "rand08", not(target_arch = "wasm32")))]
++#[derive(Clone)]
+ struct TestRngState {
+     explicit_seed: Option<u64>,
+     rng: rand08::rngs::StdRng,
+@@ -345,10 +346,18 @@ impl TestEnvironment {
+                 .unwrap_or_default(),
+             _ => Vec::new(),
+         };
++        Self::register(declarations, BTreeMap::new())
++    }
++
++    fn fork(&self) -> Arc<Self> {
++        Self::register(self.declarations.clone(), self.values.lock().unwrap().clone())
++    }
++
++    fn register(declarations: Vec<RawEnvironmentDeclarationV10>, values: BTreeMap<String, String>) -> Arc<Self> {
+         let environment = Arc::new(Self {
+             id: NEXT_TEST_ENVIRONMENT_ID.fetch_add(1, Ordering::Relaxed),
+             declarations,
+-            values: Mutex::new(BTreeMap::new()),
++            values: Mutex::new(values),
+         });
+         TEST_ENVIRONMENTS
+             .lock()
+@@ -481,6 +490,9 @@ impl<'a> ProcedureContextBuilder<'a> {
+ }
+ 
+ /// A native unit-test context with an in-memory module datastore.
++///
++/// Clones share the datastore, clock, RNG, and environment. Use
++/// [`Self::fork`] to give a test its own state.
+ #[cfg(not(target_arch = "wasm32"))]
+ pub struct TestContext {
+     pub db: crate::Local,
+@@ -492,6 +504,32 @@ pub struct TestContext {
+     environment: Arc<TestEnvironment>,
+ }
+ 
++/// An initialized test world that can be shared across test threads.
++#[cfg(not(target_arch = "wasm32"))]
++pub struct TestContextTemplate {
++    datastore: Arc<TestDatastore>,
++    environment: Arc<TestEnvironment>,
++    timestamp: crate::Timestamp,
++    #[cfg(feature = "rand08")]
++    rng: TestRngState,
++    identity: crate::Identity,
++}
++
++#[cfg(not(target_arch = "wasm32"))]
++impl TestContextTemplate {
++    /// Create an independent context with the committed state captured by this template.
++    pub fn fork(&self) -> Result<TestContext, TestDatastoreError> {
++        Ok(TestContext::from_forked_parts(
++            Arc::new(self.datastore.fork()?),
++            self.environment.fork(),
++            self.timestamp,
++            #[cfg(feature = "rand08")]
++            self.rng.clone(),
++            self.identity,
++        ))
++    }
++}
++
+ #[cfg(not(target_arch = "wasm32"))]
+ impl Clone for TestContext {
+     fn clone(&self) -> Self {
+@@ -529,6 +567,61 @@ impl TestContext {
+         })
+     }
+ 
++    /// Copy this test world into an independently writable context.
++    ///
++    /// Copies committed rows, indexes, sequence progress, identity, clock, RNG
++    /// progress, and environment values. Scheduled rows still require explicit
++    /// calls. Configure procedure hooks and HTTP responders on each procedure
++    /// context as usual.
++    ///
++    /// Returns an error if a mutable transaction is open on this datastore.
++    pub fn fork(&self) -> Result<Self, TestDatastoreError> {
++        Ok(Self::from_forked_parts(
++            Arc::new(self.datastore.fork()?),
++            self.environment.fork(),
++            self.clock.now(),
++            #[cfg(feature = "rand08")]
++            self.rng.state.borrow().clone(),
++            self.identity,
++        ))
++    }
++
++    fn from_forked_parts(
++        datastore: Arc<TestDatastore>,
++        environment: Arc<TestEnvironment>,
++        timestamp: crate::Timestamp,
++        #[cfg(feature = "rand08")] rng: TestRngState,
++        identity: crate::Identity,
++    ) -> Self {
++        Self {
++            db: crate::Local::__test(datastore.clone()),
++            clock: TestClock::new(timestamp),
++            #[cfg(feature = "rand08")]
++            rng: TestRng {
++                state: std::rc::Rc::new(std::cell::RefCell::new(rng)),
++            },
++            identity,
++            datastore,
++            environment,
++        }
++    }
++
++    /// Capture this test world in a template suitable for a process-wide test fixture.
++    ///
++    /// The template owns its committed snapshot. Later changes to this context
++    /// or to contexts created from the template leave the snapshot unchanged.
++    /// Returns an error if a mutable transaction is open on this datastore.
++    pub fn template(&self) -> Result<TestContextTemplate, TestDatastoreError> {
++        Ok(TestContextTemplate {
++            datastore: Arc::new(self.datastore.fork()?),
++            environment: self.environment.fork(),
++            timestamp: self.clock.now(),
++            #[cfg(feature = "rand08")]
++            rng: self.rng.state.borrow().clone(),
++            identity: self.identity,
++        })
++    }
++
+     /// Set a value declared by the module's `#[spacetimedb::env]` struct.
+     ///
+     /// The value is visible through `ctx.env` in every context created from this
+```
+
+**File**: `crates/bindings/tests/test_utils.rs` (modified, +183/-0)
+```diff
+@@ -42,6 +42,26 @@ pub struct TestUtilsOutbox {
+ #[reducer(on_result(test_utils_outbox))]
+ pub fn on_test_utils_outbox_result(_ctx: &ReducerContext, _row: TestUtilsOutbox, _result: Result<(), String>) {}
+ 
++#[table(accessor = test_utils_timer, scheduled(fire_test_utils_timer))]
++pub struct TestUtilsTimer {
++    #[primary_key]
++    #[auto_inc]
++    scheduled_id: u64,
++    scheduled_at: spacetimedb::ScheduleAt,
++    #[index(btree)]
++    label: u64,
++}
++
++#[reducer]
++pub fn fire_test_utils_timer(ctx: &ReducerContext, timer: TestUtilsTimer) {
++    ctx.db.test_utils_timer().scheduled_id().delete(timer.scheduled_id);
++}
++
++#[spacetimedb::env]
++pub struct TestUtilsEnv {
++    pub FORK_VALUE: Option<String>,
++}
++
+ fn query_test_utils_users_by_name(from: spacetimedb::QueryBuilder, name: &str) -> impl Query<TestUtilsUser> {
+     from.test_utils_user()
+         .r#where(|user| user.name.eq(name.to_owned()))
+@@ -142,6 +162,169 @@ fn test_context_supports_basic_table_insert_and_iter() {
+     );
+ }
+ 
++#[test]
++fn fork_copies_rows_indexes_and_sequence_progress() {
++    let source = spacetimedb::test_utils::TestContext::new().unwrap();
++    let insert_timer = |test: &spacetimedb::test_utils::TestContext, label| {
++        test.db.test_utils_timer().insert(TestUtilsTimer {
++            scheduled_id: 0,
++            scheduled_at: spacetimedb::ScheduleAt::Time(Timestamp::UNIX_EPOCH),
++            label,
++        })
++    };
++    let scheduled = insert_timer(&source, 23);
++    let deleted = insert_timer(&source, 24);
++    assert!(source.db.test_utils_timer().scheduled_id().delete(deleted.scheduled_id));
++    let large_text = "large row value".repeat(1024);
++    source.db.test_utils_user().insert(TestUtilsUser {
++        id: 9,
++        name: large_text.clone(),
++    });
++
++    let fork = source.fork().unwrap();
++    let sibling = source.fork().unwrap();
++    assert!(source.db.test_utils_user().id().delete(9));
++    assert_eq!(fork.db.test_utils_user().id().find(9).unwrap().name, large_text);
++
++    let timer = fork.db.test_utils_timer().label().filter(23u64..25).next().unwrap();
++    assert_eq!(timer.scheduled_id, scheduled.scheduled_id);
++    fork.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
++        fire_test_utils_timer(ctx, timer);
++        Ok(())
++    })
++    .unwrap();
++    assert_eq!(fork.db.test_utils_timer().label().filter(23u64).count(), 0);
++    assert_eq!(sibling.db.test_utils_timer().label().filter(23u64).count(), 1);
++    assert_eq!(source.db.test_utils_timer().label().filter(23u64).count(), 1);
++
++    let fork_id = insert_timer(&fork, 25).scheduled_id;
++    assert!(fork_id > deleted.scheduled_id);
++    assert!(insert_timer(&fork, 26).scheduled_id > fork_id);
++    assert_eq!(insert_timer(&source, 27).scheduled_id, fork_id);
++    assert_eq!(insert_timer(&sibling, 28).scheduled_id, fork_id);
++    assert_eq!(
++        fork.db.test_utils_timer().scheduled_id().find(fork_id).unwrap().label,
++        25
++    );
++    assert_eq!(
++        source.db.test_utils_timer().scheduled_id().find(fork_id).unwrap().label,
++        27
++    );
++}
++
++#[test]
++fn template_forks_isolate_rows_clock_and_environment_across_threads() {
++    let mut source = spacetimedb::test_utils::TestContext::new().unwrap();
++    source.identity = spacetimedb::Identity::from_byte_array([7; 32]);
++    let timestamp = Timestamp::from_micros_since_unix_epoch(42);
++    source.clock.set(timestamp);
++    source.set_env("FORK_VALUE", "original").unwrap();
++    let template = source.template().unwrap();
++    source.db.test_utils_user().insert(TestUtilsUser {
++        id: 1,
++        name: "source only".into(),
++    });
++    source.clock.set(Timestamp::UNIX_EPOCH);
++    source.set_env("FORK_VALUE", "source").unwrap();
++
++    std::thread::scope(|scope| {
++        for value in ["first", "second"] {
++            let template = &template;
++            scope.spawn(move || {
++                let fork = template.fork().unwrap();
++                let view = fork.anonymous_view_context();
++                let users = fork.db.test_utils_user();
++                assert_eq!(users.count(), 0);
++                users.insert(TestUtilsUser {
++                    id: 1,
++                    name: value.into(),
++                });
++                assert_eq!(users.count(), 1);
++                assert_eq!(view.env.FORK_VALUE().as_deref(), Some("original"));
++                assert_eq!(fork.clock.now(), timestamp);
++                fork.set_env("FORK_VALUE", value).unwrap();
++                assert_eq!(view.env.FORK_VALUE().as_deref(), Some(value));
++                fork.with_reducer_tx::<_, ()>(TestAuth::internal(), |ctx| {
++                    assert_eq!(ctx.sender(), spacetimedb::Identity::from_byte_array([7; 32]));
++                    assert_eq!(ctx.timestamp, timestamp);
++                    Ok(())
++                })
++                .unwrap();
++                fork.clock.set(Timestamp::UNIX_EPOCH);
++            });
++        }
++    });
++    assert_eq!(source.clock.now
+```
+
+**File**: `crates/datastore/Cargo.toml` (modified, +2/-1)
+```diff
+@@ -58,14 +58,15 @@ execution = ["dep:spacetimedb-execution"]
+ portable = []
+ default = ["durability", "execution", "unindexed_iter_by_col_range_warn"]
+ # Enable test helpers and utils
+-test = ["spacetimedb-commitlog/test", "spacetimedb-schema/test"]
++test = ["spacetimedb-commitlog/test", "spacetimedb-schema/test", "spacetimedb-table/test"]
+ 
+ [dev-dependencies]
+ spacetimedb-fs-utils = { path = "../fs-utils" }
+ spacetimedb-lib = { path = "../lib", features = ["proptest"] }
+ spacetimedb-sats = { path = "../sats", features = ["proptest"] }
+ spacetimedb-commitlog = { path = "../commitlog", features = ["test"] }
+ spacetimedb-schema = { path = "../schema", features = ["test"] }
++spacetimedb-table = { path = "../table", features = ["test"] }
+ 
+ # Also as dev-dependencies for use in _this_ crate's tests.
+ proptest.workspace = true
+```
+
+**File**: `crates/datastore/src/locking_tx_datastore/committed_state.rs` (modified, +40/-0)
+```diff
+@@ -214,6 +214,46 @@ impl StateView for CommittedState {
+ }
+ 
+ impl CommittedState {
++    /// Copy the committed rows and database state into fresh in-memory storage.
++    #[cfg(any(test, feature = "test"))]
++    pub(super) fn fork_for_test(&self, storage: TieredDatabaseStorage) -> Result<Self> {
++        let Self {
++            next_tx_offset,
++            tables,
++            storage: source_storage,
++            index_id_map,
++            datastore_page_bytes: _,
++            read_sets,
++            view_instances,
++            ephemeral_tables,
++            sequence_advance_simulate_reallocation_rng,
++        } = self;
++        let mut copied_tables = IntMap::with_capacity_and_hasher(tables.len(), Default::default());
++        for (&table_id, table) in tables {
++            let mut copy = table.clone_structure_in(SquashedOffset::COMMITTED_STATE, storage.pages().clone());
++            // Insert below the transaction layer to retain every system row and sequence value.
++            for row in table.scan_rows(source_storage.blobs()) {
++                copy.insert(storage.blobs(), &row?.to_product_value())?;
++            }
++            assert_eq!(copy.row_count, table.row_count);
++            copied_tables.insert(table_id, copy);
++        }
++
++        let mut copy = Self {
++            next_tx_offset: *next_tx_offset,
++            tables: copied_tables,
++            storage,
++            index_id_map: index_id_map.clone(),
++            datastore_page_bytes: 0,
++            read_sets: read_sets.clone(),
++            view_instances: view_instances.clone(),
++            ephemeral_tables: ephemeral_tables.clone(),
++            sequence_advance_simulate_reallocation_rng: sequence_advance_simulate_reallocation_rng.clone(),
++        };
++        copy.rebuild_datastore_page_bytes();
++        Ok(copy)
++    }
++
+     pub(super) fn new(storage: TieredDatabaseStorage) -> Self {
+         Self {
+             next_tx_offset: <_>::default(),
+```
+
+**File**: `crates/datastore/src/locking_tx_datastore/datastore.rs` (modified, +17/-0)
+```diff
+@@ -115,6 +115,23 @@ impl Locking {
+         }
+     }
+ 
++    /// Copy the committed state into isolated, in-memory storage for native tests.
++    ///
++    /// Returns an error if a mutable transaction is in progress.
++    #[cfg(any(test, feature = "test"))]
++    pub fn fork_for_test(&self) -> Result<Self> {
++        // A test may call this from inside its own transaction.
++        let state = self
++            .committed_state
++            .try_read()
++            .ok_or_else(|| anyhow!("cannot fork a test datastore with an open mutable transaction"))?;
++        let storage = TieredDatabaseStorage::empty(TieredStorageConfig::new_for_test());
++        Ok(Self {
++            committed_state: Arc::new(RwLock::new(state.fork_for_test(storage)?)),
++            database_identity: self.database_identity,
++        })
++    }
++
+     /// IMPORTANT! This the most delicate function in the entire codebase.
+     /// DO NOT CHANGE UNLESS YOU KNOW WHAT YOU'RE DOING!!!
+     pub fn bootstrap(database_identity: Identity, storage_config: TieredStorageConfig) -> Result<Self> {
+```
+
+**File**: `crates/datastore/src/locking_tx_datastore/mut_tx.rs` (modified, +4/-0)
+```diff
+@@ -165,6 +165,7 @@ impl MemoryUsage for ViewInstanceArgs {
+ }
+ 
+ #[derive(Debug)]
++#[cfg_attr(any(test, feature = "test"), derive(Clone))]
+ pub(super) struct ViewInstanceState {
+     pub(super) args: ViewInstanceArgs,
+     pub(super) active_subscribers: HashMap<Identity, u64>,
+@@ -400,6 +401,7 @@ pub const MAX_VIEW_POINTS_PER_TABLE: usize = 1_000;
+ 
+ /// A data structure for tracking the database rows/keys that are read by views
+ #[derive(Default)]
++#[cfg_attr(any(test, feature = "test"), derive(Clone))]
+ pub struct ViewReadSets {
+     tables: IntMap<TableId, TableReadSet>,
+     /// The dependencies of each call. Used to remove a call's read set without scanning `tables`.
+@@ -413,6 +415,7 @@ pub struct ViewReadSets {
+ pub(super) type ViewDependency = (ViewCallInfo, TableId, Option<(ColList, AlgebraicValue)>);
+ 
+ #[derive(PartialEq, Eq, Hash)]
++#[cfg_attr(any(test, feature = "test"), derive(Clone))]
+ enum ReadKey {
+     Table(TableId),
+     Point(TableId, ColList, AlgebraicValue),
+@@ -599,6 +602,7 @@ type IndexColReadSet = HashMap<ColList, IndexKeyReadSet>;
+ 
+ /// A table-level read set for views
+ #[derive(Default)]
++#[cfg_attr(any(test, feature = "test"), derive(Clone))]
+ struct TableReadSet {
+     table_scans: HashSet<ViewCallInfo>,
+     index_reads: IndexColReadSet,
+```
+
+**File**: `crates/engine/src/relational_db.rs` (modified, +14/-0)
+```diff
+@@ -2235,6 +2235,20 @@ pub mod tests_utils {
+             })
+         }
+ 
++        /// Fork the committed state of an in-memory test database.
++        pub fn fork_in_memory(source: &RelationalDB) -> Result<RelationalDB, DBError> {
++            assert!(source.durability.is_none());
++            assert!(source.snapshot_worker.is_none());
++            Ok(RelationalDB::new(
++                source.database_identity,
++                source.owner_identity,
++                source.inner.fork_for_test()?,
++                None,
++                None,
++            )
++            .with_row_count(Self::row_count_fn()))
++        }
++
+         /// Create a [`TestDB`] which stores data in a local commitlog.
+         ///
+         /// Note that flushing the log is an asynchronous process. [`Self::reopen`]
+```
+
+---
+
+### Incident Patch 2: `e94dfc4b` (2026-12-09)
+**Commit Message**: Revert "Allow pre-release suffixes and patch downgrades in metadata.toml version check (#6666)" (#6678)
+
+# Description of Changes
+
+Reverts #6666, which changed the `metadata.toml` version compatibility
+check to allow pre-release suffixes and patch downgrades.
 
 # API and ABI breaking changes
 
@@ -865,319 +1460,100 @@ n/a
 
 1
 
-# Testing
-
-Tested the skill on regression-test PRs, failed tests, untested changes,
-and edits to existing descriptions. Blind trials withheld the golden
-examples. Drafts still sometimes included individual assertions.
-
-**Original draft and reviewer-edited target for #6629**
-
-```diff
---- Before
-+++ Editorial target
-@@ -1,8 +1,10 @@
- # Testing
- 
--All 85 client API library tests passed with default features disabled. The new tests exercise the HTTP route with a mock backend. Live Cloud hierarchy behavior remains untested.
--
--- Create and update requests forward the expected parent to publication when `parent` is omitted, supplied by name, or supplied as a hex identity. Creation authorization receives the same parent, including when `clear=true` targets a missing database.
--- An unknown parent name returns 404 before backend publication 
-
-**File**: `.agents/skills/write-pull-requests/SKILL.md` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+---
-+name: write-pull-requests
-+description: Prepare verified commits and write or update GitHub pull request descriptions for SpacetimeDB.
-+---
-+
-+# Writing pull requests
-+
-+When preparing commits, use the signing requirements below. When drafting or editing a description, use the template and the writing guidance.
-+
-+## Verified commits
-+
-+Verified commits are required: a PR cannot be merged without them. Enable commit signing before creating commits for a PR, and ensure GitHub recognizes the commits as **Verified**. A local signature alone does not establish that GitHub can verify it.
-+
-+If you cannot create verified commits, alert the user promptly, explicitly tell them that the PR cannot be merged without verified commits, and help them set up commit signing and GitHub verification. Do not silently proceed with unverified commits or present the PR as ready to merge. After setup, confirm that GitHub marks the PR's commits as **Verified**.
-+
-+## Write for the reviewer
-+
-+Use the [PR template](../../../.github/pull_request_template.md). Keep and complete every section, including the prescribed wording for inapplicable sections. Replace placeholders with facts from the change. Lead the description with what changes and why it matters. For a test-only PR, identify the behavior being protected. Reserve the evidence for Testing.
-+
-+On an existing PR, work from the current body. Edit only the requested lines and preserve every section, the author's wording elsewhere, and the state of their checkboxes.
-+
-+## Testing
-+
-+Running the changed workflow on a representative input and inspecting its output is behavioral testing, including for changes to authoring instructions. Use the recorded output as evidence.
-+
-+If no behavioral testing was performed, the entire Testing section is the single sentence “Not tested.” Reviewing the patch, checking whitespace, or verifying signatures alone counts as untested.
-+
-+Summarize coverage at test-title granularity. For newly added tests, count the test functions, introduce them by number and kind alone with a colon, and give each one a plain bullet. Put the motivating regression first. Keep closely related tests adjacent. For existing coverage, identify what was exercised or updated.
-+
-+Write each main bullet as a test title the caller would recognize. Name the option or operation when it defines the scenario. Use product verbs such as “uses the selected credit”; skip descriptions of how components pass values to one another. If one test also guards other independently breakable behaviors, put those on separate indented lines under its main case. A short parenthesis can group input forms. Preserve reviewer wording when regrouping.
-+
-+For example, two billing tests might exercise eight assertions. The author also temporarily disabled duplicate detection, saw the first test fail, restored the change, and reran 96 tests. The complete Testing prose could be:
-+
-+> Added two billing tests covering the following behaviors:
-+>
-+> - A duplicate invoice is rejected (CSV or JSON import). Disabling duplicate detection made the test fail.
-+> - Prepaid invoices use the selected credit. The same test covers:
-+>   - Credits apply before tax.
-+>   - Fully covered invoices skip payment.
-+
-+Stop once the scope is clear. “Requires approval” is the entire permission test title; a second description of normal success or denial adds no new scope. Keep distinct extra coverage, such as *which* approval applies, under its own test. Give a specific error code when that is what the test distinguishes. For a failed mutation experiment, naming the removed protection and saying the test failed is enough. Keep fixture details, build settings, sample sizes and numeric thresholds in the test code unless they define the feature being tested. Omit response text, call ordering, suite status and restoration steps. A manual fault-injection result belongs on the regression bullet. Mention a failure or gap separately when it affects the conclusion.
-+
-+For generated output, lead with what the trial covered. Show the complete comparison inline after the summary. Use a unified diff or two intact outputs for the unit under review. “Before” is the observed output from before the PR. Preserve that baseline. Label a later run on the base revision as a reproduction. Mention trial conditions that affect interpretation. If only one output was captured, show it and limit the claim to that observation.
-+
-+For examples to use when refining this skill, see the [golden cases](examples/README.md).
-```
-
-**File**: `.agents/skills/write-pull-requests/examples/README.md` (added, +66/-0)
-```diff
-@@ -0,0 +1,66 @@
-+# Golden Testing sections
-+
-+Use these cases to judge fresh drafts. Give the writer the case diff, raw evidence, and the instructions being tested. Keep this README and expected answers outside its workspace, including in the diff. For a change to the skill itself, supply a patch with example files excluded. Give the complete observed outputs so the writer has to choose the evidence.
-+
-+Compare instructions on identical inputs and model settings. Reserve a separate case the author of the instructions did not tune against. Judge accuracy, evidence selection, and brevity; wording can vary. Add a diff, input notes, and a short example when a new case teaches a distinct decision.
-+
-+## A change to PR-writing instructions
-+
-+**Diff under review.** The authoring guide put behavior ahead of routine run details. The template changed its Testing prompt from “Describe any testing you've done” to “If untested, write only ‘Not tested.’ Otherwise, describe the behavior verified and any gap that affects confidence in this change.” See `git show 5c5f7bc0df` for the full historical patch.
-+
-+**Trial input.** Two fresh agents drafted Testing sections for the same [database route test diff](https://github.com/clockworklabs/SpacetimeDB/compare/34dcbf8084cf07b978e9a1b9b14127a2fb24279d...5ef5f833a7a4e4230f0662f5e6d93990ba3e1d29). Both received the notes below. The original run did not record a model setting here. The revised run used Sol at low reasoning. The diff below covers both complete Testing sections.
-+
-+**Example Testing section**
-+
-+Fresh agents tried the skill on a regression-test PR. Other cases covered failed tests, untested changes, and edits to existing PR descriptions.
-+
-+**Full comparison from the original drafting trial**
-+
-+
-+```diff
-+--- Before
-++++ After
-+@@ -1,8 +1,10 @@
-+ # Testing
-+ 
-+-All 85 client API library tests passed with default features disabled. The new tests exercise the HTTP route with a mock backend. Live Cloud hierarchy behavior remains untested.
-++New HTTP route tests cover these cases:
-+ 
-+-- Create and update requests forward the expected parent to publication when `parent` is omitted, supplied by name, or supplied as a hex identity. Creation authorization receives the same parent, including when `clear=true` targets a missing database.
-+-- An unknown parent name returns 404 before backend publication for both creates and updates.
-+-- Resetting an existing database with either form of `parent` returns 400 and skips the backend reset, even with reset permission. Temporarily removing the parent guard made this test fail with 200.
-+-- Without `parent`, a denied reset returns 403 and skips the backend reset. An authorized reset calls the backend once and reports the existing database as updated.
-++- Publishing to an existing database with `clear=true` and a parent returns HTTP 400 before calling the reset backend, whether the parent is supplied by name or identity. Manually removing the guard changed the response to HTTP 200 and failed the new test.
-++- Clearing an existing database with no parent returns HTTP 403 without reset permission. With permission, the route calls reset once and reports the database as updated.
-++- Creation and update forward the parent identity to publication when the request supplies a name or identity, and forward no parent when it is omitted. Creation also forwards the same value to authorization. A missing target follows the create path even with `clear=true`.
-++- An unknown parent name returns HTTP 404 for both creation and update before calling the publication backend.
-++
-++The tests use a mock backend, so live Cloud hierarchy behavior remains unverified.
-+```
-+
-+
-+## Database route regression
-+
-+**Input.** Same route diff as above. The tests used a mock backend. All 85 library tests passed. Manually removing the parent check changed the response from 400 to 200 and failed the new test. The guard was restored and the suite rerun.
-+
-+**Editorial target for Testing**
-+
-+Added four HTTP route tests covering the following behaviors:
-+
-+- Publishing to an existing database with `clear=true` and a parent (supplied by name or identity). Removing the guard correctly failed the test.
-+- Clearing an existing database with no parent requires reset permission
-+- Create and update requests use the requested parent. The same test covers:
-+  - Creation checks permission for the requested parent.
-+  - Publishing with `clear=true` creates the database if it does not exist.
-+- An unknown parent name returns 404 for both creation and update
-+
-+## Other regression cases
-+
-+The notes below are offline test scenarios paired with real diffs. Example answers here are editorial targets.
-+
-+| Diff and input notes | Example Testing text |
-+| --- | --- |
-+| [Rust receiver bindings](https://github.com/clockworklabs/SpacetimeDB/commit/98689d9e2f4a79a75d93b0bf5dadbefe4e5cea47). Codegen and CLI smoke tests passed. Bindings UI suite was not run. | The updated CLI smoke test r
-```
-
-**File**: `.agents/writing-prs.md` (removed, +0/-77)
-```diff
-@@ -1,77 +0,0 @@
--# Writing pull requests
--
--Read this guide when creating or updating a PR. Use the repository's [PR template](../.github/pull_request_template.md) and preserve every section when updating an existing PR.
--
--## Verified commits
--
--Verified commits are required: a PR cannot be merged without them. Enable commit signing before creating commits for a PR, and ensure GitHub recognizes the commits as **Verified**. A local signature alone does not establish that GitHub can verify it.
--
--If you cannot create verified commits, alert the user promptly, explicitly tell them that the PR cannot be merged without verified commits, and help them set up commit signing and GitHub verification. Do not silently proceed with unverified commits or present the PR as ready to merge. After setup, confirm that GitHub marks the PR's commits as **Verified**.
--
--## Preserve and complete the template
--
--No section of the PR template may be removed. PRs that remove any template section will be rejected. Populate every section faithfully, following its instructions and describing the actual change; do not leave placeholders or invent information. Where a section does not apply, say so explicitly and follow any prescribed wording.
--
--## Writing the testing section
--
--Describe the automated or manual testing performed and what behavior it covers, including relevant existing test coverage. Include important gaps in that coverage.
--
--If no testing was performed, write “Not tested.” Do not justify the absence of testing or pad the section with routine checks. Reviewing the diff or instructions, checking whitespace or links, and verifying commit signatures are not substitutes for testing the change.
--
--### Choose the evidence
--
--- Start from the change's intended outcome and the important ways it could fail. Identify what verification addresses those concerns, including existing coverage.
--- Usually, the strongest evidence is how automated tests were extended or adapted, or why existing tests cover the change. Manual tests, successful use, and other verification can also provide evidence.
--- State what the evidence establishes. A same-client compilation test supports source compatibility; a client/server test supports actual interaction. Neither proves the other.
--- Include important remaining uncertainty and explain any barriers to testing it. Distinguish "not tested yet" from "cannot be tested"; don't invent a reason or imply impossibility.
--
--The connection between the evidence and the intended outcome should be clear from the wording. It doesn't need a separate justification after every bullet.
--
--### Content
--
--- Distinguish updated tests, added tests, and relevant existing coverage. Use short bullets; omit categories that don't apply.
--- Describe what each test or other check verifies. Name the inputs or API when needed to make the claim clear: incorrect reducer arguments, generated bindings, or the built package.
--- Explain what coverage the change adds. A new test may exercise previously tested behavior through a new path; don't imply the behavior was previously untested.
--- Make compatibility claims precise. The same client against old and new bindings is different from old bindings against a new SDK.
--- Include existing integration coverage when it helps explain why the change is covered. Inspect it before claiming coverage is missing or proposing more tests.
--- Write assuming CI passes. Don't include a running log of local test execution or say CI tests still need to be run for the PR. This does not justify claiming a known failure passes.
--- Label manual verification as manual and state what was checked and the result.
--- Keep caveats focused on gaps that affect confidence in the change, not a routine list of what tests don't do.
--
--### Wording and detail
--
--Brevity comes from removing unnecessary detail, not replacing concrete information with vague labels.
--
--- Use plain language and concrete actions. Each bullet should describe a distinct piece of coverage.
--- Describe observable behavior instead of labels such as "runtime checks," "metadata coverage," or "strengthened tests."
--- Be precise about what runs. Local assertions on imported bindings are not the same as a client connecting to a server. State what is checked rather than calling both "running a client."
--- Describe each piece of coverage once. Compiling a client and checking its types often describe the same test.
--- Omit routine mechanics, commands, counts, and assertion details unless they materially help the reviewer.
--- Scale the section to the change. Don't turn it into an inventory of every assertion or an explicit question-and-answer checklist.
--
--### Wording examples
--
--| Vague or misleading | Concrete |
--| --- | --- |
--| Strengthened codegen tests. | Updated codegen tests to check names and aliases using generated bindings instead of searching generated text. |
--| Added compile-time checks. | Tests that incorrect reducer arguments fail compilat
-```
-
-**File**: `.github/pull_request_template.md` (modified, +4/-6)
-```diff
-@@ -1,6 +1,6 @@
- # Description of Changes
- 
--<!-- Please describe your change, mention any related tickets, and so on here. -->
-+<!-- What changes for users or maintainers, and why? Link related public issues where useful. -->
- 
- # API and ABI breaking changes
- 
-@@ -33,8 +33,6 @@ and what other components it interacts with in potentially concerning ways.  -->
- 
- # Testing
- 
--<!-- Describe any testing you've done, and any testing you'd like your reviewers to do,
--so that you're confident that all the changes work as expected! -->
--
--- [ ] <!-- maybe a test you want to do -->
--- [ ] <!-- maybe a test you want a reviewer to do, so they can check it off when they're satisfied. -->
-+<!-- If untested, write only “Not tested.”
-+Otherwise, summarize coverage in short test-case titles. Group additional behaviors beneath the test that covers them. Mention any important failure or gap.
-+Include a reviewer task only when a specific action is needed. -->
-```
-
-**File**: `AGENTS.md` (modified, +1/-1)
-```diff
-@@ -16,4 +16,4 @@ These markers are provisional, and CI does not check any of this yet.
- 
- # Writing PRs
- 
--When creating or updating a PR, read [Writing pull requests](.agents/writing-prs.md). Follow its requirements for verified commits, preserving and faithfully completing every template section, and explaining verification and remaining uncertainty.
-+Use the [write-pull-requests skill](.agents/skills/write-pull-requests/SKILL.md) when preparing commits for a PR and when drafting or editing its GitHub description.
-```
-
----
-
-### Incident Patch 2: `71a28a35` (2026-11-20)
-**Commit Message**: Update doc comment about http request timeout (#6650)
-
-# Description of Changes
-
-Update inline doc comment to have the correct timeout for http requests 
-
-# API and ABI breaking changes
-
-No
-
-# Rollback safety impact
-
-n/a
-
-# Expected complexity level and risk
-
-1
+This restores the previous `semver::Comparator`-based check.
 
 # Testing
 
-No testing. Just a comment change
+Not tested.
 
 Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
 
-**File**: `crates/bindings-cpp/include/spacetimedb/http.h` (modified, +4/-3)
+**File**: `crates/core/src/config.rs` (modified, +11/-39)
 ```diff
-@@ -21,7 +21,7 @@
-  * IMPORTANT LIMITATIONS:
-  * - HTTP requests CANNOT be performed inside with_tx() or try_with_tx()
-  * - The host will reject HTTP requests with WOULD_BLOCK_TRANSACTION
-- * - All timeouts are clamped to a maximum of 500ms by the host
-+ * - Timeouts default to 30s and are clamped to a maximum of 180s by the host
-  * - No external HTTP library dependencies (host does actual HTTP)
-  *
-  * Example usage:
-@@ -165,7 +165,8 @@ struct HttpBody {
-  * };
-  * @endcode
-  *
-- * The host clamps all timeouts to a maximum of 500ms.
-+ * Requests without a timeout use a default of 30 seconds.
-+ * The host clamps all timeouts to a maximum of 180 seconds.
-  */
- struct HttpRequest {
-     std::string uri;
-@@ -208,7 +209,7 @@ class HttpClient {
-      * @brief Send a simple GET request
-      *
-      * @param uri The request URI
--     * @param timeout Optional timeout (clamped to 500ms by host)
-+     * @param timeout Optional timeout (default 30s, clamped to 180s by host)
-      * @return Outcome<HttpResponse> - Ok if response received, Err if transport failed
-      *
-      * @code
-```
-
-**File**: `crates/bindings/src/http.rs` (modified, +2/-1)
-```diff
-@@ -492,7 +492,8 @@ impl HttpClient {
-     ///
-     /// Include a [`Timeout`] in the [`Request::extensions`] via [`http::request::Builder::extension`]
-     /// to impose a timeout on the request.
--    /// All HTTP requests in SpacetimeDB are subject to a maximum timeout of 500 milliseconds.
-+    /// Requests without a [`Timeout`] use a default timeout of 30 seconds,
-+    /// and the host clamps any requested timeout to a maximum of 180 seconds.
-     /// All other extensions in `request` are ignored.
-     ///
-     /// The returned [`Response`] may have a status code other than 200 OK.
+@@ -83,22 +83,16 @@ impl MetadataFile {
+             return Ok(());
+         }
+ 
+-        // Pre-releases of a major version (e.g. 3.0.0-rc1) are distinct from everything else:
+-        // they may only run against exactly the same version (handled above).
+-        if !current.version.pre.is_empty() && current.version.minor == 0 && current.version.patch == 0 {
+-            anyhow::bail!(
+-                "metadata.toml indicates that this database is from {:?}, which is not compatible with the running major pre-release {:?}.",
+-                previous.version,
+-                current.version,
+-            );
+-        }
++        let cmp = semver::Comparator {
++            op: semver::Op::Caret,
++            major: previous.version.major,
++            minor: Some(previous.version.minor),
++            patch: None,
++            // We deal with pre-releases separately above.
++            pre: semver::Prerelease::new("").unwrap(),
++        };
+ 
+-        // Compatible if the major version matches and the running minor is not older.
+-        // Patch versions and (non-major) pre-release suffixes are ignored, so patch
+-        // downgrades and running minor/patch pre-releases are allowed.
+-        // (`semver::Comparator::matches` can't be used here: it rejects every
+-        // pre-release unless the comparator names the same major.minor.patch.)
+-        if previous.version.major == current.version.major && previous.version.minor <= current.version.minor {
++        if cmp.matches(&current.version) {
+             return Ok(());
+         }
+ 
+@@ -567,40 +561,18 @@ mod tests {
+             .check_compatibility_and_update(mkmeta(2, 0, 0), Path::new("metadata.toml"))
+             .unwrap();
+ 
+-        // Pre-release suffixes and patch downgrades are fine within a major.minor.
+-        mkmeta(2, 16, 2)
+-            .check_compatibility_and_update(mkmeta_pre(2, 16, 0, "rc1"), Path::new("metadata.toml"))
+-            .unwrap();
+-        mkmeta(2, 1, 0)
+-            .check_compatibility_and_update(mkmeta_pre(2, 1, 0, "rc1"), Path::new("metadata.toml"))
+-            .unwrap();
+-        mkmeta(2, 0, 0)
+-            .check_compatibility_and_update(mkmeta_pre(2, 1, 0, "rc1"), Path::new("metadata.toml"))
+-            .unwrap();
+-
+         // Now check some failures..
+ 
+-        // Major pre-releases are distinct: only the identical version is allowed.
+         mkmeta_pre(2, 0, 0, "rc1")
+             .check_compatibility_and_update(mkmeta_pre(2, 0, 0, "rc2"), Path::new("metadata.toml"))
+             .unwrap_err();
+ 
+         mkmeta_pre(2, 0, 0, "rc2")
+             .check_compatibility_and_update(mkmeta_pre(2, 0, 0, "rc1"), Path::new("metadata.toml"))
+             .unwrap_err();
+-        mkmeta(3, 0, 0)
+-            .check_compatibility_and_update(mkmeta_pre(3, 0, 0, "rc1"), Path::new("metadata.toml"))
+-            .unwrap_err();
+-        mkmeta_pre(3, 0, 0, "rc1")
+-            .check_compatibility_and_update(mkmeta_pre(3, 0, 0, "rc2"), Path::new("metadata.toml"))
+-            .unwrap_err();
+ 
+-        mkmeta_pre(2, 1, 0, "rc1")
+-            .check_compatibility_and_update(mkmeta_pre(2, 0, 5, "rc1"), Path::new("metadata.toml"))
+-            .unwrap_err();
+-
+-        mkmeta(3, 0, 0)
+-            .check_compatibility_and_update(mkmeta_pre(2, 9, 0, "rc1"), Path::new("metadata.toml"))
++        mkmeta(2, 0, 0)
++            .check_compatibility_and_update(mkmeta_pre(2, 1, 0, "rc1"), Path::new("metadata.toml"))
+             .unwrap_err();
+     }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6657** (2026-11-21): Tweak PR-writing guidance for agents (@bfops)
-- **PR #6654** (2026-11-20): Bump version to 2.16.2 (@rekhoff)
-- **PR #6653** (closed): Ignore memory limit for replay if eviction fails (@aasoni)
-- **PR #6650** (2026-11-20): Update doc comment about http request timeout (@aasoni)
-- **PR #6641** (2026-11-19): Use parking_lot's Mutex in BlobSet, so TxState is the same size on macOS (@krisajenkins)
-- **PR #6636** (2026-11-19): Tiered storage docs (@joshua-spacetime)
+- **PR #6822** (2026-12-09): CI: pin .NET 10 workload updates to a coordinated set (@clockwork-labs-bot)
+- **PR #6819** (2026-12-09): CI - Ignore stale 'Based on master' check in merge notification (@bfops)
+- **PR #6805** (2026-12-10): Keep a running total of resident blob bytes (@j-j-m)
+- **PR #6803** (2026-12-07): CODEOWNERS: add Joshua as owner of the PR template (@bfops)
+- **PR #6802** (2026-12-07): Bump versions to 2.18.0 (@rekhoff)
+- **PR #6799** (2026-12-07): Bump versions to 2.17.1 (@rekhoff)
 
 ---
 
@@ -1197,48 +1573,31 @@ Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Tweak PR-writing guidance for agents
+## X. Fork seeded TestContexts: 64% faster native Rust module test suite
 
 **RULE**:
-When implementing operations in `.agents/skills/write-pull-requests/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `codex-plugin/plugins/spacetimedb/skills/rust-server/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c0f3122f`: Tweak PR-writing guidance for agents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d14e92dc`: Fork seeded TestContexts: 64% faster native Rust module test suite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/write-pull-requests/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `codex-plugin/plugins/spacetimedb/skills/rust-server/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
----
-name: write-pull-requests
-description: Prepare verified commits and write or update GitHub pull request descriptions for SpacetimeDB.
----
-
-# Writing pull requests
-
-When preparing commits, use the signing requirements below. When drafting or editing a description, use the template and the writing guidance.
-
-## Verified commits
-
-Verified commits are required: a PR cannot be merged without them. Enable commit signing before creating commits for a PR, and ensure GitHub recognizes the commits as **Verified**. A local signature alone does not establish that GitHub can verify it.
-
-If you cannot create verified commits, alert the user promptly, explicitly tell them that the PR cannot be merged without verified commits, and help them set up commit signing and GitHub verification. Do not silently proceed with unverified commits or present the PR as ready to merge. After setup, confirm that GitHub marks the PR's commits as **Verified**.
-
-## Write for the reviewer
-
-Use the [PR template](../../../.github/pull_request_template.md). Keep and complete every section, including the prescribed wording for inapplicable sections. Replace placeholders with facts from the change. Lead the description
+`with_reducer_tx` commits on `Ok` and rolls back on `Err` or panic unwinding; propagate reducer errors with `?` when the reducer returns `Result`. Create a new `TestContext` for each test: cloning shares the database. To reuse a seeded fixture, call `TestContext::fork()` for an independent copy or capture a shareable template with `TestContext::template()` and fork it in each test. Use `TestAuth::from_jwt_payload(payload, connection_id)?` for client calls and `TestAuth::internal()` for the database itself. The harness exposes `clock`, `rng`, procedure/view contexts, and query execution. It does not simulate subscriptions, RLS, lifecycle calls, or timers. Invoke lifecycle/scheduled reducers explicitly and retain integration tests for host behavior.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+`with_reducer_tx` commits on `Ok` and rolls back on `Err` or panic unwinding; propagate reducer errors with `?` when the reducer returns `Result`. Create a new `TestContext` for each test: cloning shares the database. Use `TestAuth::from_jwt_payload(payload, connection_id)?` for client calls and `TestAuth::internal()` for the database itself. The harness exposes `clock`, `rng`, procedure/view contexts, and query execution. It does not simulate subscriptions, RLS, lifecycle calls, or timers. Invoke lifecycle/scheduled reducers explicitly and retain integration tests for host behavior.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c0f3122f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d14e92dc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

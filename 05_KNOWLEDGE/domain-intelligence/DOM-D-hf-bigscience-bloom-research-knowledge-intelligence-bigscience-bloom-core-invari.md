@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/bigscience/bloom",
   "source_version": "hf-bigscience-bloom",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T19:50:22.293Z",
+  "timestamp": "2026-12-10T12:20:13.758Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-bigscience-bloom",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bigscience/bloom](https://huggingface.co/bigscience/bloom) (Revision: `hf-bigscie`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T19:50:22.293Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T12:20:13.758Z`  
 > **Learning ID**: `learn-huggingface-bigscience-bloom`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/bigscience/bloom](https://huggingface.co/bigscience/bloom))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T19:50:21.291Z  
+> **Harvest Timestamp**: 2026-12-10T12:20:12.453Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 6252 downloads | 5025 likes
+- **Stars / Engagement**: 6232 downloads | 5025 likes
 
 ---
 

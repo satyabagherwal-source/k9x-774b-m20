@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T12:09:26.684Z",
-  "total_verified_learnings": 9278,
+  "last_updated": "2026-12-10T12:20:35.705Z",
+  "total_verified_learnings": 9279,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33591,
+  "total_items": 33601,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212394,8 +212394,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "bbf80a4d",
-      "content_hash": "e71c749a684aa6b91e3f48123b09e4e3bb244fa87daca88a3bbf5d093a8a88fd",
+      "source_version": "f072da80",
+      "content_hash": "4aa16ac152f48ff6486074b7573440b5d9bcd9f8078fca40e1a75443dd9d7117",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212503,6 +212503,11 @@
           "number": 13174,
           "title": "record workflow phase metrics only after the update is persisted",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13350,
+          "title": "!: update Java SDK to client-java 28.0.0 and Java 11",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212510,7 +212515,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T14:46:28.218Z",
+      "verified_at": "2026-12-10T12:20:22.900Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212564,10 +212569,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "bbf80a4d",
-      "content_hash": "5ad312006332755620a17f6c757eb8d1877c109ad9281bfb2481dceae9bd8590",
+      "source_version": "f072da80",
+      "content_hash": "5061a6dbdec843db696c0f587c6d879cf5a66a261bd8d1cc74b4f20f94d98713",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:46:29.826Z"
+      "persisted_at": "2026-12-10T12:20:24.163Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -213138,8 +213143,8 @@
       "slug": "clockworklabs-spacetimedb",
       "platform": "github",
       "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-      "source_version": "ee46ac0a",
-      "content_hash": "27c23a07be908f19086756c963ad440d11a7947658fe72317302c56c3865d120",
+      "source_version": "46478461",
+      "content_hash": "0d4d2aaccf5186793e0b6c7a002b19e8238b398be5de8c7bcde7c005df3e141d",
       "dossier_path": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "promoted_rules": [
@@ -213237,6 +213242,11 @@
           "number": 13151,
           "title": "Flush subscription output before the CLI exits",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13351,
+          "title": "Fork seeded TestContexts: 64% faster native Rust module test suite",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213244,7 +213254,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:38:35.305Z",
+      "verified_at": "2026-12-10T12:20:28.569Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213298,10 +213308,10 @@
       "relative_path": "08_VERIFICATION/clockworklabs-spacetimedb-verification-protocol-empirical-defect-shield-for-cloc.md",
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs/SpacetimeDB",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "ee46ac0a",
-      "content_hash": "4c1deadcad62af113396cadd0533a5c48f20c4fb50c0fb721515253f57daf149",
+      "source_version": "46478461",
+      "content_hash": "520fad9f403fb4530fe42c719c937e7ddb939ca3eb8cc0ebfe8294824f54a7d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:38:36.457Z"
+      "persisted_at": "2026-12-10T12:20:29.798Z"
     },
     "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness": {
       "item_id": "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness",
@@ -227405,7 +227415,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/bigscience/bloom",
       "source_version": "hf-bigscience-bloom",
-      "content_hash": "55385af0878327105bd7c63d48edbac8312364b9a35caba9dfc8cef0ec4b4255",
+      "content_hash": "14f7277cfcc70a92c20ce62c4a7b4e061cb690cd67d57afb6209d625e5f755d3",
       "dossier_path": "07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md",
       "promoted_rules": [],
@@ -227414,7 +227424,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T19:50:21.740Z",
+      "verified_at": "2026-12-10T12:20:13.091Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227431,9 +227441,9 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "repository": "bigscience/bloom",
       "source_version": "hf-bigscience-bloom",
-      "content_hash": "6f4e8bcf2dba09dfaafb014761be78ba0fa5e0e6391b9532b385264a668cf87c",
+      "content_hash": "01fbbc7fd4b646688d43c69e97dbc2788b5d2e57fe45fe241dc3321506b467d9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T19:50:22.294Z"
+      "persisted_at": "2026-12-10T12:20:13.758Z"
     },
     "learn-github-moby-buildkit": {
       "learning_id": "learn-github-moby-buildkit",
@@ -227990,9 +228000,9 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "repository": "hf-bigscience-bloom-learnings",
       "source_version": "HEAD",
-      "content_hash": "95d14b6e3788bd766e895f00c3396c23579c17223b6b648cfa9d3042e0594ec8",
+      "content_hash": "c350b2dcaf015580e8e2815275f049cc625f120c28e95146352f2725e541fae1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T19:50:41.419Z"
+      "persisted_at": "2026-12-10T12:20:34.408Z"
     },
     "candidate_directive-session-allow-large-filesync-pattern-lists": {
       "item_id": "candidate_directive-session-allow-large-filesync-pattern-lists",
@@ -272360,8 +272370,8 @@
       "slug": "rtk-ai-rtk",
       "platform": "github",
       "source_url": "https://github.com/rtk-ai/rtk",
-      "source_version": "15bbde24",
-      "content_hash": "816e8db5a4ca2acaa29e36888cb455943d1f9b33ca468d1a7f0c914cb20b3c8f",
+      "source_version": "0b2392da",
+      "content_hash": "3681aaabf2a72c795f48d9ffbb5bfe459bba9b7725018d85642d487f1e77daaa",
       "dossier_path": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "promoted_rules": [
@@ -272448,7 +272458,7 @@
         {
           "number": 12791,
           "title": "Empirical Invariant Guard in pipeline_cmd.rs",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272456,7 +272466,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T15:49:31.624Z",
+      "verified_at": "2026-12-10T12:20:14.598Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272510,10 +272520,10 @@
       "relative_path": "08_VERIFICATION/rtk-ai-rtk-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk.md",
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai/rtk",
       "repository": "rtk-ai/rtk",
-      "source_version": "15bbde24",
-      "content_hash": "a8bf824dde8c2d653d36d2845477a34a76456934cc43463259bc2556011731f5",
+      "source_version": "0b2392da",
+      "content_hash": "04cd2488d7c0d9c1ad8f35a7f405d82bf58c354d41104476edc37ae213e492e2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:49:32.807Z"
+      "persisted_at": "2026-12-10T12:20:15.891Z"
     },
     "rule-8761": {
       "learning_id": "rule-8761",
@@ -272561,9 +272571,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai-rtk-learnings",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "be93e43ed8128a5bae5ad54125c49f0988304ce73014dedda27a242c48b3246e",
+      "content_hash": "c1b39c93cc8f33f1b23e71b902c780a438b31b65635db6a6667572c1b857a78c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:49:43.244Z"
+      "persisted_at": "2026-12-10T12:20:33.801Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -314639,10 +314649,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rtk-ai-rtk-technical-construction-intelligence-rtk-ai-rtk-core-invariants.md",
       "title": "Technical Construction Intelligence: rtk-ai/rtk Core Invariants",
       "repository": "rtk-ai/rtk",
-      "source_version": "5f81080f",
-      "content_hash": "23cdcb3ae6e308e81eaf0272a69e6da22ec862f951ede9c3d85880fe6a43d1e0",
+      "source_version": "0b2392da",
+      "content_hash": "be42b3ee92cb21c20542f6951174ef9bf7f279ec3e83d90d47d216a0d3593995",
       "domain_letter": "H",
-      "persisted_at": "2026-11-19T20:33:57.341Z"
+      "persisted_at": "2026-12-10T12:20:15.626Z"
     },
     "domain_intelligence-technical-construction-intelligence-rtk-ai-rtk-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-rtk-ai-rtk-learnings-core-invariants",
@@ -314652,9 +314662,9 @@
       "title": "Technical Construction Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "da816d202aeb0eac83153df2434563373a274d75e4f4ccca9413276a00efd164",
+      "content_hash": "c440575d7ad6de10c3ca02f05e80b9ff01b981156577e9647bdfe3febcb0e2c4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-19T20:34:29.970Z"
+      "persisted_at": "2026-12-10T12:20:33.543Z"
     },
     "candidate_directive-duckdb-run-duckdb-s-tasks-on-8-mib-threads-so-a-deep-attach-cannot-overflow": {
       "item_id": "candidate_directive-duckdb-run-duckdb-s-tasks-on-8-mib-threads-so-a-deep-attach-cannot-overflow",
@@ -333304,10 +333314,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-clockworklabs-spacetimedb-quality-verification-intelligence-clockworklabs-spacet.md",
       "title": "Quality & Verification Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "c0f3122f",
-      "content_hash": "bdc621a1a595049a246c79e464225a052cf49febfad587e3137ea9ee342c215d",
+      "source_version": "46478461",
+      "content_hash": "9f147ea67d6dbc94e5ec561768a2cfdc8dd31e80a7ebe68cba814b9a8a836142",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T23:06:14.814Z"
+      "persisted_at": "2026-12-10T12:20:29.534Z"
     },
     "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-learnings-core-invar": {
       "item_id": "domain_intelligence-quality-verification-intelligence-clockworklabs-spacetimedb-learnings-core-invar",
@@ -342780,10 +342790,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "bbf80a4d",
-      "content_hash": "078262284f4c2e8dd65627a28c9de7596fab5e5e0cfb2d0925a9e6756d828005",
+      "source_version": "f072da80",
+      "content_hash": "ef4f81f3b6dfa5555cc4e647f5e784c649782261ad349c9b31ae1c82e9ff9939",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T14:46:29.431Z"
+      "persisted_at": "2026-12-10T12:20:23.900Z"
     },
     "candidate_directive-resource-ignore-unspecified-container-timestamps": {
       "item_id": "candidate_directive-resource-ignore-unspecified-container-timestamps",
@@ -447914,25 +447924,25 @@
       "rule_number": 12791,
       "title": "Empirical Invariant Guard in pipeline_cmd.rs",
       "source_url": "https://github.com/rtk-ai/rtk",
-      "source_version": "15bbde24",
+      "source_version": "0b2392da",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-07T15:49:31.624Z"
+      "verified_at": "2026-12-10T12:20:14.598Z"
     },
     "candidate_directive-empirical-invariant-guard-in-pipeline_cmd-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-pipeline_cmd-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4QT9-empirical-invariant-guard-in-pipeline_cmd-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZBL0-empirical-invariant-guard-in-pipeline_cmd-rs.md",
       "title": "Empirical Invariant Guard in pipeline_cmd.rs",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbb9dc4193528855c06f1cafa91a5337b2cd936fd3f67f5a4d5aa3ac03c5eb92",
+      "content_hash": "9feff7edccd8163335b58b6f04e3fe7105bdf7f82889f0345d5c5c9fd596201a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T15:49:42.718Z"
+      "persisted_at": "2026-12-10T12:20:33.256Z"
     },
     "rule-12792": {
       "learning_id": "rule-12792",
@@ -468307,6 +468317,153 @@
       "content_hash": "f8380b6f2935edbc0f500371de61017e68cac814fdd15732b7cbd3492ac4b3fb",
       "domain_letter": "G",
       "persisted_at": "2026-12-10T12:09:24.100Z"
+    },
+    "learn-github-mohamedrejeb-compose-rich-editor": {
+      "learning_id": "learn-github-mohamedrejeb-compose-rich-editor",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "MohamedRejeb/compose-rich-editor",
+      "repository": "MohamedRejeb/compose-rich-editor",
+      "slug": "mohamedrejeb-compose-rich-editor",
+      "platform": "github",
+      "source_url": "https://github.com/MohamedRejeb/compose-rich-editor",
+      "source_version": "506ec65e",
+      "content_hash": "bb8ed46f818747de0facdcc27b96f4fc5b9d0617c0eb48d4405f78486784f5cf",
+      "dossier_path": "07_PROJECT_LEARNING/mohamedrejeb-compose-rich-editor-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/mohamedrejeb-compose-rich-editor-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13349,
+          "title": "Empirical Invariant Guard in CodeBlockRendering.kt",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-10T12:20:21.081Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13349": {
+      "learning_id": "rule-13349",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13349,
+      "title": "Empirical Invariant Guard in CodeBlockRendering.kt",
+      "source_url": "https://github.com/MohamedRejeb/compose-rich-editor",
+      "source_version": "506ec65e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T12:20:21.081Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-codeblockrendering-kt": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-codeblockrendering-kt",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZD1P-empirical-invariant-guard-in-codeblockrendering-kt.md",
+      "title": "Empirical Invariant Guard in CodeBlockRendering.kt",
+      "repository": "mohamedrejeb-compose-rich-editor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c530a75fa541845660fcea603195a8247f3c1094378f20f56f45b660d794970",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T12:20:35.154Z"
+    },
+    "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mohamedrejeb-compose-rich-editor-architecture-intelligence-mohamedrejeb-compose-.md",
+      "title": "Architecture Intelligence: MohamedRejeb/compose-rich-editor Core Invariants",
+      "repository": "MohamedRejeb/compose-rich-editor",
+      "source_version": "506ec65e",
+      "content_hash": "a48634d7fcecc5edc6743b10105239001b76b7bcc02cdb444dca2ca21269ad16",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T12:20:22.056Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mohamedrejeb-compose-rich-edit": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mohamedrejeb-compose-rich-edit",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mohamedrejeb-compose-rich-editor-learnings-verification-protocol-empirical-defec.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mohamedrejeb-compose-rich-editor-learnings",
+      "repository": "mohamedrejeb-compose-rich-editor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "680e92c256b7cce63fd068627bea60c772a19d6ab960ba03f3bcfe40140ba2f5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T12:20:35.705Z"
+    },
+    "rule-13350": {
+      "learning_id": "rule-13350",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13350,
+      "title": "!: update Java SDK to client-java 28.0.0 and Java 11",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "f072da80",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T12:20:22.900Z"
+    },
+    "candidate_directive-update-java-sdk-to-client-java-28-0-0-and-java-11": {
+      "item_id": "candidate_directive-update-java-sdk-to-client-java-28-0-0-and-java-11",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z44K-update-java-sdk-to-client-java-28-0-0-and-java-11.md",
+      "title": "!: update Java SDK to client-java 28.0.0 and Java 11",
+      "repository": "argoproj/argo-workflows",
+      "source_version": "f072da80",
+      "content_hash": "8abb124a33717fecde95fdc4976644526352169ca3d664f5f81341d52efb88c0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T12:20:23.592Z"
+    },
+    "rule-13351": {
+      "learning_id": "rule-13351",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13351,
+      "title": "Fork seeded TestContexts: 64% faster native Rust module test suite",
+      "source_url": "https://github.com/clockworklabs/SpacetimeDB",
+      "source_version": "46478461",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T12:20:28.569Z"
+    },
+    "candidate_directive-fork-seeded-testcontexts-64-faster-native-rust-module-test-suite": {
+      "item_id": "candidate_directive-fork-seeded-testcontexts-64-faster-native-rust-module-test-suite",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z8HR-fork-seeded-testcontexts-64-faster-native-rust-module-test-suite.md",
+      "title": "Fork seeded TestContexts: 64% faster native Rust module test suite",
+      "repository": "clockworklabs/SpacetimeDB",
+      "source_version": "46478461",
+      "content_hash": "2cf3ae6770cb8035e8c18edd5a6480e9f456a0b427eabbe5615ae656cf5ae7f5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T12:20:29.248Z"
+    },
+    "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invari": {
+      "item_id": "domain_intelligence-architecture-intelligence-mohamedrejeb-compose-rich-editor-learnings-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mohamedrejeb-compose-rich-editor-learnings-architecture-intelligence-mohamedreje.md",
+      "title": "Architecture Intelligence: mohamedrejeb-compose-rich-editor-learnings Core Invariants",
+      "repository": "mohamedrejeb-compose-rich-editor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "44fdff9517cdfcfcc2d2303c1daf9bc8c9f6df67fa98eff9bf7b6140492b26d4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T12:20:35.427Z"
     }
   },
   "ai-builder-brain": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T12:09:26.931Z",
+  "last_updated": "2026-12-10T12:20:35.940Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T03:55:57.701Z",
@@ -208,7 +208,7 @@
       "staged_for_review": 1
     },
     "rtk-ai-rtk-learnings.md": {
-      "processed_at": "2026-12-07T15:49:42.325Z",
+      "processed_at": "2026-12-10T12:20:32.800Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -573,7 +573,7 @@
       "staged_for_review": 1
     },
     "mohamedrejeb-compose-rich-editor-learnings.md": {
-      "processed_at": "2026-11-11T20:23:41.003Z",
+      "processed_at": "2026-12-10T12:20:34.718Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2363,7 +2363,7 @@
       "staged_for_review": 1
     },
     "hf-bigscience-bloom-learnings.md": {
-      "processed_at": "2026-12-05T19:50:41.122Z",
+      "processed_at": "2026-12-10T12:20:34.053Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4698,7 +4698,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9573,
+  "total_dossiers_evaluated": 9576,
   "total_canonical_promoted": 865,
-  "total_staged_for_review": 7139
+  "total_staged_for_review": 7141
 }

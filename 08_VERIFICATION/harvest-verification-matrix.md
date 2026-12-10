@@ -17847,3 +17847,8 @@
 | `CYCLE-20261210-K2FS` | `2026-12-10T12:08:41.560Z` | `SimonSchubert/LinuxCommandLibrary` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13347` | Yes (`68abf89d...`) |
 | `CYCLE-20261210-KA44` | `2026-12-10T12:08:51.508Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13348` | Yes (`2f8dff84...`) |
 | `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T12:09:23.264Z` | `indexable-inc-blaze` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3CD84C07` [Domain H] | Yes (`d85aae15...`) |
+| `CYCLE-20261210-YWAE` | `2026-12-10T12:20:13.430Z` | `bigscience/bloom` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md` | Yes (`14f7277c...`) |
+| `CYCLE-20261210-YXH5` | `2026-12-10T12:20:14.969Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12791` | Yes (`3681aaab...`) |
+| `CYCLE-20261210-Z2GE` | `2026-12-10T12:20:21.422Z` | `MohamedRejeb/compose-rich-editor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13349` | Yes (`bb8ed46f...`) |
+| `CYCLE-20261210-Z3VD` | `2026-12-10T12:20:23.257Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13350` | Yes (`4aa16ac1...`) |
+| `CYCLE-20261210-Z889` | `2026-12-10T12:20:28.905Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13351` | Yes (`0d4d2aac...`) |

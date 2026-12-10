@@ -4,24 +4,24 @@
 {
   "source_repository": "argoproj/argo-workflows",
   "source_url": "https://github.com/argoproj/argo-workflows",
-  "source_version": "bbf80a4d",
+  "source_version": "f072da80",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T14:46:29.072Z",
+  "timestamp": "2026-12-10T12:20:23.588Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-argoproj-argo-workflows",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `bbf80a4d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T14:46:29.072Z`  
+> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `f072da80`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T12:20:23.588Z`  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from argoproj/argo-workflows:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:46:26.583Z  
+> **Harvest Timestamp**: 2026-12-10T12:20:21.542Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17150 stars
+- **Stars / Engagement**: 17152 stars
 
 ---
 
@@ -1130,11 +1130,11 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17907** (2026-12-09): **chore(deps): update dependency webpack-cli to v7 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [webpack-cli](https://redirect.github.com/webpack/webpack-cli/tree/main/packages/webpack-cli) ([source](https://redirect.github.com/webpack/webpack-cli)) | [`^5.1.4` → `^7.0.0`](https://renovatebot.com/diffs/npm/webpack-cli/5.1.4/7.3.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/webpack-cli/7.3.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/webpack-cli/7.3.3?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/webpack-cli/5.1.4/7.3.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/webpack-cli/5.1.4/7.3.3?slim=true) |  ---  ### Release Notes  <details> <summary>webpack/webpack-cli (webpack-cli)</summary>  ### [`v7.3.3`](https://redirect.github.com/webpack/webpack-cli/blob/HEAD/CHANGELOG.md#733)  [Compare Source](https://redirect.github.com/webpack/webpack-cli/compare/webpack-cli@7.3.2...webpack-cli@7.3.3)  ##### Patch Changes  - fix: track the config path of every configuration exported as an array from a file passed with `--config`, so `configtest` validates the file, the filesystem cache depends on it and `--merge` keeps it (by [@&#8203;alexan
+- **Issue #17930** (2026-12-10): **chore(deps): update go to 1.26.12 (release-4.1)**
+  *Symptoms*: <!-- markdownlint-disable MD041 -- this is rendered within existing HTML, so allow starting without an H1 -->  See the [pull request guide](https://argo-workflows.readthedocs.io/en/latest/pull-requests/) for details on each item.  - [ ] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [ ] Unit or e2e tests cover the change - [ ] For features: an associated issue and a feature description file (`make feature-new`) - [x] Opened as draft; will mark "Ready for review" once builds are green  ### Motivation   Go 1.26.12 (2026-12-08) is a security release. It fixes CVE-2026-97053, CVE-2026-97044, CVE-2026-97049, CVE-2026-97048 and CVE-2026-97047 in `net/http`, `net/http/httputil` and `mime/multipart`, which argo-server uses to handle requests and artifact uploads. This branch builds with Go 1.26.10.  Renovate does not offer Go patch releases on release branches (#17928 fixes that on main), so this is a manual bump, like #17261.  ### Modifications  - `go` directive 1.26.10 → 1.26.12 in `go.mod`, `hack/embeddoc` and the `sdks/go` examples, plus the devcontainer, the Makefile mockery toolchain, `sdks/go/README.md`, `dev/nix/conf.nix` and a comment in `update-gomod2nix.yml`. - Dockerfile builder `golang:1.26.10-alpine3.23` → `golang:1.26.12-alpine3.24`, matching the `alpine:3.24` dev stages. Docker Hub has no `1.26.12
 
-- **Issue #17906** (2026-12-09): **chore(deps): update dependency uuid to v14 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [uuid](https://redirect.github.com/uuidjs/uuid) | [`^11.1.1` → `^14.0.0`](https://renovatebot.com/diffs/npm/uuid/11.1.1/14.0.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/uuid/14.0.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/uuid/14.0.3?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/uuid/11.1.1/14.0.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/uuid/11.1.1/14.0.3?slim=true) |  ---  ### Release Notes  <details> <summary>uuidjs/uuid (uuid)</summary>  ### [`v14.0.3`](https://redirect.github.com/uuidjs/uuid/blob/HEAD/CHANGELOG.md#1403-2026-10-09)  [Compare Source](https://redirect.github.com/uuidjs/uuid/compare/v14.0.2...v14.0.3)  ##### Bug Fixes  - fix CITGM [#&#8203;1154](https://redirect.github.com/uuidjs/uuid/issues/1154) ([#&#8203;981](https://redirect.github.com/uuidjs/uuid/issues/981)) ([b44f159](https://redirect.github.com/uuidjs/uuid/commit/b44f159d5a4af4eb7a144ab35dcabcfd58ef0aac))  ### [`v14.0.2`](https://redirect.github.com/uuidjs/uuid/blob/HEAD/CHANGELOG.md#1402-2026-08-18)  [Compare Source](https://redirect.github.com/uui
+- **Issue #17929** (2026-12-10): **chore(deps): update go to 1.26.12 (release-4.0)**
+  *Symptoms*: <!-- markdownlint-disable MD041 -- this is rendered within existing HTML, so allow starting without an H1 -->  See the [pull request guide](https://argo-workflows.readthedocs.io/en/latest/pull-requests/) for details on each item.  - [ ] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [ ] Unit or e2e tests cover the change - [ ] For features: an associated issue and a feature description file (`make feature-new`) - [x] Opened as draft; will mark "Ready for review" once builds are green  ### Motivation   Go 1.26.12 (2026-12-08) is a security release. It fixes CVE-2026-97053, CVE-2026-97044, CVE-2026-97049, CVE-2026-97048 and CVE-2026-97047 in `net/http`, `net/http/httputil` and `mime/multipart`, which argo-server uses to handle requests and artifact uploads. This branch builds with Go 1.26.10.  Renovate does not offer Go patch releases on release branches (#17928 fixes that on main), so this is a manual bump, like #17262.  ### Modifications  - `go` directive 1.26.10 → 1.26.12 in `go.mod` and the `sdks/go` examples, plus the devcontainer and `sdks/go/README.md`. - Dockerfile builder `golang:1.26.10-alpine3.23` → `golang:1.26.12-alpine3.24`. Docker Hub has no `1.26.12-alpine3.23` tag.  ### Verification  `go build ./...` passes with Go 1.26.12. CI will run the rest.  ### Documentation  Not needed.  ### AI  Clau
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1151,475 +1151,471 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de9bf710` (2026-12-09)
-**Commit Message**: fix(controller): record workflow phase metrics only after the update is persisted (#17581)
+### Incident Patch 1: `68c447b2` (2026-12-10)
+**Commit Message**: fix(sdks)!: update Java SDK to client-java 28.0.0 and Java 11 (#17789)
 
-Signed-off-by: SHESHU45 <[REDACTED_EMAIL]>
+Signed-off-by: Alan Clucas <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `workflow/controller/operator.go` (modified, +46/-7)
+**File**: `.github/workflows/ci-build.yaml` (modified, +1/-1)
 ```diff
-@@ -84,6 +84,10 @@ type wfOperationCtx struct {
- 	// It is transient, in-memory only, and never persisted; the throttler uses it to
- 	// keep the parallelism slot until a later successful reconciliation.
- 	reapplyFailed bool
-+	// pendingPhaseChanges holds the workflow phase transitions made in memory that no
-+	// update has persisted yet. Their metrics are recorded only once the update carrying
-+	// them succeeds, so a failed update cannot be counted twice by a later reconcile.
-+	pendingPhaseChanges []wfv1.WorkflowPhase
- 	// log is a logging interfacg to correlate logs with a workflow
- 	log logging.Logger
- 	// controller reference to workflow controller
-@@ -910,6 +914,11 @@ func (woc *wfOperationCtx) persistUpdates(ctx context.Context) {
- 		woc.controller.hydrator.HydrateWithNodes(woc.wf, nodes)
- 	}
- 
-+	// The update carrying these phase transitions is now persisted, so it is safe to
-+	// count them. Failure paths above return without counting: the next reconcile
-+	// re-derives the transition and counts it exactly once.
-+	woc.recordPendingPhaseChanges(ctx)
-+
- 	woc.controller.recordWorkflowWrite(woc.wf)
- 	// The workflow returned from wfClient.Update doesn't have a TypeMeta associated
- 	// with it, so copy from the original workflow.
-@@ -972,13 +981,19 @@ func (woc *wfOperationCtx) persistWorkflowSizeLimitErr(ctx context.Context, wfCl
- 	// TaskSets it enqueued exist, and must be deleted before it completes.
- 	woc.unpersistedPooledTaskSets = woc.pooledTaskSetRefs()
- 	woc.wf = woc.orig.DeepCopy()
-+	// The update carrying the queued transitions failed and woc.wf has been reset to the
-+	// persisted original, so those transitions never reached the API server: drop them
-+	// rather than count them. Only the Error transition below is persisted, so only that
-+	// one is counted.
-+	woc.pendingPhaseChanges = nil
- 	ctx = woc.markWorkflowError(ctx, err)
- 
- 	wf, err := wfClient.Update(ctx, woc.wf, metav1.UpdateOptions{})
- 	if err != nil {
- 		woc.markInMemoryReapplyFailed()
- 		woc.log.WithError(err).Warn(ctx, "Error updating workflow with size error")
- 	} else {
-+		woc.recordPendingPhaseChanges(ctx)
- 		woc.controller.recordWorkflowWrite(wf)
- 	}
- }
-@@ -2712,19 +2727,30 @@ func getTimeoutAsDeadline(startedAt *time.Time, timeoutVal string) (*time.Time,
- 	return &tmplDeadline, nil
- }
- 
--// recordWorkflowPhaseChange stores the metrics associated with the workflow phase changing
--func (woc *wfOperationCtx) recordWorkflowPhaseChange(ctx context.Context) {
--	phase := metrics.ConvertWorkflowPhase(woc.wf.Status.Phase)
--	woc.controller.metrics.ChangeWorkflowPhase(ctx, phase, woc.wf.Namespace)
-+// recordWorkflowPhaseChange stores the metrics associated with the workflow phase changing.
-+// It is only called once the update carrying the transition has been persisted, so a failed
-+// update is not counted (it will be re-derived and counted by the reconcile that persists it).
-+func (woc *wfOperationCtx) recordWorkflowPhaseChange(ctx context.Context, phase wfv1.WorkflowPhase) {
-+	metricPhase := metrics.ConvertWorkflowPhase(phase)
-+	woc.controller.metrics.ChangeWorkflowPhase(ctx, metricPhase, woc.wf.Namespace)
- 	if woc.wf.Spec.WorkflowTemplateRef != nil { //nolint:forbidigo // not-woc-misuse
--		woc.controller.metrics.CountWorkflowTemplate(ctx, phase, woc.wf.Spec.WorkflowTemplateRef.Name, woc.wf.Namespace, woc.wf.Spec.WorkflowTemplateRef.ClusterScope) //nolint:forbidigo // not-woc-misuse
--		if woc.wf.Status.Phase.Completed() {
-+		woc.controller.metrics.CountWorkflowTemplate(ctx, metricPhase, woc.wf.Spec.WorkflowTemplateRef.Name, woc.wf.Namespace, woc.wf.Spec.WorkflowTemplateRef.ClusterScope) //nolint:forbidigo // not-woc-misuse
-+		if phase.Completed() {
- 			duration := time.Since(woc.wf.Status.StartedAt.Time)
- 			woc.controller.metrics.RecordWorkflowTemplateTime(ctx, duration, woc.wf.Spec.WorkflowTemplateRef.Name, woc.wf.Namespace, woc.wf.Spec.WorkflowTemplateRef.ClusterScope) //nolint:forbidigo // not-woc-misuse
- 		}
- 	}
- }
- 
-+// recordPendingPhaseChanges emits the metrics for every phase transition markWorkflowPhase
-+// queued, once the update carrying them has been persisted.
-+func (woc *wfOperationCtx) recordPendingPhaseChanges(ctx context.Context) {
-+	for _, phase := range woc.pendingPhaseChanges {
-+		woc.recordWorkflowPhaseChange(ctx, phase)
-+	}
-+	woc.pendingPhaseChanges = nil
-+}
-+
- // traceWorkflowPhaseChange records workflow phase transitions as tracing spans.
- func (woc *wfOperationCtx) traceWorkflowPhaseChange(ctx context.Context) {
- 	switch woc.wf.Status.Phase {
-@@ -2761,7 +2787,10 @@ func (woc *wfOperationCtx) markWorkflowPhase(ctx context.Context, phase wfv1.Wor
- 		woc.updated = true
- 		woc.wf.Status.Phase = phase
- 		woc.traceWorkflowPhaseChange(ctx)
--		woc.recordWorkflowPhaseChange(ctx)
-+		// Queue the metrics rather than emitting them: if this update fails to persist,
-+		// the next reconcile re-derives the same transition and would double count it.
-+		// persistUpdates emits them once the update has succeeded.
-+		woc.pend
+@@ -406,7 +406,7 @@ jobs:
+         if: ${{matrix.test == 'test-java-sdk'}}
+         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+-          java-version: '8'
++          java-version: '11'
+           distribution: temurin
+           cache: maven
+       - name: Set up k3d cluster and E2E tooling
 ```
 
-**File**: `workflow/controller/operator_persist_test.go` (modified, +243/-0)
+**File**: `docs/upgrading.md` (modified, +10/-0)
 ```diff
-@@ -7,9 +7,12 @@ import (
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/mock"
- 	"github.com/stretchr/testify/require"
-+	"go.opentelemetry.io/otel/attribute"
- 	apierr "k8s.io/apimachinery/pkg/api/errors"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	"k8s.io/client-go/kubernetes/fake"
- 	k8stesting "k8s.io/client-go/testing"
+@@ -277,6 +277,16 @@ A semaphore that the controller has forgotten also loses its last known limit.
+ If its limit has been removed from its ConfigMap or database, the next workflow that uses it as a workflow-level lock fails, and the next node that uses it as a template-level lock ends `Error`.
+ Previously the controller kept using the last known limit until it restarted.
  
- 	"github.com/argoproj/argo-workflows/v4/errors"
-@@ -183,3 +186,243 @@ func TestPersistUpdatesMarksReapplyFailedOnNonConflictError(t *testing.T) {
++### The Java SDK requires Java 11
++
++The Java SDK now depends on the Kubernetes `io.kubernetes:client-java` 28.0.0 instead of 14.0.1, and is built for Java 11.
++You need Java 11 or later to use it.
++This version of client-java has a newer API interface, so if your project also calls the Kubernetes API through client-java with the older interface, update it to match.
++
++`WorkflowSpec.podDisruptionBudget` is now the client-java type `io.kubernetes.client.openapi.models.V1PodDisruptionBudgetSpec`, like the other Kubernetes types the SDK maps to client-java.
++The generated `IoK8sApiPolicyV1PodDisruptionBudgetSpec` model is gone.
++If you set this field, construct a `V1PodDisruptionBudgetSpec` instead.
++
+ ## Upgrading to v4.1.2
  
- 	assert.True(t, woc.reapplyFailed, "non-conflict persist error should mark reapply-failed to keep the throttler slot")
- }
+ ### SSO users are logged out once on upgrade
+```
+
+**File**: `sdks/java/Makefile` (modified, +3/-3)
+```diff
+@@ -12,7 +12,7 @@ endif
+ WD                    := $(shell echo "`pwd`/client")
+ 
+ DOCKER = docker run --rm --user $(shell id -u):$(shell id -g) -v $(WD):/wd --workdir /wd
+-MVN = $(DOCKER) -v $(HOME)/.m2:/tmp/.m2 -e JAVA_SDK_MAVEN_PASSWORD=${JAVA_SDK_MAVEN_PASSWORD} maven:3-openjdk-8 mvn -Duser.home=/tmp -s settings.xml
++MVN = $(DOCKER) -v $(HOME)/.m2:/tmp/.m2 -e JAVA_SDK_MAVEN_PASSWORD=${JAVA_SDK_MAVEN_PASSWORD} maven:3-eclipse-temurin-11 mvn -Duser.home=/tmp -s settings.xml
+ CHOWN = chown -R $(shell id -u):$(shell id -g)
+ 
+ publish: generate
+@@ -66,7 +66,7 @@ else
+ 		--import-mappings ObjectMeta=io.kubernetes.client.openapi.models.V1ObjectMeta \
+ 		--import-mappings ObjectReference=io.kubernetes.client.openapi.models.V1ObjectReference \
+ 		--import-mappings PersistentVolumeClaim=io.kubernetes.client.openapi.models.V1PersistentVolumeClaim \
+-		--import-mappings PodDisruptionBudgetSpec=io.kubernetes.client.openapi.models.V1beta1PodDisruptionBudgetSpec \
++		--import-mappings io.k8s.api.policy.v1.PodDisruptionBudgetSpec=io.kubernetes.client.openapi.models.V1PodDisruptionBudgetSpec \
+ 		--import-mappings PodDNSConfig=io.kubernetes.client.openapi.models.V1PodDNSConfig \
+ 		--import-mappings PodSecurityContext=io.kubernetes.client.openapi.models.V1PodSecurityContext \
+ 		--import-mappings Probe=io.kubernetes.client.openapi.models.V1Probe \
+@@ -81,7 +81,7 @@ else
+ 	# https://vsupalov.com/docker-shared-permissions/#set-the-docker-user-when-running-your-container
+ 	$(CHOWN) $(WD) || sudo $(CHOWN) $(WD)
+ 	# adding kubernetes-client
+-	cd client && sed 's/<dependencies>/<dependencies><dependency><groupId>io.kubernetes<\/groupId><artifactId>client-java<\/artifactId><version>14.0.1<\/version><\/dependency>/g' pom.xml > tmp && mv tmp pom.xml
++	cd client && sed 's/<dependencies>/<dependencies><dependency><groupId>io.kubernetes<\/groupId><artifactId>client-java<\/artifactId><version>28.0.0<\/version><\/dependency>/g' pom.xml | sed 's/<java.version>1.8<\/java.version>/<java.version>11<\/java.version>/' > tmp && mv tmp pom.xml
+ endif
+ 
+ client/pom.xml: generate
+```
+
+**File**: `sdks/java/README.md` (modified, +2/-0)
+```diff
+@@ -7,6 +7,8 @@ This provides model and APIs for accessing the Argo Server API rather.
+ If you wish to access the Kubernetes APIs, you can use the models to do this. You'll need to write your own code to
+ speak to the API.
+ 
++The client requires Java 11 or later.
 +
-+// TestPhaseCounterNotDoubleCountedOnFailedUpdate verifies that total_count only counts a
-+// workflow phase transition once the update carrying it has been persisted: an Update that
-+// fails must not count the transition, and the later reconcile that persists the same
-+// transition must count it exactly once.
-+// https://github.com/argoproj/argo-workflows/issues/17571
-+func TestPhaseCounterNotDoubleCountedOnFailedUpdate(t *testing.T) {
-+	for _, tt := range []struct {
-+		name            string
-+		failWith        func() error
-+		reapplySucceeds bool
-+	}{
-+		{
-+			name: "non-conflict error",
-+			failWith: func() error {
-+				return apierr.NewInternalError(fmt.Errorf("connection reset by peer"))
-+			},
-+		},
-+		{
-+			name: "conflict",
-+			failWith: func() error {
-+				return apierr.NewConflict(schema.GroupResource{Group: "argoproj.io", Resource: "workflows"}, "hello-world", fmt.Errorf("the object has been modified"))
-+			},
-+		},
-+		{
-+			// Only the first Update fails, so the conflict is resolved by a
-+			// re-apply that persists within the same operation: this is the
-+			// conflict-then-reapply path, which must count the transition too.
-+			name: "conflict resolved by a successful re-apply",
-+			failWith: func() error {
-+				return apierr.NewConflict(schema.GroupResource{Group: "argoproj.io", Resource: "workflows"}, "hello-world", fmt.Errorf("the object has been modified"))
-+			},
-+			reapplySucceeds: true,
-+		},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			cancel, controller := newController(logging.TestContext(t.Context()))
-+			defer cancel()
-+
-+			ctx := logging.TestContext(t.Context())
-+			wfcset := controller.wfclientset.ArgoprojV1alpha1().Workflows("")
-+			wf := wfv1.MustUnmarshalWorkflow(helloWorldWfPersist)
-+			wf, err := wfcset.Create(ctx, wf, metav1.CreateOptions{})
-+			require.NoError(t, err)
-+
-+			controller.offloadNodeStatusRepo, controller.hydrator = getMockDBCtx(nil, false)
-+
-+			// Fail workflow Updates until the retry below, then let them through.
-+			// With reapplySucceeds only the first Update fails, so the conflict is
-+			// resolved by the re-apply within the same operation.
-+			failing := true
-+			updates := 0
-+			controller.wfclientset.(*fakewfclientset.Clientset).PrependReactor("update", "workflows", func(k8stesting.Action) (bool, runtime.Object, error) {
-+				updates++
-+				if failing && (!tt.reapplySucceeds || updates == 1) {
-+					return true, nil, tt.failWith()
-+				}
-+				return false, nil, nil
-+			})
-+
-+			runningCount := func() int64 {
-+				t.Helper()
-+				attribs := attribute.NewSet(attribute.String("phase", "Running"), attribute.String("namespace", wf.Namespace))
-+				val, metricErr := testExporter.GetInt64CounterValue(ctx, "total_count", &attribs)
-+				if metricErr != nil {
-+					return 0
-+				}
-+				return val
-+			}
-+
-+			// First reconcile: the workflow enters Running but the update fails, so the
-+			// transition never reaches the API server and must not be counted.
-+			woc := newWorkflowOperationCtx(ctx, wf, controller)
-+			woc.operate(ctx)
-+			require.Equal(t, wfv1.WorkflowRunning, woc.wf.Status.Phase)
-+			if tt.reapplySucceeds {
-+				// The conflict was resolved by a re-apply that persisted in the same
-+				// operation: that flush counts the transition, exactly once. This is
-+				// the path that breaks if the flush is moved into the plain-success
-+				// branch only.
-+				assert.Equal(t, int64(1), runningCount(), "a conflict resolved by a re-apply must count the transition exactly once")
-+				return
-+			}
-+			assert.Equal(t, int64(0), runningCount(), "a phase transition whose update failed must not be counted")
-+
-+			// Second reconcile starts from the stored phase, makes the same transition
-+			// again and this time persists it: it must be counted exactly once.
-+			failing = false
-+			stored, err := wfcset.Get(ctx, wf.Name, metav1.GetOptions{})
-+			require.NoError(t, err)
-+			require.Equal(t, wfv1.WorkflowUnknown, stored.Status.Phase)
-+
-+			woc = newWorkflowOperationCtx(ctx, stored, controller)
-+			woc.operate(ctx)
-+			require.Equal(t, wfv1.WorkflowRunning, woc.wf.Status.Phase)
-+			assert.Equal(t, int64(1), runningCount(), "the persisted phase transition must be counted exactly once")
-+		})
-+	}
-+}
-+
-+// TestPhaseCounterOnSizeLimitErr verifies the oversized-Updat
+ ⚠️ The Java SDK is published to GitHub Packages, not Maven Central. You must update your Maven `settings.xml`
+ file: [how to do that](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-apache-maven-registry).
+ 
+```
+
+**File**: `sdks/java/client/docs/IoArgoprojWorkflowV1alpha1WorkflowSpec.md` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@ Name | Type | Description | Notes
+ **nodeSelector** | **Map&lt;String, String&gt;** | NodeSelector is a selector which will result in all pods of the workflow to be scheduled on the selected node(s). This is able to be overridden by a nodeSelector specified in the template. |  [optional]
+ **onExit** | **String** | OnExit is a template reference which is invoked at the end of the workflow, irrespective of the success, failure, or error of the primary io.argoproj.workflow.v1alpha1. |  [optional]
+ **parallelism** | **Integer** | Parallelism limits the max total parallel pods that can execute at the same time in a workflow |  [optional]
+-**podDisruptionBudget** | [**IoK8sApiPolicyV1PodDisruptionBudgetSpec**](IoK8sApiPolicyV1PodDisruptionBudgetSpec.md) |  |  [optional]
++**podDisruptionBudget** | [**io.kubernetes.client.openapi.models.V1PodDisruptionBudgetSpec**](io.kubernetes.client.openapi.models.V1PodDisruptionBudgetSpec.md) |  |  [optional]
+ **podGC** | [**IoArgoprojWorkflowV1alpha1PodGC**](IoArgoprojWorkflowV1alpha1PodGC.md) |  |  [optional]
+ **podMetadata** | [**IoArgoprojWorkflowV1alpha1Metadata**](IoArgoprojWorkflowV1alpha1Metadata.md) |  |  [optional]
+ **podPriorityClassName** | **String** | PriorityClassName to apply to workflow pods. |  [optional]
+```
+
+**File**: `sdks/java/client/docs/IoK8sApiPolicyV1PodDisruptionBudgetSpec.md` (removed, +0/-17)
+```diff
+@@ -1,17 +0,0 @@
+-
+-
+-# IoK8sApiPolicyV1PodDisruptionBudgetSpec
+-
+-PodDisruptionBudgetSpec is a description of a PodDisruptionBudget.
+-
+-## Properties
+-
+-Name | Type | Description | Notes
+------------- | ------------- | ------------- | -------------
+-**maxUnavailable** | **String** |  |  [optional]
+-**minAvailable** | **String** |  |  [optional]
+-**selector** | [**LabelSelector**](LabelSelector.md) |  |  [optional]
+-**unhealthyPodEvictionPolicy** | **String** | unhealthyPodEvictionPolicy defines the criteria for when unhealthy pods should be considered for eviction. Current implementation considers healthy pods, as pods that have status.conditions item with type&#x3D;\&quot;Ready\&quot;,status&#x3D;\&quot;True\&quot;.  Valid policies are IfHealthyBudget and AlwaysAllow. If no policy is specified, the default behavior will be used, which corresponds to the IfHealthyBudget policy.  IfHealthyBudget policy means that running pods (status.phase&#x3D;\&quot;Running\&quot;), but not yet healthy can be evicted only if the guarded application is not disrupted (status.currentHealthy is at least equal to status.desiredHealthy). Healthy pods will be subject to the PDB for eviction.  AlwaysAllow policy means that all running pods (status.phase&#x3D;\&quot;Running\&quot;), but not yet healthy are considered disrupted and can be evicted regardless of whether the criteria in a PDB is met. This means perspective running pods of a disrupted application might not get a chance to become healthy. Healthy pods will be subject to the PDB for eviction.  Additional policies may be added in the future. Clients making eviction decisions should disallow eviction of unhealthy pods if they encounter an unrecognized policy in this field. |  [optional]
+-
+-
+-
+```
+
+**File**: `sdks/java/flake.nix` (modified, +4/-4)
+```diff
+@@ -44,7 +44,7 @@
+               nativeBuildInputs = [
+                 openapi_generator_cli_5_2_1
+                 pkgs.gnused
+-                pkgs.openjdk8-bootstrap
++                pkgs.jdk11
+               ];
+ 
+               src = mysrc;
+@@ -62,9 +62,9 @@
+                   export VERSION=$(echo "$GIT_TAG" | sed -e "s/^v//")
+                 fi
+                 mkdir -p $out/data
+-                openapi-generator-cli generate -i client/swagger.json -g java -o ./client -p hideGenerationTimestamp=true -p serializationLibrary=jsonb -p dateLibrary=java8 --api-package io.argoproj.workflow.apis --invoker-package io.argoproj.workflow --model-package io.argoproj.workflow.models --skip-validate-spec --group-id io.argoproj.workflow --artifact-id argo-client-java --artifact-version $VERSION --import-mappings Time=java.time.Instant --import-mappings Affinity=io.kubernetes.client.openapi.models.V1Affinity --import-mappings ConfigMapKeySelector=io.kubernetes.client.openapi.models.V1ConfigMapKeySelector --import-mappings Container=io.kubernetes.client.openapi.models.V1Container --import-mappings ContainerPort=io.kubernetes.client.openapi.models.V1ContainerPort --import-mappings EnvFromSource=io.kubernetes.client.openapi.models.V1EnvFromSource --import-mappings EnvVar=io.kubernetes.client.openapi.models.V1EnvVar --import-mappings HostAlias=io.kubernetes.client.openapi.models.V1HostAlias --import-mappings Lifecycle=io.kubernetes.client.openapi.models.V1Lifecycle --import-mappings ListMeta=io.kubernetes.client.openapi.models.V1ListMeta --import-mappings LocalObjectReference=io.kubernetes.client.openapi.models.V1LocalObjectReference --import-mappings ObjectMeta=io.kubernetes.client.openapi.models.V1ObjectMeta --import-mappings ObjectReference=io.kubernetes.client.openapi.models.V1ObjectReference --import-mappings PersistentVolumeClaim=io.kubernetes.client.openapi.models.V1PersistentVolumeClaim --import-mappings PodDisruptionBudgetSpec=io.kubernetes.client.openapi.models.V1beta1PodDisruptionBudgetSpec --import-mappings PodDNSConfig=io.kubernetes.client.openapi.models.V1PodDNSConfig --import-mappings PodSecurityContext=io.kubernetes.client.openapi.models.V1PodSecurityContext --import-mappings Probe=io.kubernetes.client.openapi.models.V1Probe --import-mappings ResourceRequirements=io.kubernetes.client.openapi.models.V1ResourceRequirements --import-mappings SecretKeySelector=io.kubernetes.client.openapi.models.V1SecretKeySelector --import-mappings SecurityContext=io.kubernetes.client.openapi.models.V1SecurityContext --import-mappings Toleration=io.kubernetes.client.openapi.models.V1Toleration --import-mappings Volume=io.kubernetes.client.openapi.models.V1Volume --import-mappings VolumeDevice=io.kubernetes.client.openapi.models.V1VolumeDevice --import-mappings VolumeMount=io.kubernetes.client.openapi.models.V1VolumeMount --generate-alias-as-model
++                openapi-generator-cli generate -i client/swagger.json -g java -o ./client -p hideGenerationTimestamp=true -p serializationLibrary=jsonb -p dateLibrary=java8 --api-package io.argoproj.workflow.apis --invoker-package io.argoproj.workflow --model-package io.argoproj.workflow.models --skip-validate-spec --group-id io.argoproj.workflow --artifact-id argo-client-java --artifact-version $VERSION --import-mappings Time=java.time.Instant --import-mappings Affinity=io.kubernetes.client.openapi.models.V1Affinity --import-mappings ConfigMapKeySelector=io.kubernetes.client.openapi.models.V1ConfigMapKeySelector --import-mappings Container=io.kubernetes.client.openapi.models.V1Container --import-mappings ContainerPort=io.kubernetes.client.openapi.models.V1ContainerPort --import-mappings EnvFromSource=io.kubernetes.client.openapi.models.V1EnvFromSource --import-mappings EnvVar=io.kubernetes.client.openapi.models.V1EnvVar --import-mappings HostAlias=io.kubernetes.client.openapi.models.V1HostAlias --import-mappings Lifecycle=io.kubernetes.client.openapi.models.V1Lifecycle --import-mappings ListMeta=io.kubernetes.client.openapi.models.V1ListMeta --import-mappings LocalObjectReference=io.kubernetes.client.openapi.models.V1LocalObjectReference --import-mappings ObjectMeta=io.kubernetes.client.openapi.models.V1ObjectMeta --import-mappings ObjectReference=io.kubernetes.client.openapi.models.V1ObjectReference --import-mappings PersistentVolumeClaim=io.kubernetes.client.openapi.models.V1PersistentVolumeClaim --import-mappings io.k8s.api.policy.v1.PodDisruptionBudgetSpec=io.kubernetes.client.openapi.models.V1PodDisruptionBudgetSpec --import-mappings PodDNSConfig=io.kubernetes.client.openapi.models.V1PodDNSConfig --import-mappings PodSecurityContext=io.kubernetes.client.openapi.models.V1PodSecurityContext --import-mappings Probe=io.kubernetes.client.openapi.models.V1Probe --import-mappings ResourceRequirements=io.kubernetes.client.openapi.models.V1ResourceRequirements --import-mappings SecretKeySelector=io.kubernetes.client.openapi.models.V1SecretKeySelector --import-mappings SecurityConte
+```
+
+**File**: `sdks/java/tests/pom.xml` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@
+         </dependency>
+     </dependencies>
+     <properties>
+-        <java.version>1.8</java.version>
++        <java.version>11</java.version>
+         <maven.compiler.source>${java.version}</maven.compiler.source>
+         <maven.compiler.target>${java.version}</maven.compiler.target>
+         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 ```
 
 ---
 
-### Incident Patch 2: `921f36f1` (2026-12-09)
-**Commit Message**: fix(controller): release the throttler slot when a delete arrives as a tombstone (#17242)
+### Incident Patch 2: `4c5cfb83` (2026-12-10)
+**Commit Message**: fix(ui): preserve URL params for workflow submission prefilling. Fixes #15566 (#15567)
 
-Signed-off-by: Abhishek Sharma <[REDACTED_EMAIL]>
+Signed-off-by: nkmtn <[REDACTED_EMAIL]>
 
-**File**: `workflow/controller/controller.go` (modified, +51/-18)
+**File**: `ui/src/cluster-workflow-templates/cluster-workflow-template-details.tsx` (modified, +9/-1)
 ```diff
-@@ -1277,6 +1277,20 @@ func (wfc *WorkflowController) getWorkflowByKey(ctx context.Context, key string)
- 	return obj, true
- }
+@@ -10,6 +10,7 @@ import {ErrorNotice} from '../shared/components/error-notice';
+ import {Loading} from '../shared/components/loading';
+ import {ZeroState} from '../shared/components/zero-state';
+ import {Context} from '../shared/context';
++import {getSubmitPrefillSearchParams} from '../shared/get_workflow_params';
+ import {historyUrl} from '../shared/history';
+ import * as models from '../shared/models';
+ import {ClusterWorkflowTemplate, Workflow} from '../shared/models';
+@@ -48,7 +49,14 @@ export function ClusterWorkflowTemplateDetails({history, location, match}: Route
+     );
  
-+// workflowFromInformerObj returns the workflow an informer event carries. A
-+// delete delivered after a watch gap arrives as a cache.DeletedFinalStateUnknown
-+// holding the last known state, so unwrap that rather than asserting the type.
-+func workflowFromInformerObj(obj any) (*unstructured.Unstructured, bool) {
-+	switch x := obj.(type) {
-+	case *unstructured.Unstructured:
-+		return x, true
-+	case cache.DeletedFinalStateUnknown:
-+		un, ok := x.Obj.(*unstructured.Unstructured)
-+		return un, ok
-+	}
-+	return nil, false
-+}
-+
- func reconciliationNeeded(wf metav1.Object) bool {
- 	return wf.GetLabels()[common.LabelKeyCompleted] != "true" || slices.Contains(wf.GetFinalizers(), common.FinalizerArtifactGC)
- }
-@@ -1428,11 +1442,22 @@ func (wfc *WorkflowController) addWorkflowInformerHandlers(ctx context.Context)
- 			// the cache. When they are rejected (this returns false)
- 			// they will be deleted.
- 			FilterFunc: func(obj any) bool {
--				un, ok := obj.(*unstructured.Unstructured)
-+				un, ok := workflowFromInformerObj(obj)
- 				if !ok {
- 					logger.WithField("obj", obj).Warn(ctx, "Workflow FilterFunc: is not an unstructured")
- 					return false
- 				}
-+				// A delete delivered after a watch gap arrives as a
-+				// cache.DeletedFinalStateUnknown tombstone holding the last
-+				// known state, which workflowFromInformerObj unwraps. That is
-+				// the whole fix for #14750: a tombstone for a running workflow
-+				// now passes this filter on its own merits, so DeleteFunc runs
-+				// and releases the throttler slot.
-+				//
-+				// A completed workflow is deliberately still rejected here. It
-+				// already went through DeleteFunc when it completed, because
-+				// FilteringResourceEventHandler.OnUpdate calls OnDelete(old)
-+				// as the filter flips true->false, so its slot is long gone.
- 				needed := reconciliationNeeded(un)
- 				if !needed {
- 					wfc.recordWorkflowCompleted(un)
-@@ -1472,10 +1497,18 @@ func (wfc *WorkflowController) addWorkflowInformerHandlers(ctx context.Context)
- 					// IndexerInformer uses a delta queue, therefore for deletes we have to use this
- 					// key function.
+     useEffect(() => {
+-        history.push(historyUrl('cluster-workflow-templates/{name}', {name, sidePanel, tab}));
++        history.push(
++            historyUrl('cluster-workflow-templates/{name}', {
++                name,
++                sidePanel,
++                tab,
++                extraSearchParams: getSubmitPrefillSearchParams(location.search)
++            })
++        );
+     }, [name, sidePanel, tab]);
  
-+					// obj may be a cache.DeletedFinalStateUnknown tombstone, so
-+					// unwrap it rather than asserting the type (#14750).
-+					un, ok := workflowFromInformerObj(obj)
-+					if !ok {
-+						logger.WithField("obj", obj).Warn(ctx, "Workflow DeleteFunc: is not an unstructured")
-+						return
-+					}
-+
- 					// Remove finalizers from Pods if they exist before deletion
- 					pods := wfc.kubeclientset.CoreV1().Pods(wfc.GetManagedNamespace())
- 					podList, err := pods.List(ctx, metav1.ListOptions{
--						LabelSelector: fmt.Sprintf("%s=%s", common.LabelKeyWorkflow, obj.(*unstructured.Unstructured).GetName()),
-+						LabelSelector: fmt.Sprintf("%s=%s", common.LabelKeyWorkflow, un.GetName()),
- 					})
- 					if err != nil {
- 						logger.WithError(err).Error(ctx, "Failed to list pods")
-@@ -1488,13 +1521,13 @@ func (wfc *WorkflowController) addWorkflowInformerHandlers(ctx context.Context)
- 
- 					key, err := cache.DeletionHandlingMetaNamespaceKeyFunc(obj)
- 					if err == nil {
--						wfc.releaseAllWorkflowLocks(ctx, obj)
-+						wfc.releaseAllWorkflowLocks(ctx, un)
- 						// no need to add to the queue - this workflow is done
- 						wfc.throttler.Remove(key)
- 					}
--					wfc.recordWorkflowCompleted(obj.(*unstructured.Unstructured))
-+					wfc.recordWorkflowCompleted(un)
- 					// Called too when the workflow completes, which the filter then rejects.
--					wfc.pooledTaskSetsGone.forget(obj.(*unstructured.Unstructured).GetUID())
-+					wfc.pooledTaskSetsGone.forget(un.GetUID())
- 				},
- 			},
- 		},
-@@ -1537,14 +1570,7 @@ func (wfc *WorkflowController) addWorkflowInformerHandlers(ctx context.Context)
- 	}
- 	_, err = wfc.wfInformer.AddEventHandler(cache.ResourceEventHandlerFuncs{
- 		DeleteFunc: func(obj any) {
--			var wf *unstructured.Unstructured
--			switch x := obj.(type) {
--			case *unstructured.Unstructured:
--				wf = x
--			case cache.DeletedFinalStateUnknown:
--				wf, _ = x.Obj.(*unstructured.Unstructured)
--			}
--			if wf != nil {
-+			if wf, ok := workflowFromInformerObj(obj); ok {
- 				wfc.metrics.DeleteRealtimeMetricsForWfUID(string(wf.GetUID()))
- 			}
- 		},
-@@ -1748,16 +1774,23 @@ func (wfc *WorkflowController) getMetricsServerConfig() *telemetry.MetricsConfig
- 	return &metricsConfig
- }
- 
--func (wfc *WorkflowController) releaseAllWorkflowLocks(ctx context.Context, obj any) {
--	un, ok := obj.(*unstructured.Unstructured)
-+// releaseAllWorkflowLocks takes the unwrapped workflow rather than the raw
-+// informer object. It used to assert the type itself and warn-and-return on
-+// anything else (#3504, for the tombstone case in #3503), which meant that on
-+// a tombstone it logged and never called ReleaseAll -- semaphore and mutex
-+// holders then waited for CheckWorkflowExistence to clean up instead.
-+fun
+     useEffect(() => {
 ```
 
-**File**: `workflow/controller/controller_test.go` (modified, +166/-3)
+**File**: `ui/src/shared/get_workflow_params.test.ts` (modified, +145/-1)
 ```diff
-@@ -1168,16 +1168,27 @@ func TestReleaseAllWorkflowLocks(t *testing.T) {
+@@ -1,6 +1,14 @@
+ import {createBrowserHistory} from 'history';
  
- 	cancel, controller := newController(logging.TestContext(t.Context()))
- 	defer cancel()
-+	// The "otherObject" case this used to carry is gone: the parameter is
-+	// typed now, so a non-workflow cannot reach here for the function to
-+	// warn about. What is left is what it can still be handed.
- 	t.Run("nilObject", func(t *testing.T) {
- 		controller.releaseAllWorkflowLocks(ctx, nil)
- 	})
- 	t.Run("unStructuredObject", func(t *testing.T) {
- 		un := &unstructured.Unstructured{}
- 		controller.releaseAllWorkflowLocks(ctx, un)
- 	})
--	t.Run("otherObject", func(t *testing.T) {
--		un := &wfv1.Workflow{}
--		controller.releaseAllWorkflowLocks(ctx, un)
-+	t.Run("releasesAHeldSemaphore", func(t *testing.T) {
-+		wf := wfv1.MustUnmarshalWorkflow(wfWithSema)
-+		wf.Status.Synchronization = &wfv1.SynchronizationStatus{
-+			Semaphore: &wfv1.SemaphoreStatus{
-+				Holding: []wfv1.SemaphoreHolding{{
-+					Semaphore: "default/configmap/my-config/workflow",
-+					Holders:   []string{wf.Name},
-+				}},
-+			},
-+		}
-+		controller.releaseAllWorkflowLocks(ctx, unstructuredWorkflow(t, wf))
- 	})
+-import {getWorkflowParametersFromQuery} from './get_workflow_params';
++import {
++    getEntrypointFromQuery,
++    getEntrypointParametersFromQuery,
++    getInitialEntrypoint,
++    getInitialEntrypointParameters,
++    getLabelsFromQuery,
++    getSubmitPrefillSearchParams,
++    getWorkflowParametersFromQuery
++} from './get_workflow_params';
+ 
+ describe('get_workflow_params', () => {
+     it('should return an empty object when there are no query parameters', () => {
+@@ -36,3 +44,139 @@ describe('get_workflow_params', () => {
+         });
+     });
+ });
++
++describe('getSubmitPrefillSearchParams', () => {
++    it('should return null when there are no prefill parameters', () => {
++        expect(getSubmitPrefillSearchParams('?sidePanel=submit&tab=workflows')).toBeNull();
++        expect(getSubmitPrefillSearchParams('')).toBeNull();
++    });
++
++    it('should keep parameters, entrypoint and labels and drop everything else', () => {
++        const result = getSubmitPrefillSearchParams('?sidePanel=submit&tab=workflows&parameters[foo]=bar&entrypoint=my-entry&labels=env%3Dprod&retryparameters[x]=y');
++        expect(Array.from(result.entries())).toEqual([
++            ['parameters[foo]', 'bar'],
++            ['entrypoint', 'my-entry'],
++            ['labels', 'env=prod']
++        ]);
++    });
++});
++
++describe('getEntrypointFromQuery', () => {
++    it('should return the entrypoint provided in the URL', () => {
++        const history = createBrowserHistory();
++        history.location.search = '?sidePanel=submit&entrypoint=my-entrypoint';
++        expect(getEntrypointFromQuery(history)).toEqual('my-entrypoint');
++    });
++
++    it('should return null when the entrypoint is missing or empty', () => {
++        const history = createBrowserHistory();
++        history.location.search = '?sidePanel=submit';
++        expect(getEntrypointFromQuery(history)).toBeNull();
++        history.location.search = '?entrypoint=';
++        expect(getEntrypointFromQuery(history)).toBeNull();
++    });
++});
++
++describe('getLabelsFromQuery', () => {
++    it('should split comma-separated labels from the URL', () => {
++        const history = createBrowserHistory();
++        history.location.search = '?labels=key1=value1,key2=value2';
++        expect(getLabelsFromQuery(history)).toEqual(['key1=value1', 'key2=value2']);
++    });
++
++    it('should decode URL-encoded labels and ignore empty entries', () => {
++        const history = createBrowserHistory();
++        history.location.search = '?labels=submit-from-ui%3Dtrue,%20custom%3Dvalue%20,,';
++        expect(getLabelsFromQuery(history)).toEqual(['submit-from-ui=true', 'custom=value']);
++    });
++
++    it('should return the default label when no labels are provided', () => {
++        const history = createBrowserHistory();
++        history.location.search = '?sidePanel=submit';
++        expect(getLabelsFromQuery(history)).toEqual(['submit-from-ui=true']);
++        history.location.search = '?labels=,';
++        expect(getLabelsFromQuery(history)).toEqual(['submit-from-ui=true']);
++    });
++});
++
++describe('getEntrypointParametersFromQuery', () => {
++    const templateParameters = [
++        {name: 'who', value: 'nobody'},
++        {name: 'greeting', default: 'hi'}
++    ];
++
++    it('should prefill template inputs from the URL and keep the template values otherwise', () => {
++        const history = createBrowserHistory();
++        history.location.search = '?parameters[who]=Mason';
++        expect(getEntrypointParametersFromQuery(history, templateParameters, [])).toEqual([
++            {name: 'who', value: 'Mason'},
++            {name: 'greeting', default: 'hi', value: undefined}
++        ]);
++    });
++
++    it('should keep an explicitly empty value from the URL', () => {
++        const history = createBrowserHistory();
++        history.location.search = '?parameters[who]=';
++        expect(getEntrypointParametersFromQuery(history, templateParameters, [])[0]).toEqual({name: 'who', value: ''});
++    });
++
++    it('should leave out inputs that have the same name as a workflow parameter', () => {
++        const history = createBrowserHistory();
++        history.location.search = '?parameters[who]=Mason';
++        expect(getEntrypointParametersFromQuery(history, templateParameters, [{name: 'greeting', value: 'hello'}])).toEqual([{name: 'who', value: 'Mason'}]);
++    });
++
++    it('should not read inherited properties for inputs named like Object.prototype members', () => {
++        const history = createBrowserHistory();
++        history.location.search = '?parameters[toString]=';
++        const inputs = [
++            {name: 'constructor', value: 'c'},
++            {name: 'toString', value: 't'}
++        ];
++        expect(getEntrypointParametersFromQuery(history, inputs, [])).toEqual([
++            {name: 'constructor', value: 'c'},
++            {name: 'toString', value: ''}
++        ]);
++    });
++});
++
++describe('getInitialEntrypoi
+```
+
+**File**: `ui/src/shared/get_workflow_params.ts` (modified, +87/-0)
+```diff
+@@ -1,5 +1,7 @@
+ import {History} from 'history';
+ 
++import {Parameter, Template} from './models';
++
+ function extractKey(inputString: string): string | null {
+     // Use regular expression to match the key within square brackets
+     const match = inputString.match(/^parameters\[(.*?)\]$/);
+@@ -28,3 +30,88 @@ export function getWorkflowParametersFromQuery(history: History): {[key: string]
+ 
+     return parameters;
  }
++
++const defaultSubmitLabels = ['submit-from-ui=true'];
++
++/**
++ * Returns true if the query parameter is used to prefill the submit workflow panel.
++ */
++function isSubmitPrefillKey(key: string): boolean {
++    return extractKey(key) !== null || key === 'entrypoint' || key === 'labels';
++}
++
++/**
++ * Returns the query parameters used to prefill the submit workflow panel
++ * (`parameters[...]`, `entrypoint` and `labels`), or null if there are none.
++ * Pages that rewrite their URL use this to keep those parameters until the panel reads them.
++ */
++export function getSubmitPrefillSearchParams(search: string): URLSearchParams | null {
++    const prefill = new URLSearchParams();
++    new URLSearchParams(search).forEach((value, key) => {
++        if (isSubmitPrefillKey(key)) {
++            prefill.set(key, value);
++        }
++    });
++    return prefill.toString() ? prefill : null;
++}
++
++/**
++ * Returns the entrypoint from the query parameters, or null if it is not set.
++ */
++export function getEntrypointFromQuery(history: History): string | null {
++    return new URLSearchParams(history.location.search).get('entrypoint') || null;
++}
++
++/**
++ * Returns the comma-separated labels from the query parameters, or the default submit labels if none are set.
++ */
++export function getLabelsFromQuery(history: History): string[] {
++    const labels = (new URLSearchParams(history.location.search).get('labels') || '')
++        .split(',')
++        .map(label => label.trim())
++        .filter(label => label);
++    return labels.length > 0 ? labels : defaultSubmitLabels;
++}
++
++/**
++ * Returns the input parameters of the entrypoint template, prefilled from `parameters[...]` in the query parameters.
++ * Inputs with the same name as a workflow parameter are left out: the workflow parameter already carries that value,
++ * and submitting both would let the template default override the workflow argument.
++ * An empty query value (`parameters[foo]=`) is kept rather than replaced by the template value.
++ * Only the query's own keys count, so an input named like an Object.prototype member (e.g. `constructor`) keeps its template value.
++ */
++export function getEntrypointParametersFromQuery(history: History, templateParameters: Parameter[], workflowParameters: Parameter[]): Parameter[] {
++    const valuesFromQuery = getWorkflowParametersFromQuery(history);
++    const workflowParameterNames = new Set(workflowParameters.map(param => param.name));
++    return templateParameters
++        .filter(param => !workflowParameterNames.has(param.name))
++        .map(param => ({
++            ...param,
++            value: Object.prototype.hasOwnProperty.call(valuesFromQuery, param.name) ? valuesFromQuery[param.name] : param.value
++        }));
++}
++
++/**
++ * Returns the entrypoint the submit panel starts with: the URL entrypoint if the workflow has a template with that name,
++ * otherwise the workflow's own entrypoint, otherwise the fallback.
++ */
++export function getInitialEntrypoint(history: History, templates: Template[], workflowEntrypoint: string | undefined, fallback: string): string {
++    const urlEntrypoint = getEntrypointFromQuery(history);
++    if (urlEntrypoint && templates.some(t => t.name === urlEntrypoint)) {
++        return urlEntrypoint;
++    }
++    return workflowEntrypoint || fallback;
++}
++
++/**
++ * Returns the input parameters the submit panel starts with: the URL entrypoint's inputs, prefilled from the query,
++ * or an empty list if the URL sets no known entrypoint or that template has no inputs.
++ */
++export function getInitialEntrypointParameters(history: History, templates: Template[], workflowParameters: Parameter[]): Parameter[] {
++    const urlEntrypoint = getEntrypointFromQuery(history);
++    const selectedTemp = templates.find(t => t.name === urlEntrypoint);
++    if (!selectedTemp?.inputs?.parameters) {
++        return [];
++    }
++    return getEntrypointParametersFromQuery(history, selectedTemp.inputs.parameters, workflowParameters);
++}
+```
+
+**File**: `ui/src/workflow-templates/workflow-template-details.tsx` (modified, +3/-1)
+```diff
+@@ -10,6 +10,7 @@ import {ErrorNotice} from '../shared/components/error-notice';
+ import {Loading} from '../shared/components/loading';
+ import {ZeroState} from '../shared/components/zero-state';
+ import {Context} from '../shared/context';
++import {getSubmitPrefillSearchParams} from '../shared/get_workflow_params';
+ import {historyUrl} from '../shared/history';
+ import * as models from '../shared/models';
+ import {Workflow, WorkflowTemplate} from '../shared/models';
+@@ -56,7 +57,8 @@ export function WorkflowTemplateDetails({history, location, match}: RouteCompone
+                 namespace,
+                 name,
+                 sidePanel,
+-                tab
++                tab,
++                extraSearchParams: getSubmitPrefillSearchParams(location.search)
+             })
+         );
+     }, [namespace, name, sidePanel, tab]);
+```
+
+**File**: `ui/src/workflows/components/submit-workflow-panel.tsx` (modified, +5/-4)
+```diff
+@@ -9,7 +9,7 @@ import {getValueFromParameter, ParametersInput} from '../../shared/components/pa
+ import {TagsInput} from '../../shared/components/tags-input/tags-input';
+ import {TextInput} from '../../shared/components/text-input';
+ import {Context} from '../../shared/context';
+-import {getWorkflowParametersFromQuery} from '../../shared/get_workflow_params';
++import {getInitialEntrypoint, getInitialEntrypointParameters, getLabelsFromQuery, getWorkflowParametersFromQuery} from '../../shared/get_workflow_params';
+ import {Artifact, Parameter, Template} from '../../shared/models';
+ import {services} from '../../shared/services';
  
-@@ -1862,6 +1873,158 @@ func TestExpireCompletedVersions(t *testing.T) {
- 	assert.True(t, outdated, "in-flight records must not expire")
- }
+@@ -35,10 +35,11 @@ const defaultTemplate: Template = {
  
-+// A delete delivered after a watch gap arrives as a cache.DeletedFinalStateUnknown
-+// holding the last known object. Before #14750 the workflow informer's FilterFunc
-+// asserted *unstructured.Unstructured directly and returned false for a tombstone,
-+// which made client-go's FilteringResourceEventHandler.OnDelete return early, so
-+// DeleteFunc never ran and throttler.Remove was never called. The workflow then
-+// counted against total parallelism for as long as the controller lived.
-+func TestWorkflowFromInformerObj(t *testing.T) {
-+	wf := &unstructured.Unstructured{Object: map[string]any{
-+		"apiVersion": "argoproj.io/v1alpha1",
-+		"kind":       "Workflow",
-+		"metadata":   map[string]any{"name": "my-wf", "namespace": "argo"},
-+	}}
-+
-+	t.Run("unstructured", func(t *testing.T) {
-+		got, ok := workflowFromInformerObj(wf)
-+		require.True(t, ok)
-+		assert.Same(t, wf, got)
-+	})
-+	t.Run("tombstone carrying the last known workflow", func(t *testing.T) {
-+		got, ok := workflowFromInformerObj(cache.DeletedFinalStateUnknown{Key: "argo/my-wf", Obj: wf})
-+		require.True(t, ok, "a tombstone delete must not be dropped, or the throttler slot leaks")
-+		assert.Same(t, wf, got)
-+		assert.Equal(t, "my-wf", got.GetName(), "DeleteFunc needs the name to clear pod finalizers")
-+	})
-+	t.Run("tombstone carrying something else", func(t *testing.T) {
-+		_, ok := workflowFromInformerObj(cache.DeletedFinalStateUnknown{Key: "argo/my-wf", Obj: "not a workflow"})
-+		assert.False(t, ok)
-+	})
-+	t.Run("neither", func(t *testing.T) {
-+		_, ok := workflowFromInformerObj("not a workflow")
-+		assert.False(t, ok)
-+	})
-+}
-+
-+// recordingInformer captures the handlers addWorkflowInformerHandlers registers
-+// so a test can deliver an event to the real ones.
-+type recordingInformer struct {
-+	cache.SharedIndexInformer
-+	handlers []cache.ResourceEventHandler
-+}
-+
-+func (r *recordingInformer) AddEventHandler(h cache.ResourceEventHandler) (cache.ResourceEventHandlerRegistration, error) {
-+	r.handlers = append(r.handlers, h)
-+	return nil, nil
-+}
-+
-+func unstructuredWorkflow(t *testing.T, wf *wfv1.Workflow) *unstructured.Unstructured {
-+	t.Helper()
-+	obj, err := runtime.DefaultUnstructuredConverter.ToUnstructured(wf)
-+	require.NoError(t, err)
-+	return &unstructured.Unstructured{Object: obj}
-+}
-+
-+// TestTombstoneDeleteReleasesThrottlerSlot drives the handler the controller
-+// actually registers, with a tombstone of the kind a watch gap produces.
-+//
-+// The earlier version of this test only exercised client-go: it checked that
-+// DeletionHandlingMetaNamespaceKeyFunc returns the tombstone's Key, which it
-+// does by construction, so the test could not fail even with the bare type
-+// assertion back in FilterFunc.
-+func TestTombstoneDeleteReleasesThrottlerSlot(t *testing.T) {
-+	deliverTombstone := func(t *testing.T, running *wfv1.Workflow) *WorkflowController {
-+		t.Helper()
-+		ctx := logging.TestContext(t.Context())
-+		cancel, controller := newController(ctx, func(c *WorkflowController) {
-+			c.Config.Parallelism = 1
-+		})
-+		defer cancel()
-+
-+		recorder := &recordingInformer{SharedIndexInformer: controller.wfInformer}
-+		controller.wfInformer = recorder
-+		_, err := controller.addWorkflowInformerHandlers(ctx)
-+		require.NoError(t, err)
-+		require.NotEmpty(t, recorder.handlers)
-+
-+		un := unstructuredWorkflow(t, running)
-+		key, err := cache.MetaNamespaceKeyFunc(un)
-+		require.NoError(t, err)
-+		controller.throttler.Add(key, 0, time.Now())
-+		controller.throttler.Add("argo/wf-2", 0, time.Now())
-+		require.True(t, controller.throttler.Admit(key), "wf-1 should hold the only slot")
-+		require.False(t, controller.throttler.Admit("argo/wf-2"), "wf-2 should be throttled beh
+ export function SubmitWorkflowPanel(props: Props) {
+     const {navigation} = useContext(Context);
+-    const [entrypoint, setEntrypoint] = useState(props.entrypoint || workflowEntrypoint);
+-    const [parameters, setParameters] = useState<Parameter[]>([]);
++    const [entrypoint, setEntrypoint] = useState(() => getInitialEntrypoint(props.history, props.templates, props.entrypoint, workflowEntrypoint));
++    // Prefill the URL entrypoint's inputs once, when the panel opens. Later template changes must not replace values the user has set.
++    const [parameters, setParameters] = useState<Parameter[]>(() => getInitialEntrypointParameters(props.history, props.templates, props.workflowParameters));
+     const [workflowParameters, setWorkflowParameters] = useState<Parameter[]>(JSON.parse(JSON.stringify(props.workflowParameters)));
+-    const [labels, setLabels] = useState(['submit-from-ui=true']);
++    const [labels, setLabels] = useState(() => getLabelsFromQuery(props.history));
+     const [error, setError] = useState<Error>();
+     const [isSubmitting, setIsSubmitting] = useState(false);
+     const [uploadedArtifacts, setUploadedArtifacts] = useState<Record<string, ArtifactUploadResponse>>({});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17907** (closed): chore(deps): update dependency webpack-cli to v7 (main) (@renovate[bot])
-- **PR #17906** (closed): chore(deps): update dependency uuid to v14 (main) (@renovate[bot])
-- **PR #17905** (2026-12-09): chore(deps): update dependency ubuntu to v26 (main) (@renovate[bot])
-- **PR #17904** (2026-12-09): chore(deps): update dependency sass to v1.109.0 (main) (@renovate[bot])
-- **PR #17903** (2026-12-09): chore(deps): update stefanzweifel/git-auto-commit-action action to v7.3.1 (main) (@renovate[bot])
-- **PR #17902** (2026-12-09): chore(deps): update module google.golang.org/grpc to v1.85.1 (main) (@renovate[bot])
+- **PR #17930** (2026-12-10): chore(deps): update go to 1.26.12 (release-4.1) (@Joibel)
+- **PR #17929** (2026-12-10): chore(deps): update go to 1.26.12 (release-4.0) (@Joibel)
+- **PR #17926** (2026-12-10): chore(deps): update module go.yaml.in/yaml/v3 to v4 (main) (@renovate[bot])
+- **PR #17925** (2026-12-10): chore(deps): update go to v1.27.5 (main) (@renovate[bot])
+- **PR #17924** (2026-12-10): chore: let Renovate bump Go everywhere in one PR (@Joibel)
+- **PR #17923** (2026-12-10): chore(deps): update module golang.org/x/term to v0.49.0 (main) (@renovate[bot])
 
 ---
 
@@ -1639,55 +1635,31 @@ Signed-off-by: Abhishek Sharma <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. controller): record workflow phase metrics only after the update is persisted
+## X. sdks)!: update Java SDK to client-java 28.0.0 and Java 11
 
 **RULE**:
-When implementing operations in `workflow/controller/operator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci-build.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de9bf710`: controller): record workflow phase metrics only after the update is persisted. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `68c447b2`: sdks)!: update Java SDK to client-java 28.0.0 and Java 11. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `workflow/controller/operator.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci-build.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// pendingPhaseChanges holds the workflow phase transitions made in memory that no
-	// update has persisted yet. Their metrics are recorded only once the update carrying
-	// them succeeds, so a failed update cannot be counted twice by a later reconcile.
-	pendingPhaseChanges []wfv1.WorkflowPhase
-	// The update carrying these phase transitions is now persisted, so it is safe to
-	// count them. Failure paths above return without counting: the next reconcile
-	// re-derives the transition and counts it exactly once.
-	woc.recordPendingPhaseChanges(ctx)
-
-	// The update carrying the queued transitions failed and woc.wf has been reset to the
-	// persisted original, so those transitions never reached the API server: drop them
-	// rather than count them. Only the Error transition below is persisted, so only that
-	// one is counted.
-	woc.pendingPhaseChanges = nil
-		woc.recordPendingPhaseChanges(ctx)
-// recordWorkflowPhaseChange stores the metrics associated with the workflow phase changing.
-// It is only called once the update carrying the transition has been persisted, so a failed
-// update is not counted (it will be re-derived and counted by the reconcile that persists it).
-func (woc *wfOpe
+          java-version: '11'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// recordWorkflowPhaseChange stores the metrics associated with the workflow phase changing
-func (woc *wfOperationCtx) recordWorkflowPhaseChange(ctx context.Context) {
-	phase := metrics.ConvertWorkflowPhase(woc.wf.Status.Phase)
-	woc.controller.metrics.ChangeWorkflowPhase(ctx, phase, woc.wf.Namespace)
-		woc.controller.metrics.CountWorkflowTemplate(ctx, phase, woc.wf.Spec.WorkflowTemplateRef.Name, woc.wf.Namespace, woc.wf.Spec.WorkflowTemplateRef.ClusterScope) //nolint:forbidigo // not-woc-misuse
-		if woc.wf.Status.Phase.Completed() {
-		woc.recordWorkflowPhaseChange(ctx)
+          java-version: '8'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de9bf710` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `68c447b2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

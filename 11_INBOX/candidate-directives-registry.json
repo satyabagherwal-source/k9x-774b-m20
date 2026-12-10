@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T12:09:26.114Z",
+  "last_updated": "2026-12-10T12:20:35.154Z",
   "directives": [
     {
       "id": "CD-001",
@@ -119220,14 +119220,14 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-4QT9",
+      "id": "CD-ZBL0",
       "directive_title": "Empirical Invariant Guard in pipeline_cmd.rs",
       "source_repo": "rtk-ai-rtk-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4QT9-empirical-invariant-guard-in-pipeline_cmd-rs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZBL0-empirical-invariant-guard-in-pipeline_cmd-rs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-07",
+      "date_staged": "2026-12-10",
       "domain_letter": "D"
     },
     {
@@ -131663,6 +131663,57 @@
       "source_repo": "simonschubert-linuxcommandlibrary",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FEA288-upgrade-addressable-to-2-10-0.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-ZD1P",
+      "directive_title": "Empirical Invariant Guard in CodeBlockRendering.kt",
+      "source_repo": "mohamedrejeb-compose-rich-editor-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZD1P-empirical-invariant-guard-in-codeblockrendering-kt.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-Z44K",
+      "directive_title": "!: update Java SDK to client-java 28.0.0 and Java 11",
+      "source_repo": "argoproj/argo-workflows",
+      "source_commit": "f072da80",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z44K-update-java-sdk-to-client-java-28-0-0-and-java-11.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-Z8HR",
+      "directive_title": "Fork seeded TestContexts: 64% faster native Rust module test suite",
+      "source_repo": "clockworklabs/SpacetimeDB",
+      "source_commit": "46478461",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z8HR-fork-seeded-testcontexts-64-faster-native-rust-module-test-suite.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-985BDE",
+      "directive_title": "Empirical Invariant Guard in pipeline_cmd.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rtk-ai-rtk",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-985BDE-empirical-invariant-guard-in-pipeline-cm.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-C05727",
+      "directive_title": "Empirical Invariant Guard in CodeBlockRendering.kt",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mohamedrejeb-compose-rich-editor",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C05727-empirical-invariant-guard-in-codeblockre.md",
       "staged_date": "2026-12-10"
     }
   ]

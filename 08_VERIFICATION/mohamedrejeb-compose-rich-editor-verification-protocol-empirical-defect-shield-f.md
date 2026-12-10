@@ -1,48 +1,34 @@
-# Verification Protocol: Verification Protocol: Empirical Defect Shield for mohamedrejeb/compose/rich/editor
+# Verification Protocol: Verification Protocol: Empirical Defect Shield for MohamedRejeb/compose-rich-editor
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "mohamedrejeb/compose/rich/editor",
-  "source_url": "https://github.com/mohamedrejeb/compose/rich/editor",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "MohamedRejeb/compose-rich-editor",
+  "source_url": "https://github.com/MohamedRejeb/compose-rich-editor",
+  "source_version": "506ec65e",
+  "license": "Apache-2.0",
+  "timestamp": "2026-12-10T12:20:21.761Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-mohamedrejeb-compose-rich-editor",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mohamedrejeb/compose/rich/editor](https://github.com/mohamedrejeb/compose/rich/editor) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [MohamedRejeb/compose-rich-editor](https://github.com/MohamedRejeb/compose-rich-editor) (Revision: `506ec65e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T12:20:21.761Z`  
+> **Learning ID**: `learn-github-mohamedrejeb-compose-rich-editor`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `mohamedrejeb/compose/rich/editor` (Commit: `historical`)
+- **Target Repository**: `MohamedRejeb/compose-rich-editor` (Commit: `506ec65e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mohamedrejeb-compose-rich-editor-learnings.md`  
-> **Source**: github ([https://github.com/MohamedRejeb/compose-rich-editor](https://github.com/MohamedRejeb/compose-rich-editor))  
-> **Source Version**: `3254ff75`  
-> **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-11T20:22:55.438Z  
-> **Learning ID**: `learn-github-mohamedrejeb-compose-rich-editor`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): MohamedRejeb/compose-rich-editor
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mohamedrejeb-compose-rich-editor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MohamedRejeb/compose-rich-editor](https://github.com/MohamedRejeb/compose-rich-editor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-11T20:18:28.923Z  
+> **Harvest Timestamp**: 2026-12-10T12:20:19.789Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A Rich text editor library for both Jetpack Compose and Compose Multiplatform, fully customizable, supports HTML and Markdown.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1866 stars
+- **Stars / Engagement**: 1873 stars
 
 ---
 
@@ -88,6 +74,196 @@ public fun RichTextState.toJson(): String =
 @ExperimentalRichTextApi
 public fun RichTextState.setJson(json: String): RichTextState =
     setRichTextDocument(RichTextDocumentCodec.decodeFromString(json, spanStyleRegistry))
+
+```
+
+### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/CodeBlockRendering.kt`
+```
+package com.mohamedrejeb.richeditor.model
+
+import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.ParagraphStyle
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
+import com.mohamedrejeb.richeditor.highlight.CodeBlockColors
+import com.mohamedrejeb.richeditor.highlight.CodeHighlighter
+import com.mohamedrejeb.richeditor.highlight.CodeLanguage
+import com.mohamedrejeb.richeditor.highlight.CodeToken
+import com.mohamedrejeb.richeditor.highlight.CodeTokenizer
+import com.mohamedrejeb.richeditor.paragraph.RichParagraph
+import com.mohamedrejeb.richeditor.paragraph.codeBlockGroups
+import com.mohamedrejeb.richeditor.paragraph.plainText
+import com.mohamedrejeb.richeditor.paragraph.type.CodeBlock
+
+/**
+ * A code block as it sits in the rendered text: where it is and the token styles drawn over it.
+ * [lastLineOffset] is an offset on the last line of the block, which [range] cannot give: its
+ * end is the start of whatever follows, and an empty last line has no character of its own.
+ */
+internal data class RenderedCodeBlock(
+    val range: TextRange,
+    val lastLineOffset: Int,
+    val styles: List<AnnotatedString.Range<SpanStyle>>,
+    val code: String,
+    val language: String?,
+)
+
+/**
+ * The first and last line of [block] in this layout, or null when none of it was laid out.
+ * maxLines and overflow stop a layout early, and asking it for a line past that point throws.
+ */
+internal fun TextLayoutResult.linesOf(block: RenderedCodeBlock): IntRange? {
+    val textLength = layoutInput.text.length
+    if (textLength == 0 || lineCount == 0) return null
+    val laidOutEnd = getLineEnd(lineCount - 1)
+    val lastOffset = if (laidOutEnd < textLength) laidOutEnd - 1 else laidOutEnd
+    if (block.range.min > lastOffset) return null
+    return getLineForOffset(block.range.min.coerceIn(0, lastOffset))..
+        getLineForOffset(block.lastLineOffset.coerceIn(0, lastOffset))
+}
+
+/**
+ * The top and bottom of [block] in this layout, or null when none of it was laid out. A block
+ * that scrolls sideways is one placeholder, and its own rect is its extent: the metrics of the
+ * line around a placeholder only cover the font.
+ */
+internal fun TextLayoutResult.verticalBoundsOf(block: RenderedCodeBlock): ClosedFloatingPointRange<Float>? {
+    val placeholder = layoutInput.placeholders.indexOfFirst {
+        it.start == block.range.min && it.end == block.range.max
+    }
+    placeholderRects.getOrNull(placeholder)?.let { return it.top..it.bottom }
+    val lines = linesOf(block) ?: return null
+    return getLineTop(lines.first)..getLineBottom(lines.last)
+}
+
+/**
+ * Tokens of the blocks rendered last, so a rebuild that leaves a block's text alone (typing
+ * elsewhere, a style change) does not tokenize it again.
+ */
+@OptIn(ExperimentalRichTextApi::class)
+internal class CodeBlockTokenCache {
+    private val tokens = HashMap<Pair<String, String?>, List<CodeToken>>()
+    private val used = HashSet<Pair<String, String?>>()
+    private var tokenizer: CodeTokenizer? = null
+
+    fun tokens(code: String, language: String?, tokenizer: CodeTokenizer? = null): List<CodeToken> {
+        if (tokenizer != this.tokenizer) {
+            tokens.clear()
+            this.tokenizer = tokenizer
+        }
+        val key = code to language
+        used += key
+        return tokens.getOrPut(key) {
+            // A token from outside the library is not trusted to lie inside the code.
+            tokenizer?.tokenize(code, language)?.filter { it.start >= 0 && it.start < it.end && it.end <= code.length }
+                ?: language?.let { CodeLanguage.fromName(it) }?.let { CodeHighlighter.tokenize(code, it) }
+                ?: emptyList()
+        }
+    }
+
+    /** Forgets every block that was not asked for since the last call. */
+    fun keepOnlyUsed() {
+        tokens.keys.retainAll(used)
+        used.clear()
+    }
+}
+
+/**
+ * The code blocks of [paragraphs] located in [annotated], which must be the text built from
+ * them: one ParagraphStyle range per paragraph, in order.
+ */
+@OptIn(ExperimentalRichTextApi::class)
+internal fun renderCodeBlocks(
+    paragraphs: List<RichParagraph>,
+    annotated: AnnotatedString,
+    colors: CodeBlockColors,
+    cache: CodeBlockTokenCache,
+    tokenizer: CodeTokenizer? = null,
+): List<RenderedCodeBlock> {
+    val ranges = annotated.paragraphStyles
+    val groups = if (ranges.size == paragraphs.size) paragraphs.codeBlockGroups() else emptyList()
+    val blocks = groups.map { group ->
+        val start = ranges[group.first].start
+        val end = ranges[group.last].end
+        val chars = annotated.text.substring(start, end).toCharArray()
+        // The separator that ends each line but the last is read as the line end it stands for.
+        for (index in group.first until group.last) {
+            val separator = ranges[index].end - 1 - start
+            if (separator in chars.indices && chars[separator] == ' ') chars[separator] = '\n'
+        }
+        val language = (paragraphs[group.first].type as? CodeBlock)?.language
+        val lastLine = ranges[group.last]
+        RenderedCodeBlock(
+            range = TextRange(start, end),
+            lastLineOffset = if (lastLine.start == lastLine.end) lastLine.start else lastLine.end - 1,
+            styles = cache.tokens(chars.concatToString(), language, tokenizer).map { token ->
+                AnnotatedString.Range(colors.styleOf(token.kind), start + token.start, start + token.end)
+            },
+            code = group.joinToString("\n") { paragraphs[it].plainText() },
+            language = language,
+        )
+    }
+    cache.keepOnlyUsed()
+    return blocks
+}
+
+/** The id of the inline content that stands for the code block at [index]. */
+internal fun codeBlockInlineId(index: Int): String = "richeditor-code-block-$index"
+
+/** The code of this block with its token styles, as a text of its own. */
+internal fun RenderedCodeBlock.codeText(): AnnotatedString =
+    AnnotatedString(
+        text = code,
+        spanStyles = styles.mapNotNull { style ->
+            val start = style.start - range.min
+            val end = minOf(style.end - range.min, code.length)
+            if (start in 0 until end) AnnotatedString.Range(style.item, start, end) else null
+        },
+    )
+
+/**
+ * This text with each of [blocks] turned into one paragraph that an inline placeholder stands
+ * for. The characters stay where they are, so offsets in the layout still match the model.
+ */
+internal fun AnnotatedString.withCodeBlockPlaceholders(blocks: List<RenderedCodeBlock>): AnnotatedString {
+    if (blocks.all { it.range.collapsed }) return this
+    val source = this
+    return buildAnnotatedString {
+        var from = 0
+        blocks.forEachIndexed { index, block ->
+            if (block.range.collapsed) return@forEachIndexed
+            // An empty piece still carries the start of the paragraph after it, here the block's
+            // own first line, and a layout rejects a placeholder that touches a second paragraph.
+            if (from < block.range.min) append(source.subSequence(from, block.range.min))
+            withStyle(ParagraphStyle()) {
+                appendInlineContent(codeBlockInlineId(index), source.text.substring(block.range.min, block.range.max))
+            }
+            from = block.range.max
+        }
+        // An empty last line of a block that ends the text is part of its placeholder.
+        val endsInBlock = blocks.last().let { !it.range.collapsed && it.lastLineOffset == source.length }
+        if (!endsInBlock) append(source.subSequence(from, source.length))
+    }
+}
+
+/** This text with the token styles of [blocks] added after its own styles. */
+internal fun AnnotatedString.withCodeBlockStyles(blocks: List<RenderedCodeBlock>): AnnotatedString {
+    if (blocks.all { it.styles.isEmpty() }) return this
+    return AnnotatedString.Builder(this).apply {
+        blocks.forEach { block ->
+            block.styles.forEach { range ->
+                val start = range.start.coerceIn(0, length)
+                val end = range.end.coerceIn(0, length)
+                if (start < end) addStyle(range.item, start, end)
+            }
+        }
+    }.toAnnotatedString()
+}
 
 ```
 
@@ -141,6 +317,9 @@ import com.mohamedrejeb.richeditor.model.trigger.Trigger
 import com.mohamedrejeb.richeditor.model.trigger.TriggerQuery
 import com.mohamedrejeb.richeditor.model.trigger.detectActiveTrigger
 import com.mohamedrejeb.richeditor.paragraph.RichParagraph
+import com.mohamedrejeb.richeditor.paragraph.asCodeLinesOf
+import com.mohamedrejeb.richeditor.paragraph.baseSpanStyle
+import com.mohamedrejeb.richeditor.paragraph.codeBlockEdgeStyle
 import com.mohamedrejeb.richeditor.paragraph.type.*
 import com.mohamedrejeb.richeditor.platform.currentPlatform
 import com.mohamedrejeb.richeditor.paragraph.type.ParagraphType.Companion.startText
@@ -314,9 +493,7 @@ public class RichTextState internal constructor(
 
     /**
      * When true, the editor's InputTransformation returns early without calling
-     * applyChangeList. Set around every programmatic textFieldState.edit so the write is not
-     * re-interpreted as user input, which would corrupt richParagraphList by routing a
-     * wholesale text swap through the pr
+     * applyChangeList. Set around every 
 ```
 
 ### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/RichTextStateParser.kt`
@@ -347,6 +524,10 @@ import com.mohamedrejeb.ksoup.html.parser.KsoupHtmlParser
 import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
 import com.mohamedrejeb.richeditor.model.*
 import com.mohamedrejeb.richeditor.paragraph.RichParagraph
+import com.mohamedrejeb.richeditor.paragraph.codeBlockGroups
+import com.mohamedrejeb.richeditor.paragraph.codeBlockOf
+import com.mohamedrejeb.richeditor.paragraph.plainText
+import com.mohamedrejeb.richeditor.paragraph.type.CodeBlock
 import com.mohamedrejeb.richeditor.paragraph.type.DefaultParagraph
 import com.mohamedrejeb.richeditor.paragraph.type.ListStyleTypeKeywords
 import com.mohamedrejeb.richeditor.paragraph.type.OrderedList
@@ -395,10 +576,19 @@ internal object RichTextStateHtmlParser : RichTextStateParser<String> {
         val orderedListStartValues = mutableMapOf<Int, Int>()
         // The `list-style-type` keyword of the open list per level, from <ol>/<ul style>.
         val listStyleKeywords = mutableMapOf<Int, String>()
+        // Text of the <pre> being read, or null outside one. Code is collected whole and turned
+        // into code block paragraphs when the element closes.
+        var preText: StringBuilder? = null
+        var preLanguage: String? = null
 
         val handler = KsoupHtmlHandler
             .Builder()
             .onText {
+                preText?.let { buffer ->
+                    buffer.append(KsoupEntities.decodeHtml(it))
+                    return@onText
+                }
+
                 // In html text inside ul/ol tags is skipped
                 val lastOpenedTag = openedTags.lastOrNull()?.first
                 if (lastOpenedTag == "ul" || lastOpenedTag == "ol") return@onText
@@ -454,6 +644,24 @@ internal object RichTextStateHtmlParser : RichTextStateParser<String> {
                 if (name == "p" || name in HeadingStyle.headingTags)
                     explicitParagraphOpens.add(!isImplied)
 
+                val openPre = preText
+                if (openPre != null) {
+                    if (name == BrElement) openPre.append('\n')
+                    if (name == CodeSpanTagName && preLanguage == null) {
+                        preLanguage = attributes["class"]
+                            ?.split(' ')
+                            ?.firstOrNull { it.startsWith(CodeLanguageClassPrefix) }
+                            ?.removePrefix(CodeLanguageClassPrefix)
+                            ?.ifEmpty { null }
+                    }
+                    return@onOpenTag
+                }
+                if (name == PreTagName) {
+                    preText = StringBuilder()
+                    preLanguage = null
+                    return@onOpenTag
+                }
+
                 if (name in skippedHtmlElements) {
                     return@onOpenTag
                 }
@@ -501,32 +709,7 @@ internal object RichTextStateHtmlParser : RichTextStateParser<String> {
                     }
                 }
 
-                // Browsers and Google Docs put the list style on the <li> as well as on the list
-                val listStyleKeyword = cssStyleMap[ListStyleTypeCssProperty] ?: listStyleKeywords[currentListLevel]
-
-                // For <li> tags inside <ul> or <ol> tags - reuse blank current paragraph
-                val isFirstLiInBlankParagraph =
-                    lastOpenedTag != null &&
-                    isCurrentTagBlockElement &&
-                    isLastOpenedTagBlockElement &&
-                    name == "li" &&
-                    currentRichParagraph != null &&
-                    currentRichParagraph.type is DefaultParagraph &&
-                    isCurrentRichParagraphBlank
-
-                if (isFirstLiInBlankParagraph) {
-                    val paragraphType = encodeHtmlElementToRichParagraphType(lastOpenedTag!!, currentListLevel, orderedListCounters, orderedListStartValues, listStyleKeyword)
-                    currentRichParagraph.type = paragraphType
-
-                    val cssParagraphStyle = CssEncoder.parseCssStyleMapToParagraphStyle(cssStyleMap, attributes)
-                    currentRichParagraph.paragraphStyle = currentRichParagraph.paragraphStyle.merge(cssParagraphStyle)
-                }
-
-                if (isCurrentTagBlockElement) {
-                    val newRichParagraph =
-                        if (isCurrentRichParagraphBlank)
-                            currentRichParagraph
-                        
+                // Browsers and Google Docs put the li
 ```
 
 ### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/markdown/MarkdownUtils.kt`
@@ -551,6 +734,7 @@ internal fun encodeMarkdownToRichText(
     onText: (text: String) -> Unit,
     onHtmlTag: (tag: String) -> Unit,
     onHtmlBlock: (html: String) -> Unit,
+    onCodeBlock: (language: String?, lines: List<String>) -> Unit,
 ) {
 
     val parser = MarkdownParser(GFMFlavourDescriptor())
@@ -564,6 +748,7 @@ internal fun encodeMarkdownToRichText(
             onText = onText,
             onHtmlTag = onHtmlTag,
             onHtmlBlock = onHtmlBlock,
+            onCodeBlock = onCodeBlock,
         )
     }
 }
@@ -658,6 +843,27 @@ internal fun correctMarkdownText(text: String): String {
         newText.append(char)
     }
 
+    // A run of markers with whitespace on both sides is text, as in CommonMark, unless it closes
+    // the tag that is open.
+    fun isTextMarker(index: Int): Boolean {
+        if (pendingTag.isNotEmpty()) return false
+
+        val marker = text[index]
+        var start = index
+        while (start > 0 && text[start - 1] == marker) start--
+        var end = index
+        while (end < text.lastIndex && text[end + 1] == marker) end++
+
+        val isBetweenSpaces =
+            text.getOrNull(start - 1)?.isWhitespace() != false &&
+                text.getOrNull(end + 1)?.isWhitespace() != false
+        val openTag = lastOpenedTags.lastOrNull()
+        val closesOpenTag =
+            openTag != null && openTag.first() == marker && end - start + 1 >= openTag.length
+
+        return isBetweenSpaces && !closesOpenTag
+    }
+
     var isLineStart = false
     var isTwoSpaceIndent = false
     var isReachedFirstIndent = false
@@ -707,7 +913,7 @@ internal fun correctMarkdownText(text: String): String {
                     pendingTag.isEmpty() &&
                     (nextChar == null || nextChar == ' ' || nextChar == '\n')
 
-            if (isBulletMarker) {
+            if (isBulletMarker || isTextMarker(i)) {
                 // Emit the star verbatim as a list-item marker without folding the
                 // surrounding spaces into a paired emphasis delimiter.
                 addPendingSpaces()
@@ -751,6 +957,7 @@ private fun encodeMarkdownNodeToRichText(
     onText: (text: String) -> Unit,
     onHtmlTag: (tag: String) -> Unit,
     onHtmlBlock: (html: String) -> Unit,
+    onCodeBlock: (language: String?, lines: List<String>) -> Unit,
 ) {
     when (node.type) {
         MarkdownTokenTypes.TEXT -> onText(node.getTextInNode(markdown).toString())
@@ -767,6 +974,7 @@ private fun encodeMarkdownNodeToRichText(
         MarkdownTokenTypes.EXCLAMATION_MARK -> onText("!")
         MarkdownTokenTypes.EMPH -> onText("*")
         GFMTokenTypes.TILDE -> onText("~")
+        GFMTokenTypes.EQUALS -> onText("=")
         MarkdownElementTypes.STRONG, GFMElementTypes.STRIKETHROUGH -> {
             onOpenNode(node)
             val children = node.children.toMutableList()
@@ -783,6 +991,7 @@ private fun encodeMarkdownNodeToRichText(
                     onText = onText,
                     onHtmlTag = onHtmlTag,
                     onHtmlBlock = onHtmlBlock,
+                    onCodeBlock = onCodeBlock,
                 )
             }
             onCloseNode(node)
@@ -802,6 +1011,7 @@ private fun encodeMarkdownNodeToRichText(
                     onText = onText,
                     onHtmlTag = onHtmlTag,
                     onHtmlBlock = onHtmlBlock,
+                    onCodeBlock = onCodeBlock,
                 )
             }
             onCloseNode(node)
@@ -816,35 +1026,7 @@ private fun encodeMarkdownNodeToRichText(
         MarkdownElementTypes.INLINE_LINK -> {
             onOpenNode(node)
             val linkText = node.findChildOfType(MarkdownElementTypes.LINK_TEXT)
-            if (node.parent?.type == MarkdownElementTypes.IMAGE) {
-                // The label of an image is its alt text, taken as written.
-                onText(linkText?.getTextInNode(markdown)?.drop(1)?.dropLast(1)?.toString() ?: "")
-            } else {
-                // The label of a link is inline content: an image, bold, code and so on.
-                val children = linkText?.children.orEmpty().toMutableList()
-                children.removeFirstOrNull()
-                children.removeLastOrNull()
-                children.fastForEach { child ->
-                    encodeMarkdownNodeToRichText(
-                        node = child,
-                        markdown = markdown,
-                        onOpenNode = onOpenNode,
-                        onCloseNode = onCloseNode,
-                        onText = onText,
-                        onHtmlTag = onHtmlTag,
-                        onHtmlBlock = onHtmlBlock,
-                    )
-                }
-            }
-            onCloseNode(node)
-        }
-
-        MarkdownTokenTypes.HTML_TAG -> {
-            onHtmlTag(node.getTextInNode(markdown).toString())
-        }
-
-        MarkdownElementTypes.HTML_BLOCK -> {
-            
+            if (node.parent?.type == Markdown
 ```
 
 ### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/markdown/RichTextStateMarkdownParser.kt`
@@ -864,6 +1046,10 @@ import com.mohamedrejeb.richeditor.model.RichSpanStyle
 import com.mohamedrejeb.richeditor.model.RichSpanStyleRegistry
 import com.mohamedrejeb.richeditor.model.RichTextState
 import com.mohamedrejeb.richeditor.paragraph.RichParagraph
+import com.mohamedrejeb.richeditor.paragraph.codeBlockGroups
+import com.mohamedrejeb.richeditor.paragraph.codeBlockOf
+import com.mohamedrejeb.richeditor.paragraph.plainText
+import com.mohamedrejeb.richeditor.paragraph.type.CodeBlock
 import com.mohamedrejeb.richeditor.paragraph.type.ConfigurableListLevel
 import com.mohamedrejeb.richeditor.paragraph.type.DefaultParagraph
 import com.mohamedrejeb.richeditor.paragraph.type.OrderedList
@@ -901,6 +1087,7 @@ internal object RichTextStateMarkdownParser : RichTextStateParser<String> {
         val openedNodes = mutableListOf<ASTNode>()
         val openedHtmlTags = mutableListOf<String>()
         val richParagraphList = mutableListOf(RichParagraph())
+        val paragraphsAfterCodeBlocks = mutableListOf<RichParagraph>()
         var brParagraphIndices = mutableListOf<Int>()
         var currentRichSpan: RichSpan? = null
         var currentRichParagraphType: ParagraphType = DefaultParagraph()
@@ -976,12 +1163,28 @@ internal object RichTextStateMarkdownParser : RichTextStateParser<String> {
         }
 
         // Correct the markdown text first so we can use it in callbacks
-        val correctedMarkdown = correctMarkdownText(input)
+        // intellij-markdown only reads LF line ends reliably, so normalise CRLF before parsing.
+        val correctedMarkdown = correctMarkdownOutsideFences(input.replace("\r\n", "\n"))
 
         encodeMarkdownToRichText(
             markdown = correctedMarkdown,
             onText = { text ->
                 onText(text)
+            },
+            onCodeBlock = { language, lines ->
+                // The blank lines before a fence are syntax, not content: each EOL opened a paragraph.
+                // A paragraph made by <br> is content the author asked for, so stop there.
+                while (
+                    richParagraphList.lastIndex !in brParagraphIndices &&
+                    richParagraphList.lastOrNull()?.let { it.isBlank() && it.type is DefaultParagraph } == true
+                )
+                    richParagraphList.removeAt(richParagraphList.lastIndex)
+                richParagraphList.addAll(codeBlockOf(language, lines))
+                // Text after the block must start a paragraph of its own, never join the last code line.
+                val after = RichParagraph()
+                richParagraphList.add(after)
+                paragraphsAfterCodeBlocks.add(after)
+                currentRichSpan = null
             },
             onOpenNode = { node ->
                 val lastOpenedNode = openedNodes.lastOrNull()
@@ -1036,30 +1239,7 @@ internal object RichTextStateMarkdownParser : RichTextStateParser<String> {
                         currentRichParagraph.type = currentRichParagraphType
                     }
 
-                    // Apply paragraph style (if applicable)
-                    tagParagraphStyle?.let {
-                        currentRichParagraph.paragraphStyle = currentRichParagraph.paragraphStyle.merge(it)
-                    }
-                    // Record heading level so encoding stays semantic instead of fingerprinting.
-                    if (node.type in HeadingStyle.markdownHeadingNodes) {
-                        currentRichParagraph.headingStyle = when (node.type) {
-                            MarkdownElementTypes.ATX_1 -> HeadingStyle.H1
-                            MarkdownElementTypes.ATX_2 -> HeadingStyle.H2
-                            MarkdownElementTypes.ATX_3 -> HeadingStyle.H3
-                            MarkdownElementTypes.ATX_4 -> HeadingStyle.H4
-                            MarkdownElementTypes.ATX_5 -> HeadingStyle.H5
-                            MarkdownElementTypes.ATX_6 -> HeadingStyle.H6
-                            else -> HeadingStyle.Normal
-                        }
-                    }
-
-                    val newRichSpan = RichSpan(paragraph = currentRichParagraph)
-                    newRichSpan.spanStyle = tagSpanStyle ?: SpanStyle()
-
-                    if (newRichSpan.spanStyle != SpanStyle()) {
-                        currentRichSpan = newRichSpan
-                        currentRichParagraph.children.add(newRichSpan)
-                    } e
+                    // Apply paragraph style (if a
 ```
 
 ### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/parser/utils/ElementsParagraphStyle.kt`
@@ -1180,6 +1360,7 @@ internal fun AnnotatedString.Builder.appendRichSpan(
 
         if (
             previousRichSpan != null &&
+            !richSpan.richSpanStyle.isAtomic &&
             previousRichSpan.spanStyle == richSpan.spanStyle &&
             previousRichSpan.richSpanStyle == richSpan.richSpanStyle &&
             previousRichSpan.children.isEmpty() &&
@@ -1413,20 +1594,7 @@ private fun effectiveSpanStyle(state: RichTextState, richSpan: RichSpan): SpanSt
             richSpan.spanStyle.diff(headingStyle.defaultSpanStyle)
     val spanStyle = ownSpanStyle.merge(resolveRichSpanStyleStyle(state, richSpan.richSpanStyle))
     val inheritedDecoration = richSpan.parent?.fullSpanStyle?.textDecoration ?: return spanStyle
-    val ownDecoration = spanStyle.textDecoration ?: return spanStyl
-```
-
-### Core Architecture Module: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/utils/FloatUtils.kt`
-```
-package com.mohamedrejeb.richeditor.utils
-
-import kotlin.math.pow
-import kotlin.math.roundToInt
-
-public fun Float.maxDecimals(decimals: Int): Float {
-    val multiplier = 10.0.pow(decimals.toDouble()).toFloat()
-    return (this * multiplier).roundToInt() / multiplier
-}
+    val ownDecorati
 ```
 
 
@@ -1459,498 +1627,388 @@ public fun Float.maxDecimals(decimals: Int): Float {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3254ff75` (2026-11-11)
-**Commit Message**: Merge pull request #860 from MohamedRejeb/fix/issue-857-exit-list-paragraph-below
+### Incident Patch 1: `2c9a6d18` (2026-12-09)
+**Commit Message**: Merge pull request #879 from MohamedRejeb/fix/scrolling-code-block-crash
 
-fix: leaving a list with Enter no longer damages the paragraph below
+fix: sideways scrolling code blocks no longer crash at the start of a text or next to each other
 
-**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/RichTextState.kt` (modified, +14/-0)
+**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/CodeBlockRendering.kt` (modified, +6/-2)
 ```diff
-@@ -4443,12 +4443,26 @@ public class RichTextState internal constructor(
-                     richSpan.paragraph.isEmpty() &&
-                     richSpan.paragraph.type is ConfigurableListLevel
-                 ) {
-+                    // No paragraph is added, so the newline leaves the text as well: left in, the
-+                    // scan meets it again behind the dropped prefix and splits the paragraph below.
-+                    tempTextFieldValue = tempTextFieldValue.copy(
-+                        text = tempTextFieldValue.text.removeRange(index, index + 1),
-+                        selection = TextRange(tempTextFieldValue.selection.min - 1),
-+                    )
-+
-                     // Exit list by removing list formatting
-                     tempTextFieldValue = updateParagraphType(
-                         paragraph = richSpan.paragraph,
-                         newType = DefaultParagraph(),
-                         textFieldValue = tempTextFieldValue,
-                     )
-+
-+                    // Numbered items below are a list of their own now
-+                    tempTextFieldValue = adjustOrderedListsNumbers(
-+                        startParagraphIndex = paragraphIndex + 1,
-+                        startNumber = 1,
-+                        textFieldValue = tempTextFieldValue,
-+                    )
-                     newParagraphFirstRichSpan.spanStyle = SpanStyle()
-                     newParagraphFirstRichSpan.richSpanStyle = RichSpanStyle.Default
+@@ -146,13 +146,17 @@ internal fun AnnotatedString.withCodeBlockPlaceholders(blocks: List<RenderedCode
+         var from = 0
+         blocks.forEachIndexed { index, block ->
+             if (block.range.collapsed) return@forEachIndexed
+-            append(source.subSequence(from, block.range.min))
++            // An empty piece still carries the start of the paragraph after it, here the block's
++            // own first line, and a layout rejects a placeholder that touches a second paragraph.
++            if (from < block.range.min) append(source.subSequence(from, block.range.min))
+             withStyle(ParagraphStyle()) {
+                 appendInlineContent(codeBlockInlineId(index), source.text.substring(block.range.min, block.range.max))
+             }
+             from = block.range.max
+         }
+-        append(source.subSequence(from, source.length))
++        // An empty last line of a block that ends the text is part of its placeholder.
++        val endsInBlock = blocks.last().let { !it.range.collapsed && it.lastLineOffset == source.length }
++        if (!endsInBlock) append(source.subSequence(from, source.length))
+     }
+ }
  
 ```
 
-**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/model/Issue857ExitListAboveParagraphTest.kt` (added, +202/-0)
+**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/model/CodeBlockRenderingTest.kt` (modified, +27/-0)
 ```diff
-@@ -0,0 +1,202 @@
-+package com.mohamedrejeb.richeditor.model
+@@ -7,6 +7,8 @@ import androidx.compose.ui.text.TextRange
+ import androidx.compose.ui.text.font.FontFamily
+ import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
+ import com.mohamedrejeb.richeditor.highlight.CodeBlockColors
++import com.mohamedrejeb.richeditor.paragraph.RichParagraph
++import com.mohamedrejeb.richeditor.paragraph.codeBlockOf
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertFalse
+@@ -112,6 +114,31 @@ class CodeBlockRenderingTest {
+         assertSame(state.annotatedString, state.annotatedString.withCodeBlockStyles(emptyList()))
+     }
+ 
++    @Test
++    fun `withCodeBlockPlaceholders makes each block one paragraph that no other paragraph touches`() {
++        val state = stateOf("```\none\n```\n\n```\ntwo\n\n```")
++        val blocks = state.renderedCodeBlocks
++        assertEquals(listOf(TextRange(0, 4), TextRange(4, 8)), blocks.map { it.range })
 +
-+import androidx.compose.foundation.text.input.TextFieldBuffer
-+import androidx.compose.foundation.text.input.toTextFieldBuffer
-+import androidx.compose.ui.text.TextRange
-+import androidx.compose.ui.text.input.TextFieldValue
-+import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
-+import com.mohamedrejeb.richeditor.paragraph.type.DefaultParagraph
-+import com.mohamedrejeb.richeditor.paragraph.type.OrderedList
-+import com.mohamedrejeb.richeditor.paragraph.type.UnorderedList
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertIs
++        val text = state.annotatedString.withCodeBlockPlaceholders(blocks)
 +
-+/**
-+ * Issue 857: Enter on an empty list item leaves the list. With a paragraph below the list, that
-+ * paragraph lost its first character and an extra empty paragraph appeared.
-+ *
-+ * Cause: the exit turned the empty item into a plain paragraph and skipped the new paragraph, but
-+ * left the typed newline in the pending text. Dropping the list prefix moved that newline back, so
-+ * the paragraph scan met it a second time and split the paragraph below, removing its first
-+ * character as if it were the newline. With the list at the end of the document nothing was there
-+ * to split, which hid the bug.
-+ *
-+ * Fix: the exit removes the typed newline from the pending text and steps the caret back with it.
-+ * Numbered items below the exit used to keep their old numbers; they restart at 1, the way they
-+ * are exported.
-+ */
-+@OptIn(ExperimentalRichTextApi::class)
-+class Issue857ExitListAboveParagraphTest {
-+
-+    private fun RichTextState.imeBatch(edit: TextFieldBuffer.() -> Unit) {
-+        val buffer = textFieldState.toTextFieldBuffer()
-+        buffer.edit()
-+        applyChangeList(buffer)
-+        reconcileBufferWithModel(buffer)
-+        val text = buffer.asCharSequence().toString()
-+        val selection = buffer.selection
-+        pendingSelectionDuringSync = null
-+        setTextFieldStateFromValue(text, selection)
-+        handleSelectionChanged(textFieldState.selection, fromGestureObserver = true)
++        assertEquals(state.annotatedString.text, text.text)
++        assertEquals(blocks.map { it.range }, text.paragraphStyles.map { TextRange(it.start, it.end) })
 +    }
-+
-+    private fun RichTextState.type(text: String) {
-+        val at = selection.min
-+        imeBatch {
-+            replace(at, at, text)
-+            selection = TextRange(at + text.length)
-+        }
-+    }
-+
-+    /** Types through the [RichTextState.onTextFieldValueChange] bridge instead of a change list. */
-+    private fun RichTextState.typeThroughBridge(text: String) {
-+        val at = selection.min
-+        val current = annotatedString.text
-+        onTextFieldValueChange(
-+            TextFieldValue(
-+                text = current.substring(0, at) + text + current.substring(at),
-+                selection = TextRange(at + text.length),
-+            )
-+        )
-+    }
-+
-+    /** A list with one item and an empty second item holding the caret, above [below]. */
-+    private fun listAbove(
-+        below: String,
-+        ordered: Boolean = false,
-+        typing: RichTextState.(String) -> Unit = { type(it) },
-+    ): RichTextState =
-+        RichTextState().apply {
-+            setHtml("<p></p>$below")
-+            selection = TextRange(0)
-+            if (ordered) toggleOrderedList() else toggleUnorderedList()
-+            typing("Item")
-+            typing("\n")
-+        }
 +
 +    @Test
-+    fun `leaving a bullet list keeps the paragraph below intact`() {
-+        val state = listAbove("<p>Next line</p>")
-+
-+        state.type("\n")
-+
-+        assertEquals(3, state.richParagraphList.size)
-+        assertIs<UnorderedList>(state.richParagraphList[0].type)
-+        assertIs<DefaultParagraph>(state.richParagraphList[1].type)
-+        assertEquals("• Item  Next line", state.annotatedString.text)
-+        assertEquals(TextRange(7), state.selection)
-+
-+        state.type("Typed")
++    fun `withCodeBlockPlaceholders keeps an empty paragraph after the last block`() {
++        val state = RichTextState(
++            initialRichParagraphList = codeBlockOf(null, listOf("code")) + RichParagraph(),
++        )
++        val text = state.annotatedString.withCodeBlockPlaceholders(state.renderedCodeBlocks)
 +
 +        assertEquals(
-+            "<ul><li>Item</li></ul><p>Typed</p><p>Next line</p>",
-+            state.toHtml(),
++            listOf(TextRange(0, 5), TextRange(5, 5)),
++            text.paragraphStyles.map { TextRange(it.start, it.end) },
 +        )
 +    }
 +
+     @Test
+     fun `the cache tokenizes a block once while its text is unchanged`() {
+         val cache = CodeBlockTokenCache()
+```
+
+**File**: `richeditor-compose/src/desktopTest/kotlin/com/mohamedrejeb/richeditor/ui/CodeBlockOverflowTest.kt` (modified, +31/-0)
+```diff
+@@ -131,6 +131,37 @@ class CodeBlockOverflowTest {
+         onNodeWithTag(ACTION_TAG).assertExists()
+     }
+ 
 +    @Test
-+    fun `leaving a numbered list keeps the paragraph below intact`() {
-+        val state = listAbove("<p>Next line</p>", ordered = true)
++    fun `two scrolling blocks in a row are laid out`() = runDesktopComposeUiTest {
++        val state = RichTextState().apply { setMarkdown("Text\n\n```\none\n```\n\n```\ntwo\n```\n\nAfter") }
++        val layout = layoutOf(state, CodeBlockOverflow.Scroll)
 +
-+        state.type("\n")
-+
-+        assertEquals(3, state.richParagraphList.size)
-+        assertIs<OrderedList>(state.richParagraphList[0].type)
-+        assertIs<DefaultParagraph>(state.richParagraphList[1].type)
-+
-+        state.type("Typed")
-+
-+        assertEquals(
-+            "<ol><li>Item</li></ol><p>Typed</p><p>Next line</p>",
-+            state.toHtml(),
-+        )
++        assertEquals(2, state.renderedCodeBlocks.size)
++        assertEquals(4, layout.lineCount)
 +    }
 +
 +    @Test
-+    fun `leaving a list keeps every paragraph below intact`() {
-+        val state = listAbove("<p>First</p><p>Second</p>")
++    fun `a text that starts with a scrolling block is laid out`() = runDesktopComposeUiTest {
++        val state = RichTextState().apply { setMarkdown("```\ncode\n```\n\nAfter") }
 +
-+        state.type("\n")
-+        state.type("Typed")
-+
-+        assertEquals(
-+            "<ul><li>Item</li></ul><p>Typed</p><p>First</p><p>Second</p>",
-+            state.toHtml(),
-+        )
++        assertEquals(2, layoutOf(state, CodeBlockOverflow.Scroll).lineCount)
 +    }
 +
 +    @Test
-+    fun `leaving a list above another list keeps that list intact`() {
-+        val state = listAbove("<ol><li>One</li><li>Two</li></ol>")
++    fun `a text that is only a scrolling block is laid out`() = runDesktopComposeUiTest {
++        val state = RichTextState().apply { setMarkdown("```\ncode\n```") }
 +
-+        state.type("\
++        assertEquals(1, layoutOf(state, CodeBlockOverflow.Scroll).lineCount)
++    }
++
++    @Test
++    fun `an empty last line of a scrolling block at the end adds no line below the block`() = runDesktopComposeUiTest {
++        val state = RichTextState().apply { setMarkdown("Text\n\n```\ncode\n\n```") }
++
++        assertEquals("code\n", state.renderedCodeBlocks.single().code)
++        assertEquals(2, layoutOf(state, CodeBlockOverflow.Scroll).lineCount)
++    }
++
+     private companion object {
+         const val VIEW_WIDTH = 240
+         const val TEXT_TAG = "text"
 ```
 
 ---
 
-### Incident Patch 2: `3e4ae7e4` (2026-11-11)
-**Commit Message**: Merge pull request #853 from MohamedRejeb/fix/list-indent-first-frame
+### Incident Patch 2: `e7ba5599` (2026-12-09)
+**Commit Message**: fix: sideways scrolling code blocks no longer crash at the start of a text or next to each other
 
-fix: list items keep their indent from the first frame of a read-only view
-
-**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/RichTextConfig.kt` (modified, +2/-0)
+**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/CodeBlockRendering.kt` (modified, +6/-2)
 ```diff
-@@ -347,6 +347,8 @@ internal fun RichTextConfig.headingSpanStyleFor(headingStyle: HeadingStyle): Spa
- 
- internal const val DefaultListIndent = 38
- 
-+internal const val StartTextWidthSentinel = "x"
-+
- internal val DefaultUnorderedListStyleType =
-     UnorderedListStyleType.from("•", "◦", "▪")
+@@ -146,13 +146,17 @@ internal fun AnnotatedString.withCodeBlockPlaceholders(blocks: List<RenderedCode
+         var from = 0
+         blocks.forEachIndexed { index, block ->
+             if (block.range.collapsed) return@forEachIndexed
+-            append(source.subSequence(from, block.range.min))
++            // An empty piece still carries the start of the paragraph after it, here the block's
++            // own first line, and a layout rejects a placeholder that touches a second paragraph.
++            if (from < block.range.min) append(source.subSequence(from, block.range.min))
+             withStyle(ParagraphStyle()) {
+                 appendInlineContent(codeBlockInlineId(index), source.text.substring(block.range.min, block.range.max))
+             }
+             from = block.range.max
+         }
+-        append(source.subSequence(from, source.length))
++        // An empty last line of a block that ends the text is part of its placeholder.
++        val endsInBlock = blocks.last().let { !it.range.collapsed && it.lastLineOffset == source.length }
++        if (!endsInBlock) append(source.subSequence(from, source.length))
+     }
+ }
  
 ```
 
-**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/RichTextState.kt` (modified, +49/-1)
+**File**: `richeditor-compose/src/commonTest/kotlin/com/mohamedrejeb/richeditor/model/CodeBlockRenderingTest.kt` (modified, +27/-0)
 ```diff
-@@ -5553,7 +5553,11 @@ public class RichTextState internal constructor(
-                     paragraphType is ConfigurableStartTextWidth &&
-                     paragraphType.startText.isNotEmpty() &&
-                     paragraphType.startRichSpan.textRange.min >= 0 &&
--                    paragraphType.startRichSpan.textRange.max <= offsetLimit
-+                    paragraphType.startRichSpan.textRange.max <= offsetLimit &&
-+                    // A prefix whose end wrapped to the next line has no width to read here,
-+                    // and feeding the bogus distance back into the indent never settles.
-+                    textLayoutResult.getLineForOffset(paragraphType.startRichSpan.textRange.min) ==
-+                    textLayoutResult.getLineForOffset(paragraphType.startRichSpan.textRange.max)
-                 ) {
-                     val start =
-                         textLayoutResult.getHorizontalPosition(
-@@ -5605,6 +5609,50 @@ public class RichTextState internal constructor(
+@@ -7,6 +7,8 @@ import androidx.compose.ui.text.TextRange
+ import androidx.compose.ui.text.font.FontFamily
+ import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
+ import com.mohamedrejeb.richeditor.highlight.CodeBlockColors
++import com.mohamedrejeb.richeditor.paragraph.RichParagraph
++import com.mohamedrejeb.richeditor.paragraph.codeBlockOf
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertFalse
+@@ -112,6 +114,31 @@ class CodeBlockRenderingTest {
+         assertSame(state.annotatedString, state.annotatedString.withCodeBlockStyles(emptyList()))
+     }
+ 
++    @Test
++    fun `withCodeBlockPlaceholders makes each block one paragraph that no other paragraph touches`() {
++        val state = stateOf("```\none\n```\n\n```\ntwo\n\n```")
++        val blocks = state.renderedCodeBlocks
++        assertEquals(listOf(TextRange(0, 4), TextRange(4, 8)), blocks.map { it.range })
++
++        val text = state.annotatedString.withCodeBlockPlaceholders(blocks)
++
++        assertEquals(state.annotatedString.text, text.text)
++        assertEquals(blocks.map { it.range }, text.paragraphStyles.map { TextRange(it.start, it.end) })
++    }
++
++    @Test
++    fun `withCodeBlockPlaceholders keeps an empty paragraph after the last block`() {
++        val state = RichTextState(
++            initialRichParagraphList = codeBlockOf(null, listOf("code")) + RichParagraph(),
++        )
++        val text = state.annotatedString.withCodeBlockPlaceholders(state.renderedCodeBlocks)
++
++        assertEquals(
++            listOf(TextRange(0, 5), TextRange(5, 5)),
++            text.paragraphStyles.map { TextRange(it.start, it.end) },
++        )
++    }
++
+     @Test
+     fun `the cache tokenizes a block once while its text is unchanged`() {
+         val cache = CodeBlockTokenCache()
+```
+
+**File**: `richeditor-compose/src/desktopTest/kotlin/com/mohamedrejeb/richeditor/ui/CodeBlockOverflowTest.kt` (modified, +31/-0)
+```diff
+@@ -131,6 +131,37 @@ class CodeBlockOverflowTest {
+         onNodeWithTag(ACTION_TAG).assertExists()
+     }
+ 
++    @Test
++    fun `two scrolling blocks in a row are laid out`() = runDesktopComposeUiTest {
++        val state = RichTextState().apply { setMarkdown("Text\n\n```\none\n```\n\n```\ntwo\n```\n\nAfter") }
++        val layout = layoutOf(state, CodeBlockOverflow.Scroll)
++
++        assertEquals(2, state.renderedCodeBlocks.size)
++        assertEquals(4, layout.lineCount)
++    }
++
++    @Test
++    fun `a text that starts with a scrolling block is laid out`() = runDesktopComposeUiTest {
++        val state = RichTextState().apply { setMarkdown("```\ncode\n```\n\nAfter") }
++
++        assertEquals(2, layoutOf(state, CodeBlockOverflow.Scroll).lineCount)
++    }
++
++    @Test
++    fun `a text that is only a scrolling block is laid out`() = runDesktopComposeUiTest {
++        val state = RichTextState().apply { setMarkdown("```\ncode\n```") }
++
++        assertEquals(1, layoutOf(state, CodeBlockOverflow.Scroll).lineCount)
++    }
++
++    @Test
++    fun `an empty last line of a scrolling block at the end adds no line below the block`() = runDesktopComposeUiTest {
++        val state = RichTextState().apply { setMarkdown("Text\n\n```\ncode\n\n```") }
++
++        assertEquals("code\n", state.renderedCodeBlocks.single().code)
++        assertEquals(2, layoutOf(state, CodeBlockOverflow.Scroll).lineCount)
++    }
++
+     private companion object {
+         const val VIEW_WIDTH = 240
+         const val TEXT_TAG = "text"
+```
+
+---
+
+### Incident Patch 3: `a762f678` (2026-12-09)
+**Commit Message**: Merge pull request #878 from MohamedRejeb/fix/json-version-for-code-blocks
+
+fix: a JSON document with a code block is written as schema version 2
+
+**File**: `docs/json_import_export.md` (modified, +2/-2)
+```diff
+@@ -28,7 +28,7 @@ These two extensions are the whole public API of the module. To work with the st
+ 
+ ## Format
+ 
+-The envelope is `{"v": 1, "blocks": [...]}` where `v` is the schema version. The version this library reads and writes is exposed as `CURRENT_JSON_SCHEMA_VERSION`, so stored documents can be checked for compatibility before calling `setJson`. Example:
++The envelope is `{"v": 1, "blocks": [...]}` where `v` is the schema version. The newest version this library reads is exposed as `CURRENT_JSON_SCHEMA_VERSION` (2), so stored documents can be checked for compatibility before calling `setJson`. A document is written with the lowest version that can hold it: `2` when it has a code block, `1` otherwise. Example:
+ 
+ ```json
+ {
+@@ -68,7 +68,7 @@ Each mark is `{"k": kind, "r": [first, last], ...}` with an inclusive range. Kin
+ 
+ ## Stability guarantees
+ 
+-- **Versioned**: every document carries `"v"`. Documents from newer schema versions are rejected with `UnsupportedRichTextJsonVersionException` instead of being decoded lossily.
++- **Versioned**: every document carries `"v"`. Documents from newer schema versions are rejected with `UnsupportedRichTextJsonVersionException` instead of being decoded lossily. Code blocks are version 2, so a reader from 1.1 or 1.2 rejects a document with a code block by its version, and still reads every document without one.
+ - **Canonical**: the same content always encodes to the same string, so JSON strings can be compared for equality in tests and caches.
+ - **Idempotent round-trip**: `toJson` after `setJson` returns the identical string for any document made of editor-representable content (everything in the tables above except `Unknown` marks).
+ - **Unknown mark kinds are tolerated, not preserved**: a document from a newer or extended producer decodes without failing, but the editor cannot represent unknown marks, so `setJson` followed by `toJson` drops them. To keep forward-compatible data intact, store the original JSON and treat the editor as a consumer.
+```
+
+**File**: `richeditor-compose-json/src/commonMain/kotlin/com/mohamedrejeb/richeditor/json/RichTextDocumentCodec.kt` (modified, +3/-2)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ package com.mohamedrejeb.richeditor.json
+ 
++import com.mohamedrejeb.richeditor.document.RichTextBlockType
+ import com.mohamedrejeb.richeditor.document.RichTextDocument
+ import com.mohamedrejeb.richeditor.json.internal.decodeBlock
+ import com.mohamedrejeb.richeditor.json.internal.encodeBlock
+@@ -18,7 +19,7 @@ import kotlinx.serialization.json.intOrNull
+ import kotlinx.serialization.json.put
+ 
+ /**
+- * Serializes [RichTextDocument]s to and from versioned rich text JSON (schema v1).
++ * Serializes [RichTextDocument]s to and from versioned rich text JSON.
+  *
+  * The output is canonical: the same document always produces the same string, so it is
+  * safe to compare, cache, and store. Unknown mark kinds decode to
+@@ -33,7 +34,7 @@ internal object RichTextDocumentCodec {
+         document: RichTextDocument,
+         registry: RichSpanStyleRegistry,
+     ): JsonObject = buildJsonObject {
+-        put("v", CURRENT_JSON_SCHEMA_VERSION)
++        put("v", if (document.blocks.any { it.type is RichTextBlockType.CodeBlock }) 2 else 1)
+         put(
+             "blocks",
+             buildJsonArray {
+```
+
+**File**: `richeditor-compose-json/src/commonMain/kotlin/com/mohamedrejeb/richeditor/json/RichTextJsonSchema.kt` (modified, +7/-3)
+```diff
+@@ -3,11 +3,15 @@ package com.mohamedrejeb.richeditor.json
+ import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
+ 
+ /**
+- * Version written to the "v" field of every serialized document. Compare a stored
+- * document's "v" against this to check compatibility before calling [setJson].
++ * The newest schema version this library reads. Compare a stored document's "v" against this
++ * to check compatibility before calling [setJson].
++ *
++ * A document is written with the lowest version that can hold it: 2 when it has a code block,
++ * 1 otherwise. A reader from before code blocks therefore still reads every document it can,
++ * and rejects the others by their version.
+  */
+ @ExperimentalRichTextApi
+-public const val CURRENT_JSON_SCHEMA_VERSION: Int = 1
++public const val CURRENT_JSON_SCHEMA_VERSION: Int = 2
+ 
+ /** Thrown by [setJson] when JSON is structurally invalid for the rich text schema. */
+ @ExperimentalRichTextApi
+```
+
+**File**: `richeditor-compose-json/src/commonTest/kotlin/com/mohamedrejeb/richeditor/json/CodeBlockJsonTest.kt` (modified, +15/-1)
+```diff
+@@ -24,7 +24,7 @@ class CodeBlockJsonTest {
+     @Test
+     fun `language and blockStart are written and left out when unset`() {
+         assertEquals(
+-            """{"v":1,"blocks":[""" +
++            """{"v":2,"blocks":[""" +
+                 """{"id":"b0","type":"code-block","language":"kotlin","blockStart":true,"text":"val a","spans":[]},""" +
+                 """{"id":"b1","type":"code-block","language":"kotlin","text":"","spans":[]},""" +
+                 """{"id":"b2","type":"code-block","blockStart":true,"text":"c","spans":[]},""" +
+@@ -33,6 +33,20 @@ class CodeBlockJsonTest {
+         )
+     }
+ 
++    @Test
++    fun `a document without a code block is still written as version 1`() {
++        val plain = RichTextDocument(blocks = listOf(RichTextBlock(text = "a")))
++
++        assertEquals("""{"v":1,""", codecEncode(plain).take(7))
++    }
++
++    @Test
++    fun `a version 1 document with a code block is still read`() {
++        val decoded = codecDecode("""{"v":1,"blocks":[{"id":"b0","type":"code-block","text":"a","spans":[]}]}""")
++
++        assertEquals(RichTextBlockType.CodeBlock(null, isBlockStart = false), decoded.blocks.single().type)
++    }
++
+     @Test
+     fun `code blocks survive a json round trip`() {
+         assertEquals(document.blocks, codecDecode(codecEncode(document)).blocks)
+```
+
+**File**: `richeditor-compose-json/src/commonTest/kotlin/com/mohamedrejeb/richeditor/json/RichTextDocumentCodecDecodeTest.kt` (modified, +1/-1)
+```diff
+@@ -40,7 +40,7 @@ class RichTextDocumentCodecDecodeTest {
+     @Test
+     fun `newer version is rejected`() {
+         assertFailsWith<UnsupportedRichTextJsonVersionException> {
+-            codecDecode("""{"v":2,"blocks":[]}""")
++            codecDecode("""{"v":3,"blocks":[]}""")
          }
      }
  
-+    /**
-+     * Measures the prefix of every list paragraph that has no width yet, so a state that has
-+     * never been laid out renders its first frame with the final `TextIndent`. The layout pass
-+     * in [adjustRichParagraphLayout] still has the last word on the width.
-+     */
-+    internal fun measureStartTextWidths(
-+        textMeasurer: TextMeasurer,
-+        style: TextStyle,
-+        density: Density,
-+    ) {
-+        val widths = mutableMapOf<Pair<String, SpanStyle>, TextUnit>()
-+        var isParagraphUpdated = false
-+
-+        richParagraphList.fastForEach { paragraph ->
-+            val type = paragraph.type
-+            if (type !is ConfigurableStartTextWidth || type.startText.isEmpty() || type.startTextWidth != 0.sp)
-+                return@fastForEach
-+
-+            val markerStyle = paragraph.getListMarkerSpanStyle(
-+                config.listMarkerStyleBehavior,
-+                config.listMarkerStyle,
-+                config.headingSpanStyleFor(paragraph.headingStyle),
-+            )
-+            type.startTextWidth = widths.getOrPut(type.startText to markerStyle) {
-+                // The prefix ends with a space, which a line does not count when it is last:
-+                // measure up to a character placed after it instead.
-+                val layout = textMeasurer.measure(
-+                    text = AnnotatedString(type.startText + StartTextWidthSentinel, markerStyle),
-+                    style = style,
-+                    softWrap = false,
-+                )
-+                with(density) {
-+                    layout.getHorizontalPosition(type.startText.length, usePrimaryDirection = true)
-+                        .absoluteValue
-+                        .toSp()
-+                }
-+            }
-+            isParagraphUpdated = true
-+        }
-+
-+        if (isParagraphUpdated)
-+            updateTextFieldValue(textFieldValue)
-+    }
-+
-     /**
-      * Test-only: simulates an `adjustRichParagraphLayout` pass having recorded a
-      * measured prefix width for [startText]. Used to verify the cache → render
 ```
 
-**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/ui/BasicRichText.kt` (modified, +4/-0)
+**File**: `richeditor-compose-json/src/commonTest/kotlin/com/mohamedrejeb/richeditor/json/RichTextJsonSchemaTest.kt` (modified, +2/-2)
 ```diff
-@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalDensity
- import androidx.compose.ui.platform.LocalUriHandler
- import androidx.compose.ui.text.TextLayoutResult
- import androidx.compose.ui.text.TextStyle
-+import androidx.compose.ui.text.rememberTextMeasurer
- import androidx.compose.ui.text.style.TextOverflow
- import androidx.compose.ui.unit.TextUnit
- import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
-@@ -63,6 +64,9 @@ public fun BasicRichText(
+@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
+ 
+ class RichTextJsonSchemaTest {
+     @Test
+-    fun `current schema version is 1`() {
+-        assertEquals(1, CURRENT_JSON_SCHEMA_VERSION)
++    fun `current schema version is 2`() {
++        assertEquals(2, CURRENT_JSON_SCHEMA_VERSION)
      }
-     val maxImageWidthProvider = remember { RichTextMaxImageWidthProvider() }
- 
-+    // Before the first read of the annotated string, so the first frame has the final indent.
-+    state.measureStartTextWidths(rememberTextMeasurer(), style, density)
-+
-     val text = remember(state.annotatedString, state.highlights) {
-         state.annotatedString.withHighlights(state.highlights)
-     }
-```
-
-**File**: `richeditor-compose/src/desktopTest/kotlin/com/mohamedrejeb/richeditor/ui/StreamedListIndentStabilityTest.kt` (added, +146/-0)
-```diff
-@@ -0,0 +1,146 @@
-+package com.mohamedrejeb.richeditor.ui
-+
-+import androidx.compose.foundation.layout.Column
-+import androidx.compose.foundation.layout.width
-+import androidx.compose.runtime.getValue
-+import androidx.compose.runtime.mutableStateOf
-+import androidx.compose.runtime.remember
-+import androidx.compose.runtime.setValue
-+import androidx.compose.ui.Modifier
-+import androidx.compose.ui.test.ExperimentalTestApi
-+import androidx.compose.ui.test.runDesktopComposeUiTest
-+import androidx.compose.ui.text.TextRange
-+import androidx.compose.ui.text.TextStyle
-+import androidx.compose.ui.unit.dp
-+import androidx.compose.ui.unit.sp
-+import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
-+import com.mohamedrejeb.richeditor.model.HeadingStyle
-+import com.mohamedrejeb.richeditor.model.RichTextState
-+import com.mohamedrejeb.richeditor.paragraph.type.ConfigurableStartTextWidth
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertTrue
-+
-+/**
-+ * A read-only view that shows streamed Markdown gets new content on every chunk, often in a
-+ * state that has never been laid out. Its list items must sit at their final indent on the
-+ * first frame: a frame at the unmeasured indent followed by a corrected one makes every item
-+ * jump sideways on each chunk.
-+ */
-+@OptIn(ExperimentalTestApi::class, ExperimentalRichTextApi::class)
-+class StreamedListIndentStabilityTest {
-+
-+    private val style = TextStyle(fontSize = 16.sp)
-+
-+    private val bulletChunks = listOf("- one", "- one\n- two", "- one\n- two\n- three and more")
-+
-+    private val numberedChunks = listOf(
-+        "1. a",
-+        (1..9).joinToString("\n") { "$it. item" },
-+        (1..10).joinToString("\n") { "$it. item" },
-+    )
-+
-+    /**
-+     * Streams [chunks] into a view and returns, for every text layout, where the text of the
-+     * first list item starts. [newStatePerChunk] rebuilds the state for each chunk instead of
-+     * calling `setMarkdown` on the same one.
-+     */
-+    private fun firstItemTextStarts(
-+        chunks: List<String>,
-+        newStatePerChunk: Boolean,
-+        prefixLength: Int,
-+    ): List<Float> {
-+        val starts = mutableListOf<Float>()
-+        runDesktopComposeUiTest(width = 500, height = 600) {
-+            var markdown by mutableStateOf(chunks.first())
-+            val sharedState = RichTextState()
-+            setContent {
-+                val state =
-+                    if (newStatePerChunk)
-+                        remember(markdown) { RichTextState().apply { setMarkdown(markdown) } }
-+                    else
-+                        remember(markdown) { sharedState.apply { setMarkdown(markdown) } }
-+                BasicRichText(
-+                    state = state,
-+                    style = style,
-+                    modifier = Modifier.width(400.dp),
-+                    onTextLayout = { starts += it.getHorizontalPosition(prefixLength, true) },
-+                )
-+            }
-+            waitForIdle()
-+            chunks.drop(1).forEach { chunk ->
-+                markdown = chunk
-+                waitForIdle()
-+            }
-+        }
-+        return starts
-+    }
-+
-+    private fun assertStable(starts: List<Float>) {
-+        assertTrue(starts.isNotEmpty(), "Expected at least one text layout")
-+        assertEquals(1, starts.distinct().size, "List item moved between layouts: $starts")
-+    }
-+
-+    @Test
-+    fun `bullet items keep their indent when every chunk builds a new state`() =
-+        assertStable(firstItemTextStarts(bulletChunks, newStatePerChunk = true, prefixLength = 2))
-+
-+    @Test
-+    fun `bullet items keep their indent when chunks are set on the same state`() =
-+        assertStable(firstItemTextStarts(bulletChunks, newStatePerChunk = false, prefixLength = 2))
-+
-+    @Test
-+    fun `numbered items keep their indent when every chunk builds a new state`() =
-+        assertStable(firstItemTextStarts(numberedChunks, newStatePerChunk = true, prefixLength = 3))
-+
-+    @Test
-+    fun `numbered items keep their indent when chunks are set on the same state`() =
-+        assertStable(firstItemTextStarts(numberedChunks, newStatePerChunk = false, prefixLength = 3))
-+
-+    @Test
-+    fun `a heading item restyled by the config keeps its indent`() {
-+        val starts = mutableListOf<Float>()
-+        runDesktopComposeUiTest(width = 500, height = 600) {
-+            val state = RichTextState().apply {
-+                config.headingTextStyles = mapOf(HeadingStyle.H1 to TextStyle(fontSize = 40.sp))
-+                setMarkdown("- one")
-+                selection = TextRange(annotatedString.text.length)
-+                setHeadingStyle(HeadingStyle.H1)
-+            }
-+            setContent {
-+                BasicRichText(
-+                    state = state,
-+                    style = style,
-+                    modifier = Modifier.width(400.dp),
-+                    onTextLayout = { starts += it.getHorizontalPosition(2, true) },
-+                )
-
-```
-
----
-
-### Incident Patch 3: `ebab3ffe` (2026-11-11)
-**Commit Message**: fix: a heading list item restyled by the config keeps its indent from the first frame
-
-**File**: `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/RichTextState.kt` (modified, +5/-2)
-```diff
-@@ -5627,8 +5627,11 @@ public class RichTextState internal constructor(
-             if (type !is ConfigurableStartTextWidth || type.startText.isEmpty() || type.startTextWidth != 0.sp)
-                 return@fastForEach
- 
--            val markerStyle =
--                paragraph.getListMarkerSpanStyle(config.listMarkerStyleBehavior, config.listMarkerStyle)
-+            val markerStyle = paragraph.getListMarkerSpanStyle(
-+                config.listMarkerStyleBehavior,
-+                config.listMarkerStyle,
-+                config.headingSpanStyleFor(paragraph.headingStyle),
-+            )
-             type.startTextWidth = widths.getOrPut(type.startText to markerStyle) {
-                 // The prefix ends with a space, which a line does not count when it is last:
-                 // measure up to a character placed after it instead.
-```
-
-**File**: `richeditor-compose/src/desktopTest/kotlin/com/mohamedrejeb/richeditor/ui/StreamedListIndentStabilityTest.kt` (modified, +27/-1)
-```diff
-@@ -9,9 +9,12 @@ import androidx.compose.runtime.setValue
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.test.ExperimentalTestApi
- import androidx.compose.ui.test.runDesktopComposeUiTest
-+import androidx.compose.ui.text.TextRange
- import androidx.compose.ui.text.TextStyle
- import androidx.compose.ui.unit.dp
- import androidx.compose.ui.unit.sp
-+import com.mohamedrejeb.richeditor.annotation.ExperimentalRichTextApi
-+import com.mohamedrejeb.richeditor.model.HeadingStyle
- import com.mohamedrejeb.richeditor.model.RichTextState
- import com.mohamedrejeb.richeditor.paragraph.type.ConfigurableStartTextWidth
- import kotlin.test.Test
-@@ -24,7 +27,7 @@ import kotlin.test.assertTrue
-  * first frame: a frame at the unmeasured indent followed by a corrected one makes every item
-  * jump sideways on each chunk.
-  */
--@OptIn(ExperimentalTestApi::class)
-+@OptIn(ExperimentalTestApi::class, ExperimentalRichTextApi::class)
- class StreamedListIndentStabilityTest {
- 
-     private val style = TextStyle(fontSize = 16.sp)
-@@ -94,6 +97,29 @@ class StreamedListIndentStabilityTest {
-     fun `numbered items keep their indent when chunks are set on the same state`() =
-         assertStable(firstItemTextStarts(numberedChunks, newStatePerChunk = false, prefixLength = 3))
- 
-+    @Test
-+    fun `a heading item restyled by the config keeps its indent`() {
-+        val starts = mutableListOf<Float>()
-+        runDesktopComposeUiTest(width = 500, height = 600) {
-+            val state = RichTextState().apply {
-+                config.headingTextStyles = mapOf(HeadingStyle.H1 to TextStyle(fontSize = 40.sp))
-+                setMarkdown("- one")
-+                selection = TextRange(annotatedString.text.length)
-+                setHeadingStyle(HeadingStyle.H1)
-+            }
-+            setContent {
-+                BasicRichText(
-+                    state = state,
-+                    style = style,
-+                    modifier = Modifier.width(400.dp),
-+                    onTextLayout = { starts += it.getHorizontalPosition(2, true) },
-+                )
-+            }
-+            waitForIdle()
-+        }
-+        assertStable(starts)
-+    }
-+
-     private fun RichTextState.firstPrefixWidth() =
-         (richParagraphList.first().type as ConfigurableStartTextWidth).startTextWidth
- 
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #860** (2026-11-11): fix: leaving a list with Enter no longer damages the paragraph below (@MohamedRejeb)
-- **PR #854** (closed): feat: paragraph spacing in RichText through an experimental config property (@MohamedRejeb)
-- **PR #853** (2026-11-11): fix: list items keep their indent from the first frame of a read-only view (@MohamedRejeb)
-- **PR #849** (2026-11-11): chore(deps): bump kotlin from 2.4.10 to 2.4.20 (@dependabot[bot])
-- **PR #845** (2026-10-06): feat: a list keeps its style type through HTML, the document model and JSON (@MohamedRejeb)
-- **PR #844** (2026-10-06): feat: Markdown typing shortcuts for headings and inline formatting (@MohamedRejeb)
+- **PR #879** (2026-12-09): fix: sideways scrolling code blocks no longer crash at the start of a text or next to each other (@MohamedRejeb)
+- **PR #878** (2026-12-09): fix: a JSON document with a code block is written as schema version 2 (@MohamedRejeb)
+- **PR #877** (2026-12-09): feat: full control over how code blocks are drawn and coloured (@MohamedRejeb)
+- **PR #876** (2026-12-09): fix: an asterisk or tilde between spaces stays text in Markdown (@MohamedRejeb)
+- **PR #875** (2026-12-09): fix: code in indented or quoted fences is kept as written, and smaller code block fixes (@MohamedRejeb)
+- **PR #874** (2026-12-09): feat: code blocks can scroll sideways, and their API is settled before the release (@MohamedRejeb)
 
 ---
 
@@ -1970,44 +2028,37 @@ fix: list items keep their indent from the first frame of a read-only view
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge pull request #860 from MohamedRejeb/fix/issue-857-exit-list-paragraph-belo
+## X. Empirical Invariant Guard in CodeBlockRendering.kt
 
 **RULE**:
-When implementing operations in `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/RichTextState.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MohamedRejeb/compose-rich-editor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/CodeBlockRendering.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MohamedRejeb/compose-rich-editor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3254ff75`: Merge pull request #860 from MohamedRejeb/fix/issue-857-exit-list-paragraph-below. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2c9a6d18`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/RichTextState.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `richeditor-compose/src/commonMain/kotlin/com/mohamedrejeb/richeditor/model/CodeBlockRendering.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-                    // No paragraph is added, so the newline leaves the text as well: left in, the
-                    // scan meets it again behind the dropped prefix and splits the paragraph below.
-                    tempTextFieldValue = tempTextFieldValue.copy(
-                        text = tempTextFieldValue.text.removeRange(index, index + 1),
-                        selection = TextRange(tempTextFieldValue.selection.min - 1),
-                    )
-
-
-                    // Numbered items below are a list of their own now
-                    tempTextFieldValue = adjustOrderedListsNumbers(
-                        startParagraphIndex = paragraphIndex + 1,
-                        startNumber = 1,
-                        textFieldValue = tempTextFieldValue,
-                    )
+            // An empty piece still carries the start of the paragraph after it, here the block's
+            // own first line, and a layout rejects a placeholder that touches a second paragraph.
+            if (from < block.range.min) append(source.subSequence(from, block.range.min))
+        // An empty last line of a block that ends the text is part of its placeholder.
+        val endsInBlock = blocks.last().let { !it.range.collapsed && it.lastLineOffset == source.length }
+        if (!endsInBlock) append(source.subSequence(from, source.length))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
-// Anti-pattern to NEVER write (induced failure mode):
-// Defect-prone omission of boundary validation
+// Induced defect failure mode:
+            append(source.subSequence(from, block.range.min))
+        append(source.subSequence(from, source.length))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3254ff75` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2c9a6d18` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

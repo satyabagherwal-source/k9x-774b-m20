@@ -17880,3 +17880,8 @@ Every entry in this ledger must capture:
 | `learn-github-simonschubert-linuxcommandlibrary` | `https://github.com/SimonSchubert/LinuxCommandLibrary` | `84795640` | Multi-dimensional audit evidence | 2026-12-10T12:08:41.566Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `cc1b56b2` | Multi-dimensional audit evidence | 2026-12-10T12:08:51.513Z |
 | `learn-dom-h-3cd84c07` | `project://indexable-inc-blaze` | `2f9e918e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md` | 2026-12-10T12:09:23.264Z |
+| `learn-huggingface-bigscience-bloom` | `https://huggingface.co/bigscience/bloom` | `hf-bigscie` | Multi-dimensional audit evidence | 2026-12-10T12:20:13.437Z |
+| `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `0b2392da` | Multi-dimensional audit evidence | 2026-12-10T12:20:14.976Z |
+| `learn-github-mohamedrejeb-compose-rich-editor` | `https://github.com/MohamedRejeb/compose-rich-editor` | `506ec65e` | Multi-dimensional audit evidence | 2026-12-10T12:20:21.428Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `f072da80` | Multi-dimensional audit evidence | 2026-12-10T12:20:23.262Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `46478461` | Multi-dimensional audit evidence | 2026-12-10T12:20:28.912Z |
