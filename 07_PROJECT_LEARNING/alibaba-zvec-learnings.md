@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source**: github ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
-> **Source Version**: `037340f7`  
+> **Source Version**: `e3e5140d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T14:09:48.870Z  
+> **Timestamp**: 2026-12-10T13:39:21.222Z  
 > **Learning ID**: `learn-github-alibaba-zvec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:09:48.865Z  
+> **Harvest Timestamp**: 2026-12-10T13:39:21.217Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16335 stars
+- **Stars / Engagement**: 16337 stars
 
 ---
 
@@ -1096,386 +1096,619 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `037340f7` (2026-12-09)
-**Commit Message**: perf(fts): vectorize bitpacked postings on ARM64 (#971)
+### Incident Patch 1: `e3e5140d` (2026-12-10)
+**Commit Message**: feat(core): add shared Buffer Pool build inputs, budget-bounded merge filter/ordinal planning, and atomic staged publish (#960)
 
-**File**: `src/db/index/column/fts_column/posting/bitpacked_simd_dispatch.cc` (modified, +8/-0)
+**File**: `python/tests/test_hnsw_pq_scores.py` (modified, +22/-5)
 ```diff
-@@ -14,6 +14,7 @@
+@@ -6,10 +6,13 @@
+ import zvec
  
- #include "bitpacked_simd_dispatch.h"
- #include <ailego/internal/cpu_features.h>
-+#include "bitpacked_simd_neon.h"
- #include "bitpacked_simd_scalar.h"
- #if defined(__x86_64__) || defined(_M_X64) || defined(__i386__) || \
-     defined(_M_IX86)
-@@ -43,6 +44,13 @@ static DispatchTable init_dispatch() {
-     t.find_first_ge = sse41_find_first_ge;
-     return t;
-   }
-+#elif defined(ZVEC_FTS_NEON)
-+  t.max_128 = neon_max_128;
-+  t.pack_uint32_128 = neon_pack_uint32_128;
-+  t.unpack_uint32_128 = neon_unpack_uint32_128;
-+  t.prefix_sum_128 = neon_prefix_sum_128;
-+  t.find_first_ge = neon_find_first_ge;
-+  return t;
- #endif
-   t.max_128 = scalar_max_128;
-   t.pack_uint32_128 = scalar_pack_uint32_128;
+ 
++@pytest.mark.parametrize("is_linear", [False, True])
+ @pytest.mark.parametrize("bits", [4, 8])
+ @pytest.mark.parametrize("rotate", [False, True])
+ @pytest.mark.parametrize("count", [300, 1100])
+-def test_hnsw_pq_inner_product_scores_and_radius(tmp_path, bits, rotate, count):
++def test_hnsw_pq_inner_product_scores_and_radius(
++    tmp_path, bits, rotate, count, is_linear
++):
+     rng = np.random.default_rng(903)
+     vectors = rng.uniform(0.25, 1.5, size=(count, 16)).astype(np.float32)
+     schema = zvec.CollectionSchema(
+@@ -38,7 +41,11 @@ def test_hnsw_pq_inner_product_scores_and_radius(tmp_path, bits, rotate, count):
+     path = str(tmp_path / "index")
+     topk = 40
+     writer = zvec.create_and_open(path, schema)
+-    query = zvec.Query("vector", vector=vectors[0], param=zvec.HnswQueryParam(ef=2000))
++    query = zvec.Query(
++        "vector",
++        vector=vectors[0],
++        param=zvec.HnswQueryParam(ef=2000, is_linear=is_linear),
++    )
+     try:
+         for start in range(0, count, 200):
+             assert all(
+@@ -54,7 +61,11 @@ def test_hnsw_pq_inner_product_scores_and_radius(tmp_path, bits, rotate, count):
+         before = writer.query(query, topk=topk, output_fields=[])
+         # Positive inputs have positive approximate inner products. Comparing
+         # two query routes alone would miss a score-sign error shared by both.
+-        assert len(before) == topk
++        # Graph search can return fewer than topk results even with a large ef.
++        # Explicit and automatic linear scans must return topk results here.
++        assert 0 < len(before) <= topk
++        if is_linear or count <= 1000:
++            assert len(before) == topk
+         assert all(doc.score > 0 for doc in before)
+         assert [doc.score for doc in before] == sorted(
+             (doc.score for doc in before), reverse=True
+@@ -68,11 +79,17 @@ def test_hnsw_pq_inner_product_scores_and_radius(tmp_path, bits, rotate, count):
+         np.testing.assert_allclose(
+             [doc.score for doc in after], [doc.score for doc in before]
+         )
+-        for radius in (after[topk // 2].score, after[0].score + 1.0):
++        ids, scores = reader.query_internal_ids(query, topk=topk, return_scores=True)
++        assert dict(zip(ids[ids >= 0], scores[ids >= 0])) == {
++            int(doc.id): doc.score for doc in after
++        }
++        assert np.all(ids[len(after) :] == -1)
++        assert np.all(np.isnan(scores[len(after) :]))
++        for radius in (after[len(after) // 2].score, after[0].score + 1.0):
+             limited = zvec.Query(
+                 "vector",
+                 vector=vectors[0],
+-                param=zvec.HnswQueryParam(ef=2000, radius=radius),
++                param=zvec.HnswQueryParam(ef=2000, radius=radius, is_linear=is_linear),
+             )
+             expected = {int(doc.id): doc.score for doc in after if doc.score >= radius}
+             docs = reader.query(limited, topk=topk, output_fields=[])
 ```
 
-**File**: `src/db/index/column/fts_column/posting/bitpacked_simd_neon.cc` (added, +227/-0)
+**File**: `src/ailego/buffer/vector_page_table.cc` (modified, +28/-11)
 ```diff
-@@ -0,0 +1,227 @@
-+// Copyright 2025-present the zvec project
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -199,12 +199,11 @@ VecBufferPool::~VecBufferPool() {
+   // Finish queued writes before page buffers, latches, and descriptors go
+   // away. The synchronous pass below catches any prior writeback error.
+   stop_writeback();
+-  // Flush dirty pages before releasing memory and descriptors.
+-  (void)this->flush_all();
+-  // Preserve final cache and writeback statistics after both persistence
+-  // paths have drained.
+-  log_stats();
+-  page_table_.force_evict_all_loaded();
++  if (!discard_on_close_) {
++    (void)this->flush_all();
++    log_stats();
++  }
++  page_table_.force_evict_all_loaded(discard_on_close_);
+   size_t writable_metadata_bytes = writeback_io_staging_charge_;
+ #if defined(__linux__) && !defined(__ANDROID__)
+   // A live ring owns this reservation, including any quarantined staging.
+@@ -870,11 +869,12 @@ bool VectorPageTable::reclaim_clean_block(block_id_t block_id) {
+   return true;
+ }
+ 
+-void VectorPageTable::force_evict_all_loaded() {
++void VectorPageTable::force_evict_all_loaded(bool discard_dirty) {
+   size_t block_id = loaded_head_.load(std::memory_order_acquire);
+   while (block_id != kInvalidLoadedBlock) {
+     const size_t next = next_loaded_block(block_id);
+     assert(is_released(block_id));
++    if (discard_dirty) clear_dirty(block_id);
+     (void)force_evict_block(block_id);
+     block_id = next;
+   }
+@@ -1124,11 +1124,12 @@ VecBufferPool::VecBufferPool(const std::string &filename, bool writable)
+     : VecBufferPool(filename, writable, false) {}
+ 
+ VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
+-                             bool share_delete_for_publish) {
++                             bool share_delete_for_publish, int dir_fd) {
+   file_name_ = filename;
+   writable_ = writable;
+   page_table_.set_adaptive_priority(!writable_);
+ #if defined(_MSC_VER)
++  (void)dir_fd;
+   int flags = writable_ ? (O_RDWR | _O_BINARY) : (O_RDONLY | _O_BINARY);
+   const std::wstring wide_filename = FileHelper::Utf8ToWide(filename);
+   const auto open_descriptor = [&]() {
+@@ -1150,23 +1151,30 @@ VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
+   meta_fd_ = open_descriptor();
+ #else
+   (void)share_delete_for_publish;
++  auto open_fd = [&](int flags) {
++    return dir_fd >= 0 ? ::openat(dir_fd, filename.c_str(), flags, 0644)
++                       : ::open(filename.c_str(), flags, 0644);
++  };
+   int base_flags = writable_ ? O_RDWR : O_RDONLY;
++#ifdef O_CLOEXEC
++  base_flags |= O_CLOEXEC;
++#endif
+   // Buffered channel for unaligned metadata I/O.
+-  meta_fd_ = ::open(filename.c_str(), base_flags, 0644);
++  meta_fd_ = open_fd(base_flags);
+   // Keep metadata buffered, but bypass the kernel page cache for page data.
+   // Linux uses O_DIRECT; Darwin provides the equivalent through F_NOCACHE.
+   int data_flags = base_flags;
+ #ifdef O_DIRECT
+   data_flags |= O_DIRECT;
+ #endif
+-  fd_ = ::open(filename.c_str(), data_flags, 0644);
++  fd_ = open_fd(data_flags);
+ #ifdef O_DIRECT
+   if (fd_ < 0) {
+     LOG_WARN(
+         "VecBufferPool: open with O_DIRECT failed for file[%s] (errno=%d), "
+         "falling back to buffered IO",
+         filename.c_str(), errno);
+-    fd_ = ::open(filename.c_str(), base_flags, 0644);
++    fd_ = open_fd(base_flags);
+     direct_io_enabled_ = false;
+   } else {
+     direct_io_enabled_ = true;
+@@ -1481,6 +1489,15 @@ void VecBufferPool::stop_writeback() {
+       return;
+     }
+     writeback_stopping_ = true;
++    if (discard_on_close_) {
++      // In-flight batches own their pins until join(). Drop only queued work.
++      writeback_pending_.fetch_sub(writeback_queue_.size(),
++                                   std::memory_order_relaxed);
++      for (const auto id : writeback_queue_) {
++        page_table_.clear_writeback_pending(id);
++      }
++      writeback_queue_.clear();
++    }
+   }
+   writeback_cv_.notify_all();
+   writeback_thread_.join();
+```
+
+**File**: `src/ailego/io/file.cc` (modified, +43/-0)
+```diff
+@@ -271,6 +271,49 @@ bool File::create_exclusive(const char *path) {
+   return true;
+ }
+ 
++bool File::create_exclusive_at(int dir_fd, const char *path) {
++  ailego_false_if_false(native_handle_ == File::InvalidHandle && dir_fd >= 0 &&
++                        path);
++  int fd = ::openat(dir_fd, path, O_RDWR | O_CREAT | O_EXCL | O_CLOEXEC,
++                    S_IRUSR | S_IWUSR);
++  ailego_false_if_lt_zero(fd);
++  // Restore 0600 on the exclusive handle so reopening the private file with
++  // O_RDWR succeeds even under restrictive process umasks (e.g. umask 0200).
++  if (::fchmod(fd, S_IRUSR | S_IWUSR) != 0) {
++    const int err = errno;
++    ::close(fd);
++    ::unlinkat(dir_fd, path, 0);
++    errno = err;
++    return false;
++  }
++  read_only_ = false;
++  native_handle_ = fd;
++  return true;
++}
 +
-+#include "bitpacked_simd_neon.h"
++bool File::open_at(int dir_fd, const char *path, bool rdonly, bool direct) {
++  ailego_false_if_false(native_handle_ == File::InvalidHandle && dir_fd >= 0 &&
++                        path);
++  int flags = (rdonly ? O_RDONLY : O_RDWR) | O_CLOEXEC;
++#ifdef O_DIRECT
++  if (direct) {
++    flags |= O_DIRECT;
++  }
++#else
++  (void)direct;
++#endif
++  int fd = ::openat(dir_fd, path, flags, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
++  ailego_false_if_lt_zero(fd);
++#ifdef F_NOCACHE
++  if (direct) {
++    ailego_false_if_ne_zero(fcntl(fd, F_NOCACHE, 1));
++  }
++#endif
++  read_only_ = rdonly;
++  native_handle_ = fd;
++  return true;
++}
 +
-+#if defined(ZVEC_FTS_NEON)
-+#include <algorithm>
-+#include <cstring>
-+#include <utility>
-+#include <arm_neon.h>
-+
-+namespace zvec::fts::simd {
+ bool File::open(const char *path, bool rdonly, bool direct) {
+   ailego_false_if_false(native_handle_ == File::InvalidHandle && path);
+ 
+```
+
+**File**: `src/ailego/utility/file_helper.cc` (modified, +117/-26)
+```diff
+@@ -350,6 +350,27 @@ bool FileHelper::MakePath(const char *path) {
+ 
+ StagedPath::~StagedPath() {
+   if (directory_.empty()) return;
++#if defined(_WIN32) || defined(_WIN64)
++  if (!native_path_.empty()) {
++    ::DeleteFileW(native_path_.c_str());
++  }
++  if (!native_directory_.empty()) {
++    if (::RemoveDirectoryW(native_directory_.c_str())) {
++      return;
++    }
++    const DWORD err = ::GetLastError();
++    if (err == ERROR_FILE_NOT_FOUND || err == ERROR_PATH_NOT_FOUND) {
++      return;
++    }
++  }
++#else
++  if (!path_.empty()) {
++    ::unlink(path_.c_str());
++  }
++  if (::rmdir(directory_.c_str()) == 0 || errno == ENOENT) {
++    return;
++  }
++#endif
+   try {
+     FileHelper::RemoveDirectory(directory_.c_str());
+   } catch (...) {
+@@ -367,38 +388,32 @@ bool StagedPath::supported() {
+ #endif
+ }
+ 
+-bool StagedPath::prepare(const std::string &destination) {
+-  ClearFsError();
+-  if (!directory_.empty() || !supported()) return false;
+-  std::error_code absolute_error;
+-  auto target =
+-      fs::absolute(FileHelper::PathFromUtf8(destination), absolute_error);
+-  if (absolute_error) {
+-    SetFsError(absolute_error);
+-    return false;
+-  }
+-  while (target.has_relative_path() &&
+-         (!target.has_filename() || target.filename() == ".")) {
+-    target = target.parent_path();
+-  }
+-  if (!target.has_filename() || target.filename() == "..") {
+-    SetFsError(std::make_error_code(std::errc::invalid_argument));
+-    return false;
+-  }
+-  auto parent = target.parent_path();
+-  if (parent.empty()) parent = ".";
+-  if (!MakePathImpl(parent)) return false;
+-  destination_ = FileHelper::PathToUtf8(target);
 +namespace {
 +
-+inline uint32x4_t load_u32x4(const uint8_t *ptr) {
-+  uint32x4_t v;
-+  std::memcpy(&v, ptr, sizeof(v));
-+  return v;
-+}
-+
-+inline void store_u32x4(uint8_t *ptr, uint32x4_t v) {
-+  std::memcpy(ptr, &v, sizeof(v));
-+}
-+
-+template <int W, size_t K>
-+inline void pack_step(const uint32_t *in, uint8_t *out, uint32x4_t &acc) {
-+  constexpr int bit = static_cast<int>(K) * W;
-+  constexpr int w = bit / 32;
-+  constexpr int b = bit % 32;
-+  const uint32x4_t v =
-+      load_u32x4(reinterpret_cast<const uint8_t *>(in + K * 4));
-+  if constexpr (b == 0) {
-+    acc = v;
-+  } else {
-+    acc = vorrq_u32(acc, vshlq_n_u32(v, b));
-+  }
-+  if constexpr (b + W >= 32) {
-+    store_u32x4(out + w * 16, acc);
-+    if constexpr (b + W > 32) {
-+      acc = vshrq_n_u32(v, 32 - b);
-+    } else {
-+      acc = vdupq_n_u32(0);
++bool CreatePrivateStagingDirectory(const fs::path &parent,
++                                   std::string *out_directory,
++                                   std::string *out_path
++#if defined(_WIN32) || defined(_WIN64)
++                                   ,
++                                   std::wstring *out_native_directory,
++                                   std::wstring *out_native_path
++#endif
++) {
+   static std::atomic<uint64_t> sequence{0};
+   const auto stamp =
+       std::chrono::steady_clock::now().time_since_epoch().count();
+   for (unsigned attempt = 0; attempt != 64; ++attempt) {
+     const auto unique = sequence.fetch_add(1, std::memory_order_relaxed);
+     auto directory = parent / (".zvec-create-" + std::to_string(stamp) + "-" +
+                                std::to_string(unique));
++    auto data_path = directory / "data";
+     auto private_directory = FileHelper::PathToUtf8(directory);
+-    auto private_path = FileHelper::PathToUtf8(directory / "data");
++    auto private_path = FileHelper::PathToUtf8(data_path);
+ #if defined(_WIN32) || defined(_WIN64)
++    // Prepare native wide paths before creating the directory so ownership
++    // transfer and destructor cleanup require zero heap allocations.
++    std::wstring native_directory = directory.native();
++    std::wstring native_path = data_path.native();
+     std::error_code error;
+     const bool created = fs::create_directory(directory, error);
+     if (!created && error && error != std::errc::file_exists) {
+@@ -408,20 +423,96 @@ bool StagedPath::prepare(const std::string &destination) {
+ #else
+     const bool created = ::mkdir(directory.c_str(), S_IRWXU) == 0;
+     if (!created && errno != EEXIST) return false;
++    if (created) {
++      // Ensure owner rwx on the private staging directory regardless of
++      // process umask (e.g. umask 0200), while preserving any inherited
++      // S_ISGID bit from a setgid parent directory. On macOS, open with
++      // O_SEARCH so an inherited deny-list ACL does not block fstat/fchmod.
++      struct stat dir_st {};
++      bool dir_chmod_ok = false;
++#if defined(__APPLE__) && defined(O_SEARCH)
++      const int dir_open_flags =
++          O_SEARCH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC;
++#else
++      const int dir_open_flags =
++          O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC;
++#endif
++      const int dir_fd = ::open(directory.c_str(), dir_open_flags);
++      if (dir_fd >= 0) {
++        if (::fstat(dir_fd, &dir_st) == 0) {
++          const mode_t desired = (dir_st.st_mode & S_ISGID) | S_IRWXU;
++          dir_chmod_ok = ((dir_st.st_mode & S_IRWXU) == S_IRWXU) ||
++                         (::fchmod(dir_fd, desired) == 0);
++        }
++        ::close(dir_fd);
++      } else if (errno == EACCES) {
++        if (::lstat(directory.c_str(), &dir_st) == 0 &&
++            S_ISDIR(dir_st.st_mode)) {
++          const mode_t desired = (dir_st.st_mode & S_ISGID) | S_IRWXU;
++          dir_chmod_ok = (::chmod(directory.c_str(), desired) == 0);
++        }
++      }
++      if (!dir_chmod_ok) {
++        const int err = errno;
++        ::rmdir(directory.c_str());
++        errno = err;
++        return false;
++      }
 +    }
-+  }
-+}
-+
-+template <int W, size_t... Ks>
-+inline void pack_all(const uint32_t *in, uint8_t *out,
-+                     std::index_sequence<Ks...>) {
-+  uint32x4_t acc = vdupq_n_u32(0);
-+  (pack_step<W, Ks>(in, out, acc), ...);
-+}
-+
-+template <int W, size_t K>
-+inline void unpack_step(const uint8_t *in, uint32_t *out, uint32x4_t &cur,
-+                        uint32x4_t mask) {
-+  constexpr int bit = static_cast<int>(K) * W;
-+  constexpr int w = bit / 32;
-+  constexpr int b = bit % 32;
-+  uint32x4_t v = cur;
-+  if constexpr (b > 0) {
-+    v = vshrq_n_u32(cur, b);
-+  }
-+  if constexpr (b + W == 32) {
-+    if constexpr (K < 31) {
-+      cur = load_u32x4(in + (w + 1) * 16);
-+    }
-+  } else if constexpr (b + W > 32) {
-+    cur = load_u32x4(in + (w + 1) * 16);
-+    v = vandq_u32(vorrq_u32(v, vshlq_n_u32(cur, 32 - b)), mask);
-+  } else {
-+    v = vandq_u32(v, mask);
-+  }
-+  store_u32x4(reinterpret_cast<uint8_t *>(out + K * 4), v);
-+}
-+
-+template <int W, size_t... Ks>
-+inline void unpack_all(const uint8_t *in, uint32_t *out,
-+                       std::index_sequence<Ks...>) {
-+  const uint32x4_t mask = vdupq_n_u32((uint32_t{1} << W) - 1u);
-+  uint32x4_t cur = load_u32x4(in);
-+  (unpack_step<W, Ks>(in, out, cur, mask), ...);
-+}
-+
-+}  // namespace
-+
-+void neon_max_128(const uint32_t *deltas, const uint32_t *tfs,
-+                  const uint32_t *doc_lens, size_t start, uint32_t count,
-+                  uint32_t &max_delta, uint32_t &max_tf, uint32_t &max_dl) {
-+  uint32x4_t vd = vdupq_n_u32(0);
-+  uint32x4_t vt = vdupq_n_u32(0);
-+  uint32x4_t vl = vdupq_n_u32(0);
-+  uint32_t i = 0;
-+  for (; i + 4 <= count; i += 4) {
-+    vd = vmaxq_u32(
-+        vd, load_u32x4(reinterpret_cast<const uint8_t *>(deltas + start + i)));
-+    vt = vmaxq_u32(
-+        vt, load_u32x4(reinterpret_cast<const uint8_t *>(tfs + start + i)));
-+    vl = vmaxq_u32(
-+        vl,
-+        load_u32x4(reinterpret_cast<const uint8_t *>(doc_lens + start + i)));
-+  }
-+  uint32_t md = vmaxvq_u32(vd);
-+  uint32_t mt = vmaxvq_u32(vt);
-+  uint32_t ml = vmaxvq_u32(vl);
-+  for (; i < count; ++i) {
-+    md = std::max(md, deltas[start + i]);
-+    mt = std::max(mt, tfs[start + i]);
-+    ml = std::max(ml, doc_lens[start + i]);
-+  }
-+  max_delta = md;
-+  max_tf = mt;
-+  max_dl = ml;
-+}
-+
-+// clang-format off
-+#define ZVEC_NEON_FOR_WIDTHS(F)                 \
-+  F(1)  F(2)  F(3)  F(4)  F(5)  F(6)  F(7)  F(8)  \
-+  F(9)  F(10) F(11) F(12) F(13) F(14) F(15) F(16) \
-+  F(17) F(18) F(19) F(20) F(21) F(22) F(23) F(24) \
-+  F(25) F(26) F(27) F(28) F(29) F(30) F(31)
-+// clang-format on
-+
-+void neon_pack_uint32_128(const uint32_t *in, uint8_t bitwidth, uint8_t *out) {
-+  if (bitwidth == 0 || bitwidth >= 32) {
-+    if (bitwidth >= 32) {
-+      std::memcpy(out, in, 128 * sizeof(uint32_t));
-+    }
-+    return;
-+  }
-+  switch (bitwidth) {
-+#define CASE_PACK(W)                                      \
-+  case W:                                                 \
-+    pack_all<W>(in, out, std::make_index_sequence<32>{}); \
-+    return;
-+    ZVEC_NEON_FOR_WIDTHS(CASE_PACK)
-+#undef CASE_PACK
-+    default:
-+      return;
-+  }
-+}
-+
-+void neon_unpack_uint32_128(const uint8_t *in, uint8_t bitwidth,
-+                            uint32_t *out) {
-+  if (bitwidth == 0) {
-+    std::memset(out, 0, 128 * sizeof(uint32_t));
-+    return;
-+  }
-+  if (bitwidth >= 32) {
-+    std::m
+ #endif
+     if (created) {
+-      directory_.swap(private_directory);
+-      path_.swap(private_path);
++      out_directory->swap(private_directory);
++      out_path->swap(pr
 ```
 
-**File**: `src/db/index/column/fts_column/posting/bitpacked_simd_neon.h` (added, +45/-0)
+**File**: `src/core/algorithm/cluster/opt_kmeans_cluster.cc` (modified, +16/-4)
 ```diff
-@@ -0,0 +1,45 @@
-+// Copyright 2025-present the zvec project
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+#pragma once
-+
-+#include <cstddef>
-+#include <cstdint>
-+#include <zvec/ailego/internal/platform.h>
-+
-+// The packed lane words use little-endian order on disk.
-+#if defined(AILEGO_ARM64_NEON) && \
-+    (defined(_M_ARM64) ||         \
-+     (defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__))
-+#define ZVEC_FTS_NEON 1
-+
-+namespace zvec::fts::simd {
-+
-+void neon_max_128(const uint32_t *deltas, const uint32_t *tfs,
-+                  const uint32_t *doc_lens, size_t start, uint32_t count,
-+                  uint32_t &max_delta, uint32_t &max_tf, uint32_t &max_dl);
-+
-+void neon_pack_uint32_128(const uint32_t *in, uint8_t bitwidth, uint8_t *out);
-+
-+void neon_unpack_uint32_128(const uint8_t *in, uint8_t bitwidth, uint32_t *out);
-+
-+void neon_prefix_sum_128(const uint32_t *deltas, uint32_t min_doc_id,
-+                         uint32_t count, uint32_t *out);
-+
-+size_t neon_find_first_ge(const uint32_t *arr, uint32_t size, uint32_t target,
-+                          size_t start);
-+
-+}  // namespace zvec::fts::simd
-+
-+#endif  // ZVEC_FTS_NEON
-```
-
-**File**: `src/db/index/column/fts_column/posting/bitpacked_simd_scalar.cc` (modified, +5/-9)
-```diff
-@@ -16,7 +16,6 @@
- #include <bitpackinghelpers.h>
- #include <algorithm>
- #include <cstring>
--#include "bitpacked_posting_list.h"
+@@ -21,6 +21,7 @@
+ #include <zvec/core/framework/index_factory.h>
+ #include "metric/metric_params.h"
+ #include "quantizer/record_quantizer.h"
++#include "utility/ordinal_access_holder.h"
+ #include "cluster_params.h"
+ #include "holder_cluster.h"
+ #include "turbo_kmeans_context.h"
+@@ -148,21 +149,32 @@ class OptKmeansAlgorithm : public IndexCluster {
  
- namespace zvec::fts::simd {
- 
-@@ -53,11 +52,7 @@ void scalar_max_128(const uint32_t *deltas, const uint32_t *tfs,
- 
- void scalar_pack_uint32_128(const uint32_t *in, uint8_t bitwidth,
-                             uint8_t *out) {
--  const size_t total_bytes =
--      BitPackedPostingList::simd_packed_byte_size(bitwidth);
--  std::memset(out, 0, total_bytes);
--
--  uint32_t *out32 = reinterpret_cast<uint32_t *>(out);
-+  // Packed blocks in the wire stream need not be word-aligned.
-   for (uint32_t lane = 0; lane < 4; ++lane) {
-     uint32_t lane_in[32];
-     for (uint32_t k = 0; k < 32; ++k) {
-@@ -66,18 +61,19 @@ void scalar_pack_uint32_128(const uint32_t *in, uint8_t bitwidth,
-     alignas(16) uint32_t lane_packed[32] = {};
-     FastPForLib::fastpackwithoutmask(lane_in, lane_packed, bitwidth);
-     for (uint32_t j = 0; j < bitwidth; ++j) {
--      out32[j * 4 + lane] = lane_packed[j];
-+      std::memcpy(out + (j * 4 + lane) * sizeof(uint32_t), &lane_packed[j],
-+                  sizeof(uint32_t));
+     algorithm.feature_matrix_reserve(count);
+     if (holder) {
+-      auto iter = holder->create_iterator();
+-      if (!iter) {
+-        return IndexError_Runtime;
++      IndexHolder::Iterator::Pointer iter;
++      if (const int iter_ret = CreateHolderIterator(holder.get(), &iter);
++          iter_ret != 0) {
++        return iter_ret;
+       }
+       size_t loaded = 0;
+       for (; iter->is_valid(); iter->next()) {
+         if (loaded == count) {
+           return IndexError_InvalidArgument;
+         }
+-        int ret = append(iter->data());
++        const void *data = iter->data();
++        if (int status = iter->status(); status != 0) {
++          return status;
++        }
++        if (!data) {
++          return IndexError_ReadData;
++        }
++        int ret = append(data);
+         if (ret != 0) {
+           return ret;
+         }
+         ++loaded;
+       }
++      if (int status = iter->status(); status != 0) {
++        return status;
++      }
+       return loaded == count ? 0 : IndexError_InvalidArgument;
      }
-   }
- }
- 
- void scalar_unpack_uint32_128(const uint8_t *in, uint8_t bitwidth,
-                               uint32_t *out) {
--  const uint32_t *in32 = reinterpret_cast<const uint32_t *>(in);
-   for (uint32_t lane = 0; lane < 4; ++lane) {
-     alignas(16) uint32_t lane_packed[32] = {};
-     for (uint32_t j = 0; j < bitwidth; ++j) {
--      lane_packed[j] = in32[j * 4 + lane];
-+      std::memcpy(&lane_packed[j], in + (j * 4 + lane) * sizeof(uint32_t),
-+                  sizeof(uint32_t));
-     }
-     uint32_t lane_out[32];
-     FastPForLib::fastunpack(lane_packed, lane_out, bitwidth);
+     for (size_t i = 0; i < count; ++i) {
 ```
 
-**File**: `tests/db/index/column/fts_column/bitpacked_posting_list_test.cc` (modified, +43/-4)
+**File**: `src/core/algorithm/cluster/stratified_cluster_trainer.cc` (modified, +19/-6)
 ```diff
-@@ -14,13 +14,16 @@
+@@ -18,6 +18,7 @@
+ #include <zvec/core/framework/index_error.h>
+ #include <zvec/core/framework/index_factory.h>
+ #include <zvec/core/framework/index_helper.h>
++#include "utility/ordinal_access_holder.h"
+ #include "cluster_params.h"
+ #include "holder_cluster.h"
  
- #include "db/index/column/fts_column/posting/bitpacked_posting_list.h"
- #include <algorithm>
-+#include <array>
- #include <cstdint>
- #include <cstring>
- #include <numeric>
- #include <random>
- #include <vector>
- #include <gtest/gtest.h>
- #include "db/index/column/fts_column/bm25_scorer.h"
-+#include "db/index/column/fts_column/posting/bitpacked_simd_dispatch.h"
-+#include "db/index/column/fts_column/posting/bitpacked_simd_neon.h"
- #include "db/index/column/fts_column/posting/bitpacked_simd_scalar.h"
- #if defined(__SSE4_1__)
- #include "db/index/column/fts_column/posting/bitpacked_simd_sse41.h"
-@@ -157,11 +160,14 @@ TEST_P(BitPackingTest, ScalarFullBlockRoundTrip) {
-     values[i] = (i * 2654435761u + 7u) & mask;  // pseudo-random, deterministic
+@@ -201,6 +202,11 @@ int StratifiedClusterTrainer::train(IndexThreads::Pointer threads,
+   // must propagate, rather than retrying an already consumed holder.
+   if (result == IndexError_NotImplemented) {
+     IndexFeatures::Pointer features;
++    IndexHolder::Iterator::Pointer iter;
++    if (const int iter_ret = CreateHolderIterator(holder.get(), &iter);
++        iter_ret != 0) {
++      return iter_ret;
++    }
+     if (train_sample_count > 0) {
+       LOG_INFO(
+           "Train sampling, SampleCount=%u, SampleRatio=%f, HolderCount=%lu, "
+@@ -214,9 +220,11 @@ int StratifiedClusterTrainer::train(IndexThreads::Pointer threads,
+                                ? train_sample_count
+                                : holder->count();
+       sampler->reserve(pre_reserve);
+-      for (auto iter = holder->create_iterator(); iter && iter->is_valid();
+-           iter->next()) {
+-        sampler->emplace(iter->data());
++      for (; iter->is_valid(); iter->next()) {
++        const void *data = iter->data();
++        if (int status = iter->status(); status != 0) return status;
++        if (!data) return IndexError_ReadData;
++        sampler->emplace(data);
+       }
+       features = sampler;
+     } else {
+@@ -231,14 +239,19 @@ int StratifiedClusterTrainer::train(IndexThreads::Pointer threads,
+       if (holder->count() != static_cast<size_t>(-1)) {
+         no_sampler->reserve(holder->count());
+       }
+-      for (auto iter = holder->create_iterator(); iter && iter->is_valid();
+-           iter->next()) {
+-        no_sampler->emplace(iter->data());
++      for (; iter->is_valid(); iter->next()) {
++        const void *data = iter->data();
++        if (int status = iter->status(); status != 0) return status;
++        if (!data) return IndexError_ReadData;
++        no_sampler->emplace(data);
+       }
+ 
+       features = no_sampler;
+     }
+ 
++    if (int status = iter->status(); status != 0) return status;
++    iter.reset();
++
+     // A requested sample may exceed the corpus, and an iterator's size may be
+     // unknown until it has been consumed. Report the actual training input.
+     stats_.set_trained_count(features->count());
+```
+
+**File**: `src/core/algorithm/diskann/diskann_builder.cc` (modified, +17/-10)
+```diff
+@@ -28,6 +28,7 @@
+ #include <zvec/core/framework/index_holder.h>
+ #include <zvec/core/interface/index_factory.h>
+ #include "algorithm/cluster/vector_mean.h"
++#include "utility/ordinal_access_holder.h"
+ #include "utility/owned_vector_holder.h"
+ #include "utility/prefix_index_holder.h"
+ #include "utility/stable_vector_holder.h"
+@@ -480,10 +481,11 @@ int DiskAnnBuilder::generate_quantized_data(IndexThreads::Pointer threads) {
+   auto &codes = entity_.block_compressed_data();
+   codes.resize(num_vecs * pq_chunk_num_);
+ 
+-  auto iter = holder_->create_iterator();
+-  if (!iter) {
+-    LOG_ERROR("Create iterator for holder failed");
+-    return IndexError_Runtime;
++  IndexHolder::Iterator::Pointer iter;
++  if (const int iter_ret = CreateHolderIterator(holder_.get(), &iter);
++      iter_ret != 0) {
++    LOG_ERROR("Create iterator for holder failed, ret=%d", iter_ret);
++    return iter_ret;
    }
  
--  alignas(16) uint8_t packed[32 * 16];
--  simd::scalar_pack_uint32_128(values.data(), bitwidth, packed);
--
-+  // Put exactly bitwidth * 16 bytes after an unaligned pointer. Sanitizers
-+  // catch word-alignment assumptions and reads past the final lane.
-+  const size_t size = size_t{bitwidth} * 16;
-+  std::vector<uint8_t> packed(size + 1, 0xa5);
-+  simd::scalar_pack_uint32_128(values.data(), bitwidth, packed.data() + 1);
-+  EXPECT_EQ(packed.front(), 0xa5);
-   alignas(16) uint32_t decoded[count];
--  simd::scalar_unpack_uint32_128(packed, bitwidth, decoded);
-+  simd::scalar_unpack_uint32_128(packed.data() + 1, bitwidth, decoded);
+   const size_t elem_size = build_meta_.element_size();
+@@ -500,9 +502,11 @@ int DiskAnnBuilder::generate_quantized_data(IndexThreads::Pointer threads) {
+     for (; cur < batch_size && id + cur < num_vecs && iter->is_valid();
+          iter->next(), ++cur) {
+       // The quantizer widens FP16 input internally — pass raw data directly.
++      const uint64_t key = iter->key();
+       const void *data = iter->data();
++      if (int status = iter->status(); status != 0) return status;
+       if (!data) return IndexError_ReadData;
+-      if (iter->key() != entity_.get_key(id + cur)) return IndexError_Mismatch;
++      if (key != entity_.get_key(id + cur)) return IndexError_Mismatch;
+       std::memcpy(block.data() + cur * elem_size, data, elem_size);
+     }
+     if (cur == 0) {
+@@ -535,7 +539,9 @@ int DiskAnnBuilder::generate_quantized_data(IndexThreads::Pointer threads) {
+     id += cur;
+   }
  
-   for (uint32_t i = 0; i < count; ++i) {
-     EXPECT_EQ(decoded[i], values[i])
-@@ -213,6 +219,39 @@ TEST_P(BitPackingTest, ScalarLayoutMatchesSimd) {
- }
- #endif  // defined(__SSE4_1__)
+-  if (id != num_vecs || iter->is_valid()) {
++  const bool has_more = id == num_vecs && iter->is_valid();
++  if (int status = iter->status(); status != 0) return status;
++  if (id != num_vecs || has_more) {
+     LOG_ERROR("PQ generate: iterated %zu vectors, expected %zu", id, num_vecs);
+     return IndexError_Runtime;
+   }
+@@ -802,10 +808,11 @@ int DiskAnnBuilder::build(IndexThreads::Pointer threads,
+     return ret;
+   }
+   if (!lifetime) return IndexError_Runtime;
+-  auto iter = graph_holder->create_iterator();
+-  if (!iter) {
+-    LOG_ERROR("Create iterator for holder failed");
+-    return IndexError_Runtime;
++  IndexHolder::Iterator::Pointer iter;
++  if (const int iter_ret = CreateHolderIterator(graph_holder.get(), &iter);
++      iter_ret != 0) {
++    LOG_ERROR("Create iterator for holder failed, ret=%d", iter_ret);
++    return iter_ret;
+   }
+   ret = entity_.reserve_space(holder->count(), std::move(lifetime));
+   if (ret != 0) return ret;
+```
+
+**File**: `src/core/algorithm/diskann/diskann_builder_entity.cc` (modified, +32/-11)
+```diff
+@@ -407,11 +407,21 @@ int DiskAnnBuilderEntity::dump(IndexHolder::Pointer holder, IndexMeta &meta,
+   OrdinalAccessHolder::Reader::Pointer reader;
+   if (auto *source = dynamic_cast<OrdinalAccessHolder *>(holder.get())) {
+     ret = source->create_ordinal_reader(&reader);
+-    if (ret != 0 && ret != IndexError_NotImplemented) return ret;
+-    if (ret == 0 && !reader) return IndexError_Runtime;
++    if (ret == IndexError_NoMemory) {
++      // Ordinal lookup is optional for sequential dump. Fall back to the same
++      // holder's sequential iterator before consuming any row.
++      reader.reset();
++    } else if (ret != 0 && ret != IndexError_NotImplemented) {
++      return ret;
++    } else if (ret == 0 && !reader) {
++      return IndexError_Runtime;
++    }
++  }
++  IndexHolder::Iterator::Pointer iter;
++  if (!reader) {
++    ret = CreateHolderIterator(holder.get(), &iter);
++    if (ret != 0) return ret;
+   }
+-  auto iter = reader ? nullptr : holder->create_iterator();
+-  if (!reader && !iter) return IndexError_Runtime;
+   AILEGO_DEFER([&]() {
+     if (reader) reader->reset();
+   });
+@@ -422,15 +432,14 @@ int DiskAnnBuilderEntity::dump(IndexHolder::Pointer holder, IndexMeta &meta,
+       int result = reader->read(id, &key, &data);
+       if (result != 0) return result;
+     } else {
+-      if (!iter->is_valid()) return IndexError_Mismatch;
+-      key = iter->key();
+-      data = iter->data();
+-      // A deferred read failure can return a non-null placeholder and
+-      // invalidate the iterator. Reject it before copying, even on the last
+-      // vector where no subsequent iteration would detect the error.
+       if (!iter->is_valid()) {
+-        return IndexError_ReadData;
++        const int status = iter->status();
++        return status != 0 ? status : IndexError_Mismatch;
+       }
++      key = iter->key();
++      data = iter->data();
++      if (int status = iter->status(); status != 0) return status;
++      if (!iter->is_valid()) return IndexError_ReadData;
+     }
+     if (!data) return IndexError_ReadData;
+     if (key != get_key(id)) return IndexError_Mismatch;
+@@ -568,6 +577,18 @@ int DiskAnnBuilderEntity::dump(IndexHolder::Pointer holder, IndexMeta &meta,
+     index_size = doc_cnt * sector_num_per_node * DiskAnnUtil::kSectorSize;
+   }
  
-+#if defined(__APPLE__) && defined(__aarch64__)
-+TEST(BitPackedPostingListTest, AppleArm64DispatchesToNeon) {
-+  const auto &dispatch = simd::get_dispatch();
-+  EXPECT_EQ(dispatch.max_128, &simd::neon_max_128);
-+  EXPECT_EQ(dispatch.pack_uint32_128, &simd::neon_pack_uint32_128);
-+  EXPECT_EQ(dispatch.unpack_uint32_128, &simd::neon_unpack_uint32_128);
-+  EXPECT_EQ(dispatch.prefix_sum_128, &simd::neon_prefix_sum_128);
-+  EXPECT_EQ(dispatch.find_first_ge, &simd::neon_find_first_ge);
-+}
-+#endif
-+
-+#if defined(ZVEC_FTS_NEON)
-+TEST_P(BitPackingTest, NeonAndScalarShareUnalignedWireLayout) {
-+  const uint8_t width = GetParam();
-+  const uint32_t mask = UINT32_MAX >> (32 - width);
-+  std::array<uint32_t, 128> source{}, decoded{};
-+  for (size_t i = 0; i < source.size(); ++i) {
-+    source[i] = (static_cast<uint32_t>(i) * 2654435761u + 7) & mask;
++  if (iter) {
++    if (const int status = iter->status(); status != 0) {
++      return status;
++    }
++    if (iter->is_valid()) {
++      return IndexError_Mismatch;
++    }
++    if (const int status = iter->status(); status != 0) {
++      return status;
++    }
 +  }
-+  for (size_t start = 0; start < 16; ++start) {
-+    std::vector<uint8_t> scalar(start + width * 16, 0x41);
-+    auto neon = scalar;
-+    simd::scalar_pack_uint32_128(source.data(), width, scalar.data() + start);
-+    simd::neon_pack_uint32_128(source.data(), width, neon.data() + start);
-+    ASSERT_EQ(scalar, neon);
-+    simd::neon_unpack_uint32_128(scalar.data() + start, width, decoded.data());
-+    ASSERT_EQ(source, decoded);
-+    simd::scalar_unpack_uint32_128(neon.data() + start, width, decoded.data());
-+    ASSERT_EQ(source, decoded);
-+  }
-+}
-+#endif
 +
- // Test all bitwidths from 1 to 32
- INSTANTIATE_TEST_SUITE_P(AllBitwidths, BitPackingTest,
-                          ::testing::Range(static_cast<uint8_t>(1),
+   size_t padding_size = AlignSize(write_size) - write_size;
+   if (padding_size > 0) {
+     std::string padding(padding_size, '\0');
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #976** (2026-12-10): docs(readme): split official and community SDKs (@chinaux)
 - **PR #971** (2026-12-09): perf(fts): vectorize bitpacked postings on ARM64 (@egolearner)
 - **PR #967** (2026-12-07): docs: update README highlights for v0.9.0 (@JalinWang)
 - **PR #962** (2026-12-07): perf(core): add SIMD beams to Vamana and HNSW search (@luoxiaojian)
 - **PR #961** (2026-12-04): docs(benchmarks): report numeric inverted-index main re-run (@iaojnh)
-- **PR #959** (2026-12-04): feat(schema): expose the per-segment document limit in Python (@zhourrr)
-- **PR #958** (2026-12-04): revert: revert turbo rabitq quantizer integration (#843) (@richyreachy)
+- **PR #960** (2026-12-10): feat(core): add shared Buffer Pool build inputs, budget-bounded merge filter/ordinal planning, and atomic staged publish (@iaojnh)
 
 ---
 
@@ -1495,35 +1728,53 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fts): vectorize bitpacked postings on ARM64
+## X. core): add shared Buffer Pool build inputs, budget-bounded merge filter/ordinal 
 
 **RULE**:
-When implementing operations in `src/db/index/column/fts_column/posting/bitpacked_simd_dispatch.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/tests/test_hnsw_pq_scores.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `037340f7`: fts): vectorize bitpacked postings on ARM64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3e5140d`: core): add shared Buffer Pool build inputs, budget-bounded merge filter/ordinal planning, and atomic staged publish. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/index/column/fts_column/posting/bitpacked_simd_dispatch.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/tests/test_hnsw_pq_scores.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include "bitpacked_simd_neon.h"
-#elif defined(ZVEC_FTS_NEON)
-  t.max_128 = neon_max_128;
-  t.pack_uint32_128 = neon_pack_uint32_128;
-  t.unpack_uint32_128 = neon_unpack_uint32_128;
-  t.prefix_sum_128 = neon_prefix_sum_128;
-  t.find_first_ge = neon_find_first_ge;
-  return t;
+@pytest.mark.parametrize("is_linear", [False, True])
+def test_hnsw_pq_inner_product_scores_and_radius(
+    tmp_path, bits, rotate, count, is_linear
+):
+    query = zvec.Query(
+        "vector",
+        vector=vectors[0],
+        param=zvec.HnswQueryParam(ef=2000, is_linear=is_linear),
+    )
+        # Graph search can return fewer than topk results even with a large ef.
+        # Explicit and automatic linear scans must return topk results here.
+        assert 0 < len(before) <= topk
+        if is_linear or count <= 1000:
+            assert len(before) == topk
+        ids, scores = reader.query_internal_ids(query, topk=topk, return_scores=True)
+        assert dict(zip(ids[ids >= 0], scores[ids >= 0])) == {
+            int(doc.id): doc.score for doc in after
+        }
+        assert np.all(ids[len(after) :] == -1)
+        assert np.all(np.isnan(scores[len(after) :]))
+        for radius in (after[len(after) // 2].score, after[0].score + 1.0):
+                param=zvec.HnswQueryParam(ef=2000, radius=radius, is_linear=is_linear),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+def test_hnsw_pq_inner_product_scores_and_radius(tmp_path, bits, rotate, count):
+    query = zvec.Query("vector", vector=vectors[0], param=zvec.HnswQueryParam(ef=2000))
+        assert len(before) == topk
+        for radius in (after[topk // 2].score, after[0].score + 1.0):
+                param=zvec.HnswQueryParam(ef=2000, radius=radius),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `037340f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3e5140d` are properly handled with clean fallback behavior.

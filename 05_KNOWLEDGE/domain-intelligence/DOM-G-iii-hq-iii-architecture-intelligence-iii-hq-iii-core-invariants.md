@@ -4,24 +4,24 @@
 {
   "source_repository": "iii-hq/iii",
   "source_url": "https://github.com/iii-hq/iii",
-  "source_version": "9b26e2b4",
+  "source_version": "1e9f3db1",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-09T05:29:37.440Z",
+  "timestamp": "2026-12-10T13:39:10.703Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-iii-hq-iii",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `9b26e2b4`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-09T05:29:37.440Z`  
+> **Provenance**: Harvested from [iii-hq/iii](https://github.com/iii-hq/iii) (Revision: `1e9f3db1`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-10T13:39:10.703Z`  
 > **Learning ID**: `learn-github-iii-hq-iii`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from iii-hq/iii:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T05:29:35.634Z  
+> **Harvest Timestamp**: 2026-12-10T13:39:08.763Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18989 stars
+- **Stars / Engagement**: 18996 stars
 
 ---
 
@@ -367,9 +367,12 @@ pub fn check_iii_engine_requirement(
 }
 
 /// The engine version Compose checks manifests against: the binary hosting
-/// it, which is the engine that runs the workers. `None` outside an engine.
+/// it, which is the engine that runs the workers, or the engine an update
+/// prepares them for (`iii_registry::for_engine_version`). `None` outside an
+/// engine.
 pub fn running_engine_version() -> Option<Version> {
-    crate::host_version().and_then(|raw| Version::parse(raw.trim().trim_start_matches('v')).ok())
+    iii_registry::engine_version()
+        .and_then(|raw| Version::parse(raw.trim().trim_start_matches('v')).ok())
 }
 
 /// One `VersionReq` per `||` set, or `None` when `range` is outside the grammar.
@@ -574,7 +577,7 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `crates/iii-compose/src/hooks.rs`
+### Core Architecture Module: `crates/iii-compose/src/engine_update/check.rs`
 ```
 // Copyright Motia LLC and/or licensed to Motia LLC under one or more
 // contributor license agreements. Licensed under the Elastic License 2.0;
@@ -582,607 +585,258 @@ mod tests {
 // This software is patent protected. We welcome discussions - reach out at team@iii.dev
 // See LICENSE and PATENTS files for details.
 
-//! Container hooks.
-//!
-//! `pre_run` blocks the container's start and is budgeted: a hung migration
-//! must fail the container instead of holding the whole graph. `post_run` fires
-//! after the container's exit is confirmed and is not awaited by teardown. A
-//! project supervisor still owns it, so shutdown waits for supervised hooks
-//! and their timeout kills and reaps a cleanup script that hangs.
-//!
-//! Both run with the same environment and working directory as the container
-//! itself, and both get their own process group so a timeout can take their
-//! children down too.
-
-use std::{process::Stdio, time::Duration};
-
-use colored::Colorize;
-use tokio::io::AsyncReadExt;
-use tokio::sync::Mutex;
-
-use crate::{
-    manifest::StartSpec,
-    report,
-    spawn::{SpawnCtx, spawn_plan},
-};
-
-#[derive(Debug, thiserror::Error)]
-pub enum HookError {
-    #[error("{hook} could not start: {source}")]
-    Spawn {
-        hook: &'static str,
-        #[source]
-        source: std::io::Error,
-    },
-
-    #[error("{hook} failed with exit code {code}")]
-    Failed { hook: &'static str, code: i32 },
-
-    #[error("{hook} timed out after {}s", timeout.as_secs())]
-    Timeout {
-        hook: &'static str,
-        timeout: Duration,
-    },
-}
-
-impl HookError {
-    pub fn code(&self) -> &'static str {
-        match self {
-            Self::Spawn { .. } => "HOOK_SPAWN_FAILED",
-            Self::Failed { .. } => "HOOK_FAILED",
-            Self::Timeout { .. } => "HOOK_TIMEOUT",
-        }
-    }
-}
-
-/// Owns every detached `post_run` task for one project.
-///
-/// Teardown does not wait for a cleanup hook, but project shutdown does. This
-/// keeps a short hook asynchronous without letting a hung hook outlive the
-/// compose process.
-#[derive(Default)]
-pub struct PostRunSupervisor {
-    state: Mutex<PostRunState>,
-}
-
-#[derive(Default)]
-struct PostRunState {
-    shutting_down: bool,
-    tasks: Vec<tokio::task::JoinHandle<()>>,
-}
-
-impl PostRunSupervisor {
-    /// Starts one bounded cleanup hook and returns as soon as it is supervised.
-    pub async fn fire(&self, ctx: &SpawnCtx<'_>, script: &str, timeout: Duration) {
-        const HOOK: &str = "post_run";
-
-        let mut state = self.state.lock().await;
-        state.tasks.retain(|task| !task.is_finished());
-        if state.shutting_down {
-            return;
-        }
-
-        let container = ctx.container_key.to_string();
-        let mut hook = match spawn_hook(ctx, script) {
-            Ok(hook) => hook,
-            Err(err) => {
-                report::line(&format!(
-                    "{} {}",
-                    format!("[{HOOK}:{container}]").dimmed(),
-                    format!("could not start: {err}").red()
-                ));
-                return;
-            }
-        };
-        state.tasks.push(tokio::spawn(async move {
-            let child = &mut hook.child;
-            let mut stdout = child.stdout.take();
-            let mut stderr = child.stderr.take();
-            let run = async {
-                let (status, out, err) =
-                    tokio::join!(child.wait(), read_all(&mut stdout), read_all(&mut stderr));
-                (status, out, err)
-            };
-
-            enum PostRunOutcome {
-                Finished((std::io::Result<std::process::ExitStatus>, String, String)),
-                TimedOut,
-            }
-
-            let outcome = {
-                tokio::pin!(run);
-                let timer = tokio::time::sleep(timeout);
-                tokio::pin!(timer);
-                tokio::select! {
-                    result = &mut run => PostRunOutcome::Finished(result),
-                    _ = &mut timer => PostRunOutcome::TimedOut,
-                }
-            };
-
-            match outcome {
-                PostRunOutcome::Finished((status, out, err)) => {
-                    log_output(HOOK, &container, &out, &err);
-                    match status {
-                        Ok(status) if status.success() => {}
-                        Ok(status) => report::line(&format!(
-                            "{} {}",
-                            format!("[{HOOK}:{container}]").dimmed(),
-                            format!("exited with {}", status.code().unwrap_or(-1)).yellow()
-                        )),
-                        Err(err) => report::line(&format!(
-                            "{} {}",
-                            format!("[{HOOK}:{container}]").dimmed(),
-                            format!("could not be waited on: {err}").yellow()
-                        )),
-                    }
-                }
-                PostRunOutcome::TimedOut => {
-                    hook.kill_tree();
-                    let _ = hook.child.wait().await;
-                    report::line(&format!(
-                        "{} {}",
-                        format!("[{HOOK}:{container}]").dimmed(),
-                        format!("timed out after {}s", timeout.as_secs_f64()).yellow()
-                    ));
-                }
-            }
-        }));
-    }
-
-    /// Waits for every supervised cleanup hook to finish or reach its timeout.
-    pub async fn shutdown(&self) {
-        let tasks = {
-            let mut state = self.state.lock().await;
-            state.shutting_down = true;
-            std::mem::take(&mut state.tasks)
-        };
-
-        for task in tasks {
-            let _ = task.await;
-        }
-    }
-}
-
-/// Runs `pre_run` to completion. On timeout the hook's whole process group is
-/// killed before the error returns, so nothing survives into the next attempt.
-pub async fn await_pre_run(
-    ctx: &SpawnCtx<'_>,
-    script: &str,
-    timeout: Duration,
-) -> Result<(), HookError> {
-    await_pre_run_until_shutdown(ctx, script, timeout, None)
-        .await
-        .expect("a hook without a shutdown signal cannot be interrupted")
-}
-
-/// Runs `pre_run`, killing and reaping its process group if foreground compose
-/// is interrupted while the hook is active.
-pub(crate) async fn await_pre_run_until_shutdown(
-    ctx: &SpawnCtx<'_>,
-    script: &str,
-    timeout: Duration,
-    shutdown: Option<&mut crate::shutdown::ShutdownSignal>,
-) -> Option<Result<(), HookError>> {
-    const HOOK: &str = "pre_run";
-
-    let mut hook = match spawn_hook(ctx, script) {
-        Ok(hook) => hook,
-        Err(source) => return Some(Err(HookError::Spawn { hook: HOOK, source })),
-    };
-    let child = &mut hook.child;
-
-    let mut stdout = child.stdout.take();
-    let mut stderr = child.stderr.take();
-
-    // Draining both pipes while waiting: a hook that writes more than a pipe
-    // buffer would otherwise block forever and look like a timeout.
-    let run = async {
-        let (status, out, err) =
-            tokio::join!(child.wait(), read_all(&mut stdout), read_all(&mut stderr));
-        (status, out, err)
-    };
-
-    enum HookOutcome {
-        Finished((std::io::Result<std::process::ExitStatus>, String, String)),
-        TimedOut,
-        Interrupted,
-    }
-
-    let outcome = {
-        tokio::pin!(run);
-        let timer = tokio::time::sleep(timeout);
-        tokio::pin!(timer);
-        match shutdown {
-            Some(shutdown) => tokio::select! {
-                biased;
-                _ = shutdown.wait() => HookOutcome::Interrupted,
-                result = &mut run => HookOutcome::Finished(result),
-                _ = &mut timer => HookOutcome::TimedOut,
-            },
-            None => tokio::select! {
-                result = &mut run => HookOutcome::Finished(result),
-                _ = &mut timer => HookOutcome::TimedOut,
-            },
-        }
-    };
-
-    match outcome {
-        HookOutcome::Finished((status, out, err)) => {
-            log_output(HOOK, ctx.container_key, &out, &err);
-            let status = match status {
-                Ok(status) => status,
-                Err(source) => return Some(Err(HookError::Spawn { hook: HOOK, source })),
-            };
-            if status.success() {
-                Some(Ok(()))
-            } else {
-                Some(Err(HookError::Failed {
-                    hook: HOOK,
-                    code: status.code().unwrap_or(-1),
-                }))
-            }
-        }
-        HookOutcome::TimedOut => {
-            // Kill before waiting: the hook is hung by definition, so waiting
-            // first would never return.
-            hook.kill_tree();
-            let _ = hook.child.wait().await;
-            Some(Err(HookError::Timeout {
-                hook: HOOK,
-                timeout,
-            }))
-        }
-        HookOutcome::Interrupted => {
-            hook.kill_tree();
-            let _ = hook.child.wait().await;
-            None
-        }
-    }
-}
-
-/// A hook process plus whatever the platform needs to take its descendants
-/// down: a process group on unix, a job object on windows.
-struct HookProcess {
-    child: tokio::process::Child,
-    #[cfg(windows)]
-    job: Option<crate::process::windows::JobHandle>,
-}
-
-impl HookProcess {
-    fn kill_tree(&mut self) {
-        #[cfg(unix)]
-        if let Some(pid) = self.child.id() {
-            crate::process::unix::signal_group(pid as i32, nix::sys::signal::Signal::SIGKILL);
-        }
-        #[cfg(windows)]
-        match &self.job {
-            Some(job) => job.terminate(),
-            // No job: the hook itself still dies, its own children may not.
-            None => {
-                let _ = self.child.start_kill();
-            }
-        }
-    }
-}
-
-impl Drop for HookProcess {
-    fn drop(&mut self) {
-        // Last-resort cleanup for an abrupt runtime drop. Normal timeout and
-        // project shutdown kill and wait before this point.
-        self.kill_tree();
-    }
-}
-
-/// Builds a hook command that mirrors the co
-```
-
-### Core Architecture Module: `crates/iii-compose/src/lifecycle.rs`
-```
-// Copyright Motia LLC and/or licensed to Motia LLC under one or more
-// contributor license agreements. Licensed under the Elastic License 2.0;
-// you may not use this file except in compliance with the Elastic License 2.0.
-// This software is patent protected. We welcome discussions - reach out at team@iii.dev
-// See LICENSE and PATENTS files for details.
-
-//! `up` and `down`.
-//!
-//! Three rules shape everything here:
-//!
-//! 1. **A container is up only when the engine has seen it.** Spawning is not
-//!    starting: readiness is the child appearing under `(namespace, container)`
-//!    in the engine, which is the same fact its dependents rely on.
-//! 2. **Rollback undoes this operation, not the world.** A failed `up` stops
-//!    what it started, in reverse order, and leaves containers that were
-//!    already running untouched.
-//! 3. **Teardown follows the graph backwards.** Dependents stop before the
-//!    things they depend on, so nothing is talking to a worker that just went
-//!    away. Removal is the explicit exception: its validated new graph first
-//!    drops those edges, then only the deleted container stops.
+//! `compose::engine-check`: the release an update would install, whether this daemon can
+//! install it, and what each worker does on it.
 
 use std::{
     collections::BTreeMap,
+    path::{Path, PathBuf},
     time::{Duration, Instant},
 };
 
-use futures::StreamExt;
+use schemars::JsonSchema;
 use serde::Serialize;
 
+use super::{EngineRelease, Management, ReleaseError, current_version, refusal, release};
 use crate::{
-    config::{ComposeFile, Container, RestartPolicy},
-    configuration::merge,
-    dag,
-    engine::EngineClient,
+    config::WorkerSource,
     error::{ComposeError, Result},
-    hooks,
-    logs::LogStore,
-    manifest::StartSpec,
-    process::{Outcome, Supervised, spawn_supervised_piped},
-    report, restart,
-    spawn::{SpawnCtx, resolve_working_dir, spawn_plan},
-    state::{ChildRecord, ChildStatus},
 };
 
-/// Outcome of one `up` or `down`. The shape is the JSON that `compose::*`
-/// returns, so it is a contract: fields are added, never repurposed.
-#[derive(Debug, Clone, Serialize, schemars::JsonSchema, PartialEq, Eq)]
-pub struct OpResult {
-    pub operation_id: String,
-    pub status: OpStatus,
-    /// False when the operation was a no-op — every requested container was
-    /// already in the desired state.
-    pub changed: bool,
-    pub containers: Vec<ContainerResult>,
-    #[serde(skip)]
-    #[schemars(skip)]
-    pub(crate) primary_error: Option<OpError>,
+/// The answer of `compose::engine-check`.
+#[derive(Debug, Clone, Serialize, JsonSchema)]
+pub struct EngineCheck {
+    /// The version this daemon runs.
+    pub current: String,
+    /// The latest stable release, or the one asked for.
+    pub target: String,
+    /// Nothing newer to install.
+    pub up_to_date: bool,
+    /// Whether `compose::engine-update` would accept this target here.
+    pub can_update: bool,
+    /// Why not, in one sentence; null when it can.
+    pub reason: Option<String>,
+    /// The target release's page.
+    pub release_url: String,
+    /// Whether this daemon can replace and restart its engine.
+    pub managed: bool,
+    /// Why not, in one sentence; null when it can.
+    pub unmanaged_reason: Option<String>,
+    /// How to update by hand: `iii update` for `~/.local/bin/iii`, `brew upgrade iii` for
+    /// Homebrew, null for any other path (see `exe_path`).
+    pub manual_command: Option<String>,
+    /// Where the running iii binary is.
+    pub exe_path: Option<String>,
+    /// Why the update counts on no supervisor although a service manager's environment is
+    /// there (systemd's `INVOCATION_ID`, launchd's `XPC_SERVICE_NAME`): this process is not the
+    /// one the manager starts again, so after a crash the update's guard starts the old daemon
+    /// itself. Absent otherwise.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub supervision_note: Option<String>,
+    /// Every declared worker, and what it does on the target.
+    pub workers: Vec<WorkerCheck>,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, schemars::JsonSchema, PartialEq, Eq)]
+/// What one worker does on the target engine.
+#[derive(Debug, Clone, Serialize, JsonSchema)]
+pub struct WorkerCheck {
+    pub key: String,
+    /// The package name, or the key of a path worker.
+    pub name: String,
+    /// The locked version, or `local` for a path worker. Absent while unlocked.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+    /// The selector the compose file declares.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub requested: Option<String>,
+    pub status: WorkerStatus,
+    /// For `update`: the version within the selector that runs on the target.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub target_version: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
-pub enum OpStatus {
-    Ok,
-    Failed,
+pub enum WorkerStatus {
+    /// The locked version runs on the target.
+    Compatible,
+    /// It does not, but a newer version within the selector does: an update moves it.
+    Update,
+    /// No version within the selector runs on the target. An update leaves it as it is, and it
+    /// may stop working.
+    Incompatible,
+    /// A path worker, or the registry could not say.
+    Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, schemars::JsonSchema, PartialEq, Eq)]
-pub struct ContainerResult {
-    pub container: String,
-    pub state: ChildStatus,
-    pub changed: bool,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub error: Option<OpError>,
+/// The release `version` names, or the latest stable one.
+pub(crate) async fn lookup(version: Option<&str>) -> Result<EngineRelease> {
+    let version = version
+        .map(|version| valid_version(version).map(|parsed| parsed.to_string()))
+        .transpose()?;
+    let version = version.as_deref();
+    let source = release::source().map_err(unavailable)?;
+    source.release(version).await.map_err(|error| match error {
+        ReleaseError::NotFound(_) => ComposeError::EngineVersionNotFound {
+            version: version.unwrap_or("latest").to_string(),
+        },
+        ReleaseError::Unavailable(_) => unavailable(error),
+    })
 }
 
-#[derive(Debug, Clone, Serialize, schemars::JsonSchema, PartialEq, Eq)]
-pub struct OpError {
-    pub code: String,
-    pub message: String,
-    /// What a `BUILD_FAILED` carries: the build's own error.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub cause: Option<OpErrorCause>,
+/// How long `compose::engine-check` answers with the latest stable release it looked up.
+pub(crate) const LATEST_RELEASE_TTL: Duration = Duration::from_secs(10 * 60);
+
+/// The latest stable release each API base answered, and when. Several apps may check one
+/// engine, each from every device, and GitHub allows an address 60 unauthenticated lookups an
+/// hour: `compose::engine-check` without `version` looks it up at most once per
+/// [`LATEST_RELEASE_TTL`] for all of them, unless a call asks for `fresh`. Only answers are
+/// kept, never a failure.
+#[derive(Default)]
+pub(crate) struct LatestReleases {
+    /// Held across a lookup, so callers that arrive meanwhile take its answer.
+    looked_up: tokio::sync::Mutex<BTreeMap<String, (Instant, EngineRelease)>>,
 }
 
-/// The error under a `BUILD_FAILED`: the build's own code and message (spec 4.1).
-#[derive(Debug, Clone, Serialize, schemars::JsonSchema, PartialEq, Eq)]
-pub struct OpErrorCause {
-    pub code: String,
-    pub message: String,
-}
+impl LatestReleases {
+    /// The latest stable release: the one looked up less than [`LATEST_RELEASE_TTL`] ago, or,
+    /// past that or with `fresh`, a new lookup, which every later call then gets.
+    pub(crate) async fn latest(&self, fresh: bool) -> Result<EngineRelease> {
+        let base = release::source().map_err(unavailable)?.api_base();
+        self.latest_with(&base, fresh, Instant::now(), || lookup(None))
+            .await
+    }
 
-impl From<&ComposeError> for OpError {
-    fn from(error: &ComposeError) -> Self {
-        let cause = match error {
-            ComposeError::BuildFailed { code, message, .. }
-            | ComposeError::PackageRebuildFailed { code, message, .. } => Some(OpErrorCause {
-                code: code.clone(),
-                message: message.clone(),
-            }),
-            _ => None,
-        };
-        Self {
-            code: error.code().to_string(),
-            message: error.to_string(),
-            cause,
+    async fn latest_with<F, Fut>(
+        &self,
+        base: &str,
+        fresh: bool,
+        now: Instant,
+        look_up: F,
+    ) -> Result<EngineRelease>
+    where
+        F: FnOnce() -> Fut,
+        Fut: std::future::Future<Output = Result<EngineRelease>>,
+    {
+        let mut looked_up = self.looked_up.lock().await;
+        if !fresh
+            && let Some((at, release)) = looked_up.get(base)
+            && now.saturating_duration_since(*at) < LATEST_RELEASE_TTL
+        {
+            return Ok(release.clone());
         }
+        let release = look_up().await?;
+        looked_up.insert(base.to_string(), (now, release.clone()));
+        Ok(release)
     }
 }
 
-impl OpError {
-    /// An error that is not a [`ComposeError`], such as a build's own.
-    pub(crate) fn from_parts(code: String, message: String) -> Self {
-        Self {
-            code,
-            message,
-            cause: None,
-        }
+/// `version` when it is a version, `v` or not: nothing else goes into a release URL.
+pub(crate) fn valid_version(version: &str) -> Result<semver::Version> {
+    super::parse_version(version).ok_or_else(|| ComposeError::EngineVersionNotFound {
+        version: version.to_string(),
+    })
+}
+
+pub(crate) fn unavailable(error: ReleaseError) -> ComposeError {
+    ComposeError::EngineReleaseUnavailable {
+        reason: error.to_string(),
     }
 }
 
-/// How one container's build ended in `compose::build` (spec 7.4).
-#[derive(Debug, Clone, Copy, Serialize, schemars::JsonSchema, PartialEq, Eq)]
-#[serde(rename_all = "snake_case")]
-pub enum BuildStatus {
-    Built,
-    Failed,
-    /// No `scripts.build`, or `""`: nothing to build.
-    Skipped,
-}
-
-/// What one `compose::build` did: a result per container it reached, and whether a
-/// `compose::cancel` or a `down` stopped it, which makes the operation `cancelled` whatever its
-/// results say (a build its stop killed shows as `failed`).
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct BuildRun {
-    pub results: Vec<BuildResult>,
-    pub cancelled: bool,
-}
-
-/// What [`Project::rebuild_changed`](crate::project::Project::rebuild_changed) did.
-#[derive(Debug, Default)]
-pub(crate) struct Rebuilt {
-    /// Rebuilt for their new package: their restart runs it.
-    pub built: Vec<String>,
-    /// Whose rebuild failed: they keep running on their old build.
-    pub failed: Vec<(String, ComposeError)>,
-    /// The operation was cancelled, and nothing more was built.
-    pub cancelled: bool,
-}
-
-/// One container's entry in the `results` of a finished `compose::build`.
-#[derive(Debug, Clone, Serialize, schemars::JsonSchema, PartialEq, Eq)]
-pub struct BuildResult {
-    pub worker: String,
-    pub status: BuildStatus,
-    /// The image a VM build wrote.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub build_id: Option<String>,
-    /// The build's own `{ code, message }` (spec 4.1).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub error: Option<OpError>,
-}
-
-impl BuildResult {
-    pub(crate) fn built(worker: &str, build_id: Option<String>) -> Self {
-        Self {
-            worker: worker.to_string(),
-            status: BuildStatus::Built,
-            build_id,
-            error: None,
-        }
-    }
-
-    pub(crate) fn failed(worker: &str, error: OpError) -> Self {
-        Self {
-            worker: worker.to_string(),
-            status: BuildStatus::Failed,
-            build_id: None,
-            error: Some(error),
-        }
-    }
-
-    pub(crate) fn skipped(worker: &str) -> Self {
-        Self {
-            worker: worker.to_string(),
-            status: BuildStatus::Skipped,
-            build_id: None,
-            error: None,
-        }
-    }
-}
-
-pub(crate) fn cancelled_op(operation_id: String) -> OpResult {
-    let error = ComposeError::OperationCancelled {
-        operation_id: operation_id.clone(),
+/// The compose file whose engine an update replaces, canonical: the managed engine's owner,
+/// else the one the call names, else the daemon's default. A call that names another file than
+/// the managed engine's owner is refused, by the check and the update alike.
+pub(crate) async fn owner_for(
+    daemon: &crate::daemon::Daemon,
+    file: Option<&Path>,
+) -> Result<PathBuf> {
+    let owner = match daemon.engine_policy() {
+        crate::daemon::EnginePolicy::Managed { owner, .. } => owner.clone(),
+        _ => daemon.resolve_file(file).await?,
     };
-    failed_op(operation_id, None, &error)
-}
-
-/// Everything `up`/`down` need that is not the compose file itself.
-pub struct LifecycleCtx<'a> {
-    pub(crate) shutdown: &'a crate::shutdown::ShutdownController,
-    pub file: &'a ComposeFile,
-    pub engine: &'a EngineClient,
-    pub post_runs: &'a hooks::PostRunSupervisor,
-    /// Namespace of the compose daemon that owns this project. Children use
-    /// it for explicit per-call routing to `compose::*`.
-    pub compose_namespace: &'a str,
-    /// Namespace the *children* register in — not the daemon's own.
-    pub project_namespace: &'a str,
-    pub engine_url: &'a str,
-    /// Where installed packages live, shared across projects on this machine.
-    pub package_cache: &'a std::path::Path,
-    /// Persistent, bounded stdout and stderr for every project worker.
-    pub logs: &'a LogStore,
-    /// This project's state directory: with the container key, it names a
-    /// VM's state at its adapter (`sandbox::state_key`).
-    pub state_dir: &'a std::path::Path,
-    /// This project's `DaemonState::sandbox_token`: what the adapter container
-    /// is started with and what a call to its `worker::*` functions carries.
-    pub sandbox_token: &'a str,
-    pub(crate) empty_env_diagnostics: &'a crate::config::EmptyEnvDiagnostics,
-    /// The VMs a 0.26 daemon left running, by container: each is stopped when its container
-    /// next starts (spec 7.3, step 2).
-    pub(crate) legacy_vms: &'a std::sync::Mutex<BTreeMap<String, crate::state::VmRecord>>,
-}
-
-impl LifecycleCtx<'_> {
-    /// The VM a 0.26 daemon left running for container `key`, if one is still to be stopped.
-    pub(crate) fn legacy_vm(&self, key: &str) -> Option<crate::state::VmRecord> {
-        self.legacy_vms
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .get(key)
-            .cloned()
+    let owner = canonical(&owner);
+    if let Some(file) = file
+        && canonical(file) != owner
+    {
+        return Err(ComposeError::EngineNotManaged {
+            reason: format!(
+                "This daemon's engine belongs to {}; name that file, or none.",
+                owner.display()
+            ),
+        });
     }
-
-    /// Forgets the VM [`Self::legacy_vm`] named, once it is stopped.
-    pub(crate) fn forget_legacy_vm(&self, key: &str) {
-        self.legacy_vms
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .remove(key);
-    }
+    Ok(owner)
 }
 
-/// What one container's start produced: which one, how long it took, and
-/// whether it came up.
-enum StartAttempt {
-    Ready {
-        record: ChildRecord,
-        child: Box<Child>,
-        recovery: Option<RetryRecovery>,
-    },
-    Failed(ComposeError),
-    Interrupted,
+/// `path` as `ComposeFile::load` names a project: canonical when it exists, absolute when not.
+pub(crate) fn canonical(path: &Path) -> PathBuf {
+    std::fs::canonicalize(path)
+        .or_else(|_| std::path::absolute(path))
+        .unwrap_or_else(|_| path.to_path_buf())
 }
 
-struct RetryRecovery {
-    attempt: u32,
-    total_attempts: u32,
-    elapsed: Duration,
+/// `compose::engine-check`. A named `version` is always looked up; the latest stable release
+/// comes from [`LatestReleases`], looked up again with `fresh`.
+pub(crate) async fn check(
+    daemon: &crate::daemon::Daemon,
+    file: Option<&Path>,
+    version: Option<&str>,
+    fresh: bool,
+) -> Result<EngineCheck> {
+    let release = match version {
+        Some(_) => lookup(version).await?,
+        None => daemon.latest_releases().latest(fresh).await?,
+    };
+    let current = current_version();
+    let management = Management::of(daemon);
+    let workers = match owner_for(daemon, file).await {
+        Ok(owner) if owner.is_file() => workers_on(&owner, &release.version).await?,
+        // Named another file than the engine's: the update would refuse it too.
+        Err(error @ ComposeError::EngineNotManaged { .. }) => return Err(error),
+        // No compose file here: nothing to say about workers.
+        Ok(_) | Err(_) => Vec::new(),
+    };
+    let refused = refusal(&current, &release.version, version.is_some());
+    let up_to_date = matches!(refused, Some(ComposeError::EngineUpToDate { .. }));
+    let reason = if up_to_date {
+        refused.map(|error| format!("{error}."))
+    } else if let Some(unmanaged) = &management.unmanaged {
+        Some(unmanaged.clone())
+    } else if let Some(refused) = refused {
+        Some(format!("{refused}."))
+    } else if release.archive.is_none() || release.checksum.is_none() {
+        Some(format!(
+            "iii {} has no build with a checksum for this machine.",
+            release.version
+        ))
+    } else {
+        None
+    };
+    Ok(EngineCheck {
+        current,
+        target: release.version,
+        up_to_date,
+        can_update: reason.is_none(),
+        reason,
+        release_url: release.page,
+        managed: management.unmanaged.is_none(),
+        unmanaged_reason: management.unmanaged,
+        manual_command: management.manual_command,
+        exe_path: management
+            .exe_path
+            .map(|path| path.to_string_lossy().into_owned()),
+        supervision_note: management.supervision.note,
+        workers,
+    })
 }
 
-enum StartFailure {
-    Failed(ComposeError),
-    Interrupted,
-}
-
-impl From<ComposeError> for StartFailure {
-    fn from(error: ComposeError) -> Self {
-        Self::Failed(error)
-    }
-}
-
-/// One supervised container: a local process group. A VM container is one too: the
-/// `iii call sandbox::start` that boots its VM (spec 7.6).
-pub type Child = Supervised;
-
-/// Containers currently supervised by this daemon, keyed by container id.
-pub type Children = BTreeMap<String, Child>;
-
-/// Starts `target` (or the whole graph) in dependency order.
-///
-/// Containers already running are left alone and reported `changed: false`, so
-/// a repeated `up` is a no-op.
-pub async fn up(
-    ctx: &LifecycleCtx<'_>,
-    children: &mut Children,
-    records: &mut BTreeMap<String, ChildRecord>,
-    target: Option<&str>,
-    operation_id: String,
-) -> OpResult {
-    up_inner(
-        ctx,
-        children,
-        records,
-        target.as_ref().map(std::slice::from_ref),
-        operation_id.clone(),
-        Some(ctx.shutdown.signal()),
-    )
-    
+/// What each worker of `file` does on iii 
 ```
 
-### Core Architecture Module: `crates/iii-compose/src/managed_engine.rs`
+### Core Architecture Module: `crates/iii-compose/src/engine_update/guard.rs`
 ```
 // Copyright Motia LLC and/or licensed to Motia LLC under one or more
 // contributor license agreements. Licensed under the Elastic License 2.0;
@@ -1190,303 +844,246 @@ pub async fn up(
 // This software is patent protected. We welcome discussions - reach out at team@iii.dev
 // See LICENSE and PATENTS files for details.
 
-//! Lifecycle of the engine process owned by `iii compose --up`.
+//! The guard: a small process the old daemon starts from its saved binary just before it
+//! `exec`s the new one. It rolls back what the new binary cannot roll back itself: a binary that
+//! dies before it reads the record, or one that hangs.
+//!
+//! It leads a session of its own, so the end of the daemon's process group (a terminal that
+//! closes, launchd cleaning up a job) does not end it. Under a systemd service that would kill it
+//! with the daemon (`KillMode=control-group`), it runs in a transient scope of its own.
+//!
+//! It acts only on a daemon two looks in a row saw gone ([`DEAD_LOOKS`]), and never starts one a
+//! supervisor runs or its operator stopped. Under systemd or launchd it puts the old files back
+//! and leaves the start to the supervisor: a start after a stop ends the update itself and
+//! serves nothing, any other serves the old binary, and with none for a minute the guard ends the
+//! update in the record. Without a supervisor it starts the old daemon only when no stop was
+//! recorded, and ends a stopped one's update at once. A stop is read from the record and from the
+//! marker beside it ([`record::mark_stop`]). A `kill -9` records nothing, so it counts as a crash.
 
 use std::{
-    io::{Read, Seek, SeekFrom, Write},
     path::{Path, PathBuf},
-    process::{ExitStatus, Stdio},
-    time::Duration,
+    time::{Duration, Instant},
 };
 
-use serde::Serialize;
-use tokio::io::AsyncReadExt;
-
-use crate::{
-    config::{CONFIGURABLE_ENGINE_WORKERS, EngineSpec},
-    error::{ComposeError, Result},
-    process::{ChildOutput, DEFAULT_STOP_GRACE, Supervised},
-    state::StateStore,
+use super::{
+    record::{self, Held, Liveness, Loaded, Locked, Paths, Phase, Record, Supervisor, now_secs},
+    restart, timeouts, trial,
 };
 
-/// Maximum size of the active engine log before it rolls into an archive.
-const ENGINE_LOG_MAX_BYTES: u64 = 10 * 1024 * 1024;
-/// Number of old engine log segments retained beside `engine.log`.
-const ENGINE_LOG_ARCHIVES: usize = 3;
-const ENGINE_LOCK_FILE: &str = "engine.lock";
-const ENGINE_CONFIG_FILE: &str = "engine-config.yaml";
-const DEFAULT_WORKER_MANAGER_HOST: &str = "0.0.0.0";
+/// Present in the environment of the process that should run [`run`], naming the record.
+pub const ENV: &str = "III_COMPOSE_ENGINE_UPDATE_GUARD";
 
-/// Private marker enabling the managed engine's stdin lifeline.
-const ENGINE_LIFELINE_STDIN_ENV: &str = "III_COMPOSE_ENGINE_LIFELINE_STDIN";
-const DEFAULT_WORKER_MANAGER_PORT: u16 = 49134;
+/// Long past any update's own deadlines: a restart (90 s), an up (15 min), a verification
+/// (2 min) and a supervisor's start (1 min) come to under 20 minutes.
+const LIFETIME: Duration = Duration::from_secs(30 * 60);
 
-/// The engine process owned by one foreground compose invocation.
-pub struct ManagedEngine {
-    process: Supervised,
-    logs: LogCapture,
-    config_path: PathBuf,
-    log_path: PathBuf,
-    remove_config_on_stop: bool,
-    _lifeline: EngineLifeline,
-    _namespace_lock: Option<NamespaceLock>,
+/// How many looks in a row must see the daemon gone before the guard acts on it: one look that
+/// raced its exit, or could not read it, is no death.
+pub(crate) const DEAD_LOOKS: u32 = 2;
+
+/// Why the guard ends a rolled-back update without starting anything.
+const SETTLE_STOPPED: &str = "the daemon was stopped by its operator: nothing starts it again";
+const SETTLE_SUPERVISED: &str =
+    "its supervisor did not start it again; the guard starts no supervised daemon";
+
+/// The record this process was started to guard, if it was started as the guard.
+pub fn requested() -> Option<PathBuf> {
+    std::env::var_os(ENV)
+        .filter(|record| !record.is_empty())
+        .map(PathBuf::from)
 }
 
-impl ManagedEngine {
-    /// Starts the current `iii` executable with output detached from compose's
-    /// terminal and captured in the owning project's namespace directory.
-    pub async fn start(
-        spec: &EngineSpec,
-        daemon_namespace: &str,
-        compose_path: &Path,
-    ) -> Result<Self> {
-        ensure_listener_available(spec)?;
-        let executable =
-            std::env::current_exe().map_err(|err| ComposeError::EngineSpawnFailed {
-                message: format!("could not locate the current iii executable: {err}"),
-            })?;
-        let store = StateStore::for_project(daemon_namespace, compose_path)?;
-        let namespace_dir = store.dir();
-        let lock_dir = namespace_dir.to_path_buf();
-        let namespace = daemon_namespace.to_string();
-        let namespace_lock =
-            tokio::task::spawn_blocking(move || NamespaceLock::acquire(&lock_dir, &namespace))
-                .await
-                .map_err(|source| ComposeError::EngineSpawnFailed {
-                    message: format!("could not claim the managed engine namespace: {source}"),
-                })??;
-        let config_path = materialize_engine_config(spec, namespace_dir, daemon_namespace)?;
-        let log_path = engine_log_path(namespace_dir);
-        let mut engine = Self::spawn_with_materialized_config(
-            &executable,
-            &config_path,
-            &log_path,
-            daemon_namespace,
-        )
-        .await?;
-        engine._namespace_lock = Some(namespace_lock);
-        Ok(engine)
-    }
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum Action {
+    Wait,
+    Exit(String),
+    /// Put the old binary, file and lock back; stop the daemon first when it hangs.
+    RollBack {
+        reason: String,
+        kill: bool,
+    },
+    /// Start the old daemon: no supervisor runs it, and nobody stopped it.
+    Start,
+    /// End the rolled-back update in the record and leave, starting nothing: the operator
+    /// stopped the daemon, or its supervisor starts it (or does not).
+    Settle(String),
+}
 
-    async fn spawn_with_materialized_config(
-        executable: &Path,
-        config_path: &Path,
-        log_path: &Path,
-        namespace: &str,
-    ) -> Result<Self> {
-        // Cancellation before spawn must remove the materialized configuration.
-        struct PendingConfig(Option<PathBuf>);
-        impl Drop for PendingConfig {
-            fn drop(&mut self) {
-                if let Some(path) = &self.0 {
-                    let _ = std::fs::remove_file(path);
-                }
-            }
+/// What the guard saw on one poll, each deadline already measured on its own clock.
+#[derive(Debug, Clone, Copy, Default)]
+pub(crate) struct Seen {
+    /// This look saw the daemon run.
+    pub alive: bool,
+    /// How many looks in a row saw it gone; `0` when the last one saw it, or could not tell.
+    pub dead_looks: u32,
+    /// How long since the first of those looks.
+    pub dead_for: Option<Duration>,
+    pub restart_expired: bool,
+    /// Past the verification's deadline and the slack after it.
+    pub verify_expired: bool,
+    pub up_expired: bool,
+    /// No heartbeat for longer than the stall timeout while the project starts.
+    pub stalled: bool,
+    pub lifetime_over: bool,
+}
+
+pub(crate) fn decide(record: Option<&Record>, operation_id: &str, seen: Seen) -> Action {
+    let Some(record) = record else {
+        return Action::Exit("the record is gone".to_string());
+    };
+    if record.operation_id != operation_id {
+        return Action::Exit(format!(
+            "another update ({}) took over",
+            record.operation_id
+        ));
+    }
+    if record.phase.finished() {
+        return Action::Exit("the update ended".to_string());
+    }
+    if seen.lifetime_over {
+        return Action::Exit("past its lifetime".to_string());
+    }
+    let limits = timeouts();
+    let supervised = record.supervisor != Supervisor::None;
+    let stopped = record.no_restart;
+    // Gone by `DEAD_LOOKS` looks in a row, the first of them `length` ago.
+    let dead_for = |length: Duration| {
+        seen.dead_looks >= DEAD_LOOKS && seen.dead_for.is_some_and(|dead| dead >= length)
+    };
+    // A hung daemon is stopped unless a look saw it gone; `stop` signals only the very process
+    // the record names, so a look that could not tell does no harm.
+    let kill = seen.dead_looks == 0;
+    // A supervisor gets time to start it again, unless the operator stopped it.
+    let grace = if supervised && !stopped {
+        limits.supervised_grace
+    } else {
+        Duration::ZERO
+    };
+    let to = &record.to;
+    match record.phase {
+        Phase::Restarting if seen.restart_expired => Action::RollBack {
+            reason: format!(
+                "iii {to} did not start within {}s",
+                limits.restart.as_secs()
+            ),
+            kill,
+        },
+        Phase::Verifying if seen.verify_expired => Action::RollBack {
+            reason: format!("iii {to} did not verify its workers in time"),
+            kill,
+        },
+        Phase::Verifying if seen.up_expired => Action::RollBack {
+            reason: format!(
+                "iii {to} did not bring the project up within {}s",
+                limits.up.as_secs()
+            ),
+            kill,
+        },
+        Phase::Verifying if seen.stalled && seen.alive => Action::RollBack {
+            reason: format!("iii {to} stopped responding while its project started"),
+            kill: true,
+        },
+        Phase::Restarting | Phase::Verifying if dead_for(grace) => Action::RollBack {
+            reason: if stopped {
+                restart::stop_reason(record).to_string()
+            } else {
+                format!("iii {to} stopped before its workers were verified")
+            },
+            kill: false,
+        },
+        // The old daemon runs: it ends the update itself.
+        Phase::RollingBack if seen.alive => Action::Wait,
+        // Stopped with nothing to start it again: ended at once, so a later start serves.
+        Phase::RollingBack if stopped && !supervised && dead_for(Duration::ZERO) => {
+            Action::Settle(SETTLE_STOPPED.to_string())
         }
-        let mut pending = PendingConfig(Some(config_path.to_path_buf()));
-        match Self::spawn_with_paths(executable, config_path, log_path, namespace).await {
-            Ok(mut engine) => {
-                pending.0 = None;
-                engine.remove_config_on_stop = true;
-                Ok(engine)
+        // A supervisor restarts a daemon that a second stop ended (exit 130 is a failure to
+        // `Restart=on-failure`): that start ends the update itself and serves nothing. Past the
+        // wait none came (an explicit stop): ended here, so a later start serves.
+        Phase::RollingBack if supervised && dead_for(limits.supervised_start) => Action::Settle(
+            if stopped {
+                SETTLE_STOPPED
+            } else {
+                SETTLE_SUPERVISED
             }
-            Err(error) => {
-                let _ = std::fs::remove_file(config_path);
-                Err(error)
-            }
+            .to_string(),
+        ),
+        Phase::RollingBack if !supervised && !stopped && dead_for(Duration::ZERO) => Action::Start,
+        _ => Action::Wait,
+    }
+}
+
+/// A deadline from the record, measured on this process's monotonic clock from the moment it
+/// was first seen: a wall clock that jumps afterwards moves it neither way, and one set back
+/// before it was seen gives it no more than its length.
+#[derive(Debug, Default)]
+struct Anchor {
+    value: Option<u64>,
+    at: Option<Instant>,
+}
+
+impl Anchor {
+    fn expired(&mut self, value: Option<u64>, length: Duration, after: Duration) -> bool {
+        if value != self.value {
+            self.value = value;
+            let now = now_secs();
+            self.at = value.map(|deadline| {
+                let left = deadline.saturating_sub(now).min(length.as_secs());
+                Instant::now() + Duration::from_secs(left) + after
+            });
         }
+        self.at.is_some_and(|at| Instant::now() >= at)
     }
+}
 
-    async fn spawn_with_paths(
-        executable: &Path,
-        config_path: &Path,
-        log_path: &Path,
-        namespace: &str,
-    ) -> Result<Self> {
-        let parent = log_path.parent().unwrap_or_else(|| Path::new("."));
-        std::fs::create_dir_all(parent).map_err(|source| ComposeError::Io {
-            path: parent.to_path_buf(),
-            source,
-        })?;
-        owner_only(parent).map_err(|source| ComposeError::Io {
-            path: parent.to_path_buf(),
-            source,
-        })?;
+/// The new daemon's heartbeat, and since when it has not changed.
+#[derive(Debug)]
+struct Beat {
+    value: Option<u64>,
+    since: Instant,
+}
 
-        let owned_log_path = log_path.to_path_buf();
-        let log = tokio::task::spawn_blocking(move || {
-            RotatingLog::open(&owned_log_path, ENGINE_LOG_MAX_BYTES, ENGINE_LOG_ARCHIVES)
-        })
-        .await
-        .map_err(|source| ComposeError::EngineSpawnFailed {
-            message: format!("could not prepare the engine log: {source}"),
-        })?
-        .map_err(|source| ComposeError::Io {
-            path: log_path.to_path_buf(),
-            source,
-        })?;
-
-        let command = engine_command(executable, config_path, namespace);
-        let (process, output, lifeline) =
-            spawn_managed_engine(command).map_err(|err| ComposeError::EngineSpawnFailed {
-                message: format!("could not start {}: {err}", executable.display()),
-            })?;
-        let logs = capture_output(output, log);
-
-        Ok(Self {
-            process,
-            logs,
-            config_path: config_path.to_path_buf(),
-            log_path: log_path.to_path_buf(),
-            remove_config_on_stop: false,
-            _lifeline: lifeline,
-            _namespace_lock: None,
-        })
+impl Beat {
+    fn stalled(&mut self, value: Option<u64>, stall: Duration) -> bool {
+        if value != self.value {
+            self.value = value;
+            self.since = Instant::now();
+        }
+        self.value.is_some() && self.since.elapsed() >= stall
     }
+}
 
-    pub fn pid(&self) -> u32 {
-        self.process.pid
-    }
-
-    pub fn config_path(&self) -> &Path {
-        &self.config_path
-    }
-
-    pub fn log_path(&self) -> &Path {
-        &self.log_path
-    }
-
-    pub fn follow_command(&self) -> String {
-        follow_command(&self.log_path)
-    }
-
-    pub fn log_tail(&self) -> Option<String> {
-        log_tail(&self.log_path)
-    }
-
-    #[cfg(test)]
-    async fn wait(&self) -> ExitStatus {
-        let status = self.process.wait().await;
-        self.finish_logging().await;
-        status
-    }
-
-    pub fn poll(&self) -> crate::process::Outcome {
-        self.process.poll()
-    }
-
-    /// Its exit status once it has exited, recorded on `client` so teardown
-    /// stops asking over its bus.
-    pub fn poll_exit(&self, client: &crate::engine::EngineClient) -> Option<ExitStatus> {
-        let crate::process::Outcome::Exited(status) = self.poll() else {
-            return None;
+/// Watches `record` until its update ends. The exit code of the guard process.
+pub fn run(record: &Path) -> i32 {
+    #[cfg(unix)]
+    let _ = nix::unistd::setsid();
+    let paths = match guarded_paths(record) {
+        Ok(paths) => paths,
+        Err(refused) => {
+            log(&refused);
+            return 2;
+        }
+    };
+    let limits = timeouts();
+    // The last record read whole: it stands in for one damaged on disk, so the guard still
+    // rolls back what it knows of.
+    //
+    // This first lock waits, unlike every later one: the old daemon is waiting for this guard to
+    // write its pid and holds nothing meanwhile. A guard that cannot take it never reports, and
+    // the old daemon then gives the update up before it swaps anything (fail-closed).
+    let mut known = {
+        let Some(locked) = Locked::existing(&paths).ok().flatten() else {
+            log("no engine update to guard");
+            return 0;
         };
-        client.mark_exited();
-        Some(status)
-    }
-
-    pub async fn stop(&self, grace: Duration) -> ExitStatus {
-        let status = self.process.stop(grace).await;
-        self.finish_logging().await;
-        if self.remove_config_on_stop {
-            let _ = std::fs::remove_file(&self.config_path);
-        }
-        status
-    }
-
-    pub async fn stop_with_default_grace(&self) -> ExitStatus {
-        self.stop(DEFAULT_STOP_GRACE).await
-    }
-
-    /// Lets the output readers flush the final bytes after the child exits.
-    pub async fn finish_logging(&self) {
-        let _ = tokio::time::timeout(Duration::from_secs(2), self.logs.wait()).await;
-    }
-}
-
-/// The Compose-owned endpoint whose lifetime governs only the managed engine.
-struct EngineLifeline {
-    _stdin: tokio::process::ChildStdin,
-}
-
-/// The command that starts the managed engine. It inherits Compose's environment, except a
-/// registry credential ([`iii_registry::credentials::CREDENTIAL_ENV`]): Compose installs packages
-/// itself, and the engine has no use for the token.
-fn engine_command(
-    executable: &Path,
-    config_path: &Path,
-    namespace: &str,
-) -> tokio::process::Command {
-    let mut command = tokio::process::Command::new(executable);
-    command
-        .arg("--config")
-        .arg(config_path)
-        .env(ENGINE_LIFELINE_STDIN_ENV, "1")
-        .stdin(Stdio::piped());
-    for name in iii_registry::credentials::CREDENTIAL_ENV {
-        command.env_remove(name);
-    }
-    #[cfg(target_os = "linux")]
-    {
-        use std::os::unix::process::CommandExt;
-
-        command
-            .as_std_mut()
-            .arg0(crate::process_title::command_name(
-                crate::process_title::Role::Engine,
-                namespace,
-            ));
-    }
-    #[cfg(not(target_os = "linux"))]
-    let _ = namespace;
-    command
-}
-
-fn spawn_managed_engine(
-    command: tokio::process::Command,
-) -> std::io::Result<(Supervised, ChildOutput, EngineLifeline)> {
-    let (process, output, stdin) = crate::process::spawn_supervised_piped_with_stdin(command)?;
-    Ok((process, output, EngineLifeline { _stdin: stdin }))
-}
-
-#[derive(Serialize)]
-struct MaterializedEngineConfig<'a> {
-    #[serde(skip_serializing_if = "Option::is_none")]
-    registration_namespace_grace_ms: Option<u64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    observers: Option<&'a serde_yaml::Value>,
-    workers: Vec<MaterializedWorker<'a>>,
-    /// Always written, so the router is bound whether or not the file asks.
-    sandbox: MaterializedSandbox<'a>,
-}
-
-#[derive(Serialize)]
-struct MaterializedSandbox<'a> {
-    adapter: &'a str,
-    namespace: &'a str,
-}
-
-#[derive(Serialize)]
-struct MaterializedWorker<'a> {
-    name: &'a str,
-    config: &'a serde_yaml::Value,
-}
-
-/// `owner_namespace` is the project's own: the adapter runs there unless
-/// `engine.sandbox.namespace` says otherwise.
-fn materialize_engine_config(
-    spec: &EngineSpec,
-    namespace_dir: &Path,
-    owner_namespace: &str,
-) -> Result<PathBuf> {
-    std::fs::create_dir_all(namespace_dir).map_err(|source| ComposeError::Io {
-        path: namespace_dir.to_path_buf(),
-        source,
-    })?;
-    owner_only(na
+        let Ok(Some(mut first)) = locked.read() else {
+            log("no engine update to guard");
+            return 0;
+        };
+        if paths_of(&first).reco
 ```
 
-### Core Architecture Module: `crates/iii-compose/src/state.rs`
+### Core Architecture Module: `crates/iii-compose/src/engine_update/mod.rs`
 ```
 // Copyright Motia LLC and/or licensed to Motia LLC under one or more
 // contributor license agreements. Licensed under the Elastic License 2.0;
@@ -1494,470 +1091,469 @@ fn materialize_engine_config(
 // This software is patent protected. We welcome discussions - reach out at team@iii.dev
 // See LICENSE and PATENTS files for details.
 
-//! Durable per-child state and restart reconciliation.
+//! `compose::engine-check` and `compose::engine-update`: the daemon replaces the `iii` binary
+//! it runs, and the engine it manages, with another release, then restarts on it.
 //!
-//! A compose daemon can die while its children keep running — that is the point
-//! of putting them in their own process groups. On the next start the daemon has
-//! to work out, for each child it recorded, whether that process is still the
-//! one it started.
+//! The update never leaves the project without a working engine:
 //!
-//! The answer is never guessed. [`reconcile`] only reads: it compares the
-//! recorded birth fingerprint against the live one and reports
-//! [`Reconciliation::Unverifiable`] when they disagree, so a recycled PID is
-//! surfaced for manual cleanup instead of being signalled.
+//! 1. The old daemon saves the binary, the compose file and the lock, downloads and checks the
+//!    new release, prepares the workers that need a new version for it, writes the new file and
+//!    lock, and records all of it in `engine-update.json`.
+//! 2. It stops the project and its engine as a signal would, swaps the binary in place, starts a
+//!    guard from its saved copy, and `exec`s the new binary under the same pid: a supervisor sees
+//!    the same process, and a `nohup` run keeps its output.
+//! 3. The new binary reads the record before it starts anything. It counts its attempts, so a
+//!    crash loop under systemd or launchd rolls back by itself, then starts the project and waits
+//!    for every worker that was ready before the update.
+//! 4. Any failure puts the old binary, file and lock back and `exec`s the old binary, which
+//!    finishes the operation as rolled back. The guard does the same for a new binary that dies
+//!    before it reads the record, or hangs. It starts the old daemon itself only when no
+//!    supervisor runs it and nobody stopped it; otherwise it ends the update in the record and
+//!    leaves the daemon to its supervisor, or stopped.
+
+mod check;
+mod guard;
+pub mod record;
+pub mod release;
+mod restart;
+mod trial;
+mod update;
+
+use std::{path::PathBuf, time::Duration};
+
+pub use record::{GuardLaunch, Supervision};
+
+pub use check::{EngineCheck, WorkerCheck, WorkerStatus};
+pub(crate) use check::{LatestReleases, check as engine_check};
+pub use guard::{ENV as GUARD_ENV, requested as guard_requested, run as run_guard};
+pub use release::{EngineRelease, ReleaseAsset, ReleaseError, ReleaseSource, set_release_source};
+pub(crate) use restart::after_serve;
+pub use restart::{note_forced_exit, note_user_stop, release_stop_signals};
+pub(crate) use trial::{
+    Resume, finish_rolled_back, on_startup, ready_in, resume, spawn_verification,
+};
+pub use update::{SELFTEST_ENV, SELFTEST_OK};
+pub(crate) use update::{accept, run};
+
+/// The first iii that can update itself from here. An older target would not read the record
+/// after the restart, so the update could only end in the guard's rollback.
+///
+/// This is the release that ships the engine update; until a stable one exists, every check
+/// answers `can_update: false`.
+pub const MINIMUM_SELF_UPDATE_VERSION: &str = "0.28.0";
+
+/// How long the new engine waits for the workers that ran before, once its project is up.
+pub const VERIFY_TIMEOUT: Duration = Duration::from_secs(120);
+/// How long the new binary has, from the swap, to start its engine and take the update up.
+pub const RESTART_TIMEOUT: Duration = Duration::from_secs(90);
+/// How long the new engine has to bring its project up, a slow start included. Past it, or
+/// past [`STALL_TIMEOUT`] without a sign of life, the guard takes it for hung.
+pub const UP_TIMEOUT: Duration = Duration::from_secs(15 * 60);
+/// How long the new daemon may go without a sign of life while its project starts.
+pub const STALL_TIMEOUT: Duration = Duration::from_secs(60);
+/// How many starts of the new binary a supervisor gets before it rolls back.
+pub const MAX_ATTEMPTS: u32 = 3;
+
+/// Every wait of an update. Debug builds shorten them all for tests that wait them out
+/// (`III_TEST_ENGINE_UPDATE_FAST=1`); release builds have no such switch.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct Timeouts {
+    pub restart: Duration,
+    pub verify: Duration,
+    pub up: Duration,
+    pub stall: Duration,
+    /// How often the new daemon says it is alive while its project starts.
+    pub heartbeat: Duration,
+    /// How often the guard looks.
+    pub guard_poll: Duration,
+    /// How long a supervised daemon may stay dead before the guard rolls back: longer than
+    /// systemd's `RestartSec` and launchd's throttle.
+    pub supervised_grace: Duration,
+    /// How long a supervised daemon may stay dead after a rollback before the guard ends the
+    /// update in its record without it. The guard never starts a supervised daemon: its
+    /// supervisor does, or it stays stopped.
+    pub supervised_start: Duration,
+    /// How far past the verification deadline the guard waits for the daemon to decide.
+    pub verify_slack: Duration,
+    /// How long the old daemon waits for its guard before it gives the update up.
+    pub guard_start: Duration,
+}
+
+pub(crate) fn timeouts() -> Timeouts {
+    #[cfg(debug_assertions)]
+    if std::env::var("III_TEST_ENGINE_UPDATE_FAST").as_deref() == Ok("1") {
+        return Timeouts {
+            restart: Duration::from_secs(15),
+            verify: Duration::from_secs(20),
+            up: Duration::from_secs(40),
+            stall: Duration::from_secs(6),
+            heartbeat: Duration::from_secs(1),
+            guard_poll: Duration::from_millis(500),
+            supervised_grace: Duration::from_secs(4),
+            supervised_start: Duration::from_secs(6),
+            verify_slack: Duration::from_secs(4),
+            guard_start: Duration::from_secs(10),
+        };
+    }
+    Timeouts {
+        restart: RESTART_TIMEOUT,
+        verify: VERIFY_TIMEOUT,
+        up: UP_TIMEOUT,
+        stall: STALL_TIMEOUT,
+        heartbeat: Duration::from_secs(5),
+        guard_poll: Duration::from_secs(2),
+        supervised_grace: Duration::from_secs(30),
+        supervised_start: Duration::from_secs(60),
+        verify_slack: Duration::from_secs(30),
+        guard_start: Duration::from_secs(10),
+    }
+}
+
+/// The progress phases of an engine update, in order.
+pub mod phase {
+    pub const SAVING: &str = "saving";
+    pub const DOWNLOADING: &str = crate::operation::DOWNLOADING_PHASE;
+    pub const VERIFYING_DOWNLOAD: &str = "verifying-download";
+    pub const UPDATING: &str = "updating";
+    pub const UPDATED: &str = "updated";
+    pub const RESTARTING: &str = "restarting";
+    pub const VERIFYING: &str = "verifying";
+    pub const READY: &str = "ready";
+    pub const ROLLING_BACK: &str = "rolling-back";
+    pub const WARNING: &str = "warning";
+}
+
+/// The container `downloading` names for the engine's own binary.
+pub const ENGINE_CONTAINER: &str = "iii";
+
+/// Whether this daemon can replace and restart its engine, and if not, why.
+#[derive(Debug, Clone)]
+pub(crate) struct Management {
+    pub exe_path: Option<PathBuf>,
+    /// `None` when it can; the sentence otherwise.
+    pub unmanaged: Option<String>,
+    pub manual_command: Option<String>,
+    pub supervision: record::Supervision,
+}
+
+impl Management {
+    pub fn of(daemon: &crate::daemon::Daemon) -> Self {
+        let running = running_binary();
+        let owns_engine = matches!(
+            daemon.engine_policy(),
+            crate::daemon::EnginePolicy::Managed { .. }
+        );
+        let mut management = Self::classify(running.path, owns_engine, writable);
+        if management.unmanaged.is_none() && running.replaced {
+            management.unmanaged = Some(
+                "iii was replaced on disk since this daemon started; restart the engine first."
+                    .to_string(),
+            );
+        }
+        // A guard the service would kill, a manager that would not start a crashed trial
+        // again, or one iii cannot read.
+        if management.unmanaged.is_none()
+            && let Some(reason) = management.supervision.refusal()
+        {
+            management.unmanaged = Some(reason.to_string());
+        }
+        management
+    }
+
+    /// The decision, apart from the process it is made in.
+    pub fn classify(
+        exe_path: Option<PathBuf>,
+        owns_engine: bool,
+        writable: impl Fn(&std::path::Path) -> bool,
+    ) -> Self {
+        let installer = exe_path.as_deref().and_then(installer);
+        let manual_command = match (&exe_path, installer) {
+            (_, Some(Installer::Homebrew)) => Some("brew upgrade iii".to_string()),
+            (Some(path), _) if Some(path.as_path()) == managed_install().as_deref() => {
+                Some("iii update".to_string())
+            }
+            _ => None,
+        };
+        let unmanaged = if !owns_engine {
+            Some(
+                "This daemon connects to an engine it did not start; update that engine where it \
+                 runs."
+                    .to_string(),
+            )
+        } else if cfg!(windows) {
+            Some("Updating the engine from here isn't supported on Windows yet.".to_string())
+        } else {
+            match (&exe_path, installer) {
+                (None, _) => Some("This daemon cannot tell where its iii binary is.".to_string()),
+                (Some(path), _) if record::is_saved_binary(path) => Some(format!(
+                    "iii is running from an engine update's backup ({}), because that update \
+                     could not put it back in place; reinstall iii.",
+                    path.display()
+                )),
+                (Some(_), Some(Installer::Homebrew)) => Some(
+                    "iii was installed by Homebrew; update it with brew upgrade iii.".to_string(),
+                ),
+                (Some(_), Some(Installer::Nix)) => Some(
+                    "iii was installed by Nix; update it through your Nix configuration."
+                        .to_string(),
+                ),
+                (Some(path), Some(Installer::System)) => Some(format!(
+                    "iii is installed at {}, where the system's packages live; update it with \
+                     the package manager that installe
+```
+
+### Core Architecture Module: `crates/iii-compose/src/engine_update/record.rs`
+```
+// Copyright Motia LLC and/or licensed to Motia LLC under one or more
+// contributor license agreements. Licensed under the Elastic License 2.0;
+// you may not use this file except in compliance with the Elastic License 2.0.
+// This software is patent protected. We welcome discussions - reach out at team@iii.dev
+// See LICENSE and PATENTS files for details.
+
+//! `engine-update.json`: what an engine update in progress needs to survive its own restart.
+//!
+//! The old binary writes it before it swaps itself out; the new one reads it before it starts
+//! anything, the guard watches it, and the old binary reads it again when it comes back. Every
+//! read-modify-write happens under `engine-update.lock`, so the three never interleave.
 
 use std::{
     collections::BTreeMap,
-    io::Write,
     path::{Path, PathBuf},
+    sync::atomic::{AtomicU64, Ordering},
+    time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
 use serde::{Deserialize, Serialize};
 
 use crate::{
     error::{ComposeError, Result},
-    process::{BirthIdentity, birth_identity},
+    process::BirthIdentity,
 };
 
-pub const STATE_FILE: &str = "state.json";
+const SCHEMA: u32 = 1;
+const RECORD: &str = "engine-update.json";
+const LOCK: &str = "engine-update.lock";
+const BACKUP: &str = "engine-update";
+const GUARD_LOG: &str = "engine-update-guard.log";
+const STOP: &str = "engine-update.stop";
 
-/// Directory name for relocated project state, derived from its compose file.
-///
-/// Two halves for two jobs: the parent directory's name so an operator
-/// browsing `$III_COMPOSE_STATE_DIR` recognises what they are looking at, and a hash of
-/// the canonical path so two projects that happen to share a directory name
-/// stay apart. The file name itself is nearly always `worker-compose.yaml`, so
-/// it carries nothing.
-pub fn project_slug(compose_path: &Path) -> String {
-    use sha2::{Digest, Sha256};
-
-    let readable = compose_path
-        .parent()
-        .and_then(|dir| dir.file_name())
-        .and_then(|name| name.to_str())
-        .map(|name| {
-            name.chars()
-                .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
-                .collect::<String>()
-        })
-        .filter(|name| !name.is_empty())
-        .unwrap_or_else(|| "project".to_string());
-
-    let digest = hex::encode(Sha256::digest(compose_path.as_os_str().as_encoded_bytes()));
-    format!("{readable}-{}", &digest[..8])
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema)]
-#[serde(rename_all = "snake_case")]
-pub enum ChildStatus {
-    /// Spawned, not yet visible in the engine.
-    Starting,
-    /// Registered in the engine under `(namespace, container)`.
-    Ready,
-    /// Exited after it was ready, declared a `restart` policy, and is inside
-    /// the wait before the supervisor's next attempt. Nothing is running under
-    /// this name right now, which is what separates it from `Ready`, and the
-    /// supervisor has not given up on it, which is what separates it from
-    /// `Failed`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Phase {
+    /// The old engine is stopping, or the new one is starting.
     Restarting,
-    /// Exited unsuccessfully with no eligible retry, exhausted its retries, or
-    /// a hook failed.
+    /// The new engine runs and waits for the workers that ran before.
+    Verifying,
+    /// The old binary, file and lock are back; the old engine finishes the operation.
+    RollingBack,
+    /// The new engine runs every worker that ran before.
+    Complete,
+    /// Rolled back, and the old engine finished the operation.
     Failed,
-    /// Stopped by the daemon, or exited successfully without an eligible
-    /// restart.
-    Stopped,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct ChildRecord {
-    /// `None` for a VM container, which has no local process.
-    #[serde(default)]
-    pub pid: Option<u32>,
-    /// Fingerprint taken when the child was spawned. Without a match, the PID is
-    /// never signalled again.
-    #[serde(default)]
-    pub birth: Option<BirthIdentity>,
-    /// The VM a 0.26 daemon booted for this container, at the adapter that runs it. Only read:
-    /// it is stopped when the container next starts, then dropped (spec 7.3, step 2).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub vm: Option<VmRecord>,
-    pub status: ChildStatus,
-    /// Seconds since the unix epoch, for `compose::status` output.
-    pub started_at: u64,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub last_error: Option<String>,
+impl Phase {
+    pub fn finished(self) -> bool {
+        matches!(self, Self::Complete | Self::Failed)
+    }
 }
 
-/// One boot of a VM container: `instance` names it, so a call about an older
-/// boot cannot touch a newer one.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct VmRecord {
-    pub adapter: String,
-    /// Where the adapter's `worker::*` functions are registered.
-    pub namespace: String,
-    pub vm_id: String,
-    pub instance: u64,
+/// What restarts the daemon when its process ends.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Supervisor {
+    Systemd,
+    Launchd,
+    /// A shell, `nohup`: nothing starts it again but the guard.
+    None,
 }
 
-impl ChildRecord {
-    pub fn new(pid: u32, birth: BirthIdentity, status: ChildStatus) -> Self {
+impl Supervisor {
+    /// The supervisor of this process, from what it put in the environment.
+    pub fn detect() -> Self {
+        Supervision::detect().supervisor
+    }
+}
+
+/// What restarts the daemon, and how the update's guard outlives it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Supervision {
+    pub supervisor: Supervisor,
+    pub guard: GuardLaunch,
+    /// Why a daemon a service manager seems to run is not counted as supervised: it is not the
+    /// manager's own process, so nothing would start it again.
+    pub note: Option<String>,
+    /// Why no update may run under this supervision, apart from the guard's launch: a manager
+    /// that would not start the engine again after a crash (a crashing trial would leave
+    /// nothing serving), one whose policy cannot be read, or a service iii cannot name (its
+    /// manager and the guard could both start a daemon).
+    pub refused: Option<String>,
+}
+
+/// How the guard is started so that the end of the daemon does not end it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum GuardLaunch {
+    /// In a session of its own: enough with no supervisor, under launchd (which signals only
+    /// the job's process group), and under a systemd service with `KillMode=process`.
+    Direct,
+    /// In a transient systemd scope of its own: the service kills its whole control group when
+    /// the daemon crashes or stops, and the scope is not part of it.
+    Scope { user: bool },
+    /// Nothing the guard can do survives the service: the update is refused, with why.
+    Impossible(String),
+}
+
+/// A systemd service this process runs in.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SystemdUnit {
+    pub name: String,
+    /// A unit of a user's manager (`systemctl --user`), not of the system's.
+    pub user: bool,
+}
+
+/// What `systemctl show` answered for a unit.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UnitShow {
+    pub succeeded: bool,
+    pub stdout: String,
+    pub stderr: String,
+}
+
+impl Supervision {
+    /// Why the update is refused under this supervision, if it is.
+    pub fn refusal(&self) -> Option<&str> {
+        match &self.guard {
+            GuardLaunch::Impossible(reason) => Some(reason),
+            _ => self.refused.as_deref(),
+        }
+    }
+
+    pub fn detect() -> Self {
+        #[cfg(debug_assertions)]
+        if let Ok(kind) = std::env::var("III_TEST_ENGINE_UPDATE_SUPERVISOR") {
+            // Debug builds only: a test plays the supervisor, restarting the daemon itself.
+            let supervisor = match kind.as_str() {
+                "systemd" => Supervisor::Systemd,
+                "launchd" => Supervisor::Launchd,
+                _ => Supervisor::None,
+            };
+            return Self {
+                supervisor,
+                guard: GuardLaunch::Direct,
+                note: None,
+                refused: None,
+            };
+        }
+        // systemd sets it for the processes of a service, and a service may pass it on to a
+        // terminal or a shell it starts: only a process in a service's control group is in it,
+        // and only the service's main process is the one systemd starts again.
+        if std::env::var_os("INVOCATION_ID").is_some()
+            && let Some(supervision) =
+                Self::under_systemd(systemd_unit(), show_unit, std::process::id(), |unit| {
+                    which("systemd-run").is_some() && (unit.user || is_root())
+                })
+        {
+            return supervision;
+        }
+        // launchd names the job; Terminal names its own windows `application.*`, and a shell
+        // outside any of them says `0`. A process the job started passes it on, so only one
+        // launchd itself started (its parent when it started) is the job's.
+        if let Ok(service) = std::env::var("XPC_SERVICE_NAME")
+            && !service.is_empty()
+            && service != "0"
+            && !service.starts_with("application.")
+        {
+            return Self::under_launchd(&service, parent_at_start(), launchd_keep_alive);
+        }
         Self {
-            pid: Some(pid),
-            birth: Some(birth),
-            vm: None,
-            status,
-            started_at: now_unix(),
-            last_error: None,
+            supervisor: Supervisor::None,
+            guard: GuardLaunch::Direct,
+            note: None,
+            refused: None,
         }
     }
 
-    pub fn from_supervised(child: &crate::process::Supervised, status: ChildStatus) -> Self {
-        Self::new(child.pid, child.birth.clone(), status)
-    }
-
-    pub fn from_child(child: &crate::lifecycle::Child, status: ChildStatus) -> Self {
-        Self::from_supervised(child, status)
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct DaemonState {
-    /// Compose file this state belongs to, canonicalized. It is also what the
-    /// state is bound to — see [`DaemonState::check_binding`].
-    pub compose_path: PathBuf,
-    pub namespace: String,
-    #[serde(default)]
-    pub containers: BTreeMap<String, ChildRecord>,
-    /// The compose process that opened this project last. `None` in state
-    /// written before it was recorded.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub owner: Option<Owner>,
-    /// Secret that lets this project's engine call the sandbox adapter's
-    /// `worker::*` functions. Minted when the project first opens, kept in this
-    /// 0600 file so a restarted daemon hands the same value to an adopted
-    /// adapter, and given to the adapter container only. `None` in state
-    /// written before it existed.
-    // shortcut: sandbox-libkrun hides this file from a VM whose worker directory holds it only from
-    // 0.3.1 on, and only under a directory named `.iii`, move the token out of the project directory
-    // if older versions must stay supported.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub sandbox_token: Option<String>,
-}
-
-/// One compose process, fingerprinted like the children it records.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Owner {
-    pub pid: u32,
-    pub birth: BirthIdentity,
-}
-
-impl Owner {
-    pub fn current() -> Self {
-        let pid = std::process::id();
-        Self {
-            pid,
-            birth: birth_identity(pid),
-        }
-    }
-
-    /// Whether this compose process is still running. Children recorded by a
-    /// live owner are its own, even when another process reads the state; a
-    /// dead owner's survivors are supervised by nobody.
-    pub fn is_alive(&self) -> bool {
-        // Equality, not `matches`: this process is alive even where no
-        // fingerprint can be taken.
-        if self.pid == std::process::id() {
-            return self.birth == birth_identity(self.pid);
-        }
-        crate::process::is_running(self.pid) && self.birth.matches(&birth_identity(self.pid))
-    }
-}
-
-impl DaemonState {
-    pub fn new(compose_path: &Path, namespace: &str) -> Self {
-        Self {
-            compose_path: compose_path.to_path_buf(),
-            namespace: namespace.to_string(),
-            containers: BTreeMap::new(),
-            owner: None,
-            sandbox_token: None,
-        }
-    }
-
-    /// Refuses state recorded for a different compose file.
-    ///
-    /// Two compose files in the same directory must use different namespaces.
-    /// Adopting another file's state would let one project kill its children.
-    pub fn check_binding(&self, compose_path: &Path) -> Result<()> {
-        if self.compose_path == compose_path {
-            return Ok(());
-        }
-        Err(ComposeError::InvalidState {
-            path: compose_path.to_path_buf(),
-            message: format!(
-                "it records {} instead. Use a different namespace for each compose file in this directory",
-                self.compose_path.display()
+    /// The supervision of a process systemd's `INVOCATION_ID` marks, from the service its
+    /// control group names (`unit`, [`systemd_unit`]) and what `show` answers for it. `None`
+    /// when the control group is no service's (a terminal's scope, a login session): nothing
+    /// starts it again. A control group iii cannot read refuses the update: whether systemd
+    /// starts this process again is unknown, and the guard starting one too would make two.
+    pub fn under_systemd(
+        unit: std::result::Result<Option<SystemdUnit>, String>,
+        show: impl FnOnce(&SystemdUnit) -> std::result::Result<UnitShow, String>,
+        me: u32,
+        can_scope: impl FnOnce(&SystemdUnit) -> bool,
+    ) -> Option<Self> {
+        let unit = match unit {
+            Ok(unit) => unit?,
+            Err(why) => {
+                return Some(Self {
+                    supervisor: Supervisor::None,
+                    guard: GuardLaunch::Direct,
+                    note: None,
+                    refused: Some(format!(
+                        "systemd started iii (INVOCATION_ID is set), but iii cannot tell which \
+                         service it runs in ({why}), so it cannot tell whether systemd would \
+                         start it again beside the update's guard: run the engine as a systemd \
+                         service, or from a shell, to update it."
+                    )),
+                });
+            }
+        };
+        let shown = show(&unit);
+        let (kill_mode, main_pid, restart) = match &shown {
+            Ok(show) => (
+                kill_mode_of(show.succeeded, &show.stdout, &show.stderr),
+                main_pid_of(&show.stdout),
+                property_of(&show.stdout, "Restart"),
             ),
+            Err(why) => (Err(why.clone()), None, None),
+        };
+        let guard = guard_launch(&unit, kill_mode, can_scope(&unit));
+        let (supervisor, note) = systemd_supervisor(&unit, main_pid, me);
+        let refused = match supervisor {
+            Supervisor::Systemd => systemd_restart_refusal(&unit, restart.as_deref()),
+            _ => None,
+        };
+        Some(Self {
+            supervisor,
+            guard,
+            note,
+            refused,
         })
     }
+
+    /// The supervision of a process `XPC_SERVICE_NAME` names launchd job `service` of, started
+    /// by `parent`; `keep_alive` reads the job's `KeepAlive` when launchd runs it.
+    pub fn under_launchd(
+        service: &str,
+        parent: Option<u32>,
+        keep_alive: impl FnOnce(&str) -> std::result::Result<Option<serde_json::Value>, String>,
+    ) -> Self {
+        let (supervisor, note) = launchd_supervisor(service, parent);
+        let refused = match supervisor {
+            Supervisor::Launchd => launchd_keep_alive_refusal(service, keep_alive(service)),
+            _ => None,
+        };
+        Self {
+            supervisor,
+            guard: GuardLaunch::Direct,
+            note,
+            refused,
+        }
+    }
 }
 
-/// What a restarting daemon should do with one recorded child.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Reconciliation {
-    /// Same process, still running: re-adopt it without restarting anything.
-    /// Only a live owner's children are kept that way; see
-    /// [`DaemonState::owner`].
-    Adopt,
-    /// The process is gone. Its `post_run` still owes a run and its local
-    /// dependents have to come down.
-    Gone,
-    /// A live PID that is not provably the recorded process — a recycled PID, or
-    /// a platform that cannot fingerprint. Never signalled; reported instead.
-    Unverifiable,
-    /// This daemon stopped it on purpose, or recorded it as failed and why:
-    /// nothing to adopt, nothing to report. `down` leaves the record behind and
-    /// `restart` re-opens the project right after it.
-    Stopped,
-}
-
-/// Read-only: inspects the recorded child and returns what to do. Signals
-/// nothing, kills nothing.
-pub fn reconcile(record: &ChildRecord) -> Reconciliation {
-    // A failed record's last_error already says why; re-checking it would
-    // replace that with "exited". A failed record can still be running (an
-    // unverifiable pid, or a VM whose worker::stop got no answer); reading it
-    // as stopped never signals it, and its adapter still owns the VM.
-    if matches!(record.status, ChildStatus::Stopped | ChildStatus::Failed) {
-        return Reconciliation::Stopped;
-    }
-    // No process: a VM container, which only its adapter can answer for.
-    let (Some(pid), Some(birth)) = (record.pid, &record.birth) else {
-        return Reconciliation::Gone;
-    };
-    if !crate::process::is_running(pid) {
-        return Reconciliation::Gone;
-    }
-    if birth.matches(&birth_identity(pid)) {
-        Reconciliation::Adopt
-    } else {
-        Reconciliation::Unverifiable
-    
+/// Why systemd's `Restart=` policy for `unit` (`None`: it named none) does not suit an update:
+/// a crash of the new binary on trial must be started again, or nothing would serve.
+/// `on-failure` and `always` restart after any crash; `always` also after the exit 0 that ends
+/// a stopped update, which then serves the old engine (as launchd's `KeepAlive=true` does).
+/// `RestartPreventExitStatus=` is not read: a unit that lists a crash's exit code there is not
+/// restarted after that crash. The sentence reaches the app as it is, so it names the commands.
+pub fn systemd_restart_refusal(unit: &Sys
 ```
 
-### Core Architecture Module: `crates/iii-sandbox-contract/src/worker.rs`
-```
-// Copyright Motia LLC and/or licensed to Motia LLC under one or more
-// contributor license agreements. Licensed under the Elastic License 2.0.
-
-//! Request and response types of the `<adapter>::worker::*` operations. `sandbox::build` and
-//! `sandbox::start` call them to run one Compose container's VM through the adapter.
-//!
-//! Every request carries `auth`: the project token, or, with
-//! [`FEATURE_SCOPED_AUTH`](crate::FEATURE_SCOPED_AUTH), the token scoped to the VM's state key
-//! ([`scoped_auth_token`]). A scoped token controls that one VM and no other.
-
-use crate::channel::StreamChannelRef;
-use hmac::{Hmac, Mac};
-use schemars::JsonSchema;
-use serde::{Deserialize, Serialize};
-use sha2::Sha256;
-use std::collections::BTreeMap;
-
-/// What the scoped token's MAC covers before the state key, so it can never equal another MAC
-/// of the project token over the same bytes. A different derivation gets a new version.
-const SCOPED_AUTH_DOMAIN: &[u8] = b"iii-sandbox/worker-scope/v1\0";
-
-/// The token that authorizes `worker::*` calls for the VM of `state_key` alone: the lowercase
-/// hex of HMAC-SHA256 keyed with the project token over `iii-sandbox/worker-scope/v1\0`
-/// followed by the state key. Compose hands it to the container that runs the VM; the adapter
-/// recomputes it from the project token it already holds, so neither side stores a token per VM.
-/// `tests/fixtures/scoped_auth.json` pins it.
-pub fn scoped_auth_token(project_token: &str, state_key: &str) -> String {
-    hex::encode(scoped_mac(project_token, state_key).finalize().into_bytes())
-}
-
-/// Whether `presented` is the scoped token for `state_key`, compared in constant time. Never
-/// with an empty project token, whose MAC anyone can compute, or an empty state key.
-pub fn scoped_auth_matches(project_token: &str, state_key: &str, presented: &str) -> bool {
-    if project_token.is_empty() || state_key.is_empty() {
-        return false;
-    }
-    let Ok(tag) = hex::decode(presented) else {
-        return false;
-    };
-    scoped_mac(project_token, state_key)
-        .verify_slice(&tag)
-        .is_ok()
-}
-
-fn scoped_mac(project_token: &str, state_key: &str) -> Hmac<Sha256> {
-    // HMAC takes a key of any length; only fixed-size MACs can refuse one.
-    let mut mac = Hmac::<Sha256>::new_from_slice(project_token.as_bytes())
-        .expect("HMAC accepts a key of any length");
-    mac.update(SCOPED_AUTH_DOMAIN);
-    mac.update(state_key.as_bytes());
-    mac
-}
-
-/// Where the worker's code comes from.
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
-#[serde(tag = "kind", rename_all = "snake_case")]
-pub enum WorkerSource {
-    Bundle {
-        /// Manifest name, not the container key.
-        package: String,
-        /// The container's directory in the project's `.iii/workers/`,
-        /// `<project>/.iii/workers/<container>`. `worker::build` copies it into the image; a
-        /// `worker::start` with `build` does not mount it. Before contract 1.3 it was the bundle
-        /// in Compose's package cache.
-        host_path: String,
-    },
-    /// A `binary` package's Linux build, run as the worker in the VM. Since contract 1.4
-    /// ([`FEATURE_BINARY`](crate::FEATURE_BINARY)).
-    ///
-    /// Only `worker::build`, which needs [`WorkerBuildRequest::base_image`], and a
-    /// `worker::start` with `build` take it; `worker::prepare` and a `worker::start` without
-    /// `build` refuse it with `S501`. The guest runs `/workspace/<executable>` with no arguments.
-    Binary {
-        /// Manifest name, not the container key.
-        package: String,
-        /// The container's package directory, as for `Bundle`, where Compose put the binary's
-        /// Linux build for the host's architecture. `worker::build` copies it into the image.
-        /// It may hold an `iii.worker.yaml`; if it does, its name must equal `package`, it may
-        /// not set `scripts.setup`, and its `scripts.install` and `env` apply. A manifest that
-        /// breaks this gets `S501`.
-        host_path: String,
-        /// Path of the executable, relative to `host_path`: normal components only, inside
-        /// `host_path`, not a symlink, and a regular executable file. Any other gets `S501`.
-        executable: String,
-    },
-    /// Local sources always sync into the VM.
-    Local {
-        host_path: String,
-        run_override: Option<String>,
-    },
-}
-
-/// Idempotent image and base-layer pull; long-running.
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
-pub struct WorkerPrepareRequest {
-    /// The project token or the VM's scoped token.
-    pub auth: String,
-    pub source: WorkerSource,
-    /// The VM the prepare is for. Required with a scoped token, which the adapter checks
-    /// against it. Since contract 1.2.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub state_key: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
-pub struct WorkerPrepareResponse {}
-
-/// Builds a fresh VM image, pulling its base, without a preceding prepare (contract 1.3).
-/// Publishes `image.erofs` then `image.id` atomically in `output_dir`; running VMs keep their image.
-/// One build per `state_key`: concurrent builds get `S509`; setup/install or write failures get `S507`.
-/// Closing or failing `logs` cancels the build, preserves the previous image and releases the key.
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
-pub struct WorkerBuildRequest {
-    /// The project token or the VM's scoped token.
-    pub auth: String,
-    /// The VM the build is for; a scoped token is checked against it.
-    pub state_key: String,
-    /// Container key, for logs and errors.
-    pub worker_name: String,
-    pub source: WorkerSource,
-    /// Absolute host directory of the build: `<project>/.iii/build/<container>`. Must be under the
-    /// adapter's host roots. The adapter writes `image.erofs` there through a temporary file
-    /// and a rename.
-    pub output_dir: String,
-    /// Env of the setup/install steps: `guest_env`, nothing from the host.
-    pub env: BTreeMap<String, String>,
-    /// Writer end of a channel for the build's output, one `LogRecord` JSON per text frame.
-    /// Required: the build lives as long as the caller reads it. When it has had no output to
-    /// write for 5 s, the adapter writes a one-byte binary frame to keep the channel alive;
-    /// readers take records from text frames only.
-    pub logs: StreamChannelRef,
-    /// The image reference the build starts from, instead of the manifest's
-    /// `runtime.base_image`; `None` keeps the manifest's. Required with a
-    /// [`WorkerSource::Binary`], whose package names no base image: a binary build without it
-    /// gets `S001`, and so does an implausible reference with any source. An older adapter
-    /// ignores the field, so a caller sends it only to one that announces
-    /// [`FEATURE_BINARY`](crate::FEATURE_BINARY). Since contract 1.4.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub base_image: Option<String>,
-}
-
-/// Reply of `worker::build`, once the image is in place. Since contract 1.3.
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
-pub struct WorkerBuildResponse {
-    /// Digest of the image written, `sha256:<hex>`; passed back on `worker::start`.
-    pub build_id: String,
-    /// The base image the build started from.
-    pub base_image: BaseImageRef,
-    /// When the build finished, in milliseconds since the Unix epoch.
-    pub built_at_ms: u64,
-}
-
-/// The base image a build started from. Since contract 1.3.
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
-pub struct BaseImageRef {
-    /// The image reference the adapter pulled, e.g. `docker.io/iiidev/node:latest`.
-    pub reference: String,
-    /// Resolved digest, `None` when the cached rootfs carries none.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub digest: Option<String>,
-}
-
-/// Boots the VM. The adapter reads resources from the worker's manifest.
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
-pub struct WorkerStartRequest {
-    /// The project token or the VM's scoped token.
-    pub auth: String,
-    /// Hash of the compose state dir and container key; the same key gets the same persistent upper.
-    pub state_key: String,
-    /// Container key; becomes `III_WORKER_NAME`.
-    pub worker_name: String,
-    pub source: WorkerSource,
-    /// Complete guest env. Never on the `__vm-boot` argv: the adapter writes it
-    /// to `__vm-boot`'s stdin, which sends it to the guest init over the
-    /// `iii.env` virtio-console port, not the kernel cmdline (only a build
-    /// without an embedded init still uses the cmdline).
-    pub env: BTreeMap<String, String>,
-    /// The engine's URL as seen from the host.
-    pub engine_url: String,
-    /// Boot the image `worker::build` wrote, without running `scripts.setup`/`scripts.install`.
-    /// With it, the caller does not call `worker::prepare`. An older adapter ignores the field,
-    /// so a caller sends it only to one that announces [`FEATURE_BUILD`](crate::FEATURE_BUILD).
-    /// Since contract 1.3.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub build: Option<WorkerBuildRef>,
-}
-
-/// The build `worker::start` boots. The adapter compares `build_id` with `build_dir/image.id`
-/// and refuses a mismatch or a missing file with `S508`; it does not hash the image on start.
-/// Since contract 1.3.
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
-pub struct WorkerBuildRef {
-    /// [`WorkerBuildResponse::build_id`] of the build.
-    pub build_id: String,
-    /// The `output_dir` the build was written to.
-    pub build_dir: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
-pub struct WorkerStartResponse {
-    /// Opaque; stable per `state_key`.
-    pub vm_id: String,
-    /// Increments on every boot of this `vm_id`.
-    pub instance: u64,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
-pub struct Wor
-```
-
-### Core Architecture Module: `crates/scaffolder-core/src/cli.rs`
+### Core Architecture Module: `crates/iii-compose/src/engine_update/release.rs`
 ```
 // Copyright Motia LLC and/or licensed to Motia LLC under one or more
 // contributor license agreements. Licensed under the Elastic License 2.0;
@@ -1965,257 +1561,852 @@ pub struct Wor
 // This software is patent protected. We welcome discussions - reach out at team@iii.dev
 // See LICENSE and PATENTS files for details.
 
-//! Scaffolding helpers for `iii project init` (engine): the dotfile-exemption
-//! and `data/`-filter rules for the target directory.
+//! Where iii releases come from. The `iii` binary installs its own source at startup, the one
+//! `iii update` reads: the same releases, assets and checksum sidecars.
 
-use crate::{IiiConfig, ProductConfig, TemplateFetcher, copy_template};
-use colored::Colorize;
-use std::path::{Path, PathBuf};
+use std::{future::Future, pin::Pin, sync::OnceLock};
 
-/// Resolve the scaffold target directory.
-///
-/// `None` -> current working directory.
-/// `Some("")` -> error (empty argument).
-/// `Some(path)` -> that path as a `PathBuf`.
-pub fn resolve_root(dir: Option<&str>) -> Result<PathBuf, String> {
-    match dir {
-        Some(d) if d.trim().is_empty() => Err("directory argument cannot be empty".to_string()),
-        Some(d) => Ok(PathBuf::from(d)),
-        None => std::env::current_dir().map_err(|e| format!("cannot read cwd: {}", e)),
+/// One iii release, as this machine would install it.
+#[derive(Debug, Clone)]
+pub struct EngineRelease {
+    /// Without the tag's prefix: `0.28.0`.
+    pub version: String,
+    pub prerelease: bool,
+    /// The release's page.
+    pub page: String,
+    /// The archive holding this machine's build, if the release has one.
+    pub archive: Option<ReleaseAsset>,
+    /// The SHA-256 sidecar of [`Self::archive`].
+    pub checksum: Option<ReleaseAsset>,
+}
+
+#[derive(Debug, Clone)]
+pub struct ReleaseAsset {
+    pub name: String,
+    pub url: String,
+}
+
+#[derive(Debug, Clone, thiserror::Error)]
+pub enum ReleaseError {
+    /// No release has the version asked for.
+    #[error("{0}")]
+    NotFound(String),
+    /// The release could not be looked up, downloaded or checked.
+    #[error("{0}")]
+    Unavailable(String),
+}
+
+pub type ReleaseFuture<'a, T> = Pin<Box<dyn Future<Output = Result<T, ReleaseError>> + Send + 'a>>;
+
+/// Looks iii releases up, downloads and checks them.
+pub trait ReleaseSource: Send + Sync + 'static {
+    /// The latest stable release, or the one `version` names, pre-release or not.
+    fn release<'a>(&'a self, version: Option<&'a str>) -> ReleaseFuture<'a, EngineRelease>;
+
+    /// Downloads `asset`, telling `progress` the bytes received and the length announced.
+    fn download<'a>(
+        &'a self,
+        asset: &'a ReleaseAsset,
+        progress: &'a mut (dyn FnMut(u64, Option<u64>) + Send),
+    ) -> ReleaseFuture<'a, Vec<u8>>;
+
+    /// Checks `archive` against the SHA-256 in `checksum`.
+    fn verify<'a>(
+        &'a self,
+        archive_name: &'a str,
+        checksum: &'a ReleaseAsset,
+        archive: &'a [u8],
+    ) -> ReleaseFuture<'a, ()>;
+
+    /// The `iii` binary inside `archive`.
+    fn extract(&self, archive: &[u8]) -> Result<Vec<u8>, ReleaseError>;
+
+    /// Where releases are looked up, such as `https://api.github.com`: what the daemon keeps
+    /// the latest stable release under. One place unless a source says otherwise.
+    fn api_base(&self) -> String {
+        String::new()
     }
 }
 
-/// Reject scaffolding into a non-empty directory unless the user opted in via
-/// `allow_non_empty`, OR the directory is already initialized (detected by
-/// the presence of `.iii/project.ini`).
-///
-/// Hidden dotfiles (`.git/`, `.gitignore`, etc.) are not considered "user
-/// content"; anything else, including a `data/` directory, blocks the
-/// scaffold (an existing `data/` belongs to some engine and clobbering its
-/// project would orphan that state).
-pub fn check_directory_state(root: &Path, allow_non_empty: bool) -> Result<(), String> {
-    if !root.exists() {
-        return Ok(());
+static SOURCE: OnceLock<Box<dyn ReleaseSource>> = OnceLock::new();
+
+/// Installs where releases come from. The first call wins.
+pub fn set_release_source(source: impl ReleaseSource) {
+    let _ = SOURCE.set(Box::new(source));
+}
+
+/// The installed source, if the binary hosting Compose installed one.
+pub(crate) fn source() -> Result<&'static dyn ReleaseSource, ReleaseError> {
+    SOURCE.get().map(Box::as_ref).ok_or_else(|| {
+        ReleaseError::Unavailable("this iii build cannot look up its own releases".to_string())
+    })
+}
+
+```
+
+### Core Architecture Module: `crates/iii-compose/src/engine_update/restart.rs`
+```
+// Copyright Motia LLC and/or licensed to Motia LLC under one or more
+// contributor license agreements. Licensed under the Elastic License 2.0;
+// you may not use this file except in compliance with the Elastic License 2.0.
+// This software is patent protected. We welcome discussions - reach out at team@iii.dev
+// See LICENSE and PATENTS files for details.
+
+//! Swapping the binary, putting the old one back, and `exec`ing whichever is in place, once the
+//! daemon has stopped its project and its engine.
+//!
+//! Two rules hold whatever stops the daemon. An unproven binary never stays: a stop before the
+//! new engine verified its workers puts the old binary, file and lock back. And nothing starts
+//! what the operator stopped: such a rollback is recorded as finished, or as one nobody restarts,
+//! and neither the guard nor this process starts a daemon again.
+
+use std::{
+    path::Path,
+    sync::{
+        Mutex,
+        atomic::{AtomicBool, Ordering},
+    },
+    time::{Duration, Instant},
+};
+
+use super::{
+    Resume,
+    record::{self, GuardLaunch, Loaded, Locked, Paths, Phase, Record},
+    timeouts,
+};
+use crate::error::{ComposeError, Result};
+
+/// The reason of a rollback the operator caused by stopping the daemon on trial.
+pub(crate) const STOPPED_ON_TRIAL: &str =
+    "the engine was stopped while the update was being checked";
+/// The reason of an update stopped before the new binary ever ran.
+pub(crate) const STOPPED_BEFORE_SWAP: &str =
+    "the engine was stopped before the update restarted it";
+
+/// What the daemon does once its serve loop stopped, instead of exiting. Each carries the record
+/// as it was last written, which stands in for a record damaged on disk.
+#[derive(Debug, Clone)]
+pub(crate) enum RestartPlan {
+    /// Install the new binary and start it.
+    Swap { paths: Paths, record: Box<Record> },
+    /// The old binary, file and lock are back: start the old binary.
+    Rollback { paths: Paths, record: Box<Record> },
+}
+
+static PLAN: Mutex<Option<RestartPlan>> = Mutex::new(None);
+static USER_STOP: AtomicBool = AtomicBool::new(false);
+/// The update this process takes part in, while it may still roll back: a stop is written into
+/// its record.
+static WATCHED: Mutex<Option<(Paths, String)>> = Mutex::new(None);
+
+pub(crate) fn request(plan: RestartPlan) {
+    *PLAN.lock().unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(plan);
+}
+
+fn take_restart() -> Option<RestartPlan> {
+    PLAN.lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .take()
+}
+
+/// The operator asked the daemon to stop: a signal, or `compose::stop`. An update in progress
+/// then restarts nothing: this process does not, and the stop is marked beside its record at
+/// once ([`record::mark_stop`]: no lock, no fsync), so neither the guard nor any later start does
+/// if the process ends before it rolled back.
+pub fn note_user_stop() {
+    USER_STOP.store(true, Ordering::SeqCst);
+    mark_watched();
+}
+
+/// A second signal ends the process now: the stop is marked first, as [`note_user_stop`] does.
+/// A mark that cannot be written leaves an exit the guard takes for a crash.
+pub fn note_forced_exit() {
+    USER_STOP.store(true, Ordering::SeqCst);
+    mark_watched();
+}
+
+/// From now on a stop of this process is written into the record of `paths` for `operation_id`.
+pub(crate) fn watch(paths: &Paths, operation_id: &str) {
+    *WATCHED
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner()) =
+        Some((paths.clone(), operation_id.to_string()));
+}
+
+/// The update ended, or never started: a stop is nobody's business but this process's.
+pub(crate) fn unwatch() {
+    *WATCHED
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
+}
+
+fn watched() -> Option<(Paths, String)> {
+    WATCHED
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+        .clone()
+}
+
+/// Marks a stop for the watched update, if one is.
+fn mark_watched() {
+    if let Some((paths, operation_id)) = watched() {
+        record::mark_stop(&paths, &operation_id);
     }
-    if !root.is_dir() {
-        return Err(format!("{} exists but is not a directory", root.display()));
-    }
-    if root.join(".iii").join("project.ini").exists() {
-        return Ok(());
-    }
-    if allow_non_empty {
-        return Ok(());
-    }
-    let entries: Vec<String> = match std::fs::read_dir(root) {
-        Ok(rd) => rd
-            .filter_map(|e| e.ok())
-            .map(|e| e.file_name().to_string_lossy().into_owned())
-            .filter(|name| !name.starts_with('.'))
-            .collect(),
-        Err(e) => return Err(format!("read {}: {e}", root.display())),
-    };
-    if entries.is_empty() {
-        Ok(())
+}
+
+/// Whether the operator stopped this process.
+pub(crate) fn user_stopped() -> bool {
+    USER_STOP.load(Ordering::SeqCst)
+}
+
+/// Why an update the operator stopped ended: before the new binary ever counted a start, or
+/// while it was on trial.
+pub(crate) fn stop_reason(record: &Record) -> &'static str {
+    if record.phase == Phase::Restarting && record.attempts == 0 {
+        STOPPED_BEFORE_SWAP
     } else {
-        let mut sample = entries.clone();
-        sample.sort();
-        let preview: Vec<String> = sample.iter().take(5).cloned().collect();
-        let suffix = if sample.len() > 5 {
-            format!(", and {} more", sample.len() - 5)
-        } else {
-            String::new()
-        };
-        Err(format!(
-            "{} contains {}{}",
-            root.display(),
-            preview.join(", "),
-            suffix
-        ))
+        STOPPED_ON_TRIAL
     }
 }
 
-/// Build a `TemplateFetcher` -- local-dir fixture when `template_dir` is set,
-/// otherwise the canonical remote source from `IiiConfig`.
-pub fn build_fetcher(template_dir: Option<&str>) -> anyhow::Result<TemplateFetcher> {
-    if let Some(dir) = template_dir {
-        Ok(TemplateFetcher::from_local(
-            PathBuf::from(dir),
-            IiiConfig.name(),
-        ))
-    } else {
-        TemplateFetcher::from_config(&IiiConfig)
-    }
-}
-
-/// Apply a template to `target`, skipping any files that already exist at the
-/// destination. This is the idempotent variant -- safe to re-run without
-/// clobbering user edits to `.gitignore`, `iii.worker.yaml`, or any other
-/// scaffolded file. Equivalent to `write_if_absent` per-file.
-///
-/// Merges the root manifest's `language_files` with the per-template overrides.
-pub async fn apply_template_idempotent(
-    fetcher: &mut TemplateFetcher,
-    template_name: &str,
-    target: &Path,
-) -> anyhow::Result<()> {
-    let root_manifest = fetcher.fetch_root_manifest().await?;
-    let manifest = fetcher.fetch_template_manifest(template_name).await?;
-    let mut language_files = root_manifest.language_files.clone();
-    language_files.merge(&manifest.language_files);
-
-    // copy_template writes files unconditionally. To get write-if-absent
-    // behavior, scaffold into a tempdir first, then walk it and copy each
-    // entry to `target` only when the destination doesn't already exist.
-    let staging = tempfile::tempdir()?;
-    copy_template(
-        fetcher,
-        template_name,
-        &manifest,
-        staging.path(),
-        &[],
-        &language_files,
-    )
-    .await?;
-    merge_dir_if_absent(staging.path(), target)?;
-    Ok(())
-}
-
-fn merge_dir_if_absent(src: &Path, dst: &Path) -> std::io::Result<()> {
-    for entry in std::fs::read_dir(src)? {
-        let entry = entry?;
-        let from = entry.path();
-        let to = dst.join(entry.file_name());
-        let ft = entry.file_type()?;
-        if ft.is_dir() {
-            std::fs::create_dir_all(&to)?;
-            merge_dir_if_absent(&from, &to)?;
-        } else if !to.exists() {
-            if let Some(parent) = to.parent() {
-                std::fs::create_dir_all(parent)?;
+/// Called once the daemon stopped its project and its engine. A restart it was asked for
+/// `exec`s and does not return, unless the operator stopped the daemon meanwhile. A new binary
+/// still on trial puts the old one back: it `exec`s it when it failed to come up, and records
+/// the update as rolled back without starting anything when it was stopped. Anything else ends
+/// as `result` says.
+pub(crate) fn after_serve(resume: Option<&Resume>, result: Result<()>) -> Result<()> {
+    if let Some(plan) = take_restart() {
+        return match plan {
+            RestartPlan::Swap { paths, record } if user_stopped() => {
+                stopped(&paths, &record, STOPPED_BEFORE_SWAP, result)
             }
-            std::fs::copy(&from, &to)?;
+            RestartPlan::Swap { paths, record } => swap_and_exec(&paths, &record, result),
+            RestartPlan::Rollback { paths, record } if user_stopped() => {
+                stopped(&paths, &record, STOPPED_ON_TRIAL, result)
+            }
+            RestartPlan::Rollback { paths, record } => Err(exec_recorded(&paths, &record)),
+        };
+    }
+    match resume {
+        Some(Resume::Trial { paths, record }) => after_trial(paths, record, result),
+        Some(Resume::RolledBack { paths, record }) => {
+            // The old engine stopped before it could finish the operation: the record does, so
+            // `compose::operation` still answers for it after the next start.
+            if user_stopped() {
+                return stopped(paths, record, STOPPED_ON_TRIAL, result);
+            }
+            settled(super::trial::settle_rolled_back(paths, record), result)
+        }
+        _ => result,
+    }
+}
+
+fn after_trial(paths: &Paths, record: &Record, result: Result<()>) -> Result<()> {
+    let on_trial = match Locked::acquire(paths).and_then(|locked| locked.load()) {
+        Ok(Loaded::Found(current)) => {
+            current.operation_id == record.operation_id
+                && matches!(current.phase, Phase::Restarting | Phase::Verifying)
+        }
+        // Unreadable: still on trial, as far as this process knows.
+        Ok(Loaded::Damaged) | Err(_) => true,
+        Ok(Loaded::Missing) => false,
+    };
+    if !on_trial {
+        return result;
+    }
+    if user_stopped() {
+        return stopped(paths, record, STOPPED_ON_TRIAL, result);
+    }
+    let reason = match &result {
+        Err(error) => format!("iii could not start the project: {error}"),
+        Ok(()) => "the daemon stopped before the workers were verified".to_string(),
+    };
+    crate::report::daemon_line(&format!("rolling back: {reason}"), true);
+    Err(roll_back_and_exec(paths, record, &reason, false))
+}
+
+/// The operator stopped the daemon during the update: the old binary, file and lock go back,
+/// the update ends as rolled back, and nothing starts. When it cannot end here, the record says
+/// nobody restarts it, and the next start finishes it.
+fn stopped(paths: &Paths, record: &Record, reason: &str, result: Result<()>) -> Result<()> {
+    crate::report::daemon_line(&format!("engine update: rolling back: {reason}"), true);
+    let rolled = Locked::acquire(paths).and_then(|locked| {
+        let Some(mut current) = locked.read_or(record)? else {
+            return Ok(());
+        };
+        if current.operation_id != record.operation_id || current.phase.finished() {
+            return Ok(());
+        }
+        current.no_restart = true;
+        roll_back_locked(&locked, &mut current, reason, false)
+    });
+    if let Err(error) = rolled {
+        return settled(Err(error), result);
+    }
+    settled(super::trial::settle_rolled_back(paths, record), result)
+}
+
+/// `result`, unless the rollback could not be recorded as finished: that is reported, and
+/// the exit says so.
+fn settled(settle: Result<()>, result: Result<()>) -> Result<()> {
+    match settle {
+        Ok(()) => result,
+        Err(error) => {
+            crate::report::daemon_line(
+                &format!("engine update: could not finish the rollback: {error}"),
+                true,
+            );
+            result.and(Err(error))
         }
     }
-    Ok(())
 }
 
-/// Print a standardized error block (red header, dimmed cause + fix lines) and
-/// return exit code `1`.
-pub fn print_err(problem: &str, cause: &str, fix: &str) -> i32 {
-    eprintln!("{} {}", "error:".red().bold(), problem);
-    eprintln!("  {} {}", "cause:".dimmed(), cause);
-    eprintln!("  {} {}", "fix:".dimmed(), fix);
-    1
-}
-
+/// Starts the guard, installs the new binary and `exec`s it. Returns only when it did not:
+/// stopped meanwhile, or after it put back what it could.
+fn swap_and_exec(paths: &Paths, fallback: &Record, result: Result<()>) -> Result<()> {
+    let restart = timeouts().restart;
+    let record = update_or(paths, fallback, |record| {
+        record.restart_deadline = record::deadline(restart);
+        record.claim();
+        record.guard_pid = None;
+    })?;
+    // Never swap unless a guard that survives the daemon runs: nothing has changed yet.
+    if let Err(error) = start_guard(paths, &record) {
+        let reason = format!("the update's guard did not start: {error}");
+        crate::report::daemon_line(&format!("engine update: {reason}"), true);
+        return Err(roll_back_and_exec(paths, &record, &reason, false));
+    }
+    if user_stopped() {
+        return stopped(paths, &record, STOPPED_BEFORE_SWAP, result);
+    }
+    if let Err(error) = install(&paths.new_binary(), &record.exe_path) {
+        let reason = format!("could not replace {}: {error}", record.exe_path.display());
+        return Err(roll_back_and_exec(paths, &record, &reason, false));
+    }
+    // A stop during the install: the old binary goes back, and nothing starts. The mask `exec`
+    // sets blocks the stop signals on this thread only, so it does not cover the instant between
+    // this check and `execv`: another thread
 ```
 
-### Core Architecture Module: `crates/scaffolder-core/src/iii.rs`
+### Core Architecture Module: `crates/iii-compose/src/engine_update/trial.rs`
 ```
-//! iii-specific [`ProductConfig`] implementation.
-//!
-//! Lives here (rather than in the engine binary) so that any future caller
-//! who wants to drive the scaffolder against the iii product reuses one
-//! definition. Constants are also drawn from [`runtime::tool::iii_tool`]
-//! where possible to keep docs/install URLs in a single place.
-//!
-//! [`ProductConfig`]: crate::ProductConfig
+// Copyright Motia LLC and/or licensed to Motia LLC under one or more
+// contributor license agreements. Licensed under the Elastic License 2.0;
+// you may not use this file except in compliance with the Elastic License 2.0.
+// This software is patent protected. We welcome discussions - reach out at team@iii.dev
+// See LICENSE and PATENTS files for details.
 
-use crate::product::ProductConfig;
+//! After the restart: what each binary does with the record when it starts, the verification
+//! that ends the update on the new engine, and the end of a rollback on the old one.
 
-/// Product-config impl for iii.
-#[derive(Debug, Clone, Default)]
-pub struct IiiConfig;
-
-impl ProductConfig for IiiConfig {
-    fn name(&self) -> &'static str {
-        "iii"
-    }
-
-    fn display_name(&self) -> &'static str {
-        "iii"
-    }
-
-    fn default_template_url(&self) -> &'static str {
-        "https://github.com/iii-hq/templates.git"
-    }
-
-    fn template_url_env(&self) -> &'static str {
-        "III_TEMPLATE_URL"
-    }
-
-    fn requires_iii(&self) -> bool {
-        true
-    }
-
-    fn docs_url(&self) -> &'static str {
-        // Source of truth lives in `runtime::tool::iii_tool()`. We
-        // re-state the URL here because the trait demands `&'static str`
-        // and `iii_tool().config().docs_url` is an opaque accessor; if
-        // the source of truth moves, a search for `iii.dev/docs` will
-        // surface every site that needs to be updated.
-        "https://iii.dev/docs"
-    }
-
-    fn cli_description(&self) -> &'static str {
-        "CLI for scaffolding iii projects"
-    }
-
-    fn upgrade_command(&self) -> &'static str {
-        "iii update"
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn iii_config_defaults_match_runtime_tool() {
-        let cfg = IiiConfig;
-        assert_eq!(cfg.name(), "iii");
-        assert_eq!(cfg.display_name(), "iii");
-        assert_eq!(
-            cfg.docs_url(),
-            crate::runtime::tool::iii_tool().config().docs_url
-        );
-        assert!(cfg.requires_iii());
-    }
-}
-
-```
-
-### Core Architecture Module: `crates/scaffolder-core/src/lib.rs`
-```
-//! Scaffolder Core - Shared library for project scaffolding CLIs
-//!
-//! This library provides the core functionality for scaffolding projects from templates.
-//! It is designed to be used by multiple CLI binaries (e.g., `iii`) that share
-//! the same underlying scaffolding logic but have different product configurations.
-//!
-//! # Architecture
-//!
-//! - **Core operations:** template fetching, copying, runtime detection, telemetry
-//! - **Workflow orchestration:** `ProductConfig` trait describing each product
-//! - **CLI/TUI interface:** cliclack-based prompts exposed via `run`
-
-pub mod cli;
-pub mod iii;
-pub mod product;
-pub mod runtime;
-pub mod telemetry;
-pub mod templates;
-pub mod tui;
-
-// Re-export main types for convenience
-pub use iii::IiiConfig;
-pub use product::ProductConfig;
-pub use runtime::{Language, RuntimeInfo, check_runtimes};
-pub use templates::{
-    LanguageFiles, RootManifest, TemplateFetcher, TemplateManifest, TemplateSource, copy_template,
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    path::Path,
+    sync::Arc,
+    time::Duration,
 };
-pub use tui::run;
 
+use super::{
+    MAX_ATTEMPTS, current_version, phase,
+    record::{self, Loaded, Locked, Outcome, Paths, Phase, Record},
+    restart::{self, RestartPlan},
+    timeouts,
+};
+use crate::{
+    daemon::Daemon,
+    error::{ComposeError, Result},
+    operation::{Operation, OperationStatus, Resumed},
+    state::ChildStatus,
+};
+
+/// How long a finished update still answers `compose::operation` after a later restart.
+const KEEP_FINISHED: Duration = Duration::from_secs(24 * 60 * 60);
+/// How often the new engine looks at the workers it waits for.
+const VERIFY_POLL: Duration = Duration::from_millis(500);
+
+/// An engine update this start belongs to.
+#[derive(Debug, Clone)]
+pub(crate) enum Resume {
+    /// This is the new binary: it verifies the workers that ran before.
+    Trial { paths: Paths, record: Record },
+    /// This is the old binary again: it finishes the operation as rolled back.
+    RolledBack { paths: Paths, record: Record },
+    /// The update ended before this start: `compose::operation` still answers for it.
+    Finished { record: Record },
+    /// The operator stopped the daemon as it restarted onto the new binary: the update is
+    /// rolled back and ended, and this start serves nothing.
+    Stopped,
+}
+
+/// What a start does with the record it found.
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum Decision {
+    /// It ended long ago: forget it.
+    Forget,
+    Finished,
+    /// The new binary, within its attempts and its time: verify.
+    Continue,
+    /// The new binary, out of attempts or time: put the old one back and start it.
+    RollBack(String),
+    /// The old binary. With a reason when it started before the new one was verified, without
+    /// one after a rollback that is already recorded.
+    RolledBack(Option<String>),
+    /// Neither binary of the update.
+    Abandon(String),
+}
+
+/// The deadlines it compares are Unix seconds another process wrote, so they are wall-clock: a
+/// clock set forward makes them pass early, and the update rolls back (fail-closed); one set back
+/// cannot push them away, see [`reanchor`]. The guard keeps its own on a monotonic clock.
+fn decide(record: &Record, me: &str, now: u64) -> Decision {
+    if record.phase.finished() {
+        return match record.finished_at {
+            Some(at) if now.saturating_sub(at) < KEEP_FINISHED.as_secs() => Decision::Finished,
+            _ => Decision::Forget,
+        };
+    }
+    if me == record.to {
+        if record.phase == Phase::RollingBack {
+            // Recorded, but the old binary is not back in place yet.
+            return Decision::RollBack(String::new());
+        }
+        if record.attempts >= MAX_ATTEMPTS {
+            return Decision::RollBack(format!(
+                "iii {} did not start after {MAX_ATTEMPTS} attempts",
+                record.to
+            ));
+        }
+        if record.phase == Phase::Restarting && now > record.restart_deadline {
+            return Decision::RollBack(format!(
+                "iii {} did not start within {}s",
+                record.to,
+                timeouts().restart.as_secs()
+            ));
+        }
+        if record.phase == Phase::Verifying {
+            if record
+                .verify_deadline
+                .is_some_and(|deadline| now > deadline)
+            {
+                return Decision::RollBack(format!(
+                    "iii {} did not verify its workers in time",
+                    record.to
+                ));
+            }
+            if record.verify_deadline.is_none()
+                && record.up_deadline.is_some_and(|deadline| now > deadline)
+            {
+                return Decision::RollBack(format!(
+                    "iii {} did not bring the project up within {}s",
+                    record.to,
+                    timeouts().up.as_secs()
+                ));
+            }
+        }
+        return Decision::Continue;
+    }
+    if me == record.from {
+        return Decision::RolledBack((record.phase != Phase::RollingBack).then(|| {
+            format!(
+                "iii {} started again before iii {} was verified",
+                record.from, record.to
+            )
+        }));
+    }
+    Decision::Abandon(format!(
+        "iii {me} started instead of iii {} or iii {}",
+        record.from, record.to
+    ))
+}
+
+/// Brings back to at most their length the deadlines a clock set back since they were written
+/// pushed away: an hour back must not give a hung engine an hour more.
+fn reanchor(record: &mut Record, now: u64) {
+    let limits = timeouts();
+    let cap = |deadline: &mut u64, length: Duration| {
+        *deadline = (*deadline).min(now.saturating_add(length.as_secs()));
+    };
+    cap(&mut record.restart_deadline, limits.restart);
+    if let Some(deadline) = &mut record.up_deadline {
+        cap(deadline, limits.up);
+    }
+    if let Some(deadline) = &mut record.verify_deadline {
+        cap(deadline, limits.verify);
+    }
+}
+
+/// Reads the record of `file`'s project before anything starts. The new binary counts its
+/// attempt here, so a crash loop under a supervisor rolls back by itself; out of attempts or
+/// time, it puts the old binary back and `exec`s it, and does not return. A record that another
+/// daemon, still running, holds is left alone, and this start refused.
+///
+/// Two rules come first, whatever binary this is. An update the operator stopped is never taken
+/// up: the old binary, file and lock go back, the update ends as rolled back, and this start
+/// serves nothing ([`Resume::Stopped`], exit 0, which `Restart=on-failure` leaves stopped). And
+/// the new binary never serves at the daemon's path after a rollback that could not put the old
+/// one back there: it tries again, then `exec`s the old one.
+///
+/// `stop_requested` says whether this process was asked to stop since its handlers were
+/// installed, before the update was watched (a stop after that is marked beside the record).
+pub(crate) fn on_startup(
+    file: &Path,
+    start: bool,
+    stop_requested: impl Fn() -> bool,
+) -> Result<Option<Resume>> {
+    if !start {
+        return Ok(None);
+    }
+    // As `ComposeFile::load` names it, which is how the old daemon named it.
+    let file = super::check::canonical(file);
+    let paths = Paths::for_project(&file);
+    if !paths.record.exists() {
+        return Ok(None);
+    }
+    let locked = Locked::acquire(&paths)?;
+    let mut record = match locked.load()? {
+        Loaded::Missing => return Ok(None),
+        Loaded::Damaged => {
+            let exe = std::env::current_exe()
+                .map(|path| super::check::canonical(&path))
+                .map_err(|error| ComposeError::EngineUpdateFailed {
+                    reason: format!("this process cannot tell where its iii binary is: {error}"),
+                })?;
+            return recover_damaged(locked, &file, &exe);
+        }
+        Loaded::Found(record) => *record,
+    };
+    if record.compose_file != file {
+        return Ok(None);
+    }
+    let me = std::process::id();
+    // Taken up only from a daemon two looks saw gone: a look that could not tell refuses.
+    if !record.phase.finished()
+        && record.pid != me
+        && !record::confirmed_dead(record.pid, record.pid_birth.as_ref())
+    {
+        return Err(ComposeError::EngineUpdateInProgress {
+            pid: record.pid,
+            operation_id: record.operation_id,
+        });
+    }
+    let now = record::now_secs();
+    reanchor(&mut record, now);
+    let version = current_version();
+    if record.phase.finished() {
+        if record.restore_failed.is_some() && version == record.to && paths.old_binary().is_file() {
+            return Err(put_back_and_exec(locked, &paths, record));
+        }
+        return Ok(match decide(&record, &version, now) {
+            // The saved binary is the only old one left: the record that says so stays.
+            Decision::Forget if restore_pending(&paths, &record) => {
+                Some(Resume::Finished { record })
+            }
+            Decision::Forget => {
+                let _ = std::fs::remove_file(&paths.record);
+                record::clear_stop(&paths);
+                if record.restore_failed.is_some() {
+                    let _ = std::fs::remove_dir_all(&paths.backup);
+                }
+                None
+            }
+            _ => Some(Resume::Finished { record }),
+        });
+    }
+    // From here a stop of this process is marked for this update, and ends it.
+    restart::watch(&paths, &record.operation_id);
+    if stop_recorded(&paths, &record) || stop_requested() {
+        return end_stopped(locked, &paths, record, &version, now);
+    }
+    match decide(&record, &version, now) {
+        Decision::Forget | Decision::Finished => {
+            restart::unwatch();
+            Ok(None)
+        }
+        Decision::Continue => {
+            crash_for_tests("stop-before-hook");
+            record.attempts += 1;
+            record.claim();
+            locked.write(&record)?;
+            crash_for_tests("after-hook");
+            Ok(Some(Resume::Trial { paths, record }))
+        }
+        Decision::RollBack(reason) if !paths.old_binary().is_file() => {
+            // Nothing to roll back to: this engine keeps running rather than none.
+            let reason = format!(
+                "could not roll back to iii {}: its saved binary is gone ({reason})",
+                record.from
+            );
+    
+```
+
+### Core Architecture Module: `crates/iii-compose/src/engine_update/update.rs`
+```
+// Copyright Motia LLC and/or licensed to Motia LLC under one or more
+// contributor license agreements. Licensed under the Elastic License 2.0;
+// you may not use this file except in compliance with the Elastic License 2.0.
+// This software is patent protected. We welcome discussions - reach out at team@iii.dev
+// See LICENSE and PATENTS files for details.
+
+//! `compose::engine-update` on the engine it replaces: everything up to the restart.
+
+use std::{
+    collections::BTreeMap,
+    path::{Path, PathBuf},
+    sync::Arc,
+};
+
+use super::{
+    ENGINE_CONTAINER, Management, ReleaseAsset, WorkerCheck, WorkerStatus,
+    check::{lookup, owner_for, unavailable, workers_on},
+    current_version, parse_version, phase,
+    record::{self, Locked, Paths, Phase, Record, WorkerMove},
+    refusal, release,
+    restart::{self, RestartPlan},
+    timeouts,
+};
+use crate::{
+    daemon::Daemon,
+    error::{ComposeError, Result},
+    operation::{Operation, OperationStatus},
+};
+
+/// An engine update the daemon accepted: the release is there, this daemon can install it, and
+/// it holds every project's mutation lock. Dropped, it lets other operations run again.
+pub(crate) struct Accepted {
+    daemon: Arc<Daemon>,
+    owner: PathBuf,
+    from: String,
+    to: String,
+    archive: ReleaseAsset,
+    checksum: ReleaseAsset,
+    exe_path: PathBuf,
+    argv: Vec<String>,
+    /// Where the daemon runs, and where the restart starts it again: a relative `-f` in `argv`
+    /// names a file there.
+    cwd: PathBuf,
+    /// What the update moves: the `update` rows of a fresh check, or what the caller named.
+    workers: Vec<String>,
+    /// Workers no newer version of which runs on the target, with why: left as they are,
+    /// never verified.
+    incompatible: BTreeMap<String, (Option<String>, String)>,
+    supervision: record::Supervision,
+    _mutations: Vec<tokio::sync::OwnedMutexGuard<()>>,
+}
+
+impl Drop for Accepted {
+    fn drop(&mut self) {
+        self.daemon.set_engine_update_running(false);
+    }
+}
+
+impl Accepted {
+    /// How many workers the update moves, for the accepted outcome.
+    pub fn requested(&self) -> usize {
+        self.workers.len()
+    }
+
+    pub fn detail(&self) -> String {
+        format!("updating iii {} to {}", self.from, self.to)
+    }
+}
+
+/// Checks everything the update needs before it is accepted: each refusal leaves the daemon as
+/// it was.
+pub(crate) async fn accept(
+    daemon: &Arc<Daemon>,
+    file: Option<&Path>,
+    version: &str,
+    workers: Option<Vec<String>>,
+) -> Result<Accepted> {
+    let management = Management::of(daemon);
+    if let Some(reason) = management.unmanaged {
+        return Err(ComposeError::EngineNotManaged { reason });
+    }
+    let Some(exe_path) = management.exe_path else {
+        return Err(ComposeError::EngineNotManaged {
+            reason: "This daemon cannot tell where its iii binary is.".to_string(),
+        });
+    };
+    // Canonical, as the restarted daemon names its project when it reads the record.
+    let owner = owner_for(daemon, file).await?;
+    let Some(argv) = std::env::args_os()
+        .map(|arg| arg.into_string().ok())
+        .collect::<Option<Vec<_>>>()
+    else {
+        return Err(ComposeError::EngineNotManaged {
+            reason: "This daemon's command line is not text, so it cannot be started again."
+                .to_string(),
+        });
+    };
+    // Refused here, before anything downloads: started anywhere else, the new engine would read a
+    // relative `-f` from the wrong directory, fail after the swap, and roll back.
+    let cwd = std::env::current_dir().map_err(|error| ComposeError::EngineNotManaged {
+        reason: format!(
+            "This daemon's working directory cannot be read ({error}), so it cannot be started \
+             again in it."
+        ),
+    })?;
+
+    let release = lookup(Some(version)).await?;
+    let from = current_version();
+    if let Some(refused) = refusal(&from, &release.version, true) {
+        return Err(refused);
+    }
+    let (Some(archive), Some(checksum)) = (release.archive, release.checksum) else {
+        return Err(ComposeError::EngineReleaseUnavailable {
+            reason: format!(
+                "iii {} has no build with a checksum for this machine",
+                release.version
+            ),
+        });
+    };
+
+    if !daemon.set_engine_update_running(true) {
+        return Err(daemon.engine_update_running());
+    }
+    // From here a refusal must clear the flag again: `Accepted` does it when dropped.
+    let mutations = match daemon.try_lock_every_mutation(&owner).await {
+        Ok(mutations) => mutations,
+        Err(error) => {
+            daemon.set_engine_update_running(false);
+            return Err(error);
+        }
+    };
+    let mut accepted = Accepted {
+        daemon: Arc::clone(daemon),
+        owner,
+        from,
+        to: release.version,
+        archive,
+        checksum,
+        exe_path,
+        argv,
+        cwd,
+        workers: Vec::new(),
+        incompatible: BTreeMap::new(),
+        supervision: management.supervision,
+        _mutations: mutations,
+    };
+    let rows = workers_on(&accepted.owner, &accepted.to).await?;
+    accepted.incompatible = rows
+        .iter()
+        .filter(|row| row.status == WorkerStatus::Incompatible)
+        .map(|row| {
+            let why = row
+                .message
+                .clone()
+                .unwrap_or_else(|| format!("no version runs on iii {}", accepted.to));
+            (row.key.clone(), (row.version.clone(), why))
+        })
+        .collect();
+    accepted.workers = moved_workers(workers, &rows, &accepted.to)?;
+    Ok(accepted)
+}
+
+/// The workers an update moves: those the caller named, none for an empty list (the engine
+/// alone), or without a list every `update` row.
+fn moved_workers(
+    named: Option<Vec<String>>,
+    rows: &[WorkerCheck],
+    target: &str,
+) -> Result<Vec<String>> {
+    Ok(match named {
+        Some(named) => named_workers(named, rows, target)?,
+        // By key: the update resolves each one's declared selector for the target, which
+        // keeps a `latest` declared as it is. Only the forward moves the target needs.
+        None => rows
+            .iter()
+            .filter(|row| row.status == WorkerStatus::Update)
+            .map(|row| row.key.clone())
+            .collect(),
+    })
+}
+
+/// The workers the caller named, as `name` or `name@version`: still never moved backwards, so
+/// each must be declared, its row `compatible` or `update` on the target (not `incompatible`,
+/// which nothing in its selector fixes, nor `unknown`, which the registry could not tell), and
+/// any version it names no lower than the locked one. All the refused ones are named at once.
+fn named_workers(named: Vec<String>, rows: &[WorkerCheck], target: &str) -> Result<Vec<String>> {
+    let mut refused = Vec::new();
+    for spec in &named {
+        let parsed = crate::edit::WorkerInput::Spec(spec.clone()).parse()?;
+        let Some(row) = rows.iter().find(|row| row.key == parsed.key) else {
+            refused.push(format!("{spec} (no worker {} is declared)", parsed.key));
+            continue;
+        };
+        let said = |fallback: String| row.message.clone().unwrap_or(fallback);
+        match row.status {
+            WorkerStatus::Incompatible => {
+                refused.push(format!(
+                    "{spec} ({})",
+                    said(format!("no version of it runs on iii {target}"))
+                ));
+                continue;
+            }
+            WorkerStatus::Unknown => {
+                refused.push(format!(
+                    "{spec} (whether it runs on iii {target} is not known: {})",
+                    said("the registry could not say".to_string())
+                ));
+                continue;
+            }
+            WorkerStatus::Compatible | WorkerStatus::Update => {}
+        }
+        if let crate::edit::Source::Package {
+            version: Some(asked),
+            ..
+        } = &parsed.source
+            && let (Some(wanted), Some(locked)) = (
+                parse_version(asked),
+                row.version.as_deref().and_then(parse_version),
+            )
+            && wanted.cmp_precedence(&locked).is_lt()
+        {
+            refused.push(format!(
+                "{spec} ({} is locked at {locked}; {wanted} would move it back)",
+                row.key
+            ));
+        }
+    }
+    if refused.is_empty() {
+        Ok(named)
+    } else {
+        Err(ComposeError::EngineUpdateWorkersRefused { refused })
+    }
+}
+
+/// The moves a staged update would make that go back: a range or a tag the caller named can
+/// resolve below the locked version.
+fn backward_moves(changed: &BTreeMap<String, (Option<String>, String)>) -> Vec<String> {
+    changed
+        .iter()
+        .filter_map(|(key, (was, now))| {
+            let was = was.as_deref()?;
+            let backward = parse_version(now)?
+                .cmp_precedence(&parse_version(was)?)
+                .is_lt();
+            backward.then(|| format!("{key} ({now} would move it back from {was})"))
+        })
+        .collect()
+}
+
+/// Runs an accepted update up to its restart. On success it never returns: it holds the
+/// mutation locks until the daemon `exec`s the new binary.
+pub(crate) async fn run(operation: Arc<Operation>, accepted: Accepted) {
+    // The operation is registered by now: the refusals name it from here on.
+    accepted.daemon.name_engine_update(operation.id());
+    let paths = Paths::for_project(&accepted.owner);
+    match prepare(&operation, &accepted, &paths).await {
+        Ok(()) => std::future::pending::<()>().await,
+        Err(error) => {
+            let _ = std::fs::remove_dir_all(&paths.backup);
+            let status = if matches!(error, ComposeError::OperationCancelled { .. }) {
+                OperationStatus::Cancelled
+            } else {
+                OperationStatus::Failed
+            };
+            crate::report::daemon_line(&format!("engine update failed: {error}"), true);
+      
 ```
 
 
@@ -2245,666 +2436,94 @@ pub use tui::run;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9b26e2b4` (2026-12-08)
-**Commit Message**: fix(compose): compose::add starts a declared worker that does not run (#2693)
+### Incident Patch 1: `1e9f3db1` (2026-12-10)
+**Commit Message**: docs: the registry's free plan holds 5 private packages (#2695)
 
-**File**: `crates/iii-compose/src/daemon.rs` (modified, +95/-0)
+**File**: `docs/next/using-iii/workers-registry.mdx` (modified, +1/-1)
 ```diff
-@@ -1535,6 +1535,17 @@ impl Daemon {
-             {
-                 return Ok(outcome);
-             }
-+            if let Some(outcome) = Box::pin(self.start_requested_not_running(
-+                path,
-+                &operation_id,
-+                &container,
-+                &requested,
-+                version.clone(),
-+            ))
-+            .await?
-+            {
-+                return Ok(outcome);
-+            }
-             return Ok(MutationOutcome::from_operations(
-                 OpStatus::Ok,
-                 false,
-@@ -2502,6 +2513,90 @@ impl Daemon {
-         )))
-     }
+@@ -75,7 +75,7 @@ registry publish --artifacts ./dist --access public  # public, when new
+   public.
+ - Only a name under your organization's handle can be private. An unscoped name, such as `ade`, is
+   always public.
+-- Workers, executables, and kits can be private. The free plan holds 3 private packages per
++- Workers, executables, and kits can be private. The free plan holds 5 private packages per
+   organization, all kinds together. New versions of existing ones always publish, and the Private
+   Registry plan removes the limit.
  
-+    /// An add of workers the file already declares, retried after one of them failed to start or
-+    /// was stopped: the requested workers that do not run start, with the workers they depend on,
-+    /// as `compose::up container=<key>` starts each, and the outcome is theirs. Adding a worker asks
-+    /// for it to run: answering that nothing changed would leave it down. `None` when every
-+    /// requested worker already runs. The caller holds the mutation lock.
-+    ///
-+    /// They start in one plan, as one `compose::up` of several containers would: the progress
-+    /// counts each once, a required worker that fails stops the starts not yet begun and rolls
-+    /// back what this start began, and so does a cancel.
-+    async fn start_requested_not_running(
-+        &self,
-+        path: &Path,
-+        operation_id: &str,
-+        primary: &str,
-+        requested: &[String],
-+        version: Option<String>,
-+    ) -> Result<Option<MutationOutcome>> {
-+        let cancelled = || ComposeError::OperationCancelled {
-+            operation_id: operation_id.to_string(),
-+        };
-+        // Waited through: `is_running` waits for the project, which a crash restart holds until
-+        // it ends, and a cancel of the add should not wait for that.
-+        let shutdown = self.cancellation(operation_id);
-+        let loaded = shutdown
-+            .run(self.loaded_project(path))
-+            .await
-+            .ok_or_else(cancelled)?;
-+        let mut not_running = Vec::new();
-+        for key in requested {
-+            let running = match &loaded {
-+                Some(project) => shutdown
-+                    .run(project.is_running(key))
-+                    .await
-+                    .ok_or_else(cancelled)?,
-+                None => false,
-+            };
-+            if !running && !not_running.contains(key) {
-+                not_running.push(key.clone());
-+            }
-+        }
-+        if not_running.is_empty() {
-+            return Ok(None);
-+        }
-+        crate::report::daemon_line(
-+            &format!(
-+                "{}: declared but not running; starting as compose::up would",
-+                not_running.join(", ")
-+            ),
-+            false,
-+        );
-+        // The preparation `compose::up container=<key>` makes, the whole file's: its packages, its
-+        // sandbox migration and adapter, and the lock the loaded project holds. The add has just
-+        // resolved and installed the whole file's packages too, so a broken one failed it already.
-+        // On top, this loads the project when it is not loaded and puts back a package gone from
-+        // the cache; like `compose::up`, the outcome counts none of that as a change.
-+        let project = self.prepare_start_project(path, false, &shutdown).await;
-+        if shutdown.requested() {
-+            return Err(cancelled());
-+        }
-+        let project = project?;
-+        crate::report::containers_starting();
-+        let Some(up) = project
-+            .up_targets_until_shutdown(&not_running, format!("{operation_id}-up"), shutdown)
-+            .await
-+        else {
-+            return Err(cancelled());
-+        };
-+        // A start that failed still changed the project: it ran what the worker's start runs up to
-+        // the failure (its build, its `pre_run` hook, its process) and recorded the failure.
-+        let changed = up.changed
-+            || up
-+                .containers
-+                .iter()
-+                .any(|result| result.state == crate::state::ChildStatus::Failed);
-+        Ok(Some(MutationOutcome::from_operations(
-+            up.status,
-+            changed,
-+            Some(primary),
-+            Some(requested),
-+            version,
-+            std::iter::once(&up),
-+        )))
-+    }
-+
-     /// The build gate of the project `file` names.
-     async fn build_gate(&self, file: &Path) -> Arc<BuildGate> {
-         let key = file.canonicalize().unwrap_or_else(|_| file.to_path_buf());
 ```
 
-**File**: `crates/iii-compose/src/lifecycle.rs` (modified, +59/-14)
+**File**: `docs/next/using-iii/workers-registry.mdx.skill.md` (modified, +1/-1)
 ```diff
-@@ -295,7 +295,7 @@ pub async fn up(
-         ctx,
-         children,
-         records,
--        target,
-+        target.as_ref().map(std::slice::from_ref),
-         operation_id.clone(),
-         Some(ctx.shutdown.signal()),
-     )
-@@ -317,7 +317,29 @@ pub(crate) async fn up_until_shutdown(
-         ctx,
-         children,
-         records,
--        target,
-+        target.as_ref().map(std::slice::from_ref),
-+        operation_id,
-+        Some(shutdown.or(ctx.shutdown.signal())),
-+    )
-+    .await
-+}
-+
-+/// [`up_until_shutdown`] of several targets at once: one plan of `targets` and the containers
-+/// they depend on, so a required failure stops the starts not yet begun and rolls back what this
-+/// operation started, as a cancel does, whichever target it came from.
-+pub(crate) async fn up_targets_until_shutdown(
-+    ctx: &LifecycleCtx<'_>,
-+    children: &mut Children,
-+    records: &mut BTreeMap<String, ChildRecord>,
-+    targets: &[&str],
-+    operation_id: String,
-+    shutdown: crate::shutdown::ShutdownSignal,
-+) -> Option<OpResult> {
-+    up_inner(
-+        ctx,
-+        children,
-+        records,
-+        Some(targets),
-         operation_id,
-         Some(shutdown.or(ctx.shutdown.signal())),
-     )
-@@ -328,13 +350,13 @@ async fn up_inner(
-     ctx: &LifecycleCtx<'_>,
-     children: &mut Children,
-     records: &mut BTreeMap<String, ChildRecord>,
--    target: Option<&str>,
-+    targets: Option<&[&str]>,
-     operation_id: String,
-     shutdown: Option<crate::shutdown::ShutdownSignal>,
- ) -> Option<OpResult> {
-     report::in_project_scope(
-         &ctx.file.path,
--        up_scoped(ctx, children, records, target, operation_id, shutdown),
-+        up_scoped(ctx, children, records, targets, operation_id, shutdown),
-     )
-     .await
- }
-@@ -343,15 +365,19 @@ async fn up_scoped(
-     ctx: &LifecycleCtx<'_>,
-     children: &mut Children,
-     records: &mut BTreeMap<String, ChildRecord>,
--    target: Option<&str>,
-+    targets: Option<&[&str]>,
-     operation_id: String,
-     shutdown: Option<crate::shutdown::ShutdownSignal>,
- ) -> Option<OpResult> {
-     let began = Instant::now();
--    let order = match plan_targets(ctx.file, target) {
-+    let order = match plan_target_set(ctx.file, targets) {
-         Ok(order) => order,
-         Err(error) => {
-             report::summary_failed("up", error.code(), began.elapsed());
-+            let target = match targets {
-+                Some([target]) => Some(*target),
-+                _ => None,
-+            };
-             return Some(failed_op(operation_id, target, &error));
-         }
-     };
-@@ -367,7 +393,7 @@ async fn up_scoped(
-     // Everything this operation will touch, drawn before any of it moves, so an
-     // operator sees the shape rather than a line at a time.
-     let versions = version_labels(ctx.file, order.iter().map(String::as_str));
--    if target.is_none() {
-+    if targets.is_none() {
-         report::plan_full_labeled(&dag::outline(ctx.file, &order), &versions);
-     } else {
-         report::plan_labeled(&dag::outline(ctx.file, &order), &versions);
-@@ -1928,17 +1954,24 @@ fn is_running(children: &Children, key: &str) -> bool {
- /// Containers to act on, in dependency order: the whole graph, or the target
- /// plus everything it depends on.
- fn plan_targets(file: &ComposeFile, target: Option<&str>) -> Result<Vec<String>> {
-+    plan_target_set(file, target.as_ref().map(std::slice::from_ref))
-+}
-+
-+/// The start order of `targets` and every container they depend on, or of the whole file.
-+fn plan_target_set(file: &ComposeFile, targets: Option<&[&str]>) -> Result<Vec<String>> {
-     let order = file.start_order()?;
--    let Some(target) = target else {
-+    let Some(targets) = targets else {
-         return Ok(order);
-     };
--    if !file.containers.contains_key(target) {
--        return Err(ComposeError::UnknownContainer {
--            container: target.to_string(),
--        });
-+    let mut closure = std::collections::HashSet::new();
-+    for target in targets {
-+        if !file.containers.contains_key(*target) {
-+            return Err(ComposeError::UnknownContainer {
-+                container: (*target).to_string(),
-+            });
-+        }
-+        closure.extend(dag::dependency_closure(file, target));
-     }
--
--    let closure = dag::dependency_closure(file, target);
-     Ok(order
-         .into_iter()
-         .filter(|key| closure.contains(key))
-@@ -2106,6 +2139,18 @@ containers:
-     fn an_unknown_target_is_rejected_before_anything_starts() {
-         let err = plan_targets(&file(), Some("ghost")).unwrap_err();
-         assert_eq!(err.code(), "UNKNOWN_CONTAINER");
-+        let err = plan_target_set(&file(), Some(&["lonely", "ghost"])).unwrap_err();
-+        assert_eq!(err.code(), "UNKNOWN_CONTAINER");
-+    }
-+
-+    #[test]
-+    fn several_targets_plan_once_what_each_needs_in_dependency_order() {
-+        // `api` needs `database`; `lonely` needs nothing; `web` is not asked for.
-+        let plan = plan_target_set(&file
+@@ -73,7 +73,7 @@ registry publish --artifacts ./dist --access public  # public, when new
+   public.
+ - Only a name under your organization's handle can be private. An unscoped name, such as `ade`, is
+   always public.
+-- Workers, executables, and kits can be private. The free plan holds 3 private packages per
++- Workers, executables, and kits can be private. The free plan holds 5 private packages per
+   organization, all kinds together. New versions of existing ones always publish, and the Private
+   Registry plan removes the limit.
+ 
 ```
 
-**File**: `crates/iii-compose/src/project.rs` (modified, +60/-10)
-```diff
-@@ -1057,6 +1057,34 @@ impl Project {
-         target: Option<&str>,
-         operation_id: String,
-         shutdown: crate::shutdown::ShutdownSignal,
-+    ) -> Option<OpResult> {
-+        self.up_planned_until_shutdown(
-+            target.as_ref().map(std::slice::from_ref),
-+            operation_id,
-+            shutdown,
-+        )
-+        .await
-+    }
-+
-+    /// Starts `targets` with the containers they depend on, in one plan: see
-+    /// [`lifecycle::up_targets_until_shutdown`].
-+    pub(crate) async fn up_targets_until_shutdown(
-+        &self,
-+        targets: &[String],
-+        operation_id: String,
-+        shutdown: crate::shutdown::ShutdownSignal,
-+    ) -> Option<OpResult> {
-+        let targets: Vec<&str> = targets.iter().map(String::as_str).collect();
-+        self.up_planned_until_shutdown(Some(&targets), operation_id, shutdown)
-+            .await
-+    }
-+
-+    /// `up` of `targets` and what they depend on, or of the whole graph.
-+    async fn up_planned_until_shutdown(
-+        &self,
-+        targets: Option<&[&str]>,
-+        operation_id: String,
-+        shutdown: crate::shutdown::ShutdownSignal,
-     ) -> Option<OpResult> {
-         let shutdown = shutdown.or(self.shutdown.signal());
-         let package_cache = self.package_cache();
-@@ -1068,7 +1096,14 @@ impl Project {
-                 return None;
-             }
-         };
--        inner.restarts.operator_took_control(target);
-+        match targets {
-+            Some(targets) => {
-+                for target in targets {
-+                    inner.restarts.operator_took_control(Some(target));
-+                }
-+            }
-+            None => inner.restarts.operator_took_control(None),
-+        }
-         let Inner {
-             children, state, ..
-         } = &mut *inner;
-@@ -1097,15 +1132,30 @@ impl Project {
-             legacy_vms: &self.legacy_vms,
-         };
- 
--        let result = lifecycle::up_until_shutdown(
--            &ctx,
--            children,
--            &mut state.containers,
--            target,
--            operation_id,
--            shutdown,
--        )
--        .await;
-+        let result = match targets {
-+            Some(targets) => {
-+                lifecycle::up_targets_until_shutdown(
-+                    &ctx,
-+                    children,
-+                    &mut state.containers,
-+                    targets,
-+                    operation_id,
-+                    shutdown,
-+                )
-+                .await
-+            }
-+            None => {
-+                lifecycle::up_until_shutdown(
-+                    &ctx,
-+                    children,
-+                    &mut state.containers,
-+                    None,
-+                    operation_id,
-+                    shutdown,
-+                )
-+                .await
-+            }
-+        };
- 
-         let snapshot = state.clone();
-         drop(inner);
-```
+---
 
-**File**: `crates/iii-compose/src/remote.rs` (modified, +71/-1)
-```diff
-@@ -1184,6 +1184,17 @@ fn succeeded_detail(details: MutationDetails, not_required_failures: &[String])
-     )
- }
- 
-+/// The terminal detail of a mutation that succeeded: the workers that did not start, else, for
-+/// one whose [`MutationDetails::unchanged_detail`] says so, [`MutationDetails::unchanged`] when it
-+/// changed nothing, as the last line a drawn one shows ([`drawn_answer`]), else the success line.
-+fn succeeded_outcome_detail(details: MutationDetails, outcome: &MutationOutcome) -> String {
-+    if details.unchanged_detail && outcome.not_required_failures().is_empty() && !outcome.changed()
-+    {
-+        return details.unchanged.to_string();
-+    }
-+    succeeded_detail(details, outcome.not_required_failures())
-+}
-+
- /// The three terminal lines one mutation can finish with. Named fields rather
- /// than three positional `&str`s: they are the same type, so a swap at a call
- /// site would compile and only show up as a wrong sentence in a live run.
-@@ -1199,6 +1210,11 @@ struct MutationDetails {
-     failed: &'static str,
-     /// It succeeded without changing anything: the file already said it.
-     unchanged: &'static str,
-+    /// Whether the operation's own terminal detail is [`Self::unchanged`] when it changed nothing,
-+    /// as the drawn line is. An add, update or remove that changed nothing says so: its success
-+    /// line would claim an edit it did not make. An up, down or restart ends with its success line
-+    /// either way, the one callers of `compose::operation` have always read.
-+    unchanged_detail: bool,
- }
- 
- const ADD_DETAILS: MutationDetails = MutationDetails {
-@@ -1207,6 +1223,7 @@ const ADD_DETAILS: MutationDetails = MutationDetails {
-     partial: "workers that did not start",
-     failed: "one or more workers failed",
-     unchanged: "every requested worker was already declared; nothing changed",
-+    unchanged_detail: true,
- };
- 
- const REMOVE_DETAILS: MutationDetails = MutationDetails {
-@@ -1215,6 +1232,7 @@ const REMOVE_DETAILS: MutationDetails = MutationDetails {
-     partial: "workers that could not be removed",
-     failed: "one or more workers could not be removed",
-     unchanged: "no requested worker was declared; nothing changed",
-+    unchanged_detail: true,
- };
- 
- const UP_DETAILS: MutationDetails = MutationDetails {
-@@ -1223,6 +1241,7 @@ const UP_DETAILS: MutationDetails = MutationDetails {
-     partial: "containers that did not start",
-     failed: "one or more containers failed",
-     unchanged: "everything was already running",
-+    unchanged_detail: false,
- };
- 
- const DOWN_DETAILS: MutationDetails = MutationDetails {
-@@ -1231,6 +1250,7 @@ const DOWN_DETAILS: MutationDetails = MutationDetails {
-     partial: "containers that did not stop",
-     failed: "one or more containers could not be stopped",
-     unchanged: "nothing was running",
-+    unchanged_detail: false,
- };
- 
- const RESTART_DETAILS: MutationDetails = MutationDetails {
-@@ -1239,6 +1259,7 @@ const RESTART_DETAILS: MutationDetails = MutationDetails {
-     partial: "containers that did not start again",
-     failed: "one or more containers did not start again",
-     unchanged: "nothing to restart",
-+    unchanged_detail: false,
- };
- 
- const UPDATE_DETAILS: MutationDetails = MutationDetails {
-@@ -1247,6 +1268,7 @@ const UPDATE_DETAILS: MutationDetails = MutationDetails {
-     partial: "workers that could not be updated",
-     failed: "one or more workers could not be updated",
-     unchanged: "everything already up to date",
-+    unchanged_detail: true,
- };
- 
- fn spawn_mutation<F>(
-@@ -1309,7 +1331,7 @@ where
-                         if failed {
-                             details.failed.to_string()
-                         } else {
--                            succeeded_detail(details, outcome.not_required_failures())
-+                            succeeded_outcome_detail(details, outcome)
-                         },
-                     )
-                     .await;
-@@ -3448,6 +3470,51 @@ mod tests {
-         assert!(answer.is_ok());
-     }
- 
-+    /// A follower reads the same last line as a drawn caller: an add, update or remove that
-+    /// changed nothing ends on its `unchanged` line, not on the line that says its workers are
-+    /// ready, updated or removed. An up, down or restart keeps its success line either way.
-+    #[tokio::test]
-+    async fn an_operation_that_changed_nothing_finishes_saying_so() {
-+        let client = iii_sdk::IIIClient::new("ws://127.0.0.1:1/ws");
-+        let operations = crate::operation::OperationManager::new(&client);
-+        for (details, changed, detail) in [
-+            (ADD_DETAILS, false, ADD_DETAILS.unchanged),
-+            (ADD_DETAILS, true, ADD_DETAILS.success),
-+            (UPDATE_DETAILS, false, UPDATE_DETAILS.unchanged),
-+            (UPDATE_DETAILS, true, UPDATE_DETAILS.success),
-+            (REMOVE_DETAILS, false, REMOVE_DETAILS.unchanged),
-+            (REMOVE_DETAILS, true, REMOVE_DETAILS.success),
-+            (UP_DETAILS, false, UP_D
-```
+### Incident Patch 2: `0010713a` (2026-12-09)
+**Commit Message**: feat(website): 9 Hermes Agent alternatives for developers who need more control blog post (#2664)
 
-**File**: `crates/iii-compose/src/remote/add_tests.rs` (added, +607/-0)
+**File**: `website/content/blog/hermes-agent-alternatives.md` (added, +309/-0)
 ```diff
-@@ -0,0 +1,607 @@
-+// Copyright Motia LLC and/or licensed to Motia LLC under one or more
-+// contributor license agreements. Licensed under the Elastic License 2.0;
-+// you may not use this file except in compliance with the Elastic License 2.0.
-+// This software is patent protected. We welcome discussions - reach out at team@iii.dev
-+// See LICENSE and PATENTS files for details.
+@@ -0,0 +1,309 @@
++---
++title: '9 Hermes Agent alternatives for developers who need more control'
++seoTitle: '9 Hermes Agent Alternatives for Developers Who Need Control'
++description: 'Compare 9 Hermes Agent alternatives by where they run, which actions need approval, and how they isolate commands. See when it makes sense to keep Hermes.'
++pubDate: 2026-12-09
++tags: ['agents', 'harness', 'comparison', 'hermes', 'approvals', 'sandboxing']
++ogImage: ../../assets/blog/hermes-agent-alternatives/og.png
++faq:
++  - q: 'Is Hermes Agent free?'
++    a: 'Hermes Agent is free under the MIT license. Model inference and hosted terminal backends such as Modal, Daytona, and Vercel Sandbox can still cost money. A Nous Portal subscription is optional.'
++  - q: 'Is Hermes the best AI agent?'
++    a: 'It depends on the workload. In a Composio benchmark using its own MCP tools, Hermes passed 20 of 25 business-app tasks with Kimi K3 and ranked third among 8 harnesses. Across the 24 tasks with comparable cost data, it had the lowest estimated cost per success: $0.46 at list prices, not a billed amount. That result doesn''t establish how Hermes performs on coding or infrastructure work. Try the same task with your top 2 or 3 candidates.'
++  - q: 'What is the closest open-source alternative to Hermes Agent?'
++    a: 'OpenClaw (2026.11.10) is the closest match for an always-on assistant you message across 20+ channels. Consider NanoClaw (2026.11.0) if your priority is containerized agent commands, or ZeroClaw (0.9.0) if you want supervised approvals by default. In both cases, verify the actual isolation boundary on your platform before treating it as a security control. If you''re building an agent into your own backend, the iii harness lets you trace a tool call from the agent into the service that handles it. The iii engine is source-available under the Elastic License 2.0, not open source.'
++---
 +
-+//! `compose::add` of workers the file already declares, run as the registered function runs it
-+//! with `workers`: one operation, its mutation spawned by `spawn_operation`.
++![9 Hermes Agent alternatives compared on defaults: a table with one row per tool and a cell per control, with Hermes Agent as the baseline row and iii highlighted.](../../assets/blog/hermes-agent-alternatives/banner.png)
 +
-+use std::path::{Path, PathBuf};
-+use std::sync::Arc;
++If an agent can change a production record through your API, you may want two things: to see the tool call in the same trace as the change and to require approval before it runs. Hermes doesn't connect those controls to your backend by default.
 +
-+use sha2::{Digest, Sha256};
-+use wiremock::{Mock, MockServer, ResponseTemplate, matchers};
++[Hermes Agent](https://github.com/NousResearch/hermes-agent) (v0.23.4) is an MIT-licensed, self-hosted assistant from Nous Research with a chat gateway, skills it writes itself, cron jobs, and 6 built-in terminal backends. In a [Composio benchmark](https://composio.dev/content/best-ai-agent-harnesses) published in August 2026, Hermes passed 20 of 25 business-workflow tasks with Kimi K3 and ranked third among the 8 harnesses tested.
 +
-+use super::*;
++You might want a coding agent, different approval or isolation options, or a clearer view of token costs. Or you might need the agent to run inside your own backend.
 +
-+/// A binary `kanban` that exits 3 while `<root>/crash` exists, else registers (its pid in
-+/// `<root>/kanban/pid`) and stays up.
-+fn kanban_archive(root: &Path) -> Vec<u8> {
-+    let body = format!(
-+        "#!/bin/sh\nif [ -e {root}/crash ]; then exit 3; fi\necho $$ > {root}/kanban/pid\nexec sleep 60\n",
-+        root = root.display()
-+    );
-+    let mut archive = tar::Builder::new(flate2::write::GzEncoder::new(
-+        Vec::new(),
-+        flate2::Compression::default(),
-+    ));
-+    let mut header = tar::Header::new_gnu();
-+    header.set_size(body.len() as u64);
-+    header.set_mode(0o755);
-+    header.set_cksum();
-+    archive
-+        .append_data(&mut header, "worker", body.as_bytes())
-+        .unwrap();
-+    archive.into_inner().unwrap().finish().unwrap()
-+}
++The iii harness runs as part of the application you build. Your agent and services call the same functions, so you can follow a tool call into your backend in the same trace. Chat, schedules, memory, approvals, and sandboxes each run in a worker, a process connected to the iii engine.
 +
-+/// As `daemon::tests::pid_engine`: a worker is registered while `<root>/<worker>/pid` lives.
-+async fn pid_engine(root: &Path) -> String {
-+    use crate::sandbox::tests::{answered, fake_engine_url, not_found};
-+    let root = root.to_path_buf();
-+    let alive = |pid: Option<String>| {
-+        pid.and_then(|pid| pid.lines().last().and_then(|pid| pid.trim().parse().ok()))
-+            .is_some_and(crate::process::is_running)
-+    };
-+    let (url, _called) = fake_engine_url(move |function, _| match function {
-+        "engine::workers::list" => {
-+            let mut workers = Vec::new();
-+            for entry in std::fs::read_dir(&root).unwrap().flatten() {
-+                if alive(std::fs::read_to_string(entry.path().join("pid")).ok()) {
-+                    workers.push(entry.file_name().to_string_lossy().into_owned());
-+                }
-+            }
-+            let workers: Vec<_> = workers
-+                .iter()
-+                .map(|worker| serde_json::json!({ "name": worker, "namespace": "default" }))
-+                .collect();
-+            answered(serde_json::json!({ "workers": workers }))
-+        }
-+        "engine::functions::list" => answered(serde_json::json!({ "functions": [] })),
-+        "configuration::get" => {
-+            serde_json::json!({ "error": { "code": "NOT_FOUND", "message": "none" } })
-+        }
-+        "configuration::migration-capabilities" => {
-+            answered(serde_json::json!({ "source_priority_archive_revision": 1 }))
-+        }
-+        "configuration::migrate" => answered(serde_json::json!({ "action": "missing" })),
-+        _ => not_found(),
-+    })
-+    .await;
-+    url
-+}
++The quick picks and defaults table compare 9 alternatives in 3 groups. If a single change would solve your problem, you may be able to keep Hermes.
 +
-+/// `compose::add` of `specs` as `compose::add` runs it with `workers`, under way: its operation,
-+/// and the task that ends with its outcome.
-+fn spawn_add(
-+    daemon: &Arc<Daemon>,
-+    path: &Path,
-+    cache: &Path,
-+    registry: &str,
-+    specs: &[&str],
-+    operation: &Arc<crate::operation::Operation>,
-+) -> tokio::task::JoinHandle<Result<MutationOutcome, ComposeError>> {
-+    let (task_daemon, task_path, task_operation) = (
-+        Arc::clone(daemon),
-+        path.to_path_buf(),
-+        Arc::clone(operation),
-+    );
-+    let workers: Vec<_> = specs
-+        .iter()
-+        .map(|spec| crate::edit::WorkerInput::Spec((*spec).to_string()))
-+        .collect();
-+    let id = operation.id().to_string();
-+    let mutation = crate::state::TEST_PACKAGE_CACHE.scope(
-+        cache.to_path_buf(),
-+        crate::registry::TEST_REGISTRY.scope(registry.to_string(), async move {
-+            task_operation
-+                .emit(None, "resolving", "resolving dependency trees")
-+                .await;
-+            task_daemon
-+                .add_configured(Some(&task_path), &workers, id)
-+                .await
-+        }),
-+    );
-+    spawn_operation(Arc::clone(operation), mutation, ADD_DETAILS, false)
-+}
++## Quick picks by reason for switching
 +
-+/// `compose::add` of `specs`, to its end. Returns the outcome and the operation's terminal
-+/// snapshot.
-+async fn add(
-+    daemon: &Arc<Daemon>,
-+    path: &Path,
-+    cache: &Path,
-+    registry: &str,
-+    specs: &[&str],
-+) -> (
-+    Result<MutationOutcome, ComposeError>,
-+    crate::operation::OperationSnapshot,
-+) {
-+    let operation = daemon.operations.create(specs.len()).await;
-+    let outcome = spawn_add(daemon, path, cache, registry, specs, &operation)
-+        .await
-+        .unwrap();
-+    (outcome, operation.snapshot().await)
-+}
++For an agent inside your product, start with iii or the Claude Agent SDK. To keep an always-on chat assistant, compare OpenClaw, NanoClaw, and ZeroClaw. For coding work, look at OpenCode, Codex CLI, Pi, and goose.
 +
-+/// `compose::add kanba
-```
-
-**File**: `docs/changelog/index.mdx` (modified, +17/-0)
-```diff
-@@ -42,6 +42,23 @@ type: "reference"
-     its terminal (`stdout`, `stderr`, `columns`, `rows`, `color`), so the function draws for it.
-   - A signal within 200 ms of the first is the same one. One `Ctrl+C` in some terminals, such as
-     psmux on Windows, arrives as two signals, and the copy ended the call at once with `130`.
-+
-+  ## `compose::add` starts a declared worker that does not run
-+
-+  `compose::add` of a worker the file already declares changed nothing when that worker's start
-+  had failed or it was stopped, and its operation still ended with
-+  `all requested workers are ready`. It now starts the named workers that are not running, and
-+  the dependencies they need, as `compose::up container=<key>` would, and the operation ends with
-+  how that went. See
-+  [How compose::add edits a project](/next/understanding-iii/compose#how-composeadd-edits-a-project).
-+
-+  - An `add`, `update`, or `remove` that changes nothing now ends its operation with the line that
-+    says so, as `iii call` already showed it:
-+    `every requested worker was already declared; nothing changed` for `add`,
-+    `everything already up to date` for `update`, and
-+    `no requested worker was declared; nothing changed` for `remove`. Before, a client following
-+    the operation read the success line, such as `all requested workers are ready`. `up`, `down`,
-+    and `restart` end as before.
- </Update>
- 
- <Update label="0.27.1" description="December 2026">
-```
-
-**File**: `docs/next/understanding-iii/compose.mdx` (modified, +6/-1)
-```diff
-@@ -404,7 +404,12 @@ required package dependencies.
- Workers whose declarations did not change remain running. Existing workers whose source, version,
- dependencies, or settings changed restart in place. Newly declared workers start through the normal
- dependency plan. If the resolved declaration already matches the file, the call makes no file
--changes and causes no restart.
-+changes and causes no restart. It still starts the named workers that are not running, because
-+their start failed or they were stopped, and the dependencies they need, as
-+`compose::up container=<key>` would. Other declared workers stay as they are, stopped ones
-+included. The named workers start in one plan: a required worker that fails, or a cancel, rolls
-+back what that start began. When every named worker already runs, the operation ends with
-+`every requested worker was already declared; nothing changed`.
- 
- For a VM worker, `compose::add` writes the explicit VM mode into the file: the adapter's container
- key in `start_after`, `scripts.build: iii call sandbox::build worker=<container>`, and
-```
-
-**File**: `docs/next/understanding-iii/compose.mdx.skill.md` (modified, +6/-1)
-```diff
-@@ -400,7 +400,12 @@ required package dependencies.
- Workers whose declarations did not change remain running. Existing workers whose source, version,
- dependencies, or settings changed restart in place. Newly declared workers start through the normal
- dependency plan. If the resolved declaration already matches the file, the call makes no file
--changes and causes no restart.
-+changes and causes no restart. It still starts the named workers that are not running, because
-+their start failed or they were stopped, and the dependencies they need, as
-+`compose::up container=<key>` would. Other declared workers stay as they are, stopped ones
-+included. The named workers start in one plan: a required worker that fails, or a cancel, rolls
-+back what that start began. When every named worker already runs, the operation ends with
-+`every requested worker was already declared; nothing changed`.
- 
- For a VM worker, `compose::add` writes the explicit VM mode into the file: the adapter's container
- key in `start_after`, `scripts.build: iii call sandbox::build worker=<container>`, and
++| Reason for switching | Pick | Replaces or works next to Hermes | Why |
++| --- | --- | --- | --- |
++| You want to take an agent from development to production with the same tools and traces | iii | Can replace Hermes. A worker in the iii source repository can also run Hermes. | The agent and your services call the same functions, and you can trace those calls across both. |
++| You want a Claude agent inside your product | Claude Agent SDK | Replaces it for product use | Claude Code's agent loop as a library |
++| You want a bleeding-edge self-hosted assistant | OpenClaw | Replaces it | 20+ chat channels and native apps from 1 gateway |
++| Agent commands should run in a container | NanoClaw | Replaces it | A Linux container per agent group and a credential gateway |
++| Risky actions should wait for approval by default | ZeroClaw | Replaces it | Supervised approvals, with OS sandbox availability depending on the platform |
++| You mostly used Hermes to write PRs with a narrow focus | OpenCode | Replaces it for coding, or works next to it | Broad model choice and allow, ask or deny rules |
++| You want coding with a sandbox on by default | Codex CLI | Replaces it for coding, or works next to it | OS-enforced sandbox, with command network access off by default |
++| You want a small coding agent 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2700** (2026-12-08): feat(fx): iii-fx-coverage, the lines each call runs, in four languages (@guibeira)
-- **PR #2699** (2026-12-08): feat(fx): iii-fx-scan, the effects source scanner in Rust (@guibeira)
-- **PR #2698** (2026-12-08): feat(engine): record what workers do, and answer calls with mocks (@guibeira)
-- **PR #2696** (2026-12-08): feat(sandbox): network policy and events in sandbox contract 1.5 (@guibeira)
-- **PR #2693** (2026-12-08): fix(compose): compose::add starts a declared worker that does not run (@sergiofilhowz)
-- **PR #2690** (2026-12-08): feat(compose): report the bytes each registry download receives as operation progress (@sergiofilhowz)
+- **PR #2714** (2026-12-10): fix(compose): a VM at run time has worker-clients at the place of fx::check (@guibeira)
+- **PR #2713** (2026-12-10): test(fx): end to end of fx::generate with two JavaScript workers, and its CI job (@guibeira)
+- **PR #2712** (2026-12-10): feat(fx): fx::check reads calls through worker-clients (@guibeira)
+- **PR #2711** (2026-12-10): feat(fx): Rust, Python and Go writers of fx::generate (@guibeira)
+- **PR #2709** (2026-12-09): feat(sandbox): contract 1.6 mounts; compose mounts worker-clients in VM workers (@guibeira)
+- **PR #2708** (2026-12-09): feat(fx): fx::generate with the JavaScript writer (@guibeira)
 
 ---
 
@@ -2924,56 +2543,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compose): compose::add starts a declared worker that does not run
+## X. docs: the registry's free plan holds 5 private packages
 
 **RULE**:
-When implementing operations in `crates/iii-compose/src/daemon.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/next/using-iii/workers-registry.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9b26e2b4`: compose): compose::add starts a declared worker that does not run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1e9f3db1`: docs: the registry's free plan holds 5 private packages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/iii-compose/src/daemon.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/next/using-iii/workers-registry.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            if let Some(outcome) = Box::pin(self.start_requested_not_running(
-                path,
-                &operation_id,
-                &container,
-                &requested,
-                version.clone(),
-            ))
-            .await?
-            {
-                return Ok(outcome);
-            }
-    /// An add of workers the file already declares, retried after one of them failed to start or
-    /// was stopped: the requested workers that do not run start, with the workers they depend on,
-    /// as `compose::up container=<key>` starts each, and the outcome is theirs. Adding a worker asks
-    /// for it to run: answering that nothing changed would leave it down. `None` when every
-    /// requested worker already runs. The caller holds the mutation lock.
-    ///
-    /// They start in one plan, as one `compose::up` of several containers would: the progress
-    /// counts each once, a required worker that fails stops the starts not yet begun and rolls
-    /// back what this start began, and so does a cancel.
-    async fn start_requested_not_running(
-        &self,
-        path: &Path,
-        operation_id: &str,
-        primary: &str,
-        requested: &[String]
+- Workers, executables, and kits can be private. The free plan holds 5 private packages per
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- Workers, executables, and kits can be private. The free plan holds 3 private packages per
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9b26e2b4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1e9f3db1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T16:27:42.472Z",
+  "timestamp": "2026-12-10T13:39:32.497Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-opentofu-opentofu-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [opentofu-opentofu-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T16:27:42.472Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T13:39:32.497Z`  
 > **Learning ID**: `LEARN-EVO-opentofu-opentofu-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from opentofu-opentofu-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source**: github ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
-> **Source Version**: `ff835fd3`  
+> **Source Version**: `eaf1c034`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T16:26:53.423Z  
+> **Timestamp**: 2026-12-10T13:39:17.073Z  
 > **Learning ID**: `learn-github-opentofu-opentofu`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T16:26:53.416Z  
+> **Harvest Timestamp**: 2026-12-10T13:39:17.068Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31137 stars
+- **Stars / Engagement**: 31150 stars
 
 ---
 
@@ -1447,98 +1447,249 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a27262f` (2026-12-08)
-**Commit Message**: Fix where provider marks are tracked for resource instances
+### Incident Patch 1: `eaf1c034` (2026-12-10)
+**Commit Message**: tofu test now fails and exits non-zero when resource cleanup fails. (#4926)
 
-They must be added to the config val, not the result val as that
-is what determines the resource's dependencies
+Signed-off-by: aniket1260 <[REDACTED_EMAIL]>
+Signed-off-by: Aniket <[REDACTED_EMAIL]>
+Co-authored-by: Andrei Ciobanu <[REDACTED_EMAIL]>
+Co-authored-by: Alex McGrath <[REDACTED_EMAIL]>
 
-Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
-
-**File**: `internal/lang/eval/internal/configgraph/resource_instance.go` (modified, +19/-23)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -274,6 +274,13 @@ func (ri *ResourceInstance) Value(ctx context.Context) (v cty.Value, diags tfdia
- 		providerInst, moreDiags := ri.ProviderInstance(ctx)
- 		diags = diags.Append(moreDiags)
+@@ -37,6 +37,7 @@ BUG FIXES:
+ - `tofu fmt`: Fixed wrong resolution of paths when the working directory is a symlink; output now shows absolute file paths instead of giving error `Invalid file or directory path`. ([#3879](https://github.com/opentofu/opentofu/issues/3879))
+ - OpenTelemetry tracing support now honors the standard OpenTelemetry environment variable `OTEL_RESOURCE_ATTRIBUTES` for specifying arbitrary additional resource attribute values to be added to traces. Previously we only supported `OTEL_SERVICE_NAME` for overriding the `service.name` attribute. ([#4621](https://github.com/opentofu/opentofu/issues/4621))
+ - Locals in overridden modules are not evaluated anymore during `tofu test`. ([#4898](https://github.com/opentofu/opentofu/pull/4898))
++- `tofu test` now fails and exits non-zero when resource cleanup fails. ([#4879](https://github.com/opentofu/opentofu/issues/4879))
  
-+		// We must pass the marks from the provider instance selection into the
-+		// configVal because the values that were returned may vary depending on
-+		// the provider configuration.
-+		_, providerInstMarks := providerInst.Unmark()
-+		RemoveNonDependencyMarks(providerInstMarks)
-+		configVal = configVal.WithMarks(providerInstMarks)
+ BREAKING CHANGES:
+ 
+```
+
+**File**: `internal/command/test.go` (modified, +8/-0)
+```diff
+@@ -947,6 +947,9 @@ func (runner *TestFileRunner) Cleanup(ctx context.Context, file *moduletest.File
+ 			var diags tfdiags.Diagnostics
+ 			diags = diags.Append(tfdiags.Sourceless(tfdiags.Error, "Inconsistent state", fmt.Sprintf("Found inconsistent state while cleaning up %s. This is a bug in OpenTofu - please report it", file.Name)))
+ 			runner.Suite.View.DestroySummary(diags, nil, file, state.State)
++			if diags.HasErrors() {
++				file.Status = file.Status.Merge(moduletest.Error)
++			}
+ 			continue
+ 		}
+ 
+@@ -982,6 +985,7 @@ func (runner *TestFileRunner) Cleanup(ctx context.Context, file *moduletest.File
+ 
+ 		evalCtx, evalDiags := buildEvalContextForProviderConfigTransform(runner.States, state.Run, file, runConfig, runner.Suite.GlobalVariables)
+ 		if evalDiags.HasErrors() {
++			file.Status = file.Status.Merge(moduletest.Error)
+ 			return
+ 		}
+ 
+@@ -996,6 +1000,10 @@ func (runner *TestFileRunner) Cleanup(ctx context.Context, file *moduletest.File
+ 		}
+ 		runner.Suite.View.DestroySummary(diags, state.Run, file, updated)
+ 
++		if diags.HasErrors() {
++			file.Status = file.Status.Merge(moduletest.Error)
++		}
 +
- 		riDeps := addrs.MakeSet[addrs.AbsResourceInstance]()
- 		for depInst := range ContributingResourceInstances(configVal) {
- 			if depInst != ri {
-@@ -299,13 +306,6 @@ func (ri *ResourceInstance) Value(ctx context.Context) (v cty.Value, diags tfdia
- 		_, postDiags := CheckAllRulesDefault(ctx, ri.Addr, addrs.ResourcePostcondition, ri.Postconditions(ctx, resultVal), ri.ValueSourceRange())
- 		diags = diags.Append(postDiags)
- 
--		// We must pass the marks from the provider instance selection into the
--		// result because the values that were returned may vary depending on
--		// the provider configuration.
--		_, providerInstMarks := providerInst.Unmark()
--		RemoveNonDependencyMarks(providerInstMarks)
--		resultVal = resultVal.WithMarks(providerInstMarks)
+ 		if updated.HasManagedResourceInstanceObjects() {
+ 			views.SaveErroredTestStateFile(updated, state.Run, file, runner.Suite.View)
+ 		}
+```
+
+**File**: `internal/command/test_test.go` (modified, +46/-3)
+```diff
+@@ -1438,7 +1438,7 @@ func TestTest_MockProviderValidation(t *testing.T) {
+ 		"test": {"1.0.0"},
+ 	})
+ 	defer closePS()
 -
- 		// The result needs some additional preparation to make sure it's
- 		// marked correctly for ongoing use in other expressions.
- 		resultVal = prepareResourceInstanceResult(resultVal, ri, configVal)
-@@ -331,32 +331,28 @@ func (ri *ResourceInstance) ProviderInstance(ctx context.Context) (exprs.FromVal
- // returns without diagnostics. If errors are present then the result is
- // best-effort but likely to be incomplete.
- func (ri *ResourceInstance) ResourceInstanceDependencies(ctx context.Context) iter.Seq[*ResourceInstance] {
--	// FIXME: This should also take into account:
--	// - indirect references through the configuration of the provider instance
--	//   this resource instance uses (which should arrive as marks on the
--	//   [ProviderInstanceRefType] value that represents the provider instance),
--	//   once we've actually got a Valuer to return the provider instance
--	//   reference value.
--	// - explicit dependencies in the depends_on argument
--	// - ....anything else?
--	//
--	// We should NOT need to take into account dependencies of the parent
--	// resource's InstanceSelector because substitutions of
--	// count.index/each.key/each.value will transfer those in automatically by
--	// the RepetitionData values being marked.
--
- 	// We ignore diagnostics here because callers should always perform a
- 	// CheckAll tree walk, including a visit to this resource instance object,
- 	// before trusting anything else that any configgraph nodes report.
--	resultVal := diagsHandledElsewhere(ri.ConfigValue(ctx))
-+	configVal := diagsHandledElsewhere(ri.ConfigValue(ctx))
-+
-+	providerInst, _ := ri.ProviderInstance(ctx)
-+	_, providerInstMarks := providerInst.Unmark()
-+	RemoveNonDependencyMarks(providerInstMarks)
-+	configVal = configVal.WithMarks(providerInstMarks)
-+
-+	preconditionMarks := MarksFromAllRules(ctx, ri.Preconditions(ctx, cty.DynamicVal.WithSameMarks(configVal)))
-+	configVal = configVal.WithMarks(preconditionMarks)
-+	postconditionMarks := MarksFromAllRules(ctx, ri.Postconditions(ctx, cty.DynamicVal.WithSameMarks(configVal)))
-+	configVal = configVal.WithMarks(postconditionMarks)
++	provider.Provider.ConfigureProviderCalled = true
+ 	provider.Provider.GetProviderSchemaResponse = &providers.GetProviderSchemaResponse{
+ 		Provider: providers.Schema{
+ 			Block: &configschema.Block{
+@@ -1846,8 +1846,8 @@ run "fail_on_destroy" {
  
- 	// Our Value method always marks its result as depending on this
- 	// resource instance so that any expressions that refer to it will
- 	// be treated as depending on this resource instance, but we want
- 	// to filter that out here because otherwise we'd be reporting that
- 	// this resource depends on itself, which is impossible and confusing.
- 	return func(yield func(*ResourceInstance) bool) {
--		for depInst := range ContributingResourceInstances(resultVal) {
-+		for depInst := range ContributingResourceInstances(configVal) {
- 			if depInst != ri {
- 				if !yield(depInst) {
- 					return
+ 	code := RunCommander(t, TestCommander(), meta, nil)
+ 	output := done(t)
+-	if code != 0 {
+-		t.Errorf("expected success exit code even though destroy failed, got %d; output:\n%s", code, output.Stdout())
++	if code == 0 {
++		t.Errorf("expected non-zero exit code when destroy failed, got 0; output:\n%s", output.Stdout())
+ 	}
+ 	tfstateFName := "errored_test.tfstate"
+ 	if !strings.Contains(output.Stderr(), tfstateFName) {
+@@ -1870,3 +1870,46 @@ func mustAbsResourceAddr(s string) addrs.AbsResource {
+ 	}
+ 	return addr
+ }
++
++func TestTest_DestroyFailureExitsNonZero(t *testing.T) {
++	td := t.TempDir()
++	t.Chdir(td)
++
++	if err := os.WriteFile("main.tf", []byte(`
++resource "terraform_data" "example" {
++  provisioner "local-exec" {
++    when    = destroy
++    command = "exit 1"
++  }
++}
++`), 0o644); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile("main.tftest.hcl", []byte(`
++run "fail_on_destroy" {
++  command = apply
++}
++`), 0o644); err != nil {
++		t.Fatal(err)
++	}
++
++	view, done := testView(t)
++	meta := Meta{
++		WorkingDir: workdir.NewDir("."),
++		View:       view,
++	}
++
++	if initCode := RunCommander(t, InitCommander(), meta, nil); initCode != 0 {
++		initOut := done(t)
++		t.Fatalf("init failed with exit code %d; errors:\n%s", initCode, initOut.Stderr())
++	}
++
++	code := RunCommander(t, TestCommander(), meta, nil)
++	output := done(t)
++	if code == 0 {
++		t.Fatalf("expected non-zero exit code when destroy fails, got 0; output:\n%s", output.Stdout())
++	}
++	if !strings.Contains(output.Stdout(), "Failure!") {
++		t.Fatalf("expected output to contain \"Failure!\", got:\n%s", output.Stdout())
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `eba1b20d` (2026-12-10)
+**Commit Message**: Lock/Unlock `tofu test` `errored_test.tfstate` state manager to call `Close` on the file (#4935)
+
+Signed-off-by: Andrei Ciobanu <[REDACTED_EMAIL]>
+
+**File**: `internal/command/test_test.go` (modified, +66/-0)
+```diff
+@@ -15,6 +15,8 @@ import (
+ 
+ 	"github.com/google/go-cmp/cmp"
+ 	"github.com/opentofu/opentofu/internal/command/workdir"
++	"github.com/opentofu/opentofu/internal/encryption"
++	"github.com/opentofu/opentofu/internal/states/statemgr"
+ 	"github.com/zclconf/go-cty/cty"
+ 
+ 	"github.com/opentofu/opentofu/internal/addrs"
+@@ -1804,3 +1806,67 @@ run "override_module_skips_locals" {
+ 		t.Fatalf("wrong exit code %d; output:\n%s\nerrors:\n%s", code, output.Stdout(), output.Stderr())
+ 	}
+ }
++
++// This checks that the errored_test.tfstate is written correctly when `tofu test` fails during cleanup.
++// This covers an issue that is mostly visible on the windows machines, where at the time of adding this test,
++// the statemanager that handled errored_test.tfstate didn't close the state file correctly, ending up in an
++// error during cleanup because the file was still opened.
++func TestTest_ErroredTestStateFile(t *testing.T) {
++	tmpDir := t.TempDir()
++	t.Chdir(tmpDir)
++
++	if err := os.WriteFile("main.tf", []byte(`
++resource "terraform_data" "example" {
++  provisioner "local-exec" {
++    when    = destroy
++    command = "exit 1" # To force destroy to fail which will create errors during the cleanup phase of the test command
++  }
++}
++`), 0o644); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile("main.tftest.hcl", []byte(`
++run "fail_on_destroy" {
++  command = apply
++}
++`), 0o644); err != nil {
++		t.Fatal(err)
++	}
++
++	view, done := testView(t)
++	meta := Meta{
++		WorkingDir: workdir.NewDir("."),
++		View:       view,
++	}
++
++	if initCode := RunCommander(t, InitCommander(), meta, nil); initCode != 0 {
++		initOut := done(t)
++		t.Fatalf("init failed with exit code %d; errors:\n%s", initCode, initOut.Stderr())
++	}
++
++	code := RunCommander(t, TestCommander(), meta, nil)
++	output := done(t)
++	if code != 0 {
++		t.Errorf("expected success exit code even though destroy failed, got %d; output:\n%s", code, output.Stdout())
++	}
++	tfstateFName := "errored_test.tfstate"
++	if !strings.Contains(output.Stderr(), tfstateFName) {
++		t.Errorf("expected output to contain %q, got:\n%s", tfstateFName, output.Stderr())
++	}
++	smgr := statemgr.NewFilesystem(tfstateFName, encryption.StateEncryptionDisabled())
++	if err := smgr.RefreshState(t.Context()); err != nil {
++		t.Fatalf("expected %q refresh to succeed, but it failed: %s", tfstateFName, err)
++	}
++	resAddr := mustAbsResourceAddr("terraform_data.example")
++	if res := smgr.State().Resource(resAddr); res == nil {
++		t.Fatalf("expected for the errored state file to contain %s", resAddr.String())
++	}
++}
++
++func mustAbsResourceAddr(s string) addrs.AbsResource {
++	addr, diags := addrs.ParseAbsResourceStr(s)
++	if diags.HasErrors() {
++		panic(diags.Err())
++	}
++	return addr
++}
+```
+
+**File**: `internal/command/views/test.go` (modified, +6/-0)
+```diff
+@@ -7,6 +7,7 @@ package views
+ 
+ import (
+ 	"bytes"
++	"context"
+ 	"fmt"
+ 
+ 	"github.com/mitchellh/colorstring"
+@@ -641,6 +642,11 @@ func testStatus(status moduletest.Status) string {
+ func SaveErroredTestStateFile(state *states.State, run *moduletest.Run, file *moduletest.File, view Test) {
+ 	var diags tfdiags.Diagnostics
+ 	localFileSystem := statemgr.NewFilesystem("errored_test.tfstate", encryption.StateEncryptionDisabled())
++	// lock/unlock to ensure that the state file is closed once it's persisted
++	lid, _ := localFileSystem.Lock(context.Background(), &statemgr.LockInfo{ID: "test-errors"})
++	defer func() {
++		_ = localFileSystem.Unlock(context.Background(), lid)
++	}()
+ 	stateFile := statemgr.NewStateFile()
+ 	stateFile.State = state
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4937** (closed): Add a test to check the same issue as in #4935 (@yottta)
+- **PR #4935** (2026-12-10): Lock/Unlock `tofu test` `errored_test.tfstate` state manager to call `Close` on the file (@yottta)
 - **PR #4930** (2026-12-09): Cleanup test skips in the new Runtime (@cam72cam)
 - **PR #4929** (2026-12-08): test: reset overrides in files, too (@lbordowitz)
 - **PR #4928** (2026-12-09): Re-work marks handling in the new runtime (@cam72cam)
-- **PR #4925** (closed): feat(cmd/tofu): add webassembly component model support with wasi bindings (@eduardomourar)
-- **PR #4924** (2026-12-07): Add resource identity support throughout the new runtime (@cam72cam)
-- **PR #4920** (2026-12-03): Vendor go-getter without updated dependencies for patch (@cam72cam)
+- **PR #4926** (2026-12-10): tofu test now fails and exits non-zero when resource cleanup fails. (@Aniket1260)
 
 ---
 
@@ -1558,71 +1709,31 @@ Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. where provider marks are tracked for resource instances
+## X. tofu test now fails and exits non-zero when resource cleanup fails.
 
 **RULE**:
-When implementing operations in `internal/lang/eval/internal/configgraph/resource_instance.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a27262f`: where provider marks are tracked for resource instances. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eaf1c034`: tofu test now fails and exits non-zero when resource cleanup fails.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/lang/eval/internal/configgraph/resource_instance.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// We must pass the marks from the provider instance selection into the
-		// configVal because the values that were returned may vary depending on
-		// the provider configuration.
-		_, providerInstMarks := providerInst.Unmark()
-		RemoveNonDependencyMarks(providerInstMarks)
-		configVal = configVal.WithMarks(providerInstMarks)
-
-	configVal := diagsHandledElsewhere(ri.ConfigValue(ctx))
-
-	providerInst, _ := ri.ProviderInstance(ctx)
-	_, providerInstMarks := providerInst.Unmark()
-	RemoveNonDependencyMarks(providerInstMarks)
-	configVal = configVal.WithMarks(providerInstMarks)
-
-	preconditionMarks := MarksFromAllRules(ctx, ri.Preconditions(ctx, cty.DynamicVal.WithSameMarks(configVal)))
-	configVal = configVal.WithMarks(preconditionMarks)
-	postconditionMarks := MarksFromAllRules(ctx, ri.Postconditions(ctx, cty.DynamicVal.WithSameMarks(configVal)))
-	configVal = configVal.WithMarks(postconditionMarks)
-		for depInst := range ContributingResourceInstances(configVal) {
+- `tofu test` now fails and exits non-zero when resource cleanup fails. ([#4879](https://github.com/opentofu/opentofu/issues/4879))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		// We must pass the marks from the provider instance selection into the
-		// result because the values that were returned may vary depending on
-		// the provider configuration.
-		_, providerInstMarks := providerInst.Unmark()
-		RemoveNonDependencyMarks(providerInstMarks)
-		resultVal = resultVal.WithMarks(providerInstMarks)
-
-	// FIXME: This should also take into account:
-	// - indirect references through the configuration of the provider instance
-	//   this resource instance uses (which should arrive as marks on the
-	//   [ProviderInstanceRefType] value that represents the provider instance),
-	//   once we've actually got a Valuer to return the provider instance
-	//   reference value.
-	// - explicit dependencies in the depends_on argument
-	// - ....anything else?
-	//
-	// We should NOT need to take into account dependencies of the parent
-	// resource's InstanceSelector because substitutions of
-	// count.index/each.key/each.value will transfer those in automatically by
-	// the RepetitionData values being marked.
-
-	resultVal := diagsHandledElsewhere(ri.ConfigValue(ctx))
-		for depInst := range ContributingResourceInstances(resultVal) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a27262f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eaf1c034` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

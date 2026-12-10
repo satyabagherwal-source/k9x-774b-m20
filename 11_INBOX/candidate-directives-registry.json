@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T13:28:34.669Z",
+  "last_updated": "2026-12-10T13:39:32.661Z",
   "directives": [
     {
       "id": "CD-001",
@@ -131966,6 +131966,70 @@
       "source_repo": "linkerd-linkerd2",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-048C84-build-deps-bump-terser-from-5-14-2-to-5-.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-SFLA",
+      "directive_title": "the registry's free plan holds 5 private packages",
+      "source_repo": "iii-hq/iii",
+      "source_commit": "1e9f3db1",
+      "staged_file": "11_INBOX/candidate-directives/CD-SFLA-the-registry-s-free-plan-holds-5-private-packages.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SWJ9",
+      "directive_title": "tofu test now fails and exits non-zero when resource cleanup fails.",
+      "source_repo": "opentofu-opentofu-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SWJ9-tofu-test-now-fails-and-exits-non-zero-when-resource-cleanup-fails.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-SP5R",
+      "directive_title": "add shared Buffer Pool build inputs, budget-bounded merge filter/ordinal",
+      "source_repo": "alibaba/zvec",
+      "source_commit": "e3e5140d",
+      "staged_file": "11_INBOX/candidate-directives/CD-SP5R-add-shared-buffer-pool-build-inputs-budget-bounded-merge-filter-ordinal.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-SR86",
+      "directive_title": "bump polars to 082aa0a",
+      "source_repo": "dathere/qsv",
+      "source_commit": "89b357bb",
+      "staged_file": "11_INBOX/candidate-directives/CD-SR86-bump-polars-to-082aa0a.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SUHW",
+      "directive_title": "docs: the registry's free plan holds 5 private packages",
+      "source_repo": "iii-hq-iii-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SUHW-docs-the-registry-s-free-plan-holds-5-private-packages.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-EE8D14",
+      "directive_title": "tofu test now fails and exits non-zero when resource cleanup fails.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "opentofu-opentofu",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EE8D14-tofu-test-now-fails-and-exits-non-zero-w.md",
       "staged_date": "2026-12-10"
     }
   ]

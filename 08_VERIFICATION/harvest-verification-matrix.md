@@ -17870,3 +17870,8 @@
 | `CYCLE-20261210-ECCM` | `2026-12-10T13:28:13.318Z` | `repowise-dev/repowise` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13359` | Yes (`a75b4edf...`) |
 | `CYCLE-20261210-EDT1` | `2026-12-10T13:28:15.205Z` | `google/cellgemma-e4b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md` | Yes (`0c1a6bf3...`) |
 | `CYCLE-20261210-ELRM` | `2026-12-10T13:28:25.522Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13360` | Yes (`310ec1bc...`) |
+| `CYCLE-20261210-SDA7` | `2026-12-10T13:39:07.711Z` | `baidu/Unlimited-OCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md` | Yes (`f455ab7c...`) |
+| `CYCLE-20261210-SFC2` | `2026-12-10T13:39:10.370Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13361` | Yes (`77d229fa...`) |
+| `CYCLE-20261210-SLPJ` | `2026-12-10T13:39:18.631Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13362` | Yes (`3ca18641...`) |
+| `CYCLE-20261210-SOWS` | `2026-12-10T13:39:22.780Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13363` | Yes (`f4553a1a...`) |
+| `CYCLE-20261210-SQZ2` | `2026-12-10T13:39:25.454Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13364` | Yes (`50c252d4...`) |

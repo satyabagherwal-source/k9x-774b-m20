@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-6VPS",
-    "timestamp": "2026-12-09T02:22:53.968Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "0921969807707e45f50fd117dec5264b0367402f7e59b21b832ca1792f8a8aa5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-KRTE",
-    "timestamp": "2026-12-09T02:33:42.098Z",
-    "repository": "Edge0/Edge0-145B-NVFP4",
-    "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
-    "contentHash": "af2fb41c21961064e52f994b86e975a6921970378f81f2c6d60a9bb2201cfcb1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-KUL2",
-    "timestamp": "2026-12-09T02:33:45.686Z",
-    "repository": "vercel-labs/agent-desktop",
-    "learningId": "learn-github-vercel-labs-agent-desktop",
-    "contentHash": "097e9e14468048fb47ef9d2b76be88fa27f8f027c4797a5c391d3807be8e5880",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-YRIL",
-    "timestamp": "2026-12-09T02:44:34.893Z",
-    "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
-    "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-    "contentHash": "54d720f3671ae4742754b39d23d85f271517731b953e947d0a3942feff0268aa",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-YY3O",
-    "timestamp": "2026-12-09T02:44:43.428Z",
-    "repository": "software-mansion/react-native-screens",
-    "learningId": "learn-github-software-mansion-react-native-screens",
-    "contentHash": "522fd1a791418dbf10c20eb8a98f025d76126459795748b56bc0b16cf860b195",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-Z4TS",
     "timestamp": "2026-12-09T02:44:52.144Z",
     "repository": "yugabyte/yugabyte-db",
@@ -7490,6 +7415,81 @@
     "repository": "linkerd/linkerd2",
     "learningId": "learn-github-linkerd-linkerd2",
     "contentHash": "310ec1bc7dbe132ca37bb76d82c3dcf1665217496d53334aa23c7a863b088cfc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-SDA7",
+    "timestamp": "2026-12-10T13:39:07.711Z",
+    "repository": "baidu/Unlimited-OCR",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr",
+    "contentHash": "f455ab7c9e0b38ae5a82995b9d0b13bbedc129833f1b9669919a68fa03829532",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-SFC2",
+    "timestamp": "2026-12-10T13:39:10.370Z",
+    "repository": "iii-hq/iii",
+    "learningId": "learn-github-iii-hq-iii",
+    "contentHash": "77d229fa57f3f1a5670a42b60d9fa2715c4cbc91c7bae1c83e97778a598c893f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-SLPJ",
+    "timestamp": "2026-12-10T13:39:18.631Z",
+    "repository": "opentofu/opentofu",
+    "learningId": "learn-github-opentofu-opentofu",
+    "contentHash": "3ca18641c7a71621773931e561c016ee6b5de32c22a7c1764138f0d304735181",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-SOWS",
+    "timestamp": "2026-12-10T13:39:22.780Z",
+    "repository": "alibaba/zvec",
+    "learningId": "learn-github-alibaba-zvec",
+    "contentHash": "f4553a1a2a5b37eb4038e4a4c988baf1a431ea91361e7ec61460926fbbdf7eac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-SQZ2",
+    "timestamp": "2026-12-10T13:39:25.454Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "50c252d4cb1419d5ff4a38a5ba8ac51bfe30b24896da1ec87c9ed579ec1b6c16",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

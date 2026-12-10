@@ -17903,3 +17903,8 @@ Every entry in this ledger must capture:
 | `learn-github-repowise-dev-repowise` | `https://github.com/repowise-dev/repowise` | `fd555e47` | Multi-dimensional audit evidence | 2026-12-10T13:28:13.323Z |
 | `learn-huggingface-google-cellgemma-e4b` | `https://huggingface.co/google/cellgemma-e4b` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-10T13:28:15.210Z |
 | `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `07f8aa09` | Multi-dimensional audit evidence | 2026-12-10T13:28:25.527Z |
+| `learn-huggingface-baidu-unlimited-ocr` | `https://huggingface.co/baidu/Unlimited-OCR` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-10T13:39:07.716Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `1e9f3db1` | Multi-dimensional audit evidence | 2026-12-10T13:39:10.376Z |
+| `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `eaf1c034` | Multi-dimensional audit evidence | 2026-12-10T13:39:18.637Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `e3e5140d` | Multi-dimensional audit evidence | 2026-12-10T13:39:22.785Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `89b357bb` | Multi-dimensional audit evidence | 2026-12-10T13:39:25.460Z |

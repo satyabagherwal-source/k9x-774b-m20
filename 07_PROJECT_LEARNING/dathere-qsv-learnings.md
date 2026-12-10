@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `cc1b56b2`  
+> **Source Version**: `89b357bb`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T12:08:50.044Z  
+> **Timestamp**: 2026-12-10T13:39:23.847Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T12:08:50.039Z  
+> **Harvest Timestamp**: 2026-12-10T13:39:23.841Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2279,134 +2279,271 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc1b56b2` (2026-12-10)
-**Commit Message**: build(deps): bump dtolnay/rust-toolchain (#5184)
+### Incident Patch 1: `89b357bb` (2026-12-10)
+**Commit Message**: deps: bump polars to 082aa0a (#5185)
 
-Bumps [dtolnay/rust-toolchain](https://github.com/dtolnay/rust-toolchain) from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31.
-- [Release notes](https://github.com/dtolnay/rust-toolchain/releases)
-- [Commits](https://github.com/dtolnay/rust-toolchain/compare/683b588c487a69d01f6c6ddf40f036ff682cc2c8...d915a31d3cb64096b97269d1c7dd6373c82e7d31)
+* deps: bump polars to 082aa0a
 
----
-updated-dependencies:
-- dependency-name: dtolnay/rust-toolchain
-  dependency-version: d915a31d3cb64096b97269d1c7dd6373c82e7d31
-  dependency-type: direct:production
-...
+38 commits past bb50785, mostly fixes. pola-rs/polars#31257 made struct
+dtypes hold a Schema and removed Schema::insert: qsv now calls
+with_column (same insert-or-update semantics), and polars-readstat-rs
+moves to our fork's 83c4ea4, which adapts to the new struct dtype.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+APPROX_COUNT_DISTINCT estimates can shift slightly (HyperLogLog constant
+fix, pola-rs/polars#31480). Duplicate column names behave as before.
 
-**File**: `.github/workflows/avx512-bench.yml` (modified, +1/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs: cite #5185 in CHANGELOG
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -64,7 +64,7 @@ jobs:
-           fi
+@@ -39,7 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
+ - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
+ - **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ring`, which has no post-quantum support. `ring` still appears in `Cargo.lock` because the lockfile also lists dependencies that only optional features would build: `rustls-webpki` (built here with `aws-lc-rs` only) and `quinn-proto` (reqwest's HTTP/3 support, which qsv doesn't enable). See the Rust Foundation's [Rust, Post-Quantum Cryptography, and You](https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/).
+-- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)).
++- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/polars#31257](https://github.com/pola-rs/polars/pull/31257)) ([#5185](https://github.com/dathere/qsv/pull/5185)).
  
-       # Third-party actions pinned to full commit SHAs (Codacy security rule).
--      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-06-01
-+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-06-01
-         with:
-           toolchain: stable
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+ ### Fixed
+ 
 ```
 
-**File**: `.github/workflows/bench-qsv-metadata-thp.yml` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +28/-28)
 ```diff
-@@ -78,7 +78,7 @@ jobs:
-           hyperfine --version
- 
-       - name: Install Rust toolchain
--        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
-+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
-         with:
-           toolchain: stable
-           targets: x86_64-unknown-linux-gnu
+@@ -6004,7 +6004,7 @@ dependencies = [
+ [[package]]
+ name = "polars"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
++source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
+ dependencies = [
+  "getrandom 0.2.17",
+  "getrandom 0.4.4",
+@@ -6029,7 +6029,7 @@ dependencies = [
+ [[package]]
+ name = "polars-arrow"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
++source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
+ dependencies = [
+  "avro-schema",
+  "bitflags 2.13.2",
+@@ -6072,7 +6072,7 @@ dependencies = [
+ [[package]]
+ name = "polars-async"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
++source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
+ dependencies = [
+  "atomic-waker",
+  "crossbeam-channel",
+@@ -6091,7 +6091,7 @@ dependencies = [
+ [[package]]
+ name = "polars-buffer"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
++source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
+ dependencies = [
+  "bytemuck",
+  "either",
+@@ -6103,7 +6103,7 @@ dependencies = [
+ [[package]]
+ name = "polars-compute"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
++source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
+ dependencies = [
+  "atoi_simd",
+  "bytemuck",
+@@ -6129,7 +6129,7 @@ dependencies = [
+ [[package]]
+ name = "polars-config"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
++source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
+ dependencies = [
+  "polars-error",
+  "serde",
+@@ -6139,7 +6139,7 @@ dependencies = [
+ [[package]]
+ name = "polars-core"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
++source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
+ dependencies = [
+  "atoi_simd",
+  "bitflags 2.13.2",
+@@ -6180,7 +6180,7 @@ dependencies = [
+ [[package]]
+ name = "polars-defs"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
++source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
+ dependencies = [
+  "chrono",
+  "chrono-tz",
+@@ -6195,7 +6195,7 @@ dependencies = [
+ [[package]]
+ name = "polars-descriptions"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
++source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
+ dependencies = [
+  "serde",
+  "strum_macros 0.28.0",
+@@ -6204,7 +6204,7 @@ dependencies = [
+ [[package]]
+ name = "polars-dtype"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
++source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
+ dependencies = [
+  "boxcar",
+  "hashbrown 0.17.1",
+@@ -6218,7 +6218,7 @@ dependencies = [
+ [[package]]
+ name = "polars-error"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
++source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
+ dependencies = [
+  "avro-schema",
+  "parking_lot 0.12.5",
+@@ -6231,7 +6231,7 @@ dependencies = [
+ [[package]]
+ name = "polars-expr"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
++source = "git+https://github.com/pola-rs/polars?rev=082aa0ad604f5fe1b978b0ba4999634335c6772e#082aa0ad604f5fe1b978b0ba4999634335c6772e"
+ dependencies = 
 ```
 
-**File**: `.github/workflows/bench-qsv-stats-alloc.yml` (modified, +1/-1)
+**File**: `Cargo.toml` (modified, +9/-8)
 ```diff
-@@ -66,7 +66,7 @@ jobs:
-           hyperfine --version
+@@ -550,14 +550,15 @@ serial_test = { version = "4.0", features = ["file_locks"] }
+ [patch.crates-io]
+ # polars-readstat-rs depends on these directly; redirect them onto the same git polars
+ # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
+-polars-core  = { git = "https://github.com/pola-rs/polars", rev = "bb50785ef016b8eddbf5c637c9ee31761558aab8" }
+-polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "bb50785ef016b8eddbf5c637c9ee31761558aab8" }
++polars-core  = { git = "https://github.com/pola-rs/polars", rev = "082aa0ad604f5fe1b978b0ba4999634335c6772e" }
++polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "082aa0ad604f5fe1b978b0ba4999634335c6772e" }
+ # polars-readstat-rs 0.27.1 calls DataFrame/Series::slice(offset, len), which polars main
+-# replaced with slice(impl Into<Slice>) (pola-rs/polars#30887). Our fork (upstream 0.27.1 plus
+-# one commit) passes the pair as a tuple; upstream can't take it while it builds on crates.io
+-# polars 0.55.1. Drop once a polars-readstat-rs release builds against the pinned polars rev.
++# replaced with slice(impl Into<Slice>) (pola-rs/polars#30887), and polars main's struct dtype
++# now holds a Schema (pola-rs/polars#31257). Our fork (upstream 0.27.1 plus two commits) adapts
++# to both; upstream can't take them while it builds on crates.io polars 0.55.1. Drop once a
++# polars-readstat-rs release builds against the pinned polars rev.
+ # 0.27.1 has upstream's exact .por number fix, so #5094 no longer needs the fork.
+-polars-readstat-rs = { git = "https://github.com/dathere/polars_readstat", rev = "43b9b7b9d8def3d4883af76409ac885be5873639" }
++polars-readstat-rs = { git = "https://github.com/dathere/polars_readstat", rev = "83c4ea4e67a72a541db734c2b172646157157f8f" }
+ # Polars (since py-2.0.0) calls HashTable::prefetch_{get,insert}, which exist only in its
+ # hashbrown fork (https://github.com/rust-lang/hashbrown/pull/727). Polars' own workspace
+ # [patch] doesn't propagate to dependents, so mirror it here; keep the rev in sync with the
+@@ -627,9 +628,9 @@ compact_bytes = { git = "https://github.com/jqnatividad/compact_bytes", branch =
+ #      and the commit hash 52ea381)
+ # ================================
+ # Keep the next line bare: build.rs reads everything after `=` into --version.
+-# QSV_POLARS_REV=py-2.2.0:bb50785
++# QSV_POLARS_REV=py-2.2.0:082aa0a
+ # polars = { git = "https://github.com/pola-rs/polars", tag = "py-2.2.0", optional = true }
+-polars = { git = "https://github.com/pola-rs/polars", rev = "bb50785ef016b8eddbf5c637c9ee31761558aab8", optional = true }
++polars = { git = "https://github.com/pola-rs/polars", rev = "082aa0ad604f5fe1b978b0ba4999634335c6772e", optional = true }
  
-       - name: Install Rust toolchain
--        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
-+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
-         with:
-           toolchain: stable
-           targets: x86_64-unknown-linux-gnu
+ # Apache DataSketches (t-digest, HLL, Frequent Items) — upstream C++ does not
+ # support big-endian targets, so we exclude the crate on big-endian builds.
 ```
 
-**File**: `.github/workflows/macOS-arm64-selfhosted-publish-nightly.yml` (modified, +1/-1)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -49,7 +49,7 @@ jobs:
- 
-     steps:
-     - name: Installing Rust toolchain
--      uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
-+      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
-       with:
-         toolchain: ${{ matrix.rust }}
-         components: rust-src
+@@ -116,7 +116,7 @@
+ 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
+ 🗄️: [Extended input support](#extended-input-support).  
+ 🗃️: [Limited Extended input support](#limited-extended-input-support).  
+-🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:bb50785](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:bb50785-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
++🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:082aa0a](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:082aa0a-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
+ 🤖: command uses Natural Language Processing or Generative AI.  
+ 🏎️: multithreaded and/or faster when an index (📇) is available.  
+ 🚀: multithreaded even without an index.  
 ```
 
-**File**: `.github/workflows/macOS-arm64-selfhosted-publish-qsvpy.yml` (modified, +1/-1)
+**File**: `docs/help/TableOfContents.md` (modified, +1/-1)
 ```diff
-@@ -51,7 +51,7 @@ jobs:
- 
-     steps:
-     - name: Installing Rust toolchain
--      uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
-+      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
-       with:
-         toolchain: ${{ matrix.rust }}
-         target: ${{ matrix.job.target }}
+@@ -97,7 +97,7 @@
+ 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
+ 🗄️: [Extended input support](../../README.md#extended-input-support).  
+ 🗃️: [Limited Extended input support](../../README.md#limited-extended-input-support).  
+-🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:bb50785](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:bb50785-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
++🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:082aa0a](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:082aa0a-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
+ 🤖: command uses Natural Language Processing or Generative AI.  
+ 🏎️: multithreaded and/or faster when an index (📇) is available.  
+ 🚀: multithreaded even without an index.  
 ```
 
-**File**: `.github/workflows/macOS-arm64-selfhosted-publish.yml` (modified, +1/-1)
+**File**: `src/cmd/joinp.rs` (modified, +2/-2)
 ```diff
-@@ -56,7 +56,7 @@ jobs:
+@@ -1084,7 +1084,7 @@ impl Args {
  
-     steps:
-     - name: Installing Rust toolchain
--      uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
-+      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
-       with:
-         toolchain: ${{ matrix.rust }}
-         target: ${{ matrix.job.target }}
+             let mut schema = Schema::with_capacity(csv_stats.len());
+             for (idx, stat) in csv_stats.iter().enumerate() {
+-                schema.insert(
++                schema.with_column(
+                     PlSmallStr::from_str(
+                         simdutf8::basic::from_utf8(csv_fields.get(idx).unwrap()).unwrap(),
+                     ),
+@@ -1232,7 +1232,7 @@ impl Args {
+ 
+                     let mut schema = Schema::with_capacity(csv_fields.len());
+                     for field in &csv_fields {
+-                        schema.insert(
++                        schema.with_column(
+                             PlSmallStr::from_str(simdutf8::basic::from_utf8(field).unwrap()),
+                             polars::datatypes::DataType::String,
+                         );
 ```
 
-**File**: `.github/workflows/publish-aarch64-pc-windows-msvc.yml` (modified, +1/-1)
+**File**: `src/cmd/readstat.rs` (modified, +1/-1)
 ```diff
-@@ -66,7 +66,7 @@ jobs:
- 
-     steps:
-     - name: Installing Rust toolchain
--      uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
-+      uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
-       with:
-         toolchain: ${{ matrix.rust }}
-         target: ${{ matrix.job.target }}
+@@ -1942,7 +1942,7 @@ fn write_data<W: Write>(
+             let mut projected = Schema::with_capacity(order.len());
+             for name in &order {
+                 if let Some(dtype) = schema.get(name) {
+-                    projected.insert(name.clone(), dtype.clone());
++                    projected.with_column(name.clone(), dtype.clone());
+                 }
+             }
+             schema = std::sync::Arc::new(projected);
 ```
 
-**File**: `.github/workflows/publish-deb-package.yml` (modified, +1/-1)
+**File**: `src/cmd/timebucketp.rs` (modified, +1/-1)
 ```diff
-@@ -72,7 +72,7 @@ jobs:
-           echo "Resolved version: ${VERSION}"
- 
-       - name: Install Rust toolchain (stable, x86_64-unknown-linux-gnu)
--        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
-+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-10-29
-         with:
-           toolchain: stable
-           target: x86_64-unknown-linux-gnu
+@@ -896,7 +896,7 @@ fn bucket(args: &Args, try_mixed: bool) -> CliResult<()> {
+         // needs digit-only dates (e.g. %Y%m%d) kept as text instead of read as integers.
+         if args.flag_date_format.is_some() {
+             let mut overwrite = Schema::default();
+-            overwrite.insert(index.as_str().into(), DataType::String);
++            overwrite.with_column(index.as_str().into(), DataType::String);
+             csv_reader = csv_reader.with_dtype_overwrite(Some(Arc::new(overwrite)));
+         }
+         csv_reader = csv_reader.with_infer_schema_length(if args.flag_infer_len == 0 {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5185** (2026-12-10): deps: bump polars to 082aa0a (@jqnatividad)
 - **PR #5184** (2026-12-10): build(deps): bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31 (@dependabot[bot])
 - **PR #5183** (2026-12-09): refactor: drop redundant clones and collects in timebucketp and profile (@jqnatividad)
 - **PR #5182** (2026-12-09): build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296 (@dependabot[bot])
 - **PR #5181** (2026-12-09): refactor: pass viz trace axis refs as &str, make writestat Temporal Copy (@jqnatividad)
 - **PR #5180** (2026-12-08): ci: ship synthesize and profile in the Windows prebuilts, and test them on Windows CI (@jqnatividad)
-- **PR #5179** (2026-12-08): build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (@dependabot[bot])
 
 ---
 
@@ -2426,28 +2563,28 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump dtolnay/rust-toolchain
+## X. deps: bump polars to 082aa0a
 
 **RULE**:
-When implementing operations in `.github/workflows/avx512-bench.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cc1b56b2`: build(deps): bump dtolnay/rust-toolchain. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `89b357bb`: deps: bump polars to 082aa0a. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/avx512-bench.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master @ 2026-06-01
+- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/polars#31257](https://github.com/pola-rs/polars/pull/31257)) ([#5185](https://github.com/dathere/qsv/pull/5185)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-06-01
+- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc1b56b2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `89b357bb` are properly handled with clean fallback behavior.

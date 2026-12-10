@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T13:28:25.535Z",
+  "last_updated": "2026-12-10T13:39:25.469Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1325,14 +1325,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-ocr",
-      "content_hash": "d2fbfd24975d397c55ce84d5bee5b472aae70e3bc64c998639b9bb77ed900411",
-      "verified_at": "2026-12-05T21:07:03.943Z",
+      "content_hash": "f455ab7c9e0b38ae5a82995b9d0b13bbedc129833f1b9669919a68fa03829532",
+      "verified_at": "2026-12-10T13:39:07.725Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T21:07:03.943Z"
+      "last_updated": "2026-12-10T13:39:07.725Z"
     },
     "Aleph-Alpha/Kolibri-1": {
       "repository": "Aleph-Alpha/Kolibri-1",
@@ -3396,14 +3396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iii-hq-iii",
-      "content_hash": "c18c2cad914e552c86dfc5b402b157cc65f7081a46d2ba21afbf1f951f5c5eef",
-      "verified_at": "2026-12-09T05:29:37.149Z",
+      "content_hash": "77d229fa57f3f1a5670a42b60d9fa2715c4cbc91c7bae1c83e97778a598c893f",
+      "verified_at": "2026-12-10T13:39:10.385Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T05:29:37.149Z"
+      "last_updated": "2026-12-10T13:39:10.385Z"
     },
     "crawlseo/crawlseo": {
       "repository": "crawlseo/crawlseo",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "2f8dff84049125dfda64f522a6f87392cb49862b10a4ac293f35700907ae23ec",
-      "verified_at": "2026-12-10T12:08:51.522Z",
+      "content_hash": "50c252d4cb1419d5ff4a38a5ba8ac51bfe30b24896da1ec87c9ed579ec1b6c16",
+      "verified_at": "2026-12-10T13:39:25.468Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T12:08:51.522Z"
+      "last_updated": "2026-12-10T13:39:25.468Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -9636,14 +9636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-opentofu-opentofu",
-      "content_hash": "bf8975a579a3a0b318e06cbceec75f3c1602db189ab50e6fabf9bd83ec746307",
-      "verified_at": "2026-12-09T16:26:55.318Z",
+      "content_hash": "3ca18641c7a71621773931e561c016ee6b5de32c22a7c1764138f0d304735181",
+      "verified_at": "2026-12-10T13:39:18.645Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T16:26:55.318Z"
+      "last_updated": "2026-12-10T13:39:18.645Z"
     },
     "surrealdb/surrealdb": {
       "repository": "surrealdb/surrealdb",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "1603dd9108894a246d1b9f1fd73d6aae1b2d9a709e002872acdc988476d9a2ca",
-      "verified_at": "2026-12-09T14:09:50.267Z",
+      "content_hash": "f4553a1a2a5b37eb4038e4a4c988baf1a431ea91361e7ec61460926fbbdf7eac",
+      "verified_at": "2026-12-10T13:39:22.794Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T14:09:50.267Z"
+      "last_updated": "2026-12-10T13:39:22.795Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",

@@ -1005,8 +1005,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-OCR",
     "sourceVersion": "hf-baidu-unlimited-ocr",
     "license": "Open-Source",
-    "contentHash": "d2fbfd24975d397c55ce84d5bee5b472aae70e3bc64c998639b9bb77ed900411",
-    "lastHarvestedAt": "2026-12-05T21:07:03.931Z",
+    "contentHash": "f455ab7c9e0b38ae5a82995b9d0b13bbedc129833f1b9669919a68fa03829532",
+    "lastHarvestedAt": "2026-12-10T13:39:07.716Z",
     "learningId": "learn-huggingface-baidu-unlimited-ocr"
   },
   "hf-aleph-alpha-kolibri-1": {
@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "9b26e2b4",
+    "sourceVersion": "1e9f3db1",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "c18c2cad914e552c86dfc5b402b157cc65f7081a46d2ba21afbf1f951f5c5eef",
-    "lastHarvestedAt": "2026-12-09T05:29:37.140Z",
+    "contentHash": "77d229fa57f3f1a5670a42b60d9fa2715c4cbc91c7bae1c83e97778a598c893f",
+    "lastHarvestedAt": "2026-12-10T13:39:10.376Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "cc1b56b2",
+    "sourceVersion": "89b357bb",
     "license": "NOASSERTION",
-    "contentHash": "2f8dff84049125dfda64f522a6f87392cb49862b10a4ac293f35700907ae23ec",
-    "lastHarvestedAt": "2026-12-10T12:08:51.513Z",
+    "contentHash": "50c252d4cb1419d5ff4a38a5ba8ac51bfe30b24896da1ec87c9ed579ec1b6c16",
+    "lastHarvestedAt": "2026-12-10T13:39:25.460Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "ff835fd3",
+    "sourceVersion": "eaf1c034",
     "license": "MPL-2.0",
-    "contentHash": "bf8975a579a3a0b318e06cbceec75f3c1602db189ab50e6fabf9bd83ec746307",
-    "lastHarvestedAt": "2026-12-09T16:26:55.306Z",
+    "contentHash": "3ca18641c7a71621773931e561c016ee6b5de32c22a7c1764138f0d304735181",
+    "lastHarvestedAt": "2026-12-10T13:39:18.637Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "037340f7",
+    "sourceVersion": "e3e5140d",
     "license": "Apache-2.0",
-    "contentHash": "1603dd9108894a246d1b9f1fd73d6aae1b2d9a709e002872acdc988476d9a2ca",
-    "lastHarvestedAt": "2026-12-09T14:09:50.257Z",
+    "contentHash": "f4553a1a2a5b37eb4038e4a4c988baf1a431ea91361e7ec61460926fbbdf7eac",
+    "lastHarvestedAt": "2026-12-10T13:39:22.785Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {

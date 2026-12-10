@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T13:28:34.938Z",
+  "last_updated": "2026-12-10T13:39:32.958Z",
   "total_records": 3780,
   "domains": {
     "A": {
@@ -12091,8 +12091,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "ae0bb9abf5d59cb2f30bab6437f34e474f09073aedc1f8a9282036e06fe3c47d",
-      "created_at": "2026-12-09T16:26:56.158Z"
+      "content_hash": "e3e73a4b14ce5b1d429c7efe710f94cba3511fa575f624480731d04c29d63e79",
+      "created_at": "2026-12-10T13:39:19.270Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -13837,8 +13837,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "257c8269bdf7ea8f904a5a78b1bddbbb8b91f986a4df5db9a9daffd0b2e390cd",
-      "created_at": "2026-12-10T12:08:52.105Z"
+      "content_hash": "871a149bc947d1c602a749b6afc20825b655cb4f221dc72455e90065940f4694",
+      "created_at": "2026-12-10T13:39:26.062Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15401,8 +15401,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-research-knowledge-intelligence-baidu-unlimited-ocr-core-.md",
       "repository": "baidu/Unlimited-OCR",
-      "content_hash": "50d1526f2e4073811cd6f65d1c70fe7fb0a325d9d6713ea3b47b9f081b226d7d",
-      "created_at": "2026-12-05T21:07:04.320Z"
+      "content_hash": "6f809dcba8655e6e255f44b687c3abf7b4a1e994df75ab3f361dedfc8b3b03a7",
+      "created_at": "2026-12-10T13:39:08.043Z"
     },
     "DOM-D-2A203D84": {
       "record_id": "DOM-D-2A203D84",
@@ -15452,8 +15452,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-learnings-research-knowledge-intelligence-hf-baidu-unlimi.md",
       "repository": "hf-baidu-unlimited-ocr-learnings",
-      "content_hash": "baa28c66897be13986cf16e297b215aaf3049242ffcc4c1e4ef2ab444e52b0e2",
-      "created_at": "2026-12-05T21:07:18.399Z"
+      "content_hash": "921c2a3761670906f9597c5e7e0ab5f3ee9a5724019749ace39a638b92438f54",
+      "created_at": "2026-12-10T13:39:31.429Z"
     },
     "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants",
@@ -19554,8 +19554,8 @@
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "repository": "iii-hq/iii",
-      "content_hash": "8dcc09bd9ce6cbf40b63ef6b28d88df7b4d890af149594f9ebf668a92703333c",
-      "created_at": "2026-12-09T05:29:37.709Z"
+      "content_hash": "68b3b773df139339a9ba25a65a12013ddd8c8fa110b75f6b088e1749532960fc",
+      "created_at": "2026-12-10T13:39:10.991Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants",
@@ -19563,8 +19563,8 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-learnings-architecture-intelligence-iii-hq-iii-learnings-core-invaria.md",
       "repository": "iii-hq-iii-learnings",
-      "content_hash": "873a2a54f998e640b152c38067257694dbcde13579533785f626f73d2750cd8d",
-      "created_at": "2026-12-09T05:29:55.015Z"
+      "content_hash": "0e8582eec3ca12213a904a2292318c2313a439d51a6de2004a39a2e6145ae354",
+      "created_at": "2026-12-10T13:39:30.331Z"
     },
     "DOM-D-73A9B4FE": {
       "record_id": "DOM-D-73A9B4FE",
@@ -26155,8 +26155,8 @@
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "2f54576af5e3096f8daf20ae8aad33ac29e33a34d23d93213cfcd000d66aa173",
-      "created_at": "2026-12-09T14:09:50.793Z"
+      "content_hash": "cf43fa54e8b1624ddf8215f7516d24ec35c0f6bebeda981ed122ca63dc2327cf",
+      "created_at": "2026-12-10T13:39:23.389Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -29697,8 +29697,8 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-learnings-architecture-intelligence-opentofu-opentofu-learning.md",
       "repository": "opentofu-opentofu-learnings",
-      "content_hash": "aff1782f88e39e65631d8ea2f547e966b2504435dcd272cce30beb2e8d90cac9",
-      "created_at": "2026-12-09T16:27:43.046Z"
+      "content_hash": "9c18990dc50cd67c087c547a012e35d73d187441eb0db329e33eb2110d3328fa",
+      "created_at": "2026-12-10T13:39:32.958Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core",
