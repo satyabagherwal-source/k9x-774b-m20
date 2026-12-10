@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T01:24:58.875Z",
+  "last_updated": "2026-12-10T01:37:22.939Z",
   "total_records": 3750,
   "domains": {
     "A": {
@@ -9565,8 +9565,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "9da9b849ddff4895a9d2aeaad25c62047d8cd3058c3f495a1b2838b11d2c72de",
-      "created_at": "2026-12-09T23:04:05.278Z"
+      "content_hash": "fbac69fbf50c68d98801c072f1149d7dfa470799d5296b6064d2146cbddde558",
+      "created_at": "2026-12-10T01:37:22.939Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9724,8 +9724,8 @@
       "title": "Research & Knowledge Intelligence: apple/LensVLM-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-lensvlm-9b-research-knowledge-intelligence-apple-lensvlm-9b-core-invari.md",
       "repository": "apple/LensVLM-9B",
-      "content_hash": "ac77e135ee6bcf2dcf6ddcbfd06d5c70a20b6f032547976f3fd449cb369134ac",
-      "created_at": "2026-12-01T14:24:34.234Z"
+      "content_hash": "48a387edb5ffc2935d99f1ea8ab60a15a8fd0a207a514488949cd649dd5aec23",
+      "created_at": "2026-12-10T01:37:08.259Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-core-invariants",
@@ -9802,8 +9802,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-lensvlm-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-lensvlm-9b-learnings-research-knowledge-intelligence-hf-apple-lensvlm-9.md",
       "repository": "hf-apple-lensvlm-9b-learnings",
-      "content_hash": "600e263cf48ff72e748344b35b2bdc54ca4415b918a4cc838ab22e56f31efd13",
-      "created_at": "2026-12-01T14:24:51.900Z"
+      "content_hash": "05bd4fb8d2dc20f003b42858a6c9b5c77e83d716f6474817071ccbea91eac37d",
+      "created_at": "2026-12-10T01:37:19.738Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants",
@@ -10483,8 +10483,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c1a71a868328da12bf3f893336f0a1774c246d21b3af32d8345c7fccd88f99ec",
-      "created_at": "2026-12-10T01:03:54.965Z"
+      "content_hash": "a0c9a22560d6946082c5ed31680efbaeae244a75b01d5d8a43da05a14df897f7",
+      "created_at": "2026-12-10T01:37:21.348Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",

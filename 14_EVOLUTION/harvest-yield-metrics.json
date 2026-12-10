@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T01:24:16.933Z",
-  "total_cycles_completed": 16702,
-  "total_learnings_persisted": 16702,
+  "last_updated": "2026-12-10T01:37:07.910Z",
+  "total_cycles_completed": 16703,
+  "total_learnings_persisted": 16703,
   "total_rules_promoted": 14347,
   "history": [
-    {
-      "timestamp": "2026-12-09T11:00:54.104Z",
-      "repository": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
-      "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T11:01:00.113Z",
       "repository": "expo/expo",
@@ -1403,6 +1396,13 @@
       "repository": "etcd-io/etcd",
       "learningId": "learn-github-etcd-io-etcd",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T01:37:07.910Z",
+      "repository": "apple/LensVLM-9B",
+      "learningId": "learn-huggingface-apple-lensvlm-9b",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

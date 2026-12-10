@@ -405,8 +405,8 @@
     "sourceUrl": "https://huggingface.co/apple/LensVLM-9B",
     "sourceVersion": "hf-apple-lensvlm-9b",
     "license": "Open-Source",
-    "contentHash": "d3b7ad2827bf86ddee6dd51b891a7615bcc7db9407a3f2ecbb032e2648db1b45",
-    "lastHarvestedAt": "2026-12-05T09:27:51.813Z",
+    "contentHash": "9ad660b80f793e68f8adcd93cb36428a9604421052ed5deaed00995a118f85f5",
+    "lastHarvestedAt": "2026-12-10T01:37:07.904Z",
     "learningId": "learn-huggingface-apple-lensvlm-9b"
   },
   "hf-altworld-hemmingway-1": {

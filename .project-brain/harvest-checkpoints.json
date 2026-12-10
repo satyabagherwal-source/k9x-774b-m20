@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T01:24:16.937Z",
+  "last_updated": "2026-12-10T01:37:07.914Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -485,14 +485,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-lensvlm-9b",
-      "content_hash": "d3b7ad2827bf86ddee6dd51b891a7615bcc7db9407a3f2ecbb032e2648db1b45",
-      "verified_at": "2026-12-05T09:27:51.825Z",
+      "content_hash": "9ad660b80f793e68f8adcd93cb36428a9604421052ed5deaed00995a118f85f5",
+      "verified_at": "2026-12-10T01:37:07.914Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T09:27:51.825Z"
+      "last_updated": "2026-12-10T01:37:07.914Z"
     },
     "Altworld/Hemmingway-1": {
       "repository": "Altworld/Hemmingway-1",

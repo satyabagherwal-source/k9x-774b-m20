@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-IUWG",
-    "timestamp": "2026-12-08T13:56:23.152Z",
-    "repository": "Diffuspace/Clover-35B-A3B-Preview",
-    "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-    "contentHash": "66b152c44f69530fc53e44df1b4848b5fed2bcf6bfaae05631d0413a206c7e37",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-J6CR",
     "timestamp": "2026-12-08T13:56:37.995Z",
     "repository": "langchain4j/langchain4j",
@@ -7492,6 +7477,21 @@
     "contentHash": "037a60c2b835dac786d147c00db3358bca328229badde9f9b3dff0f8d79c3768",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-ZVI3",
+    "timestamp": "2026-12-10T01:37:07.899Z",
+    "repository": "apple/LensVLM-9B",
+    "learningId": "learn-huggingface-apple-lensvlm-9b",
+    "contentHash": "9ad660b80f793e68f8adcd93cb36428a9604421052ed5deaed00995a118f85f5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
