@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T10:12:42.655Z",
+  "timestamp": "2026-12-10T07:43:20.752Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-encoredev-encore-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [encoredev-encore-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T10:12:42.655Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T07:43:20.752Z`  
 > **Learning ID**: `LEARN-EVO-encoredev-encore-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source**: github ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
-> **Source Version**: `12bd01f6`  
+> **Source Version**: `6669784e`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T10:12:34.923Z  
+> **Timestamp**: 2026-12-10T07:43:07.849Z  
 > **Learning ID**: `learn-github-encoredev-encore`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T10:12:34.915Z  
+> **Harvest Timestamp**: 2026-12-10T07:43:07.845Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,9 +53,9 @@ The following architectural invariants have been empirically discovered and reco
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `encoredev/encore`
 - **Description**: Encore lets AI agents ship to production safely, at scale, in your own cloud.
-- **Primary Language / Ecosystem**: Go
+- **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 12791 stars
+- **Stars / Engagement**: 12805 stars
 
 ---
 
@@ -65,1704 +65,1642 @@ The following architectural invariants have been empirically discovered and reco
 - Entry configurations inspected via direct stream: Cargo.toml, go.mod, README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `cli/cmd/encore/app/app.go`
+### Core Architecture Module: `cli/cmd/git-remote-encore/main.go`
 ```
-package app
+// Command git-remote-encore provides a gitremote helper for
+// interacting with Encore's git hosting without SSH keys,
+// by piggybacking on Encore's auth tokens.
+package main
 
 import (
-	"github.com/spf13/cobra"
-
-	"encr.dev/cli/cmd/encore/root"
-)
-
-// These can be overwritten using
-// `go build -ldflags "-X encr.dev/cli/cmd/encore/app.defaultGitRemoteName=encore"`.
-var (
-	defaultGitRemoteName = "encore"
-	defaultGitRemoteURL  = "encore://"
-)
-
-var appCmd = &cobra.Command{
-	Use:   "app",
-	Short: "Commands to create and link Encore apps",
-}
-
-func init() {
-	root.Cmd.AddCommand(appCmd)
-}
-
-```
-
-### Core Architecture Module: `cli/cmd/encore/app/clone.go`
-```
-package app
-
-import (
-	"os"
-	"os/exec"
-
-	"github.com/spf13/cobra"
-
-	"encr.dev/cli/cmd/encore/cmdutil"
-)
-
-var cloneAppCmd = &cobra.Command{
-	Use:   "clone [app-id] [directory]",
-	Short: "Clone an existing Encore app from Encore Cloud to your computer",
-	Args:  cobra.MinimumNArgs(1),
-
-	DisableFlagsInUseLine: true,
-	Run: func(c *cobra.Command, args []string) {
-		cmdArgs := append([]string{"clone", "--origin", defaultGitRemoteName, defaultGitRemoteURL + args[0]}, args[1:]...)
-		cmd := exec.Command("git", cmdArgs...)
-		cmd.Stdin = os.Stdin
-		cmd.Stdout = os.Stdout
-		cmd.Stderr = os.Stderr
-		if err := cmd.Run(); err != nil {
-			os.Exit(1)
-		}
-	},
-	ValidArgsFunction: func(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
-		switch len(args) {
-		case 0:
-			return cmdutil.AutoCompleteAppSlug(cmd, args, toComplete)
-		case 1:
-			return nil, cobra.ShellCompDirectiveFilterDirs
-		default:
-			return nil, cobra.ShellCompDirectiveDefault
-		}
-	},
-}
-
-func init() {
-	appCmd.AddCommand(cloneAppCmd)
-}
-
-```
-
-### Core Architecture Module: `cli/cmd/encore/app/create.go`
-```
-package app
-
-import (
-	"bytes"
-	"context"
-	"encoding/json"
+	"bufio"
 	"fmt"
-	"io/fs"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
-	"time"
 
-	"github.com/briandowns/spinner"
-	"github.com/cockroachdb/errors"
-	"github.com/fatih/color"
-	"github.com/spf13/cobra"
-	"github.com/tailscale/hujson"
-	"golang.org/x/term"
-
-	"encr.dev/cli/cmd/encore/auth"
-	"encr.dev/cli/cmd/encore/cmdutil"
-	"encr.dev/cli/cmd/encore/llm_rules"
-	"encr.dev/cli/internal/platform"
-	"encr.dev/cli/internal/telemetry"
 	"encr.dev/internal/conf"
-	"encr.dev/internal/env"
-	"encr.dev/internal/userconfig"
-	"encr.dev/internal/version"
-	"encr.dev/pkg/github"
-	"encr.dev/pkg/option"
-	"encr.dev/pkg/xos"
-	daemonpb "encr.dev/proto/encore/daemon"
 )
 
-var (
-	createAppTemplate   string
-	createAppOnPlatform bool
-	createAppOrg        string
-	createAppLang       = cmdutil.Oneof{
-		Value:     "",
-		Allowed:   cmdutil.LanguageFlagValues(),
-		Flag:      "lang",
-		FlagShort: "l",
-		Desc:      "Programming language to use for the app",
-		TypeDesc:  "string",
-	}
-	createAppLLMRules = cmdutil.Oneof{
-		Value:     "",
-		Allowed:   llm_rules.LLMRulesFlagValues(),
-		Flag:      "llm-rules",
-		FlagShort: "r",
-		Desc:      "Initialize the app with llm rules for a specific tool",
-		TypeDesc:  "string",
-	}
-)
-
-var createAppCmd = &cobra.Command{
-	Use:   "create [name]",
-	Short: "Create a new Encore app",
-	Args:  cobra.MaximumNArgs(1),
-
-	DisableFlagsInUseLine: true,
-	Run: func(cmd *cobra.Command, args []string) {
-		name := ""
-		if len(args) > 0 {
-			name = args[0]
-		}
-
-		var tool llm_rules.Tool
-		if createAppLLMRules.Value == "" {
-			cfg, err := userconfig.Global().Get()
-			if err != nil {
-				cmdutil.Fatalf("Couldn't read user config: %s", err)
-			}
-			tool = llm_rules.Tool(cfg.LLMRules)
-		} else {
-			tool = llm_rules.Tool(createAppLLMRules.Value)
-		}
-
-		if err := createApp(context.Background(), name, createAppTemplate, cmdutil.Language(createAppLang.Value), tool); err != nil {
-			cmdutil.Fatal(err)
-		}
-	},
-}
-
-func init() {
-	appCmd.AddCommand(createAppCmd)
-	createAppCmd.Flags().BoolVar(&createAppOnPlatform, "platform", true, "whether to create the app with the Encore Platform")
-	createAppCmd.Flags().StringVar(&createAppTemplate, "example", "", "URL to example code to use.")
-	createAppCmd.Flags().StringVar(&createAppOrg, "org", "", "ID or slug of the org to create the app in")
-	createAppLang.AddFlag(createAppCmd)
-	createAppLLMRules.AddFlag(createAppCmd)
-}
-
-func promptAccountCreation() {
-	// If shell is non-interactive, don't prompt
-	if !term.IsTerminal(int(os.Stdin.Fd())) {
-		return
-	}
-	cyan := color.New(color.FgCyan)
-	red := color.New(color.FgRed)
-	// Prompt the user for creating an account if they're not logged in.
-	if _, err := conf.CurrentUser(); errors.Is(err, fs.ErrNotExist) && createAppOnPlatform {
-	PromptLoop:
-		for {
-			_, _ = cyan.Fprint(os.Stderr, "Log in / Sign up for a free Encore Cloud account to enable automated cloud deployments? (Y/n): ")
-			var input string
-			_, _ = fmt.Scanln(&input)
-			input = strings.TrimSpace(input)
-			switch input {
-			case "Y", "y", "yes", "":
-				telemetry.Send("app.create.account", map[string]any{"response": true})
-				if err := auth.DoLogin(auth.AutoFlow); err != nil {
-					cmdutil.Fatal(err)
-				}
-			case "N", "n", "no":
-				telemetry.Send("app.create.account", map[string]any{"response": false})
-				// Continue without creating an account.
-			case "q", "quit", "exit":
-				os.Exit(1)
-			default:
-				// Try again.
-				_, _ = red.Fprintln(os.Stderr, "Unexpected answer, please enter 'y' or 'n'.")
-				continue PromptLoop
-			}
-			break
-		}
+func main() {
+	if err := run(os.Args); err != nil {
+		fmt.Fprintf(os.Stderr, "%s: %v\n", os.Args[0], err)
+		os.Exit(1)
 	}
 }
 
-func promptRunApp() bool {
-	// If shell is non-interactive, don't prompt
-	if !term.IsTerminal(int(os.Stdin.Fd())) {
-		return false
-	}
+var isLocalTest = (func() bool {
+	return filepath.Base(os.Args[0]) == "git-remote-encorelocal"
+})()
 
-	cyan := color.New(color.FgCyan)
-	red := color.New(color.FgRed)
+// remoteScheme is the remote scheme we expect.
+// It's "encore" in general but "encorelocal" for local development.
+var remoteScheme = (func() string {
+	if isLocalTest {
+		return "encorelocal"
+	} else {
+		return "encore"
+	}
+})()
+
+func run(args []string) error {
+	stdin := bufio.NewReader(os.Stdin)
+	stdout := os.Stdout
+
+	// Read commands from stdin.
 	for {
-		_, _ = cyan.Fprint(os.Stderr, "Run your app now? (Y/n): ")
-		var input string
-		_, _ = fmt.Scanln(&input)
-		input = strings.TrimSpace(input)
-		switch input {
-		case "Y", "y", "yes", "":
-			telemetry.Send("app.create.run", map[string]any{"response": true})
-			return true
-		case "N", "n", "no":
-			telemetry.Send("app.create.run", map[string]any{"response": false})
-			return false
-		case "q", "quit", "exit":
-			telemetry.Send("app.create.run", map[string]any{"response": false})
-			return false
+		cmd, err := stdin.ReadString('\n')
+		if err != nil {
+			return fmt.Errorf("unexpected error reading stdin: %v", err)
+		}
+		cmd = cmd[:len(cmd)-1] // skip trailing newline
+		switch {
+		case cmd == "capabilities":
+			if _, err := stdout.Write([]byte("*connect\n\n")); err != nil {
+				return err
+			}
+		case strings.HasPrefix(cmd, "connect "):
+			service := cmd[len("connect "):]
+			return connect(args, service)
 		default:
-			// Try again.
-			_, _ = red.Fprintln(os.Stderr, "Unexpected answer, please enter 'y' or 'n'.")
+			return fmt.Errorf("unsupported command: %s", cmd)
 		}
 	}
 }
 
-// createApp is the implementation of the "encore app create" command.
-func createApp(ctx context.Context, name, template string, lang cmdutil.Language, llmRules llm_rules.Tool) (err error) {
-	defer func() {
-		// We need to send the telemetry synchronously to ensure it's sent before the command exits.
-		telemetry.SendSync("app.create", map[string]any{
-			"template": template,
-			"lang":     lang,
-			"error":    err != nil,
-		})
-	}()
-	cyan := color.New(color.FgCyan)
-	green := color.New(color.FgGreen)
+// connect implements the "connect" capability by copying data
+// to and from the remote end over gRPC.
+func connect(args []string, svc string) error {
+	uri, err := url.Parse(args[2])
+	if err != nil {
+		return fmt.Errorf("connect %s: invalid remote uri: %v", os.Args[2], err)
+	} else if uri.Scheme != remoteScheme {
+		return fmt.Errorf("connect %s: expected remote scheme %q, got %q", os.Args[2], remoteScheme, uri.Scheme)
+	}
+	appID := uri.Hostname()
 
-	// The current directory already has Encore code but no encore.app, so steer
-	// to the in-place commands instead of scaffolding a new app in a subdirectory.
-	if cwd, err := os.Getwd(); err == nil {
-		if _, _, rootErr := cmdutil.MaybeAppRoot(); errors.Is(rootErr, cmdutil.ErrNoEncoreApp) && cmdutil.LooksLikeUninitializedEncoreApp(cwd) {
-			return errors.New("this directory already contains Encore code but isn't initialized as an app.\n\nRun 'encore app init' to initialize it in place, or 'encore app link <app-id>' to link an existing app.")
-		}
+	ts := conf.NewTokenSource()
+	tok, err := ts.Token()
+	if err != nil {
+		return fmt.Errorf("could not get Encore auth token: %v", err)
 	}
 
-	promptAccountCreation()
-
-	if name == "" || template == "" || llmRules == "" {
-		name, template, lang, llmRules = createAppForm(name, template, lang, llmRules, false)
-	}
-	// Treat the special name "empty" as the empty app template
-	// (the rest of the code assumes that's the empty string).
-	if template == "empty" {
-		template = ""
-	}
-	if template == "" && lang == cmdutil.LanguageTS {
-		template = "ts/empty"
-	}
-
-	if err := validateName(name); err != nil {
-		return err
-	} else if _, err := os.Stat(name); err == nil {
-		return fmt.Errorf("directory %s already exists", name)
-	}
-
-	var orgID option.Option[string]
-	if _, err := conf.CurrentUser(); err == nil && createAppOnPlatform {
-		if orgID, err = selectAppOrg(ctx, option.AsOptional(createAppOrg)); err != nil {
-			return err
-		}
-	} else if createAppOrg != "" {
-		return errors.New("--org requires being logged in and --platform")
-	}
-
-	// Parse template information, if provided.
-	var ex *github.Tree
-	if template != "" {
-		var err error
-		ex, err = parseTemplate(ctx, template)
-		if err != nil {
-			return err
-		}
-	}
-
-	if err := os.Mkdir(name, 0755); err != nil {
+	f, err := os.CreateTemp("", "encore-token-auth-sentinel-key")
+	if err != nil {
 		return err
 	}
-	defer func() {
-		if err != nil {
-			// Clean up the directory we just created in case of an error.
-			_ = os.RemoveAll(name)
-		}
-	}()
+	keyPath := f.Name()
+	defer func() { _ = os.Remove(keyPath) }()
 
-	if ex != nil {
-		s := spinner.New(spinner.CharSets[14], 100*time.Millisecond)
-		s.Prefix = fmt.Sprintf("Downloading template %s ", ex.Name())
-		s.Start()
-		err := github.ExtractTree(ctx, ex, name)
-		s.Stop()
-		fmt.Println()
-
-		if err != nil {
-			return fmt.Errorf("failed to download template %s: %v", ex.Name(), err)
-		}
-		gray := color.New(color.Faint)
-		_, _ = gray.Printf("Downloaded template %s.\n", ex.Name())
-	} else {
-		// Set up files that we need when we don't have an example
-		if err := xos.WriteFile(filepath.Join(name, ".gitignore"), []byte("/.encore\n"), 0644); err != nil {
-			cmdutil.Fatal(err)
-		}
-		encoreModData := []byte("module encore.app\n")
-		if err := xos.WriteFile(filepath.Join(name, "go.mod"), encoreModData, 0644); err != nil {
-			cmdutil.Fatal(err)
-		}
+	if err := f.Chmod(0600); err != nil {
+		_ = f.Close()
+		return err
+	} else if _, err := f.Write([]byte(SentinelPrivateKey)); err != nil {
+		_ = f.Close()
+		return err
+	} else if err := f.Close(); err != nil {
+		return err
 	}
 
-	_, err = conf.CurrentUser()
-	loggedIn := err == nil
-	if !loggedIn && createAppOnPlatform {
-		warnNotLoggedIn()
-	}
-
-	exCfg, err := parseExampleConfig(name)
+	// Create a dummy config file so that we can work around any host overrides
+	// present on the system.
+	cfg, err := os.CreateTemp("", "encore-dummy-ssh-config")
 	if err != nil {
-		return fmt.Errorf("failed to parse example config: %v", err)
+		return err
+	}
+	cfgPath := cfg.Name()
+	defer func() { _ = os.Remove(cfgPath) }()
+
+	// Communicate to Git that the connection is established.
+	_, _ = os.Stdout.Write([]byte("\n"))
+
+	sshServer, port := "git.encore.dev", "22"
+	if isLocalTest {
+		sshServer, port = "localhost", "9040"
 	}
 
-	// Delete the example config file.
-	_ = os.Remove(exampleJSONPath(name))
-
-	var app *platform.App
-	if loggedIn && createAppOnPlatform {
-		s := spinner.New(spinner.CharSets[14], 100*time.Millisecond)
-		s.Prefix = "Creating app on encore.dev "
-		s.Start()
-		app, err = createAppOnServer(name, exCfg, orgID)
-		s.Stop()
-		if err != nil {
-			return fmt.Errorf("creating app on encore.dev: %v", err)
-		}
-	}
-
-	appRootRelpath := filepath.FromSlash(exCfg.EncoreAppPath)
-	encoreAppPath := filepath.Join(name, appRootRelpath, "encore.app")
-	appData, err := os.ReadFile(encoreAppPath)
-	if err != nil {
-		appData, err = []byte("{}"), nil
-	}
-
-	if app != nil {
-		appData, err = setEncoreAppID(appData, app.Slug, []string{})
-	} else {
-		appData, err = setEncoreAppID(appData, "", []string{
-			"The app is not currently linked to the encore.dev platform.",
-			`Use "encore app link" to link it.`,
-		})
-	}
-	if err != nil {
-		return errors.Wrap(err, "write encore.app file")
-	}
-	if err := xos.WriteFile(encoreAppPath, appData, 0644); err != nil {
-		return errors.Wrap(err, "write encore.app file")
-	}
-
-	// Update to latest encore.dev release
-	if _, err := os.Stat(filepath.Join(name, appRootRelpath, "go.mod")); err == nil {
-		lang = cmdutil.LanguageGo
-		s := spinner.New(spinner.CharSets[14], 100*time.Millisecond)
-		s.Prefix = "Running go get encore.dev@latest"
-		s.Start()
-		if err := gogetEncore(filepath.Join(name, appRootRelpath)); err != nil {
-			s.FinalMSG = fmt.Sprintf("failed, skipping: %v", err.Error())
-		}
-		s.Stop()
-	} else if _, err := os.Stat(filepath.Join(name, appRootRelpath, "package.json")); err == nil {
-		lang = cmdutil.LanguageTS
-		s := spinner.New(spinner.CharSets[14], 100*time.Millisecond)
-		s.Prefix = "Running npm install encore.dev@latest"
-		s.Start()
-		if err := npmInstallEncore(filepath.Join(name, appRootRelpath)); err != nil {
-			s.FinalMSG = fmt.Sprintf("failed, skipping: %v", err.Error())
-		}
-		s.Stop()
-	}
-
-	// Rewrite any existence of ENCORE_APP_ID to the allocated app id.
-	if app != nil {
-		if err := rewritePlaceholders(name, app); err != nil {
-			red := color.New(color.FgRed)
-			_, _ = red.Printf("Failed rewriting source code placeholders, skipping: %v\n", err)
-		}
-	}
-
-	if err := initGitRepo(name, app); err != nil {
-		return
-```
-
-### Core Architecture Module: `cli/cmd/encore/app/create_form.go`
-```
-package app
-
-import (
-	"context"
-	"encoding/json"
-	"fmt"
-	"io"
-	"net/http"
-	"os"
-	"slices"
-	"strings"
-	"time"
-
-	"github.com/charmbracelet/bubbles/list"
-	"github.com/charmbracelet/bubbles/spinner"
-	"github.com/charmbracelet/bubbles/textinput"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
-	"github.com/tailscale/hujson"
-	"golang.org/x/term"
-
-	"encr.dev/cli/cmd/encore/cmdutil"
-	"encr.dev/cli/cmd/encore/llm_rules"
-	"encr.dev/pkg/option"
-)
-
-type templateItem struct {
-	ItemTitle string           `json:"title"`
-	Desc      string           `json:"desc"`
-	Template  string           `json:"template"`
-	Lang      cmdutil.Language `json:"lang"`
+	// Set up an SSH tunnel with a sentinel key as a way to signal
+	// Encore to use token-based authentication, and pass the token
+	// as part of the command.
+	cmd := exec.Command("ssh",
+		"-x", "-T",
+		"-F", cfgPath,
+		"-o", "IdentitiesOnly=yes",
+		"-i", keyPath,
+		"-p", port,
+		sshServer,
+		fmt.Sprintf("token=%s %s '%s'", tok.AccessToken, svc, appID))
+	cmd.Env = []string{}
+	cmd.Stdin = os.Stdin
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	return cmd.Run()
 }
 
-func (i templateItem) Title() string       { return i.ItemTitle }
-func (i templateItem) Description() string { return i.Desc }
-func (i templateItem) FilterValue() string { return i.ItemTitle }
-
-type CreateStep int
-
-const (
-	CreateStepLang CreateStep = iota
-	CreateStepTemplate
-	CreateStepAppName
-	CreateStepLLMRules
-)
-
-type createFormModel struct {
-	steps []CreateStep
-
-	lang      langSelectModel
-	templates templateListModel
-	appName   appNameModel
-	llmRules  llm_rules.ToolSelectModel
-
-	initExistingApp bool
-
-	width   int
-	height  int
-	aborted bool
-}
-
-func (m createFormModel) currentStep() option.Option[CreateStep] {
-	if len(m.steps) == 0 {
-		return option.None[CreateStep]()
-	}
-	return option.Some(m.steps[0])
-}
-
-func (m createFormModel) hasStep(s CreateStep) bool {
-	return slices.Contains(m.steps, s)
-}
-
-func (m *createFormModel) removeStep(s CreateStep) {
-	m.steps = slices.DeleteFunc(m.steps, func(step CreateStep) bool {
-		return step == s
-	})
-}
-
-func (m createFormModel) Init() tea.Cmd {
-	return tea.Batch(
-		m.appName.Init(),
-		m.templates.Init(),
-	)
-}
-
-const checkmark = "✔"
-
-type appNameDone struct{}
-
-type appNameModel struct {
-	predefined string
-	text       textinput.Model
-	dirExists  bool
-}
-
-func (m appNameModel) Init() tea.Cmd {
-	return tea.Batch(
-		textinput.Blink,
-	)
-}
-
-func (m appNameModel) Selected() string {
-	if m.predefined != "" {
-		return m.predefined
-	}
-	return m.text.Value()
-}
-
-func (m appNameModel) Update(msg tea.Msg) (appNameModel, tea.Cmd) {
-	var cmds []tea.Cmd
-	var c tea.Cmd
-	m.text, c = m.text.Update(msg)
-	cmds = append(cmds, c)
-
-	if val := m.text.Value(); val != "" {
-		_, err := os.Stat(val)
-		m.dirExists = err == nil
-	}
-
-	switch msg := msg.(type) {
-	case tea.KeyMsg:
-		switch msg.Type {
-		case tea.KeyEnter:
-			if m.text.Value() != "" && !m.dirExists {
-				cmds = append(cmds, func() tea.Msg {
-					return appNameDone{}
-				})
-			}
-		}
-	}
-
-	return m, tea.Batch(cmds...)
-}
-
-func (m appNameModel) View() string {
-	var b strings.Builder
-	if m.text.Focused() {
-		b.WriteString(cmdutil.InputStyle.Render("App Name"))
-		b.WriteString(cmdutil.DescStyle.Render(" [Use only lowercase letters, digits, and dashes]"))
-		b.WriteByte('\n')
-		b.WriteString(m.text.View())
-		if m.dirExists {
-			b.WriteString(cmdutil.ErrorStyle.Render(" error: dir already exists"))
-		}
-	} else {
-		fmt.Fprintf(&b, "%s App Name: %s", checkmark, m.text.Value())
-	}
-	b.WriteByte('\n')
-	return b.String()
-}
-
-type templateListModel struct {
-	predefined string
-	filter     cmdutil.Language
-
-	all     []templateItem
-	list    list.Model
-	loading spinner.Model
-}
-
-func (m templateListModel) Init() tea.Cmd {
-	return tea.Batch(
-		loadTemplates,
-		m.loading.Tick,
-	)
-}
-
-func (m *templateListModel) SetSize(width, height int) {
-	m.list.SetWidth(width)
-	m.list.SetHeight(max(height-1, 0))
-}
-
-type templateSelectDone struct{}
-
-func (m templateListModel) Update(msg tea.Msg) (templateListModel, tea.Cmd) {
-	var cmds []tea.Cmd
-	switch msg := msg.(type) {
-	case tea.KeyMsg:
-		switch msg.Type {
-		case tea.KeyEnter:
-			// Have we selected a template?
-			if idx := m.list.Index(); idx >= 0 {
-				return m, func() tea.Msg { return templateSelectDone{} }
-			}
-		}
-
-	case spinner.TickMsg:
-		m.loading, _ = m.loading.Update(msg)
-
-	case loadedTemplates:
-		m.all = msg
-		m.refreshFilter()
-		newList, c := m.list.Update(msg)
-		m.list = newList
-		cmds = append(cmds, c)
-	}
-
-	newList, c := m.list.Update(msg)
-	m.list = newList
-	cmds = append(cmds, c)
-
-	return m, tea.Batch(cmds...)
-}
-
-func (m *templateListModel) UpdateFilter(lang cmdutil.Language) {
-	m.filter = lang
-	m.refreshFilter()
-}
-
-func (m *templateListModel) refreshFilter() {
-	var listItems []list.Item
-	for _, it := range m.all {
-		if it.Lang == m.filter {
-			listItems = append(listItems, it)
-		}
-	}
-	m.list.SetItems(listItems)
-}
-
-func (m templateListModel) View() string {
-	var b strings.Builder
-	b.WriteString(cmdutil.InputStyle.Render("Template"))
-	b.WriteString(cmdutil.DescStyle.Render(" [Use arrows to move]"))
-	b.WriteByte('\n')
-	b.WriteString(m.list.View())
-
-	return b.String()
-}
-
-func (m templateListModel) Selected() string {
-	if m.predefined != "" {
-		return m.predefined
-	}
-	idx := m.list.Index()
-	if idx < 0 {
-		return ""
-	}
-	return m.list.Items()[idx].FilterValue()
-}
-
-func (m createFormModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
-	var (
-		cmds []tea.Cmd
-		c    tea.Cmd
-	)
-
-	switch msg := msg.(type) {
-	case tea.KeyMsg:
-		switch msg.String() {
-		case "ctrl+c", "esc":
-			m.aborted = true
-			return m, tea.Quit
-		case "q":
-			// Only quit if no text input is focused
-			if step, ok := m.currentStep().Get(); ok && step == CreateStepAppName {
-				if m.appName.text.Focused() {
-					break
-				}
-			}
-			m.aborted = true
-			return m, tea.Quit
-		}
-
-		if step, ok := m.currentStep().Get(); ok {
-			switch step {
-			case CreateStepLang:
-				m.lang, c = m.lang.Update(msg)
-				cmds = append(cmds, c)
-			case CreateStepTemplate:
-				m.templates, c = m.templates.Update(msg)
-				cmds = append(cmds, c)
-			case CreateStepAppName:
-				m.appName, c = m.appName.Update(msg)
-				cmds = append(cmds, c)
-			case CreateStepLLMRules:
-				m.llmRules, c = m.llmRules.Update(msg)
-				cmds = append(cmds, c)
-			}
-		}
-		return m, tea.Batch(cmds...)
-
-	case langSelectDone:
-		m.removeStep(CreateStepLang)
-		m.templates.UpdateFilter(msg.Selected)
-		m.SetSize(m.width, m.height)
-
-	case llm_rules.ToolSelectDone:
-		m.removeStep(CreateStepLLMRules)
-		m.SetSize(m.width, m.height)
-
-	case templateSelectDone:
-		m.removeStep(CreateStepTemplate)
-		if m.appName.predefined != "" {
-			m.removeStep(CreateStepAppName)
-		}
-		m.SetSize(m.width, m.height)
-
-	case appNameDone:
-		m.removeStep(CreateStepAppName)
-		m.SetSize(m.width, m.height)
-
-	case tea.WindowSizeMsg:
-		m.width = msg.Width
-		m.height = msg.Height
-		m.SetSize(msg.Width, msg.Height)
-		return m, nil
-	}
-
-	// No more steps, quit
-	if !m.currentStep().Present() {
-		cmds = append(cmds, tea.Quit)
-	}
-
-	// Update all submodels for other messages.
-	m.lang, c = m.lang.Update(msg)
-	cmds = append(cmds, c)
-	m.templates, c = m.templates.Update(msg)
-	cmds = append(cmds, c)
-	m.llmRules, c = m.llmRules.Update(msg)
-	cmds = append(cmds, c)
-	m.appName, c = m.appName.Update(msg)
-	cmds = append(cmds, c)
-
-	return m, tea.Batch(cmds...)
-}
-
-func (m *createFormModel) SetSize(width, height int) {
-	doneHeight := lipgloss.Height(m.doneView())
-	availHeight := height - doneHeight
-
-	// CreateStepLang
-	m.lang.SetSize(width, availHeight)
-
-	// CreateStepTemplate
-	m.templates.SetSize(width, availHeight)
-
-	// CreateStepLLMRules
-	m.llmRules.SetSize(width, availHeight)
-}
-
-func (m createFormModel) doneView() string {
-	var b strings.Builder
-
-	renderDone := func(title, value string) {
-		b.WriteString(cmdutil.SuccessStyle.Render(fmt.Sprintf("%s %s: ", checkmark, title)))
-		b.WriteString(value)
-		b.WriteByte('\n')
-	}
-
-	renderLangDone := func() {
-		renderDone("Language", m.lang.Selected().Display())
-	}
-
-	renderNameDone := func() {
-		renderDone("App Name", m.appName.Selected())
-	}
-
-	renderTemplateDone := func() {
-		renderDone("Template", m.templates.Selected())
-	}
-
-	renderLLMRulesDone := func() {
-		renderDone("LLM Rules", m.llmRules.Selected().Display())
-	}
-
-	if m.appName.predefined != "" {
-		renderNameDone()
-	}
-	if m.templates.predefined == "" && !m.hasStep(CreateStepLang) {
-		renderLangDone()
-	}
-	if !m.initExistingApp {
-		if m.templates.predefined != "" || !m.hasStep(CreateStepTemplate) {
-			renderTemplateDone()
-		}
-		if m.llmRules.Predefined != "" || !m.hasStep(CreateStepLLMRules) {
-			if m.llmRules.Selected() != llm_rules.LLMRulesToolNone {
-				renderLLMRulesDone()
-			}
-		}
-	}
-	if m.appName.predefined == "" && !m.hasStep(CreateStepAppName) {
-		renderNameDone()
-	}
-
-	return b.String()
-}
-
-func (m createFormModel) View() string {
-	var b strings.Builder
-
-	doneView := m.doneView()
-
-	b.WriteString(doneView)
-	if doneView != "" {
-		b.WriteByte('\n')
-	}
-
-	if step, ok := m.currentStep().Get(); ok {
-		if step == CreateStepLang {
-			b.WriteString(m.lang.View())
-		}
-
-		if step == CreateStepTemplate {
-			b.WriteString(m.templates.View())
-		}
-
-		if step == CreateStepAppName {
-			b.WriteString(m.appName.View())
-		}
-
-		if step == CreateStepLLMRules {
-			b.WriteString(m.llmRules.View())
-		}
-	}
-
-	return cmdutil.DocStyle.Render(b.String())
-}
-
-func (m templateListModel) SelectedItem() (templateItem, bool) {
-	if m.predefined != "" {
-		return templateItem{}, false
-	}
-	idx := m.list.Index()
-	items := m.list.Items()
-	if idx >= 0 && len(items) > idx {
-		return items[idx].(templateItem), true
-	}
-	return templateItem{}, false
-}
-
-func createAppForm(inputName, inputTemplate string, inputLang cmdutil.Language, inputLLMRules llm_rules.Tool, initExistingApp bool) (appName, template string, selectedLang cmdutil.Language, selectedRules llm_rules.Tool) {
-	// If all is set, just return
-	if inputName != "" && inputTemplate != "" && inputLLMRules != "" {
-		return inputName, inputTemplate, inputLang, inputLLMRules
-	}
-
-	// If shell is non-interactive, don't prompt
-	if !term.IsTerminal(int(os.Stdin.Fd())) {
-		if inputName == "" {
-			cmdutil.Fatal("specify an app name")
-		}
-		return inputName, inputTemplate, inputLang, inputLLMRules
-	}
-
-	var langModel langSelectModel
-	{
-		ls := list.NewDefaultItemStyles()
-		ls.SelectedTitle = ls.SelectedTitle.Foreground(lipgloss.Color(cmdutil.CodeBlue)).BorderForeground(lipgloss.Color(cmdutil.CodeBlue))
-		ls.Selecte
-```
-
-### Core Architecture Module: `cli/cmd/encore/app/create_org.go`
-```
-package app
-
-import (
-	"context"
-	"fmt"
-	"os"
-	"slices"
-	"strings"
-
-	"github.com/charmbracelet/bubbles/list"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
-	"github.com/cockroachdb/errors"
-	"golang.org/x/term"
-
-	"encr.dev/cli/cmd/encore/cmdutil"
-	"encr.dev/cli/internal/platform"
-	"encr.dev/pkg/option"
-)
-
-// selectAppOrg returns the ID of the org to create the app in, or None to let
-// the server default to the user's personal org.
-// A present key selects the org by ID or slug; otherwise the user is prompted
-// if they can create apps in an org besides their personal one.
-func selectAppOrg(ctx context.Context, key option.Option[string]) (option.Option[string], error) {
-	orgs, err := platform.ListOrgs(ctx)
-	if err != nil {
-		if key.Present() {
-			return option.None[string](), err
-		}
-		return option.None[string](), nil
-	}
-	orgs = slices.DeleteFunc(orgs, func(o *platform.Org) bool { return !o.CanCreateApp })
-
-	if k, ok := key.Get(); ok {
-		id, err := matchOrg(orgs, k)
-		if err != nil {
-			return option.None[string](), err
-		}
-		return option.Some(id), nil
-	}
-	if !hasChoice(orgs) || !term.IsTerminal(int(os.Stdin.Fd())) {
-		return option.None[string](), nil
-	}
-	return promptOrg(orgs)
-}
-
-// hasChoice reports whether orgs holds an org besides the personal one.
-func hasChoice(orgs []*platform.Org) bool {
-	return slices.ContainsFunc(orgs, func(o *platform.Org) bool { return !o.Personal })
-}
-
-// orgItems returns the prompt items for orgs: the personal org first, or a
-// "Personal account" item sending no org if orgs has no personal org.
-func orgItems(orgs []*platform.Org) []orgItem {
-	items := make([]orgItem, 0, len(orgs)+1)
-	if i := slices.IndexFunc(orgs, func(o *platform.Org) bool { return o.Personal }); i >= 0 {
-		items = append(items, orgItem{id: orgChoice(orgs[i].ID), name: orgs[i].Name})
-	} else {
-		items = append(items, orgItem{id: "", name: "Personal account"})
-	}
-	for _, o := range orgs {
-		if !o.Personal {
-			items = append(items, orgItem{id: orgChoice(o.ID), name: o.Name})
-		}
-	}
-	return items
-}
-
-// matchOrg returns the ID of the org in orgs whose ID or slug is key.
-func matchOrg(orgs []*platform.Org, key string) (string, error) {
-	for _, o := range orgs {
-		if o.ID == key || (o.Slug != "" && o.Slug == key) {
-			return o.ID, nil
-		}
-	}
-	return "", errors.Newf("no org %q you can create apps in", key)
-}
-
-// orgChoice is an org ID; empty means the personal account.
-type orgChoice string
-
-func (orgChoice) SelectPrompt() string { return "Create app in" }
-
-type orgItem struct {
-	id   orgChoice
-	name string
-}
-
-func (i orgItem) FilterValue() string   { return i.name }
-func (i orgItem) Title() string         { return i.name }
-func (i orgItem) Description() string   { return "" }
-func (i orgItem) SelectedID() orgChoice { return i.id }
-
-type orgSelectModel = cmdutil.SimpleSelectModel[orgChoice, orgItem]
-type orgSelectDone = cmdutil.SimpleSelectDone[orgChoice]
-
-type orgPromptModel struct {
-	sel     orgSelectModel
-	height  int
-	done    bool
-	aborted bool
-}
-
-func (m orgPromptModel) Init() tea.Cmd { return nil }
-
-func (m orgPromptModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
-	switch msg := msg.(type) {
-	case tea.KeyMsg:
-		switch msg.String() {
-		case "ctrl+c", "esc", "q":
-			m.aborted = true
-			return m, tea.Quit
-		}
-	case tea.WindowSizeMsg:
-		m.sel.SetSize(msg.Width, min(msg.Height, m.height))
-		return m, nil
-	case orgSelectDone:
-		m.done = true
-		return m, tea.Quit
-	}
-	var c tea.Cmd
-	m.sel, c = m.sel.Update(msg)
-	return m, c
-}
-
-func (m orgPromptModel) View() string {
-	if m.done {
-		var b strings.Builder
-		b.WriteString(cmdutil.SuccessStyle.Render(fmt.Sprintf("%s %s: ", checkmark, orgChoice("").SelectPrompt())))
-		if it, ok := m.sel.List.SelectedItem().(orgItem); ok {
-			b.WriteString(it.name)
-		}
-		b.WriteByte('\n')
-		return cmdutil.DocStyle.Render(b.String())
-	}
-	return cmdutil.DocStyle.Render(m.sel.View())
-}
-
-func promptOrg(orgs []*platform.Org) (option.Option[string], error) {
-	var items []list.Item
-	for _, it := range orgItems(orgs) {
-		items = append(items, it)
-	}
-
-	ls := list.NewDefaultItemStyles()
-	ls.SelectedTitle = ls.SelectedTitle.Foreground(lipgloss.Color(cmdutil.CodeBlue)).BorderForeground(lipgloss.Color(cmdutil.CodeBlue))
-	del := list.NewDefaultDelegate()
-	del.Styles = ls
-	del.ShowDescription = false
-	del.SetSpacing(0)
-
-	ll := list.New(items, del, 0, 0)
-	ll.SetShowTitle(false)
-	ll.SetShowHelp(false)
-	ll.SetShowPagination(true)
-	ll.SetShowFilter(false)
-	ll.SetFilteringEnabled(false)
-	ll.SetShowStatusBar(false)
-	ll.DisableQuitKeybindings() // quit handled by orgPromptModel
-
-	// Items, pagination and the prompt line.
-	height := min(len(items), 10) + 3
-	m := orgPromptModel{sel: orgSelectModel{List: ll}, height: height}
-	m.sel.SetSize(0, height)
-
-	result, err := tea.NewProgram(m).Run()
-	if err != nil {
-		return option.None[string](), err
-	}
-	res := result.(orgPromptModel)
-	if res.aborted {
-		os.Exit(1)
-	}
-	return option.AsOptional(string(res.sel.Selected())), nil
-}
-
-```
-
-### Core Architecture Module: `cli/cmd/encore/app/initialize.go`
-```
-package app
-
-import (
-	"context"
-	"errors"
-	"fmt"
-	"os"
-	"strings"
-	"time"
-
-	"github.com/briandowns/spinner"
-	"github.com/fatih/color"
-	"github.com/spf13/cobra"
-
-	"encr.dev/cli/cmd/encore/cmdutil"
-	"encr.dev/cli/cmd/encore/llm_rules"
-	"encr.dev/internal/conf"
-	"encr.dev/pkg/option"
-	"encr.dev/pkg/xos"
-)
-
-const (
-	tsEncoreAppData = `{%s
-	"id": "%s",
-	"lang": "typescript",
-}
+// SentinelPrivateKey is a sentinel private key that Encore recognizes as
+// the key that communicates that the user wishes to do token-based authentication
+// instead of key-based authentication.
+//
+// NOTE: This is not a security problem. The key is meant to be public
+// and does not serve as a means of authentication.
+// nosemgrep
+const SentinelPrivateKey = `-----BEGIN OPENSSH PRIVATE KEY-----
+b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW
+QyNTUxOQAAACCyj3F5Tp1eBIp7rMohszumYzlys/BFfmX/LVkXJS8magAAAJjsp3yz7Kd8
+swAAAAtzc2gtZWQyNTUxOQAAACCyj3F5Tp1eBIp7rMohszumYzlys/BFfmX/LVkXJS8mag
+AAAEDMiwRrf5WET2mTKjKjX7z6vox3n6hKGKbP7V4MDtVre7KPcXlOnV4EinusyiGzO6Zj
+OXKz8EV+Zf8tWRclLyZqAAAAE2VuY29yZS1zZW50aW5lbC1rZXkBAg==
+-----END OPENSSH PRIVATE KEY-----
 `
-	goEncoreAppData = `{%s
-	"id": "%s",
-}
-`
-)
-
-var (
-	initAppOrg  string
-	initAppLang = cmdutil.Oneof{
-		Value:     "",
-		Allowed:   cmdutil.LanguageFlagValues(),
-		Flag:      "lang",
-		FlagShort: "l",
-		Desc:      "Programming language to use for the app",
-		TypeDesc:  "string",
-	}
-)
-
-// Create a new app from scratch: `encore app create`
-// Link an existing app to an existing repo: `encore app link <app-id>`
-// Link an existing repo to a new app: `encore app init <name>`
-func init() {
-	initAppCmd := &cobra.Command{
-		Use:   "init [name]",
-		Short: "Register an existing local repo as a new app on Encore Cloud",
-		Args:  cobra.MaximumNArgs(1),
-
-		DisableFlagsInUseLine: true,
-		Run: func(cmd *cobra.Command, args []string) {
-			var name string
-			if len(args) > 0 {
-				name = args[0]
-			}
-			if err := initializeApp(context.Background(), name); err != nil {
-				cmdutil.Fatal(err)
-			}
-		},
-	}
-
-	appCmd.AddCommand(initAppCmd)
-	initAppLang.AddFlag(initAppCmd)
-	initAppCmd.Flags().StringVar(&initAppOrg, "org", "", "ID or slug of the org to create the app in")
-}
-
-func initializeApp(ctx context.Context, name string) error {
-	// Check if encore.app file exists
-	_, _, err := cmdutil.MaybeAppRoot()
-	if errors.Is(err, cmdutil.ErrNoEncoreApp) {
-		// expected
-	} else if err != nil {
-		cmdutil.Fatal(err)
-	} else {
-		// There is already an app here or in a parent directory.
-		cmdutil.Fatal("an encore.app file already exists (here or in a parent directory)")
-	}
-
-	cyan := color.New(color.FgCyan)
-	promptAccountCreation()
-
-	name, _, lang, _ := createAppForm(name, "", cmdutil.Language(initAppLang.Value), llm_rules.LLMRulesToolNone, true)
-
-	if err := validateName(name); err != nil {
-		return err
-	}
-
-	appSlug := ""
-	appSlugComments := ""
-	// Create the app on the server.
-	if _, err := conf.CurrentUser(); err == nil {
-		orgID, err := selectAppOrg(ctx, option.AsOptional(initAppOrg))
-		if err != nil {
-			return err
-		}
-
-		s := spinner.New(spinner.CharSets[14], 100*time.Millisecond)
-		s.Prefix = "Creating app on encore.dev "
-		s.Start()
-
-		app, err := createAppOnServer(name, exampleConfig{}, orgID)
-		s.Stop()
-		if err != nil {
-			return fmt.Errorf("creating app on encore.dev: %v", err)
-		}
-		appSlug = app.Slug
-	} else if initAppOrg != "" {
-		return errors.New("--org requires being logged in")
-	} else {
-		warnNotLoggedIn()
-	}
-
-	// Create the encore.app file
-	var encoreAppTemplate = goEncoreAppData
-	if lang == "ts" {
-		encoreAppTemplate = tsEncoreAppData
-	}
-	if appSlug == "" {
-		appSlugComments = strings.Join([]string{
-			"",
-			"The app is not currently linked to the encore.dev platform.",
-			`Use "encore app link" to link it.`,
-		}, "\n\t//")
-	}
-	encoreAppData := fmt.Appendf(nil, encoreAppTemplate, appSlugComments, appSlug)
-	if err := xos.WriteFile("encore.app", encoreAppData, 0644); err != nil {
-		return err
-	}
-
-	// Update to latest encore.dev release
-	if _, err := os.Stat("go.mod"); err == nil {
-		lang = cmdutil.LanguageGo
-		s := spinner.New(spinner.CharSets[14], 100*time.Millisecond)
-		s.Prefix = "Running go get encore.dev@latest"
-		s.Start()
-		if err := gogetEncore("."); err != nil {
-			s.FinalMSG = fmt.Sprintf("failed, skipping: %v", err.Error())
-		}
-		s.Stop()
-	} else if _, err := os.Stat("package.json"); err == nil {
-		lang = cmdutil.LanguageTS
-		s := spinner.New(spinner.CharSets[14], 100*time.Millisecond)
-		s.Prefix = "Running npm install encore.dev@latest"
-		s.Start()
-		if err := npmInstallEncore("."); err != nil {
-			s.FinalMSG = fmt.Sprintf("failed, skipping: %v", err.Error())
-		}
-		s.Stop()
-	}
-
-	// Set up a git repo and the "encore" remote so the app can be pushed after init.
-	if appSlug != "" {
-		ensureEncoreGitRemote(".", appSlug)
-	}
-
-	green := color.New(color.FgGreen)
-	_, _ = green.Fprint(os.Stdout, "Successfully initialized application on Encore Cloud!\n")
-	if appSlug == "" {
-		_, _ = fmt.Fprintf(os.Stdout, "The app is not currently linked to the encore.dev platform.\n")
-		_, _ = fmt.Fprintf(os.Stdout, "Use \"encore app link\" to link it.\n")
-		return nil
-	}
-	_, _ = fmt.Fprintf(os.Stdout, "- App ID:          %s\n", cyan.Sprint(appSlug))
-	_, _ = fmt.Fprintf(os.Stdout, "- Cloud Dashboard: %s\n\n", cyan.Sprintf("https://app.encore.dev/%s", appSlug))
-
-	return nil
-}
 
 ```
 
-### Core Architecture Module: `cli/cmd/encore/app/link.go`
+### Core Architecture Module: `cmd/cueeval-encore/gen.go`
 ```
-package app
+package main
+
+// The `gen` mode: writing a service's `encore.gen.cue`.
+//
+// The file has two jobs, and the first is the one that is easy to miss:
+//
+//  1. It declares `#Meta` with the `@tag()` bindings the evaluator's environment
+//     is passed through. A tag no file declares is an error — `no tag for
+//     "APIBaseURL"` — so without this file, evaluation does not merely lack
+//     metadata, it fails outright.
+//  2. It declares `#Config`, mirroring the Go type given to `config.Load[T]()`, so
+//     the CUE tooling can check a config file against the type it will be
+//     unmarshalled into and a developer gets completion while writing one.
+//
+// The caller describes the type; this maps it onto a CUE AST and formats it. The
+// mapping is small, but the *formatting* is not — `cue/format` aligns a run of
+// fields by rules of its own, and guessing at them would produce a file that
+// reads subtly wrong to anyone who has seen CUE before.
 
 import (
-	"bytes"
-	"context"
-	"errors"
+	"encoding/json/v2"
 	"fmt"
-	"io/fs"
 	"os"
-	"path/filepath"
-	"time"
+	"strings"
 
-	"github.com/spf13/cobra"
-	"github.com/tailscale/hujson"
-	"golang.org/x/term"
-
-	"encr.dev/cli/cmd/encore/cmdutil"
-	"encr.dev/cli/internal/platform"
-	"encr.dev/internal/conf"
-	"encr.dev/pkg/xos"
+	"cuelang.org/go/cue/ast"
+	"cuelang.org/go/cue/format"
+	"cuelang.org/go/cue/token"
 )
 
-var forceLink bool
-var linkAppCmd = &cobra.Command{
-	Use:   "link [app-id]",
-	Short: "Link an existing local repo to an existing Encore Cloud app",
-	Args:  cobra.MaximumNArgs(1),
-
-	DisableFlagsInUseLine: true,
-	Run: func(cmd *cobra.Command, args []string) {
-		var appID string
-		if len(args) > 0 {
-			appID = args[0]
-		}
-		linkApp(appID, forceLink)
-	},
-	ValidArgsFunction: cmdutil.AutoCompleteAppSlug,
+// GenRequest is the `gen` mode's input.
+type GenRequest struct {
+	Services []GenService `json:"services"`
 }
 
-func init() {
-	appCmd.AddCommand(linkAppCmd)
-	linkAppCmd.Flags().BoolVarP(&forceLink, "force", "f", false, "Force link even if the app is already linked.")
+// GenService is one service's config type.
+type GenService struct {
+	Name string `json:"name"`
+	// Package is the Go package clause the generated file declares.
+	Package string `json:"package"`
+	// Config is the type passed to `config.Load[T]()`, already resolved.
+	Config *TypeDesc `json:"config"`
+	// Defs are the named types used more than once, which are emitted as
+	// `#Name` definitions and referenced rather than inlined.
+	Defs []NamedDef `json:"defs,omitempty"`
 }
 
-func linkApp(appID string, force bool) {
-	// Determine the app root.
-	root, _, err := cmdutil.MaybeAppRoot()
-	if errors.Is(err, cmdutil.ErrNoEncoreApp) {
-		root, err = os.Getwd()
-	}
-	if err != nil {
-		cmdutil.Fatal(err)
+// NamedDef is a named type emitted as its own definition.
+type NamedDef struct {
+	// Name is the CUE definition's name, without the leading `#`.
+	Name string    `json:"name"`
+	Doc  string    `json:"doc,omitempty"`
+	Type *TypeDesc `json:"type"`
+}
+
+// TypeDesc is a type, described in terms neither language owns.
+//
+// A tagged union: exactly one of the shapes is meaningful for a given `kind`.
+// Deliberately not CUE's own AST and not Go's schema — the caller has neither, and
+// a shared vocabulary of six shapes is less to keep in step than either.
+type TypeDesc struct {
+	// Kind is one of: builtin, struct, list, map, ref.
+	Kind string `json:"kind"`
+
+	// Builtin is the CUE type name for kind=builtin, e.g. `string`, `uint16`,
+	// `bytes`. Passed through rather than re-derived: the caller decided that a
+	// UUID travels as a string, and two places deciding it would be two places to
+	// disagree.
+	Builtin string `json:"builtin,omitempty"`
+
+	// Fields, for kind=struct.
+	Fields []FieldDesc `json:"fields,omitempty"`
+
+	// Elem, for kind=list.
+	Elem *TypeDesc `json:"elem,omitempty"`
+
+	// Key and Value, for kind=map.
+	Key   *TypeDesc `json:"key,omitempty"`
+	Value *TypeDesc `json:"value,omitempty"`
+
+	// Ref is the name of a definition, for kind=ref.
+	Ref string `json:"ref,omitempty"`
+}
+
+// FieldDesc is one field of a struct.
+type FieldDesc struct {
+	// Name is the field's name as the config file writes it.
+	Name string    `json:"name"`
+	Doc  string    `json:"doc,omitempty"`
+	Type *TypeDesc `json:"type"`
+	// Optional marks a field a config file need not set.
+	Optional bool `json:"optional,omitempty"`
+}
+
+// GenResponse is the `gen` mode's output.
+type GenResponse struct {
+	// Files maps a service name to the contents of its `encore.gen.cue`.
+	Files  map[string]string `json:"files"`
+	Errors []ServiceError    `json:"errors,omitempty"`
+}
+
+func runGen(input []byte) error {
+	var req GenRequest
+	if err := json.Unmarshal(input, &req); err != nil {
+		return fmt.Errorf("could not parse the request: %w", err)
 	}
 
-	filePath := filepath.Join(root, "encore.app")
-	data, err := os.ReadFile(filePath)
-	if err != nil && !errors.Is(err, fs.ErrNotExist) {
-		cmdutil.Fatal(err)
-		os.Exit(1)
-	}
-	if len(bytes.TrimSpace(data)) == 0 {
-		// Treat missing and empty files as an empty object.
-		data = []byte("{}")
-	}
-
-	val, err := hujson.Parse(data)
-	if err != nil {
-		cmdutil.Fatal("could not parse encore.app: ", err)
-	}
-
-	appData, ok := val.Value.(*hujson.Object)
-	if !ok {
-		cmdutil.Fatal("could not parse encore.app: expected JSON object")
-	}
-
-	// Find the "id" value, if any.
-	var idValue *hujson.Value
-	for i := 0; i < len(appData.Members); i++ {
-		kv := &appData.Members[i]
-		lit, ok := kv.Name.Value.(hujson.Literal)
-		if !ok || lit.String() != "id" {
+	resp := GenResponse{Files: make(map[string]string, len(req.Services))}
+	for _, svc := range req.Services {
+		file, err := generateService(svc)
+		if err != nil {
+			resp.Errors = append(resp.Errors, ServiceError{
+				Service: svc.Name,
+				Message: err.Error(),
+			})
 			continue
 		}
-		idValue = &kv.Value
+		resp.Files[svc.Name] = file
 	}
 
-	if idValue != nil {
-		val, ok := idValue.Value.(hujson.Literal)
-		if ok && val.String() != "" && val.String() != appID && !force {
-			cmdutil.Fatal("the app is already linked.\n\nNote: to link to a different app, specify the --force flag.")
-		}
+	out, err := json.Marshal(resp)
+	if err != nil {
+		return fmt.Errorf("could not encode the response: %w", err)
 	}
-
-	if appID == "" {
-		if !term.IsTerminal(int(os.Stdin.Fd())) {
-			cmdutil.Fatal("no app id given.\n\nPass it directly: encore app link <app-id>\nCreate the app and find its id in the Encore Cloud dashboard at https://app.encore.dev")
-		}
-		// The app is not linked. Prompt the user for an app ID.
-		fmt.Println("Make sure the app is created on app.encore.dev, and then enter its ID to link it.")
-		fmt.Print("App ID: ")
-		if _, err := fmt.Scanln(&appID); err != nil {
-			cmdutil.Fatal(err)
-		} else if appID == "" {
-			cmdutil.Fatal("no app id given.")
-		}
-	}
-
-	if linked, err := validateAppSlug(appID); err != nil {
-		cmdutil.Fatal(err)
-	} else if !linked {
-		fmt.Fprintln(os.Stderr, "Error: that app does not exist, or you don't have access to it.")
-		os.Exit(1)
-	}
-
-	// Write it back to our data structure.
-	if idValue != nil {
-		idValue.Value = hujson.String(appID)
-	} else {
-		appData.Members = append(appData.Members, hujson.ObjectMember{
-			Name:  hujson.Value{Value: hujson.String("id")},
-			Value: hujson.Value{Value: hujson.String(appID)},
-		})
-	}
-
-	val.Format()
-	if err := xos.WriteFile(filePath, val.Pack(), 0644); err != nil {
-		cmdutil.Fatal(err)
-		os.Exit(1)
-	}
-
-	addEncoreRemote(root, appID)
-	fmt.Println("Successfully linked app!")
+	_, err = os.Stdout.Write(out)
+	return err
 }
 
-func validateAppSlug(slug string) (ok bool, err error) {
-	if _, err := conf.CurrentUser(); errors.Is(err, fs.ErrNotExist) {
-		cmdutil.Fatal("not logged in. Run 'encore auth login' first.")
-	} else if err != nil {
-		return false, err
+// generateService renders one service's `encore.gen.cue`.
+func generateService(svc GenService) (string, error) {
+	if svc.Config == nil {
+		return "", fmt.Errorf("no config type given")
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
-	if _, err := platform.GetApp(ctx, slug); err != nil {
-		var e platform.Error
-		if errors.As(err, &e) && e.HTTPCode == 404 {
-			return false, nil
-		}
-		return false, err
+	f := &ast.File{}
+	addComment(f, headerComment)
+	f.Decls = append(f.Decls, &ast.Package{Name: ast.NewIdent(svc.Package)})
+
+	// #Meta, whose tags are what make evaluation possible.
+	meta := metaDecl()
+	addComment(meta, metaComment)
+	f.Decls = append(f.Decls, meta)
+
+	// #Config, mirroring the Go type.
+	configType, err := toCue(svc.Config)
+	if err != nil {
+		return "", err
 	}
-	return true, nil
+	config := &ast.Field{
+		Label: ast.NewIdent("#Config"),
+		Value: configType,
+	}
+	addComment(config, configComment)
+	f.Decls = append(f.Decls, config)
+
+	// Inlined immediately, so a config file writes the fields at the top level
+	// rather than under `#Config`.
+	f.Decls = append(f.Decls, &ast.EmbedDecl{Expr: ast.NewIdent("#Config")})
+
+	// The definitions for types used more than once.
+	for _, def := range svc.Defs {
+		value, err := toCue(def.Type)
+		if err != nil {
+			return "", err
+		}
+		field := &ast.Field{
+			Label: ast.NewIdent("#" + def.Name),
+			Value: value,
+		}
+		if def.Doc != "" {
+			addComment(field, def.Doc)
+		}
+		f.Decls = append(f.Decls, field)
+	}
+
+	out, err := format.Node(f, format.Simplify())
+	if err != nil {
+		return "", fmt.Errorf("could not format the generated CUE: %w", err)
+	}
+	return string(out), nil
 }
 
-```
-
-### Core Architecture Module: `cli/cmd/encore/auth/auth.go`
-```
-package auth
-
-import (
-	"errors"
-	"fmt"
-	"os"
-
-	"github.com/spf13/cobra"
-
-	"encr.dev/cli/cmd/encore/cmdutil"
-	"encr.dev/cli/cmd/encore/root"
-	"encr.dev/cli/internal/login"
-	"encr.dev/cli/internal/telemetry"
-	"encr.dev/internal/conf"
-)
-
-var authKey string
-
-func init() {
-	authCmd := &cobra.Command{
-		Use:   "auth",
-		Short: "Commands to authenticate with Encore",
+// toCue maps a described type onto a CUE expression.
+func toCue(t *TypeDesc) (ast.Expr, error) {
+	if t == nil {
+		return nil, fmt.Errorf("missing type")
 	}
+	switch t.Kind {
+	case "builtin":
+		if t.Builtin == "" {
+			return nil, fmt.Errorf("builtin type with no name")
+		}
+		// `time.Time` arrives as a qualified name.
+		if pkg, name, ok := strings.Cut(t.Builtin, "."); ok {
+			return ast.NewSel(ast.NewIdent(pkg), name), nil
+		}
+		return ast.NewIdent(t.Builtin), nil
 
-	signupCmd := &cobra.Command{
-		Use:   "signup",
-		Short: "Create a new Encore account",
-
-		DisableFlagsInUseLine: true,
-		Run: func(cmd *cobra.Command, args []string) {
-			if err := DoLogin(DeviceAuth); err != nil {
-				cmdutil.Fatal(err)
+	case "struct":
+		fields := make([]any, 0, len(t.Fields))
+		for _, field := range t.Fields {
+			value, err := toCue(field.Type)
+			if err != nil {
+				return nil, err
 			}
-		},
-	}
-
-	loginCmd := &cobra.Command{
-		Use:   "login [--auth-key=<KEY>]",
-		Short: "Log in to Encore",
-
-		Run: func(cmd *cobra.Command, args []string) {
-			if authKey != "" {
-				if err := DoLoginWithAuthKey(); err != nil {
-					cmdutil.Fatal(err)
-				}
-			} else {
-				if err := DoLogin(DeviceAuth); err != nil {
-					cmdutil.Fatal(err)
+			f := &ast.Field{
+				Label: ast.NewIdent(field.Name),
+				Value: value,
+			}
+			if field.Optional {
+				// A position rather than a flag: CUE's AST marks optionality by
+				// where the `?` sits, and any valid position means present.
+				f.Optional = token.NoSpace.Pos()
+			}
+			if field.Doc != "" {
+				addComment(f, field.Doc)
+				// A field carrying a comment *above* it starts a new section, so it
+				// is separated from the run before it by a blank line — and so the
+				// formatter aligns it with its own neighbours rather than with
+				// fields it is visually apart from.
+				if strings.Contains(field.Doc, "\n") {
+					// The comment carries the position, not the field: the blank line
+					// belongs before the comment, and a field's own position is where
+					// its label starts — below it.
+					for _, cg := range ast.Comments(f) {
+						ast.SetRelPos(cg, token.NewSection)
+					}
 				}
 			}
-		},
-	}
+			fields = append(fields, f)
+		}
+		return ast.NewStruct(fields...), nil
 
-	logoutCmd := &cobra.Command{
-		Use:   "logout",
-		Short: "Logs out the currently logged in user",
+	case "list":
+		elem, err := toCue(t.Elem)
+		if err != nil {
+			return nil, err
+		}
+		return ast.NewList(&ast.Ellipsis{Type: elem}), nil
 
-		DisableFlagsInUseLine: true,
-		Run: func(cmd *cobra.Command, args []string) {
-			DoLogout()
-		},
-	}
+	case "map":
+		key, err := toCue(t.Key)
+		if err != nil {
+			return nil, err
+		}
+		value, err := toCue(t.Value)
+		if err != nil {
+			return nil, err
+		}
+		// `[string]: int` — a pattern constraint rather than a named field.
+		return ast.NewStruct(ast.NewList(key), value), nil
 
-	whoamiCmd := &cobra.Command{
-		Use:   "whoami",
-		Short: "Show the current logged in user",
+	case "ref":
+		if t.Ref == "" {
+			return nil, fmt.Errorf("reference with no name")
+		}
+		return ast.NewIdent("#" + t.Ref), nil
 
-		DisableFlagsInUseLine: true,
-		Run: func(cmd *cobra.Command, args []string) {
-			Whoami()
-		},
-	}
-
-	authCmd.AddCommand(signupCmd)
-
-	authCmd.AddCommand(loginCmd)
-	loginCmd.Flags().StringVarP(&authKey, "auth-key", "k", "", "Auth Key to use for login")
-
-	authCmd.AddCommand(logoutCmd)
-	authCmd.AddCommand(whoamiCmd)
-	root.Cmd.AddCommand(authCmd)
-}
-
-type Flow int
-
-const (
-	AutoFlow Flow = iota
-	Interactive
-	DeviceAuth
-)
-
-func DoLogin(flow Flow) (err error) {
-	var fn func() (*conf.Config, error)
-	switch flow {
-	case Interactive:
-		fn = login.Interactive
-	case DeviceAuth:
-		fn = login.DeviceAuth
 	default:
-		fn = login.DecideFlow
+		return nil, fmt.Errorf("unknown type kind %q", t.Kind)
 	}
-	cfg, err := fn()
-	if err != nil {
-		return err
-	}
-
-	if err := conf.Write(cfg); err != nil {
-		return fmt.Errorf("write credentials: %v", err)
-	}
-	fmt.Fprintln(os.Stdout, "Successfully logged in!")
-	return nil
 }
 
-func DoLogout() {
-	if err := telemetry.RotateAnonymousID(); err != nil {
-		fmt.Fprintln(os.Stderr, "could not logout:", err)
+// addComment attaches a doc comment to a node.
+//
+// A single-line comment on a field becomes a trailing one, which is how the
+// legacy generator reads and what a developer scanning a struct expects;
+// anything longer goes above it.
+func addComment(node ast.Node, text string) {
+	lines := strings.Split(strings.TrimRight(text, "\n"), "\n")
+	comment := &ast.CommentGroup{}
+	for _, line := range lines {
+		// An empty line is `//`, not `// ` — a trailing space in generated output
+		// is the kind of thing that shows up in every diff of the file forever.
+		marker := "//"
+		if line != "" {
+			marker = "// "
+		}
+		comment.List = append(comment.List, &ast.Comment{Text: marker + line})
 	}
 
-	if err := conf.Logout(); err != nil {
-		fmt.Fprintln(os.Stderr, "could not logout:", err)
+	_, isField := node.(*ast.Field)
+	if isField && len(lines) == 1 {
+		comment.Line = true
+		comment.Position = 4
+	} else {
+		comment.Doc = true
+	}
+	ast.AddComment(node, comment)
+}
+
+// metaDecl builds the `#Meta` block.
+//
+// Fixed text rather than derived: it describes the environment Encore injects,
+// which is the same for every service of every application, and the `@tag()`
+// names are a contract with `cueutil.Meta.ToTags`.
+func metaDecl() *ast.Field {
+	tag := func(name string) []*ast.Attribute {
+		return []*ast.Attribute{{Text: "@tag(" + name + ")"}}
+	}
+	field := func(name string, value ast.Expr, tagName, doc string) *ast.Field {
+		f := &ast.Field{Label: ast.NewIdent(name), Value: value, Attrs: tag(tagName)}
+		addComment(f, doc)
+		return f
+	}
+	oneOf := func(values ...string) ast.Expr {
+		var expr ast.Expr
+		for _, v := range values {
+			lit := ast.NewString(v)
+			if expr == nil {
+				expr = lit
+			} else {
+				expr = ast.NewBinExpr(token.OR, expr, lit)
+			}
+		}
+		return expr
+	}
+
+	environment := ast.NewStruct(
+		field("Name", ast.NewIdent("string"), "EnvName", "The name of this environment"),
+		field("Type", oneOf("production", "development", "ephemeral", "test"), "EnvType",
+			"The type of environment that the application is running in"),
+		field("Cloud", oneOf("aws", "azure", "gcp", "encore", "local"), "CloudType",
+			"The cloud provider that the application is running in"),
+	)
+
+	return &ast.Field{
+		Label: ast.NewIdent("#Meta"),
+		Value: ast.NewStru
+```
+
+### Core Architecture Module: `cmd/cueeval-encore/main.go`
+```
+// Command cueeval-encore is the Encore build pipeline's CUE half.
+//
+// Two modes, sharing one reason to exist: CUE is a constraint language whose only
+// mature implementation is Go's, and the pipeline that needs it is written in
+// Rust.
+//
+//   - **eval** (the default) evaluates a service's CUE files into the JSON the
+//     runtime reads from `ENCORE_CFG_<SERVICE>`.
+//   - **gen** writes each service's `encore.gen.cue` — the `#Meta` block whose
+//     `@tag()` bindings make evaluation possible at all, and a `#Config`
+//     definition mirroring the Go type passed to `config.Load[T]()`.
+//
+// The split between the two languages is the same in both: **Rust knows the
+// types, Go knows CUE.** For `gen` the caller sends a neutral description of the
+// config type and this builds the CUE AST and formats it with `cue/format`.
+// Reimplementing that formatter's alignment rules in Rust would be guesswork, and
+// the result is a file a developer reads and edits beside.
+//
+// # Interface
+//
+// A JSON request on stdin, a JSON response on stdout; the mode is the first
+// argument, defaulting to `eval`. JSON rather than flags so a service list of any
+// size fits, and so adding a field never changes an argument order.
+//
+//	eval:  {"app_root": "…", "meta": {…}, "services": [{"name": "echo", "rel_path": "echo"}]}
+//	    -> {"configs": {"echo": "{\"Name\":\"…\"}"}, "errors": [{"service": "…", "message": "…"}]}
+//
+//	gen:   {"services": [{"name": "echo", "package": "echo", "config": {…type…}, "defs": {…}}]}
+//	    -> {"files": {"echo": "// Code generated by encore…"}, "errors": […]}
+//
+// # Why a per-service error rather than a failed run
+//
+// One service's broken config should not stop the others from starting. The
+// caller reports the failures it is given and runs what it can, which is how the
+// rest of the pipeline treats a broken package.
+package main
+
+import (
+	"encoding/json/v2"
+	"fmt"
+	"io"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"encr.dev/pkg/cueutil"
+	"encr.dev/pkg/vfs"
+)
+
+// Request is what the caller sends on stdin.
+type Request struct {
+	// AppRoot is the module root the config files are collected from, and the
+	// directory service paths are relative to.
+	AppRoot string `json:"app_root"`
+	// Meta becomes the CUE tags an application can branch on (`@tag(EnvName)`).
+	Meta Meta `json:"meta"`
+	// Services are those that call config.Load; a service that does not is not
+	// listed, and gets no environment variable.
+	Services []Service `json:"services"`
+}
+
+// Meta is the environment as CUE sees it.
+type Meta struct {
+	APIBaseURL string `json:"api_base_url"`
+	EnvName    string `json:"env_name"`
+	EnvType    string `json:"env_type"`
+	CloudType  string `json:"cloud_type"`
+}
+
+// Service names a service and where its config files live.
+type Service struct {
+	Name string `json:"name"`
+	// RelPath is the service's directory relative to AppRoot, slash-separated.
+	RelPath string `json:"rel_path"`
+}
+
+// Response is what the caller reads from stdout.
+type Response struct {
+	// Configs maps a service name to its computed JSON. A service whose
+	// evaluation failed is absent and appears in Errors instead.
+	Configs map[string]string `json:"configs"`
+	Errors  []ServiceError    `json:"errors,omitempty"`
+}
+
+// ServiceError is one service's failure, in the user's terms.
+type ServiceError struct {
+	Service string `json:"service"`
+	Message string `json:"message"`
+}
+
+func main() {
+	if err := run(); err != nil {
+		// A failure of the *program* rather than of a service's config: bad input,
+		// an unreadable app root. Reported on stderr so it is never mistaken for a
+		// response.
+		fmt.Fprintf(os.Stderr, "cueeval-encore: %v\n", err)
 		os.Exit(1)
 	}
-	// Stop running daemon to clear any cached credentials
-	cmdutil.StopDaemon()
-	fmt.Fprintln(os.Stdout, "encore: logged out.")
 }
 
-func DoLoginWithAuthKey() error {
-	if err := LoginWithAuthKey(authKey); err != nil {
-		return err
+func run() error {
+	input, err := io.ReadAll(os.Stdin)
+	if err != nil {
+		return fmt.Errorf("could not read the request: %w", err)
 	}
-	fmt.Fprintln(os.Stdout, "Successfully logged in!")
-	return nil
+
+	mode := "eval"
+	if len(os.Args) > 1 {
+		mode = os.Args[1]
+	}
+	switch mode {
+	case "eval":
+		return runEval(input)
+	case "gen":
+		return runGen(input)
+	default:
+		return fmt.Errorf("unknown mode %q (expected eval or gen)", mode)
+	}
 }
 
-// LoginWithAuthKey exchanges the given auth key for credentials and persists them.
-func LoginWithAuthKey(key string) error {
-	cfg, err := login.WithAuthKey(key)
+func runEval(input []byte) error {
+	var req Request
+	if err := json.Unmarshal(input, &req); err != nil {
+		return fmt.Errorf("could not parse the request: %w", err)
+	}
+	if req.AppRoot == "" {
+		return fmt.Errorf("no app_root given")
+	}
+
+	files, err := configFiles(req.AppRoot)
 	if err != nil {
 		return err
 	}
-	if err := conf.Write(cfg); err != nil {
-		return fmt.Errorf("write credentials: %v", err)
-	}
-	return nil
-}
 
-// LoginWithEnvKeyIfNeeded logs in using the ENCORE_AUTH_KEY environment variable
-// when it is set and no user is currently logged in. This gives agents and CI a
-// non-interactive way to authenticate, avoiding the browser-based login flow.
-func LoginWithEnvKeyIfNeeded() {
-	key := os.Getenv("ENCORE_AUTH_KEY")
-	if key == "" {
-		return
-	}
-	if _, err := conf.CurrentUser(); err == nil {
-		return // already logged in
-	}
-	if err := LoginWithAuthKey(key); err != nil {
-		fmt.Fprintf(os.Stderr, "warning: ENCORE_AUTH_KEY login failed: %v\n", err)
-	}
-}
-
-func Whoami() {
-	cfg, err := conf.CurrentUser()
-	if err != nil {
-		if errors.Is(err, os.ErrNotExist) {
-			fmt.Fprint(os.Stdout, "not logged in.", cmdutil.Newline)
-			return
-		}
-		cmdutil.Fatal(err)
+	meta := &cueutil.Meta{
+		APIBaseURL: req.Meta.APIBaseURL,
+		EnvName:    req.Meta.EnvName,
+		EnvType:    cueutil.EnvType(req.Meta.EnvType),
+		CloudType:  cueutil.CloudType(req.Meta.CloudType),
 	}
 
-	if cfg.AppSlug != "" {
-		fmt.Fprintf(os.Stdout, "logged in as app %s%s", cfg.AppSlug, cmdutil.Newline)
-	} else {
-		fmt.Fprintf(os.Stdout, "logged in as %s%s", cfg.Email, cmdutil.Newline)
-	}
-}
-
-```
-
-### Core Architecture Module: `cli/cmd/encore/bits/add.go`
-```
-package bits
-
-import (
-	"context"
-	"fmt"
-	"os"
-
-	"github.com/cockroachdb/errors"
-	"github.com/spf13/cobra"
-
-	"encr.dev/cli/cmd/encore/cmdutil"
-	"encr.dev/pkg/bits"
-)
-
-var addCmd = &cobra.Command{
-	Use:   "add <name> [<path>]",
-	Short: "Add an Encore Bit to your application",
-	Args:  cobra.MinimumNArgs(1),
-
-	DisableFlagsInUseLine: true,
-	Run: func(c *cobra.Command, args []string) {
-		slug := args[0]
-		ctx := context.Background()
-		bit, err := bits.Get(ctx, slug)
-		if errors.Is(err, errBitNotFound) {
-			cmdutil.Fatalf("encore bit not found: %s", slug)
-		} else if err != nil {
-			cmdutil.Fatalf("could not lookup encore bit: %v", err)
-		}
-
-		workdir, err := os.MkdirTemp("", "encore-bit")
+	resp := Response{Configs: make(map[string]string, len(req.Services))}
+	for _, svc := range req.Services {
+		cfg, err := evaluate(files, svc.RelPath, meta)
 		if err != nil {
-			cmdutil.Fatal(err)
+			resp.Errors = append(resp.Errors, ServiceError{
+				Service: svc.Name,
+				Message: err.Error(),
+			})
+			continue
 		}
-		defer os.RemoveAll(workdir)
+		resp.Configs[svc.Name] = cfg
+	}
 
-		//prefix := args[0]
-		//if len(args) > 1 {
-		//	prefix = args[1]
-		//}
-
-		fmt.Fprintf(os.Stderr, "Downloading Encore Bit: %s\n", bit.Title)
-		if err := bits.Extract(ctx, bit, workdir); err != nil {
-			cmdutil.Fatalf("download failed: %v", err)
-		}
-
-		meta, err := bits.Describe(ctx, workdir)
-		if err != nil {
-			cmdutil.Fatalf("could not parse bit metadata: %v", err)
-		}
-
-		fmt.Fprintf(os.Stderr, "successfully got bit: %+v\n", meta)
-
-		//fmt.Fprintf(os.Stderr, "\n\nSuccessfully added Encore Bit: %s!\n", bit.Title)
-		//fmt.Fprintf(os.Stderr, "You can find the new bit under the %s/ directory.\n", prefix)
-	},
+	out, err := json.Marshal(resp)
+	if err != nil {
+		return fmt.Errorf("could not encode the response: %w", err)
+	}
+	_, err = os.Stdout.Write(out)
+	return err
 }
 
-func init() {
-	bitsCmd.AddCommand(addCmd)
+// evaluate computes one service's configuration as JSON.
+func evaluate(files fs.FS, relPath string, meta *cueutil.Meta) (string, error) {
+	value, err := cueutil.LoadFromFS(files, relPath, meta)
+	if err != nil {
+		return "", err
+	}
+	// A service with no config files at all yields the zero value, which is not an
+	// error: the service simply has nothing configured. An empty object is what
+	// the runtime's unmarshaler expects to find.
+	if !value.Exists() {
+		return "{}", nil
+	}
+	data, err := value.MarshalJSON()
+	if err != nil {
+		return "", err
+	}
+	return string(data), nil
+}
+
+// configFiles collects the application's CUE files into a virtual filesystem.
+//
+// The whole module's, not one service's: a service's config may import a package
+// declared elsewhere in the app, and CUE resolves those imports through the
+// module. `cue.mod` is carried wholesale for the same reason.
+func configFiles(appRoot string) (fs.FS, error) {
+	files, err := vfs.FromDir(appRoot, func(path string, info fs.DirEntry) bool {
+		return filepath.Ext(path) == ".cue" || inCueModDir(path, info)
+	})
+	if err != nil {
+		return nil, fmt.Errorf("could not collect the configuration files: %w", err)
+	}
+	return files, nil
+}
+
+// inCueModDir reports whether a path lies inside a `cue.mod` directory.
+func inCueModDir(path string, info fs.DirEntry) bool {
+	if !info.IsDir() {
+		path = filepath.Dir(path)
+	}
+	// Bounded rather than looping to the root: a path deeper than this is a
+	// symlink cycle, and walking it forever is worse than missing it.
+	for range 30 {
+		if strings.EqualFold(filepath.Base(path), "cue.mod") {
+			return true
+		}
+		parent := filepath.Dir(path)
+		if parent == path {
+			break
+		}
+		path = parent
+	}
+	return false
 }
 
 ```
 
-### Core Architecture Module: `cli/cmd/encore/bits/api.go`
+### Core Architecture Module: `crates/encore-postgres/codegen/src/main.rs`
 ```
-package bits
+#![warn(clippy::all)]
+#![allow(clippy::write_with_newline)]
 
-import (
-	"context"
-	"encoding/json"
-	"io"
-	"net/http"
-	"net/url"
+extern crate linked_hash_map;
+extern crate marksman_escape;
+extern crate phf_codegen;
+extern crate regex;
 
-	"github.com/cockroachdb/errors"
-)
+mod sqlstate;
+mod type_gen;
 
-type Bit struct {
-	ID          int64
-	Slug        string
-	Title       string
-	Description string
-	GitRepo     string
-	GitBranch   string
+fn main() {
+    sqlstate::build();
+    type_gen::build();
 }
 
-type ListResponse struct {
-	Bits []*Bit
+fn snake_to_camel(s: &str) -> String {
+    let mut out = String::new();
+
+    let mut upper = true;
+    for ch in s.chars() {
+        if ch == '_' {
+            upper = true;
+        } else {
+            let ch = if upper {
+                upper = false;
+                ch.to_ascii_uppercase()
+            } else {
+                ch
+            };
+            out.push(ch);
+        }
+    }
+
+    out
 }
 
-func List(ctx context.Context) ([]*Bit, error) {
-	resp, err := http.Get("https://automativity.encore.dev/bits")
-	if err != nil {
-		return nil, err
-	}
-	defer resp.Body.Close()
+```
 
-	if resp.StatusCode != 200 {
-		slurp, _ := io.ReadAll(resp.Body)
-		return nil, errors.Newf("got status %d: %s", resp.StatusCode, slurp)
-	}
-	var data ListResponse
-	if err := json.NewDecoder(resp.Body).Decode(&data); err != nil {
-		return nil, errors.Wrap(err, "decode json response")
-	}
-	return data.Bits, nil
+### Core Architecture Module: `crates/encore-postgres/codegen/src/sqlstate.rs`
+```
+use linked_hash_map::LinkedHashMap;
+use std::fs::File;
+use std::io::{BufWriter, Write};
+
+const ERRCODES_TXT: &str = include_str!("errcodes.txt");
+
+pub fn build() {
+    let mut file = BufWriter::new(File::create("../tokio-postgres/src/error/sqlstate.rs").unwrap());
+
+    let codes = parse_codes();
+
+    make_type(&mut file);
+    make_code(&codes, &mut file);
+    make_consts(&codes, &mut file);
+    make_inner(&codes, &mut file);
+    make_map(&codes, &mut file);
 }
 
-var errBitNotFound = errors.New("bit not found")
+fn parse_codes() -> LinkedHashMap<String, Vec<String>> {
+    let mut codes = LinkedHashMap::new();
 
-func Get(ctx context.Context, slug string) (*Bit, error) {
-	resp, err := http.Get("https://automativity.encore.dev/bits/" + url.PathEscape(slug))
-	if err != nil {
-		return nil, err
-	}
-	defer resp.Body.Close()
+    for line in ERRCODES_TXT.lines() {
+        if line.starts_with('#') || line.starts_with("Section") || line.trim().is_empty() {
+            continue;
+        }
 
-	if resp.StatusCode == 404 {
-		return nil, errBitNotFound
-	} else if resp.StatusCode != 200 {
-		slurp, _ := io.ReadAll(resp.Body)
-		return nil, errors.Newf("got status %d: %s", resp.StatusCode, slurp)
-	}
-	var bit Bit
-	if err := json.NewDecoder(resp.Body).Decode(&bit); err != nil {
-		return nil, errors.Wrap(err, "decode json response")
-	}
-	return &bit, nil
+        let mut it = line.split_whitespace();
+        let code = it.next().unwrap().to_owned();
+        it.next();
+        let name = it.next().unwrap().replace("ERRCODE_", "");
+
+        codes.entry(code).or_insert_with(Vec::new).push(name);
+    }
+
+    codes
+}
+
+fn make_type(file: &mut BufWriter<File>) {
+    write!(
+        file,
+        "// Autogenerated file - DO NOT EDIT
+
+/// A SQLSTATE error code
+#[derive(PartialEq, Eq, Clone, Debug)]
+pub struct SqlState(Inner);
+
+impl SqlState {{
+    /// Creates a `SqlState` from its error code.
+    pub fn from_code(s: &str) -> SqlState {{
+        match SQLSTATE_MAP.get(s) {{
+            Some(state) => state.clone(),
+            None => SqlState(Inner::Other(s.into())),
+        }}
+    }}
+"
+    )
+    .unwrap();
+}
+
+fn make_code(codes: &LinkedHashMap<String, Vec<String>>, file: &mut BufWriter<File>) {
+    write!(
+        file,
+        r#"
+    /// Returns the error code corresponding to the `SqlState`.
+    pub fn code(&self) -> &str {{
+        match &self.0 {{"#,
+    )
+    .unwrap();
+
+    for code in codes.keys() {
+        write!(
+            file,
+            r#"
+            Inner::E{code} => "{code}","#,
+            code = code,
+        )
+        .unwrap();
+    }
+
+    write!(
+        file,
+        r#"
+            Inner::Other(code) => code,
+        }}
+    }}
+        "#
+    )
+    .unwrap();
+}
+
+fn make_consts(codes: &LinkedHashMap<String, Vec<String>>, file: &mut BufWriter<File>) {
+    for (code, names) in codes {
+        for name in names {
+            write!(
+                file,
+                r#"
+    /// {code}
+    pub const {name}: SqlState = SqlState(Inner::E{code});
+"#,
+                name = name,
+                code = code,
+            )
+            .unwrap();
+        }
+    }
+
+    write!(file, "}}").unwrap();
+}
+
+fn make_inner(codes: &LinkedHashMap<String, Vec<String>>, file: &mut BufWriter<File>) {
+    write!(
+        file,
+        r#"
+
+#[derive(PartialEq, Eq, Clone, Debug)]
+#[allow(clippy::upper_case_acronyms)]
+enum Inner {{"#,
+    )
+    .unwrap();
+    for code in codes.keys() {
+        write!(
+            file,
+            r#"
+    E{},"#,
+            code,
+        )
+        .unwrap();
+    }
+    write!(
+        file,
+        r#"
+    Other(Box<str>),
+}}
+        "#,
+    )
+    .unwrap();
+}
+
+fn make_map(codes: &LinkedHashMap<String, Vec<String>>, file: &mut BufWriter<File>) {
+    let mut builder = phf_codegen::Map::new();
+    for (code, names) in codes {
+        builder.entry(&**code, &format!("SqlState::{}", &names[0]));
+    }
+    write!(
+        file,
+        "
+#[rustfmt::skip]
+static SQLSTATE_MAP: phf::Map<&'static str, SqlState> = \n{};\n",
+        builder.build()
+    )
+    .unwrap();
+}
+
+```
+
+### Core Architecture Module: `crates/encore-postgres/codegen/src/type_gen.rs`
+```
+use marksman_escape::Escape;
+use regex::Regex;
+use std::collections::{BTreeMap, HashMap};
+use std::fmt::Write as _;
+use std::fs::File;
+use std::io::{BufWriter, Write};
+use std::iter;
+use std::str;
+
+use crate::snake_to_camel;
+
+const PG_TYPE_DAT: &str = include_str!("pg_type.dat");
+const PG_RANGE_DAT: &str = include_str!("pg_range.dat");
+
+struct Type {
+    name: String,
+    variant: String,
+    ident: String,
+    kind: String,
+    typtype: Option<String>,
+    element: u32,
+    doc: String,
+}
+
+pub fn build() {
+    let mut file = BufWriter::new(File::create("../postgres-types/src/type_gen.rs").unwrap());
+    let types = parse_types();
+
+    make_header(&mut file);
+    make_enum(&mut file, &types);
+    make_impl(&mut file, &types);
+    make_consts(&mut file, &types);
+}
+
+struct DatParser<'a> {
+    it: iter::Peekable<str::CharIndices<'a>>,
+    s: &'a str,
+}
+
+impl<'a> DatParser<'a> {
+    fn new(s: &'a str) -> DatParser<'a> {
+        DatParser {
+            it: s.char_indices().peekable(),
+            s,
+        }
+    }
+
+    fn parse_array(&mut self) -> Vec<HashMap<String, String>> {
+        self.eat('[');
+        let mut vec = vec![];
+        while !self.try_eat(']') {
+            let object = self.parse_object();
+            vec.push(object);
+        }
+        self.eof();
+
+        vec
+    }
+
+    fn parse_object(&mut self) -> HashMap<String, String> {
+        let mut object = HashMap::new();
+
+        self.eat('{');
+        loop {
+            let key = self.parse_ident();
+            self.eat('=');
+            self.eat('>');
+            let value = self.parse_string();
+            object.insert(key, value);
+            if !self.try_eat(',') {
+                break;
+            }
+        }
+        self.eat('}');
+        self.eat(',');
+
+        object
+    }
+
+    fn parse_ident(&mut self) -> String {
+        self.skip_ws();
+
+        let start = match self.it.peek() {
+            Some((i, _)) => *i,
+            None => return "".to_string(),
+        };
+
+        loop {
+            match self.it.peek() {
+                Some((_, 'a'..='z')) | Some((_, '_')) => {
+                    self.it.next();
+                }
+                Some((i, _)) => return self.s[start..*i].to_string(),
+                None => return self.s[start..].to_string(),
+            }
+        }
+    }
+
+    fn parse_string(&mut self) -> String {
+        self.skip_ws();
+
+        let mut s = String::new();
+
+        self.eat('\'');
+        loop {
+            match self.it.next() {
+                Some((_, '\'')) => return s,
+                Some((_, '\\')) => {
+                    let (_, ch) = self.it.next().expect("unexpected eof");
+                    s.push(ch);
+                }
+                Some((_, ch)) => s.push(ch),
+                None => panic!("unexpected eof"),
+            }
+        }
+    }
+
+    fn eat(&mut self, target: char) {
+        self.skip_ws();
+
+        match self.it.next() {
+            Some((_, ch)) if ch == target => {}
+            Some((_, ch)) => panic!("expected {} but got {}", target, ch),
+            None => panic!("expected {} but got eof", target),
+        }
+    }
+
+    fn try_eat(&mut self, target: char) -> bool {
+        if self.peek(target) {
+            self.eat(target);
+            true
+        } else {
+            false
+        }
+    }
+
+    fn peek(&mut self, target: char) -> bool {
+        self.skip_ws();
+
+        matches!(self.it.peek(), Some((_, ch)) if *ch == target)
+    }
+
+    fn eof(&mut self) {
+        self.skip_ws();
+        if let Some((_, ch)) = self.it.next() {
+            panic!("expected eof but got {}", ch);
+        }
+    }
+
+    fn skip_ws(&mut self) {
+        loop {
+            match self.it.peek() {
+                Some(&(_, '#')) => self.skip_to('\n'),
+                Some(&(_, '\n')) | Some(&(_, ' ')) | Some(&(_, '\t')) => {
+                    self.it.next();
+                }
+                _ => break,
+            }
+        }
+    }
+
+    fn skip_to(&mut self, target: char) {
+        for (_, ch) in &mut self.it {
+            if ch == target {
+                break;
+            }
+        }
+    }
+}
+
+fn parse_types() -> BTreeMap<u32, Type> {
+    let raw_types = DatParser::new(PG_TYPE_DAT).parse_array();
+    let raw_ranges = DatParser::new(PG_RANGE_DAT).parse_array();
+
+    let oids_by_name = raw_types
+        .iter()
+        .map(|m| (m["typname"].clone(), m["oid"].parse::<u32>().unwrap()))
+        .collect::<HashMap<_, _>>();
+
+    let range_elements = raw_ranges
+        .iter()
+        .map(|m| {
+            (
+                oids_by_name[&*m["rngtypid"]],
+                oids_by_name[&*m["rngsubtype"]],
+            )
+        })
+        .collect::<HashMap<_, _>>();
+    let multi_range_elements = raw_ranges
+        .iter()
+        .map(|m| {
+            (
+                oids_by_name[&*m["rngmultitypid"]],
+                oids_by_name[&*m["rngsubtype"]],
+            )
+        })
+        .collect::<HashMap<_, _>>();
+
+    let range_vector_re = Regex::new("(range|vector)$").unwrap();
+    let array_re = Regex::new("^_(.*)").unwrap();
+
+    let mut types = BTreeMap::new();
+
+    for raw_type in raw_types {
+        let oid = raw_type["oid"].parse::<u32>().unwrap();
+
+        let name = raw_type["typname"].clone();
+
+        let ident = range_vector_re.replace(&name, "_$1");
+        let ident = array_re.replace(&ident, "${1}_array");
+        let variant = snake_to_camel(&ident);
+        let ident = ident.to_ascii_uppercase();
+
+        let kind = raw_type["typcategory"].clone();
+
+        // we need to be able to pull composite fields and enum variants at runtime
+        if kind == "C" || kind == "E" {
+            continue;
+        }
+
+        let typtype = raw_type.get("typtype").cloned();
+
+        let element = match &*kind {
+            "R" => match typtype
+                .as_ref()
+                .expect("range type must have typtype")
+                .as_str()
+            {
+                "r" => range_elements[&oid],
+                "m" => multi_range_elements[&oid],
+                typtype => panic!("invalid range typtype {}", typtype),
+            },
+            "A" => oids_by_name[&raw_type["typelem"]],
+            _ => 0,
+        };
+
+        let doc_name = array_re.replace(&name, "$1[]").to_ascii_uppercase();
+        let mut doc = doc_name.clone();
+        if let Some(descr) = raw_type.get("descr") {
+            write!(doc, " - {}", descr).unwrap();
+        }
+        let doc = Escape::new(doc.as_bytes().iter().cloned()).collect();
+        let doc = String::from_utf8(doc).unwrap();
+
+        if let Some(array_type_oid) = raw_type.get("array_type_oid") {
+            let array_type_oid = array_type_oid.parse::<u32>().unwrap();
+
+            let name = format!("_{}", name);
+            let variant = format!("{}Array", variant);
+            let doc = format!("{}&#91;&#93;", doc_name);
+            let ident = format!("{}_ARRAY", ident);
+
+            let type_ = Type {
+                name,
+                variant,
+                ident,
+                kind: "A".to_string(),
+                typtype: None,
+                element: oid,
+                doc,
+            };
+            types.insert(array_type_oid, type_);
+        }
+
+        let type_ = Type {
+            name,
+            variant,
+            ident,
+            kind,
+            typtype,
+            element,
+            doc,
+        };
+        types.insert(oid, type_);
+    }
+
+    types
+}
+
+fn make_header(w: &mut BufWriter<File>) {
+    write!(
+        w,
+        "// Autogenerated file - DO NOT EDIT
+use std::sync::Arc;
+
+use crate::{{Type, Oid, Kind}};
+
+#[derive(PartialEq, Eq, Debug, Hash)]
+pub struct Other {{
+    pub name: String,
+    pub oid: Oid,
+    pub kind: Kind,
+    pub schema: String,
+}}
+"
+    )
+    .unwrap();
+}
+
+fn make_enum(w: &mut BufWriter<File>, types: &BTreeMap<u32, Type>) {
+    write!(
+        w,
+        "
+#[derive(PartialEq, Eq, Clone, Debug, Hash)]
+pub enum Inner {{"
+    )
+    .unwrap();
+
+    for type_ in types.values() {
+        write!(
+            w,
+            "
+    {},",
+            type_.variant
+        )
+        .unwrap();
+    }
+
+    write!(
+        w,
+        r"
+    Other(Arc<Other>),
+}}
+
+"
+    )
+    .unwrap();
+}
+
+fn make_impl(w: &mut BufWriter<File>, types: &BTreeMap<u32, Type>) {
+    write!(
+        w,
+        "impl Inner {{
+    pub fn from_oid(oid: Oid) -> Option<Inner> {{
+        match oid {{
+",
+    )
+    .unwrap();
+
+    for (oid, type_) in types {
+        writeln!(w, "            {} => Some(Inner::{}),", oid, type_.variant).unwrap();
+    }
+
+    writeln!(
+        w,
+        "            _ => None,
+        }}
+    }}
+
+    pub fn oid(&self) -> Oid {{
+        match *self {{",
+    )
+    .unwrap();
+
+    for (oid, type_) in types {
+        writeln!(w, "            Inner::{} => {},", type_.variant, oid).unwrap();
+    }
+
+    writeln!(
+        w,
+        "            Inner::Other(ref u) => u.oid,
+        }}
+    }}
+
+    pub fn kind(&self) -> &Kind {{
+        match *self {{",
+    )
+    .unwrap();
+
+    for type_ in types.values() {
+        let kind = match &*type_.kind {
+            "P" => "Pseudo".to_owned(),
+            "A" => format!("Array(Type(Inner::{}))", types[&type_.element].variant),
+            "R" => match type_
+                .typtype
+                .as_ref()
+                .expect("range type must have typtype")
+                .as_str()
+            {
+                "r" => format!("Range(Type(Inner::{}))", types[&type_.element].variant),
+                "m" => format!("Multirange(Type(Inner::{}))", types[&type_.element].variant),
+                typtype => panic!("invalid range typtype {}", typtype),
+            },
+            _ => "Simple".to_owned(),
+        };
+
+        writeln!(
+            w,
+            "            Inner::{} => {{
+                &Kind::{}
+            }}",
+            type_.variant, kind
+        )
+        .unwrap();
+    }
+
+    writeln!(
+        w,
+        r#"            Inner::Other(ref u) => &u.kind,
+        }}
+    }}
+
+    pub fn name(&self) -> &str {{
+        match *self {{"#,
+    )
+    .unwrap();
+
+
+```
+
+### Core Architecture Module: `crates/encore-postgres/postgres-derive/src/accepts.rs`
+```
+use proc_macro2::{Span, TokenStream};
+use quote::quote;
+use std::iter;
+use syn::Ident;
+
+use crate::composites::Field;
+use crate::enums::Variant;
+
+pub fn transparent_body(field: &syn::Field) -> TokenStream {
+    let ty = &field.ty;
+
+    quote! {
+        <#ty as ::postgres_types::ToSql>::accepts(type_)
+    }
+}
+
+pub fn domain_body(name: &str, field: &syn::Field) -> TokenStream {
+    let ty = &field.ty;
+
+    quote! {
+        if type_.name() != #name {
+            return false;
+        }
+
+        match *type_.kind() {
+            ::postgres_types::Kind::Domain(ref type_) => {
+                <#ty as ::postgres_types::ToSql>::accepts(type_)
+            }
+            _ => false,
+        }
+    }
+}
+
+pub fn enum_body(name: &str, variants: &[Variant], allow_mismatch: bool) -> TokenStream {
+    let num_variants = variants.len();
+    let variant_names = variants.iter().map(|v| &v.name);
+
+    if allow_mismatch {
+        quote! {
+            type_.name() == #name
+        }
+    } else {
+        quote! {
+            if type_.name() != #name {
+                return false;
+            }
+
+            match *type_.kind() {
+                ::postgres_types::Kind::Enum(ref variants) => {
+                    if variants.len() != #num_variants {
+                        return false;
+                    }
+
+                    variants.iter().all(|v| {
+                        match &**v {
+                            #(
+                                #variant_names => true,
+                            )*
+                            _ => false,
+                        }
+                    })
+                }
+                _ => false,
+            }
+        }
+    }
+}
+
+pub fn composite_body(name: &str, trait_: &str, fields: &[Field]) -> TokenStream {
+    let num_fields = fields.len();
+    let trait_ = Ident::new(trait_, Span::call_site());
+    let traits = iter::repeat(&trait_);
+    let field_names = fields.iter().map(|f| &f.name);
+    let field_types = fields.iter().map(|f| &f.type_);
+
+    quote! {
+        if type_.name() != #name {
+            return false;
+        }
+
+        match *type_.kind() {
+            ::postgres_types::Kind::Composite(ref fields) => {
+                if fields.len() != #num_fields {
+                    return false;
+                }
+
+                fields.iter().all(|f| {
+                    match f.name() {
+                        #(
+                            #field_names => {
+                                <#field_types as ::postgres_types::#traits>::accepts(f.type_())
+                            }
+                        )*
+                        _ => false,
+                    }
+                })
+            }
+            _ => false,
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `crates/encore-postgres/postgres-derive/src/case.rs`
+```
+#[allow(deprecated, unused_imports)]
+use std::ascii::AsciiExt;
+
+use heck::{
+    ToKebabCase, ToLowerCamelCase, ToShoutyKebabCase, ToShoutySnakeCase, ToSnakeCase, ToTrainCase,
+    ToUpperCamelCase,
+};
+
+use self::RenameRule::*;
+
+/// The different possible ways to change case of fields in a struct, or variants in an enum.
+#[allow(clippy::enum_variant_names)]
+#[derive(Copy, Clone, PartialEq)]
+pub enum RenameRule {
+    /// Rename direct children to "lowercase" style.
+    LowerCase,
+    /// Rename direct children to "UPPERCASE" style.
+    UpperCase,
+    /// Rename direct children to "PascalCase" style, as typically used for
+    /// enum variants.
+    PascalCase,
+    /// Rename direct children to "camelCase" style.
+    CamelCase,
+    /// Rename direct children to "snake_case" style, as commonly used for
+    /// fields.
+    SnakeCase,
+    /// Rename direct children to "SCREAMING_SNAKE_CASE" style, as commonly
+    /// used for constants.
+    ScreamingSnakeCase,
+    /// Rename direct children to "kebab-case" style.
+    KebabCase,
+    /// Rename direct children to "SCREAMING-KEBAB-CASE" style.
+    ScreamingKebabCase,
+
+    /// Rename direct children to "Train-Case" style.
+    TrainCase,
+}
+
+pub const RENAME_RULES: &[&str] = &[
+    "lowercase",
+    "UPPERCASE",
+    "PascalCase",
+    "camelCase",
+    "snake_case",
+    "SCREAMING_SNAKE_CASE",
+    "kebab-case",
+    "SCREAMING-KEBAB-CASE",
+    "Train-Case",
+];
+
+impl RenameRule {
+    pub fn from_str(rule: &str) -> Option<RenameRule> {
+        match rule {
+            "lowercase" => Some(LowerCase),
+            "UPPERCASE" => Some(UpperCase),
+            "PascalCase" => Some(PascalCase),
+            "camelCase" => Some(CamelCase),
+            "snake_case" => Some(SnakeCase),
+            "SCREAMING_SNAKE_CASE" => Some(ScreamingSnakeCase),
+            "kebab-case" => Some(KebabCase),
+            "SCREAMING-KEBAB-CASE" => Some(ScreamingKebabCase),
+            "Train-Case" => Some(TrainCase),
+            _ => None,
+        }
+    }
+    /// Apply a renaming rule to an enum or struct field, returning the version expected in the source.
+    pub fn apply_to_field(&self, variant: &str) -> String {
+        match *self {
+            LowerCase => variant.to_lowercase(),
+            UpperCase => variant.to_uppercase(),
+            PascalCase => variant.to_upper_camel_case(),
+            CamelCase => variant.to_lower_camel_case(),
+            SnakeCase => variant.to_snake_case(),
+            ScreamingSnakeCase => variant.to_shouty_snake_case(),
+            KebabCase => variant.to_kebab_case(),
+            ScreamingKebabCase => variant.to_shouty_kebab_case(),
+            TrainCase => variant.to_train_case(),
+        }
+    }
+}
+
+#[test]
+fn rename_field() {
+    for &(original, lower, upper, camel, snake, screaming, kebab, screaming_kebab) in &[
+        (
+            "Outcome", "outcome", "OUTCOME", "outcome", "outcome", "OUTCOME", "outcome", "OUTCOME",
+        ),
+        (
+            "VeryTasty",
+            "verytasty",
+            "VERYTASTY",
+            "veryTasty",
+            "very_tasty",
+            "VERY_TASTY",
+            "very-tasty",
+            "VERY-TASTY",
+        ),
+        ("A", "a", "A", "a", "a", "A", "a", "A"),
+        ("Z42", "z42", "Z42", "z42", "z42", "Z42", "z42", "Z42"),
+    ] {
+        assert_eq!(LowerCase.apply_to_field(original), lower);
+        assert_eq!(UpperCase.apply_to_field(original), upper);
+        assert_eq!(PascalCase.apply_to_field(original), original);
+        assert_eq!(CamelCase.apply_to_field(original), camel);
+        assert_eq!(SnakeCase.apply_to_field(original), snake);
+        assert_eq!(ScreamingSnakeCase.apply_to_field(original), screaming);
+        assert_eq!(KebabCase.apply_to_field(original), kebab);
+        assert_eq!(ScreamingKebabCase.apply_to_field(original), screaming_kebab);
+    }
+}
+
+```
+
+### Core Architecture Module: `crates/encore-postgres/postgres-derive/src/composites.rs`
+```
+use proc_macro2::Span;
+use syn::{
+    Error, GenericParam, Generics, Ident, Path, PathSegment, Type, TypeParamBound,
+    punctuated::Punctuated,
+};
+
+use crate::{case::RenameRule, overrides::Overrides};
+
+pub struct Field {
+    pub name: String,
+    pub ident: Ident,
+    pub type_: Type,
+}
+
+impl Field {
+    pub fn parse(raw: &syn::Field, rename_all: Option<RenameRule>) -> Result<Field, Error> {
+        let overrides = Overrides::extract(&raw.attrs, false)?;
+        let ident = raw.ident.as_ref().unwrap().clone();
+
+        // field level name override takes precendence over container level rename_all override
+        let name = match overrides.name {
+            Some(n) => n,
+            None => {
+                let name = ident.to_string();
+                let stripped = name.strip_prefix("r#").map(String::from).unwrap_or(name);
+
+                match rename_all {
+                    Some(rule) => rule.apply_to_field(&stripped),
+                    None => stripped,
+                }
+            }
+        };
+
+        Ok(Field {
+            name,
+            ident,
+            type_: raw.ty.clone(),
+        })
+    }
+}
+
+pub(crate) fn append_generic_bound(mut generics: Generics, bound: &TypeParamBound) -> Generics {
+    for param in &mut generics.params {
+        if let GenericParam::Type(param) = param {
+            param.bounds.push(bound.to_owned())
+        }
+    }
+    generics
+}
+
+pub(crate) fn new_derive_path(last: PathSegment) -> Path {
+    let mut path = Path {
+        leading_colon: None,
+        segments: Punctuated::new(),
+    };
+    path.segments
+        .push(Ident::new("postgres_types", Span::call_site()).into());
+    path.segments.push(last);
+    path
+}
+
+```
+
+### Core Architecture Module: `crates/encore-postgres/postgres-derive/src/enums.rs`
+```
+use syn::{Error, Fields, Ident};
+
+use crate::{case::RenameRule, overrides::Overrides};
+
+pub struct Variant {
+    pub ident: Ident,
+    pub name: String,
+}
+
+impl Variant {
+    pub fn parse(raw: &syn::Variant, rename_all: Option<RenameRule>) -> Result<Variant, Error> {
+        match raw.fields {
+            Fields::Unit => {}
+            _ => {
+                return Err(Error::new_spanned(
+                    raw,
+                    "non-C-like enums are not supported",
+                ));
+            }
+        }
+        let overrides = Overrides::extract(&raw.attrs, false)?;
+
+        // variant level name override takes precendence over container level rename_all override
+        let name = overrides.name.unwrap_or_else(|| match rename_all {
+            Some(rule) => rule.apply_to_field(&raw.ident.to_string()),
+            None => raw.ident.to_string(),
+        });
+        Ok(Variant {
+            ident: raw.ident.clone(),
+            name,
+        })
+    }
 }
 
 ```
@@ -1796,256 +1734,216 @@ func Get(ctx context.Context, slug string) (*Bit, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `12bd01f6` (2026-12-08)
-**Commit Message**: v2/compiler/build: gzip the linked static config so large apps build on Linux (#2686)
+### Incident Patch 1: `6669784e` (2026-12-09)
+**Commit Message**: fix(cli): print encore version with a v, as releases are tagged
 
-## Problem
+`encore version` prints v2.0.4, matching the release tag and Encore v1's
+output. `encore --version` keeps the bare version: released CLIs' upgrade
+reads it from the new executable and compares it with the release's
+version, so a `v` there would fail every upgrade from them. The upgrade
+check now strips a `v` too, so --version can gain one later.
 
-The compiler links each app's static config into the binary as one
-linker flag:
-`-ldflags "-X 'encore.dev/appruntime/shared/appconf.static=<base64
-JSON>'"` (`writeStaticConfig` in `v2/compiler/build/build.go`). Both app
-builds and test builds go through it.
-
-Linux refuses to start a program with any single argument over 32 pages,
-which is 128 KiB with 4 KiB pages. Once an app's static config passes
-that, go fails to start:
-
-```
-fork/exec .../encore-go/bin/go: argument list too long
-```
-
-macOS limits only the total size of arguments and environment, so the
-same app builds on a Mac and fails in Linux CI or a Linux build
-container. The flag grows with the number of services, endpoints and
-Pub/Sub subscriptions, so an app near the limit starts failing when it
-adds one more service. Test builds hit it first, because their config
-also lists each service's absolute folder in `TestServiceMap`.
-
-## Fix
-
-The compiler now gzips the JSON before base64 and marks it with the
-`gzip:` prefix that `ENCORE_RUNTIME_CONFIG` and `ENCORE_APP_META`
-already use. `config.ParseStatic` reads either form, so a b
-
-**File**: `runtimes/go/appruntime/exported/config/parse.go` (modified, +25/-1)
+**File**: `crates/encore_cli/src/main.rs` (modified, +3/-1)
 ```diff
-@@ -497,15 +497,39 @@ func ParseRuntime(runtimeConfig, runtimeConfigPath, processCfg, infraCfgPath, de
- 	return cfg
- }
- 
--// ParseStatic parses the Encore static config.
-+// EncodeStatic encodes the Encore static config for linking into a binary, in the form ParseStatic reads.
-+// It is gzipped, since a large app's config can pass Linux's 128 KiB limit on one command-line argument.
-+func EncodeStatic(static *Static) (string, error) {
-+	data, err := json.Marshal(static)
-+	if err != nil {
-+		return "", fmt.Errorf("marshal the static config: %w", err)
-+	}
-+	var buf bytes.Buffer
-+	gz := gzip.NewWriter(&buf)
-+	if _, err := gz.Write(data); err != nil {
-+		return "", fmt.Errorf("gzip the static config: %w", err)
-+	}
-+	if err := gz.Close(); err != nil {
-+		return "", fmt.Errorf("gzip the static config: %w", err)
-+	}
-+	return "gzip:" + base64.StdEncoding.EncodeToString(buf.Bytes()), nil
-+}
-+
-+// ParseStatic parses the Encore static config, gzipped as EncodeStatic writes it, or as base64 JSON without gzip.
- func ParseStatic(config string) *Static {
- 	if config == "" {
- 		log.Fatalln("encore runtime: fatal error: no encore static config provided")
- 	}
-+	config, isGzipped := strings.CutPrefix(config, "gzip:")
- 	bytes, err := base64.StdEncoding.DecodeString(config)
- 	if err != nil {
- 		log.Fatalln("encore runtime: fatal error: could not decode encore static config:", err)
- 	}
-+	if isGzipped {
-+		if bytes, err = gunzip(bytes); err != nil {
-+			log.Fatalln("encore runtime: fatal error: could not gunzip encore static config:", err)
-+		}
-+	}
- 	var cfg Static
- 	if err := json.Unmarshal(bytes, &cfg); err != nil {
- 		log.Fatalln("encore runtime: fatal error: could not parse encore static config:", err)
-```
-
-**File**: `runtimes/go/appruntime/exported/config/parse_test.go` (modified, +35/-0)
-```diff
-@@ -223,3 +223,38 @@ func TestParseInfraConfigSQLAuthMethod(t *testing.T) {
- 	}
- 	c.Assert(got, qt.DeepEquals, map[string]SQLAuthMethod{"iam": SQLAuthGCPIAM, "pw": SQLAuthPassword})
- }
-+
-+func TestParseStatic(t *testing.T) {
-+	static := &Static{
-+		EncoreCompiler: "EncoreCLI/test",
-+		AppCommit:      CommitInfo{Revision: "abc123"},
-+		Testing:        true,
-+		TestServiceMap: map[string]string{"svc": "/app/svc"},
-+	}
-+
-+	t.Run("reads what EncodeStatic writes", func(t *testing.T) {
-+		c := qt.New(t)
-+		encoded, err := EncodeStatic(static)
-+		c.Assert(err, qt.IsNil)
-+		c.Assert(ParseStatic(encoded), qt.DeepEquals, static)
-+	})
-+
-+	t.Run("reads base64 JSON without gzip", func(t *testing.T) {
-+		c := qt.New(t)
-+		data, err := json.Marshal(static)
-+		c.Assert(err, qt.IsNil)
-+		c.Assert(ParseStatic(base64.StdEncoding.EncodeToString(data)), qt.DeepEquals, static)
-+	})
-+}
-+
-+func TestEncodeStatic(t *testing.T) {
-+	t.Run("writes the same string for the same config", func(t *testing.T) {
-+		c := qt.New(t)
-+		static := &Static{TestServiceMap: map[string]string{"a": "/app/a", "b": "/app/b", "c": "/app/c"}}
-+		first, err := EncodeStatic(static)
-+		c.Assert(err, qt.IsNil)
-+		second, err := EncodeStatic(static)
-+		c.Assert(err, qt.IsNil)
-+		c.Assert(second, qt.Equals, first)
-+	})
-+}
-```
-
-**File**: `v2/compiler/build/build.go` (modified, +5/-6)
-```diff
-@@ -5,7 +5,6 @@ package build
- import (
- 	"bytes"
- 	"context"
--	"encoding/base64"
- 	"encoding/json"
- 	"fmt"
- 	"go/token"
-@@ -329,13 +328,13 @@ func (b *builder) buildMain() {
- }
- 
- func (b *builder) writeStaticConfig(ldflags *strings.Builder, static *config.Static) {
--	// Marshal the static config and add it as a linker flag.
--	ldflags.WriteString("-X 'encore.dev/appruntime/shared/appconf.static=")
--	data, err := json.Marshal(static)
-+	// Encode the static config and add it as a linker flag.
-+	encoded, err := config.EncodeStatic(static)
- 	if err != nil {
--		b.errs.Fatalf(token.NoPos, "unable to marshal static config: %v", err)
-+		b.errs.Fatalf(token.NoPos, "unable to encode static config: %v", err)
- 	}
--	ldflags.WriteString(base64.StdEncoding.EncodeToString(data))
-+	ldflags.WriteString("-X 'encore.dev/appruntime/shared/appconf.static=")
-+	ldflags.WriteString(encoded)
- 	ldflags.WriteByte('\'')
+@@ -2137,7 +2137,9 @@ fn run_version() -> anyhow::Result<()> {
+             .map_err(|err| api_error("Host.Version", err))?;
+         anyhow::Ok(resp.into_owned().version)
+     })?;
+-    println!("{version}");
++    // As the release is tagged. `encore --version` keeps the bare version:
++    // released CLIs' `encore version update` reads it from the new executable.
++    println!("v{version}");
+     Ok(())
  }
  
 ```
 
-**File**: `v2/compiler/build/build_test.go` (modified, +46/-0)
+**File**: `crates/encore_cli/src/upgrade.rs` (modified, +4/-1)
 ```diff
-@@ -11,6 +11,7 @@ import (
- 	"os"
- 	"os/exec"
- 	"path/filepath"
-+	"reflect"
- 	"runtime"
- 	"slices"
- 	"strings"
-@@ -133,6 +134,51 @@ func buildEmptyMain(t *testing.T, cfg *Config, debug builderpkg.DebugMode) map[s
- 	return settings
- }
- 
-+func TestWriteStaticConfig(t *testing.T) {
-+	t.Run("a large app's config fits in one Linux command-line argument", func(t *testing.T) {
-+		// Linux refuses to start a program with any one argument over 32 pages (128 KiB with 4 KiB pages).
-+		const maxArgLen = 128 * 1024
-+
-+		// A thousand services in a deep checkout, as a large app's test build links them.
-+		static := &config.Static{
-+			EncoreCompiler: "EncoreCLI/test",
-+			Testing:        true,
-+			TestServiceMap: map[string]string{},
-+			PubsubTopics:   map[string]*config.StaticPubsubTopic{},
-+		}
-+		root := "/home/someone/src/github.com/example-org/example-app/backend"
-+		for i := range 1000 {
-+			name := fmt.Sprintf("service-%04d", i)
-+			static.TestServiceMap[name] = fmt.Sprintf("%s/services/group-%02d/%s", root, i%40, name)
-+			static.PubsubTopics[name+"-events"] = &config.StaticPubsubTopic{
-+				Subscriptions: map[string]*config.StaticPubsubSubscription{
-+					name + "-events-handler": {Service: name, SvcNum: uint16(i + 1), TraceIdx: uint32(i)},
-+				},
-+			}
-+		}
-+
-+		ctx := context.Background()
-+		b := &builder{ctx: ctx, errs: perr.NewList(ctx, token.NewFileSet())}
-+		var ldflags strings.Builder
-+		b.writeStaticConfig(&ldflags, static)
-+		if b.errs.Len() > 0 {
-+			t.Fatalf("write the static config: %s", b.errs.FormatErrors())
-+		}
-+
-+		if n := ldflags.Len(); n > maxArgLen {
-+			t.Errorf("-ldflags is %d bytes, over Linux's %d byte limit on one argument", n, maxArgLen)
-+		}
-+		_, encoded, found := strings.Cut(ldflags.String(), "appconf.static=")
-+		if !found {
-+			t.Fatalf("no static config in ldflags %q", ldflags.String())
-+		}
-+		encoded, _, _ = strings.Cut(encoded, "'")
-+		if got := config.ParseStatic(encoded); !reflect.DeepEqual(got, static) {
-+			t.Errorf("the runtime read back a different static config")
-+		}
-+	})
-+}
-+
- func run() int {
- 	if len(os.Args) != 2 {
- 		log.Fatal("usage: run <pkg>")
+@@ -119,9 +119,12 @@ pub(crate) fn run() -> anyhow::Result<()> {
+         .ok()
+         .filter(|out| out.status.success())
+         .map(|out| String::from_utf8_lossy(&out.stdout).trim().to_string());
+-    // `encore 2.0.0-alpha.17+abc123`: the version without its commit.
++    // `encore 2.0.0-alpha.17`, or `encore 2.0.0-alpha.17+abc123` from earlier
++    // releases, or `encore v2.0.0` should --version gain the tag's `v`: the
++    // version without its `v` or commit.
+     let installed_version = |installed: &str| {
+         let version = installed.split_whitespace().last().unwrap_or_default();
++        let version = version.strip_prefix('v').unwrap_or(version);
+         version.split('+').next().unwrap_or_default().to_string()
+     };
+     match installed {
 ```
 
-**File**: `v2/compiler/build/tests_test.go` (modified, +1/-11)
+---
+
+### Incident Patch 2: `b919a76c` (2026-12-09)
+**Commit Message**: fix(cli): print the version without the commit hash
+
+`encore version` printed 2.0.3+c014777a…. A release's version already
+names one commit (its tag), and a local build has no commit to print, so
+the hash only adds noise. Release builds now check for the plain version.
+
+**File**: `.github/scripts/release.sh` (modified, +1/-4)
 ```diff
-@@ -2,8 +2,6 @@ package build
+@@ -95,10 +95,7 @@ case "${1:-}" in
+     [[ "v$version" == "$RELEASE_VERSION" ]] || fail "Release version mismatch: requested '$RELEASE_VERSION', but encore-cli Cargo version '$cargo_version', channel '$RELEASE_CHANNEL', and build ID '${BUILD_ID:-}' require 'v$version'. Update the version input, or update crates/encore_cli/Cargo.toml and Cargo.lock, commit, push, and dispatch with the new source_sha."
+     sha=$(git rev-parse HEAD)
+     [[ "$sha" == "$RELEASE_SHA" ]] || fail "Source commit mismatch: checked out '$sha', but source_sha is '$RELEASE_SHA'. Pass the full commit SHA and ensure checkout uses that same commit."
+-    {
+-      echo "COMMIT_SHA=$sha"
+-      echo "EXPECTED_VERSION=$version+$sha"
+-    } >> "$GITHUB_ENV"
++    echo "EXPECTED_VERSION=$version" >> "$GITHUB_ENV"
+     ;;
+   *) fail "usage: release.sh {tag|nightly|prepare-build}" ;;
+ esac
+```
+
+**File**: `crates/encore_cli/src/version.rs` (modified, +18/-45)
+```diff
+@@ -58,83 +58,56 @@ pub static RELEASE_CHANNEL: LazyLock<ReleaseChannel> = LazyLock::new(|| {
+ /// The CLI version, inputs embedded at compile time and assembled at runtime.
+ ///
+ /// - Stable release example: 2.0.0
+-/// - Prerelease example: 2.0.0-beta.45+abc123
++/// - Prerelease example: 2.0.0-beta.45
+ /// - Local build example: 2.0.0-dev
+ pub static VERSION: LazyLock<String> = LazyLock::new(|| {
+     format_version(
+         env!("CARGO_PKG_VERSION"),
+         *RELEASE_CHANNEL,
+         option_env!("BUILD_ID"),
+-        option_env!("COMMIT_SHA"),
+     )
+ });
  
- import (
- 	"context"
--	"encoding/base64"
--	"encoding/json"
- 	"go/token"
- 	"slices"
- 	"strings"
-@@ -60,13 +58,5 @@ func linkedStaticConfig(t *testing.T, args []string) config.Static {
- 		t.Fatalf("no static config in ldflags %q", args[i+1])
- 	}
- 	encoded, _, _ = strings.Cut(encoded, "'")
--	data, err := base64.StdEncoding.DecodeString(encoded)
--	if err != nil {
--		t.Fatalf("decode the linked static config: %v", err)
--	}
--	var static config.Static
--	if err := json.Unmarshal(data, &static); err != nil {
--		t.Fatalf("parse the linked static config: %v", err)
--	}
--	return static
-+	return *config.ParseStatic(encoded)
+-/// The tag this CLI was released under: [`VERSION`] with a `v` and without the
+-/// commit, as in `v2.0.0-beta.45`. Release artifacts are stored under it.
+-pub static RELEASE_TAG: LazyLock<String> = LazyLock::new(|| {
+-    let version = format_version(
+-        env!("CARGO_PKG_VERSION"),
+-        *RELEASE_CHANNEL,
+-        option_env!("BUILD_ID"),
+-        None,
+-    );
+-    format!("v{version}")
+-});
++/// The tag this CLI was released under: [`VERSION`] with a `v`, as in
++/// `v2.0.0-beta.45`. Release artifacts are stored under it.
++pub static RELEASE_TAG: LazyLock<String> = LazyLock::new(|| format!("v{}", *VERSION));
+ 
+-fn format_version(
+-    base: &str,
+-    channel: ReleaseChannel,
+-    build_id: Option<&str>,
+-    commit_sha: Option<&str>,
+-) -> String {
++fn format_version(base: &str, channel: ReleaseChannel, build_id: Option<&str>) -> String {
+     let build_suffix = build_id
+         .filter(|id| !id.is_empty())
+         .map(|id| format!(".{id}"))
+         .unwrap_or_default();
+ 
+-    let prerelease = match channel {
+-        ReleaseChannel::Stable => String::new(),
+-        channel => {
+-            format!("-{channel}{build_suffix}")
+-        }
+-    };
+-    let metadata = commit_sha
+-        .filter(|sha| !sha.is_empty())
+-        .map(|sha| format!("+{sha}"))
+-        .unwrap_or_default();
+-
+-    format!("{base}{prerelease}{metadata}")
++    match channel {
++        ReleaseChannel::Stable => base.to_string(),
++        channel => format!("{base}-{channel}{build_suffix}"),
++    }
  }
+ 
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+ 
+     #[test]
+-    fn build_id_is_prerelease_and_sha_is_metadata() {
++    fn build_id_is_prerelease() {
+         assert_eq!(
+-            format_version(
+-                "2.0.0",
+-                "alpha".parse().unwrap(),
+-                Some("42"),
+-                Some("abc123")
+-            ),
+-            "2.0.0-alpha.42+abc123"
++            format_version("2.0.0", "alpha".parse().unwrap(), Some("42")),
++            "2.0.0-alpha.42"
+         );
+         assert_eq!(
+-            format_version("2.0.0", ReleaseChannel::Beta, Some("42"), Some("abc123")),
+-            "2.0.0-beta.42+abc123"
++            format_version("2.0.0", ReleaseChannel::Beta, Some("42")),
++            "2.0.0-beta.42"
+         );
+         assert_eq!(
+-            format_version("2.0.0", ReleaseChannel::Nightly, Some("20260908.1"), None),
++            format_version("2.0.0", ReleaseChannel::Nightly, Some("20260908.1")),
+             "2.0.0-nightly.20260908.1"
+         );
+         assert_eq!(
+-            format_version("2.0.0", ReleaseChannel::Stable, Some("42"), Some("abc123")),
+-            "2.0.0+abc123"
++            format_version("2.0.0", ReleaseChannel::Stable, Some("42")),
++            "2.0.0"
+         );
+         assert_eq!(
+-            format_version("0.1.0", ReleaseChannel::Dev, None, Some("")),
++            format_version("0.1.0", ReleaseChannel::Dev, Some("")),
+             "0.1.0-dev"
+         );
+     }
+```
+
+---
+
+### Incident Patch 3: `1a7c08c2` (2026-12-09)
+**Commit Message**: fix(check): accept a leading UTF-8 BOM in check specs
+
+**File**: `crates/encore_cli/src/check.rs` (modified, +7/-0)
+```diff
+@@ -144,6 +144,7 @@ fn render_complete(c: &SpecComplete) -> i32 {
+ /// Parses a check spec (see the module docs for the format). `source` names
+ /// the input in error messages.
+ fn parse_spec(input: &str, source: &str) -> Result<Vec<SpecCommand>, String> {
++    let input = input.strip_prefix('\u{feff}').unwrap_or(input);
+     let mut commands = Vec::new();
+     for (idx, raw) in input.lines().enumerate() {
+         let line_no = idx + 1;
+@@ -307,6 +308,12 @@ mod tests {
+         assert_eq!(curl(&cmds[1]), ("/hello/world", vec!["-i"]));
+     }
+ 
++    #[test]
++    fn accepts_a_leading_utf8_bom() {
++        let cmds = parse_spec("\u{feff}curl /notes -d '\u{feff}body'\r\n", "<stdin>").unwrap();
++        assert_eq!(curl(&cmds[0]), ("/notes", vec!["-d", "\u{feff}body"]));
++    }
++
+     #[test]
+     fn skips_blank_lines_and_comments() {
+         let cmds = parse_spec("# a comment\n\n  \ncurl /ping\n", "<spec>").unwrap();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2686** (2026-12-08): v2/compiler/build: gzip the linked static config so large apps build on Linux (@twindebank)
-- **PR #2684** (2026-12-05): runtimes/go: read call metadata on a gateway from verified callers (@eandre)
-- **PR #2683** (2026-12-04): ci: keep a v1 branch at main (@eandre)
-- **PR #2669** (2026-12-02): v2/compiler/build: speed up local builds by leaving out debug info, as go run does (@twindebank)
-- **PR #2668** (2026-12-02): v2/compiler/build: reuse cached go test results after a commit or branch switch (@twindebank)
-- **PR #2667** (2026-12-02): cli/daemon: fail encore check as soon as the app crashes, and show the error (@twindebank)
+- **PR #2697** (2026-12-09): cli: wait for a daemon this CLI just started to answer (@eandre)
+- **PR #2696** (2026-12-09): cli/daemon: migrate an encore.db Encore v2's daemon created first (@eandre)
+- **PR #2695** (2026-12-09): fix(cli): print encore version as v2.0.3, without the commit hash (@eandre)
+- **PR #2694** (2026-12-09): Point the remaining v2-branch references at main and remove sync-v2.yml (@eandre)
+- **PR #2693** (2026-12-09): Treat main as Encore v2's upstream in release prep and source links (@eandre)
+- **PR #2692** (2026-12-09): Fix Windows daemon console popups and accept BOM-prefixed check specs (@jaglyserx)
 
 ---
 
@@ -2065,55 +1963,33 @@ already use. `config.ParseStatic` reads either form, so a b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. v2/compiler/build: gzip the linked static config so large apps build on Linux
+## X. cli): print encore version with a v, as releases are tagged
 
 **RULE**:
-When implementing operations in `runtimes/go/appruntime/exported/config/parse.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/encore_cli/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `12bd01f6`: v2/compiler/build: gzip the linked static config so large apps build on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6669784e`: cli): print encore version with a v, as releases are tagged. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `runtimes/go/appruntime/exported/config/parse.go`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/main.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```go
+```rust
 // Verified production-grade fix pattern:
-// EncodeStatic encodes the Encore static config for linking into a binary, in the form ParseStatic reads.
-// It is gzipped, since a large app's config can pass Linux's 128 KiB limit on one command-line argument.
-func EncodeStatic(static *Static) (string, error) {
-	data, err := json.Marshal(static)
-	if err != nil {
-		return "", fmt.Errorf("marshal the static config: %w", err)
-	}
-	var buf bytes.Buffer
-	gz := gzip.NewWriter(&buf)
-	if _, err := gz.Write(data); err != nil {
-		return "", fmt.Errorf("gzip the static config: %w", err)
-	}
-	if err := gz.Close(); err != nil {
-		return "", fmt.Errorf("gzip the static config: %w", err)
-	}
-	return "gzip:" + base64.StdEncoding.EncodeToString(buf.Bytes()), nil
-}
-
-// ParseStatic parses the Encore static config, gzipped as EncodeStatic writes it, or as base64 JSON without gzip.
-	config, isGzipped := strings.CutPrefix(config, "gzip:")
-	if isGzipped {
-		if bytes, err = gunzip(bytes); err != nil {
-			log.Fatalln("encore runtime: fatal error: could not gunzip encore static config:", err)
-		}
-	}
+    // As the release is tagged. `encore --version` keeps the bare version:
+    // released CLIs' `encore version update` reads it from the new executable.
+    println!("v{version}");
 ```
 
 **NEGATIVE CONSTRAINT**:
-```go
+```rust
 // Induced defect failure mode:
-// ParseStatic parses the Encore static config.
+    println!("{version}");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `12bd01f6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6669784e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

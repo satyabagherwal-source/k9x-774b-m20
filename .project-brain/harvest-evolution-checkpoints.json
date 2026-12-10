@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T07:33:41.699Z",
+  "last_updated": "2026-12-10T07:43:21.570Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T03:55:57.701Z",
@@ -78,7 +78,7 @@
       "staged_for_review": 1
     },
     "oven-sh-bun-learnings.md": {
-      "processed_at": "2026-12-09T00:56:44.888Z",
+      "processed_at": "2026-12-10T07:43:18.196Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1033,7 +1033,7 @@
       "staged_for_review": 1
     },
     "encoredev-encore-learnings.md": {
-      "processed_at": "2026-12-09T10:12:41.997Z",
+      "processed_at": "2026-12-10T07:43:20.473Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2178,7 +2178,7 @@
       "staged_for_review": 1
     },
     "hf-baai-bge-m3-learnings.md": {
-      "processed_at": "2026-12-05T16:04:21.285Z",
+      "processed_at": "2026-12-10T07:43:19.863Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4693,7 +4693,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9513,
+  "total_dossiers_evaluated": 9516,
   "total_canonical_promoted": 862,
-  "total_staged_for_review": 7103
+  "total_staged_for_review": 7105
 }

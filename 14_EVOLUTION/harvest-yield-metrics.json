@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T07:33:28.255Z",
-  "total_cycles_completed": 16796,
-  "total_learnings_persisted": 16796,
-  "total_rules_promoted": 14408,
+  "last_updated": "2026-12-10T07:43:14.414Z",
+  "total_cycles_completed": 16800,
+  "total_learnings_persisted": 16800,
+  "total_rules_promoted": 14411,
   "history": [
-    {
-      "timestamp": "2026-12-09T17:40:49.163Z",
-      "repository": "KRAFTON/Raon-1-mini",
-      "learningId": "learn-huggingface-krafton-raon-1-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T17:40:57.998Z",
-      "repository": "software-mansion/react-native-reanimated",
-      "learningId": "learn-github-software-mansion-react-native-reanimated",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T17:41:01.959Z",
-      "repository": "RustCrypto/hashes",
-      "learningId": "learn-github-rustcrypto-hashes",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T17:55:07.973Z",
-      "repository": "sand-ai/MAGI-2-preview",
-      "learningId": "learn-huggingface-sand-ai-magi-2-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T17:55:17.797Z",
       "repository": "dosco/deeporg",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-10T07:33:28.255Z",
       "repository": "tokio-rs/tokio",
       "learningId": "learn-github-tokio-rs-tokio",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T07:42:59.082Z",
+      "repository": "BAAI/bge-m3",
+      "learningId": "learn-huggingface-baai-bge-m3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T07:43:02.476Z",
+      "repository": "oven-sh/bun",
+      "learningId": "learn-github-oven-sh-bun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T07:43:09.202Z",
+      "repository": "encoredev/encore",
+      "learningId": "learn-github-encoredev-encore",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T07:43:14.414Z",
+      "repository": "volcengine/OpenViking",
+      "learningId": "learn-github-volcengine-openviking",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

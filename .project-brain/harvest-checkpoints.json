@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T07:33:28.258Z",
+  "last_updated": "2026-12-10T07:43:14.417Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -935,14 +935,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-m3",
-      "content_hash": "2877bbd76c26dd8a6ef82be5f71d0692402d1e4d52affe59f2aea4998caa0448",
-      "verified_at": "2026-12-05T16:03:59.500Z",
+      "content_hash": "5cf8c07913926948aa09ea42bd6ea68a6e7c9e48b3f67db75f1afa0299aad5a0",
+      "verified_at": "2026-12-10T07:42:59.086Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T16:03:59.500Z"
+      "last_updated": "2026-12-10T07:42:59.086Z"
     },
     "Qwen/Qwen3-0.6B": {
       "repository": "Qwen/Qwen3-0.6B",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "837b44abd4d03332b0fb0668d542b8afe8ebae44cdb212053a45b00dd07dc166",
-      "verified_at": "2026-12-09T07:11:25.518Z",
+      "content_hash": "210e4e8b8acff7d29d0c58f9950649fff447246f56c6d954184c2a8ae0b22f11",
+      "verified_at": "2026-12-10T07:43:14.416Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:11:25.518Z"
+      "last_updated": "2026-12-10T07:43:14.416Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -7476,14 +7476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-encoredev-encore",
-      "content_hash": "062ee7a6aabbdd14a5c7cd8fda02b411927ac7a29252e16217ea5367feae1cb6",
-      "verified_at": "2026-12-09T10:12:36.814Z",
+      "content_hash": "34310a7e85d0a976dec305308086f396a8f5366e934db9c24daf6037998da5e0",
+      "verified_at": "2026-12-10T07:43:09.205Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T10:12:36.814Z"
+      "last_updated": "2026-12-10T07:43:09.205Z"
     },
     "rqlite/rqlite": {
       "repository": "rqlite/rqlite",
@@ -11601,14 +11601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oven-sh-bun",
-      "content_hash": "8f79f26f6ba893028a67d4be74be070a957bb7009e0310d22f5e9b2470c05115",
-      "verified_at": "2026-12-09T00:56:28.658Z",
+      "content_hash": "3267b9d6b2b11843b9403188ed907cafa7d73afd9bfc2fba50d6b90abc5131ac",
+      "verified_at": "2026-12-10T07:43:02.479Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:56:28.658Z"
+      "last_updated": "2026-12-10T07:43:02.479Z"
     },
     "CodeEditApp/CodeEdit": {
       "repository": "CodeEditApp/CodeEdit",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T07:33:41.407Z",
+  "last_updated": "2026-12-10T07:43:21.113Z",
   "total_records": 3763,
   "domains": {
     "A": {
@@ -9641,8 +9641,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "9f2f04475623f2fa69411dd530f03d66db80698e9c87f10782cced1c68de8ddc",
-      "created_at": "2026-12-09T10:12:37.640Z"
+      "content_hash": "2f7dcaa9826184f1bc0afdb2f35908e2805f88f9d1c7679ba5c95ba65f85aa33",
+      "created_at": "2026-12-10T07:43:09.778Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -9728,8 +9728,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "f48d95d8a4953d8ce5ff7257cfdae5eff19dc58a493bb70cd57c269152191151",
-      "created_at": "2026-12-09T10:12:43.226Z"
+      "content_hash": "6a28b10f38256aa71d285ba2df5dd93d3778f04400f58e690ca367abc5112df2",
+      "created_at": "2026-12-10T07:43:21.113Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -10340,8 +10340,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "45b143fc19fdd84d7939607fc37fa63575f5f0e1a2f7854d2804501b9014c693",
-      "created_at": "2026-12-09T07:11:26.100Z"
+      "content_hash": "f4d891271c9b6ff00ada33729dc83a07d56498ea45fb76a077fe1dd07c1350db",
+      "created_at": "2026-12-10T07:43:14.986Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -12482,8 +12482,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-m3-research-knowledge-intelligence-baai-bge-m3-core-invariants.md",
       "repository": "BAAI/bge-m3",
-      "content_hash": "4478d0bf17d750e281c001a755d9bd5c4328bf6872e5bf7f2251dcc7fe906fd7",
-      "created_at": "2026-12-05T16:03:59.772Z"
+      "content_hash": "bf98b55aac6b10482c2699fb0198ccc3ed8469db24967df75dd98bbef020d096",
+      "created_at": "2026-12-10T07:42:59.400Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-core-invariants",
@@ -12578,8 +12578,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-m3-learnings-research-knowledge-intelligence-hf-baai-bge-m3-learning.md",
       "repository": "hf-baai-bge-m3-learnings",
-      "content_hash": "53e3e7947e80ba0f9649f0b7a1531fdf3e58844b1cf931db7334f152cdceebec",
-      "created_at": "2026-12-05T16:04:21.578Z"
+      "content_hash": "c4d00296aca426632fa172086533d012012d2521c8b5304951ab5b568288a070",
+      "created_at": "2026-12-10T07:43:20.181Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants",
@@ -18411,8 +18411,8 @@
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "5ee56bcef2a9c69f0bff640811a098338108dd6bcc0bcfe4737b85e7a09b5bf5",
-      "created_at": "2026-12-09T00:56:29.447Z"
+      "content_hash": "dc115c6883f683130f9e321bcda0bb9fa45ae84e305215e697b09c2a2a6712ec",
+      "created_at": "2026-12-10T07:43:03.036Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants",
@@ -18471,8 +18471,8 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-learnings-technical-construction-intelligence-oven-sh-bun-learnings-.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "e46e079b49415c3dc49d0ddb95409be4b7cd2552accecd63791217dee89c0b7a",
-      "created_at": "2026-12-09T00:56:46.015Z"
+      "content_hash": "91a8fb6d728b261a34df2dd686d649dc7bedfa28e63d4383a3524cab3aab67bb",
+      "created_at": "2026-12-10T07:43:19.200Z"
     },
     "DOM-D-02DACB51": {
       "record_id": "DOM-D-02DACB51",

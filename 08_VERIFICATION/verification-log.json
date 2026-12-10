@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-SA2F",
-    "timestamp": "2026-12-08T21:03:36.951Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "6e507c6ee366471131fafd9d95fe629934a2f38732d64a6b6f39186b30016950",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-SEDC",
-    "timestamp": "2026-12-08T21:03:42.528Z",
-    "repository": "risingwavelabs/risingwave",
-    "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "d5e75311a775c9c419497ee727a24dcd58af8e0d4717e3c428b3d86a15c99286",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-5Q61",
-    "timestamp": "2026-12-08T21:14:04.345Z",
-    "repository": "microsoft/Florence-2-base",
-    "learningId": "learn-huggingface-microsoft-florence-2-base",
-    "contentHash": "a18e747d3b5cf1d23767690dc8e84f46b944bc73845b314f50a8de78ff38fdc6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-5SNS",
-    "timestamp": "2026-12-08T21:14:07.576Z",
-    "repository": "zvec-ai/zvec-grep",
-    "learningId": "learn-github-zvec-ai-zvec-grep",
-    "contentHash": "6aadbaddb40136282724890094b68ceb8770a954746a170a4942fc76a6636e85",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-6069",
     "timestamp": "2026-12-08T21:14:17.313Z",
     "repository": "nolabs-ai/nono",
@@ -7490,6 +7430,66 @@
     "repository": "tokio-rs/tokio",
     "learningId": "learn-github-tokio-rs-tokio",
     "contentHash": "1fb2be7d3634a89a95bd206950ab39dbc29f27b826a340d6228f12b220b0c008",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-2D4X",
+    "timestamp": "2026-12-10T07:42:59.073Z",
+    "repository": "BAAI/bge-m3",
+    "learningId": "learn-huggingface-baai-bge-m3",
+    "contentHash": "5cf8c07913926948aa09ea42bd6ea68a6e7c9e48b3f67db75f1afa0299aad5a0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-2FR6",
+    "timestamp": "2026-12-10T07:43:02.466Z",
+    "repository": "oven-sh/bun",
+    "learningId": "learn-github-oven-sh-bun",
+    "contentHash": "3267b9d6b2b11843b9403188ed907cafa7d73afd9bfc2fba50d6b90abc5131ac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-2KY1",
+    "timestamp": "2026-12-10T07:43:09.193Z",
+    "repository": "encoredev/encore",
+    "learningId": "learn-github-encoredev-encore",
+    "contentHash": "34310a7e85d0a976dec305308086f396a8f5366e934db9c24daf6037998da5e0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-2OYT",
+    "timestamp": "2026-12-10T07:43:14.405Z",
+    "repository": "volcengine/OpenViking",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "210e4e8b8acff7d29d0c58f9950649fff447246f56c6d954184c2a8ae0b22f11",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

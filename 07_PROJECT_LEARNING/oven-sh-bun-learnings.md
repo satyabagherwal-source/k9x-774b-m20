@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source**: github ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
-> **Source Version**: `a2ad925a`  
+> **Source Version**: `8999b599`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T00:56:26.825Z  
+> **Timestamp**: 2026-12-10T07:43:01.096Z  
 > **Learning ID**: `learn-github-oven-sh-bun`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T00:56:26.817Z  
+> **Harvest Timestamp**: 2026-12-10T07:43:01.091Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 97385 stars
+- **Stars / Engagement**: 97411 stars
 
 ---
 
@@ -994,1122 +994,1334 @@ struct us_poll_t {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `81c4a351` (2026-12-08)
-**Commit Message**: Fix operator new with a small alignment returning null to system libraries on macOS (#49416)
+### Incident Patch 1: `bb4576b1` (2026-12-10)
+**Commit Message**: Windows: report crashes in DLLs called by AOT-compiled code (#50360)
 
-### Problem
-- On macOS a system framework aborts inside Bun with `LLVM ERROR: out of
-memory`, then `panic: abort() called`. The stack is
-`llvm::DenseMap::grow`, `llvm::allocate_buffer`,
-`llvm::report_bad_alloc_error`. A MetalFX temporal scaler or a load of
-Homebrew's `libLLVM.dylib` triggers it. Bun 1.4.5 is not affected.
-- The cause is the aligned `operator new` at
-`src/jsc/bindings/MimallocOverrideDarwin.cpp:205`. For a caller outside
-the executable it passes the alignment to `malloc_zone_memalign`
-unchanged, which returns null below `sizeof(void*)`.
-- `llvm::allocate_buffer` (LLVM 20 to 23) calls `operator new(size,
-std::align_val_t(alignof(Bucket)), std::nothrow)`. The alignment is 4
-for a `DenseMap` of ints.
+A program built with `bun build --compile --aot` on Windows x64 ended
+without a crash report when a DLL that it called crashed. Windows looks
+for unwind information for every function on the stack, and the compiled
+code in the executable's `.bun` section had none, so Windows ended the
+process before Bun's handler ran.
 
-### Fix
-- Raise the alignment to `sizeof(void*)` in one helper for the four
-aligned forms. libc++ does the same.
-- The two throwing forms fell back to a mimalloc block. They now return
-a block of the system allocator.
-- Verified on macOS CI: `test/napi/addon-allocations.test.ts` and a
-`libLLVM.dylib` load in `test/js/bun/util/system-library-calls.test.ts`.
-Both fail on main (#494
+The build now adds one row for the compiled code to the executable's
+exception directory. The row goes into the free bytes at the end of
+`.pdata`. Where there are none, the sections behind `.pdata` move by one
+block in the file. In the rare case that the last page of `.pdata` is
+full in memory too, the directory is copied behind the payload together
+with the row. After `--windows-icon` and the other `--windows-*` options
+have changed the executable's resources, which can move the payload, the
+row is written again.
 
-**File**: `src/jsc/bindings/MimallocOverrideDarwin.cpp` (modified, +10/-4)
-```diff
-@@ -58,6 +58,12 @@ NEVER_INLINE void* moveSystemBlock(void* block, size_t newSize)
-     return result;
- }
- 
-+// malloc_zone_memalign returns null for an alignment below sizeof(void*), which llvm::allocate_buffer passes.
-+ALWAYS_INLINE void* allocateAlignedSystemBlock(size_t size, std::align_val_t alignment)
-+{
-+    return malloc_zone_memalign(malloc_default_zone(), std::max(static_cast<size_t>(alignment), sizeof(void*)), size);
-+}
-+
- // Where the executable's code is: it starts with the Mach-O header. `bun build --compile --trim` removes unused code and
- // keeps the rest at its address, which splits the code into several segments. Another image can be mapped into a gap
- // between them, so gapEdges records where each gap starts and ends, as ascending offsets from the header.
-@@ -186,30 +192,30 @@ BUN_OPERATOR_NEW operator new(size_t size, std::align_val_t alignment)
- {
-     if (BUN_CALLED_FROM_EXECUTABLE) [[likely]]
-         return mi_new_aligned(size, static_cast<size_t>(alignment));
--    void* block = malloc_zone_memalign(malloc_default_zone(), static_cast<size_t>(alignment), size);
-+    void* block = allocateAlignedSystemBlock(size, alignment);
-     return block ? block : mi_new_aligned(size, static_cast<size_t>(alignment));
- }
- 
- BUN_OPERATOR_NEW operator new[](size_t size, std::align_val_t alignment)
- {
-     if (BUN_CALLED_FROM_EXECUTABLE) [[likely]]
-         return mi_new_aligned(size, static_cast<size_t>(alignment));
--    void* block = malloc_zone_memalign(malloc_default_zone(), static_cast<size_t>(alignment), size);
-+    void* block = allocateAlignedSystemBlock(size, alignment);
-     return block ? block : mi_new_aligned(size, static_cast<size_t>(alignment));
- }
- 
- BUN_OPERATOR_NEW operator new(size_t size, std::align_val_t alignment, const std::nothrow_t&) noexcept
- {
-     if (BUN_CALLED_FROM_EXECUTABLE) [[likely]]
-         return mi_new_aligned_nothrow(size, static_cast<size_t>(alignment));
--    return malloc_zone_memalign(malloc_default_zone(), static_cast<size_t>(alignment), size);
-+    return allocateAlignedSystemBlock(size, alignment);
- }
- 
- BUN_OPERATOR_NEW operator new[](size_t size, std::align_val_t alignment, const std::nothrow_t&) noexcept
- {
-     if (BUN_CALLED_FROM_EXECUTABLE) [[likely]]
-         return mi_new_aligned_nothrow(size, static_cast<size_t>(alignment));
--    return malloc_zone_memalign(malloc_default_zone(), static_cast<size_t>(alignment), size);
-+    return allocateAlignedSystemBlock(size, alignment);
- }
- 
- #undef BUN_CALLED_FROM_EXECUTABLE
-```
-
-**File**: `test/js/bun/util/system-library-calls.test.ts` (modified, +28/-1)
-```diff
-@@ -1,13 +1,19 @@
- import { describe, expect, test } from "bun:test";
--import { bunEnv, bunExe, isASAN, isDebug, isMacOS, strictSystemAllocatorEnv } from "harness";
-+import { existsSync } from "fs";
-+import { bunEnv, bunExe, isArm64, isASAN, isDebug, isMacOS, strictSystemAllocatorEnv } from "harness";
- import { join } from "path";
-+import { pins } from "../../../../scripts/build/ci-images/spec.ts";
- import { groups } from "./system-library-calls-fixture";
- 
- const fixture = join(import.meta.dir, "system-library-calls-fixture.ts");
- const divisor = isDebug || isASAN ? "10" : "1";
- // The frameworks behind these write logs of their own to stdout and stderr.
- const logsOnMacOS = ["images", "web views", "secrets"];
- const complaint = /malloc|alloc|freed|corrupt|panic|crash|abort|signal|fault/i;
-+// Homebrew's LLVM, which builds Bun on macOS. The static initializers of LLVM 23 call
-+// operator new(size, std::align_val_t(4), std::nothrow), and LLVM aborts with "LLVM ERROR: out of memory" on null.
-+const libLLVM = `${isArm64 ? "/opt/homebrew" : "/usr/local"}/opt/llvm@${pins.llvm.version.split(".")[0]}/lib/libLLVM.dylib`;
-+const hasLLVM = isMacOS && existsSync(libLLVM);
- 
- describe.each([
-   ["the system allocator as it is", { MallocDebugReport: "crash" }],
-@@ -47,4 +53,25 @@ describe.each([
-     },
-     180_000,
-   );
-+
-+  test.concurrent.skipIf(!hasLLVM)("a library that calls operator new with an alignment of 4 loads", async () => {
-+    await using child = Bun.spawn({
-+      cmd: [
-+        bunExe(),
-+        "-e",
-+        `require("bun:ffi").dlopen(process.argv[1], { LLVMContextCreate: { returns: "ptr" } }); console.log("done");`,
-+        libLLVM,
-+      ],
-+      env: { ...bunEnv, ...env },
-+      stdout: "pipe",
-+      stderr: "pipe",
-+    });
-+    const [stdout, stderr, exitCode] = await Promise.all([child.stdout.text(), child.stderr.text(), child.exited]);
-+    expect({ stdout, stderr, exitCode, signalCode: child.signalCode }).toEqual({
-+      stdout: "done\n",
-+      stderr: "",
-+      exitCode: 0,
-+      signalCode: null,
-+    });
-+  });
- });
-```
-
-**File**: `test/napi/addon-allocations/addon.cpp` (modified, +56/-2)
-```diff
-@@ -23,6 +23,10 @@
- #include <unistd.h>
- #include <vector>
- 
-+#ifdef __APPLE__
-+#include <malloc/malloc.h>
-+#endif
-+
- namespace {
- 
- void writeLine(int fd, const char* first, const char* second)
-@@ -33,11 +37,28 @@ void writeLine(int fd, const char* first, const char* second)
-     static_cast<void>(written);
- }
- 
--void reportDamage(const char* owner, const char* kind)
-+void reportBlock(const char* owner, const char* kind, const char* fault)
- {
-     char line[256];
-     snprintf(line, sizeof(line), "%s: the block from %s", owner, kind);
--    writeLine(2, line, " does not hold the bytes that were written to it");
-+    writeLine(2, line, fault);
-+}
-+
-+void reportDamage(const char* owner, const char* kind)
-+{
-+    reportBlock(owner, kind, " does not hold the bytes that were written to it");
-+}
-+
-+// On macOS the runtime's operator new serves the whole process, and an addon has to get a block of the system allocator
-+// from it. That allocator knows the size of its own blocks and of no others.
-+bool systemAllocatorOwns(const void* block)
-+{
-+#ifdef __APPLE__
-+    return malloc_size(block) > 0;
-+#else
-+    static_cast<void>(block);
-+    return true;
-+#endif
- }
- 
- void announceRelease(const char* place) { writeLine(1, "released by ", place); }
-@@ -138,6 +159,15 @@ class Blocks {
-         for (int i = 0; i < 3; i++)
-             fill(m_alignedNewArray[i].bytes, sizeof(Aligned::bytes), seed + i);
- 
-+        m_smallAlignment[0] = ::operator new(m_size, smallAlignment);
-+        m_smallAlignment[1] = ::operator new[](m_size, smallAlignment);
-+        m_smallAlignment[2] = ::operator new(m_size, smallAlignment, std::nothrow);
-+        m_smallAlignment[3] = ::operator new[](m_size, smallAlignment, std::nothrow);
-+        for (void* block : m_smallAlignment) {
-+            if (block)
-+                fill(block, m_size, seed);
-+        }
-+
-         // Members of std::string that the C++ library defines out of line.
-         m_string.clear();
-         m_string.shrink_to_fit();
-@@ -223,6 +253,26 @@ class Blocks {
-         check(!(reinterpret_cast<uintptr_t>(m_alignedNewArray) % 128) && holds(m_alignedNewArray[2].bytes, sizeof(Aligned::bytes), seed + 2), "aligned new[]");
-         delete[] m_alignedNewArray;
- 
-+        static const char* const smallAlignmentKinds[] = {
-+            "operator new with an alignment of 4",
-+            "operator new[] with an alignment of 4",
-+            "operator new (std::nothrow) with an alignment of 4",
-+            "operator new[] (std::nothrow) with an alignment of 4",
-+        };
-+        for (size_t i = 0; i < std::size(m_smallAlignment); i++) {
-+            void* block = m_smallAlignment[i];
-+            if (!block)
-+                reportBlock(m_owner, smallAlignmentKinds[i], " is null");
-+            else if (!systemAllocatorOwns(block))
-+                reportBlock(m_owner, smallAlignmentKinds[i], " is not the system allocator's");
-+            else
-+                check(holds(block, m_size, seed), smallAlignmentKinds[i]);
-+        }
-+        ::operator delete(m_smallAlignment[0], smallAlignment);
-+        ::operator delete[](m_smallAlignment[1], smallAlignment);
-+        ::operator delete(m_smallAlignment[2], smallAlignment);
-+        ::operator delete[](m_smallAlignment[3], smallAlignment);
-+
-         check(m_string.size() == m_stringLength && !m_string.compare(0, m_text.size(), m_text), "std::string");
-         std::string().swap(m_string);
-         check(m_strings.size() == 40 && m_strings[39] == makeText(39 * 9, seed) + "39", "std::vector<std::string>");
-@@ -246,6 +296,9 @@ class Blocks {
- 
- private:
-     static constexpr size_t largeSize = 3 * 1024 * 1024 + 100;
-+    // What llvm::allocate_buffer passes for the buckets of a DenseMap of ints. operator new takes an alignment below
-+    // sizeof(void*), and posix_memalign and malloc_zone_memalign refuse one.
-+    static constexpr std::align_val_t smallAlignment { 4 };
- 
-     static bool isZero(const void* block, size_t size)
-     {
-@@ -287,6 +340,7 @@ class Blocks {
-     unsigned char* m_nothrowNew = nullptr;
-     Aligned* m_alignedNew = nullptr;
-     Aligned* m_alignedNewArray = nullptr;
-+    void* m_smallAlignment[4] = {};
-     std::string m_text;
-     std::string m_string;
-     std::string m_streamed;
-```
-
----
-
-### Incident Patch 2: `707db323` (2026-12-09)
-**Commit Message**: bun check: smaller, faster with threads, and fixes for a crash and a hang (#50280)
-
-`bun check` gets about 400 KB smaller, faster with several threads, and
-no longer crashes or hangs on two kinds of broken files.
-
-## Summary
-- **Threads:** since #49934, checking 1,000 generated files with 8
-threads took 6% more instructions. Now it's 0.2% more than before it.
-- **Size:** the type checker's parser is compiled twice instead of three
-times, and several generic functions once instead of once per type.
-- **Crash and hang:** #49934 made `bun check` crash on some unfinished
-files with a top-level `await`, and hang on files that import a missing
-name from each other twice.
-- **Quadratic time:** rings of functions with loops and classes with
-many private names no longer take it. `Exclude`, `Extract` and `Omit` of
-large unions are faster too.
-- **Errors:** a name that isn't declared is always reported, even if
-TypeScript happens to lose it in another error's message. A misspelled
-method on services that share a context is reported again.
+Nothing changes for executables built without `--aot`, or on other
+platforms.
 
 ## Test plan
-New and changed tests in `test/cli/check` and
-`src/sema/check/task_tests.rs`, run by CI. The size and the instructions
-were measured on earlie
 
-**File**: `src/format/CLAUDE.md` (modified, +1/-1)
-```diff
-@@ -240,7 +240,7 @@ The algorithm is Prettier's, not oxc's. Before printing starts, every comment is
- | the parser    | the enclosing, preceding and following node                                                                                                                 |
- 
- - The parser finds the three nodes while it parses (`src/sema/parser/parser/comments.rs`). Each time a node is finished, its range is compared with the closest comments that are still pending. Nothing walks the tree afterwards.
--- This only happens with `Options::attach_comments`, which only the formatter sets. The hooks are behind the parameter `COMMENTS` of the `Parser`, so `bun lint` and `bun check` run a parser that is compiled without them. One comparison per node was 0.1% of the instructions of `bun check` on vscode.
-+- This only happens with `Options::attach_comments`, which only the formatter sets. The hooks are behind the parameter `GENERAL` of the `Parser`, so `bun lint` and `bun check` run a parser that is compiled without them. One comparison per node was 0.1% of the instructions of `bun check` on vscode.
- - `bun_lint::ast::comments::Comment<'a>` is the handle to the record, `Copy` like `Expr<'a>`.
- - The formatter stores only what it decides itself, by comment id (`js/comments.rs`): placement and marker, the table from a node to its comment ids (`js/owners.rs`), and one "printed" bit.
- - `hir::File::detached_semicolons` lists each `;` that ends a statement but does not directly follow the previous token. `File::without_semicolon(span)` uses it to give Prettier's `locEnd` without looking at the text. It is recorded with `attach_comments` too.
-```
+The new test crashes in a DLL that's called from compiled code and looks
+for the crash report, with a large icon and without one. CI is the first
+to run it on Windows. The unit tests of the excep
 
-**File**: `src/sema/check/call.rs` (modified, +3/-4)
+**File**: `src/bun_core/debug.rs` (modified, +4/-1)
 ```diff
-@@ -1941,7 +1941,7 @@ impl<'p, 's> Checker<'p, 's> {
-             if !s.type_args.is_empty() || !self.has_correct_arity(s, candidate, &params) {
-                 return None;
-             }
--            if !self.is_signature_applicable(s, candidate, relation, CheckMode::empty(), false) {
-+            if !self.is_signature_applicable(s, candidate, relation, CheckMode::empty(), None) {
-                 s.candidates_for_argument_error.push(candidate);
-                 return None;
-             }
-@@ -1994,8 +1994,7 @@ impl<'p, 's> Checker<'p, 's> {
-                     }
-                 }
-             }
--            if !self.is_signature_applicable(s, check_candidate, relation, s.arg_check_mode, false)
--            {
-+            if !self.is_signature_applicable(s, check_candidate, relation, s.arg_check_mode, None) {
-                 s.candidates_for_argument_error.push(check_candidate);
-                 continue;
-             }
-@@ -2022,7 +2021,7 @@ impl<'p, 's> Checker<'p, 's> {
-                     check_candidate,
-                     relation,
-                     CheckMode::empty(),
--                    false,
-+                    None,
-                 ) {
-                     s.candidates_for_argument_error.push(check_candidate);
-                     continue;
-```
-
-**File**: `src/sema/check/check_source_file.rs` (modified, +5/-5)
-```diff
-@@ -126,10 +126,10 @@ impl<'s> Checker<'_, 's> {
-             .flat_map(|&tag| index.of(tag).iter().copied())
-             .filter(|&e| (self.p.deferred_nodes.get(&self.task, &(file, e))).is_some())
-             .collect();
--        for e in self.nodes_of_later_visits_found_earlier(file) {
--            if !earlier.contains(&e) {
--                earlier.push(e);
--            }
-+        let found = self.nodes_of_later_visits_found_earlier(file);
-+        if !found.is_empty() {
-+            let known: crate::util::FxHashSet<ExprId> = earlier.iter().copied().collect();
-+            earlier.extend(found.into_iter().filter(|e| !known.contains(e)));
-         }
-         earlier.shared_sort_unstable_by_key(|&e| hir[e].pos);
-         for e in earlier {
-@@ -375,7 +375,7 @@ impl<'s> Checker<'_, 's> {
-         if (self.task.file).is_none_or(|visited| files.rank_of_file(visited) < rank) {
-             (self.p.deferred_nodes).insert(&self.task, (file, e), (), Stored::new());
-         } else if !self.is_checked_for_good(file) {
--            self.nodes_deferred_in_earlier_files.push((file, e));
-+            self.nodes_deferred_in_earlier_files.insert((file, e));
-         }
-     }
- 
-```
-
-**File**: `src/sema/check/commit.rs` (modified, +16/-8)
-```diff
-@@ -790,6 +790,10 @@ impl<'s> Program<'s> {
-         let mut table = claims.table.lock();
-         {
-             let mut serial = self.serial_variances.lock();
-+            // If another task has measured one of them differently, those that depend on it are different too.
-+            let conflicts =
-+                |&(sym, own): &(Sym, &[u8])| serial.get(&sym).is_some_and(|it| *it != own);
-+            let may_share = may_share && !measured.iter().any(conflicts);
-             for &(sym, variances) in measured {
-                 match serial.get(&sym) {
-                     Some(&first) if first == variances => {}
-@@ -974,13 +978,16 @@ impl<'s> Checker<'_, 's> {
-         let hidden_since = numbers.hidden_since.lock().get(&file.0).copied();
-         let (ranks, began) = (numbers.ranks.lock(), numbers.began.lock());
-         let seen = ranks.len().min(view.snapshot_of(file) as usize + 1);
--        let is_found = |commit: u32| {
--            (commit as usize + 1..seen).any(|at| {
--                may_reach(ranks[at]) && hidden_since.is_none_or(|hidden| began[at] <= hidden)
--            })
-+        let is_reached = |at: usize| {
-+            may_reach(ranks[at]) && hidden_since.is_none_or(|hidden| began[at] <= hidden)
-+        };
-+        let first = noted.values().map(|&commit| commit as usize + 1).min();
-+        let mut later = first.unwrap_or(seen)..seen;
-+        let Some(last) = later.rfind(|&at| is_reached(at)) else {
-+            return Vec::new();
-         };
--        let found = noted.iter().filter(|&&(_, commit)| is_found(commit));
--        found.map(|it| it.0).collect()
-+        let found = noted.iter().filter(|it| (*it.1 as usize) < last);
-+        found.map(|it| *it.0).collect()
-     }
- 
-     /// True if no task can report another error in a type of `file`, which only `file` and the files that import it can
-@@ -1427,8 +1434,9 @@ impl<'s> Checker<'_, 's> {
-         }
-         if !self.nodes_deferred_in_earlier_files.is_empty() {
-             let mut noted = p.nodes_deferred_by_later_files.lock();
--            for (file, e) in self.nodes_deferred_in_earlier_files.drain(..) {
--                noted.entry(file).or_default().push((e, number));
-+            for (file, e) in self.nodes_deferred_in_earlier_files.drain() {
-+                let first = noted.entry(file).or_default().entry(e).or_insert(number);
-+                *first = number.min(*first);
-             }
-         }
-         p.commits.numbers.ranks.lock().push(rank);
-```
-
-**File**: `src/sema/check/context.rs` (modified, +2/-2)
-```diff
-@@ -2544,8 +2544,8 @@ impl<'p, 's> Checker<'p, 's> {
- 
-     #[inline]
-     pub(super) fn takes_context(&self, file: FileId, func: FnId) -> Option<ExprId> {
--        let f = &self.hir(file)[func];
--        match (f.kind, self.bound(file).fns[func.idx()].owner) {
-+        let trees = self.trees_of_any_file(file);
-+        match (trees.hir[func].kind, trees.bound.fns[func.idx()].owner) {
-             (FnKind::Expr | FnKind::Arrow | FnKind::Method, FnOwner::Expr(owner)) => Some(owner),
-             _ => None,
-         }
-```
-
-**File**: `src/sema/check/decl.rs` (modified, +15/-8)
-```diff
-@@ -3106,7 +3106,7 @@ impl<'p, 's> Checker<'p, 's> {
-             self.taint_from(pushed_at);
-         }
-         if in_flow_loop {
--            self.quick_initializers.pop();
-+            self.pop_quick_initializer();
-         }
-         if let Some(raw) = provisional {
-             return TypeId(raw as u32);
-@@ -3572,7 +3572,7 @@ impl<'p, 's> Checker<'p, 's> {
-                 let resolutions = self.resolutions_below_type_node();
-                 self.quick_initializers.push(resolutions);
-                 let narrowed = self.type_of_expr(file, expr);
--                self.quick_initializers.pop();
-+                self.pop_quick_initializer();
-                 let narrowed = self.get_widened_type(narrowed);
-                 // `checkPropertyAccessExpressionOrQualifiedName`: the missing name of `typeof a.`
-                 // doesn't resolve to a property, so the result is the error type.
-@@ -4693,7 +4693,11 @@ impl<'p, 's> Checker<'p, 's> {
-             SigData::Synth(SynthSig { type_params, .. }) => return List::Permanent(type_params),
-             SigData::WithReturn { sig: inner, .. } => return self.sig_type_params(*inner),
-             // Most functions have none.
--            SigData::Decl { file, func, .. } if self.hir(*file)[*func].type_params.is_empty() => {
-+            SigData::Decl { file, func, .. }
-+                if self.trees_of_any_file(*file).hir[*func]
-+                    .type_params
-+                    .is_empty() =>
+@@ -699,7 +699,10 @@ pub fn capture_from_context(
+             let rf = unsafe {
+                 ntdll::RtlLookupFunctionEntry(control_pc, &mut image_base, core::ptr::null_mut())
+             };
+-            let compiled_frame = if rf.is_null() {
++            // The one row that compiled code has passes over its frames without a frame record.
++            let compiled_frame = if rf.is_null()
++                || HOLDS_COMPILED_CODE.load(core::sync::atomic::Ordering::Relaxed)
 +            {
-                 // `assignContextualParameterTypes`: `sig.typeParameters = context.typeParameters`
-                 // It isn't final until the function is checked, so it isn't cached.
-                 return match self.takes_context(*file, *func) {
-@@ -5064,7 +5068,9 @@ impl<'p, 's> Checker<'p, 's> {
-     ) {
-         let (file, func, mapper) = match *self.types().sig(sig) {
-             SigData::Decl { file, func, mapper }
--                if !self.hir(file)[func].type_params.is_empty() =>
-+                if !self.trees_of_any_file(file).hir[func]
-+                    .type_params
-+                    .is_empty() =>
-             {
-                 (file, func, mapper)
-             }
-@@ -5172,7 +5178,7 @@ impl<'p, 's> Checker<'p, 's> {
-         count: usize,
-         (file, func, mapper): (FileId, FnId, MapperId),
-     ) -> List<'p, SigParam> {
--        let trees = self.module_trees(file);
-+        let trees = self.trees_of_any_file(file);
-         let may_infer = trees.bound.fns[func.idx()].may_infer_parameter_types;
-         let (count, is_counted) = match count {
-             TO_COUNT if may_infer && self.has_type_to_request(file, func) => (0, true),
-@@ -5917,7 +5923,8 @@ impl<'p, 's> Checker<'p, 's> {
-             SigData::Decl { file, func, mapper } => (file, func, mapper),
-             _ => return None,
-         };
--        let declaration = &self.hir(file)[func];
-+        let trees = self.trees_of_any_file(file);
-+        let declaration = &trees.hir[func];
-         if declaration.this_param.is_some() {
-             let this_parameter = declaration.this_param;
-             let declared = self.type_of_this_parameter(file, func);
-@@ -5951,7 +5958,7 @@ impl<'p, 's> Checker<'p, 's> {
-             let declared_by = self.sig_of_fn(of, other);
-             return Some((self.instantiate(declared, mapper), declared_by));
-         }
--        let takes_one_from_context = match self.bound(file).fns[func.idx()].owner {
-+        let takes_one_from_context = match trees.bound.fns[func.idx()].owner {
-             crate::bind::FnOwner::Expr(owner) => self.is_context_sensitive(file, owner),
-             _ => false,
-         };
-@@ -5994,7 +6001,7 @@ impl<'p, 's> Checker<'p, 's> {
-             SigData::Decl { file, func, mapper } => (file, func, mapper),
-             _ => return None,
-         };
--        let hir = self.hir(file);
-+        let hir = &self.trees_of_any_file(file).hir;
-         let f = &hir[func];
-         if f.ret.is_none() {
-             return self.inferred_predicate(file, func).map(|mut p| {
+                 compiled_frame_at_return_address(control_pc as usize)
+             } else {
+                 None
 ```
 
-**File**: `src/sema/check/errors.rs` (modified, +12/-110)
+**File**: `src/exe_format/lib.rs` (modified, +1/-0)
 ```diff
-@@ -354,9 +354,7 @@ impl Checker<'_, '_> {
-         self.aliases_of_properties.0 = FileId(u32::MAX);
-         self.find_left_out_ranges(file);
-         self.clear_dead_code_ranges();
--        self.unknown_symbols.clear();
-         self.discards_errors_of_export_equals = None;
--        self.functions_marked_in_messages.clear();
-         self.aliases_looked_up.clear();
-         self.alias_targets_reported.clear();
-         self.signatures_resolved_with_errors_discarded.clear();
-@@ -1606,10 +1604,9 @@ impl Checker<'_, '_> {
+@@ -21,6 +21,7 @@ pub mod macho_types;
+ pub mod mapped_file;
+ pub mod pe;
+ pub mod pe_ranges;
++pub mod pe_unwind;
+ pub mod section;
  
-     // ───────────────────────────── unresolved names ─────────────────────────────
- 
--    /// `getResolvedSymbol`, where `resolveName` finds nothing for the identifier `e`. The error is created on the first
--    /// call, so that call's state determines whether `addDiagnostic` discards it. For an identifier in another file
--    /// that would depend on the order of the checks, so that file's `check_file` decides, unless the check of an earlier file
--    /// got to it first and discarded it (`Program::errors_met_by_earlier_files`).
-+    /// `getResolvedSymbol`, where `resolveName` finds nothing for the identifier `e`. The check of the file that `e` is in
-+    /// always reports it. TypeScript 7.0 reports it on the first call, and loses it if that's while a type is printed two
-+    /// messages deep.
-     pub(super) fn note_unresolved_identifier(&mut self, file: FileId, e: ExprId, name: Atom) {
-         // `checkExportAssignment` doesn't check the expression if the statement is misplaced.
-         let (hir, bound) = (self.hir(file), self.bound(file));
-@@ -1624,25 +1621,18 @@ impl Checker<'_, '_> {
-         }
-         self.keep_unreached_jsdoc_until_checked(file, hir[e].pos);
-         self.note_look_for_identifier(file, e, name);
--        if self.task.file == Some(file) {
--            let is_discarded = self.serialization_level >= MAX_SERIALIZATION_LEVEL;
--            let key = (file, hir[e].pos);
--            let is_discarded = is_discarded || self.was_discarded_by_earlier_file(key);
--            if *self.unknown_symbols.entry(e).or_insert(is_discarded) {
--                // The check of an earlier file may have printed this type, and then this one doesn't get here.
--                self.discard_task_unless_first();
--                return;
--            }
--        } else {
-+        if self.task.file != Some(file) {
-             self.note_error_in(file);
--            self.note_error_met_in_later_file(file, hir[e].pos);
-             // `checkWithStatement` doesn't check the body, so that file's `check_file` only evaluates `e` if it's told.
-             if hir.is_in_with(hir[e].pos) {
-                 (self.p.deferred_nodes).insert(&self.task, (file, e), (), Stored::new());
-             }
-         }
-         self.unresolved_identifiers.push((file, e, name));
--        self.resolve_aliases_in_reach(file, e, name);
-+        // Inside two messages, the errors of the aliases would be discarded.
-+        if self.serialization_level < MAX_SERIALIZATION_LEVEL {
-+            self.resolve_aliases_in_reach(file, e, name);
-+        }
-     }
- 
-     /// `getSuggestedSymbolForNonexistentSymbol` resolves the aliases in reach of the identifier `e`, while the query
-@@ -2116,7 +2106,7 @@ impl Checker<'_, '_> {
-             && !self.was_discarded_by_earlier_file((file, hir[e].pos))
-     }
- 
--    /// True if the check of an earlier file got to an unresolved identifier first, and discarded the error.
-+    /// True if the check of an earlier file got to the error at this position first, and discarded it.
-     #[cold]
-     pub(super) fn was_discarded_by_earlier_file(&self, name: (FileId, u32)) -> bool {
-         let met = self
-@@ -2129,9 +2119,9 @@ impl Checker<'_, '_> {
-             .is_some_and(|it| it.1)
-     }
- 
--    /// Records how the check of an earlier file gets to an error at `pos` in `file`: an unresolved identifier, or an error
--    /// in a JSDoc type that `checkSourceFile` doesn't reach. tsc drops the error if it gets there two messages deep, and
--    /// the check of `file` then doesn't report it.
-+    /// Records how the check of an earlier file gets to an error at `pos` in `file`: a misplaced `export =` of a name that
-+    /// isn't found, or an error in a JSDoc type that `checkSourceFile` doesn't reach. tsc drops the error if it gets there
-+    /// two messages deep, and the check of `file` then doesn't report it.
-     #[cold]
-     pub(super) fn note_error_met_in_later_file(&mut self, file: FileId, pos: u32) {
-         let ranks = |f: FileId| self.p.files.rank_of_file(f);
-@@ -2433,7 +2423,6 @@ impl Checker<'_, '_> {
-             if let ExprKind::Ident(name) = hir[e].kind
-                 && is_never_checked(self, e)
-                 && bound.get_assignment_target_kind(hir, e) != AssignmentKind::None
--                && self.unknown_symbols.get(&e) != Some(&true)
-                 && matches!(self.resolve_identifier(file, e, name, true), Ok(None))
-                 && !(name == known::arguments && bou
+ pub use error::{Error, Result};
 ```
 
-**File**: `src/sema/check/errors_access.rs` (modified, +26/-1)
+**File**: `src/exe_format/pe.rs` (modified, +44/-8)
 ```diff
-@@ -746,7 +746,8 @@ impl<'p> Checker<'p, '_> {
-         member: MemberId,
-         name: Atom,
-     ) -> Option<(FileId, u32)> {
--        let (hir, bound) = (self.hir(file), self.bound(file));
-+        let trees = self.trees_of_any_file(file);
-+        let (hir, bound) = (&trees.hir, &trees.bound);
-         let type_params = match bound.member_owner[member.idx()] {
-             MemberOwner::Class(c) => hir[c].type_params,
-             MemberOwner::Interface(i) => hir[i].type_params,
-@@ -1200,6 +1201,10 @@ impl<'p> Checker<'p, '_> {
-     ) -> Option<(ClassId, MemberId)> {
-         let hir = self.hir(file);
-         let &class = self.bound(file).private_class.get(&e)?;
-+        const FEW_MEMBERS: usize = 32;
-+        if hir[class].members.len() > FEW_MEMBERS {
-+            return Some((class, self.private_member(file, class, name)?));
-+        }
-         let declared = |is_static: bool| {
-             hir[class].members.iter().find(|&m| {
-                 hir[m].key == PropKey::Private(name)
-@@ -1209,6 +1214,26 @@ impl<'p> Checker<'p, '_> {
-         Some((class, declared(false).or_else(|| declared(true))?))
+@@ -525,10 +525,12 @@ impl PEFile {
+         if !is_last || raw_start as usize > self.data.len() {
+             return Err(Error::SectionExists);
+         }
++        let (first_header, count) = (payload.start, payload.len());
++        crate::pe_unwind::remove_row(&mut self.data, address)?;
+         self.data.truncate(raw_start as usize);
+-        let header_start = self.section_headers_offset + size_of::<SectionHeader>() * payload.start;
+-        self.data[header_start..][..size_of::<SectionHeader>() * payload.len()].fill(0);
+-        self.num_sections -= payload.len() as u16;
++        let header_start = self.section_headers_offset + size_of::<SectionHeader>() * first_header;
++        self.data[header_start..][..size_of::<SectionHeader>() * count].fill(0);
++        self.num_sections -= count as u16;
+         self.get_pe_header_mut()?.number_of_sections = self.num_sections;
+         Ok(())
      }
+@@ -570,7 +572,7 @@ impl PEFile {
  
-+    /// The member of `class` that `this.#name` refers to.
-+    fn private_member(&self, file: FileId, class: ClassId, name: Atom) -> Option<MemberId> {
-+        let mut known = self.private_members.borrow_mut();
-+        if known.0 != Some((file, class)) {
-+            let hir = self.hir(file);
-+            known.0 = Some((file, class));
-+            known.1.clear();
-+            for is_static in [true, false] {
-+                for m in hir[class].members.iter().rev() {
-+                    if let PropKey::Private(name) = hir[m].key
-+                        && hir[m].flags.contains(Flags::STATIC) == is_static
-+                    {
-+                        known.1.insert(name, m);
-+                    }
-+                }
+     /// Adds the payload, behind its length, as the last section. `code`: where it holds compiled code. The pages that do
+     /// are a section of their own then, and executable; in a file whose table of sections has no room for that, the one
+-    /// section is.
++    /// section is. On x64 the code gets unwind information too.
+     pub fn add_bun_section(
+         &mut self,
+         data_to_embed: &[u8],
+@@ -594,8 +596,8 @@ impl PEFile {
+ 
+         // 4. Choose the sections and make room for their headers
+         let mut payload_sections = vec![PayloadSection::whole(payload_len, code.is_some())];
+-        if let Some(code) = code {
+-            let pages = crate::pages_of_code(&code, payload_len.into(), section_alignment.into());
++        if let Some(code) = &code {
++            let pages = crate::pages_of_code(code, payload_len.into(), section_alignment.into());
+             let pages = pages.start as u32..pages.end as u32;
+             // A payload begins with data: its length.
+             if pages.start > 0 && !pages.is_empty() {
+@@ -611,6 +613,23 @@ impl PEFile {
+             }
+             result => result?,
+         };
++        let code = code.filter(|code| !code.is_empty() && code.end <= data_to_embed.len() as u64);
++        if code.is_some() {
++            crate::pe_unwind::make_room_for_row(self, payload_sections.len())?;
++        }
++        let row = match code {
++            Some(code) => crate::pe_unwind::NewRow::plan(&self.data)?.zip(Some(code)),
++            None => None,
++        };
++        let record_offset = align_up_u32(payload_len, 4)?;
++        let mut size = payload_len;
++        if let Some((row, _)) = &row {
++            let row_size = u32::try_from(row.size()).map_err(|_| Error::Overflow)?;
++            size = record_offset.checked_add(row_size).ok_or(Error::Overflow)?;
++            if let Some(last) = payload_sections.last_mut() {
++                last.range.end = size;
 +            }
 +        }
-+        known.1.get(&name).copied()
+         let section_headers = self.get_section_headers()?;
+ 
+         // 5. Placement calculations
+@@ -630,8 +649,9 @@ impl PEFile {
+             }
+         }
+ 
+-        let raw_size = align_up_u32(payload_len, file_alignment)?;
++        let raw_size = align_up_u32(size, file_alignment)?;
+         let new_va = align_up_u32(last_va_end, section_alignment)?;
++        let section_va_end = new_va.checked_add(size).ok_or(Error::Overflow)?;
+         let new_raw = align_up_u32(last_file_end, file_alignment)?;
+ 
+         // 6. Resize & zero only the new section area
+@@ -671,10 +691,17 @@ impl PEFile {
+         // 9. Update headers
+         self.get_pe_header_mut()?.number_of_sections = self.num_sections;
+ 
++        if let Some((row, code)) = row {
++            let address_of = |offset: u64| new_va + 8 + offset as u32;
++            let code = address_of(code.start)..address_of(code.end);
++            let end = new_va + record_offset;
++            let end_in_file = new_raw_usize + record_offset as usize;
++            row.write(&mut self.data, code, end, end_in_file)?;
++        }
++
+         let opt_after = self.get_optional_header_mut()?;
+         opt_after.size_of_headers = new_size_of_headers.max(opt_after.size_of_headers);
+         // Calculate size_of_image: aligned end of last section
+-        let section_va_end = new_va + payload_len;
+         opt_after.size_of_image = align_up_u32(section_va_end, opt_after.section_alignment)?;
+ 
+         // Security directory must be zero (signature invalidated by change)
+@@ -687,6 +714,15 @@ impl PEFile {
+         Ok(())
+     }
+ 
++    /// Returns whether the file has changed.
++    pub fn write_payload_row(&mut self, row: &crate::pe_unwind::PayloadRow) -> Result<bool, Error> {
++        let has_changed = row.write(&mut self.data)?;
++        if has_changed {
++            self.recompute_pe_checksum()?;
++        }
++        Ok(has_changed)
 +    }
 +
-     /// The class that declares the first property of `ty` whose private name has the same source text as `name`.
-     fn class_of_private_property(&mut self, ty: TypeId, name: Atom) -> Option<(FileId, ClassId)> {
-         let ty = self.apparent_type(ty);
+     /// Set the Windows subsystem field in the optional header. Does not recompute the checksum.
+     pub fn set_subsystem(&mut self, subsystem: u16) -> Result<(), Error> {
+         self
+```
+
+**File**: `src/exe_format/pe_ranges.rs` (modified, +31/-16)
+```diff
+@@ -23,7 +23,7 @@ const IMAGE_SCN_CNT_UNINITIALIZED_DATA: u32 = 0x0000_0080;
+ const IMAGE_SCN_MEM_WRITE: u32 = 0x8000_0000;
+ const IMAGE_FILE_MACHINE_AMD64: u16 = 0x8664;
+ const IMAGE_FILE_MACHINE_ARM64: u16 = 0xaa64;
+-const IMAGE_DIRECTORY_ENTRY_EXCEPTION: usize = 3;
++pub(crate) const IMAGE_DIRECTORY_ENTRY_EXCEPTION: usize = 3;
+ const IMAGE_DIRECTORY_ENTRY_SECURITY: usize = 4;
+ const IMAGE_DIRECTORY_ENTRY_BASERELOC: usize = 5;
+ const IMAGE_DIRECTORY_ENTRY_DEBUG: usize = 6;
+@@ -32,15 +32,15 @@ const DEBUG_ENTRY_SIZE_OF_DATA: usize = 16;
+ const DEBUG_ENTRY_ADDRESS_OF_RAW_DATA: usize = 20;
+ const DEBUG_ENTRY_POINTER_TO_RAW_DATA: usize = 24;
+ const RELOCATION_BLOCK_HEADER_SIZE: usize = 8;
+-const AMD64_FUNCTION_ENTRY_SIZE: usize = 12;
++pub(crate) const AMD64_FUNCTION_ENTRY_SIZE: usize = 12;
+ const ARM64_FUNCTION_ENTRY_SIZE: usize = 8;
+ const ARM64_PACKED_RECORD_FLAGS: u32 = 3;
+ 
+-struct Headers {
+-    layout: PELayout,
++pub(crate) struct Headers {
++    pub(crate) layout: PELayout,
+     file_header: PEHeader,
+-    optional: OptionalHeader64,
+-    sections: Vec<SectionHeader>,
++    pub(crate) optional: OptionalHeader64,
++    pub(crate) sections: Vec<SectionHeader>,
+ }
+ 
+ struct NewSection {
+@@ -55,9 +55,9 @@ struct RelocationBlock {
+ }
+ 
+ /// What the exception directory names: for each function, ascending, where it begins and how it is unwound.
+-struct FunctionTable {
+-    file_range: Range<usize>,
+-    architecture: Architecture,
++pub(crate) struct FunctionTable {
++    pub(crate) file_range: Range<usize>,
++    pub(crate) architecture: Architecture,
+ }
+ 
+ pub(crate) fn architecture(pe: &[u8]) -> Result<Architecture, Error> {
+@@ -152,6 +152,21 @@ pub(crate) fn make_room_for_section_headers(file: &mut PEFile, count: usize) ->
+     write_sections_behind_table(file, &headers, new_sections, count)
+ }
+ 
++/// Lays the data of the sections anew, with room in the file for one more file alignment behind what the section at `index`
++/// holds.
++pub(crate) fn make_room_behind_section(
++    file: &mut PEFile,
++    index: usize,
++    free_slots: usize,
++) -> Result<(), Error> {
++    let headers = read_checked_headers(file)?;
++    let mut new_sections = create_new_sections(&headers, &[])?;
++    let header = &mut new_sections[index].header;
++    let raw_size = { header.size_of_raw_data }.checked_add(headers.optional.file_alignment);
++    header.size_of_raw_data = raw_size.ok_or(pe::Error::Overflow)?;
++    write_sections_behind_table(file, &headers, new_sections, free_slots)
++}
++
+ /// The holes that an earlier cut has left are zeros in the file again, each in the section that it was cut out of, and their slots
+ /// in the table are free. A hole that holds any of `stay_cut`, which is ascending, stays.
+ pub(crate) fn fill_holes(pe: &mut Vec<u8>, stay_cut: &[AddressRange]) -> Result<(), Error> {
+@@ -212,7 +227,7 @@ fn write_sections_behind_table(
+     Ok(())
+ }
+ 
+-fn read_headers(pe: &[u8]) -> Result<Headers, pe::Error> {
++pub(crate) fn read_headers(pe: &[u8]) -> Result<Headers, pe::Error> {
+     let layout = PEFile::layout_of(pe)?;
+     Ok(Headers {
+         layout,
+@@ -236,21 +251,21 @@ fn to_u32(value: u64) -> Result<u32, pe::Error> {
+     u32::try_from(value).map_err(|_| pe::Error::Overflow)
+ }
+ 
+-fn effective_virtual_size(section: &SectionHeader) -> u32 {
++pub(crate) fn effective_virtual_size(section: &SectionHeader) -> u32 {
+     if section.virtual_size == 0 {
+         section.size_of_raw_data
+     } else {
+         section.virtual_size
+     }
+ }
+ 
+-fn widen_address_range(address: u32, size: u32) -> AddressRange {
++pub(crate) fn widen_address_range(address: u32, size: u32) -> AddressRange {
+     let start = u64::from(address);
+     let end = start + u64::from(size);
+     AddressRange { start, end }
+ }
+ 
+-fn directory_addresses(directory: DataDirectory) -> AddressRange {
++pub(crate) fn directory_addresses(directory: DataDirectory) -> AddressRange {
+     widen_address_range(directory.virtual_address, directory.size)
+ }
+ 
+@@ -261,15 +276,15 @@ fn mapped_addresses(section: &SectionHeader) -> AddressRange {
+     widen_address_range(section.virtual_address, size)
+ }
+ 
+-fn find_directory(headers: &Headers, index: usize) -> Option<DataDirectory> {
++pub(crate) fn find_directory(headers: &Headers, index: usize) -> Option<DataDirectory> {
+     if index >= headers.optional.number_of_rva_and_sizes as usize {
+         return None;
+     }
+     let directory = *headers.optional.data_directories.get(index)?;
+     (directory.size > 0).then_some(directory)
+ }
+ 
+-fn find_file_range(headers: &Headers, addresses: AddressRange) -> Option<Range<usize>> {
++pub(crate) fn find_file_range(headers: &Headers, addresses: AddressRange) -> Option<Range<usize>> {
+     let section = headers
+         .sections
+         .iter()
+@@ -675,7 +690,7 @@ fn function_entry_size(architecture: Architecture) -> usize {
+     }
+ }
+ 
+-fn find_function_table(headers: &Headers) -> Result<Option<FunctionTable>, pe::Error> {
++pub(crate) fn find_function_table(headers: &Headers) -
+```
+
+**File**: `src/exe_format/pe_ranges/tests.rs` (modified, +330/-0)
+```diff
+@@ -1398,3 +1398,333 @@ fn malformed_function_table_fails() {
+         }
+     }
+ }
++
++const UNWIND_PDATA_ADDRESS: u32 = 0x21000;
++const UNWIND_BUN_ADDRESS: u32 = 0x23000;
++const UNWIND_RECORD: u32 = RDATA_ADDRESS + 0x200;
++const UNWIND_ROW_SIZE: u32 = 12;
++
++fn unwind_words(words: &[u32]) -> Vec<u8> {
++    words.iter().flat_map(|word| word.to_le_bytes()).collect()
++}
++
++fn toy_with_exception_directory(machine: u16, rows: u32) -> Vec<u8> {
++    let row = |index: u32| {
++        let address = TEXT_ADDRESS + 0x100 + index * 0x10;
++        unwind_words(&[address, address + 0x10, UNWIND_RECORD])
++    };
++    let table: Vec<u8> = (0..rows).flat_map(row).collect();
++    let table_size = table.len() as u32;
++    let table_raw_size = align_up_u32(table_size, FILE_ALIGNMENT).unwrap();
++    let sections = [
++        toy_section(b".text", 8 * PAGE, 8 * PAGE, CODE),
++        toy_section(b".rdata", 8 * PAGE, 8 * PAGE, READ_ONLY),
++        toy_section(b".data", 16 * PAGE, PAGE, WRITABLE),
++        toy_section(b".pdata", table_size, table_raw_size, READ_ONLY),
++        toy_section(b".rsrc", PAGE, PAGE, READ_ONLY),
++    ];
++    let mut bytes = assemble_pe(machine, &sections, TOY_SIZE_OF_HEADERS);
++    write_at_address(&mut bytes, UNWIND_PDATA_ADDRESS, &table);
++    let padding_start = mapped_spans(&bytes).unwrap()[3].file_offset as usize + table.len();
++    bytes[padding_start..].fill(0);
++    edit_optional(&mut bytes, |optional| {
++        optional.data_directories[3] = DataDirectory {
++            virtual_address: UNWIND_PDATA_ADDRESS,
++            size: table_size,
++        };
++    });
++    check(&bytes, &headers(&bytes)).unwrap();
++    bytes
++}
++
++fn with_code(template: &[u8], payload: &[u8], code: Option<Range<u64>>) -> Vec<u8> {
++    let mut file = PEFile::init(template).unwrap();
++    file.add_bun_section(payload, code).unwrap();
++    check(&file.data, &headers(&file.data)).unwrap();
++    file.data
++}
++
++fn exception_directory(bytes: &[u8]) -> AddressRange {
++    directory_addresses(headers(bytes).optional.data_directories[3])
++}
++
++#[test]
++fn code_in_the_bun_section_has_a_row() {
++    // With 41 rows there is room for one row and for no two.
++    for rows in [1, 3, 41] {
++        let template = toy_with_exception_directory(IMAGE_FILE_MACHINE_AMD64, rows);
++        let payload = [7u8; 5001];
++        let written = with_code(&template, &payload, Some(1000..3000));
++        let without_row = with_code(&template, &payload, None);
++
++        let before = exception_directory(&template);
++        let directory = exception_directory(&written);
++        assert_eq!(directory.start, before.start);
++        assert_eq!(directory.end, before.end + u64::from(UNWIND_ROW_SIZE));
++        let table = read_addresses(&written, directory).unwrap();
++        let (old_rows, new_row) = table.split_at(before.len() as usize);
++        assert!(Some(old_rows) == read_addresses(&template, before));
++        let record_address = UNWIND_BUN_ADDRESS + 5012;
++        let code_address = UNWIND_BUN_ADDRESS + 8;
++        let expected_row = [code_address + 1000, code_address + 3000, record_address];
++        assert_eq!(new_row, unwind_words(&expected_row));
++        let (rows, rest) = table.as_chunks::<{ UNWIND_ROW_SIZE as usize }>();
++        assert!(rest.is_empty());
++        let begins = rows.iter().map(|row| u32_at(row, 0));
++        assert!(begins.is_sorted_by(|a, b| a < b));
++
++        let record = read_addresses(&written, widen_address_range(record_address, 8)).unwrap();
++        assert_eq!(record, [0x01, 0x04, 0x02, 0x05, 0x04, 0x03, 0x01, 0x50]);
++
++        let [new, old, of_template] =
++            [&written, &without_row, &template].map(|bytes| headers(bytes).sections);
++        assert_eq!(new.len(), 6);
++        for index in [0, 1, 2, 4] {
++            assert!(bun_core::bytes_of(&new[index]) == bun_core::bytes_of(&old[index]));
++        }
++        assert_eq!(
++            { new[3].virtual_size },
++            of_template[3].virtual_size + UNWIND_ROW_SIZE
++        );
++        assert_eq!({ new[3].size_of_raw_data }, { old[3].size_of_raw_data });
++        assert_eq!({ new[5].virtual_address }, UNWIND_BUN_ADDRESS);
++        assert_eq!({ new[5].pointer_to_raw_data }, {
++            old[5].pointer_to_raw_data
++        });
++        assert_eq!({ new[5].virtual_size }, 5012 + 8);
++        assert_eq!({ old[5].virtual_size }, 5009);
++
++        // But for the row, the record and the headers the file is the one without a row.
++        let mut expected = without_row.clone();
++        expected[..TOY_SIZE_OF_HEADERS as usize]
++            .copy_from_slice(&written[..TOY_SIZE_OF_HEADERS as usize]);
++        let row_start = new[3].pointer_to_raw_data as usize + before.len() as usize;
++        expected[row_start..row_start + 12].copy_from_slice(new_row);
++        let record_start = new[5].pointer_to_raw_data as usize + 5012;
++        expected[record_start..record_start + 8].copy_from_slice(record);
++        assert!(written == expected);
++    }
++}
++
++fn toy_t
+```
+
+**File**: `src/exe_format/pe_unwind.rs` (added, +270/-0)
+```diff
+@@ -0,0 +1,270 @@
++//! Unwind information for the code in the `.bun` section. For an address in a loaded image Windows looks at the
++//! exception directory of that image and at nothing else, so a table registered at run time can't do it.
++
++use core::mem::size_of;
++use core::ops::Range;
++
++use crate::builtins::u32_at;
++use crate::image::Architecture;
++use crate::pe::{DataDirectory, Error, PEFile, SectionHeader, align_up_u32, is_payload_section};
++use crate::pe_ranges::{
++    AMD64_FUNCTION_ENTRY_SIZE, Headers, IMAGE_DIRECTORY_ENTRY_EXCEPTION, directory_addresses,
++    effective_virtual_size, find_directory, find_file_range, find_function_table,
++    make_room_behind_section, read_headers, widen_address_range,
++};
++use crate::write_struct;
++
++/// push rbp; mov rbp, rsp. Version 1, without a handler.
++pub(crate) const RECORD: [u8; 8] = [0x01, 0x04, 0x02, 0x05, 0x04, 0x03, 0x01, 0x50];
++
++/// Where the rows end shortly in front of the end of their section in the file, but not of their last page in memory, the
++/// sections behind move back in the file.
++pub(crate) fn make_room_for_row(file: &mut PEFile, free_slots: usize) -> Result<(), Error> {
++    let headers = read_headers(&file.data)?;
++    let Some((directory, _)) = find_table(&headers) else {
++        return Ok(());
++    };
++    let Some(section) = find_section_that_ends_with(&headers, directory) else {
++        return Ok(());
++    };
++    let header = &headers.sections[section];
++    let used = header.virtual_size;
++    let Some(end) = used.checked_add(AMD64_FUNCTION_ENTRY_SIZE as u32) else {
++        return Ok(());
++    };
++    let ends_in_memory = align_up_u32(used, headers.optional.section_alignment)?;
++    if used > 0 && end > header.size_of_raw_data && end <= ends_in_memory {
++        // A file that can't be laid anew is as it was, and the rows are copied.
++        let _ = make_room_behind_section(file, section, free_slots);
++    }
++    Ok(())
++}
++
++/// A row behind all others in the exception directory. Where there is no room behind them, the whole directory is copied
++/// behind the payload: `RECORD`, the address and the size of the directory that was there, all rows.
++pub(crate) struct NewRow {
++    directory: DataDirectory,
++    table: Range<usize>,
++    section_with_room: Option<usize>,
++}
++
++impl NewRow {
++    pub(crate) fn plan(image: &[u8]) -> Result<Option<NewRow>, Error> {
++        let headers = read_headers(image)?;
++        let Some((directory, table)) = find_table(&headers) else {
++            return Ok(None);
++        };
++        if image.get(table.clone()).is_none() {
++            return Ok(None);
++        }
++        let section_with_room = match find_section_that_ends_with(&headers, directory) {
++            Some(section) if has_room(image, &headers, section, table.end)? => Some(section),
++            _ => None,
++        };
++        Ok(Some(NewRow {
++            directory,
++            table,
++            section_with_room,
++        }))
++    }
++
++    /// Of what `write` puts behind the payload.
++    pub(crate) fn size(&self) -> usize {
++        match self.section_with_room {
++            Some(_) => RECORD.len(),
++            None => {
++                let rows = self.table.len() + AMD64_FUNCTION_ENTRY_SIZE;
++                RECORD.len() + size_of::<DataDirectory>() + rows
++            }
++        }
++    }
++
++    /// `code` lies behind every other function of the image. `end` is where the `size` bytes behind the payload are.
++    pub(crate) fn write(
++        &self,
++        image: &mut [u8],
++        code: Range<u32>,
++        end: u32,
++        end_in_file: usize,
++    ) -> Result<(), Error> {
++        let mut headers = read_headers(image)?;
++        image[end_in_file..][..RECORD.len()].copy_from_slice(&RECORD);
++        let row = [code.start, code.end, end];
++        let size = self.directory.size + AMD64_FUNCTION_ENTRY_SIZE as u32;
++        if let Some(section) = self.section_with_room {
++            write_words(image, self.table.end, &row);
++            resize_table(image, &mut headers, section, size);
++            return Ok(());
++        }
++        let original = end_in_file + RECORD.len();
++        let rows = original + size_of::<DataDirectory>();
++        let words = [self.directory.virtual_address, self.directory.size];
++        write_words(image, original, &words);
++        image.copy_within(self.table.clone(), rows);
++        write_words(image, rows + self.table.len(), &row);
++        let virtual_address = end + (rows - end_in_file) as u32;
++        set_directory(
++            image,
++            &mut headers,
++            DataDirectory {
++                virtual_address,
++                size,
++            },
++        );
++        Ok(())
++    }
++}
++
++/// The row of a payload, with addresses from the payload's start. Whoever moves the payload's section in memory, as a change
++/// of the file's resources may, has to move these.
++#[derive(Debug, PartialEq, Eq)]
++pub struct PayloadRow {
++    row: [u32; 3],
++    /// Where the e
+```
+
+**File**: `src/standalone_graph/StandaloneModuleGraph.rs` (modified, +40/-0)
+```diff
+@@ -16,6 +16,8 @@ use bun_core::unfinished_file::UnfinishedFile;
+ use bun_core::{Environment, Output};
+ use bun_core::{String as BunString, StringPointer, ZStr};
+ use bun_exe_format::mapped_file::FileBytes;
++#[cfg(windows)]
++use bun_exe_format::pe_unwind::PayloadRow;
+ use bun_exe_format::{macho as bun_macho, pe as bun_pe};
+ use bun_options_types::bundle_enums::{Format, WindowsOptions};
+ pub use bun_options_types::standalone_path::is_bun_standalone_file_path;
+@@ -3059,6 +3061,28 @@ fn place_of_image(
+     }
+ }
+ 
++/// Resources that have grown move the sections behind them.
++#[cfg(windows)]
++fn write_unwind_row(executable: &path::Path, row: &PayloadRow) -> bool {
++    let read = || {
++        let bytes = bun_sys::File::read_from(Fd::cwd(), executable.as_bytes()).ok()?;
++        bun_pe::PEFile::init(&bytes).ok()
++    };
++    let Some(mut file) = read() else {
++        return false;
++    };
++    match file.write_payload_row(row) {
++        Ok(true) => {}
++        unchanged => return unchanged.is_ok(),
++    }
++    bun_sys::File::openat(Fd::cwd(), executable.as_bytes(), bun_sys::O::WRONLY, 0).is_ok_and(
++        |output| {
++            let mut writer = bun_sys::FileWriter(output.fd());
++            file.write(&mut writer).is_ok()
++        },
++    )
++}
++
+ /// In `root_dir`, or absolute where that's the working directory, which may change while the executable is written.
+ fn output_path(root_dir: Fd, outfile: &[u8]) -> bun_sys::Result<path::Path> {
+     // Off Windows the caller has opened its folder as `root_dir`.
+@@ -3240,6 +3264,16 @@ pub fn to_executable(
+             || windows_options.copyright.is_some()
+         {
+             // The file has been moved to dest_path
++            let unwind_row = match bun_sys::File::read_from(Fd::cwd(), output_path.as_bytes()) {
++                Ok(bytes) => PayloadRow::find(&bytes),
++                Err(err) => {
++                    return Ok(CompileResult::fail_fmt(format_args!(
++                        "failed to read {}: {}",
++                        bstr::BStr::new(output_path.as_bytes()),
++                        bstr::BStr::new(err.name())
++                    )));
++                }
++            };
+             if let Err(e) = windows::rescle::set_windows_metadata(
+                 &dest_w,
+                 windows_options.icon.as_deref(),
+@@ -3254,6 +3288,12 @@ pub fn to_executable(
+                     e
+                 )));
+             }
++            if unwind_row.is_some_and(|row| !write_unwind_row(&output_path, &row)) {
++                return Ok(CompileResult::fail_fmt(format_args!(
++                    "Failed to update the unwind information of {}",
++                    bstr::BStr::new(output_path.as_bytes())
++                )));
++            }
+         }
+         return Ok(CompileResult::Success);
+     }
+```
+
+**File**: `test/aot/fault-outside-the-executable.test.ts` (added, +100/-0)
+```diff
+@@ -0,0 +1,100 @@
++import { expect } from "bun:test";
++import { bunEnv, bunExe, isArm64, isASAN, isWindows, tempDir } from "harness";
++import { join } from "node:path";
++import { locksEnvironment } from "./hardened";
++import { run as runCommand } from "./harness/run";
++import { test } from "./supported";
++
++// The store that faults is an instruction of ntdll. What reports it is found through the frames of the program, the innermost of
++// which are of compiled code.
++const main = `import { dlopen } from "bun:ffi";
++const { symbols } = dlopen("ntdll.dll", {
++  RtlFillMemory: { args: ["usize", "usize", "i32"], returns: "void" },
++});
++function fill(address: number): string {
++  symbols.RtlFillMemory(address, 8, 0);
++  return "never printed";
++}
++console.log("printed");
++console.log(fill(0xe8));
++`;
++
++const sizeOfRow = 12;
++
++/** Whether the last row of the executable's exception directory is about its payload. */
++async function hasRowOfPayload(path: string) {
++  const file = Bun.file(path);
++  const headers = new DataView(await file.slice(0, 4096).arrayBuffer());
++  const fileHeader = headers.getUint32(0x3c, true) + 4;
++  const optionalHeader = fileHeader + 20;
++  const start = optionalHeader + headers.getUint16(fileHeader + 16, true);
++  const sections = Array.from({ length: headers.getUint16(fileHeader + 2, true) }, (_, index) => {
++    const section = start + index * 40;
++    const word = (offset: number) => headers.getUint32(section + offset, true);
++    const name = String.fromCharCode(...new Uint8Array(headers.buffer, section, 8)).replaceAll("\0", "");
++    return { name, address: word(12), end: word(12) + Math.max(word(8), word(16)), offset: word(20) };
++  });
++  const directory = optionalHeader + 112 + 3 * 8;
++  const lastRow = headers.getUint32(directory, true) + headers.getUint32(directory + 4, true) - sizeOfRow;
++  const table = sections.find(it => lastRow >= it.address && lastRow < it.end);
++  const payload = sections.find(it => it.name === ".bun" || it.name === ".bundata");
++  if (!table || !payload) throw new Error(`${path} has no exception directory or no payload`);
++  const offset = table.offset + lastRow - table.address;
++  const row = new DataView(await file.slice(offset, offset + sizeOfRow).arrayBuffer());
++  const [begin, end, record] = [0, 4, 8].map(at => row.getUint32(at, true));
++  return begin >= payload.address && end > begin && record > payload.address;
++}
++
++/** An icon that needs more pages than the resources of Bun leave free. */
++function createIcon() {
++  const side = 256;
++  const bitmap = Buffer.alloc(40 + side * side * 4 + (side * side) / 8);
++  bitmap.writeUInt32LE(40, 0);
++  bitmap.writeInt32LE(side, 4);
++  bitmap.writeInt32LE(side * 2, 8);
++  bitmap.writeUInt16LE(1, 12);
++  bitmap.writeUInt16LE(32, 14);
++  const header = Buffer.alloc(22);
++  header.writeUInt16LE(1, 2);
++  header.writeUInt16LE(1, 4);
++  header.writeUInt16LE(1, 10);
++  header.writeUInt16LE(32, 12);
++  header.writeUInt32LE(bitmap.length, 14);
++  header.writeUInt32LE(header.length, 18);
++  return Buffer.concat([header, bitmap]);
++}
++
++test.skipIf(!isWindows || isArm64 || isASAN)(
++  "a fault outside the executable under compiled code is reported",
++  async () => {
++    using dir = tempDir("fault-outside-the-executable", { "main.ts": main, "icon.ico": createIcon() });
++    const run = (cmd: string[]) =>
++      runCommand(cmd, String(dir), {
++        ...bunEnv,
++        ...(!locksEnvironment && { BUN_CRASH_REPORT_URL: "" }),
++        BUN_ENABLE_CRASH_REPORTING: "0",
++      });
++    const buildAndRun = async (name: string, ...flags: string[]) => {
++      const build = await run([bunExe(), "build", "--compile", ...flags, "main.ts", "--outfile", name]);
++      expect(build.stderr).not.toContain("error");
++      expect(build.exitCode).toBe(0);
++      return await run([join(String(dir), name)]);
++    };
++
++    const bytecode = await buildAndRun("bytecode.exe", "--bytecode");
++    expect(bytecode.stdout).toBe("printed\n");
++    expect(bytecode.stderr).toContain("Segmentation fault at address 0xE8");
++
++    for (const [name, ...flags] of [["compiled.exe"], ["icon.exe", "--windows-icon", "icon.ico"]]) {
++      const compiled = await buildAndRun(name, "--aot", ...flags);
++      expect(compiled.stdout).toBe("printed\n");
++      expect(await hasRowOfPayload(join(String(dir), name))).toBe(true);
++      expect(compiled.stderr).toContain("Segmentation fault at address 0xE8");
++      expect(compiled.stderr).toContain("Bun has crashed");
++      expect(compiled.exitCode).toBe(bytecode.exitCode);
++      // An access violation that nobody has handled.
++      expect(compiled.exitCode >>> 0).not.toBe(0xc0000005);
++    }
++  },
++  240_000,
++);
 ```
 
 ---
 
-### Incident Patch 3: `276e4a58` (2026-12-07)
-**Commit Message**: build: track generator reads, write-free configure, pinned Mac SDK (#50138)
+### Incident Patch 2: `3dd184c4` (2026-12-10)
+**Commit Message**: malloc: fix regressions from the new allocator (#50355)
 
 ### What does this PR do?
 
-Three improvements to the build.
+Fixes regressions from the new allocator
+(https://github.com/oven-sh/bun/pull/50217).
 
-- **Generators rerun when a file they read changes.** Editing a shared
-helper left generated code stale. `report-reads.ts` loads in front of
-each generator and lists what it read, as a compiler does with `-MD`. It
-does not see child processes or `Bun.Glob`.
-- **Configure writes nothing.** `-t` and `-n` take no lock, so they
-answer during a running build.
-- **Release builds on a Mac take the pinned SDK (26.5) when the
-installed one is newer.** The link warned wherever it differed from the
-prebuilt WebKit's. If 26.5 is not installed, the build downloads it from
-Apple once (60 MB) and accepts its license, as cross builds do. If that
-fails, it uses the installed one. `MACOS_SDK_PATH` overrides.
+**Correctness**
 
-Cost: a new non-source file in `src/`, `src/runtime`, `src/js` or
-`src/jsc/bindings` reruns generators once (7–11 s).
+- **A race in `return_borrowed`:** it read a page's thread before its
+heap, so a record reused in between could pass for the caller's own.
+Reproduced by forcing the reuse in a scratch build.
+- **macOS:** purged memory no longer counts as zeroed, so `calloc`
+clears it on reuse, as it did with mimalloc. Memory that was never used
+is still left untouched. A range is written once before
+`MADV_FREE_REUSABLE`, which can otherwise be ignored.
+- **Linux:** the first allocation called libc functions that
+`LD_PRELOAD` libraries wrap, and crashed or hung if the wrapper
+allocated. It now makes those system calls directly, as do the locks.
+- **A failed allocation** is tried again after a collection. On Windows
+it waits 1.6 s for the page file to grow.
+- **A small `MIMALLOC_ARENA_RESERVE`** gave tiny arenas for good. Arenas
+are now at least 32 MiB and grow geometrically. Under `ulimit -v` of 32
+GiB, a growing buffer reaches 2000 MB instead of 464.
+- **An allocation no longer waits for a whole purge** (80 ms to 
 
-### How did you verify your code works?
-
-- Against main, in 13 configurations, only the generators' commands
-differ. The rewritten generators' output is byte-identical.
-- `strace` shows no writes from `-t` or `-n`.
-- A cold build under Node r
-
-**File**: `CONTRIBUTING.md` (modified, +8/-0)
+**File**: `src/bun_core/util.rs` (modified, +8/-0)
 ```diff
-@@ -349,6 +349,14 @@ If you see this error when compiling, run:
- $ xcode-select --install
- ```
- 
-+### macOS release builds download an SDK
-+
-+A release build links with WebKit's LLVM bitcode, which names the macOS SDK it was compiled against. If your SDK is newer, the build downloads that version from Apple once (about 60 MB, needs `xz`), because the link warns wherever the two versions meet. To use your own:
-+
-+```bash
-+$ export MACOS_SDK_PATH=$(xcrun --show-sdk-path)
-+```
-+
- ### Cannot find `libatomic.a`
- 
- Bun defaults to linking `libatomic` statically, as not all systems have it. If you are building on a distro that does not have a static libatomic available, you can run the following command to enable dynamic linking:
-```
-
-**File**: `docs/project/contributing.mdx` (modified, +8/-0)
-```diff
-@@ -353,6 +353,14 @@ If you see this error when compiling, run:
- xcode-select --install
- ```
- 
-+### macOS release builds download an SDK
-+
-+A release build links with WebKit's LLVM bitcode, which names the macOS SDK it was compiled against. If your SDK is newer, the build downloads that version from Apple once (about 60 MB, needs `xz`), because the link warns wherever the two versions meet. To use your own:
-+
-+```bash
-+export MACOS_SDK_PATH=$(xcrun --show-sdk-path)
-+```
-+
- ### Cannot find `libatomic.a`
- 
- Bun defaults to linking `libatomic` statically, as not all systems have it. If you are building on a distro that does not have a static libatomic available, enable dynamic linking with:
-```
-
-**File**: `scripts/build.ts` (modified, +32/-38)
-```diff
-@@ -23,7 +23,7 @@
-  */
- 
- import { spawnSync } from "node:child_process";
--import { existsSync, readFileSync, writeFileSync } from "node:fs";
-+import { existsSync, writeFileSync } from "node:fs";
- import { availableParallelism, constants } from "node:os";
- import { join, relative } from "node:path";
- import { validateBunConfig } from "./build/bun.ts";
-@@ -44,12 +44,12 @@ import {
-   configure,
-   configureCodegen,
-   modeOf,
--  optionsOf,
-+  provision,
-+  summaryFiles,
-   type ConfigureInput,
- } from "./build/configure.ts";
- import { BuildError } from "./build/error.ts";
- import { build } from "./build/execute.ts";
--import { writeIfChanged } from "./build/fs.ts";
- import type { Graph } from "./build/graph.ts";
- import { inspector } from "./build/inspect.ts";
- import { lockBuildDir } from "./build/lock.ts";
-@@ -93,27 +93,15 @@ async function main(): Promise<void> {
-   const configureOnly = args.configureOnly || inspect !== undefined;
-   // Only the build's commands use the network, and behind a silent-drop
-   // firewall the probe takes its whole 2s.
--  if (!configureOnly) {
-+  if (!configureOnly && !args.dryRun) {
-     await maybeBypassProxyForCratesIo();
-   }
- 
-   const input: ConfigureInput = { profile: args.profile, overrides: args.overrides };
--  const optionsFile = (cfg: { buildDir: string }) => join(cfg.buildDir, ".options");
--  // To answer, it would be configured with these, and the next build would have that to undo.
--  const refuseOtherOptions = (cfg: { buildDir: string }) => {
--    if (inspect === undefined || !existsSync(optionsFile(cfg))) return;
--    const last = readFileSync(optionsFile(cfg), "utf8");
--    if (last === optionsOf(input)) return;
--    throw new BuildError(`${cfg.buildDir} was configured with other options: ${last}`, {
--      hint: "Give the same ones, in front of -t, or configure it with these: --configure-only",
--    });
--  };
--  const lock = async (cfg: { buildDir: string }) => {
--    refuseOtherOptions(cfg);
--    const unlock = await lockBuildDir(cfg.buildDir, status);
--    refuseOtherOptions(cfg);
--    return unlock;
--  };
-+  // A question changes nothing, so it waits for nobody.
-+  const asking = inspect !== undefined || args.dryRun;
-+  const lock = async (cfg: { buildDir: string }) => (asking ? () => {} : lockBuildDir(cfg.buildDir, status));
-+  const writeFiles = (graph: Graph) => (asking ? graph.unwritten() : graph.writeFiles());
- 
-   // Quiet mode: suppress build output unless the build fails. Enabled by
-   // --quiet or automatically when positionals are present (you want to see
-@@ -140,7 +128,12 @@ async function main(): Promise<void> {
-       failedCommandLines: isCI,
-     });
-     try {
--      const exitCode = await build(first, () => (graph = again()), args.targets, { ...args, env, progress });
-+      const configureAgain = () => {
-+        graph = again();
-+        if (!asking) graph.writeFiles();
-+        return graph;
-+      };
-+      const exitCode = await build(first, configureAgain, args.targets, { ...args, env, progress });
-       return { exitCode, output, graph };
-     } catch (error) {
-       if (!(error instanceof BuildError)) throw error;
-@@ -158,11 +151,8 @@ async function main(): Promise<void> {
-     const cfg = codegenConfigOf(input);
-     const unlock = await lock(cfg);
-     const graph = configureCodegen(cfg);
--    writeIfChanged(optionsFile(cfg), optionsOf(input));
--    if (inspect !== undefined) {
--      unlock();
--      return void process.stdout.write(inspect(graph));
--    }
-+    if (inspect !== undefined) return void process.stdout.write(inspect(graph));
-+    writeFiles(graph);
-     if (!args.quiet) {
-       process.stderr.write(`codegen only → ${cfg.codegenDir} (configured in ${Math.round(performance.now())}ms)\n`);
-     }
-@@ -172,22 +162,26 @@ async function main(): Promise<void> {
-   }
- 
-   const lockAndConfigure = async () => {
--    const { cfg, toolchain } = configOf(input);
-+    const { cfg: wanted, toolchain } = configOf(input);
-     // First: it refuses a build directory that is another checkout's.
--    validateBunConfig(cfg);
--    const unlock = await lock(cfg);
--    const result = await configure(cfg, toolchain);
--    writeIfChanged(optionsFile(cfg), optionsOf(input));
--    return { ...result, cfg, unlock, env: commandEnv(result.env, cfg.windows && cfg.host.os !== "windows") };
-+    validateBunConfig(wanted);
-+    const unlock = await lock(wanted);
-+    const cfg = asking ? wanted : await provision(wanted);
-+    const result = configure(cfg, toolchain);
-+    const written = writeFiles(result.graph);
-+    return {
-+      ...result,
-+      cfg,
-+      unlock,
-+      env: commandEnv(result.env, cfg.windows && cfg.host.os !== "windows"),
-+      changed: Object.values(summaryFiles(cfg)).some(file => written.has(file)),
-+      elapsed: Math.round(performance.now()),
-+    };
-   };
- 
--  if (inspect !== undefined) {
--    const { graph, unlock } = await lockAndConfigure();
--    unlock();
--    return void process.stdout.write(inspect(graph));
--
-```
-
-**File**: `scripts/build/CLAUDE.md` (modified, +16/-12)
-```diff
-@@ -30,7 +30,9 @@ The `dep` pool (depth 4) throttles concurrent fetches.
- 
- ## Configure time vs build time
- 
--Configure time is Phase 1 below — resolve tools, compute flags, glob sources, make the graph, write constant manifests, validate, pre-create output dirs. Build time is running the edges: turning source files into outputs.
-+Configure time is Phase 1 below — resolve tools, compute flags, glob sources, make the graph, validate. Build time is running the edges: turning source files into outputs.
-+
-+**Configure writes nothing.** A file whose content it knows (a unified source, a manifest) is `n.file(path, content)`, and one that an earlier configuration left in the way is `n.remove(path)`. `build.ts` applies them with `graph.writeFiles()`, under the lock. That is what lets `-t` and `-n` answer while a build is running.
- 
- **The smell:** if configure code calls `spawnSync` to compile something, or compares mtimes with `statSync`, it's doing `execute.ts`'s job. Make it a build edge — `n.rule()` + `n.build()`. Size doesn't matter; a 1-file compile is still a build edge.
- 
-@@ -69,6 +71,8 @@ Edge dependency types:
- 
- **`depfile` / `showIncludes`** — the compiler says which headers it read. The list goes into the log, and each of those files is an input of the edge from then on. One that is missing reruns the edge.
- 
-+**`reportsReads`** — the same for a generator that bun or node runs. `report-reads.ts`, loaded in front of it, lists the modules it loaded, what it read through `node:fs` or `Bun.file()`, what `Bun.build()` bundled, and the directories it listed and found one of those under. It does not see what a child process or a worker reads, or `Bun.Glob`. A file that an edge writes still has to be an input, to be there the first time.
-+
- **`earlyOutputs`** — a command can announce an output as complete while it is still running, and what reads that output starts then (a crate's `.rmeta`).
- 
- **`followsFrom(file)`** — configure reads `file` to make the graph, and an edge writes it (cargo's plan, the stamp of the WebKit tarball). When that edge changes the file, configure makes the graph again and the build goes on with the new one; the commands that are running are taken over. An edge that would come out differently must wait for that edge. Call it before reading the file. A target the graph does not have is looked for again once those files are up to date.
-@@ -77,13 +81,13 @@ Edge dependency types:
- 
- ## What runs, and when (`execute.ts`)
- 
--- **Up to date** means: `<buildDir>/.build-log` has this edge succeeding with this command (directory, environment and response file included) on files with these names, mtimes and sizes, and its outputs exist. Equal, not older: a file that goes back in time reruns its readers. What a compiler wrote (an edge with `depfile` or `showIncludes`) has to be as it left it too. Other outputs are not compared, so a generated file edited by hand stays until its generator's inputs change.
-+- **Up to date** means: `<buildDir>/.build-log` has this edge succeeding with this command (directory, environment and response file included) on files with these names, mtimes and sizes, and its outputs exist. Equal, not older: a file that goes back in time reruns its readers. A directory counts by the names in it, without dotfiles and what the build puts there. What a compiler wrote (an edge with `depfile` or `showIncludes`) has to be as it left it too. Other outputs are not compared, so a generated file edited by hand stays until its generator's inputs change.
- - **It is asked when the edge could start**, after everything it waits for has run, of the files as they are then. So what a fetch or a generator writes without declaring it is seen, in the same build, by every edge ordered after it.
- - **The log is written as commands start and end**, and a start withdraws what vouched for those outputs. A build can be killed at any point. Deleting the log rebuilds everything.
- - **Order:** the longest remaining chain first, by how long each command last took (a crate up to its `.rmeta`). What the graph follows from goes before everything. With no log, as in CI, every other command counts the same; ties go by emission order.
- - **Priority:** the C and C++ compiles, and the links of the test programs, are niced, so that the Rust crate chain and bun's link do not share their cores with work that can wait.
- - **One build per build directory at a time** (`lock.ts`): a second one says so and waits, until the first exits or, without being suspended, has stopped touching the lock.
--- **What the build keeps for itself** in the build directory: `.build-log`, `.build-lock/`, `.build-clock` (touched to read the filesystem's time), `.options` and `.configured` (what it was last configured with), and each edge's `.rsp`.
-+- **What the build keeps for itself** in the build directory: `.build-log`, `.build-lock/`, `.build-clock` (touched to read the filesystem's time), `.configured` (what it was last configured with
-```
-
-**File**: `scripts/build/buildOptionsRs.ts` (modified, +4/-6)
-```diff
-@@ -21,10 +21,9 @@
-  * `cargo-config.ts` — it's a constant manifest, not a build edge.
-  */
- 
--import { mkdirSync } from "node:fs";
- import { resolve } from "node:path";
- import type { CodegenFields } from "./config.ts";
--import { writeIfChanged } from "./fs.ts";
-+import type { Graph } from "./graph.ts";
- 
- /** Rust string literal for `s`. JSON escaping is a strict subset of Rust's. */
- const rstr = (s: string): string => JSON.stringify(s);
-@@ -36,7 +35,7 @@ const rstr = (s: string): string => JSON.stringify(s);
-  */
- const rbstr = (s: string): string => `${JSON.stringify(s)}.as_bytes()`;
- 
--export function generateBuildOptionsRs(cfg: CodegenFields): string {
-+export function generateBuildOptionsRs(n: Graph, cfg: CodegenFields): string {
-   const outPath = resolve(cfg.codegenDir, "build_options.rs");
-   const [major, minor, patch] = cfg.version.split(".");
- 
-@@ -78,7 +77,6 @@ export function generateBuildOptionsRs(cfg: CodegenFields): string {
-   const allow = "#[allow(dead_code, unreachable_pub, unused)]";
-   const withAllow = lines.flatMap(l => (l.startsWith("pub const ") ? [allow, l] : [l]));
- 
--  mkdirSync(cfg.codegenDir, { recursive: true });
--  writeIfChanged(outPath, withAllow.join("\n"));
--  return outPath;
-+  if (cfg.revisionPin !== undefined && cfg.revision !== "unknown") n.file(cfg.revisionPin, cfg.revision + "\n");
-+  return n.file(outPath, withAllow.join("\n"));
- }
-```
-
-**File**: `scripts/build/bun.ts` (modified, +10/-10)
-```diff
-@@ -35,7 +35,6 @@ import {
-   usesIcuOfLinuxSystem,
-   versionScriptPaths,
- } from "./flags.ts";
--import { writeIfChanged } from "./fs.ts";
- import type { Graph } from "./graph.ts";
- import { emitRust, windowsShimPath, type RustOutputs } from "./rust.ts";
- import { quote, slash } from "./shell.ts";
-@@ -219,7 +218,7 @@ export function emitBun(n: Graph, cfg: Config, sources: Sources): BunOutput {
-   // bun_dependency_versions.h — written at configure time, not by an edge.
-   // BunProcess.cpp includes it for process.versions. writeIfNotChanged
-   // semantics so bumping an unrelated dep doesn't recompile everything.
--  generateDepVersionsHeader(cfg);
-+  generateDepVersionsHeader(n, cfg);
- 
-   const flags = computeFlags(cfg);
- 
-@@ -256,7 +255,7 @@ export function emitBun(n: Graph, cfg: Config, sources: Sources): BunOutput {
-   // separate — those are already large single TUs and bundling them would
-   // serialize work. Always called so stale bundles are pruned even with
-   // --unifiedSources=false.
--  const split = generateUnifiedSources(cfg, sources.cxx);
-+  const split = generateUnifiedSources(n, cfg, sources.cxx);
-   const cxxSources = [...split.unified, ...split.standalone];
-   const cSources = [...sources.c];
- 
-@@ -397,7 +396,7 @@ export function emitBun(n: Graph, cfg: Config, sources: Sources): BunOutput {
-     libs: depLibs,
-     lazyObjects: depLink.lazy,
-     flags: ldflags,
--    implicitInputs: [...linkImplicitInputs(cfg), ...shimInputs],
-+    implicitInputs: [...linkImplicitInputs(n, cfg), ...shimInputs],
-     // Declare the maps the release link writes as side-products (`perf`
-     // symbolication on linux; the order file tracer's symbol table on windows).
-     linkerMapOutputs: linkerMapOutputs(cfg),
-@@ -441,6 +440,7 @@ function emitJscPrograms(
- ): void {
-   const testPrograms: string[] = [];
-   for (const program of jscPrograms(cfg)) {
-+    for (const [path, content] of Object.entries(program.files)) n.file(path, content);
-     const orderOnlyInputs = [headersReady];
-     const prefixes: Array<{ prefix: PrecompiledHeader; files: RegExp | undefined }> = [];
-     for (const { header, files } of program.pch ?? []) {
-@@ -635,7 +635,7 @@ function emitBinaryVerify(
-   const tools = binaryVerifyTools(cfg);
-   if (stamp === undefined || tools === undefined) return [];
-   const spec = resolve(cfg.buildDir, `${exeName}.verify.json`);
--  writeIfChanged(spec, JSON.stringify({ name: exeName, exe, tools, expect: binaryExpectations(cfg) }, null, 2) + "\n");
-+  n.file(spec, JSON.stringify({ name: exeName, exe, tools, expect: binaryExpectations(cfg) }, null, 2) + "\n");
-   const q = (p: string) => quote(p, cfg.windows);
-   n.rule("binary_verify", {
-     command: `${cfg.jsRuntime} ${q(verifyBinaryPath)}${binaryChecksWarnOnly(cfg) ? " --warn-only" : ""} binary $spec`,
-@@ -672,7 +672,7 @@ function emitStrippedVerify(n: Graph, cfg: Config, strippedExe: string | undefin
-   if (strippedExe === undefined || stamp === undefined || tools === undefined || expect === undefined) return [];
-   const name = "bun";
-   const spec = resolve(cfg.buildDir, `${name}.verify.json`);
--  writeIfChanged(spec, JSON.stringify({ name, exe: strippedExe, tools, expect }, null, 2) + "\n");
-+  n.file(spec, JSON.stringify({ name, exe: strippedExe, tools, expect }, null, 2) + "\n");
-   const q = (p: string) => quote(p, cfg.windows);
-   n.rule("stripped_verify", {
-     command: `${cfg.jsRuntime} ${q(verifyBinaryPath)}${binaryChecksWarnOnly(cfg) ? " --warn-only" : ""} binary $spec`,
-@@ -706,7 +706,7 @@ function emitShimVerify(n: Graph, cfg: Config): string[] {
-   const exe = windowsShimPath(cfg);
-   const stamp = resolve(cfg.buildDir, `${name}.binary-verified`);
-   const spec = resolve(cfg.buildDir, `${name}.verify.json`);
--  writeIfChanged(spec, JSON.stringify({ name, exe, tools, expect: shimExpectations() }, null, 2) + "\n");
-+  n.file(spec, JSON.stringify({ name, exe, tools, expect: shimExpectations() }, null, 2) + "\n");
-   const q = (p: string) => quote(p, cfg.windows);
-   n.rule("shim_verify", {
-     command: `${cfg.jsRuntime} ${q(verifyBinaryPath)}${binaryChecksWarnOnly(cfg) ? " --warn-only" : ""} binary $spec`,
-@@ -936,7 +936,7 @@ function emitWindowsResources(n: Graph, cfg: Config): string {
-     .replace(/@BUN_ICO_PATH@/g, slash(ico))
-     .replace(/@BUN_MANIFEST_PATH@/g, slash(manifest));
-   const rcFile = resolve(cfg.buildDir, "windows-app-info.rc");
--  writeIfChanged(rcFile, rcOut);
-+  n.file(rcFile, rcOut);
- 
-   // ─── Compile .rc → .res (build time) ───
-   const resFile = resolve(cfg.buildDir, "windows-app-info.res");
-@@ -963,9 +963,9 @@ function emitWindowsResources(n: Graph, cfg: Config): string {
-  * (The Windows manifest is no longer a link input — it's embedded by the
-  * resource compiler; see emitWindowsResources.)
-  */
--function linkImplicitInputs(cfg: Config): string[] {
-+function linkImplicitInputs(n: Graph, cfg: Config): string[] {
-   // The ELF export list is the version scripts' `global:` blocks, written here so the 
-```
-
-**File**: `scripts/build/cargo-config.ts` (modified, +3/-6)
-```diff
-@@ -20,10 +20,9 @@
-  * trigger a spurious rust-analyzer / cargo reanalysis.
-  */
- 
--import { mkdirSync } from "node:fs";
- import { resolve } from "node:path";
- import type { Config } from "./config.ts";
--import { writeIfChanged } from "./fs.ts";
-+import type { Graph } from "./graph.ts";
- import { allRustTargets, rustTarget } from "./rust.ts";
- 
- /** OS component of a Rust target triple (`x86_64-unknown-linux-gnu` → `"linux"`). */
-@@ -64,7 +63,7 @@ function linkerFor(triple: string, cfg: Config): string {
-  * doesn't take `-fuse-ld=lld`; that path is handled entirely in `rust.ts`
-  * (`-C linker=<cfg.msvcLinker>` on the rustc edges).
-  */
--export function generateCargoConfig(cfg: Config): string {
-+export function generateCargoConfig(n: Graph, cfg: Config): string {
-   const outPath = resolve(cfg.cwd, ".cargo", "config.toml");
-   const host = rustTarget(cfg);
- 
-@@ -102,7 +101,5 @@ export function generateCargoConfig(cfg: Config): string {
-   }
-   lines.push("");
- 
--  mkdirSync(resolve(cfg.cwd, ".cargo"), { recursive: true });
--  writeIfChanged(outPath, lines.join("\n"));
--  return outPath;
-+  return n.file(outPath, lines.join("\n"));
- }
-```
-
-**File**: `scripts/build/codegen.ts` (modified, +19/-14)
-```diff
-@@ -21,14 +21,14 @@
-  * reached through the PCH.
-  */
- 
--import { existsSync, mkdirSync, readFileSync } from "node:fs";
-+import { existsSync, readFileSync } from "node:fs";
- import { basename, dirname, relative, resolve } from "node:path";
-+import { pathToFileURL } from "node:url";
- import type { Sources } from "../glob-sources.ts";
- import { builtinUsesArguments, emitAotCodegen, guardInputs, hashTableInputs, type EngineSources } from "./aot.ts";
- import { generateBuildOptionsRs } from "./buildOptionsRs.ts";
- import { webkitVersionName, type CodegenFields } from "./config.ts";
- import { BuildError, assert } from "./error.ts";
--import { writeIfChanged } from "./fs.ts";
- import type { Graph } from "./graph.ts";
- import { generateJsonByteClass } from "./jsonByteClass.ts";
- import { quote, quoteArgs } from "./shell.ts";
-@@ -90,6 +90,13 @@ function codegenTarget(cfg: CodegenFields): { platform: string; arch: string } {
-   return { platform, arch };
+@@ -3393,6 +3393,14 @@ pub fn argv() -> Argv {
+     Argv(argv_view())
  }
  
-+/** The arguments that make the command of a rule with `reportsReads`. */
-+export function reportingReads(cfg: Pick<CodegenFields, "host">, runtime: "bun" | "node"): string {
-+  const script = resolve(import.meta.dirname, "report-reads.ts");
-+  // A URL, or node takes `C:` for a scheme.
-+  return shJoin(cfg, [runtime === "node" ? `--import=${pathToFileURL(script).href}` : `--preload=${script}`]);
++/// Empty until the first `argv()` has returned. For the crash handler, which may have interrupted that call.
++pub fn argv_if_initialized() -> Argv {
++    match ARGV.load(core::sync::atomic::Ordering::Acquire).is_null() {
++        true => Argv(&[]),
++        false => argv(),
++    }
 +}
 +
- export function registerCodegenRules(n: Graph, cfg: CodegenFields): void {
-   // Shell syntax: HOST platform, not target; these rules run on the host.
-   const hostWin = cfg.host.os === "windows";
-@@ -101,15 +108,16 @@ export function registerCodegenRules(n: Graph, cfg: CodegenFields): void {
-   // `codegen` runs the script with cfg.jsRuntime, the runtime that runs
-   // configure (node in CI, bun for `bun bd`). So its scripts must run
-   // under both. `codegen_bun` is for the scripts that still need bun.
--  // Its $args can start with a bun subcommand (`run`, `build`).
-   //
-   // TARGET_PLATFORM/ARCH: scripts that inline process.platform into the
-   // bundled JS modules (replacements.ts, bundle-modules.ts,
-   // create-hash-table.ts) read these so a cross-compiled binary doesn't
-   // ship with the build host's platform baked in.
-   const env = { TARGET_PLATFORM: platform, TARGET_ARCH: arch };
--  n.rule("codegen", { command: `${cfg.jsRuntime} $args`, description: "gen $desc", cwd: "$cwd", env });
--  n.rule("codegen_bun", { command: `${bun} $args`, description: "gen $desc", cwd: "$cwd", env });
-+  const generator = { description: "gen $desc", cwd: "$cwd", env, reportsReads: true };
-+  const runtime = process.versions.bun === undefined ? "node" : "bun";
-+  n.rule("codegen", { command: `${cfg.jsRuntime} ${reportingReads(cfg, runtime)} $args`, ...generator });
-+  n.rule("codegen_bun", { command: `${bun} ${reportingReads(cfg, "bun")} $args`, ...generator });
+ // ─── BUN_OPTIONS argv injection ──────────────────────────────────────────────
+ /// Number of arguments injected into `argv` by the `BUN_OPTIONS` environment
+ /// variable. Set once during single-threaded startup (`init_argv`).
+```
+
+**File**: `src/crash_handler/lib.rs` (modified, +3/-3)
+```diff
+@@ -834,7 +834,7 @@ mod draft {
+                     // checks for this CLI flag.
+                     let debug_trace = Environment::SHOW_CRASH_TRACE
+                         && 'check_flag: {
+-                            for arg in bun_core::argv() {
++                            for arg in bun_core::argv_if_initialized() {
+                                 if arg == &b"--debug-crash-handler-use-trace-string"[..] {
+                                     break 'check_flag false;
+                                 }
+@@ -1929,7 +1929,7 @@ mod draft {
  
-   // npm's launcher on Windows is a batch file, which only cmd runs.
-   n.rule("esbuild", {
-@@ -253,17 +261,17 @@ export function emitCodegen(n: Graph, cfg: CodegenFields, sources: Sources, engi
-   // Configure-time write (not an edge — it's a constant manifest like
-   // depVersionsHeader). bun_core `include!`s it, and bun_core/build.rs emits the
-   // matching `rerun-if-changed`.
--  const buildOptionsRs = generateBuildOptionsRs(cfg);
-+  const buildOptionsRs = generateBuildOptionsRs(n, cfg);
-   o.all.push(buildOptionsRs);
-   o.rustInputs.push(buildOptionsRs);
+             let debug_trace = Environment::SHOW_CRASH_TRACE
+                 && 'check_flag: {
+-                    for arg in bun_core::argv() {
++                    for arg in bun_core::argv_if_initialized() {
+                         if arg == &b"--debug-crash-handler-use-trace-string"[..] {
+                             break 'check_flag false;
+                         }
+@@ -2421,7 +2421,7 @@ mod draft {
  
-   // Same shape: the JSON byte-classification tables, consumed by both the
-   // Highway kernel (.h) and the Rust scalar indexer (.rs).
--  const jsonByteClass = generateJsonByteClass(cfg);
-+  const jsonByteClass = generateJsonByteClass(n, cfg);
-   o.all.push(jsonByteClass.h, jsonByteClass.rs);
-   o.rustInputs.push(jsonByteClass.rs);
-   o.cppHeaders.push(jsonByteClass.h);
--  const xmlByteClass = generateXmlByteClass(cfg);
-+  const xmlByteClass = generateXmlByteClass(n, cfg);
-   o.all.push(xmlByteClass.h, xmlByteClass.rs);
-   o.rustInputs.push(xmlByteClass.rs);
-   o.cppHeaders.push(xmlByteClass.h);
-@@ -347,7 +355,7 @@ export function debugFlag(cfg: CodegenFields): string {
- /**
-  * Quote args for a codegen rule command string, the way the HOST reads one.
-  */
--export function shJoin(cfg: CodegenFields, args: string[]): string {
-+export function shJoin(cfg: Pick<CodegenFields, "host">, args: string[]): string {
-   return quoteArgs(args, cfg.host.os === "windows");
+             write!(writer, "Args: ").map_err(fmt_err)?;
+             let mut arg_chars_left: usize = if cfg!(debug_assertions) { 4096 } else { 196 };
+-            for (i, arg) in bun_core::argv().iter().enumerate() {
++            for (i, arg) in bun_core::argv_if_initialized().iter().enumerate() {
+                 if i != 0 {
+                     writer.write_all(b" ")?;
+                 }
+```
+
+**File**: `src/jsc/bindings/BunAOTRuntime.cpp` (modified, +1/-0)
+```diff
+@@ -105,6 +105,7 @@ void requireCellCage()
+         return;
+     if (auto result = JSC::MarkedBlockCage::require(); !result)
+         exitForCageError(result.error());
++    mi_let_exclusive_arenas_fail();
+ #endif
  }
  
-@@ -535,8 +543,7 @@ function emitNodeFallbacks({ n, cfg, sources, o }: Ctx): void {
-     vars: {
-       cwd: sourceDir,
-       desc: "node-fallbacks/*.js",
--      // `bun run build-fallbacks` resolves to `./build-fallbacks.ts` in cwd
--      args: shJoin(cfg, ["run", "build-fallbacks", outDir, ...sources.nodeFallbacks]),
-+      args: shJoin(cfg, ["run", script, outDir, ...sources.nodeFallbacks]),
-     },
-   });
+```
+
+**File**: `src/malloc/README.md` (modified, +8/-2)
+```diff
+@@ -53,14 +53,20 @@ The scavenger's thread purges slices that stay free, within `purge_delay`. A thr
+ `mi_on_thread_idle_start`, and the scavenger _sweeps_ it while it sleeps: it releases the thread's empty pages and discards
+ the free parts of the others (`sweep.rs`).
  
-@@ -668,11 +675,9 @@ function emitCppBind({ n, cfg, sources, o }: Ctx): void {
-   // Written at CONFIGURE time (not by an edge): it's a derived
-   // manifest from our glob, and 
++On Linux and Windows, purged memory reads as zeros without being resident, so `calloc` does not touch it. On macOS only
++memory that was never used does. Mapping over part of an arena there is no substitute: the old pages stay in their VM object, and
++`MADV_FREE_REUSABLE` silently does nothing for an object that two map entries share.
++
+ A purge of many slices also discards their bitmaps and page records. They stay mapped, and a stale reference reads
+ zeros. The records of heaps and threads are only kept for reuse.
+ 
+ ## Running out of address space
+ 
++An allocation that fails is tried once more after a collection.
++
+ 4 MiB of the first arena are kept for slabs, and used when nothing else is left. JavaScript can catch the failure of a large
+-buffer, and the garbage collector then needs small blocks that it cannot do without. Another 4 MiB are kept for records,
+-which are never put in an arena.
++buffer, and the garbage collector then needs small blocks that it cannot do without. They stay committed, so that a
++commit limit cannot refuse them. Another 4 MiB are kept for records, which are never put in an arena.
+ 
+ ## Locks
+ 
+```
+
+**File**: `src/malloc/arena.rs` (modified, +98/-13)
+```diff
+@@ -16,10 +16,13 @@ pub(crate) const ADDRESS_LIMIT: usize = SLICE << 32;
+ const GROUP: usize = 64 * SLICE;
+ /// JavaScriptCore counts on this size when `arena_reserve` is refused: `askForAddressSpaceToStart`.
+ const FALLBACK_SIZE: usize = 128 << 20;
++/// Leaves room to set `LAST_RESORT` aside.
++const SMALLEST_STEP: usize = if cfg!(miri) { GROUP } else { 8 * GROUP };
++const LARGEST_STEP: usize = 16 << 30;
+ const COMMIT_AHEAD: usize = 7;
+ pub(crate) const LIGHT_UNITS: u64 = 0b1111;
+ 
+-/// A bit for each of 64 slices. Only the thread that set a bit of `used` changes that bit of the next four.
++/// A bit for each of 64 slices. Only the thread that set a bit of `used` changes that bit of the next five.
+ #[repr(C, align(64))]
+ struct Group {
+     used: AtomicU64,
+@@ -31,7 +34,9 @@ struct Group {
+     stale: AtomicU64,
+     /// Differs from `Arena::starts_uncommitted`.
+     commit_changed: AtomicU64,
+-    /// Free and dirty since the last purge.
++    /// On Windows, counts against the commit limit until it is purged, even if it is not dirty.
++    charged: AtomicU64,
++    /// Purgeable since the last purge.
+     aged: AtomicU64,
+     is_a_home: AtomicBool,
+ }
+@@ -242,6 +247,8 @@ static FIRST: Link<Arena> = Link::none();
+ static LAST_RESORT: Link<Arena> = Link::none();
+ pub(crate) static GROW_LOCK: Lock = Lock::new();
+ pub(crate) static PURGE_LOCK: Lock = Lock::new();
++/// See `mi_let_exclusive_arenas_fail`.
++pub(crate) static EXCLUSIVE_ONES_MAY_FAIL: AtomicBool = AtomicBool::new(false);
+ 
+ pub(crate) fn all() -> impl Iterator<Item = &'static Arena> {
+     core::iter::successors(FIRST.get(), |arena| arena.next.get())
+@@ -302,9 +309,21 @@ impl Group {
+         }
+     }
+ 
++    #[inline]
++    fn charge(&self, mask: u64) {
++        if cfg!(windows) {
++            set_bits(&self.charged, mask);
++        }
++    }
++
++    #[inline]
++    fn unpurged(&self) -> u64 {
++        self.dirty.get() | if cfg!(windows) { self.charged.get() } else { 0 }
++    }
++
+     #[inline]
+     fn purgeable(&self) -> u64 {
+-        self.available(Want::Any) & self.dirty.get()
++        self.available(Want::Any) & self.unpurged()
+     }
+ }
+ 
+@@ -377,11 +396,17 @@ impl Arena {
+             return None;
+         };
+         if set_aside != 0 {
++            let start = start + size - set_aside;
++            // SAFETY: the range is the end of the mapping that was just made.
++            let is_committed = is_committed || unsafe { os::commit(start, set_aside, false) };
+             let traits = Traits {
++                is_committed,
++                // There a purge would decommit it.
++                is_pinned: traits.is_pinned || (cfg!(windows) && is_committed),
+                 is_exclusive: true,
+                 ..traits
+             };
+-            LAST_RESORT.set(Arena::add(start + size - set_aside, set_aside, traits));
++            LAST_RESORT.set(Arena::add(start, set_aside, traits));
+         }
+         if Opt::AllowThp.is_on() {
+             os::prefer_huge_pages(start, size);
+@@ -396,6 +421,10 @@ impl Arena {
+         address.wrapping_sub(self.start) / SLICE
+     }
+ 
++    pub(crate) fn may_fail(&self) -> bool {
++        self.is_exclusive && EXCLUSIVE_ONES_MAY_FAIL.get()
++    }
++
+     pub(crate) fn is_in_use(&self, address: usize) -> bool {
+         let index = self.index_of(address);
+         self.groups[index / 64].used.get() & (1 << (index % 64)) != 0
+@@ -534,11 +563,13 @@ impl Arena {
+         let ahead = self.free_from(index + count, COMMIT_AHEAD);
+         let ahead = ahead * usize::from(self.try_take(index + count, ahead));
+         stats::COMMIT_CALLS.fetch_add(1, Relaxed);
++        let (start, size) = (self.start + index * SLICE, (count + ahead) * SLICE);
+         // SAFETY: the slices are in the arena.
+-        let is_done = unsafe { os::commit(self.start + index * SLICE, (count + ahead) * SLICE) };
++        let is_done = unsafe { os::commit(start, size, !self.may_fail()) };
+         for part in parts(index, count + ahead).filter(|_| is_done) {
+-            let changed = &self.groups[part.group].commit_changed;
+-            changed.fetch_xor(self.uncommitted(part), Relaxed);
++            let group = &self.groups[part.group];
++            (group.commit_changed).fetch_xor(self.uncommitted(part), Relaxed);
++            group.charge(part.mask);
+         }
+         self.put_back(index + count, ahead);
+         is_done
+@@ -596,6 +627,7 @@ impl Arena {
+                 (own << part.mask.trailing_zeros()) & part.mask
+             };
+             set_bits(&group.dirty, place(contents.resident));
++            group.charge(part.mask);
+             match contents.is_light {
+                 true => set_bits(&group.light, part.mask),
+                 false => clear_bits(&group.light, place(contents.resident)),
+@@ -604,15 +636,15 @@ impl Arena {
+             let dirty = group.dirty.get() & part.mask;
+             clean += bits::count(part.mask & !dirty);
+             if Opt::PurgeDelay.get() == 0 && !self.is_pinned {
+-                self.purge_ta
+```
+
+**File**: `src/malloc/block.rs` (modified, +26/-6)
+```diff
+@@ -130,7 +130,7 @@ pub(crate) fn allocate<const ZERO: bool>(heap: Target, size: usize, align: usize
+         });
+     }
+     core::hint::cold_path();
+-    allocate_slowly(size, ZERO, heap, align)
++    allocate_slowly(size, ZERO, heap, align, collect_and_retry)
+ }
+ 
+ #[inline(never)]
+@@ -147,24 +147,30 @@ fn allocate_again<const ZERO: bool>(
+     {
+         return block;
+     }
+-    allocate_slowly(size, ZERO, heap, align)
++    allocate_slowly(size, ZERO, heap, align, collect_and_retry)
+ }
+ 
+ #[inline(never)]
+-fn allocate_slowly(size: usize, zero: bool, heap: Target, align: usize) -> *mut c_void {
++fn allocate_slowly(
++    size: usize,
++    zero: bool,
++    heap: Target,
++    align: usize,
++    on_failure: fn(usize, bool, Target, usize) -> *mut c_void,
++) -> *mut c_void {
+     let block = Thread::current().and_then(|me| {
+         if me.inbox.is_pressing() {
+             me.read_inbox();
+         }
+         let shard = heap.map_or(Some(&me.main), |heap| heap.shard(me))?;
+         let size = size.checked_add(TRAILER)?;
+         match sample::RATE.get() {
+-            0 => shard.allocate(size, align),
+-            _ => sample::allocate(me, shard, size, align),
++            0 => shard.allocate(size, align, zero),
++            _ => sample::allocate(me, shard, size, align, zero),
+         }
+     });
+     let Some(block) = block else {
+-        return out_of_memory(size);
++        return on_failure(size, zero, heap, align);
+     };
+     let address = block.address.get();
+     // SAFETY: the block was just allocated, for at least `size + TRAILER` bytes.
+@@ -181,6 +187,20 @@ fn allocate_slowly(size: usize, zero: bool, heap: Target, align: usize) -> *mut
+     at(address)
+ }
+ 
++#[cold]
++#[inline(never)]
++fn collect_and_retry(size: usize, zero: bool, heap: Target, align: usize) -> *mut c_void {
++    if size < arena::ADDRESS_LIMIT {
++        let heap = heap.unwrap_or(&MAIN);
++        heap.collect(true);
++        let may_fail = heap.arena.get().is_some_and(|it| it.may_fail());
++        if !may_fail || arena::purgeable_bytes() >= 32 << 20 {
++            arena::purge(true);
++        }
++    }
++    allocate_slowly(size, zero, heap, align, |size, _, _, _| out_of_memory(size))
++}
++
+ #[cold]
+ pub(crate) fn out_of_memory(size: usize) -> *mut c_void {
+     report::warn(format_args!("cannot allocate {size} bytes"));
+```
+
+**File**: `src/malloc/capi.rs` (modified, +9/-6)
+```diff
+@@ -7,6 +7,7 @@ use core::ptr;
+ 
+ use crate::arena::{self, Traits};
+ use crate::block::{self, EINVAL, ENOMEM, Target};
++use crate::cell::Plain;
+ use crate::heap::MAIN;
+ use crate::options::{Opt, Source};
+ use crate::page::Page;
+@@ -325,12 +326,7 @@ pub fn mi_heap_allocated_bytes(heap: &'static Heap) -> usize {
+ /// Releases the calling thread's empty pages. With `force`, gives the system all free slices at once.
+ #[unsafe(no_mangle)]
+ pub extern "C" fn mi_heap_collect(heap: &'static Heap, force: bool) {
+-    let me = os::tls::get();
+-    if me.is_started() {
+-        me.read_inbox();
+-        heap.find_shard(me).inspect(|shard| shard.collect(force));
+-        me.spares.release_all();
+-    }
++    heap.collect(force);
+     match force {
+         true => arena::purge(true),
+         false => scavenger::purge_if_nobody_else_will(),
+@@ -426,6 +422,13 @@ pub fn mi_is_read_from_environment(name: &[u8]) -> bool {
+     crate::options::is_read_from_environment(name)
+ }
+ 
++/// For a program that collects garbage when such an arena is refused memory. From now on it does not wait for
++/// memory, nor take the last of what is committed and free, which the collector needs.
++#[unsafe(no_mangle)]
++extern "C" fn mi_let_exclusive_arenas_fail() {
++    arena::EXCLUSIVE_ONES_MAY_FAIL.set(true);
++}
++
+ #[unsafe(no_mangle)]
+ extern "C" fn mi_os_has_overcommit() -> bool {
+     os::has_overcommit()
+```
+
+**File**: `src/malloc/heap.rs` (modified, +10/-0)
+```diff
+@@ -136,6 +136,16 @@ impl Heap {
+         }
+     }
+ 
++    /// Releases this thread's empty pages.
++    pub(crate) fn collect(&'static self, force: bool) {
++        let me = os::tls::get();
++        if me.is_started() {
++            me.read_inbox();
++            self.find_shard(me).inspect(|shard| shard.collect(force));
++            me.spares.release_all();
++        }
++    }
++
+     /// Makes orphans of the pages of an ending thread, unless the heap ended first.
+     pub(crate) fn abandon(&'static self, shard: &'static Shard, thread: &'static Thread) {
+         let guard = self.lock.lock();
+```
+
+---
+
+### Incident Patch 3: `5f6b33b7` (2026-12-09)
+**Commit Message**: test: fix check.test.ts on main, races under load, and fixed ports (#50141)
+
+### What does this PR do?
+
+Test-only.
+
+**`check.test.ts` fails on main on every lane.** #50289 stopped sharing
+a `?: undefined` property between source files, and three tests of
+#50207 expect that. Two keep their expectation with a declaration file
+as the importer, where it is still shared. Each fails with the code of
+#50207 that it covers taken out. The third now checks that the property
+is declared in its own file, and fails with the sharing put back.
+
+About 5,500 files were run while the test process or one of its children
+was frozen at random, as happens on a busy Windows or macOS machine. The
+first five and `spawnsync-isolated-event-loop` have been seen in CI.
+
+- `spawn-stdio-syscall-error`: was retried in 4 of the first 6 finished
+builds since #50003. A reader that was held up now looks with
+`MSG_PEEK`, and the shim counted that byte as received. No bytes are
+lost.
+- `ctrl-c`: waited 300 ms for the exit. It waits for the exit.
+- `test-net-error-twice` (Windows, 3 of the last 12 builds): Windows
+takes the 10 MB write whole, so no error is due if the FIN is read ahead
+of the reset. Node does the same. 
+
+**File**: `test/aot/parallel/dead-zone-read-in-the-middle-of-a-start/file-read-calls-back-under-a-top-level-await.mjs` (modified, +3/-3)
+```diff
+@@ -1,7 +1,7 @@
+ function read() { try { return late.rate; } catch (error) { return error.name; } }
+-let seen = "not run";
++let seen = "not run", calledBack;
+ import { readFile } from "node:fs";
+-readFile(import.meta.filename ?? process.argv[1], () => { seen = read(); });
+-await new Promise(resolve => setTimeout(resolve, 60));
++readFile(import.meta.filename ?? process.argv[1], () => { seen = read(); calledBack(); });
++await new Promise(resolve => (calledBack = resolve));
+ const late = { rate: 0.2 };
+ console.log(seen, read());
+```
+
+**File**: `test/aot/tools/generate-dead-zone-reads-in-the-middle-of-a-start.py` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@ def awaited(name, start, wait='await new Promise(resolve => setTimeout(resolve,
+ awaited('finally-handler-runs-under-a-top-level-await', 'Promise.resolve().finally(() => { seen = read(); });\n', 'await null;\nawait null;\n')
+ awaited('message-channel-delivers-under-a-top-level-await', 'const channel = new MessageChannel();\nchannel.port1.onmessage = () => { seen = read(); channel.port1.close(); };\nchannel.port2.postMessage(1);\n')
+ awaited('event-target-dispatches-in-a-timer-under-a-top-level-await', 'const target = new EventTarget();\ntarget.addEventListener("go", () => { seen = read(); });\nsetTimeout(() => target.dispatchEvent(new Event("go")), 0);\n')
+-awaited('file-read-calls-back-under-a-top-level-await', 'import { readFile } from "node:fs";\nreadFile(import.meta.filename ?? process.argv[1], () => { seen = read(); });\n', 'await new Promise(resolve => setTimeout(resolve, 60));\n')
++one['file-read-calls-back-under-a-top-level-await.mjs'] = read + 'let seen = "not run", calledBack;\nimport { readFile } from "node:fs";\nreadFile(import.meta.filename ?? process.argv[1], () => { seen = read(); calledBack(); });\nawait new Promise(resolve => (calledBack = resolve));\n' + store + 'console.log(seen, read());\n'
+ awaited('finalizer-runs-under-a-top-level-await', 'const registry = new FinalizationRegistry(() => { seen = read(); });\n(() => { registry.register({}, 1); })();\nBun.gc(true);\n', 'await new Promise(resolve => setTimeout(resolve, 30));\nBun.gc(true);\nawait new Promise(resolve => setTimeout(resolve, 30));\nif (seen === "not run") seen = "ReferenceError";\n')
+ def sync(name, deed, extension='.js'):
+     one[name + extension] = read + 'let seen = "not run";\n' + deed + store + 'console.log(seen, read());\n'
+```
+
+**File**: `test/cli/check/check.test.ts` (modified, +9/-5)
+```diff
+@@ -4029,11 +4029,16 @@ const kind: number = Shape.kind;
+     ])("gives an exported type its `?: undefined` property for every importer: %s", async (_, body) => {
+       using dir = project({
+         "a.ts": `function g(): void { ${body} }\nexport const a = [{ k: 1 }, { k: 2, y: 2 }];\n`,
+-        "b.ts": `import { a } from "./a";\nexport const b: never = a;\n`,
++        // Object types share such a property only if there's one source file.
++        "b.d.ts": `import { a } from "./a";\ntype Never<T extends never> = T;\nexport type B = Never<typeof a>;\n`,
++        // Beside the default library the two are small enough to share a task.
++        "tsconfig.json": JSON.stringify({
++          compilerOptions: { ...JSON.parse(tsconfig).compilerOptions, skipLibCheck: false, skipDefaultLibCheck: true },
++        }),
+       });
+       const { stdout, exitCode } = await check(dir, ["--threads", "1"]);
+       expect(stdout).toBe(
+-        "b.ts(2,14): error TS2322: Type '({ y?: undefined; k: number; } | { k: number; y: number; })[]' is not assignable to type 'never'.",
++        "b.d.ts(3,23): error TS2344: Type '({ y?: undefined; k: number; } | { k: number; y: number; })[]' does not satisfy the constraint 'never'.",
+       );
+       expect(exitCode).toBe(1);
+     });
+@@ -4104,7 +4109,7 @@ const kind: number = Shape.kind;
+       expect(exitCode).toBe(1);
+     });
+ 
+-    test("are quoted as the declaration of a `?: undefined` property in a later file", async () => {
++    test("don't declare a `?: undefined` property in a later file", async () => {
+       using dir = project({
+         "tsconfig.json": listing(["a.ts", "b.ts", "long.ts"]),
+         "a.ts": `\n\nexport const a = [{ y: 1 }, {}];\n`,
+@@ -4113,8 +4118,7 @@ const kind: number = Shape.kind;
+         "long.ts": `export const n = 1;\n${repeat("n;", 5000)}\n`,
+       });
+       const { stdout, stderr, exitCode } = await check(dir, ["--pretty", "--threads", "1"]);
+-      expect(stdout + stderr).toContain("3 | export const a = [{ y: 1 }, {}];\n");
+-      expect(stdout + stderr).toContain("at a.ts:3:21");
++      expect(stdout + stderr).toContain("on type '{ k: number; y?: undefined; }'\n   at b.ts:1:30");
+       expect(exitCode).toBe(1);
+     });
+ 
+```
+
+**File**: `test/cli/create/create-jsx.test.ts` (modified, +2/-1)
+```diff
+@@ -377,7 +377,8 @@ console.log(Component);
+   const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
+ 
+   expect(stdout).toBe("");
+-  expect(normalizeBunSnapshot(stderr, String(dir))).toMatchInlineSnapshot(`
++  // The progress is shown once half a second has passed.
++  expect(normalizeBunSnapshot(stderr.replace(/^Analyzing .*\n/gm, ""), String(dir))).toMatchInlineSnapshot(`
+     "error: No component export found in "<dir>/Component.tsx"
+ 
+     Please add an export to your file. For example:
+```
+
+**File**: `test/js/bun/spawn/spawn-stdio-syscall-error.test.ts` (modified, +1/-0)
+```diff
+@@ -116,6 +116,7 @@ ssize_t recv(int fd, void *buf, size_t len, int flags) {
+     }
+     if (recv_cap > 0 && len > (size_t)recv_cap) len = (size_t)recv_cap;
+     ssize_t n = real_recv(fd, buf, len, flags);
++    if (flags & MSG_PEEK) return n;
+     if (n > 0) recv_bytes[fd] += (unsigned long)n;
+     recv_had_bytes[fd] = n > 0;
+     return n;
+```
+
+**File**: `test/js/bun/spawn/spawnsync-isolated-event-loop.test.ts` (modified, +1/-1)
+```diff
+@@ -227,7 +227,7 @@ describe.concurrent("spawnSync isolated event loop", () => {
+           cmd: ["sh", "-c", "sleep 0.1; echo polled"],
+           stdout: "pipe",
+           stderr: "pipe",
+-          timeout: 2000,
++          timeout: 30_000,
+         });
+         console.log(JSON.stringify({ collectedDuringCall, stdout: stdout.toString(), exitedDueToTimeout }));
+       `,
+```
+
+**File**: `test/js/bun/yaml/yaml.test.ts` (modified, +27/-27)
+```diff
+@@ -2746,36 +2746,36 @@ my_config:
+       expect(YAML.parse(input2)).toMatchSnapshot();
+     });
+ 
+-    test(
+-      "handles YAML bombs",
+-      () => {
+-        function buildTest(depth) {
+-          const lines: string[] = [];
+-          lines.push(`a0: &a0\n  k0: 0`);
+-          for (let i = 1; i <= depth; i++) {
+-            const refs = Array.from({ length: i }, (_, j) => `*a${j}`).join(", ");
+-            lines.push(`a${i}: &a${i}\n  <<: [${refs}]\n  k${i}: ${i}`);
+-          }
+-          lines.push(`root:\n  <<: *a${depth}`);
+-          const input = lines.join("\n");
+-
+-          const expected: any = {};
+-          for (let i = 0; i <= depth; i++) {
+-            const record = {};
+-            for (let j = 0; j <= i; j++) record[`k${j}`] = j;
+-            expected[`a${i}`] = record;
+-          }
+-          expected.root = { ...expected[`a${depth}`] };
+-
+-          return { input, expected };
++    test("handles YAML bombs", () => {
++      function buildTest(depth) {
++        const lines: string[] = [];
++        lines.push(`a0: &a0\n  k0: 0`);
++        for (let i = 1; i <= depth; i++) {
++          const refs = Array.from({ length: i }, (_, j) => `*a${j}`).join(", ");
++          lines.push(`a${i}: &a${i}\n  <<: [${refs}]\n  k${i}: ${i}`);
+         }
++        lines.push(`root:\n  <<: *a${depth}`);
++        const input = lines.join("\n");
++
++        const expected: any = {};
++        for (let i = 0; i <= depth; i++) {
++          const record = {};
++          for (let j = 0; j <= i; j++) record[`k${j}`] = j;
++          expected[`a${i}`] = record;
++        }
++        expected.root = { ...expected[`a${depth}`] };
+ 
+-        const { input, expected } = buildTest(24);
++        return { input, expected };
++      }
+ 
+-        expect(YAML.parse(input)).toEqual(expected);
+-      },
+-      isDebug || isASAN ? 2000 : 100,
+-    );
++      const { input, expected } = buildTest(24);
++
++      const before = process.threadCpuUsage();
++      const parsed = YAML.parse(input);
++      const { user, system } = process.threadCpuUsage(before);
++      expect(parsed).toEqual(expected);
++      expect((user + system) / 1000).toBeLessThan(isDebug || isASAN ? 2000 : 100);
++    });
+ 
+     describe("merge keys", () => {
+       test("merge overrides", () => {
+```
+
+**File**: `test/js/node/net/node-net.test.ts` (modified, +5/-4)
+```diff
+@@ -6218,7 +6218,7 @@ describe.concurrent.skipIf(!isWindows)("named pipes", () => {
+       const script = `
+         const timeout = Number(process.env.BUN_DEBUG_TEST_PIPE_CONNECT_TIMEOUT_MS);
+         const occupy = path => (createPipe(PIPE_ACCESS_DUPLEX, 0, path), require("fs").openSync(path, "r+"));
+-        const report = async (label, failed, start = performance.now()) => {
++        const report = async (label, start, failed) => {
+           await failed;
+           console.log(label, performance.now() - start >= timeout);
+         };
+@@ -6227,12 +6227,13 @@ describe.concurrent.skipIf(!isWindows)("named pipes", () => {
+         // The start times are the input, so each step has to let time pass.
+         const earlyFailed = once(net.connect(name), "error");
+         await Bun.sleep(timeout / 5);
+-        const early = report("early, since an instance was free", earlyFailed);
++        const early = report("early, since an instance was free", performance.now(), earlyFailed);
+         occupy(name);
+         await Bun.sleep(timeout / 5);
+-        const late = report("late", once(net.connect(name), "error"));
++        const late = report("late", performance.now(), once(net.connect(name), "error"));
+         await Bun.sleep(timeout / 5);
+-        await Promise.all([early, late, report("other pipe", once(net.connect(name + "-other"), "error"))]);
++        const other = report("other pipe", performance.now(), once(net.connect(name + "-other"), "error"));
++        await Promise.all([early, late, other]);
+       `;
+       const env = { ...bunEnv, BUN_DEBUG_TEST_PIPE_CONNECT_TIMEOUT_MS: "1000" };
+       expect(await runWithEnv(env, prelude + script, pipeName())).toEqual(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50280** (2026-12-09): bun check: smaller, faster with threads, and fixes for a crash and a hang (@Jarred-Sumner)
-- **PR #50279** (closed): Decode `// @bun` module text as UTF-8 in the loader and the `.jsc` generator (@robobun)
-- **PR #50264** (2026-12-08): codegen: stop rewriting text inside regexes and templates of src/js (@dylan-conway)
-- **PR #50237** (2026-12-09): aot: keep exports that a program reads, fix --obfuscate regressions (@Jarred-Sumner)
-- **PR #50235** (2026-12-08): build: drop the Perl requirement (@dylan-conway)
-- **PR #50233** (2026-12-08): Fix bun bake --help, and @ in plugin namespaces under --aot (@dylan-conway)
+- **PR #50365** (2026-12-10): windows: fix a crash with VPN clients that hook SetFileCompletionNotificationModes (@Jarred-Sumner)
+- **PR #50360** (2026-12-10): Windows: report crashes in DLLs called by AOT-compiled code (@Jarred-Sumner)
+- **PR #50357** (2026-12-10): build: keep Rust symbol names when dependencies change (@dylan-conway)
+- **PR #50355** (2026-12-10): malloc: fix regressions from the new allocator (@Jarred-Sumner)
+- **PR #50350** (2026-12-09): build: stay up to date when mtimes are truncated to whole seconds (@dylan-conway)
+- **PR #50347** (2026-12-09): Make pretty_fmt compile-time only (@Jarred-Sumner)
 
 ---
 
@@ -2129,40 +2341,31 @@ differ. The rewritten generators' output is byte-identical.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. operator new with a small alignment returning null to system libraries on macOS
+## X. Windows: report crashes in DLLs called by AOT-compiled code
 
 **RULE**:
-When implementing operations in `src/jsc/bindings/MimallocOverrideDarwin.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/bun_core/debug.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `81c4a351`: operator new with a small alignment returning null to system libraries on macOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bb4576b1`: Windows: report crashes in DLLs called by AOT-compiled code. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/jsc/bindings/MimallocOverrideDarwin.cpp`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/bun_core/debug.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// malloc_zone_memalign returns null for an alignment below sizeof(void*), which llvm::allocate_buffer passes.
-ALWAYS_INLINE void* allocateAlignedSystemBlock(size_t size, std::align_val_t alignment)
-{
-    return malloc_zone_memalign(malloc_default_zone(), std::max(static_cast<size_t>(alignment), sizeof(void*)), size);
-}
-
-    void* block = allocateAlignedSystemBlock(size, alignment);
-    void* block = allocateAlignedSystemBlock(size, alignment);
-    return allocateAlignedSystemBlock(size, alignment);
-    return allocateAlignedSystemBlock(size, alignment);
+            // The one row that compiled code has passes over its frames without a frame record.
+            let compiled_frame = if rf.is_null()
+                || HOLDS_COMPILED_CODE.load(core::sync::atomic::Ordering::Relaxed)
+            {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    void* block = malloc_zone_memalign(malloc_default_zone(), static_cast<size_t>(alignment), size);
-    void* block = malloc_zone_memalign(malloc_default_zone(), static_cast<size_t>(alignment), size);
-    return malloc_zone_memalign(malloc_default_zone(), static_cast<size_t>(alignment), size);
-    return malloc_zone_memalign(malloc_default_zone(), static_cast<size_t>(alignment), size);
+            let compiled_frame = if rf.is_null() {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `81c4a351` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bb4576b1` are properly handled with clean fallback behavior.

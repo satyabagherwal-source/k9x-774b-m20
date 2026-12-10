@@ -17817,3 +17817,7 @@ Every entry in this ledger must capture:
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `dbf37d43` | Multi-dimensional audit evidence | 2026-12-10T07:23:34.042Z |
 | `learn-huggingface-google-bert-bert-base-uncased` | `https://huggingface.co/google-bert/bert-base-uncased` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-10T07:33:26.232Z |
 | `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `b1ad4297` | Multi-dimensional audit evidence | 2026-12-10T07:33:28.250Z |
+| `learn-huggingface-baai-bge-m3` | `https://huggingface.co/BAAI/bge-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-10T07:42:59.077Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `8999b599` | Multi-dimensional audit evidence | 2026-12-10T07:43:02.471Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `6669784e` | Multi-dimensional audit evidence | 2026-12-10T07:43:09.197Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `974b641d` | Multi-dimensional audit evidence | 2026-12-10T07:43:14.409Z |

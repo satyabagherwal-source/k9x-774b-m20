@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source**: github ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
-> **Source Version**: `f7f75f32`  
+> **Source Version**: `974b641d`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T07:11:23.990Z  
+> **Timestamp**: 2026-12-10T07:43:13.052Z  
 > **Learning ID**: `learn-github-volcengine-openviking`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T07:11:23.985Z  
+> **Harvest Timestamp**: 2026-12-10T07:43:13.047Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43403 stars
+- **Stars / Engagement**: 43459 stars
 
 ---
 
@@ -1299,1067 +1299,480 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b30a5da9` (2026-12-08)
-**Commit Message**: feat(memory): consolidate sibling directories during session commits (#8521)
+### Incident Patch 1: `a5ccb222` (2026-12-09)
+**Commit Message**: fix(langchain): merge parallel updates to openviking_captured_message_ids (#9143)
 
-* feat(memory): consolidate sibling directories during session commits
+The OpenViking capture state declared openviking_captured_message_ids as a
+plain channel with no reducer. When a parent agent runs several sub-agents in
+the same step (parallel task tool calls), each sub-agent hands its final state
+back to the parent as a Command update. Both of the other OpenViking state keys
+are private and stay out of that update, so this key arrives more than once in
+one superstep and LangGraph raises:
 
-* fix(memory): refetch existing cards before directory moves
+    InvalidUpdateError: At key 'openviking_captured_message_ids':
+    Can receive only one value per step.
 
-* fix(memory): retire generated memory directory summaries
+Give the key a per-scope union reducer. Delivered ids only grow, so merging is
+safe, and the stored shape (dict[str, list[str]]) is unchanged.
 
-* refactor(memory): enable directory maintenance for session commits
+Co-authored-by: liuxiahuiyi <[REDACTED_EMAIL]>
 
-* refactor(memory): declare directory merges in extraction output
-
-* feat(memory): let session extraction rename memory directories
-
-* refactor(memory): simplify directory maintenance and drop PR tests
-
-* fix(memory): stage card writes before directory rename
-
-* feat(memory): optionally rename a merged directory in the same commit
-
-* refactor(memory): use one type for directory operations
-
-* feat(memory): inspect entity cards across directory merge groups
-
-* refactor(memory): send directory moves through the regular card writer
-
-* refactor(memory): resolve directory moves as ordinary card operations
-
-* refactor(memory): preserve existing code around directory maintenance
-
-* refactor(memory): remove the session commit flag
-
-* refactor(memory): reuse DSL arguments for directory operations
-
-* refactor(memory): centralize directory operation eligibil
-
-**File**: `openviking/session/compressor_v3.py` (modified, +10/-2)
+**File**: `integrations/frameworks/langchain/src/langchain_openviking/middleware.py` (modified, +12/-1)
 ```diff
-@@ -3,7 +3,7 @@
- """Session Compressor V3.
- 
- V3 keeps the V2 extraction interface with a patch-merge flow and no directory-level
--memory locks. Ordinary memories can be batched; cases and execution memories retain
-+memory locks for card writes. Ordinary memories can be batched; cases and execution memories retain
- the complete task. Cases use ExtractLoop and are submitted with the commit rollout
- to the process-global StreamingPolicyTrainer.
- """
-@@ -351,7 +351,7 @@ async def _build_memory_diff(
-                 op.memory_type if op else MemoryUpdater.memory_type_from_uri(uri) or "unknown"
-             )
-             old_file = op.old_memory_file_content if op else None
--            if old_file:
-+            if old_file and (not op.directory_migration or not old_file.uri or old_file.uri == uri):
-                 updates.append(
-                     {
-                         "uri": uri,
-@@ -868,6 +868,8 @@ async def _extract_user_memories(
-                 ctx=ctx,
-                 archive_uri=archive_uri,
-             )
-+            if update_result.directory_merge_results:
-+                memory_diff["directory_merges"] = update_result.directory_merge_results
- 
-         contexts = _contexts_from_update_result(result)
-         canonical_cases = await _canonical_cases_from_update_result(
-@@ -2266,6 +2268,7 @@ def _merge_memory_diffs(
-     updates: list[dict[str, Any]] = []
-     deletes: list[dict[str, Any]] = []
-     skipped_operations: list[dict[str, Any]] = []
-+    directory_merges: list[dict[str, Any]] = []
-     trace_id = tracer.get_trace_id() or None
-     for diff in diffs:
-         if not isinstance(diff, dict):
-@@ -2275,6 +2278,9 @@ def _merge_memory_diffs(
-         skipped_operations.extend(
-             item for item in diff.get("skipped_operations", []) if isinstance(item, dict)
-         )
-+        directory_merges.extend(
-+            item for item in diff.get("directory_merges", []) if isinstance(item, dict)
-+        )
-         operations = diff.get("operations")
-         if not isinstance(operations, dict):
-             continue
-@@ -2289,6 +2295,8 @@ def _merge_memory_diffs(
-         skipped_operations=skipped_operations,
-     )
-     merged["trace_id"] = trace_id
-+    if directory_merges:
-+        merged["directory_merges"] = directory_merges
-     return merged
+@@ -81,10 +81,21 @@ class _PendingContext(TypedDict):
+     parts: list[dict[str, Any]]
  
  
++def _merge_captured_message_ids(
++    current: dict[str, list[str]] | None, update: dict[str, list[str]] | None
++) -> dict[str, list[str]]:
++    # Delivery IDs only grow, so parallel updates (for example sub-agents that
++    # return their state to the same parent step) merge as a per-scope union.
++    merged = {scope: list(ids) for scope, ids in (current or {}).items()}
++    for scope, ids in (update or {}).items():
++        merged[scope] = sorted({*merged.get(scope, ()), *ids})
++    return merged
++
++
+ class OpenVikingCaptureState(AgentState):
+     # Persist delivery IDs in the host checkpointer, independently of message
+     # retention, so a compacted tail is not recorded again after a restart.
+-    openviking_captured_message_ids: dict[str, list[str]]
++    openviking_captured_message_ids: Annotated[dict[str, list[str]], _merge_captured_message_ids]
+     # Recall is request-only, so keep the exact block separately and replay it
+     # onto the same user message when the host rebuilds model-bound history.
+     openviking_recall_ledger: Annotated[dict[str, dict[str, str]], PrivateStateAttr]
 ```
 
-**File**: `openviking/session/memory/account_templates.py` (modified, +6/-1)
+**File**: `integrations/frameworks/langchain/tests/unit/test_langchain_host_history.py` (modified, +110/-0)
 ```diff
-@@ -667,7 +667,12 @@ async def resolve_account_memory_registry(
-                     template,
-                     schema.memory_type,
-                     deployment_defaults=memory_template_data(schema),
--                ).model_copy(update={"abstract_template": schema.abstract_template})
-+                ).model_copy(
-+                    update={
-+                        "abstract_template": schema.abstract_template,
-+                        "directory_maintenance": schema.directory_maintenance,
-+                    }
-+                )
-                 if template is not None
-                 else schema.model_copy(deep=True)
-             )
-```
-
-**File**: `openviking/session/memory/dataclass.py` (modified, +72/-1)
-```diff
-@@ -13,6 +13,7 @@
-     Any,
-     Dict,
-     List,
-+    Literal,
-     Optional,
-     Protocol,
-     TypeVar,
-@@ -22,7 +23,15 @@
-     get_type_hints,
- )
- 
--from pydantic import BaseModel, Field, PrivateAttr, WithJsonSchema, model_validator
-+from pydantic import (
-+    BaseModel,
-+    ConfigDict,
-+    Field,
-+    PrivateAttr,
-+    StrictStr,
-+    WithJsonSchema,
-+    model_validator,
-+)
- 
- from openviking.session.memory.merge_op.base import (
-     FieldType,
-@@ -187,6 +196,7 @@ class MemoryOperationSkipCode(str, Enum):
-     NO_WRITABLE_TARGET = "no_writable_target"
-     PAGE_ID_TYPE_MISMATCH = "page_id_type_mismatch"
-     INVALID_URI_TEMPLATE_VARS = "invalid_uri_template_vars"
-+    DIRECTORY_REPLACEMENT_UNVERIFIED = "directory_replacement_unverified"
- 
- 
- class MemoryOperationSkip(BaseModel):
-@@ -225,6 +235,13 @@ class MemoryField(BaseModel):
-     required: bool = Field(True, description="Required in complete Python SDK create/set calls")
- 
- 
-+class DirectoryMaintenance(BaseModel):
-+    """Deployment rules for a memory type's first-level directories."""
-+
-+    field: str = Field(min_length=1)
-+    instructions: str
+@@ -342,3 +342,113 @@ async def capture(session_id, commit):
+     assert not client.sessions[committed]
+     assert not client.archives[pending]
+     assert client.sessions[pending][0]["parts"][0]["text"] == pending
 +
 +
- class MemoryTypeSchema(BaseModel):
-     """Memory type schema definition."""
- 
-@@ -259,6 +276,7 @@ class MemoryTypeSchema(BaseModel):
-     abstract_template: Optional[str] = Field(
-         None, exclude=True, description="Deployment template for the first directory abstract"
-     )
-+    directory_maintenance: DirectoryMaintenance | None = Field(default=None, exclude=True)
- 
-     def requires_messages(self) -> bool:
-         """Whether rendering this type uses original conversation messages."""
-@@ -285,6 +303,23 @@ def identity_fields(self, *, include_peer_id: bool = True) -> tuple[str, ...]:
-         identity.extend(field.name for field in self.fields if field.name in referenced)
-         return tuple(dict.fromkeys(identity))
- 
-+    @property
-+    def mutable_directory_field(self) -> str | None:
-+        """Return the configured grouping field if the schema allows changing it."""
-+        policy = self.directory_maintenance
-+        if policy and any(
-+            field.name == policy.field and field.merge_op != MergeOp.IMMUTABLE
-+            for field in self.fields
-+        ):
-+            return policy.field
-+        return None
++class _ParallelToolCalls:
++    """Chat model whose first turn calls two tools in the same graph step."""
 +
-+    def directory_identity_updates(self, directory_name: str) -> dict[str, str]:
-+        """Return the grouping field to set when moving into a directory."""
-+        if field_name := self.mutable_directory_field:
-+            return {field_name: directory_name}
-+        return {}
++    @staticmethod
++    def build():
++        from langchain_core.language_models.chat_models import BaseChatModel
++        from langchain_core.outputs import ChatGeneration, ChatResult
 +
- 
- class MemoryData(BaseModel):
-     """Dynamic memory data."""
-@@ -375,17 +410,53 @@ class ResolvedOperation(BaseModel):
-     # operation's memories in the vector index. None means "no tags"; used by
-     # event-memory auto-tagging. Not persisted in the memory file content.
-     search_tags: Optional[List[str]] = None
-+    directory_migration: bool = Field(default=False, exclude=True)
- 
-     def is_edit(self):
-         return self.old_memory_file_content is not None
- 
- 
-+class DirectoryOperation(BaseModel):
-+    """A directory operation in an extraction result."""
++        class Model(BaseChatModel):
++            @property
++            def _llm_type(self):
++                return "parallel-tool-calls"
 +
-+    model_config = ConfigDict(extra="forbid", frozen=True)
++            def bind_tools(self, tools, **kwargs):
++                return self
 +
-+    source_uri: StrictStr = Field(min_length=1)
-+    target_uri: StrictStr = Field(min_length=1)
-+    operation: Literal["merge", "rename"] = "merge"
++            def _generate(self, messages, stop=None, run_manager=None, **kwargs):
++                if messages[-1].type == "tool":
++                    reply = AIMessage(content="done")
++                else:
++                    reply = AIMessage(
++                        content="",
++                        tool_calls=[
++                            {"name": "first_worker", "args": {}, "id": "call-first"},
++                            {"name": "second_worker", "args": {}, "id": "call-second"},
++                        ],
++                    )
++                return ChatResult(generations=[ChatGeneration(message=reply)])
 +
-+    # Runtime state, excluded from the model output schema.
-+    _status: str = PrivateAttr(default="pending")
-+    _conflicts: list[str] = PrivateAttr(default_factory=list)
-+    _moved_sources: set[str] = PrivateAttr(default_factory=set)
-+    _replacement_targets: dict[str, MemoryFile] = PrivateAttr(default_factory=dict)
-+    _memory_type: str | None = PrivateAttr(default=None)
++        return Model()
 +
-+    @property
-+    def memory_type(self) -> str:
-+        """Return the registered type, defaulting to the conventional directory name."""
-+        parent, _, _ = self.source_uri.rpartition("/")
-+        return self._memory_type or parent.rsplit("/", 1)[-1]
 +
-+    @property
-+    def is_case_only_merge(self) -> bool:
-+        source_root, _, source = self.source_uri.rpartition("/")
-+        target_root, _, target = self.target_uri.rpartition("/")
-+        return (
-+            self.operation == "merge"
-+            and source_root == target_root
-+            and source != target
-+            and source.casefold() == target.casefold()
++def _worker_tool(name, delivered):
++    from langchain.tools import ToolRuntime
++    from langchain_core.messages import ToolMessage
++    from langchain_core.tools import tool
++    from langgraph.types import Command
++
++    @tool(name)
++    def worker(runtime: ToolRuntime) -> Command:
++        """Return the state a finished sub-agent hands back to its parent."""
++        return Command(
++            update={
++                "openviking_captured_message_ids": delivered,
++                "messages": [
++                    ToolMessage(content=f"{name} done", tool_call_id=runtime.tool_call_id)
++                ],
++            }
 +        )
 +
++    return worker
 +
- class ResolvedOperations(BaseModel):
-     upsert_operations: List[ResolvedOperation]
-     delete_file_contents: List[MemoryFile]
-     errors: List[str]
-     resolved_links: List[StoredLink] = Field(default_factory=list)
-     delete_replacements: Dict[str, str] = Field(default_factory=dict)
-+    directory_merges: list[DirectoryOperation] = Field(default_factory=list)
- 
-     def has_errors(self) -> bool:
-         return len(self.errors) > 0
++
++@pytest.mark.parametrize("asynchronous", [False, True])
++@pytest.mark.asyncio
++async def test_parallel_state_updates_merge_captured_message_ids(asynchronous):
++    from langchain.agents import create_agent
++
++    agent = create_agent(
++        _ParallelToolCalls.build(),
++        tools=[
++            _worker_tool("first_worker", {"scope-a": ["a1", "a2"], "shared": ["s1"]}),
++            _worker_tool("second_worker", {"scope-b": ["b1"], "shared": ["s2", "s1"]}),
++        ],
++        middleware=[
++            OpenVikingContextMiddleware(
++                client=InMemoryOpenVikingClient(), capture_on_after_agent=False
++            )
++        ],
++    )
++    inputs = {"messages": [HumanMessage(content="run both workers")]}
++    config = {"configurable": {"thread_id": "parallel-workers"}}
++
++    state = await agent.ainvoke(inputs, config) if asynchronous else agent.invoke(inputs, config)
++
++    assert state["openviking_captured_message_ids"] == {
++        "scope-a": ["a1", "a2"],
++        "scope-b": ["b1"],
++        "shared": ["s1", "s2"],
++    }
++
++
++@pytest.mark.parametrize("asynchronous", [False, True])
++@pytest.mark.asyncio
++async def test_captured_message_ids_accumulate_across_turns_without_parallel_updates(
++    asynchronous,
++):
++    from langchain.agents import create_agent
++    from langgraph.checkpoint.memory import InMemorySaver
++
++    agent = create_agent(
++        FakeListChatModel(responses=["first", "second", "third"]),
++        middleware=[OpenVikingContextMiddleware(client=NoContextClient())],
++        checkpointer=InMemorySaver(),
++    )
++    config = {"configurable": {"thread_id": "sequential-turns"}}
++    seen = []
++
++    for text in ["one", "two", "three"]:
++        inputs = {"messages": [HumanMessage(content=text)]}
++        state = (
++            await agent.ainvoke(inputs, config) if asynchronous else agent.invoke(inputs, config)
++        )
++        (ids,) = state["openviking_captured_message_ids"].values()
++        seen.append(set(ids))
++
++    assert [len(ids) for ids in seen] == [2, 4, 6]
++    assert seen[0] < seen[1] < seen[2], "delivered ids only grow and are never replayed"
 ```
 
-**File**: `openviking/session/memory/extract_loop.py` (modified, +407/-13)
+---
+
+### Incident Patch 2: `28331b2f` (2026-12-10)
+**Commit Message**: fix(benchmark): remove hardcoded gateway token and fix deprecated auth docs (#6815)
+
+* fix(benchmark): remove hardcoded gateway token and fix deprecated auth docs
+
+* fix: address the comment
+
+---------
+
+Co-authored-by: finn <[REDACTED_EMAIL]>
+
+**File**: `benchmark/locomo/README.md` (modified, +6/-13)
 ```diff
-@@ -14,13 +14,16 @@
+@@ -33,22 +33,15 @@ benchmark/locomo/
+ ## VikingBot 评测流程
  
- from openviking.models.vlm.base import ToolCall, VLMBase
- from openviking.observability.log_safety import safe_uri_for_log, short_hash
-+from openviking.server.error_mapping import is_not_found_error
- from openviking.server.identity import RequestContext
- from openviking.session.memory.agent_file import is_static_agent_memory
- from openviking.session.memory.dataclass import (
-     DeleteId,
-+    DirectoryOperation,
-     MemoryFile,
-     MemoryOperationSkip,
-     MemoryOperationSkipCode,
-+    MemoryTypeSchema,
-     ResolvedOperation,
-     ResolvedOperations,
-     StoredLink,
-@@ -41,9 +44,16 @@
- )
- from openviking.session.memory.page_id_map import ResponsePageIdAllocator
- from openviking.session.memory.schema_model_generator import SchemaModelGenerator
--from openviking.session.memory.tools import MEMORY_TOOLS_REGISTRY
-+from openviking.session.memory.tools import (
-+    MEMORY_TOOLS_REGISTRY,
-+    discardable_memory_directory_file,
-+    memory_directory_entries,
-+    memory_search_tags,
-+)
- from openviking.session.memory.utils.json_parser import JsonUtils
--from openviking.session.memory.utils.uri import generate_uri
-+from openviking.session.memory.utils.memory_file_utils import MemoryFileUtils
-+from openviking.session.memory.utils.uri import generate_uri, memory_matches_uri_ignoring_case
-+from openviking.storage.acl import AclAction
- from openviking.storage.viking_fs import VikingFS, get_viking_fs
- from openviking.telemetry import bind_telemetry_stage, tracer
- from openviking_cli.utils import get_logger
-@@ -213,6 +223,8 @@ async def run(self) -> Tuple[Optional[Any], List[Dict[str, Any]]]:
-         self._format_retry_count = 0
-         patch_repair_count = 0
-         resolution_repair_count = 0
-+        directory_candidates: list[DirectoryOperation] | None = None
-+        directory_inspection_base: Optional[Tuple[ResolvedOperations, List]] = None
-         pending_resolution_repair: Optional[Tuple[ResolvedOperations, List]] = None
-         resolution_repair_ranges_only = True
+ ### 前置配置说明
+-- vikingbot评测须确保 OpenViking 服务端已配置 root_api_key，即开启多租户模式。每个sample数据都会使用sample_id如`conv-26`作为user_id，存储在OpenViking中。
+-```json
+-{
+-  "server": {
+-    "root_api_key": "your-key"
+-  }
+-}
+-```
++- VikingBot 评测使用 OpenViking API key 认证。首次运行一键脚本时，preflight 会交互式选择 `ov.conf` 配置文件并初始化 API key，初始化成功后自动同步配置到 `ov.conf`。
++- API key 优先读取 `bot.ov_server.api_key`（`ov.conf`），其次 `ovcli.conf.api_key`；preflight 校验通过后同步到 `bot.ov_server.api_key` 持久化。User key 绑定 account/user 身份，所有 sample 共用同一 user（不再按 sample 创建独立 user），仍以 `sample_id` 作为 `peer_id` 隔离记忆。
++- 首次运行若未配置 User key，preflight 会用 `server.root_api_key`（`ov.conf`）自动初始化 default User key（account=default, user=default）。
+ - OpenViking数据导入account会优先使用`ovcli.conf`中的account值，若未配置默认使用`default`；
+-- vikingbot必须配置OpenViking 的root级别API KEY，默认使用上述的server.root_api_key，也可单独配置；
+ - vikingbot查询数据account默认为`default`，如更改必须与导入OpenViking的account一致，即`ovcli.conf`中的account值，可通过`ov.conf`如下配置：
+ ```json
+ {
+   "bot": {
+     "ov_server": {
+-      "root_api_key": "your-root-key",
+       "account_id": "默认default，必须和ovcli.conf中的account_id一致"
+     }
+   }
+@@ -217,7 +210,7 @@ bash run_full_eval.sh --sample 0           # 只处理第 0 个 sample
+ |------|------|---------------------------|
+ | `INPUT_FILE` | 输入数据文件路径 | `../data/locomo10.json`   |
+ | `RESULT_DIR` | 结果输出目录 | `./result`                |
+-| `GATEWAY_TOKEN` | OpenClaw Gateway Token | 需要设置为实际 openclaw 网关 token |
++| `GATEWAY_TOKEN` | OpenClaw Gateway Token | 通过 `OPENCLAW_GATEWAY_TOKEN` 环境变量设置 |
  
-@@ -231,14 +243,6 @@ async def run(self) -> Tuple[Optional[Any], List[Dict[str, Any]]]:
-         )
-         self.schema_model_generator.generate_all_models()
+ ### 分步使用说明
  
--        # 预计算工具 schemas
--        allowed_tools = self.context_provider.get_tools()
--        self._tool_schemas = [
--            tool.to_schema()
--            for tool in MEMORY_TOOLS_REGISTRY.values()
--            if tool.name in allowed_tools
--        ]
+@@ -430,7 +423,7 @@ A: 使用 `--force-ingest`（导入）或删除结果 CSV 文件。
+ A: 增加 `--threads`（run_eval.py）或 `--parallel`（其他脚本）参数值。
+ 
+ ### Q: 评测效果低，怎么排查 OpenViking 导入与评测查询的 account/user 是否一致？
+-A: 先核对三处是否对齐：`ovcli.conf.account`（导入 account）、`ov.conf.bot.ov_server.account_id`（Vikingbot 查询 account）、评测脚本使用的 user（Vikingbot 按 `sample_id`，OpenClaw 默认 `eval-1`）。这几项不一致时，常见现象是“导入看起来成功，但评测回答质量明显下降或查不到上下文”。
++A: 先核对三处是否对齐：`ovcli.conf.account`（导入 account）、`ov.conf.bot.ov_server.account_id`（Vikingbot 查询 account）、评测脚本使用的 user（Vikingbot 在 API key 模式下由 User key 绑定 account/user 身份，所有 sample 共用同一 user（不再按 sample 创建独立 user，仍以 `sample_id` 作为 `peer_id` 隔离记忆）；OpenClaw 默认 `eval-1`）。这几项不一致时，常见现象是"导入看起来成功，但评测回答质量明显下降或查不到上下文"。
+ 
+ ---
+ 
+@@ -499,7 +492,7 @@ grep -i "error" result/qa_results.csv
+    - `server.host` / `server.port`
+ 3. 跑 Vikingbot 脚本时留意 preflight 日志里打印的 `account` 和 `OpenViking URL`，确认和你配置里看到的一致。
+ 4. 记住查询侧是谁在查：
+-   - Vikingbot 评测默认用 `sample_id` 当 user。
++   - Vikingbot 评测在 API key 模式下由 User key 绑定 account/user 身份，所有 sample 共用同一 user（不再按 sample 创建独立 user，仍以 `sample_id` 作为 `peer_id` 隔离记忆）。
+    - OpenClaw QA 默认是 `--user eval-1 --agent-id locomo-eval`。
+    - 你如果改过 OpenClaw 的 `--user` 或 `--agent-id`，要保证 ingest 和 qa 两边用的是同一套值。
+ 
+```
+
+**File**: `benchmark/locomo/openclaw/run_full_eval.sh` (modified, +5/-1)
+```diff
+@@ -19,7 +19,11 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ INPUT_FILE="$SCRIPT_DIR/../data/locomo10.json"
+ RESULT_DIR="$SCRIPT_DIR/result"
+ OUTPUT_CSV="$RESULT_DIR/qa_results.csv"
+-GATEWAY_TOKEN="90f2d2dc2f7b4d50cb943d3d3345e667bb3e9bcb7ec3a1fb"
++GATEWAY_TOKEN="${OPENCLAW_GATEWAY_TOKEN:-}"
++if [ -z "$GATEWAY_TOKEN" ]; then
++    echo "错误: 请设置 OPENCLAW_GATEWAY_TOKEN 环境变量" >&2
++    exit 1
++fi
+ 
+ 
+ # 解析参数
+```
+
+---
+
+### Incident Patch 3: `51d2de4b` (2026-12-09)
+**Commit Message**: feat(frontend): bundle agentic-ui and prepare @openviking/react@0.5.0 release (#9157)
+
+* feat(frontend): bundle agentic-ui and prepare @openviking/react@0.5.0 release
+
+* Fix viewer asset packaging and host notification handling
+
+* Keep provider within frontend lint limits
+
+**File**: `frontend/.changeset/react-stable-release.json` (modified, +1/-1)
+```diff
+@@ -1,3 +1,3 @@
+ {
+-  "version": "0.4.0"
++  "version": "0.5.0"
+ }
+```
+
+**File**: `frontend/.gitignore` (modified, +1/-0)
+```diff
+@@ -12,3 +12,4 @@ doc_build/
+ .rspress-cache/
+ *.tsbuildinfo
+ *.tgz
++!packages/agentic-ui/vendor/xlsx-0.20.3.tgz
+```
+
+**File**: `frontend/.prettierignore` (modified, +1/-0)
+```diff
+@@ -4,3 +4,4 @@ doc_build/
+ .rspress/
+ .rspress-cache/
+ package-lock.json
++packages/agentic-ui/
+```
+
+**File**: `frontend/README.md` (modified, +8/-0)
+```diff
+@@ -33,14 +33,22 @@ npm test             # Build the library, then run the Node tests, including the
+ npm run build        # Build the library and the static docs
+ npm run preview      # Serve the built docs at /ui/
+ npm run changeset    # Add a release note for @openviking/react
++npm run pack:react   # Build and pack @openviking/react from an isolated staging directory (dist-only manifest)
++npm run publish:react # Build and publish @openviking/react from an isolated staging directory (dist-only manifest)
+ ```
+ 
++Workspace consumers in this monorepo (such as Console and Workbench with EdenX `experiments.sourceBuild: true` and TypeScript `customConditions: ["source"]`) resolve `@openviking/react` directly to `packages/react/src/` via the `source` export condition and `**/*.less` side-effect declaration. Published npm tarballs and registry metadata strictly follow the `dist/` contract without `src/`, `source` conditions, or `**/*.less` — always pack or publish via `pack:release` / `publish:release` (or `pack:react` / `publish:react`), which stage a clean manifest in a temporary directory without mutating the working tree. Do not run bare `npm publish` directly from `packages/react`.
++
+ `dev`, `lint`, `lint:fix`, `typecheck`, `test` and `build` run `npm run build:lib` first, so the docs and the tests consume the library's built output. `npm run check` is an alias for `lint`, and `npm run` lists every script. The library is built into `packages/react/dist/` and the docs into `docs/doc_build/`.
+ 
+ The Node test runner limits each test process to 512 MiB of V8 old space and 16 MiB per semi-space, with at most four test files running concurrently. A separate parent timer stops the test process tree after five minutes (exit code 124), including synchronously blocked workers. On macOS/Linux it kills the isolated process group; on Windows it uses `taskkill /T /F`. Interrupts also stop the test tree. These are test execution guards, not a total RSS limit.
+ 
+ After `npm run build:lib`, run selected tests with `node scripts/test.mjs packages/react/test/viking-bot-directory-errors.test.mjs`. Keep DOM identity and absence assertions boolean, for example `assert.equal(document.activeElement === trigger, true)`: Node's assertion diff can deeply inspect jsdom and React references when DOM objects are passed directly. Simulated user clicks that test focus restoration must call `focus()` before `click()`.
+ 
++For translation tests, initialize i18next through `@openviking/react/i18n` for public SDK entries or through [the private test helper](packages/react/test/helpers/internal-i18n.mjs) for hooks built by the test runner. Use `changeLanguage` inside React `act` for mounted views. The `locale` prop still controls formatting and layout.
++
++The collapsed notification count uses explicit English `_one` and `_other` forms. A host that overrides only the base key leaves both forms in effect; to customize the English count label, override the two plural forms and keep the `{count}` placeholder.
++
+ Pass files, directories or quoted globs after `--` to limit formatting and lint rules; type checking always covers the whole configured projects:
+ 
+ ```bash
+```
+
+**File**: `frontend/docs/docs/en/components/file-preview.mdx` (modified, +4/-8)
+```diff
+@@ -10,11 +10,7 @@ A tabbed file preview that renders each file by its format, with a path breadcru
+ 
+ ## Import
+ 
+-FilePreview renders the body with FileViewer from the optional peer `@ark-design/ui`. Install a version that satisfies `>=0.0.0-beta.7`, using the `beta` tag or an exact version. It declares `@arco-design/web-react`, `three` and `@types/three` as required peers, so install them too:
 -
-         # Resolve global link support before generating the operations model.
-         config = get_openviking_config()
-         self._link_enabled = config.memory.link_enabled if config.memory else False
-@@ -256,6 +260,16 @@ async def run(self) -> Tuple[Optional[Any], List[Dict[str, Any]]]:
-         self._operations_model = self.schema_model_generator.create_structured_operations_model(
-             role_scope
-         )
-+        directory_operations: tuple[str, ...] = ()
-+        extend_model = getattr(type(self.context_provider), "extend_operations_model", None)
-+        if extend_model is not None:
-+            self._operations_model = extend_model(
-+                self.context_provider, self._operations_model, schemas
-+            )
-+            directory_operations = self.context_provider.directory_operations
+-```bash
+-npm install @ark-design/ui@beta @arco-design/web-react three@^0.180.0 @types/three@^0.180.0
+-```
++FilePreview bundles the built-in FileViewer component and requires no optional `@ark-design/ui` peer dependency:
+ 
+ ```tsx
+ import { FilePreview } from '@openviking/react/components/file-preview';
+@@ -424,12 +420,12 @@ If the user confirms discarding a draft, `setActiveTab` resumes the switch. Befo
+ - Directory tabs: summaries are read-only and have no `editing`; with only one level, the level switch is hidden.
+ - Two kinds of `levels`: a file tab's `levels` appear as a button group below the path row, each level may supply its own `editing`, and the callback is `onLevelChange`; a directory tab's `levels` appear as underlined tabs below the header row, and the callback is `onActiveLevelChange`.
+ - Keyboard: the tab row and a directory tab's level switch respond to the arrow keys, Home and End; every tab is disabled while a save runs.
+-- Exports: the component and its types come from `@openviking/react/components/file-preview`, and the package root does not export `FilePreview`; `FileViewerResource`, `ViewerHandle`, `ConfirmSlotProps` and `DownloadSlotProps` come from `@ark-design/ui/file-viewer/core`.
++- Exports: the component and its types (`FileViewerResource`, `ViewerHandle`, `ConfirmSlotProps`, `DownloadSlotProps`, etc.) come from `@openviking/react/components/file-preview`, and the package root does not export `FilePreview`.
+ 
+ ### Content and formats
+ 
+ - Binary content: pass PDF, Office documents and images through `source.file` or `source.url`, and do not decode them into a string for `content`.
+-- Supported formats: Markdown, code, JSON and JSONL, plain text, HTML, diff and patch, CSV, TSV, XLSX, PDF, DOCX, PPTX, images, video, and MP3 and WAV audio; CAD and 3D models are not included. The exact extensions follow the FileViewer renderers in `@ark-design/ui`.
++- Supported formats: Markdown, code, JSON and JSONL, plain text, HTML, diff and patch, CSV, TSV, XLSX, PDF, DOCX, PPTX, images, video, and MP3 and WAV audio; CAD and 3D models are not included. The exact extensions follow the built-in FileViewer renderers.
+ - Images and video: they render with native browser elements, recognized by extension (png, jpg, jpeg, gif, webp, avif, bmp, ico, svg; mp4, webm, mov), `fileType` or MIME type, so what displays depends on the browser.
+ - Limits of images and video: they have no source view and cannot be edited; audio (mp3, wav) is played by FileViewer.
+ - Image display: images are centered and scaled to fit, show their original pixel size at the bottom right and open enlarged in a dialog on click; video uses the native controls and does not autoplay.
+@@ -545,7 +541,7 @@ To adjust only this component, override `--ov-ui-file-preview-*` on its root:
+ | `--ov-ui-radius`                    | Corner radius of breadcrumb menu items             | `6px`                         |
+ | `--ov-ui-font-mono`                 | Font of the path and the editor                    | `ui-monospace, monospace`     |
+ 
+-The body is rendered by `@ark-design/ui`, and its colors mostly come from Arco's `--color-*` and `--primary-*` variables. Load an Arco color theme at your app entry, such as `@ark-design/ui/styles/aml-theme.css` or `@arco-design/web-react/dist/css/arco.css`; without one the variables have no value and the body's color styles do not apply. In dark mode also set `arco-theme="dark"` on `<body>`, together with `.dark` on `<html>`.
++The body is rendered by the built-in FileViewer, and its colors mostly come from Arco's `--color-*` and `--primary-*` variables. Load an Arco color theme at your app entry, such as `@ark-design/ui/styles/aml-theme.css` or `@arco-design/web-react/dist/css/arco.css`; without one the variables have no value and the body's color styles do not apply. In dark mode also set `arco-theme="dark"` on `<body>`, together with `.dark` on `<html>`.
+ 
+ ## Analytics
+ 
+```
+
+**File**: `frontend/docs/docs/en/components/file-tree.mdx` (modified, +2/-1)
+```diff
+@@ -48,7 +48,7 @@ Switch the trailing position and scroll horizontally to compare the pinned and s
+ | selectedIds             | Controlled multiple row selection; takes precedence over selectedId                                                                         | `readonly string[]`                                    | -                                             |
+ | renderRowLeading        | Content between the toggle and icon                                                                                                         | `(row: FileTreeEntryRow) => ReactNode`                 | -                                             |
+ | rootOrder               | Order of root directories; `'context'` sorts them as `user`, `session`, `agent`, `resources`, with other directories after them             | `'input' \| 'context'`                                 | `'input'`                                     |
+-| rowTrailingPosition     | Pins trailing content to the visible right edge or scrolls it with the full row                                                             | `'row-end' \| 'viewport-end'`                          | `'viewport-end'`                              |
++| rowTrailingPosition     | Controls trailing content placement and horizontal scrolling for long names                                                                 | `'row-end' \| 'viewport-end' \| 'viewport-end-scroll'` | `'viewport-end'`                              |
+ | isReady                 | Whether the first load has finished; when `false`, `loadingFallback` is shown instead of the rows                                           | `boolean`                                              | `true`                                        |
+ | loadingFallback         | Shown during the first load; falls back to `labels.loading`                                                                                 | `ReactNode`                                            | -                                             |
+ | errorFallback           | Shown when the whole tree fails to load, usually with a title and a retry entry; falls back to the `message` of the error row               | `ReactNode`                                            | -                                             |
+@@ -343,6 +343,7 @@ treeRef.current?.scrollToRow('resources', { block: 'center' });
+ - The root element is `100%` tall and scrolls its content internally, so give its container a height.
+ - The panel and sticky trailing area share `--ov-ui-color-bg-1` in both light and dark themes. On hover or selection, the trailing area follows the row background.
+ - Rows fit the visible width by default. Long names truncate before trailing icons and reveal the full text on hover. With `rowTrailingPosition="row-end"`, names render in full and the container scrolls sideways.
++- With `rowTrailingPosition="viewport-end-scroll"`, long names scroll horizontally and trailing content stays pinned to the tree's visible right edge. Text fades where it runs underneath the pinned area.
+ - Descriptions are at most 200px wide and truncate beyond that, so a long description does not stretch the row.
+ - Chromium browsers use the same scrollbar styling on every platform. Overflow reserves 12px of space for an 8px rounded thumb, with native macOS light and dark colors. Hovering the scrollbar reveals its track and border; hovering the thumb darkens it in light mode and lightens it in dark mode.
+ - `rowTrailingPosition` defaults to `'viewport-end'`, keeping `renderRowTrailing` content at the visible right edge during horizontal scrolling. Set it to `'row-end'` to place the content after level markers at the full row end and scroll it with the row.
+```
+
+**File**: `frontend/docs/docs/en/components/viking-bot.mdx` (modified, +12/-14)
+```diff
+@@ -15,13 +15,9 @@ import { VikingBot } from '@openviking/react/components/viking-bot';
+ import '@openviking/react/components/viking-bot/style.css';
+ ```
+ 
+-The style entry already contains the theme baseline and the `@ark-design/ui` styles the view uses, so it can be imported on its own.
++The style entry already contains the theme baseline and the built-in Agentic UI styles the view uses, so it can be imported on its own.
+ 
+-The message list and composer are rendered by `@ark-design/ui`. It is an optional peer dependency that is not installed with `@openviking/react`, so install version `0.0.0-beta.7` or later in your app:
+-
+-```bash
+-npm install @ark-design/ui@0.0.0-beta.7
+-```
++The message list and composer use the built-in Agentic UI components bundled with `@openviking/react`, so no separate `@ark-design/ui` peer dependency is required.
+ 
+ If you only need the pending-interaction area, import `VikingBotInteraction` from the `interaction` subpath; the style entry is the same:
+ 
+@@ -68,7 +64,7 @@ Reference tags in the composer show the full URI, so files with the same name st
+ 
+ When sending with references, the host organizes the references and the user's question into one prompt for the model, in the same format as the Volcengine console: an opening instruction, each file or directory under `### 引用资料`, and the user's text as typed under `### 用户问题`.
+ 
+-The user message bubble shows the prompt exactly as sent to the model. It does not split the prompt back into a question and reference tags; only the surrounding whitespace is trimmed, and attachments still appear as tags. Users therefore see what the model received.
++The Console shows the user's original question in the message bubble and when copying, with the selected resources displayed separately above it. The complete prompt remains available for model requests and history storage. Hosts can use `displayText` and `references` to provide the same presentation.
+ 
+ ### Pending interaction
+ 
+@@ -166,6 +162,7 @@ When host content fails to render, the component shows the default fallback: an
+ | id            | Unique identifier of the message                                                                                                                         | `string`                                                                            | Required |
+ | role          | Message role; `system` renders as a notice and `tool` is for standalone tool blocks                                                                      | `'user' \| 'assistant' \| 'system' \| 'tool'`                                       | Required |
+ | parts         | Content of the message, made of parts                                                                                                                    | `readonly VikingBotMessagePart[]`                                                   | Required |
++| references    | Selected resources displayed separately above the user query bubble; original `parts` are retained                                                       | `readonly VikingBotReference[]`                                                     | -        |
+ | turnId        | Turn identifier; adjacent assistant messages whose `turnId` is equal, or missing on either one, are shown merged as one turn                             | `string`                                                                            | -        |
+ | createdAt     | Creation time as an ISO string; shown on hover or focus for user messages and for the last assistant reply with text in each turn, formatted by `locale` | `string`                                                                            | -        |
+ | streaming     | Whether the assistant message is still being generated; a loading bubble shows when `true` and there are no parts                                        | `boolean`                                                                           | -        |
+@@ -194,11 +191,12 @@ Each part in `VikingBotMessage.parts` is told apart by `type`, and `VikingBotMes
+ 
+ ### VikingBotTextPart
+ 
+-| Property | Description                                                                       | Type                    | Default      |
+-| -------- | --------------------------------------------------------------------------------- | ----------------------- | ------------ |
+-| type     | Part type                                                                         | `'text'`                | Required     |
+-| text     | Text content                                                                      | `string`                | Required     |
+-| format   | Text format: `'markdown'` renders Markdown and `'plain'` shows the text literally | `'plain' \| 'markdown'` | `'markdown'` |
++| Property    | Description                                                                       | Type                    | Default      |
++| ----------- | ---------------------------------------
+```
+
+**File**: `frontend/docs/docs/en/guide/changelog.md` (modified, +31/-0)
+```diff
+@@ -5,6 +5,37 @@
+ Changes in stable releases of `@openviking/react`.
+ 
+ <details className="ov-release-notes__group" name="ov-release-minors" open>
++<summary>0.5.x</summary>
 +
-+        allowed_tools = tuple(self.context_provider.get_tools())
-+        self._set_tool_schemas(allowed_tools)
- 
-         output_format = getattr(config.memory, "extraction_output_format", "python")
-         self._output_protocol = create_extraction_output_protocol(output_format)
-@@ -267,8 +281,9 @@ async def run(self) -> Tuple[Optional[Any], List[Dict[str, Any]]]:
-             link_enabled=self._link_enabled,
-             consolidation=getattr(self.context_provider, "is_consolidation", False),
-             role_scope=role_scope,
--            available_tools=tuple(allowed_tools),
-+            available_tools=allowed_tools,
-             template_context={"language": output_language},
-+            directory_operations=directory_operations,
-         )
-         tracer.set("memory.extraction.output_format", output_format)
- 
-@@ -304,6 +319,21 @@ async def run(self) -> Tuple[Optional[Any], List[Dict[str, Any]]]:
- 
-         while iteration < max_iterations:
-             iteration += 1
-+            if self._output_context.supports_directory_merges:
-+                tools = tuple(self.context_provider.get_tools())
-+                if directory_inspection_base is not None:
-+                    # Reserve the last two turns for a batch of reads and confirmation.
-+                    if "ls" in tools and iteration < max_iterations - 1:
-+                        tools = ("ls",)
-+                    elif "read" in tools and iteration < max_iterations:
-+                        tools = ("read",)
-+                        max_iterations = iteration + 1
-+                    else:
-+                        tools = ()
-+                        max_iterations = iteration
-+                if tools != self._output_cont
-```
-
-**File**: `openviking/session/memory/extraction_output_protocol/base.py` (modified, +5/-0)
-```diff
-@@ -36,6 +36,7 @@ class ExtractionOutputContext:
-     available_tools: tuple[str, ...] = ()
-     template_context: dict[str, Any] = field(default_factory=dict)
-     consolidation: bool = False
-+    directory_operations: tuple[str, ...] = ()
- 
-     def validate_creates(self, payload: dict[str, Any]) -> None:
-         """Reject a candidate before tolerant parsing can drop its replacement."""
-@@ -64,6 +65,10 @@ def inspection_tools(self) -> tuple[str, ...]:
-         """Native inspection tools in canonical prompt order."""
-         return tuple(name for name in ("search", "read") if name in self.available_tools)
- 
-+    @property
-+    def supports_directory_merges(self) -> bool:
-+        return bool(self.directory_operations)
++### 0.5.0
 +
-     @property
-     def add_only(self) -> bool:
-         """Whether every selected schema only creates new memory records."""
-```
-
-**File**: `openviking/session/memory/extraction_output_protocol/json_protocol.py` (modified, +11/-1)
-```diff
-@@ -56,8 +56,18 @@ def render_contract(self, context: ExtractionOutputContext) -> str:
-             if unavailable
-             else ""
-         )
-+        directory_rules = ""
-+        if context.supports_directory_merges:
-+            allowed_operations = " or ".join(
-+                f"`{operation}`" for operation in context.directory_operations
-+            )
-+            directory_rules = (
-+                "## Directory Operations\n"
-+                "- Put directory operations in the `directory_merges` array. "
-+                f"Use {allowed_operations} as the operation.\n"
-+            )
-         return (
--            creation_rule + "## Output Format\n"
-+            creation_rule + directory_rules + "## Output Format\n"
-             "The final output of the model must strictly follow the JSON Schema format shown below:\n"
-             f"```json\n{schema}\n```"
-         )
-```
-
-**File**: `openviking/session/memory/extraction_output_protocol/prompt_fragments.py` (modified, +36/-0)
-```diff
-@@ -36,6 +36,42 @@
-     "If there are no changes, return only sdk.commit()."
- )
- PYTHON_METHODS_HEADER = ("", "Available write methods for this extraction:")
-+DIRECTORY_SELECTION_RULES = (
-+    "\n- Along with your ordinary card changes, propose directory operations using only the "
-+    "first-level names in Prefetched Memory Directory Inventory. Consider only sibling "
-+    "directories. Build each URI from its root and directory name. Omit directory operations "
-+    "if no directories qualify. For several sources, propose one merge per source.\n"
-+)
-+DIRECTORY_INSPECTION_RULES = (
-+    "\n- Inspect only the directory operations supplied in Selected Directory Operations. "
-+    "For each merge, use native `ls` on the source and existing destination, together when "
-+    "possible. Both endpoints must be full URIs of existing sibling directories. An `.md` URI "
-+    "identifies a card. For a rename, list only its existing source and preserve its order "
-+    "after any merges into that directory. Propose candidates in your output "
-+    "before inspecting them. "
-+    "Use the listings to check for filename collisions. Use any complete card bodies already "
-+    "in context. For directory maintenance, use `read` only for colliding cards whose complete "
-+    "body is missing from context, after you have listed both directories. Request all missing "
-+    "collision cards in one batch of `read` calls. "
-+    "Match each read card to its full URI. Compare both complete cards before replacing a "
-+    "source card. If they describe the same record and the destination already preserves all "
-+    "facts and relevant fields from the source, use only a replacement delete pointing to the "
-+    "existing destination card. Keep any additional facts already in the destination. Leave "
-+    "same-name cards in place when their identities differ or are uncertain. Use the directory "
-+    "operation alone for cards without filename collisions. "
-+    "After inspection, return only confirmed directory operations and edits or replacement "
-+    "deletes for their same-name card conflicts. Confirm applicable directory operations even "
-+    "when no card edits are needed. Your ordinary changes are already kept. "
-+    "If you revise an earlier edit to a conflicting card, include its earlier changes in "
-+    "the final edit and use the stored card as the patch base. If a source will be replaced, "
-+    "carry its earlier changes into the surviving card too. Omit a directory operation if "
-+    "a required listing is missing, failed, or truncated."
-+)
-+PYTHON_DIRECTORY_MERGE_RULE = "- Use sdk.merge_dirs(source_uri='...', target_uri='...') for merges."
-+PYTHON_DIRECTORY_RENAME_RULE = (
-+    "- Use sdk.rename_dir(source_uri='...', target_uri='...') for renames."
-+)
-+PYTHON_DIRECTORY_URI_RULE = "- Use standalone calls with directory URI strings."
- PYTHON_ADD_ONLY_PREAMBLE = (
-     *PYTHON_FORMAT_RULES,
-     PYTHON_CONTENT_RULE,
-```
-
-**File**: `openviking/session/memory/extraction_output_protocol/python_protocol.py` (modified, +40/-3)
-```diff
-@@ -129,7 +129,21 @@ def render_contract(self, context: ExtractionOutputContext) -> str:
-         link_rules = (
-             prompts.PYTHON_LINK_RULES if context.link_enabled else prompts.PYTHON_LINKS_DISABLED
-         )
--        return "\n".join((*self._render_contract_preamble(context), *schema_rules, *link_rules))
-+        directory_rules: tuple[str, ...] = ()
-+        if context.supports_directory_merges:
-+            method_rules = {
-+                "merge": prompts.PYTHON_DIRECTORY_MERGE_RULE,
-+                "rename": prompts.PYTHON_DIRECTORY_RENAME_RULE,
-+            }
-+            directory_rules = (
-+                "",
-+                "## Directory Operations",
-+                *(method_rules[operation] for operation in context.directory_operations),
-+                prompts.PYTHON_DIRECTORY_URI_RULE,
-+            )
-+        return "\n".join(
-+            (*self._render_contract_preamble(context), *schema_rules, *directory_rules, *link_rules)
-+        )
- 
-     @staticmethod
-     def _render_contract_preamble(context: ExtractionOutputContext) -> tuple[str, ...]:
-@@ -146,7 +160,7 @@ def _render_contract_preamble(context: ExtractionOutputContext) -> tuple[str, ..
- 
-     @staticmethod
-     def _render_inspection_rules(context: ExtractionOutputContext) -> tuple[str, ...]:
--        if not context.inspection_tools:
-+        if context.supports_directory_merges or not context.inspection_tools:
-             return ()
-         return (
-             f"To inspect memories, call the available native {'/'.join(context.inspection_tools)} "
-@@ -497,8 +511,15 @@ def _render_search_comment(
-         if not uris:
-             return f"# Search{query_label} found no memory files."
-         listing = "\n".join(f"# - {uri}" for uri in uris)
--        if "read" in context.available_tools:
-+        if "read" in context.available_tools and context.supports_directory_merges:
-+            guidance = (
-+                "use complete existing-memory records already in context. For cards whose "
-+                "needed content is missing, read them with the read tool before updating them"
-+            )
-+        elif "read" in context.available_tools:
-             guidance = "read them with the read tool before updating them"
-+        elif context.supports_directory_merges:
-+            guidance = "use the pre-fetched existing-memory context records for ordinary updates"
-         else:
-             guidance = (
-                 "any you need to edit are already provided as existing-memory context records; "
-@@ -647,6 +668,7 @@ def __init__(
-         self.objects: dict[str, _MemoryObject] = {}
-         self.values: dict[str, Any] = {}
-         self.links: list[dict[str, Any]] = []
-+        self.directory_merges: list[dict[str, str]] = []
-         self._singleton_identities: set[tuple[str, tuple[tuple[str, Any], ...]]] = set()
-         self._next_new_page_id = self._find_next_new_page_id(100)
-         self._committed = False
-@@ -967,6 +989,19 @@ def _call_sdk(self, node: ast.Call, *, statement: bool) -> Any:
-             )
-             self._next_new_page_id = self._find_next_new_page_id(self._next_new_page_id + 1)
-             return obj
-+        if method in {"merge_dirs", "rename_dir"}:
-+            if not self.context.supports_directory_merges:
-+                self._error(node, f"sdk.{method}() is unavailable in this extraction")
-+            kwargs = self._eval_keywords(node)
-+            if not statement or node.args or kwargs.keys() != {"source_uri", "target_uri"}:
-+                self._error(
-+                    node,
-+                    f"sdk.{method}() requires a standalone call with source_uri= and target_uri=",
-+                )
-+            self.directory_merges.append(
-+                {**kwargs, "operation": "rename" if method == "rename_dir" else "merge"}
-+            )
-+            return None
-         if method == "commit":
-             kwargs = self._eval_keywords(node)
-             if node.args or kwargs or not statement:
-@@ -1248,6 +1283,8 @@ def _update(self, owner: _MemoryObject, changes: dict[str, Any], node: ast.AST)
- 
-     def _build_operations(self) -> Any:
-         payload: dict[str, Any] = {name: [] for name in self.context.operations_model.model_fields}
-+        if self.directory_merges:
-+            payload["directory_merges"] = self.directory_merges
-         deleted_ids: set[int] = set()
-         replacement_ids: dict[int, int] = {}
-         for obj in self.objects.values():
-```
-
----
-
-### Incident Patch 2: `09e58efc` (2026-12-08)
-**Commit Message**: fix(pathlock): abandon orphaned local handoffs (#9070)
-
-* fix(pathlock): abandon orphaned local handoffs
-
-* fix(pathlock): preserve handoffs when reclamation fails
-
-**File**: `crates/ragfs-python/src/binding/client/coordination.rs` (modified, +32/-0)
-```diff
-@@ -565,6 +565,38 @@ impl RAGFSBindingClient {
-         Ok(())
-     }
- 
-+    /// Abandon local handoff_ref in ctx; return None for cleanup or legacy refs.
-+    #[pyo3(signature = (ctx, handoff_ref))]
-+    fn pathlock_abandon(
-+        &self,
-+        py: Python<'_>,
-+        ctx: Option<HashMap<String, String>>,
-+        handoff_ref: HashMap<String, Py<PyAny>>,
-+    ) -> PyResult<()> {
-+        if !handoff_ref.contains_key("holder_id") { return Ok(()); }
-+        let mgr = self.clone_pathlock_manager();
-+        let fs_ctx = build_fs_context(ctx);
-+        let lease_ref: String = handoff_ref
-+            .get("lease_ref")
-+            .ok_or_else(|| PyValueError::new_err("handoff_ref.lease_ref required"))?
-+            .extract(py)?;
-+        let owner_id: String = handoff_ref
-+            .get("owner_id")
-+            .ok_or_else(|| PyValueError::new_err("handoff_ref.owner_id required"))?
-+            .extract(py)?;
-+        if handoff_ref.get("holder_id").map(|v| v.extract::<String>(py)).transpose()?
-+            != Some(lease_ref.clone())
-+        {
-+            return Err(PyValueError::new_err("handoff holder_id must match lease_ref"));
-+        }
-+        self.run_scoped(py, fs_ctx, move || {
-+            let mgr = mgr.clone();
-+            let (lease_ref, owner_id) = (lease_ref.clone(), owner_id.clone());
-+            async move { mgr.abandon(&lease_ref, &owner_id).await }
-+        })
-+        .map_err(pathlock_err_to_py)
-+    }
++**Minor Changes**
 +
-     /// Adopt a handoff ref, returning a new owned lease.
-     #[pyo3(signature = (ctx, handoff_ref))]
-     fn pathlock_adopt(
-```
-
-**File**: `crates/ragfs/src/lock/manager/acquire.rs` (modified, +10/-0)
-```diff
-@@ -285,6 +285,12 @@ impl PathLockManager {
-                 });
-             }
-             owner_registry.invalidate_expired(Instant::now(), Self::lease_validity(&self.config));
-+            if source
-+                .and_then(|source| owner_registry.entries.get(source))
-+                .is_some_and(|entry| entry.abandoned)
-+            {
-+                break Err(PathLockError::InvalidRequest("pathlock handoff was abandoned".into()));
-+            }
-             if let Some((lease_ref, ownership_ref)) = owner_capability {
-                 if !owner_registry.capability_matches(lease_ref, ownership_ref) {
-                     break Err(PathLockError::InvalidRequest(format!(
-@@ -396,6 +402,10 @@ impl PathLockManager {
-                 };
-             }
- 
-+            if let Some(source) = source.filter(|s| owner_registry.entries.contains_key(*s)) {
-+                self.lease_registry.unpublish(source, &owner)?;
-+                owner_registry.rollback_insert(source);
-+            }
-             break Ok(OwnedPathLockLease {
-                 lease,
-                 ownership_ref,
-```
-
-**File**: `crates/ragfs/src/lock/manager/handoff.rs` (modified, +41/-12)
-```diff
-@@ -41,6 +41,41 @@ impl PathLockManager {
-         Ok(())
-     }
- 
-+    /// Abandon the local parked lease identified by lease_ref and owner_id.
-+    /// Return success for absent refs; retain revoked state when cleanup fails.
-+    pub async fn abandon(&self, lease_ref: &str, owner_id: &str) -> PathLockResult<()> {
-+        if !codec::LockTokenCodec::valid_id(lease_ref) || !codec::LockTokenCodec::valid_id(owner_id) {
-+            return Err(PathLockError::InvalidRequest("invalid handoff identity".into()));
-+        }
-+        let Some(owner) = self.lease_registry.resolve(lease_ref) else {
-+            return Ok(());
-+        };
-+        {
-+            let mut registry = owner.registry.lock().await;
-+            let Some(entry) = registry.entries.get_mut(lease_ref) else {
-+                return Ok(());
-+            };
-+            if !entry.pending_handoff || entry.lease.owner_id != owner_id {
-+                return Err(PathLockError::InvalidRequest(
-+                    "handoff does not match parked lease".into(),
-+                ));
-+            }
-+            entry.abandoned = true;
-+            entry.invalidate(Instant::now(), InvalidationReason::Abandoned, &[]);
-+        }
-+        Self::release_lease_paths_with(
-+            &self.provider,
-+            &self.lease_registry,
-+            owner,
-+            lease_ref,
-+            None,
-+            None,
-+            None,
-+        )
-+        .await?;
-+        Ok(())
-+    }
++- Bundle built-in Agentic UI components for FilePreview and VikingBot and remove the optional `@ark-design/ui` peer dependency. Replace Arco Design Notification usage with the shared stacked notification component, defer VikingBot citation popover portals until the trigger mounts for SSR safety, keep session ID copying available in read-only session history, and scope command suggestion Escape handling to the console trigger and panel.
 +
-     /// Transfer an existing live source holder. Recovery and historic coverage
-     /// reconstruction belong to the caller, followed by explicit reacquisition.
-     pub async fn adopt(&self, handoff: &PathLockHandoffRef) -> PathLockResult<OwnedPathLockLease> {
-@@ -69,6 +104,11 @@ impl PathLockManager {
-             if let Some(owner) = self.lease_registry.resolve(source) {
-                 let registry = owner.registry.lock().await;
-                 if let Some(entry) = registry.entries.get(source) {
-+                    if entry.abandoned {
-+                        return Err(PathLockError::InvalidRequest(
-+                            "pathlock handoff was abandoned".into(),
-+                        ));
-+                    }
-                     if !entry.pending_handoff
-                         || entry.lease.owner_id != handoff.owner_id
-                         || entry.lease.covered_paths != handoff.covered_paths
-@@ -101,23 +141,12 @@ impl PathLockManager {
-             let owned = self
-                 .acquire_batch_for_owner(
-                     &handoff.covered_paths,
--                    Duration::ZERO,
-+                    Duration::from_secs_f64(self.config.lock_expire_secs),
-                     None,
-                     Some(&handoff.owner_id),
-                     Some(source),
-                 )
-                 .await?;
--            if let Some(owner) = self.lease_registry.resolve(source) {
--                let mut registry = owner.registry.lock().await;
--                if registry
--                    .entries
--                    .get(source)
--                    .is_some_and(|e| e.pending_handoff)
--                {
--                    self.lease_registry.unpublish(source, &owner)?;
--                    registry.rollback_insert(source);
--                }
--            }
-             return Ok(owned);
-         }
- 
-```
-
-**File**: `crates/ragfs/src/lock/manager/registry.rs` (modified, +4/-0)
-```diff
-@@ -9,6 +9,8 @@ pub(super) struct LeaseEntry {
-     /// The entry stays in the registry and keeps refreshing, but the original
-     /// ownership_ref can no longer operate it.
-     pub(super) pending_handoff: bool,
-+    /// Explicit handoff revocation prevents adoption even when tokens remain live.
-+    pub(super) abandoned: bool,
-     lock_kinds: HashMap<String, PathLockKind>,
-     last_active_at: Instant,
-     /// Irreversible; retain the capability and references until cleanup finishes.
-@@ -27,6 +29,7 @@ pub(super) enum InvalidationReason {
-     TokenLost,
-     ConfirmationDeadlineExceeded,
-     ReleaseFailed,
-+    Abandoned,
- }
- 
- impl LeaseEntry {
-@@ -110,6 +113,7 @@ impl OwnerRegistry {
-                 lease,
-                 ownership_ref,
-                 pending_handoff: false,
-+                abandoned: false,
-                 lock_kinds,
-                 last_active_at: Instant::now(),
-                 invalidation: None,
-```
-
-**File**: `openviking/pyagfs/async_client.py` (modified, +13/-0)
-```diff
-@@ -635,6 +635,19 @@ async def pathlock_handoff(
-             owned_lease_ref,
-         )
- 
-+    async def pathlock_abandon(
-+        self,
-+        handoff_ref: Dict[str, Any],
-+        *,
-+        fs_ctx: Dict[str, str] | None = None,
-+    ) -> None:
-+        """Abandon local handoff_ref in fs_ctx; return None after native cleanup."""
-+        await self.run(
-+            "pathlock_abandon",
-+            _fs_ctx_or_default("/", fs_ctx),
-+            handoff_ref,
-+        )
++- Include PDFium and Noto font licenses in the npm package and restore missing viewer assets during incremental builds. Host errors now appear in the default task stack, and updating the request error callback preserves the SDK client.
 +
-     async def pathlock_adopt(
-         self,
-         handoff_ref: Dict[str, Any],
-```
-
-**File**: `openviking/service/task_queue_middleware.py` (modified, +4/-0)
-```diff
-@@ -161,6 +161,10 @@ async def start() -> None:
-                     await self._persist_result(metadata, result)
-                     return result
-                 if started.code is StoreOperationCode.ALREADY_TERMINAL:
-+                    if ctx.queue in ("Semantic", "ContentWrite"):
-+                        result = await ctx.cancel()
-+                        if result.outcome is ProcessOutcome.RETRY:
-+                            return result
-                     await self._tracker.settle_work(metadata.task_id, metadata.work_id, **owner)
-                     return ProcessResult.success()
-                 if started.code is StoreOperationCode.WORK_NOT_OPEN:
-```
-
-**File**: `openviking/storage/pathlock_transfer.py` (modified, +4/-0)
-```diff
-@@ -70,6 +70,10 @@ async def settle() -> Any:
- 
-         return await run_to_completion(settle)
- 
-+    async def abandon(self, handoff: Any) -> None:
-+        """Revoke handoff without adopting it; return None after native cleanup."""
-+        await run_to_completion(lambda: self._agfs.pathlock_abandon(handoff))
++- Use single braces for translation variables, such as `{name}`, including in translations supplied through `initI18n` or `addResourceBundle`. The collapsed notification now shows the actual count.
 +
-     async def handoff(self) -> None:
-         """Transfer ownership when dispatch was performed by a compatibility caller."""
-         if self._lease is None:
-```
-
-**File**: `openviking/storage/queuefs/content_write_processor.py` (modified, +7/-7)
-```diff
-@@ -115,16 +115,12 @@ async def _requeue_lock_handoff(self, msg: ContentWriteMsg, exc: Exception) -> b
-         return True
- 
-     async def _release_orphaned_lock_handoff(self, msg: ContentWriteMsg) -> None:
-+        """Abandon msg's local handoff; return None or propagate cleanup errors."""
-         if msg.lock_handoff is None:
-             return
- 
-         lock_guard = PathLockGuard(self._viking_fs._async_agfs)
--        try:
--            await lock_guard.adopt(msg.lock_handoff)
--        except Exception as exc:
--            logger.info("Failed to release orphaned lock handoff: %s", type(exc).__name__)
--        finally:
--            await lock_guard.close()
-+        await lock_guard.abandon(msg.lock_handoff)
- 
-     async def on_cancelled(self, data: Optional[Dict[str, Any]]) -> ProcessResult:
-         """Release a queued content-write lock before cancelled work is ACKed."""
-@@ -136,7 +132,11 @@ async def on_cancelled(self, data: Optional[Dict[str, Any]]) -> ProcessResult:
-         except (json.JSONDecodeError, TypeError, ValueError) as exc:
-             return ProcessResult.failed(str(exc))
- 
--        await self._release_orphaned_lock_handoff(msg)
-+        try:
-+            await self._release_orphaned_lock_handoff(msg)
-+        except Exception as exc:
-+            logger.warning("Cancelled content-write lock cleanup will retry: %s", exc)
-+            return ProcessResult.retry()
-         unregister_telemetry(msg.telemetry_id or "")
-         return ProcessResult.cancelled()
- 
-```
-
----
-
-### Incident Patch 3: `bae75fde` (2026-12-08)
-**Commit Message**: fix(ragfs): keep path lock heartbeats running across stalled owners (#8422)
-
-Signed-off-by: wangshun <[REDACTED_EMAIL]>
-
-**File**: `crates/ragfs/src/lock/manager/lease.rs` (modified, +40/-0)
-```diff
-@@ -1,6 +1,46 @@
- use super::*;
- 
- impl PathLockManager {
-+    pub(super) async fn maintain_lease_with(
-+        provider: &Arc<dyn PathLockProvider>,
-+        registry: &Arc<LeaseRegistry>,
-+        owner: Arc<OwnerState>,
-+        lease_ref: &str,
-+        validity: Duration,
-+        cleanup_window: Duration,
-+    ) -> PathLockResult<bool> {
-+        {
-+            let mut owner_registry = owner.registry.lock().await;
-+            owner_registry.invalidate_expired(Instant::now(), validity);
-+            let Some(entry) = owner_registry.entries.get(lease_ref) else {
-+                return Ok(false);
-+            };
-+            if entry.invalidation.is_none() {
-+                Self::refresh_entry_with(
-+                    provider,
-+                    &mut owner_registry,
-+                    &owner.owner_id,
-+                    lease_ref,
-+                    validity,
-+                )
-+                .await;
-+            }
-+            if owner_registry.entries[lease_ref].invalidation.is_none() {
-+                return Ok(false);
-+            }
-+        }
-+        Self::release_lease_paths_with(
-+            provider,
-+            registry,
-+            owner,
-+            lease_ref,
-+            None,
-+            None,
-+            Some(cleanup_window),
-+        )
-+        .await
-+    }
++**Patch Changes**
 +
-     pub(super) async fn refresh_entry_with(
-         provider: &Arc<dyn PathLockProvider>,
-         registry: &mut OwnerRegistry,
-```
-
-**File**: `crates/ragfs/src/lock/manager/mod.rs` (modified, +44/-49)
-```diff
-@@ -8,9 +8,10 @@ use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering as AtomicOrdering};
- use std::sync::{Arc, Mutex as StdMutex, MutexGuard, Weak};
- use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
++- Show the original user query when rendering and copying Console messages while retaining the complete model prompt and displaying resource references separately. Restore the source selector's bottom border, spacing and primary text color, retain native activation checkbox styling, and close the file preview menu when clicking outside.
++
++- Load the terminal when first selected and preserve its draft and history when switching modes.
++
++- Keep File Browser dashboard indicators aligned at the visible right edge while long names scroll horizontally. Fade names where they pass under the pinned indicators.
++
++- Allow FileBrowser hosts to render metadata beside the preview footer's existing details, using the selected resource's server-reported expiry when available.
++
++- Let file tree directory descriptions use the available width when trailing controls are pinned to the viewport edge.
++
++- Clarify the file search mode and agent setup labels, and make the English search hints and copy button easier to scan.
++
++- Expose a standalone stylesheet for stacked notifications.
++
++</details>
++
++<details className="ov-release-notes__group" name="ov-release-minors">
+ <summary>0.4.x</summary>
  
-+use futures::stream::{FuturesUnordered, StreamExt};
- use rand::Rng;
- use tokio::sync::{Mutex as TokioMutex, RwLock};
--use tracing::{debug, error, info, warn};
-+use tracing::{debug, error, warn};
- use uuid::Uuid;
- 
- use crate::core::internal_names::{EXACT_LOCK_FILE_PREFIX, PATH_LOCK_FILE};
-@@ -166,59 +167,53 @@ impl PathLockManager {
-         let refresh_metrics = metrics.clone();
-         let refresh_interval = Duration::from_secs_f64(config.lock_expire_secs / 3.0);
-         tokio::spawn(async move {
-+            let validity = Self::lease_validity(&refresh_config);
-+            let cleanup_window = Self::cleanup_window(&refresh_config);
-+            let mut ticks = tokio::time::interval_at(
-+                tokio::time::Instant::now() + refresh_interval,
-+                refresh_interval,
-+            );
-+            ticks.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
-+            let mut pending = FuturesUnordered::new();
-+            let mut in_flight = HashSet::new();
-+
-             loop {
--                tokio::time::sleep(refresh_interval).await;
--                let leases = refresh_registry.snapshot();
--                for (lease_ref, owner) in leases {
--                    let mut owner_registry = owner.registry.lock().await;
--                    owner_registry
--                        .invalidate_expired(Instant::now(), Self::lease_validity(&refresh_config));
--                    let Some(entry) = owner_registry.entries.get(&lease_ref) else {
--                        continue;
--                    };
--                    if entry.invalidation.is_none() {
--                        Self::refresh_entry_with(
--                            &refresh_provider,
--                            &mut owner_registry,
--                            &owner.owner_id,
--                            &lease_ref,
--                            Self::lease_validity(&refresh_config),
--                        )
--                        .await;
-+                tokio::select! {
-+                    _ = ticks.tick() => {
-+                        // Keep ticking while another lease is waiting on its owner or provider.
-+                        for (lease_ref, owner) in refresh_registry.snapshot() {
-+                            if in_flight.insert(lease_ref.clone()) {
-+                                let provider = refresh_provider.clone();
-+                                let registry = refresh_registry.clone();
-+                                pending.push(async move {
-+                                    let result = Self::maintain_lease_with(
-+                                        &provider, &registry, owner, &lease_ref, validity, cleanup_window,
-+                                    ).await;
-+                                    (lease_ref, result)
-+                                });
-+                            }
-+                        }
-+                        refresh_registry.prune();
-                     }
--                }
--                let stale_candidates = refresh_registry.snapshot();
--                let mut removed = 0;
--                for (lease_ref, owner) in stale_candidates {
--                    match Self::release_lease_paths_with(
--                        &refresh_provider,
--                        &refresh_registry,
--                        owner,
--                        &lease_ref,
--                        None,
--                        None,
--                        Some(Self::cleanup_window(&refresh_config)),
--                    )
--                    .await
--                    {
--                        Ok(true) => removed += 1,
--                        Ok(false) => {}
--                        Err(error) => {
--                            warn!(lease_ref = %lease_ref, error = %error, "failed to release stale pathlock lease");
-+                    Some((lease_ref, result)) = pending.next() => {
-+                        in_flight.remove(&lease_ref);
-+                        match result {
-+                            Ok(true) => {
-+                                refresh_metrics.write().await.stale_leases_released += 1;
-+                                debug!(
-+                                    %lease_ref,
-+                                    active_count = refresh_registry.active_count(),
-+                                    expire_secs = refresh_config.lock_expire_secs,
-+                                    "released stale pathlock lease in background refresh"
-+                                );
-+                            }
-+                            Ok(false) => {}
-+                            Err(error) => {
-+                                warn!(%lease_ref, %error, "failed to release stale pathlock lease");
-+                            }
-                  
-```
-
-**File**: `crates/ragfs/src/lock/tests/test_lease.rs` (modified, +58/-0)
-```diff
-@@ -535,6 +535,64 @@ async fn late_refresh_success_does_not_resurrect_an_expired_lease() {
-     assert!(manager.release(&lease).await.is_err());
- }
- 
-+#[tokio::test]
-+async fn background_refresh_keeps_other_owners_alive_when_an_owner_is_busy() {
-+    use crate::plugins::localfs::LocalFileSystem;
-+
-+    let root = tempfile::tempdir().unwrap();
-+    let fs = Arc::new(LocalFileSystem::new(root.path().to_str().unwrap()).unwrap());
-+    fs.mkdir("/data", 0o755).await.unwrap();
-+    let config = PathLockConfig {
-+        lock_expire_secs: 1.0,
-+        ..PathLockConfig::default()
-+    };
-+    let provider = Arc::new(FilesystemPathLockProvider::new(
-+        fs.clone(),
-+        config.lock_expire_secs,
-+    ));
-+    let manager = PathLockManager::new(fs, provider, config);
-+    let busy = manager
-+        .acquire_exact("/data/busy.md", Duration::ZERO, None)
-+        .await
-+        .unwrap();
-+    let owner = manager
-+        .lease_registry
-+        .resolve(&busy.lease.lease_ref)
-+        .unwrap();
-+    // Model an owner whose foreground operation is still awaiting provider I/O.
-+    let busy_guard = owner.registry.lock().await;
-+    let paths = ["/data/profile.md".into(), "/data/.overview.md".into()];
-+    let healthy = manager
-+        .acquire_exact_batch(&paths, Duration::ZERO, None)
-+        .await
-+        .unwrap();
-+
-+    let started = Instant::now();
-+    tokio::time::sleep(Duration::from_millis(1600)).await;
-+    let capability = (
-+        healthy.lease.lease_ref.as_str(),
-+        healthy.ownership_ref.as_str(),
-+    );
-+    let nested = manager
-+        .acquire_exact_batch(&paths, Duration::from_millis(100), Some(capability))
-+        .await
-+        .unwrap_or_else(|error| {
-+            panic!(
-+                "healthy lease rejected after {:?}: {error}",
-+                started.elapsed()
-+            )
-+        });
-+    manager.release(&nested).await.unwrap();
-+    for path in &paths {
-+        assert!(matches!(
-+            manager.acquire_exact(path, Duration::ZERO, None).await,
-+            Err(PathLockError::Timeout { .. })
-+        ));
-+    }
-+    manager.release(&healthy).await.unwrap();
-+    drop(busy_guard);
-+}
-+
- #[tokio::test]
- async fn background_refresh_invalidates_and_bounds_cleanup_during_outage() {
-     for definite_loss in [true, false] {
+ ### 0.4.0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9131** (2026-12-09): chore(superagent): release 0.5.8-final-preview (@krsish)
-- **PR #9128** (2026-12-09): test(ovpack): consolidate account backup and maintenance read tests (@qin-ptr)
-- **PR #9127** (2026-12-09): fix(watch): exempt connector targets from directory coordination (@runyunzhou)
-- **PR #9125** (closed): fix(superagent): 用成功回执确认 Worker 路由，保留决策前证据边界 (@PapriKey)
-- **PR #9124** (closed): fix(superagent): 修复 Router 合批消息遗漏输入证据和单轮轨迹的问题 (@PapriKey)
-- **PR #9123** (2026-12-09): fix(superagent): 区分 OpenViking 搜索时返回的状态码：修复OV search返回状态包装的提示词在400时不精确问题 (@PapriKey)
+- **PR #9215** (2026-12-10): fix(superagent): clarify message decisions and improve trace navigation in Console (@PapriKey)
+- **PR #9212** (2026-12-10): docs(superagent): update SuperAgent maintainers in CONTRIBUTING (@krsish)
+- **PR #9210** (2026-12-10): fix(superagent): list DingTalk in the setup banner (@krsish)
+- **PR #9206** (2026-12-10): docs(bot): credit nanobot as a design inspiration (@yeshion23333)
+- **PR #9204** (2026-12-10): docs(superagent): link README to openviking.ai/superagent, add README_CN section (@krsish)
+- **PR #9203** (2026-12-10): test(accounts): 精简 #9165 批量恢复单测至既有契约测试 (@qin-ptr)
 
 ---
 
@@ -2379,38 +1792,39 @@ Signed-off-by: wangshun <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. memory): consolidate sibling directories during session commits
+## X. langchain): merge parallel updates to openviking_captured_message_ids
 
 **RULE**:
-When implementing operations in `openviking/session/compressor_v3.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `integrations/frameworks/langchain/src/langchain_openviking/middleware.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b30a5da9`: memory): consolidate sibling directories during session commits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a5ccb222`: langchain): merge parallel updates to openviking_captured_message_ids. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `openviking/session/compressor_v3.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `integrations/frameworks/langchain/src/langchain_openviking/middleware.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-memory locks for card writes. Ordinary memories can be batched; cases and execution memories retain
-            if old_file and (not op.directory_migration or not old_file.uri or old_file.uri == uri):
-            if update_result.directory_merge_results:
-                memory_diff["directory_merges"] = update_result.directory_merge_results
-    directory_merges: list[dict[str, Any]] = []
-        directory_merges.extend(
-            item for item in diff.get("directory_merges", []) if isinstance(item, dict)
-        )
-    if directory_merges:
-        merged["directory_merges"] = directory_merges
+def _merge_captured_message_ids(
+    current: dict[str, list[str]] | None, update: dict[str, list[str]] | None
+) -> dict[str, list[str]]:
+    # Delivery IDs only grow, so parallel updates (for example sub-agents that
+    # return their state to the same parent step) merge as a per-scope union.
+    merged = {scope: list(ids) for scope, ids in (current or {}).items()}
+    for scope, ids in (update or {}).items():
+        merged[scope] = sorted({*merged.get(scope, ()), *ids})
+    return merged
+
+
+    openviking_captured_message_ids: Annotated[dict[str, list[str]], _merge_captured_message_ids]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-memory locks. Ordinary memories can be batched; cases and execution memories retain
-            if old_file:
+    openviking_captured_message_ids: dict[str, list[str]]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b30a5da9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a5ccb222` are properly handled with clean fallback behavior.

@@ -17784,3 +17784,7 @@
 | `CYCLE-20261210-DE6T` | `2026-12-10T07:23:34.037Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13305` | Yes (`e9929234...`) |
 | `CYCLE-20261210-Q34K` | `2026-12-10T07:33:26.228Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`f80f3f98...`) |
 | `CYCLE-20261210-Q4OM` | `2026-12-10T07:33:28.246Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13306` | Yes (`1fb2be7d...`) |
+| `CYCLE-20261210-2D4X` | `2026-12-10T07:42:59.073Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`5cf8c079...`) |
+| `CYCLE-20261210-2FR6` | `2026-12-10T07:43:02.466Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13307` | Yes (`3267b9d6...`) |
+| `CYCLE-20261210-2KY1` | `2026-12-10T07:43:09.193Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13308` | Yes (`34310a7e...`) |
+| `CYCLE-20261210-2OYT` | `2026-12-10T07:43:14.405Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13309` | Yes (`210e4e8b...`) |
