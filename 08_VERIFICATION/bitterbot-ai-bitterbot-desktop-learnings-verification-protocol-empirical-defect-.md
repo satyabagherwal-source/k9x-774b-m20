@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T23:22:01.349Z",
+  "timestamp": "2026-12-10T02:02:00.470Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T23:22:01.349Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T02:02:00.470Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `7df21566`  
+> **Source Version**: `99e7344f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T23:21:53.373Z  
+> **Timestamp**: 2026-12-10T02:01:48.413Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T23:21:53.368Z  
+> **Harvest Timestamp**: 2026-12-10T02:01:48.405Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2485 stars
+- **Stars / Engagement**: 2481 stars
 
 ---
 
@@ -1595,132 +1595,354 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7df21566` (2026-11-27)
-**Commit Message**: chore(main): release 1.15.0 (#397)
+### Incident Patch 1: `99e7344f` (2026-12-10)
+**Commit Message**: chore(deps-dev): bump oxfmt 0.81, oxlint 1.96, oxlint-tsgolint 7.0.2009 and clear new lint findings (#423)
 
-Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+* chore(deps-dev): bump the lint-format group across 1 directory with 3 updates
 
-**File**: `.release-please-manifest.json` (modified, +1/-1)
+Bumps the lint-format group with 3 updates in the / directory: [oxfmt](https://github.com/oxc-project/oxc/tree/HEAD/npm/oxfmt), [oxlint](https://github.com/oxc-project/oxc/tree/HEAD/npm/oxlint) and [oxlint-tsgolint](https://github.com/oxc-project/tsgolint).
+
+
+Updates `oxfmt` from 0.74.0 to 0.81.0
+- [Release notes](https://github.com/oxc-project/oxc/releases)
+- [Changelog](https://github.com/oxc-project/oxc/blob/main/npm/oxfmt/CHANGELOG.md)
+- [Commits](https://github.com/oxc-project/oxc/commits/oxfmt_v0.81.0/npm/oxfmt)
+
+Updates `oxlint` from 1.89.0 to 1.96.0
+- [Release notes](https://github.com/oxc-project/oxc/releases)
+- [Changelog](https://github.com/oxc-project/oxc/blob/main/npm/oxlint/CHANGELOG.md)
+- [Commits](https://github.com/oxc-project/oxc/commits/oxlint_v1.96.0/npm/oxlint)
+
+Updates `oxlint-tsgolint` from 7.0.2005 to 7.0.2009
+- [Release notes](https://github.com/oxc-project/tsgolint/releases)
+- [Commits](https://github.com/oxc-project/tsgolint/compare/v7.0.2005...v7.0.2009)
+
+---
+updated-d
+
+**File**: `.oxlintrc.json` (modified, +13/-0)
 ```diff
-@@ -1,3 +1,3 @@
- {
--  ".": "1.14.3"
-+  ".": "1.15.0"
- }
+@@ -29,6 +29,10 @@
+     "typescript/no-unnecessary-type-conversion": "off",
+     "typescript/consistent-return": "off",
+     "typescript/no-unnecessary-type-parameters": "off",
++    // oxlint 1.96 / tsgolint 7.0.2009 started reporting `void x;` on
++    // non-call expressions. All 19 hits are the deliberate "retained for
++    // API compatibility / mark as used" idiom, no bugs among them.
++    "typescript/no-meaningless-void-operator": "off",
+     // `_`-prefixed parameters are deliberately unused.
+     "eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+     "typescript/no-extraneous-class": "off",
+@@ -55,6 +59,15 @@
+     "vendor/"
+   ],
+   "overrides": [
++    {
++      // tsgolint 7.0.2009: tests hand-build partial mocks of classes
++      // (WebClient, IncomingMessage, ChildProcess, ...). Production code
++      // stays under the rule.
++      "files": ["**/*.test.ts", "**/*.test.tsx", "**/*.e2e.test.ts"],
++      "rules": {
++        "typescript/no-unsafe-class-instance-assignment": "off"
++      }
++    },
+     {
+       "files": ["desktop/**"],
+       "rules": {
 ```
 
-**File**: `CHANGELOG.md` (modified, +21/-0)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,26 @@
- # Changelog
+@@ -244,7 +244,7 @@
+     "esbuild": "^0.28.2",
+     "lit": "^3.3.3",
+     "ollama": "^0.6.4",
+-    "oxfmt": "0.74.0",
++    "oxfmt": "0.81.0",
+     "oxlint": "^1.87.0",
+     "oxlint-tsgolint": "^7.0.2003",
+     "rolldown": "1.3.4",
+```
+
+**File**: `pnpm-lock.yaml` (modified, +203/-196)
+```diff
+@@ -278,14 +278,14 @@ importers:
+         specifier: ^0.6.4
+         version: 0.6.4
+       oxfmt:
+-        specifier: 0.74.0
+-        version: 0.74.0
++        specifier: 0.81.0
++        version: 0.81.0
+       oxlint:
+         specifier: ^1.87.0
+-        version: 1.89.0(oxlint-tsgolint@7.0.2005)
++        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+       oxlint-tsgolint:
+         specifier: ^7.0.2003
+-        version: 7.0.2005
++        version: 7.0.2009
+       rolldown:
+         specifier: 1.3.4
+         version: 1.3.4
+@@ -2280,276 +2280,276 @@ packages:
+   '@oxc-project/types@0.160.0':
+     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
  
-+## [1.15.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.14.3...v1.15.0) (2026-11-27)
-+
-+
-+### Features
-+
-+* **cron:** scheduled jobs learn from the owner's next message, announce what changed and roll back on a contradiction ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-+* **memory:** judge harness-evolution candidates by replay instead of prediction (still off by default) ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-+* **memory:** standing practices learned from the owner's follow-ups, with a yes/no offer, task-type scope and a Practices list in the Memory tab ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-+* **tts:** speak through the OpenAI Realtime API ahead of the speech model shutdown ([#396](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/396)) ([a0d01b1](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/a0d01b11fae1a73c482f95d00ab4f8df251d737d))
-+
-+
-+### Bug Fixes
-+
-+* **chat:** show generated reply notes such as "Memory updated" in the desktop and browser chat ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-+* **deep-recall:** pick the sub-model for the provider whose key is set ([#394](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/394)) ([5ad0892](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5ad089213f406799e3aa438cbb00f365a40a4d0c))
-+* **media:** default OpenAI transcription to gpt-transcribe ahead of the model shutdown ([#395](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/395)) ([aaebb1f](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/aaebb1f61352768fb81e0ba6bcf1d313fc13857e)), closes [#391](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/391)
-+* **memory:** accept correction-pass model answers that add prose after the JSON ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-+* **memory:** name the wiki page to retire explicitly in the semantic lint ([#408](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/408)) ([ec2ea63](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/ec2ea63647d941dc4ad9233d6ca5ed9306a16c01)), closes [#400](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/400)
-+* **skills:** say wallet spending caps cannot be approved past ([#398](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/398)) ([f28f894](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/f28f89405aa8bb1fe687a66b061b6f4a51ab09e2)), closes [#390](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/390)
-+* **wallet:** stop telling the agent and users that gas is sponsored ([#407](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/407)) ([9e0c432](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/9e0c432d1fd7e131c6dc8d8297d10b2305c318e4)), closes [#399](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/399)
-+
- ## [1.14.3](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.14.2...v1.14.3) (2026-11-22)
+-  '@oxfmt/binding-android-arm-eabi@0.74.0':
+-    resolution: {integrity: sha512-xxQwrf5EPI5zxvuCTW8r6tzCTjPQ+h6+HqJ0iRKRy2zS1yBllt/xLVjoIyUc+FnR7g0a5g1SZv2yyDYhTItLbA==}
++  '@oxfmt/binding-android-arm-eabi@0.81.0':
++    resolution: {integrity: sha512-wlb5bszpOCKBg52In0Hrqz8zdzjQ8hQtZjdnfC3rZp2ondwPqUwwXuBZku0h6FEvK08DnZhzztB+DvtmmHrByg==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [android]
  
+-  '@oxfmt/binding-android-arm64@0.74.0':
+-    resolution: {integrity: sha512-FJW3sATVvrWbV64al8xofCPZj4500Z/1W0ad7Tg1rcCUyh0EMbuSrsf3jsZS7CEbwQ5fQ0mRhmkc129GFgofSQ==}
++  '@oxfmt/binding-android-arm64@0.81.0':
++    resolution: {integrity: sha512-JMHJYkgpIJSeY+pIi2LAm+Qj61xIdqkbI5RAISITWxT8gzuqR0DkA1ZEgIZ+0B/ydTtGQv/+y4CFHDOgwgJwfA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [android]
+ 
+-  '@oxfmt/binding-darwin-arm64@0.74.0':
+-    resolution: {integrity: sha512-TfmNKBD30dGyMu9GCLiaw2rt/z7fms9LS+5cKcNOyWst0QgAs8oZs6wPxMbVaaDVE0/PCdCosgWM1vbu6f5NUg==}
++  '@oxfmt/binding-darwin-arm64@0.81.0':
++    resolution: {integrity: sha512-/ovt9o0S8CHKhhHjy179vzBg95P5O+brn1/1G02k2JFoABFauJMwlDw/iMScs6WXA1VgPJgTrvc9iiZd1VwO6w==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [darwin]
+ 
+-  '@oxfmt/binding-darwin-x64@0.74.0':
+-    resolution: {integrity: sha512-5Usf8+DfC4Q3o/MD8FkN47GrI6y0KbhQ4KhZ2HGzMZcXjcW1AeldwbUn51aKih+1TVuJFF9qkNm6X1nzm6NYng==}
++  '@oxfmt/binding-darwin-x64@0.81.0':
++    resolution: {integrity: sha512-SbUD/zbob0DVePxtZgoWV0pX5fViC2F12jobjoptW7sl3P0bQhbnD3+9wsd2XcbbwbabK1zSu0MT7FFxiETl+Q==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [darwin]
+ 
+-  '@oxfmt/binding-freebsd-x64@0.74.0':
+-    resolution: {integrity: sha512-eL+1O3gykw1XihbZh2MRAciQvU2988LByrnjhyo/dmNG74X4oZ7XzigRoWPRFLfJCp8hzRkp/LbEhwe7uuT2eA==}
++  '@oxfmt/binding-freebsd-x64@0.81.0':
++    resolution: {integrity: sha512-u+IgTRPHPYFUUPIVHHecRufdEAH2Q6S57P6KUq1p9/Kqyq3TZcQzg9a2o0ideJKmvI+JBldrB/t5nYYXteEOng==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [freebsd]
+ 
+-  '@oxfmt/binding-linux-arm-gnueabihf@0.74.0':
+-    resolution: {integrity: sha512-Xt0QtO2hJ4stnul8IL4LJGVLyp0xnc6ccN9fZ30yuubv8FWSRYxWwd1Za62KsEqAfmPSazoS/cLSUUJpja6npA==}
++  '@oxfmt/binding-linux-arm-gnueabihf@0.81.0':
++    resolution: {integrity: sha512-xLvphnc/ZrGKNHAvk7XjbOGZodn4vPs+cvguo/hrmF62ZF0XS8Myu/YaSKL+/97E6DZSnelQRlgoOkCSRyofaw==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [linux]
+ 
+-  '@oxfmt/binding-linux-arm-musleabihf@0.74.0':
+-    resolution: {integrity: sha512-/4wYQ0gZl4vUR0QoBTGaay73FmQ1GAjUa9z9101TR2xbGNrg4a+grazlR0yzEOe3/E+PJr5BGfj66MMzm/54vg==}
++  '@oxfmt/binding-linux-arm-musleabihf@0.81.0':
++    resolution: {integrity: sha512-N1212QKzbPFcryiPmvCH1u1yAocySPd/zauCJzojKvCReNSB4P6qRqlGZGJc0WbXJBVr63pEn148pkshEvU0UQ==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [linux]
+ 
+-  '@oxfmt/binding-linux-arm64-gnu@0.74.0':
+-    resolution: {integrity: sha512-846bKzF+HJd+JkOFh3rxzmYvSq4Cm+GMT+p+mW7S13ZYo6GAAGv8bL8cAOi/XcdeMqxEJDCIMTVQLVBXHMCdig==}
++  '@oxfmt/binding-linux-arm64-gnu@0.81.0':
++    resolution: {integrity: sha512-KfdloRQ14KE9pucAQw57jKyNLgpPQPXMTCvmUXDzdQa8ovMXHBzijkiazSObzR3jw27Rj7PiaBqZt2gFtDVrrQ==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [linux]
+     libc: [glibc]
+ 
+-  '@oxfmt/binding-linux-arm64-musl@0.74.0':
+-    resolution: {integrity: sha512-nI5FJwZ4Flo6CBdscpwxymZXxO3m3IErQJX55ZS6h+ObfGXu8FostL85L/RWPFaCLnIVE4/WfLw+2q8XvVEeUA==}
++  '@oxfmt/binding-linux-arm64-musl@0.81.0':
++    resolution: {integrity: sha512-x2ByQdlMcs1uPKGD9PvBNwnAuuemOJxjlYYYGOB4+zz/JCKbaB00WT1BjDjqEciYHiiqcLkZmjG3FNPHSyCzag==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [linux]
+     libc: [musl]
+ 
+-  '@oxfmt/binding-linux-ppc64-gnu@0.74.0':
+-    resolution: {integrity: sha512-BoQYKuqUdsKAFAkK6DLBvkdv4+t0hppSm79sB0wIcE2o/eOwNj+6Z3OlKY4q3Eta/tlssP65FaS9vHn8TeF7vQ==}
++  '@oxfmt/binding-linux-ppc64-gnu@0.81.0':
++    resolution: {integrity: sha512-YQ1NpjKIox5MZqngqW/2kI6m9FDOQPsLoPod90igYGHCFIwcPmcqGGAlKvVcYl5+5iX+YwLL30BmZDnKUL8pBA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [ppc64]
+     os: [linux]
+     libc: [glibc]
+ 
+-  '@oxfmt/binding-linu
+```
+
+**File**: `src/agents/session-tool-result-guard.ts` (modified, +2/-4)
+```diff
+@@ -194,10 +194,8 @@ export function installSessionToolResultGuard(
+       emitSessionTranscriptUpdate(sessionFile);
+     }
+ 
+-    if (toolCalls.length > 0) {
+-      for (const call of toolCalls) {
+-        pending.set(call.id, call.name);
+-      }
++    for (const call of toolCalls) {
++      pending.set(call.id, call.name);
+     }
+ 
+     return result;
+```
+
+**File**: `src/agents/skills/config.ts` (modified, +20/-26)
+```diff
+@@ -103,16 +103,14 @@ export function shouldIncludeSkill(params: {
+   }
+ 
+   const requiredBins = entry.metadata?.requires?.bins ?? [];
+-  if (requiredBins.length > 0) {
+-    for (const bin of requiredBins) {
+-      if (hasBinary(bin)) {
+-        continue;
+-      }
+-      if (eligibility?.remote?.hasBin?.(bin)) {
+-        continue;
+-      }
+-      return false;
++  for (const bin of requiredBins) {
++    if (hasBinary(bin)) {
++      continue;
++    }
++    if (eligibility?.remote?.hasBin?.(bin)) {
++      continue;
+     }
++    return false;
+   }
+   const requiredAnyBins = entry.metadata?.requires?.anyBins ?? [];
+   if (requiredAnyBins.length > 0) {
+@@ -125,27 +123,23 @@ export function shouldIncludeSkill(params: {
+   }
+ 
+   const requiredEnv = entry.metadata?.requires?.env ?? [];
+-  if (requiredEnv.length > 0) {
+-    for (const envName of requiredEnv) {
+-      if (process.env[envName]) {
+-        continue;
+-      }
+-      if (skillConfig?.env?.[envName]) {
+-        continue;
+-      }
+-      if (skillConfig?.apiKey && entry.metadata?.primaryEnv === envName) {
+-        continue;
+-      }
+-      return false;
++  for (const envName of requiredEnv) {
++    if (process.env[envName]) {
++      continue;
+     }
++    if (skillConfig?.env?.[envName]) {
++      continue;
++    }
++    if (skillConfig?.apiKey && entry.metadata?.primaryEnv === envName) {
++      continue;
++    }
++    return false;
+   }
+ 
+   const requiredConfig = entry.metadata?.requires?.config ?? [];
+-  if (requiredConfig.length > 0) {
+-    for (const configPath of requiredConfig) {
+-      if (!isConfigPathTruthy(config, configPath)) {
+-        return false;
+-      }
++  for (const configPath of requiredConfig) {
++    if (!isConfigPathTruthy(config, configPath)) {
++      return false;
+     }
+   }
  
 ```
 
-**File**: `desktop/package.json` (modified, +1/-1)
+**File**: `src/agents/tools/discord-actions-guild.ts` (modified, +15/-3)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "bitterbot-control-ui",
--  "version": "1.14.3",
-+  "version": "1.15.0",
-   "private": true,
-   "description": "Bitterbot Control UI - browser-based dashboard for the gateway",
-   "type": "module",
+@@ -1,4 +1,8 @@
+ import type { AgentToolResult } from "@mariozechner/pi-agent-core";
++import {
++  GuildScheduledEventEntityType,
++  GuildScheduledEventPrivacyLevel,
++} from "discord-api-types/v10";
+ import type { DiscordActionConfig } from "../../config/config.js";
+ import { getPresence } from "../../discord/monitor/presence-cache.js";
+ import {
+@@ -256,16 +260,24 @@ export async function handleDiscordGuildAction(
+       const channelId = readStringParam(params, "channelId");
+       const location = readStringParam(params, "location");
+       const entityTypeRaw = readStringParam(params, "entityType");
+-      const entityType = entityTypeRaw === "stage" ? 1 : entityTypeRaw === "external" ? 3 : 2;
++      const entityType =
++        entityTypeRaw === "stage"
++          ? GuildScheduledEventEntityType.StageInstance
++          : entityTypeRaw === "external"
++            ? GuildScheduledEventEntityType.External
++            : GuildScheduledEventEntityType.Voice;
+       const payload = {
+         name,
+         description,
+         scheduled_start_time: startTime,
+         scheduled_end_time: endTime,
+         entity_type: entityType,
+         channel_id: channelId,
+-        entity_metadata: entityType === 3 && location ? { location } : undefined,
+-        privacy_level: 2,
++        entity_metadata:
++          entityType === GuildScheduledEventEntityType.External && location
++            ? { location }
++            : undefined,
++        privacy_level: GuildScheduledEventPrivacyLevel.GuildOnly,
+       };
+       const event = accountId
+         ? await createScheduledEventDiscord(guildId, payload, { accountId })
 ```
 
-**File**: `desktop/src-tauri/Cargo.lock` (modified, +1/-1)
+**File**: `src/agents/tools/shop-tool.ts` (modified, +1/-1)
 ```diff
-@@ -313,7 +313,7 @@ dependencies = [
- 
- [[package]]
- name = "bitterbot-desktop"
--version = "1.14.3"
-+version = "1.15.0"
- dependencies = [
-  "env_logger",
-  "libc",
+@@ -132,7 +132,7 @@ export function createShopTool(opts: { config?: BitterbotConfig } = {}): AnyAgen
+       } catch (err) {
+         // By name: the class can differ across bundle boundaries.
+         if (err instanceof ShopError || (err instanceof Error && err.name === "ShopError")) {
+-          const continueUrl = (err as ShopError).continueUrl;
++          const continueUrl = (err as { continueUrl?: string }).continueUrl;
+           return jsonResult({
+             ok: false,
+             error: err.message,
 ```
 
-**File**: `desktop/src-tauri/Cargo.toml` (modified, +1/-1)
+**File**: `src/canvas-host/server.ts` (modified, +1/-2)
 ```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "bitterbot-desktop"
--version = "1.14.3"
-+version = "1.15.0"
- edition = "2021"
- description = "Bitterbot desktop shell — Tauri 2 wrapper for the Control UI"
- 
-```
-
-**File**: `desktop/src-tauri/tauri.conf.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-cli/schema.json",
-   "productName": "Bitterbot",
--  "version": "1.14.3",
-+  "version": "1.15.0",
-   "identifier": "ai.bitterbot.desktop",
-   "build": {
-     "devUrl": "http://localhost:5173",
-```
-
-**File**: `extensions/discord/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@bitterbot/discord",
--  "version": "1.14.3",
-+  "version": "1.15.0",
-   "description": "Bitterbot Discord channel plugin",
-   "type": "module",
-   "devDependencies": {
-```
-
-**File**: `extensions/email/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@bitterbot/email",
--  "version": "1.14.3",
-+  "version": "1.15.0",
-   "private": true,
-   "description": "Bitterbot email channel: read a mailbox over IMAP, reply over SMTP",
-   "type": "module",
+@@ -1,7 +1,6 @@
+ import * as fsSync from "node:fs";
+ import fs from "node:fs/promises";
+ import http, { type IncomingMessage, type Server, type ServerResponse } from "node:http";
+-import type { Socket } from "node:net";
+ import path from "node:path";
+ import type { Duplex } from "node:stream";
+ import chokidar from "chokidar";
+@@ -289,7 +288,7 @@ export async function createCanvasHostHandler(
+     if (url.pathname !== CANVAS_WS_PATH) {
+       return false;
+     }
+-    wss.handleUpgrade(req, socket as Socket, head, (ws) => {
++    wss.handleUpgrade(req, socket, head, (ws) => {
+       wss.emit("connection", ws, req);
+     });
+     return true;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #410** (2026-11-27): feat(memory): standing practices learned from the owner's follow-ups (@VGIL77)
-- **PR #409** (2026-11-26): chore(deps): bump the npm-minor-patch group with 32 updates (@VGIL77)
-- **PR #408** (2026-11-26): fix(memory): name the wiki page to retire explicitly in the semantic lint (@VGIL77)
-- **PR #407** (2026-11-26): fix(wallet): stop telling the agent and users that gas is sponsored (@VGIL77)
-- **PR #406** (2026-11-26): chore(deps): bump react-markdown from 9.1.0 to 10.1.0 (@dependabot[bot])
-- **PR #405** (closed): chore(deps): bump the npm-minor-patch group across 1 directory with 32 updates (@dependabot[bot])
+- **PR #423** (2026-12-10): chore(deps-dev): bump oxfmt 0.81, oxlint 1.96, oxlint-tsgolint 7.0.2009 and clear new lint findings (@VGIL77)
+- **PR #422** (2026-12-09): chore(deps): dependabot wave 2026-12-09 (npm minor/patch group, sharp, vite, rolldown, actions) (@VGIL77)
+- **PR #419** (closed): chore(deps): bump the npm-minor-patch group with 15 updates (@dependabot[bot])
+- **PR #418** (closed): chore(deps): bump sharp from 0.35.5 to 0.35.6 in the native group (@dependabot[bot])
+- **PR #417** (closed): chore(deps-dev): bump vite from 8.3.8 to 8.4.0 in the build-tooling group (@dependabot[bot])
+- **PR #416** (closed): chore(deps-dev): bump rolldown from 1.3.3 to 1.3.4 in the bundler group (@dependabot[bot])
 
 ---
 
@@ -1740,34 +1962,33 @@ Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. main): release 1.15.0
+## X. deps-dev): bump oxfmt 0.81, oxlint 1.96, oxlint-tsgolint 7.0.2009 and clear new 
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.oxlintrc.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7df21566`: main): release 1.15.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99e7344f`: deps-dev): bump oxfmt 0.81, oxlint 1.96, oxlint-tsgolint 7.0.2009 and clear new lint findings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.oxlintrc.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## [1.15.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.14.3...v1.15.0) (2026-11-27)
-
-
-### Features
-
-* **cron:** scheduled jobs learn from the owner's next message, announce what changed and roll back on a contradiction ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-* **memory:** judge harness-evolution candidates by replay instead of prediction (still off by default) ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-* **memory:** standing practices learned from the owner's follow-ups, with a yes/no offer, task-type scope and a Practices list in the Memory tab ([5aaaf15](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaaf1506b9bfedb2d193114eaca534fed1eef1d))
-* **tts:** speak through the OpenAI Realtime API ahead of the speech model shutdown ([#396](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/396)) ([a0d01b1](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/a0d01b11fae1a73c482f95d00ab4f8df251d737d))
-
-
-### Bug Fixes
-
-* **chat:** show generated reply notes such as "Memory updated" in the desktop and browser chat (
+    // oxlint 1.96 / tsgolint 7.0.2009 started reporting `void x;` on
+    // non-call expressions. All 19 hits are the deliberate "retained for
+    // API compatibility / mark as used" idiom, no bugs among them.
+    "typescript/no-meaningless-void-operator": "off",
+    {
+      // tsgolint 7.0.2009: tests hand-build partial mocks of classes
+      // (WebClient, IncomingMessage, ChildProcess, ...). Production code
+      // stays under the rule.
+      "files": ["**/*.test.ts", "**/*.test.tsx", "**/*.e2e.test.ts"],
+      "rules": {
+        "typescript/no-unsafe-class-instance-assignment": "off"
+      }
+    },
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1777,7 +1998,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7df21566` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99e7344f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

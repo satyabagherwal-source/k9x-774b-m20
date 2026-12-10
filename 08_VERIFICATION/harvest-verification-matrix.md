@@ -17689,3 +17689,6 @@
 | `CYCLE-20261210-ZVI3` | `2026-12-10T01:37:07.899Z` | `apple/LensVLM-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md` | Yes (`9ad660b8...`) |
 | `CYCLE-20261210-F16D` | `2026-12-10T01:48:55.093Z` | `fastino/GLiNER2.5-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md` | Yes (`cb2203ec...`) |
 | `CYCLE-20261210-FC6H` | `2026-12-10T01:49:09.353Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9302` | Yes (`879e3051...`) |
+| `CYCLE-20261210-VAFS` | `2026-12-10T02:01:33.592Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`a7643d5a...`) |
+| `CYCLE-20261210-VL2J` | `2026-12-10T02:01:47.371Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13252` | Yes (`64eebf7c...`) |
+| `CYCLE-20261210-VNDD` | `2026-12-10T02:01:50.353Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13253` | Yes (`bfe50b16...`) |

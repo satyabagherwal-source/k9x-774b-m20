@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T01:49:16.322Z",
+  "last_updated": "2026-12-10T02:02:00.670Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129580,6 +129580,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-ACF56D-buddy-list-fix-duplicate-and-missing-row.md",
       "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-VSEN",
+      "directive_title": "Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project",
+      "source_repo": "apple-foundationdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VSEN-point-readme-build-badge-at-foundationdb-nightly-cluster-tests-codebuild-project.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-VNOS",
+      "directive_title": "bump oxfmt 0.81, oxlint 1.96, oxlint-tsgolint 7.0.2009 and clear new",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "99e7344f",
+      "staged_file": "11_INBOX/candidate-directives/CD-VNOS-bump-oxfmt-0-81-oxlint-1-96-oxlint-tsgolint-7-0-2009-and-clear-new.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-3A69E4",
+      "directive_title": "Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apple-foundationdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3A69E4-point-readme-build-badge-at-foundationdb.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-VVBU",
+      "directive_title": "deps-dev): bump oxfmt 0.81, oxlint 1.96, oxlint-tsgolint 7.0.2009 and clear new",
+      "source_repo": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VVBU-deps-dev-bump-oxfmt-0-81-oxlint-1-96-oxlint-tsgolint-7-0-2009-and-clear-new.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
     }
   ]
 }

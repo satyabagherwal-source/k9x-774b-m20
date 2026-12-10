@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T01:49:09.369Z",
+  "last_updated": "2026-12-10T02:01:50.372Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "5d1a9c2c378d006bc7ae485c2abc1dad06e3c3ad05937f1d93762cbb6edc6d09",
-      "verified_at": "2026-12-09T21:36:00.339Z",
+      "content_hash": "bfe50b1620169b40cfd3426885eb41a5fffa9d8c6bfeac7a685bfc2ee40c76ac",
+      "verified_at": "2026-12-10T02:01:50.371Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T21:36:00.339Z"
+      "last_updated": "2026-12-10T02:01:50.371Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "c074508ba2d88f6ea9735479bce487211d39fe9c7f62ff2c4efaa22946853e1c",
-      "verified_at": "2026-12-09T01:29:38.109Z",
+      "content_hash": "64eebf7c2187303e79cdc96649186490ec7800537f266bb488af57bc3d393e00",
+      "verified_at": "2026-12-10T02:01:47.389Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:29:38.109Z"
+      "last_updated": "2026-12-10T02:01:47.389Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",
@@ -15636,14 +15636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-altworld-hemmingway-1",
-      "content_hash": "36b40688f4d0021817e59c791933e742a4f5da21856451a6b7bd723f18c9b7db",
-      "verified_at": "2026-12-05T09:51:20.201Z",
+      "content_hash": "a7643d5a0395796f4597a74bcfb0d434dbc14ce9aa9ad00d2192a1448f1c67d2",
+      "verified_at": "2026-12-10T02:01:33.610Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T09:51:20.201Z"
+      "last_updated": "2026-12-10T02:01:33.610Z"
     },
     "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16": {
       "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",

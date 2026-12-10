@@ -17722,3 +17722,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-12-10T01:37:07.904Z |
 | `learn-huggingface-fastino-gliner2-5-decide` | `https://huggingface.co/fastino/GLiNER2.5-Decide` | `hf-fastino` | Multi-dimensional audit evidence | 2026-12-10T01:48:55.099Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `41179656` | Multi-dimensional audit evidence | 2026-12-10T01:49:09.359Z |
+| `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-12-10T02:01:33.599Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `4df63341` | Multi-dimensional audit evidence | 2026-12-10T02:01:47.378Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `99e7344f` | Multi-dimensional audit evidence | 2026-12-10T02:01:50.360Z |
