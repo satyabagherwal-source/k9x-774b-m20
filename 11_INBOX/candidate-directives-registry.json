@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T13:06:41.326Z",
+  "last_updated": "2026-12-10T13:17:27.051Z",
   "directives": [
     {
       "id": "CD-001",
@@ -131884,6 +131884,46 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1F78CD-ai-show-the-server-output-when-opencode-.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-0G1J",
+      "directive_title": "docs(changelog): document Windows self-update deadlock fix from #240",
+      "source_repo": "mesamirh-moviebox-tui-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0G1J-docs-changelog-document-windows-self-update-deadlock-fix-from-240.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-0HON",
+      "directive_title": "Mirror from private",
+      "source_repo": "darrylmorley-whatcable-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0HON-mirror-from-private.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-B850F2",
+      "directive_title": "docs(changelog): document Windows self-update deadlock fix from #240",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mesamirh-moviebox-tui",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B850F2-docs-changelog-document-windows-self-upd.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-C732FD",
+      "directive_title": "Mirror from private",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "darrylmorley-whatcable",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C732FD-mirror-from-private.md",
       "staged_date": "2026-12-10"
     }
   ]

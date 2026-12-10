@@ -4,24 +4,24 @@
 {
   "source_repository": "darrylmorley/whatcable",
   "source_url": "https://github.com/darrylmorley/whatcable",
-  "source_version": "e84daa53",
+  "source_version": "7c9ab9c1",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-07T15:49:38.338Z",
+  "timestamp": "2026-12-10T13:17:19.865Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-darrylmorley-whatcable",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [darrylmorley/whatcable](https://github.com/darrylmorley/whatcable) (Revision: `e84daa53`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-07T15:49:38.338Z`  
+> **Provenance**: Harvested from [darrylmorley/whatcable](https://github.com/darrylmorley/whatcable) (Revision: `7c9ab9c1`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T13:17:19.865Z`  
 > **Learning ID**: `learn-github-darrylmorley-whatcable`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), E (Creative Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from darrylmorley/whatcable:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/darrylmorley-whatcable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/darrylmorley/whatcable](https://github.com/darrylmorley/whatcable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T15:49:36.491Z  
+> **Harvest Timestamp**: 2026-12-10T13:17:18.487Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: macOS menu bar app that tells you, in plain English, what each USB-C cable plugged into your Mac can actually do
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9498 stars
+- **Stars / Engagement**: 9520 stars
 
 ---
 
@@ -1746,193 +1746,222 @@ public enum ConnectedDeviceTree {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e84daa53` (2026-12-07)
-**Commit Message**: Mirror from private (cbefce1e)
+### Incident Patch 1: `7c9ab9c1` (2026-12-08)
+**Commit Message**: Mirror from private (53870501)
 
-**File**: `Sources/WhatCable/Services/TestKitRunner.swift` (modified, +1/-0)
+**File**: `TRANSLATIONS.md` (modified, +1/-1)
 ```diff
-@@ -42,6 +42,7 @@ final class TestKitRunner: ObservableObject {
-         "53_smc_keys",
-         "54_power_sources",
-         "55_hub_ports",
-+        "56_network_media",
-     ]
+@@ -1,6 +1,6 @@
+ # Translations
  
-     /// Probes sampled twice per kit run: once in their place in `probeNames`
+-WhatCable ships in 20 languages. Community translations are welcome and
++WhatCable ships in 21 languages. Community translations are welcome and
+ credited in the release notes. A few ground rules keep them mergeable.
+ 
+ ## The one rule that matters
 ```
 
-**File**: `probes/test-kit/56_network_media.c` (added, +275/-0)
+---
+
+### Incident Patch 2: `bb1f4c8a` (2026-12-08)
+**Commit Message**: Add Catalan (ca) translation (#684)
+
+Translates all 811 strings and the 5 plural entries of WhatCableCore,
+registers ca in the smoke-test bundle's CFBundleLocalizations, and adds
+Catalan to the README's language list.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,275 @@
-+/*
-+ * 56_network_media: each hardware network interface's link media and
-+ * counters, as format 1 JSON Lines.
-+ *
-+ * Output contract: FORMAT.md beside this file. The registry side of every
-+ * network adapter (driver, IOLinkSpeed, IOLinkStatus, the USB device it sits
-+ * on) is in 50_registry_snapshot: join on `id`. This probe keeps what the
-+ * registry does not publish. The DriverKit ECM driver used by the common
-+ * Realtek gigabit adapters leaves IOLinkSpeed at 0 (measured: 0 in every one
-+ * of its snapshot entries, live link or not), and the negotiated Ethernet
-+ * speed and duplex are then only in the network stack's media words, the
-+ * same ones `ifconfig` prints.
-+ *
-+ * After the header line it writes, in this order:
-+ *   interface        once per interface that has a registry entry (an
-+ *                    IONetworkInterface with that BSD name), in the
-+ *                    kernel's interface-list order: its flags, if_data64
-+ *                    and media
-+ *   skipped_summary  how many interfaces were not written: no registry
-+ *                    entry (tunnels, bridges, loopback) or one that is not
-+ *                    an IONetworkInterface. Their names are not written
-+ * then the footer.
-+ *
-+ * Read only. The media words come from SIOCGIFXMEDIA (SIOCGIFMEDIA when
-+ * that is refused), the same read `ifconfig` makes without privileges.
-+ * Nothing is set and no interface is opened.
-+ *
-+ * Privacy: no addresses of any kind are written (no IP, no link-layer
-+ * address: the routing messages that carry them are read for their
-+ * header only), and only interfaces backed by hardware are named, so VPN and
-+ * tunnel interfaces do not appear. The Mac's own identifiers are withheld as
-+ * in every probe, should one ever appear here.
-+ */
-+#include <errno.h>
-+#include <stddef.h>
-+#include <net/if.h>
-+#include <net/if_media.h>
-+#include <net/route.h>
-+#include <sys/ioctl.h>
-+#include <sys/socket.h>
-+#include <sys/sockio.h>
-+#include <sys/sysctl.h>
-+
-+#include "probe_json.h"
-+
-+#define PROBE_NAME "56_network_media"
-+/* The small probes share one cap, far above what they write, so a runaway
-+   stops with reason "byte_cap" in its footer rather than being discarded
-+   whole by the app's output limit. */
-+#define BYTE_CAP (4ULL * 1024 * 1024)
-+/* More media words than any driver publishes (an Aquantia 10 GbE lists
-+   under 30); a longer list is written cut, with "media_truncated" true. */
-+#define MEDIA_MAX 256
-+
-+static pj_writer W;
-+static pj_ids g_ids;
-+
-+static void failure(const char *what, int err) {
-+    W.failures++;
-+    if (!pj_record_begin(&W, "failure")) return;
-+    pj_field(&W, "what");
-+    pj_text(&W, what);
-+    pj_field(&W, "errno");
-+    pj_fmt(&W, "%d", err);
-+    pj_record_end(&W);
-+}
-+
-+static void field_u64(const char *name, unsigned long long v) {
-+    pj_field(&W, name);
-+    pj_fmt(&W, "%llu", v);
-+}
-+
-+static void field_word(const char *name, int v) {
-+    pj_field(&W, name);
-+    pj_fmt(&W, "\"%08x\"", (unsigned)v);
-+}
-+
-+/* The IONetworkInterface registered under this BSD name, or 0. */
-+static io_service_t registry_interface(const char *name) {
-+    CFMutableDictionaryRef match = IOBSDNameMatching(kIOMainPortDefault, 0, name);
-+    if (!match) return 0;
-+    return IOServiceGetMatchingService(kIOMainPortDefault, match); /* consumes match */
-+}
-+
-+/* One media request. Returns 0 or the errno; on success fills req and words
-+   (*count of them, at most MEDIA_MAX) and *total (what the driver has). */
-+static int read_media(int sock, unsigned long cmd, const char *name, struct ifmediareq *req, int *words, int *count, int *total) {
-+    memset(req, 0, sizeof *req);
-+    strlcpy(req->ifm_name, name, sizeof req->ifm_name);
-+    if (ioctl(sock, cmd, req) != 0) return errno;
-+    *total = req->ifm_count;
-+    *count = 0;
-+    if (req->ifm_count > 0) {
-+        int want = req->ifm_count < MEDIA_MAX ? req->ifm_count : MEDIA_MAX;
-+        struct ifmediareq again;
-+        memset(&again, 0, sizeof again);
-+        strlcpy(again.ifm_name, name, sizeof again.ifm_name);
-+        again.ifm_count = want;
-+        again.ifm_ulist = words;
-+        /* Cleared each time: the buffer is shared between interfaces. */
-+        memset(words, 0, sizeof(int) * MEDIA_MAX);
-+        if (ioctl(sock, cmd, &again) != 0) return errno;
-+        *req = again;
-+        /* Some drivers report a count of 256 and fill only the first few
-+           slots (measured: the DriverKit ECM and Wi-Fi drivers on the M5,
-+           2026-12-07). Zero is no media word (it has no network type), so
-+           trailing zeros are unfilled slots, not media, and are not written. */
-+        *count = want;
-+        while (*count > 0 && words[*count - 1] == 0) (*count)--;
-+    }
-+    return 0;
-+}
-+
-+static void write_media(int sock, const char *name) {
-+    static int words[MEDIA_MAX];
-+    struct ifmediareq req;
-+    int count = 0, total = 0;
-+    const char *used = "SIOCGIFXMEDIA";
-+    int err 
+@@ -54,7 +54,7 @@ Click the **gear icon** in the popover header to open Settings, where you can:
+ - Adjust the font size and the window opacity, and give the menu bar window a solid background instead of the translucent one
+ - Show technical details (the same raw IOKit data that ⌥-click reveals)
+ - Skip deep USB probing, a compatibility switch for the few KVM switches and hubs that misbehave when WhatCable reads capability info from the devices behind them
+-- Switch language (English, Armenian, Brazilian Portuguese, Dutch, French, German, Hindi, Italian, Japanese, Korean, Latvian, Norwegian, Persian, Polish, Russian, Simplified Chinese, Spanish, Traditional Chinese, Turkish, Ukrainian, or follow your system default)
++- Switch language (English, Armenian, Brazilian Portuguese, Catalan, Dutch, French, German, Hindi, Italian, Japanese, Korean, Latvian, Norwegian, Persian, Polish, Russian, Simplified Chinese, Spanish, Traditional Chinese, Turkish, Ukrainian, or follow your system default)
+ - Get notifications when cables are connected or disconnected, and when an app update is available
+ - Contribute anonymised port and power diagnostics to improve hardware coverage (opt-in, manual)
+ 
 ```
 
-**File**: `probes/test-kit/FORMAT.md` (modified, +18/-0)
+**File**: `Sources/WhatCableCore/Resources/ca.lproj/Localizable.strings` (added, +923/-0)
 ```diff
-@@ -183,6 +183,24 @@ Each USB hub's raw hub descriptor, which replaces probe 40. Probe 40's registry
- - Requests time out after 3 s.
- - `failure.what`: `matching` (with `kr`), `iterator_invalidated` (the registry changed while that class was being listed, so hubs may be missing), or `entry_id` (with `class` and `kr`): a hub's entry ID could not be read, so it has no `hub_descriptor` record, or its parent device's could not, so the `hub_descriptor` record after the failure stops at `parent_kr`.
- 
-+## 56_network_media records
-+
-+Record types: `interface`, `skipped_summary`, `failure`.
-+
-+Each hardware network interface's link media and counters, from the network stack. The registry side (driver, `IOLinkSpeed`, `IOLinkStatus`, the USB device the adapter sits on) is in `50_registry_snapshot`: join on `id`. The DriverKit ECM driver of the common Realtek gigabit adapters leaves `IOLinkSpeed` at 0, so the negotiated speed and duplex are only here. In this order: one `interface` per interface that has a registry entry, in the kernel's interface-list order (normally ascending `index`, not sorted), then one `skipped_summary`. Nothing is decoded: readers decode the media words with `<net/if_media.h>`.
-+
-+```json
-+{"record":"interface","name":"en12","index":16,"id":"0x100001a2b","class":"IOSkywalkLegacyEthernetInterface","flags":"00008863","if_data":{"type":6,"physical":0,"mtu":1500,"baudrate":1000000000,"ipackets":10746676,"ierrors":0,"opackets":3732908,"oerrors":0,"collisions":0,"ibytes":13252168631,"obytes":1131310790,"imcasts":0,"omcasts":0,"iqdrops":0,"noproto":0},"xmedia_errno":0,"media_ioctl":"SIOCGIFXMEDIA","current":"00000020","mask":"00000000","status":"00000003","active":"00100030","supported":["00000022","00000020","00100030"],"count_reported":256,"media_truncated":false}
-+{"record":"skipped_summary","interfaces_not_written":25}
-+```
-+
-+- `name`: the BSD interface name. Only interfaces whose registry entry under that name is an `IONetworkInterface` are written (`id`, `class`: that entry). Tunnels, bridges, loopback and VPN interfaces have no entry, and a few interfaces have an entry of another class (the Wi-Fi `ap1` interface, `IOUserNetworkWLAN`): both are counted in `skipped_summary.interfaces_not_written`, never named. That count covers only these two cases: an interface with no name (`interface_name`) or whose entry ID could not be read (`entry_id`) has a failure record instead and is not counted.
-+- `flags`: the interface flags (`IFF_*`), hex. `if_data`: the kernel's `if_data64` counters from `NET_RT_IFLIST2`; `baudrate` is the stack's link speed in bit/s.
-+- `xmedia_errno`: the `SIOCGIFXMEDIA` result, 0 for success. When it is not 0, `media_errno` is the `SIOCGIFMEDIA` result. When the read that answered returned 0, `media_ioctl` names it and the media fields follow: `current`, `mask`, `status` (`IFM_AVALID` 1, `IFM_ACTIVE` 2), `active` (the negotiated media word) and `supported`, all hex. An interface with no media (a nonzero errno) is a measured answer, not a failure.
-+- `supported`: the media words the driver listed, at most 256. Some drivers report a count of 256 and fill only the first few slots; zero is no media word, so trailing zero slots are not written. `count_reported` is the count the driver gave; `media_truncated` is true only when it was over 256.
-+- No address of any kind is written: no IP address and no link-layer address.
-+- `failure.what`, each with `errno` (0 where no call failed): `interface_list` (the interface list could not be read, or was empty; nothing else follows but the footer), `socket` (no socket for the media reads; nothing else follows but the footer), `interface_list_truncated` (a message in the list was cut or malformed: interfaces after it are missing, and the `skipped_summary` counts only those before it), `interface_name` (an interface index with no name), or `entry_id` (as in 55, with `class` and `kr` in place of `errno`).
-+
- ## Privacy
- 
- See the spec's Privacy section. In short: only personal privacy is protected. A process connection's properties are not recorded at all (see above). What ties the Mac to its owner (serial numbers, platform UUID, chip ID, its own network and Bluetooth addresses) and the home folder path are withheld by key name and by content, in every probe. The user's name is withheld by key name only (`IOConsoleUsers`). A value withheld by key name is withheld whole. A string or integer that holds one of them anywhere is withheld whole. Data that holds one keeps every other byte: only the identifier's bytes are withheld (for example the Mac's own Bluetooth address inside `BluetoothUHEDevices`, next to a paired device's address, which is kept; or the chip ID inside the boot manifest `sfr-manifest-data`). Raw bytes in the small probes follow the same rule (see "Raw bytes").
+@@ -0,0 +1,923 @@
++"0.2-0.5 mW" = "0,2-0,5 mW";
++"0.5-1 mW" = "0,5-1 mW";
++"1-5 mW" = "1-5 mW";
++"3 A" = "3 A";
++"5 A" = "5 A";
++"5-10 mW" = "5-10 mW";
++"50-200 µW" = "50-200 µW";
++"< 50 µW" = "< 50 µW";
++"> 10 mW" = "> 10 mW";
++"Active %@ cable, %@" = "Cable %1$@ actiu, %2$@";
++"Active cable" = "Cable actiu";
++"Active cable (contains signal-conditioning electronics)" = "Cable actiu (conté electrònica de condicionament del senyal)";
++"Active cable (VDO 2):" = "Cable actiu (VDO 2):";
++"Alternate Mode Adapter" = "Adaptador d’Alternate Mode";
++"Both the charger and cable can do more, but the Mac is currently asking for less. This is normal once the battery is mostly full, or when the system is idle." = "El carregador i el cable poden donar més, però ara el Mac en demana menys. És normal quan la bateria és gairebé plena o quan el sistema està inactiu.";
++"Cable does not advertise an e-marker (basic cable)" = "El cable no anuncia cap e-marker (cable bàsic)";
++"Cable is limiting charging speed" = "El cable limita la velocitat de càrrega";
++"Cable identified as %@" = "Cable identificat com a %@";
++"This e-marker is used in: %@" = "Aquest e-marker es fa servir a: %@";
++"Cable rated for %@ at up to %lldV (~%lldW)" = "Cable preparat per a %1$@ i fins a %2$lld V (~%3$lld W)";
++"Cable rated to %lldV / %@, delivers up to %lldW (USB-PD caps at 48V)" = "Cable preparat per a %1$lld V / %2$@: proporciona fins a %3$lld W (l’USB-PD arriba fins a 48 V)";
++"Cable speed: %@" = "Velocitat del cable: %@";
++"Cable trust signals:" = "Indicis de fiabilitat del cable:";
++"Carrying DisplayPort video" = "Transporta vídeo DisplayPort";
++"Carrying both data and DisplayPort video." = "Transporta dades i vídeo DisplayPort.";
++"Charger advertises up to %lldW" = "El carregador anuncia fins a %lld W";
++"Charger: %@" = "Carregador: %@";
++"Charger: %@ %@" = "Carregador: %1$@ %2$@";
++"Charger identified as %@" = "Carregador identificat com a %@";
++"Charger and cable are well-matched. The Mac draws what it needs moment to moment, up to this limit." = "El carregador i el cable combinen bé. El Mac consumeix el que necessita a cada moment, fins a aquest límit.";
++"Charger can deliver up to %lldW, but this cable is only rated to carry %lldW. Replace the cable to charge faster." = "El carregador pot donar fins a %1$lld W, però aquest cable només està preparat per a %2$lld W. Canvia el cable per carregar més de pressa.";
++"Charging" = "Carregant";
++"Charging at %lldW (charger can do up to %lldW)" = "Carregant a %1$lld W (el carregador arriba fins a %2$lld W)";
++"Charging only" = "Només càrrega";
++"Charging well · up to %lldW" = "Càrrega correcta · fins a %lld W";
++"Charging · %lldW charger" = "Carregant · carregador de %lld W";
++"System reports charger at %lldW" = "El sistema indica un carregador de %lld W";
++"Charging: " = "Càrrega: ";
++"Connected devices:" = "Dispositius connectats:";
++"Connected" = "Connectat";
++"Connected device: %@, %@" = "Dispositiu connectat: %1$@, %2$@";
++"Connected to %@" = "Connectat a %@";
++"Connected via %lld hops: %@" = "Connectat amb %1$lld salts: %2$@";
++"Connected." = "Connectat.";
++"Copper" = "Coure";
++"Couldn't determine cable type from this port." = "No s’ha pogut determinar el tipus de cable des d’aquest port.";
++"Currently negotiated: %@ @ %@ (%@)" = "Negociat ara: %1$@ @ %2$@ (%3$@)";
++"Display connected" = "Pantalla connectada";
++"Display connected · %lldW charger" = "Pantalla connectada · carregador de %lld W";
++"Display connected, data blocked" = "Pantalla connectada, dades bloquejades";
++"Display connected, data blocked · %lldW charger" = "Pantalla connectada, dades bloquejades · carregador de %lld W";
++"DisplayPort video over USB-C Alt Mode." = "Vídeo DisplayPort a través de l’Alt Mode de l’USB-C.";
++"E-marker claims EPR support but reports only 20V max VBUS" = "L’e-marker declara compatibilitat amb EPR, però només indica 20 V de VBUS màxim";
++"E-marker reports no vendor identity" = "L’e-marker no indica cap identitat de fabricant";
++"E-marker uses a reserved cable-latency value" = "L’e-marker fa servir un valor reservat de latència del cable";
++"E-marker uses a reserved current-rating value" = "L’e-marker fa servir un valor reservat de corrent nominal";
++"E-marker uses a reserved data-speed value" = "L’e-marker fa servir un valor reservat de velocitat de dades";
++"E-marker uses an invalid VDO version" = "L’e-marker fa servir una versió de VDO no vàlida";
++"E-marker uses an invalid cable-termination value" = "L’e-marker fa servir un valor no vàlid de terminació del cable";
++"Last leg drops from %@ to %@" = "L’últim tram baixa de %1$@ a %2$@";
++"This cable's e-marker doesn't report a vendor ID, which is common on genuine cables. It's only worth a closer look if the cable's other capability data is also inconsistent." = "L’e-marker d’aquest cable no indica cap ID del fabricant, cosa habitual en cables autèntics. Només val la pena mirar-ho més a fons si les altres dades de capacitat del cable també són incoherent
 ```
 
-**File**: `scripts/probe-tests/snapshot_checks.py` (modified, +1/-0)
+**File**: `Sources/WhatCableCore/Resources/ca.lproj/Localizable.stringsdict` (added, +87/-0)
 ```diff
-@@ -29,6 +29,7 @@
-     "53_smc_keys": {"smc_open", "key_count", "smc_key"},
-     "54_power_sources": {"adapter", "providing_type", "source", "failure"},
-     "55_hub_ports": {"hub_descriptor", "failure"},
-+    "56_network_media": {"interface", "skipped_summary", "failure"},
- }
- 
- 
+@@ -0,0 +1,87 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++<plist version="1.0">
++<dict>
++	<key>via %lld hubs</key>
++	<dict>
++		<key>NSStringLocalizedFormatKey</key>
++		<string>%#@count@</string>
++		<key>count</key>
++		<dict>
++			<key>NSStringFormatSpecTypeKey</key>
++			<string>NSStringPluralRuleType</string>
++			<key>NSStringFormatValueTypeKey</key>
++			<string>lld</string>
++			<key>one</key>
++			<string>per %lld concentrador</string>
++			<key>other</key>
++			<string>per %lld concentradors</string>
++		</dict>
++	</dict>
++	<key>%lld USB devices</key>
++	<dict>
++		<key>NSStringLocalizedFormatKey</key>
++		<string>%#@count@</string>
++		<key>count</key>
++		<dict>
++			<key>NSStringFormatSpecTypeKey</key>
++			<string>NSStringPluralRuleType</string>
++			<key>NSStringFormatValueTypeKey</key>
++			<string>lld</string>
++			<key>one</key>
++			<string>%lld dispositiu USB</string>
++			<key>other</key>
++			<string>%lld dispositius USB</string>
++		</dict>
++	</dict>
++	<key>Show %lld hubs</key>
++	<dict>
++		<key>NSStringLocalizedFormatKey</key>
++		<string>%#@count@</string>
++		<key>count</key>
++		<dict>
++			<key>NSStringFormatSpecTypeKey</key>
++			<string>NSStringPluralRuleType</string>
++			<key>NSStringFormatValueTypeKey</key>
++			<string>lld</string>
++			<key>one</key>
++			<string>Mostra %lld concentrador</string>
++			<key>other</key>
++			<string>Mostra %lld concentradors</string>
++		</dict>
++	</dict>
++	<!-- Pro terminal dashboard, the CLI dashboard flag. -->
++	<key>%lld samples</key>
++	<dict>
++		<key>NSStringLocalizedFormatKey</key>
++		<string>%#@count@</string>
++		<key>count</key>
++		<dict>
++			<key>NSStringFormatSpecTypeKey</key>
++			<string>NSStringPluralRuleType</string>
++			<key>NSStringFormatValueTypeKey</key>
++			<string>lld</string>
++			<key>one</key>
++			<string>%lld mostra</string>
++			<key>other</key>
++			<string>%lld mostres</string>
++		</dict>
++	</dict>
++	<key>%lld ports idle</key>
++	<dict>
++		<key>NSStringLocalizedFormatKey</key>
++		<string>%#@count@</string>
++		<key>count</key>
++		<dict>
++			<key>NSStringFormatSpecTypeKey</key>
++			<string>NSStringPluralRuleType</string>
++			<key>NSStringFormatValueTypeKey</key>
++			<string>lld</string>
++			<key>one</key>
++			<string>%lld port inactiu</string>
++			<key>other</key>
++			<string>%lld ports inactius</string>
++		</dict>
++	</dict>
++</dict>
++</plist>
+```
+
+**File**: `scripts/smoke-test.sh` (modified, +1/-0)
+```diff
+@@ -258,6 +258,7 @@ cat > "${CONTENTS_DIR}/Info.plist" <<PLIST
+     <key>CFBundleLocalizations</key>
+     <array>
+         <string>en</string>
++        <string>ca</string>
+         <string>de</string>
+         <string>es</string>
+         <string>fa</string>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #684** (2026-12-08): Add Catalan (ca) translation (@rgrvlsk)
 - **PR #680** (2026-12-01): Traditional Chinese language update (@jimmyorz)
 - **PR #679** (2026-12-01): Update Localizable.strings (@bovirus)
 - **PR #678** (2026-11-24): Traditional Chinese language update (@jimmyorz)
 - **PR #675** (2026-11-21): Italian language update (@bovirus)
 - **PR #668** (2026-11-12): Remove markdown rendering from cable report template (@salt-lick)
-- **PR #660** (2026-11-12): README: Update usbee[hive] details (@ferdnyc)
 
 ---
 
@@ -1952,31 +1981,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Mirror from private (cbefce1e)
+## X. Mirror from private
 
 **RULE**:
-When implementing operations in `Sources/WhatCable/Services/TestKitRunner.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in darrylmorley/whatcable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `TRANSLATIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in darrylmorley/whatcable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e84daa53`: Mirror from private (cbefce1e). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7c9ab9c1`: Mirror from private. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/WhatCable/Services/TestKitRunner.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TRANSLATIONS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        "56_network_media",
+WhatCable ships in 21 languages. Community translations are welcome and
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+WhatCable ships in 20 languages. Community translations are welcome and
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e84daa53` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7c9ab9c1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

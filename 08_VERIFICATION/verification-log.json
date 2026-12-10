@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261209-ESRK",
-    "timestamp": "2026-12-09T02:01:03.776Z",
-    "repository": "thinkingmachines/Inkling-2-Small",
-    "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
-    "contentHash": "9ba557ba18a60a4091bb153ef6968a3222246384fa08954b496bb82b30da1339",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-SQ09",
-    "timestamp": "2026-12-09T02:11:53.385Z",
-    "repository": "meituan-longcat/LongCat-2.5",
-    "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
-    "contentHash": "5e89ea96c03f680a6a781d946e64ac55bd49b3404db2379c887758ad7df0010a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261209-6J7R",
-    "timestamp": "2026-12-09T02:22:37.767Z",
-    "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-    "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
-    "contentHash": "e7f0f8c769ebb0b0e4e3d4a59f15c9bc80afc18cfd70bf3d322ba8eea501a6d9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261209-6OA8",
     "timestamp": "2026-12-09T02:22:44.336Z",
     "repository": "wcandillon/react-native-skia",
@@ -7492,6 +7447,51 @@
     "contentHash": "6cff0c95e8420be12822c54c992fb442ddecbaae046e2cc27438c2ea388dcb4b",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-05UV",
+    "timestamp": "2026-12-10T13:17:11.719Z",
+    "repository": "deepseek-ai/DeepSeek-V3",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
+    "contentHash": "f05debf39dbd3a51f10c9bfbdcfef8047f5dfb7f9fb8d3520db807f5f5e1626e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-07B8",
+    "timestamp": "2026-12-10T13:17:13.604Z",
+    "repository": "mesamirh/MovieBox-Tui",
+    "learningId": "learn-github-mesamirh-moviebox-tui",
+    "contentHash": "4dc3fc408fad42749b2e799632cb249b4bfb68ee33b16609d6385f384a8e8cab",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-0BW3",
+    "timestamp": "2026-12-10T13:17:19.539Z",
+    "repository": "darrylmorley/whatcable",
+    "learningId": "learn-github-darrylmorley-whatcable",
+    "contentHash": "a2973729e998634f77a4b9bbf6ca88a52f9f1063107468bbb9854c7c5c0da529",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

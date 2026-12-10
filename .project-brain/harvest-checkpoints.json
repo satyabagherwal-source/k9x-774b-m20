@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T13:06:34.403Z",
+  "last_updated": "2026-12-10T13:17:19.555Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1310,14 +1310,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3",
-      "content_hash": "38ccb1fbb0deb4474255f38551dccf24b445ce3897b50193ca8ae21f428744a0",
-      "verified_at": "2026-12-05T20:42:36.571Z",
+      "content_hash": "f05debf39dbd3a51f10c9bfbdcfef8047f5dfb7f9fb8d3520db807f5f5e1626e",
+      "verified_at": "2026-12-10T13:17:11.734Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T20:42:36.571Z"
+      "last_updated": "2026-12-10T13:17:11.734Z"
     },
     "baidu/Unlimited-OCR": {
       "repository": "baidu/Unlimited-OCR",
@@ -11871,14 +11871,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-darrylmorley-whatcable",
-      "content_hash": "e23640d09d1911d98dd358d9118a9c21cecc5545771a5311b7bb4f0d4cc2c181",
-      "verified_at": "2026-12-07T15:49:38.041Z",
+      "content_hash": "a2973729e998634f77a4b9bbf6ca88a52f9f1063107468bbb9854c7c5c0da529",
+      "verified_at": "2026-12-10T13:17:19.554Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:49:38.041Z"
+      "last_updated": "2026-12-10T13:17:19.554Z"
     },
     "XcodesOrg/XcodesApp": {
       "repository": "XcodesOrg/XcodesApp",
@@ -22124,6 +22124,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-10T08:39:05.459Z"
+    },
+    "mesamirh/MovieBox-Tui": {
+      "repository": "mesamirh/MovieBox-Tui",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-mesamirh-moviebox-tui",
+      "content_hash": "4dc3fc408fad42749b2e799632cb249b4bfb68ee33b16609d6385f384a8e8cab",
+      "verified_at": "2026-12-10T13:17:13.692Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-10T13:17:13.692Z"
     }
   },
   "repos": {

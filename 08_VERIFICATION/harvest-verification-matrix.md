@@ -17864,3 +17864,6 @@
 | `CYCLE-20261210-9TMO` | `2026-12-10T12:56:42.816Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13358` | Yes (`88ec8c62...`) |
 | `CYCLE-20261210-MA7G` | `2026-12-10T13:06:24.172Z` | `meta-llama/Llama-2-7b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md` | Yes (`04b025e0...`) |
 | `CYCLE-20261210-MI1R` | `2026-12-10T13:06:34.335Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md` | Yes (`6cff0c95...`) |
+| `CYCLE-20261210-05UV` | `2026-12-10T13:17:11.719Z` | `deepseek-ai/DeepSeek-V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md` | Yes (`f05debf3...`) |
+| `CYCLE-20261210-07B8` | `2026-12-10T13:17:13.604Z` | `mesamirh/MovieBox-Tui` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md` | Yes (`4dc3fc40...`) |
+| `CYCLE-20261210-0BW3` | `2026-12-10T13:17:19.539Z` | `darrylmorley/whatcable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2536` | Yes (`a2973729...`) |

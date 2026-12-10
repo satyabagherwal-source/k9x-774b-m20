@@ -5860,3 +5860,7 @@ https://github.com/1Password/typeshare
 # --- Automatically Discovered by AI Scout Engine [2026-12-10T08:37:03.609Z] ---
 # [AI-AGENTS] agentvivekkumar/dontbemichael (1267 score) - A local multi-agent harness that works with your existing Claude Code subscripti
 https://github.com/agentvivekkumar/dontbemichael
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-10T13:17:02.388Z] ---
+# [HIGH-PERF-SYSTEMS] mesamirh/MovieBox-Tui (1894 score) - Terminal interface to find, download, and stream movies, TV shows, and live TV u
+https://github.com/mesamirh/MovieBox-Tui

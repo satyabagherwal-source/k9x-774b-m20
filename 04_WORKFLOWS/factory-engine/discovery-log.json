@@ -23827,5 +23827,20 @@
     "qualityScore": 1267,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-10T08:33:19.082Z"
+  },
+  {
+    "name": "MovieBox-Tui",
+    "fullName": "mesamirh/MovieBox-Tui",
+    "url": "https://github.com/mesamirh/MovieBox-Tui",
+    "type": "github",
+    "domain": "high-perf-systems",
+    "description": "Terminal interface to find, download, and stream movies, TV shows, and live TV using local media players.",
+    "stars": 3001,
+    "forks": 386,
+    "openIssues": 14,
+    "language": "Rust",
+    "qualityScore": 1894,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-10T13:14:32.059Z"
   }
 ]

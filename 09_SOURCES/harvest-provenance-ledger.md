@@ -17897,3 +17897,6 @@ Every entry in this ledger must capture:
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `e0ef8615` | Multi-dimensional audit evidence | 2026-12-10T12:56:42.823Z |
 | `learn-huggingface-meta-llama-llama-2-7b` | `https://huggingface.co/meta-llama/Llama-2-7b` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-10T13:06:24.176Z |
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `aea2b9f0` | Multi-dimensional audit evidence | 2026-12-10T13:06:34.339Z |
+| `learn-huggingface-deepseek-ai-deepseek-v3` | `https://huggingface.co/deepseek-ai/DeepSeek-V3` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-10T13:17:11.725Z |
+| `learn-github-mesamirh-moviebox-tui` | `https://github.com/mesamirh/MovieBox-Tui` | `b93f4fc2` | Multi-dimensional audit evidence | 2026-12-10T13:17:13.610Z |
+| `learn-github-darrylmorley-whatcable` | `https://github.com/darrylmorley/whatcable` | `7c9ab9c1` | Multi-dimensional audit evidence | 2026-12-10T13:17:19.545Z |

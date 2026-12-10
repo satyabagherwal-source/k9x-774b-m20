@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T13:06:41.606Z",
-  "total_records": 3776,
+  "last_updated": "2026-12-10T13:17:27.321Z",
+  "total_records": 3778,
   "domains": {
     "A": {
       "total": 38,
@@ -3174,7 +3174,7 @@
       ]
     },
     "I": {
-      "total": 225,
+      "total": 227,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3400,7 +3400,9 @@
         "domain_intelligence-content-information-intelligence-beclab-olares-core-invariants",
         "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-core-invariants",
-        "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-learnings-core-invaria"
+        "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-learnings-core-invaria",
+        "domain_intelligence-content-information-intelligence-mesamirh-moviebox-tui-core-invariants",
+        "domain_intelligence-content-information-intelligence-mesamirh-moviebox-tui-learnings-core-invariants"
       ]
     },
     "J": {
@@ -15138,8 +15140,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-research-knowledge-intelligence-deepseek-ai-deepseek-.md",
       "repository": "deepseek-ai/DeepSeek-V3",
-      "content_hash": "f59803845e564b60c176a64ff83f3481d186e6de003505c953f463fbffb184b4",
-      "created_at": "2026-12-05T20:42:36.851Z"
+      "content_hash": "f8ab79a1e5b725f318d6da1d215741f9702471f76ac058a1d85dbe70758985ea",
+      "created_at": "2026-12-10T13:17:12.035Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keybase-client-core-invariants",
@@ -15198,8 +15200,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-learnings-research-knowledge-intelligence-hf-deepseek.md",
       "repository": "hf-deepseek-ai-deepseek-v3-learnings",
-      "content_hash": "fa2f9acb8220295d878f4c42415cedcd7e8577382bf759f792fef0a5885f0c90",
-      "created_at": "2026-12-05T20:43:28.311Z"
+      "content_hash": "b97885e8b9d094fb9f2193102a7351a81edac441f596235db5c9641c04b721f9",
+      "created_at": "2026-12-10T13:17:26.075Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants",
@@ -22583,8 +22585,8 @@
       "title": "Research & Knowledge Intelligence: darrylmorley/whatcable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-research-knowledge-intelligence-darrylmorley-whatcable-co.md",
       "repository": "darrylmorley/whatcable",
-      "content_hash": "39e98db0a0e116ea63202ae14adf59c6d46582971c2d97d07fcccb820d1e0fc1",
-      "created_at": "2026-12-07T15:49:38.627Z"
+      "content_hash": "5feff9bf36e6fed67846e80f32ebd9b3854278afe288bf8988757d282e407ad2",
+      "created_at": "2026-12-10T13:17:20.136Z"
     },
     "domain_intelligence-architecture-intelligence-paradedb-paradedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-paradedb-paradedb-core-invariants",
@@ -22745,8 +22747,8 @@
       "title": "Research & Knowledge Intelligence: darrylmorley-whatcable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-darrylmorley-whatcable-learnings-research-knowledge-intelligence-darrylmorley-wh.md",
       "repository": "darrylmorley-whatcable-learnings",
-      "content_hash": "bd7fc250096a50fe1efbf814b27b9305c31887297b1c3289fa09f132ff54f7b6",
-      "created_at": "2026-12-07T15:49:45.654Z"
+      "content_hash": "14c5a277b08e6e6f84d3dbc440cf45c7d5115192d9aac6a5a0192aa34c48a46d",
+      "created_at": "2026-12-10T13:17:27.321Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-core-invariants",
@@ -66214,6 +66216,24 @@
       "repository": "mohamedrejeb-compose-rich-editor-learnings",
       "content_hash": "44fdff9517cdfcfcc2d2303c1daf9bc8c9f6df67fa98eff9bf7b6140492b26d4",
       "created_at": "2026-12-10T12:20:35.427Z"
+    },
+    "domain_intelligence-content-information-intelligence-mesamirh-moviebox-tui-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-mesamirh-moviebox-tui-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: mesamirh/MovieBox-Tui Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mesamirh-moviebox-tui-content-information-intelligence-mesamirh-moviebox-tui-cor.md",
+      "repository": "mesamirh/MovieBox-Tui",
+      "content_hash": "ce8ffdf4df6e4da0d0c17ffd2e06d2106cae43cdd9701d1bfbdc4430a29f6951",
+      "created_at": "2026-12-10T13:17:14.298Z"
+    },
+    "domain_intelligence-content-information-intelligence-mesamirh-moviebox-tui-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-mesamirh-moviebox-tui-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: mesamirh-moviebox-tui-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mesamirh-moviebox-tui-learnings-content-information-intelligence-mesamirh-movieb.md",
+      "repository": "mesamirh-moviebox-tui-learnings",
+      "content_hash": "8da0f73e408f039402bcf85e3f05e5272ebd48cb63a36695f4a8455284962edd",
+      "created_at": "2026-12-10T13:17:25.198Z"
     }
   }
 }

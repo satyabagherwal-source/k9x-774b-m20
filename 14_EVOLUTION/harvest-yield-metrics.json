@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T13:06:34.399Z",
-  "total_cycles_completed": 16873,
-  "total_learnings_persisted": 16873,
-  "total_rules_promoted": 14463,
+  "last_updated": "2026-12-10T13:17:19.551Z",
+  "total_cycles_completed": 16876,
+  "total_learnings_persisted": 16876,
+  "total_rules_promoted": 14464,
   "history": [
-    {
-      "timestamp": "2026-12-09T23:25:19.471Z",
-      "repository": "authzed/spicedb",
-      "learningId": "learn-github-authzed-spicedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T23:36:13.027Z",
-      "repository": "meta-llama/Llama-3.1-8B-Instruct",
-      "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T23:36:14.296Z",
-      "repository": "kubearmor/KubeArmor",
-      "learningId": "learn-github-kubearmor-kubearmor",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T23:36:20.634Z",
       "repository": "czy0729/Bangumi",
@@ -1403,6 +1382,27 @@
       "repository": "open-policy-agent/opa",
       "learningId": "learn-github-open-policy-agent-opa",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T13:17:11.731Z",
+      "repository": "deepseek-ai/DeepSeek-V3",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T13:17:13.689Z",
+      "repository": "mesamirh/MovieBox-Tui",
+      "learningId": "learn-github-mesamirh-moviebox-tui",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T13:17:19.551Z",
+      "repository": "darrylmorley/whatcable",
+      "learningId": "learn-github-darrylmorley-whatcable",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -995,8 +995,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
     "sourceVersion": "hf-deepseek-ai-deepseek-v3",
     "license": "Open-Source",
-    "contentHash": "38ccb1fbb0deb4474255f38551dccf24b445ce3897b50193ca8ae21f428744a0",
-    "lastHarvestedAt": "2026-12-05T20:42:36.562Z",
+    "contentHash": "f05debf39dbd3a51f10c9bfbdcfef8047f5dfb7f9fb8d3520db807f5f5e1626e",
+    "lastHarvestedAt": "2026-12-10T13:17:11.725Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v3"
   },
   "hf-baidu-unlimited-ocr": {
@@ -7893,10 +7893,10 @@
     "repository": "darrylmorley/whatcable",
     "platform": "github",
     "sourceUrl": "https://github.com/darrylmorley/whatcable",
-    "sourceVersion": "e84daa53",
+    "sourceVersion": "7c9ab9c1",
     "license": "NOASSERTION",
-    "contentHash": "e23640d09d1911d98dd358d9118a9c21cecc5545771a5311b7bb4f0d4cc2c181",
-    "lastHarvestedAt": "2026-12-07T15:49:38.032Z",
+    "contentHash": "a2973729e998634f77a4b9bbf6ca88a52f9f1063107468bbb9854c7c5c0da529",
+    "lastHarvestedAt": "2026-12-10T13:17:19.545Z",
     "learningId": "learn-github-darrylmorley-whatcable"
   },
   "xcodesorg-xcodesapp": {
@@ -14608,5 +14608,15 @@
     "contentHash": "e1b1aaca98ac7793e2a1477a617966eae239cea4791ed67c08c8ff40341fcada",
     "lastHarvestedAt": "2026-12-10T08:39:05.447Z",
     "learningId": "learn-github-agentvivekkumar-dontbemichael"
+  },
+  "mesamirh-moviebox-tui": {
+    "repository": "mesamirh/MovieBox-Tui",
+    "platform": "github",
+    "sourceUrl": "https://github.com/mesamirh/MovieBox-Tui",
+    "sourceVersion": "b93f4fc2",
+    "license": "Apache-2.0",
+    "contentHash": "4dc3fc408fad42749b2e799632cb249b4bfb68ee33b16609d6385f384a8e8cab",
+    "lastHarvestedAt": "2026-12-10T13:17:13.610Z",
+    "learningId": "learn-github-mesamirh-moviebox-tui"
   }
 }

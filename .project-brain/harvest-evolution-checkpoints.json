@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T13:06:42.064Z",
+  "last_updated": "2026-12-10T13:17:27.828Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T12:56:50.826Z",
@@ -623,7 +623,7 @@
       "staged_for_review": 1
     },
     "darrylmorley-whatcable-learnings.md": {
-      "processed_at": "2026-12-07T15:49:44.860Z",
+      "processed_at": "2026-12-10T13:17:26.399Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2408,7 +2408,7 @@
       "staged_for_review": 1
     },
     "hf-deepseek-ai-deepseek-v3-learnings.md": {
-      "processed_at": "2026-12-05T20:43:27.949Z",
+      "processed_at": "2026-12-10T13:17:25.735Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4696,9 +4696,14 @@
       "processed_at": "2026-12-10T08:39:21.349Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
+    },
+    "mesamirh-moviebox-tui-learnings.md": {
+      "processed_at": "2026-12-10T13:17:23.403Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9588,
+  "total_dossiers_evaluated": 9591,
   "total_canonical_promoted": 865,
-  "total_staged_for_review": 7149
+  "total_staged_for_review": 7151
 }

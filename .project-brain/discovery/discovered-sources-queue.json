@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T13:06:39.619Z",
+  "updated_at": "2026-12-10T13:17:24.475Z",
   "stats": {
-    "total_discovered": 16730,
-    "approved_pending_harvest": 15900,
+    "total_discovered": 16738,
+    "approved_pending_harvest": 15903,
     "harvested_count": 0,
-    "rejected_count": 830,
+    "rejected_count": 835,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15862,
+      "COMMUNITY_AND_EXPERT": 15870,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
@@ -362280,6 +362280,147 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
         "fileName": "open-policy-agent-opa-learnings.md"
+      }
+    },
+    "SRC-12B2D00F32A5": {
+      "id": "SRC-12B2D00F32A5",
+      "url": "https://github.com/mesamirh/MovieBox-Tui",
+      "title": "https://github.com/mesamirh/MovieBox-Tui",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:17:23.464Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md",
+        "fileName": "mesamirh-moviebox-tui-learnings.md"
+      }
+    },
+    "SRC-C0D2425EB1CF": {
+      "id": "SRC-C0D2425EB1CF",
+      "url": "https://example.com/path?token=secret",
+      "title": "https://example.com/path?token=secret",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:17:23.589Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md",
+        "fileName": "mesamirh-moviebox-tui-learnings.md"
+      }
+    },
+    "SRC-782515E1B9DB": {
+      "id": "SRC-782515E1B9DB",
+      "url": "http://custom.tv:8080/live/user/pass/123.m3u8",
+      "title": "http://custom.tv:8080/live/user/pass/123.m3u8",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T13:17:23.774Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md",
+        "fileName": "mesamirh-moviebox-tui-learnings.md"
+      }
+    },
+    "SRC-5F9B1F2DF000": {
+      "id": "SRC-5F9B1F2DF000",
+      "url": "http://custom.tv:8080/",
+      "title": "http://custom.tv:8080/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T13:17:23.907Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md",
+        "fileName": "mesamirh-moviebox-tui-learnings.md"
+      }
+    },
+    "SRC-64E2E7AC05C3": {
+      "id": "SRC-64E2E7AC05C3",
+      "url": "https://user:pass@example.com/feed",
+      "title": "https://user:pass@example.com/feed",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T13:17:24.042Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md",
+        "fileName": "mesamirh-moviebox-tui-learnings.md"
+      }
+    },
+    "SRC-98C926F2E3C8": {
+      "id": "SRC-98C926F2E3C8",
+      "url": "http://admin:secret@stream.local:8000/live.ts",
+      "title": "http://admin:secret@stream.local:8000/live.ts",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T13:17:24.178Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md",
+        "fileName": "mesamirh-moviebox-tui-learnings.md"
+      }
+    },
+    "SRC-8CFFF0057ED7": {
+      "id": "SRC-8CFFF0057ED7",
+      "url": "http://stream.local:8000/",
+      "title": "http://stream.local:8000/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T13:17:24.315Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md",
+        "fileName": "mesamirh-moviebox-tui-learnings.md"
+      }
+    },
+    "SRC-96F9CE832FA6": {
+      "id": "SRC-96F9CE832FA6",
+      "url": "https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.ps1",
+      "title": "https://raw.githubusercontent.com/mesamirh/MovieBox-Tui/main/install.ps1",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T13:17:24.475Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mesamirh-moviebox-tui-learnings.md",
+        "fileName": "mesamirh-moviebox-tui-learnings.md"
       }
     }
   }
