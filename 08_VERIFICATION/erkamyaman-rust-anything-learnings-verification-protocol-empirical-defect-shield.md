@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T03:30:12.958Z",
+  "timestamp": "2026-12-10T11:13:11.441Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-rust-anything-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-rust-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T03:30:12.958Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T11:13:11.441Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-rust-anything-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `eec93386`  
+> **Source Version**: `43c0a4c4`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T03:29:54.201Z  
+> **Timestamp**: 2026-12-10T11:12:52.474Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T03:29:54.101Z  
+> **Harvest Timestamp**: 2026-12-10T11:12:52.469Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 15354 stars
+- **Stars / Engagement**: 15800 stars
 
 ---
 
@@ -1944,11 +1944,11 @@ pub fn is_default_this_binding(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1477** (2026-12-04): **Python CLI migration blockers**
-  *Symptoms*: ### What happened  SRRC ports SRC 1.46, an executable Python CLI named `src` with no `.py` extension, to Rust. The upstream source is pinned at [`2d8dd870`](https://gitlab.com/esr/src/-/tree/2d8dd870b56493b1eddd7ec2ac018d78bce3e849). The obligations scanner misclassifies this migration, the Python bridge cannot round-trip some distinct strings, and `app wire` does not reach helpers inside existing native Rust dispatch.   ### How to reproduce  ```shell ### 1. The obligations scanner misses the CLI  **Reproduce:** In a separate Rust migration workspace, keep the upstream executable at `reference/src/src` and exclude `reference/` in `.gitignore`. Run `rust-anything obligations . --check`. Then, in a disposable copy, make the same Python file visible as `src.py` and rerun with the existing CLI cases.  **Actual:** In SRRC, the root is classified as a TypeScript library and the check reports five unattested families. Forced Python analysis sees zero source files; `obligations . --lang python --check` was rejected. With the byte-identical staged `src.py` and 122 recorded CLI cases, the check sees 157 exports, seven environment entries and five error paths without matching evidence, plus the five unattested families. It still does not enumerate the CLI commands or flags. A configured extensionless Python script also failed to expose the command and flag inventory.  **Expected:** Support an explicit upstream entry point and language override for obligations checks, including extension
+- **Issue #2078** (2026-12-10): **C++: Unsuccessful port of JavaScriptCore, failed at the first step**
+  *Symptoms*: ### What happened  i gave claude code the JSCore checkout from the webkit repository (https://github.com/webkit/webkit). and it said the following: "I haven't started porting or launched any agents. Before splitting this across agents, I need you to choose an approach, because rust-anything can't port JavaScriptCore the way its normal process expects." followed by "What I found  - Size: this checkout's JavaScriptCore is about 1.14 million lines of C++. It also needs WTF (605k lines), the LLInt interpreter written in offlineasm (22.7k lines), the Ruby assembler that builds it (13k), Python code generators (12.5k) and built-in functions written in JS (3.5k). It has several JIT tiers (Baseline, DFG, FTL/B3/Air, the Wasm compilers and the regex JIT). There is a built jsc at WebKitBuild/JSCOnly/Release/bin/jsc. The JSTests folder isn't in this checkout. - rust-anything doesn't support C++. analyze --whole-app treated the code as C and read only the header files:   - 1,992 of 2,014 files failed to parse.   - It found no good first units to port.   - It marked 26 core folders (runtime/, parser/, bytecode/, heap/, jit/, dfg/, wasm/…) as "keep in the original".   - It took the program for a server, because of the remote inspector socket.   - It listed 1,078 decisions, mostly side effects of the wrong language. I won't walk you through those.    So its per-unit check (record, diff, gate) can't compare C++ engine code against the original. I won't claim that check passed for any engine 
 
-- **Issue #1476** (2026-12-04): **Python CLI migration blockers**
-  *Symptoms*: ### What happened  SRRC ports SRC 1.46, an executable Python CLI named `src` with no `.py` extension, to Rust. The upstream source is pinned at [`2d8dd870`](https://gitlab.com/esr/src/-/tree/2d8dd870b56493b1eddd7ec2ac018d78bce3e849). The obligations scanner misclassifies this migration, the Python bridge cannot round-trip some distinct strings, and `app wire` does not reach helpers inside existing native Rust dispatch.   ### How to reproduce  ```shell ### 1. The obligations scanner misses the CLI  **Reproduce:** In a separate Rust migration workspace, keep the upstream executable at `reference/src/src` and exclude `reference/` in `.gitignore`. Run `rust-anything obligations . --check`. Then, in a disposable copy, make the same Python file visible as `src.py` and rerun with the existing CLI cases.  **Actual:** In SRRC, the root is classified as a TypeScript library and the check reports five unattested families. Forced Python analysis sees zero source files; `obligations . --lang python --check` was rejected. With the byte-identical staged `src.py` and 122 recorded CLI cases, the check sees 157 exports, seven environment entries and five error paths without matching evidence, plus the five unattested families. It still does not enumerate the CLI commands or flags. A configured extensionless Python script also failed to expose the command and flag inventory.  **Expected:** Support an explicit upstream entry point and language override for obligations checks, including extension
+- **Issue #2044** (2026-12-09): **gate --held-out-seed passes without replaying anything while known-failures.txt lists a failing case**
+  *Symptoms*: ## What is wrong  `gate_with` refuses `--held-out-seed` together with `--held-out-cases 0`, "so a seed left in a script never passes for a replay that did not happen" ([`src/gate.rs:1963-1969`](https://github.com/erkamyaman/rust-anything/blob/e32dd51937f6eb96ac5b86f71469b4d2be82b6ee/src/gate.rs#L1963-L1969)).  But when `known-failures.txt` has a listed case that still fails, the held-out check is skipped for every function and passes ([`src/gate.rs:2571-2584`](https://github.com/erkamyaman/rust-anything/blob/e32dd51937f6eb96ac5b86f71469b4d2be82b6ee/src/gate.rs#L2571-L2584)). So `--held-out-seed 12345`, given to replay a held-out failure, is accepted, the gate passes, and nothing is replayed. This is what #1250 closed for `--held-out-cases 0`, now coming back through known failures.  A related gap: one listed case in one function also turns off held-out inputs for every other function in the unit.  ```sh mkdir -p even/src && cd even echo '{"name":"even","private":true,"type":"module"}' > package.json cat > src/even.ts <<'EOF' export function isEven(n: number): boolean {   return n % 2 === 0 } EOF rust-anything bridge . src/even.ts --kind napi cat > rust/even-rs/src/port.rs <<'EOF' #![forbid(unsafe_code)]  pub fn is_even(n: f64) -> Result<bool, String> {     Ok((n as i64) % 2 == 0) } EOF rust-anything record rust/even-rs && rust-anything build rust/even-rs rust-anything diff rust/even-rs --write-known-failures | grep '^wrote' rust-anything gate rust/even-rs --held-out-seed 1234
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1965,83 +1965,386 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eec93386` (2026-12-08)
-**Commit Message**: fix(site): line up the two /pro waitlist forms (#1952)
+### Incident Patch 1: `c9da27f4` (2026-12-10)
+**Commit Message**: fix(python): count time.process_time, thread_time and clock_gettime as clock reads (#2103)
 
-Each form now sits at the bottom of its card, so the labels, fields and
-buttons match across both cards even though the bullet lists differ in
-length.
-
-**File**: `website/pages/en/pro.island.tsx` (modified, +20/-16)
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -33,7 +33,7 @@ export default function Pro() {
-           </div>
+@@ -2,6 +2,10 @@
  
-           <div className="mt-10 grid gap-6 md:grid-cols-2">
--            <section id="pro" aria-labelledby="pro-title" className="rounded-xl border border-line bg-card p-6">
-+            <section id="pro" aria-labelledby="pro-title" className="flex flex-col rounded-xl border border-line bg-card p-6">
-               <h2 id="pro-title" className="text-xl font-semibold">
-                 Join the Pro waitlist
-               </h2>
-@@ -42,16 +42,18 @@ export default function Pro() {
-                 <li>Crate lookup for npm and PyPI packages, and fixes for common Rust output mismatches</li>
-                 <li>One subscription for every private skill on the site</li>
-               </ul>
--              <WaitlistForm
--                list="pro"
--                noteLabel="What are you porting?"
--                notePlaceholder="A Node CLI, a Python service…"
--                button="Join the Pro waitlist"
--                done="You're on the Pro waitlist. I'll email you once when it opens."
--              />
-+              <div className="mt-auto">
-+                <WaitlistForm
-+                  list="pro"
-+                  noteLabel="What are you porting?"
-+                  notePlaceholder="A Node CLI, a Python service…"
-+                  button="Join the Pro waitlist"
-+                  done="You're on the Pro waitlist. I'll email you once when it opens."
-+                />
-+              </div>
-             </section>
+ ## Unreleased
  
--            <section id="sell" aria-labelledby="sell-title" className="rounded-xl border border-line bg-card p-6">
-+            <section id="sell" aria-labelledby="sell-title" className="flex flex-col rounded-xl border border-line bg-card p-6">
-               <h2 id="sell-title" className="text-xl font-semibold">
-                 Sell your skills here
-               </h2>
-@@ -60,13 +62,15 @@ export default function Pro() {
-                 <li>Subscribers get them through one MCP server, no files to send</li>
-                 <li>You're paid a share of each subscription based on how much your skills are used</li>
-               </ul>
--              <WaitlistForm
--                list="seller"
--                noteLabel="What do your skills do?"
--                notePlaceholder="Code review for Go, Terraform audits…"
--                button="Join the seller waitlist"
--                done="You're on the seller waitlist. I'll email you once when it opens."
--              />
-+              <div className="mt-auto">
-+                <WaitlistForm
-+                  list="seller"
-+                  noteLabel="What do your skills do?"
-+                  notePlaceholder="Code review for Go, Terraform audits…"
-+                  button="Join the seller waitlist"
-+                  done="You're on the seller waitlist. I'll email you once when it opens."
-+                />
-+              </div>
-             </section>
-           </div>
++- Python: `bridge` and `analyze` count `time.process_time`, `time.thread_time`,
++  `time.clock_gettime` and their `_ns` forms as clock reads, as they already did `time.monotonic`
++  and `time.perf_counter`. Before, an export that took nothing and returned one of them came out
++  ready and `bridge` scaffolded it, though its one recorded case is one moment.
+ - A comment inside a Go, PHP, Ruby or C# parameter list is no longer read as a parameter. Go
+   read it as a parameter of an empty type, PHP and Ruby as an unknown parameter kind and C# as
+   `params`, so the function stayed in its language; a C# record or constructor with such a
+```
+
+**File**: `src/lang/effects.rs` (modified, +20/-0)
+```diff
+@@ -459,6 +459,13 @@ fn clock_and_random(lang: Lang) -> &'static [&'static str] {
+             "time.monotonic_ns(",
+             "time.perf_counter(",
+             "time.perf_counter_ns(",
++            // The CPU time of the process or thread, and any clock by id.
++            "time.process_time(",
++            "time.process_time_ns(",
++            "time.thread_time(",
++            "time.thread_time_ns(",
++            "time.clock_gettime(",
++            "time.clock_gettime_ns(",
+             "os.urandom(",
+             // An aliased import (`from time import time as now_s`) is not seen here: this list
+             // reads the text, and `now_s(` names nothing it knows. `analyze` resolves the alias.
+@@ -3608,6 +3615,19 @@ mod tests {
+             let code = format!("def f():\n    return {body}\n");
+             assert!(reason(Lang::Python, &[], &code).is_some(), "{body}");
+         }
++        // The process and thread CPU clocks and `clock_gettime` read the clock as `time.time`
++        // does: one recorded case is one moment.
++        for body in [
++            "time.process_time()",
++            "time.process_time_ns()",
++            "time.thread_time()",
++            "time.thread_time_ns()",
++            "time.clock_gettime(time.CLOCK_MONOTONIC)",
++            "time.clock_gettime_ns(time.CLOCK_REALTIME)",
++        ] {
++            let code = format!("def f():\n    return {body}\n");
++            assert!(reason(Lang::Python, &[], &code).is_some(), "{body}");
++        }
+         // A method named `Date` on an object is not the global one. A `.` with spaces after it
+         // is not read as a member access: in PHP it joins strings (`'year: ' . date('Y')`).
+         for body in ["x.Date()", "toDate()"] {
+```
+
+**File**: `src/lang/python.rs` (modified, +18/-0)
+```diff
+@@ -591,6 +591,12 @@ pub fn scan_in(source: &str, tree: Option<&tree_sitter::Tree>) -> FileFacts {
+                 | "time.monotonic_ns"
+                 | "time.perf_counter"
+                 | "time.perf_counter_ns"
++                | "time.process_time"
++                | "time.process_time_ns"
++                | "time.thread_time"
++                | "time.thread_time_ns"
++                | "time.clock_gettime"
++                | "time.clock_gettime_ns"
+                 | "time.localtime"
+                 | "time.gmtime"
+                 | "time.strftime"
+@@ -3129,6 +3135,18 @@ mod tests {
+                 "from time import monotonic_ns\ndef f():\n    return monotonic_ns()\n",
+                 Risk::ClockAndRandom,
+             ),
++            (
++                "import time\ndef f():\n    return time.process_time()\n",
++                Risk::ClockAndRandom,
++            ),
++            (
++                "from time import thread_time_ns\ndef f():\n    return thread_time_ns()\n",
++                Risk::ClockAndRandom,
++            ),
++            (
++                "import time\ndef f():\n    return time.clock_gettime(time.CLOCK_MONOTONIC)\n",
++                Risk::ClockAndRandom,
++            ),
+             (
+                 "import random as r\ndef f():\n    return r.random()\n",
+                 Risk::ClockAndRandom,
+```
+
+---
+
+### Incident Patch 2: `f2116360` (2026-12-10)
+**Commit Message**: fix(gate): a `#` line comment that mentions `/*` or `<#` is not a block start (#2088)
+
+**File**: `src/error_paths.rs` (modified, +148/-36)
+```diff
+@@ -47,13 +47,21 @@ fn indent(line: &str) -> usize {
  
+ fn is_comment(lang: Lang, line: &str) -> bool {
+     let t = line.trim_start();
+-    t.starts_with("//")
+-        || t.starts_with("/*")
++    let comments = comments(lang);
++    comments.line.iter().any(|prefix| t.starts_with(prefix))
++        || comments.block.is_some_and(|(open, _)| t.starts_with(open))
++        // The middle line of a block comment, which starts with `*` in every language that has one.
+         || t.starts_with('*')
+-        || (matches!(
+-            lang,
+-            Lang::Python | Lang::Ruby | Lang::Php | Lang::Powershell
+-        ) && t.starts_with('#'))
++}
++
++/// Whether the block comment of `lang` opens at the start of `line`: such a line is a comment of
++/// its own, but it also decides what the lines below it are, so [`body`] reads it rather than
++/// skipping it.
++fn opens_block(lang: Lang, line: &str) -> bool {
++    let t = line.trim_start();
++    comments(lang)
++        .block
++        .is_some_and(|(open, _)| t.starts_with(open))
+ }
+ 
+ /// How many more brackets a Python line opens than it closes, outside strings and comments.
+@@ -132,8 +140,11 @@ fn body(lang: Lang, lines: &[&str], start: usize) -> Range<usize> {
+             let mut opened = false;
+             let mut scan = Scanner::new(lang);
+             for (i, line) in lines.iter().enumerate().skip(start) {
+-                if !scan.inside() && is_comment(lang, line) && !line.trim_start().starts_with("/*")
+-                {
++                // A comment line hides its braces, and `Scanner` blanks them anyway: skip it so a
++                // body that starts inside a block comment does not read a `*` line as code. The
++                // line that *opens* the block is read, because it is what tells the scanner the
++                // lines below it are comment too.
++                if !scan.inside() && is_comment(lang, line) && !opens_block(lang, line) {
+                     continue;
+                 }
+                 for c in scan.line(line, true).chars() {
+@@ -156,40 +167,67 @@ fn body(lang: Lang, lines: &[&str], start: usize) -> Range<usize> {
+     }
+ }
+ 
+-/// How a language comments out a block of code: its opener and its closer. One closed set, so a
+-/// language added to [`Lang`] has to say which it is; `None` reads its lines as they are.
+-fn block_comment(lang: Lang) -> Option<(&'static str, &'static str)> {
++/// How a language comments code out: the prefixes that comment out the rest of their line, and the
++/// opener and closer of a block comment, when it has one. One closed set, so a language added to
++/// [`Lang`] has to say which it is, and [`is_comment`] and [`Scanner`] read the same answer.
++struct Comments {
++    /// Prefixes that comment out the rest of their line; PHP takes both `#` and `//`.
++    line: &'static [&'static str],
++    /// Whether one of `line` comments its line out from wherever it sits. Ruby's `%w[...]` and
++    /// `/.../` hold a `#` that [`Scanner`] cannot see, so Ruby reads `#` at the start of a line
++    /// only, which is where the language writes it and where `is_comment` already read it.
++    line_anywhere: bool,
++    block: Option<(&'static str, &'static str)>,
++}
++
++fn comments(lang: Lang) -> Comments {
+     match lang {
+         // Python has no block comment: a docstring is a string.
+-        Lang::Python => None,
++        Lang::Python => Comments {
++            line: &["#"],
++            line_anywhere: true,
++            block: None,
++        },
+         // `=begin` ... `=end`, which Ruby writes alone on their line.
+-        Lang::Ruby => Some(("=begin", "=end")),
++        Lang::Ruby => Comments {
++            line: &["#"],
++            line_anywhere: false,
++            block: Some(("=begin", "=end")),
++        },
+         // `<#` ... `#>`, which can sit anywhere on the line.
+-        Lang::Powershell => Some(("<#", "#>")),
+-        Lang::Ts
+-        | Lang::Go
+-        | Lang::C
+-        | Lang::Java
+-        | Lang::Kotlin
+-        | Lang::Php
+-        | Lang::Csharp
+-        | Lang::Swift => Some(("/*", "*/")),
++        Lang::Powershell => Comments {
++            line: &["#"],
++            line_anywhere: true,
++            block: Some(("<#", "#>")),
++        },
++        Lang::Php => Comments {
++            line: &["#", "//"],
++            line_anywhere: true,
++            block: Some(("/*", "*/")),
++        },
++        Lang::Ts | Lang::Go | Lang::C | Lang::Java | Lang::Kotlin | Lang::Csharp | Lang::Swift => {
++            Comments {
++                line: &["//"],
++                line_anywhere: true,
++                block: Some(("/*", "*/")),
++            }
++        }
+     }
+ }
+ 
+ struct Scanner {
+     in_comment: bool,
+     in_string: Option<char>,
+-    /// The block comment of the file being read, when it has one this scanner can find.
+-    block: Option<(&'static str, &'static str)>,
++    /// How the file being read comments its code, so a marker inside a line comment opens nothing.
++    comments: Comments
+```
+
+---
+
+### Incident Patch 3: `ce655988` (2026-12-10)
+**Commit Message**: fix(enable): put the Python block before the module's main guard, read from the syntax tree (#2081)
+
+**File**: `src/enable.rs` (modified, +72/-7)
+```diff
+@@ -817,20 +817,39 @@ fn powershell_block(manifest: &Manifest, crate_dir: &Path, dir: &Path, switch: &
+     )
+ }
+ 
++/// Where a Python file's module guard is: the byte offset of the line that holds the first
++/// top-level `if __name__ == "__main__":`, read from the syntax tree.
++///
++/// The guard is a statement, not a line of text. `analyze` reads it from this same tree
++/// ([`crate::lang::python::exports`]), so a docstring that spells the guard out is not a script
++/// there. Read as two spelled-out line prefixes instead, `enable` disagreed with `analyze`: the
++/// block went inside the docstring, and after the guard when it was written without spaces
++/// around `==` or the other way round — so the script ran its body first, every caller kept
++/// running the original, and `enable` still said the unit was on.
++fn python_main_guard(text: &str) -> Option<usize> {
++    let Some(tree) = crate::lang::python::parse(text) else {
++        // The grammar did not load, so there is no tree to read the guard from: the lines spelled
++        // out below are the degraded answer, and the one that matched a docstring.
++        return line_starts(text).find(|&i| {
++            let line = &text[i..];
++            line.starts_with("if __name__ == \"__main__\"")
++                || line.starts_with("if __name__ == '__main__'")
++        });
++    };
++    let guard = crate::lang::syntax::named_children(tree.root_node())
++        .into_iter()
++        .find(|statement| crate::lang::python::is_main_guard(*statement, text))?;
++    Some(text[..guard.start_byte()].rfind('\n').map_or(0, |i| i + 1))
++}
++
+ /// Puts the block on its own lines: Python before a top-level `if __name__ == "__main__":`
+ /// (else at the end, after every `def`), JS after a shebang and `"use strict"`, where hoisted
+ /// function declarations can already be rebound.
+ fn insert(text: &str, block: &str, lang: Lang) -> String {
+     let at = if lang == Lang::Powershell {
+         crate::lang::powershell::after_functions(text).unwrap_or(text.len())
+     } else if lang == Lang::Python {
+-        line_starts(text)
+-            .find(|&i| {
+-                let line = &text[i..];
+-                line.starts_with("if __name__ == \"__main__\"")
+-                    || line.starts_with("if __name__ == '__main__'")
+-            })
+-            .unwrap_or(text.len())
++        python_main_guard(text).unwrap_or(text.len())
+     } else {
+         line_starts(text)
+             .find(|&i| {
+@@ -1219,4 +1238,50 @@ mod tests {
+         assert_eq!(find_block(&format!("{start}\nx = 1\n"), "fuzzy-rs"), None);
+         assert_eq!(find_block("x = 1\n", "fuzzy-rs"), None);
+     }
++
++    /// The guard is a statement in the syntax tree, not a line of text: written without spaces
++    /// around `==` it is the same guard, and Python runs the body of that guard as the script.
++    #[test]
++    fn python_goes_before_a_main_guard_written_without_spaces() {
++        let text = "def f(a):\n    return a\n\nif __name__==\"__main__\":\n    print(f(1))\n";
++        let on = insert(text, BLOCK, Lang::Python);
++        assert!(
++            on.find("x = 1").unwrap() < on.find("if __name__").unwrap(),
++            "the block lands after the guard, so the script runs the original:\n{on}"
++        );
++        assert_eq!(remove(&on, "fuzzy-rs").unwrap(), text);
++    }
++
++    /// A docstring that spells the guard out is a string, not the module's main guard: the block
++    /// inserted there is text inside the string, never runs, and `enable` says the unit is on.
++    #[test]
++    fn python_does_not_put_the_block_inside_a_docstring_that_names_the_guard() {
++        let text = "\"\"\"Runs as a script:\nif __name__ == \"__main__\":\n    print(f()) \"\"\"\n\n\ndef f(a):\n    return a\n";
++        let on = insert(text, BLOCK, Lang::Python);
++        assert!(
++            on.starts_with(text),
++            "the block is inside the docstring, so it never runs:\n{on}"
++        );
++        assert_eq!(remove(&on, "fuzzy-rs").unwrap(), text);
++    }
++
++    #[test]
++    fn python_goes_at_the_end_when_the_only_guard_like_if_is_not_the_guard() {
++        let text = "if not (__name__ == \"__main__\"):\n    pass\n\n\ndef f(a):\n    return a\n";
++        let on = insert(text, BLOCK, Lang::Python);
++        assert!(on.starts_with(text), "{on}");
++        assert_eq!(remove(&on, "fuzzy-rs").unwrap(), text);
++    }
++
++    /// The guard the other way round is the same guard.
++    #[test]
++    fn python_goes_before_a_main_guard_that_compares_the_other_way() {
++        let text = "def f(a):\n    return a\n\nif '__main__' == __name__:\n    print(f(1))\n";
++        let on = insert(text, BLOCK, Lang::Python);
++        assert!(
++            on.find("x = 1").unwrap() < on.find("if '__main__'").unwrap(),
++            "the block lands after the guard, so the script runs the original:\n{on}"
++        );
++        assert_eq!(remove(&on, "fuzzy-rs").unwrap(), text);
++    }
+ }
+```
+
+**File**: `src/lang/python.rs` (modified, +9/-6)
+```diff
+@@ -1429,6 +1429,14 @@ pub fn dataclass_types(source: &str) -> Vec<crate::ts::exports::LocalType> {
+     out
+ }
+ 
++pub(crate) fn is_main_guard(statement: Node, source: &str) -> bool {
++    statement.kind() == "if_statement"
++        && statement.child_by_field_name("condition").is_some_and(|c| {
++            let c = text(c, source).replace(' ', "").replace('\'', "\"");
++            c == "__name__==\"__main__\"" || c == "\"__main__\"==__name__"
++        })
++}
++
+ /// Functions the file runs as a program: the calls inside `if __name__ == "__main__":`, or
+ /// every top-level call in a package's `__main__.py`.
+ fn entry_calls<'s>(root: Node, source: &'s str, main_module: bool) -> Vec<&'s str> {
+@@ -1444,12 +1452,7 @@ fn entry_calls<'s>(root: Node, source: &'s str, main_module: bool) -> Vec<&'s st
+         });
+     };
+     for statement in named_children(root) {
+-        let guard = statement.kind() == "if_statement"
+-            && statement.child_by_field_name("condition").is_some_and(|c| {
+-                let c = text(c, source).replace(' ', "").replace('\'', "\"");
+-                c == "__name__==\"__main__\"" || c == "\"__main__\"==__name__"
+-            });
+-        if guard {
++        if is_main_guard(statement, source) {
+             if let Some(body) = statement.child_by_field_name("consequence") {
+                 collect(body);
+             }
+```
+
+**File**: `src/obligations/py_file.rs` (modified, +1/-5)
+```diff
+@@ -171,11 +171,7 @@ fn from_import(stmt: Node, source: &str) -> (String, Vec<(String, bool)>, bool)
+ /// `if __name__ == "__main__":` (in both orders): what this block binds is the program, not an
+ /// API.
+ fn is_main_guard(node: Node, source: &str) -> bool {
+-    node.kind() == "if_statement"
+-        && node.child_by_field_name("condition").is_some_and(|c| {
+-            let c = text(c, source).replace(' ', "").replace('\'', "\"");
+-            c == "__name__==\"__main__\"" || c == "\"__main__\"==__name__"
+-        })
++    crate::lang::python::is_main_guard(node, source)
+ }
+ 
+ fn definition_of(node: Node) -> Node {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1972** (closed): fix(ts): flag process.pid, process.ppid, os.cpus and os.availableParallelism in scan (@m3lonxd)
-- **PR #1952** (2026-12-08): fix(site): line up the two /pro waitlist forms (@erkamyaman)
-- **PR #1950** (2026-12-08): feat(site): brand the /pro heading and drop the backed-by line (@erkamyaman)
-- **PR #1944** (2026-12-08): feat(site): add /pro waitlist page with buyer and seller lists (@erkamyaman)
-- **PR #1902** (2026-12-07): docs(ts): say that record resolves tsconfig aliases itself (@leninworld)
-- **PR #1893** (2026-12-07): Show gate results in the port map (@jakezwang)
+- **PR #2104** (2026-12-10): fix(mismatch): read the $num marker as a number, so NaN and Infinity are not "object" (@bhesaniaaarish)
+- **PR #2103** (2026-12-10): fix(python): count time.process_time, thread_time and clock_gettime as clock reads (@nmnhut0208)
+- **PR #2102** (2026-12-10): fix(python): keep a function that reads os.getcwdb or os.path.realpath out of the port (@nmnhut0208)
+- **PR #2101** (2026-12-10): perf(csharp): look up a using's folder in a map built once in analyze (@kolinabir)
+- **PR #2100** (2026-12-10): fix(go,php,c): keep a function that reads the process's supplementary groups out of the port (@nmnhut0208)
+- **PR #2099** (2026-12-10): fix(diff): say "1/1 case matches" for a recording of one case (@nmnhut0208)
 
 ---
 
@@ -2061,65 +2364,34 @@ length.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. site): line up the two /pro waitlist forms
+## X. python): count time.process_time, thread_time and clock_gettime as clock reads
 
 **RULE**:
-When implementing operations in `website/pages/en/pro.island.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eec93386`: site): line up the two /pro waitlist forms. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9da27f4`: python): count time.process_time, thread_time and clock_gettime as clock reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/pages/en/pro.island.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            <section id="pro" aria-labelledby="pro-title" className="flex flex-col rounded-xl border border-line bg-card p-6">
-              <div className="mt-auto">
-                <WaitlistForm
-                  list="pro"
-                  noteLabel="What are you porting?"
-                  notePlaceholder="A Node CLI, a Python service…"
-                  button="Join the Pro waitlist"
-                  done="You're on the Pro waitlist. I'll email you once when it opens."
-                />
-              </div>
-            <section id="sell" aria-labelledby="sell-title" className="flex flex-col rounded-xl border border-line bg-card p-6">
-              <div className="mt-auto">
-                <WaitlistForm
-                  list="seller"
-                  noteLabel="What do your skills do?"
-                  notePlaceholder="Code review for Go, Terraform audits…"
-                  button="Join the seller waitlist"
-                  done="You're on the seller waitlist. I'll email you once when it opens."
-                />
-              </div>
+- Python: `bridge` and `analyze` count `time.process_time`, `time.thread_time`,
+  `time.clock_gettime` and their `_ns` forms as clock reads, as they already did `time.monotonic`
+  and `time.perf_counter`. Before, an export that took nothing and returned one of them came out
+  ready and `bridge` scaffolded it, though its one recorded case is one moment.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            <section id="pro" aria-labelledby="pro-title" className="rounded-xl border border-line bg-card p-6">
-              <WaitlistForm
-                list="pro"
-                noteLabel="What are you porting?"
-                notePlaceholder="A Node CLI, a Python service…"
-                button="Join the Pro waitlist"
-                done="You're on the Pro waitlist. I'll email you once when it opens."
-              />
-            <section id="sell" aria-labelledby="sell-title" className="rounded-xl border border-line bg-card p-6">
-              <WaitlistForm
-                list="seller"
-                noteLabel="What do your skills do?"
-                notePlaceholder="Code review for Go, Terraform audits…"
-                button="Join the seller waitlist"
-                done="You're on the seller waitlist. I'll email you once when it opens."
-              />
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eec93386` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9da27f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

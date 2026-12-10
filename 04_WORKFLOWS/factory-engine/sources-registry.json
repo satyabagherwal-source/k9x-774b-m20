@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T11:01:47.496Z",
-    "lastVerified": "2026-12-10T11:01:47.496Z",
+    "lastChecked": "2026-12-10T11:13:10.593Z",
+    "lastVerified": "2026-12-10T11:13:10.593Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -155,8 +155,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-10T10:08:03.243Z",
-    "lastVerified": "2026-12-10T10:08:03.243Z",
+    "lastChecked": "2026-12-10T11:13:02.636Z",
+    "lastVerified": "2026-12-10T11:13:02.636Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -803,22 +803,21 @@
     "revisionIdentifier": "eb8bbd61"
   },
   "topoteretes-cognee": {
-    "name": "cognee",
+    "name": "topoteretes/cognee",
     "officialUrl": "https://github.com/topoteretes/cognee",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-09T11:33:49.414Z",
-    "lastVerified": "2026-12-09T11:33:49.414Z",
+    "lastChecked": "2026-12-10T11:13:04.967Z",
+    "lastVerified": "2026-12-10T11:13:04.967Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-topoteretes-cognee",
-    "contentHash": "ee9816d76fd9479feb631d02f5148a3b0757d2bb3a4c68e54297680b74b214f3",
+    "contentHash": "ce86eabba8e6194b49921d2dfe797a70d540224bda2344ea8937f9820f35df65",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "351fc327"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "automattic-harper": {
     "name": "Automattic/harper",
@@ -1790,22 +1789,21 @@
     "revisionIdentifier": "d2308aec"
   },
   "zama-ai-tfhe-rs": {
-    "name": "tfhe-rs",
+    "name": "zama-ai/tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-10T05:14:30.320Z",
-    "lastVerified": "2026-12-10T05:14:30.320Z",
+    "lastChecked": "2026-12-10T11:13:03.687Z",
+    "lastVerified": "2026-12-10T11:13:03.687Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "b356901b478341a4c6ec9bf934eea5464923dfec39568f96814dc75c574b3e51",
+    "contentHash": "a9d70927871413f128979e736bc0c3ed9d7710faa76eb9743b37fae18c291b4c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "9a229bb0"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "alibaba-zvec": {
     "name": "alibaba/zvec",
@@ -4789,12 +4787,12 @@
     "officialUrl": "https://huggingface.co/openai/gpt-oss-120b",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T19:05:28.960Z",
-    "lastVerified": "2026-12-05T19:05:28.960Z",
+    "lastChecked": "2026-12-10T11:12:50.160Z",
+    "lastVerified": "2026-12-10T11:12:50.160Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openai-gpt-oss-120b",
-    "contentHash": "a3daa90c4e28ce94e3e267cace52a8646dd24510e50ccfe90c04500eadbf29ae",
+    "contentHash": "c4bf48f2210ea331f071082b2b9ca4225a8c649b6e2b7a6da3f5fd77075a02f5",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6364,9 +6362,9 @@
   "pytest-dev-pytest-testinfra": {
     "name": "pytest-testinfra",
     "officialUrl": "https://github.com/pytest-dev/pytest-testinfra",
-    "lastChecked": "2026-12-09T13:47:03.208Z",
+    "lastChecked": "2026-12-10T11:12:55.173Z",
     "revisionIdentifier": "04cccc39",
-    "lastVerified": "2026-12-09T13:47:03.208Z"
+    "lastVerified": "2026-12-10T11:12:55.173Z"
   },
   "ydb-platform-ydb": {
     "name": "ydb-platform/ydb",
@@ -8453,9 +8451,9 @@
   "russhwolf-multiplatform-settings": {
     "name": "multiplatform-settings",
     "officialUrl": "https://github.com/russhwolf/multiplatform-settings",
-    "lastChecked": "2026-12-07T13:57:18.877Z",
+    "lastChecked": "2026-12-10T11:12:52.624Z",
     "revisionIdentifier": "f95cdff4",
-    "lastVerified": "2026-12-07T13:57:18.877Z"
+    "lastVerified": "2026-12-10T11:12:52.624Z"
   },
   "veirt-weathr": {
     "name": "weathr",
@@ -9348,14 +9346,14 @@
     "officialUrl": "https://github.com/erkamyaman/rust-anything",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T03:29:54.101Z",
-    "lastVerified": "2026-12-09T03:29:54.101Z",
+    "lastChecked": "2026-12-10T11:12:52.469Z",
+    "lastVerified": "2026-12-10T11:12:52.469Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "b1921fbdeb6ba73ea94cc81b48afeb60b7a93ef78c63cc5698e5f988c1aa524c",
+    "contentHash": "c04a19084ae8ee398f37f5bc2d814a7557997e38db99452a22393e86f4def930",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 28,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

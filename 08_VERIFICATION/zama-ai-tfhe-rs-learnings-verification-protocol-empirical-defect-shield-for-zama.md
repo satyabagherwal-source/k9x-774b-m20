@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T23:59:22.550Z",
+  "timestamp": "2026-12-10T11:13:13.751Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zama-ai-tfhe-rs-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zama-ai-tfhe-rs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T23:59:22.550Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T11:13:13.751Z`  
 > **Learning ID**: `LEARN-EVO-zama-ai-tfhe-rs-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `9a229bb0`  
+> **Source Version**: `1735c4f2`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T23:59:16.250Z  
+> **Timestamp**: 2026-12-10T11:13:03.692Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T23:59:16.245Z  
+> **Harvest Timestamp**: 2026-12-10T11:13:03.687Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -937,6 +937,9 @@ template <typename Torus> struct int_kv_store_eq_selectors_small_map_buffer {
 #include "zk/zk_utilities.h"
 
 template <typename Torus> struct int_rerand_mem {
+  // Parameters of the re-randomization keyswitch: big_lwe_dimension is the
+  // dimension of the encryptions of zero, small_lwe_dimension the one of the
+  // ciphertexts in RERAND_WITH_KS mode
   int_radix_params params;
 
   Torus *tmp_expanded_zero_lwes = nullptr;
@@ -950,9 +953,14 @@ template <typename Torus> struct int_rerand_mem {
   expand_job<Torus> *d_expand_jobs = nullptr;
   expand_job<Torus> *h_expand_jobs = nullptr;
 
-  int_rerand_mem(CudaStreams streams, int_radix_params params,
-                 const uint32_t num_lwes, const RERAND_MODE rerand_mode,
-                 const bool allocate_gpu_memory, uint64_t &size_tracker)
+  /// @brief Identity LUT that bootstraps the re-randomized ciphertexts with
+  /// the compute keys, without changing the values they encrypt
+  int_radix_lut<Torus> *identity_lut = nullptr;
+
+  int_rerand_mem(CudaStreams streams, int_radix_params compute_params,
+                 int_radix_params params, const uint32_t num_lwes,
+                 const RERAND_MODE rerand_mode, const bool allocate_gpu_memory,
+                 uint64_t &size_tracker)
       : params(params), num_lwes(num_lwes), rerand_mode(rerand_mode),
         gpu_memory_allocated(allocate_gpu_memory) {
 
@@ -971,6 +979,14 @@ template <typename Torus> struct int_rerand_mem {
         malloc(safe_mul_sizeof<expand_job<Torus>>(num_lwes)));
     PANIC_IF_FALSE(h_expand_jobs != nullptr,
                    "host allocation failed for h_expand_jobs");
+
+    identity_lut =
+        new int_radix_lut<Torus>(streams, compute_params, 1, num_lwes,
+                                 allocate_gpu_memory, size_tracker);
+    auto identity_f = [](Torus x) -> Torus { return x; };
+    identity_lut->generate_and_broadcast_lut(
+        streams.active_gpu_subset(num_lwes, compute_params.pbs_type()), {0},
+        {identity_f}, LUT_0_FOR_ALL_BLOCKS);
 
     if (rerand_mode == RERAND_MODE::RERAND_WITH_KS) {
       tmp_ksed_expanded_zero_lwes =
@@ -1010,6 +1026,10 @@ template <typename Torus> struct int_rerand_mem {
                                        streams.gpu_index(0),
                                        gpu_memory_allocated);
     d_expand_jobs = nullptr;
+
+    identity_lut->release(streams);
+    delete identity_lut;
+    identity_lut = nullptr;
 
     if (rerand_mode == RERAND_MODE::RERAND_WITH_KS) {
       cuda_drop_with_size_tracking_async(
@@ -1994,327 +2014,1111 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9a229bb0` (2026-12-09)
-**Commit Message**: feat(gpu): more memory size functions for otp (#4360)
+### Incident Patch 1: `1735c4f2` (2026-12-10)
+**Commit Message**: fix(core): panics on fourier bsk deserialization (#4318)
 
-**File**: `tfhe/src/high_level_api/integers/unsigned/tests/gpu_size_estimates.rs` (modified, +25/-0)
+**File**: `tfhe-fft/src/unordered.rs` (modified, +4/-1)
 ```diff
-@@ -1300,8 +1300,33 @@ fn test_gpu_one_time_pad_size_estimates_cover_peak() {
-                 || mask.get_transcipher_size_on_gpu(&input).unwrap(),
-                 || mask.transcipher::<FheUint32>(&input).unwrap(),
-             );
-+            check(
-+                &format!("one time pad high level compress ({params}, {pad_location})"),
-+                || mask.get_compress_size_on_gpu().unwrap(),
-+                || mask.compress().unwrap(),
-+            );
-+            check(
-+                &format!("one time pad high level squash_noise ({params}, {pad_location})"),
-+                || mask.get_squash_noise_size_on_gpu().unwrap(),
-+                || mask.squash_noise().unwrap(),
-+            );
-         }
+@@ -1030,7 +1030,10 @@ impl Plan {
  
-+        // The steps of the pad worker of fhevm: the generation, the compression of the pad, and
-+        // the compression of its squashed version
-+        check(
-+            &format!("one time pad high level new_random ({params})"),
-+            || OneTimePadFheSecretMask::get_new_random_size_on_gpu(MASK_BITS).unwrap(),
-+            || OneTimePadFheSecretMask::new_random(Seed(2), MASK_BITS).unwrap(),
-+        );
-+        let generated = OneTimePadFheSecretMask::new_random(Seed(2), MASK_BITS).unwrap();
-+        let squashed = generated.squash_noise().unwrap();
-+        check(
-+            &format!("one time pad high level squashed mask compress ({params})"),
-+            || squashed.get_compress_size_on_gpu().unwrap(),
-+            || squashed.compress().unwrap(),
-+        );
-+
-         let stored = gpu_mask.compress().unwrap();
-         check(
-             &format!("one time pad high level decompress ({params})"),
+ #[inline]
+ fn bit_rev(nbits: u32, i: usize) -> usize {
+-    i.reverse_bits() >> (usize::BITS - nbits)
++    i.reverse_bits()
++        .checked_shr(usize::BITS - nbits)
++        // Can only overflow if nbits is 0, so returning 0 here is ok
++        .unwrap_or(0)
+ }
+ 
+ #[cfg(any(test, feature = "serde"))]
 ```
 
-**File**: `tfhe/src/high_level_api/transciphering/one_time_pad.rs` (modified, +186/-0)
+**File**: `tfhe/src/core_crypto/commons/traits/container.rs` (modified, +6/-0)
 ```diff
-@@ -4,6 +4,8 @@ use super::{cpu_transcipher, StreamCiphertext, TranscipherSession};
- use crate::conformance::ParameterSetConformant;
- #[cfg(feature = "gpu")]
- use crate::core_crypto::gpu::vec::GpuIndex;
-+#[cfg(feature = "gpu")]
-+use crate::core_crypto::gpu::CudaStreams;
- use crate::high_level_api::backward_compatibility::transciphering::{
-     CompressedOneTimePadFheSecretMaskVersions,
-     CompressedSquashedNoiseOneTimePadFheSecretMaskVersions, OneTimePadFheSecretMaskVersions,
-@@ -19,12 +21,16 @@ use crate::high_level_api::global_state::{device_of_internal_keys, try_with_inte
- #[cfg(feature = "gpu")]
- use crate::high_level_api::keys::CudaServerKey;
- use crate::high_level_api::keys::InternalServerKey;
-+#[cfg(feature = "gpu")]
-+use crate::high_level_api::traits::SquashNoiseSizeOnGpu;
- use crate::high_level_api::traits::{SquashNoise, Tagged};
- use crate::high_level_api::{
-     CompressedCiphertextListConformanceParams,
-     CompressedSquashedNoiseCiphertextListConformanceParams, SquashedNoiseCiphertextState,
- };
- #[cfg(feature = "gpu")]
-+use crate::integer::gpu::ciphertext::CudaRadixShape;
-+#[cfg(feature = "gpu")]
- use crate::integer::gpu::transciphering::ciphers::one_time_pad::{
-     get_one_time_pad_transcipher_size_on_gpu, CudaOneTimePadFheSecretMask, CudaOneTimePadState,
-     CudaSquashedNoiseOneTimePadFheSecretMask,
-@@ -172,6 +178,16 @@ impl InnerOneTimePadFheSecretMask {
-             )),
-         }
+@@ -60,12 +60,18 @@ impl<T> ContainerMut for aligned_vec::AVec<T> {}
+ 
+ pub trait IntoContainerOwned: Container + AsMut<[Self::Element]> {
+     fn collect<I: Iterator<Item = Self::Element>>(iter: I) -> Self;
++
++    fn from_avec(vec: aligned_vec::AVec<Self::Element>) -> Self;
+ }
+ 
+ impl<T> IntoContainerOwned for aligned_vec::ABox<[T]> {
+     fn collect<I: Iterator<Item = Self::Element>>(iter: I) -> Self {
+         aligned_vec::AVec::<T, _>::from_iter(0, iter).into_boxed_slice()
      }
 +
-+    /// Returns the shape `self` has on the GPU, and whether [`Self::on_gpu`] borrows `self`,
-+    /// without allocating anything on the GPU
-+    #[cfg(feature = "gpu")]
-+    fn gpu_shape(&self, streams: &CudaStreams) -> (CudaRadixShape, bool) {
-+        match self {
-+            Self::Cuda(mask) => (mask.shape(), streams.is_on_first_gpu(mask.gpu_indexes())),
-+            Self::Cpu(mask) => (CudaRadixShape::of_cpu_blocks(mask.ciphertexts()), false),
-+        }
++    fn from_avec(vec: aligned_vec::AVec<Self::Element>) -> Self {
++        vec.into_boxed_slice()
 +    }
  }
  
- /// Brings the mask back to the CPU, for serialization and for a session with a server key on
-@@ -288,6 +304,30 @@ impl OneTimePadFheSecretMask {
-         })
-     }
- 
-+    /// Returns the GPU memory (in bytes) that [`Self::new_random`] allocates for a pad of
-+    /// `n_bits` bits, the pad included, or 0 when the current server key is not a GPU key.
-+    ///
-+    /// # Errors
-+    ///
-+    /// If no server key is set, if the current server key has no transciphering key, or if
-+    /// [`Self::new_random`] would reject `n_bits` with this key.
-+    #[cfg(feature = "gpu")]
-+    pub fn get_new_random_size_on_gpu(n_bits: u64) -> crate::Result<u64> {
-+        try_with_internal_keys(|keys| match keys {
-+            Some(InternalServerKey::Cuda(cuda_key)) => {
-+                CudaOneTimePadFheSecretMask::get_new_random_size_on_gpu(
-+                    cuda_key.transciphering_key()?,
-+                    cuda_key.pbs_key(),
-+                    n_bits,
-+                    &cuda_key.streams,
-+                )
-+                .map_err(|e| crate::error!("{e}"))
-+            }
-+            Some(_) => Ok(0),
-+            None => Err(UninitializedServerKey.into()),
-+        })
-+    }
-+
-     /// Transcipher `input` with the pad bits at its encryption counter, using the current server
-     /// key.
-     ///
-@@ -418,6 +458,47 @@ impl OneTimePadFheSecretMask {
-             None => Err(UninitializedServerKey.into()),
-         })
-     }
-+
-+    /// Returns the GPU memory (in bytes) that [`Self::compress`] allocates, or 0 when the current
-+    /// server key is not a GPU key.
-+    ///
-+    /// It covers the copy of a pad held by another device than the current server key, and the
-+    /// compression itself.
-+    ///
-+    /// # Errors
-+    ///
-+    /// If no server key is set, or if the current server key has no compression key.
-+    #[cfg(feature = "gpu")]
-+    pub fn get_compress_size_on_gpu(&self) -> crate::Result<u64> {
-+        try_with_internal_keys(|keys| match keys {
-+            Some(InternalServerKey::Cuda(cuda_key)) => {
-+                let compression_key = cuda_key
-+                    .key
-+                    .compression_key
-+                    .as_ref()
-+                    .ok_or_else(|| crate::error!("Compression key not set in server key"))?;
-+                let streams = &cuda_key.streams;
-+
-+                let compression = match &self.inner {
-+                    InnerOneTimePadFheSecretMask::Cuda(mask) => {
-+                        mask.get_compress_size_on_gpu(compression_key, streams)
-+                    }
-+                    InnerOneTimePadFheSecretMask::Cpu(mask) => {
-+                        CudaOneTimePadFheSecretMask::get_compress_from_cpu_size_on_gpu(
-+                            mask,
-+                            compression_key,
-+                            streams,
-+                        )
-+                    }
-+                };
-+                let (shape, on_gpu) = self.inner.gpu_shape(streams);
-+                let copy = if on_gpu { 0 } else { shape.size_on_gpu };
-+                Ok(copy + compres
+ pub trait Split: Sized {
 ```
 
-**File**: `tfhe/src/integer/gpu/ciphertext/mod.rs` (modified, +6/-3)
+**File**: `tfhe/src/core_crypto/entities/lwe_multi_bit_bootstrap_key/fft64_lwe_multi_bit_bootstrap_key.rs` (modified, +12/-10)
 ```diff
-@@ -49,16 +49,19 @@ mod shape {
-             }
+@@ -248,19 +248,21 @@ impl<C: Container<Element = c64>> ParameterSetConformant for FourierLweMultiBitB
+             ciphertext_modulus: _expected_ciphertext_modulus,
+         } = parameter_set;
+ 
+-        if input_lwe_dimension.0 % grouping_factor.0 != 0 {
++        if !expected_polynomial_size.0.is_multiple_of(2) {
+             return false;
          }
  
--        /// The blocks of `ct` keep their LWE size and degree when copied to the GPU
-         pub(crate) fn of_cpu<T: crate::integer::IntegerRadixCiphertext>(ct: &T) -> Self {
--            let blocks = ct.blocks();
-+            Self::of_cpu_blocks(ct.blocks())
+-        data.container_len()
+-            == fourier_lwe_multi_bit_bootstrap_key_size(
+-                *input_lwe_dimension,
+-                *glwe_size,
+-                *polynomial_size,
+-                *decomposition_level_count,
+-                *grouping_factor,
+-            )
+-            .unwrap()
++        let Ok(expected_container_len) = fourier_lwe_multi_bit_bootstrap_key_size(
++            *expected_input_lwe_dimension,
++            *expected_output_glwe_size,
++            *expected_polynomial_size,
++            *expected_decomp_level_count,
++            *expected_grouping_factor,
++        ) else {
++            return false;
++        };
++
++        data.container_len() == expected_container_len
+             && grouping_factor == expected_grouping_factor
+             && decomposition_base_log == expected_decomp_base_log
+             && decomposition_level_count == expected_decomp_level_count
+```
+
+**File**: `tfhe/src/core_crypto/fft_impl/fft64/crypto/bootstrap.rs` (modified, +12/-7)
+```diff
+@@ -676,13 +676,18 @@ impl<C: Container<Element = c64>> ParameterSetConformant for FourierLweBootstrap
+             ciphertext_modulus: _expected_ciphertext_modulus,
+         } = parameter_set;
+ 
+-        data.container_len()
+-            == input_lwe_dimension.0
+-                * fourier_ggsw_ciphertext_size(
+-                    *glwe_size,
+-                    polynomial_size.to_fourier_polynomial_size(),
+-                    *decomposition_level_count,
+-                )
++        if !expected_polynomial_size.0.is_multiple_of(2) {
++            return false;
 +        }
 +
-+        /// The blocks keep their LWE size and degree when copied to the GPU
-+        pub(crate) fn of_cpu_blocks(blocks: &[crate::shortint::Ciphertext]) -> Self {
-             Self {
-                 num_blocks: blocks.len(),
-                 size_on_gpu: blocks
-                     .iter()
-                     .map(|block| (block.ct.lwe_size().0 * std::mem::size_of::<u64>()) as u64)
-                     .sum(),
--                is_clean: ct.is_clean(),
-+                is_clean: blocks.iter().all(crate::shortint::Ciphertext::is_clean),
-             }
-         }
-     }
++        let expected_container_len = expected_input_lwe_dimension.0
++            * fourier_ggsw_ciphertext_size(
++                *expected_output_glwe_size,
++                expected_polynomial_size.to_fourier_polynomial_size(),
++                *expected_decomp_level_count,
++            );
++
++        data.container_len() == expected_container_len
+             && decomposition_base_log == expected_decomp_base_log
+             && decomposition_level_count == expected_decomp_level_count
+             && input_lwe_dimension == expected_input_lwe_dimension
 ```
 
-**File**: `tfhe/src/integer/gpu/transciphering/ciphers/one_time_pad/mod.rs` (modified, +98/-9)
+**File**: `tfhe/src/core_crypto/fft_impl/fft64/crypto/tests.rs` (modified, +81/-0)
 ```diff
-@@ -32,7 +32,7 @@ use crate::integer::gpu::ciphertext::compressed_ciphertext_list::CudaCompressedC
- use crate::integer::gpu::ciphertext::info::CudaRadixCiphertextInfo;
- use crate::integer::gpu::ciphertext::squashed_noise::CudaSquashedNoiseRadixCiphertext;
- use crate::integer::gpu::ciphertext::{
--    CudaCompressedSquashedNoiseCiphertextList, CudaIntegerRadixCiphertext,
-+    CudaCompressedSquashedNoiseCiphertextList, CudaIntegerRadixCiphertext, CudaRadixShape,
-     CudaUnsignedRadixCiphertext,
- };
- use crate::integer::gpu::list_compression::server_keys::{
-@@ -209,6 +209,10 @@ impl CudaOneTimePadFheSecretMask {
-         }
-     }
- 
-+    pub(crate) fn shape(&self) -> CudaRadixShape {
-+        CudaRadixShape::of_gpu(&self.secret_mask)
-+    }
+@@ -11,3 +11,84 @@ fn test_bootstrap_u64() {
+ fn test_bootstrap_u32() {
+     test_bootstrap_generic::<u32, FourierLweBootstrapKeyOwned>(FFT_U32_PARAMS);
+ }
 +
-     /// Same list as [OneTimePadFheSecretMask::compress], built on GPU. The result is the CPU type,
-     /// since it is what gets stored. A mask compressed on one device can then be decompressed on
-     /// the other.
-@@ -264,6 +268,26 @@ impl CudaOneTimePadFheSecretMask {
-         )
-     }
- 
-+    /// GPU memory used by [Self::compress] on the copy of `mask` made by [Self::from_cpu], in
-+    /// bytes, the copy excluded
-+    pub fn get_compress_from_cpu_size_on_gpu(
-+        mask: &OneTimePadFheSecretMask,
-+        comp_key: &CudaCompressionKey,
-+        streams: &CudaStreams,
-+    ) -> u64 {
-+        let ciphertexts = mask.ciphertexts();
-+        let Some(first) = ciphertexts.first() else {
-+            return 0;
-+        };
-+        comp_key.get_compression_size_on_gpu(
-+            ciphertexts.len() as u32,
-+            first.ct.lwe_size().to_lwe_dimension(),
-+            first.message_modulus,
-+            first.carry_modulus,
-+            streams,
-+        )
-+    }
++#[test]
++fn test_bootstrap_key_conformance_rejects_invalid_fields() {
++    use crate::conformance::ParameterSetConformant;
++    use crate::core_crypto::fft_impl::fft64::crypto::bootstrap::LweBootstrapKeyConformanceParams;
++    use crate::core_crypto::prelude::*;
 +
-     /// GPU counterpart of [CompressedOneTimePadFheSecretMask::decompress]. All the mask
-     /// ciphertexts are decompressed in one call to the backend.
-     pub fn decompress(
-@@ -364,14 +388,18 @@ impl CudaOneTimePadFheSecretMask {
-         sks: &CudaServerKey,
-         streams: &CudaStreams,
-     ) -> u64 {
--        let ct_count = self.secret_mask.as_ref().d_blocks.lwe_ciphertext_count().0;
--        if ct_count == 0 {
--            0
--        } else if self.packed_squashed_layout(sks).is_some() {
--            nsk.get_squash_ciphertext_noise_size_on_gpu(sks, ct_count, streams)
--        } else {
--            nsk.get_squash_ciphertext_noise_without_packing_size_on_gpu(sks, ct_count, streams)
--        }
-+        squash_noise_size_on_gpu(self.ciphertext_count(), &self.layout, nsk, sks, streams)
-+    }
++    let params = LweBootstrapKeyConformanceParams {
++        decomp_base_log: DecompositionBaseLog(2),
++        decomp_level_count: DecompositionLevelCount(1),
++        input_lwe_dimension: LweDimension(2),
++        output_glwe_size: GlweSize(2),
++        polynomial_size: PolynomialSize(256),
++        ciphertext_modulus: CiphertextModulus::new_native(),
++    };
 +
-+    /// GPU memory used by [Self::squash_noise] on the copy of `mask` made by [Self::from_cpu], in
-+    /// bytes, the copy excluded
-+    pub fn get_squash_noise_from_cpu_size_on_gpu(
-+        mask: &OneTimePadFheSecretMask,
-+        nsk: &CudaNoiseSquashingKey,
-+        sks: &CudaServerKey,
-+        streams: &CudaStreams,
-+    ) -> u64 {
-+        squash_noise_size_on_gpu(mask.ciphertexts().len(), mask.layout(), nsk, sks, streams)
++    let bsk = FourierLweBootstrapKeyOwned::new(
++        params.input_lwe_dimension,
++        params.output_glwe_size,
++        params.polynomial_size,
++        params.decomp_base_log,
++        params.decomp_level_count,
++    );
++    assert!(bsk.is_conformant(&params));
++
++    let odd_polynomial_size_params = LweBootstrapKeyConformanceParams {
++        polynomial_size: PolynomialSize(257),
++        ..params
++    };
++    assert!(!bsk.is_conformant(&odd_polynomial_size_params));
++
++    // Used to overflow when computing the expected size from the key fields
++    let mut json = serde_json::to_value(&bsk).unwrap();
++    json["input_lwe_dimension"] = serde_json::json!(usize::MAX);
++    let bsk: FourierLweBootstrapKeyOwned = serde_json::from_value(json).unwrap();
++    assert!(!bsk.is_conformant(&params));
++}
++
++#[test]
++fn test_multi_bit_bootstrap_key_conformance_rejects_invalid_fields() {
++    use crate::conformance::ParameterSetConformant;
++    use crate::core_crypto::prelude::*;
++
++    let params = MultiBitBootstrapKeyConformanceParams {
++        decomp_base_log: DecompositionBaseLog(2),
++        decomp_level_count: DecompositionLevelCount(1),
++        input_lwe_dimension: LweDimension(4),
++        output_glwe_size: GlweSize(2),
++        polynomial_size: PolynomialSize(256),
++        grouping_factor: LweBskGroupingFactor(2),
++        ciphertext_modulus: CiphertextModulus::new_native(),
++    };
++
++    let bsk = FourierLweMultiBitBootstrapKeyOwned::new(
++        params.input_lwe_dimension,
++        params.output_glwe_size,
++        params.polynomial_size,
++        params.decomp_base_log,
++        params.decomp_level_count,
++        params.grouping_factor,
++    );
++    assert!(bsk.is_conformant(&params));
++
++    let odd_polynomial_size_params = MultiBitBootstrapKeyConformanceParams {
++        polynomial_size: PolynomialSize(257),
++        ..params
++    };
++    assert!(!bsk.is_conformant(&odd_polynomial_size_params));
++
++    let non_multiple_lwe_dimension_params = MultiBitBootstrapKeyConformanceParams {
++        input_lwe_dimension: LweDimension(5),
++        ..params
++    };
++    assert!(!bsk.is_conformant(&non_multiple_lwe_dimension_params));
++
++    // Used to divide by zero
++    let mut json = serde_json::to_value(&bsk).unwrap();
++    json["grouping_factor"] = serde_json::json!(0usize);
++    let bsk: FourierLweMultiBitBootstrapKeyOwned = serde_json::from_value(json).unwrap();
++    assert!(!bsk.is_conformant(&params));
++}
+```
+
+**File**: `tfhe/src/core_crypto/fft_impl/fft64/math/fft/mod.rs` (modified, +33/-10)
+```diff
+@@ -10,7 +10,7 @@ use crate::core_crypto::commons::plan::GenericPlanMap;
+ use crate::core_crypto::commons::traits::{Container, ContainerMut, IntoContainerOwned};
+ use crate::core_crypto::commons::utils::izip_eq;
+ use crate::core_crypto::entities::*;
+-use aligned_vec::{avec, ABox};
++use aligned_vec::{avec, ABox, AVec};
+ use dyn_stack::{PodStack, StackReq};
+ use rayon::prelude::*;
+ use std::any::TypeId;
+@@ -674,6 +674,10 @@ impl<C: Container<Element = c64>> serde::Serialize for FourierPolynomialList<C>
      }
+ }
  
-     /// Layout of the squashed mask when its ciphertexts are packed by pairs, None when they are
-@@ -401,6 +429,31 @@ impl CudaOneTimePadFheSecretMask {
++/// Largest polynomial size accepted when deserializing a [`FourierPolynomialList`]. An FFT plan
++/// of that size is created before the polynomials are read.
++const MAX_DESERIALIZED_POLYNOMIAL_SIZE: PolynomialSize = PolynomialSize(1 << 20);
++
+ impl<'de, C: IntoContainerOwned<Element = c64>> serde::Deserialize<'de>
+     for FourierPolynomialList<C>
+ {
+@@ -694,8 +698,6 @@ impl<'de, C: IntoContainerOwned<Element = c64>> serde::Deserialize<'de>
+                 self,
+                 mut seq: A,
+             ) -> Result<Self::Value, A::Error> {
+-                use crate::core_crypto::commons::traits::Split;
+-
+                 let str = "sequence of two fields and Fourier polynomials";
  
- /// Mask or keystream ciphertexts of the CPU, as the blocks of a radix on GPU. The copy to the GPU
- /// reads the LWE size in the first ciphertext, so the radix of an empty list comes from sks.
-+/// GPU memory used to squash the noise of a mask of `ct_count` ciphertexts with `layout`, packed
-+/// by pairs when the parameters allow it, as in [CudaOneTimePadFheSecretMask::squash_noise]
-+fn squash_noise_size_on_gpu(
-+    ct_count: usize,
-+    layout: &KeyStreamLayout,
-+    nsk: &CudaNoiseSquashingKey,
-+    sks: &CudaServerKey,
-+    streams: &CudaStreams,
-+) -> u64 {
-+    let packed = packed_squashed_layout(
-+        layout,
-+        sks.message_modulus,
-+        sks.carry_modulus,
-+        sks.max_noise_level,
+                 let Some(polynomial_size) = seq.next_element::<PolynomialSize>()? else {
+@@ -722,17 +724,38 @@ impl<'de, C: IntoContainerOwned<Element = c64>> serde::Deserialize<'de>
+                     }
+                 }
+ 
+-                let mut data = C::collect(
+-                    (0..(polynomial_size.to_fourier_polynomial_size().0 * chunk_count))
+-                        .map(|_| c64::default()),
+-                );
++                if !polynomial_size.0.is_multiple_of(2) {
++                    return Err(serde::de::Error::custom(format!(
++                        "Invalid polynomial size {}, must be a multiple of 2",
++                        polynomial_size.0
++                    )));
++                }
++
++                let fourier_polynomial_size = polynomial_size.to_fourier_polynomial_size();
++
++                if chunk_count != 0
++                    && (!fourier_polynomial_size.0.is_power_of_two()
++                        || polynomial_size > MAX_DESERIALIZED_POLYNOMIAL_SIZE)
++                {
++                    return Err(serde::de::Error::custom(format!(
++                        "Invalid polynomial size {}, must be a power of 2 and at most {}",
++                        polynomial_size.0, MAX_DESERIALIZED_POLYNOMIAL_SIZE.0
++                    )));
++                }
++
++                // Grow the buffer as polynomials are read, so that memory usage is bounded by the
++                // size of the serialized data rather than by the untrusted chunk count.
++                let mut data = AVec::<c64>::new(0);
+ 
+                 if chunk_count != 0 {
+                     let fft = Fft::new(polynomial_size);
+-                    for (i, buf) in data.as_mut().split_into(chunk_count).enumerate() {
++                    for i in 0..chunk_count {
++                        let start = data.len();
++                        data.resize(start + fourier_polynomial_size.0, c64::default());
++
+                         match seq.next_element_seed(FillFourier {
+                             fft: fft.as_view(),
+-                            buf,
++                            buf: &mut data[start..],
+                         })? {
+                             Some(()) => (),
+                             None => {
+@@ -746,7 +769,7 @@ impl<'de, C: IntoContainerOwned<Element = c64>> serde::Deserialize<'de>
+                 }
+ 
+                 Ok(FourierPolynomialList {
+-                    data,
++                    data: C::from_avec(data),
+                     polynomial_size,
+                 })
+             }
+```
+
+**File**: `tfhe/src/core_crypto/fft_impl/fft64/math/fft/tests.rs` (modified, +55/-1)
+```diff
+@@ -1,6 +1,6 @@
+ use super::*;
+ use crate::core_crypto::commons::test_tools::{modular_distance, new_random_generator};
+-use aligned_vec::avec;
++use aligned_vec::{avec, ABox, AVec};
+ use dyn_stack::PodBuffer;
+ 
+ fn test_roundtrip<Scalar: UnsignedTorus>() {
+@@ -286,3 +286,57 @@ fn f64_to_i64_bit_twiddles() {
+         assert_eq!(value, x as i64);
+     }
+ }
++
++#[test]
++fn fourier_polynomial_list_serde_roundtrip() {
++    let polynomial_size = PolynomialSize(1024);
++    let chunk_count = 3;
++    let data: ABox<[c64]> = AVec::<c64>::from_iter(
++        0,
++        (0..polynomial_size.to_fourier_polynomial_size().0 * chunk_count)
++            .map(|i| c64::new(i as f64, -(i as f64))),
 +    )
-+    .is_some();
-+    if ct_count == 0 {
-+        0
-+    } else if packed {
-+        nsk.get_squash_ciphertext_noise_size_on_gpu(sks, ct_count, streams)
-+    } else {
-+        nsk.get_squash_ciphertext_noise_without_packing_size_on_gpu(sks, ct_count, streams)
++    .into_boxed_slice();
++    let list = FourierPolynomialList {
++        data,
++        polynomial_size,
++    };
++
++    let bytes = bincode::serialize(&list).unwrap();
++    let deserialized: FourierPolynomialList<ABox<[c64]>> = bincode::deserialize(&bytes).unwrap();
++
++    assert_eq!(deserialized.polynomial_size, list.polynomial_size);
++    assert_eq!(deserialized.data, list.data);
++}
++
++#[test]
++fn fourier_polynomial_list_deserialize_rejects_invalid_header() {
++    // Serialized header of a FourierPolynomialList: sequence length, polynomial size, chunk count
++    let header = |polynomial_size: usize, chunk_count: usize| {
++        bincode::serialize(&(
++            chunk_count.saturating_add(2) as u64,
++            polynomial_size as u64,
++            chunk_count as u64,
++        ))
++        .unwrap()
++    };
++
++    for (polynomial_size, chunk_count) in [
++        // odd
++        (3, 0),
++        (3, 1),
++        // not a power of 2
++        (0, 1),
++        (6, 1),
++        // too large
++        (1 << 21, 1),
++        // overflowing and/or larger than the serialized data
++        (1024, usize::MAX),
++    ] {
++        let bytes = header(polynomial_size, chunk_count);
++        assert!(
++            bincode::deserialize::<FourierPolynomialList<ABox<[c64]>>>(&bytes).is_err(),
++            "polynomial_size: {polynomial_size}, chunk_count: {chunk_count}"
++        );
++    }
++}
+```
+
+---
+
+### Incident Patch 2: `e16576b7` (2026-12-10)
+**Commit Message**: fix(gpu)!: make gpu encrypted rotations behavior consistent (#4203)
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/goldschmidt_division.h` (modified, +2/-2)
+```diff
+@@ -302,11 +302,11 @@ template <typename Torus> struct int_goldschmidt_division_buffer {
+     // Two shifters: the denominator stays at operand width, the numerator is
+     // widened first so that shifting it left cannot lose its top bits.
+     shift_d_mem = new int_shift_and_rotate_buffer<Torus>(
+-        streams, LEFT_SHIFT, false, params, num_blocks, counter_blocks,
++        streams, LEFT_SHIFT, false, params, num_blocks, counter_blocks, nullptr,
+         allocate_gpu_memory, size_tracker);
+     shift_n_mem = new int_shift_and_rotate_buffer<Torus>(
+         streams, LEFT_SHIFT, false, params, 2 * num_blocks, counter_blocks,
+-        allocate_gpu_memory, size_tracker);
++        nullptr, allocate_gpu_memory, size_tracker);
+ 
+     // Seed table: for d's top (lut_precision + 1) bits, x0 such that
+     // (1 + x0) * d < 1 and 1 + x0 approximates 1/d to lut_precision bits.
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/integer.h` (modified, +3/-2)
+```diff
+@@ -270,12 +270,13 @@ uint64_t scratch_cuda_shift_and_rotate_64_inplace_async(
+     CudaLweBootstrapKeyParamsFFI bsk_params,
+     CudaLweKeyswitchKeyParamsFFI ksk_params, uint32_t num_blocks,
+     uint32_t num_shift_blocks, uint32_t message_modulus, uint32_t carry_modulus,
+-    SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed, bool allocate_gpu_memory);
++    SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed,
++    const CudaScalarDivisorFFI *amount_divisor_ffi, bool allocate_gpu_memory);
+ 
+ void cuda_shift_and_rotate_64_inplace_async(
+     CudaStreamsFFI streams, CudaRadixCiphertextFFI *lwe_array,
+     CudaRadixCiphertextFFI const *lwe_shift, int8_t *mem_ptr, void *const *bsks,
+-    void *const *ksks);
++    void *const *ksks, const CudaScalarDivisorFFI *amount_divisor_ffi);
+ 
+ void cleanup_cuda_shift_and_rotate_64_inplace(CudaStreamsFFI streams,
+                                               int8_t **mem_ptr_void);
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/shift_and_rotate.h` (modified, +61/-7)
+```diff
+@@ -2,6 +2,7 @@
+ #include "integer/block_shift_and_rotate.h"
+ #include "integer/comparison.h"
+ #include "integer_utilities.h"
++#include "scalar_div.h"
+ 
+ /// @brief Buffers and LUTs of the bit-level barrel shifter, which explodes
+ /// both operands into one-bit ciphertexts and runs one cmux per bit per round.
+@@ -192,18 +193,39 @@ template <typename Torus> struct int_shift_and_rotate_buffer {
+   /// same PBS.
+   int_radix_lut<Torus> *overshift_cleanup_lut;
+ 
++  /// @brief Scratch of the reduction of a rotation amount modulo the bit width
++  /// of the value. The barrel shifters read the ceil(log2(width)) low bits of
++  /// the amount and drop the others. Example with a width of 12 and an amount
++  /// of 16: the rotation is by 16 % 12 = 4, whereas the 4 bits read hold 0, so
++  /// the amount is reduced first. Null for a shift. Null for a rotation when
++  /// no bit is dropped, or when the width is a power of two, where a dropped
++  /// bit weighs a multiple of the width.
++  int_unsigned_scalar_div_rem_buffer<Torus> *amount_rem_mem;
++  /// @brief Quotient of the amount by the bit width, a by-product of the
++  /// reduction. Null when amount_rem_mem is.
++  CudaRadixCiphertextFFI *tmp_amount_quotient;
++  /// @brief Amount modulo the bit width. Null when amount_rem_mem is.
++  CudaRadixCiphertextFFI *tmp_reduced_amount;
++  /// @brief Bits of the bit width, from the least significant one. The
++  /// reduction multiplies the quotient by the width through them.
++  std::vector<uint64_t> width_bits;
++  /// @brief For each bit position in a block, 1 when a bit of the width at
++  /// that position, in any block, is set.
++  std::vector<uint64_t> width_has_bit_set;
++
+   /// @brief Bit index the bit-level barrel shifter counts its rotations
+   /// from: 0 for a left shift, the bit width otherwise.
+   Torus offset;
+   bool gpu_memory_allocated;
+ 
+-  int_shift_and_rotate_buffer(CudaStreams streams,
+-                              SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed,
+-                              int_radix_params params,
+-                              uint32_t num_radix_blocks,
+-                              uint32_t num_shift_blocks,
+-                              bool allocate_gpu_memory,
+-                              uint64_t &size_tracker) {
++  /// @param amount_divisor_ffi Precomputed constants of the division of the
++  /// amount by the bit width of the value. Null when the amount needs no
++  /// reduction.
++  int_shift_and_rotate_buffer(
++      CudaStreams streams, SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed,
++      int_radix_params params, uint32_t num_radix_blocks,
++      uint32_t num_shift_blocks, const CudaScalarDivisorFFI *amount_divisor_ffi,
++      bool allocate_gpu_memory, uint64_t &size_tracker) {
+     this->shift_type = shift_type;
+     this->is_signed = is_signed;
+     this->params = params;
+@@ -272,6 +294,28 @@ template <typename Torus> struct int_shift_and_rotate_buffer {
+           padded_shift_num_blocks, params.big_lwe_dimension, size_tracker,
+           allocate_gpu_memory);
+     }
++
++    amount_rem_mem = nullptr;
++    tmp_amount_quotient = nullptr;
++    tmp_reduced_amount = nullptr;
++    if (amount_divisor_ffi != nullptr) {
++      width_has_bit_set.assign(bits_per_block, 0);
++      uint32_t num_set_width_bits = 0;
++      for (uint32_t width = total_nb_bits; width != 0; width >>= 1) {
++        width_has_bit_set[width_bits.size() % bits_per_block] |= width & 1;
++        num_set_width_bits += width & 1;
++        width_bits.push_back(width & 1);
++      }
++      amount_rem_mem = new int_unsigned_scalar_div_rem_buffer<Torus>(
++          streams, params, num_shift_blocks, amount_divisor_ffi,
++          num_set_width_bits, allocate_gpu_memory, size_tracker);
++      tmp_amount_quotient = new CudaRadixCiphertextFFI;
++      tmp_reduced_amount = new CudaRadixCiphertextFFI;
++      for (auto amount : {tmp_amount_quotient, tmp_reduced_amount})
++        create_zero_radix_ciphertext_async<Torus>(
++            streams.stream(0), streams.gpu_index(0), amount, num_shift_blocks,
++            params.big_lwe_dimension, size_tracker, allocate_gpu_memory);
++    }
+   }
+ 
+   /// @brief Allocates and initializes the buffers and LUTs used to fix up the
+@@ -409,6 +453,16 @@ template <typename Torus> struct int_shift_and_rotate_buffer {
+       delete tmp_padded_shift;
+     }
+ 
++    if (amount_rem_mem != nullptr) {
++      amount_rem_mem->release(streams);
++      delete amount_rem_mem;
++      for (auto amount : {tmp_amount_quotient, tmp_reduced_amount}) {
++        release_radix_ciphertext_async(streams.stream(0), streams.gpu_index(0),
++                                       amount, gpu_memory_allocated);
++        delete amount;
++      }
++    }
++
+     cuda_synchronize_stream(streams.stream(0), streams.gpu_index(0));
+   }
+ 
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/goldschmidt_division.cuh` (modified, +5/-4)
+```diff
+@@ -298,15 +298,16 @@ __host__ void goldschmidt_normalize(CudaStreams streams,
+ 
+   copy_radix_ciphertext_async<Torus>(stream, gpu_index, &mem->shifted_d,
+                                      denominator);
+-  host_shift_and_rotate_inplace<Torus, KSTorus>(streams, &mem->shifted_d,
+-                                                &mem->leading_zeros,
+-                                                mem->shift_d_mem, bsks, ksks);
++  host_shift_and_rotate_inplace<Torus, KSTorus>(
++      streams, &mem->shifted_d, &mem->leading_zeros, mem->shift_d_mem, bsks,
++      ksks, nullptr);
+   goldschmidt_blockshift<Torus>(streams, &mem->current_d, &mem->shifted_d,
+                                 (int32_t)(fp_blocks - num_blocks));
+ 
+   goldschmidt_blockshift<Torus>(streams, &mem->wide_n, numerator, 0);
+   host_shift_and_rotate_inplace<Torus, KSTorus>(
+-      streams, &mem->wide_n, &mem->leading_zeros, mem->shift_n_mem, bsks, ksks);
++      streams, &mem->wide_n, &mem->leading_zeros, mem->shift_n_mem, bsks, ksks,
++      nullptr);
+   goldschmidt_blockshift<Torus>(streams, &mem->current_n, &mem->wide_n,
+                                 (int32_t)fp_blocks - 2 * (int32_t)num_blocks);
+   POP_RANGE()
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/shift_and_rotate.cu` (modified, +5/-4)
+```diff
+@@ -5,25 +5,26 @@ uint64_t scratch_cuda_shift_and_rotate_64_inplace_async(
+     CudaLweBootstrapKeyParamsFFI bsk_params,
+     CudaLweKeyswitchKeyParamsFFI ksk_params, uint32_t num_blocks,
+     uint32_t num_shift_blocks, uint32_t message_modulus, uint32_t carry_modulus,
+-    SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed, bool allocate_gpu_memory) {
++    SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed,
++    const CudaScalarDivisorFFI *amount_divisor_ffi, bool allocate_gpu_memory) {
+   int_radix_params params(bsk_params, ksk_params, message_modulus,
+                           carry_modulus);
+ 
+   return scratch_cuda_shift_and_rotate<uint64_t>(
+       CudaStreams(streams), (int_shift_and_rotate_buffer<uint64_t> **)mem_ptr,
+       num_blocks, num_shift_blocks, params, shift_type, is_signed,
+-      allocate_gpu_memory);
++      amount_divisor_ffi, allocate_gpu_memory);
+ }
+ 
+ void cuda_shift_and_rotate_64_inplace_async(
+     CudaStreamsFFI streams, CudaRadixCiphertextFFI *lwe_array,
+     CudaRadixCiphertextFFI const *lwe_shift, int8_t *mem_ptr, void *const *bsks,
+-    void *const *ksks) {
++    void *const *ksks, const CudaScalarDivisorFFI *amount_divisor_ffi) {
+ 
+   host_shift_and_rotate_inplace<uint64_t>(
+       CudaStreams(streams), lwe_array, lwe_shift,
+       (int_shift_and_rotate_buffer<uint64_t> *)mem_ptr, bsks,
+-      (uint64_t **)(ksks));
++      (uint64_t **)(ksks), amount_divisor_ffi);
+ }
+ 
+ void cleanup_cuda_shift_and_rotate_64_inplace(CudaStreamsFFI streams,
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/shift_and_rotate.cuh` (modified, +31/-8)
+```diff
+@@ -7,6 +7,7 @@
+ #include "integer/block_shift_and_rotate.cuh"
+ #include "integer/integer_utilities.h"
+ #include "integer/scalar_comparison.cuh"
++#include "integer/scalar_div.cuh"
+ #include "integer/shift_and_rotate.h"
+ #include "pbs/programmable_bootstrap_classic.cuh"
+ #include "scalar_mul.cuh"
+@@ -16,11 +17,11 @@ __host__ uint64_t scratch_cuda_shift_and_rotate(
+     CudaStreams streams, int_shift_and_rotate_buffer<Torus> **mem_ptr,
+     uint32_t num_radix_blocks, uint32_t num_shift_blocks,
+     int_radix_params params, SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed,
+-    bool allocate_gpu_memory) {
++    const CudaScalarDivisorFFI *amount_divisor_ffi, bool allocate_gpu_memory) {
+   uint64_t size_tracker = 0;
+   *mem_ptr = new int_shift_and_rotate_buffer<Torus>(
+       streams, shift_type, is_signed, params, num_radix_blocks,
+-      num_shift_blocks, allocate_gpu_memory, size_tracker);
++      num_shift_blocks, amount_divisor_ffi, allocate_gpu_memory, size_tracker);
+   return size_tracker;
+ }
+ 
+@@ -90,20 +91,42 @@ __host__ void host_apply_overshift_cleanup(
+       num_radix_blocks);
+ }
+ 
++/// @brief Shifts or rotates lwe_array in place by the encrypted amount
++/// lwe_shift. A rotation is by the amount modulo the bit width of lwe_array.
++/// @tparam Torus Integer type of the ciphertexts.
++/// @tparam KSTorus Integer type of the keyswitch keys.
++/// @param streams Streams the computation runs on.
++/// @param lwe_array Value to shift or rotate, replaced by the result.
++/// @param lwe_shift Amount, with as many blocks as given to the scratch.
++/// @param mem Scratch buffer, which holds the operation to perform.
++/// @param bsks Bootstrapping keys, one per GPU.
++/// @param ksks Keyswitch keys, one per GPU.
++/// @param amount_divisor_ffi The one given to the scratch.
+ template <typename Torus, typename KSTorus>
+-__host__ void
+-host_shift_and_rotate_inplace(CudaStreams streams,
+-                              CudaRadixCiphertextFFI *lwe_array,
+-                              CudaRadixCiphertextFFI const *lwe_shift,
+-                              int_shift_and_rotate_buffer<Torus> *mem,
+-                              void *const *bsks, KSTorus *const *ksks) {
++__host__ void host_shift_and_rotate_inplace(
++    CudaStreams streams, CudaRadixCiphertextFFI *lwe_array,
++    CudaRadixCiphertextFFI const *lwe_shift,
++    int_shift_and_rotate_buffer<Torus> *mem, void *const *bsks,
++    KSTorus *const *ksks, const CudaScalarDivisorFFI *amount_divisor_ffi) {
+   if (lwe_shift->num_radix_blocks != mem->num_shift_blocks)
+     PANIC("Cuda error: lwe_shift num radix blocks must be the one given to "
+           "the scratch")
+   auto num_radix_blocks = lwe_array->num_radix_blocks;
+   if (num_radix_blocks == 0)
+     return;
+ 
++  if (mem->amount_rem_mem != nullptr) {
++    copy_radix_ciphertext_async<Torus>(streams.stream(0), streams.gpu_index(0),
++                                       mem->tmp_amount_quotient, lwe_shift);
++    // The bit width is not a power of two: the remainder takes no clear blocks
++    host_integer_unsigned_scalar_div_rem_radix<Torus, KSTorus>(
++        streams, mem->tmp_amount_quotient, mem->tmp_reduced_amount,
++        mem->amount_rem_mem, bsks, ksks, amount_divisor_ffi,
++        mem->width_has_bit_set.data(), mem->width_bits.data(),
++        mem->width_bits.size(), nullptr, nullptr, 0);
++    lwe_shift = mem->tmp_reduced_amount;
++  }
++
+   // Both paths read as many amount blocks as the value has, the overshift
+   // comparison reads all of them: a shorter amount is padded with zero blocks.
+   CudaRadixCiphertextFFI const *full_shift = lwe_shift;
+```
+
+**File**: `backends/tfhe-cuda-backend/src/bindings.rs` (modified, +2/-0)
+```diff
+@@ -853,6 +853,7 @@ unsafe extern "C" {
+         carry_modulus: u32,
+         shift_type: SHIFT_OR_ROTATE_TYPE,
+         is_signed: bool,
++        amount_divisor_ffi: *const CudaScalarDivisorFFI,
+         allocate_gpu_memory: bool,
+     ) -> u64;
+ }
+@@ -864,6 +865,7 @@ unsafe extern "C" {
+         mem_ptr: *mut i8,
+         bsks: *const *mut ffi::c_void,
+         ksks: *const *mut ffi::c_void,
++        amount_divisor_ffi: *const CudaScalarDivisorFFI,
+     );
+ }
+ unsafe extern "C" {
+```
+
+**File**: `tfhe/src/integer/gpu/ffi.rs` (modified, +141/-260)
+```diff
+@@ -124,6 +124,113 @@ pub(crate) fn prepare_default_scalar_divisor() -> CudaScalarDivisorFFI {
+     }
+ }
+ 
++/// Precomputed constants of a division by an unsigned scalar, in the form the backend takes, with
++/// the buffers ffi points to
++pub(crate) struct UnsignedScalarDivisor {
++    pub(crate) ffi: CudaScalarDivisorFFI,
++    _decomposed_multiplier: Vec<u64>,
++    _multiplier_has_at_least_one_set: Vec<u64>,
++}
++
++impl UnsignedScalarDivisor {
++    /// num_blocks is the number of blocks of the numerator
++    pub(crate) fn new<Scalar: Reciprocable>(
++        divisor: Scalar,
++        num_blocks: u32,
++        message_modulus: MessageModulus,
++    ) -> Self {
++        let numerator_bits = message_modulus.0.ilog2() * num_blocks;
++        let msg_bits = message_modulus.0.ilog2() as usize;
++
++        let mut scalar_divisor_ffi = prepare_default_scalar_divisor();
++
++        let is_divisor_power_of_two = MiniUnsignedInteger::is_power_of_two(divisor);
++        scalar_divisor_ffi.is_divisor_pow2 = is_divisor_power_of_two;
++        scalar_divisor_ffi.is_abs_divisor_one = divisor == Scalar::ONE;
++        scalar_divisor_ffi.ilog2_divisor = MiniUnsignedInteger::ilog2(divisor);
++        scalar_divisor_ffi.divisor_has_more_bits_than_numerator =
++            MiniUnsignedInteger::ceil_ilog2(divisor) > numerator_bits;
++
++        let mut chosen_multiplier = choose_multiplier(divisor, numerator_bits, numerator_bits);
++
++        let shift_pre = if chosen_multiplier.multiplier
++            >= (Scalar::DoublePrecision::ONE << numerator_bits as usize)
++            && crate::integer::server_key::radix_parallel::scalar_div_mod::is_even(divisor)
++            && !is_divisor_power_of_two
++            && !scalar_divisor_ffi.divisor_has_more_bits_than_numerator
++        {
++            let divisor_dp = Scalar::DoublePrecision::cast_from(divisor);
++            let two_pow_e = divisor_dp
++                & ((Scalar::DoublePrecision::ONE << numerator_bits as usize) - divisor_dp);
++            let e = MiniUnsignedInteger::ilog2(two_pow_e);
++            let divisor_odd_dp = divisor_dp / two_pow_e;
++
++            assert!(numerator_bits > e && e <= u32::try_from(Scalar::BITS).unwrap());
++            let divisor_odd: Scalar = divisor_odd_dp.cast_into();
++            chosen_multiplier = choose_multiplier(divisor_odd, numerator_bits - e, numerator_bits);
++            e as u64
++        } else {
++            0
++        };
++
++        scalar_divisor_ffi.shift_pre = shift_pre;
++        scalar_divisor_ffi.shift_post = chosen_multiplier.shift_post;
++        scalar_divisor_ffi.is_chosen_multiplier_geq_two_pow_numerator = chosen_multiplier
++            .multiplier
++            >= (Scalar::DoublePrecision::ONE << numerator_bits as usize);
++        scalar_divisor_ffi.chosen_multiplier_num_bits = chosen_multiplier.l;
++
++        let rhs = if scalar_divisor_ffi.is_chosen_multiplier_geq_two_pow_numerator {
++            chosen_multiplier.multiplier - (Scalar::DoublePrecision::ONE << numerator_bits as usize)
++        } else {
++            chosen_multiplier.multiplier
++        };
++
++        let decomposed_multiplier = BlockDecomposer::with_early_stop_at_zero(rhs, 1)
++            .iter_as::<u64>()
++            .collect::<Vec<_>>();
++
++        let decomposer = BlockDecomposer::with_early_stop_at_zero(rhs, 1).iter_as::<u8>();
++
++        let mut multiplier_has_at_least_one_set = vec![0u64; msg_bits];
++        for (i, bit) in decomposer.collect_vec().iter().copied().enumerate() {
++            if bit == 1 {
++                multiplier_has_at_least_one_set[i % msg_bits] = 1;
++            }
++        }
++        scalar_divisor_ffi.chosen_multiplier_has_at_least_one_set =
++            multiplier_has_at_least_one_set.as_ptr();
++        scalar_divisor_ffi.decomposed_chosen_multiplier = decomposed_multiplier.as_ptr();
++        scalar_divisor_ffi.num_scalars = u32::try_from(decomposed_multiplier.len()).unwrap();
++        scalar_divisor_ffi.active_bits = u32::try_from(
++            decomposed_multiplier
++                .iter()
++                .take(2 * msg_bits * num_blocks as usize)
++                .filter(|&&rhs_bit| rhs_bit == 1u64)
++                .count(),
++        )
++        .unwrap();
++
++        scalar_divisor_ffi.is_chosen_multiplier_pow2 = MiniUnsignedInteger::is_power_of_two(rhs);
++        scalar_divisor_ffi.is_abs_chosen_multiplier_one = rhs == Scalar::DoublePrecision::ONE;
++        scalar_divisor_ffi.is_chosen_multiplier_zero = rhs == Scalar::DoublePrecision::ZERO;
++
++        scalar_divisor_ffi.ilog2_chosen_multiplier = if scalar_divisor_ffi.is_chosen_multiplier_pow2
++            && !scalar_divisor_ffi.is_abs_chosen_multiplier_one
++        {
++            MiniUnsignedInteger::ilog2(rhs)
++        } else {
++            0u32
++        };
++
++        Self {
++            ffi: scalar_divisor_ffi,
++            _decomposed_multiplier: decomposed_multiplier,
++            _multiplier_has_at_least_one_set: multiplier_has_at_least_one_set,
++        }
 +    }
 +}
 +
- fn ciphertexts_to_gpu(
-     ciphertexts: Vec<Ciphertext>,
-     sks: &CudaServerKey,
-@@ -586,6 +639,22 @@ impl CudaSquashedNoiseOneTimePadFheSecretMask {
-         }
-     }
+ fn prepare_cuda_lw
+```
+
+---
+
+### Incident Patch 3: `924c6dab` (2026-12-10)
+**Commit Message**: fix(gpu): rerand has a pbs on gpu (#4353)
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/oprf.h` (modified, +2/-2)
+```diff
+@@ -272,8 +272,8 @@ template <typename Torus> struct int_grouped_oprf_custom_range_memory {
+             streams, params, num_blocks_intermediate, num_input_random_bits,
+             num_scalar_bits, allocate_gpu_memory, size_tracker) {
+     this->rerand_memory = new int_rerand_mem<Torus>(
+-        streams, rerand_params, this->num_random_input_blocks, rerand_mode,
+-        allocate_gpu_memory, size_tracker);
++        streams, params, rerand_params, this->num_random_input_blocks,
++        rerand_mode, allocate_gpu_memory, size_tracker);
+   }
  
-+    /// GPU memory used by [Self::from_cpu] for `mask`, in bytes
-+    pub fn get_from_cpu_size_on_gpu(mask: &SquashedNoiseOneTimePadFheSecretMask) -> u64 {
-+        let ciphertexts = mask.ciphertexts();
-+        ciphertexts.first().map_or(0, |first| {
-+            (ciphertexts.len() * first.lwe_ciphertext().lwe_size().0 * size_of::<u128>()) as u64
-+        })
-+    }
+   void release(CudaStreams streams) {
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/rerand.h` (modified, +13/-8)
+```diff
+@@ -3,18 +3,23 @@
+ #include "integer.h"
+ 
+ extern "C" {
+-uint64_t scratch_cuda_rerand_64_async(CudaStreamsFFI streams, int8_t **mem_ptr,
+-                                      CudaLweKeyswitchKeyParamsFFI ksk_params,
+-                                      uint32_t lwe_ciphertext_count,
+-                                      uint32_t message_modulus,
+-                                      uint32_t carry_modulus,
+-                                      bool allocate_gpu_memory,
+-                                      RERAND_MODE rerand_type);
++// bsk_params and ksk_params are those of the compute keys that bootstrap the
++// re-randomized ciphertexts, rerand_ksk_params those of the re-randomization
++// keyswitch key
++uint64_t
++scratch_cuda_rerand_64_async(CudaStreamsFFI streams, int8_t **mem_ptr,
++                             CudaLweBootstrapKeyParamsFFI bsk_params,
++                             CudaLweKeyswitchKeyParamsFFI ksk_params,
++                             CudaLweKeyswitchKeyParamsFFI rerand_ksk_params,
++                             uint32_t lwe_ciphertext_count,
++                             uint32_t message_modulus, uint32_t carry_modulus,
++                             bool allocate_gpu_memory, RERAND_MODE rerand_type);
+ 
+ void cuda_rerand_64_async(
+     CudaStreamsFFI streams, void *lwe_array,
+     const void *lwe_flattened_encryptions_of_zero_compact_array_in,
+-    int8_t *mem_ptr, void *const *ksk);
++    int8_t *mem_ptr, void *const *bsks, void *const *ksks,
++    void *const *rerand_ksks);
+ 
+ void cleanup_cuda_rerand_64(CudaStreamsFFI streams, int8_t **mem_ptr_void);
+ }
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/rerand_utilities.h` (modified, +23/-3)
+```diff
+@@ -8,6 +8,9 @@
+ #include "zk/zk_utilities.h"
+ 
+ template <typename Torus> struct int_rerand_mem {
++  // Parameters of the re-randomization keyswitch: big_lwe_dimension is the
++  // dimension of the encryptions of zero, small_lwe_dimension the one of the
++  // ciphertexts in RERAND_WITH_KS mode
+   int_radix_params params;
+ 
+   Torus *tmp_expanded_zero_lwes = nullptr;
+@@ -21,9 +24,14 @@ template <typename Torus> struct int_rerand_mem {
+   expand_job<Torus> *d_expand_jobs = nullptr;
+   expand_job<Torus> *h_expand_jobs = nullptr;
+ 
+-  int_rerand_mem(CudaStreams streams, int_radix_params params,
+-                 const uint32_t num_lwes, const RERAND_MODE rerand_mode,
+-                 const bool allocate_gpu_memory, uint64_t &size_tracker)
++  /// @brief Identity LUT that bootstraps the re-randomized ciphertexts with
++  /// the compute keys, without changing the values they encrypt
++  int_radix_lut<Torus> *identity_lut = nullptr;
 +
-+    /// Size in bytes of the blocks of the mask on the GPU
-+    pub(crate) fn get_size_on_gpu(&self) -> u64 {
-+        let blocks = &self.secret_mask.packed_d_blocks;
-+        (blocks.lwe_ciphertext_count().0
-+            * blocks.lwe_dimension().to_lwe_size().0
-+            * size_of::<u128>()) as u6
++  int_rerand_mem(CudaStreams streams, int_radix_params compute_params,
++                 int_radix_params params, const uint32_t num_lwes,
++                 const RERAND_MODE rerand_mode, const bool allocate_gpu_memory,
++                 uint64_t &size_tracker)
+       : params(params), num_lwes(num_lwes), rerand_mode(rerand_mode),
+         gpu_memory_allocated(allocate_gpu_memory) {
+ 
+@@ -43,6 +51,14 @@ template <typename Torus> struct int_rerand_mem {
+     PANIC_IF_FALSE(h_expand_jobs != nullptr,
+                    "host allocation failed for h_expand_jobs");
+ 
++    identity_lut =
++        new int_radix_lut<Torus>(streams, compute_params, 1, num_lwes,
++                                 allocate_gpu_memory, size_tracker);
++    auto identity_f = [](Torus x) -> Torus { return x; };
++    identity_lut->generate_and_broadcast_lut(
++        streams.active_gpu_subset(num_lwes, compute_params.pbs_type()), {0},
++        {identity_f}, LUT_0_FOR_ALL_BLOCKS);
++
+     if (rerand_mode == RERAND_MODE::RERAND_WITH_KS) {
+       tmp_ksed_expanded_zero_lwes =
+           static_cast<Torus *>(cuda_malloc_with_size_tracking_async(
+@@ -82,6 +98,10 @@ template <typename Torus> struct int_rerand_mem {
+                                        gpu_memory_allocated);
+     d_expand_jobs = nullptr;
+ 
++    identity_lut->release(streams);
++    delete identity_lut;
++    identity_lut = nullptr;
++
+     if (rerand_mode == RERAND_MODE::RERAND_WITH_KS) {
+       cuda_drop_with_size_tracking_async(
+           tmp_ksed_expanded_zero_lwes, streams.stream(0), streams.gpu_index(0),
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/shuffle_utilities.h` (modified, +2/-2)
+```diff
+@@ -563,8 +563,8 @@ template <typename Torus> struct int_oprf_bitonic_shuffle_buffer {
+                                         data_num_blocks, num_values,
+                                         allocate_gpu_memory, size_tracker) {
+     this->rerand_memory = new int_rerand_mem<Torus>(
+-        streams, rerand_params, num_values * key_num_blocks, rerand_mode,
+-        allocate_gpu_memory, size_tracker);
++        streams, params, rerand_params, num_values * key_num_blocks,
++        rerand_mode, allocate_gpu_memory, size_tracker);
+   }
+ 
+   void release(CudaStreams streams) {
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/oprf.cuh` (modified, +1/-1)
+```diff
+@@ -140,7 +140,7 @@ void host_integer_grouped_oprf_custom_range(
+     host_rerand_inplace_dispatch<Torus>(
+         streams, static_cast<Torus *>(computation_buffer->ptr),
+         lwe_flattened_encryptions_of_zero_compact_array_in, rerand_ksks,
+-        mem_ptr->rerand_memory);
++        mem_ptr->rerand_memory, compute_bsks, ksks);
+   }
+ 
+   host_integer_scalar_mul_radix<Torus>(
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/rerand.cu` (modified, +23/-16)
+```diff
+@@ -1,45 +1,52 @@
+ #include "rerand.cuh"
+ 
+ extern "C" {
+-uint64_t scratch_cuda_rerand_64_async(CudaStreamsFFI streams, int8_t **mem_ptr,
+-                                      CudaLweKeyswitchKeyParamsFFI ksk_params,
+-                                      uint32_t lwe_ciphertext_count,
+-                                      uint32_t message_modulus,
+-                                      uint32_t carry_modulus,
+-                                      bool allocate_gpu_memory,
+-                                      RERAND_MODE rerand_type) {
++uint64_t scratch_cuda_rerand_64_async(
++    CudaStreamsFFI streams, int8_t **mem_ptr,
++    CudaLweBootstrapKeyParamsFFI bsk_params,
++    CudaLweKeyswitchKeyParamsFFI ksk_params,
++    CudaLweKeyswitchKeyParamsFFI rerand_ksk_params,
++    uint32_t lwe_ciphertext_count, uint32_t message_modulus,
++    uint32_t carry_modulus, bool allocate_gpu_memory, RERAND_MODE rerand_type) {
+   PUSH_RANGE("scratch rerand")
++  int_radix_params compute_params(bsk_params, ksk_params, message_modulus,
++                                  carry_modulus);
+   int_radix_params params(
+       classical_pbs_params{PBS_MS_REDUCTION_T::NO_REDUCTION}, 0, 0,
+-      ksk_params.input_lwe_dimension, ksk_params.output_lwe_dimension,
+-      ksk_params.level_count, ksk_params.base_log, 0, 0, message_modulus,
+-      carry_modulus);
++      rerand_ksk_params.input_lwe_dimension,
++      rerand_ksk_params.output_lwe_dimension, rerand_ksk_params.level_count,
++      rerand_ksk_params.base_log, 0, 0, message_modulus, carry_modulus);
+ 
+   uint64_t ret = scratch_cuda_rerand<uint64_t>(
+       CudaStreams(streams),
+       reinterpret_cast<int_rerand_mem<uint64_t> **>(mem_ptr),
+-      lwe_ciphertext_count, params, allocate_gpu_memory, rerand_type);
++      lwe_ciphertext_count, compute_params, params, allocate_gpu_memory,
++      rerand_type);
+   POP_RANGE()
+   return ret;
+ }
+ 
+ /* Executes the re-randomization procedure, adding encryptions of zero to each
+- * element of an array of LWE ciphertexts. This method expects the encryptions
+- * of zero to be provided as input in the format of a flattened compact
+- * ciphertext list, generated using a compact public key.
++ * element of an array of LWE ciphertexts, then bootstrapping them with the
++ * compute keys `bsks` and `ksks` and an identity lookup table. This method
++ * expects the encryptions of zero to be provided as input in the format of a
++ * flattened compact ciphertext list, generated using a compact public key.
++ * `rerand_ksks` is only read in RERAND_WITH_KS mode.
+  */
+ void cuda_rerand_64_async(
+     CudaStreamsFFI streams, void *lwe_array,
+     const void *lwe_flattened_encryptions_of_zero_compact_array_in,
+-    int8_t *mem_ptr, void *const *ksk) {
++    int8_t *mem_ptr, void *const *bsks, void *const *ksks,
++    void *const *rerand_ksks) {
+   PUSH_RANGE("rerand")
+   auto rerand_buffer = reinterpret_cast<int_rerand_mem<uint64_t> *>(mem_ptr);
+ 
+   host_rerand_inplace_dispatch<uint64_t>(
+       streams, static_cast<uint64_t *>(lwe_array),
+       static_cast<const uint64_t *>(
+           lwe_flattened_encryptions_of_zero_compact_array_in),
+-      reinterpret_cast<uint64_t *const *>(ksk), rerand_buffer);
++      reinterpret_cast<uint64_t *const *>(rerand_ksks), rerand_buffer, bsks,
++      reinterpret_cast<uint64_t *const *>(ksks));
+   POP_RANGE()
+ }
+ 
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/rerand.cuh` (modified, +28/-13)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ #include "device.h"
+ #include "helper_profile.cuh"
++#include "integer/integer.cuh"
+ #include "integer/integer.h"
+ #include "integer/radix_ciphertext.h"
+ #include "integer/rerand.h"
+@@ -10,11 +11,14 @@
+ #include "utils/helper.cuh"
+ #include "zk/zk_utilities.h"
+ 
++/// Adds the encryptions of zero to the ciphertexts, then bootstraps them with
++/// the compute keys `bsks` and `ksks` and an identity lookup table.
+ template <typename Torus, class params>
+ void host_rerand_inplace(
+     CudaStreams const streams, Torus *lwe_array,
+     const Torus *lwe_flattened_encryptions_of_zero_compact_array_in,
+-    Torus *const *ksk, int_rerand_mem<Torus> *mem_ptr) {
++    Torus *const *rerand_ksks, int_rerand_mem<Torus> *mem_ptr,
++    void *const *bsks, Torus *const *ksks) {
+   auto rerand_mode = mem_ptr->rerand_mode;
+   auto expanded_zero_lwes = mem_ptr->tmp_expanded_zero_lwes;
+   auto num_lwes = mem_ptr->num_lwes;
+@@ -66,7 +70,7 @@ void host_rerand_inplace(
+     // Keyswitch
+     execute_keyswitch_async<Torus>(
+         streams.get_ith(0), lwes_to_be_added, lwe_trivial_indexes,
+-        expanded_zero_lwes, lwe_trivial_indexes, ksk, input_dimension,
++        expanded_zero_lwes, lwe_trivial_indexes, rerand_ksks, input_dimension,
+         output_dimension, ks_base_log, ks_level, num_lwes, true);
+   }
+ 
+@@ -80,6 +84,13 @@ void host_rerand_inplace(
+   host_addition<Torus>(streams.stream(0), streams.gpu_index(0), &lwes_ffi,
+                        &lwes_ffi, &ksed_zero_lwes_ffi, num_lwes,
+                        message_modulus, carry_modulus);
++  // The degrees and noise levels of lwes_ffi are scratch and are dropped
++  // below: the caller keeps the degrees of its ciphertexts, as the identity
++  // does not change the encrypted values and the input degrees are tighter than
++  // the degree of the lookup table, which is the max degree.
++  integer_radix_apply_univariate_lookup_table<Torus>(
++      streams, &lwes_ffi, &lwes_ffi, bsks, ksks, mem_ptr->identity_lut,
++      num_lwes);
+   release_cpu_radix_ciphertext_async(&lwes_ffi);
+   release_cpu_radix_ciphertext_async(&ksed_zero_lwes_ffi);
+   compact_lwe_lists.release();
+@@ -91,30 +102,34 @@ void host_rerand_inplace(
+ /// place
+ /// @param lwe_flattened_encryptions_of_zero_compact_array_in  Flattened compact
+ ///        encryptions of zero used as noise source
+-/// @param ksk                     Keyswitch key pointers (one per GPU)
++/// @param rerand_ksks             Re-randomization keyswitch key pointers (one
++/// per GPU), only read in RERAND_WITH_KS mode
+ /// @param mem_ptr                 Pre-allocated re-randomization scratch buffer
++/// @param bsks                    Compute bootstrapping key pointers (one per
++/// GPU)
++/// @param ksks                    Compute keyswitch key pointers (one per GPU)
+ template <typename Torus>
+ void host_rerand_inplace_dispatch(
+     CudaStreams const streams, Torus *lwe_array,
+     const Torus *lwe_flattened_encryptions_of_zero_compact_array_in,
+-    Torus *const *ksk, int_rerand_mem<Torus> *mem_ptr) {
++    Torus *const *rerand_ksks, int_rerand_mem<Torus> *mem_ptr,
++    void *const *bsks, Torus *const *ksks) {
+   DISPATCH_POLY_SIZE(mem_ptr->params.big_lwe_dimension, AmortizedDegreePolicy,
+                      host_rerand_inplace<Torus, Params>(
+                          streams, lwe_array,
+                          lwe_flattened_encryptions_of_zero_compact_array_in,
+-                         ksk, mem_ptr));
++                         rerand_ksks, mem_ptr, bsks, ksks));
+ }
+ 
+ template <typename Torus>
+-__host__ uint64_t scratch_cuda_rerand(CudaStreams streams,
+-                                      int_rerand_mem<Torus> **mem_ptr,
+-                                      uint32_t num_lwes,
+-                                      int_radix_params params,
+-                                      bool allocate_gpu_memory,
+-                                      RERAND_MODE rerand_mode) {
++__host__ uint64_t scratch_cuda_rerand(
++    CudaStreams streams, int_rerand_mem<Torus> **mem_ptr, uint32_t num_lwes,
++    int_radix_params compute_params, int_radix_params params,
++    bool allocate_gpu_memory, RERAND_MODE rerand_mode) {
+ 
+   uint64_t size_tracker = 0;
+-  *mem_ptr = new int_rerand_mem<Torus>(streams, params, num_lwes, rerand_mode,
+-                                       allocate_gpu_memory, size_tracker);
++  *mem_ptr =
++      new int_rerand_mem<Torus>(streams, compute_params, params, num_lwes,
++                                rerand_mode, allocate_gpu_memory, size_tracker);
+   return size_tracker;
+ }
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/shuffle.cuh` (modified, +1/-1)
+```diff
+@@ -839,7 +839,7 @@ __host__ void host_oprf_bitonic_shuffle(
+ 
+     host_rerand_inplace_dispatch<Torus>(
+         streams, keys_ptr, lwe_flattened_encryptions_of_zero_compact_array_in,
+-        rerand_ksks, rerand_mem);
++        rerand_ksks, rerand_mem, bsks, ksks);
+   }
+ 
+   host_bitonic_shuffle<Torus>(streams, mem_ptr->keys_ptrs, values, num_values,
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #4360** (2026-12-09): feat(gpu): more memory size functions for otp (@agnesLeroy)
 - **PR #4358** (2026-12-09): fix(test): remove boolean from noise check recorded rule (@SouchonTheo)
+- **PR #4353** (2026-12-10): fix(gpu): rerand has a pbs on gpu (@agnesLeroy)
 - **PR #4352** (2026-12-09): Am/chore/rerand has a pbs (@IceTDrinker)
 - **PR #4350** (2026-12-09): chore(gpu): single source of truth for supported poly sizes on gpu (@agnesLeroy)
 - **PR #4349** (2026-12-08): feat(gpu): add a function to get gpu size for otp decompress (@agnesLeroy)
-- **PR #4347** (closed): refactor(integer): decouple CRT and radix client keys (@tmontaigu)
 
 ---
 
@@ -2334,53 +3138,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gpu): more memory size functions for otp
+## X. core): panics on fourier bsk deserialization
 
 **RULE**:
-When implementing operations in `tfhe/src/high_level_api/integers/unsigned/tests/gpu_size_estimates.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe-fft/src/unordered.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9a229bb0`: gpu): more memory size functions for otp. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1735c4f2`: core): panics on fourier bsk deserialization. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/high_level_api/integers/unsigned/tests/gpu_size_estimates.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe-fft/src/unordered.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            check(
-                &format!("one time pad high level compress ({params}, {pad_location})"),
-                || mask.get_compress_size_on_gpu().unwrap(),
-                || mask.compress().unwrap(),
-            );
-            check(
-                &format!("one time pad high level squash_noise ({params}, {pad_location})"),
-                || mask.get_squash_noise_size_on_gpu().unwrap(),
-                || mask.squash_noise().unwrap(),
-            );
-        // The steps of the pad worker of fhevm: the generation, the compression of the pad, and
-        // the compression of its squashed version
-        check(
-            &format!("one time pad high level new_random ({params})"),
-            || OneTimePadFheSecretMask::get_new_random_size_on_gpu(MASK_BITS).unwrap(),
-            || OneTimePadFheSecretMask::new_random(Seed(2), MASK_BITS).unwrap(),
-        );
-        let generated = OneTimePadFheSecretMask::new_random(Seed(2), MASK_BITS).unwrap();
-        let squashed = generated.squash_noise().unwrap();
-        check(
-            &format!("one time pad high level squashed mask compress ({params})"),
-            || squashed.get_compress_size_on_gpu().unwrap(),
-         
+    i.reverse_bits()
+        .checked_shr(usize::BITS - nbits)
+        // Can only overflow if nbits is 0, so returning 0 here is ok
+        .unwrap_or(0)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    i.reverse_bits() >> (usize::BITS - nbits)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9a229bb0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1735c4f2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

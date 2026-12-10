@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T11:01:36.744Z",
+  "last_updated": "2026-12-10T11:13:06.737Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1190,14 +1190,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-gpt-oss-120b",
-      "content_hash": "a3daa90c4e28ce94e3e267cace52a8646dd24510e50ccfe90c04500eadbf29ae",
-      "verified_at": "2026-12-05T19:05:30.071Z",
+      "content_hash": "c4bf48f2210ea331f071082b2b9ca4225a8c649b6e2b7a6da3f5fd77075a02f5",
+      "verified_at": "2026-12-10T11:12:51.193Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T19:05:30.071Z"
+      "last_updated": "2026-12-10T11:12:51.193Z"
     },
     "zai-org/GLM-5.2": {
       "repository": "zai-org/GLM-5.2",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "b356901b478341a4c6ec9bf934eea5464923dfec39568f96814dc75c574b3e51",
-      "verified_at": "2026-12-09T23:59:17.801Z",
+      "content_hash": "a9d70927871413f128979e736bc0c3ed9d7710faa76eb9743b37fae18c291b4c",
+      "verified_at": "2026-12-10T11:13:05.423Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T23:59:17.801Z"
+      "last_updated": "2026-12-10T11:13:05.423Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -10266,14 +10266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-topoteretes-cognee",
-      "content_hash": "ee9816d76fd9479feb631d02f5148a3b0757d2bb3a4c68e54297680b74b214f3",
-      "verified_at": "2026-12-05T02:55:31.275Z",
+      "content_hash": "ce86eabba8e6194b49921d2dfe797a70d540224bda2344ea8937f9820f35df65",
+      "verified_at": "2026-12-10T11:13:06.736Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T02:55:31.275Z"
+      "last_updated": "2026-12-10T11:13:06.736Z"
     },
     "radix-ui/primitives": {
       "repository": "radix-ui/primitives",
@@ -19461,14 +19461,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-rust-anything",
-      "content_hash": "b1921fbdeb6ba73ea94cc81b48afeb60b7a93ef78c63cc5698e5f988c1aa524c",
-      "verified_at": "2026-12-09T03:29:55.846Z",
+      "content_hash": "c04a19084ae8ee398f37f5bc2d814a7557997e38db99452a22393e86f4def930",
+      "verified_at": "2026-12-10T11:12:54.191Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T03:29:55.846Z"
+      "last_updated": "2026-12-10T11:12:54.191Z"
     },
     "akhaliq/MiniMax-H3-Image-Character-Swap": {
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",

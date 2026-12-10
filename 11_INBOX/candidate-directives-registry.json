@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T11:01:51.480Z",
+  "last_updated": "2026-12-10T11:13:13.920Z",
   "directives": [
     {
       "id": "CD-001",
@@ -131443,6 +131443,61 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C1A2E7-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-KBVU",
+      "directive_title": "count time.process_time, thread_time and clock_gettime as clock reads",
+      "source_repo": "erkamyaman/rust-anything",
+      "source_commit": "43c0a4c4",
+      "staged_file": "11_INBOX/candidate-directives/CD-KBVU-count-time-process_time-thread_time-and-clock_gettime-as-clock-reads.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-KKJU",
+      "directive_title": "panics on fourier bsk deserialization",
+      "source_repo": "zama-ai/tfhe-rs",
+      "source_commit": "1735c4f2",
+      "staged_file": "11_INBOX/candidate-directives/CD-KKJU-panics-on-fourier-bsk-deserialization.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KLK0",
+      "directive_title": "Lead the README with the LLM quickstart (COG-7635)",
+      "source_repo": "topoteretes/cognee",
+      "source_commit": "0ecd6d9b",
+      "staged_file": "11_INBOX/candidate-directives/CD-KLK0-lead-the-readme-with-the-llm-quickstart-cog-7635.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-KP0X",
+      "directive_title": "python): count time.process_time, thread_time and clock_gettime as clock reads",
+      "source_repo": "erkamyaman-rust-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KP0X-python-count-time-process_time-thread_time-and-clock_gettime-as-clock-reads.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-KQT6",
+      "directive_title": "core): panics on fourier bsk deserialization",
+      "source_repo": "zama-ai-tfhe-rs-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KQT6-core-panics-on-fourier-bsk-deserialization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
     }
   ]
 }

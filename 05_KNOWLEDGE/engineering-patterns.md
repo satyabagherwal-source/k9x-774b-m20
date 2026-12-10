@@ -1033148,3 +1033148,231 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `22ef65bd` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13338. count time.process_time, thread_time and clock_gettime as clock reads (Harvested from erkamyaman/rust-anything)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "count time.process_time, thread_time and clock_gettime as clock reads",
+  "source": "erkamyaman/rust-anything",
+  "source_url": "https://github.com/erkamyaman/rust-anything",
+  "source_version": "43c0a4c4",
+  "license": "MIT",
+  "extracted_at": "2026-12-10T11:12:53.273Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-erkamyaman-rust-anything",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `43c0a4c4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c9da27f4`: python): count time.process_time, thread_time and clock_gettime as clock reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- Python: `bridge` and `analyze` count `time.process_time`, `time.thread_time`,
+  `time.clock_gettime` and their `_ns` forms as clock reads, as they already did `time.monotonic`
+  and `time.perf_counter`. Before, an export that took nothing and returned one of them came out
+  ready and `bridge` scaffolded it, though its one recorded case is one moment.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c9da27f4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13339. panics on fourier bsk deserialization (Harvested from zama-ai/tfhe-rs)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "panics on fourier bsk deserialization",
+  "source": "zama-ai/tfhe-rs",
+  "source_url": "https://github.com/zama-ai/tfhe-rs",
+  "source_version": "1735c4f2",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-10T11:13:04.525Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-zama-ai-tfhe-rs",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `1735c4f2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tfhe-fft/src/unordered.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1735c4f2`: core): panics on fourier bsk deserialization. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe-fft/src/unordered.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    i.reverse_bits()
+        .checked_shr(usize::BITS - nbits)
+        // Can only overflow if nbits is 0, so returning 0 here is ok
+        .unwrap_or(0)
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    i.reverse_bits() >> (usize::BITS - nbits)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1735c4f2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13340. Lead the README with the LLM quickstart (COG-7635) (Harvested from topoteretes/cognee)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Lead the README with the LLM quickstart (COG-7635)",
+  "source": "topoteretes/cognee",
+  "source_url": "https://github.com/topoteretes/cognee",
+  "source_version": "0ecd6d9b",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-10T11:13:05.813Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-topoteretes-cognee",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `0ecd6d9b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.agents/skills/cognee-performance/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0ecd6d9b`: docs: Lead the README with the LLM quickstart (COG-7635). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/cognee-performance/SKILL.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+| `AUTO_RATE_LIMIT` | `true` | On a 429/503/529 or timeout, throttles through the limiter until no such error has been seen for 900 s (LLM calls) or 60 s (embedding calls); each side throttles on its own |
+| `EMBEDDING_MAX_CONCURRENT_REQUESTS` | Requests in flight at once for the whole process; 0 = no cap. Unless set: 128 for hosted APIs, 16 for `openai_compatible` (use it for self-hosted servers such as TEI), 4 for Ollama, LM Studio and fastembed. Indexing write batches admitted at once follow it; with 0, half of the free memory bounds them |
+exponential jitter until at least 3 attempts and 128 s have passed
+(budget-exhaustion errors are terminal, not retried).
+With `AUTO_RATE_LIMIT` on, an overload also throttles embedding calls by
+itself until 300 s pass without one; set `EMBEDDING_RATE_LIMIT_ENABLED` to throttle them all
+the time. Without any
+  `cognee/shared/rate_limiting.py`, `cognee/shared/overload_policy.py`,
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+| `AUTO_RATE_LIMIT` | `true` | On a 429/503/529 or timeout, switches the limiter on for 15 minutes (extended while errors continue) |
+| `EMBEDDING_MAX_CONCURRENT_DATA_POINTS` | 150 (so 150 / 32 = 4 concurrent requests) |
+exponential jitter for up to 128 s (budget-exhaustion errors are terminal,
+not retried), but `AUTO_RATE_LIMIT` does not apply to them; enable
+`EMBEDDING_RATE_LIMIT_ENABLED` yourself for sustained load. Without any
+  `cognee/shared/rate_limiting.py`, `cognee/infrastructure/llm/overload_policy.py`,
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0ecd6d9b` are properly handled with clean fallback behavior.

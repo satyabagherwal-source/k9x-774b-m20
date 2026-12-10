@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T10:35:33.970Z",
+  "updated_at": "2026-12-10T11:13:11.146Z",
   "stats": {
-    "total_discovered": 16696,
-    "approved_pending_harvest": 15873,
+    "total_discovered": 16698,
+    "approved_pending_harvest": 15875,
     "harvested_count": 0,
     "rejected_count": 823,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15828,
+      "COMMUNITY_AND_EXPERT": 15830,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
@@ -361581,6 +361581,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
         "fileName": "msasikanth-twine-learnings.md"
+      }
+    },
+    "SRC-DF1676732A99": {
+      "id": "SRC-DF1676732A99",
+      "url": "https://github.com/webkit/webkit",
+      "title": "https://github.com/webkit/webkit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T11:13:10.999Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
+        "fileName": "erkamyaman-rust-anything-learnings.md"
+      }
+    },
+    "SRC-B27615BD1168": {
+      "id": "SRC-B27615BD1168",
+      "url": "https://github.com/erkamyaman/rust-anything/blob/e32dd51937f6eb96ac5b86f71469b4d2be82b6ee/src/gate.rs",
+      "title": "https://github.com/erkamyaman/rust-anything/blob/e32dd51937f6eb96ac5b86f71469b4d2be82b6ee/src/gate.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T11:13:11.146Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
+        "fileName": "erkamyaman-rust-anything-learnings.md"
       }
     }
   }

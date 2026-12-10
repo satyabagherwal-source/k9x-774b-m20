@@ -17862,3 +17862,7 @@ Every entry in this ledger must capture:
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `d4963de9` | Multi-dimensional audit evidence | 2026-12-10T10:35:22.058Z |
 | `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `91d55366` | Multi-dimensional audit evidence | 2026-12-10T10:35:26.061Z |
 | `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-12-10T11:01:36.733Z |
+| `learn-huggingface-openai-gpt-oss-120b` | `https://huggingface.co/openai/gpt-oss-120b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-10T11:12:51.183Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `43c0a4c4` | Multi-dimensional audit evidence | 2026-12-10T11:12:54.181Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `1735c4f2` | Multi-dimensional audit evidence | 2026-12-10T11:13:05.413Z |
+| `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `0ecd6d9b` | Multi-dimensional audit evidence | 2026-12-10T11:13:06.726Z |

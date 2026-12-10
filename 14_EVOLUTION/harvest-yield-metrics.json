@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T11:01:36.740Z",
-  "total_cycles_completed": 16839,
-  "total_learnings_persisted": 16839,
-  "total_rules_promoted": 14440,
+  "last_updated": "2026-12-10T11:13:06.732Z",
+  "total_cycles_completed": 16843,
+  "total_learnings_persisted": 16843,
+  "total_rules_promoted": 14443,
   "history": [
-    {
-      "timestamp": "2026-12-09T20:49:51.496Z",
-      "repository": "mistralai/Mistral-Multimodal-Embed-1B",
-      "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T20:50:02.501Z",
-      "repository": "pingcap/tidb",
-      "learningId": "learn-github-pingcap-tidb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T20:50:03.639Z",
-      "repository": "openziti/zrok",
-      "learningId": "learn-github-openziti-zrok",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T21:02:14.418Z",
-      "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
-      "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T21:12:30.671Z",
       "repository": "baidu/Unlimited-SVG",
@@ -1403,6 +1375,34 @@
       "repository": "Tongyi-MAI/Z-Image-Turbo",
       "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T11:12:51.190Z",
+      "repository": "openai/gpt-oss-120b",
+      "learningId": "learn-huggingface-openai-gpt-oss-120b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T11:12:54.188Z",
+      "repository": "erkamyaman/rust-anything",
+      "learningId": "learn-github-erkamyaman-rust-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T11:13:05.420Z",
+      "repository": "zama-ai/tfhe-rs",
+      "learningId": "learn-github-zama-ai-tfhe-rs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T11:13:06.732Z",
+      "repository": "topoteretes/cognee",
+      "learningId": "learn-github-topoteretes-cognee",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

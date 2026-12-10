@@ -17829,3 +17829,7 @@
 | `CYCLE-20261210-81TX` | `2026-12-10T10:35:22.053Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13336` | Yes (`fe1dbccb...`) |
 | `CYCLE-20261210-84X4` | `2026-12-10T10:35:26.056Z` | `msasikanth/twine` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13337` | Yes (`7771a10a...`) |
 | `CYCLE-20261210-5SUV` | `2026-12-10T11:01:36.727Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`ca5566fe...`) |
+| `CYCLE-20261210-K99M` | `2026-12-10T11:12:51.178Z` | `openai/gpt-oss-120b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md` | Yes (`c4bf48f2...`) |
+| `CYCLE-20261210-KBKW` | `2026-12-10T11:12:54.176Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13338` | Yes (`c04a1908...`) |
+| `CYCLE-20261210-KK8W` | `2026-12-10T11:13:05.408Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13339` | Yes (`a9d70927...`) |
+| `CYCLE-20261210-KL9D` | `2026-12-10T11:13:06.721Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13340` | Yes (`ce86eabb...`) |

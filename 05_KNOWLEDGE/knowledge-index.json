@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T11:01:52.136Z",
+  "last_updated": "2026-12-10T11:13:14.585Z",
   "total_verified_learnings": 9278,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33563,
+  "total_items": 33570,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114710,10 +114710,10 @@
       "relative_path": "08_VERIFICATION/topoteretes-cognee-verification-protocol-empirical-defect-shield-for-topoteretes.md",
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes/cognee",
       "repository": "topoteretes/cognee",
-      "source_version": "351fc327",
-      "content_hash": "febc96b4219770d8832804f8e8fe890eb5b024bf407162029e40a2cd948d24ac",
+      "source_version": "0ecd6d9b",
+      "content_hash": "d2214a2aef11b823560c8da644a1db3583b2945a8f516abf2c5dd5010b5813a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T02:55:32.047Z"
+      "persisted_at": "2026-12-10T11:13:07.759Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning",
@@ -213931,8 +213931,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "9a229bb0",
-      "content_hash": "b356901b478341a4c6ec9bf934eea5464923dfec39568f96814dc75c574b3e51",
+      "source_version": "1735c4f2",
+      "content_hash": "a9d70927871413f128979e736bc0c3ed9d7710faa76eb9743b37fae18c291b4c",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -214140,6 +214140,11 @@
           "number": 13242,
           "title": "more memory size functions for otp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13339,
+          "title": "panics on fourier bsk deserialization",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214147,7 +214152,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T23:59:17.447Z",
+      "verified_at": "2026-12-10T11:13:04.970Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214189,10 +214194,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "9a229bb0",
-      "content_hash": "023e469d2ec384f76445e9cfb1b35b086b4f04268c41ef2312df762bd5d66526",
+      "source_version": "1735c4f2",
+      "content_hash": "2e326c23c6bf4ba4a7b07a31053bd15e5c09c1c8f396bfcca7786715c816c31f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T23:59:18.370Z"
+      "persisted_at": "2026-12-10T11:13:06.199Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -214201,10 +214206,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "9a229bb0",
-      "content_hash": "42990e58eb71b9006b070a41863f3d562520ade66826186a777c281b3a9bd0c2",
+      "source_version": "1735c4f2",
+      "content_hash": "9c255818d215738575d43c4703450b1221b7ade9d7dc0afa8fbe35877368c7b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T23:59:18.625Z"
+      "persisted_at": "2026-12-10T11:13:06.489Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -225769,7 +225774,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/gpt-oss-120b",
       "source_version": "hf-openai-gpt-oss-120b",
-      "content_hash": "a3daa90c4e28ce94e3e267cace52a8646dd24510e50ccfe90c04500eadbf29ae",
+      "content_hash": "c4bf48f2210ea331f071082b2b9ca4225a8c649b6e2b7a6da3f5fd77075a02f5",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md",
       "promoted_rules": [],
@@ -225778,7 +225783,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T19:05:29.566Z",
+      "verified_at": "2026-12-10T11:12:50.779Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225795,9 +225800,9 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-120b Core Invariants",
       "repository": "openai/gpt-oss-120b",
       "source_version": "hf-openai-gpt-oss-120b",
-      "content_hash": "fc56815ef5543a7ec5118052a898b5257e5c566ae5ab91f5fcd8ee070dd995f5",
+      "content_hash": "0eeb790a3f9a21111eb13362ed655273da228300bf4a50efb1ccd86e6eb89b3a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T19:05:30.413Z"
+      "persisted_at": "2026-12-10T11:12:51.550Z"
     },
     "learn-github-nats-io-nats-server": {
       "learning_id": "learn-github-nats-io-nats-server",
@@ -225982,9 +225987,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-120b-learnings Core Invariants",
       "repository": "hf-openai-gpt-oss-120b-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed7fe39bdf04cf5ac3858e28100d735d3db61169cc71c2b48596ce69d6ac8309",
+      "content_hash": "06f8693aacd7350658c729ce2b3a5961fdf1f56bdd3a9a3562e58a8a978a6758",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T19:05:50.876Z"
+      "persisted_at": "2026-12-10T11:13:13.028Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant",
@@ -287869,9 +287874,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8bbe09a5b3b373e64202ce9c163485441be85af7dd34583a4befe2495c3097a",
+      "content_hash": "b623957ccd03de8305ad908251a07378ea4cbc160abc14c722f429aab1878433",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T23:59:22.990Z"
+      "persisted_at": "2026-12-10T11:13:14.277Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -287881,9 +287886,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "c821fe431b71f27811cbf144424c395794c8acb853b4fc9545fa81b4ed86b718",
+      "content_hash": "8869f18e91d062a67c0877234ca2697e0bd30a9b2c4d3a804f845a24497320d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T23:59:23.264Z"
+      "persisted_at": "2026-12-10T11:13:14.585Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -307163,8 +307168,8 @@
       "slug": "erkamyaman-rust-anything",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/rust-anything",
-      "source_version": "eec93386",
-      "content_hash": "b1921fbdeb6ba73ea94cc81b48afeb60b7a93ef78c63cc5698e5f988c1aa524c",
+      "source_version": "43c0a4c4",
+      "content_hash": "c04a19084ae8ee398f37f5bc2d814a7557997e38db99452a22393e86f4def930",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "promoted_rules": [
@@ -307247,6 +307252,11 @@
           "number": 13039,
           "title": "line up the two /pro waitlist forms",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13338,
+          "title": "count time.process_time, thread_time and clock_gettime as clock reads",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -307254,7 +307264,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T03:29:55.488Z",
+      "verified_at": "2026-12-10T11:12:53.748Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307308,10 +307318,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-rust-anything-verification-protocol-empirical-defect-shield-for-erkam.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/rust-anything",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "eec93386",
-      "content_hash": "ca482284c01a772feca576dcea11143b34f788bb6933f07af0d7fb10b838d358",
+      "source_version": "43c0a4c4",
+      "content_hash": "b08253cd679fc0fdfd3b33080b0a015e598862164c4576f75cadb11e49bbaaa6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:29:56.731Z"
+      "persisted_at": "2026-12-10T11:12:55.209Z"
     },
     "rule-9273": {
       "learning_id": "rule-9273",
@@ -307359,9 +307369,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-rust-anything-learnings",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "009c4f19b547827b2b65062af881cbfac0fb05df16971deed741b5f5b1610f3a",
+      "content_hash": "908cc6939e579b06cca66104f707966ad856545b4ef077bd75c6fda42c0a6c15",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:30:13.690Z"
+      "persisted_at": "2026-12-10T11:13:12.333Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-",
@@ -312021,10 +312031,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "repository": "topoteretes/cognee",
-      "source_version": "351fc327",
-      "content_hash": "e5ecd03601c691885837c20b1f41fdeaa3a9fc7d37ecad278133780c19c814c2",
+      "source_version": "0ecd6d9b",
+      "content_hash": "f105f7442126e24fbb5c2bf3230e0a20801406ef30b11f79b490b6fcc50b405b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T02:55:31.807Z"
+      "persisted_at": "2026-12-10T11:13:07.470Z"
     },
     "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona",
@@ -332978,10 +332988,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-erkamyaman-rust-anything-research-knowledge-intelligence-erkamyaman-rust-anythin.md",
       "title": "Research & Knowledge Intelligence: erkamyaman/rust-anything Core Invariants",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "eec93386",
-      "content_hash": "b85736c8812f7fd7c5a467b5b4ae29e8fe6c057340eca9b3de5835797ffb0c83",
+      "source_version": "43c0a4c4",
+      "content_hash": "70ca9f973ef661d9a692e15f94c870332a3afe993fd28cc06e62b416df3ced1c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T03:29:56.459Z"
+      "persisted_at": "2026-12-10T11:12:54.894Z"
     },
     "rule-9854": {
       "learning_id": "rule-9854",
@@ -333029,9 +333039,9 @@
       "title": "Research & Knowledge Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c72aa2bdc9dc54c484761d94f4c504559105d9f4f0eea9b4d0c34b004f3f975",
+      "content_hash": "7e3e6f74830bdefecd534795584236ac0f9e17c536e962b0a9f4043bd73b218c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T03:30:13.409Z"
+      "persisted_at": "2026-12-10T11:13:11.989Z"
     },
     "rule-9855": {
       "learning_id": "rule-9855",
@@ -467901,6 +467911,94 @@
       "content_hash": "295afa0b9f677f1818c01d798518d604c8771d7e504cd09eba77b1afa635faf0",
       "domain_letter": "G",
       "persisted_at": "2026-12-10T10:35:31.451Z"
+    },
+    "rule-13338": {
+      "learning_id": "rule-13338",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13338,
+      "title": "count time.process_time, thread_time and clock_gettime as clock reads",
+      "source_url": "https://github.com/erkamyaman/rust-anything",
+      "source_version": "43c0a4c4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T11:12:53.748Z"
+    },
+    "candidate_directive-count-time-process_time-thread_time-and-clock_gettime-as-clock-reads": {
+      "item_id": "candidate_directive-count-time-process_time-thread_time-and-clock_gettime-as-clock-reads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KBVU-count-time-process_time-thread_time-and-clock_gettime-as-clock-reads.md",
+      "title": "count time.process_time, thread_time and clock_gettime as clock reads",
+      "repository": "erkamyaman/rust-anything",
+      "source_version": "43c0a4c4",
+      "content_hash": "43adb1812bc04bd4e323579958a2063ca90065e3625386a5e8f74af9acaa807c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T11:12:54.577Z"
+    },
+    "rule-13339": {
+      "learning_id": "rule-13339",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13339,
+      "title": "panics on fourier bsk deserialization",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "1735c4f2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T11:13:04.970Z"
+    },
+    "candidate_directive-panics-on-fourier-bsk-deserialization": {
+      "item_id": "candidate_directive-panics-on-fourier-bsk-deserialization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KKJU-panics-on-fourier-bsk-deserialization.md",
+      "title": "panics on fourier bsk deserialization",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "1735c4f2",
+      "content_hash": "8e9ce7932f8dc567eccfb6e7d3c9cd81435cdb29f15d93bd682ef2aea1246116",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T11:13:05.809Z"
+    },
+    "candidate_directive-lead-the-readme-with-the-llm-quickstart-cog-7635": {
+      "item_id": "candidate_directive-lead-the-readme-with-the-llm-quickstart-cog-7635",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KLK0-lead-the-readme-with-the-llm-quickstart-cog-7635.md",
+      "title": "Lead the README with the LLM quickstart (COG-7635)",
+      "repository": "topoteretes/cognee",
+      "source_version": "0ecd6d9b",
+      "content_hash": "c62f23c94cf21bf102a3900e44c82b7711b5c31b78908679bce41786bf59ff50",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-10T11:13:07.111Z"
+    },
+    "candidate_directive-python-count-time-process_time-thread_time-and-clock_gettime-as-clock-reads": {
+      "item_id": "candidate_directive-python-count-time-process_time-thread_time-and-clock_gettime-as-clock-reads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KP0X-python-count-time-process_time-thread_time-and-clock_gettime-as-clock-reads.md",
+      "title": "python): count time.process_time, thread_time and clock_gettime as clock reads",
+      "repository": "erkamyaman-rust-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f018acff5daeacf7c5095961fd48351afb8ac855e4efc5e9bb632ae43f5e8521",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T11:13:11.608Z"
+    },
+    "candidate_directive-core-panics-on-fourier-bsk-deserialization": {
+      "item_id": "candidate_directive-core-panics-on-fourier-bsk-deserialization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KQT6-core-panics-on-fourier-bsk-deserialization.md",
+      "title": "core): panics on fourier bsk deserialization",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "44b97eb841d39a927d056e1d279e3abc1dd5a63ae3c482b826b78d9ec758ddef",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T11:13:13.920Z"
     }
   },
   "ai-builder-brain": {
