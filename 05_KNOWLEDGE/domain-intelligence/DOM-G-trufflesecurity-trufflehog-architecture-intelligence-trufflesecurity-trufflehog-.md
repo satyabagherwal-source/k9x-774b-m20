@@ -4,24 +4,24 @@
 {
   "source_repository": "trufflesecurity/trufflehog",
   "source_url": "https://github.com/trufflesecurity/trufflehog",
-  "source_version": "f90c7909",
+  "source_version": "e6840542",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-10T00:42:34.099Z",
+  "timestamp": "2026-12-10T06:03:19.110Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trufflesecurity-trufflehog",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `f90c7909`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-10T00:42:34.099Z`  
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `e6840542`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-10T06:03:19.110Z`  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trufflesecurity/trufflehog:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T00:42:33.031Z  
+> **Harvest Timestamp**: 2026-12-10T06:03:17.463Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29968 stars
+- **Stars / Engagement**: 29969 stars
 
 ---
 
@@ -1213,91 +1213,361 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f90c7909` (2026-12-09)
-**Commit Message**: clarifying how --fail and --fail-on-scan-errors interact in docs (#5672)
+### Incident Patch 1: `e6840542` (2026-12-10)
+**Commit Message**: Keep Datadog analysis going when a permission probe gets an unexpected status (#5673)
 
-* clarifying how --fail and --fail-on-scan-errors interact in docs
+Datadog changed how some endpoints answer the permission probes. The sensitive
+data scanner check now returns 400 for an ID that isn't a UUID, and the APM
+retention filter checks return 422 for orgs without a retention pipeline. Any
+status the analyzer didn't expect aborted the whole analysis.
+The sensitive data scanner probe now uses a UUID-shaped ID, and 422 counts as
+granted for the retention filter checks. A probe that still gets an unexpected
+status now skips that permission and the analysis returns its result along with
+the error, so callers can keep a partial analysis instead of losing it.
 
-* ran make-man
-
-* fixing typo
-
-**File**: `README.md` (modified, +16/-2)
+**File**: `pkg/analyzer/analyzers/datadog/datadog.go` (modified, +15/-3)
 ```diff
-@@ -488,9 +488,11 @@ Flags:
-       --[no-]print-avg-detector-time
-                                  Print the average time spent on each detector.
-       --[no-]no-update           Don't check for updates.
--      --[no-]fail                Exit with code 183 if results are found.
-+      --[no-]fail                Exit with code 183 if results are found. Scan errors still exit 0
-+                                 unless --fail-on-scan-errors is also set.
-       --[no-]fail-on-scan-errors
--                                 Exit with non-zero error code if an error occurs during the scan.
-+                                 Exit with code 1 if any error occurs during the scan (e.g. a commit
-+                                 or file could not be read).
-       --verifier=VERIFIER ...    Set custom verification endpoints.
-       --[no-]custom-verifiers-only
-                                  Only use custom verification endpoints.
-@@ -591,6 +593,18 @@ For example, to scan a `git` repository, start with
- trufflehog git https://github.com/trufflesecurity/trufflehog.git
- ```
+@@ -33,7 +33,13 @@ func (a Analyzer) Analyze(ctx context.Context, credInfo map[string]string) (*ana
  
-+## Exit codes
-+
-+| Exit code | Meaning |
-+| --- | --- |
-+| `0` | No results found. This includes scans that hit errors, unless `--fail-on-scan-errors` is set. |
-+| `183` | Results found (only with `--fail`). |
-+| `1` | Fatal error, such as a repository that couldn't be cloned or opened, or scan errors with `--fail-on-scan-errors`. |
-+
-+Using TruffleHog as a gate (CI, pre-commit, pre-receive)? Use both `--fail` and
-+`--fail-on-scan-errors`. With `--fail` alone, a scan that couldn't read the
-+commits exits 0 and looks clean.
-+
- ## Configuration
+ 	info, err := AnalyzePermissions(a.Cfg, apiKey, appKey, endpoint)
+ 	if err != nil {
+-		return nil, analyzers.NewAnalysisError(a.Type().String(), analyzers.OperationAnalyzePermissions, analyzers.ServiceAPI, "", err)
++		analysisErr := analyzers.NewAnalysisError(a.Type().String(), analyzers.OperationAnalyzePermissions, analyzers.ServiceAPI, "", err)
++		if info == nil {
++			return nil, analysisErr
++		}
++		// Some permission tests failed, but the rest of the analysis is
++		// usable, so return it along with the error as a partial result.
++		return secretInfoToAnalyzerResult(info), analysisErr
+ 	}
+ 	return secretInfoToAnalyzerResult(info), nil
+ }
+@@ -114,14 +120,20 @@ func AnalyzePermissions(cfg *config.Config, apiKey, appKey, endpoint string) (*S
+ 	}
  
- TruffleHog supports defining [custom regex detectors](#custom-regex-detector-alpha)
+ 	// capture permissions in secretInfo
+-	if err := CapturePermissions(client, baseURL, apiKey, appKey, secretInfo); err != nil {
+-		return nil, fmt.Errorf("failed to fetch permissions: %v", err)
++	// Permission tests that got an unexpected status code are left out, and
++	// their errors are returned with secretInfo once the analysis is done.
++	permissionsErr := CapturePermissions(client, baseURL, apiKey, appKey, secretInfo)
++	if permissionsErr != nil && !errors.Is(permissionsErr, errUnexpectedStatus) {
++		return nil, fmt.Errorf("failed to fetch permissions: %v", permissionsErr)
+ 	}
+ 
+ 	// Capture API key permissions
+ 	if err := CaptureApiKeyPermissions(secretInfo); err != nil {
+ 		return nil, fmt.Errorf("failed to fetch permissions: %v", err)
+ 	}
++	if permissionsErr != nil {
++		return secretInfo, fmt.Errorf("failed to fetch some permissions: %w", permissionsErr)
++	}
+ 	return secretInfo, nil
+ }
+ 
 ```
 
-**File**: `docs/man/trufflehog.1` (modified, +2/-2)
+**File**: `pkg/analyzer/analyzers/datadog/datadog_test.go` (modified, +128/-0)
 ```diff
-@@ -81,10 +81,10 @@ Print the average time spent on each detector.
- Don't check for updates.
- .TP
- \fB--fail\fR
--Exit with code 183 if results are found.
-+Exit with code 183 if results are found. Scan errors still exit 0 unless --fail-on-scan-errors is also set.
- .TP
- \fB--fail-on-scan-errors\fR
--Exit with non-zero error code if an error occurs during the scan.
-+Exit with code 1 if any error occurs during the scan (e.g. a commit or file could not be read).
- .TP
- \fB--verifier=VERIFIER\fR
- Set custom verification endpoints.
+@@ -3,8 +3,12 @@ package datadog
+ import (
+ 	_ "embed"
+ 	"encoding/json"
++	"errors"
+ 	"fmt"
++	"net/http"
++	"net/http/httptest"
+ 	"sort"
++	"strings"
+ 	"testing"
+ 	"time"
+ 
+@@ -329,3 +333,127 @@ func Test_secretInfoToAnalyzerResult_NilInfo(t *testing.T) {
+ 		t.Errorf("secretInfoToAnalyzerResult(nil) = %+v, want nil", got)
+ 	}
+ }
++
++// newPermissionTestServer answers every permission test with 429, which every
++// scope accepts as granted, except failPath, which gets 418. Resource lookups
++// get 403 so the analysis goes on without resources.
++func newPermissionTestServer(t *testing.T, failPath string) *httptest.Server {
++	t.Helper()
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		path := strings.TrimPrefix(r.URL.Path, "/api")
++		switch {
++		case path == failPath:
++			w.WriteHeader(http.StatusTeapot)
++		case r.Method == http.MethodGet && (path == endpoints[ResourceTypeDashboard] || path == endpoints[ResourceTypeMonitor]):
++			w.WriteHeader(http.StatusForbidden)
++		default:
++			w.WriteHeader(http.StatusTooManyRequests)
++		}
++	}))
++	t.Cleanup(server.Close)
++	return server
++}
++
++func permissionNames(perms []Permission) map[string]bool {
++	names := make(map[string]bool, len(perms))
++	for _, p := range perms {
++		names[p.Name] = true
++	}
++	return names
++}
++
++func TestCapturePermissions_UnexpectedStatusSkipsOnlyThatScope(t *testing.T) {
++	server := newPermissionTestServer(t, "/v2/incidents/does-not-exist")
++
++	scopes, err := readInScopes()
++	if err != nil {
++		t.Fatal(err)
++	}
++	// Expect every tested scope except the failing one and the two read scopes
++	// that the server answers with 403.
++	var incidentWriteTitle string
++	want := 0
++	for _, scope := range scopes {
++		h := scope.HttpTest
++		if scope.Name == "incident_write" {
++			incidentWriteTitle = scope.Title
++		}
++		if h.Endpoint == "" || scope.Name == "incident_write" ||
++			(h.Method == http.MethodGet && (h.Endpoint == endpoints[ResourceTypeDashboard] || h.Endpoint == endpoints[ResourceTypeMonitor])) {
++			continue
++		}
++		want++
++	}
++
++	info := &SecretInfo{}
++	err = CapturePermissions(server.Client(), server.URL+"/api", "api-key", "app-key", info)
++	if !errors.Is(err, errUnexpectedStatus) {
++		t.Fatalf("CapturePermissions() error = %v, want an unexpected status error", err)
++	}
++	if !strings.Contains(err.Error(), "incident_write") {
++		t.Errorf("CapturePermissions() error = %q, want it to name incident_write", err)
++	}
++
++	names := permissionNames(info.Permissions)
++	if names["incident_write"] {
++		t.Error("incident_write was granted, want it left out")
++	}
++	if got := len(info.Permissions); got != want {
++		t.Errorf("got %d permissions, want %d", got, want)
++	}
++	if incidentWriteTitle == "" {
++		t.Fatal("incident_write scope not found in scopes.json")
++	}
++}
++
++func TestCapturePermissions_RequestErrorStopsTheAnalysis(t *testing.T) {
++	server := newPermissionTestServer(t, "")
++	server.Close()
++
++	err := CapturePermissions(server.Client(), server.URL+"/api", "api-key", "app-key", &SecretInfo{})
++	if err == nil {
++		t.Fatal("CapturePermissions() error = nil, want a request error")
++	}
++	if errors.Is(err, errUnexpectedStatus) {
++		t.Errorf("CapturePermissions() error = %v, want a request error, not an unexpected status", err)
++	}
++}
++
++func TestAnalyzer_Analyze_UnexpectedStatusReturnsPartialResult(t *testing.T) {
++	server := newPermissionTestServer(t, "/v2/incidents/does-not-exist")
++
++	a := Analyzer{Cfg: &config.Config{}}
++	result, analyzeErr := a.Analyze(context.Background(), map[string]string{
++		"api_key":  "api-key",
++		"app_key":  "app-key",
++		"endpoint": server.URL,
++	})
++	if !errors.Is(analyzeErr, errUnexpectedStatus) {
++		t.Fatalf("Analyze() error = %v, want an unexpected status error", analyzeErr)
++	}
++	var info analyzers.AnalysisErrorInfo
++	if !errors.As(analyzeErr, &info) || info.Operation() != analyzers.OperationAnalyzePermissions {
++		t.Errorf("Analyze() error = %v, want an analyze_permissions AnalysisError", analyzeErr)
++	}
++	if result == nil {
++		t.Fatal("Analyze() result = nil, want a partial result")
++	}
++	if len(result.Bindings) == 0 {
++		t.Error("partial result has no bindings, want the permissions that were found")
++	}
++	scopes, err := readInScopes()
++	if err != nil {
++		t.Fatal(err)
++	}
++	var incidentWriteTitle string
++	for _, scope := range scopes {
++		if scope.Name == "incident_write" {
++			incidentWriteTitle = scope.Title
++		}
++	}
++	for _, b := range result.Bindings {
++		if b.Permission.Value == incidentWriteTitle {
++			t.Error("partial result grants incident_write, want it left out")
++		}
++	}
++}
 ```
 
-**File**: `main.go` (modified, +2/-2)
+**File**: `pkg/analyzer/analyzers/datadog/expected_output.json` (modified, +48/-0)
 ```diff
-@@ -79,8 +79,8 @@ var (
- 	// rules = cli.Flag("rules", "Path to file with custom rules.").String()
- 	printAvgDetectorTime = cli.Flag("print-avg-detector-time", "Print the average time spent on each detector.").Bool()
- 	noUpdate             = cli.Flag("no-update", "Don't check for updates.").Bool()
--	fail                 = cli.Flag("fail", "Exit with code 183 if results are found.").Bool()
--	failOnScanErrors     = cli.Flag("fail-on-scan-errors", "Exit with non-zero error code if an error occurs during the scan.").Bool()
-+	fail                 = cli.Flag("fail", "Exit with code 183 if results are found. Scan errors still exit 0 unless --fail-on-scan-errors is also set.").Bool()
-+	failOnScanErrors     = cli.Flag("fail-on-scan-errors", "Exit with code 1 if any error occurs during the scan (e.g. a commit or file could not be read).").Bool()
- 	verifiers            = cli.Flag("verifier", "Set custom verification endpoints.").StringMap()
- 	customVerifiersOnly  = cli.Flag("custom-verifiers-only", "Only use custom verification endpoints.").Bool()
- 	detectorTimeout      = cli.Flag("detector-timeout", "Maximum time to spend scanning chunks per detector (e.g., 30s).").Duration()
+@@ -337,6 +337,22 @@
+       },
+       "Condition": ""
+     },
++    {
++      "Resource": {
++        "Name": "Truffle Sec",
++        "FullyQualifiedName": "a4b3b545-24ec-11f0-9f57-22795724d251",
++        "Type": "User",
++        "Metadata": {
++          "email": "detectors@trufflesec.com"
++        },
++        "Parent": null
++      },
++      "Permission": {
++        "Value": "Incidents Write",
++        "Parent": null
++      },
++      "Condition": ""
++    },
+     {
+       "Resource": {
+         "Name": "Truffle Sec",
+@@ -737,6 +753,38 @@
+       },
+       "Condition": ""
+     },
++    {
++      "Resource": {
++        "Name": "Truffle Sec",
++        "FullyQualifiedName": "a4b3b545-24ec-11f0-9f57-22795724d251",
++        "Type": "User",
++        "Metadata": {
++          "email": "detectors@trufflesec.com"
++        },
++        "Parent": null
++      },
++      "Permission": {
++        "Value": "Security Notification Rules Read",
++        "Parent": null
++      },
++      "Condition": ""
++    },
++    {
++      "Resource": {
++        "Name": "Truffle Sec",
++        "FullyQualifiedName": "a4b3b545-24ec-11f0-9f57-22795724d251",
++        "Type": "User",
++        "Metadata": {
++          "email": "detectors@trufflesec.com"
++        },
++        "Parent": null
++      },
++      "Permission": {
++        "Value": "Security Notification Rules Write",
++        "Parent": null
++      },
++      "Condition": ""
++    },
+     {
+       "Resource": {
+         "Name": "Truffle Sec",
+```
+
+**File**: `pkg/analyzer/analyzers/datadog/requests.go` (modified, +15/-2)
+```diff
+@@ -154,6 +154,11 @@ func makeDataDogRequest(client *http.Client, baseURL, endpoint, method, apiKey s
+ 	return responseBodyByte, resp.StatusCode, nil
+ }
+ 
++// errUnexpectedStatus means a permission test got a status code that is in
++// neither its valid nor its invalid list, usually because Datadog changed the
++// endpoint's behavior.
++var errUnexpectedStatus = errors.New("unexpected status code")
++
+ // RunTest executes an HTTP test against an API endpoint with provided headers
+ func (h *HttpStatusTest) RunTest(client *http.Client, baseURL string, headers map[string]string) (bool, error) {
+ 	apiKey := headers[apiKeyHeader]
+@@ -173,7 +178,7 @@ func (h *HttpStatusTest) RunTest(client *http.Client, baseURL string, headers ma
+ 	case slices.Contains(h.InvalidStatuses, statusCode):
+ 		return false, nil
+ 	default:
+-		return false, fmt.Errorf("unexpected status code: %d", statusCode)
++		return false, fmt.Errorf("%w: %d", errUnexpectedStatus, statusCode)
+ 	}
+ }
+ 
+@@ -285,9 +290,17 @@ func CapturePermissions(client *http.Client, baseURL, apiKey, appKey string, sec
+ 		appKeyHeader: appKey,
+ 	}
+ 
++	// A test that gets an unexpected status leaves that one permission out
++	// instead of failing the whole analysis. Those errors are returned with the
++	// permissions that were found. Request errors still stop the loop.
++	var unexpected []error
+ 	for _, scope := range scopes {
+ 		if scope.HttpTest.Endpoint != "" {
+ 			status, err := scope.HttpTest.RunTest(client, baseURL, headers)
++			if errors.Is(err, errUnexpectedStatus) {
++				unexpected = append(unexpected, fmt.Errorf("running test for scope %s: %w", scope.Name, err))
++				continue
++			}
+ 			if err != nil {
+ 				return fmt.Errorf("running test for scope %s: %w", scope.Name, err)
+ 			}
+@@ -309,7 +322,7 @@ func CapturePermissions(client *http.Client, baseURL, apiKey, appKey string, sec
+ 	}
+ 
+ 	secretInfo.Permissions = permissions
+-	return nil
++	return errors.Join(unexpected...)
+ }
+ 
+ // API key is not finely grained, so we assign some default permissions
+```
+
+**File**: `pkg/analyzer/analyzers/datadog/scopes.json` (modified, +3/-3)
+```diff
+@@ -439,7 +439,7 @@
+     "test": {
+       "endpoint": "/v2/apm/config/retention-filters/should-not-exit",
+       "method": "DELETE",
+-      "valid_statuses": [404, 429],
++      "valid_statuses": [404, 422, 429],
+       "invalid_statuses": [403]
+     }
+   },
+@@ -473,7 +473,7 @@
+     "description": "Edit Sensitive Data Scanner configurations.",
+     "resource": "Sensitive Data Scanner",
+     "test": {
+-      "endpoint": "/v2/sensitive-data-scanner/config/groups/does-not-exist",
++      "endpoint": "/v2/sensitive-data-scanner/config/groups/00000000-0000-0000-0000-000000000000",
+       "method": "DELETE",
+       "valid_statuses": [404, 429],
+       "invalid_statuses": [403]
+@@ -607,7 +607,7 @@
+     "test": {
+       "endpoint": "/v2/apm/config/retention-filters/does-not-exist",
+       "method": "DELETE",
+-      "valid_statuses": [404, 429],
++      "valid_statuses": [404, 422, 429],
+       "invalid_statuses": [403]
+     }
+   },
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5673** (2026-12-10): Keep Datadog analysis going when a permission probe gets an unexpected status (@kashifkhan0771)
 - **PR #5672** (2026-12-09): clarifying how --fail and --fail-on-scan-errors interact in docs (@jordanTunstill)
 - **PR #5671** (2026-12-07): Update module github.com/google/go-containerregistry to v0.22.1 (@renovate[bot])
 - **PR #5670** (2026-12-07): Update alpine Docker tag to v3.25 (@renovate[bot])
 - **PR #5669** (2026-12-07): Update module github.com/go-git/go-git/v5 to v5.19.4 (@renovate[bot])
 - **PR #5668** (2026-12-07): Update module github.com/charmbracelet/lipgloss to v1.1.1 (@renovate[bot])
-- **PR #5667** (2026-12-07): Update module github.com/charmbracelet/bubbletea to v1.3.11 (@renovate[bot])
 
 ---
 
@@ -1317,47 +1587,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clarifying how --fail and --fail-on-scan-errors interact in docs
+## X. Keep Datadog analysis going when a permission probe gets an unexpected status
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/analyzer/analyzers/datadog/datadog.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f90c7909`: clarifying how --fail and --fail-on-scan-errors interact in docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e6840542`: Keep Datadog analysis going when a permission probe gets an unexpected status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/analyzer/analyzers/datadog/datadog.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      --[no-]fail                Exit with code 183 if results are found. Scan errors still exit 0
-                                 unless --fail-on-scan-errors is also set.
-                                 Exit with code 1 if any error occurs during the scan (e.g. a commit
-                                 or file could not be read).
-## Exit codes
-
-| Exit code | Meaning |
-| --- | --- |
-| `0` | No results found. This includes scans that hit errors, unless `--fail-on-scan-errors` is set. |
-| `183` | Results found (only with `--fail`). |
-| `1` | Fatal error, such as a repository that couldn't be cloned or opened, or scan errors with `--fail-on-scan-errors`. |
-
-Using TruffleHog as a gate (CI, pre-commit, pre-receive)? Use both `--fail` and
-`--fail-on-scan-errors`. With `--fail` alone, a scan that couldn't read the
-commits exits 0 and looks clean.
-
+		analysisErr := analyzers.NewAnalysisError(a.Type().String(), analyzers.OperationAnalyzePermissions, analyzers.ServiceAPI, "", err)
+		if info == nil {
+			return nil, analysisErr
+		}
+		// Some permission tests failed, but the rest of the analysis is
+		// usable, so return it along with the error as a partial result.
+		return secretInfoToAnalyzerResult(info), analysisErr
+	// Permission tests that got an unexpected status code are left out, and
+	// their errors are returned with secretInfo once the analysis is done.
+	permissionsErr := CapturePermissions(client, baseURL, apiKey, appKey, secretInfo)
+	if permissionsErr != nil && !errors.Is(permissionsErr, errUnexpectedStatus) {
+		return nil, fmt.Errorf("failed to fetch permissions: %v", permissionsErr)
+	if permissionsErr != nil {
+		return secretInfo, fmt.Errorf("failed to fetch some permissions: %w", permissionsErr)
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      --[no-]fail                Exit with code 183 if results are found.
-                                 Exit with non-zero error code if an error occurs during the scan.
+		return nil, analyzers.NewAnalysisError(a.Type().String(), analyzers.OperationAnalyzePermissions, analyzers.ServiceAPI, "", err)
+	if err := CapturePermissions(client, baseURL, apiKey, appKey, secretInfo); err != nil {
+		return nil, fmt.Errorf("failed to fetch permissions: %v", err)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f90c7909` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e6840542` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

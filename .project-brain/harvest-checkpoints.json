@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T05:52:37.770Z",
+  "last_updated": "2026-12-10T06:03:22.668Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -800,14 +800,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "ff9c1b34643ecfb978ab7d6b7ffc4b88f55d9bf20f1718bd5d16c06684ba0f93",
-      "verified_at": "2026-12-05T14:25:52.015Z",
+      "content_hash": "b93b476fa6894c801bcc2e3417a62909180dd24ecfd511307646bf566b3291a8",
+      "verified_at": "2026-12-10T06:03:07.239Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T14:25:52.016Z"
+      "last_updated": "2026-12-10T06:03:07.239Z"
     },
     "canberkkkkkk/ema-lightning": {
       "repository": "canberkkkkkk/ema-lightning",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "63f38f9119f0aff0bf8c4e40a44c7f1df1b88f6ba35c4b44a43c909e10308dca",
-      "verified_at": "2026-12-10T00:42:33.797Z",
+      "content_hash": "2af38ed203b254157abab4b5e16bb4c792be2513ce7cdf81bd5ad3c4922e7cca",
+      "verified_at": "2026-12-10T06:03:18.772Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T00:42:33.797Z"
+      "last_updated": "2026-12-10T06:03:18.772Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "d42de03034f0bc445c71dfd65c56f44cec6742d228999c3dc8793a9bd863a1c2",
-      "verified_at": "2026-12-09T05:29:50.402Z",
+      "content_hash": "1670a78e05219e538cade906dd7599487b169d708e13cb802bab910bbb5679fc",
+      "verified_at": "2026-12-10T06:03:22.667Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T05:29:50.402Z"
+      "last_updated": "2026-12-10T06:03:22.667Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",

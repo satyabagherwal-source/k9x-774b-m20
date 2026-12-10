@@ -17785,3 +17785,6 @@ Every entry in this ledger must capture:
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `dbe7c0a1` | Multi-dimensional audit evidence | 2026-12-10T05:52:32.435Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `872e7c26` | Multi-dimensional audit evidence | 2026-12-10T05:52:37.760Z |
 | `learn-dom-d-6fb4dee2` | `project://1password-typeshare` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1password-typeshare-learnings.md` | 2026-12-10T05:53:16.723Z |
+| `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-10T06:03:07.232Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `e6840542` | Multi-dimensional audit evidence | 2026-12-10T06:03:18.764Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `c9b6c9ea` | Multi-dimensional audit evidence | 2026-12-10T06:03:22.660Z |

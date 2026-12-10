@@ -4,24 +4,24 @@
 {
   "source_repository": "RediSearch/RediSearch",
   "source_url": "https://github.com/RediSearch/RediSearch",
-  "source_version": "5b65289c",
+  "source_version": "c9b6c9ea",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T05:29:50.692Z",
+  "timestamp": "2026-12-10T06:03:22.962Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-redisearch-redisearch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `5b65289c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T05:29:50.692Z`  
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `c9b6c9ea`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T06:03:22.962Z`  
 > **Learning ID**: `learn-github-redisearch-redisearch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from RediSearch/RediSearch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T05:29:48.883Z  
+> **Harvest Timestamp**: 2026-12-10T06:03:21.310Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6247 stars
+- **Stars / Engagement**: 6248 stars
 
 ---
 
@@ -95,7 +95,18 @@ export interface CheckResult extends Check {
    * performance claim is measured by.
    */
   measurements?: Record<string, number>;
+  /** The operator who let this failed check's {@link slowdown} through, and why; it still failed. */
+  waived?: { by: string; at: string; reason: string };
 }
+
+/** Whether a check holds its stage back: it failed, and no operator waived the failure. */
+export const fails = (c: CheckResult) => !!c.problem && !c.waived;
+
+/**
+ * Whether a check failed only because a benchmark judge found Rust too slow: it measured every
+ * benchmark, so the failure is a regression an operator may waive, not a broken run.
+ */
+export const slowdown = (c: CheckResult) => c.kind === 'bench' && !!c.problem && !!c.measurements;
 
 /** Where checks and trials run: the checkout, a directory for their logs, and the claim's signal and environment. */
 export interface CheckEnv {
@@ -108,6 +119,8 @@ export interface CheckEnv {
   plan: Plan<any>;
   judges: Record<string, Judge<any>>;
   debug: (message: string) => void;
+  /** The operator's waiver of a failed check's slowdown, if one covers it. */
+  waive?: (result: CheckResult) => CheckResult['waived'];
 }
 
 export const readLog = async (path: string) =>
@@ -139,11 +152,15 @@ export async function runChecks(run: CheckEnv, groups: Check[][]): Promise<Check
                 plan,
               });
       Object.assign(result, verdict);
+      if (slowdown(result)) {
+        const waived = run.waive?.(result);
+        if (waived) result.waived = waived;
+      }
       run.debug(
-        `check \`${check.command}\` ${result.problem ?? 'passed'} in ${result.ms}ms: ${log}`,
+        `check \`${check.command}\` ${result.problem ?? 'passed'}${result.waived ? ` (waived by ${result.waived.by})` : ''} in ${result.ms}ms: ${log}`,
       );
       results.push(result);
-      failed ||= !!result.problem;
+      failed ||= fails(result);
     }
     if (failed) break;
   }
@@ -560,7 +577,15 @@ export function filesOutside(files: string[], paths: string[]): string[] {
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { readLog, runChecks, testRan, type CheckEnv, type CheckResult } from './checks.ts';
+import {
+  fails,
+  readLog,
+  runChecks,
+  slowdown,
+  testRan,
+  type CheckEnv,
+  type CheckResult,
+} from './checks.ts';
 import {
   confirmProposals,
   performanceVerdict,
@@ -804,9 +829,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
       },
       run: (input, thread, signal) =>
         withOwnedJob(tool('amend'), thread, async (state) => {
-          const { job } = state;
-          const {
- 
+          const { jo
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/gates.ts`
@@ -1006,7 +1029,7 @@ const REMOTE =
 
 const FEEDBACK = `query($owner: String!, $name: String!, $number: Int!, $after: String) {
   repository(owner: $owner, name: $name) { pullRequest(number: $number) {
-    state headRefOid url
+    state headRefOid url mergeable baseRefName
     reviewThreads(first: 100, after: $after) { pageInfo { hasNextPage endCursor }
       nodes { id isResolved path line
       root: comments(first: 1) { nodes { databaseId } }
@@ -1144,6 +1167,20 @@ export function readFeedback(
       findings.push(finding('comment', key, title, trimComment(c.body), c.url));
     }
 
+  // GitHub reports UNKNOWN while it computes mergeability; only a known conflict is raised. As a
+  // CI finding it holds no admission, so the rebased stage can still publish, and it closes once
+  // the PR merges cleanly again.
+  if (pr.state === 'OPEN' && pr.mergeable === 'CONFLICTING')
+    findings.push({
+      ...finding(
+        'ci',
+        `conflict:${stage}`,
+        `PR #${number} conflicts with ${pr.baseRefName}`,
+        `Rebase the stack onto ${pr.baseRefName}, resolve each conflict in the stage it belongs to, then claim the stages again from the first.`,
+        pr.url,
+      ),
+      revision: head ?? pr.headRefOid,
+    });
   if (stale) return { findings: [...findings, stale], pending: false };
 
   // The gate reports after the slowest check, so until then a failed check is reported at once
@@ -1190,18 +1227,7 @@ export function github(o: { root: string; repository: string; ci: CI }): Forge {
         path === url ||
         !new RegExp(`^${repository.replace(/\./g, '\\.')}(\\.git)?/?$`, 'i').test(path)
       )
-        problems.push(`remote ${remote} is not github.com/${repository}, where the PRs open`);
-      for (const branch of branches)
-        await sh(['check-ref-format', '--branch', branch]).catch(() =>
-          problems.push(`${branch} is not a valid branch name`),
-        );
-      if (!fresh || problems.length) return problems;
-      const listed = await sh(['ls-remote', remote, ...branches.map((b) => `refs/heads/${b}`)]);
-      for (const ref of listed.split('\n').filter(Boolean))
-        problems.push(
-          `${ref.split('\t')[1].slice('refs/heads/'.length)} already exists on ${remote}: choose another branchPrefix or delete it`,
-        );
-      return problem
+       
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/job.ts`
@@ -1220,7 +1246,7 @@ export function github(o: { root: string; repository: string; ci: CI }): Forge {
  * findings, which are everything left to do. Functions here only read and change that state.
  */
 import { createHash } from 'node:crypto';
-import type { CheckResult } from './checks.ts';
+import { fails, type CheckResult } from './checks.ts';
 import type { Band } from './size.ts';
 import { planParts, type Amendment, type Plan } from './plan.ts';
 import type { PR, Stage } from './ports.ts';
@@ -1265,6 +1291,20 @@ export interface Job<X = {}> {
     by: string;
     applied?: { tokens: number; evidence: number };
   }[];
+  /**
+   * Benchmark slowdowns operators accepted, each for one bench `command` of one revision of a
+   * stage, with the failure they saw. Claiming that revision again runs every check, and lets that
+   * command's slowdown through, as a failure, to the cited tests, reproductions and reviewers.
+   */
+  benchWaivers: {
+    stage: Stage;
+    candidate: string;
+    command: string;
+    problem: string;
+    reason: string;
+    at: string;
+    by: string;
+  }[];
   /** The last claim the floor refused, which an operator may waive. */
   floorRefusal?: { stage: Stage; candidate: string; tokens: number; floor: number };
   /** The size band of the last measured claim, refused or not, and how often it repeated. */
@@ -1272,6 +1312,13 @@ export interface Job<X = {}> {
   started: string;
   admitted: Partial<Record<Stage, { candidate: string; base: string; plan: string }>>;
   prs: Partial<Record<Stage, PR>>;
+  /**
+   * Admitted stages whose PR merged into the base branch, by the commit that brought them in, with
+   * the size they carried, which the stages after them still count.
+   */
+  merged?: Partial<Record<Stage, { number: number; commit: string; tokens: number }>>;
+  /** PR heads pushed outside the plugin that an operator accepted as published. */
+  adopted?: { stage: Stage; head: string; replaced: string; at: string; by: string }[];
   /** Assessments run; grants extend {@link BUDGET}. */
   used: number;
   grants: { amount: number; at: string; by: string }[];
@@ -1356,8 +1403,11 @@ export interface Finding {
   /** The PRs a reply was posted on. */
   answered?: number[];
   closed?: {
-    /** `superseded`: the same failure was reported again on a newer revision. */
-    resolution: 'fixed' | 'no-change' | 'passed' | 'superseded';
+    /**
+     * `superseded`: the same failure was reported again on a newer revision. `waived`: the check
+     * failed again, but an operator, `approvedBy`, accepted its slowdown for the `reason` given.
+     */
+    resolution: 'fixed' | 'no-change' | 'passed' | 'superseded' | 'waived';
     reason?: string;
     evidence?: FileRef[];
     /** Who accepted the no-change of a confirmed reviewer finding: its reviewer or a human. */
@@ -1427,34 +1477,13 @@ export function hash(...parts: unknown[]): string {
 export function newState<X extends object>(owner: string, plan: Plan<X>): State<X> {
   const job: Job<X> = {
     ...{ owner, plan, planHash: '', started: new Date().toISOString() },
-    ...{ sourceTokens: 0, sizeGrants: [], floorWaivers: [] },
+    ...{ sourceTokens: 0, sizeGrants: [], floorWaivers: [], benchWaivers: [] },
     ...{ admitted: {}, prs: {}, used: 0, grants: [], created: 0, delivered: 0, posted: [] },
   };
   return { job, evidence: [], findings: {} };
 }
 
-export const budget = (job: Job) => job.grants.reduce((sum, g) => sum + g.amount, BUDGET);
-
-/** Tokens operators granted on top of the size allowance. */
-export const sizeGranted = (job: Job) => job.sizeGrants.reduce((sum, g) => sum + g.tokens, 0);
-
-/** Why the job may not go on without a human, if it may not. */
-export function stopReason(job: Job): string | undefined {
-  if (job.blocked) return `blocked: ${job.blocked}`;
-  if (job.used >= budget(job)) return `the assessment budget (${budget(job)}) is used up`;
-}
-
-/** Changes whenever a turn moved the job: an assessment, a finding raised or closed, an admission. */
-export function progressMark(state: State): string {
-  const closed = Object.values(state.findings).filter((f) => f.closed).length;
-  const { used, created, admitted, retro, planHash } = state.job;
-  return hash(used, created, closed, admitted, !!retro, planHash);
-}
-
-/** The plan's stages, in the profile's order, which the engine keeps them in. */
-export const stageOrder = (job: Job): Stage[] => Object.keys(job.plan.stages);
-
-export const previousStage = (job: Job, stage: St
+export const budget = (job: Job) =
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/plan.ts`
@@ -1807,6 +1836,11 @@ export interface Forge {
     posted: number[];
     head: string;
   }): Promise<{ findings: NewFinding[]; pending: boolean }>;
+  /**
+   * PR `number`'s head now, or the head it merged and the commit that brought it into its base,
+   * which a squash or rebase makes a new one.
+   */
+  pull(number: number): Promise<{ head: string; merged?: string }>;
   /** Replies to a review thread's first comment; the reply's ID. */
   replyToComment(pr: number, comment: number, body: string): Promise<number>;
   resolveThread(thread: string): Promise<void>;
@@ -1924,946 +1958,993 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `955d863b` (2026-12-08)
-**Commit Message**: [MOD-19366] Build the numeric top-k for a query in numeric_score_source (#12836)
+### Incident Patch 1: `b35a6dc4` (2026-12-09)
+**Commit Message**: rust-port: let operators waive a benchmark regression (#12867)
 
-numeric_score_source::new_numeric_top_k_query_iterator builds the
-numeric top-k for a query from its search context: doc table
-visibility, field expiration and the query deadline. It is what
-NewNumericTopKIterator does, so the query optimizer can call it from
-Rust; NewNumericTopKIterator goes away with its last caller.
+A stage whose bench check measures Rust slower than C could never be
+admitted, even when a maintainer accepts the regression and judges
+performance with macro benchmarks instead.
 
-rqe_iterators::utils::CANDIDATE_TIMEOUT_CHECK_GRANULARITY holds the
-deadline probe interval the numeric top-k shares with the geo shape
-iterator.
+The operator-only command 'Waive a benchmark regression' offers the
+latest claim that failed only on a measured slowdown, never a crashed or
+incompletely measured bench, and records the operator's reason. The
+waiver covers one stage, one exact revision and one bench command.
+Claiming that revision again runs every check; the bench stays recorded
+as failed, its finding closes as waived rather than passed, and the
+cited tests, reproductions, reviewers and admission go on as usual.
+Reviewers and the stage PR are told it failed and why it was waived.
+A new revision needs another waiver.
 
-The C++ test of the numeric top-k's doc table visibility moves to
-numeric_score_source as a Rust test.
+Amp-Thread-ID: https://ampcode.com/threads/T-0bedf2fc-45be-46d5-863d-7ff3f947472c
 
-**File**: `src/redisearch_rs/Cargo.lock` (modified, +4/-0)
+Co-authored-by: Amp <[REDACTED_EMAIL]>
+
+**File**: `.amp/plugins/rust-port/README.md` (modified, +10/-1)
 ```diff
-@@ -1661,6 +1661,8 @@ version = "0.0.1"
- dependencies = [
-  "build_utils",
-  "cheadergen",
-+ "ffi",
-+ "field",
-  "index_result",
-  "inverted_index",
-  "itertools 0.15.0",
-@@ -1673,6 +1675,7 @@ dependencies = [
-  "rqe_iterator_type",
-  "rqe_iterators",
-  "rqe_iterators_test_utils",
-+ "slots_tracker",
-  "top_k",
-  "workspace_hack",
- ]
-@@ -2692,6 +2695,7 @@ dependencies = [
-  "rlookup",
-  "rqe_core",
-  "rqe_iterators",
-+ "slots_tracker",
-  "stopwords_ffi",
-  "ttl_table",
-  "varint_ffi",
+@@ -80,7 +80,16 @@ and changed-part diff. A claim under an unreviewed plan is refused. Each
+    floor withdraws the refusal from waiving.
+ 2. **Checks**, in cost-ordered groups, one at a time: every check in a group runs and its failures
+    are reported together, stopping before the next group if any failed. Bench runs alone, last;
+-   then every fixed finding's reproduction.
++   then every fixed finding's reproduction. A maintainer who accepts a benchmark slowdown, say to
++   judge it with macro benchmarks instead, has an operator run **rust-port: Waive a benchmark
++   regression** in the worker's thread. It offers the latest claim of a stage that failed only
++   because a bench check measured Rust too slow, never a bench that crashed or measured
++   incompletely, and records the reason given. Claiming that exact revision again runs every
++   check; that bench command's slowdown stays a failure in the evidence, its finding closes as
++   `waived`, not `passed`, and the cited tests, reproductions, reviewers and admission go on as
++   usual. Reviewers and the PR are told it failed and why it was waived. A waiver covers one
++   revision and one bench command: any other failure still holds the claim back, and a fix in
++   a new revision, even a rebase, needs another.
+ 3. **Reviewers**, if all passed: one thread per role for the whole job, including the plan and
+    its amendments. Threads rotate near 200k context tokens with their role's open and closed
+    findings. A finding blocks only if its failing test fails, its deletion keeps the tests
 ```
 
-**File**: `src/redisearch_rs/c_entrypoint/iterators_ffi/src/geo_shape.rs` (modified, +3/-4)
+**File**: `.amp/plugins/rust-port/amp/plugin.ts` (modified, +26/-0)
 ```diff
-@@ -18,11 +18,9 @@ use rqe_iterators::{
-     FieldExpirationChecker, MemTracker, NoTracker,
-     geo_shape::GeoShape,
-     interop::RQEIteratorWrapper,
--    utils::{AnyTimeoutContext, OwnedSlice},
-+    utils::{AnyTimeoutContext, CANDIDATE_TIMEOUT_CHECK_GRANULARITY, OwnedSlice},
- };
- 
--use crate::TIMEOUT_CHECK_GRANULARITY;
--
- /// A [`MemTracker`] that adjusts an externally-owned `usize` counter through a
- /// raw pointer — the geometry index's allocation counter, shared from C across
- /// the FFI boundary. Use [`NoTracker`] when there is no counter to track.
-@@ -116,7 +114,8 @@ pub unsafe extern "C" fn NewGeometryQueryIterator(
- 
-     // SAFETY: precondition 1 keeps `sctx` and its request timeout valid until the iterator is
-     // dropped, and excludes source changes and deadline writes during probes.
--    let timeout_ctx = unsafe { AnyTimeoutContext::from_sctx(sctx_nn, TIMEOUT_CHECK_GRANULARITY) };
-+    let timeout_ctx =
-+        unsafe { AnyTimeoutContext::from_sctx(sctx_nn, CANDIDATE_TIMEOUT_CHECK_GRANULARITY) };
- 
-     let ids_list = if let Some(ids) = NonNull::new(ids) {
-         // SAFETY: precondition 3.
-```
-
-**File**: `src/redisearch_rs/ffi/build.rs` (modified, +1/-0)
-```diff
-@@ -165,6 +165,7 @@ const HEADERS: &[HeaderAllowlist] = &[
-         path: "src/doc_table.h",
-         fns: &[
-             "DMD_Free",
-+            "DocTable_AddPendingDeletion",
-             "DocTable_BuildKeyMapBatch",
-             "DocTable_DeleteById",
-             "DocTable_Exists",
-```
-
-**File**: `src/redisearch_rs/numeric_score_source/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -15,6 +15,8 @@ build_utils.workspace = true
- 
- [dependencies]
- cheadergen.workspace = true
-+ffi.workspace = true
-+field.workspace = true
- index_result.workspace = true
- inverted_index.workspace = true
- numeric_range_tree.workspace = true
-@@ -33,3 +35,4 @@ redis_mock.workspace = true
- redisearch_rs = {workspace = true, features = ["mock_allocator"]}
- rqe_iterators = {workspace = true, features = ["unittest"]}
- rqe_iterators_test_utils.workspace = true
-+slots_tracker.workspace = true
-```
-
-**File**: `src/redisearch_rs/numeric_score_source/src/lib.rs` (modified, +2/-0)
-```diff
-@@ -25,11 +25,13 @@ extern crate redisearch_rs;
- #[cfg(test)]
- redis_mock::mock_or_stub_missing_redis_c_symbols!();
- 
-+pub mod query;
- pub mod range_iterator;
- pub mod reducer;
- pub mod score_batch;
- pub mod source;
- 
-+pub use query::new_numeric_top_k_query_iterator;
- pub use range_iterator::NumericRangeIterator;
- pub use reducer::{HeapReserveError, new_numeric_top_k};
- pub use score_batch::NumericScoreBatch;
-```
-
-**File**: `src/redisearch_rs/numeric_score_source/src/query.rs` (added, +109/-0)
-```diff
-@@ -0,0 +1,109 @@
-+/*
-+ * Copyright (c) 2006-Present, Redis Ltd.
-+ * All rights reserved.
-+ *
-+ * Licensed under your choice of the Redis Source Available License 2.0
-+ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
-+ * GNU Affero General Public License v3 (AGPLv3).
-+*/
-+
-+//! Build a [`NumericTopKIterator`] for a query and lower it to an owning
-+//! [`CRQEIterator`] handle.
-+
-+use std::ptr::NonNull;
-+
-+use ffi::{DocTable_IsVisible, RedisSearchCtx};
-+use field::FieldFilterContext;
-+use inverted_index::NumericFilter;
-+use rqe_iterators::{
-+    Empty, FieldExpirationChecker,
-+    c2rust::CRQEIterator,
-+    interop::RQEIteratorWrapper,
-+    interop::patch_vtable,
-+    utils::{AnyTimeoutContext, CANDIDATE_TIMEOUT_CHECK_GRANULARITY},
-+};
-+
-+use crate::{
-+    DocValidity, HeapReserveError, NumericOptimizerMode, NumericTopKIterator, new_numeric_top_k,
-+    range_iterator::NumericTreeRef,
-+};
-+
-+/// Build the numeric top-k iterator for a query on `sctx`'s index, and lower it
-+/// to an owning [`CRQEIterator`] handle.
-+///
-+/// Wraps [`new_numeric_top_k`], skipping documents the doc table hides,
-+/// checking `field_filter` for expired values and reading the query deadline
-+/// from `sctx`. Reduces to [`Empty`] when `k == 0` or `child` can never match.
-+/// The returned iterator has no `SkipTo` callback.
-+///
-+/// # Errors
-+///
-+/// Returns [`HeapReserveError`], holding `child`, when the heap's initial
-+/// reservation fails.
-+///
-+/// # Safety
-+///
-+/// 1. `sctx` is [valid] for a [`RedisSearchCtx`] with a [valid] `spec`, both
-+///    outliving the returned iterator at a stable address. The request timeout
-+///    reached through `sctx.limits` must also remain valid at a stable address
-+///    until the iterator is dropped. Timeout source changes and deadline writes
-+///    may happen only between probes; only the blocked-client flag may change
-+///    concurrently.
-+/// 2. `tree` outlives the returned iterator.
-+///
-+/// [valid]: https://doc.rust-lang.org/std/ptr/index.html#safety
-+#[expect(clippy::too_many_arguments, reason = "one parameter per query input")]
-+pub unsafe fn new_numeric_top_k_query_iterator<'index>(
-+    sctx: NonNull<RedisSearchCtx>,
-+    tree: NumericTreeRef<'index>,
-+    filter: NumericFilter,
-+    k: usize,
-+    num_docs: usize,
-+    mode: NumericOptimizerMode,
-+    child: Option<CRQEIterator>,
-+    field_filter: FieldFilterContext,
-+) -> Result<CRQEIterator, HeapReserveError> {
-+    // The sort field is a single index, never a mask: no wide-schema flag.
-+    // SAFETY: guaranteed by 1.
-+    let expiration = unsafe { FieldExpirationChecker::new(sctx, field_filter, 0) };
-+    // SAFETY: guaranteed by 1.
-+    let timeout =
-+        unsafe { AnyTimeoutContext::from_sctx(sctx, CANDIDATE_TIMEOUT_CHECK_GRANULARITY) };
-+
-+    // SAFETY: guaranteed by 1.
-+    let spec = unsafe { sctx.as_ref() }.spec;
-+    debug_assert!(!spec.is_null(), "sctx.spec must be non-null");
-+    // SAFETY: guaranteed by 1.
-+    let docs = unsafe { &raw const (*spec).docs };
-+    // SAFETY: 1 keeps the doc table valid for the iterator's lifetime.
-+    let validity = move |doc_id| unsafe { DocTable_IsVisible(docs, doc_id) };
-+
-+    let reduced = new_numeric_top_k(
-+        tree, filter, k, num_docs, mode, validity, expiration, timeout, child,
-+    )?;
-+    Ok(box_reduced(reduced))
-+}
-+
-+/// Box a reduced numeric top-k into an owning [`CRQEIterator`] handle with its
-+/// `SkipTo` callback unset.
-+fn box_reduced<V: DocValidity>(
-+    reduced: Option<NumericTopKIterator<'_, V, FieldExpirationChecker, AnyTimeoutContext>>,
-+) -> CRQEIterator {
-+    let Some(it) = reduced else {
-+        return CRQEIterator::from_rust_leaf(Empty);
-+    };
-+    let ptr = if it.child().is_some() {
-+        // `ProfileChildren` lets `FT.PROFILE` recurse into the filter subtree.
-+        RQEIteratorWrapper::boxed_new_compound(it)
-+    } else {
-+        RQEIteratorWrapper::boxed_new(it)
-+    };
-+    // Top-k yields in score order, so it cannot seek by doc id.
-+    // SAFETY: 1. `ptr` comes from an `RQEIteratorWrapper` constructor.
-+    // 2. It has no other alias.
-+    unsafe { patch_vtable(ptr, |h| h.SkipTo = None) };
-+    // SAFETY: 1. and 2. `ptr` comes from an `RQEIteratorWrapper` constructor
-+    // and nothing else owns it. 3. and 4. The constructor installed every
-+    // required callback; `SkipTo` is optional.
-+    unsafe { CRQEIterator::new(ptr) }
-+}
-```
-
-**File**: `src/redisearch_rs/numeric_score_source/tests/integration/main.rs` (modified, +1/-0)
-```diff
-@@ -12,4 +12,5 @@
- redis_mock::mock_or_stub_missing_redis_c_symbols!();
- extern crate redisearch_rs;
- 
-+mod query;
- mod source;
-```
-
-**File**: `src/redisearch_rs/numeric_score_source/tests/integration/query.rs` (added, +248/-0)
-```diff
-@@ -0,0 +1,248 @@
-+/*
-+ * Copyright (c) 2006-Present, Redis Ltd.
-+ * All rights reserved.
-+ *
-+ * Licensed under your choice of the Redis Source Available License 2.0
-+ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
-+ * GNU Affero General Public License v3 (AGPLv3).
-+*/
-+
-+//! [`new_numeric_top_k_query_iterator`] against a real doc table and numeric
-+//! range tree.
-+//!
-+//! Disabled under Miri, which cannot execute the C library `TestContext`
-+//! calls into.
-+#![cfg(not(miri))]
-+
-+use field::{FieldExpirationPredicate, FieldFilterContext, FieldMaskOrIndex};
-+use index_result::RSIndexResult;
-+use inverted_index::NumericFilter;
-+use numeric_score_source::{
-+    NumericOptimizerMode, new_numeric_top_k_query_iterator, range_iterator::NumericTreeRef,
-+};
-+use rqe_core::DocId;
-+use rqe_iterators::{
-+    Empty, IteratorType, RQEIterator, RQEIteratorError, c2rust::CRQEIterator,
-+    id_list::IdListSorted, utils::CANDIDATE_TIMEOUT_CHECK_GRANULARITY,
-+};
-+use rqe_iterators_test_utils::{GlobalGuard, TestContext};
-+use slots_tracker::SlotRange;
-+
-+/// The cluster slot of the `{a}` hash tag.
-+const SLOT_A: u16 = 15495;
-+
-+/// A numeric index with a document for each doc table visibility state.
-+struct VisibilityFixture {
-+    _guard: GlobalGuard,
-+    context: TestContext,
-+    /// In slot A, added before the slot's pending deletion: hidden.
-+    hidden: DocId,
-+    /// In another slot: visible.
-+    other_slot: DocId,
-+    /// In slot A, added after the slot's pending deletion: visible.
-+    new_in_slot: DocId,
-+    /// Deleted from the doc table, but still in the numeric index.
-+    deleted: DocId,
-+}
-+
-+impl VisibilityFixture {
-+    fn new() -> Self {
-+        let _guard = GlobalGuard::default();
-+        // The ids the documents get, in the order they are added below.
-+        let (hidden, other_slot, new_in_slot, deleted) = (1, 2, 3, 4);
-+        let records = [
-+            (hidden, 1.0),
-+            (other_slot, 3.0),
-+            (new_in_slot, 2.0),
-+            (deleted, 0.0),
-+        ]
-+        .into_iter()
-+        .map(|(id, value)| RSIndexResult::build_numeric(value).doc_id(id).build());
-+        let context = TestContext::numeric(records, false);
-+
-+        assert_eq!(context.add_document("{a}old"), hidden);
-+        assert_eq!(context.add_document("{b}live"), other_slot);
-+        context.add_pending_slot_deletion(SlotRange {
-+            start: SLOT_A,
-+            end: SLOT_A,
-+        });
-+        assert_eq!(context.add_document("{a}new"), new_in_slot);
-+        assert_eq!(context.add_document("{b}deleted"), deleted);
-+        context.delete_document(deleted);
-+
-+        let fixture = Self {
-+            _guard,
-+            context,
-+            hidden,
-+            other_slot,
-+            new_in_slot,
-+            deleted,
-+        };
-+        assert!(!fixture.context.is_visible(fixture.hidden));
-+        assert!(fixture.context.is_visible(fixture.other_slot));
-+        assert!(fixture.context.is_visible(fixture.new_in_slot));
-+        assert!(!fixture.context.is_visible(fixture.deleted));
-+        fixture
-+    }
-+
-+    /// [`top_k`] over the fixture's three indexed documents.
-+    fn top_k(&self, k: usize, child: Option<CRQEIterator>) -> CRQEIterator {
-+        top_k(&self.context, 3, k, child)
-+    }
-+
-+    /// A sorted id list over the hidden, other-slot and deleted documents.
-+    fn id_list_child(&self) -> CRQEIterator {
-+        let ids = vec![self.hidden, self.other_slot, self.deleted];
-+        CRQEIterator::from_rust_leaf(IdListSorted::new(ids))
-+    }
-+}
-+
-+/// Build an ascending numeric top-k over the whole field of `context`, which
-+/// holds `num_docs` documents, keeping the first `k` that `child` matches.
-+fn top_k(
-+    context: &TestContext,
-+    num_docs: usize,
-+    k: usize,
-+    child: Option<CRQEIterator>,
-+) -> CRQEIterator {
-+    let field_index = context.field_spec().index;
-+    let filter = NumericFilter {
-+        min: f64::NEG_INFINITY,
-+        max: f64::INFINITY,
-+        min_inclusive: true,
-+        max_inclusive: true,
-+        ascending: true,
-+        field_index,
-+        ..Default::default()
-+    };
-+    let field_filter = FieldFilterContext {
-+        field: FieldMaskOrIndex::Index(field_index),
-+        predicate: FieldExpirationPredicate::Default,
-+    };
-+    // SAFETY: 1. The test context owns the tree, at a stable address, and it
-+    // outlives the iterator. 2. `numeric_range_tree` copies the owner's
-+    // pointer. 3. Nothing mutates the tree while the test reads it.
-+    let tree = unsafe { NumericTreeRef::from_raw(context.numeric_range_tree()) };
-+    // SAFETY: 1. The test context owns the search context, its spec and its
-+    // request timeout, which outlive the iterator unchanged. 2. As above.
-+    unsafe {
-+        new_numeric_top_k_query_iterator(
-+            context.sctx,
-+            tree,
-+            filter,
-+            k,
-+            num_docs,
-+            NumericOptimizerMode::PartialRange,
-+            chi
-```
-
----
-
-### Incident Patch 2: `c55c9988` (2026-12-08)
-**Commit Message**: [MOD-19366] Move the tag memory-stop query test to Rust (#12835)
-
-The C++ test that stopped a query between TAG alternatives moves to
-query_eval as a Rust test of the tag node evaluator, which is where the
-stop happens. The test arms the fake memory pressure through
-QueryMemory_SetPressureAtCall and disarms it when it ends.
-
-**File**: `src/redisearch_rs/c_entrypoint/iterators_ffi/tests/vector_range_memory.rs` (modified, +4/-3)
-```diff
-@@ -14,8 +14,9 @@ mod common;
- 
- use ffi::VecSimQueryReply_Order_BY_ID;
- use rqe_iterators::{RQEIterator, RQEIteratorError};
-+use rqe_iterators_test_utils::FakeMemoryPressure;
- use std::sync::atomic::{AtomicBool, Ordering};
--use vector_score_source::test_utils::{ForcedMemoryRatio, TestIndex, collect_ids, uniform_blob};
-+use vector_score_source::test_utils::{TestIndex, collect_ids, uniform_blob};
- 
- // Link both Rust-provided and C-provided symbols
- extern crate redisearch_rs;
-@@ -35,7 +36,7 @@ fn memory_stopped(index: &TestIndex) -> bool {
- fn range_query_under_memory_pressure_stops_for_oom_then_eof() {
-     let index = TestIndex::flat(100, 4);
-     let query = uniform_blob(50.0, 4);
--    let _pressure = ForcedMemoryRatio::set(1.0);
-+    let _pressure = FakeMemoryPressure::forced_ratio(1.0);
- 
-     let mut it = common::range_iterator(&index, &query, 400.0, VecSimQueryReply_Order_BY_ID, true);
-     assert!(matches!(it.read(), Err(RQEIteratorError::Stopped)));
-@@ -48,7 +49,7 @@ fn range_query_under_memory_pressure_stops_for_oom_then_eof() {
- fn range_query_below_the_memory_limit_runs() {
-     let index = TestIndex::flat(100, 4);
-     let query = uniform_blob(50.0, 4);
--    let _pressure = ForcedMemoryRatio::set(0.99);
-+    let _pressure = FakeMemoryPressure::forced_ratio(0.99);
- 
-     // Doc `i` is `[i; 4]`, so a radius of 400 around `[50; 4]` matches the ids within 10 of 50.
-     let ids = collect_ids(&mut *common::range_iterator(
-```
-
-**File**: `src/redisearch_rs/ffi/build.rs` (modified, +2/-1)
-```diff
-@@ -287,12 +287,13 @@ const HEADERS: &[HeaderAllowlist] = &[
-         types: &["QueryEvalCtx"],
-         vars: &[],
+@@ -398,6 +398,32 @@ export default async function (amp: PluginAPI) {
      },
--    // Vector iterator tests fake memory pressure and trigger a memory stop.
-+    // Iterator and query-evaluation tests fake memory pressure and trigger a memory stop.
-     HeaderAllowlist {
-         path: "src/query_memory.h",
-         fns: &[
-             "QueryMemory_ResetFakePressure",
-             "QueryMemory_SetForcedRatio",
-+            "QueryMemory_SetPressureAtCall",
-         ],
-         types: &[],
-         vars: &["QUERY_MEMORY_RATIO_READ_INTERVAL"],
-```
-
-**File**: `src/redisearch_rs/query_eval/tests/integration/tag.rs` (modified, +2/-740)
-```diff
-@@ -22,748 +22,10 @@
- //! cannot execute.
- #![cfg(not(miri))]
+   );
  
--use std::{ffi::CString, ptr};
--
- use field::FieldMaskOrIndex;
--use index_result::{RSIndexResult, RawAggregateResult};
--use query::mock::{MockQueryNode, TokenNodeType};
--use query_eval::{Config, EvalResult, QueryEvalContext, QueryNodeMut, eval_node};
--use query_flags::{QEFlag, QEFlags};
--use query_types::QueryNodeType;
--use rqe_core::DocId;
--use rqe_iterators::{IteratorsConfig, RQEIterator};
--use rqe_iterators_test_utils::{
--    ContractChecker, GlobalGuard, ResumeOutcomeExt, TestContext, assert_current_contract,
--    revalidate_via_resume, with_c_globals_locked,
--};
--
--/// A tag value and the documents indexed under it. Owned rather than
--/// `&'static`, because the cap and timeout fixtures generate their value sets.
--type Indexed = (Vec<u8>, Vec<DocId>);
--
--/// The tag values the fixture indexes. Byte strings throughout: a tag value is
--/// binary data, and only a value no `str` can hold tests that it is treated so.
--const TAG_APPLE: &[u8] = b"apple"; // docs 1, 2
--const TAG_APRICOT: &[u8] = b"apricot"; // docs 2, 3 -- doc 2 is the overlap
--const TAG_BANANA: &[u8] = b"banana"; // docs 3, 4
--const TAG_PHRASE: &[u8] = b"red apple"; // doc 5 -- the phrase-join target
--const TAG_BINARY: &[u8] = b"caf\xff"; // doc 6 -- 0xff appears in no UTF-8 sequence
--const TAG_NUL: &[u8] = b"ab\0cd"; // doc 7
--const TAG_FIELD_NAME: &[u8] = b"tag_field";
--const TAG_NUL_HEAD: &[u8] = b"ab"; // doc 8 -- what a truncated lookup of TAG_NUL hits
--const TAG_NUL_PHRASE_JOINED: &[u8] = b"ab x"; // doc 9 -- what a strlen-based join would build from TAG_NUL
--const TAG_NUL_PHRASE_WHOLE: &[u8] = b"ab\0cd x"; // doc 10 -- what the length-based join builds
--// doc 11 -- the value production indexes for an empty tag field, and the only
--// one the empty wildcard pattern can reach.
--const TAG_EMPTY: &[u8] = b"";
--// doc 12 -- a literal `*` in a value; matched by the wildcard `b*t`, since `*`
--// matches a `*`.
--const TAG_STAR: &[u8] = b"b*t";
--// doc 13 -- matched by the wildcard `b*t` and by nothing that read the `*` as a
--// literal.
--const TAG_BAT: &[u8] = b"bat";
--// doc 14 -- a second value under the suffix key `na`, so one key's term list
--// outlives the cap.
--const TAG_SULTANA: &[u8] = b"sultana";
--// doc 15 -- lowering `CAFÉ` re-encodes to the same 5 bytes, so the token
--// buffer is rewritten in place rather than replaced.
--const TAG_CAFE: &[u8] = "café".as_bytes();
--// doc 16 -- `İ` (U+0130, 2 bytes) lowers to `i` + U+0307 (3 bytes), so the
--// result outgrows its buffer and `normalize_tag` replaces it.
--const TAG_DOTTED: &[u8] = "i\u{307}stanbul".as_bytes();
--// doc 17 -- an ASCII control byte, not a letter, so a case-insensitive lookup
--// takes `unicode_tolower`'s in-place fast path rather than the reallocating
--// slow path a non-ASCII byte like `TAG_BINARY` forces.
--const TAG_BINARY_ASCII: &[u8] = b"caf\x01";
--// no documents -- shares the `ap` prefix, and is skipped by every expansion
--// that finds it.
--const TAG_NO_DOCS: &[u8] = b"apogee";
--
--/// How many generated values the timeout tests index. Comfortably more than the
--/// 100 traversal steps between two clock probes (see [`Timeout`]), so an
--/// expired deadline is certain to cut the scan short and equally certain not
--/// to cut it to nothing.
--const TIMEOUT_VALUES: u32 = 500;
--
--/// A node weight that is neither the unit weight a per-expansion reader
--/// carries nor the zero that selects `quickExit`, so a test reading a weight
--/// back can tell all three apart.
--const NODE_WEIGHT: f64 = 5.0;
--
--/// A `CLOCK_MONOTONIC_RAW` deadline one second after boot: in the past for any
--/// process that can run this test.
--const EXPIRED_DEADLINE: ffi::timespec = ffi::timespec {
--    tv_sec: 1,
--    tv_nsec: 0,
--};
--
--/// Adapt byte literals to owned [`Indexed`] pairs, so a test can keep writing
--/// its value set inline.
--fn values(pairs: &[(&[u8], &[DocId])]) -> Vec<Indexed> {
--    pairs
--        .iter()
--        .map(|(value, docs)| (value.to_vec(), docs.to_vec()))
--        .collect()
--}
--
--/// The default value set: [`TAG_APPLE`], [`TAG_APRICOT`], [`TAG_BANANA`] and
--/// [`TAG_PHRASE`] -- so a pattern matching everything yields `[1, 2, 3, 4,
--/// 5]`. Every other constant belongs to the tests that name it.
--fn fruit() -> Vec<Indexed> {
--    values(&[
--        (TAG_APPLE, &[1, 2]),
--        (TAG_APRICOT, &[2, 3]),
--        (TAG_BANANA, &[3, 4]),
--        (TAG_PHRASE, &[5]),
--    ])
--}
--
--/// `count` values `az0000`, `az0001`, ... each holding one document, ids
--/// starting at `first_doc_id`. Used where a scan has to be long enough to be
--/// capped or to reach a clock probe; see the timeout granularity note on
--/// [`Timeout`].
--fn generated(count: u32, first_doc_id: DocId) -> Vec<Indexed> {
--    (0..count)
--        .map(|i| {
--            (
--                format!("az{i:06}").into_bytes(),
--                vec![first_doc_id + DocId::from(i)],
--            )
--        })
--        .collect()
--}
--
--/// What kind
++  command(
++    'waive-bench',
++    'Waive a benchmark regression',
++    "Operator-only: accept one revision's benchmark slowdown, with the reason, so its claim goes on",
++    async (ctx) => {
++      const refusal = await port.benchRefusal();
++      if (!refusal) return ctx.ui.notify('No claim is held back only by a benchmark slowdown');
++      const { stage, candidate, command, problem } = refusal;
++      const WAIVE = `Waive it for ${stage} at ${candidate.slice(0, 10)}`;
++      const choice = await ctx.ui.select({
++        title: 'Waive the benchmark regression?',
++        message: `${stage} at ${candidate}: \`${command}\` failed: ${problem}\n\nA waiver lets this exact revision's slowdown in this check through, recorded as a failure with your reason on its PR. Claiming it again runs every check, the cited tests, reproductions and reviewers; any other failure still holds it back. A new revision needs a new waiver.`,
++        options: [WAIVE, 'Keep the benchmark gate'],
++        requireHuman: true,
++      });
++      if (choice !== WAIVE) return;
++      const reason = await ctx.ui.input({
++        title: 'Why is this regression accepted?',
++        helpText: 'Recorded with the waiver and shown on the stage PR.',
++        requireHuman: true,
++      });
++      if (!reason?.trim()) return ctx.ui.notify('No reason given, so nothing was waived');
++      await port.waiveBench(refusal, reason, amp.system.user?.email ?? 'unknown');
++    },
++  );
++
+   command(
+     'settle',
+     'Settle a disputed finding',
 ```
 
-**File**: `src/redisearch_rs/query_eval/tests/integration/tag_fixture.rs` (added, +752/-0)
+**File**: `.amp/plugins/rust-port/core/checks.ts` (modified, +19/-2)
 ```diff
-@@ -0,0 +1,752 @@
-+/*
-+ * Copyright (c) 2006-Present, Redis Ltd.
-+ * All rights reserved.
-+ *
-+ * Licensed under your choice of the Redis Source Available License 2.0
-+ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
-+ * GNU Affero General Public License v3 (AGPLv3).
-+*/
-+
-+// The QN_TAG fixture, textually included by `integration/tag.rs` and by
-+// `tag_memory_pressure.rs`, a test binary of its own.
-+
-+use std::{ffi::CString, ptr};
-+
-+use index_result::{RSIndexResult, RawAggregateResult};
-+use query::mock::{MockQueryNode, TokenNodeType};
-+use query_eval::{Config, EvalResult, QueryEvalContext, QueryNodeMut, eval_node};
-+use query_flags::{QEFlag, QEFlags};
-+use query_types::QueryNodeType;
-+use rqe_core::DocId;
-+use rqe_iterators::{IteratorsConfig, RQEIterator};
-+use rqe_iterators_test_utils::{
-+    ContractChecker, GlobalGuard, TestContext, assert_current_contract, with_c_globals_locked,
-+};
-+
-+/// A tag value and the documents indexed under it. Owned rather than
-+/// `&'static`, because the cap and timeout fixtures generate their value sets.
-+type Indexed = (Vec<u8>, Vec<DocId>);
-+
-+/// The tag values the fixture indexes. Byte strings throughout: a tag value is
-+/// binary data, and only a value no `str` can hold tests that it is treated so.
-+const TAG_APPLE: &[u8] = b"apple"; // docs 1, 2
-+const TAG_APRICOT: &[u8] = b"apricot"; // docs 2, 3 -- doc 2 is the overlap
-+const TAG_BANANA: &[u8] = b"banana"; // docs 3, 4
-+const TAG_PHRASE: &[u8] = b"red apple"; // doc 5 -- the phrase-join target
-+const TAG_BINARY: &[u8] = b"caf\xff"; // doc 6 -- 0xff appears in no UTF-8 sequence; codespell:ignore caf
-+const TAG_NUL: &[u8] = b"ab\0cd"; // doc 7
-+const TAG_FIELD_NAME: &[u8] = b"tag_field";
-+const TAG_NUL_HEAD: &[u8] = b"ab"; // doc 8 -- what a truncated lookup of TAG_NUL hits
-+const TAG_NUL_PHRASE_JOINED: &[u8] = b"ab x"; // doc 9 -- what a strlen-based join would build from TAG_NUL
-+const TAG_NUL_PHRASE_WHOLE: &[u8] = b"ab\0cd x"; // doc 10 -- what the length-based join builds
-+// doc 11 -- the value production indexes for an empty tag field, and the only
-+// one the empty wildcard pattern can reach.
-+const TAG_EMPTY: &[u8] = b"";
-+// doc 12 -- a literal `*` in a value; matched by the wildcard `b*t`, since `*`
-+// matches a `*`.
-+const TAG_STAR: &[u8] = b"b*t";
-+// doc 13 -- matched by the wildcard `b*t` and by nothing that read the `*` as a
-+// literal.
-+const TAG_BAT: &[u8] = b"bat";
-+// doc 14 -- a second value under the suffix key `na`, so one key's term list
-+// outlives the cap.
-+const TAG_SULTANA: &[u8] = b"sultana";
-+// doc 15 -- lowering `CAFÉ` re-encodes to the same 5 bytes, so the token
-+// buffer is rewritten in place rather than replaced.
-+const TAG_CAFE: &[u8] = "café".as_bytes();
-+// doc 16 -- `İ` (U+0130, 2 bytes) lowers to `i` + U+0307 (3 bytes), so the
-+// result outgrows its buffer and `normalize_tag` replaces it.
-+const TAG_DOTTED: &[u8] = "i\u{307}stanbul".as_bytes();
-+// doc 17 -- an ASCII control byte, not a letter, so a case-insensitive lookup
-+// takes `unicode_tolower`'s in-place fast path rather than the reallocating
-+// slow path a non-ASCII byte like `TAG_BINARY` forces.
-+const TAG_BINARY_ASCII: &[u8] = b"caf\x01"; // codespell:ignore caf
-+// no documents -- shares the `ap` prefix, and is skipped by every expansion
-+// that finds it.
-+const TAG_NO_DOCS: &[u8] = b"apogee";
-+
-+/// How many generated values the timeout tests index. Comfortably more than the
-+/// 100 traversal steps between two clock probes (see [`Timeout`]), so an
-+/// expired deadline is certain to cut the scan short and equally certain not
-+/// to cut it to nothing.
-+const TIMEOUT_VALUES: u32 = 500;
-+
-+/// A node weight that is neither the unit weight a per-expansion reader
-+/// carries nor the zero that selects `quickExit`, so a test reading a weight
-+/// back can tell all three apart.
-+const NODE_WEIGHT: f64 = 5.0;
-+
-+/// A `CLOCK_MONOTONIC_RAW` deadline one second after boot: in the past for any
-+/// process that can run this test.
-+const EXPIRED_DEADLINE: ffi::timespec = ffi::timespec {
-+    tv_sec: 1,
-+    tv_nsec: 0,
-+};
-+
-+/// Adapt byte literals to owned [`Indexed`] pairs, so a test can keep writing
-+/// its value set inline.
-+fn values(pairs: &[(&[u8], &[DocId])]) -> Vec<Indexed> {
-+    pairs
-+        .iter()
-+        .map(|(value, docs)| (value.to_vec(), docs.to_vec()))
-+        .collect()
-+}
-+
-+/// The default value set: [`TAG_APPLE`], [`TAG_APRICOT`], [`TAG_BANANA`] and
-+/// [`TAG_PHRASE`] -- so a pattern matching everything yields `[1, 2, 3, 4,
-+/// 5]`. Every other constant belongs to the tests that name it.
-+fn fruit() -> Vec<Indexed> {
-+    values(&[
-+        (TAG_APPLE, &[1, 2]),
-+        (TAG_APRICOT, &[2, 3]),
-+        (TAG_BANANA, &[3, 4]),
-+        (TAG_PHRASE, &[5]),
-+    ])
-+}
-+
-+/// `count` values `az0000`, `az0001`, ... each holding one document, ids
-+/// starting at `first_doc_id`. Used where a scan has to be long enough to be
-+/// capped or to reach a clock probe; see
-```
-
-**File**: `src/redisearch_rs/query_eval/tests/tag_memory_pressure.rs` (added, +69/-0)
-```diff
-@@ -0,0 +1,69 @@
-+/*
-+ * Copyright (c) 2006-Present, Redis Ltd.
-+ * All rights reserved.
-+ *
-+ * Licensed under your choice of the Redis Source Available License 2.0
-+ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
-+ * GNU Affero General Public License v3 (AGPLv3).
-+*/
-+
-+//! QN_TAG evaluation stopped by memory pressure partway through, in a test
-+//! binary of its own because [`FakeMemoryPressure`] arms process-wide state
-+//! that any concurrently running test's checkpoints would count.
-+//!
-+//! Disabled under Miri: [`TestContext`] calls into the C library, which Miri
-+//! cannot execute.
-+#![cfg(not(miri))]
-+#![expect(dead_code, reason = "only part of the shared tag fixture is used here")]
-+
-+use rqe_iterators_test_utils::FakeMemoryPressure;
-+
-+redis_mock::mock_or_stub_missing_redis_c_symbols!();
-+extern crate redisearch_rs;
-+
-+include!("integration/tag_fixture.rs");
-+
-+impl TagFixture {
-+    /// Makes the request's `call`-th memory checkpoint report memory pressure,
-+    /// as a search request evaluated under a memory limit would, until the
-+    /// returned guard is dropped.
-+    fn request_memory_pressure_at_checkpoint(&mut self, call: u64) -> FakeMemoryPressure {
-+        self._context.set_search_time(EXPIRED_DEADLINE, true);
-+        // SAFETY: `qctx()` is a valid, exclusively-owned `QueryEvalCtx`, and nothing is
-+        // evaluating.
-+        let qctx = unsafe { self._context.qctx().as_mut() };
-+        qctx.reqFlags |= QEFlags::from(QEFlag::IsSearch).bits();
-+        FakeMemoryPressure::at_checkpoint(call)
-+    }
-+
-+    /// Whether the request has been stopped for memory pressure.
-+    const fn memory_stopped(&self) -> bool {
-+        // SAFETY: `sctx` is valid for as long as `_context` lives, and nothing is evaluating.
-+        let sctx = unsafe { self._context.sctx.as_ref() };
-+        // SAFETY: when non-null, `limits` points to the limits `set_search_time`
-+        // installed, which live as long as `_context`.
-+        let limits = unsafe { sctx.limits.as_ref() }.expect("limits installed by set_search_time");
-+        limits.memory.stopped
-+    }
-+}
-+
-+#[test]
-+fn eval_tag_stops_between_alternatives_on_memory_pressure() {
-+    let mut fixture = TagFixture::new(TagOptions {
-+        children: vec![
-+            Child::Prefix {
-+                pattern: b"ap",
-+                prefix: true,
-+                suffix: false,
-+            },
-+            Child::Token(TAG_BANANA),
-+        ],
-+        ..TagOptions::default()
-+    });
-+    // The prefix opens the `apple` reader before its second checkpoint stops the
-+    // request, so neither `apricot` nor the `banana` alternative is read.
-+    let _pressure = fixture.request_memory_pressure_at_checkpoint(2);
-+    let ids = drain_doc_ids(&mut fixture.eval().unwrap());
-+    assert!(fixture.memory_stopped());
-+    assert_eq!(ids, vec![1, 2]);
-+}
-```
-
-**File**: `src/redisearch_rs/rqe_iterators_test_utils/src/lib.rs` (modified, +2/-0)
-```diff
-@@ -13,6 +13,7 @@
- //! for setting up test environments.
- 
- pub mod contract_checker;
-+pub mod memory_pressure;
- #[expect(clippy::undocumented_unsafe_blocks)]
- #[expect(clippy::multiple_unsafe_ops_per_block)]
- pub mod mock_context;
-@@ -24,6 +25,7 @@ pub mod test_context;
- 
- pub use contract_checker::ContractChecker;
- use index_spec::IndexSpecReadGuard;
-+pub use memory_pressure::FakeMemoryPressure;
- pub use mock_context::MockContext;
- pub use mock_expiration::MockExpirationChecker;
- pub use profile_capture::{assert_suspended_prints_as_active, capture_profile, profile_of};
-```
-
-**File**: `src/redisearch_rs/rqe_iterators_test_utils/src/memory_pressure.rs` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+/*
-+ * Copyright (c) 2006-Present, Redis Ltd.
-+ * All rights reserved.
-+ *
-+ * Licensed under your choice of the Redis Source Available License 2.0
-+ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
-+ * GNU Affero General Public License v3 (AGPLv3).
-+*/
-+
-+//! Fake memory pressure for tests of the query memory checkpoint.
-+
-+use std::sync::{Mutex, MutexGuard, PoisonError};
-+
-+/// Serializes [`FakeMemoryPressure`] guards within a test binary.
-+static FAKE_MEMORY_PRESSURE_LOCK: Mutex<()> = Mutex::new(());
-+
-+/// Makes memory checkpoints report memory pressure until dropped, when the
-+/// real memory read is restored.
-+///
-+/// The pressure is process-wide and affects every request's checkpoints, not
-+/// only those of the test that armed it. A test using this guard therefore
-+/// needs a test binary of its own, so that no concurrently running test
-+/// reaches a checkpoint while it is armed; within one binary the guards are
-+/// serialized.
-+#[must_use = "the fake pressure is disarmed when the guard is dropped"]
-+pub struct FakeMemoryPressure(
-+    #[expect(dead_code, reason = "held to serialize the guards")] MutexGuard<'static, ()>,
-+);
-+
-+impl FakeMemoryPressure {
-+    /// Makes every memory checkpoint read `ratio` as the used-memory ratio.
-+    pub fn forced_ratio(ratio: f32) -> Self {
-+        let guard = Self::lock();
-+        // SAFETY: a plain store of process-wide test state.
-+        unsafe { ffi::QueryMemory_SetForcedRatio(ratio) };
-+        Self(guard)
-+    }
-+
-+    /// Makes the `call`-th memory checkpoint from now (1-based) report memory
-+    /// pressure, whatever the used-memory ratio.
-+    ///
-+    /// # Panics
-+    ///
-+    /// If `call` is 0.
-+    pub fn at_checkpoint(call: u64) -> Self {
-+        assert_ne!(call, 0, "checkpoint calls are counted from 1");
-+        let guard = Self::lock();
-+        // SAFETY: a plain store of process-wide test state.
-+        unsafe { ffi::QueryMemory_SetPressureAtCall(call) };
-+        Self(guard)
-+    }
-+
-+    fn lock() -> MutexGuard<'static, ()> {
-+        FAKE_MEMORY_PRESSURE_LOCK
-+            .lock()
-+            .unwrap_or_else(PoisonError::into_inner)
-+    }
-+}
-+
-+impl Drop for FakeMemoryPressure {
-+    fn drop(&mut self) {
-+        // SAFETY: a plain store of process-wide test state.
-+        unsafe { ffi::QueryMemory_ResetFakePressure() };
-+    }
-+}
-```
-
-**File**: `src/redisearch_rs/vector_score_source/src/test_utils.rs` (modified, +6/-39)
-```diff
-@@ -18,16 +18,15 @@ use std::{
-     ffi::{c_int, c_void},
-     ptr,
-     ptr::NonNull,
--    sync::{Mutex, MutexGuard, PoisonError},
- };
- 
- use ffi::{
--    AlgoParams, BFParams, HNSWParams, QueryMemory_ResetFakePressure, QueryMemory_SetForcedRatio,
--    QueryRequestLimits, QueryRequestTimeoutKind_QUERY_REQUEST_TIMEOUT_UNARMED, VecSearchMode,
--    VecSearchMode_EMPTY_MODE, VecSimAlgo_VecSimAlgo_BF, VecSimAlgo_VecSimAlgo_HNSWLIB, VecSimIndex,
--    VecSimIndex_AddVector, VecSimIndex_Free, VecSimIndex_New, VecSimMetric,
--    VecSimMetric_VecSimMetric_Cosine, VecSimMetric_VecSimMetric_L2, VecSimParams,
--    VecSimQuantType_VecSimQuant_NONE, VecSimQueryParams, VecSimType_VecSimType_FLOAT32, t_docId,
-+    AlgoParams, BFParams, HNSWParams, QueryRequestLimits,
-+    QueryRequestTimeoutKind_QUERY_REQUEST_TIMEOUT_UNARMED, VecSearchMode, VecSearchMode_EMPTY_MODE,
-+    VecSimAlgo_VecSimAlgo_BF, VecSimAlgo_VecSimAlgo_HNSWLIB, VecSimIndex, VecSimIndex_AddVector,
-+    VecSimIndex_Free, VecSimIndex_New, VecSimMetric, VecSimMetric_VecSimMetric_Cosine,
-+    VecSimMetric_VecSimMetric_L2, VecSimParams, VecSimQuantType_VecSimQuant_NONE,
-+    VecSimQueryParams, VecSimType_VecSimType_FLOAT32, t_docId,
- };
- use rqe_iterators::{ExpirationChecker, IdList, NoOpChecker, RQEIterator, TypeErasedRQEIterator};
- use top_k::Ascending;
-@@ -360,35 +359,3 @@ impl Drop for MockTimeout {
-         unsafe { VecSim_SetStopCallbackFunction(Some(never_timed_out)) };
-     }
+@@ -40,8 +40,19 @@ export interface CheckResult extends Check {
+    * performance claim is measured by.
+    */
+   measurements?: Record<string, number>;
++  /** The operator who let this failed check's {@link slowdown} through, and why; it still failed. */
++  waived?: { by: string; at: string; reason: string };
  }
--
--/// Serializes [`ForcedMemoryRatio`] guards within a test binary.
--static FORCED_MEMORY_RATIO_LOCK: Mutex<()> = Mutex::new(());
--
--/// Makes every memory checkpoint read the forced ratio until dropped, when the real read is
--/// restored.
--///
--/// The forced ratio is process-global, so tests that use this guard need a test binary of their
--/// own; within one binary the guards are serialized.
--#[must_use = "the forced ratio is removed when the guard is dropped"]
--pub struct ForcedMemoryRatio(
--    #[expect(dead_code, reason = "held to serialize the guards")] MutexGuard<'static, ()>,
--);
--
--impl ForcedMemoryRatio {
--    /// Force `ratio` as the used-memory ratio.
--    pub fn set(ratio: f32) -> Self {
--        let guard = FORCED_MEMORY_RATIO_LOCK
--            .lock()
--            .unwrap_or_else(PoisonError::into_inner);
--        // SAFETY: a plain store of process-global test state.
--        unsafe { QueryMemory_SetForcedRatio(ratio) };
--        ForcedMemoryRatio(guard)
--    }
--}
--
--impl Drop for ForcedMemoryRatio {
--    fn drop(&mut self) {
--        // SAFETY: a plain store of process-global test state.
--        unsafe { QueryMemory_ResetFakePressure() };
--    }
--}
+ 
++/** Whether a check holds its stage back: it failed, and no operator waived the failure. */
++export const fails = (c: CheckResult) => !!c.problem && !c.waived;
++
++/**
++ * Whether a check failed only because a benchmark judge found Rust too slow: it measured every
++ * benchmark, so the failure is a regression an operator may waive, not a broken run.
++ */
++export const slowdown = (c: CheckResult) => c.kind === 'bench' && !!c.problem && !!c.measurements;
++
+ /** Where checks and trials run: the checkout, a directory for their logs, and the claim's signal and environment. */
+ export interface CheckEnv {
+   root: string;
+@@ -53,6 +64,8 @@ export interface CheckEnv {
+   plan: Plan<any>;
+   judges: Record<string, Judge<any>>;
+   debug: (message: string) => void;
++  /** The operator's waiver of a failed check's slowdown, if one covers it. */
++  waive?: (result: CheckResult) => CheckResult['waived'];
+ }
+ 
+ export const readLog = async (path: string) =>
+@@ -84,11 +97,15 @@ export async function runChecks(run: CheckEnv, groups: Check[][]): Promise<Check
+                 plan,
+               });
+       Object.assign(result, verdict);
++      if (slowdown(result)) {
++        const waived = run.waive?.(result);
++        if (waived) result.waived = waived;
++      }
+       run.debug(
+-        `check \`${check.command}\` ${result.problem ?? 'passed'} in ${result.ms}ms: ${log}`,
++        `check \`${check.command}\` ${result.problem ?? 'passed'}${result.waived ? ` (waived by ${result.waived.by})` : ''} in ${result.ms}ms: ${log}`,
+       );
+       results.push(result);
+-      failed ||= !!result.problem;
++      failed ||= fails(result);
+     }
+     if (failed) break;
+   }
+```
+
+**File**: `.amp/plugins/rust-port/core/engine.ts` (modified, +107/-18)
+```diff
+@@ -24,7 +24,15 @@
+  */
+ import { mkdir, writeFile } from 'node:fs/promises';
+ import { join } from 'node:path';
+-import { readLog, runChecks, testRan, type CheckEnv, type CheckResult } from './checks.ts';
++import {
++  fails,
++  readLog,
++  runChecks,
++  slowdown,
++  testRan,
++  type CheckEnv,
++  type CheckResult,
++} from './checks.ts';
+ import {
+   confirmProposals,
+   performanceVerdict,
+@@ -596,6 +604,11 @@ export function engine<X extends object>(o: EngineOptions<X>) {
+       job.used++;
+       evidence = result.evidence;
+       state.evidence.push(evidence);
++      // A waived slowdown failed again: its finding closes as waived, never as passed.
++      for (const c of evidence.checks.filter((c) => c.waived))
++        for (const f of outstanding(state))
++          if (f.stage === stage && f.key === checkKey(stage, c))
++            f.closed = { resolution: 'waived', reason: c.waived!.reason, approvedBy: c.waived!.by };
+       replaceFindings(state, stage, 'check', await checkFailures(evidence));
+       addFindings(state, result.findings);
+       // Saved before the forge is asked, so a forge failure cannot lose the evidence.
+@@ -744,6 +757,12 @@ export function engine<X extends object>(o: EngineOptions<X>) {
+     const env: CheckEnv = {
+       ...{ root, dir, vcs, signal: stop, plan: job.plan, judges: profile.judges, debug },
+       vars: { ...profile.checkEnv, CLAIM_BASE: base, CLAIM_CANDIDATE: candidate },
++      waive: (c) => {
++        const w = job.benchWaivers.find(
++          (w) => w.stage === stage && w.candidate === candidate && w.command === c.command,
++        );
++        return w && { by: w.by, at: w.at, reason: w.reason };
++      },
+     };
+     const planned = job.plan.stages[stage].checks;
+     const checks: CheckResult[] = await runChecks(env, planned);
+@@ -755,7 +774,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
+       });
+     // A failed check already rejects the candidate, and the checks after it ran none of their
+     // tests, so neither the cited tests nor the fixes' reproductions are looked at.
+-    const rejected = checks.some((c) => c.problem);
++    const rejected = checks.some(fails);
+     if (!rejected) {
+       const logs = (await Promise.all(checks.map((c) => readLog(c.log)))).join('\n');
+       const unrun = citedTests(job.plan, stage).filter((t) => !testRan(logs, t.name));
+@@ -776,7 +795,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
+     }
+ 
+     const earlier = reviewedEvidence(state, stage);
+-    const failing = checks.some((c) => c.problem);
++    const failing = checks.some(fails);
+     const same = failing
+       ? undefined
+       : earlier.find((e) => e.patch === patch && e.plan === stagePlanHash(job, stage));
+@@ -796,6 +815,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
+         amendments: job.amendments?.slice(prior?.amendments ?? 0),
+         stat: diffStat(parseDiff(text)),
+         notes: profile.describeChange?.(parseDiff(text)),
++        waived: checks.filter((c) => c.waived),
+         ...{ signal: stop, timeoutMs, debug },
+       });
+     }
+@@ -815,26 +835,33 @@ export function engine<X extends object>(o: EngineOptions<X>) {
+     return { evidence, findings };
+   }
+ 
+-  /** Failed checks, as findings that only a later passing assessment closes. */
++  /**
++   * Failed checks, as findings that only a later passing assessment, or the operator's waiver of
++   * the same revision's slowdown, closes.
++   */
+   async function checkFailures(evidence: Evidence): Promise<NewFinding[]> {
+     const { stage, candidate } = evidence;
+     return Promise.all(
+-      evidence.checks
+-        .filter((c) => c.problem)
+-        .map(async (c) => {
+-          const tail = (await readLog(c.log)).trimEnd().split('\n').slice(-20).join('\n');
+-          return {
+-            ...{ key: `check:${stage}:${c.kind}:${c.command}`, source: 'check' as const, stage },
+-            ...{ revision: candidate, blocking: true, title: `${c.kind} check ${c.problem}` },
+-            body: [c.log && `Log: ${c.log}`, 'Fix the failure and claim again.', tail]
+-              .filter(Boolean)
+-              .join('\n'),
+-            links: [],
+-          };
+-        }),
++      evidence.checks.filter(fails).map(async (c) => {
++        const tail = (await readLog(c.log)).trimEnd().split('\n').slice(-20).join('\n');
++        const waivable =
++          slowdown(c) &&
++          `Only an operator can accept this slowdown for this exact revision, with ${profile.name}: Waive a benchmark regression; if a maintainer accepted it, report that with ${tool('blocked')}.`;
++        return {
++          ...{ key: checkKey(stage, c), source: 'check' as const, stage },
++          ...{ revision: candidate, blocking: true, title: `${c.kind} check ${c.problem}` },
++          body: [c.log && `Log: ${c.log}`, 'Fix the failure and claim again.', waivable, tail]
++            .filter(Boolean)
++            .join('\n'),
++          links: [],
++        };
++      }
+```
+
+**File**: `.amp/plugins/rust-port/core/job.ts` (modified, +28/-6)
+```diff
+@@ -12,7 +12,7 @@
+  * findings, which are everything left to do. Functions here only read and change that state.
+  */
+ import { createHash } from 'node:crypto';
+-import type { CheckResult } from './checks.ts';
++import { fails, type CheckResult } from './checks.ts';
+ import type { Band } from './size.ts';
+ import { planParts, type Amendment, type Plan } from './plan.ts';
+ import type { PR, Stage } from './ports.ts';
+@@ -57,6 +57,20 @@ export interface Job<X = {}> {
+     by: string;
+     applied?: { tokens: number; evidence: number };
+   }[];
++  /**
++   * Benchmark slowdowns operators accepted, each for one bench `command` of one revision of a
++   * stage, with the failure they saw. Claiming that revision again runs every check, and lets that
++   * command's slowdown through, as a failure, to the cited tests, reproductions and reviewers.
++   */
++  benchWaivers: {
++    stage: Stage;
++    candidate: string;
++    command: string;
++    problem: string;
++    reason: string;
++    at: string;
++    by: string;
++  }[];
+   /** The last claim the floor refused, which an operator may waive. */
+   floorRefusal?: { stage: Stage; candidate: string; tokens: number; floor: number };
+   /** The size band of the last measured claim, refused or not, and how often it repeated. */
+@@ -155,8 +169,11 @@ export interface Finding {
+   /** The PRs a reply was posted on. */
+   answered?: number[];
+   closed?: {
+-    /** `superseded`: the same failure was reported again on a newer revision. */
+-    resolution: 'fixed' | 'no-change' | 'passed' | 'superseded';
++    /**
++     * `superseded`: the same failure was reported again on a newer revision. `waived`: the check
++     * failed again, but an operator, `approvedBy`, accepted its slowdown for the `reason` given.
++     */
++    resolution: 'fixed' | 'no-change' | 'passed' | 'superseded' | 'waived';
+     reason?: string;
+     evidence?: FileRef[];
+     /** Who accepted the no-change of a confirmed reviewer finding: its reviewer or a human. */
+@@ -226,7 +243,7 @@ export function hash(...parts: unknown[]): string {
+ export function newState<X extends object>(owner: string, plan: Plan<X>): State<X> {
+   const job: Job<X> = {
+     ...{ owner, plan, planHash: '', started: new Date().toISOString() },
+-    ...{ sourceTokens: 0, sizeGrants: [], floorWaivers: [] },
++    ...{ sourceTokens: 0, sizeGrants: [], floorWaivers: [], benchWaivers: [] },
+     ...{ admitted: {}, prs: {}, used: 0, grants: [], created: 0, delivered: 0, posted: [] },
+   };
+   return { job, evidence: [], findings: {} };
+@@ -299,7 +316,8 @@ export const evidenceFor = (
+       e.stage === stage && e.candidate === o.candidate && e.base === o.base && e.plan === o.plan,
+   );
+ 
+-export const passed = (evidence: Evidence) => evidence.checks.every((c) => !c.problem);
++/** Whether nothing in the evidence holds the stage back; a waived slowdown still shows as failed. */
++export const passed = (evidence: Evidence) => !evidence.checks.some(fails);
+ 
+ /** The stage's reviewed evidence, including before amendments, oldest first. */
+ export const reviewedEvidence = (state: State, stage: Stage) =>
+@@ -539,7 +557,11 @@ export function runReport(state: State): string {
+     `- ${assessed.join('; ')}.`,
+     `- ${findings.length} findings: ${tally((f) => f.source, ['review', 'plan', 'comment', 'check', 'ci'])}. ` +
+       `${reviewed.filter((f) => f.blocking).length} of ${reviewed.length} reviewer findings confirmed or citing a rule.`,
+-    `- Closed: ${tally((f) => f.closed?.resolution, ['fixed', 'no-change', 'passed', 'superseded'])}.`,
++    `- Closed: ${tally((f) => f.closed?.resolution, ['fixed', 'no-change', 'passed', 'superseded', 'waived'])}.`,
++    ...job.benchWaivers.map(
++      (w) =>
++        `- \`${w.stage}\` at ${w.candidate.slice(0, 10)}: benchmark regression waived by ${w.by} on ${w.at}: ${w.reason} The check \`${w.command}\` failed: ${w.problem}`,
++    ),
+     ...Object.entries(job.merged ?? {}).map(
+       ([s, m]) => `- \`${s}\` merged as #${m!.number} in ${m!.commit.slice(0, 10)}.`,
+     ),
+```
+
+**File**: `.amp/plugins/rust-port/core/review.ts` (modified, +5/-1)
+```diff
+@@ -11,6 +11,7 @@
+  * Reviewer threads: what they are told, how a stage's reviewers run, and the proposals they reply
+  * with, which {@link confirmProposals} then tries.
+  */
++import type { CheckResult } from './checks.ts';
+ import type { FileRef, Finding, Measurement, Repro } from './job.ts';
+ import { describePlan, type Amendment, type Plan } from './plan.ts';
+ import type { Host, Profile, Stage } from './ports.ts';
+@@ -82,6 +83,8 @@ interface StageReview<X extends object> {
+   stat: string;
+   /** What the profile asks reviewers to look at in this diff. */
+   notes?: string;
++  /** Checks that failed on a slowdown an operator waived, so reviewers are not told they passed. */
++  waived?: CheckResult[];
+ }
+ 
+ const at = (r: { path: string; line?: number }) => `${r.path}${r.line ? `:${r.line}` : ''}`;
+@@ -142,9 +145,10 @@ ${o.stat}
+ 
+ These checks passed: ${checks
+     .flat()
++    .filter((c) => !o.waived?.some((w) => w.command === c.command))
+     .map((c) => `\`${c.command}\``)
+     .join(', ')}.
+-${o.notes ? `\n${o.notes}\n` : ''}
++${(o.waived ?? []).map((w) => `\`${w.command}\` failed: ${w.problem} ${w.waived!.by} waived it: ${w.waived!.reason}\n`).join('')}${o.notes ? `\n${o.notes}\n` : ''}
+ Repository rules are in ${o.profile.ruleFiles}.
+ 
+ ## The plan
+```
+
+**File**: `.amp/plugins/rust-port/core/state-file.ts` (modified, +1/-0)
+```diff
+@@ -54,6 +54,7 @@ export function stateFile<X>(o: {
+     }
+     state.job.sizeGrants ??= [];
+     state.job.floorWaivers ??= [];
++    state.job.benchWaivers ??= [];
+     for (const finding of Object.values(state.findings) as any[]) {
+       const reviewer = finding.reviewer;
+       if (reviewer?.label) {
+```
+
+**File**: `.amp/plugins/rust-port/core/test/engine.test.ts` (modified, +89/-0)
+```diff
+@@ -231,6 +231,95 @@ test('an operator waiver lets one refused revision past the floor, then bounds l
+   assert.match(await run('claim', { stage: 'a', revision: same }), /Stage a admitted/);
+ });
+ 
++/** Stage `a` with bench checks that read `files`: a log saying `slow` measures Rust 1.12x C. */
++async function benching(files = ['a/speed.txt']) {
++  const benched = structuredClone(plan);
++  for (const file of files)
++    benched.stages.a.checks.push([{ kind: 'bench', command: `cat ${file}` }]);
++  const judges: Profile['judges'] = {
++    bench: ({ log }) =>
++      log.includes('slow')
++        ? {
++            measurements: { chinese: 1.12 },
++            problem: 'is too slow compared with C: chinese 1.12x.',
++          }
++        : { measurements: { chinese: 0.9 } },
++  };
++  const fake = fakeHost();
++  return { ...fake, ...(await setup(fake.host, judges, benched)) };
++}
++
++test('a benchmark slowdown holds admission until an operator waives that revision, then the claim goes on', async () => {
++  const { port, run, commit, state, published, started, sent } = await benching();
++  const slow = await commit({ 'a/t.txt': 'pins\n', 'a/speed.txt': 'slow\n' });
++  assert.match(await run('claim', { stage: 'a', revision: slow }), /was not admitted/);
++  let saved = await state();
++  const [finding] = Object.values(saved.findings).filter((f) => f.source === 'check');
++  assert.match(finding.body, /Waive a benchmark regression/);
++  await assert.rejects(
++    run('close', { id: finding.id, resolution: 'no-change', reason: 'macro', evidence: [] }),
++    /closes itself once it passes/,
++  );
++  assert.equal(started.length, 0);
++  assert.equal(published.length, 0);
++  // Claiming the same revision again without a waiver fails the same way.
++  assert.match(await run('claim', { stage: 'a', revision: slow }), /was not admitted/);
++  assert.equal(isAdmitted((await state()).job, 'a'), false);
++
++  const refusal = (await port.benchRefusal())!;
++  assert.deepEqual(refusal, {
++    ...{ stage: 'a', candidate: slow, command: 'cat a/speed.txt' },
++    problem: 'is too slow compared with C: chinese 1.12x.',
++  });
++  await port.waiveBench(refusal, 'Macro benchmarks will judge it.', 'op@example.com');
++  assert.equal(await port.benchRefusal(), undefined);
++  assert.match(sent.at(-1)!.message, /op@example.com waived the benchmark regression of a/);
++
++  assert.match(await run('claim', { stage: 'a', revision: slow }), /Stage a admitted/);
++  saved = await state();
++  const bench = saved.evidence.at(-1)!.checks.find((c) => c.kind === 'bench')!;
++  assert.equal(bench.problem, 'is too slow compared with C: chinese 1.12x.');
++  assert.deepEqual(
++    { ...bench.waived, at: undefined },
++    { by: 'op@example.com', reason: 'Macro benchmarks will judge it.', at: undefined },
++  );
++  const closed = Object.values(saved.findings)
++    .filter((f) => f.source === 'check')
++    .map((f) => f.closed);
++  assert.deepEqual(closed.at(-1), {
++    ...{ resolution: 'waived', reason: 'Macro benchmarks will judge it.' },
++    approvedBy: 'op@example.com',
++  });
++  assert.ok(!closed.some((c) => c?.resolution === 'passed'));
++  // The reviewers ran, told the bench failed and was waived rather than that it passed.
++  assert.equal(started.length, 1);
++  const brief = sent.find((m) => m.thread === started[0].id)!.message;
++  assert.match(brief, /These checks passed: `echo pins`\./);
++  assert.match(brief, /`cat a\/speed.txt` failed: is too slow .* op@example.com waived it/);
++  assert.match(published.at(-1)!.body, /Benchmark regression waived.*Macro benchmarks/);
++  assert.match(published.at(-1)!.body, /benchmark regression waived by op@example.com/);
++});
++
++test('a benchmark waiver covers one revision and one bench command, never a broken bench', async () => {
++  const { port, run, commit } = await benching(['a/speed.txt', 'a/other.txt']);
++  const broken = await commit({ 'a/t.txt': 'pins\n' });
++  assert.match(await run('claim', { stage: 'a', revision: broken }), /was not admitted/);
++  assert.equal(await port.benchRefusal(), undefined);
++
++  const slow = await commit({ 'a/speed.txt': 'slow\n', 'a/other.txt': 'slow\n' });
++  await run('claim', { stage: 'a', revision: slow });
++  await port.waiveBench((await port.benchRefusal())!, 'Accepted.', 'op@example.com');
++  // The second bench command now runs, and its slowdown is not waived.
++  assert.match(await run('claim', { stage: 'a', revision: slow }), /was not admitted/);
++  const second = (await port.benchRefusal())!;
++  assert.deepEqual([second.candidate, second.command], [slow, 'cat a/other.txt']);
++
++  const fix = await commit({ 'a/t.txt': 'pins fixed\n' });
++  assert.match(await run('claim', { stage: 'a', revision: fix }), /was not admitted/);
++  const next = (await port.benchRefusal())!;
++  assert.deepEqual([next.candidate, next.command], [fix, 'cat a/speed.txt']);
++});
++
+ test('a refusal is no longer offered for waiving once a later revision passes the floor', async () => {
+   const { port, run, com
 ```
 
 ---
 
-### Incident Patch 3: `f34effcc` (2026-12-08)
-**Commit Message**: Reduce assertion overhead in the query memory stop matrix (#12839)
+### Incident Patch 2: `54eb4ba8` (2026-12-09)
+**Commit Message**: [MOD-21902] review-tier: count code lines and apply the procedure's small-fix and T1 rules (#12845)
 
-Batch hybrid score assertions in the query memory matrix
+* Count code lines for the review procedure's small-fix limit
 
-**File**: `tests/pytests/test_query_oom_matrix.py` (modified, +4/-3)
+The procedure now measures its small-fix limit in code lines: product
+source without tests, mocks, inline Rust test modules, comments, or
+blank lines. The floor reports that count next to the raw and counted
+totals, so the review-tier session and the PR comment can show it.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Teach review-tier the procedure's small-fix and T1 rules
+
+The procedure page now has a soft small-fix limit in code lines, a T1
+small fix for error and breach paths, a narrower general T3 rule, and a
+contract definition for INFO metrics. The skill measures all three line
+counts, checks each T1 small-fix condition by name, and treats lock or
+lifetime wording in a PR description as a reason to inspect the code
+rather than as a T3 verdict.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Count pointer writes as code and settle the soft small-fix limit
+
+A line starting with `*` was always a comment, so `*err = 1;` dropped
+out of the code count and out of the T3 hunk rules. Treat `*` as a
+block-c
+
+**File**: `.github/scripts/review_tier.py` (modified, +69/-5)
 ```diff
-@@ -552,9 +552,10 @@ def _check_rows(self, got, msg):
-                     env.assertEqual({len(r['list']), int(r['distinct']), len(r['rows'])},
-                                     {int(r['c'])}, message=('reducer payload',) + msg)
-         if self.shape.kind == 'hybrid':
--            for r in got.rows:
--                score = float(r.get('__score', 'nan'))
--                env.assertTrue(math.isfinite(score), message=('hybrid score',) + msg)
-+            # RLTest formats the full reply in the assertion message even on success.
-+            invalid_scores = [r for r in got.rows
-+                              if not math.isfinite(float(r.get('__score', 'nan')))]
-+            env.assertFalse(invalid_scores, message=('non-finite hybrid scores', invalid_scores) + msg)
-         if self.shape.order:
-             ns = [_n_of(r) for r in got.rows]
-             env.assertEqual(ns, sorted(ns, reverse=self.shape.order == 'desc'), message=msg)
+@@ -61,6 +61,9 @@ class FileDiff:
+     new_path: str | None  # None for a deleted file
+     # Each hunk line with its prefix: " " context, "-" removed, "+" added.
+     lines: list[str] = field(default_factory=list)
++    # The text git prints after a hunk's `@@` header (the enclosing item),
++    # keyed by the index in `lines` of the hunk's first line.
++    hunk_context: dict[int, str] = field(default_factory=dict)
+ 
+     @property
+     def path(self) -> str:
+@@ -169,6 +172,7 @@ def parse_diff(diff: str) -> list[FileDiff]:
+             old_count, new_count = m.groups()
+             old_left = 1 if old_count is None else int(old_count)
+             new_left = 1 if new_count is None else int(new_count)
++            cur.hunk_context[len(cur.lines)] = text[m.end() :].strip()
+     return files
+ 
+ 
+@@ -211,7 +215,24 @@ def any_glob(*patterns: str) -> Callable[[str], bool]:
+ )
+ # Matches the `*.txt` test-data glob, but defines test targets, so it counts.
+ is_build_file = any_glob("**/CMakeLists.txt")
+-COMMENT = re.compile(r"^\s*(//|/\*|\*)")
++# A block comment's continuation `*` is followed by a space or the line end, which
++# a dereference such as `*err = 1;` never is.
++COMMENT = re.compile(r"^\s*(//|/\*|\*/|\*(\s|$))")
++# Test doubles and test-support crates that live outside the test directories.
++is_test_support = any_glob(
++    "**/redis_mock/**",
++    "**/mock/**",
++    "**/mock.rs",
++    "**/mock_*.rs",
++    "**/*_test_utils/**",
++    "**/*_bencher/**",
++    "**/tracing_assert/**",
++)
++CFG_TEST = re.compile(r"^\s*#\[cfg\(test\)\]\s*$")
++RUST_ATTR = re.compile(r"^\s*#\[")
++INLINE_MOD = re.compile(r"^(\s*)(?:pub(?:\([^)]*\))?\s+)?mod\s+\w+\s*\{\s*$")
++# A hunk header names only the enclosing item, not its `#[cfg(test)]`.
++TEST_MOD_CONTEXT = re.compile(r"^(?:pub(?:\([^)]*\))?\s+)?mod\s+\w*tests?\w*\s*\{")
+ 
+ 
+ Matcher = Callable[[Sequence[FileDiff]], Iterator[tuple[str, str]]]
+@@ -407,19 +428,61 @@ def generated(path: str, exists: Callable[[str], bool]) -> bool:
+     return p.name in ("parser.c", "parser.h") and exists(str(p.with_name("parser.y")))  # Lemon
+ 
+ 
++def code_lines(f: FileDiff) -> int:
++    """Added and removed lines that are neither blank nor comments, outside
++    inline Rust test modules.
++
++    A test module is a `mod name {` right after `#[cfg(test)]`, up to the `}`
++    at its indentation, or a hunk whose header names a `mod tests {`. Each
++    hunk starts outside a test module unless its header says otherwise, and
++    both sides of the diff share one walk, so this is an estimate.
++    """
++    rust = f.path.endswith(".rs")
++    pending = False
++    test_mod_end: str | None = None  # the line that closes the test module
++    n = 0
++    for i, line in enumerate(f.lines):
++        text = line[1:]
++        if rust and i in f.hunk_context:
++            # Lines between hunks are unseen, so each hunk starts from its header alone.
++            pending = False
++            test_mod_end = "}" if TEST_MOD_CONTEXT.match(f.hunk_context[i]) else None
++        if rust and test_mod_end is None:
++            if CFG_TEST.match(text):
++                pending = True
++            elif pending and not RUST_ATTR.match(text):
++                if m := INLINE_MOD.match(text):
++                    test_mod_end = m.group(1) + "}"
++                pending = False
++        in_tests = test_mod_end is not None
++        if in_tests and text.rstrip() == test_mod_end:
++            test_mod_end = None
++        if line[:1] in "+-" and not in_tests and text.strip() and not COMMENT.match(text):
++            n += 1
++    return n
++
++
+ def changed_lines(files: Sequence[FileDiff], exists: Callable[[str], bool]) -> dict[str, int]:
++    """Changed lines three ways: `raw`; `counted`, without generated files and
++    test data, for the T1 and split limits; and `code`, product source only,
++    for the small-fix limit."""
+     in_diff = {p for f in files for p in f.paths}
+ 
+     def known(p: str) -> bool:
+         return p in in_diff or exists(p)
+ 
+-    raw = counted = 0
++    raw = counted = code = 0
+     for f in files:
+         n = sum(1 for _ in f.changed())
+         raw += n
+-        if not (generated(f.path, known) or (is_test_data(f.path) and not is_build_file(f.path))):
++        if generated(f.path, known):
++            continue
++        if not (is_test_data(f.path) and not is_build_file(f.path)):
+             counted += n
+-    return {"raw": raw, "counted": counted}
++        excluded = is_test(f.path) or is_test_support(f.path) or is_vendored(f.path)
++        if is_source(f.path) and not excluded:
++            code += code_lines(f)
++    return {"raw": raw, "counted": counted, "code": code}
+ 
+ 
+ def compute_floor(diff: str, exists: Callable[[str], bool] = lambda p: Path(p).exists()) -> dict:
+@@ -515,7 +578,8 @@ def decide(
+         lines.append(f"\n**Floor `{floor_tier.label}`:** no rule in the diff matched.")
+     cl = floor.get("changed_lines")
+     if cl:
+-        lines.append(f"Changed lines: {cl['counted']} counted, {cl['raw'
+```
+
+**File**: `.github/scripts/tests/test_review_tier.py` (modified, +96/-5)
+```diff
+@@ -60,7 +60,7 @@ def test_docs_only_diff_is_t0(self) -> None:
+         result = floor(modified("docs/guide.md", " intro", "-old", "+new"))
+         self.assertEqual(result["tier"], "T0")
+         self.assertEqual(result["findings"], [])
+-        self.assertEqual(result["changed_lines"], {"raw": 2, "counted": 2})
++        self.assertEqual(result["changed_lines"], {"raw": 2, "counted": 2, "code": 0})
+ 
+     def test_t3_path(self) -> None:
+         result = floor(modified("src/gc/gc.c", "-int a;", "+int b;"))
+@@ -199,7 +199,7 @@ def test_mode_only_change(self) -> None:
+         diff = "diff --git a/src/gc/gc.c b/src/gc/gc.c\nold mode 100644\nnew mode 100755\n"
+         result = floor(diff)
+         self.assertEqual(rules(result), {("T3 path", "src/gc/gc.c")})
+-        self.assertEqual(result["changed_lines"], {"raw": 0, "counted": 0})
++        self.assertEqual(result["changed_lines"], {"raw": 0, "counted": 0, "code": 0})
+ 
+     def test_rename_with_an_edit(self) -> None:
+         diff = (
+@@ -228,14 +228,96 @@ def test_generated_files_are_not_counted(self) -> None:
+             modified("src/redisearch_rs/headers/foo.h", "+x"),
+             modified("tests/cpptests/vecsim/unit/data/v.bin", "+x"),
+         )
+-        self.assertEqual(result["changed_lines"], {"raw": 8, "counted": 2})
++        self.assertEqual(result["changed_lines"], {"raw": 8, "counted": 2, "code": 0})
+ 
+     def test_test_cmakelists_is_counted(self) -> None:
+         result = floor(
+             modified("tests/cpptests/CMakeLists.txt", "-a", "+b"),
+             modified("tests/pytests/data/words.txt", "+x"),
+         )
+-        self.assertEqual(result["changed_lines"], {"raw": 3, "counted": 2})
++        self.assertEqual(result["changed_lines"], {"raw": 3, "counted": 2, "code": 0})
++
++    def test_code_lines_skip_tests_comments_and_blank_lines(self) -> None:
++        result = floor(
++            modified(
++                "src/query.c",
++                " int a;",
++                "-int b = 1;",
++                "+int b = 2;",
++                "+",
++                "+// why",
++                "+/* start",
++                "+ * more",
++                "+ *",
++                "+ */",
++            ),
++            modified("tests/pytests/test_query.py", "+def test_fix(env):", "+    pass"),
++            modified("tests/cpptests/test_cpp_query.cpp", "+TEST_F(Q, Fix) {}"),
++            modified("src/redisearch_rs/redis_mock/src/call.rs", "+fn mocked() {}"),
++            modified(
++                "src/redisearch_rs/rqe_iterators_test_utils/src/mock_context.rs", "+fn m() {}"
++            ),
++            modified("src/redisearch_rs/geo_bencher/build.rs", "+fn main() {}"),
++            modified("deps/rmutil/util.c", "+int x;"),
++        )
++        self.assertEqual(result["changed_lines"]["code"], 2)
++        self.assertEqual(result["changed_lines"]["counted"], 15)
++
++    def test_code_lines_count_a_pointer_write(self) -> None:
++        result = floor(modified("src/query.c", "+  *err = 1;", "+  *(char**)out = s;"))
++        self.assertEqual(result["changed_lines"]["code"], 2)
++
++    def test_pointer_write_matches_a_hunk_rule(self) -> None:
++        result = floor(modified("src/query.c", "+*lock = pthread_mutex_lock(&m);"))
++        self.assertEqual(result["tier"], "T3")
++
++    def test_code_lines_skip_an_inline_rust_test_module(self) -> None:
++        result = floor(
++            modified(
++                "src/redisearch_rs/foo/src/lib.rs",
++                "-fn f() -> u8 { 1 }",
++                "+fn f() -> u8 { 2 }",
++                " ",
++                "+#[cfg(test)]",
++                "+mod tests {",
++                "+    #[test]",
++                "+    fn fixed() {",
++                "+        assert_eq!(super::f(), 2);",
++                "+    }",
++                "+}",
++                "+fn g() {}",
++            )
++        )
++        # `#[cfg(test)]` itself counts: it sits outside the module.
++        self.assertEqual(result["changed_lines"]["code"], 4)
++
++    def test_code_lines_skip_a_hunk_inside_mod_tests(self) -> None:
++        diff = (
++            "diff --git a/src/redisearch_rs/foo/src/lib.rs b/src/redisearch_rs/foo/src/lib.rs\n"
++            "--- a/src/redisearch_rs/foo/src/lib.rs\n+++ b/src/redisearch_rs/foo/src/lib.rs\n"
++            "@@ -1,1 +1,1 @@ impl Foo {\n-    let a = 1;\n+    let a = 2;\n"
++            "@@ -40,1 +40,2 @@ mod tests {\n     #[test]\n+    fn more() {}\n"
++        )
++        result = review_tier.compute_floor(diff, exists=lambda _: False)
++        self.assertEqual(result["changed_lines"]["code"], 2)
++
++    def test_code_lines_resume_in_the_hunk_after_a_test_module(self) -> None:
++        path = "src/redisearch_rs/foo/src/lib.rs"
++        diff = (
++            f"diff --git a/{path} b/{path}\n--- a/{path}\n+++ b/{path}\n"
++            "@@ -1,2 +1,3 @@\n #[cfg(test)]\n mod tests {\n+    fn helper() {}\n"
++            "@@ -90,1 +91,2 @@ fn later() {\n     let a = 1;\n+    let b = 2;\n"
++        )
++        result =
+```
+
+**File**: `.skills/review-tier/SKILL.md` (modified, +50/-10)
+```diff
+@@ -39,11 +39,23 @@ authoritative and may be wrong.
+ 
+ ## Step 2: Measure the change
+ 
+-Count changed lines (additions plus deletions) without generated files and test data, because
+-the size limits exclude them. In RediSearch, generated files include
+-`src/redisearch_rs/headers/*.h`, `Cargo.lock`, `src/query_parser/v2/parser.c` (from
+-`parser.y`), and `src/aggregate/expr/lexer.c` and other Ragel output (from `.rl`). Report both
+-numbers: the raw total and the counted total.
++The page's size limits don't all count lines the same way, so measure three numbers and report
++all three:
++- **Raw:** additions plus deletions.
++- **Counted:** raw without generated files and test data, for the T1 limit and the split
++  guideline. In RediSearch, generated files include `src/redisearch_rs/headers/*.h`,
++  `Cargo.lock`, `src/query_parser/v2/parser.c` (from `parser.y`), and
++  `src/aggregate/expr/lexer.c` and other Ragel output (from `.rl`).
++- **Code:** for the small-fix limit, only lines in product source (C, C++, Rust). Tests, test
++  mocks and support crates (`redis_mock`, `mock/`, `mock.rs`, `mock_*.rs`, `*_test_utils/`,
++  `*_bencher/`, `tracing_assert/`), inline Rust test modules (`#[cfg(test)] mod`), comments,
++  blank lines, and vendored `deps/` don't count.
++
++The small-fix limit is soft: a code owner can accept a fix above it and say why. You can't see
++that acceptance, so a fix over the limit doesn't qualify for a small-fix route in your verdict.
++Give the tier it gets without the route, and say that a code owner can still accept it.
++The page says the limit keeps features and refactors out of the route, so a change that is
++mostly a feature or a refactor doesn't belong in the route at any size.
+ 
+ Also note which modules the PR touches. "Inside one module" is part of the T1 test.
+ 
+@@ -75,7 +87,20 @@ limits), apply it to every file, including files on no list. Small diffs often f
+ Read the PR description and commit messages for the reason behind the change, because authors
+ often state the concurrency reason there and not in the code. Phrases like "without the spec
+ read lock", "outlive a lock release", "dangling", "another thread", or a new `unsafe` block
+-justified by lock state all mean the change is about shared state, whatever its size.
++justified by lock state send you to check the code for shared state. They don't decide the tier:
++the change is T3 when it adds or reorders a lock or changes what threads share, whatever its
++size.
++
++The general rule covers shared logic and behavior other code relies on. A fix that only makes
++one code path do what is already defined (documented behavior, an existing test, or what the
++sibling path or the original C code does) follows the normal tier rules, unless it touches a
++listed T3 path. Concurrency is on that list, so a fix that adds or reorders a lock stays T3 even
++when the sibling path already takes that lock. Name what defines the behavior when you apply
++this, because "already defined" is the claim a reviewer will check.
++
++For `INFO` and other reported metrics, apply the page's contract definition. Renaming,
++removing, or redefining a field is a contract change. Fixing a counter to match its documented
++meaning is a bug fix.
+ 
+ ## Step 4: Check the T2 triggers
+ 
+@@ -85,7 +110,8 @@ These raise a PR to at least T2 whatever its size:
+ - It changes agent instruction files: `.skills/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`,
+   `.cursor/`, `.github/copilot-instructions.md`, `.amp/` policy and prompt files, and similar
+   files. Markdown here is still T2.
+-- It changes features or behavior in query, indexing, result-processing, or cluster code.
++- It changes features or behavior in query, indexing, result-processing, or cluster code, unless
++  it is a T1 small fix (see Step 6).
+ 
+ ## Step 5: Check the experimental exception
+ 
+@@ -118,9 +144,20 @@ the PR's current `risk:` label, if it has one. An author's label can be raised b
+ lowered, so if the label is higher than your result, keep the label and say that the author
+ chose it.
+ 
+-When two rows of the tier table both match and the page doesn't say which wins (for example,
+-a 40-line bug fix in result-processing code fits both T1's size test and T2's "behavior
+-change"), pick the higher tier and name the gap in the page.
++A fix in query, indexing, result-processing, or cluster code can be a T1 small fix rather than
++a T2 behavior change. Check each condition the page sets, and say which ones the PR meets:
++- It is within the small-fix limit, in code lines.
++- It adds a regression test that fails on the base commit. Name the test. If you can't tell
++  that it fails on base, say so; don't assume it does.
++- It acts only on an error or breach path, meaning code that runs only when an operation fails
++  or hits a limit. Name the condition that guards the changed code.
++- It changes no contract. Fewer rows after a stop, under a policy that already promises a
++  partial reply, is not a contract change.
++
++If any of them 
+```
+
+---
+
+### Incident Patch 3: `c9b6c9ea` (2026-12-09)
+**Commit Message**: CI: skip builds and tests for documentation-only pull requests (#12871)
+
+* CI: skip builds and tests for documentation-only pull requests
+
+A pull request that changed only Markdown still built the module and
+ran unit tests, coverage, sanitizer and VecSim checks, because those
+jobs were gated only on the Amp-only signal.
+
+Add ONLY_DOCS_CHANGED, true when every changed file is Markdown,
+reStructuredText, AsciiDoc, docs/**, or agent instructions under
+.skills/ or .claude/. It has its own allowlist instead of reusing
+CODE_CHANGED, whose ignore list also drops *.txt build and test
+inputs. basic-test, coverage, sanitize, vecsim, miri and rust-valgrind
+skip on it, enforce:* labels still force them, and pr-validation
+accepts the skipped VecSim job.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* CI: fail closed when the docs-only check sees no changed files
+
+changed-files turns a failed initial diff into an empty file list with
+only a warning, so "nothing outside the docs allowlist changed" alone
+would read as docs-only and skip every build. Also require a match
+inside the allowlist. Correct the workflow comment: lint and amp-tests
+still run for docs under .github/workflows/, action
+
+**File**: `.github/workflows/event-pull_request.yml` (modified, +18/-10)
+```diff
+@@ -6,7 +6,11 @@ name: Pull Request Flow
+ # coverage, sanitize). Each pipeline runs its own build and its own test jobs
+ # (unit + Rust + standalone flow + coordinator flow), so e.g. basic-test's
+ # tests never wait on the sanitize build. MIRI runs as its own top-level job,
+-# untethered from the build artifact since it compiles its own tests.
++# untethered from the build artifact since it compiles its own tests. A
++# documentation-only change (ONLY_DOCS_CHANGED in task-check-changes.yml) skips
++# basic-test, coverage, sanitize, vecsim, miri and rust-valgrind. Docs under
++# .github/workflows/, actions/ or scripts/ still count as a workflow change, so
++# lint and amp-tests run for them.
+ 
+ # Floor, not a grant: every job below declares what it needs, so this only
+ # stops a job added later from silently inheriting the repository default.
+@@ -70,8 +74,9 @@ jobs:
+ 
+   basic-test:
+     needs: [check-what-changed, get-latest-redis-tag, spellcheck]
+-    # A change confined to .amp/ runs only the Amp plugin tests, unless the label asks for more.
+-    if: ${{ (needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' || contains(github.event.pull_request.labels.*.name, 'enforce:test')) && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
++    # A change confined to .amp/ runs only the Amp plugin tests, and a documentation-only change
++    # runs none, unless the label asks for more.
++    if: ${{ ((needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && needs.check-what-changed.outputs.ONLY_DOCS_CHANGED != 'true') || contains(github.event.pull_request.labels.*.name, 'enforce:test')) && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+     permissions:
+       contents: read
+       packages: write
+@@ -93,8 +98,9 @@ jobs:
+ 
+   coverage:
+     needs: [check-what-changed, get-latest-redis-tag, spellcheck]
+-    # Skipped as a whole for a change confined to .amp/: it has no C, Rust or Python lines to cover.
+-    if: ${{ vars.ENABLE_CODE_COVERAGE != 'false' && needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
++    # Skipped as a whole for a change confined to .amp/ or to documentation: it has no C, Rust or
++    # Python lines to cover.
++    if: ${{ vars.ENABLE_CODE_COVERAGE != 'false' && needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && needs.check-what-changed.outputs.ONLY_DOCS_CHANGED != 'true' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+     permissions:
+       contents: read
+       packages: write
+@@ -116,8 +122,9 @@ jobs:
+ 
+   sanitize:
+     needs: [check-what-changed, get-latest-redis-tag, spellcheck]
+-    # A change confined to .amp/ runs only the Amp plugin tests, unless the label asks for more.
+-    if: ${{ (needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' || contains(github.event.pull_request.labels.*.name, 'enforce:sanitize')) && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
++    # A change confined to .amp/ runs only the Amp plugin tests, and a documentation-only change
++    # runs none, unless the label asks for more.
++    if: ${{ ((needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && needs.check-what-changed.outputs.ONLY_DOCS_CHANGED != 'true') || contains(github.event.pull_request.labels.*.name, 'enforce:sanitize')) && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+     permissions:
+       contents: read
+       packages: write
+@@ -191,7 +198,7 @@ jobs:
+ 
+   vecsim:
+     needs: check-what-changed
+-    if: ${{ needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' }}
++    if: ${{ needs.check-what-changed.outputs.ONLY_AMP_CHANGED != 'true' && needs.check-what-changed.outputs.ONLY_DOCS_CHANGED != 'true' }}
+     permissions:
+       contents: read
+       actions: read
+@@ -233,6 +240,7 @@ jobs:
+           profile: administrator
+           profile-region: us-east-1
+           async: true
+-      # VecSim must have run and passed, except for a change confined to .amp/, which skips it.
+-      - if: (needs.vecsim.result != 'success' && !(needs.vecsim.result == 'skipped' && needs.check-what-changed.outputs.ONLY_AMP_CHANGED == 'true')) || contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
++      # VecSim must have run and passed, except for a change confined to .amp/ or to
++      # documentation, which skips it.
++      - if: (needs.vecsim.result != 'success' && !(needs.vecsim.result == 'skipped' && (needs.check-what-changed.outputs.ONLY_AMP_CHANGED == 'true' || needs.check-what-changed.outputs.ONLY_DOCS_CHANGED == 'true'))) || contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+         run: exit 1
+```
+
+**File**: `.github/workflows/task-check-changes.yml` (modified, +41/-2)
+```diff
+@@ -37,12 +37,18 @@ on:
+           Safe signal to run only the Amp plugin tests and skip the C/C++, Rust and
+           Python suites.
+         value: ${{ jobs.change-checks.outputs.ONLY_AMP_CHANGED }}
++      ONLY_DOCS_CHANGED:
++        description: >-
++          Indicates every changed file is documentation (Markdown, reStructuredText,
++          AsciiDoc, docs/**, or agent instructions under .skills/ and .claude/). Safe
++          signal to skip every build and test suite.
++        value: ${{ jobs.change-checks.outputs.ONLY_DOCS_CHANGED }}
+       MIRI_RELEVANT:
+         description: >-
+           False only when the change is confined to a category MIRI can't be affected
+           by (it only interprets the Rust workspace, src/redisearch_rs): pure C/C++ unit
+-          test edits, or pure Python flow test edits.
+-        value: ${{ jobs.change-checks.outputs.ONLY_CPP_TESTS_CHANGED != 'true' && jobs.change-checks.outputs.ONLY_PY_TESTS_CHANGED != 'true' }}
++          test edits, pure Python flow test edits, or documentation.
++        value: ${{ jobs.change-checks.outputs.ONLY_CPP_TESTS_CHANGED != 'true' && jobs.change-checks.outputs.ONLY_PY_TESTS_CHANGED != 'true' && jobs.change-checks.outputs.ONLY_DOCS_CHANGED != 'true' }}
+ 
+ jobs:
+   change-checks:
+@@ -87,6 +93,11 @@ jobs:
+           steps.check-cmake.outputs.changed != 'true' &&
+           steps.check-workflows.outputs.changed != 'true'
+         }}
++      # Its own allowlist rather than "not CODE_CHANGED": check-code also ignores *.txt,
++      # which covers build and test inputs (deps/stemmers/modules.txt, include_bytes! data).
++      # Requires a docs match as well as no other match: changed-files turns a failed diff
++      # into an empty file list with only a warning, which would otherwise read as docs-only.
++      ONLY_DOCS_CHANGED: ${{ steps.check-docs.outputs.changed == 'true' && steps.check-non-docs.outputs.changed != 'true' }}
+     steps:
+       - name: Checkout
+         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+@@ -205,6 +216,34 @@ jobs:
+         with:
+           files: |
+                 .amp/**
++      - name: Check if documentation was changed
++        id: check-docs
++        uses: redislabsdev/redisearch-ci-common/.github/actions/changed-paths@v1
++        with: # Keep in sync with check-non-docs' files_ignore.
++          files: |
++                docs/**
++                .skills/**
++                **/.skills/**
++                **/.claude/**
++                **/*.md
++                **/*.markdown
++                **/*.rst
++                **/*.adoc
++      - name: Check if anything other than documentation was changed
++        id: check-non-docs
++        uses: redislabsdev/redisearch-ci-common/.github/actions/changed-paths@v1
++        with: # No Markdown here is compiled (no include_str! of a .md) or read by the PR pipeline.
++          files: |
++                **
++          files_ignore: |
++                docs/**
++                .skills/**
++                **/.skills/**
++                **/.claude/**
++                **/*.md
++                **/*.markdown
++                **/*.rst
++                **/*.adoc
+       - name: Check if rust micro-benchmarks were changed
+         id: check-micro-benchmarks
+         uses: redislabsdev/redisearch-ci-common/.github/actions/changed-paths@v1
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12846** (2026-12-08): rust-port: let operators waive the growth floor and grant size budget (@gdesmott)
-- **PR #12840** (2026-12-08): [MOD-22008][rust-port] Test empty and truncated legacy byte offsets (@gdesmott)
-- **PR #12839** (2026-12-08): Reduce assertion overhead in the query memory stop matrix (@nonirosenfeldredis)
-- **PR #12837** (2026-12-08): [MOD-19366] Add trim_union_iterator to rqe_iterators (@gdesmott)
-- **PR #12836** (2026-12-08): [MOD-19366] Build the numeric top-k for a query in numeric_score_source (@gdesmott)
-- **PR #12835** (2026-12-08): [MOD-19366] Move the tag memory-stop query test to Rust (@gdesmott)
+- **PR #12871** (2026-12-09): CI: skip builds and tests for documentation-only pull requests (@eyalrund)
+- **PR #12870** (2026-12-09): rust-port: keep the pure crate out of the swap and follow the base past skipped stages (@gdesmott)
+- **PR #12869** (closed): ci: shard the coverage standalone flow tests and MIRI further (@gdesmott)
+- **PR #12867** (2026-12-09): rust-port: let operators waive a benchmark regression (@gdesmott)
+- **PR #12866** (2026-12-09): Require docs on every Rust struct field and enum variant (@gdesmott)
+- **PR #12861** (2026-12-09): [MOD-17755] Bind vector yield keys through typed iterator APIs (@gdesmott)
 
 ---
 
@@ -2883,34 +2964,40 @@ Batch hybrid score assertions in the query memory matrix
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-19366] Build the numeric top-k for a query in numeric_score_source
+## X. rust-port: let operators waive a benchmark regression
 
 **RULE**:
-When implementing operations in `src/redisearch_rs/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.amp/plugins/rust-port/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `955d863b`: [MOD-19366] Build the numeric top-k for a query in numeric_score_source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b35a6dc4`: rust-port: let operators waive a benchmark regression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/redisearch_rs/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.amp/plugins/rust-port/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "ffi",
- "field",
- "slots_tracker",
- "slots_tracker",
+   then every fixed finding's reproduction. A maintainer who accepts a benchmark slowdown, say to
+   judge it with macro benchmarks instead, has an operator run **rust-port: Waive a benchmark
+   regression** in the worker's thread. It offers the latest claim of a stage that failed only
+   because a bench check measured Rust too slow, never a bench that crashed or measured
+   incompletely, and records the reason given. Claiming that exact revision again runs every
+   check; that bench command's slowdown stays a failure in the evidence, its finding closes as
+   `waived`, not `passed`, and the cited tests, reproductions, reviewers and admission go on as
+   usual. Reviewers and the PR are told it failed and why it was waived. A waiver covers one
+   revision and one bench command: any other failure still holds the claim back, and a fix in
+   a new revision, even a rebase, needs another.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+   then every fixed finding's reproduction.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `955d863b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b35a6dc4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

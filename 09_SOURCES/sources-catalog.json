@@ -645,8 +645,8 @@
     "sourceUrl": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
     "sourceVersion": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "ff9c1b34643ecfb978ab7d6b7ffc4b88f55d9bf20f1718bd5d16c06684ba0f93",
-    "lastHarvestedAt": "2026-12-05T14:25:52.007Z",
+    "contentHash": "b93b476fa6894c801bcc2e3417a62909180dd24ecfd511307646bf566b3291a8",
+    "lastHarvestedAt": "2026-12-10T06:03:07.232Z",
     "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf"
   },
   "hf-canberkkkkkk-ema-lightning": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "f90c7909",
+    "sourceVersion": "e6840542",
     "license": "AGPL-3.0",
-    "contentHash": "63f38f9119f0aff0bf8c4e40a44c7f1df1b88f6ba35c4b44a43c909e10308dca",
-    "lastHarvestedAt": "2026-12-10T00:42:33.721Z",
+    "contentHash": "2af38ed203b254157abab4b5e16bb4c792be2513ce7cdf81bd5ad3c4922e7cca",
+    "lastHarvestedAt": "2026-12-10T06:03:18.764Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "5b65289c",
+    "sourceVersion": "c9b6c9ea",
     "license": "NOASSERTION",
-    "contentHash": "d42de03034f0bc445c71dfd65c56f44cec6742d228999c3dc8793a9bd863a1c2",
-    "lastHarvestedAt": "2026-12-09T05:29:50.394Z",
+    "contentHash": "1670a78e05219e538cade906dd7599487b169d708e13cb802bab910bbb5679fc",
+    "lastHarvestedAt": "2026-12-10T06:03:22.660Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {

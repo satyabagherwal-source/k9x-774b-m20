@@ -17752,3 +17752,6 @@
 | `CYCLE-20261210-4BZH` | `2026-12-10T05:52:32.429Z` | `clastix/kamaji` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/clastix-kamaji-learnings.md` | Yes (`05e8607b...`) |
 | `CYCLE-20261210-4G3E` | `2026-12-10T05:52:37.754Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13284` | Yes (`1889428b...`) |
 | `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T05:53:16.723Z` | `1password-typeshare` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6FB4DEE2` [Domain D] | Yes (`4aab385c...`) |
+| `CYCLE-20261210-HXSS` | `2026-12-10T06:03:07.228Z` | `DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md` | Yes (`b93b476f...`) |
+| `CYCLE-20261210-I6P4` | `2026-12-10T06:03:18.760Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13285` | Yes (`2af38ed2...`) |
+| `CYCLE-20261210-I9PC` | `2026-12-10T06:03:22.656Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13286` | Yes (`1670a78e...`) |

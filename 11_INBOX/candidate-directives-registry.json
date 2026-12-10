@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T05:53:19.692Z",
+  "last_updated": "2026-12-10T06:03:29.563Z",
   "directives": [
     {
       "id": "CD-001",
@@ -130407,6 +130407,57 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7574B1-empirical-invariant-guard-in-layout-tsx.md",
       "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-IE1F",
+      "directive_title": "Keep Datadog analysis going when a permission probe gets an unexpected status",
+      "source_repo": "trufflesecurity-trufflehog-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IE1F-keep-datadog-analysis-going-when-a-permission-probe-gets-an-unexpected-status.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-I9XT",
+      "directive_title": "let operators waive a benchmark regression",
+      "source_repo": "RediSearch/RediSearch",
+      "source_commit": "c9b6c9ea",
+      "staged_file": "11_INBOX/candidate-directives/CD-I9XT-let-operators-waive-a-benchmark-regression.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-020064",
+      "directive_title": "Forensic Learning Record (Deep Inspection): DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-020064-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-853A65",
+      "directive_title": "Keep Datadog analysis going when a permission probe gets an unexpected status",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trufflesecurity-trufflehog",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-853A65-keep-datadog-analysis-going-when-a-permi.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-IF10",
+      "directive_title": "rust-port: let operators waive a benchmark regression",
+      "source_repo": "redisearch-redisearch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IF10-rust-port-let-operators-waive-a-benchmark-regression.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "D"
     }
   ]
 }

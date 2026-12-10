@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T05:53:20.297Z",
+  "last_updated": "2026-12-10T06:03:30.041Z",
   "total_verified_learnings": 9277,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33430,
+  "total_items": 33435,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215659,7 +215659,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "ff9c1b34643ecfb978ab7d6b7ffc4b88f55d9bf20f1718bd5d16c06684ba0f93",
+      "content_hash": "b93b476fa6894c801bcc2e3417a62909180dd24ecfd511307646bf566b3291a8",
       "dossier_path": "07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md",
       "promoted_rules": [],
@@ -215668,7 +215668,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T14:25:51.669Z",
+      "verified_at": "2026-12-10T06:03:06.940Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215685,9 +215685,9 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF Core Invariants",
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "3e70c4ff398c20d1fbab67fb663cf834c44c8d94779f5f84f93fa7668a69f516",
+      "content_hash": "0a1cf3ff0ad15c987a15c37ebc878a524bc3ac149373ee4791cf4c5b4542f75e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T14:25:52.288Z"
+      "persisted_at": "2026-12-10T06:03:07.513Z"
     },
     "learn-github-karakeep-app-karakeep": {
       "learning_id": "learn-github-karakeep-app-karakeep",
@@ -215825,9 +215825,9 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings Core Invariants",
       "repository": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "7135a8a371ebcea5116c361e20aeee863a4f70a168c9b3e3c1a004bddb596085",
+      "content_hash": "f8ebd5cba767f31986d69fdf37434070fb7ef57f47b2edad7c7e8a327a023d3d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T14:26:46.982Z"
+      "persisted_at": "2026-12-10T06:03:26.793Z"
     },
     "candidate_directive-docker-pin-node-js-to-24-22-3-for-the-november-2026-security-release": {
       "item_id": "candidate_directive-docker-pin-node-js-to-24-22-3-for-the-november-2026-security-release",
@@ -216132,9 +216132,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity-trufflehog-learnings",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "eab966086bd5c5d38dc5841c4f5b87df1f8917c0214d323efbaa7fdb4f0fa174",
+      "content_hash": "ccf1a170e473c64c760773295f69963b9f00a7e59e0e82126cc941e4c75ebdbd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:42:39.933Z"
+      "persisted_at": "2026-12-10T06:03:28.875Z"
     },
     "learn-huggingface-cloudflare-clef-flash": {
       "learning_id": "learn-huggingface-cloudflare-clef-flash",
@@ -226717,8 +226717,8 @@
       "slug": "trufflesecurity-trufflehog",
       "platform": "github",
       "source_url": "https://github.com/trufflesecurity/trufflehog",
-      "source_version": "f90c7909",
-      "content_hash": "63f38f9119f0aff0bf8c4e40a44c7f1df1b88f6ba35c4b44a43c909e10308dca",
+      "source_version": "e6840542",
+      "content_hash": "2af38ed203b254157abab4b5e16bb4c792be2513ce7cdf81bd5ad3c4922e7cca",
       "dossier_path": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
       "promoted_rules": [
@@ -226841,6 +226841,11 @@
           "number": 13157,
           "title": "Implement ChunkUnit for the Jenkins source",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13285,
+          "title": "Keep Datadog analysis going when a permission probe gets an unexpected status",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226848,7 +226853,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T00:42:33.424Z",
+      "verified_at": "2026-12-10T06:03:18.482Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226890,10 +226895,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "f90c7909",
-      "content_hash": "663c288e5c01b19cf110c3e48e970ced681970115f9bbcbf93a7412bcd926ae1",
+      "source_version": "e6840542",
+      "content_hash": "861b86a7363485a36924051d70aa24325a8a5a69aa4c59f0914d940a1e863a49",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T00:42:34.372Z"
+      "persisted_at": "2026-12-10T06:03:19.366Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trufflesecurity-trufflehog",
@@ -226902,10 +226907,10 @@
       "relative_path": "08_VERIFICATION/trufflesecurity-trufflehog-verification-protocol-empirical-defect-shield-for-tru.md",
       "title": "Verification Protocol: Empirical Defect Shield for trufflesecurity/trufflehog",
       "repository": "trufflesecurity/trufflehog",
-      "source_version": "f90c7909",
-      "content_hash": "3dd088b56d55767514faed669307b938ec067ec73d03f68642be4f08382d7ae9",
+      "source_version": "e6840542",
+      "content_hash": "2bda3fe5216c30df708bf92181ce8d364d01eaa35b19156e616d3e6106af3e32",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:42:34.606Z"
+      "persisted_at": "2026-12-10T06:03:19.594Z"
     },
     "learn-github-matrixorigin-matrixone": {
       "learning_id": "learn-github-matrixorigin-matrixone",
@@ -263308,9 +263313,9 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "repository": "trufflesecurity-trufflehog-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d562c226aae06f0288fbb5eb749fbcc52badfe06549b48d6cc988d81070899d",
+      "content_hash": "9c64cb3ede84bd9dd7dbae2d631d03a77fd56d973a120f83ba3dc06fb18b1708",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T00:42:39.693Z"
+      "persisted_at": "2026-12-10T06:03:28.595Z"
     },
     "learn-huggingface-microsoft-florence-2-base": {
       "learning_id": "learn-huggingface-microsoft-florence-2-base",
@@ -268690,8 +268695,8 @@
       "slug": "redisearch-redisearch",
       "platform": "github",
       "source_url": "https://github.com/RediSearch/RediSearch",
-      "source_version": "5b65289c",
-      "content_hash": "d42de03034f0bc445c71dfd65c56f44cec6742d228999c3dc8793a9bd863a1c2",
+      "source_version": "c9b6c9ea",
+      "content_hash": "1670a78e05219e538cade906dd7599487b169d708e13cb802bab910bbb5679fc",
       "dossier_path": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "promoted_rules": [
@@ -268779,6 +268784,11 @@
           "number": 13057,
           "title": "[MOD-19366] Build the numeric top-k for a query in numeric_score_source",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13286,
+          "title": "let operators waive a benchmark regression",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268786,7 +268796,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T05:29:50.077Z",
+      "verified_at": "2026-12-10T06:03:22.353Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289257,10 +289267,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "repository": "RediSearch/RediSearch",
-      "source_version": "5b65289c",
-      "content_hash": "7449a329791a10024cf5d8410fa49d5ca1e87a0b558dc70b494eaa29fef62e82",
+      "source_version": "c9b6c9ea",
+      "content_hash": "762f0b3867ebca39435f225ade3db951f257be5b96edab6956d46179a679877c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T05:29:50.961Z"
+      "persisted_at": "2026-12-10T06:03:23.250Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch",
@@ -289269,10 +289279,10 @@
       "relative_path": "08_VERIFICATION/redisearch-redisearch-verification-protocol-empirical-defect-shield-for-redisear.md",
       "title": "Verification Protocol: Empirical Defect Shield for RediSearch/RediSearch",
       "repository": "RediSearch/RediSearch",
-      "source_version": "5b65289c",
-      "content_hash": "cbdb92f67095bdc37df2bec00cffde7f4c978b48953ed86b1c7e284c30b8272b",
+      "source_version": "c9b6c9ea",
+      "content_hash": "9f51ec5641007e688aefc13a269649d5f1796f05dfbd014b1b31c9001b21bcf6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T05:29:51.217Z"
+      "persisted_at": "2026-12-10T06:03:23.481Z"
     },
     "learn-huggingface-autogluon-chronos-2": {
       "learning_id": "learn-huggingface-autogluon-chronos-2",
@@ -320368,9 +320378,9 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea747dc28299a3e65e2d3c8429ca38e8d617362b0cd559d686fc9b73326c1e2d",
+      "content_hash": "25aff5b9171fc273cb1e633786c8d4ad731be4fea46629e8b2a33d5c67866739",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T05:29:57.084Z"
+      "persisted_at": "2026-12-10T06:03:29.816Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning",
@@ -320380,9 +320390,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for redisearch-redisearch-learnings",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "5def6712102287e8036810f2d50a9ade9fb7348304621ab1025232ba4dfa2018",
+      "content_hash": "bb0fc4421a5d43bebe8a65f283424a7be04d06b4df32c4d12a3f0b0433f7da91",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T05:29:57.330Z"
+      "persisted_at": "2026-12-10T06:03:30.041Z"
     },
     "rule-9566": {
       "learning_id": "rule-9566",
@@ -465918,6 +465928,70 @@
       "content_hash": "5c25adce4543f2d64755a48cafb1050602f759b435a6e2e463be099641dd7d83",
       "domain_letter": "H",
       "persisted_at": "2026-12-10T05:53:18.101Z"
+    },
+    "rule-13285": {
+      "learning_id": "rule-13285",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13285,
+      "title": "Keep Datadog analysis going when a permission probe gets an unexpected status",
+      "source_url": "https://github.com/trufflesecurity/trufflehog",
+      "source_version": "e6840542",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T06:03:18.482Z"
+    },
+    "candidate_directive-keep-datadog-analysis-going-when-a-permission-probe-gets-an-unexpected-status": {
+      "item_id": "candidate_directive-keep-datadog-analysis-going-when-a-permission-probe-gets-an-unexpected-status",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IE1F-keep-datadog-analysis-going-when-a-permission-probe-gets-an-unexpected-status.md",
+      "title": "Keep Datadog analysis going when a permission probe gets an unexpected status",
+      "repository": "trufflesecurity-trufflehog-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b223a2fabc1452ad34d67316f06569713094940850d6cd9fdc315da729912a32",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T06:03:28.275Z"
+    },
+    "rule-13286": {
+      "learning_id": "rule-13286",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13286,
+      "title": "let operators waive a benchmark regression",
+      "source_url": "https://github.com/RediSearch/RediSearch",
+      "source_version": "c9b6c9ea",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T06:03:22.353Z"
+    },
+    "candidate_directive-let-operators-waive-a-benchmark-regression": {
+      "item_id": "candidate_directive-let-operators-waive-a-benchmark-regression",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I9XT-let-operators-waive-a-benchmark-regression.md",
+      "title": "let operators waive a benchmark regression",
+      "repository": "RediSearch/RediSearch",
+      "source_version": "c9b6c9ea",
+      "content_hash": "91496d846bce4c9ae8d239d16b7f5c0b6fba1a7db6966da0a048c5f290aef0fa",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T06:03:22.969Z"
+    },
+    "candidate_directive-rust-port-let-operators-waive-a-benchmark-regression": {
+      "item_id": "candidate_directive-rust-port-let-operators-waive-a-benchmark-regression",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IF10-rust-port-let-operators-waive-a-benchmark-regression.md",
+      "title": "rust-port: let operators waive a benchmark regression",
+      "repository": "redisearch-redisearch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf32645be3278162161ce8abc1acfb17ea300a3e5640e78835207bb9208879cd",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T06:03:29.563Z"
     }
   },
   "ai-builder-brain": {

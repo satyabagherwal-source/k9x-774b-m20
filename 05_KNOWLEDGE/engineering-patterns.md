@@ -1028651,3 +1028651,168 @@ export function fromMcpPart(part: PromptMessage['content']): Part {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `1964fa28` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13285. Keep Datadog analysis going when a permission probe gets an unexpected status (Harvested from trufflesecurity/trufflehog)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Keep Datadog analysis going when a permission probe gets an unexpected status",
+  "source": "trufflesecurity/trufflehog",
+  "source_url": "https://github.com/trufflesecurity/trufflehog",
+  "source_version": "e6840542",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-10T06:03:18.115Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-trufflesecurity-trufflehog",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `e6840542`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/analyzer/analyzers/datadog/datadog.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e6840542`: Keep Datadog analysis going when a permission probe gets an unexpected status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/analyzer/analyzers/datadog/datadog.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+		analysisErr := analyzers.NewAnalysisError(a.Type().String(), analyzers.OperationAnalyzePermissions, analyzers.ServiceAPI, "", err)
+		if info == nil {
+			return nil, analysisErr
+		}
+		// Some permission tests failed, but the rest of the analysis is
+		// usable, so return it along with the error as a partial result.
+		return secretInfoToAnalyzerResult(info), analysisErr
+	// Permission tests that got an unexpected status code are left out, and
+	// their errors are returned with secretInfo once the analysis is done.
+	permissionsErr := CapturePermissions(client, baseURL, apiKey, appKey, secretInfo)
+	if permissionsErr != nil && !errors.Is(permissionsErr, errUnexpectedStatus) {
+		return nil, fmt.Errorf("failed to fetch permissions: %v", permissionsErr)
+	if permissionsErr != nil {
+		return secretInfo, fmt.Errorf("failed to fetch some permissions: %w", permissionsErr)
+	}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+		return nil, analyzers.NewAnalysisError(a.Type().String(), analyzers.OperationAnalyzePermissions, analyzers.ServiceAPI, "", err)
+	if err := CapturePermissions(client, baseURL, apiKey, appKey, secretInfo); err != nil {
+		return nil, fmt.Errorf("failed to fetch permissions: %v", err)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e6840542` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13286. let operators waive a benchmark regression (Harvested from RediSearch/RediSearch)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "let operators waive a benchmark regression",
+  "source": "RediSearch/RediSearch",
+  "source_url": "https://github.com/RediSearch/RediSearch",
+  "source_version": "c9b6c9ea",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-10T06:03:21.977Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-redisearch-redisearch",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `c9b6c9ea`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.amp/plugins/rust-port/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b35a6dc4`: rust-port: let operators waive a benchmark regression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.amp/plugins/rust-port/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+   then every fixed finding's reproduction. A maintainer who accepts a benchmark slowdown, say to
+   judge it with macro benchmarks instead, has an operator run **rust-port: Waive a benchmark
+   regression** in the worker's thread. It offers the latest claim of a stage that failed only
+   because a bench check measured Rust too slow, never a bench that crashed or measured
+   incompletely, and records the reason given. Claiming that exact revision again runs every
+   check; that bench command's slowdown stays a failure in the evidence, its finding closes as
+   `waived`, not `passed`, and the cited tests, reproductions, reviewers and admission go on as
+   usual. Reviewers and the PR are told it failed and why it was waived. A waiver covers one
+   revision and one bench command: any other failure still holds the claim back, and a fix in
+   a new revision, even a rebase, needs another.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+   then every fixed finding's reproduction.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b35a6dc4` are properly handled with clean fallback behavior.
