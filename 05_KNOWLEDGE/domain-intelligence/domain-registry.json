@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T08:07:48.849Z",
+  "last_updated": "2026-12-10T08:21:57.910Z",
   "total_records": 3765,
   "domains": {
     "A": {
@@ -12868,8 +12868,8 @@
       "title": "Research & Knowledge Intelligence: amazon/chronos-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-chronos-2-research-knowledge-intelligence-amazon-chronos-2-core-invari.md",
       "repository": "amazon/chronos-2",
-      "content_hash": "fcbaa3f126cbb134a07a38637d78a5c0f0cba75a2b209e5955109196847305c1",
-      "created_at": "2026-12-05T16:48:57.421Z"
+      "content_hash": "6ceebf2fe293b0a592fb7dece41d5f1cc239791b17719ef17cef7135862ff49f",
+      "created_at": "2026-12-10T08:21:24.619Z"
     },
     "domain_intelligence-architecture-intelligence-xudong-huang-may-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xudong-huang-may-learnings-core-invariants",
@@ -12928,8 +12928,8 @@
       "title": "Research & Knowledge Intelligence: hf-amazon-chronos-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-chronos-2-learnings-research-knowledge-intelligence-hf-amazon-chronos-.md",
       "repository": "hf-amazon-chronos-2-learnings",
-      "content_hash": "8da5079c503b32a38be0dd538d7266240f385090f3fe442b2738af1a58217699",
-      "created_at": "2026-12-05T16:49:10.550Z"
+      "content_hash": "ac4628a5edd266cc9058d4bc30aaecadc67a7ffb8dd1e0729e44b758db479398",
+      "created_at": "2026-12-10T08:21:56.707Z"
     },
     "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-learnings": {
       "record_id": "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-learnings",
@@ -18743,8 +18743,8 @@
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "f3e435057f31831235028c97a330cdf0dc2d05e27d0d6ef9c83264d72afd6d6b",
-      "created_at": "2026-12-09T01:29:26.563Z"
+      "content_hash": "3c736d04a5d1c54f06c5bfaa39f5e96d13265466e7e9fd214d7353820a8768a1",
+      "created_at": "2026-12-10T08:21:26.670Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -18761,8 +18761,8 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-learnings-content-information-intelligence-apache-arrow-learnings-c.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "43019448d364a8420966a4aab2a8f1dc97d34063277f4d0415630291fc1f196b",
-      "created_at": "2026-12-09T01:29:42.787Z"
+      "content_hash": "f63bafab56ca6b842d6bcc656931f46a7fcf98c7b6b6b4885861400b7153c846",
+      "created_at": "2026-12-10T08:21:55.878Z"
     },
     "DOM-D-A21D48E1": {
       "record_id": "DOM-D-A21D48E1",
@@ -20946,8 +20946,8 @@
       "title": "Architecture Intelligence: tw93/Mole Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tw93-mole-architecture-intelligence-tw93-mole-core-invariants.md",
       "repository": "tw93/Mole",
-      "content_hash": "07e3bb7c393405d73c32af2b780382e12c5e02479dd58b26985b9854aa8ea233",
-      "created_at": "2026-12-07T11:18:45.891Z"
+      "content_hash": "7918f99cd9551827b6ae45f3cd7b0a84b51244d570c79034bef6322af8cf7f1f",
+      "created_at": "2026-12-10T08:21:51.421Z"
     },
     "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-core-invariants",
@@ -21015,8 +21015,8 @@
       "title": "Architecture Intelligence: tw93-mole-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tw93-mole-learnings-architecture-intelligence-tw93-mole-learnings-core-invariant.md",
       "repository": "tw93-mole-learnings",
-      "content_hash": "452d76a38bbe12c0722810410c25aa4aa695f94193b089a41b41b9ef4fbfbe24",
-      "created_at": "2026-12-07T11:18:52.534Z"
+      "content_hash": "238d189d71bed56a590db5addd10a34cdeaa5adac600ff1742c65c0127480dad",
+      "created_at": "2026-12-10T08:21:57.910Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-community-1-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-community-1-core-in",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T08:07:48.564Z",
+  "last_updated": "2026-12-10T08:21:57.643Z",
   "directives": [
     {
       "id": "CD-001",
@@ -130987,6 +130987,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2CEC9E-empirical-invariant-guard-in-security-se.md",
       "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-FTGI",
+      "directive_title": "[Python] Buggy top_k_unstable/bottom_k_unstable",
+      "source_repo": "apache/arrow",
+      "source_commit": "bd5925c3",
+      "staged_file": "11_INBOX/candidate-directives/CD-FTGI-python-buggy-top_k_unstable-bottom_k_unstable.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-GCK6",
+      "directive_title": "remove dangling symlinks in safe_remove and Trash cleanup",
+      "source_repo": "tw93/Mole",
+      "source_commit": "729d13c1",
+      "staged_file": "11_INBOX/candidate-directives/CD-GCK6-remove-dangling-symlinks-in-safe_remove-and-trash-cleanup.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-GG0E",
+      "directive_title": "GH-55758: [Python] Buggy top_k_unstable/bottom_k_unstable",
+      "source_repo": "apache-arrow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GG0E-gh-55758-python-buggy-top_k_unstable-bottom_k_unstable.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-GHL3",
+      "directive_title": "clean): remove dangling symlinks in safe_remove and Trash cleanup",
+      "source_repo": "tw93-mole-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GHL3-clean-remove-dangling-symlinks-in-safe_remove-and-trash-cleanup.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
     }
   ]
 }

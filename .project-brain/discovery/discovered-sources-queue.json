@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T08:07:48.203Z",
+  "updated_at": "2026-12-10T08:21:57.237Z",
   "stats": {
-    "total_discovered": 16679,
-    "approved_pending_harvest": 15856,
+    "total_discovered": 16682,
+    "approved_pending_harvest": 15859,
     "harvested_count": 0,
     "rejected_count": 823,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15814,
+      "COMMUNITY_AND_EXPERT": 15817,
       "OFFICIAL_DOCUMENTATION": 508,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
@@ -361207,6 +361207,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
         "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-61026396C2DA": {
+      "id": "SRC-61026396C2DA",
+      "url": "https://github.com/apache/spark/pull/60763",
+      "title": "https://github.com/apache/spark/pull/60763",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T08:21:55.234Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
+        "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-E1F4B7EFA853": {
+      "id": "SRC-E1F4B7EFA853",
+      "url": "https://github.com/user-attachments/assets/7cc1f9fb-30ff-48f6-b225-ec1bd2ed57c1",
+      "title": "https://github.com/user-attachments/assets/7cc1f9fb-30ff-48f6-b225-ec1bd2ed57c1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T08:21:57.117Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
+        "fileName": "tw93-mole-learnings.md"
+      }
+    },
+    "SRC-D51C99E5AB2D": {
+      "id": "SRC-D51C99E5AB2D",
+      "url": "https://github.com/user-attachments/assets/07d4bd34-3414-4bf0-ab02-a9bbe77c9d1a",
+      "title": "https://github.com/user-attachments/assets/07d4bd34-3414-4bf0-ab02-a9bbe77c9d1a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T08:21:57.237Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
+        "fileName": "tw93-mole-learnings.md"
       }
     }
   }

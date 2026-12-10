@@ -795,8 +795,8 @@
     "sourceUrl": "https://huggingface.co/amazon/chronos-2",
     "sourceVersion": "hf-amazon-chronos-2",
     "license": "Open-Source",
-    "contentHash": "58173c50f14390dd59023946cb8c3c0e8fdd1116a9fb3639ee26b4e85b892472",
-    "lastHarvestedAt": "2026-12-05T16:48:57.009Z",
+    "contentHash": "8149de9546442ddf4aa95100620b73aa57b262806562d0864f2f04c17ece4225",
+    "lastHarvestedAt": "2026-12-10T08:21:24.297Z",
     "learningId": "learn-huggingface-amazon-chronos-2"
   },
   "hf-compvis-stable-diffusion-v1-4": {
@@ -7373,10 +7373,10 @@
     "repository": "tw93/Mole",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Mole",
-    "sourceVersion": "77328c75",
+    "sourceVersion": "729d13c1",
     "license": "GPL-3.0",
-    "contentHash": "e572bc8bb4f6d1694be2bc73418eda2eedcca8278e48027abcf54861476b04cf",
-    "lastHarvestedAt": "2026-12-07T11:18:45.344Z",
+    "contentHash": "413b988d22a5c596f50ee23a74ecdfa1af12ec36185923a75f012e8fca08d090",
+    "lastHarvestedAt": "2026-12-10T08:21:50.815Z",
     "learningId": "learn-github-tw93-mole"
   },
   "siderolabs-talos": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "5cc4952f",
+    "sourceVersion": "bd5925c3",
     "license": "Apache-2.0",
-    "contentHash": "e4851672ab161b7b0a16c2ba25d9eb10d8d9a519a7656d4fbf62467a383bdfb3",
-    "lastHarvestedAt": "2026-12-09T01:29:25.989Z",
+    "contentHash": "a70b3deec175644bcfa3365102b68570e7354c1207b513a83dfe452f28393e7f",
+    "lastHarvestedAt": "2026-12-10T08:21:26.068Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {

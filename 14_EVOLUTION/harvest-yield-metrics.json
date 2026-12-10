@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T08:07:41.331Z",
-  "total_cycles_completed": 16807,
-  "total_learnings_persisted": 16807,
-  "total_rules_promoted": 14416,
+  "last_updated": "2026-12-10T08:21:50.820Z",
+  "total_cycles_completed": 16810,
+  "total_learnings_persisted": 16810,
+  "total_rules_promoted": 14418,
   "history": [
-    {
-      "timestamp": "2026-12-09T18:35:59.388Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T18:46:27.592Z",
-      "repository": "inclusionAI/Ming-Image-0.2-Design",
-      "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T18:46:31.009Z",
-      "repository": "mtkennerly/ludusavi",
-      "learningId": "learn-github-mtkennerly-ludusavi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T18:57:28.197Z",
       "repository": "kucherenko/jscpd",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-10T08:07:41.331Z",
       "repository": "datalevin/datalevin",
       "learningId": "learn-github-datalevin-datalevin",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T08:21:24.302Z",
+      "repository": "amazon/chronos-2",
+      "learningId": "learn-huggingface-amazon-chronos-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T08:21:26.074Z",
+      "repository": "apache/arrow",
+      "learningId": "learn-github-apache-arrow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T08:21:50.820Z",
+      "repository": "tw93/Mole",
+      "learningId": "learn-github-tw93-mole",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

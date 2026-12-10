@@ -17828,3 +17828,6 @@ Every entry in this ledger must capture:
 | `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `1958c2b5` | Multi-dimensional audit evidence | 2026-12-10T08:06:32.292Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `30f81962` | Multi-dimensional audit evidence | 2026-12-10T08:06:46.972Z |
 | `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `6ea35950` | Multi-dimensional audit evidence | 2026-12-10T08:07:41.324Z |
+| `learn-huggingface-amazon-chronos-2` | `https://huggingface.co/amazon/chronos-2` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-10T08:21:24.297Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `bd5925c3` | Multi-dimensional audit evidence | 2026-12-10T08:21:26.068Z |
+| `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `729d13c1` | Multi-dimensional audit evidence | 2026-12-10T08:21:50.815Z |

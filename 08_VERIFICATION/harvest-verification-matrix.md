@@ -17795,3 +17795,6 @@
 | `CYCLE-20261210-WNKU` | `2026-12-10T08:06:32.286Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13312` | Yes (`d6776e16...`) |
 | `CYCLE-20261210-WYWM` | `2026-12-10T08:06:46.966Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13313` | Yes (`fe9b96b1...`) |
 | `CYCLE-20261210-Y4UE` | `2026-12-10T08:07:41.318Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13314` | Yes (`bcc7f07f...`) |
+| `CYCLE-20261210-FRUS` | `2026-12-10T08:21:24.292Z` | `amazon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-chronos-2-learnings.md` | Yes (`8149de95...`) |
+| `CYCLE-20261210-FT7Z` | `2026-12-10T08:21:26.063Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13315` | Yes (`a70b3dee...`) |
+| `CYCLE-20261210-GCBD` | `2026-12-10T08:21:50.809Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13316` | Yes (`413b988d...`) |

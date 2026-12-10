@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T11:18:52.141Z",
+  "timestamp": "2026-12-10T08:21:57.475Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tw93-mole-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tw93-mole-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T11:18:52.141Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T08:21:57.475Z`  
 > **Learning ID**: `LEARN-EVO-tw93-mole-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tw93-mole-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
-> **Source Version**: `77328c75`  
+> **Source Version**: `729d13c1`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T11:18:43.949Z  
+> **Timestamp**: 2026-12-10T08:21:49.306Z  
 > **Learning ID**: `learn-github-tw93-mole`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T11:18:43.943Z  
+> **Harvest Timestamp**: 2026-12-10T08:21:25.073Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.
 - **Primary Language / Ecosystem**: Shell
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 77454 stars
+- **Stars / Engagement**: 77736 stars
 
 ---
 
@@ -108,11 +108,14 @@ import (
 // v13: the Home and old-Downloads overview totals stop at mount points too.
 // v14: Home totals deduplicate hardlinks across immediate children.
 // v15: directory entries containing shared file identities are not reused.
-const cacheSchemaVersion = 15
+// v16: full Home and ~/Library browse totals no longer populate overview caches.
+// v17: folded directories include their file counts in TotalFiles.
+const cacheSchemaVersion = 17
 
 type overviewSizeSnapshot struct {
 	Size          int64     `json:"size"`
 	Partial       bool      `json:"partial,omitempty"`
+	Filtered      bool      `json:"filtered,omitempty"`
 	Updated       time.Time `json:"updated"`
 	SchemaVersion int       `json:"schema_version"`
 }
@@ -235,27 +238,53 @@ func loadStoredOverviewSize(path string) (int64, error) {
 }
 
 func loadStoredOverviewMeasurement(path string) (int64, scanState, error) {
-	if path == "" {
-		return 0, scanComplete, fmt.Errorf("empty path")
+	size, state, _, err := loadStoredOverviewSnapshot(path)
+	return size, state, err
+}
+
+// loadUnfilteredOverviewMeasurement returns a stored overview snapshot only
+// when it was measured without overview exclusions and the directory currently
+// has no overview-ignored subtrees. Full-browse scanners use this guard so a
+// filtered overview snapshot (e.g. ~/Library without CloudStorage) is never
+// reused for full-directory accounting, even if the excluded folder was later
+// renamed or moved.
+func loadUnfilteredOverviewMeasurement(path string) (int64, scanState, error) {
+	if overviewMeasurementExcludesSubtrees(path) {
+		return 0, scanComplete, os.ErrNotExist
 	}
+	size, state, filtered, err := loadStoredOverviewSnapshot(path)
+	if err != nil {
+		return 0, scanComplete, err
+	}
+	if filtered {
+		return 0, scanComplete, os.ErrNotExist
+	}
+	return size, state, nil
+}
+
+func loadStoredOverviewSnapshot(path string) (int64, scanState, bool, error) {
+	if path == "" {
+		return 0, scanComplete, false, fmt.Errorf("empty path")
+	}
+	path = filepath.Clean(path)
 	overviewSnapshotMu.Lock()
 	defer overviewSnapshotMu.Unlock()
 	if err := ensureOverviewSnapshotCacheLocked(); err != nil {
-		return 0, scanComplete, err
+		return 0, scanComplete, false, err
 	}
 	if overviewSnapshotCache == nil {
-		return 0, scanComplete, fmt.Errorf("snapshot cache unavailable")
+		return 0, scanComplete, false, fmt.Errorf("snapshot cache unavailable")
 	}
 	if snapshot, ok := overviewSnapshotCache[path]; ok && snapshot.Size > 0 {
 		if stampWithin(time.Now(), snapshot.Updated, overviewCacheTTL) {
 			if snapshot.Partial {
-				return snapshot.Size, scanPartial, nil
+				return snapshot.Size, scanPartial, snapshot.Filtered, nil
 			}
-			return snapshot.Size, scanComplete, nil
+			return snapshot.Size, scanComplete, snapshot.Filtered, nil
 		}
-		return 0, scanComplete, fmt.Errorf("snapshot expired")
+		return 0, scanComplete, false, fmt.Errorf("snapshot expired")
 	}
-	return 0, scanComplete, fmt.Errorf("snapshot not found")
+	return 0, scanComplete, false, fmt.Errorf("snapshot not found")
 }
 
 func storeOverviewSize(path string, size int64) error {
@@ -265,9 +294,17 @@ func storeOverviewSize(path string, size int64) error {
 // storeOverviewMeasurement records a size; partial marks one that is missing
 // only folders the terminal is not allowed to read.
 func storeOverviewMeasurement(path string, size int64, partial bool) error {
+	return storeOverviewSnapshot(path, size, partial, false)
+}
+
+// storeOverviewSnapshot records an overview size together with whether overview
+// exclusion rules (such as skipping ~/Library for Home or CloudStorage/Mobile
+// Documents for ~/Library) applied when measuring it.
+func storeOverviewSnapshot(path string, size int64, partial, filtered bool) error {
 	if path == "" || size <= 0 {
 		return fmt.Errorf("invalid overview size")
 	}
+	path = filepath.Clean(path)
 	overviewSnapshotMu.Lock()
 	defer overviewSnapshotMu.Unlock()
 	if err := ensureOverviewSnapshotCacheLocked(); err != nil {
@@ -281,12 +318,14 @@ func storeOverviewMeasurement(path string, size int64, partial bool) error {
 	// while the recorded value still stands; the timestamp is only refreshed
 	// often enough to keep a live entry from aging out.
 	if existing, ok := overviewSnapshotCache[path]; ok && existing.Size == size && existing.Partial == partial &&
+		existing.Filtered == filtered &&
 		stampWithin(time.Now(), existing.Updated, overviewCacheTTL/overviewRefreshDivisor) {
 		return nil
 	}
 	overviewSnapshotCache[path] = overviewSizeSnapshot{
 		Size:          size,
 		Partial:       partial,
+		Filtered:      filtered,
 		Updated:       time.Now(),
 		SchemaVersion: cacheSchemaVersion,
 	}
@@ -311,68 +350,7 @@ func evictOverviewSnapshotsLocked() {
 		aged = append(aged, agedSnapshot{path: path, updated: snapshot.Updated})
 	}
 	slices.SortFunc(aged, func(a, b agedSnapshot) int { return a.updated.Compare(b.updated) })
-	for _, entry := range aged[:len(aged)-overviewCacheKeepEntries] {
-		delete(overviewSnapshotCache, entry.path)
-	}
-}
-
-func persistOverviewSnapshotLocked() error {
-	storePath, err := getOverviewSizeStorePath()
-	if err != nil {
-		return err
-	}
-	// No indentation: nothing reads this by eye, and the padding was a third of
-	// a file rewritten on every save.
-	data, err := json.Marshal(overviewSnapshotCache)
-	if err != nil {
-		return err
-	}
-	// A uniquely named temp file, so two analyzers running at once cannot land
-	// in each other's half-written store.
-	tmp, err := os.CreateTemp(filepath.Dir(storePath), overviewCacheFile+".*.tmp")
-	if err != nil {
-		return err
-	}
-	tmpPath := tmp.Name()
-	// Chmod through the handle, not the path: CreateTemp opens at 0600 and the
-	// store has always been world-readable.
-	if err := tmp.Chmod(0644); err != nil {
-		tmp.Close() //nolint:errcheck
-		_ = os.Remove(tmpPath)
-		return err
-	}
-	if _, err := tmp.Write(data); err != nil {
-		tmp.Close() //nolint:errcheck
-		_ = os.Remove(tmpPath)
-		return err
-	}
-	if err := tmp.Close(); err != nil {
-		_ = os.Remove(tmpPath)
-		return err
-	}
-	if err := os.Rename(tmpPath, storePath); err != nil {
-		_ = os.Remove(tmpPath)
-		return err
-	}
-	return nil
-}
-
-func loadOverviewCachedMeasurement(path string) (int64, scanState, error) {
-	if path == "" {
-		return 0, scanComplete, fmt.Errorf("empty path")
-	}
-	// Both cache tiers store the whole folder. Old Downloads needs an age-filtered scan.
-	if isOldDownloadsOverviewPath(path) {
-		return 0, scanComplete, os.ErrNotExist
-	}
-	if snapshot, state, err := loadStoredOverviewMeasurement(path); err == nil {
-		return snapshot, state, nil
-	}
-	cacheEntry, err := loadCacheFromDisk(path)
-	if err != nil {
-		return 0, scanComplete, err
-	}
-	_ = storeOve
+	for _, entry := range aged[:len(aged)-overviewCacheKeepEntr
 ```
 
 ### Core Architecture Module: `cmd/analyze/cleanable.go`
@@ -409,15 +387,16 @@ func isCleanableDir(path string) bool {
 
 	baseName := filepath.Base(path)
 
+	// Check exact project/build directory names first (O(1) map lookup) before
+	// opening and reading CACHEDIR.TAG files on disk.
+	if projectDependencyDirs[baseName] {
+		return true
+	}
+
 	// A CACHEDIR.TAG says "leave this out of backups", not "this can be
 	// rebuilt": restic, borg and Kopia users tag a Downloads or VM folder with
 	// it. Only the tag a build tool wrote counts, as in mo purge.
 	if hasBuildToolCacheDirTag(path) {
-		return true
-	}
-
-	// Project dependencies and build outputs are safe.
-	if projectDependencyDirs[baseName] {
 		return true
 	}
 
@@ -1733,8 +1712,11 @@ func measureInsightSizeWithPublication(ctx context.Context, path string, publica
 }
 
 func isOldDownloadsOverviewPath(path string) bool {
+	if path == "" {
+		return false
+	}
 	home := os.Getenv("HOME")
-	return home != "" && path == filepath.Join(home, "Downloads")
+	return home != "" && filepath.Clean(path) == filepath.Join(filepath.Clean(home), "Downloads")
 }
 
 // measureOldDownloads calculates total size of files in a directory
@@ -1780,7 +1762,9 @@ func measureOldDownloads(ctx context.Context, dir string, daysOld int) (int64, e
 				failures.record(err)
 				total += size
 			} else {
-				total += info.Size()
+				// Size files as the scanner does, so a sparse file counts its
+				// allocated blocks, as du does for the directories above.
+				total += getActualFileSize(filepath.Join(dir, entry.Name()), info)
 			}
 		}
 	}
@@ -1799,6 +1783,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -1836,26 +1821,51 @@ type jsonFileEntry struct {
 	Size int64  `json:"size"`
 }
 
+// jsonErrorOutput is the JSONL line for a target that could not be scanned in
+// a multi-path run, so one bad path does not hide the paths after it.
+type jsonErrorOutput struct {
+	Path  string `json:"path"`
+	Error string `json:"error"`
+}
+
+// errJSONTargetsFailed reports that a multi-path run already wrote an error
+// line for each failed target; runJSONMode exits 1 without repeating them.
+var errJSONTargetsFailed = errors.New("one or more paths failed to scan")
+
 func runJSONMode(targets []string, isOverview bool) {
 	if err := writeJSONResults(os.Stdout, targets, isOverview); err != nil {
-		fmt.Fprintln(os.Stderr, err)
+		if !errors.Is(err, errJSONTargetsFailed) {
+			fmt.Fprintln(os.Stderr, err)
+		}
 		os.Exit(1)
 	}
 }
 
 func writeJSONResults(w io.Writer, targets []string, isOverview bool) error {
 	encoder := json.NewEncoder(w)
-	if len(targets) <= 1 {
+	multi := len(targets) > 1
+	if !multi {
 		encoder.SetIndent("", "  ")
 	}
+	failed := false
 	for _, target := range targets {
+		var record any
 		result, err := performScanForJSONE(target, isOverview)
-		if err != nil {
+		switch {
+		case err == nil:
+			record = result
+		case multi:
+			failed = true
+			record = jsonErrorOutput{Path: target, Error: err.Error()}
+		default:
 			return fmt.Errorf("failed to scan directory: %w", err)
 		}
-		if err := encoder.Encode(result); err != nil {
+		if err := encoder.Encode(record); err != nil {
 			return fmt.Errorf("failed to encode JSON: %w", err)
 		}
+	}
+	if failed {
+		return errJSONTargetsFailed
 	}
 	return nil
 }
@@ -1951,7 +1961,12 @@ func performOverviewScanForJSONWithEntries(path string, insightEntries, overview
 // its children. Home's measurement explicitly excludes Library.
 func overviewTotalSize(entries []dirEntry) int64 {
 	home := os.Getenv("HOME")
-	library := filepath.Join(home, "Library")
+	cleanHome := ""
+	library := ""
+	if home != "" {
+		cleanHome = filepath.Clean(home)
+		library = filepath.Join(cleanHome, "Library")
+	}
 	var total int64
 	for _, entry := range entries {
 		covered := false
@@ -1959,7 +1974,7 @@ func overviewTotalSize(entries []dirEntry) int64 {
 			if parent.Size <= 0 || parent.Path == entry.Path || !pathIsWithin(entry.Path, parent.Path) {
 				continue
 			}
-			if home != "" && parent.Path == home && pathIsWithin(entry.Path, library) {
+			if cleanHome != "" && filepath.Clean(parent.Path) == cleanHome && pathIsWithin(entry.Path, library) {
 				continue
 			}
 			covered = true
@@ -2065,11 +2080,11 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2232** (2026-12-04): **[BUG] Adapt to standard 80 wide terminal + Polish presentation**
-  *Symptoms*: ## Before submitting  - [X] I updated and reproduced the problem, or this report explains why I cannot update.  ## Describe the bug  Output currently requires an 82 minimum wide terminal, causing size units to be cropped in a standard 80 wide terminal.  ``` # 234567890123456789012345678901234567890123456789012345678901234567890123456789  ▶ ○  1. ████████████████████████   --    |  📁 Containers                  3.5G    ○  2. ████████▉                  --    |  📁 Application Support         1.3G    ○  3. ████████▊                  --    |  📁 Caches                      1.3G ```  ## Steps to reproduce  ``` printf "\033[8;50;80t" mo analyze ```  ## Expected behavior  1. Always use 80 wide as a template for all output. 2. Going over 80 should reveal longer filenames (and non-essential help) 3. Going under 80 is less of a priority IMO, but do ask if so.  ## Additional context  As part of perfecting the presentation, add the following touches:  1. Set ANSI faint on    1. Separator char `|`    1. All lines containing less than **1%** or **10MB** (insignificant space gain) 1. Round all    1. Percentages    1. Sizes less than GB 3. Use ANSI yellow for medium elements (traffic sign logic) -- blue doesn't make sense 4. Use + for folders and space for files (emojis draw too much attention, and ruined by AI overuse as feature list bullets) 
+- **Issue #2359** (2026-12-10): **[Mac App Bug] doesn't see your need to update mole**
+  *Symptoms*: ### Mole Mac app version  1.24.0 (425)  ### macOS version  27.2.1  ### Mac model  Mac17,8 (Apple M5 Pro)  ### Affected area  Analyze  ### What happened?  I used updatest but i prefer mole - which I love.  However both apps listed the same apps that needed updating but Updatest listed mole and mole didn't list it.  When I clicked check for updates - there was one.  Might make sense to check yourself as part of the scan.  ### Steps to reproduce  just use it  ### Expected behavior  notifiy that it needed to be updated along with the other apps to be updated  ### Screenshots or safe logs  no need  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
 
-- **Issue #2220** (2026-12-04): **[PERFORMANCE] Make directory traversal at least as fast as find**
-  *Symptoms*: ## Before submitting  - [X] I updated and reproduced the problem, or this report explains why I cannot update.  ## Describe the bug  Traversing directory trees appears some 3x slower than native counterparts.  Not sure what the bottleneck could be. Constant recalculation of stats and updating of display?  ## Steps to reproduce  ```sh $ mo analyze ~/Library # ~ 3s $ find ~/Library` # ~ 0.8s ```  ## Expected behavior  Traversal should be just as fast.  ## Environment  ```text Mole version: 1.75.0 macOS: 27.0.1 Architecture: arm64 Install: Homebrew ```  ## Additional context  I also have a trick to make directory traversal ridiculously fast (eg.the same `~/Library` in 0.3s) . Available on request. 
+- **Issue #2356** (2026-12-09): **[Mac App Bug]Application Support/Microsoft目录分析不全**
+  *Symptoms*: ### Mole Mac app version  1.24.0 (425)  ### macOS version  27.2.1  ### Mac model  Mac16,7 (Apple M4 Pro)  ### Affected area  Analyze  ### What happened?  <img width="2400" height="1544" alt="image" src="https://github.com/user-attachments/assets/7cc1f9fb-30ff-48f6-b225-ec1bd2ed57c1" />  <img width="1334" height="94" alt="image" src="https://github.com/user-attachments/assets/07d4bd34-3414-4bf0-ab02-a9bbe77c9d1a" />   ~/Library/Application\ Support/Microsoft/ 目录扫描出来的不全，edge已经早卸载了，计划是要清理EdgeUpdater的，分析里没扫出来  ### Steps to reproduce  1. 点击分析进入 ~/Library/Application\ Support/Microsoft/  2. 使用命令行查看ls ~/Library/Application\ Support/Microsoft/   ### Expected behavior  能够扫描出EdgeUpdater  ### Screenshots or safe logs  _No response_  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2086,308 +2101,877 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87753135` (2026-12-06)
-**Commit Message**: fix(optimize): keep notifications from the last 30 days (#2275)
+### Incident Patch 1: `7b0e91a1` (2026-12-08)
+**Commit Message**: fix(clean): remove dangling symlinks in safe_remove and Trash cleanup (#2347)
 
-Subtract strftime('%s','2001-01-01') in opt_notification_cleanup so delivered_date (Cocoa timestamp) compares on the same epoch and preserves notifications from the last 30 days, with SQLite regression coverage in tests/optimize_db.bats.
+Handle dangling symlinks in safe_remove and clean_trash while keeping safe_sudo_remove fail-closed on symlinks, and harden symlink target normalization across up to 40 hops.
 
-**File**: `lib/optimize/tasks.sh` (modified, +3/-1)
+**File**: `lib/clean/user.sh` (modified, +1/-1)
 ```diff
-@@ -1499,8 +1499,10 @@ opt_notification_cleanup() {
-     if [[ "${MOLE_DRY_RUN:-0}" != "1" ]]; then
-         if command -v sqlite3 > /dev/null 2>&1; then
-             local sql_ok=0
-+            # delivered_date is a Cocoa timestamp (seconds since 2001-01-01),
-+            # so a Unix cutoff is about 31 years too late and matches every row.
-             sqlite3 "$nc_db" \
--                "DELETE FROM record WHERE delivered_date < strftime('%s','now','-30 days'); VACUUM;" \
-+                "DELETE FROM record WHERE delivered_date < strftime('%s','now','-30 days') - strftime('%s','2001-01-01'); VACUUM;" \
-                 2> /dev/null || sql_ok=$?
-             if [[ $sql_ok -eq 0 ]]; then
-                 # Let launchd signal its own service instance, never every process with this name.
+@@ -75,7 +75,7 @@ clean_trash() {
+             # Each item is measured; one large folder takes over a second.
+             start_section_spinner "Measuring Trash..."
+             while IFS= read -r -d '' trash_item; do
+-                [[ -e "$trash_item" ]] || continue
++                [[ -e "$trash_item" || -L "$trash_item" ]] || continue
+                 if is_path_whitelisted "$trash_item" 2> /dev/null ||
+                     (declare -f holds_compiled_model_cache > /dev/null 2>&1 &&
+                         holds_compiled_model_cache "$trash_item" 2> /dev/null); then
 ```
 
-**File**: `tests/optimize_db.bats` (modified, +23/-0)
+**File**: `lib/core/file_ops.sh` (modified, +114/-12)
 ```diff
-@@ -112,6 +112,29 @@ EOF
- 	[[ "$output" == *"busy or locked"* ]]
+@@ -1251,6 +1251,108 @@ _mole_record_uninstall_refusal() {
+     _MOLE_UNINSTALL_REFUSAL_REASONS+=("$2")
  }
  
-+@test "opt_notification_cleanup keeps notifications delivered in the last 30 days" {
-+	run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" MOLE_DRY_RUN=0 /bin/bash --noprofile --norc <<'EOF'
++# Resolve a symlink target component-by-component from the symlink's physical
++# parent directory. Expands intermediate symlinks (including dangling ones) up
++# to a hop cap so symlink loops fail closed and chains like `middle/child`
++# (where `middle -> /etc/missing`) still trip protected-path checks. Preserves
++# literal trailing newlines via sentinels on pwd/readlink.
++_MOLE_RESOLVED_SYMLINK_TARGET=""
++_mole_resolve_symlink_target_path() {
++    local link_path="$1"
++    local link_target="$2"
++    _MOLE_RESOLVED_SYMLINK_TARGET=""
++
++    local -a stack=()
++    local depth=0
++    local pending=""
++
++    if [[ "$link_target" == /* ]]; then
++        pending="${link_target#/}"
++    else
++        local link_dir="${link_path%/*}"
++        [[ -n "$link_dir" ]] || link_dir="/"
++        local physical_link_dir=""
++        physical_link_dir=$(CDPATH='' cd -P -- "$link_dir" 2> /dev/null && pwd -P && printf x) || return 1
++        physical_link_dir="${physical_link_dir%$'\n'x}"
++
++        local init_rest="${physical_link_dir#/}"
++        local init_seg=""
++        while [[ -n "$init_rest" ]]; do
++            if [[ "$init_rest" == */* ]]; then
++                init_seg="${init_rest%%/*}"
++                init_rest="${init_rest#*/}"
++            else
++                init_seg="$init_rest"
++                init_rest=""
++            fi
++            [[ -n "$init_seg" ]] || continue
++            stack[depth]="$init_seg"
++            depth=$((depth + 1))
++        done
++        pending="$link_target"
++    fi
++
++    local hops=0
++    local max_hops=40
++    local segment="" cur_path="" next_path="" next_target="" i=0
++    while [[ -n "$pending" ]]; do
++        if [[ "$pending" == */* ]]; then
++            segment="${pending%%/*}"
++            pending="${pending#*/}"
++        else
++            segment="$pending"
++            pending=""
++        fi
++        case "$segment" in
++            "" | ".")
++                continue
++                ;;
++            "..")
++                if [[ $depth -gt 0 ]]; then
++                    depth=$((depth - 1))
++                    unset "stack[$depth]"
++                fi
++                continue
++                ;;
++        esac
++
++        cur_path=""
++        i=0
++        while [[ $i -lt $depth ]]; do
++            cur_path+="/${stack[i]}"
++            i=$((i + 1))
++        done
++        next_path="${cur_path}/${segment}"
++
++        if [[ -L "$next_path" ]]; then
++            hops=$((hops + 1))
++            [[ $hops -le $max_hops ]] || return 1
++            next_target=$(readlink -n -- "$next_path" 2> /dev/null && printf x) || return 1
++            next_target="${next_target%x}"
++            if [[ "$next_target" == /* ]]; then
++                stack=()
++                depth=0
++                pending="${next_target#/}${pending:+/$pending}"
++            else
++                pending="${next_target}${pending:+/$pending}"
++            fi
++            continue
++        fi
++
++        stack[depth]="$segment"
++        depth=$((depth + 1))
++    done
++
++    local normalized=""
++    i=0
++    while [[ $i -lt $depth ]]; do
++        normalized+="/${stack[i]}"
++        i=$((i + 1))
++    done
++    [[ -n "$normalized" ]] || normalized="/"
++    _MOLE_RESOLVED_SYMLINK_TARGET="$normalized"
++}
++
+ # Validate path for deletion (absolute, no traversal, not system dir)
+ # A refusal leaves its fixed operations-log reason in _MOLE_VALIDATION_REASON
+ # so the sink that asked can record why the path stayed.
+@@ -1297,23 +1399,23 @@ validate_path_for_deletion() {
+ 
+     # Check symlink target if path is a symbolic link
+     if [[ -L "$path" ]]; then
+-        local link_target
+-        link_target=$(readlink "$path" 2> /dev/null) || {
++        local link_target=""
++        link_target=$(readlink -n -- "$path" 2> /dev/null && printf x) || {
+             log_error "Cannot read symlink: $path"
+             return 1
+         }
++        link_target="${link_target%x}"
+ 
+-        # Resolve relative symlinks to absolute paths for validation
+-        local resolved_target="$link_target"
+-        if [[ "$link_target" != /* ]]; then
+-            local link_dir
+-            link_dir=$(dirname "$path")
+-            resolved_target=$(cd "$link_dir" 2> /dev/null && cd "$(dirname "$link_target")" 2> /dev/null && pwd)/$(basename "$link_target") || resolved_target=""
++        if ! _mole_resolve_symlink_target_path "$policy_path" "$link_target"; then
++            log_error "Cannot resolve symlink target: $path -> $link_target"
++            return 1
+         fi
++        local resolved_target="$_MOLE_RESOLVED_SYMLINK_TARGET"
+ 
+         # Validate resolved target against protected paths
+         if [[ -n "$resolved_target" ]]; then
+-            resolved_target=$(_mole_normalize_deletion_policy_path "$resolved_target")
++            resolved_target=$(_mole_normalize_deletion_policy_path "$resolved_target" && printf x)
++            res
+```
+
+**File**: `tests/clean_user_core.bats` (modified, +110/-0)
+```diff
+@@ -1398,6 +1398,116 @@ EOF
+     [[ "$output" == *"Trash · would empty, 3 items"* ]]
+ }
+ 
++@test "clean_trash previews and removes dangling symlinks without leaving them behind" {
++    local test_home="$HOME/trash-dangling-symlink-home"
++    rm -rf "$test_home" # SAFE: reset this test's temporary HOME fixture
++    mkdir -p "$test_home/.Trash" "$test_home/keep_dir"
++    printf 'keep\n' > "$test_home/keep_dir/keep.txt"
++    ln -s "$test_home/nonexistent/target" "$test_home/.Trash/dangling_link"
++    ln -s "$test_home/keep_dir" "$test_home/.Trash/live_link"
++
++    run env HOME="$test_home" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
 +set -euo pipefail
 +source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/optimize/tasks.sh"
-+db="$HOME/nc-dates.db"
-+rm -f "$db"
-+# delivered_date holds Cocoa time: seconds since 2001-01-01.
-+sqlite3 "$db" "CREATE TABLE record (rec_id INTEGER PRIMARY KEY, delivered_date REAL);
-+INSERT INTO record (rec_id, delivered_date) VALUES
-+  (1, strftime('%s','now','-1 day') - strftime('%s','2001-01-01')),
-+  (2, strftime('%s','now','-31 days') - strftime('%s','2001-01-01'));"
-+resolve_notification_center_db() { printf '%s\n' "$db"; }
-+opt_existing_file_size_kb_strict() { echo 60000; }
-+run_with_timeout() { :; }
-+execute_optimization notification_cleanup
-+printf 'LEFT=%s\n' "$(sqlite3 "$db" "SELECT group_concat(rec_id) FROM record;")"
-+rm -f "$db"
++source "$PROJECT_ROOT/lib/clean/user.sh"
++eval "$(awk '/^register_dry_run_cleanup_target\(\)/,/^}/' "$PROJECT_ROOT/bin/clean.sh")"
++eval "$(awk '/^append_dry_run_cleanup_target\(\)/,/^}/' "$PROJECT_ROOT/bin/clean.sh")"
++eval "$(awk '/^record_dry_run_cleanup_target\(\)/,/^}/' "$PROJECT_ROOT/bin/clean.sh")"
++CLEAN_PREVIEW_LEDGER_FILE="$HOME/.ledger"
++: > "$CLEAN_PREVIEW_LEDGER_FILE"
++DRY_RUN=true
++stop_section_spinner() { :; }
++start_section_spinner() { :; }
++note_activity() { :; }
++is_path_whitelisted() { return 1; }
++clean_trash
 +EOF
-+	[ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+	[[ "${lines[${#lines[@]}-1]}" == "LEFT=1" ]] || { echo "$output"; return 1; }
++
++    [ "$status" -eq 0 ] || {
++        echo "$output"
++        return 1
++    }
++    [[ "$output" == *"Trash · would empty, 2 items"* ]] || {
++        echo "$output"
++        return 1
++    }
++    [[ -L "$test_home/.Trash/dangling_link" ]] || {
++        echo "dry-run removed dangling_link"
++        return 1
++    }
++    [[ -L "$test_home/.Trash/live_link" ]] || {
++        echo "dry-run removed live_link"
++        return 1
++    }
++    tr '\0' '\n' < "$test_home/.ledger" > "$test_home/.ledger.lines"
++    grep -Fxq "$test_home/.Trash/dangling_link" "$test_home/.ledger.lines" || {
++        echo "dry-run ledger missed dangling_link"
++        return 1
++    }
++
++    run env HOME="$test_home" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/clean/user.sh"
++DRY_RUN=false
++start_section_spinner() { :; }
++stop_section_spinner() { :; }
++start_inline_spinner() { :; }
++stop_inline_spinner() { :; }
++note_activity() { :; }
++is_path_whitelisted() { return 1; }
++debug_log() { :; }
++clean_trash
++EOF
++
++    [ "$status" -eq 0 ] || {
++        echo "$output"
++        return 1
++    }
++    [[ "$output" == *"Trash · emptied, 2 items"* ]] || {
++        echo "$output"
++        return 1
++    }
++    [[ ! -L "$test_home/.Trash/dangling_link" && ! -e "$test_home/.Trash/dangling_link" ]] || {
++        echo "dangling_link remained on disk"
++        return 1
++    }
++    [[ ! -L "$test_home/.Trash/live_link" && ! -e "$test_home/.Trash/live_link" ]] || {
++        echo "live_link remained on disk"
++        return 1
++    }
++    [[ -f "$test_home/keep_dir/keep.txt" ]] || {
++        echo "live_link target was damaged"
++        return 1
++    }
++
++    # A second pass must see an empty Trash rather than repeating "emptied, 1 item".
++    run env HOME="$test_home" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/clean/user.sh"
++DRY_RUN=false
++start_section_spinner() { :; }
++stop_section_spinner() { :; }
++start_inline_spinner() { :; }
++stop_inline_spinner() { :; }
++note_activity() { :; }
++is_path_whitelisted() { return 1; }
++debug_log() { :; }
++clean_trash
++EOF
++
++    rm -rf "$test_home" # SAFE: test fixture HOME
++    [ "$status" -eq 0 ] || {
++        echo "$output"
++        return 1
++    }
++    [[ "$output" == "" ]] || {
++        echo "second pass unexpectedly reported: $output"
++        return 1
++    }
 +}
 +
- @test "notification refresh targets only its current-user launchd service" {
- 	run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
- set -euo pipefail
+ @test "clean_trash dry run stops when the final Trash validation times out" {
+     rm -rf "$HOME/.Trash" # SAFE: reset this test's temporary HOME fixture before populating it
+     mkdir -p "$HOME/.Trash"
 ```
 
----
-
-### Incident Patch 2: `c973333f` (2026-12-07)
-**Commit Message**: fix(tests): define run_container_scan_batch before @test blocks for shellcheck SC2030
-
-**File**: `tests/clean_container_scan.bats` (modified, +17/-17)
+**File**: `tests/file_ops_safe_remove_symlink.bats` (modified, +208/-0)
 ```diff
-@@ -145,23 +145,6 @@ fi
- EOF
+@@ -94,3 +94,211 @@ EOF
+     [[ -L "$link" ]] || { echo "whitelisted link was deleted"; return 1; }
+     [[ -d "$target" ]] || { echo "symlink target was damaged"; return 1; }
  }
- 
--@test "container scans reuse complete NUL listings and preserve hidden cache entries (#1973)" {
--    local mode
--    for mode in true false; do
--        run_container_scan_fixture none 0 "$mode"
--        [ "$status" -eq 0 ] || { echo "$output"; return 1; }
--        [[ "$output" == *"FINDS=6"* ]] || return 1
--        [[ "$output" == *"TEMP_FILES=2"* ]] || return 1
--        [[ "$output" == *"ITEMS=6 SIZE=42"* ]] || return 1
--        [[ "$output" == *"ACTION=Library/Containers/com.example.z/Data/Library/Caches/.hidden"* ]] || return 1
--        [[ "$output" == *$'Caches/line\nbreak'* ]] || return 1
--        [[ "$output" != *"ACTION=Library/Containers/.hidden-container"* ]] || return 1
--        [[ "$output" != *"ACTION="*"Caches/link"* ]] || return 1
--        [[ "$output" == *"RC=0 CANCEL=0 SPINNER=off"* ]] || return 1
--        [[ "$output" != *"time limit reached"* ]] || return 1
--    done
--}
--
- # Run one or more "scope:scan_status:dry_run" container scan cases in a single
- # bash process that sources common.sh and user.sh once, running each case in
- # its own subshell and HOME directory.
-@@ -322,6 +305,23 @@ EOF
-     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
- }
- 
-+@test "container scans reuse complete NUL listings and preserve hidden cache entries (#1973)" {
-+    local mode
-+    for mode in true false; do
-+        run_container_scan_fixture none 0 "$mode"
-+        [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+        [[ "$output" == *"FINDS=6"* ]] || return 1
-+        [[ "$output" == *"TEMP_FILES=2"* ]] || return 1
-+        [[ "$output" == *"ITEMS=6 SIZE=42"* ]] || return 1
-+        [[ "$output" == *"ACTION=Library/Containers/com.example.z/Data/Library/Caches/.hidden"* ]] || return 1
-+        [[ "$output" == *$'Caches/line\nbreak'* ]] || return 1
-+        [[ "$output" != *"ACTION=Library/Containers/.hidden-container"* ]] || return 1
-+        [[ "$output" != *"ACTION="*"Caches/link"* ]] || return 1
-+        [[ "$output" == *"RC=0 CANCEL=0 SPINNER=off"* ]] || return 1
-+        [[ "$output" != *"time limit reached"* ]] || return 1
++
++@test "safe_remove unlinks dangling symlinks including missing relative dirs" {
++    local abs_link="$SANDBOX/dangling_abs"
++    local rel_link="$SANDBOX/dangling_rel"
++    ln -s "$SANDBOX/nonexistent/target" "$abs_link"
++    ln -s "missing_dir/System" "$rel_link"
++
++    run /bin/bash --noprofile --norc <<EOF
++$(prelude)
++safe_remove "$abs_link" true
++safe_remove "$rel_link" true
++EOF
++
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [[ ! -L "$abs_link" && ! -e "$abs_link" ]] || { echo "absolute dangling link survived"; return 1; }
++    [[ ! -L "$rel_link" && ! -e "$rel_link" ]] || { echo "relative dangling link survived"; return 1; }
++}
++
++@test "safe_remove returns 0 cleanly for a non-existent path" {
++    local missing="$SANDBOX/does_not_exist"
++
++    run /bin/bash --noprofile --norc <<EOF
++$(prelude)
++safe_remove "$missing" true
++EOF
++
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [[ ! -e "$missing" && ! -L "$missing" ]] || { echo "unexpected path created"; return 1; }
++}
++
++@test "safe_remove unlinks a live symlink without touching its target" {
++    local target="$SANDBOX/live_dir"
++    local link="$SANDBOX/live_link"
++    mkdir -p "$target"
++    printf 'keep me' > "$target/data.txt"
++    ln -s "$target" "$link"
++
++    run /bin/bash --noprofile --norc <<EOF
++$(prelude)
++safe_remove "$link" true
++EOF
++
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [[ ! -L "$link" && ! -e "$link" ]] || { echo "live symlink survived"; return 1; }
++    [[ -d "$target" && -f "$target/data.txt" ]] || { echo "symlink target was damaged"; return 1; }
++}
++
++@test "safe_remove honours dry-run for a dangling symlink" {
++    local link="$SANDBOX/dry_dangling"
++    ln -s "$SANDBOX/missing_target" "$link"
++
++    run /bin/bash --noprofile --norc <<EOF
++$(prelude)
++export MOLE_DRY_RUN=1
++record_dry_run_cleanup_target() { printf 'RECORDED:%s\n' "\$1"; }
++safe_remove "$link" true
++EOF
++
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [[ "$output" == *"RECORDED:$link"* ]] || { echo "dry-run did not record dangling symlink: $output"; return 1; }
++    [[ -L "$link" ]] || { echo "dry-run deleted dangling symlink"; return 1; }
++}
++
++@test "safe_remove refuses a dangling symlink pointing into a protected system path" {
++    local abs_link="$SANDBOX/sys_dangling_abs"
++    local rel_link="$SANDBOX/sys_dangling_rel"
++    local rel_missing_prefix="$SANDBOX/sys_dangling_rel_missing_prefix"
++    ln -s "/System/Library/missing_dir/missing" "$abs_link"
++    ln -s "../../../../../../../../../../../../System/Library/missing_dir/missing" "$rel_link"
++    ln -s "missing_intermediate/../../../../../../../../../../../../System/Library/missing_dir/missing" "$rel_missing_prefix"
++
++    run /bin/bash --noprofile --norc <<EOF
++$(prelude)
++if safe_remove "$abs_link" true; then echo "ABS_ALLOWED"; exit 1; fi
++if safe_remove "$rel_link" true; then echo "REL_ALLOWED"; exit 1; fi
++if safe_remove "$rel_missing_prefix" true; then echo "REL_MISSING_ALLOWED"; exit 1; fi
++EOF
++
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [[ -L "$abs_link" ]] || { echo "absolute protected-target dangling symlink was deleted"; return 1; }
++    [[ -L "$rel_link" ]] || { echo "relative protected-target dangling symlink was deleted"; return 1; }
++    [[ -L "$rel_missing_prefix" ]] || { echo "relative missing-prefix protected-target dangling symlink was deleted"; return 1; }
++}
++
++@test "safe_remove resolves relative dangling symlinks from physical parent when parent is symlinked" {
++    local real_parent="$SANDBOX/real"
++    local deep_holder="$SANDBOX/a/b/c/d"
++    local sym_parent="$deep_holder/parent_link"
++    local special_dir="$SANDBOX/-dir with spaces [1]"
++    local special_sym_parent="$SANDBOX/special_parent_link"
++    mkdir -p "$real_parent" "$deep_holder" "$special_dir"
++    ln -s "$real_parent" "$sym_parent"
++    ln -s "$special_dir" "$special_sym_parent"
++
++    # Compute the exact depth of real_parent from / so the relative target hits
++    # /System/Library/missing_dir/missing from the physical parent, while a
++    # lexical resolution from sym_parent (4 levels deeper) would NOT reach /.
++    local physical_real_parent ups="" rest=""
++    physical_real_parent=$(CDPATH='' cd -P -- "$real_parent" && pwd -P)
++    rest="${physical_real_parent#/}"
++    while [[ -n "$rest" ]]; do
++        ups+="../"
++        if [[ "$rest" == */* ]]; then
++            rest="${rest#*/}"
++        else
++            rest=""
++        fi
 +    done
-+}
 +
- @test "failed container enumerations discard partial candidates and continue (#1973)" {
-     local -a specs=()
-     local mode scope code
++    ln -s -- "${ups}System/Library/missing_dir/missing" "$real_parent/to_system"
++    ln -s -- "-missing * dir/leaf [2]" "$special_dir/safe_special_link"
++
++    run /bin/bash --noprofile --norc <<EOF
++$(prelude)
++if safe_remove "$sym_parent/to_system" true; then
++    echo "SYMLINK_PARENT_TO_SYSTEM_AL
 ```
 
 ---
 
-### Incident Patch 3: `0893023b` (2026-12-06)
-**Commit Message**: fix(completion): leave the shell config unchanged when rewriting it fails (#2276)
+### Incident Patch 2: `db513adf` (2026-12-09)
+**Commit Message**: fix(uninstall): match a Homebrew app by the cask token --list prints (#2358)
 
-Route completion rc rewrites through _completion_strip_mole_lines with an adjacent temp file, >| for noclobber, and fail-closed grep/mv checks so partial writes or permission errors keep the user's shell config intact.
+Fall back to reading installed Caskroom INSTALL_RECEIPT.json app artifacts and confirming get_brew_cask_name when mo uninstall <name> finds no display or directory match, keeping name matches first and refusing shared tokens cleanly.
 
-**File**: `bin/completion.sh` (modified, +38/-30)
+**File**: `bin/uninstall.sh` (modified, +42/-0)
 ```diff
-@@ -70,6 +70,39 @@ _completion_rc_target() {
+@@ -2126,6 +2126,48 @@ match_apps_by_name() {
+             done
+         fi
+ 
++        # `mo uninstall --list` prints the cask token as uninstall_name for
++        # Homebrew apps, so a token that names no app must still find its app.
++        if [[ "$found" == "false" ]]; then
++            local -a cask_indices=() cask_apps=()
++            local cask_app cask_line cask_app_path cask_token cask_rc
++            while IFS= read -r cask_line; do
++                [[ -n "$cask_line" ]] && cask_apps+=("$cask_line")
++            done < <(brew_cask_token_app_names "$search_lower")
++            if [[ ${#cask_apps[@]} -gt 0 ]]; then
++                idx=0
++                for app_data in "${apps_data[@]}"; do
++                    IFS='|' read -r _ cask_app_path _ <<< "$app_data"
++                    for cask_app in "${cask_apps[@]}"; do
++                        [[ "${cask_app_path##*/}" == "$cask_app" ]] || continue
++                        cask_rc=0
++                        cask_token=$(get_brew_cask_name "$cask_app_path" 2> /dev/null) || cask_rc=$?
++                        [[ $cask_rc -ge 128 ]] && return "$cask_rc"
++                        [[ $cask_rc -eq 0 && "$cask_token" == "$search_lower" ]] && cask_indices+=("$idx")
++                        break
++                    done
++                    idx=$((idx + 1))
++                done
++            fi
++            if [[ ${#cask_indices[@]} -gt 1 ]]; then
++                uninstall_warn_ambiguous_name "$search_term" "${cask_indices[@]}"
++                found=true
++            elif [[ ${#cask_indices[@]} -eq 1 ]]; then
++                idx="${cask_indices[0]}"
++                local already=false
++                local mi
++                for mi in "${matched_indices[@]+"${matched_indices[@]}"}"; do
++                    [[ -z "$mi" ]] && continue
++                    [[ "$mi" == "$idx" ]] && already=true && break
++                done
++                if [[ "$already" == "false" ]]; then
++                    selected_apps+=("${apps_data[$idx]}")
++                    matched_indices+=("$idx")
++                fi
++                found=true
++            fi
++        fi
++
+         if [[ "$found" == "false" ]]; then
+             # %s, not echo -e: a typed \c would cut the line short.
+             printf '%b %s\n' "${YELLOW}Warning:${NC}" "No application found matching '$search_term'"
+```
+
+**File**: `lib/uninstall/brew.sh` (modified, +27/-0)
+```diff
+@@ -576,6 +576,33 @@ _detect_cask_via_brew_list() {
      return 1
  }
  
-+# Rewrite the resolved config $1 without Mole's completion lines. grep exits 1
-+# when no line is left, which is still a complete copy; any higher status means
-+# the copy is short (a full disk, for one), so the config is left as it was.
-+_completion_strip_mole_lines() {
-+    local target="$1" original_mode="" temp_file="" grep_rc=0
-+    original_mode="$("$STAT_BSD" -f '%Mp%Lp' "$target" 2> /dev/null || true)"
-+    # Beside the target, so the final mv is a rename within one file system.
-+    temp_file="$(mktemp "${target%/*}/.mole-completion.XXXXXX")" || {
-+        log_error "Could not create a temporary file, so $target was left unchanged"
-+        return 1
-+    }
-+    # >| because mktemp already created the file and noclobber may be set.
-+    grep -Ev "$MOLE_COMPLETION_LINE_PATTERN" "$target" >| "$temp_file" || grep_rc=$?
-+    # A redirect that cannot open the file also returns 1, like a grep that
-+    # kept no line, so 1 only counts when the target has nothing else to keep.
-+    if [[ $grep_rc -eq 1 ]] && grep -Eqv "$MOLE_COMPLETION_LINE_PATTERN" "$target"; then
-+        grep_rc=2
-+    fi
-+    if [[ $grep_rc -gt 1 ]]; then
-+        rm -f "$temp_file" || true # SAFE: exact mktemp-created scratch file
-+        log_error "Could not rewrite $target, so it was left unchanged"
-+        return 1
-+    fi
-+    if ! mv "$temp_file" "$target"; then
-+        rm -f "$temp_file" || true # SAFE: exact mktemp-created scratch file
-+        log_error "Could not replace $target, so it was left unchanged"
-+        return 1
-+    fi
-+    if [[ -n "$original_mode" ]]; then
-+        chmod "$original_mode" "$target" 2> /dev/null || true
-+    fi
++# Print the .app names installed cask $1 recorded in its Homebrew install
++# receipt. A token that is no installed cask prints nothing and costs no
++# brew call.
++brew_cask_token_app_names() {
++    local token="$1" room receipt count i j name
++    [[ "$token" =~ ^[a-z0-9][a-z0-9@._+-]*$ ]] || return 1
++    is_homebrew_available || return 1
++    while IFS= read -r room; do
++        [[ -n "$room" && -d "$room/$token" && ! -L "$room/$token" ]] || continue
++        receipt="$room/$token/.metadata/INSTALL_RECEIPT.json"
++        [[ -f "$receipt" && ! -L "$receipt" ]] || continue
++        count=$(plutil -extract uninstall_artifacts raw -o - "$receipt" 2> /dev/null) || continue
++        [[ "$count" =~ ^[0-9]+$ ]] || continue
++        i=0
++        while [[ $i -lt $count ]]; do
++            j=0
++            while name=$(plutil -extract "uninstall_artifacts.$i.app.$j" raw -o - "$receipt" 2> /dev/null); do
++                [[ -n "$name" ]] && printf '%s\n' "${name##*/}"
++                j=$((j + 1))
++            done
++            i=$((i + 1))
++        done
++        return 0
++    done < <(_mole_brew_caskroom_roots)
++    return 1
 +}
 +
- remove_stale_completion_entries() {
-     local config_file="$1"
-     local success_message="$2"
-@@ -78,13 +111,9 @@ remove_stale_completion_entries() {
-         return 1
-     fi
- 
--    local original_mode="" temp_file target
-+    local target
-     target="$(_completion_rc_target "$config_file")" || return 1
--    original_mode="$("$STAT_BSD" -f '%Mp%Lp' "$target" 2> /dev/null || true)"
--    temp_file="$(mktemp)"
--    grep -Ev "$MOLE_COMPLETION_LINE_PATTERN" "$target" > "$temp_file" || true
--    mv "$temp_file" "$target"
--    [[ -n "$original_mode" ]] && chmod "$original_mode" "$target" 2> /dev/null || true
-+    _completion_strip_mole_lines "$target" || return 1
-     [[ -n "$success_message" ]] && echo -e "${GREEN}${ICON_SUCCESS}${NC} $success_message"
-     return 0
- }
-@@ -226,15 +255,8 @@ if [[ $# -eq 0 ]]; then
-                 echo -e "${GRAY}${ICON_REVIEW} [DRY RUN] Would remove stale completion entries from $config_file${NC}"
-                 echo ""
-             else
--                original_mode=""
-                 target="$(_completion_rc_target "$config_file")" || exit 1
--                original_mode="$("$STAT_BSD" -f '%Mp%Lp' "$target" 2> /dev/null || true)"
--                temp_file="$(mktemp)"
--                grep -Ev "$MOLE_COMPLETION_LINE_PATTERN" "$target" > "$temp_file" || true
--                mv "$temp_file" "$target"
--                if [[ -n "$original_mode" ]]; then
--                    chmod "$original_mode" "$target" 2> /dev/null || true
--                fi
-+                _completion_strip_mole_lines "$target" || exit 1
-                 echo -e "${GREEN}${ICON_SUCCESS}${NC} Removed stale completion entries from $config_file"
-                 echo ""
-             fi
-@@ -251,15 +273,8 @@ if [[ $# -eq 0 ]]; then
-             exit 0
-         fi
- 
--        original_mode=""
-         target="$(_completion_rc_target "$config_file")" || exit 1
--        original_mode="$("$STAT_BSD" -f '%Mp%Lp' "$target" 2> /dev/null || true)"
--        temp_file="$(mktemp)"
--        grep -Ev "$MOLE_COMPLETION_LINE_PATTERN" "$target" > "$temp_file" || true
--        mv "$temp_file" "$target"
--        if [[ -n "$original_mode" ]]; then
--            chmod "$original_mode" "$target" 2> /dev/null || true
--        fi
-+        _completion_strip_mole_lines "$target" || exit 1
-         {
-             echo ""
-             echo "# Mole shell completion"
-@@ -310,15 +325,8 @@ if [[ $# -eq 0 ]]; then
- 
-     # Remove previous Mole completion lines to avoid duplicates
-     if [[ -f "$config_file" ]]; then
--        original_mode=""
-         target="$(_completion_rc_target "$config_file")" || exit 1
--        original_mode="$("$STAT_BSD" -f '%Mp%Lp' "$target" 2> /dev/null || true)"
--        temp_file="$(mktemp)"
--        grep -Ev "$MOLE_COMPLETION_LINE_PATTERN" "$target" > "$temp_file" || true
--        mv "$temp_file" "$target"
--        if [[ -n "$original_mode" ]]; then
--            chmod "$original_mode" "$target" 2> /dev/null || true
--        fi
-+        _completion_strip_mole_lines "$target" || exit 1
-     fi
- 
-     # Add completion line
+ # Get Homebrew cask name for an app
+ # Uses multi-stage detection (fast to slow, deterministic to heuristic):
+ #   1. Resolve symlinks fully, check if path is in Caskroom (fast, deterministic)
 ```
 
-**File**: `tests/completion.bats` (modified, +57/-0)
+**File**: `tests/brew_uninstall.bats` (modified, +32/-0)
 ```diff
-@@ -284,3 +284,60 @@ RC
- 	! grep -qE 'complete .* -n .* -n ' <<< "$output" || return 1
- 	[[ "$output" != *"__fish_see_subcommand_path"* ]]
+@@ -1408,3 +1408,35 @@ done
+ BASH
+     [ "$status" -eq 0 ] || { printf '%s\n' "$output"; return 1; }
  }
 +
-+@test "completion leaves the shell config unchanged when rewriting it fails" {
-+    cat > "$HOME/expected-zshrc" <<'RC'
-+export KEEP_FIRST=yes
-+export KEEP_LAST=yes
-+# Mole shell completion
-+eval "$(mole completion zsh)"
-+RC
-+    cp "$HOME/expected-zshrc" "$HOME/.zshrc"
-+    # A grep that stops after one line and fails, like a copy cut short by a
-+    # full disk. Every other grep call goes to the real one.
-+    mkdir -p "$HOME/failing-bin"
-+    cat > "$HOME/failing-bin/grep" <<'SH'
-+#!/bin/bash
-+if [[ "${1:-}" == "-Ev" ]]; then
-+    /usr/bin/head -n 1 "$3"
-+    exit 2
-+fi
-+exec /usr/bin/grep "$@"
-+SH
-+    chmod +x "$HOME/failing-bin/grep"
-+    run env SHELL=/bin/zsh PATH="$HOME/failing-bin:$PATH" "$PROJECT_ROOT/bin/completion.sh"
-+    [ "$status" -ne 0 ] || { echo "$output"; return 1; }
-+    cmp -s "$HOME/expected-zshrc" "$HOME/.zshrc" || { cat "$HOME/.zshrc"; return 1; }
-+}
++@test "brew_cask_token_app_names reads the app names an installed cask recorded" {
++    local room="$HOME/token-caskroom"
++    mkdir -p "$room/two-apps/.metadata" "$room/no-receipt" "$room/real-target/.metadata"
++    printf '%s' '{"uninstall_artifacts":[{"uninstall":[{"quit":"com.example.one"}]},{"app":["One.app","Two.app"]},{"binary":["/usr/local/bin/one"]}]}' \
++        > "$room/two-apps/.metadata/INSTALL_RECEIPT.json"
++    printf '%s' '{"uninstall_artifacts":[{"app":["Linked.app"]}]}' > "$room/real-target/.metadata/INSTALL_RECEIPT.json"
++    ln -s "$room/real-target" "$room/linked-token"
 +
-+@test "completion leaves the shell config unchanged when the temporary file cannot be written" {
-+    cat > "$HOME/expected-zshrc" <<'RC'
-+export KEEP_FIRST=yes
-+# Mole shell completion
-+eval "$(mole completion zsh)"
-+RC
-+    cp "$HOME/expected-zshrc" "$HOME/.zshrc"
-+    # The redirect then fails with status 1, the same status as a grep that kept no line.
-+    mkdir -p "$HOME/readonly-bin"
-+    cat > "$HOME/readonly-bin/mktemp" <<'SH'
-+#!/bin/bash
-+file=$(/usr/bin/mktemp "$@") || exit
-+[[ "$file" != */.mole-completion.* ]] || chmod 400 "$file"
-+printf '%s\n' "$file"
-+SH
-+    chmod +x "$HOME/readonly-bin/mktemp"
-+    run env SHELL=/bin/zsh PATH="$HOME/readonly-bin:$PATH" "$PROJECT_ROOT/bin/completion.sh"
-+    [ "$status" -ne 0 ] || { echo "$output"; return 1; }
-+    cmp -s "$HOME/expected-zshrc" "$HOME/.zshrc" || { cat "$HOME/.zshrc"; return 1; }
-+}
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" ROOM="$room" /bin/bash --noprofile --norc << 'SCRIPT'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/uninstall/brew.sh"
++is_homebrew_available() { return 0; }
++_mole_brew_caskroom_roots() { printf '%s\n' "$ROOM"; }
++echo "TWO=$(brew_cask_token_app_names two-apps | tr '\n' ',')"
++brew_cask_token_app_names no-receipt > "$HOME/no-receipt.out" || echo "NO_RECEIPT_RC=$?"
++echo "NO_RECEIPT_OUT=$(cat "$HOME/no-receipt.out")"
++brew_cask_token_app_names linked-token > /dev/null || echo "LINKED=refused"
++brew_cask_token_app_names "../two-apps" > /dev/null || echo "TRAVERSAL=refused"
++brew_cask_token_app_names "Two-Apps" > /dev/null || echo "UPPER=refused"
++brew_cask_token_app_names missing-token > /dev/null || echo "MISSING=refused"
++SCRIPT
 +
-+@test "completion keeps the shell config when noclobber is inherited" {
-+    # shellcheck disable=SC2016 # Literal shell configuration, not execution.
-+    printf '%s\n' 'export KEEP_FIRST=yes' 'export KEEP_LAST=yes' '# Mole shell completion' 'eval "$(mole completion zsh)"' > "$HOME/.zshrc"
-+    run env SHELL=/bin/zsh SHELLOPTS=noclobber "$PROJECT_ROOT/bin/completion.sh"
 +    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    grep -Fxq 'export KEEP_FIRST=yes' "$HOME/.zshrc" || { cat "$HOME/.zshrc"; return 1; }
-+    grep -Fxq 'export KEEP_LAST=yes' "$HOME/.zshrc" || { cat "$HOME/.zshrc"; return 1; }
-+    # shellcheck disable=SC2016 # Assert literal shell configuration.
-+    grep -Fxq 'if output="$(mole completion zsh 2>/dev/null)"; then eval "$output"; fi' "$HOME/.zshrc"
++    [[ "$output" == *"TWO=One.app,Two.app,"* ]] || { echo "$output"; return 1; }
++    [[ "$output" == *"NO_RECEIPT_RC=1"* && "$output" == *"NO_RECEIPT_OUT="$'\n'* ]] || { echo "$output"; return 1; }
++    [[ "$output" == *"LINKED=refused"* ]] || { echo "$output"; return 1; }
++    [[ "$output" == *"TRAVERSAL=refused"* ]] || { echo "$output"; return 1; }
++    [[ "$output" == *"UPPER=refused"* ]] || { echo "$output"; return 1; }
++    [[ "$output" == *"MISSING=refused"* ]] || { echo "$output"; return 1; }
 +}
+```
+
+**File**: `tests/test_match_apps_helper.sh` (modified, +4/-0)
+```diff
+@@ -25,6 +25,10 @@ eval "$(
+         -e '/^match_apps_by_name()[[:space:]]*{/,/^}$/p' "${_uninstall_script}"
+ )"
+ 
++# The cask-token fallback lives in lib/uninstall/brew.sh; a test that does not
++# define it sees no installed cask.
++declare -F brew_cask_token_app_names > /dev/null || brew_cask_token_app_names() { return 1; }
++
+ unset _test_helper_dir
+ unset _repo_root
+ unset _uninstall_script
+```
+
+**File**: `tests/uninstall_extended.bats` (modified, +69/-0)
+```diff
+@@ -4557,3 +4557,72 @@ EOF
+         fi
+     done
+ }
++
++@test "match_apps_by_name finds a Homebrew app by the cask token --list prints" {
++    run /bin/bash --noprofile --norc << 'SCRIPT'
++set -euo pipefail
++selected_apps=()
++apps_data=(
++	"1000|/Applications/Visual Studio Code.app|Code|com.microsoft.VSCode|500 MB|1000000|512000"
++	"1001|/Volumes/Spare/Applications/Visual Studio Code.app|Code|com.microsoft.VSCode|500 MB|1000001|512000"
++	"1002|/Applications/Gemini.app|Gemini|com.google.Gemini|300 MB|1000002|307200"
++)
++source "$PROJECT_ROOT/tests/test_match_apps_helper.sh"
++brew_cask_token_app_names() { [[ "$1" == visual-studio-code ]] && echo "Visual Studio Code.app"; return 0; }
++get_brew_cask_name() { [[ "$1" == "/Applications/Visual Studio Code.app" ]] && echo visual-studio-code; }
++match_apps_by_name "visual-studio-code"
++echo "count=${#selected_apps[@]}"
++echo "match=${selected_apps[0]-}"
++SCRIPT
++
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [[ "$output" == *"count=1"* ]] || { echo "$output"; return 1; }
++    [[ "$output" == *"match=1000|/Applications/Visual Studio Code.app|"* ]] || { echo "$output"; return 1; }
++}
++
++@test "match_apps_by_name prefers a name match over a cask token" {
++    run /bin/bash --noprofile --norc << 'SCRIPT'
++set -euo pipefail
++selected_apps=()
++apps_data=(
++	"1000|/Applications/Foo.app|Foo|com.example.Foo|1 MB|1000000|1024"
++	"1001|/Applications/Bar.app|Bar|com.example.Bar|1 MB|1000001|1024"
++)
++source "$PROJECT_ROOT/tests/test_match_apps_helper.sh"
++brew_cask_token_app_names() { echo "CASK_PROBED:$1" >&2; echo "Bar.app"; }
++get_brew_cask_name() { echo foo; }
++match_apps_by_name "foo"
++echo "count=${#selected_apps[@]}"
++echo "match=${selected_apps[0]-}"
++SCRIPT
++
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [[ "$output" == *"count=1"* ]] || { echo "$output"; return 1; }
++    [[ "$output" == *"match=1000|/Applications/Foo.app|"* ]] || { echo "$output"; return 1; }
++    [[ "$output" != *"CASK_PROBED"* ]] || { echo "$output"; return 1; }
++}
++
++@test "match_apps_by_name skips a cask token several apps share and reports an unknown token" {
++    run /bin/bash --noprofile --norc << 'SCRIPT'
++set -euo pipefail
++selected_apps=()
++apps_data=(
++	"1000|/Applications/Tool.app|Tool|com.example.Tool|1 MB|1000000|1024"
++	"1001|$HOME/Applications/Tool.app|Tool|com.example.Tool|1 MB|1000001|1024"
++)
++mole_terminal_safe_text() { printf '%s' "$1"; }
++source "$PROJECT_ROOT/tests/test_match_apps_helper.sh"
++brew_cask_token_app_names() { [[ "$1" == shared-token ]] && echo "Tool.app"; return 0; }
++get_brew_cask_name() { echo shared-token; }
++match_apps_by_name "shared-token"
++echo "count=${#selected_apps[@]}"
++match_apps_by_name "no-such-token"
++echo "count2=${#selected_apps[@]}"
++SCRIPT
++
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [[ "$output" == *"'shared-token' matches 2 applications"* ]] || { echo "$output"; return 1; }
++    [[ "$output" == *"count=0"* ]] || { echo "$output"; return 1; }
++    [[ "$output" == *"No application found matching 'no-such-token'"* ]] || { echo "$output"; return 1; }
++    [[ "$output" == *"count2=0"* ]] || { echo "$output"; return 1; }
++}
+```
+
+---
+
+### Incident Patch 3: `4dfb7935` (2026-12-08)
+**Commit Message**: fix(installer): escape Info-ZIP wildcard characters in archive basename (#2345)
+
+Prevent Info-ZIP zipinfo/unzip wildcard expansion on personal archives containing *, ?, [, ], or \ by resolving the ZIP binary path beforehand, entering the parent directory inside run_with_timeout, and escaping only the basename.
+
+**File**: `bin/installer.sh` (modified, +89/-1)
+```diff
+@@ -64,6 +64,60 @@ elif command -v unzip > /dev/null 2>&1; then
+     ZIP_LIST_CMD=(unzip -Z -1)
+ fi
+ 
++# Info-ZIP zipinfo/unzip enable wildcard/backslash parsing for the whole archive
++# argument whenever *, ?, or [ appears anywhere in it (including parent dirs).
++# Escape only the basename (after cd into the parent directory when special
++# characters appear anywhere in the path) and guard leading hyphens with ./.
++_INSTALLER_ZIP_LIST_ARG_REPLY=""
++_installer_zip_escape_basename() {
++    local base="$1"
++    local arg="$base"
++    if [[ "$base" == *"["* || "$base" == *"*"* || "$base" == *"?"* ]]; then
++        local LC_ALL=C
++        local rest="$base" escaped="" ch=""
++        while [[ -n "$rest" ]]; do
++            ch="${rest:0:1}"
++            rest="${rest:1}"
++            case "$ch" in
++                \\) escaped+="\\\\" ;;
++                \[) escaped+='[[]' ;;
++                \*) escaped+='[*]' ;;
++                \?) escaped+='[?]' ;;
++                *) escaped+="$ch" ;;
++            esac
++        done
++        arg="$escaped"
++    fi
++    if [[ "$arg" == -* ]]; then
++        arg="./$arg"
++    fi
++    _INSTALLER_ZIP_LIST_ARG_REPLY="$arg"
++}
++
++# Resolve an external command to an absolute path before changing directories
++# so a relative PATH entry (such as ".") can never execute a decoy binary
++# inside an untrusted scan directory.
++_INSTALLER_CMD_PATH_REPLY=""
++_installer_resolve_cmd_path() {
++    local cmd="$1" resolved="" cmd_dir=""
++    if [[ "$cmd" != */* ]]; then
++        resolved=$(type -P -- "$cmd" 2> /dev/null) || return 1
++    else
++        resolved="$cmd"
++    fi
++    [[ -n "$resolved" ]] || return 1
++    if [[ "$resolved" != /* ]]; then
++        if [[ "$resolved" == */* ]]; then
++            cmd_dir="${resolved%/*}"
++            cmd_dir=$(CDPATH='' cd -P -- "./$cmd_dir" 2> /dev/null && pwd -P) || return 1
++        else
++            cmd_dir=$(pwd -P) || return 1
++        fi
++        resolved="${cmd_dir%/}/${resolved##*/}"
++    fi
++    _INSTALLER_CMD_PATH_REPLY="$resolved"
++}
++
+ # Inspect the first N entries only after a complete ZIP listing.
+ # Return 0 for an installer, 1 for an ordinary/unreadable/corrupt ZIP;
+ # resource failures and timeout/signal statuses abort discovery.
+@@ -75,7 +129,41 @@ is_installer_zip() {
+     [[ ${#ZIP_LIST_CMD[@]} -gt 0 ]] || return 1
+     duration=$(_mole_timeout_with_deadline "$MOLE_TIMEOUT_SHORT_QUERY_SEC" "$deadline") || return $?
+     listing=$(create_temp_file) || return "$INSTALLER_EXIT_SCAN_FAILED"
+-    run_with_timeout "$duration" "${ZIP_LIST_CMD[@]}" "$zip" > "$listing" 2> /dev/null || rc=$?
++    if [[ "$zip" == *"["* || "$zip" == *"*"* || "$zip" == *"?"* || "$zip" == *\\* || "$zip" == -* ]]; then
++        local base_arg="" dir=""
++        _installer_zip_escape_basename "${zip##*/}"
++        base_arg="$_INSTALLER_ZIP_LIST_ARG_REPLY"
++        if [[ "$zip" == */* ]]; then
++            dir="${zip%/*}"
++            if [[ -z "$dir" ]]; then
++                dir="/"
++            elif [[ "$dir" == "-" ]]; then
++                dir="./-"
++            fi
++            local zip_cmd_bin=""
++            if _installer_resolve_cmd_path "${ZIP_LIST_CMD[0]}"; then
++                zip_cmd_bin="$_INSTALLER_CMD_PATH_REPLY"
++                local -a zip_cmd=("$zip_cmd_bin")
++                if [[ ${#ZIP_LIST_CMD[@]} -gt 1 ]]; then
++                    zip_cmd+=("${ZIP_LIST_CMD[@]:1}")
++                fi
++                # Keep cd inside run_with_timeout so a stalled directory (e.g. a slow mount)
++                # shares the same timeout budget as the archive listing command.
++                # shellcheck disable=SC2016 # Evaluated by the bounded child shell.
++                run_with_timeout "$duration" /bin/bash -c '
++                    CDPATH="" cd -- "$1" > /dev/null 2>&1 || exit 1
++                    shift
++                    exec "$@"
++                ' bash "$dir" "${zip_cmd[@]}" "$base_arg" > "$listing" 2> /dev/null || rc=$?
++            else
++                rc=1
++            fi
++        else
++            run_with_timeout "$duration" "${ZIP_LIST_CMD[@]}" "$base_arg" > "$listing" 2> /dev/null || rc=$?
++        fi
++    else
++        run_with_timeout "$duration" "${ZIP_LIST_CMD[@]}" "$zip" > "$listing" 2> /dev/null || rc=$?
++    fi
+     if [[ $rc -eq 0 ]]; then
+         duration=$(_mole_timeout_with_deadline "$MOLE_TIMEOUT_SHORT_QUERY_SEC" "$deadline") || rc=$?
+         if [[ $rc -eq 0 ]]; then
+```
+
+**File**: `tests/installer_zip.bats` (modified, +247/-0)
+```diff
+@@ -469,3 +469,250 @@ EOF
+     ' bash "$PROJECT_ROOT/bin/installer.sh" "$BATS_TEST_TMPDIR/scan-output"
+     [ "$status" -eq 0 ]
+ }
++
++@test "is_installer_zip: escapes Info-ZIP wildcards in basename only across zipinfo and unzip" {
++    if ! require_zip_support; then
++        return 0
++    fi
++
++    local work="$BATS_TEST_TMPDIR/glob-edge"
++    mkdir -p "$work/app_src/MyApp.app" "$work/plain_src" "$work/dir[1]"
++    touch "$work/app_src/MyApp.app/binary" "$work/plain_src/readme.txt"
++
++    # Non-installer archives whose basenames would glob onto installer siblings without escaping.
++    (cd "$work/app_src" && zip -q -r "$work/notes1.zip" MyApp.app)
++    (cd "$work/plain_src" && zip -q -r "$work/notes[1].zip" readme.txt)
++
++    (cd "$work/app_src" && zip -q -r "$work/nega.zip" MyApp.app)
++    (cd "$work/plain_src" && zip -q -r "$work/neg[!x].zip" readme.txt)
++
++    (cd "$work/app_src" && zip -q -r "$work/axb1c\\d1.zip" MyApp.app)
++    (cd "$work/plain_src" && zip -q -r "$work/a*b?c\\d[1].zip" readme.txt)
++
++    (cd "$work/plain_src" && zip -q -r "$work/broken[name.zip" readme.txt)
++    (cd "$work/app_src" && zip -q -r "$work/MyApp[2].zip" MyApp.app)
++
++    # Literal backslash without wildcard trigger must stay untouched for Info-ZIP.
++    (cd "$work/app_src" && zip -q -r "$work/a\\b.zip" MyApp.app)
++    (cd "$work/app_src" && zip -q -r "$work/plainb.zip" MyApp.app)
++    (cd "$work/plain_src" && zip -q -r "$work/plain\\b.zip" readme.txt)
++
++    # Parent directory containing [...] must NOT enable backslash unescaping in basename.
++    (cd "$work/app_src" && zip -q -r "$work/dir[1]/MyApp.zip" MyApp.app)
++    (cd "$work/app_src" && zip -q -r "$work/dir[1]/MyApp[2].zip" MyApp.app)
++    (cd "$work/app_src" && zip -q -r "$work/dir[1]/notes1.zip" MyApp.app)
++    (cd "$work/plain_src" && zip -q -r "$work/dir[1]/notes[1].zip" readme.txt)
++    (cd "$work/app_src" && zip -q -r "$work/dir[1]/foobar.zip" MyApp.app)
++    (cd "$work/plain_src" && zip -q -r "$work/dir[1]/foo\\bar.zip" readme.txt)
++
++    # Leading-hyphen basenames (both inside wildcard parent dirs and bare relative names).
++    (cd "$work/app_src" && zip -q -r "$work/-dash.zip" MyApp.app)
++    (cd "$work/app_src" && zip -q -r "$work/dir[1]/-dashbar.zip" MyApp.app)
++    (cd "$work/plain_src" && zip -q -r "$work/dir[1]/-dash\\bar.zip" readme.txt)
++    (cd "$work/app_src" && zip -q -r "$work/dir[1]/-dash1.zip" MyApp.app)
++    (cd "$work/plain_src" && zip -q -r "$work/dir[1]/-dash[1].zip" readme.txt)
++
++    local -a backends=()
++    if command -v zipinfo > /dev/null 2>&1; then
++        backends+=("zipinfo")
++    fi
++    if command -v unzip > /dev/null 2>&1; then
++        backends+=("unzip")
++    fi
++
++    local backend
++    for backend in "${backends[@]}"; do
++        # shellcheck disable=SC2016 # The child shell expands its positional arguments.
++        run /bin/bash -euo pipefail -c '
++            export MOLE_TEST_MODE=1
++            source "$1"
++            work="$2"
++            backend="$3"
++            if [[ "$backend" == "zipinfo" ]]; then
++                ZIP_LIST_CMD=(zipinfo -1)
++            else
++                ZIP_LIST_CMD=(unzip -Z -1)
++            fi
++
++            expect_zip() {
++                local path="$1" want="$2" got="NOT_INSTALLER"
++                if is_installer_zip "$path"; then
++                    got="INSTALLER"
++                fi
++                if [[ "$got" != "$want" ]]; then
++                    printf "%s %s: want=%s got=%s\n" "$backend" "$path" "$want" "$got" >&2
++                    return 1
++                fi
++            }
++
++            expect_zip "$work/notes[1].zip" NOT_INSTALLER
++            expect_zip "$work/notes1.zip" INSTALLER
++            expect_zip "$work/neg[!x].zip" NOT_INSTALLER
++            expect_zip "$work/a*b?c\d[1].zip" NOT_INSTALLER
++            expect_zip "$work/broken[name.zip" NOT_INSTALLER
++            expect_zip "$work/MyApp[2].zip" INSTALLER
++            expect_zip "$work/a\b.zip" INSTALLER
++            expect_zip "$work/plain\b.zip" NOT_INSTALLER
++            expect_zip "$work/dir[1]/MyApp.zip" INSTALLER
++            expect_zip "$work/dir[1]/MyApp[2].zip" INSTALLER
++            expect_zip "$work/dir[1]/notes[1].zip" NOT_INSTALLER
++            expect_zip "$work/dir[1]/notes1.zip" INSTALLER
++            expect_zip "$work/dir[1]/foo\bar.zip" NOT_INSTALLER
++            expect_zip "$work/dir[1]/foobar.zip" INSTALLER
++            expect_zip "$work/dir[1]/-dash\bar.zip" NOT_INSTALLER
++            expect_zip "$work/dir[1]/-dash[1].zip" NOT_INSTALLER
++            (cd -- "$work" && expect_zip "-dash.zip" INSTALLER)
++        ' bash "$PROJECT_ROOT/bin/installer.sh" "$work" "$backend"
++        [ "$status" -eq 0 ] || { echo "$backend: $output"; return 1; }
++    done
++}
++
++@test "scan_installers_in_path: does not misclassify wildcard-named personal ZIPs alongside installers" {
++    if ! require_zip_support; then
++        return 0
++    fi
++
++    local work="$BATS_TEST_TMPDIR/scan-glob"
++    mkdir -p "$work/app_
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2292** (2026-12-07): docs(incidents): record I-165..I-183 for my merged fixes (@GGGODLIN)
-- **PR #2290** (2026-12-07): perf(slim): defer ownership walk, Perl fat-magic prefilter, and cache plist lookups (@Yuxin-Qiao)
-- **PR #2289** (2026-12-07): perf(analyze): precompute view caches and reduce allocation in filter/update loops (@Yuxin-Qiao)
-- **PR #2288** (2026-12-07): perf(ui): cache spinner width lookup, skip duplicate frames, and interrupt sleep on stop (@Yuxin-Qiao)
-- **PR #2287** (2026-12-07): perf(core): cache session TMPDIR prune stamp and use builtin EUID (@Yuxin-Qiao)
-- **PR #2286** (closed): fix(clean): protect the tlrc page cache by default (@r266-tech)
+- **PR #2360** (2026-12-09): fix(safety): keep licence caches under var/folders out of the /private allowlist (@evergreen0x1)
+- **PR #2358** (2026-12-09): fix(uninstall): match a Homebrew app by the cask token --list prints (@Yuxin-Qiao)
+- **PR #2357** (2026-12-09): fix(uninstall): stop listing a symlink to an app already in a scan root (@Yuxin-Qiao)
+- **PR #2354** (2026-12-09): perf(clean): skip unreadable sandbox caches before listing them (@Yuxin-Qiao)
+- **PR #2350** (2026-12-09): fix(status): reject a stray argument instead of dropping the flags after it (@Dev-next-gen)
+- **PR #2349** (2026-12-08): fix(status): parse multi-battery Bluetooth levels without malformed prefixes (@taogezhizun)
 
 ---
 
@@ -2407,33 +2991,31 @@ Route completion rc rewrites through _completion_strip_mole_lines with an adjace
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. optimize): keep notifications from the last 30 days
+## X. clean): remove dangling symlinks in safe_remove and Trash cleanup
 
 **RULE**:
-When implementing operations in `lib/optimize/tasks.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/clean/user.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `87753135`: optimize): keep notifications from the last 30 days. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b0e91a1`: clean): remove dangling symlinks in safe_remove and Trash cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/optimize/tasks.sh`.
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/clean/user.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```shell
 // Verified production-grade fix pattern:
-            # delivered_date is a Cocoa timestamp (seconds since 2001-01-01),
-            # so a Unix cutoff is about 31 years too late and matches every row.
-                "DELETE FROM record WHERE delivered_date < strftime('%s','now','-30 days') - strftime('%s','2001-01-01'); VACUUM;" \
+                [[ -e "$trash_item" || -L "$trash_item" ]] || continue
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```shell
 // Induced defect failure mode:
-                "DELETE FROM record WHERE delivered_date < strftime('%s','now','-30 days'); VACUUM;" \
+                [[ -e "$trash_item" ]] || continue
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `87753135` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b0e91a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

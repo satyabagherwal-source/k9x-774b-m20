@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-BMBZ",
-    "timestamp": "2026-12-08T21:46:38.927Z",
-    "repository": "HelixDB/helix-db",
-    "learningId": "learn-github-helixdb-helix-db",
-    "contentHash": "4333fb27139915356c622f0b0a90b7bf1c424ac6544a6a2eddc72920237660ae",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-NLS9",
-    "timestamp": "2026-12-08T21:55:58.089Z",
-    "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
-    "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
-    "contentHash": "f3af15a2b8aa7ca926ebaa92bfe87fea530625f520325364004780ceb90c510b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-NVP8",
-    "timestamp": "2026-12-08T21:56:10.940Z",
-    "repository": "pingcap/tidb",
-    "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "f5a88d02782bddb0ff8dc24e60fa3391bb4dd16dd1fccf7b83f73df8dc86b5da",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-NZD3",
     "timestamp": "2026-12-08T21:56:15.687Z",
     "repository": "trailbaseio/trailbase",
@@ -7490,6 +7445,51 @@
     "repository": "datalevin/datalevin",
     "learningId": "learn-github-datalevin-datalevin",
     "contentHash": "bcc7f07f530070c56be6248013d543ef22cedeadd39441cb257f48739c46d448",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-FRUS",
+    "timestamp": "2026-12-10T08:21:24.292Z",
+    "repository": "amazon/chronos-2",
+    "learningId": "learn-huggingface-amazon-chronos-2",
+    "contentHash": "8149de9546442ddf4aa95100620b73aa57b262806562d0864f2f04c17ece4225",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-FT7Z",
+    "timestamp": "2026-12-10T08:21:26.063Z",
+    "repository": "apache/arrow",
+    "learningId": "learn-github-apache-arrow",
+    "contentHash": "a70b3deec175644bcfa3365102b68570e7354c1207b513a83dfe452f28393e7f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-GCBD",
+    "timestamp": "2026-12-10T08:21:50.809Z",
+    "repository": "tw93/Mole",
+    "learningId": "learn-github-tw93-mole",
+    "contentHash": "413b988d22a5c596f50ee23a74ecdfa1af12ec36185923a75f012e8fca08d090",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

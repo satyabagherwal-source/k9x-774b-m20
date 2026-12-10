@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T01:29:42.365Z",
+  "timestamp": "2026-12-10T08:21:55.438Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-arrow-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-arrow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T01:29:42.365Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T08:21:55.438Z`  
 > **Learning ID**: `LEARN-EVO-apache-arrow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache-arrow-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
-> **Source Version**: `5cc4952f`  
+> **Source Version**: `bd5925c3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T01:29:24.442Z  
+> **Timestamp**: 2026-12-10T08:21:24.491Z  
 > **Learning ID**: `learn-github-apache-arrow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:29:24.437Z  
+> **Harvest Timestamp**: 2026-12-10T08:21:20.245Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17494 stars
+- **Stars / Engagement**: 17499 stars
 
 ---
 
@@ -1420,13 +1420,11 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #55986** (2026-12-07): **MINOR: [Dev] Add taepper to collaborators**
-  *Symptoms*: ### Rationale for this change  Alexander Taepper (GH user `taepper`) has made several useful contributions, as PRs as well as reviews.  ### What changes are included in this PR?  Add `taepper` to the list of [collaborators (with "triage" role)](https://github.com/apache/infrastructure-asfyaml#triage) as well as the list of people exempted from the 3-open-PR limit.  ### Are these changes tested?  N/A.  ### Are there any user-facing changes?  No.  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [x] Human - [ ] AI  **Reviewed before submission by:**  - [x] Human - [ ] AI - [ ] Not reviewed  * GitHub Issue: N/A (MINOR) 
-  **Post-Mortem & Fix Analysis**:
-  > @kou @taepper 
+- **Issue #56013** (2026-12-10): **GH-56012: [CI][Python] Remove skipping test_arrow_cogrouped_map, test_arrow_grouped_map and test_arrow_map on Spark integration**
+  *Symptoms*: ### Rationale for this change  Spark was using a deprecated PyArrow API that was making the test fail. This is why it was skipped. Spark has now merged the fix usage of PyArrow API: - https://issues.apache.org/jira/browse/SPARK-62139  ### What changes are included in this PR?  Remove the skip and also remove old skips that are passing now that we install pandas on the Docker image.  ### Are these changes tested?  Yes via archery  ### Are there any user-facing changes?  No  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [x] Human - [ ] AI  **Reviewed before submission by:**  - [x] Human - [ ] AI - [ ] Not reviewed  * GitHub Issue: Closes #56012  Closes: https://github.com/apache/arrow/issues/44986  ^ Both issues are closed with this PR 
 
-- **Issue #55985** (2026-12-07): **[Python] `pyarrow.array` silently truncates floating-point values to integers despite `safe=True`**
-  *Symptoms*: ### Describe the bug, including details regarding any error messages, version, and platform.  ```python import pyarrow as pa  pa.array([1.5], type=pa.int8(), safe=True)  # silently truncates pa.array([1.5]).cast(pa.int8())  # raises ArrowInvalid ```  According to the [documentation](https://arrow.apache.org/docs/python/generated/pyarrow.array.html), `safe=True` should  > Check for overflows or other unsafe conversions.  Since floating-point truncation is considered an unsafe conversion by `cast`, I would expect the constructor to raise an exception as well, rather than silently truncating the data.  ### Component(s)  Python
+- **Issue #56012** (2026-12-10): **[CI][Python] Remove skip for pyspark.sql.tests.arrow.test_arrow_map on spark integration job**
+  *Symptoms*: ### Describe the enhancement requested  Spark merged the fix: - https://github.com/apache/spark/pull/60763  For deprecated usage of PyArrow. We should be able to remove the skip on our integration tests.  ### Component(s)  Continuous Integration, Python
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1443,19 +1441,17 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `77a3a4aa` (2026-12-08)
-**Commit Message**: GH-55900: [C++][Parquet] Use validity bitmap runs when encoding and decoding nullable values (#55901)
+### Incident Patch 1: `005001e2` (2026-12-09)
+**Commit Message**: GH-55758: [Python] Buggy top_k_unstable/bottom_k_unstable (#55759)
 
 ### Rationale for this change
 
-Reduce per-value validity checks and temporary copies in Parquet
-encoding and decoding.
+top_k_unstable/bottom_k_unstable functions behavior is buggy.
 
 ### What changes are included in this PR?
 
-- Process valid values in runs in the column writer and encoders.
-- Share batched index decoding for dictionary-encoded byte arrays and
-append nulls in runs.
+New `_select_k_sort_keys` helper is defined to update the current
+handling of options in top_k_unstable/bottom_k_unstable functions.
 
 ### Are these changes tested?
 
@@ -1467,453 +1463,211 @@ No.
 
 ### Was AI used for this PR?
 
-In accordance to the [AI generation
-guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code),
-please disclose below whether and how AI was used in this PR.
+Yes, I used Claude to write up changes I wanted and to add a test. I
+have revised the suggestion and run the checks.
 
 **PR code and description written by:**
 
-- [x] Human
-- [x] AI
+- [ ] Human
+- [X] AI
 
 **Reviewed before submission by:**
 
-- [x] Human
+- [X] Human
 - [ ] AI
 - [ ] Not reviewed
 
-* GitHub Issue: Closes #55900
+* GitHub Issue: Closes #55758
 
-**File**: `cpp/src/arrow/array/builder_binary.h` (modified, +2/-2)
-```diff
-@@ -109,8 +109,8 @@ class BaseBinaryBuilder
-   Status AppendNulls(int64_t length) final {
-     const int64_t num_bytes = value_data_builder_.length();
-     ARROW_RETURN_NOT_OK(Reserve(length));
--    for (int64_t i = 0; i < length; ++i) {
--      offsets_builder_.UnsafeAppend(static_cast<offset_type>(num_bytes));
-+    if (length > 0) {
-+      offsets_builder_.UnsafeAppend(length, static_cast<offset_type>(num_bytes));
-     }
-     UnsafeAppendToBitmap(length, false);
-     return Status::OK();
-```
+---------
 
-**File**: `cpp/src/arrow/buffer_builder.h` (modified, +7/-1)
-```diff
-@@ -419,7 +419,13 @@ class TypedBufferBuilder<bool> {
- 
-   /// \brief Append bits from a packed bitmap
-   void UnsafeAppend(const uint8_t* bitmap, int64_t offset, int64_t num_elements) {
--    if (num_elements == 0) return;
-+    if (num_elements < 8) {
-+      // For less than a byte, copy and count the bits in one pass.
-+      for (int64_t i = 0; i < num_elements; ++i) {
-+        UnsafeAppend(bit_util::GetBit(bitmap, offset + i));
-+      }
-+      return;
-+    }
-     internal::CopyBitmap(bitmap, offset, num_elements, mutable_data(), bit_length_);
-     false_count_ += num_elements - internal::CountSetBits(bitmap, offset, num_elements);
-     bit_length_ += num_elements;
-```
+Co-authored-by: tadeja <[REDACTED_EMAIL]>
+Co-authored-by: Rok Mihevc <[REDACTED_EMAIL]>
 
-**File**: `cpp/src/parquet/column_writer.cc` (modified, +55/-52)
+**File**: `python/pyarrow/compute.py` (modified, +45/-23)
 ```diff
-@@ -33,6 +33,7 @@
- #include "arrow/status.h"
- #include "arrow/type.h"
- #include "arrow/type_traits.h"
-+#include "arrow/util/bit_run_reader.h"
- #include "arrow/util/bit_stream_utils_internal.h"
- #include "arrow/util/bit_util.h"
- #include "arrow/util/bitmap_ops.h"
-@@ -2110,6 +2111,27 @@ Status TypedColumnWriterImpl<ParquetType>::WriteArrowDictionary(
- // ----------------------------------------------------------------------
- // Direct Arrow write path
+@@ -567,6 +567,35 @@ def fill_null(values, fill_value):
+     return call_function("coalesce", [values, fill_value])
  
-+namespace {
-+
-+// Keep one output slot per Arrow value; WriteBatchSpacedInternal uses the same indices.
-+template <typename T, typename Convert>
-+Status SerializeSpacedValues(const Array& array, T* out, Convert&& convert) {
-+  return ::arrow::internal::VisitBitRuns(
-+      array.null_count() == 0 ? nullptr : array.null_bitmap_data(), array.offset(),
-+      array.length(), [&](int64_t start, int64_t length, bool valid) {
-+        if (valid) {
-+          for (int64_t i = start; i < start + length; ++i) {
-+            out[i] = convert(i);
-+          }
-+        } else {
-+          std::fill_n(out + start, length, T{});
-+        }
-+        return Status::OK();
-+      });
-+}
-+
-+}  // namespace
-+
- template <typename ParquetType, typename ArrowType, typename Enable = void>
- struct SerializeFunctor {
-   using ArrowCType = typename ArrowType::c_type;
-@@ -2223,17 +2245,8 @@ struct SerializeFunctor<
  
-   Status Serialize(const typename ::arrow::TypeTraits<ArrowType>::ArrayType& array,
-                    ArrowWriteContext* ctx, value_type* out) {
--    if (array.null_count() == 0) {
--      for (int64_t i = 0; i < array.length(); i++) {
--        out[i] = TransferValue(array.Value(i));
--      }
--    } else {
--      for (int64_t i = 0; i < array.length(); i++) {
--        out[i] = array.IsValid(i) ? TransferValue(array.Value(i)) : 0;
--      }
--    }
++def _select_k_sort_keys(values, sort_keys, null_placements, order):
++    is_array_like = not isinstance(values, (pa.Table, pa.RecordBatch))
++    if is_array_like and sort_keys is not None:
++        raise ValueError(
++            "sort_keys is only supported for table-like input")
++
++    if (isinstance(sort_keys, (str, bytes)) or
++            isinstance(null_placements, (str, bytes))):
++        raise TypeError(
++            "sort_keys and null_placements must be list-like, "
++            "not str or bytes")
++
++    if is_array_like:
++        sort_keys = ["dummy"]
++    else:
++        sort_keys = list(sort_keys) if sort_keys is not None else []
++    if null_placements is None:
++        return [(key, order, "at_end") for key in sort_keys]
++
++    null_placements = list(null_placements)
++    if len(null_placements) != len(sort_keys):
++        if is_array_like:
++            raise ValueError(
++                "null_placements must have one element for array input")
++        raise ValueError(
++            "sort_keys and null_placements must have the same length")
++    return [(key, order, null_placements[i]) for i, key in enumerate(sort_keys)]
++
++
+ def top_k_unstable(
+         values, k, sort_keys=None, null_placements=None, *, memory_pool=None):
+     """
+@@ -583,10 +612,12 @@ def top_k_unstable(
+     k : int
+         The number of `k` elements to keep.
+     sort_keys : List-like
+-        Column key names to order by when input is table-like data.
+-    null_placements : A list of "at_start" or "at_end"
+-        Whether nulls and NaNs are placed at the start or at the end.
+-        Accepted values are "at_end", "at_start".
++        Column names or field references to order by when input is table-like
++        data. Required for table-like input, not supported for array-like input.
++    null_placements : List-like of "at_start" or "at_end", optional
++        Whether nulls and NaNs are placed at the start or at the end,
++        for each key in `sort_keys` or single element for array input.
++        If not passed, "at_end" is used for every key.
+     memory_pool : MemoryPool, optional
+         If not passed, will allocate memory from the default memory pool.
+ 
+@@ -608,13 +639,8 @@ def top_k_unstable(
+       2
+     ]
+     """
+-    if sort_keys is None:
+-        sort_keys = []
+-    if isinstance(values, (pa.Array, pa.ChunkedArray)):
+-        sort_keys.append(("dummy", "descending", "at_end"))
+-    else:
+-        sort_keys = [(sort_key, "descending", null_placement)
+-                     for sort_key, null_placement in zip(sort_keys, null_placements)]
++    sort_keys = _select_k_sort_keys(
++        values, sort_keys, null_placements, "descending")
+     options = SelectKOptions(k, sort_keys)
+     return call_function("select_k_unstable", [values], options, memory_pool)
+ 
+@@ -635,10 +661,12 @@ def bottom_k_unstable(
+     k : int
+         The number of `k` elements to keep.
+     sort_keys : List-like
+-        Column key names to order by when input is table-like data.
+-    null_placements : A list of "at_start" or "at_end"
+-        Whether nulls and NaNs are placed at the start or at the end.
+-        Accepted values are "at_end", "at_start".
++        Column names or field references to order by when input is table-like
++        data. Required for table-like input, not supported for array-like input.
++    null_placements : List-like of "at_start" or "at_end", optional
++        Whether nulls and NaNs are placed at the start or at the end,
++        for each key in `sort_keys` or single element for array input.
++        If not passed, "at_end" is used for every key.
+     memory_pool : MemoryPool, optional
+         If not passed, will allocate memory from the default memory pool.
+ 
+@@ -660,14 +688,8 @@ def bottom_k_unstable(
+       2
+     ]
+     """
+-    if sort_keys is None:
+-        sort_keys = []
+-    if isinstance(values, (pa.Array, pa.ChunkedArray)):
+-        sort_keys.append(("dummy", "ascending", "at_end"))
+-    else:
+-        sort_keys = [(sort_key, "ascending", null_placement)
+-                     for sort_key, null_placement in zip(sort_keys, null_placements)]
 -
--    return Status::OK();
-+    return SerializeSpacedValues(
-+        array, out, [&](int64_t i) { return TransferValue(array.Value(i)); });
-   }
++    sort_keys = _select_k_sort_keys(
++        values, sort_keys, null_placements, "ascending")
+     options = SelectKOptions(k, sort_keys)
+     return call_function("select_k_unstable", [values], options, memory_pool)
  
-  private:
-@@ -2363,29 +2376,36 @@ struct SerializeFunctor<Int64Type, ::arrow::TimestampType> {
-     auto target_type = ::arrow::timestamp(target_unit);
-     bool truncation_allowed = ctx->properties->truncated_timestamps_allowed();
- 
-+    const auto* valid_bits = array.null_count() == 0 ? nullptr : array.null_bitmap_data();
-+
-     auto DivideBy = [&](const int64_t factor) {
--      for (int64_t i = 0; i < array.length(); i++) {
--        if (!truncation_allowed && array.IsValid(i) && (values[i] % factor != 0)) {
--          return Status::Invalid("Casting from ", source_type.ToString(), " to ",
--                                 target_type->ToString(),
--                                 " would lose data: ", values[i]);
--        }
--        out[i] = values[i] / factor;
--      }
--      return Status::OK();
-+      return ::arrow::internal::VisitSetBitRuns(
-+          valid_bits, array.offset(), array.length(), [&](int64_t start, int64_t length) {
-+            for (int64_t i = start; i < start + length; ++i) {
-+              if (ARROW_PREDICT_FALSE(!truncation_allowed && values[i] % factor != 0)) {
-+                return Status::Invalid("Casting from ", source_type.ToString(), " to ",
-+                                       target_type->ToString(),
-+                                       " would lose data: ", values[i]);
-+              }
-+              out[i] = values[i] / factor;
-+            }
-+            return Status::OK();
-+          });
-     };
- 
-     auto MultiplyBy = [&](const int64_t factor) {
--      for (int64_t i = 0; i < array.length(); i++) {
--        if (array.IsValid(i) &&
--            ARROW_PREDICT_FALSE(::arrow::internal::MultiplyWithOverflowGeneric(
--                values[i], factor, &out[i]))) {
--          return Status::Invalid("Integer overflow when casting timestamp value ",
--                                 values[i], " from ", source_type.ToString(), " to ",
--                                 target_type->ToString());
--        }
--      }
--      return Status::OK();
-+      return ::arrow::internal::VisitSetBitRuns(
-+          valid_bits, array.offset(), array.length(), [&](int64_t start, int64_t length) {
-+            for (int64_t i = start; i < start + length; ++i) {
-+              if (ARROW_PREDICT_FALSE(::arrow::internal::MultiplyWithOverflowGeneric(
-+                      values[i], factor, &out[i]))) {
-+                return Status::Invalid("Integer overflow when casting timestamp value ",
-+                                       values[i], " from ", source_type.ToString(),
-+                                       " to ", target_type->ToString());
-+              }
-+            }
-+            return Status::OK();
-+          });
-     };
- 
-     const auto& coercion = kTimestampCoercionFactors[static_cast<int>(source_unit)]
-@@ -2596,18 +2616,9 @@ struct SerializeFunctor<
-     AllocateScratch(array, ctx);
-     auto offset = Offset(array);
- 
--    if (array.null_count() == 0) {
--      for (int64_t i = 0; i < array.length(); i++) {
--        out[i] = FixDecimalEndianness
 ```
 
-**File**: `cpp/src/parquet/decoder.cc` (modified, +103/-136)
+**File**: `python/pyarrow/tests/test_compute.py` (modified, +59/-0)
 ```diff
-@@ -43,6 +43,7 @@
- #include "arrow/util/bit_stream_utils_internal.h"
- #include "arrow/util/bit_util.h"
- #include "arrow/util/bitmap_ops.h"
-+#include "arrow/util/bitmap_visit.h"
- #include "arrow/util/byte_stream_split_internal.h"
- #include "arrow/util/checked_cast.h"
- #include "arrow/util/int_util_overflow.h"
-@@ -222,8 +223,6 @@ struct ArrowBinaryHelper<FLBAType, ::arrow::FixedSizeBinaryType> {
-     return Status::OK();
-   }
+@@ -3257,6 +3257,65 @@ def validate_select_k(select_k_indices, tbl, sort_keys, stable_sort=False):
+         pc.select_k_unstable(table, k=k, sort_keys=[("unknown", "ascending", "at_end")])
  
--  void UnsafeAppendNull() { acc_->UnsafeAppendNull(); }
--
-   Status AppendNulls(int64_t length) { return acc_->AppendNulls(length); }
  
-  private:
-@@ -271,6 +270,22 @@ auto DispatchArrowBinaryHelper(typename EncodingTraits<DType>::Accumulator* acc,
-   }
- }
- 
-+// The caller must reserve space for all `length` slots before appending the run.
-+template <typename Builder>
-+ARROW_FORCE_INLINE Status UnsafeAppendNullRun(Builder& builder, int64_t length) {
-+  if (length == 1) {
-+    // Avoid a bulk bitmap write for a single null.
-+    if constexpr (std::is_same_v<Builder, ::arrow::BinaryDictionary32Builder>) {
-+      // Append the null to the dictionary's index builder.
-+      return builder.AppendNull();
-+    } else {
-+      builder.UnsafeAppendNull();
-+      return Status::OK();
-+    }
-+  }
-+  return builder.AppendNulls(length);
-+}
++def test_top_k_bottom_k():
++    arr = pa.array([1, 2, None, 0])
++    table = pa.table({"a": [1, 2, None], "b": [None, 0, 1]})
 +
- void CheckPageLargeEnough(int64_t remaining_bytes, int32_t value_width,
-                           int64_t num_values) {
-   if (remaining_bytes < value_width * num_values) {
-@@ -416,7 +431,7 @@ int PlainDecoder<DType>::DecodeArrow(
-                            reinterpret_cast<const value_type*>(data), run_length));
-                        data += run_length * sizeof(value_type);
-                      } else {
--                       RETURN_NOT_OK(builder->AppendNulls(run_length));
-+                       RETURN_NOT_OK(UnsafeAppendNullRun(*builder, run_length));
-                      }
-                      return Status::OK();
-                    }));
-@@ -844,7 +859,7 @@ class PlainByteArrayDecoder : public PlainDecoder<ByteArrayType> {
-             values_decoded += static_cast<int>(run_length);
-             return Status::OK();
-           } else {
--            return builder->AppendNulls(run_length);
-+            return UnsafeAppendNullRun(*builder, run_length);
-           }
-         }));
- 
-@@ -954,6 +969,10 @@ class DictDecoderImpl : public TypedDecoderImpl<Type>, public DictDecoder<Type>
-   int DecodeIndicesSpaced(int num_values, int null_count, const uint8_t* valid_bits,
-                           int64_t valid_bits_offset,
-                           ::arrow::ArrayBuilder* builder) override {
-+    if (null_count == num_values) {
-+      PARQUET_THROW_NOT_OK(builder->AppendNulls(num_values));
-+      return 0;
-+    }
-     if (num_values > 0) {
-       // TODO(wesm): Refactor to batch reads for improved memory use. It is not
-       // trivial because the null_count is relative to the entire bitmap
-@@ -968,16 +987,19 @@ class DictDecoderImpl : public TypedDecoderImpl<Type>, public DictDecoder<Type>
-       ParquetException::EofException();
-     }
- 
--    // XXX(wesm): Cannot append "valid bits" directly to the builder
--    std::vector<uint8_t> valid_bytes(num_values, 0);
--    size_t i = 0;
--    VisitNullBitmapInline(
--        valid_bits, valid_bits_offset, num_values, null_count,
--        [&]() { valid_bytes[i++] = 1; }, [&]() { ++i; });
--
-     auto binary_builder = checked_cast<::arrow::BinaryDictionary32Builder*>(builder);
--    PARQUET_THROW_NOT_OK(
--        binary_builder->AppendIndices(indices_buffer, num_values, valid_bytes.data()));
-+    if (null_count == 0) {
-+      PARQUET_THROW_NOT_OK(binary_builder->AppendIndices(indices_buffer, num_values));
-+    } else {
-+      // AppendIndices takes a byte validity mask, not a bitmap.
-+      std::vector<uint8_t> valid_bytes(num_values);
-+      auto* out = valid_bytes.data();
-+      auto unpack_bit = [&](bool valid) { *out++ = static_cast<uint8_t>(valid); };
-+      ::arrow::internal::VisitBitsUnrolled(valid_bits, valid_bits_offset, num_values,
-+                                           unpack_bit);
-+      PARQUET_THROW_NOT_OK(
-+          binary_builder->AppendIndices(indices_buffer, num_values, valid_bytes.data()));
-+    }
-     this->num_values_ -= num_values - null_count;
-     return num_values - null_count;
-   }
-@@ -1194,7 +1216,7 @@ inline int DictDecoderImpl<FLBAType>::DecodeArrow(
-                        }
-                        return Status::OK();
-                      } else {
--                       return builder->AppendNulls(run_length);
-+                       return UnsafeAppendNullRun(*builder, run_length);
-                      }
-                    }));
- 
-@@ -1257,7 +1279,7 @@ int DictDecoderImpl<Type>::DecodeArrow(
-                        }
-                        return Status::OK();
-                      } else {
--                       return builder->AppendNulls(run_length);
-+                       return UnsafeAppendNullRun(*builder, run_length);
-                      }
-                    }))
-```
-
-**File**: `cpp/src/parquet/encoder.cc` (modified, +169/-278)
-```diff
-@@ -34,6 +34,7 @@
- #include "arrow/type_traits.h"
- #include "arrow/util/alp/alp_codec_internal.h"
- #include "arrow/util/alp/alp_constants_internal.h"
-+#include "arrow/util/bit_run_reader.h"
- #include "arrow/util/bit_stream_utils_internal.h"
- #include "arrow/util/bit_util.h"
- #include "arrow/util/bitmap_ops.h"
-@@ -63,6 +64,7 @@ using arrow::Status;
- using arrow::internal::AddWithOverflow;
- using arrow::internal::checked_cast;
- using arrow::internal::SafeSignedSubtract;
-+using arrow::internal::VisitSetBitRunsVoid;
- using arrow::util::SafeLoad;
- using arrow::util::SafeLoadAs;
- 
-@@ -124,6 +126,100 @@ class EncoderImpl : virtual public Encoder {
-   int64_t unencoded_byte_array_data_bytes_ = 0;
- };
- 
-+// A valid run in an Arrow fixed-width values buffer is contiguous in bytes.
-+int64_t AppendFixedWidthArray(const ::arrow::Array& array, const uint8_t* values,
-+                              int64_t byte_width, ::arrow::BufferBuilder& sink) {
-+  const int64_t num_valid = array.length() - array.null_count();
-+  if (num_valid == 0 || byte_width == 0) {
-+    return num_valid;
-+  }
-+  if (num_valid == array.length()) {
-+    PARQUET_THROW_NOT_OK(sink.Append(values, num_valid * byte_width));
-+  } else {
-+    PARQUET_THROW_NOT_OK(sink.Reserve(num_valid * byte_width));
-+    VisitSetBitRunsVoid(array.null_bitmap_data(), array.offset(), array.length(),
-+                        [&](int64_t start, int64_t length) {
-+                          sink.UnsafeAppend(values + start * byte_width,
-+                                            length * byte_width);
-+                        });
-+  }
-+  return num_valid;
-+}
++    # null_placements defaults to "at_end" for every key
++    assert pc.top_k_unstable(table, k=2, sort_keys=["a"]).to_pylist() == [1, 0]
++    assert pc.bottom_k_unstable(
++        table, k=2, sort_keys=("a", "b")).to_pylist() == [0, 1]
 +
-+template <typename DType>
-+int64_t AppendNumericArray(const ::arrow::Array& values, ::arrow::BufferBuilder& sink) {
-+  using ArrowType = typename EncodingTraits<DType>::ArrowType;
-+  using ArrayType = typename ::arrow::TypeTraits<ArrowType>::ArrayType;
-+  if (values.type_id() != ArrowType::type_id) {
-+    throw ParquetException("Expected ", ArrowType::type_name(), " array, got ",
-+                           values.type()->ToString());
-+  }
++    # field references are accepted as sort keys
++    assert pc.top_k_unstable(
++        table, k=2, sort_keys=[pc.field("a")]).to_pylist() == [1, 0]
++    assert pc.bottom_k_unstable(
++        table, k=2, sort_keys=[pc.field("a"), pc.field("b")]).to_pylist() == [0, 1]
 +
-+  const auto& array = checked_cast<const ArrayType&>(values);
-+  return AppendFixedWidthArray(array,
-+                               reinterpret_cast<const uint8_t*>(array.raw_values()),
-+                               sizeof(typename ArrayType::value_type), sink);
-+}
++    # null_placements is applied per key
++    tied = pa.table({"a": [1, None, 0, 0], "b": [1, 0, None, 1]})
++    assert pc.top_k_unstable(
++        tied, k=2, sort_keys=["a", "b"],
++        null_placements=["at_end", "at_start"]).to_pylist() == [0, 2]
++    assert pc.bottom_k_unstable(
++        tied, k=2, sort_keys=["a", "b"],
++        null_placements=["at_end", "at_start"]).to_pylist() == [2, 3]
 +
-+template <typename Encoder, typename T>
-+void PutSpacedRuns(Encoder* encoder, const T* src, int num_values,
-+                   const uint8_t* valid_bits, int64_t valid_bits_offset) {
-+  if (valid_bits == nullptr || num_values == 0) {
-+    return encoder->Put(src, num_values);
-+  }
-+  VisitSetBitRunsVoid(valid_bits, valid_bits_offset, num_values,
-+                      [&](int64_t start, int64_t length) {
-+                        encoder->Put(src + start, static_cast<int>(length));
-+                      });
-+}
++    # null_placements "at_start" is not ignored for array input
++    assert pc.top_k_unstable(arr, k=2, null_placements=[
++                             "at_start"]).to_pylist() == [2, 1]
++    assert pc.bottom_k_unstable(arr, k=2, null_placements=[
++                                "at_start"]).to_pylist() == [2, 3]
 +
-+template <typename T>
-+int64_t AppendSpacedValues(::arrow::BufferBuilder& sink, const T* src, int num_values,
-+                           const uint8_t* valid_bits, int64_t valid_bits_offset) {
-+  if (num_values <= 0) {
-+    return 0;
-+  }
-+  if (valid_bits == nullptr) {
-+    PARQUET_THROW_NOT_OK(sink.Append(src, num_values * static_cast<int64_t>(sizeof(T))));
-+    return num_values;
-+  }
-+  const int64_t count =
-+      ::arrow::internal::CountSetBits(valid_bits, valid_bits_offset, num_values);
-+  if (count != 0) {
-+    const int64_t bytes = count * static_cast<int64_t>(sizeof(T));
-+    PARQUET_THROW_NOT_OK(sink.Reserve(bytes));
-+    T* out = reinterpret_cast<T*>(sink.mutable_data() + sink.length());
-+    ::arrow::util::internal::SpacedCompress(src, num_values, valid_bits,
-+                                            valid_bits_offset, out);
-+    sink.UnsafeAdvance(bytes);
-+  }
-+  return count;
-+}
++    # lists are supported
++    assert pc.top_k_unstable([1, 2, None, 0], k=2).to_pylist() == [1, 0]
++    assert pc.bottom_k_unstable([1, 2, None, 0], k=2).to_pylist() == [3, 0]
 +
-+int64_t AppendSpacedFLBA(::arrow::BufferBuilder& sink, const FLBA* src, int num_values,
-+                         const uint8_t* valid_bits, int64_t valid_bits_offset,
-+                         int byte_width) {
-+  if (num_values == 0) {
-+    return 0;
-+  }
-+  const int64_t num_valid =
-+      valid_bits == nullptr
-+          ? num_values
-+          : ::arrow::internal::CountSetBits(valid_bits, valid_bits_offset, num_values);
-+  if (num_valid == 0 || byte_width == 0) {
-+    return num_valid;
-+  }
-+  PARQUET_THROW_NOT_OK(sink.Reserve(num_valid * byte_width));
-+  VisitSetBitRunsVoid(valid_bits, valid_bits_offset, num_values,
-+                      [&](int64_t start, int64_t length) {
-+                        for (int64_t i = start; i < start + length; ++i) {
-+                          DCHECK(src[i].ptr != nullptr) << "Value ptr cannot be NULL";
-+                          sink.UnsafeAppend(src[i].ptr, byte_width);
-+                        }
-+                      });
-+  return num_valid;
-+}
++    for func in [pc.top_k_unstable, pc.bottom_k_unstable]:
++        sort_keys = ["a"]
++        with pytest.raises(ValueError, match="only supported for table-like"):
++            func(arr, k=2, sort_keys=sort_keys)
++        with pytest.raises(ValueError, match="only supported for table-like"):
++            func([1, 2, None, 0], 2, sort_keys=["a"])
++        with pytest.raises(ValueError, match="only supported for table-like"):
++            func(arr, k=2, sort_keys="a")
++        with pytest.raises(ValueError, match="must have one element"):
++            func(arr, k=2, null_placements=["at_start", "at_end"])
++        with pytest.raises(TypeError, match="must be list-like"):
++            func(arr, k=2, null_placements="at_start")
++        assert sort_keys == ["a"]  # list is not mutated
++        with pytest.raises(TypeError, match="must be list-like"):
++            func(table, k=2, sort_keys="a")
++        with pytest.raises(TypeError, match="must be list-like"):
++            func(table, k=2, sort_keys=b"a")
++        with pytest.raises(TypeError, match="must be list-like"):
++            func(table, k=2, sort_keys=["a"], null_placements="at_end")
++        with pytest.raises(ValueError, match="same length"):
++            func(table, k=2, sort_keys=["a", "b"], null_placements=["at_end"])
++        with pytest.raises(TypeError, match="'int' object is not iterable"):
++            func(arr, k=2, null_placements=1)
 +
- // ----------------------------------------------------------------------
- // PLAIN encoder
- 
-@@ -151,28 +247,13 @@ class PlainEncoder : public EncoderImpl, virtual public TypedEncoder<DType> {
- 
-   void PutSpaced(const T*
-```
-
-**File**: `cpp/src/parquet/encoding_test.cc` (modified, +10/-2)
-```diff
-@@ -576,8 +576,16 @@ class TestArrowBuilderDecoding : public ::testing::Test {
-       for (auto np : null_probabilities_) {
-         InitTestCase(dense_type, np, /*create_dict=*/true);
-         auto builder = CreateDictBuilder();
--        auto actual_num_values = decoder_->DecodeArrow(num_values_, null_count_,
--                                                       valid_bits_, 0, builder.get());
-+        // Cross an index refill within a call and resume at a non-byte-aligned offset.
-+        constexpr int kBatchSize = 4097;
-+        int actual_num_values = 0;
-+        for (int offset = 0; offset < num_values_; offset += kBatchSize) {
-+          const int length = std::min(kBatchSize, num_values_ - offset);
-+          const auto slice = binary_dense_->Slice(offset, length);
-+          actual_num_values +=
-+              decoder_->DecodeArrow(length, static_cast<int>(slice->null_count()),
-+                                    valid_bits_, offset, builder.get());
-+        }
-         CheckDict(actual_num_values, *builder);
-       }
-     }
++
+ def test_array_sort_indices():
+     arr = pa.array([1, 2, None, 0])
+     result = pc.array_sort_indices(arr)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #56013** (2026-12-10): GH-56012: [CI][Python] Remove skipping test_arrow_cogrouped_map, test_arrow_grouped_map and test_arrow_map on Spark integration (@raulcd)
 - **PR #55986** (2026-12-07): MINOR: [Dev] Add taepper to collaborators (@pitrou)
+- **PR #55983** (2026-12-09): GH-55982: [Python] Add Python to Arrow conversion for Month and DayTime (@AlenkaF)
 - **PR #55974** (2026-12-08): GH-55973: [Python][Dataset] Support pickling Datasets with a filter attached (@adamreeve)
-- **PR #55953** (2026-12-07): MINOR: [C++][Parquet] Fix mismatched reader casts in column_reader_test (@mkruskal-google)
-- **PR #55946** (2026-12-03): GH-55945: [C++] Clamp partial-byte lengths before narrowing in SetBitRunReader (@HuaHuaY)
-- **PR #55944** (2026-12-07): GH-35288: [Python][FlightRPC] Accept str header keys and values in FlightCallOptions (@AynSiddiqui)
-- **PR #55940** (2026-12-04): GH-55939: [C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop (@zjw1111)
+- **PR #55972** (2026-12-10): GH-55971: [C++][Python] Hide bundled zstd symbols on Emscripten (@agriyakhetarpal)
+- **PR #55964** (closed): GH-31597: [Python] Fix nogil declarations in libarrow_python.pxd (@dorodo0721)
 
 ---
 
@@ -1933,33 +1687,82 @@ please disclose below whether and how AI was used in this PR.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-55900: [C++][Parquet] Use validity bitmap runs when encoding and decoding nul
+## X. GH-55758: [Python] Buggy top_k_unstable/bottom_k_unstable
 
 **RULE**:
-When implementing operations in `cpp/src/arrow/array/builder_binary.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/pyarrow/compute.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `77a3a4aa`: GH-55900: [C++][Parquet] Use validity bitmap runs when encoding and decoding nullable values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `005001e2`: GH-55758: [Python] Buggy top_k_unstable/bottom_k_unstable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `cpp/src/arrow/array/builder_binary.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/pyarrow/compute.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    if (length > 0) {
-      offsets_builder_.UnsafeAppend(length, static_cast<offset_type>(num_bytes));
+def _select_k_sort_keys(values, sort_keys, null_placements, order):
+    is_array_like = not isinstance(values, (pa.Table, pa.RecordBatch))
+    if is_array_like and sort_keys is not None:
+        raise ValueError(
+            "sort_keys is only supported for table-like input")
+
+    if (isinstance(sort_keys, (str, bytes)) or
+            isinstance(null_placements, (str, bytes))):
+        raise TypeError(
+            "sort_keys and null_placements must be list-like, "
+            "not str or bytes")
+
+    if is_array_like:
+        sort_keys = ["dummy"]
+    else:
+        sort_keys = list(sort_keys) if sort_keys is not None else []
+    if null_placements is None:
+        return [(key, order, "at_end") for key in sort_keys]
+
+    null_placements = list(null_placements)
+    if len(null_placements) != len(sort_keys):
+        if is_array_like:
+            raise ValueError(
+                "null_placements must have one element for array input")
+        raise ValueError(
+            "sort_keys and null_placements must have the same length")
+    return [(key, order, null_placements[i]) for i, key in enumerate(sort_keys)]
+
+
+        Column names or field references to order by when input is table
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    for (int64_t i = 0; i < length; ++i) {
-      offsets_builder_.UnsafeAppend(static_cast<offset_type>(num_bytes));
+        Column key names to order by when input is table-like data.
+    null_placements : A list of "at_start" or "at_end"
+        Whether nulls and NaNs are placed at the start or at the end.
+        Accepted values are "at_end", "at_start".
+    if sort_keys is None:
+        sort_keys = []
+    if isinstance(values, (pa.Array, pa.ChunkedArray)):
+        sort_keys.append(("dummy", "descending", "at_end"))
+    else:
+        sort_keys = [(sort_key, "descending", null_placement)
+                     for sort_key, null_placement in zip(sort_keys, null_placements)]
+        Column key names to order by when input is table-like data.
+    null_placements : A list of "at_start" or "at_end"
+        Whether nulls and NaNs are placed at the start or at the end.
+        Accepted values are "at_end", "at_start".
+    if sort_keys is None:
+        sort_keys = []
+    if isinstance(values, (pa.Array, pa.ChunkedArray)):
+        sort_keys.append(("dummy", "ascending", "at_end"))
+    else:
+        sort_keys = [(sort_key, "ascending", null_placement)
+                     for sort_key, null_placement in zip(sort_keys, null_placements)]
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `77a3a4aa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `005001e2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
