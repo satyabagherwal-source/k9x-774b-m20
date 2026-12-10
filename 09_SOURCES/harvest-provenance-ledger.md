@@ -17734,3 +17734,6 @@ Every entry in this ledger must capture:
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `7a14888e` | Multi-dimensional audit evidence | 2026-12-10T02:23:32.573Z |
 | `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-10T02:34:16.135Z |
 | `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `bdad2b2b` | Multi-dimensional audit evidence | 2026-12-10T02:34:23.438Z |
+| `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-12-10T02:46:22.874Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `383cb885` | Multi-dimensional audit evidence | 2026-12-10T02:46:31.913Z |
+| `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `9f1b87b8` | Multi-dimensional audit evidence | 2026-12-10T02:46:37.236Z |

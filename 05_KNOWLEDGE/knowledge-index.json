@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T02:34:32.349Z",
+  "last_updated": "2026-12-10T02:46:45.653Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33348,
+  "total_items": 33352,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113391,9 +113391,9 @@
       "title": "Research & Knowledge Intelligence: TaichuAI/ZDTaichu5.0-9B Core Invariants",
       "repository": "TaichuAI/ZDTaichu5.0-9B",
       "source_version": "hf-taichuai-zdtaichu5.0-9b",
-      "content_hash": "3d1e429e45ded9c2467bcfa2b85d8fab62e231fc5725c8ed801129189b90e883",
+      "content_hash": "3d032707eb7254b0ae9bd7909ccdaf1984b7ffdf6e07aae2a071aadc5517f501",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T15:22:08.360Z"
+      "persisted_at": "2026-12-10T02:46:23.301Z"
     },
     "candidate_directive-deps-dev-bump-hono-4574": {
       "item_id": "candidate_directive-deps-dev-bump-hono-4574",
@@ -113451,9 +113451,9 @@
       "title": "Research & Knowledge Intelligence: hf-taichuai-zdtaichu5.0-9b-learnings Core Invariants",
       "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "63ad6654e98c7a503d82e0c08f1f210afa69c988d403b749285bed4975917bdc",
+      "content_hash": "7a0182aaa9f94f59f302113cfc99d8cab53687aae3c2dfc32286fdad7d8601c0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T15:22:31.288Z"
+      "persisted_at": "2026-12-10T02:46:42.075Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva": {
       "item_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva",
@@ -236366,8 +236366,8 @@
       "slug": "peerdb-io-peerdb",
       "platform": "github",
       "source_url": "https://github.com/PeerDB-io/peerdb",
-      "source_version": "d1136561",
-      "content_hash": "bb32bc8aec96d8189082aad28f306df0915e29083b0b6f22181361aa09970dbf",
+      "source_version": "383cb885",
+      "content_hash": "4edfb09ff68cf23c0899a046571b003bfc67f5f3a1d17c2a72764380396ceece",
       "dossier_path": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "promoted_rules": [
@@ -236480,6 +236480,11 @@
           "number": 13045,
           "title": "PG-PG DDL replication (1/18): proto and model types",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13259,
+          "title": "Renovate updates: Add `ai-fix-me` label on all Renovate issued changes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236487,7 +236492,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T04:09:22.050Z",
+      "verified_at": "2026-12-10T02:46:31.464Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236541,10 +236546,10 @@
       "relative_path": "08_VERIFICATION/peerdb-io-peerdb-verification-protocol-empirical-defect-shield-for-peerdb-io-pee.md",
       "title": "Verification Protocol: Empirical Defect Shield for PeerDB-io/peerdb",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "d1136561",
-      "content_hash": "bffbeba484229eb4759e4f742212869dacb5e1f069345720f10b9ffa592ee257",
+      "source_version": "383cb885",
+      "content_hash": "08dcf71616c3c6821d54c3291e41fccae86d31b41c6c40c689c3e4877262ef0c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:09:23.286Z"
+      "persisted_at": "2026-12-10T02:46:33.126Z"
     },
     "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants": {
       "item_id": "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants",
@@ -286805,8 +286810,8 @@
       "slug": "citusdata-citus",
       "platform": "github",
       "source_url": "https://github.com/citusdata/citus",
-      "source_version": "0151b108",
-      "content_hash": "841074c7f47aa8c21ff7d95d114b8b8d6adfe32283fbda331289b35a5d1f840b",
+      "source_version": "9f1b87b8",
+      "content_hash": "c7d9709ae1e69eb38f572a272fd92a1598cf6ae79e4b0660080af0277330f338",
       "dossier_path": "07_PROJECT_LEARNING/citusdata-citus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/citusdata-citus-learnings.md",
       "promoted_rules": [
@@ -286844,6 +286849,11 @@
           "number": 11839,
           "title": "use-after-free of cached WorkerNode in shard cleanup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13260,
+          "title": "Bump Citus and columnar to 16.0devel",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -286851,7 +286861,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T21:19:49.053Z",
+      "verified_at": "2026-12-10T02:46:36.823Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286893,10 +286903,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-architecture-intelligence-citusdata-citus-core-invariants.md",
       "title": "Architecture Intelligence: citusdata/citus Core Invariants",
       "repository": "citusdata/citus",
-      "source_version": "0151b108",
-      "content_hash": "329c1ceab481e7b87d10bbc281b4a558cea154551fc6c422a43b96c9d9434b08",
+      "source_version": "9f1b87b8",
+      "content_hash": "bf70c69cbcd6f842efc7f779e3c4dd64c7e0934371dcb48a4f4248979b525bee",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T21:19:50.135Z"
+      "persisted_at": "2026-12-10T02:46:38.080Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-citusdata-citus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-citusdata-citus",
@@ -286905,10 +286915,10 @@
       "relative_path": "08_VERIFICATION/citusdata-citus-verification-protocol-empirical-defect-shield-for-citusdata-citu.md",
       "title": "Verification Protocol: Empirical Defect Shield for citusdata/citus",
       "repository": "citusdata/citus",
-      "source_version": "0151b108",
-      "content_hash": "748ad2b4c206b1a93f46dccb0104830d1362dbf0fd864142e9ef220c89a6444f",
+      "source_version": "9f1b87b8",
+      "content_hash": "877cb2567003bd59fcb5ce6d49c15139d78d64892376046773a5563447495484",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T21:19:50.429Z"
+      "persisted_at": "2026-12-10T02:46:38.419Z"
     },
     "rule-8944": {
       "learning_id": "rule-8944",
@@ -298183,10 +298193,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "d1136561",
-      "content_hash": "d850b788657c1381afde43dc3828e7e97f242551baa75cd420d18fef5bb448b0",
+      "source_version": "383cb885",
+      "content_hash": "8aa8171862b53a5c65cc240a1004f6e874f060c307b86593184a2740134381e7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T04:09:23.020Z"
+      "persisted_at": "2026-12-10T02:46:32.776Z"
     },
     "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla": {
       "item_id": "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla",
@@ -298208,9 +298218,9 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e3477ce0228b07b8f05f92daf4a6f441950cfd880508bd105a3a790406d8734",
+      "content_hash": "9cb0d80e81a341050156e9eafe4e82f744107afc50becde9e9c5cb7f420886a4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T04:09:32.605Z"
+      "persisted_at": "2026-12-10T02:46:43.754Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings",
@@ -298220,9 +298230,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for peerdb-io-peerdb-learnings",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad5fdc62113bd8950b3240edff34e03a479b763a4987a80e05def039eedfb28a",
+      "content_hash": "32f3fd02079bc35b1c3d5dddad9528cc1ca3b4cf853a9cb3a47f618e9aa255bf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:09:32.896Z"
+      "persisted_at": "2026-12-10T02:46:44.095Z"
     },
     "learn-huggingface-comfy-org-wan-2-2": {
       "learning_id": "learn-huggingface-comfy-org-wan-2-2",
@@ -298840,7 +298850,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
       "source_version": "hf-taichuai-zdtaichu5.0-9b",
-      "content_hash": "3f30c7e1b88401962f3a908101f2932a3ef77ac7cfd082e4c58fc6f7347e8cdc",
+      "content_hash": "1a5373847a1061cd42d6ee05300252ab8bf07aa42781e97c71c0e300a3465e42",
       "dossier_path": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
       "promoted_rules": [
@@ -298865,7 +298875,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T10:48:41.581Z",
+      "verified_at": "2026-12-10T02:46:22.475Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -351115,9 +351125,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for citusdata-citus-learnings",
       "repository": "citusdata-citus-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4ebf50c71cba8ff6e5d201990d245846a9990dfa08c79d5c4bc9de8a494fac8",
+      "content_hash": "6169d12ba32cbcf6d3afad8c84595d2449917f02e1bba81909aede1a866f2260",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T21:19:56.265Z"
+      "persisted_at": "2026-12-10T02:46:45.653Z"
     },
     "rule-10284": {
       "learning_id": "rule-10284",
@@ -394329,9 +394339,9 @@
       "title": "Architecture Intelligence: citusdata-citus-learnings Core Invariants",
       "repository": "citusdata-citus-learnings",
       "source_version": "HEAD",
-      "content_hash": "6544a3965b6eae35eff45405a577f918af73e448e88a13e904a8b276a21d528f",
+      "content_hash": "dffc8a9baa63d42ed8c471c0c1da60f1709188ab8a1ae0cb807ceff22eab23f2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T21:19:55.972Z"
+      "persisted_at": "2026-12-10T02:46:45.312Z"
     },
     "rule-11393": {
       "learning_id": "rule-11393",
@@ -464696,6 +464706,58 @@
       "content_hash": "a01aa82f6cd730307fb563d21aa7126c93cfeb8aafb3ec202e849f3408c0ab0d",
       "domain_letter": "B",
       "persisted_at": "2026-12-10T02:34:29.281Z"
+    },
+    "rule-13259": {
+      "learning_id": "rule-13259",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13259,
+      "title": "Renovate updates: Add `ai-fix-me` label on all Renovate issued changes",
+      "source_url": "https://github.com/PeerDB-io/peerdb",
+      "source_version": "383cb885",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T02:46:31.464Z"
+    },
+    "candidate_directive-renovate-updates-add-ai-fix-me-label-on-all-renovate-issued-changes": {
+      "item_id": "candidate_directive-renovate-updates-add-ai-fix-me-label-on-all-renovate-issued-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HDBD-renovate-updates-add-ai-fix-me-label-on-all-renovate-issued-changes.md",
+      "title": "Renovate updates: Add `ai-fix-me` label on all Renovate issued changes",
+      "repository": "peerdb-io-peerdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "efd867762b3b3a0b31fdafc8d2070047e1a0a777283fc7b1e9aa68761829f432",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T02:46:43.376Z"
+    },
+    "rule-13260": {
+      "learning_id": "rule-13260",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13260,
+      "title": "Bump Citus and columnar to 16.0devel",
+      "source_url": "https://github.com/citusdata/citus",
+      "source_version": "9f1b87b8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T02:46:36.823Z"
+    },
+    "candidate_directive-bump-citus-and-columnar-to-16-0devel": {
+      "item_id": "candidate_directive-bump-citus-and-columnar-to-16-0devel",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HEIE-bump-citus-and-columnar-to-16-0devel.md",
+      "title": "Bump Citus and columnar to 16.0devel",
+      "repository": "citusdata-citus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "714491737848b25cd27000ad4a773f99510cc97807dd655578f25a09a429a228",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T02:46:44.925Z"
     }
   },
   "ai-builder-brain": {

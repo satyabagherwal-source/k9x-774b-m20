@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T02:34:28.849Z",
+  "updated_at": "2026-12-10T02:46:42.862Z",
   "stats": {
-    "total_discovered": 16579,
-    "approved_pending_harvest": 15757,
+    "total_discovered": 16580,
+    "approved_pending_harvest": 15758,
     "harvested_count": 0,
     "rejected_count": 822,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15722,
+      "COMMUNITY_AND_EXPERT": 15723,
       "OFFICIAL_DOCUMENTATION": 503,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -359014,6 +359014,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
         "fileName": "callstack-agent-device-learnings.md"
+      }
+    },
+    "SRC-1EE3C99246FA": {
+      "id": "SRC-1EE3C99246FA",
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/year.html",
+      "title": "https://dev.mysql.com/doc/refman/8.4/en/year.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T02:46:42.862Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
+        "fileName": "peerdb-io-peerdb-learnings.md"
       }
     }
   }

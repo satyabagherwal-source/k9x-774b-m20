@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T02:34:23.445Z",
-  "total_cycles_completed": 16717,
-  "total_learnings_persisted": 16717,
-  "total_rules_promoted": 14356,
+  "last_updated": "2026-12-10T02:46:37.244Z",
+  "total_cycles_completed": 16720,
+  "total_learnings_persisted": 16720,
+  "total_rules_promoted": 14358,
   "history": [
-    {
-      "timestamp": "2026-12-09T12:15:15.509Z",
-      "repository": "1jehuang/jcode",
-      "learningId": "learn-github-1jehuang-jcode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T12:15:20.371Z",
-      "repository": "NervJS/taro",
-      "learningId": "learn-github-nervjs-taro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T12:26:52.114Z",
-      "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
-      "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T12:27:03.852Z",
       "repository": "zama-ai/tfhe-rs",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-10T02:34:23.445Z",
       "repository": "callstack/agent-device",
       "learningId": "learn-github-callstack-agent-device",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T02:46:22.882Z",
+      "repository": "TaichuAI/ZDTaichu5.0-9B",
+      "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T02:46:31.921Z",
+      "repository": "PeerDB-io/peerdb",
+      "learningId": "learn-github-peerdb-io-peerdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T02:46:37.244Z",
+      "repository": "citusdata/citus",
+      "learningId": "learn-github-citusdata-citus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

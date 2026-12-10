@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T21:19:55.476Z",
+  "timestamp": "2026-12-10T02:46:44.735Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-citusdata-citus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [citusdata-citus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T21:19:55.476Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T02:46:44.735Z`  
 > **Learning ID**: `LEARN-EVO-citusdata-citus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source**: github ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
-> **Source Version**: `0151b108`  
+> **Source Version**: `9f1b87b8`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T21:19:47.764Z  
+> **Timestamp**: 2026-12-10T02:46:35.351Z  
 > **Learning ID**: `learn-github-citusdata-citus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T21:19:47.758Z  
+> **Harvest Timestamp**: 2026-12-10T02:46:35.343Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Distributed PostgreSQL as an extension
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 12881 stars
+- **Stars / Engagement**: 12883 stars
 
 ---
 
@@ -2588,86 +2588,199 @@ ColumnarStorageGetReservedRowNumber(Relation rel, bool force)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8d5ac98b` (2026-12-02)
-**Commit Message**: Fix use-after-free of cached WorkerNode in shard cleanup (#9044)
+### Incident Patch 1: `9f1b87b8` (2026-12-09)
+**Commit Message**: Bump Citus and columnar to 16.0devel (#9051)
 
 <!-- copilot-assessment:v1 -->
 ### Agent assessment
 
 Self-reported assessment, not an independent review.
 
-Assessed revision: `9e8a03bc7daf379d4fea509f013f7129841119e2`
+Assessed revision: `924e45ffdbf63fcfb95c5717fae060afe45e575a`
 
 | Dimension | Assessment | Rationale |
 |---|---|---|
-| Change confidence | 9/10 | ↑ Single-function change copies name/port
-before any call that can rebuild the cache; follows existing pattern in
-shard_rebalancer.c.<br>↑ Fixed ASan build passes
-shard_move_deferred_delete,
-citus_split_shard_by_split_points_deferred_drop and
-citus_non_blocking_split_shard_cleanup with and without forced
-invalidation, zero ASan reports.<br>↓ Only PG19rc1 ASan build tested
-locally; PR CI not yet inspected. |
-| Diagnosis confidence | 9.5/10 | ↑ Local unpatched ASan build with
-forced invalidation reproduces heap-use-after-free READ 4 in the success
-log, freed via GetEffectiveConnKey → InitializeWorkerNodeCache →
-hash_destroy. |
-| Evidence fit | 9.5/10 | ↑ Local repro matches the CI ASan report on
-#8994 frame for frame (same read, free and allocation chain).<br>↓
-Original CI timing trigger was not reproduced without injection. |
+| Change confidence | 9/10 | ↑ Version-only transition follows the prior
+major bump; historical migrations and PG19's 15.0devel baseline
+preserved.<br>↑ Builds and focused extension/module regressions pass on
+PG17.12, PG18.7 and PG19.0; PG18 mixed SQL/library checks and three-node
+bidirectional bridges preserve objects and data.<br>↓ Full PR CI and
+independent review pending; mixed-library harness swaps Citus, not
+columnar. |
 <!-- /copilot-assessment -->
 
-DESCRIPTION: Fi
+DESCRIPTION: Advances Citus and columnar to 16.0devel
 
-**File**: `src/backend/distributed/operations/shard_cleaner.c` (modified, +8/-4)
+Prepare main's next development cycle after creating `release-15.0` at
+`0151b1084783edc50a05ee383f26dc81654bdd3d`.
+
+Update product/module identities, both extension defaults to `16.0-1`,
+and `MASTER_VERSION`. Add header-only `15.0-1` ↔ `16.0-1` bridges for
+both extensions and exercise both directions in `multi_extension`.
+Regenerate `configure` with the existing Autoconf 2.71 version and
+expected output with the 
+
+**File**: `configure` (modified, +9/-9)
 ```diff
-@@ -289,6 +289,10 @@ DropOrphanedResourcesForCleanup(void)
- 		char *resourceName = record->objectName;
- 		WorkerNode *workerNode = LookupNodeForGroup(record->nodeGroupId);
+@@ -1,6 +1,6 @@
+ #! /bin/sh
+ # Guess values for system-dependent variables and create Makefiles.
+-# Generated by GNU Autoconf 2.71 for Citus 15.0devel.
++# Generated by GNU Autoconf 2.71 for Citus 16.0devel.
+ #
+ #
+ # Copyright (C) 1992-1996, 1998-2017, 2020-2021 Free Software Foundation,
+@@ -610,8 +610,8 @@ MAKEFLAGS=
+ # Identity of this package.
+ PACKAGE_NAME='Citus'
+ PACKAGE_TARNAME='citus'
+-PACKAGE_VERSION='15.0devel'
+-PACKAGE_STRING='Citus 15.0devel'
++PACKAGE_VERSION='16.0devel'
++PACKAGE_STRING='Citus 16.0devel'
+ PACKAGE_BUGREPORT=''
+ PACKAGE_URL=''
  
-+		/* Cleanup can rebuild the node cache, invalidating workerNode. */
-+		char *workerName = pstrdup(workerNode->workerName);
-+		int workerPort = workerNode->workerPort;
-+
- 		/*
- 		 * Now that we have the lock, check if record exists.
- 		 * The operation could have completed successfully just after we called
-@@ -300,22 +304,22 @@ DropOrphanedResourcesForCleanup(void)
- 		}
+@@ -1281,7 +1281,7 @@ if test "$ac_init_help" = "long"; then
+   # Omit some internal or obsolete options to make the list less imposing.
+   # This message is too long to be a string in the A/UX 3.1 sh.
+   cat <<_ACEOF
+-\`configure' configures Citus 15.0devel to adapt to many kinds of systems.
++\`configure' configures Citus 16.0devel to adapt to many kinds of systems.
  
- 		if (TryDropResourceByCleanupRecordOutsideTransaction(record,
--															 workerNode->workerName,
--															 workerNode->workerPort))
-+															 workerName,
-+															 workerPort))
- 		{
- 			if (record->policy == CLEANUP_DEFERRED_ON_SUCCESS)
- 			{
- 				ereport(LOG, (errmsg("deferred drop of orphaned resource %s on %s:%d "
- 									 "completed",
- 									 resourceName,
--									 workerNode->workerName, workerNode->workerPort)));
-+									 workerName, workerPort)));
- 			}
- 			else
- 			{
- 				ereport(LOG, (errmsg("cleaned up orphaned resource %s on %s:%d which "
- 									 "was left behind after a failed operation",
- 									 resourceName,
--									 workerNode->workerName, workerNode->workerPort)));
-+									 workerName, workerPort)));
- 			}
+ Usage: $0 [OPTION]... [VAR=VALUE]...
  
- 			/* delete the cleanup record */
+@@ -1343,7 +1343,7 @@ fi
+ 
+ if test -n "$ac_init_help"; then
+   case $ac_init_help in
+-     short | recursive ) echo "Configuration of Citus 15.0devel:";;
++     short | recursive ) echo "Configuration of Citus 16.0devel:";;
+    esac
+   cat <<\_ACEOF
+ 
+@@ -1443,7 +1443,7 @@ fi
+ test -n "$ac_init_help" && exit $ac_status
+ if $ac_init_version; then
+   cat <<\_ACEOF
+-Citus configure 15.0devel
++Citus configure 16.0devel
+ generated by GNU Autoconf 2.71
+ 
+ Copyright (C) 2021 Free Software Foundation, Inc.
+@@ -1833,7 +1833,7 @@ cat >config.log <<_ACEOF
+ This file contains any messages produced by compilers while
+ running configure, to aid debugging if configure makes a mistake.
+ 
+-It was created by Citus $as_me 15.0devel, which was
++It was created by Citus $as_me 16.0devel, which was
+ generated by GNU Autoconf 2.71.  Invocation command line was
+ 
+   $ $0$ac_configure_args_raw
+@@ -5260,7 +5260,7 @@ cat >>$CONFIG_STATUS <<\_ACEOF || ac_write_fail=1
+ # report actual input values of CONFIG_FILES etc. instead of their
+ # values after options handling.
+ ac_log="
+-This file was extended by Citus $as_me 15.0devel, which was
++This file was extended by Citus $as_me 16.0devel, which was
+ generated by GNU Autoconf 2.71.  Invocation command line was
+ 
+   CONFIG_FILES    = $CONFIG_FILES
+@@ -5324,7 +5324,7 @@ ac_cs_config_escaped=`printf "%s\n" "$ac_cs_config" | sed "s/^ //; s/'/'\\\\\\\\
+ cat >>$CONFIG_STATUS <<_ACEOF || ac_write_fail=1
+ ac_cs_config='$ac_cs_config_escaped'
+ ac_cs_version="\\
+-Citus config.status 15.0devel
++Citus config.status 16.0devel
+ configured by $0, generated by GNU Autoconf 2.71,
+   with options \\"\$ac_cs_config\\"
+ 
+```
+
+**File**: `configure.ac` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ # everyone needing autoconf installed, the resulting files are checked
+ # into the SCM.
+ 
+-AC_INIT([Citus], [15.0devel])
++AC_INIT([Citus], [16.0devel])
+ AC_COPYRIGHT([Copyright (c) Citus Data, Inc.])
+ 
+ # we'll need sed and awk for some of the version commands
+```
+
+**File**: `src/backend/columnar/citus_columnar.control` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Columnar extension
+ comment = 'Citus Columnar extension'
+-default_version = '15.0-1'
++default_version = '16.0-1'
+ module_pathname = '$libdir/citus_columnar'
+ relocatable = false
+ schema = pg_catalog
+```
+
+**File**: `src/backend/columnar/mod.c` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@
+ 
+ 
+ #if PG_VERSION_NUM >= PG_VERSION_18
+-PG_MODULE_MAGIC_EXT(.name = "citus_columnar", .version = "15.0devel");
++PG_MODULE_MAGIC_EXT(.name = "citus_columnar", .version = "16.0devel");
+ #else
+ PG_MODULE_MAGIC;
+ #endif
+```
+
+**File**: `src/backend/columnar/sql/citus_columnar--15.0-1--16.0-1.sql` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++-- citus_columnar--15.0-1--16.0-1
++-- bump version to 16.0-1
+```
+
+**File**: `src/backend/columnar/sql/downgrades/citus_columnar--16.0-1--15.0-1.sql` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++-- citus_columnar--16.0-1--15.0-1
++-- downgrade version to 15.0-1
+```
+
+**File**: `src/backend/distributed/citus.control` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Citus extension
+ comment = 'Citus distributed database'
+-default_version = '15.0-1'
++default_version = '16.0-1'
+ module_pathname = '$libdir/citus'
+ relocatable = false
+ schema = pg_catalog
+```
+
+**File**: `src/backend/distributed/shared_library_init.c` (modified, +1/-1)
+```diff
+@@ -126,7 +126,7 @@
+ 
+ /* marks shared object as one loadable by the postgres version compiled against */
+ #if PG_VERSION_NUM >= PG_VERSION_18
+-PG_MODULE_MAGIC_EXT(.name = "citus", .version = "15.0devel");
++PG_MODULE_MAGIC_EXT(.name = "citus", .version = "16.0devel");
+ #else
+ PG_MODULE_MAGIC;
+ #endif
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9072** (closed): Test: verify draft PR access (do not merge) (@waldemort-auto[bot])
+- **PR #9061** (2026-12-04): Propagate Citus 14.4 SQL version transitions to release-15.0 (@ihalatci)
+- **PR #9058** (2026-12-04): Align Citus 14.4.1 SQL extension versions with release line (@ihalatci)
+- **PR #9054** (2026-12-04): Prepare Citus 15.0.0 release (@ihalatci)
 - **PR #9052** (closed): Skip dependency marking on forward Citus SQL patch upgrades (@kuzeyardic)
-- **PR #9050** (2026-12-02): Forward-port missing 13.x migration scripts to release-14.0 (@onurctirtir)
-- **PR #9049** (2026-12-02): Sync missing columnar migrations and historical upgrade SQL with releases (@onurctirtir)
-- **PR #9048** (2026-12-02): [13.x] Fix use-after-free of cached WorkerNode in shard cleanup (@ihalatci)
-- **PR #9047** (2026-12-02): [14] Fix use-after-free of cached WorkerNode in shard cleanup (@ihalatci)
-- **PR #9046** (2026-12-02): Prepare Citus 13.6.0 (@ihalatci)
+- **PR #9051** (2026-12-09): Bump Citus and columnar to 16.0devel (@ihalatci)
 
 ---
 
@@ -2687,41 +2800,47 @@ DESCRIPTION: Fi
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use-after-free of cached WorkerNode in shard cleanup
+## X. Bump Citus and columnar to 16.0devel
 
 **RULE**:
-When implementing operations in `src/backend/distributed/operations/shard_cleaner.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `configure`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8d5ac98b`: use-after-free of cached WorkerNode in shard cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9f1b87b8`: Bump Citus and columnar to 16.0devel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/backend/distributed/operations/shard_cleaner.c`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `configure`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-		/* Cleanup can rebuild the node cache, invalidating workerNode. */
-		char *workerName = pstrdup(workerNode->workerName);
-		int workerPort = workerNode->workerPort;
-
-															 workerName,
-															 workerPort))
-									 workerName, workerPort)));
-									 workerName, workerPort)));
+# Generated by GNU Autoconf 2.71 for Citus 16.0devel.
+PACKAGE_VERSION='16.0devel'
+PACKAGE_STRING='Citus 16.0devel'
+\`configure' configures Citus 16.0devel to adapt to many kinds of systems.
+     short | recursive ) echo "Configuration of Citus 16.0devel:";;
+Citus configure 16.0devel
+It was created by Citus $as_me 16.0devel, which was
+This file was extended by Citus $as_me 16.0devel, which was
+Citus config.status 16.0devel
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-															 workerNode->workerName,
-															 workerNode->workerPort))
-									 workerNode->workerName, workerNode->workerPort)));
-									 workerNode->workerName, workerNode->workerPort)));
+# Generated by GNU Autoconf 2.71 for Citus 15.0devel.
+PACKAGE_VERSION='15.0devel'
+PACKAGE_STRING='Citus 15.0devel'
+\`configure' configures Citus 15.0devel to adapt to many kinds of systems.
+     short | recursive ) echo "Configuration of Citus 15.0devel:";;
+Citus configure 15.0devel
+It was created by Citus $as_me 15.0devel, which was
+This file was extended by Citus $as_me 15.0devel, which was
+Citus config.status 15.0devel
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8d5ac98b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9f1b87b8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

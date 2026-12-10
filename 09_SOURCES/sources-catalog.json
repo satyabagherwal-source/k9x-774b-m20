@@ -455,8 +455,8 @@
     "sourceUrl": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
     "sourceVersion": "hf-taichuai-zdtaichu5.0-9b",
     "license": "Open-Source",
-    "contentHash": "3f30c7e1b88401962f3a908101f2932a3ef77ac7cfd082e4c58fc6f7347e8cdc",
-    "lastHarvestedAt": "2026-12-05T10:48:41.920Z",
+    "contentHash": "1a5373847a1061cd42d6ee05300252ab8bf07aa42781e97c71c0e300a3465e42",
+    "lastHarvestedAt": "2026-12-10T02:46:22.874Z",
     "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b"
   },
   "hf-phocinae-phocinae-largha-150m-v1": {
@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "d1136561",
+    "sourceVersion": "383cb885",
     "license": "AGPL-3.0",
-    "contentHash": "bb32bc8aec96d8189082aad28f306df0915e29083b0b6f22181361aa09970dbf",
-    "lastHarvestedAt": "2026-12-09T04:09:22.395Z",
+    "contentHash": "4edfb09ff68cf23c0899a046571b003bfc67f5f3a1d17c2a72764380396ceece",
+    "lastHarvestedAt": "2026-12-10T02:46:31.913Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {
@@ -5173,10 +5173,10 @@
     "repository": "citusdata/citus",
     "platform": "github",
     "sourceUrl": "https://github.com/citusdata/citus",
-    "sourceVersion": "0151b108",
+    "sourceVersion": "9f1b87b8",
     "license": "AGPL-3.0",
-    "contentHash": "841074c7f47aa8c21ff7d95d114b8b8d6adfe32283fbda331289b35a5d1f840b",
-    "lastHarvestedAt": "2026-12-02T21:19:49.407Z",
+    "contentHash": "c7d9709ae1e69eb38f572a272fd92a1598cf6ae79e4b0660080af0277330f338",
+    "lastHarvestedAt": "2026-12-10T02:46:37.236Z",
     "learningId": "learn-github-citusdata-citus"
   },
   "reshaped-ui-reshaped": {

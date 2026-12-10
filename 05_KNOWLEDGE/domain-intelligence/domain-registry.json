@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T02:34:31.786Z",
+  "last_updated": "2026-12-10T02:46:45.312Z",
   "total_records": 3750,
   "domains": {
     "A": {
@@ -10231,8 +10231,8 @@
       "title": "Research & Knowledge Intelligence: TaichuAI/ZDTaichu5.0-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-taichuai-zdtaichu5-0-9b-research-knowledge-intelligence-taichuai-zdtaichu5-0-.md",
       "repository": "TaichuAI/ZDTaichu5.0-9B",
-      "content_hash": "3d1e429e45ded9c2467bcfa2b85d8fab62e231fc5725c8ed801129189b90e883",
-      "created_at": "2026-12-01T15:22:08.360Z"
+      "content_hash": "3d032707eb7254b0ae9bd7909ccdaf1984b7ffdf6e07aae2a071aadc5517f501",
+      "created_at": "2026-12-10T02:46:23.301Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-core-invariants",
@@ -10291,8 +10291,8 @@
       "title": "Research & Knowledge Intelligence: hf-taichuai-zdtaichu5.0-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-taichuai-zdtaichu5-0-9b-learnings-research-knowledge-intelligence-hf-taichuai.md",
       "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
-      "content_hash": "63ad6654e98c7a503d82e0c08f1f210afa69c988d403b749285bed4975917bdc",
-      "created_at": "2026-12-01T15:22:31.288Z"
+      "content_hash": "7a0182aaa9f94f59f302113cfc99d8cab53687aae3c2dfc32286fdad7d8601c0",
+      "created_at": "2026-12-10T02:46:42.075Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva": {
       "record_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva",
@@ -28631,8 +28631,8 @@
       "title": "Architecture Intelligence: citusdata/citus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-architecture-intelligence-citusdata-citus-core-invariants.md",
       "repository": "citusdata/citus",
-      "content_hash": "329c1ceab481e7b87d10bbc281b4a558cea154551fc6c422a43b96c9d9434b08",
-      "created_at": "2026-12-02T21:19:50.135Z"
+      "content_hash": "bf70c69cbcd6f842efc7f779e3c4dd64c7e0934371dcb48a4f4248979b525bee",
+      "created_at": "2026-12-10T02:46:38.080Z"
     },
     "DOM-H-13452896": {
       "record_id": "DOM-H-13452896",
@@ -31288,8 +31288,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "d850b788657c1381afde43dc3828e7e97f242551baa75cd420d18fef5bb448b0",
-      "created_at": "2026-12-09T04:09:23.020Z"
+      "content_hash": "8aa8171862b53a5c65cc240a1004f6e874f060c307b86593184a2740134381e7",
+      "created_at": "2026-12-10T02:46:32.776Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -31297,8 +31297,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "4e3477ce0228b07b8f05f92daf4a6f441950cfd880508bd105a3a790406d8734",
-      "created_at": "2026-12-09T04:09:32.605Z"
+      "content_hash": "9cb0d80e81a341050156e9eafe4e82f744107afc50becde9e9c5cb7f420886a4",
+      "created_at": "2026-12-10T02:46:43.754Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -52241,8 +52241,8 @@
       "title": "Architecture Intelligence: citusdata-citus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-learnings-architecture-intelligence-citusdata-citus-learnings-co.md",
       "repository": "citusdata-citus-learnings",
-      "content_hash": "6544a3965b6eae35eff45405a577f918af73e448e88a13e904a8b276a21d528f",
-      "created_at": "2026-12-02T21:19:55.972Z"
+      "content_hash": "dffc8a9baa63d42ed8c471c0c1da60f1709188ab8a1ae0cb807ceff22eab23f2",
+      "created_at": "2026-12-10T02:46:45.312Z"
     },
     "DOM-D-71D913C5": {
       "record_id": "DOM-D-71D913C5",

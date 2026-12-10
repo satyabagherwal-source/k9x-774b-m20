@@ -17701,3 +17701,6 @@
 | `CYCLE-20261210-NK60` | `2026-12-10T02:23:32.568Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13257` | Yes (`fd2cbbc4...`) |
 | `CYCLE-20261210-1CQQ` | `2026-12-10T02:34:16.130Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`d3056237...`) |
 | `CYCLE-20261210-1IDM` | `2026-12-10T02:34:23.434Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13258` | Yes (`f5e570eb...`) |
+| `CYCLE-20261210-GXHW` | `2026-12-10T02:46:22.868Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md` | Yes (`1a537384...`) |
+| `CYCLE-20261210-H4GZ` | `2026-12-10T02:46:31.907Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13259` | Yes (`4edfb09f...`) |
+| `CYCLE-20261210-H8KV` | `2026-12-10T02:46:37.231Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13260` | Yes (`c7d9709a...`) |

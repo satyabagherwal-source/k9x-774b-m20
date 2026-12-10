@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T02:34:32.641Z",
+  "last_updated": "2026-12-10T02:46:45.957Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-10T01:49:15.788Z",
@@ -763,7 +763,7 @@
       "staged_for_review": 1
     },
     "peerdb-io-peerdb-learnings.md": {
-      "processed_at": "2026-12-09T04:09:31.861Z",
+      "processed_at": "2026-12-10T02:46:42.502Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1978,9 +1978,9 @@
       "staged_for_review": 1
     },
     "hf-taichuai-zdtaichu5.0-9b-learnings.md": {
-      "processed_at": "2026-12-05T10:48:46.297Z",
+      "processed_at": "2026-12-10T02:46:41.574Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "hf-comfy-org-qwen-image-2.1-learnings.md": {
       "processed_at": "2026-12-05T11:02:30.239Z",
@@ -3828,7 +3828,7 @@
       "staged_for_review": 1
     },
     "citusdata-citus-learnings.md": {
-      "processed_at": "2026-12-02T21:19:55.244Z",
+      "processed_at": "2026-12-10T02:46:44.448Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4678,7 +4678,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9435,
+  "total_dossiers_evaluated": 9438,
   "total_canonical_promoted": 858,
-  "total_staged_for_review": 7049
+  "total_staged_for_review": 7051
 }

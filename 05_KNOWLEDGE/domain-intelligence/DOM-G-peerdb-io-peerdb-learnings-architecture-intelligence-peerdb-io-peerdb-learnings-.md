@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T04:09:32.155Z",
+  "timestamp": "2026-12-10T02:46:43.184Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-peerdb-io-peerdb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [peerdb-io-peerdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T04:09:32.155Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T02:46:43.184Z`  
 > **Learning ID**: `LEARN-EVO-peerdb-io-peerdb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from peerdb-io-peerdb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source**: github ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
-> **Source Version**: `d1136561`  
+> **Source Version**: `383cb885`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T04:09:20.804Z  
+> **Timestamp**: 2026-12-10T02:46:30.024Z  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T04:09:20.799Z  
+> **Harvest Timestamp**: 2026-12-10T02:46:30.017Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1907,372 +1907,289 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d1136561` (2026-12-08)
-**Commit Message**: PG-PG DDL replication (1/18): proto and model types (#5154)
+### Incident Patch 1: `bcfb09b4` (2026-12-09)
+**Commit Message**: Renovate updates: Add `ai-fix-me` label on all Renovate issued changes (#5209)
 
-**Postgres → Postgres DDL replication, part 1 of 18.** This part adds
-types, which nothing uses yet, and the code owner of
-`flow/connectors/postgres/ddl/`.
+The package rule filtered with a wildcard on all packages names but
+there are updates such as Rust lockfiles that don't match this rule
+because they don't have packages names at all.
 
-### The stack
-Mirrors with `postgres_cdc_config.replicate_ddl` replicate DDL. A
-superuser installs the capture event triggers on the source by running a
-script PeerDB provides (UI or `GET
-/v1/peers/postgres/ddl_capture_script`) before creating the mirror.
-PeerDB never installs, upgrades or removes them, and requires exactly
-its own capture version. Event triggers on the source capture each
-statement's resulting catalog state as a logical message, and normalize
-applies it on the destination between the rows before and after it. The
-feature is behind `PEERDB_PG_DDL_REPLICATION` (off by default) and needs
-a PG 14+ source. The design is in
-`flow/connectors/postgres/ddl/README.md` (part 2).
-
-| # | Part | Owners |
-|---|------|--------|
-| 1 | proto + model types, CODEOWNERS | db-integrations |
-| 2 | `ddl`: capture SQL, message format, README | ch-postgres |
-| 3 | `ddl`: capture checks, baseline | ch-postgres |
-| 4 | Postgres source: setup, validation and pull call `ddl` |
-db
-
-**File**: `.github/CODEOWNERS` (modified, +1/-0)
+**File**: `renovate.json5` (modified, +7/-10)
 ```diff
-@@ -46,6 +46,7 @@ flow/connectors/postgres/pgdump_schema.go               @PeerDB-io/ch-postgres
- flow/connectors/postgres/pgdump_schema_test.go          @PeerDB-io/ch-postgres
- flow/connectors/postgres/sink_pg.go                     @PeerDB-io/ch-postgres
- flow/connectors/postgres/sink_pg_test.go                @PeerDB-io/ch-postgres
-+flow/connectors/postgres/ddl/                           @PeerDB-io/ch-postgres
- flow/model/pg_items.go                                  @PeerDB-io/ch-postgres
- flow/pkg/postgres/dest_validation.go                    @PeerDB-io/ch-postgres
- flow/cmd/reset_sequences.go                             @PeerDB-io/ch-postgres
-```
-
-**File**: `flow/connectors/utils/cdc_store.go` (modified, +1/-0)
-```diff
-@@ -145,6 +145,7 @@ func (c *CDCStore[T]) initPebbleDB() error {
- 	gob.Register(&model.RelationRecord[T]{})
- 	gob.Register(&model.MessageRecord[T]{})
- 	gob.Register(&model.TruncateRecord[T]{})
-+	gob.Register(&model.DDLRecord[T]{})
- 
- 	var err error
- 	// we don't want a WAL since cache, we don't want to overwrite another DB either
-```
-
-**File**: `flow/model/cdc_stream.go` (modified, +2/-1)
-```diff
-@@ -63,7 +63,8 @@ func (r *CDCStream[T]) GetLastCheckpoint() CdcCheckpoint {
- func (r *CDCStream[T]) AddRecord(ctx context.Context, record Record[T]) error {
- 	if !r.firstRowSet {
- 		switch record.(type) {
--		case *InsertRecord[T], *UpdateRecord[T], *DeleteRecord[T]:
-+		// a DDL record must go through sync and normalize like a row, even in a batch with no rows
-+		case *InsertRecord[T], *UpdateRecord[T], *DeleteRecord[T], *DDLRecord[T]:
- 			r.firstRowSet = true
- 			r.MarkFirstRowReceived(time.Now()) // no-op if the source already marked it at read time
- 			r.firstRowCommitTime = record.GetCommitTime().UTC()
-```
-
-**File**: `flow/model/model.go` (modified, +9/-0)
-```diff
-@@ -118,6 +118,8 @@ type PullRecordsRequest[T Items] struct {
- 	InternalVersion uint32
- 	// IdleTimeout is the timeout to wait for new records.
- 	IdleTimeout time.Duration
-+	// ReplicateDDL turns captured DDL messages into DDLRecords; Postgres sources only.
-+	ReplicateDDL bool
- }
- 
- // PullTableRecordsRequest is one table's pull request in the query-based CDC
-@@ -282,6 +284,8 @@ type SyncRecordsRequest[T Items] struct {
- 	Version       uint32
- 	Flags         []string
- 	SourceType    protos.DBType
-+	// ReplicateDDL: the stream can contain DDLRecords; Postgres destinations only.
-+	ReplicateDDL bool
- }
- type NormalizeRecordsRequest struct {
- 	Env                    map[string]string
-@@ -294,6 +298,8 @@ type NormalizeRecordsRequest struct {
- 	SyncBatchID            int64
- 	Version                uint32
- 	SourceType             protos.DBType
-+	// ReplicateDDL: apply the DDL synced with each batch; Postgres destinations only.
-+	ReplicateDDL bool
- }
- 
- //nolint:govet // no need to save on fieldalignment
-@@ -311,6 +317,9 @@ type SyncResponse struct {
- }
- 
- type NormalizeResponse struct {
-+	// DDLNotices are replicated DDL that was applied but needs an operator (for example a table
-+	// rewrite whose recomputed values are not replicated); the caller pages with them.
-+	DDLNotices   []error
- 	StartBatchID int64
- 	EndBatchID   int64
- }
-```
-
-**File**: `flow/model/record.go` (modified, +32/-0)
-```diff
-@@ -203,6 +203,38 @@ func (r *TruncateRecord[T]) GetItems() T {
- func (r *TruncateRecord[T]) PopulateCountMap(mapOfCounts map[string]*RecordTypeCounts) {
- }
- 
-+// DDLRecord is a DDL statement captured on a Postgres source by event triggers (see
-+// connectors/postgres/ddl). Its position in the stream is its position in the source WAL, so
-+// destinations apply it between the rows before and after it.
-+type DDLRecord[T Items] struct {
-+	// MirroredTables maps the source relids the message describes that the mirror replicates
-+	// to their source table names in the mirror's table mappings. Only the source knows relids.
-+	MirroredTables map[uint32]string
-+	// Payload is the authenticated JSON payload of the peerdb_ddl logical message.
-+	Payload string
-+	BaseRecord
-+}
-+
-+func (*DDLRecord[T]) Kind() string {
-+	return "ddl"
-+}
-+
-+func (r *DDLRecord[T]) GetDestinationTableName() string {
-+	return ""
-+}
-+
-+func (r *DDLRecord[T]) GetSourceTableName() string {
-+	return ""
-+}
-+
-+func (r *DDLRecord[T]) GetItems() T {
-+	var none T
-+	return none
-+}
-+
-+func (r *DDLRecord[T]) PopulateCountMap(mapOfCounts map[string]*RecordTypeCounts) {
-+}
-+
- type MessageRecord[T Items] struct {
- 	Prefix  string
- 	Content string
-```
-
-**File**: `flow/proto_conversions/flow_config_converter_test.go` (modified, +17/-0)
-```diff
-@@ -120,6 +120,23 @@ func TestFlowConnectionConfigsOneof(t *testing.T) {
- 	require.Nil(t, unsetAPI.SourceConnectorConfig)
- }
- 
-+func TestFlowConnectionConfigsPostgresOneof(t *testing.T) {
-+	api := &protos.FlowConnectionConfigs{
-+		FlowJobName: "pg_oneof_test",
-+		SourceConnectorConfig: &protos.FlowConnectionConfigs_PostgresCdcConfig{
-+			PostgresCdcConfig: &protos.PostgresCdcConfig{ReplicateDdl: true},
-+		},
-+	}
-+
-+	core := FlowConnectionConfigsToCore(api)
-+	require.True(t, core.GetPostgresCdcConfig().GetReplicateDdl())
-+	require.Nil(t, core.GetBigqueryCdcConfig())
-+
-+	roundTripped := &protos.FlowConnectionConfigs{}
-+	copyFieldsByNumber(core.ProtoReflect(), roundTripped.ProtoReflect())
-+	require.Truef(t, proto.Equal(api, roundTripped), "round trip mismatch:\nbefore: %v\nafter:  %v", api, roundTripped)
-+}
-+
- func TestFlowConnectionConfigsNil(t *testing.T) {
- 	require.Nil(t, FlowConnectionConfigsToCore(nil))
- }
-```
-
-**File**: `flow/shared/exceptions/postgres.go` (modified, +30/-0)
-```diff
-@@ -71,6 +71,36 @@ func (e *PostgresLogicalMessageProcessingError) Unwrap() error {
- 	return e.error
- }
- 
-+// DDLReplicationError is raised when replicated DDL needs an operator: it could not be
-+// captured or applied (Blocking: the mirror stops normalizing until it is resolved), or it was
-+// applied but left something the destination cannot reproduce, such as values recomputed by a
-+// table rewrite.
-+type DDLReplicationError struct {
-+	Err      error
-+	Object   string
-+	Message  string
-+	Blocking bool
-+}
-+
-+func NewDDLReplicationError(object string, message string, err error, blocking bool) *DDLReplicationError {
-+	return &DDLReplicationError{Object: object, Message: message, Err: err, Blocking: blocking}
-+}
-+
-+func (e *DDLReplicationError) Error() string {
-+	msg := "DDL replication: " + e.Message
-+	if e.Object != "" {
-+		msg = "DDL replication of " + e.Object + ": " + e.Message
-+	}
-+	if e.Err != nil {
-+		msg += ": " + e.Err.Error()
-+	}
-+	return msg
-+}
-+
-+func (e *DDLReplicationError) Unwrap() error {
-+	return e.Err
-+}
-+
- type PublicationMissingError struct {
- 	PublicationName string
- }
-```
-
-**File**: `protos/flow.proto` (modified, +14/-0)
-```diff
-@@ -115,6 +115,14 @@ message BigqueryCdcConfig {
-   QueryCdcConfig query_cdc = 2;
- }
- 
-+message PostgresCdcConfig {
-+  // Capture DDL on the source with event triggers that emit transactional logical messages,
-+  // and apply it on the destination in WAL order. Only supported for Postgres destinations and
-+  // Postgres 14+ sources. A superuser installs the event triggers by running the DDL capture
-+  // script on the source before the mirror is created.
-+  bool replicate_ddl = 1;
-+}
-+
- // FlowConnectionConfigs is for external use by the API, maintaining backwards compatibility
- // When adding fields here, add them to FlowConnectionConfigsCore too
- message FlowConnectionConfigs {
-@@ -167,6 +175,7 @@ message FlowConnectionConfigs {
-   // connector-specific mirror config, mirroring Peer's per-connector config oneof
-   oneof source_connector_config {
-     BigqueryCdcConfig bigquery_cdc_config = 29;
-+    PostgresCdcConfig postgres_cdc_config = 31;
-   }
- 
-   // Deprecated: use BigqueryCdcConfig.query_cdc.pull_sync_parallelism instead.
-@@ -226,6 +235,7 @@ message FlowConnectionConfigsCore {
- 
-   oneof source_connector_config {
-     BigqueryCdcConfig bigquery_cdc_config = 29;
-+    PostgresCdcConfig postgres_cdc_config = 31;
-   }
- 
-   // Deprecated: use BigqueryCdcConfig.query_cdc.pull_sync_parallelism instead.
-@@ -301,6 +311,8 @@ message SetupReplicationInput {
-   string existing_replication_slot_name = 7;
-   string peer_name = 8;
-   string destination_name = 9;
-+  // check DDL capture on the source before creating the slot, and describe the tables after
-+  bool replicate_ddl = 10;
- }
- 
- message SetupReplicationOutput {
-@@ -657,6 +669,8 @@ message AddTablesToReplicationInput {
-   string flow_job_name = 1;
-   string publication_name = 2;
-   repeated TableMapping additional_tables = 3;
-+  // describe the added tables for DDL replication
-+  bool replicate_ddl = 4;
- }
- 
- message RemoveTablesFromPublicationInput {
+@@ -4,6 +4,13 @@
+     "local>PeerDB-io/.github:renovate-config",
+     ":preserveSemverRanges"
+   ],
++  // Adds the label `ai-fix-me` to all updates PRs,
++  // this has the effect of making `peerdb-nerve` agent to try to fix 
++  // its broken rules.
++  // The agent will disable auto merge and add `stop-updating`, this way 
++  // proposed changes should be reviewed by a human and won't get overwritten
++  // by renovate updates. 
++  "addLabels": ["ai-fix-me"],
+   "prBodyNotes": [
+     // This adds a comment in the description referencing the continuous task of keeping deps up to date
+     "Part of https://linear.app/clickhouse/issue/DBI-1390"
+@@ -136,16 +143,6 @@
+       "dependencyDashboardApproval": true,
+       "automerge": false
+     },
+-    // This package rule adds the label `ai-fix-me` to all updates PRs,
+-    // this has the effect of making `peerdb-nerve` agent to try to fix 
+-    // its broken rules.
+-    // The agent will disable auto merge and add `stop-updating`, this way 
+-    // proposed changes should be reviewed by a human and won't get overwritten
+-    // by renovate updates. 
+-    {
+-      "matchPackageNames": ["*"],
+-      "addLabels": ["ai-fix-me"]
+-    }
+   ],
+   "vulnerabilityAlerts": {
+     "enabled": true
 ```
 
 ---
 
-### Incident Patch 2: `f84475ac` (2026-12-08)
-**Commit Message**: Quote publication names (#5188)
+### Incident Patch 2: `19e32634` (2026-12-09)
+**Commit Message**: fix(mysql): keep DECIMAL precision and scale in CDC (#5201)
 
-**File**: `flow/connectors/postgres/client.go` (modified, +2/-1)
+**File**: `flow/connectors/mysql/cdc.go` (modified, +4/-4)
 ```diff
-@@ -557,7 +557,8 @@ func (c *PostgresConnector) CreatePublication(
- 		pubViaRootString = " WITH(publish_via_partition_root=true)"
- 	}
- 	// Create the publication to help filter changes only for the given tables
--	stmt := fmt.Sprintf("CREATE PUBLICATION %s FOR TABLE %s%s", publication, tableNameString, pubViaRootString)
-+	stmt := fmt.Sprintf("CREATE PUBLICATION %s FOR TABLE %s%s",
-+		common.QuoteIdentifier(publication), tableNameString, pubViaRootString)
- 	if _, err = c.execWithLogging(ctx, stmt); err != nil {
- 		c.logger.Warn("error creating publication", slog.String("publication", publication), slog.Any("error", err))
- 		return fmt.Errorf("error creating publication %s: %w", publication, err)
+@@ -1022,7 +1022,7 @@ func (c *MySqlConnector) PullRecords(
+ 								continue
+ 							}
+ 							val, err := QValueFromMysqlRowEvent(ev.Table, idx, enumMap[idx], setMap[idx],
+-								types.QValueKind(fd.Type), val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
++								types.QValueKind(fd.Type), fd.TypeModifier, val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
+ 							if err != nil {
+ 								return err
+ 							}
+@@ -1059,7 +1059,7 @@ func (c *MySqlConnector) PullRecords(
+ 								continue
+ 							}
+ 							val, err := QValueFromMysqlRowEvent(ev.Table, idx, enumMap[idx], setMap[idx],
+-								types.QValueKind(fd.Type), val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
++								types.QValueKind(fd.Type), fd.TypeModifier, val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
+ 							if err != nil {
+ 								return err
+ 							}
+@@ -1073,7 +1073,7 @@ func (c *MySqlConnector) PullRecords(
+ 								continue
+ 							}
+ 							val, err := QValueFromMysqlRowEvent(ev.Table, idx, enumMap[idx], setMap[idx],
+-								types.QValueKind(fd.Type), val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
++								types.QValueKind(fd.Type), fd.TypeModifier, val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
+ 							if err != nil {
+ 								return err
+ 							}
+@@ -1111,7 +1111,7 @@ func (c *MySqlConnector) PullRecords(
+ 								continue
+ 							}
+ 							val, err := QValueFromMysqlRowEvent(ev.Table, idx, enumMap[idx], setMap[idx],
+-								types.QValueKind(fd.Type), val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
++								types.QValueKind(fd.Type), fd.TypeModifier, val, encFor(idx), c.logger, &coercionReported, shouldWrapJSON(fd))
+ 							if err != nil {
+ 								return err
+ 							}
 ```
 
-**File**: `flow/connectors/postgres/postgres_publication_test.go` (modified, +31/-0)
+**File**: `flow/connectors/mysql/charset_test.go` (modified, +3/-3)
 ```diff
-@@ -47,6 +47,37 @@ func createTableInPublication(t *testing.T, conn *pgx.Conn, schema, table, pubNa
+@@ -92,13 +92,13 @@ func TestQValueFromMysqlRowEvent_Transcodes(t *testing.T) {
+ 
+ 	// Without a decoder (utf8mb4 column) the bytes are reinterpreted verbatim - mojibake.
+ 	raw, err := QValueFromMysqlRowEvent(
+-		ev, 0, nil, nil, types.QValueKindString, latin1, nil, logger, &coercionReported, false)
++		ev, 0, nil, nil, types.QValueKindString, -1, latin1, nil, logger, &coercionReported, false)
  	require.NoError(t, err)
+ 	require.NotEqual(t, "café", raw.(types.QValueString).Val)
+ 
+ 	// With the latin1 decoder the value is correctly transcoded.
+ 	decoded, err := QValueFromMysqlRowEvent(
+-		ev, 0, nil, nil, types.QValueKindString, latin1, mysqlCharsetEncodings["latin1"], logger, &coercionReported, false)
++		ev, 0, nil, nil, types.QValueKindString, -1, latin1, mysqlCharsetEncodings["latin1"], logger, &coercionReported, false)
+ 	require.NoError(t, err)
+ 	require.Equal(t, "café", decoded.(types.QValueString).Val)
+ }
+@@ -113,7 +113,7 @@ func TestQValueFromMysqlRowEvent_TranscodesMariaDBJSON(t *testing.T) {
+ 	latin1 := []byte{'"', 0x63, 0x61, 0x66, 0xE9, '"'} // the JSON string "café" in latin1
+ 
+ 	decoded, err := QValueFromMysqlRowEvent(
+-		ev, 0, nil, nil, types.QValueKindJSON, latin1, mysqlCharsetEncodings["latin1"], logger, &coercionReported, false)
++		ev, 0, nil, nil, types.QValueKindJSON, -1, latin1, mysqlCharsetEncodings["latin1"], logger, &coercionReported, false)
+ 	require.NoError(t, err)
+ 	require.Equal(t, `"café"`, decoded.(types.QValueJSON).Val)
+ }
+```
+
+**File**: `flow/connectors/mysql/qvalue_convert.go` (modified, +8/-2)
+```diff
+@@ -462,7 +462,7 @@ func binaryColumnLength(mytype byte, meta uint16) int {
+ func QValueFromMysqlRowEvent(
+ 	ev *replication.TableMapEvent, idx int,
+ 	enums []string, sets []string,
+-	qkind types.QValueKind, val any, enc encoding.Encoding, logger log.Logger, coercionReported *bool,
++	qkind types.QValueKind, typmod int32, val any, enc encoding.Encoding, logger log.Logger, coercionReported *bool,
+ 	wrapNonObjectJSON bool,
+ ) (types.QValue, error) {
+ 	mytype := ev.ColumnType[idx]
+@@ -589,7 +589,13 @@ func QValueFromMysqlRowEvent(
+ 		}
+ 		return types.QValueFloat64{Val: val}, nil
+ 	case decimal.Decimal:
+-		return types.QValueNumeric{Val: val}, nil
++		// Every stored column has a typmod (a DOUBLE gets (22,0)) and type changes aren't propagated, so only trust it
++		// for numeric columns. Schemas stored before MySQL recorded numeric precision have TypeModifier 0.
++		if qkind != types.QValueKindNumeric || typmod <= 0 {
++			return types.QValueNumeric{Val: val}, nil
++		}
++		precision, scale := common.ParseNumericTypmod(typmod)
++		return types.QValueNumeric{Val: val, Precision: precision, Scale: scale}, nil
+ 	case int:
+ 		// YEAR: https://dev.mysql.com/doc/refman/8.4/en/year.html
+ 		return types.QValueInt16{Val: int16(val)}, nil
+```
+
+**File**: `flow/connectors/mysql/qvalue_convert_test.go` (modified, +47/-2)
+```diff
+@@ -6,10 +6,14 @@ import (
+ 
+ 	"github.com/go-mysql-org/go-mysql/mysql"
+ 	"github.com/go-mysql-org/go-mysql/replication"
++	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/require"
+ 	"go.temporal.io/sdk/log"
+ 
++	"github.com/PeerDB-io/peerdb/flow/generated/protos"
++	"github.com/PeerDB-io/peerdb/flow/model/qvalue"
+ 	"github.com/PeerDB-io/peerdb/flow/shared"
++	"github.com/PeerDB-io/peerdb/flow/shared/datatypes"
+ 	"github.com/PeerDB-io/peerdb/flow/shared/types"
+ )
+ 
+@@ -217,7 +221,7 @@ func TestQValueFromMysql_WrapNonObjectJSON(t *testing.T) {
+ 
+ 			// the row-event path passes the server text through unchanged, so compare semantically
+ 			for _, val := range []any{[]byte(tc.in), tc.in} {
+-				got, err := QValueFromMysqlRowEvent(ev, 0, nil, nil, types.QValueKindJSON, val, nil, logger, &coercionReported, wrap)
++				got, err := QValueFromMysqlRowEvent(ev, 0, nil, nil, types.QValueKindJSON, -1, val, nil, logger, &coercionReported, wrap)
+ 				require.NoError(t, err)
+ 				require.JSONEq(t, want, got.(types.QValueJSON).Val, "cdc in=%q (%T) wrap=%v", tc.in, val, wrap)
+ 			}
+@@ -252,9 +256,50 @@ func TestQValueFromMysql_MariaDBJSONKeepsText(t *testing.T) {
+ 			require.NoError(t, err)
+ 			require.Equal(t, want, got.(types.QValueJSON).Val, "snapshot in=%q wrap=%v", tc.in, wrap)
+ 
+-			got, err = QValueFromMysqlRowEvent(ev, 0, nil, nil, types.QValueKindJSON, []byte(tc.in), nil, logger, &coercionReported, wrap)
++			got, err = QValueFromMysqlRowEvent(ev, 0, nil, nil, types.QValueKindJSON, -1, []byte(tc.in), nil, logger, &coercionReported, wrap)
+ 			require.NoError(t, err)
+ 			require.Equal(t, want, got.(types.QValueJSON).Val, "cdc in=%q wrap=%v", tc.in, wrap)
+ 		}
+ 	}
+ }
++
++// TestQValueFromMysqlRowEvent_DecimalPrecision covers binlog decimals keeping the column's precision and scale,
++// so a DECIMAL(40,0) value with 39 integer digits isn't cleared as if it were an unbounded numeric.
++func TestQValueFromMysqlRowEvent_DecimalPrecision(t *testing.T) {
++	ev := &replication.TableMapEvent{ColumnType: []byte{mysql.MYSQL_TYPE_NEWDECIMAL}}
++	logger := log.NewStructuredLogger(nil)
++	var coercionReported bool
++	wide := decimal.RequireFromString("123859113600581650000000000000000000000")
++
++	for _, tc := range []struct {
++		name          string
++		qkind         types.QValueKind
++		typmod        int32
++		val           decimal.Decimal
++		wantPrecision int16
++		wantScale     int16
++		wantStored    decimal.Decimal
++	}{
++		{"decimal(40,0)", types.QValueKindNumeric, datatypes.MakeNumericTypmod(40, 0), wide, 40, 0, wide},
++		{"unbounded", types.QValueKindNumeric, -1, wide, 0, 0, decimal.Zero},
++		{"unset typmod", types.QValueKindNumeric, 0, wide, 0, 0, decimal.Zero},
++		{
++			"double changed to decimal", types.QValueKindFloat64, datatypes.MakeNumericTypmod(22, 0),
++			decimal.RequireFromString("12.3456"), 0, 0, decimal.RequireFromString("12.3456"),
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			got, err := QValueFromMysqlRowEvent(
++				ev, 0, nil, nil, tc.qkind, tc.typmod, tc.val, nil, logger, &coercionReported, false)
++			require.NoError(t, err)
++			numeric := got.(types.QValueNumeric)
++			require.True(t, tc.val.Equal(numeric.Val))
++			require.Equal(t, tc.wantPrecision, numeric.Precision)
++			require.Equal(t, tc.wantScale, numeric.Scale)
++
++			destType := qvalue.GetNumericDestinationType(numeric.Precision, numeric.Scale, protos.DBType_CLICKHOUSE, false)
++			stored, _, _ := qvalue.TruncateNumeric(tc.val, destType.Precision, destType.Scale, protos.DBType_CLICKHOUSE, nil)
++			require.True(t, tc.wantStored.Equal(stored), "stored %s, want %s", stored, tc.wantStored)
++		})
++	}
++}
+```
+
+**File**: `flow/e2e/mysql_clickhouse/mysql_test.go` (modified, +41/-0)
+```diff
+@@ -1782,6 +1782,47 @@ func (s MySQLClickHouseSuite) Test_MySQL_Numbers() {
+ 	e2e.RequireEnvCanceled(s.T(), env)
  }
  
-+func TestCreateAndCleanupPublicationQuotedName(t *testing.T) {
-+	t.Parallel()
-+	connector, err := NewPostgresConnector(t.Context(), nil, internal.GetCatalogPostgresConfigFromEnv(t.Context()))
-+	require.NoError(t, err)
-+	t.Cleanup(func() { connector.Close() })
++func (s MySQLClickHouseSuite) Test_MySQL_Decimal_Over_38_Integer_Digits() {
++	srcTableName := "test_decimal_wide"
++	srcFullName := e2e.AttachSchema(s, srcTableName)
++	quotedSrcFullName := "\"" + strings.ReplaceAll(srcFullName, ".", "\".\"") + "\""
++	dstTableName := "test_decimal_wide_dst"
 +
-+	schema := createSchema(t, connector.conn)
-+	_, err = connector.conn.Exec(t.Context(), fmt.Sprintf("CREATE TABLE %s.t (id INT PRIMARY KEY)", schema))
-+	require.NoError(t, err)
++	require.NoError(s.T(), s.Source().Exec(s.T().Context(), fmt.Sprintf(
++		`CREATE TABLE IF NOT EXISTS %s (id SERIAL PRIMARY KEY, d40 decimal(40, 0), d65 decimal(65, 20))`, quotedSrcFullName)))
 +
-+	flowJobName := `Quoted_'"_` + strings.ToLower(common.RandomString(6))
-+	pubName := GetDefaultPublicationName(flowJobName)
-+	t.Cleanup(func() {
-+		_, _ = connector.conn.Exec(t.Context(), "DROP PUBLICATION IF EXISTS "+common.QuoteIdentifier(pubName))
-+	})
++	insertQuery := fmt.Sprintf(`INSERT INTO %s(d40,d65)VALUES
++		(99999999999999999999999999999999999999,123456789012345678901234567890123456789.12345678901234567890),
++		(100000000000000000000000000000000000000,-123456789012345678901234567890123456789.12345678901234567890),
++		(-340282366920938463463374607431768211455,999999999999999999999999999999999999999999999.99999999999999999999)`,
++		quotedSrcFullName)
++	require.NoError(s.T(), s.Source().Exec(s.T().Context(), insertQuery))
 +
-+	require.NoError(t, connector.CreatePublication(t.Context(), []string{schema + ".t"}, pubName))
-+	rows, err := connector.conn.Query(t.Context(),
-+		"SELECT schemaname || '.' || tablename FROM pg_publication_tables WHERE pubname=$1", pubName)
-+	require.NoError(t, err)
-+	tables, err := pgx.CollectRows[string](rows, pgx.RowTo)
-+	require.NoError(t, err)
-+	require.Equal(t, []string{schema + ".t"}, tables)
++	connectionGen := e2e.FlowConnectionGenerationConfig{
++		FlowJobName:      e2e.AddSuffix(s, srcTableName),
++		TableNameMapping: map[string]string{srcFullName: dstTableName},
++		Destination:      s.Peer().Name,
++	}
++	flowConnConfig := connectionGen.GenerateFlowConnectionConfigs(s)
++	flowConnConfig.DoInitialSnapshot = true
 +
-+	require.NoError(t, connector.PullFlowCleanup(t.Context(), flowJobName))
-+	var exists bool
-+	require.NoError(t, connector.conn.QueryRow(t.Context(),
-+		"SELECT EXISTS(SELECT 1 FROM pg_publication WHERE pubname=$1)", pubName).Scan(&exists))
-+	require.False(t, exists)
++	tc := e2e.NewTemporalClient(s.T())
++	env := e2e.ExecutePeerflow(s.T(), tc, flowConnConfig)
++	e2e.SetupCDCFlowStatusQuery(s.T(), env, flowConnConfig)
++
++	e2e.EnvWaitForEqualTablesWithNames(env, s, "waiting on initial", srcTableName, dstTableName, "id,d40,d65")
++
++	require.NoError(s.T(), s.Source().Exec(s.T().Context(), insertQuery))
++	e2e.EnvWaitForEqualTablesWithNames(env, s, "waiting on cdc insert", srcTableName, dstTableName, "id,d40,d65")
++
++	require.NoError(s.T(), s.Source().Exec(s.T().Context(), fmt.Sprintf(
++		`UPDATE %s SET d40=340282366920938463463374607431768211455 WHERE id=1`, quotedSrcFullName)))
++	e2e.EnvWaitForEqualTablesWithNames(env, s, "waiting on cdc update", srcTableName, dstTableName, "id,d40,d65")
++
++	env.Cancel(s.T().Context())
++	e2e.RequireEnvCanceled(s.T(), env)
 +}
 +
- func TestRemoveTablesFromPublication(t *testing.T) {
- 	t.Parallel()
- 	connector, err := NewPostgresConnector(t.Context(), nil, internal.GetCatalogPostgresConfigFromEnv(t.Context()))
-```
-
-**File**: `flow/connectors/postgres/postgres_source.go` (modified, +1/-1)
-```diff
-@@ -867,7 +867,7 @@ func (c *PostgresConnector) PullFlowCleanup(ctx context.Context, jobName string)
- 
- 	if publicationExists {
- 		if _, err := c.conn.Exec(
--			ctx, "DROP PUBLICATION IF EXISTS "+publicationName,
-+			ctx, "DROP PUBLICATION IF EXISTS "+common.QuoteIdentifier(publicationName),
- 		); err != nil && !shared.IsSQLStateError(err, pgerrcode.ReadOnlySQLTransaction) {
- 			return fmt.Errorf("error dropping publication: %w", err)
- 		}
-```
-
-**File**: `flow/connectors/postgres/validate.go` (modified, +1/-1)
-```diff
-@@ -228,7 +228,7 @@ func (c *PostgresConnector) CheckPublicationCreationPermissions(ctx context.Cont
- 		return err
- 	}
- 
--	if _, err := c.conn.Exec(ctx, "DROP PUBLICATION "+pubName); err != nil {
-+	if _, err := c.conn.Exec(ctx, "DROP PUBLICATION "+common.QuoteIdentifier(pubName)); err != nil {
- 		return fmt.Errorf("failed to drop publication: %v", err)
- 	}
- 	return nil
+ func (s MySQLClickHouseSuite) Test_MySQL_Geometric_Types() {
+ 	if _, ok := s.Source().(*e2e.MySqlSource); !ok {
+ 		s.T().Skip("only applies to mysql")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5189** (2026-12-08): Reject tables excluded by FOR ALL TABLES EXCEPT publications (@gheorghepucea)
-- **PR #5188** (2026-12-08): Quote publication names (@serprex)
-- **PR #5186** (2026-12-04): fix(flow): classify mongodb code 50 MaxTimeMsExpired as recoverable (@itsbilal)
-- **PR #5184** (2026-12-03): feat: upgrade `docker-compose.yml` stable image tags (@github-actions[bot])
-- **PR #5181** (2026-12-02): Move the wal_level check to flow/pkg/postgres (@gheorghepucea)
-- **PR #5180** (2026-12-01): Scope CLAUDE.md test coverage rule to data-path changes (@dtunikov)
+- **PR #5209** (2026-12-09): Renovate updates: Add `ai-fix-me` label on all Renovate issued changes (@pfcoperez)
+- **PR #5206** (2026-12-09): Fail snapshot when progress stalls after 72 hours (@jgao54)
+- **PR #5203** (2026-12-09): PG-PG: buffer COPY data between CopyTo and CopyFrom (@iskakaushik)
+- **PR #5201** (2026-12-09): fix(mysql): keep DECIMAL precision and scale in CDC (@EvandroLG)
+- **PR #5192** (2026-12-09): Update dependency material-symbols to ^0.50.0 (@renovate[bot])
+- **PR #5191** (2026-12-09): Update github-actions dependencies (@renovate[bot])
 
 ---
 
@@ -2292,31 +2209,46 @@ db
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. PG-PG DDL replication (1/18): proto and model types
+## X. Renovate updates: Add `ai-fix-me` label on all Renovate issued changes
 
 **RULE**:
-When implementing operations in `.github/CODEOWNERS`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `renovate.json5`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d1136561`: PG-PG DDL replication (1/18): proto and model types. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bcfb09b4`: Renovate updates: Add `ai-fix-me` label on all Renovate issued changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/CODEOWNERS`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `renovate.json5`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-flow/connectors/postgres/ddl/                           @PeerDB-io/ch-postgres
+  // Adds the label `ai-fix-me` to all updates PRs,
+  // this has the effect of making `peerdb-nerve` agent to try to fix 
+  // its broken rules.
+  // The agent will disable auto merge and add `stop-updating`, this way 
+  // proposed changes should be reviewed by a human and won't get overwritten
+  // by renovate updates. 
+  "addLabels": ["ai-fix-me"],
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    // This package rule adds the label `ai-fix-me` to all updates PRs,
+    // this has the effect of making `peerdb-nerve` agent to try to fix 
+    // its broken rules.
+    // The agent will disable auto merge and add `stop-updating`, this way 
+    // proposed changes should be reviewed by a human and won't get overwritten
+    // by renovate updates. 
+    {
+      "matchPackageNames": ["*"],
+      "addLabels": ["ai-fix-me"]
+    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d1136561` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bcfb09b4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

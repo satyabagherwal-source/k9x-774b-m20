@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T02:34:23.449Z",
+  "last_updated": "2026-12-10T02:46:37.249Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -560,14 +560,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-taichuai-zdtaichu5-0-9b",
-      "content_hash": "3f30c7e1b88401962f3a908101f2932a3ef77ac7cfd082e4c58fc6f7347e8cdc",
-      "verified_at": "2026-12-05T10:48:41.929Z",
+      "content_hash": "1a5373847a1061cd42d6ee05300252ab8bf07aa42781e97c71c0e300a3465e42",
+      "verified_at": "2026-12-10T02:46:22.886Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T10:48:41.929Z"
+      "last_updated": "2026-12-10T02:46:22.886Z"
     },
     "Comfy-Org/Qwen-Image-2.1": {
       "repository": "Comfy-Org/Qwen-Image-2.1",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "bb32bc8aec96d8189082aad28f306df0915e29083b0b6f22181361aa09970dbf",
-      "verified_at": "2026-12-09T04:09:22.404Z",
+      "content_hash": "4edfb09ff68cf23c0899a046571b003bfc67f5f3a1d17c2a72764380396ceece",
+      "verified_at": "2026-12-10T02:46:31.925Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T04:09:22.404Z"
+      "last_updated": "2026-12-10T02:46:31.925Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -7881,14 +7881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-citusdata-citus",
-      "content_hash": "841074c7f47aa8c21ff7d95d114b8b8d6adfe32283fbda331289b35a5d1f840b",
-      "verified_at": "2026-12-02T21:19:49.417Z",
+      "content_hash": "c7d9709ae1e69eb38f572a272fd92a1598cf6ae79e4b0660080af0277330f338",
+      "verified_at": "2026-12-10T02:46:37.248Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T21:19:49.417Z"
+      "last_updated": "2026-12-10T02:46:37.248Z"
     },
     "reshaped-ui/reshaped": {
       "repository": "reshaped-ui/reshaped",
