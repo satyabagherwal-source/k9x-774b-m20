@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T05:14:49.128Z",
+  "last_updated": "2026-12-10T05:27:14.932Z",
   "total_records": 3759,
   "domains": {
     "A": {
@@ -11581,8 +11581,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-research-knowledge-intelligence-i.md",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
-      "content_hash": "d0c9b3e277b9a9de22a4ed037ed78bf6d1d531794a7092fe37c003f559bd436a",
-      "created_at": "2026-12-05T13:49:19.051Z"
+      "content_hash": "591c1642f3479d31f9255018f64124bfd9fe60e73b6e871c1dbb9abd2d9a659f",
+      "created_at": "2026-12-10T05:26:50.848Z"
     },
     "domain_intelligence-technical-construction-intelligence-nervjs-taro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nervjs-taro-core-invariants",
@@ -11668,8 +11668,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-learnings-research-knowledge-inte.md",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings",
-      "content_hash": "06501c16aa23b6977a41bea1ee66508ac44a6830426cc5b7578881947cdb9da3",
-      "created_at": "2026-12-05T13:49:30.725Z"
+      "content_hash": "9943284dd978614973f22cd5c26bf24fbca34441b16dc89cd7874cd080cc70af",
+      "created_at": "2026-12-10T05:27:12.995Z"
     },
     "domain_intelligence-technical-construction-intelligence-nervjs-taro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nervjs-taro-learnings-core-invariants",
@@ -17090,8 +17090,8 @@
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "repository": "agent-of-empires/agent-of-empires",
-      "content_hash": "76d85b9fc9ab763063550df1177215dcb4759d85f067d4f4d9a392678efe0e5f",
-      "created_at": "2026-12-05T22:54:11.773Z"
+      "content_hash": "a942c879dceccad6c1892f86c8af6683f9840bea17cc28ce334b61fc02e57e8f",
+      "created_at": "2026-12-10T05:26:53.632Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants",
@@ -17117,8 +17117,8 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-learnings-architecture-intelligence-agent-of-e.md",
       "repository": "agent-of-empires-agent-of-empires-learnings",
-      "content_hash": "9cfb87098ba637c381e3f1c5dc2d4ddf56f91be4dd701de7b4bd4f362a0a986b",
-      "created_at": "2026-12-05T22:54:30.822Z"
+      "content_hash": "f19ccf55f8591d4c7a48f52ed24d342cf7bd24eae25357e9e6d5959d05e6348d",
+      "created_at": "2026-12-10T05:27:11.842Z"
     },
     "DOM-D-C580DAE3": {
       "record_id": "DOM-D-C580DAE3",
@@ -19445,8 +19445,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "cd396ee227493e90cf42b66d21e501f8130ad3b3571140d7a1f27b4a238b35df",
-      "created_at": "2026-12-09T04:55:42.476Z"
+      "content_hash": "48bb71b300a0d9d14190390944f84dc629c8e4de28b2ae35a81fa2bf3dba4358",
+      "created_at": "2026-12-10T05:27:07.024Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -26545,8 +26545,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "df20d4cef1a2a05b1bc016022fc6d1a5946207bc614fbd024b572c6ed97090f2",
-      "created_at": "2026-12-08T18:47:25.296Z"
+      "content_hash": "ba686e78d60d8ebe535a26ef0a48c910c9fe95dfa8945f18aecec4864b4b63a3",
+      "created_at": "2026-12-10T05:27:03.255Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -26563,8 +26563,8 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-learnings-content-information-intelligence-sigstore-cosign-learn.md",
       "repository": "sigstore-cosign-learnings",
-      "content_hash": "a92462324c56a207bb908e960b38130485299c3aab301a8b0fb4d1ae9a3f021a",
-      "created_at": "2026-12-08T18:47:32.531Z"
+      "content_hash": "674965ac72bafb9671819eb44b7daf741d819451d905c5d3b21fba8eecc58289",
+      "created_at": "2026-12-10T05:27:14.932Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants",

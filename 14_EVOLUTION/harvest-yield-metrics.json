@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T05:14:39.612Z",
-  "total_cycles_completed": 16753,
-  "total_learnings_persisted": 16753,
-  "total_rules_promoted": 14377,
+  "last_updated": "2026-12-10T05:27:06.199Z",
+  "total_cycles_completed": 16757,
+  "total_learnings_persisted": 16757,
+  "total_rules_promoted": 14380,
   "history": [
-    {
-      "timestamp": "2026-12-09T14:21:24.484Z",
-      "repository": "TenStrip/10Eros-Max",
-      "learningId": "learn-huggingface-tenstrip-10eros-max",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T14:21:26.918Z",
-      "repository": "o2sh/onefetch",
-      "learningId": "learn-github-o2sh-onefetch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T14:21:33.318Z",
-      "repository": "feathersjs/feathers",
-      "learningId": "learn-github-feathersjs-feathers",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T14:21:39.821Z",
-      "repository": "langchain4j/langchain4j",
-      "learningId": "learn-github-langchain4j-langchain4j",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T14:33:13.269Z",
       "repository": "inclusionAI/Ling-3.2-air",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-10T05:14:39.612Z",
       "repository": "MariaDB/server",
       "learningId": "learn-github-mariadb-server",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T05:26:50.434Z",
+      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T05:26:52.837Z",
+      "repository": "agent-of-empires/agent-of-empires",
+      "learningId": "learn-github-agent-of-empires-agent-of-empires",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T05:27:02.449Z",
+      "repository": "sigstore/cosign",
+      "learningId": "learn-github-sigstore-cosign",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T05:27:06.199Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

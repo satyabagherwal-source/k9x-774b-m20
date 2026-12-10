@@ -17772,3 +17772,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-10T05:14:23.891Z |
 | `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `50ae9665` | Multi-dimensional audit evidence | 2026-12-10T05:14:31.161Z |
 | `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `08c58268` | Multi-dimensional audit evidence | 2026-12-10T05:14:39.605Z |
+| `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-10T05:26:50.426Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `99c31b19` | Multi-dimensional audit evidence | 2026-12-10T05:26:52.830Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `15ccb15e` | Multi-dimensional audit evidence | 2026-12-10T05:27:02.442Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `8983443d` | Multi-dimensional audit evidence | 2026-12-10T05:27:06.192Z |

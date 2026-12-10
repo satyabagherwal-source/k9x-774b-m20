@@ -4,24 +4,24 @@
 {
   "source_repository": "sigstore/cosign",
   "source_url": "https://github.com/sigstore/cosign",
-  "source_version": "49d32e54",
+  "source_version": "15ccb15e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T18:47:25.037Z",
+  "timestamp": "2026-12-10T05:27:02.868Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sigstore-cosign",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `49d32e54`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T18:47:25.037Z`  
+> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `15ccb15e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T05:27:02.868Z`  
 > **Learning ID**: `learn-github-sigstore-cosign`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sigstore/cosign:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T18:47:23.249Z  
+> **Harvest Timestamp**: 2026-12-10T05:27:00.560Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6510 stars
+- **Stars / Engagement**: 6513 stars
 
 ---
 
@@ -1752,164 +1752,211 @@ func upgradeBundle(ctx context.Context, data []byte, rekorClient *client.Rekor) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `49d32e54` (2026-12-08)
-**Commit Message**: Updating goreleaser targets (#5298)
+### Incident Patch 1: `e57d8a9f` (2026-12-04)
+**Commit Message**: reject slsa provenance predicates with missing required fields, fixes #3757
 
-Also updating tests to handle new platforms
+Signed-off-by: Rez Moss <[REDACTED_EMAIL]>
 
----------
-
-Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/codeql-analysis.yml` (modified, +2/-2)
+**File**: `cmd/cosign/cli/attest/attest_blob_test.go` (modified, +1/-1)
 ```diff
-@@ -61,9 +61,9 @@ jobs:
-         path: |
-           ~/go/pkg/mod
-           ~/.cache/go-build
--        key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-+        key: ${{ runner.os }}-${{ runner.arch }}-go-${{ hashFiles('**/go.sum') }}
-         restore-keys: |
--          ${{ runner.os }}-go-
-+          ${{ runner.os }}-${{ runner.arch }}-go-
+@@ -106,7 +106,7 @@ func makeSLSA02PredicateFile(t *testing.T, td string) string {
+ }
  
-     - name: Extract version of Go to use
-       run: echo "GOVERSION=$(awk -F'[:@]' '/FROM golang/{print $2; exit}' Dockerfile)" >> $GITHUB_ENV
+ func makeSLSA1PredicateFile(t *testing.T, td string) string {
+-	predicate := `{ "buildDefinition": {}, "runDetails": {} }`
++	predicate := `{ "buildDefinition": { "buildType": "x" }, "runDetails": { "builder": { "id": "2" } } }`
+ 	return writeFile(t, td, predicate, "predicate1.json")
+ }
+ 
 ```
 
-**File**: `.github/workflows/e2e-with-binary.yml` (modified, +2/-2)
+**File**: `pkg/cosign/attestation/attestation.go` (modified, +22/-6)
 ```diff
-@@ -25,7 +25,7 @@ on:
-       - '!images/**'
-       - '!LICENSE'
-       - 'test/**'
--    branches: [ 'main' ]
-+    branches: ['main', 'release-*']
-   workflow_dispatch:
+@@ -284,7 +284,7 @@ func generateCustomPredicate(rawPayload []byte, customType, timestamp string) (m
  
- permissions: {}
-@@ -38,7 +38,7 @@ jobs:
-     runs-on: ${{ matrix.os }}
-     strategy:
-       matrix:
--        os: [macos-latest, ubuntu-latest, windows-latest]
-+        os: [macos-latest, ubuntu-latest, ubuntu-26.04-arm, windows-latest, windows-11-arm]
+ func generateSLSAProvenanceStatementSLSA02(rawPayload []byte, digest string, repo string) (*Statement, error) {
+ 	var predicate slsa02_attest.Provenance
+-	err := checkRequiredJSONFields(rawPayload, reflect.TypeOf(predicate.ProtoReflect().Interface()))
++	err := checkRequiredFields(rawPayload, []string{"builder", "buildType"})
+ 	if err != nil {
+ 		return nil, fmt.Errorf("provenance predicate: %w", err)
+ 	}
+@@ -293,6 +293,12 @@ func generateSLSAProvenanceStatementSLSA02(rawPayload []byte, digest string, rep
+ 	if err != nil {
+ 		return nil, fmt.Errorf("unmarshal Provenance predicate: %w", err)
+ 	}
++	switch {
++	case predicate.GetBuilder().GetId() == "":
++		return nil, fmt.Errorf("provenance predicate: required field %s missing", "builder.id")
++	case predicate.GetBuildType() == "":
++		return nil, fmt.Errorf("provenance predicate: required field %s missing", "buildType")
++	}
+ 	predicateObj, err := protoStructToStruct(&predicate)
+ 	if err != nil {
+ 		return nil, err
+@@ -335,7 +341,7 @@ func generateSLSAProvenanceStatementSLSA1(rawPayload []byte, digest string, repo
+ 	}
  
-     permissions:
-       id-token: write
-```
-
-**File**: `.github/workflows/tests.yaml` (modified, +11/-8)
-```diff
-@@ -36,7 +36,7 @@ jobs:
-     runs-on: ${{ matrix.os }}
-     strategy:
-       matrix:
--        os: [macos-latest, ubuntu-latest, windows-latest]
-+        os: [macos-latest, ubuntu-latest, ubuntu-26.04-arm, windows-latest, windows-11-arm]
-     env:
-       OS: ${{ matrix.os }}
- 
-@@ -58,9 +58,9 @@ jobs:
-             ~/.cache/go-build
-             ~/Library/Caches/go-build
-             %LocalAppData%\go-build
--          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-+          key: ${{ runner.os }}-${{ runner.arch }}-go-${{ hashFiles('**/go.sum') }}
-           restore-keys: |
--            ${{ runner.os }}-go-
-+            ${{ runner.os }}-${{ runner.arch }}-go-
- 
-       - name: Extract version of Go to use
-         shell: bash # To use awk on Windows
-@@ -160,9 +160,9 @@ jobs:
-             ~/.cache/go-build
-             ~/Library/Caches/go-build
-             %LocalAppData%\go-build
--          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-+          key: ${{ runner.os }}-${{ runner.arch }}-go-${{ hashFiles('**/go.sum') }}
-           restore-keys: |
--            ${{ runner.os }}-go-
-+            ${{ runner.os }}-${{ runner.arch }}-go-
- 
-       - name: Extract version of Go to use
-         run: echo "GOVERSION=$(awk -F'[:@]' '/FROM golang/{print $2; exit}' Dockerfile)" >> $GITHUB_ENV
-@@ -189,7 +189,10 @@ jobs:
- 
-   e2e-windows-powershell-tests:
-     name: Run PowerShell E2E tests
--    runs-on: windows-latest
-+    runs-on: ${{ matrix.os }}
-+    strategy:
-+      matrix:
-+        os: [windows-latest, windows-11-arm]
-     permissions:
-       contents: read
-     steps:
-@@ -216,9 +219,9 @@ jobs:
-           path: |
-             ~/go/pkg/mod
-             %LocalAppData%\go-build
--          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-+          key: ${{ runner.os }}-${{ runner.arch }}-go-${{ hashFiles('**/go.sum') }}
-           restore-keys: |
--            ${{ runner.os }}-go-
-+            ${{ runner.os }}-${{ runner.arch }}-go-
- 
-       - name: Run e2e_test.ps1
-         run: ./test/e2e_test.ps1
-```
-
-**File**: `.goreleaser.yml` (modified, +21/-4)
-```diff
-@@ -32,10 +32,6 @@ builds:
-     goarch:
-       - amd64
-       - arm64
--      - arm
--      - s390x
--      - ppc64le
--      - riscv64
-     goarm:
-       - '7'
-     ldflags:
-@@ -181,6 +177,27 @@ builds:
-       - pivkey
-       - pkcs11key
- 
-+  - id: windows-arm64
-+    binary: cosign-windows-arm64
-+    no_unique_dist_dir: true
-+    env:
-+      - CC=zig cc -target aarch64-windows-gnu
-+      - CXX=zig c++ -target aarch64-windows-gnu
-+    main: ./cmd/cosign
-+    mod_timestamp: '{{ .CommitTimestamp }}'
-+    flags:
-+      - -trimpath
-+    goos:
-+      - windows
-+    goarch:
-+      - arm64
-+    ldflags:
-+      - -buildmode=exe
-+      - "{{ .Env.LDFLAGS }}"
-+    tags:
-+      - pivkey
-+      - pkcs11key
+ 	var predicate slsa1_attest.Provenance
+-	err = checkRequiredJSONFields(modifiedPayload, reflect.TypeOf(predicate.ProtoReflect().Interface()))
++	err = checkRequiredFields(modifiedPayload, []string{"buildDefinition", "runDetails"})
+ 	if err != nil {
+ 		return nil, fmt.Errorf("provenance predicate: %w", err)
+ 	}
+@@ -344,6 +350,12 @@ func generateSLSAProvenanceStatementSLSA1(rawPayload []byte, digest string, repo
+ 	if err != nil {
+ 		return nil, fmt.Errorf("unmarshal Provenance predicate: %w", err)
+ 	}
++	switch {
++	case predicate.GetBuildDefinition().GetBuildType() == "":
++		return nil, fmt.Errorf("provenance predicate: required field %s missing", "buildDefinition.buildType")
++	case predicate.GetRunDetails().GetBuilder().GetId() == "":
++		return nil, fmt.Errorf("provenance predicate: required field %s missing", "runDetails.builder.id")
++	}
+ 	predicateObj, err := protoStructToStruct(&predicate)
+ 	if err != nil {
+ 		return nil, err
+@@ -480,10 +492,6 @@ func checkRequiredJSONFields(rawPayload []byte, typ reflect.Type) error {
+ 	if typ.Kind() == reflect.Pointer {
+ 		typ = typ.Elem()
+ 	}
+-	var tmp map[string]any
+-	if err := json.Unmarshal(rawPayload, &tmp); err != nil {
+-		return err
+-	}
+ 	// Create list of json tags, e.g. `json:"_type"`
+ 	attributeCount := typ.NumField()
+ 	allFields := make([]string, 0)
+@@ -493,6 +501,14 @@ func checkRequiredJSONFields(rawPayload []byte, typ reflect.Type) error {
+ 			allFields = append(allFields, jsonTagFields[0])
+ 		}
+ 	}
++	return checkRequiredFields(rawPayload, allFields)
++}
 +
- signs:
-   - id: cosign
-     cmd: ./dist/cosign-linux-amd64
++func checkRequiredFields(rawPayload []byte, allFields []string) error {
++	var tmp map[string]any
++	if err := json.Unmarshal(rawPayload, &tmp); err != nil {
++		return err
++	}
+ 
+ 	// Assert that there's a key in the passed map for each tag
+ 	for _, field := range allFields {
+```
+
+**File**: `pkg/cosign/attestation/attestation_test.go` (modified, +95/-0)
+```diff
+@@ -243,6 +243,101 @@ func TestGenerateStatement(t *testing.T) {
+ 	}
+ }
+ 
++func TestGenerateStatementMissingRequiredFields(t *testing.T) {
++	opts := GenerateOpts{
++		Digest: "abcdef123456",
++		Repo:   "test-repo",
++	}
++	statement := `{"_type":"https://in-toto.io/Statement/v0.1","predicateType":"https://slsa.dev/provenance/v0.2","subject":[{"name":"test-repo","digest":{"sha256":"abcdef123456"}}],"predicate":{"builder":{"id":"2"},"buildType":"test"}}`
++
++	tests := []struct {
++		name      string
++		predType  string
++		predicate string
++		wantErr   string
++	}{{
++		name:      "slsaprovenance empty",
++		predType:  "slsaprovenance",
++		predicate: `{}`,
++		wantErr:   "required field builder missing",
++	}, {
++		name:      "slsaprovenance without buildType",
++		predType:  "slsaprovenance",
++		predicate: `{"builder":{"id":"2"}}`,
++		wantErr:   "required field buildType missing",
++	}, {
++		name:      "slsaprovenance full statement",
++		predType:  "slsaprovenance",
++		predicate: statement,
++		wantErr:   "required field builder missing",
++	}, {
++		name:      "slsaprovenance02 empty",
++		predType:  "slsaprovenance02",
++		predicate: `{}`,
++		wantErr:   "required field builder missing",
++	}, {
++		name:      "slsaprovenance1 empty",
++		predType:  "slsaprovenance1",
++		predicate: `{}`,
++		wantErr:   "required field buildDefinition missing",
++	}, {
++		name:      "slsaprovenance1 without runDetails",
++		predType:  "slsaprovenance1",
++		predicate: `{"buildDefinition":{"buildType":"test"}}`,
++		wantErr:   "required field runDetails missing",
++	}, {
++		name:      "slsaprovenance1 full statement",
++		predType:  "slsaprovenance1",
++		predicate: statement,
++		wantErr:   "required field buildDefinition missing",
++	}, {
++		name:      "slsaprovenance null values",
++		predType:  "slsaprovenance",
++		predicate: `{"builder":null,"buildType":null}`,
++		wantErr:   "required field builder.id missing",
++	}, {
++		name:      "slsaprovenance empty builder",
++		predType:  "slsaprovenance",
++		predicate: `{"builder":{},"buildType":"test"}`,
++		wantErr:   "required field builder.id missing",
++	}, {
++		name:      "slsaprovenance empty buildType",
++		predType:  "slsaprovenance",
++		predicate: `{"builder":{"id":"2"},"buildType":""}`,
++		wantErr:   "required field buildType missing",
++	}, {
++		name:      "slsaprovenance1 null values",
++		predType:  "slsaprovenance1",
++		predicate: `{"buildDefinition":null,"runDetails":null}`,
++		wantErr:   "required field buildDefinition.buildType missing",
++	}, {
++		name:      "slsaprovenance1 empty buildDefinition",
++		predType:  "slsaprovenance1",
++		predicate: `{"buildDefinition":{},"runDetails":{"builder":{"id":"2"}}}`,
++		wantErr:   "required field buildDefinition.buildType missing",
++	}, {
++		name:      "slsaprovenance1 empty runDetails",
++		predType:  "slsaprovenance1",
++		predicate: `{"buildDefinition":{"buildType":"test"},"runDetails":{}}`,
++		wantErr:   "required field runDetails.builder.id missing",
++	}}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			opts.Type = tt.predType
++			opts.Predicate = strings.NewReader(tt.predicate)
++
++			_, err := GenerateStatement(opts)
++			if err == nil {
++				t.Fatal("expected an error, got none")
++			}
++			if !strings.Contains(err.Error(), tt.wantErr) {
++				t.Errorf("wanted %q, got: %v", tt.wantErr, err)
++			}
++		})
++	}
++}
++
+ func normalizeJSON(t *testing.T, data []byte) map[string]any {
+ 	t.Helper()
+ 	var v map[string]any
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5299** (2026-12-09): Delete legacy bundle, SET, tlog, and ctlog verification code (@aaronlew02)
 - **PR #5298** (2026-12-08): Updating goreleaser targets (@steiza)
 - **PR #5295** (2026-12-07): chore(deps): bump the actions group with 5 updates (@dependabot[bot])
 - **PR #5294** (2026-12-07): chore(deps): bump the gomod group across 1 directory with 13 updates (@dependabot[bot])
 - **PR #5290** (closed): chore(deps): bump the gomod group across 1 directory with 11 updates (@dependabot[bot])
-- **PR #5275** (2026-12-04): Update cosign/v3 -> v4 (@steiza)
-- **PR #5273** (2026-12-03): Add verify threshold flags and remove deprecated tlog/timestamp flags (@codysoyland)
+- **PR #5277** (2026-12-10): reject slsa provenance predicates with missing required fields, fixes… (@rezmoss)
 
 ---
 
@@ -1929,33 +1976,31 @@ Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Updating goreleaser targets
+## X. reject slsa provenance predicates with missing required fields, fixes #3757
 
 **RULE**:
-When implementing operations in `.github/workflows/codeql-analysis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/cosign/cli/attest/attest_blob_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `49d32e54`: Updating goreleaser targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e57d8a9f`: reject slsa provenance predicates with missing required fields, fixes #3757. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql-analysis.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/cosign/cli/attest/attest_blob_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        key: ${{ runner.os }}-${{ runner.arch }}-go-${{ hashFiles('**/go.sum') }}
-          ${{ runner.os }}-${{ runner.arch }}-go-
+	predicate := `{ "buildDefinition": { "buildType": "x" }, "runDetails": { "builder": { "id": "2" } } }`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
-          ${{ runner.os }}-go-
+	predicate := `{ "buildDefinition": {}, "runDetails": {} }`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `49d32e54` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e57d8a9f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

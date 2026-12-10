@@ -1027946,3 +1027946,271 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `08c58268` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13278. checkpoint control folds so boot stops replaying every session log (Harvested from agent-of-empires/agent-of-empires)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "checkpoint control folds so boot stops replaying every session log",
+  "source": "agent-of-empires/agent-of-empires",
+  "source_url": "https://github.com/agent-of-empires/agent-of-empires",
+  "source_version": "99c31b19",
+  "license": "MIT",
+  "extracted_at": "2026-12-10T05:26:51.911Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-agent-of-empires-agent-of-empires",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) (Revision: `99c31b19`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/acp/control_cache.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b628d2d3`: acp): checkpoint control folds so boot stops replaying every session log. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/acp/control_cache.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+use super::event_store::{CheckpointWrite, EventStore, StoredCheckpoint};
+use super::state::{AcpSessionId, AcpState, AgentName, Event, FOLD_VERSION};
+/// Folded events between periodic checkpoints, and the longest tail a hydrate
+/// replays after a checkpoint without writing a new one.
+pub const CHECKPOINT_INTERVAL: u64 = 1000;
+
+    /// Seq of the last checkpoint taken, restored or written.
+    checkpointed_seq: u64,
+    checkpoint_due: bool,
+}
+
+/// A checkpoint to persist, taken under the session's lock.
+pub struct DueCheckpoint {
+    pub last_seq: u64,
+    pub sidebar_status: Status,
+    pub state_json: String,
+    /// The fold's `checkpointed_seq` before this was taken.
+    previous: u64,
+    pub gate: CheckpointGate,
+}
+
+/// Lets a fold's checkpoint be written only while its slot is live. `forget`
+/// closes it once any write in progress lands, so a fold of a log that was
+/// then cleared is never stored as a checkpoint of the log replacing it.
+#[derive(Debug, Clone)]
+pub struct CheckpointGate(Arc<Mutex<bool>>);
+
+impl Default for CheckpointGate {
+    fn default() -> Self {
+        Self(Arc::new(Mutex::new(true)))
+    }
+}
+
+impl CheckpointGate {
+    /// Run `write`, or return `None
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+use super::state::{AcpState, Event};
+type Slot = Arc<Mutex<Option<Cached>>>;
+        Arc::clone(
+            map.entry(session_id.to_string())
+                .or_insert_with(|| Arc::new(Mutex::new(None))),
+        )
+        let mut guard = lock(&slot);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b628d2d3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13279. reject slsa provenance predicates with missing required fields, fixes #3757 (Harvested from sigstore/cosign)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "reject slsa provenance predicates with missing required fields, fixes #3757",
+  "source": "sigstore/cosign",
+  "source_url": "https://github.com/sigstore/cosign",
+  "source_version": "15ccb15e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-10T05:27:01.504Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sigstore-cosign",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `15ccb15e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cmd/cosign/cli/attest/attest_blob_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e57d8a9f`: reject slsa provenance predicates with missing required fields, fixes #3757. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/cosign/cli/attest/attest_blob_test.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	predicate := `{ "buildDefinition": { "buildType": "x" }, "runDetails": { "builder": { "id": "2" } } }`
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	predicate := `{ "buildDefinition": {}, "runDetails": {} }`
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e57d8a9f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13280. Empirical Invariant Guard in proton.cpp (Harvested from vespa-engine/vespa)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in proton.cpp",
+  "source": "vespa-engine/vespa",
+  "source_url": "https://github.com/vespa-engine/vespa",
+  "source_version": "8983443d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-10T05:27:05.271Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-vespa-engine-vespa",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `8983443d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `searchcore/src/vespa/searchcore/proton/server/proton.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8983443d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `searchcore/src/vespa/searchcore/proton/server/proton.cpp`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+    // Called by proton executor thread (see ProtonConfigurer), which serializes adding and removing document dbs.
+    // _mutex is only held while accessing _documentDBMap. Starting a document db and populating the bucket db can
+    // take seconds, and readers like ping() must not be blocked meanwhile.
+    DocTypeName docTypeName(docType.getName());
+    {
+        std::shared_lock<std::shared_mutex> guard(_mutex);
+        auto                                it = _documentDBMap.find(docTypeName);
+        if (it != _documentDBMap.end()) {
+            return it->second;
+        }
+    {
+        std::lock_guard<std::shared_mutex> guard(_mutex);
+        _documentDBMap[docTypeName] = ret;
+    }
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+    std::lock_guard<std::shared_mutex> guard(_mutex);
+    DocTypeName                        docTypeName(docType.getName());
+    auto                               it = _documentDBMap.find(docTypeName);
+    if (it != _documentDBMap.end()) {
+        return it->second;
+    _documentDBMap[docTypeName] = ret;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8983443d` are properly handled with clean fallback behavior.

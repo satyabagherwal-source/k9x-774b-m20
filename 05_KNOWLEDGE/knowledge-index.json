@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T05:14:49.460Z",
+  "last_updated": "2026-12-10T05:27:15.268Z",
   "total_verified_learnings": 9276,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33407,
+  "total_items": 33414,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213574,7 +213574,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
-      "content_hash": "d0c3ebe8847da496f619c7a89ba94f3a30c17bf31047e64e9ac64c1847abc8a2",
+      "content_hash": "3617245033429abc18e50f423b70df5115c7d8b7491c61a2423aeef912c514cb",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md",
       "promoted_rules": [
@@ -213594,7 +213594,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T13:49:18.310Z",
+      "verified_at": "2026-12-10T05:26:50.022Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213611,9 +213611,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
-      "content_hash": "d0c9b3e277b9a9de22a4ed037ed78bf6d1d531794a7092fe37c003f559bd436a",
+      "content_hash": "591c1642f3479d31f9255018f64124bfd9fe60e73b6e871c1dbb9abd2d9a659f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T13:49:19.051Z"
+      "persisted_at": "2026-12-10T05:26:50.848Z"
     },
     "learn-github-nervjs-taro": {
       "learning_id": "learn-github-nervjs-taro",
@@ -214462,9 +214462,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "06501c16aa23b6977a41bea1ee66508ac44a6830426cc5b7578881947cdb9da3",
+      "content_hash": "9943284dd978614973f22cd5c26bf24fbca34441b16dc89cd7874cd080cc70af",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T13:49:30.725Z"
+      "persisted_at": "2026-12-10T05:27:12.995Z"
     },
     "candidate_directive-taro-components-advanced-avoid-updating-state-while-virtualwaterfall-virtualli": {
       "item_id": "candidate_directive-taro-components-advanced-avoid-updating-state-while-virtualwaterfall-virtualli",
@@ -236690,8 +236690,8 @@
       "slug": "agent-of-empires-agent-of-empires",
       "platform": "github",
       "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-      "source_version": "a6b32ffb",
-      "content_hash": "525084b05e04d7885ff5246ab4dd0c0f09bc7602161b24662a655e1e6de54e6e",
+      "source_version": "99c31b19",
+      "content_hash": "0104a2cc1710f5667d1099fcf6979b8a11dd428a3222d2e8b6e8c7fb84c09bd7",
       "dossier_path": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "promoted_rules": [
@@ -236784,6 +236784,11 @@
           "number": 12994,
           "title": "carry prompts accepted before assignment across restart",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13278,
+          "title": "checkpoint control folds so boot stops replaying every session log",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236791,7 +236796,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T22:43:19.773Z",
+      "verified_at": "2026-12-10T05:26:52.425Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236833,10 +236838,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "repository": "agent-of-empires/agent-of-empires",
-      "source_version": "d0293b49",
-      "content_hash": "76d85b9fc9ab763063550df1177215dcb4759d85f067d4f4d9a392678efe0e5f",
+      "source_version": "99c31b19",
+      "content_hash": "a942c879dceccad6c1892f86c8af6683f9840bea17cc28ce334b61fc02e57e8f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T22:54:11.773Z"
+      "persisted_at": "2026-12-10T05:26:53.632Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi",
@@ -236846,9 +236851,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-of-empires-agent-of-empires-learnings",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "400790f417e2c7adffc2fc9601cbcc66aa9248450dbe821b31e11089fb60e29b",
+      "content_hash": "c0336315703fcb2790f0d83d26aa63f933ad3574178bba6a7dc423cc4b8bc4c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T22:43:35.776Z"
+      "persisted_at": "2026-12-10T05:27:12.209Z"
     },
     "learn-github-koderover-zadig": {
       "learning_id": "learn-github-koderover-zadig",
@@ -237293,9 +237298,9 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "9cfb87098ba637c381e3f1c5dc2d4ddf56f91be4dd701de7b4bd4f362a0a986b",
+      "content_hash": "f19ccf55f8591d4c7a48f52ed24d342cf7bd24eae25357e9e6d5959d05e6348d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T22:54:30.822Z"
+      "persisted_at": "2026-12-10T05:27:11.842Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core",
@@ -245840,8 +245845,8 @@
       "slug": "vespa-engine-vespa",
       "platform": "github",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "7a570336",
-      "content_hash": "b1337d1f7da31ba4cf3b20d4a75127fbe9b832f2e5ed80830f3dfbc3b3c8f674",
+      "source_version": "8983443d",
+      "content_hash": "1ffc1fb10efdffdd6dab92681b97e5dc443604fc4d5fa6eef6313d8455775f92",
       "dossier_path": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "promoted_rules": [
@@ -245934,6 +245939,11 @@
           "number": 13053,
           "title": "Empirical Invariant Guard in ContentCluster.java",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13280,
+          "title": "Empirical Invariant Guard in proton.cpp",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245941,7 +245951,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T04:55:41.530Z",
+      "verified_at": "2026-12-10T05:27:05.785Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245983,10 +245993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "repository": "vespa-engine/vespa",
-      "source_version": "7a570336",
-      "content_hash": "cd396ee227493e90cf42b66d21e501f8130ad3b3571140d7a1f27b4a238b35df",
+      "source_version": "8983443d",
+      "content_hash": "48bb71b300a0d9d14190390944f84dc629c8e4de28b2ae35a81fa2bf3dba4358",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T04:55:42.476Z"
+      "persisted_at": "2026-12-10T05:27:07.024Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona",
@@ -245995,10 +246005,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/vespa-engine-vespa-agent-contract-vespa-engine-vespa-autonomous-specialist-perso.md",
       "title": "Agent Contract: vespa-engine/vespa Autonomous Specialist Persona",
       "repository": "vespa-engine/vespa",
-      "source_version": "7a570336",
-      "content_hash": "005674c2e6cd55be2304019f712c3a2019a0989f61709efac500b2a4fc20c9a9",
+      "source_version": "8983443d",
+      "content_hash": "3a7c7155fdb9fb8fc213fc1a53e0d657c1884d74510c5639b4aeaced0587e8ad",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T04:55:42.732Z"
+      "persisted_at": "2026-12-10T05:27:07.359Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa",
@@ -246007,10 +246017,10 @@
       "relative_path": "08_VERIFICATION/vespa-engine-vespa-verification-protocol-empirical-defect-shield-for-vespa-engin.md",
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine/vespa",
       "repository": "vespa-engine/vespa",
-      "source_version": "7a570336",
-      "content_hash": "429201aa4b4fb0ebd40106a3f994ab42aa1a6bdb8c49e9f09fe4723ca57ca379",
+      "source_version": "8983443d",
+      "content_hash": "e5209d04c8181b24f3350ca3455ef7357c534df65aa185769175966bb7a0ce5a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:55:42.972Z"
+      "persisted_at": "2026-12-10T05:27:07.679Z"
     },
     "candidate_directive-update-lock-file": {
       "item_id": "candidate_directive-update-lock-file",
@@ -276340,8 +276350,8 @@
       "slug": "sigstore-cosign",
       "platform": "github",
       "source_url": "https://github.com/sigstore/cosign",
-      "source_version": "1c23e725",
-      "content_hash": "62c8253cdbadbea6a9229137c78dfad34d6a4beaa181344e298d7e8f3667debd",
+      "source_version": "15ccb15e",
+      "content_hash": "28508941b5c18520fc2ab7a9a24d9df8b0d46b89a166f16cf86f5482fb9f9176",
       "dossier_path": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "promoted_rules": [
@@ -276449,6 +276459,11 @@
           "number": 13243,
           "title": "Delete legacy bundle, SET, tlog, and ctlog verification code",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13279,
+          "title": "reject slsa provenance predicates with missing required fields, fixes #3757",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276456,7 +276471,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T00:10:12.964Z",
+      "verified_at": "2026-12-10T05:27:02.037Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276498,10 +276513,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "49d32e54",
-      "content_hash": "df20d4cef1a2a05b1bc016022fc6d1a5946207bc614fbd024b572c6ed97090f2",
+      "source_version": "15ccb15e",
+      "content_hash": "ba686e78d60d8ebe535a26ef0a48c910c9fe95dfa8945f18aecec4864b4b63a3",
       "domain_letter": "I",
-      "persisted_at": "2026-12-08T18:47:25.296Z"
+      "persisted_at": "2026-12-10T05:27:03.255Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -276510,10 +276525,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "1c23e725",
-      "content_hash": "e67691cb62698aad0a29a57081b2f2e8a8185e2220629be5d27c09d31198b176",
+      "source_version": "15ccb15e",
+      "content_hash": "a737a806a9669fa39cc35ff509d4dcac52f81ee9257287db1ece6b090956c505",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:10:14.084Z"
+      "persisted_at": "2026-12-10T05:27:03.593Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -276559,9 +276574,9 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "a92462324c56a207bb908e960b38130485299c3aab301a8b0fb4d1ae9a3f021a",
+      "content_hash": "674965ac72bafb9671819eb44b7daf741d819451d905c5d3b21fba8eecc58289",
       "domain_letter": "I",
-      "persisted_at": "2026-12-08T18:47:32.531Z"
+      "persisted_at": "2026-12-10T05:27:14.932Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings",
@@ -276571,9 +276586,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sigstore-cosign-learnings",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "e21bfb925c70cbdb2bd21a9d1ff1d8727658c32ebf0e80c44ecdc0d21145598c",
+      "content_hash": "f1b17286f0854813a4740e3d0e726b23032d11111e0db12ee3593d5877f7d9de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:10:20.591Z"
+      "persisted_at": "2026-12-10T05:27:15.268Z"
     },
     "rule-8811": {
       "learning_id": "rule-8811",
@@ -465573,6 +465588,96 @@
       "content_hash": "bcb4d97b2b06b30b3abfdfe0bf0f3e2fa414039186ad44df417d5a3ee5f9ba61",
       "domain_letter": "G",
       "persisted_at": "2026-12-10T05:14:48.750Z"
+    },
+    "rule-13278": {
+      "learning_id": "rule-13278",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13278,
+      "title": "checkpoint control folds so boot stops replaying every session log",
+      "source_url": "https://github.com/agent-of-empires/agent-of-empires",
+      "source_version": "99c31b19",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T05:26:52.425Z"
+    },
+    "candidate_directive-checkpoint-control-folds-so-boot-stops-replaying-every-session-log": {
+      "item_id": "candidate_directive-checkpoint-control-folds-so-boot-stops-replaying-every-session-log",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7CD4-checkpoint-control-folds-so-boot-stops-replaying-every-session-log.md",
+      "title": "checkpoint control folds so boot stops replaying every session log",
+      "repository": "agent-of-empires/agent-of-empires",
+      "source_version": "99c31b19",
+      "content_hash": "d1793885f298abf9a23ad5cb6033792a1b770032f32208df428f66adbfc815c2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T05:26:53.280Z"
+    },
+    "rule-13279": {
+      "learning_id": "rule-13279",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13279,
+      "title": "reject slsa provenance predicates with missing required fields, fixes #3757",
+      "source_url": "https://github.com/sigstore/cosign",
+      "source_version": "15ccb15e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T05:27:02.037Z"
+    },
+    "candidate_directive-reject-slsa-provenance-predicates-with-missing-required-fields-fixes-3757": {
+      "item_id": "candidate_directive-reject-slsa-provenance-predicates-with-missing-required-fields-fixes-3757",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7SSD-reject-slsa-provenance-predicates-with-missing-required-fields-fixes-3757.md",
+      "title": "reject slsa provenance predicates with missing required fields, fixes #3757",
+      "repository": "sigstore-cosign-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e305b44546a23519106d68ab8ae3c58512e3a5913ea202a34e22614fe86f10cd",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T05:27:14.558Z"
+    },
+    "rule-13280": {
+      "learning_id": "rule-13280",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13280,
+      "title": "Empirical Invariant Guard in proton.cpp",
+      "source_url": "https://github.com/vespa-engine/vespa",
+      "source_version": "8983443d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T05:27:05.785Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-proton-cpp": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-proton-cpp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7MNV-empirical-invariant-guard-in-proton-cpp.md",
+      "title": "Empirical Invariant Guard in proton.cpp",
+      "repository": "vespa-engine/vespa",
+      "source_version": "8983443d",
+      "content_hash": "6c20e968b0488e6282a34e3ad7d4e7f75ae6c8545041752d3c98f662759a838d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T05:27:06.621Z"
+    },
+    "candidate_directive-acp-checkpoint-control-folds-so-boot-stops-replaying-every-session-log": {
+      "item_id": "candidate_directive-acp-checkpoint-control-folds-so-boot-stops-replaying-every-session-log",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7QET-acp-checkpoint-control-folds-so-boot-stops-replaying-every-session-log.md",
+      "title": "acp): checkpoint control folds so boot stops replaying every session log",
+      "repository": "agent-of-empires-agent-of-empires-learnings",
+      "source_version": "HEAD",
+      "content_hash": "87350e0779b92873eef7545370afa102762c70bb954fff4c79d4a0c2ca0264d0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T05:27:11.486Z"
     }
   },
   "ai-builder-brain": {

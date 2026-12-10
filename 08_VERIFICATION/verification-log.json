@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-0NM4",
-    "timestamp": "2026-12-08T17:54:10.444Z",
-    "repository": "pyannote/speaker-diarization-3.1",
-    "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
-    "contentHash": "8bb5679eec6a60a254c18968e23f852d55189a4071c1239f9ad25256a68cb683",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-0VNM",
-    "timestamp": "2026-12-08T17:54:20.866Z",
-    "repository": "temporalio/temporal",
-    "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "1a31915096c9c6ebb7619390e95554b0beefb398deace3349d100255c279476f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-121P",
-    "timestamp": "2026-12-08T17:54:29.149Z",
-    "repository": "lioensky/VCPToolBox",
-    "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "4a74a0161ad792af1887cc13d2ad60b69874fa2cc7213e63b7b763b288b2e78b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-EJ8X",
-    "timestamp": "2026-12-08T18:04:57.969Z",
-    "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
-    "contentHash": "e3f236a42c54e30692b83b976b75e5d7a8803aff48d6c6b12582cf44107df9c6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-EOW7",
     "timestamp": "2026-12-08T18:05:05.287Z",
     "repository": "hmlongco/Factory",
@@ -7490,6 +7430,66 @@
     "repository": "MariaDB/server",
     "learningId": "learn-github-mariadb-server",
     "contentHash": "e7fc49c6c9a52990bc56a2f943dec7f2965cbd7dbab0f8b6b39e3570b1728028",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-7A5W",
+    "timestamp": "2026-12-10T05:26:50.420Z",
+    "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+    "contentHash": "3617245033429abc18e50f423b70df5115c7d8b7491c61a2423aeef912c514cb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-7C0O",
+    "timestamp": "2026-12-10T05:26:52.824Z",
+    "repository": "agent-of-empires/agent-of-empires",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "0104a2cc1710f5667d1099fcf6979b8a11dd428a3222d2e8b6e8c7fb84c09bd7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-7JFO",
+    "timestamp": "2026-12-10T05:27:02.436Z",
+    "repository": "sigstore/cosign",
+    "learningId": "learn-github-sigstore-cosign",
+    "contentHash": "28508941b5c18520fc2ab7a9a24d9df8b0d46b89a166f16cf86f5482fb9f9176",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-7MBV",
+    "timestamp": "2026-12-10T05:27:06.187Z",
+    "repository": "vespa-engine/vespa",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "1ffc1fb10efdffdd6dab92681b97e5dc443604fc4d5fa6eef6313d8455775f92",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

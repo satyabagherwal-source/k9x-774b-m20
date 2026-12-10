@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T05:14:48.750Z",
+  "last_updated": "2026-12-10T05:27:14.558Z",
   "directives": [
     {
       "id": "CD-001",
@@ -130231,6 +130231,59 @@
       "source_repo": "mariadb-server",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-94FFA8-add-apparmor-notice-for-debian-ubuntu-us.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-7CD4",
+      "directive_title": "checkpoint control folds so boot stops replaying every session log",
+      "source_repo": "agent-of-empires/agent-of-empires",
+      "source_commit": "99c31b19",
+      "staged_file": "11_INBOX/candidate-directives/CD-7CD4-checkpoint-control-folds-so-boot-stops-replaying-every-session-log.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-7SSD",
+      "directive_title": "reject slsa provenance predicates with missing required fields, fixes #3757",
+      "source_repo": "sigstore-cosign-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7SSD-reject-slsa-provenance-predicates-with-missing-required-fields-fixes-3757.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-7MNV",
+      "directive_title": "Empirical Invariant Guard in proton.cpp",
+      "source_repo": "vespa-engine/vespa",
+      "source_commit": "8983443d",
+      "staged_file": "11_INBOX/candidate-directives/CD-7MNV-empirical-invariant-guard-in-proton-cpp.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-7QET",
+      "directive_title": "acp): checkpoint control folds so boot stops replaying every session log",
+      "source_repo": "agent-of-empires-agent-of-empires-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7QET-acp-checkpoint-control-folds-so-boot-stops-replaying-every-session-log.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-7B60B3",
+      "directive_title": "reject slsa provenance predicates with missing required fields, fixes #3757",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sigstore-cosign",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7B60B3-reject-slsa-provenance-predicates-with-m.md",
       "staged_date": "2026-12-10"
     }
   ]

@@ -17739,3 +17739,7 @@
 | `CYCLE-20261210-RA4U` | `2026-12-10T05:14:23.886Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md` | Yes (`c91b262f...`) |
 | `CYCLE-20261210-RFQR` | `2026-12-10T05:14:31.155Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13276` | Yes (`5d68c071...`) |
 | `CYCLE-20261210-RM9B` | `2026-12-10T05:14:39.599Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13277` | Yes (`e7fc49c6...`) |
+| `CYCLE-20261210-7A5W` | `2026-12-10T05:26:50.420Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md` | Yes (`36172450...`) |
+| `CYCLE-20261210-7C0O` | `2026-12-10T05:26:52.824Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13278` | Yes (`0104a2cc...`) |
+| `CYCLE-20261210-7JFO` | `2026-12-10T05:27:02.436Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13279` | Yes (`28508941...`) |
+| `CYCLE-20261210-7MBV` | `2026-12-10T05:27:06.187Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13280` | Yes (`1ffc1fb1...`) |

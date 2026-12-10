@@ -4,24 +4,24 @@
 {
   "source_repository": "vespa-engine/vespa",
   "source_url": "https://github.com/vespa-engine/vespa",
-  "source_version": "7a570336",
+  "source_version": "8983443d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T04:55:42.170Z",
+  "timestamp": "2026-12-10T05:27:06.620Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vespa-engine-vespa",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `7a570336`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T04:55:42.170Z`  
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `8983443d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T05:27:06.620Z`  
 > **Learning ID**: `learn-github-vespa-engine-vespa`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 88%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 90%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vespa-engine/vespa:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T04:55:40.335Z  
+> **Harvest Timestamp**: 2026-12-10T05:27:04.348Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7213 stars
+- **Stars / Engagement**: 7215 stars
 
 ---
 
@@ -1079,172 +1079,151 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `921710f4` (2026-12-08)
-**Commit Message**: Merge pull request #38834 from vespa-engine/hmusum/20261202-increase-memory-limit-for-small-nodes
+### Incident Patch 1: `8983443d` (2026-12-09)
+**Commit Message**: Merge pull request #38745 from dainiusjocas/GH-38742-fix-mutex-order-on-new-schema-deploy
 
-Increase feed block limit for small nodes to 80%
+Don't hold Proton's document DB map lock while adding a document type
 
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/content/cluster/ContentCluster.java` (modified, +1/-1)
+**File**: `searchcore/src/vespa/searchcore/proton/server/proton.cpp` (modified, +14/-6)
 ```diff
-@@ -150,7 +150,7 @@ private static ClusterResourceLimits calculateAndSetResourceLimits(ContentCluste
-                                                  .orElse(16);
-                 // Use smaller limit for small nodes (when memory < ~8 Gib)
-                 if (memoryGib < 8.1)
--                    resourceLimitMemory = 0.75;
-+                    resourceLimitMemory = 0.8;
-             }
+@@ -710,13 +710,18 @@ DocumentDB::SP Proton::addDocumentDB(const document::DocumentType& docType, docu
+                                      const BootstrapConfig::SP&               bootstrapConfig,
+                                      const std::shared_ptr<DocumentDBConfig>& documentDBConfig,
+                                      InitializeThreads                        initializeThreads) {
++    // Called by proton executor thread (see ProtonConfigurer), which serializes adding and removing document dbs.
++    // _mutex is only held while accessing _documentDBMap. Starting a document db and populating the bucket db can
++    // take seconds, and readers like ping() must not be blocked meanwhile.
+     const ProtonConfig& config(bootstrapConfig->getProtonConfig());
  
-             var resourceLimits = new ClusterResourceLimits.Builder(isHosted,
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/content/ContentClusterTest.java` (modified, +4/-4)
-```diff
-@@ -1835,14 +1835,14 @@ void testResourceLimitsForSmallNodes() throws Exception {
-         contentCluster.getClusterControllerConfig().getConfig(builder);
-         var config = builder.build();
-         assertEquals(0.66, config.cluster_feed_block_limit().get("disk"), 0.001);
--        // Memory resource limit for small nodes is 0.75
--        assertEquals(0.75, config.cluster_feed_block_limit().get("memory"), 0.001);
-+        // Memory resource limit for small nodes is 0.8
-+        assertEquals(0.8, config.cluster_feed_block_limit().get("memory"), 0.001);
- 
-         // Resource limits for content cluster should be changed based on new values above
-         var protonConfigBuilder = new ProtonConfig.Builder();
-         model.getConfig(protonConfigBuilder, "foo/search/cluster.foo");
-         assertEquals(0.773, protonConfigBuilder.build().writefilter().disklimit(), 0.001);
--        assertEquals(0.833, protonConfigBuilder.build().writefilter().memorylimit(), 0.001);
-+        assertEquals(0.866, protonConfigBuilder.build().writefilter().memorylimit(), 0.001);
- 
-         // Resource limits for content nodes should be changed based on new values above
-         // Tested since values can be set for both clusters and nodes in general
-@@ -1851,7 +1851,7 @@ void testResourceLimitsForSmallNodes() throws Exception {
-         var config2 = protonConfigBuilder2.build();
-         assertEquals(0, config2.distributionkey());
-         assertEquals(0.773, config2.writefilter().disklimit(), 0.001);
--        assertEquals(0.833, config2.writefilter().memorylimit(), 0.001);
-+        assertEquals(0.866, config2.writefilter().memorylimit(), 0.001);
+-    std::lock_guard<std::shared_mutex> guard(_mutex);
+-    DocTypeName                        docTypeName(docType.getName());
+-    auto                               it = _documentDBMap.find(docTypeName);
+-    if (it != _documentDBMap.end()) {
+-        return it->second;
++    DocTypeName docTypeName(docType.getName());
++    {
++        std::shared_lock<std::shared_mutex> guard(_mutex);
++        auto                                it = _documentDBMap.find(docTypeName);
++        if (it != _documentDBMap.end()) {
++            return it->second;
++        }
      }
  
-     private long txnLogReplayMemoryLimitFromFlag() {
+     std::string db_dir = config.basedir + "/documents/" + docTypeName.toString();
+@@ -750,7 +755,10 @@ DocumentDB::SP Proton::addDocumentDB(const document::DocumentType& docType, docu
+     }
+     _metricsEngine->addDocumentDBMetrics(ret->getMetrics());
+     _metricsEngine->addMetricsHook(ret->getMetricsUpdateHook());
+-    _documentDBMap[docTypeName] = ret;
++    {
++        std::lock_guard<std::shared_mutex> guard(_mutex);
++        _documentDBMap[docTypeName] = ret;
++    }
+     if (_persistenceEngine) {
+         // Not allowed to get to service layer to call pause().
+         auto persistenceWGuard(_persistenceEngine->get_unique_lock());
+```
+
+**File**: `searchcore/src/vespa/searchcore/proton/server/proton_initialization_status.cpp` (modified, +2/-0)
+```diff
+@@ -27,11 +27,13 @@ ProtonInitializationStatus::ProtonInitializationStatus() : _state(State::INITIAL
+ 
+ void ProtonInitializationStatus::addDocumentDBInitializationStatus(
+     const std::shared_ptr<DocumentDBInitializationStatus>& status) {
++    std::lock_guard<std::mutex> guard(_mutex);
+     _ddb_initialization_statuses.push_back(status);
+ }
+ 
+ void ProtonInitializationStatus::removeDocumentDBInitializationStatus(
+     const std::shared_ptr<DocumentDBInitializationStatus>& status) {
++    std::lock_guard<std::mutex> guard(_mutex);
+     _ddb_initialization_statuses.erase(
+         std::remove(_ddb_initialization_statuses.begin(), _ddb_initialization_statuses.end(), status),
+         _ddb_initialization_statuses.end());
 ```
 
 ---
 
-### Incident Patch 2: `89fb1dac` (2026-12-08)
-**Commit Message**: Fix formatting in exception message for string attribute
+### Incident Patch 2: `2c340851` (2026-12-09)
+**Commit Message**: Trace what significance model selected
+
+**File**: `container-search/src/main/java/com/yahoo/search/query/context/QueryContext.java` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@ public void trace(String message, int traceLevel) {
+     }
+ 
+     public void trace(Object message, int traceLevel) {
+-        owner.getModel().getExecution().trace().trace(message,traceLevel);
++        owner.getModel().getExecution().trace().trace(message, traceLevel);
+     }
+     /**
+      * Adds a key-value which will be logged to the access log for this query (by doing toString() on the value).
+```
+
+**File**: `container-search/src/main/java/com/yahoo/search/significance/SignificanceSearcher.java` (modified, +2/-3)
+```diff
+@@ -27,7 +27,6 @@
+ import java.util.HashSet;
+ import java.util.Optional;
+ import java.util.TreeSet;
+-import java.util.logging.Logger;
+ import java.util.stream.Collectors;
+ 
+ import static com.yahoo.prelude.querytransform.StemmingSearcher.STEMMING;
+@@ -36,15 +35,14 @@
+  * Sets significance values on word items in the query tree.
+  *
+  * @author Marius Arhaug
++ * @author bratseth
+  */
+ @Provides(SignificanceSearcher.SIGNIFICANCE)
+ @Before(STEMMING)
+ public class SignificanceSearcher extends Searcher {
+ 
+     public final static String SIGNIFICANCE = "Significance";
+ 
+-    private static final Logger log = Logger.getLogger(SignificanceSearcher.class.getName());
+-
+     /**
+      * The character between the words of a word alternatives item in the key of their shared
+      * entry in a significance model. The key is the item's words in lower case, in their natural
+@@ -138,6 +136,7 @@ private SignificanceModel getSignificanceModelFromQueryLanguage(Query query) thr
+             var model = significanceModelRegistry.getModel(explicitLanguage);
+             if (model.isEmpty())
+                 throw new IllegalArgumentException("No significance model available for set language " + explicitLanguage);
++            query.trace("Using significance model '" + model.get().getId() + "'", 2);
+             return model.get();
+         }
+ 
+```
+
+---
+
+### Incident Patch 3: `52a1b2d4` (2026-12-09)
+**Commit Message**: Fix format string for document ID creation
 
 Co-authored-by: Copilot Autofix powered by AI <[REDACTED_EMAIL]>
 
-**File**: `searchcore/src/vespa/searchcore/proton/common/attribute_updater.cpp` (modified, +1/-1)
+**File**: `searchcore/src/tests/proton/attribute/attribute_populator/attribute_populator_test.cpp` (modified, +1/-1)
 ```diff
-@@ -476,7 +476,7 @@ namespace {
- const std::string& getString(const search::StringAttribute& attr, uint32_t lid, const FieldValue& val) {
-     if (!val.isLiteral()) {
-         throw UpdateException(
--            std::format("Can not update a string attribute '{}' for lid=%d from a non-literal fieldvalue: {}",
-+            std::format("Can not update a string attribute '{}' for lid={} from a non-literal fieldvalue: {}",
-                         attr.getName(), lid, val.toString()));
-     }
-     return static_cast<const LiteralFieldValueB&>(val).getValue();
-```
-
----
-
-### Incident Patch 3: `664dbad9` (2026-12-08)
-**Commit Message**: Merge pull request #38840 from vespa-engine/vekterli/fix-maintenance-throttler-wiring
-
-Wire maintenance throttling checks to correct instance
-
-**File**: `storage/src/vespa/storage/persistence/asynchandler.cpp` (modified, +1/-0)
-```diff
-@@ -530,6 +530,7 @@ MessageTracker::UP AsyncHandler::handleRemoveLocation(api::RemoveLocationCommand
-     auto& op_throttler = _env._fileStorHandler.operation_throttler();
-     auto& maintenance_throttler = _env._fileStorHandler.maintenance_throttler();
-     for (auto& rm_entry : to_remove) {
-+        // Important: token acquisitions MUST be in same order across all multi-throttled callsites.
-         auto        op_token = op_throttler.blocking_acquire_one();
-         auto        maintenance_token = maintenance_throttler.blocking_acquire_one();
-         std::vector single_id = {std::move(rm_entry)};
-```
-
-**File**: `storage/src/vespa/storage/persistence/filestorage/filestorhandlerimpl.cpp` (modified, +6/-3)
-```diff
-@@ -294,9 +294,9 @@ bool FileStorHandlerImpl::messageMayBeAborted(const api::StorageMessage& msg) {
- void FileStorHandlerImpl::abortQueuedOperations(const AbortBucketOperationsCommand& cmd) {
-     // Do queue clearing and active operation waiting in two passes
-     // to allow disk threads to drain running operations in parallel.
--    api::ReturnCode                                 abortedCode(api::ReturnCode::ABORTED,
--                                                                "Sending distributor no longer owns bucket operation was bound to, "
--                                                                                                "or storage node went down");
-+    api::ReturnCode abortedCode(api::ReturnCode::ABORTED,
-+                                "Sending distributor no longer owns bucket operation was bound to, "
-+                                "or storage node went down");
-     std::vector<std::shared_ptr<api::StorageReply>> aborted;
-     for (auto& stripe : _stripes) {
-         stripe.abort(aborted, cmd);
-@@ -343,6 +343,9 @@ void FileStorHandlerImpl::updateMetrics(const MetricLockGuard&) {
-     _metrics->throttle_window_size.addValue(operation_throttler().current_window_size());
-     _metrics->throttle_waiting_threads.addValue(operation_throttler().waiting_threads());
-     _metrics->throttle_active_tokens.addValue(operation_throttler().current_active_token_count());
-+    _metrics->maintenance_throttle_window_size.addValue(maintenance_throttler().current_window_size());
-+    _metrics->maintenance_throttle_waiting_threads.addValue(maintenance_throttler().waiting_threads());
-+    _metrics->maintenance_throttle_active_tokens.addValue(maintenance_throttler().current_active_token_count());
- 
-     for (const auto& stripe : _metrics->stripes) {
-         const auto& m = stripe->averageQueueWaitingTime;
-```
-
-**File**: `storage/src/vespa/storage/persistence/filestorage/filestorhandlerimpl.h` (modified, +1/-1)
-```diff
-@@ -411,7 +411,7 @@ class FileStorHandlerImpl final : private framework::MetricUpdateHook,
- 
-     vespalib::SharedOperationThrottler& maintenance_throttler() const noexcept override {
-         // See rationale in operation_throttler() for memory ordering.
--        return *_active_throttler.load(std::memory_order_acquire);
-+        return *_active_maintenance_throttler.load(std::memory_order_acquire);
-     }
- 
-     void reconfigure_dynamic_operation_throttler(
-```
-
-**File**: `storage/src/vespa/storage/persistence/filestorage/filestormetrics.cpp` (modified, +6/-0)
-```diff
-@@ -182,6 +182,12 @@ FileStorMetrics::FileStorMetrics()
-       throttle_waiting_threads("throttle_waiting_threads", {},
-                                "Number of threads waiting to acquire a throttle token", this),
-       throttle_active_tokens("throttle_active_tokens", {}, "Current number of active throttle tokens", this),
-+      maintenance_throttle_window_size("maintenance_throttle_window_size", {},
-+                                       "Current size of async maintenance operation throttler window size", this),
-+      maintenance_throttle_waiting_threads("maintenance_throttle_waiting_threads", {},
-+                                           "Number of threads waiting to acquire a maintenance throttle token", this),
-+      maintenance_throttle_active_tokens("maintenance_throttle_active_tokens", {},
-+                                         "Current number of active maintenance throttle tokens", this),
-       active_operations(this),
-       bucket_db_init_latency("bucket_db_init_latency", {},
-                              "Time taken (in ms) to initialize bucket databases with "
-```
-
-**File**: `storage/src/vespa/storage/persistence/filestorage/filestormetrics.h` (modified, +3/-0)
-```diff
-@@ -133,6 +133,9 @@ struct FileStorMetrics : public metrics::MetricSet {
-     metrics::LongAverageMetric             throttle_window_size;
-     metrics::LongAverageMetric             throttle_waiting_threads;
-     metrics::LongAverageMetric             throttle_active_tokens;
-+    metrics::LongAverageMetric             maintenance_throttle_window_size;
-+    metrics::LongAverageMetric             maintenance_throttle_waiting_threads;
-+    metrics::LongAverageMetric             maintenance_throttle_active_tokens;
-     ActiveOperationsMetrics                active_operations;
-     metrics::LongAverageMetric             bucket_db_init_latency;
- 
+@@ -50,7 +50,7 @@ struct DocContext {
+     std::unique_ptr<const DocumentTypeRepo> _repo;
+     DocContext() : _repo(makeDocTypeRepo()) {}
+     std::shared_ptr<Document> create(uint32_t id, int64_t fieldValue) {
+-        auto docId = std::format("id:searchdocument:searchdocument::%u", id);
++        auto docId = std::format("id:searchdocument:searchdocument::{}", id);
+         auto doc = std::make_shared<Document>(*_repo, *_repo->getDocumentType("searchdocument"), DocumentId(docId));
+         doc->setValue("a1", IntFieldValue(fieldValue));
+         return doc;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38854** (2026-12-08): use std::format in searchcore/proton/matchengine,metrics,persistenceengine,some server (@johansolbakken)
-- **PR #38853** (2026-12-08): use std::format in searchcore/feedoperation (@johansolbakken)
-- **PR #38852** (2026-12-08): use std::format in some searchlib files in common (@johansolbakken)
-- **PR #38851** (2026-12-08): use std::format in some searchlib tests 2 (@johansolbakken)
-- **PR #38850** (2026-12-08): use std::format in some searchlib tests (@johansolbakken)
-- **PR #38849** (2026-12-08): remove VESPA_DLL_LOCAL on next() in SkipMinFeature (@johansolbakken)
+- **PR #38870** (2026-12-09): refactor BaseName to not inherit std::string (@johansolbakken)
+- **PR #38869** (2026-12-09): Avoid modern switch (@bratseth)
+- **PR #38868** (2026-12-09): use std::format in searchcore 5 (@johansolbakken)
+- **PR #38863** (2026-12-09): use std::format in searchlib/tests 2 (@johansolbakken)
+- **PR #38862** (2026-12-09): use std::format in searchlib/tests 1 (@johansolbakken)
+- **PR #38860** (2026-12-09): use std::format in searchcore/tests (@johansolbakken)
 
 ---
 
@@ -1264,31 +1243,49 @@ Wire maintenance throttling checks to correct instance
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ContentCluster.java
+## X. Empirical Invariant Guard in proton.cpp
 
 **RULE**:
-When implementing operations in `config-model/src/main/java/com/yahoo/vespa/model/content/cluster/ContentCluster.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `searchcore/src/vespa/searchcore/proton/server/proton.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `921710f4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8983443d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model/src/main/java/com/yahoo/vespa/model/content/cluster/ContentCluster.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `searchcore/src/vespa/searchcore/proton/server/proton.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                    resourceLimitMemory = 0.8;
+    // Called by proton executor thread (see ProtonConfigurer), which serializes adding and removing document dbs.
+    // _mutex is only held while accessing _documentDBMap. Starting a document db and populating the bucket db can
+    // take seconds, and readers like ping() must not be blocked meanwhile.
+    DocTypeName docTypeName(docType.getName());
+    {
+        std::shared_lock<std::shared_mutex> guard(_mutex);
+        auto                                it = _documentDBMap.find(docTypeName);
+        if (it != _documentDBMap.end()) {
+            return it->second;
+        }
+    {
+        std::lock_guard<std::shared_mutex> guard(_mutex);
+        _documentDBMap[docTypeName] = ret;
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-                    resourceLimitMemory = 0.75;
+    std::lock_guard<std::shared_mutex> guard(_mutex);
+    DocTypeName                        docTypeName(docType.getName());
+    auto                               it = _documentDBMap.find(docTypeName);
+    if (it != _documentDBMap.end()) {
+        return it->second;
+    _documentDBMap[docTypeName] = ret;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `921710f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8983443d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

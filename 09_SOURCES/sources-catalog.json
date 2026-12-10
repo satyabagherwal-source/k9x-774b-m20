@@ -615,8 +615,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "d0c3ebe8847da496f619c7a89ba94f3a30c17bf31047e64e9ac64c1847abc8a2",
-    "lastHarvestedAt": "2026-12-05T13:49:18.725Z",
+    "contentHash": "3617245033429abc18e50f423b70df5115c7d8b7491c61a2423aeef912c514cb",
+    "lastHarvestedAt": "2026-12-10T05:26:50.426Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf"
   },
   "hf-facebook-sam3": {
@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "1c23e725",
+    "sourceVersion": "15ccb15e",
     "license": "Apache-2.0",
-    "contentHash": "62c8253cdbadbea6a9229137c78dfad34d6a4beaa181344e298d7e8f3667debd",
-    "lastHarvestedAt": "2026-12-10T00:10:13.260Z",
+    "contentHash": "28508941b5c18520fc2ab7a9a24d9df8b0d46b89a166f16cf86f5482fb9f9176",
+    "lastHarvestedAt": "2026-12-10T05:27:02.442Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "7a570336",
+    "sourceVersion": "8983443d",
     "license": "Apache-2.0",
-    "contentHash": "b1337d1f7da31ba4cf3b20d4a75127fbe9b832f2e5ed80830f3dfbc3b3c8f674",
-    "lastHarvestedAt": "2026-12-09T04:55:41.868Z",
+    "contentHash": "1ffc1fb10efdffdd6dab92681b97e5dc443604fc4d5fa6eef6313d8455775f92",
+    "lastHarvestedAt": "2026-12-10T05:27:06.192Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "a6b32ffb",
+    "sourceVersion": "99c31b19",
     "license": "MIT",
-    "contentHash": "525084b05e04d7885ff5246ab4dd0c0f09bc7602161b24662a655e1e6de54e6e",
-    "lastHarvestedAt": "2026-12-08T22:43:20.100Z",
+    "contentHash": "0104a2cc1710f5667d1099fcf6979b8a11dd428a3222d2e8b6e8c7fb84c09bd7",
+    "lastHarvestedAt": "2026-12-10T05:26:52.830Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {

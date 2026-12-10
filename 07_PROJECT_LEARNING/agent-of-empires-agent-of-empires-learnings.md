@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `a6b32ffb`  
+> **Source Version**: `99c31b19`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T22:43:18.552Z  
+> **Timestamp**: 2026-12-10T05:26:50.928Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T22:43:18.546Z  
+> **Harvest Timestamp**: 2026-12-10T05:26:50.920Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5418 stars
+- **Stars / Engagement**: 5496 stars
 
 ---
 
@@ -1323,8 +1323,8 @@ pub(super) fn detect_off_protocol_work_completed(
 - **Issue #6702** (2026-12-08): **Forward scrollbar: queued notches and a thumb drag keep scrolling a terminal after it goes inactive**
   *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.  Found in review of #6670 (CodeRabbit thread 4832690284, and jerome-benoit's approval review). Part of #6561.  ## What happens The forward scrollbar beside a full-screen mouse app keeps scrolling a terminal after it goes inactive (deselected, or its selection held): - **Queued notches.** A held arrow or a Page button queues wheel notches in `NotchPacer` (`web/src/components/live-terminal/pacing.ts`). With #6670 a hold ends when the scrollbar is disabled, but the pacer keeps its backlog, and its fallback timer still sends it through `forwardWheel`: up to 64 notches reach the pane after it was deselected. - **Thumb drag.** A drag in progress keeps its `requestAnimationFrame` loop calling `scrollNotches` while `disabled` is true, until the pointer is released.  ## Expected When the scrollbar becomes disabled, a drag in progress ends and the pacer drops any queued notches, so nothing more reaches the inactive pane.  ## Where - `web/src/components/live-terminal/ForwardScrollbar.tsx`: the unmount-only `stopDrag` effect; `disabled` isn't watched for a drag or the queue. - `MobileLiveTerminal.tsx` passes the pacer's cancel as `cancelScroll`.  ## Done when - Disabling the scrollbar during a hold drops the queued notches (`cancelScroll` runs), and enabling again doesn't resume. - Disabling it during a drag ends the drag: the thumb springs back and no further notches go out. - Rows in `ForwardScrollbar.test.tsx` for both, ea
 
-- **Issue #6668** (2026-12-07): **TUI: a dismissed sandbox image update can come back after a newer one is dismissed**
-  *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.   Follow-up from Seluj78's review of #5942.  The TUI remembers one dismissed image digest (`dismissed_image_digest` in `src/tui/app.rs`), and the Daemon saves one (`app_state.dismissed_image_digest`, reported as `dismissed_digest` by `image-status`). Dismissing D1 and then D2 replaces D1 in both places, so if the image tag moves back to D1, its update is offered again. On a Daemon that cannot save the dismissal, the TUI's slot is the only record, so this happens within one run as well.  It needs the tag to go back to a digest that was already offered, so it should be rare. A fix could keep the digests dismissed during this run as a small set in the TUI, so none of them is offered again on that run, whether or not the Daemon saved them. Keeping a set across restarts would change the saved schema (`app_state.dismissed_image_digest` is one string) and need a migration in `src/migrations/`, so it is worth deciding first whether a dismissed digest should stay dismissed after a newer one.
+- **Issue #6686** (2026-12-09): **Daemon: restart replays every session's full event log to rebuild cold control folds, slowing boot**
+  *Symptoms*: **Note:** Claude handled the investigation and prose via back-and-forth. Idea, decisions, and everything else are mine. — @Seluj78  ## Problem  After every `aoe serve` restart (including a rebuild from main via `update-aoe`), the web dashboard takes a long time to boot and serve, and `debug.log` fills with the same two lines per session:  ``` TRACE acp.event_store: replayed events session=<id> since=0 limit=None returned=<N> has_more=false DEBUG acp.control_fold: hydrated a cold control fold from the log session=<id> last_seq=<N> ```  The daemon rebuilds each session's control state by replaying that session's whole event log from seq 0. Cost grows with total history, so it gets worse every day.  ## Evidence from the affected install  - `~/.agent-of-empires/acp_events.db`: 4.0 GB, 3,363,689 events, 1152 sessions, largest session 336,728 events. - Boot at 2026-12-07T07:29:21 (1.26.0):   - `all_session_seqs hydration sessions=1046` logged at 07:29:27, about 6 s after the event store opened at 07:29:21.   - Cold folds then ran from 07:29:29 to about 07:30:3x, up to 74 per second. One session replayed 81,701 events in about 3 s (`07:29:32` to `07:29:35`). - `debug.log` holds 1148 `hydrated a cold control fold` lines; `debug.log.1` holds 65 and `debug.log.2` holds 104.  ## What's there today  `src/server/session_service.rs:2630-2640`:  ```rust cache.get_or_hydrate(&sid.clone(), || {     let mut reduced = AcpState::new(AcpSessionId(sid.clone()), agent, model);     let mut last_seq 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1341,1317 +1341,1309 @@ pub(super) fn detect_off_protocol_work_completed(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bb8ed75b` (2026-12-08)
-**Commit Message**: fix(acp): carry prompts accepted before assignment across restart (#6195)
+### Incident Patch 1: `b628d2d3` (2026-12-09)
+**Commit Message**: fix(acp): checkpoint control folds so boot stops replaying every session log (#6686) (#6714)
 
-* fix(acp): track prompts accepted before the session is assigned (#5270)
+* fix(acp): hydrate cold control folds from a persisted checkpoint
 
-A client now records each prompt until its session is assigned, so a restart
-can take them synchronously. The old command loop skips a handed-off prompt,
-and a replacement's connection runs carried prompts first, after session/new.
+A cold fold replayed the session's whole log from seq 0. Persist the fold
+(acp_control_checkpoint) at turn end, every 1000 folded events and after a
+long replay, and hydrate from it plus the events after it. A checkpoint
+from another FOLD_VERSION, ahead of the log, unparseable or for another
+seed falls back to the full replay and is rewritten.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Refs #6686
 
-* fix(acp): let a restart handoff stop owe a non-publishing Stopped (#5270)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-A real stop replaces an unpublished handoff debt; a handoff after a real
-reason keeps the real reason.
+* fix(acp): seed boot statuses from control checkpoints
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Boot folded every structured session before serving. A session whose
+checkpoint is at its log head now seeds from the stored status without
+folding; a short tail folds inline; the rest fold in a background task
+that seeds only rows whose status has not moved since boot.
 
-* fix(acp): carry pre-assignment prompts across a restart (#5270)
+Refs #6686
 
-Restart takes the old worker's unassigned prompts after the submission
-barrier, stops it with the handoff policy, and hands them to the replacement.
-A failed replacement ends the turn Stopped(user_stopped) once; force stop
-drops carried prompts.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+* perf(events): seek per topic for the highest seqs
 
-* fix(web): drop the Restart caption now that a pending prompt survives it (#5270)
+all_topic_seqs scanned the whole session index at boot. Walk the
+distinct topics with one index seek each.
 
-The server now carries a prompt accepted before session assignment across
-Re
+Refs #6686
 
-**File**: `docs/structured-view/troubleshooting.md` (modified, +1/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(acp
+
+**File**: `src/acp/control_cache.rs` (modified, +801/-51)
 ```diff
-@@ -75,7 +75,7 @@ Some adapters finish a turn, stream the final message and end-of-turn usage, but
+@@ -3,23 +3,74 @@
+ use std::collections::HashMap;
+ use std::sync::{Arc, Mutex};
  
- - Read `aoe acp logs --session <id>`, or **Open agent log** on the red startup-error banner.
- - Check the connection chrome at the top of the view for reconnect status.
--- A new session whose agent hasn't started after 30 seconds offers **Restart** on its startup line, which replaces the start in progress. A message you sent while it was starting is stopped; send it again once the agent is ready.
-+- A new session whose agent hasn't started after 30 seconds offers **Restart** on its startup line, which replaces the start in progress. A message you sent while it was starting is delivered once after Restart. If the replacement fails to start, that message is stopped; send it again once the agent is ready.
- - A repeatedly-failing worker is parked with a red "session parked" banner: retry from the dashboard or run `aoe acp restart <session>`.
+-use super::state::{AcpState, Event};
++use super::event_store::{CheckpointWrite, EventStore, StoredCheckpoint};
++use super::state::{AcpSessionId, AcpState, AgentName, Event, FOLD_VERSION};
+ use crate::session::Status;
  
- The view auto-reconnects with exponential backoff if the WebSocket drops and resumes the transcript where it left off. A **Reconnecting…** line shows only once a drop outlasts two seconds, and not while the dashboard's Daemon unreachable banner already says so; once the attempts are exhausted it offers **Reconnect**, and returning the tab to the foreground reconnects immediately.
-```
-
-**File**: `src/acp/acp_client/commands.rs` (modified, +4/-1)
-```diff
-@@ -16,11 +16,13 @@ use crate::acp::state::TurnIdentity;
- /// receives, and refs to the stored attachments among them, which a refusal
- /// hands back so Retry resends the same payload.
- #[derive(Debug, Clone, Default)]
--pub(super) struct PromptInput {
-+pub(crate) struct PromptInput {
-     pub(super) blocks: Vec<ContentBlock>,
-     pub(super) attachments: Vec<PromptAttachmentRef>,
-     /// What the user typed when `blocks` carry more (default instructions).
-     pub(super) original: Option<String>,
-+    /// Names this prompt in the client's pre-assignment tracker; 0 when untracked.
-+    pub(super) token: u64,
- }
- 
- impl PromptInput {
-@@ -39,6 +41,7 @@ impl From<Vec<ContentBlock>> for PromptInput {
-             blocks,
-             attachments: Vec::new(),
-             original: None,
-+            token: 0,
-         }
-     }
- }
-```
-
-**File**: `src/acp/acp_client/connection/command_loop.rs` (modified, +35/-2)
-```diff
-@@ -31,6 +31,7 @@ use crate::acp::acp_client::delete::handle_delete_session_cmd;
- use crate::acp::acp_client::errors::acp_internal_error;
- use crate::acp::acp_client::errors::AcpError;
- use crate::acp::acp_client::lifecycle::LifecycleEnvelope;
-+use crate::acp::acp_client::pre_assignment::CarriedPrompts;
- use crate::acp::acp_client::rate_limit::take_rate_limit_from_captured_rejection;
- use crate::acp::acp_client::reset::{
-     await_reset_request, ResetRequestError, ResetSessionOutcome, SESSION_RESET_IN_TASK_TIMEOUT,
-@@ -64,6 +65,9 @@ pub(super) struct Session {
-     /// Steers the adapter handed back unconsumed, run as ordinary turns.
-     /// Kept here rather than re-sent on the bounded channel this task drains.
-     pub(super) pending_prompts: VecDeque<PromptInput>,
-+    /// Accepted before `cmd_rx`; stays shared until popped so a stop or a
-+    /// second restart still sees what has not run.
-+    pub(super) carried_prompts: CarriedPrompts,
- }
- 
- /// A named cancel whose control write failed: the turn is still live, so the
-@@ -177,8 +181,16 @@ impl Session {
-                     acp_internal_error("native session is not established".into())
-                 })?;
-             let cancel_deadline = *shared.cancel_deadline.lock().unwrap();
--            // Fallback prompts go first so later messages cannot overtake them.
--            let cmd = match self.pending_prompts.pop_front() {
-+            // Carried and fallback prompts go first. They wait while an adopted turn is
-+            // outstanding, since sending now would supersede it; new prompts queue behind them.
-+            let queued = if shared.adopted_turn_active.load(Ordering::Relaxed) {
-+                None
-+            } else {
-+                self.carried_prompts
-+                    .pop_front()
-+                    .or_else(|| self.pending_prompts.pop_front())
-+            };
-+            let cmd = match queued {
-                 Some(prompt) => Some(ClientCmd::Prompt(prompt)),
-                 None => tokio::select! {
-                     biased;
-@@ -220,6 +232,16 @@ impl Session {
-             };
-             match cmd {
-                 Some(ClientCmd::Prompt(prompt)) => {
-+                    // A replacement worker owns it now.
-+                    if shared.pre_assignment.is_handed_off(prompt.token) {
-+                        continue;
-+                    }
-+                    if shared.adopted_turn_active.load(Ordering::Relaxed)
-+                        && (!self.carried_prompts.is_empty() || !self.pending_prompts.is_empty())
-+                    {
-+                        self.defer_to_carrier(prompt);
-+                        continue;
-+                    }
-                     if self.run_prompt(prompt).await? {
-                         break;
-                     }
-@@ -345,6 +367,17 @@ impl Session {
-         Ok(())
-     }
- 
-+    /// Moves a prompt queued behind the adopted turn to the shared carrier, so a
-+    /// second restart still sees it. Tokens are per client, so it loses its own.
-+    fn defer_to_carrier(&mut self, mut prompt: PromptInput) {
-+        prompt.token = 0;
-+        let mut deferred: Vec<_> = self.pending_prompts.drain(..).collect();
-+        deferred.push(prompt);
-+        if let Err(deferred) = self.carried_prompts.try_extend(deferred) {
-+            self.pending_prompts.extend(deferred);
-+        }
++/// Folded events between periodic checkpoints, and the longest tail a hydrate
++/// replays after a checkpoint without writing a new one.
++pub const CHECKPOINT_INTERVAL: u64 = 1000;
++
+ /// A session's folded control state and how far it has been folded.
+ #[derive(Debug, Clone)]
+ struct Cached {
+     state: AcpState,
+     /// Highest seq folded in.
+     last_seq: u64,
++    /// Seq of the last checkpoint taken, restored or written.
++    checkpointed_seq: u64,
++    checkpoint_due: bool,
++}
++
++/// A checkpoint to persist, taken under the session's lock.
++pub struct DueCheckpoint {
++    pub last_seq: u64,
++    pub sidebar_status: Status,
++    pub state_json: String,
++    /// The fold's `checkpointed_seq` before this was taken.
++    previous: u64,
++    pub gate: CheckpointGate,
++}
++
++/// Lets a fold's checkpoint be written only while its slot is live. `forget`
++/// closes it once any write in progress lands, so a fold of a log that was
++/// then cleared is never stored as a checkpoint of the log replacing it.
++#[derive(Debug, Clone)]
++pub struct CheckpointGate(Arc<Mutex<bool>>);
++
++impl Default for CheckpointGate {
++    fn default() -> Self {
++        Self(Arc::new(Mutex::new(true)))
++    }
++}
++
++impl CheckpointGate {
++    /// Run `write`, or return `None` once the slot was forgotten.
++    pub fn write(&self, write: impl FnOnce() -> CheckpointWrite) -> Option<CheckpointWrite> {
++        let open = lock(&self.0);
++        open.then(write)
 +    }
 +
-     /// Ends an adopted turn with the runner's reported outcome. Returns `false`
-     /// when the turn was already superseded, ended or claimed elsewhere.
-     async fn finish_adopted_turn(
-```
-
-**File**: `src/acp/acp_client/connection/establish.rs` (modified, +4/-0)
-```diff
-@@ -35,6 +35,7 @@ use crate::acp::acp_client::control::{establish_session_v3, DaemonControlClient}
- use crate::acp::acp_client::errors::{acp_internal_error, AcpError, IncompatibleAgentError};
- use crate::acp::acp_client::handshake::{build_initialize_request, should_fork};
- use crate::acp::acp_client::lifecycle::LifecycleEnvelope;
-+use crate::acp::acp_client::pre_assignment::CarriedPrompts;
- use crate::acp::acp_client::session_identity::ordered_session_request;
- 
- /// Fully silent grace after reattaching to an in-flight turn.
-@@ -106,6 +107,7 @@ pub(super) struct EstablishCtx {
-     pub(super) agent_cwd: PathBuf,
-     pub(super) cmd_rx: mpsc::Receiver<ClientCmd>,
-     pub(super) lifecycle_rx: mpsc::Receiver<LifecycleEnvelope>,
-+    pub(super) carried_prompts: CarriedPrompts,
++    fn close(&self) {
++        *lock(&self.0) = false;
++    }
  }
  
- /// Whether the agent is proxied, or why its hello is unacceptable. A launched
-@@ -305,6 +307,7 @@ pub(super) async fn establish(
-         cmd_rx: ctx.cmd_rx,
-         lifecycle_rx: ctx.lifecycle_rx,
-         pending_prompts: VecDeque::new(),
-+        carried_prompts: ctx.carried_prompts,
-     };
-     session.acp_session_id = match ctx.mode {
-         ConnectMode::Resume { acp_session_id, .. } => {
-@@ -613,6 +616,7 @@ impl Session {
-                     );
-                     self.channels =
-                         SessionChannels::new(resp.modes.as_ref(), resp.config_options.as_deref());
-+                    self.shared.pre_assignment.mark_assigned();
-                     self.shared
-                         .emit(Event::AcpSessionAssigned {
-                             acp_session_id: stored.clone(),
-```
-
-**File**: `src/acp/acp_client/connection/mod.rs` (modified, +33/-1)
-```diff
-@@ -41,6 +41,7 @@ use super::errors::{acp_internal_error, AcpError};
- use super::fs_handlers::{handle_read_text_file, handle_write_text_file};
- use super::pending::PendingResponders;
- use super::permission_handlers::{handle_elicitation_request, handle_permission_request};
-+use super::pre_assignment::{CarriedPrompts, PreAssignment};
- use super::rate_limit::{
-     captured_rate_limit_reset, classify_rate_limit_error, classify_rate_limit_from_message,
- };
-@@ -92,6 +93,8 @@ pub(super) struct ConnectionParams {
-     pub(super) state: Arc<SessionState>,
-     pub(super) cancellation: tokio_util::sync::CancellationToken,
-     pub(super) shutdown: tokio_util::sync::CancellationToken,
-+    pub(super) pre_assignment: Arc<PreAssignment>,
-+    pub(super) carried_prompts: CarriedPrompts,
+ /// Per-session slot.
+-type Slot = Arc<Mutex<Option<Cached>>>;
++#[derive(Debug, Default)]
++struct Entry {
++    fold: Mutex<Option<Cached>>,
++    gate: CheckpointGate,
++}
++
++type Slot = Arc<Entry>;
+ 
+ #[derive(Debug, Default)]
+ pub struct ControlStateCache {
+     sessions: Mutex<HashMap<String, Slot>>,
++    /// A seq per session whose sidebar status the next hydrate past it
++    /// records, and that status once recorded.
++    marks: Mutex<HashMap<String, (u64, Option<Status>)>>,
  }
  
- /// Handlers compute an answer without knowing whether the request arrived over
-@@ -165,6 +168,8 @@ pub(super) async fn run_connection_task<W, R>(
-         state,
-         cancellation,
-         shutdown,
-+        pre_assignment,
-+        carried_prompts,
-     } = params;
-     let label = resources.label.clone();
-     let (lifecycle_tx, lifecycle_rx) = mpsc::channel(128);
-@@ -200,6 +205,7 @@ pub(super) async fn run_connection_task<W, R>(
-         resources.sandbox.as_ref(),
-         ingress.clone(),
-         claude_home,
-+        pre_assignment,
-     ));
-     let ready_tx = Arc::new(Mutex::new(Some(ready_tx)));
+ /// Recover a poisoned lock rather than propagating the panic: a poisoned
+@@ -37,18 +88,15 @@ impl ControlStateCache {
+     /// The slot for `session_id`, creating an empty one if absent.
+     fn slot(&self, session_id: &str) -> Slot {
+         let mut map = lock(&self.sessions);
+-        Arc::clone(
+-            map.entry(session_id.to_string())
+-                .or_insert_with(|| Arc::new(Mutex::new(None))),
+-        )
++        Arc::clone(map.entry(session_id.to_string()).or_default())
+     }
  
-@@ -420,6 +426,13 @@ pub(super) async fn run_connection_task<W, R>(
-     );
- 
-     let control_for_report = control.clone();
-+    let reattaching = matches!(
-+        &mode,
-+        ConnectMode::Resume {
-+            live_recovery: Some(_),
-+            ..
-+        }
-+    );
-     let establish_ctx = establish::EstablishCtx {
-         shared: shared.clone(),
-         control: control.clone(),
-@@ -437,6 +450,7 @@ pub(super) async fn run_connection_task<W, R>(
-         agent_cwd: resources.agent_cwd(),
-         cmd_rx,
-         lifecycle_rx,
-+        carried_prompts: carried_prompts.clone(),
-     };
-     let result = builder
-         .connect_with(
-@@ -462,8 +476,26 @@ pub(super) async fn run_connection_task<W, R>(
-         )
-         .await;
- 
--    let control_lost = control_for_report.is_some_and(|control| control.lost());
-+    let control_lost = control_for_report
-+        .as_ref()
-+        .is_some_and(|control| control.lost());
-+    // The drain retries a reattach attempt that never established, so the
-+    // shared prompts stay for it; once established, nothing else settles them.
-+    let reattach_retried = reattaching && shared.ingress.current().is_none();
-     if let Err(e) = &result {
-+        let spawn_pending = ready_tx.lock().await.is_some();
-+        // A failed spawn is the restart handler's to report, and an
-+        // unestablished reattach attempt leaves the shared prompts to the
-+        // drain. Otherwise the prompts this worker never ran end their turn
-+        // here, once, before the error's own Stopped so that one stays last.
-+        if !spawn_pending && !control_lost && !reattach_retried && carried_prompts.clear() {
-+            let _ = shared
-+                .event_tx
-+                .send(Event::Stopped {
-+                    reason: "user_stopped".into(),
-+                })
-+                .await;
-+        }
-         report_connection_error(e, &shared, &ready_tx, control_lost).await;
-     } else {
-         info!(target: "acp.protocol", session = %label, "ACP connection task ended cleanly");
-```
-
-**File**: `src/acp/acp_client/connection/notifications.rs` (modified, +7/-0)
-```diff
-@@ -20,6 +20,7 @@ use crate::acp::acp_client::between_prompt::BetweenPromptTracker;
- use crate::acp::acp_client::lifecycle::{
-     forward_lifecycle_signals, LifecycleEnvelope, LifecycleSignal, TerminalClaim,
- };
-+use crate::acp::acp_client::pre_assignment::PreAssignment;
- use crate::acp::acp_client::rate_limit::{record_rate_limit_report, AgentTurnText};
- use crate::acp::acp_client::session_identity::SessionIngress;
- use crate::acp::acp_client::session_sandbox::SessionSandbox;
-@@ -107,6 +108,8 @@ pub(super) struct Shared {
-     /// The agent closed the transport, as opposed to any other connection error.
-     pub(super) transport_closed: AtomicBool,
-     claude_home: Option<std::path::PathBuf>,
-+    /// Marked assigned right before each `AcpSessionAssigned`.
-+    pub(super) pre_assignment: Arc<PreAssignment>,
- }
- 
- impl Shared {
-@@ -121,6 +124,7 @@ impl Shared {
-         sandbox: Option<&SessionSandbox>,
-         ingress: Arc<SessionIngress>,
-         claude_home: Option<std::path::PathBuf>,
-+        pre_assignment: Arc<PreAssignment>,
-     ) -> Self {
-         // A sandboxed session's sub-agent transcripts live in the container.
-         let bg_transcript_source = match sandbox {
-@@ -167,6 +171,7 @@ impl Shared {
-             aoe: AoeIngress::default(),
-             transport_closed: AtomicBool::new(false),
-             claude_home,
-+            pre_assignment,
+     /// Fold `event` into the session's cached state, if it has one. Returns the
+     /// sidebar status right after this event, so the caller can carry it with
+     /// the frame instead of a later reader finding the fold already ahead.
+     pub fn apply_if_cached(&self, session_id: &str, seq: u64, event: &Event) -> Option<Status> {
+         let slot = self.slot(session_id);
+-        let mut guard = lock(&slot);
++        let mut guard = lock(&slot.fold);
+         let cached = guard.as_mut()?;
+         if seq == cached.last_seq {
+             // Exact repeat of the seq we already folded: a benign publish
+@@ -67,22 +115,63 @@ impl ControlStateCache {
+             return None;
          }
+         cached.last_seq = seq;
++        cached.checkpoint_due |= matches!(event, Event::Stopped { .. })
++            || seq - cached.checkpointed_seq >= CHECKPOINT_INTERVAL;
+         Some(cached.state.sidebar_status())
      }
  
-@@ -273,6 +278,7 @@ impl Shared {
-     ) -> Result<(), agent_client_protocol::Error> {
-         let _guard = self.ingress.fence.lock().await;
-         let replay = self.ingress.finish(Some(id.clone()))?;
-+        self.pre_assignment.mark_assigned();
-         self.emit(Event::AcpSessionAssigned {
-             acp_session_id: id.0.to_string(),
-         })
-@@ -705,6 +711,7 @@ mod tests {
-             None,
-             Arc::new(SessionIngress::new(Some(SessionId::from("native")))),
-             None,
-+            Arc::new(PreAssignment::new(false)),
-         );
-         (shared, event_rx)
-     }
++    /// The session's fold as a checkpoint, if a turn ended or enough events
++    /// folded since the last one.
++    pub fn take_due_checkpoint(&self, session_id: &str) -> Option<DueCheckpoint> {
++        let slot = self.slot(session_id);
++        let mut guard = lock(&slot.fold);
++        let cached = guard.as_mut().filter(|c| c.checkpoint_due)?;
++        let state_json = cached
++            .state
++            .to_checkpoint()
++            .inspect_err(|e| {
++                tracing::warn!(target: "acp.control_fold", session = %session_id, "serialize checkpoint: {e}");
++            })
++            .ok()?;
++        let previous = cached.checkpointed_seq;
++        cached.checkpoint_due = false;
++        cached.checkpointed_seq = cached.last_seq;
++        Some(DueCheckpoint {
++            last_seq: cached.last_seq,
++            sidebar_status: cached.state.sidebar_status(),
++            state_json,
++            previous,
++            gate: slot.gate.clone(),
++        })
++    }
++
++    /// Make a checkpoint the store refused due again, unless the fold has
++    /// been replaced since it was taken.
++    pub fn rearm_checkpoint(&self, session_id: &str, due: &DueCheckpoint) {
++        let slot = self.slot(session_id);
++        let
 ```
 
-**File**: `src/acp/acp_client/connection/subagents.rs` (modified, +6/-0)
+**File**: `src/acp/event_store/checkpoint.rs` (added, +176/-0)
 ```diff
-@@ -478,6 +478,7 @@ mod tests {
-     use super::super::notifications::now_ms;
-     use super::*;
-     use crate::acp::acp_client::lifecycle::LifecycleSignal;
-+    use crate::acp::acp_client::pre_assignment::PreAssignment;
-     use crate::acp::acp_client::session_identity::SessionIngress;
-     use crate::acp::acp_client::SessionState;
-     use crate::acp::agent_profiles::CLAUDE;
-@@ -548,6 +549,7 @@ mod tests {
-             None,
-             ingress.clone(),
-             None,
-+            Arc::new(PreAssignment::new(false)),
-         );
-         (ingress, shared, events)
-     }
-@@ -638,6 +640,7 @@ mod tests {
-             None,
-             ingress.clone(),
-             None,
-+            Arc::new(PreAssignment::new(false)),
-         );
-         shared.prompt_epoch.store(1, Ordering::Relaxed);
-         shared
-@@ -882,6 +885,7 @@ mod tests {
-             None,
-             ingress.clone(),
-             None,
-+            Arc::new(PreAssignment::new(false)),
-         );
-         let update = |capabilities: serde_json::Value| {
-             serde_json::json!({
-@@ -1009,6 +1013,7 @@ mod tests {
-                 None,
-                 ingress.clone(),
-                 None,
-+                Arc::new(PreAssignment::new(false)),
-             );
-             shared.prompt_epoch.store(1, Ordering::Relaxed);
-             feed(
-@@ -1163,6 +1168,7 @@ mod tests {
-                 None,
-                 ingress.clone(),
-                 None,
-+                Arc::new(PreAssignment::new(false)),
-             ));
-             shared.prompt_epoch.store(1, Ordering::Relaxed);
-             for frame in setup {
-```
-
-**File**: `src/acp/acp_client/connection/tests.rs` (modified, +1222/-0)
-```diff
-@@ -132,6 +132,8 @@ async fn cancel_under_flood() {
-         winner: Some(winner_tx),
-     });
-     let params = ConnectionParams {
-+        pre_assignment: Arc::new(PreAssignment::new(false)),
-+        carried_prompts: Default::default(),
-         claude_home: None,
-         shutdown: tokio_util::sync::CancellationToken::new(),
-         cancellation: tokio_util::sync::CancellationToken::new(),
-@@ -231,6 +233,286 @@ async fn cancel_under_flood() {
-     let _ = tokio::join!(flood, agent, connection);
- }
- 
-+/// A reattach that adopts a turn already running on the runner settles it
-+/// before the carried prompt behind it is sent, which would supersede it. A
-+/// new prompt sent meanwhile queues behind the carried one.
-+#[tokio::test]
-+async fn a_carried_prompt_waits_for_the_adopted_turn_to_settle() {
-+    adopted_turn_with_carried_prompt(Scenario::Settle).await;
+@@ -0,0 +1,176 @@
++//! Persisted control-fold checkpoints, so a cold fold replays only the tail of
++//! the log. A checkpoint summarizes the log through `last_seq`; retention may
++//! prune those events, but once it prunes past `last_seq` the tail no longer
++//! continues the checkpoint. Deleting the session's log deletes it.
++
++use std::collections::HashMap;
++
++use rusqlite::{params, OptionalExtension};
++use tracing::warn;
++
++use super::EventStore;
++use crate::session::Status;
++
++pub(super) const CHECKPOINT_TABLE: &str = "acp_control_checkpoint";
++
++pub(super) fn ensure_schema(conn: &rusqlite::Connection) -> rusqlite::Result<()> {
++    conn.execute_batch(&format!(
++        "CREATE TABLE IF NOT EXISTS {CHECKPOINT_TABLE} (
++            session_id     TEXT    NOT NULL PRIMARY KEY,
++            last_seq       INTEGER NOT NULL,
++            fold_version   INTEGER NOT NULL,
++            sidebar_status TEXT    NOT NULL,
++            state_json     TEXT    NOT NULL
++        );"
++    ))
 +}
 +
-+/// A prompt queued behind the adopted turn lives on the shared carrier, so a
-+/// second restart that takes it leaves nothing for this worker to send.
-+#[tokio::test]
-+async fn a_prompt_deferred_during_an_adopted_turn_is_taken_by_a_second_restart() {
-+    adopted_turn_with_carried_prompt(Scenario::SecondRestart).await;
++/// The outcome of [`EventStore::write_checkpoint`].
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum CheckpointWrite {
++    Written,
++    /// Past the stored log, or not newer than the stored checkpoint.
++    Refused,
++    Failed,
 +}
 +
-+/// `send_prompt` puts a prompt behind the adopted turn on the carrier at
-+/// acceptance, so a second restart that takes it before the command loop reads
-+/// the channel still carries it.
-+#[tokio::test]
-+async fn a_prompt_accepted_during_an_adopted_turn_is_on_the_carrier_before_the_loop_runs() {
-+    adopted_turn_with_carried_prompt(Scenario::AcceptedBeforeLoop).await;
++/// A stored checkpoint, as `AcpState::to_checkpoint` wrote it.
++pub struct StoredCheckpoint {
++    pub last_seq: u64,
++    pub fold_version: u32,
++    pub state_json: String,
 +}
 +
-+#[derive(Clone, Copy, PartialEq)]
-+enum Scenario {
-+    Settle,
-+    SecondRestart,
-+    AcceptedBeforeLoop,
++/// A checkpoint's summary next to its session's highest stored seq.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct CheckpointHead {
++    pub last_seq: u64,
++    pub fold_version: u32,
++    /// `None` when the stored text is not a status.
++    pub sidebar_status: Option<Status>,
++    /// 0 when the session has no events.
++    pub head_seq: u64,
 +}
 +
-+async fn adopted_turn_with_carried_prompt(scenario: Scenario) {
-+    let second_restart = scenario != Scenario::Settle;
-+    use super::super::lifecycle::TerminalClaim;
-+    use crate::acp::control_protocol::{self, ControlBody, PromptOutcome};
-+
-+    let tmp = tempfile::tempdir().unwrap();
-+    let socket = crate::process::worker::control_socket_sibling(&tmp.path().join("s.sock"));
-+    let listener = tokio::net::UnixListener::bind(&socket).unwrap();
-+    let hello = ControlBody::Hello {
-+        control_protocol_version: control_protocol::CONTROL_PROTOCOL_VERSION,
-+        session_id: "s-adopted".into(),
-+    };
-+    let log = Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
-+    let (sent_tx, mut sent_rx) = mpsc::unbounded_channel::<()>();
-+    let (done_tx, done_rx) = oneshot::channel::<()>();
-+    let (peer_tx, peer_rx) = oneshot::channel();
-+    let peer = tokio::spawn({
-+        let log = Arc::clone(&log);
-+        async move {
-+            let (peer, _) = listener.accept().await.unwrap();
-+            let (mut read, write) = tokio::io::split(peer);
-+            let write = Arc::new(tokio::sync::Mutex::new(write));
-+            control_protocol::write_frame(&mut *write.lock().await, &hello)
-+                .await
-+                .unwrap();
-+            let _ = peer_tx.send(Arc::clone(&write));
-+            let mut started = 0;
-+            while let Some(frame) = control_protocol::read_frame(&mut read).await.unwrap() {
-+                let reply = match frame {
-+                    ControlBody::Initialize { .. } => ControlBody::Initialized {
-+                        result: serde_json::json!({
-+                            "protocolVersion": 1,
-+                            "agentCapabilities": {},
-+                            "_meta": {"aoe": {"proxy": {
-+                                "plugin_id": "p", "protocol_version": 1, "primitive_schema_version": 3
-+                            }}},
-+                        }),
-+                    },
-+                    ControlBody::ResumeSession => ControlBody::SessionReady {
-+                        acp_session_id: "native".into(),
-+                        result: serde_json::json!({}),
-+                        adapter_frames: 0,
-+                    },
-+                    ControlBody::Prompt { request } => {
-+                        let text = request["prompt"][0]["text"].as_str().unwrap().to_owned();
-+                        log.lock().unwrap().push(format!("{text} sent"));
-+                        let _ = sent_tx.send(());
-+                        started += 1;
-+                        ControlBody::PromptStarted {
-+                            prompt_req_id: started,
-+                        }
-+                    }
-+                    _ => continue,
-+                };
-+                control_protocol::write_frame(&mut *write.lock().await, &reply)
-+                    .await
-+                    .unwrap();
-+            }
-+            let _ = done_rx.await;
-+        }
-+    });
-+    // The runner is mid-turn on the adopted prompt.
-+    let prompt_in_flight = Arc::new(AtomicBool::new(true));
-+    let (control, crate_side) = super::super::control::connect_runner_control_v3(
-+        &socket,
-+        "s-adopted".into(),
-+        Arc::new(TerminalClaim::new()),
-+        prompt_in
-```
-
----
-
-### Incident Patch 2: `7f8c6d10` (2026-12-07)
-**Commit Message**: fix(acp): bound WS replay and report a cursor outside retained history (#6206)
-
-* fix(web): recover from a replay cursor the daemon no longer retains
-
-A lost forward replay or a cursor_outside_retained_history frame now resets
-state, reloads the tail once and adopts the daemon head as the cursor
-instead of leaving the transcript flagged lagged on a stale cursor.
-
-Refs #6127
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(acp): bound WS replay and report a cursor outside retained history
-
-The WS connect drain and the lag rebuild read the whole log into one Vec.
-They now fold page by page. A cursor below the retained window or ahead of
-the head gets one cursor_outside_retained_history frame before the
-snapshot, and the REST replay reports lost for the same cursors through a
-shared helper.
-
-Refs #6127
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(acp): judge cursor validity from the lowest unpinned retained seq
-
-Pinned rows survive pruning, so the lowest stored seq hid a pruned gap and a
-stale cursor was reported valid. Both the WS frame and REST lost now use one
-replay floor that skips pinned rows.
-
-Refs #6127
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_
-
-**File**: `docs/development/internals/structured-view.md` (modified, +13/-0)
-```diff
-@@ -117,6 +117,19 @@ only still-open tools once. Turn endings discard orphaned output; metadata
- alone does not reopen completed or elicited tools. After broadcast lag, both
- projections rebuild from retained history before processing queued frames.
- 
-+A non-zero `since` outside the retained window makes the daemon send one
-+`cursor_outside_retained_history` frame (`since`, `lowest_seq`,
-+`highest_seq`) before `reduced_state`; the snapshot is rebuilt from retained
-+rows.
-+When a replay ends incomplete, the frame has `lowest_seq: null` and
-+`highest_seq` is the last forwarded seq, which can be below the session
-+head. Clients treat both shapes the same: reset and resync.
-+The native client resets its cursor and transcript, then applies the rebuilt
-+snapshot. The web client ignores `highest_seq`: it drops its cursor, reloads
-+the tail once over HTTP and resumes from the head that reload returns. It holds
-+the rebuilt snapshot as a fallback used only if the tail reload fails, and
-+queues live updates until the tail commits.
-+
- Trash inspection orders unfinished snapshots by their first content event rather
- than tool start order. Replacement snapshots keep that order. Turn endings move
- orphan snapshots into read-only history without inventing stopped rows or feeding
-```
-
-**File**: `src/acp/client/ws.rs` (modified, +21/-0)
-```diff
-@@ -75,6 +75,10 @@ pub enum WsMessage {
-     /// Consumer should drop local reducer state and call
-     /// `HttpClient::replay(since=last_seq)` to rehydrate.
-     Lagged,
-+    /// The reconnect cursor lies outside the retained history. The snapshots
-+    /// that follow rebuild the view from the retained rows, so the consumer
-+    /// must reset its cursor and rows before applying them.
-+    CursorOutsideRetainedHistory,
-     /// Connect (and reconnect) snapshot of the server-folded transcript
-     /// rows. The consumer reconciles these into its row buffer by id, so an
-     /// overlap with an initial `?view=rows` replay is idempotent.
-@@ -421,6 +425,9 @@ fn parse_text(raw: &str) -> Result<Option<WsMessage>, WsError> {
-         let kind = kind.unwrap_or(serde_json::Value::Null);
-         match kind.as_str() {
-             Some("lagged") => return Ok(Some(WsMessage::Lagged)),
-+            Some("cursor_outside_retained_history") => {
-+                return Ok(Some(WsMessage::CursorOutsideRetainedHistory))
-+            }
-             // App-level keepalive (#2287).
-             Some("heartbeat") => return Ok(None),
-             // Server-folded transcript rows (Tier 4). The connect snapshot
-@@ -578,6 +585,7 @@ mod tests {
-     #[derive(Debug)]
-     enum Expect {
-         Lagged,
-+        CursorLost,
-         Ignored,
-         ParseError,
-     }
-@@ -587,6 +595,15 @@ mod tests {
-         let cases = [
-             // Ring buffer evicted events; consumer must rehydrate.
-             (r#"{"kind":"lagged"}"#, Expect::Lagged),
-+            // Reconnect cursor outside the retained history; both shapes.
-+            (
-+                r#"{"kind":"cursor_outside_retained_history","since":20,"lowest_seq":5,"highest_seq":8}"#,
-+                Expect::CursorLost,
-+            ),
-+            (
-+                r#"{"kind":"cursor_outside_retained_history","since":20,"lowest_seq":null,"highest_seq":8}"#,
-+                Expect::CursorLost,
-+            ),
-             // Keepalive: no consumer-visible state, must not wake the
-             // consumer and must not read as a dropped socket.
-             (r#"{"kind":"heartbeat"}"#, Expect::Ignored),
-@@ -612,6 +629,10 @@ mod tests {
-                     matches!(got, Ok(Some(WsMessage::Lagged))),
-                     "{raw}: expected Lagged, got {got:?}"
-                 ),
-+                Expect::CursorLost => assert!(
-+                    matches!(got, Ok(Some(WsMessage::CursorOutsideRetainedHistory))),
-+                    "{raw}: expected CursorOutsideRetainedHistory, got {got:?}"
++impl EventStore {
++    pub fn load_checkpoint(&self, session_id: &str) -> Option<StoredCheckpoint> {
++        self.reader()
++            .query_row(
++                &format!(
++                    "SELECT last_seq, fold_version, state_json FROM {CHECKPOINT_TABLE}
++                     WHERE session_id = ?1"
 +                ),
-                 Expect::Ignored => assert!(
-                     matches!(got, Ok(None)),
-                     "{raw}: expected to be ignored, got {got:?}"
++                [session_id],
++                |row| {
++                    Ok(StoredCheckpoint {
++                        last_seq: row.get::<_, i64>(0)? as u64,
++                        fold_version: row.get::<_, i64>(1)? as u32,
++                        state_json: row.get(2)?,
++                    })
++                },
++            )
++            .optional()
++            .unwrap_or_else(|e| {
++                warn!(target: "acp.event_store", session = %session_id, "load checkpoint: {e}");
++                None
++            })
++    }
++
++    /// Every checkpoint's summary, without its state, keyed by session.
++    pub fn checkpoint_heads(&self) -> HashMap<String, CheckpointHead> {
++        let conn = self.reader();
++        let sql = format!(
++            "SELECT c.session_id, c.last_seq, c.fold_version, c.sidebar_status,
++                    (SELECT MAX(seq) FROM {events} e WHERE e.session_id = c.session_id)
++             FROM {CHECKPOINT_TABLE} c",
++            events = self.schema.events_table()
++        );
++        let rows = conn.prepare(&sql).and_then(|mut stmt| {
++            stmt.query_map([], |row| {
++                let status: String = row.get(3)?;
++                Ok((
++                    row.get::<_, String>(0)?,
++                    CheckpointHead {
++                        last_seq: row.get::<_, i64>(1)? as u64,
++                        fold_version: row.get::<_, i64>(2)? as u32,
++                        sidebar_status: serde_json::from_value(status.into()).ok(),
++                        head_seq: row.get::<_, Option<i64>>(4)?.unwrap_or(0) as u64,
++                    },
++                ))
++            })?
++            .collect::<rusqlite::Result<HashMap<_, _>>>()
++        });
++        rows.unwrap_or_else(|e| {
++            warn!(target: "acp.event_store", "load checkpoint heads: {e}");
++            HashMap::new()
++        })
++    }
++
++    /// Store a checkpoint at `last_seq`. Refused when `last_seq` is past the
++    /// stored log or not newer than a checkpoint of the same version.
++    pub fn write_checkpoint(
++        &self,
++        session_id: &str,
++        last_seq: u64,
++        sidebar_status: Status,
++        state_json: &str,
++    ) -> CheckpointWrite {
++        let sql = format!(
++            "INSERT INTO {CHECKPOINT_TABLE}
++                (session_id, last_seq, fold_version, sidebar_status, state_json)
++             SELECT ?1, ?2, ?3, ?4, ?5
++             WHERE ?2 <= (SELECT COALESCE(MAX(seq), 0) FROM {events} WHERE session_id = ?1)
++             ON CONFLICT(session_id) DO UPDATE SET
++                last_seq = excluded.last_seq,
++                fold_version = excluded.fold_version,
++                sidebar_status = excluded.sidebar_status,
++                state_json = excluded.state_json
++             WHERE excluded.last_seq > {CHECKPOINT_TABLE}.last_seq
++                OR excluded.fold_version !
 ```
 
-**File**: `src/acp/event_store/mod.rs` (modified, +12/-1)
+**File**: `src/acp/event_store/mod.rs` (modified, +30/-1)
 ```diff
-@@ -25,7 +25,7 @@ use crate::events;
+@@ -2,6 +2,7 @@
+ 
+ mod account_limits;
+ mod attachments;
++mod checkpoint;
+ #[cfg(test)]
+ mod corpus;
+ pub(crate) mod identity;
+@@ -24,6 +25,7 @@ use crate::events;
+ 
  pub use account_limits::{AccountState, WindowLimit};
  pub use attachments::AttachmentBlob;
++pub use checkpoint::{CheckpointHead, CheckpointWrite, StoredCheckpoint};
  pub use rate_limit::{RateLimitPark, ResetProvenance};
--pub use replay::ReplayPage;
-+pub use replay::{cursor_evicted, cursor_outside_retained, ReplayPage, ReplaySnapshot};
+ pub use replay::{cursor_evicted, cursor_outside_retained, ReplayPage, ReplaySnapshot};
  pub use search::ContentHit;
- pub use turns::{CompletedTurn, TerminalRepairProbe, UnresolvedBackgroundAgentLaunch};
- 
-@@ -99,6 +99,8 @@ pub struct EventStore {
+@@ -97,10 +99,15 @@ pub struct EventStore {
+     max_events_per_session: usize,
+     /// Bumped after every committed write a projection of the log can see.
      revision: AtomicU64,
++    /// Event rows the replay pages have read.
++    #[cfg(test)]
++    rows_read: AtomicU64,
      #[cfg(test)]
      retained_read_gate: Mutex<Option<test_support::RetainedReadGate>>,
+     #[cfg(test)]
+     floor_fails: std::sync::atomic::AtomicBool,
 +    #[cfg(test)]
-+    floor_fails: std::sync::atomic::AtomicBool,
++    through_fails: std::sync::atomic::AtomicBool,
      #[cfg(any(test, debug_assertions))]
      _temp_directory: Option<tempfile::TempDir>,
  }
-@@ -178,6 +180,8 @@ impl EventStore {
+@@ -154,6 +161,7 @@ impl EventStore {
+         let mut conn = events::open(db_path, &schema)?;
+         identity::install(&mut conn)?;
+         account_limits::ensure_schema(&conn).context("create account limits table")?;
++        checkpoint::ensure_schema(&conn).context("create control checkpoint table")?;
+         let private_database: bool = conn.query_row(
+             "SELECT file = '' FROM pragma_database_list WHERE name = 'main'",
+             [],
+@@ -179,9 +187,13 @@ impl EventStore {
+             max_events_per_session,
              revision: AtomicU64::new(0),
              #[cfg(test)]
-             retained_read_gate: Mutex::new(None),
++            rows_read: AtomicU64::new(0),
 +            #[cfg(test)]
-+            floor_fails: std::sync::atomic::AtomicBool::new(false),
+             retained_read_gate: Mutex::new(None),
+             #[cfg(test)]
+             floor_fails: std::sync::atomic::AtomicBool::new(false),
++            #[cfg(test)]
++            through_fails: std::sync::atomic::AtomicBool::new(false),
              #[cfg(any(test, debug_assertions))]
              _temp_directory: None,
          })
-@@ -242,6 +246,13 @@ impl EventStore {
-             .unwrap();
+@@ -203,6 +215,11 @@ impl EventStore {
+         self.revision.load(Ordering::SeqCst)
      }
  
-+    /// Make the replay floor read fail while the bounds and row scans keep working.
 +    #[cfg(test)]
-+    pub(crate) fn test_fail_floor_reads(&self) {
-+        self.floor_fails
++    pub(crate) fn rows_read(&self) -> u64 {
++        self.rows_read.load(Ordering::SeqCst)
++    }
++
+     pub(super) fn bump_revision(&self) {
+         self.revision.fetch_add(1, Ordering::SeqCst);
+     }
+@@ -265,6 +282,13 @@ impl EventStore {
+         self.conn().execute_batch(sql).unwrap();
+     }
+ 
++    /// Make bounded replays (`replay_through`) fail while other reads keep working.
++    #[cfg(test)]
++    pub(crate) fn test_fail_through_reads(&self) {
++        self.through_fails
 +            .store(true, std::sync::atomic::Ordering::SeqCst);
 +    }
 +
      /// Append one event (a duplicate seq is ignored), then prune past the retention cap.
      pub fn record(&self, session_id: &str, seq: u64, event: &Event) -> Result<()> {
          let json = serde_json::to_string(event)
+@@ -449,6 +473,7 @@ impl EventStore {
+             self.schema.attachments_table(),
+             self.schema.pending_attachments_table(),
+             self.schema.rate_limit_budgets_table(),
++            checkpoint::CHECKPOINT_TABLE,
+         ] {
+             tx.execute(
+                 &format!("DELETE FROM {table} WHERE session_id = ?1"),
+@@ -481,7 +506,11 @@ impl EventStore {
+     }
+     /// Drop every event for a session, cascading to its attachment blobs.
+     pub fn delete_session(&self, session_id: &str) {
+-        let deleted = events::delete_topic(&self.conn(), &self.schema, session_id);
++        let deleted = {
++            let conn = self.conn();
++            checkpoint::delete(&conn, session_id);
++            events::delete_topic(&conn, &self.schema, session_id)
++        };
+         self.bump_revision();
+         debug!(
+             target: "acp.event_store",
 ```
 
-**File**: `src/acp/event_store/replay.rs` (modified, +278/-21)
+**File**: `src/acp/event_store/replay.rs` (modified, +43/-4)
 ```diff
-@@ -20,6 +20,35 @@ pub struct ReplayPage {
-     pub lowest_seq: Option<u64>,
- }
- 
-+/// True when the cursor predates the replay floor: events it missed were evicted.
-+pub fn cursor_evicted(since: u64, floor: Option<u64>) -> bool {
-+    floor.is_some_and(|lo| since < lo.saturating_sub(1))
-+}
-+
-+/// True when a forward cursor cannot resume from the retained rows: it is evicted or
-+/// past the head. An empty store only accepts 0.
-+pub fn cursor_outside_retained(since: u64, floor: Option<u64>, highest_seq: u64) -> bool {
-+    match floor {
-+        None => since != 0,
-+        Some(_) => cursor_evicted(since, floor) || since > highest_seq,
-+    }
-+}
-+
-+/// A replay page with the replay floor read in the same snapshot, so retention cannot move
-+/// between the rows, the head and the floor.
-+pub struct ReplaySnapshot {
-+    pub page: ReplayPage,
-+    /// Lowest seq a forward cursor can resume from; see `events::replay_floor`.
-+    pub floor: Option<u64>,
-+}
-+
-+impl std::ops::Deref for ReplaySnapshot {
-+    type Target = ReplayPage;
-+    fn deref(&self) -> &ReplayPage {
-+        &self.page
-+    }
-+}
-+
- impl EventStore {
-     /// All events with `seq < before`, oldest first.
-     pub fn replay_before(&self, session_id: &str, before: u64) -> Vec<(u64, Event)> {
-@@ -74,6 +103,35 @@ impl EventStore {
-         page
+@@ -60,6 +60,9 @@ impl EventStore {
+             Order::Asc,
+             None,
+         );
++        #[cfg(test)]
++        self.rows_read
++            .fetch_add(rows.len() as u64, std::sync::atomic::Ordering::SeqCst);
+         decode_rows(session_id, rows, None).0
      }
  
-+    /// Like `replay_page`, with the replay floor from the same snapshot. A failed read is an
-+    /// error, not an empty page.
-+    pub fn replay_page_with_floor(
+@@ -68,24 +71,57 @@ impl EventStore {
+         self.replay_page(session_id, since, None).events
+     }
+ 
+-    /// Events with `since < seq <= through`, oldest first.
++    /// Events with `since < seq <= through`, oldest first; none when the read fails.
+     pub(crate) fn replay_through(
+         &self,
+         session_id: &str,
+         since: u64,
+         through: u64,
+     ) -> Vec<(u64, Event)> {
+-        let rows = events::scan(
++        self.try_replay_through(session_id, since, through)
++            .unwrap_or_else(|e| {
++                warn!(target: "acp.event_store", "replay {session_id} through {through}: {e}");
++                Vec::new()
++            })
++    }
++
++    /// Like `replay_through`, with a failed read as an error.
++    pub(crate) fn try_replay_through(
 +        &self,
 +        session_id: &str,
 +        since: u64,
-+        limit: Option<usize>,
-+    ) -> rusqlite::Result<ReplaySnapshot> {
-+        let (page, floor) = self.try_page_with(
-+            session_id,
-+            SeqBound::After(since),
-+            Order::Asc,
-+            limit,
-+            |conn| {
-+                #[cfg(test)]
-+                if self.floor_fails.load(std::sync::atomic::Ordering::SeqCst) {
-+                    return Err(rusqlite::Error::InvalidQuery);
-+                }
-+                events::replay_floor(
-+                    conn,
-+                    &self.schema,
-+                    session_id,
-+                    super::RETENTION_PINNED_EVENT_DISCRIMINANTS,
-+                )
-+            },
++        through: u64,
++    ) -> rusqlite::Result<Vec<(u64, Event)>> {
++        #[cfg(test)]
++        if self.through_fails.load(std::sync::atomic::Ordering::SeqCst) {
++            return Err(rusqlite::Error::InvalidQuery);
++        }
++        let rows = events::try_scan(
+             &self.reader(),
+             &self.schema,
+             session_id,
+             SeqBound::AfterThrough(since, through),
+             Order::Asc,
+             None,
+-        );
 +        )?;
-+        Ok(ReplaySnapshot { page, floor })
+         #[cfg(test)]
+         tests::BOUNDED_ROWS.with(|count| count.set(rows.len()));
+-        decode_rows(session_id, rows, None).0
++        #[cfg(test)]
++        self.rows_read
++            .fetch_add(rows.len() as u64, std::sync::atomic::Ordering::SeqCst);
++        Ok(decode_rows(session_id, rows, None).0)
 +    }
 +
-     /// Up to `limit` events closest below `before`, oldest first. When older
-     /// events remain, a leading partial turn is trimmed so pages start on a
-     /// user turn boundary.
-@@ -121,8 +179,8 @@ impl EventStore {
-         before: Option<u64>,
-         limit: usize,
-         expected_identity: Option<&str>,
--    ) -> anyhow::Result<Option<(ReplayPage, String)>> {
--        let (rows, highest_seq, lowest_seq, identity) = {
-+    ) -> anyhow::Result<Option<(ReplaySnapshot, String)>> {
-+        let (rows, highest_seq, lowest_seq, floor, identity) = {
-             let mut conn = self.read_conn();
-             let tx = conn.transaction()?;
-             let identity = super::identity::read(&tx, session_id)?;
-@@ -143,6 +201,12 @@ impl EventStore {
-             )?;
-             let highest_seq = highest.map(u64::try_from).transpose()?.unwrap_or(0);
-             let lowest_seq = lowest.map(u64::try_from).transpose()?;
-+            let floor = events::replay_floor(
-+                &tx,
-+                &self.schema,
-+                session_id,
-+                super::RETENTION_PINNED_EVENT_DISCRIMINANTS,
-+            )?;
-             let (comparison, order, cursor) = match before {
-                 Some(before) if before > i64::MAX as u64 => ("<=", "DESC", before),
-                 Some(before) => ("<", "DESC", before),
-@@ -165,7 +229,7 @@ impl EventStore {
-                 found.collect::<rusqlite::Result<Vec<_>>>()?
-             };
-             tx.commit()?;
--            (rows, highest_seq, lowest_seq, identity)
-+            (rows, highest_seq, lowest_seq, floor, identity)
-         };
-         #[cfg(test)]
-         self.pause_retained_read(
-@@ -177,12 +241,15 @@ impl EventStore {
-             events.reverse();
++    /// All events with `seq > since`, with a failed read as an error.
++    pub(crate) fn try_replay_from(
++        &self,
++        session_id: &str,
++        since: u64,
++    ) -> rusqlite::Result<ReplayPage> {
++        self.try_page_with(session_id, SeqBound::After(since), Order::Asc, None, |_| {
++            Ok(())
++        })
++        .map(|(page, ())| page)
+     }
+ 
+     /// Up to `limit` events with `seq > since`, oldest first.
+@@ -299,6 +335,9 @@ impl EventStore {
+         let rows = events::try_scan(&conn, &self.schema, session_id, bound, order, probe)?;
+         let extra = extra(&conn)?;
+         drop(snapshot);
++        #[cfg(test)]
++        self.rows_read
++            .fetch_add(rows.len() as u64, std::sync::atomic::Ordering::SeqCst);
+         let (events, last_scanned_seq, has_more) = decode_rows(session_id, rows, limit);
+         let page = ReplayPage {
+             events,
+```
+
+**File**: `src/acp/state.rs` (modified, +173/-3)
+```diff
+@@ -712,7 +712,7 @@ pub struct BackgroundAgentRecord {
+ 
+ /// What the main turn is doing for the sidebar. Kept apart from `turn_active`,
+ /// which dispatch reads and which must not follow display-only signals.
+-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
++#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+ pub enum SidebarPhase {
+     #[default]
+     Idle,
+@@ -797,7 +797,7 @@ pub struct AcpState {
+     /// `has_active_background_agent()`.
+     #[serde(default)]
+     pub turn_active: bool,
+-    /// Sidebar projection input; rebuilt from the log, so never serialized.
++    /// Sidebar projection input. Off the wire; a checkpoint persists it.
+     #[serde(skip)]
+     pub sidebar_phase: SidebarPhase,
+     /// A mid-turn prompt is injected into the running turn rather than queued.
+@@ -825,6 +825,95 @@ pub struct AcpState {
+     pub updated_at: Timestamp,
+ }
+ 
++/// Version of a persisted fold checkpoint. Bump it whenever `apply_event`
++/// semantics or `AcpState`'s fields change: a checkpoint from another version
++/// is discarded and the log replayed from the start. Bump it too when
++/// `AcpState::sidebar_status` changes, since boot trusts the stored status.
++pub const FOLD_VERSION: u32 = 1;
++
++/// A fold as persisted: `AcpState`'s wire form omits fields the fold needs.
++#[derive(Serialize)]
++struct CheckpointRef<'a> {
++    state: &'a AcpState,
++    sidebar_phase: SidebarPhase,
++    armed_monitor_worked: bool,
++}
++
++#[derive(Deserialize)]
++struct Checkpoint {
++    state: AcpState,
++    sidebar_phase: SidebarPhase,
++    armed_monitor_worked: bool,
++}
++
++impl AcpState {
++    /// The whole fold as JSON, for [`Self::from_checkpoint`].
++    pub fn to_checkpoint(&self) -> serde_json::Result<String> {
++        // Exhaustive, so a new field fails to compile here: make sure it
++        // survives the round trip, then bump `FOLD_VERSION`.
++        let AcpState {
++            session_id: _,
++            agent: _,
++            model: _,
++            mode: _,
++            current_plan: _,
++            todos: _,
++            in_flight_tool: _,
++            pending_approvals: _,
++            pending_elicitations: _,
++            recent_diffs: _,
++            thinking: _,
++            rate_limit: _,
++            usage: _,
++            available_commands: _,
++            available_modes: _,
++            current_mode_id: _,
++            auth_status: _,
++            last_agent_switch: _,
++            startup_error: _,
++            integration_lost: _,
++            config_options: _,
++            config_option_switch_failed: _,
++            session_notices: _,
++            background_agents: _,
++            subagents: _,
++            background_tasks: _,
++            workflow_runs: _,
++            lifecycle_runs: _,
++            pending_wakeup: _,
++            armed_monitor,
++            turn_active: _,
++            sidebar_phase,
++            steering: _,
++            cancelling: _,
++            turn_seq: _,
++            turn_identity: _,
++            compacting: _,
++            compaction_tool_id: _,
++            last_seq: _,
++            updated_at: _,
++        } = self;
++        serde_json::to_string(&CheckpointRef {
++            state: self,
++            sidebar_phase: *sidebar_phase,
++            armed_monitor_worked: armed_monitor.as_ref().is_some_and(|m| m.worked),
++        })
++    }
++
++    pub fn from_checkpoint(json: &str) -> serde_json::Result<Self> {
++        let Checkpoint {
++            mut state,
++            sidebar_phase,
++            armed_monitor_worked,
++        } = serde_json::from_str(json)?;
++        state.sidebar_phase = sidebar_phase;
++        if let Some(monitor) = state.armed_monitor.as_mut() {
++            monitor.worked = armed_monitor_worked;
++        }
++        Ok(state)
++    }
++}
++
+ #[derive(Debug, Error)]
+ pub enum StateError {
+     #[error("approval nonce {0:?} did not match any pending approval")]
+@@ -1284,6 +1373,7 @@ impl AcpState {
+ 
+     /// The sidebar status this state implies. A live background agent keeps
+     /// the row `Running` between main turns.
++    // A change to this fold's semantics needs a FOLD_VERSION bump.
+     pub fn sidebar_status(&self) -> Status {
+         match self.sidebar_phase {
+             SidebarPhase::Error => Status::Error,
+@@ -1300,6 +1390,7 @@ impl AcpState {
+         !self.pending_approvals.is_empty() || !self.pending_elicitations.is_empty()
+     }
+ 
++    // A change to this fold's semantics needs a FOLD_VERSION bump.
+     pub fn apply_event(&mut self, seq: u64, event: Event) -> Result<u64, StateError> {
+         match event {
+             Event::PlanUpdated { plan } => self.current_plan = Some(plan),
+@@ -2009,11 +2100,19 @@ pub(crate) mod test_support {
+             reason: reason.into(),
          }
-         Ok(Some((
--            ReplayPage {
--                events,
--                last_scanned_seq,
--                has_more,
--                highest_seq,
--                lowest_seq,
-+            ReplaySnapshot {
-+                page: ReplayPage {
-+                    events,
-+                    last_scanned_seq,
-+                    has_more,
-+                    highest_seq,
-+                    lowest_seq,
-+                },
-+                floor,
-             },
-             identity,
-         )))
-@@ -195,28 +262,52 @@ impl EventStore {
-         order: Order,
-         limit: Option<usize>,
-     ) -> ReplayPage {
-+        self.try_page_with(session_id, bound, order, limit, |_| Ok(()))
-+            .map(|(page, ())| page)
-+            .unwrap_or_else(|e| {
-+                warn!(target: "acp.event_store", "replay page for {session_id}: {e}");
-+                ReplayPage {
-+                    events: Vec::
+     }
++
++    /// Every field of a fold, with `updated_at` (the wall clock of the last
++    /// apply) cleared.
++    pub(crate) fn comparable(state: &super::AcpState) -> String {
++        let mut state = state.clone();
++     
 ```
 
-**File**: `src/acp/protocol.rs` (modified, +2/-2)
+**File**: `src/acp/supervisor/sink.rs` (modified, +61/-1)
 ```diff
-@@ -204,8 +204,8 @@ pub struct ReplayQuery {
- pub struct ReplayResponse {
-     /// Frames the client missed, in publish order.
-     pub frames: Vec<AcpBroadcastFrame>,
--    /// True when the requested `since` predates what's still in the
--    /// buffer (the client missed events that have since been evicted).
-+    /// True only when `since` predates the retained history (events were
-+    /// evicted). A cursor past the head is not lost.
-     pub lost: bool,
-     /// Highest seq the buffer has seen, even if it's been evicted.
-     pub highest_seq: u64,
-```
-
-**File**: `src/cli/acp.rs` (modified, +3/-1)
-```diff
-@@ -1191,7 +1191,6 @@ async fn status(session: &str, json: bool) -> Result<()> {
-             "session_id": session,
-             "highest_seq": probe.highest_seq,
-             "lowest_seq": probe.lowest_seq,
--            "lost": probe.lost,
-             "daemon_source": format!("{:?}", endpoint.source),
-         });
-         println!("{}", serde_json::to_string_pretty(&blob)?);
-@@ -1347,6 +1346,9 @@ async fn tail(session: &str, since: u64) -> Result<()> {
-             Ok(WsMessage::Lagged) => {
-                 eprintln!("warning: ring buffer lagged; some events lost. Refetch with `aoe acp history <session>`.");
+@@ -7,7 +7,7 @@ use tokio::sync::broadcast;
+ use crate::acp::acp_client::FIVE_HOUR_WINDOW_SECS;
+ use crate::acp::approvals::Nonce;
+ use crate::acp::event_store::{
+-    AttachmentBlob, EventStore, ResetProvenance, UnresolvedBackgroundAgentLaunch,
++    AttachmentBlob, CheckpointWrite, EventStore, ResetProvenance, UnresolvedBackgroundAgentLaunch,
+ };
+ use crate::acp::state::{BackgroundTaskLaunch, Event, RateLimitInfo, SubagentRecord};
+ 
+@@ -479,6 +479,25 @@ impl Persister {
+                 if let Some(persisted) = persisted {
+                     let _ = persisted.send(stored);
+                 }
++                // After the receipt, so no publisher waits on it. On this
++                // thread, so it lands before later events for the session.
++                if let Some(due) = self.control_cache.take_due_checkpoint(&session_id) {
++                    let written = due.gate.write(|| {
++                        blocking_io(|| {
++                            self.event_store.write_checkpoint(
++                                &session_id,
++                                due.last_seq,
++                                due.sidebar_status,
++                                &due.state_json,
++                            )
++                        })
++                    });
++                    // The next event's checkpoint is newer, so the store
++                    // takes it. A failing store waits for the next due one.
++                    if written == Some(CheckpointWrite::Refused) {
++                        self.control_cache.rearm_checkpoint(&session_id, &due);
++                    }
++                }
              }
-+            Ok(WsMessage::CursorOutsideRetainedHistory) => {
-+                eprintln!("warning: cursor outside retained history; some events lost.");
-+            }
-             Ok(WsMessage::TranscriptSnapshot(_))
-             | Ok(WsMessage::TranscriptDelta { .. })
-             | Ok(WsMessage::ReducedState { .. }) => {}
+             Job::Flush(done) => {
+                 let _ = done.send(());
+@@ -577,6 +596,47 @@ mod tests {
+     use super::super::test_support::channel_sink;
+     use super::*;
+ 
++    #[test]
++    fn a_warm_fold_checkpoints_when_its_turn_ends() {
++        use crate::acp::state::test_support::{prompt, stopped};
++        let (sink, store, _rx, _tmp) = channel_sink();
++        sink.persister
++            .control_cache
++            .get_or_hydrate("s-1", |_| (crate::acp::state::AcpState::default(), 0, 0));
++        assert!(sink.publish_persisted("s-1", 1, &prompt("go")));
++        assert!(store.load_checkpoint("s-1").is_none());
++        assert!(sink.publish_persisted("s-1", 2, &stopped("end_turn")));
++        sink.flush();
++        assert_eq!(store.load_checkpoint("s-1").unwrap().last_seq, 2);
++    }
++
++    #[test]
++    fn a_failed_checkpoint_write_waits_for_the_next_due_checkpoint() {
++        use crate::acp::state::test_support::{prompt, stopped};
++        let (sink, store, _rx, _tmp) = channel_sink();
++        sink.persister
++            .control_cache
++            .get_or_hydrate("s-1", |_| (crate::acp::state::AcpState::default(), 0, 0));
++        let rename = |from: &str, to: &str| {
++            store
++                .hold_writer()
++                .execute_batch(&format!("ALTER TABLE {from} RENAME TO {to}"))
++                .unwrap()
++        };
++        rename("acp_control_checkpoint", "parked_checkpoint");
++        assert!(sink.publish_persisted("s-1", 1, &stopped("end_turn")));
++        sink.flush();
++        rename("parked_checkpoint", "acp_control_checkpoint");
++        assert!(store.load_checkpoint("s-1").is_none());
++        // A failing store is not retried on every event.
++        assert!(sink.publish_persisted("s-1", 2, &prompt("go")));
++        sink.flush();
++        assert!(store.load_checkpoint("s-1").is_none());
++        assert!(sink.publish_persisted("s-1", 3, &stopped("end_turn")));
++        sink.flush();
++        assert_eq!(store.load_checkpoint("s-1").map(|c| c.last_seq), Some(3));
++    }
++
+     /// A failed writer job must not discard the publications queued behind it.
+     #[test]
+     fn writer_panic_preserves_later_queued_publications() {
 ```
 
-**File**: `src/events/mod.rs` (modified, +92/-47)
+**File**: `src/events/mod.rs` (modified, +65/-4)
 ```diff
-@@ -353,6 +353,7 @@ pub fn prune_retention(
+@@ -353,6 +353,38 @@ pub fn prune_retention(
      }
  }
  
-+/// `try_scan` that logs a failure and returns no rows.
++/// Whether no unpinned row at or below `seq` survives. Retention deletes every
++/// unpinned row up to its cutoff, so a surviving one proves no prune passed `seq`.
++pub fn pruned_past(
++    conn: &Connection,
++    schema: &Schema,
++    topic: &str,
++    seq: u64,
++    pinned_prefixes: &[&str],
++) -> bool {
++    let (clauses, patterns) = not_like_clauses(pinned_prefixes);
++    let sql = format!(
++        "SELECT 1 FROM {} WHERE session_id = ? AND seq <= ? {clauses}
++         ORDER BY seq DESC LIMIT 1",
++        schema.events_table()
++    );
++    let mut values = vec![
++        Value::Text(topic.to_owned()),
++        Value::Integer(i64::try_from(seq).unwrap_or(i64::MAX)),
++    ];
++    values.extend(patterns.into_iter().map(Value::Text));
++    match conn
++        .query_row(&sql, params_from_iter(values), |_| Ok(()))
++        .optional()
++    {
++        Ok(found) => found.is_none(),
++        Err(e) => {
++            warn!(target: "events", "check pruning of {topic}: {e}");
++            true
++        }
++    }
++}
++
+ /// `try_scan` that logs a failure and returns no rows.
  pub fn scan(
      conn: &Connection,
-     schema: &Schema,
-@@ -361,6 +362,21 @@ pub fn scan(
-     order: Order,
-     limit: Option<usize>,
- ) -> Vec<(u64, String)> {
-+    try_scan(conn, schema, topic, bound, order, limit).unwrap_or_else(|e| {
-+        warn!(target: "events", "scan for {topic}: {e}");
-+        Vec::new()
-+    })
-+}
-+
-+/// A row-level error fails the page: a partial page would break the caller's cursor arithmetic.
-+pub fn try_scan(
-+    conn: &Connection,
-+    schema: &Schema,
-+    topic: &str,
-+    bound: SeqBound,
-+    order: Order,
-+    limit: Option<usize>,
-+) -> rusqlite::Result<Vec<(u64, String)>> {
-     // Clamp before the cast so a `u64::MAX` cursor does not wrap negative.
-     let (predicate, mut values) = match bound {
-         SeqBound::After(v) => ("seq > ?", vec![v]),
-@@ -379,13 +395,7 @@ pub fn scan(
-          WHERE session_id = ? AND {predicate}
-          ORDER BY seq {order_sql}{limit_sql}"
-     );
--    let mut stmt = match conn.prepare(&sql) {
--        Ok(s) => s,
--        Err(e) => {
--            warn!(target: "events", "prepare scan for {topic}: {e}");
--            return Vec::new();
--        }
--    };
-+    let mut stmt = conn.prepare(&sql)?;
-     let map_row = |row: &rusqlite::Row| {
-         let seq: i64 = row.get(0)?;
-         let json: String = row.get(1)?;
-@@ -399,56 +409,91 @@ pub fn scan(
-             .into_iter()
-             .map(|v| Value::Integer(i64::try_from(v).unwrap_or(i64::MAX))),
-     );
--    let rows = stmt.query_map(params_from_iter(args), map_row);
--    let rows = match rows {
--        Ok(r) => r,
--        Err(e) => {
--            warn!(target: "events", "query scan for {topic}: {e}");
--            return Vec::new();
--        }
--    };
--    let mut out = Vec::new();
--    for row in rows {
--        match row {
--            Ok(pair) => out.push(pair),
--            Err(e) => warn!(target: "events", "row error: {e}"),
--        }
--    }
--    out
-+    let rows = stmt.query_map(params_from_iter(args), map_row)?.collect();
-+    rows
+@@ -496,11 +528,10 @@ pub fn replay_floor(
+     Ok(Some(if below == first - 1 { 1 } else { first as u64 }))
  }
  
- pub fn highest_seq(conn: &Connection, schema: &Schema, topic: &str) -> u64 {
--    match conn
--        .query_row(
--            &format!(
--                "SELECT MAX(seq) FROM {} WHERE session_id = ?1",
--                schema.events_table()
--            ),
--            params![topic],
--            |row| row.get::<_, Option<i64>>(0),
--        )
--        .optional()
--    {
--        Ok(Some(Some(max))) => max as u64,
--        _ => 0,
--    }
-+    try_highest_seq(conn, schema, topic).unwrap_or(0)
-+}
-+
-+pub fn try_highest_seq(conn: &Connection, schema: &Schema, topic: &str) -> rusqlite::Result<u64> {
-+    let max: Option<i64> = conn.query_row(
-+        &format!(
-+            "SELECT MAX(seq) FROM {} WHERE session_id = ?1",
-+            schema.events_table()
-+        ),
-+        params![topic],
-+        |row| row.get(0),
-+    )?;
-+    Ok(max.map_or(0, |max| max as u64))
++/// Walks the distinct topics with one index seek each, so the cost follows the
++/// number of topics rather than the number of events.
+ pub fn all_topic_seqs(conn: &Connection, schema: &Schema) -> Vec<(String, u64)> {
+-    let sql = format!(
+-        "SELECT session_id, MAX(seq) FROM {} GROUP BY session_id",
+-        schema.events_table()
+-    );
++    let sql = all_topic_seqs_sql(schema);
+     let mut stmt = match conn.prepare(&sql) {
+         Ok(s) => s,
+         Err(e) => {
+@@ -522,6 +553,20 @@ pub fn all_topic_seqs(conn: &Connection, schema: &Schema) -> Vec<(String, u64)>
+     rows.filter_map(|r| r.ok()).collect()
  }
  
- pub fn lowest_seq(conn: &Connection, schema: &Schema, topic: &str) -> Option<u64> {
--    match conn
-+    try_lowest_seq(conn, schema, topic).unwrap_or(None)
++fn all_topic_seqs_sql(schema: &Schema) -> String {
++    format!(
++        "WITH RECURSIVE topics(id) AS (
++             SELECT MIN(session_id) FROM {events}
++             UNION ALL
++             SELECT (SELECT MIN(session_id) FROM {events} WHERE session_id > topics.id)
++             FROM topics WHERE topics.id IS NOT NULL
++         )
++         SELECT id, (SELECT MAX(seq) FROM {events} WHERE session_id = id)
++         FROM topics WHERE id IS NOT NULL",
++        events = schema.events_table()
++    )
 +}
 +
-+pub fn try_lowest_seq(
-+    conn: &Connection,
-+    schema: &Schema,
-+    topic: &str,
-+) -> rusqlite::Result<Option<u64>> {
-+    let min: Option<i64> = conn.query_row(
-+        &format!(
-+            "SELECT MIN(seq) FROM {} WHERE session_id = ?1",
-+            schema.events_table()
-+        ),
-+        params![topic],
-+        |row| row.get(0),
-+    )?;
-+    Ok(min.map(|m| m as u64))
-+}
-+
-+/// Lowest seq a forward cursor can resume from without a gap. Retention keeps pinned rows,
-+/// so the first non-pinned row marks where the pruned history ends. Returns 1 when every
-+/// seq below it is still stored. When only pinned rows remain it is the lowest stored seq, or
-+/// one past the head if the seqs have a hole. Its queries read one snapshot only when the
-+/// caller holds a read transaction on `conn`.
-+pub fn replay_floor(
-+    conn: &Connection,
-+    schema: &Schema,
-+    topic: &str,
-+    pinned_prefixes: &[&str],
-+) -> rusqlite::Result<Option<u64>> {
-+    let events = schema.events_table();
-+    let (clauses, patterns) = not_like_clauses(pinned_prefixes);
-+    let mut bind: Vec<Value> = vec![Value::Text(topic.to_owned())];
-+    bind.extend(patterns.into_iter().map(Value::Text));
-+    let first_unpinned: Option<i64> = conn
-         .query_row(
-             &format!(
--                "SELECT MIN(seq) FROM {} WHERE session_id = ?1",
--                schema.events_table()
-+                "SELECT seq FROM {events} WHERE session_id = ? {clauses} ORDER BY seq LIMIT 1"
-             ),
--            params![topic],
--            |row| row.get::<_, Option<i64>>(0),
-+            params_from_iter(bind),
-+            |row| row.get(0),
-         )
--        .optional()
--    {
--        Ok(Some(Some(m))) => Some(m as u64),
--        _ => None,
--    }
-+        .optional()?;
-+    let Some(first) = first_unpi
+ /// Latest `created_at` per topic, ignoring the `excluded` discriminants. One indexed
+ /// lookup per topic, so a long history is never scanned.
+ pub fn last_event_at_for_topics(
+@@ -944,6 +989,22 @@ mod tests {
+         let mut seqs = all_topic_seqs(&conn, &schema);
+         seqs.sort();
+         assert_eq!(seqs, vec![("a".into(), 3), ("b".into(), 1)]);
++        let mut stmt = conn
++            .prepare(&format!(
++                "EXPLAIN QUERY PLAN {}",
++                all_topic_seqs_sql(&schema)
++            ))
++            .unwrap();
++        let plan: Vec<String> = stmt
++            .query_map([], |row| row.get(3))
++            .unwrap()
++            .collect::<rusqlite::Result<_>>()
++            .unwrap();
++        assert!(
++            plan.iter()
++                .all(|step| !step.starts_with("SCAN demo_events")),
++            "all_topic_seqs must seek per topic, not scan the log: {plan:?}"
++        );
+ 
+         assert_eq!(delete_topic(&conn, &schema, "a"), 3);
+         assert_eq!(highest_seq(&conn, &schema, "a"), 0);
 ```
 
-**File**: `src/server/acp_ws.rs` (modified, +998/-71)
+**File**: `src/plugin/host.rs` (modified, +1/-0)
 ```diff
-@@ -17,11 +17,15 @@ use tracing::{debug, warn};
- /// WebSocket close code 1001 ("going away").
- const CLOSE_CODE_GOING_AWAY: u16 = 1001;
+@@ -1763,6 +1763,7 @@ mod tests {
+             new,
+             at: crate::time::Timestamp::parse_rfc3339("2026-10-03T12:00:00Z").unwrap(),
+             restores_prior: false,
++            boot_seed: false,
+         }
+     }
  
-+use super::pane::CLOSE_CODE_TRY_AGAIN_LATER;
- use super::{AcpBroadcastFrame, AppState};
- use crate::acp::state::{projects_control_state, AcpSessionId, AcpState, AgentName, Event};
- use crate::acp::transcript::TranscriptModel;
- use crate::daemon::RUNTIME_PROTOCOL_VERSION;
- 
-+/// Rows per replay read, so a long history never sits in memory at once.
-+const REPLAY_PAGE_ROWS: usize = 512;
-+
- /// Cadence at which the server emits an application-level Ping.
- const PING_INTERVAL: Duration = Duration::from_secs(30);
- 
-@@ -161,16 +165,22 @@ async fn handle(
-     };
- 
-     // Replay events newer than `since` immediately on connect.
--    let replay_count = drain_replay_into_socket(
--        &mut socket,
--        &state,
-+    let mut drain = ReplayDrain::new(
-+        Arc::clone(&state.acp_event_store),
-         &session_id,
-         since,
-         forward_frames,
--        projection,
--        &mut folds,
--    )
--    .await;
-+        seed.clone(),
-+    );
-+    drain.report_cursor = since != 0;
-+    let Some((replay_count, loss_reported)) =
-+        drain_replay_into_socket(&mut socket, drain, projection, &mut folds).await
-+    else {
-+        let _ = socket
-+            .send(Message::Close(Some(replay_incomplete_close())))
-+            .await;
-+        return;
-+    };
-     // Carried out of `folds` so the live loop can keep the control fold
-     // idempotent against the drain/broadcast overlap.
-     let mut last_applied_seq = folds.last_applied_seq;
-@@ -190,6 +200,7 @@ async fn handle(
-     let mut last_pong_at = Instant::now();
- 
-     let mut shutting_down = false;
-+    let mut replay_incomplete = false;
-     loop {
-         select! {
-             _ = shutdown.cancelled() => {
-@@ -302,24 +313,25 @@ async fn handle(
-                             seed.0.clone(),
-                             seed.1.clone(),
-                         );
--                        let store = Arc::clone(&state.acp_event_store);
--                        let session_for_read = session_id.clone();
--                        let entries = tokio::task::spawn_blocking(move || {
--                            store.replay_from(&session_for_read, 0)
--                        })
--                        .await
--                        .unwrap_or_else(|error| {
--                            warn!(target: "acp.ws", %error, "replay rebuild task failed");
--                            Vec::new()
--                        });
-                         let mut rebuilt_transcript = TranscriptModel::new();
-                         let mut folds = ConnectionFolds {
-                             reduced: &mut rebuilt,
-                             transcript: &mut rebuilt_transcript,
-                             cold: &mut cold,
-                             last_applied_seq: 0,
-                         };
--                        fold_connect_history(entries, since, &mut folds, false);
-+                        let mut drain = ReplayDrain::new(
-+                            Arc::clone(&state.acp_event_store),
-+                            &session_id,
-+                            if loss_reported { 0 } else { since },
-+                            false,
-+                            seed.clone(),
-+                        );
-+                        while drain.next_page(&mut folds).await.is_some() {}
-+                        if drain.incomplete {
-+                            replay_incomplete = true;
-+                            break;
-+                        }
-                         let highest = folds.last_applied_seq;
-                         reduced = rebuilt;
-                         transcript = rebuilt_transcript;
-@@ -341,7 +353,7 @@ async fn handle(
-                         if !send_transcript_snapshot(
-                             &mut socket,
-                             &session_id,
--                            highest.max(since),
-+                            highest,
-                             &transcript,
-                         )
-                         .await
-@@ -361,65 +373,270 @@ async fn handle(
-             code: CLOSE_CODE_GOING_AWAY,
-             reason: "server shutdown".into(),
-         })
-+    } else if replay_incomplete {
-+        Some(replay_incomplete_close())
-     } else {
-         None
-     };
-     let _ = socket.send(Message::Close(close_frame)).await;
- }
- 
--/// Read every stored event for `session_id` with `seq > since` out of the disk-backed event
--/// store, fold it into both projections, and (unless the client opted out with `frames=0`)
--/// forward it to the socket as an `AcpBroadcastFrame`.
--async fn drain_replay_into_socket(
--    socket: &mut WebSocket,
--    state: &AppState,
--    session_id: &str,
-+/// Close frame telling the client to reconnect and replay again.
-+fn replay_incomplete_close() -> CloseFrame {
-+    CloseFrame {
-+        code: CLOSE_CODE_TRY_AGAIN_LATER,
-+        reason: "replay 
 ```
 
 ---
 
-### Incident Patch 3: `caeb0c2f` (2026-12-07)
-**Commit Message**: feat(tui): a one-question welcome, and Enter opens live mode for everyone (Open a Session with: Tmux switches back) (#6319)
+### Incident Patch 2: `99c31b19` (2026-12-10)
+**Commit Message**: feat(tui): give the add-project form the calmer #6736 layout (#6763)
 
-* feat(tui): one welcome screen that starts the first session or hands off to the web
+* feat(tui): give the add-project form the calmer #6736 layout
 
-The first `aoe` opens one welcome screen instead of the six-page intro:
-what to get done first, and whether to work in the terminal or the
-browser. Hook approval, folder trust (terminal), agent installs
-(browser) and telemetry are one unticked line each, so the first
-session is not stopped by a later dialog.
+While adding, the form has the dialog to itself, titled "Add project", with
+a blank line between rows. Path, Scope and Override stay on top; Base branch,
+Worktree, Start in container and Smart rename fold under "More options",
+whose one-line summary says what is set and what follows the global
+defaults ("worktree on · container and rename: global"), the same line the
+web Edit project dialog shows. Opened, it reads "New sessions in this
+project". Rows left to the global default say so with the configured value,
+"global default (off)". Tab reaches More options; Space or the right arrow
+opens it, the left arrow folds it, and state.toml remembers which.
 
-- Terminal: the new-session form opens with the goal as its prompt and
-  the agent it will preselect, a project's own agent included.
-- Browser: aoe starts the dashboard on loopback (or reuses a running
-  one) and opens the web setup on its First session step, with the goal
-  and folder carried over through the shared setup record.
-- Answers are saved when given; quitting before answering brings the
-  welcome back.
-- tests/e2e/welcome.rs replaces the e2e test of the old intro.
-- Copy follows the software factory wording from #6281.
+Part of #6736.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(tui): a two-line telemetry prompt that never opens before the welcome
+* test(tui): reach Base branch under More options in the home policy test
 
-- The tel
+The add form's Base branch moved under the folded More options, so the
+home dispatch test typed its draft into Scope and then failed to find
+"retained-base". It now tabs to More options, opens it, and types into
+Base branch, keeping the check that a refused save l
 
-**File**: `.claude/skills/record-pr-demo/TECHNIQUES.md` (modified, +1/-1)
+**File**: `src/session/config/mod.rs` (modified, +5/-0)
 ```diff
-@@ -106,7 +106,7 @@ await prep(async () => {
- Each browser connection to ttyd starts a fresh `aoe`, so everything the TUI replays on start shows in the clip.
+@@ -904,6 +904,11 @@ pub struct AppStateConfig {
+     #[serde(default)]
+     pub has_seen_non_git_project_warning: bool,
  
- - Install with `brew install ttyd` (`/opt/homebrew/bin/ttyd` on macOS). Start it from the shell that exported the isolated env (`XDG_CONFIG_HOME`, `AOE_TMUX_SOCKET`, `CLAUDE_CONFIG_DIR`): it passes its environment to `aoe`. On macOS set `LANG=en_US.UTF-8` so glyphs render. `-t rendererType=dom` makes the screen text, so scripts can assert on it. `launch()` uses a 1280x800 viewport; `fontSize=15` shows Home with its preview at that size.
--- Replayed notices show in the clip. If the Welcome walkthrough shows, press Escape once in an unrecorded connection (open `http://127.0.0.1:7683` in a plain browser, sign in as `demo` with `$TTYD_PW`, and do not record that page). "Prompt not delivered" modals replay once per old session that missed its prompt: connect the same way and press Enter until none show, and have the clip script dismiss any left before its first caption. To remove the old sessions, first check `echo $XDG_CONFIG_HOME` and that `aoe list` shows only scene sessions, then `aoe rm --purge <id>`; add `--delete-worktree` to also remove a managed worktree, which is kept by default.
-+- Replayed notices show in the clip. If the first-run welcome shows, press Escape once in an unrecorded connection (open `http://127.0.0.1:7683` in a plain browser, sign in as `demo` with `$TTYD_PW`, and do not record that page). "Prompt not delivered" modals replay once per old session that missed its prompt: connect the same way and press Enter until none show, and have the clip script dismiss any left before its first caption. To remove the old sessions, first check `echo $XDG_CONFIG_HOME` and that `aoe list` shows only scene sessions, then `aoe rm --purge <id>`; add `--delete-worktree` to also remove a managed worktree, which is kept by default.
- - Keys go where the selection is. Enter on a session row attaches it, and keys then reach the agent. Move the selection first (`End` selects the last row in your scene, such as Suggested) and check `innerText` after each key instead of sleeping.
- - Claude Code's own terminal dialogs (folder trust, project MCP approval) can block a typed prompt. Use a Structured view for the start: the `Structured:` row of the New session dialog (its default comes from the suggestion's kind preset), or `aoe add --structured-view`. It needs the Claude ACP adapter: run `aoe acp doctor` first (`aoe acp doctor --fix` installs it), or the session falls back to a terminal view and the dialogs return.
- - Captions cover the key-hint footer; pass `{ top: true }` when a step needs it.
-```
-
-**File**: `docs/guides/configuration.md` (modified, +1/-1)
-```diff
-@@ -38,7 +38,7 @@ A project registry entry can override `worktree.enabled`, `session.smart_rename`
- 
- ### `state.toml`
- 
--`state.toml` sits alongside `config.toml` and holds global-only runtime/UI bookkeeping, such as the welcome tour, last browse directory, sort order, and dismissed tips and updates. It has no profile or repo layer and is not part of the settings schema. `GET /api/settings` exposes `app_state.*` for read-only compatibility; `PATCH /api/settings` rejects those fields with HTTP 400.
-+`state.toml` sits alongside `config.toml` and holds global-only runtime/UI bookkeeping, such as whether the first-run welcome was answered, last browse directory, sort order, and dismissed tips and updates. It has no profile or repo layer and is not part of the settings schema. `GET /api/settings` exposes `app_state.*` for read-only compatibility; `PATCH /api/settings` rejects those fields with HTTP 400.
- 
- It also holds the one-time [agent hook approval](#agent-hook-approval), set by `aoe hooks approve` or accepted in the TUI, and hand-editable.
++    /// The TUI Projects add form's More options was left open. Missing means folded, so older
++    /// state files need no rewrite.
++    #[serde(default)]
++    pub projects_more_options_open: bool,
++
+     #[serde(default)]
+     pub has_acknowledged_agent_hooks: bool,
  
 ```
 
-**File**: `docs/guides/live-mode.md` (modified, +1/-1)
+**File**: `src/tui/dialogs/projects.rs` (modified, +759/-284)
 ```diff
-@@ -4,7 +4,7 @@ Live mode is a "feels attached" alternative to a full tmux attach: the home view
+@@ -15,6 +15,27 @@ use crate::tui::components::hover::{paint_hover_bg, HoverState};
+ use crate::tui::components::set_prefixed_input_cursor_position;
+ use crate::tui::styles::Theme;
  
- ## Entering and leaving
++/// The add form's rows, in Tab order; the last four show only while More options is open.
++#[derive(Copy, Clone, PartialEq, Eq, Debug)]
++enum AddField {
++    Path,
++    Scope,
++    Override,
++    More,
++    BaseBranch,
++    Worktree,
++    Sandbox,
++    SmartRename,
++}
++
++/// The configured values a project left on "global default" inherits, shown in brackets.
++#[derive(Copy, Clone, Debug)]
++struct GlobalDefaults {
++    worktree: bool,
++    sandbox: bool,
++    smart_rename: bool,
++}
++
+ #[derive(Copy, Clone, PartialEq, Eq)]
+ enum Mode {
+     Browse,
+@@ -35,9 +56,13 @@ pub struct ProjectsDialog {
+     add_worktree_override: Option<bool>,
+     add_smart_rename_override: Option<bool>,
+     add_sandbox_override: Option<bool>,
+-    /// 0=path, 1=base-branch, 2=scope, 3=allow-override, 4=worktree-override,
+-    /// 5=smart-rename-override, 6=sandbox-override.
+-    add_focused: usize,
++    add_focused: AddField,
++    /// More options unfolded; remembered in `state.toml` across dialogs.
++    more_open: bool,
++    /// First add-form row drawn when the form is taller than the dialog; follows focus.
++    add_scroll: usize,
++    /// `None` when the profile's config can't be read: the rows then say "global default" alone.
++    globals: Option<GlobalDefaults>,
+     error: Option<String>,
+     info: Option<String>,
+     /// One-time "git features unavailable" notice after registering a non-git
+@@ -47,8 +72,8 @@ pub struct ProjectsDialog {
+     close_on_add_cancel: bool,
+     /// `(item index, rect)` per drawn project row.
+     row_rects: Vec<(usize, Rect)>,
+-    /// Add-form rows, indexed like `add_focused`.
+-    field_rects: Vec<Rect>,
++    /// Add-form rows as drawn.
++    field_rects: Vec<(AddField, Rect)>,
+     /// Visual only: `d` removes `selected`, so hover must not retarget it.
+     hover: HoverState,
+     footer: HintButtons,
+@@ -68,13 +93,23 @@ impl ProjectsDialog {
+             add_worktree_override: None,
+             add_smart_rename_override: None,
+             add_sandbox_override: None,
+-            add_focused: 0,
++            add_focused: AddField::Path,
++            more_open: crate::session::config::AppStateConfig::load()
++                .is_ok_and(|state| state.projects_more_options_open),
++            globals: crate::session::resolve_config(profile)
++                .ok()
++                .map(|config| GlobalDefaults {
++                    worktree: config.worktree.enabled,
++                    sandbox: config.sandbox.enabled_by_default,
++                    smart_rename: config.session.smart_rename,
++                }),
+             error: None,
+             info: None,
+             non_git_notice: None,
+             close_on_add_cancel: false,
+             row_rects: Vec::new(),
+             field_rects: Vec::new(),
++            add_scroll: 0,
+             hover: HoverState::default(),
+             footer: HintButtons::default(),
+         };
+@@ -97,7 +132,8 @@ impl ProjectsDialog {
+         self.add_worktree_override = None;
+         self.add_smart_rename_override = None;
+         self.add_sandbox_override = None;
+-        self.add_focused = 0;
++        self.add_focused = AddField::Path;
++        self.add_scroll = 0;
+         self.error = None;
+         self.close_on_add_cancel = close_on_cancel;
+     }
+@@ -147,13 +183,9 @@ impl ProjectsDialog {
+                 }
+             }
+             Mode::Adding => {
+-                if let Some(field) = self
+-                    .field_rects
+-                    .iter()
+-                    .position(|r| super::contains(*r, col, row))
+-                {
++                if let Some(field) = super::hit(&self.field_rects, col, row) {
+                     self.add_focused = field;
+-                    if field >= 2 {
++                    if !matches!(field, AddField::Path | AddField::BaseBranch) {
+                         self.handle_add_key(KeyEvent::from(KeyCode::Char(' ')), None);
+                     }
+                     return None;
+@@ -175,7 +207,7 @@ impl ProjectsDialog {
+     fn hover_rects(&self) -> Vec<Rect> {
+         match self.mode {
+             Mode::Browse => super::target_rects(&self.row_rects),
+-            Mode::Adding => self.field_rects.clone(),
++            Mode::Adding => super::target_rects(&self.field_rects),
+         }
+     }
  
--Press `Tab` on a runnable session, or set live mode as your default so `Enter` and a click drop straight into it. **Open a new Session with** makes new sessions open in live mode without changing what `Enter` does. `Ctrl+Q` always leaves, in a single press, independent of the leader below. The status bar shows a `● LIVE → <session>` banner with the exit chord while you are relayed.
-+`Enter` or a double-click on a runnable session drops straight into live mode, and `Tab` attaches its tmux pane instead. Setting **Open a Session with** to Tmux swaps the two keys. **Open a new Session with** picks how new sessions open without changing what `Enter` does. `Ctrl+Q` always leaves, in a single press, independent of the leader below. The status bar shows a `● LIVE → <session>` banner with the exit chord while you are relayed.
+@@ -227,70 +259,59 @@ impl ProjectsDialog {
+                 self.close_on_add_cancel = false;
+                 DialogResult::Continue
+             }
+-            KeyCode::Tab => {
+-                self.add_focused = super::cycle_focus(self.add_focused, 7, false);
+-                DialogResult::Continue
+-            }
+-            KeyCode::BackTab => {
+-                self.add_focused = super::cycle_focus(self.add_focused, 7, true);
++            KeyCode::Tab | KeyCode::BackTab => {
++                let fields = self.add_fields
+```
+
+**File**: `src/tui/home/tests/session_feed_tests.rs` (modified, +10/-1)
+```diff
+@@ -3485,7 +3485,16 @@ fn projects_home_dispatch_reads_current_policy_for_keyboard_mouse_and_auto_add()
+                         for character in repo.to_string_lossy().chars() {
+                             env.view.handle_key(key(KeyCode::Char(character)), None);
+                         }
+-                        env.view.handle_key(key(KeyCode::Tab), None);
++                        // Scope, Override, More options; → opens it; Tab to Base branch.
++                        for code in [
++                            KeyCode::Tab,
++                            KeyCode::Tab,
++                            KeyCode::Tab,
++                            KeyCode::Right,
++                            KeyCode::Tab,
++                        ] {
++                            env.view.handle_key(key(code), None);
++                        }
+                         for character in "retained-base".chars() {
+                             env.view.handle_key(key(KeyCode::Char(character)), None);
+                         }
+```
+
+**File**: `tests/fixtures/persisted-shapes.json` (modified, +1/-0)
+```diff
+@@ -26,6 +26,7 @@
+       "project_group_collapsed": [
+         "string"
+       ],
++      "projects_more_options_open": "boolean",
+       "sessions_created": "number",
+       "sessions_created_seeded": "boolean",
+       "setup_deferred": "boolean",
+```
+
+---
+
+### Incident Patch 3: `a69e2785` (2026-12-09)
+**Commit Message**: feat(tui): a New Session dialog that asks only for folder and agent, folding the rest under More options (#6543)
+
+* feat(tui): a prompt-first New Session dialog that folds the rest under More options
+
+The dialog opens on a single-line Prompt row, then Path and Agent; Title,
+Profile, Structured, YOLO, Worktree, Sandbox and Group fold under a More
+options row whose folded line summarizes what they would launch with.
+Ctrl+O still opens the multi-line editor on the same prompt, and a
+paste into the Prompt row keeps its line breaks. The fold the user picks
+and the agent last launched are kept in state.toml, and the Agent
+defaults to the last launch unless the project names its own. A
+structured-view refusal unfolds the options to show its row.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(tui): the Agent row warns when a custom command or override won't receive the prompt
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* feat(tui): New Session asks only where and with what; only a suggestion brings a prompt
+
+A plain New Session dialog (n, N, fork, scratch, a saved project) has no
+Prompt row and sends no first prompt: it opens on Path, then Agent and
+More options, and C
+
+**File**: `docs/api.md` (modified, +1/-1)
+```diff
+@@ -793,7 +793,7 @@ consuming both surfaces must not compare the two directly.
+ | Value | Meaning |
+ | --- | --- |
+ | `Starting` | Session was just created or restarted; activity detection may lag an already-live agent pane. |
+-| `Running` | Agent is actively working. |
++| `Running` | Agent is actively working, or its pane is live but its agent cannot report status (a shell, or a custom agent without detection). |
+ | `Waiting` | Agent has stopped and is waiting for user input. This is the signal a dispatcher should treat as "needs a prompt". |
+ | `Idle` | The agent's turn has finished with no pending question. This is the signal a dispatcher should treat as "task complete". |
+ | `Error` | The agent's pane reported an error. |
+```
+
+**File**: `docs/guides/configuration.md` (modified, +2/-2)
+```diff
+@@ -100,7 +100,7 @@ You can browse tips from **Ctrl+K > Show tips** even with the bar hidden.
  
- Control chords reach the agent: `Ctrl+C` interrupts it rather than quitting AoE, and the banner flashes a brief reminder on each press. To quit AoE, leave live mode first.
+ | Option | Default | Description |
+ |--------|---------|-------------|
+-| `default_tool` | (auto-detect) | Default agent for new sessions. Falls back to the first available tool if unset or unavailable. Can be set to a custom agent name. |
++| `default_tool` | (auto-detect) | Default agent for new sessions. Falls back to the first available tool if unset or unavailable. Can be set to a custom agent name. The TUI New Session dialog starts on the project's own agent, then a `default_tool` the profile sets itself, then the agent last launched from it, then this value. |
+ | `default_instructions` | unset | Text added once, followed by a blank line, before the first message of every structured session. Skipped when that message starts with a slash command such as `/compact`. A path with more than one component, such as `/home/me/x.rs`, is not a command; a single-component path such as `/etc` is treated as one. Any first message uses up the setting. Later messages and `/clear` are unaffected. Applies once per session, even if the setting changes later. Sessions created before this setting existed count as already past it (migration v072). |
+ | `auto_stop_idle_secs` | `0` | Seconds a plain tmux session may stay `Idle` before its tmux session and sandbox container are stopped, leaving a restartable `Stopped` row. `0` disables it. Idle age starts at the later of the last `Idle` transition and last interaction; an attached tmux client spares the session. The Daemon checks about once a minute. Structured workers use `acp.auto_stop_idle_secs`. |
+ | `prevent_sleep_when_active` | `false` | Have the Daemon inhibit user-idle system sleep while sessions are active; the display can sleep. Global only. Uses `caffeinate -i` or `systemd-inhibit --what=idle:sleep`; missing tools or logind warn once and skip inhibition. |
+@@ -219,7 +219,7 @@ agent_detect_as = { "lenovo-claude" = "claude" }
+ ```
+ 
+ - **`custom_agents`** maps a display name to the command AoE runs in a tmux pane.
+-- **`agent_detect_as`** reuses built-in status detection and ACP adapter inheritance. It never proves which native CLI owns a terminal conversation. Use [status rules](#status-rules-for-custom-agents) when output differs from the built-in.
++- **`agent_detect_as`** reuses built-in status detection and ACP adapter inheritance. It never proves which native CLI owns a terminal conversation. Use [status rules](#status-rules-for-custom-agents) when output differs from the built-in. With neither, AoE cannot tell whether the agent is working, and reports a live pane it cannot read as Running in every client.
+ - **`agent_acp_cmd`** (optional): ACP launch command that lets the agent run in the structured view (see below).
+ - **`agent_execution_as`** declares the native agent actually invoked by an opaque wrapper, together with its `agent_config_dir` store contract. This is required for managed resume and fork through such a wrapper.
+   Bare, non-path wrappers can start fresh and capture their pane-scoped published ID without this contract. Resuming the recorded conversation requires the contract. See [Execution identity and wrappers](session-resume.md#execution-identity-and-wrappers) for wrapper contracts and [Pinning or resetting a conversation](session-resume.md#pinning-or-resetting-a-conversation) for failed-resume recovery.
+```
+
+**File**: `docs/guides/multi-repo-workspaces.md` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ aoe add /path/to/backend --project frontend --project shared-lib \
+   -w feat/auth-rewrite -b
+ ```
+ 
+-TUI: in the new-session dialog (`n`), focus **Extra Repos**, press `Ctrl+R`, and select registered projects. Web: select a primary repo and use **Extra repos**, or enter a path.
++TUI: in the new-session dialog (`n`), press `Ctrl+P` on **Worktree** under **More options**, focus **Extra Repos**, press `Ctrl+R`, and select registered projects. Web: select a primary repo and use **Extra repos**, or enter a path.
+ 
+ ### Per-repo base branches
  
 ```
 
 **File**: `docs/guides/suggested-sessions.md` (modified, +1/-1)
 ```diff
-@@ -18,7 +18,7 @@ With no provider installed, the web homepage and the empty `/suggestions` view o
+@@ -150,7 +150,7 @@ Strict mode moves the letters by Home's rule: a bare letter takes Shift, and a S
  
- Providers are off until you turn one on, in the setup sheet, in Settings › Suggestions › Sources, or through the API (`PATCH /api/suggestions/prefs` with `provider_enabled`). The sheet turns on each source it installs, and no other. To skip the sheet, install a provider with `aoe plugin install` ([Plugins](../plugins.md)), then turn it on. While every installed provider is off, the homepage section and `/suggestions` say so and offer **Turn it on** (**Turn them on** for several); a read-only dashboard says it can't turn them on.
+ If the repo has hooks nobody has approved, Enter shows them, with a one-line summary of each MCP server, in a review dialog; approving starts the session and cancelling starts nothing. A hooks review that is out of date (the hooks changed after you read them) shows again. A start that fails shows "Couldn't start: <reason>" with what to do on its row and in the detail until the next try, and Enter tries again. An item whose repo is linked to no Project opens the New session dialog to pick one. A stale item says "No longer open at the source. Dismiss it, or wait for the next refresh." When a started Claude Code Session did not get its prompt, its row says "Prompt not typed" and the detail pane gives the reason. The TUI announces the failure once with **Copy prompt**, which puts the prompt the Start sent on the clipboard; that prompt comes from the item's link, so it is offered for a Session the daemon created as well as one the TUI did. If Claude Code is asking whether to trust the folder, `t` (`T` in strict mode) turns on pre-trust (`pre_trust_agent_folders`, after saying that the repo's own Claude Code settings then run too), and Enter then moves the blocked Session to Trash and starts the suggestion again. A Session started from the New session dialog is not retried: trust the folder in the Session itself. If it is asking to accept Bypass Permissions, open the Session once and accept it.
  
--Suggestions stay off until you set them up. A **New: suggested sessions** tip shows once in the TUI and the dashboard, saying how to turn them on, while every installed provider is off, or while none is installed and a featured plugin offers them. The dashboard walkthrough also has a step on the homepage's Suggested section, skipped when the section is not on the page. The TUI intro's last page lists `S`.
-+Suggestions stay off until you set them up. A **New: suggested sessions** tip shows once in the TUI and the dashboard, saying how to turn them on, while every installed provider is off, or while none is installed and a featured plugin offers them. The dashboard walkthrough also has a step on the homepage's Suggested section, skipped when the section is not on the page.
+-**New-session dialog.** For a suggestion, the first turn is one line above the footer: "Prompt from GitHub, not checked by AoE", or "Prompt: none" once you erase it. A blank session shows no prompt line until you add one. `Ctrl+O` opens it in a small editor, which also shows the item's source text; `Esc` closes it and keeps your edits. `Ctrl+P` still opens the focused row's picker. The "Issue text" checkbox appears when the item has source text; it is off by default, and when ticked the text is appended to the prompt at launch and passed to the agent unchecked. The prompt is sent once the agent is ready (typed into a terminal session, or sent as the first turn of a [structured-view](../structured-view.md) one).
++**New-session dialog.** Only a suggestion gives the dialog a Prompt row; a plain new session sends nothing until you message it. The first turn fills that row at the top, under a line naming its source: "Prompt from GitHub, not checked by AoE", or "Prompt: none" once you erase it. Edit it in place, or press `Ctrl+O` for a small multi-line editor that also shows the item's source text; `Esc` closes the editor and keeps your edits. `Ctrl+P` still opens the focused row's picker. The "Issue text" checkbox appears below the Agent row when the item has source text; it is off by default, and when ticked the text is appended to the prompt at launch and passed to the agent unchecked. The prompt is sent once the agent is ready (typed into a terminal session, or sent as the first turn of a [structured-view](../structured-view.md) one).
  
- ## Web dashboard
+ From the command line, `aoe add --prompt <text>` (or `--prompt-file <path>`) sets the same first turn. A terminal session (the default) keeps it until its agent starts, with `--launch` or later from the dashboard or TUI. It is typed into a known agent: one whose ready marker AoE can see, or an agent without one, which gets 5 seconds to start instead. `aoe add` refuses the prompt for a shell and for a `--cmd-override` command, and creates nothing; pass `--structured-view` or `--agent` to send it as a structured session's first turn instead.
  
 ```
 
-**File**: `docs/guides/web/dashboard.md` (modified, +2/-0)
+**File**: `docs/guides/worktrees.md` (modified, +1/-1)
 ```diff
-@@ -74,6 +74,8 @@ Individual settings appear under `Settings`: a writable toggle flips inline with
+@@ -16,7 +16,7 @@ aoe remove <session> [--delete-worktree]
  
- Opening `/` on a writable dashboard sends you to the setup wizard at `/setup` until you finish it or click **Go to dashboard**. Its steps edit the regular settings, so a step shows as done once one of its settings differs from the default, wherever it was changed (the TUI, Settings or a hand-edited `config.toml`), or once you keep its defaults with **Next**. Only the Agents step is required. Worktrees appears once a Project or the first session's folder is a git repository, and Sandbox once a container runtime is on `PATH`, unless you already changed their settings. The last step, **First session**: **Start session** finishes setup and opens the new-session form in the Project you added, on its folder picker when Projects existed before setup, or in a scratch folder when none is set up. While aoe has no approval to write agent hooks, the step says to run `aoe hooks approve` on the computer running aoe; the dashboard cannot grant it. The first session's folder, skips, finishing, leaving early and dismissing the dashboard's **Finish setting up** banner are stored as the `setup_*` keys in `state.toml` (see [Configuration Reference](../configuration.md#statetoml)). Open `/setup` again at any time. Read-only and CityHall dashboards never show it.
+ `-b` is what switches between creating a branch and attaching to an existing one. `--base-branch` only matters with `-b`, and is resolved against the remotes first, then a local branch, so a teammate's not-yet-fetched branch works without a manual `git fetch`. Remote selection scores every configured remote, not just `origin`: in a fork plus `upstream` layout where `upstream/main` is ahead, aoe fetches and branches from there even when you typed `main`. Ties break toward `origin`. Without `--base-branch`, the branch starts from the repo's default.
  
-+The TUI's first-run welcome writes the same record. Picking the browser there starts the dashboard and opens `/setup` on the First session step with the folder already filled in, and finishing or leaving either one ends first run on both.
-+
- Once setup is out of the way, an interactive walkthrough highlights the major regions (command bar, sidebar, starting a session, settings, and inside a session the diff panel and composer). Two of its steps open Settings for you: the Worktree tab, explaining the per-session path templates, and the Plugins tab, explaining how to find, install, and trust plugins. Each step lists its keyboard shortcuts and has a **Skip** button.
+-In the TUI, enable the Worktree checkbox in the new-session dialog (`n`); the directory is derived from the session title. `Ctrl+P` on the Worktree field sets an explicit name, attaches to an existing branch, picks a base branch, or configures extra repos, and `Ctrl+P` on the Base field opens a branch picker over local and remote-tracking branches. The web wizard's **Worktree** switch, under **More options**, enables its row of controls, including branch and directory name, a base-branch typeahead, and **Attach to existing branch**. Attaching reuses an existing worktree for that branch, or checks it out into a new worktree.
++In the TUI, enable the Worktree checkbox under **More options** in the new-session dialog (`n`); the directory is derived from the session title. `Ctrl+P` on the Worktree field sets an explicit name, attaches to an existing branch, picks a base branch, or configures extra repos, and `Ctrl+P` on the Base field opens a branch picker over local and remote-tracking branches. The web wizard's **Worktree** switch, under **More options**, enables its row of controls, including branch and directory name, a base-branch typeahead, and **Attach to existing branch**. Attaching reuses an existing worktree for that branch, or checks it out into a new worktree.
  
- Completing or skipping the tour records `app_state.has_seen_web_tour` on the server, so it does not relaunch on reload or on another device pointed at the same server. That flag persists in the server's `state.toml` (a sibling of `config.toml`, see [Configuration Reference](../configuration.md#statetoml)); the `GET /api/settings` JSON key is unchanged, still `app_state.has_seen_web_tour`. To replay it, open the overflow menu and choose **Show tutorial**; re-triggering adapts to where you are (dashboard regions, or composer / mode picker / send controls inside a session). It does not auto-launch on touch devices, where it is menu-only.
+ ## Naming
+ 
 ```
 
-**File**: `docs/quick-start.md` (modified, +3/-1)
+**File**: `docs/quick-start.md` (modified, +2/-2)
 ```diff
-@@ -10,6 +10,8 @@ aoe
- 
- `aoe` starts or reuses the local Daemon, which keeps running when you quit; `aoe serve --stop` stops it. If no Daemon can be reached or started, `aoe` exits with the error. If the connection drops later, or a Daemon left over from an upgrade shows as **Outdated**, the TUI says why and `r` retries. Startup and recovery are covered in [Starting the server](guides/web-dashboard.md#starting-the-server).
- 
-+The first `aoe` opens a welcome screen that asks one thing: whether to work here or in the browser. Here, the new-session form opens next. The browser starts the dashboard and continues in its [setup](guides/web/dashboard.md#first-run-onboarding). Answering or skipping on either surface ends first run on both.
-+
- | Key | Action |
- |-----|--------|
- | `n` | New session |
-@@ -28,7 +30,7 @@ aoe
- | `q` | Quit |
- | `Ctrl+b d` | Detach from the tmux session |
- 
--These are the welcome wizard's defaults. Choosing tmux there, or skipping that page, swaps `Enter` and `Tab`.
-+These are the defaults. Setting **Open a Session with** to Tmux in Settings swaps `Enter` and `Tab`.
+@@ -34,7 +34,7 @@ These are the defaults. Setting **Open a Session with** to Tmux in Settings swap
  
  ## Your first session
  
+-Press `n` and fill in your project path (or leave `.`), or run `aoe add /path/to/project`. A terminal session stays **Stopped** until you pass `--launch` or select it and press `Enter`. `Ctrl+b d` detaches back to the TUI (`Ctrl+b L` when aoe itself runs inside tmux), and `t` toggles to a paired shell for builds and git commands. To create sessions on another machine's Daemon, see `--daemon-url` in the [CLI reference](cli/reference.md).
++Press `n`, or run `aoe add /path/to/project`. The path starts on the current directory when it is in a git repo, otherwise on the last project you launched, and empty on a first run outside a repo: type or paste a folder, press `Ctrl+P` for recent projects (`Tab` there browses directories), or `Ctrl+T` for a scratch folder. A terminal session stays **Stopped** until you pass `--launch` or select it and press `Enter`. `Ctrl+b d` detaches back to the TUI (`Ctrl+b L` when aoe itself runs inside tmux), and `t` toggles to a paired shell for builds and git commands. To create sessions on another machine's Daemon, see `--daemon-url` in the [CLI reference](cli/reference.md).
+ 
+ A **project** is a saved path for starting sessions without retyping it: `aoe project add /path/to/repo`, or `p` then `a`, and `b` starts from it. A **group** is a label for sorting existing sessions, set from the rename dialog or with `aoe group move`. See [Multi-repo workspaces](guides/multi-repo-workspaces.md#the-project-registry) and the [sidebar groupings](guides/web/dashboard.md#sidebar-grouping-and-sort). In the TUI, `g` opens Group By and `o` the sort; `w` jumps to the next session that needs you.
+ 
+@@ -44,7 +44,7 @@ A **project** is a saved path for starting sessions without retyping it: `aoe pr
+ aoe add . -w feat/my-feature -b
+ ```
+ 
+-Each session gets its own branch and directory. In the TUI, enable Worktree in the `n` dialog. Omit `-b` to attach to an existing branch. Deleting the session offers to remove worktrees AoE created. See [Worktrees](guides/worktrees.md).
++Each session gets its own branch and directory. In the TUI, enable Worktree under **More options** in the `n` dialog. Omit `-b` to attach to an existing branch. Deleting the session offers to remove worktrees AoE created. See [Worktrees](guides/worktrees.md).
+ 
+ ## Sandboxes, agents and the structured view
+ 
 ```
 
-**File**: `docs/structured-view/quickstart.md` (modified, +16/-6)
+**File**: `src/git/mod.rs` (modified, +5/-0)
 ```diff
-@@ -9,14 +9,18 @@ aoe setup
- ```
+@@ -29,6 +29,11 @@ pub(crate) fn open_repo_at(path: &Path) -> std::result::Result<git2::Repository,
+     )
+ }
  
- `aoe setup` prints every setting it wrote, how to undo it, and the session command that fits
--this machine; it starts nothing itself. Where it installed the bundled adapter, that command
--is:
-+this machine; it starts nothing itself. Where it installed the bundled adapter and finds no
-+other provider key, that command is:
- 
- ```bash
- aoe add . --agent aoe-agent --structured-view \
-   --model openai-compatible:anthropic/claude-fable-5
- ```
- 
-+With `ANTHROPIC_API_KEY` set and no gateway key it leaves out `--model`, since the adapter's
-+Anthropic default runs on that key, and an `OPENAI_BASE_URL` gateway gets an
-+`openai-compatible:<vendor>/<model>` placeholder to fill in.
++/// Whether `path` lies in a git work tree, searching parent directories.
++pub(crate) fn is_in_work_tree(path: &Path) -> bool {
++    git2::Repository::discover(path).is_ok_and(|repo| !repo.is_bare())
++}
 +
- Two things have to be in place first. The model id is what routes the turn through Otari, so
- a session needs `OTARI_API_KEY` ([Create an Otari account](#create-an-otari-account)
- below); a direct-provider model such as `claude-opus-4-7` uses that provider's key instead,
-@@ -35,7 +39,7 @@ default the supervisor would refuse.
- | Detect | Reads what `aoe agents` and `aoe acp doctor` already report: which agents resolve on this machine, and whether the bundled adapter is installed. |
- | Default the agent | Writes `acp.default_agent = "aoe-agent"`, the one adapter AoE ships and maintains, while nothing is saved there. A saved value is kept, and `--agent` is how you change it. An agent `acp.allowed_agents` does not permit is never suggested, saved, or installed. |
- | Default the view | Writes `acp.structured_view = "structured"` while it is still `auto`. `terminal` and `off` are left alone. |
--| Pick the model | Unless a detected `OPENAI_BASE_URL` gateway supplies its own model ids, writes `acp.acp_defaults.aoe-agent.model = "openai-compatible:anthropic/claude-fable-5"` while that agent has no model. Without it the adapter's own default is an Anthropic id your Otari key cannot authenticate. The model is written before a key exists, so exporting `OTARI_API_KEY` afterwards is enough. A model you set for `aoe-agent` is kept. |
-+| Pick the model | Unless a detected `OPENAI_BASE_URL` gateway supplies its own model ids or `ANTHROPIC_API_KEY` is set with no gateway key, writes `acp.acp_defaults.aoe-agent.model = "openai-compatible:anthropic/claude-fable-5"` while that agent has no model. Without it the adapter's own default is an Anthropic id your Otari key cannot authenticate. The model is written before a key exists, so exporting `OTARI_API_KEY` afterwards is enough. A model you set for `aoe-agent` is kept, and so is a `pin_model` with no model. |
- | Install the adapter | Offers the bundled `aoe-agent` adapter with consent. It installs into the data dir with bundled Node's npm, exactly as `aoe acp doctor --fix --adapter aoe-agent` does. |
- | Otari guidance | With no gateway credential present, prints the account steps below. Setup never blocks on it. |
- 
-@@ -114,9 +118,15 @@ a missing key reported. `aoe setup` detects by that rule too, so a lone `OTARI_B
- beside a complete OpenAI pair leaves the pair in charge. Both are per adapter, not per
- session, so they are environment, not settings.
- 
--`aoe setup` and the first-run wizard therefore save an Otari model for `aoe-agent` when only
--`OTARI_API_KEY` is present, so the first Structured session reaches Otari without a `--model`
--flag. Any `--model` or picker choice still wins over it.
-+`aoe setup`, and the first Structured launch of `aoe-agent` with no model set, therefore save
-+an Otari model for `aoe-agent`, so the first Structured session reaches Otari without a
-+`--model` flag. Neither saves one when an `OPENAI_BASE_URL` gateway is in charge, when
-+`ANTHROPIC_API_KEY` is set with no gateway key (the adapter's Anthropic default runs on it),
-+or when `pin_model` is on with no model. Any `--model` or picker choice still wins over it.
-+The launch saves it in the Session's profile, so a profile with other credentials detects its
-+own. A host launch whose profile has a `before_session` hook gets no Otari model, saved or
-+not, since the hook may supply the key: it runs on the adapter's Anthropic default, so set a
-+model for `aoe-agent` yourself when the hook supplies an Otari key.
- 
- ## Requirements
- 
+ /// An existing directory that is not itself a Repository. Like `open_repo_at`
+ /// this never searches parents, so a subdirectory of a Repository counts. Git
+ /// metadata that exists but cannot be read or opened is not evidence of absence.
 ```
 
-**File**: `docs/telemetry.md` (modified, +1/-1)
+**File**: `src/plugin/agent_integration.rs` (modified, +56/-1)
 ```diff
-@@ -28,7 +28,7 @@ The install id exists only to count distinct installs: a random UUID generated l
- - **TUI**: Settings, System, Telemetry
- - **Web**: Settings, Telemetry, or the one-time consent prompt on first load
+@@ -1106,16 +1106,46 @@ pub fn agent_command<'a>(
+ }
  
--New users see a telemetry pane in the first-run walkthrough; anyone who finished that walkthrough before telemetry existed gets a one-time opt-in popup.
-+New users answer it in the web setup, or on a one-line prompt at the bottom of the TUI's Home from the launch after first run: `+` shares, `-` declines (or click either), and every other key keeps working. Live mode hides it until you leave. It stays until answered there or in Settings, and it is off until they opt in. Under `DO_NOT_TRACK` the prompt never shows.
+ fn eligible(instance: &Instance) -> bool {
++    eligible_at(instance, instance.status)
++}
++
++fn eligible_at(instance: &Instance, status: crate::session::Status) -> bool {
+     !instance.is_structured()
+         && !instance.is_archived()
+         && !matches!(
+-            instance.status,
++            status,
+             crate::session::Status::Stopped
+                 | crate::session::Status::Deleting
+                 | crate::session::Status::Creating
+         )
+ }
  
- Setting `DO_NOT_TRACK` to `1`, `true`, or `yes` suppresses telemetry absolutely: nothing is sent and no install id is generated, whatever the config says. Every surface shows that suppressed state.
++/// Whether a plugin owns this session's status the way `owned_status` decides, including
++/// while its configuration or report is unavailable. `alias` is the detection alias.
++/// `status` is the one being shown, which the row may have moved past, as when a Stop
++/// follows a notified Idle.
++pub(crate) fn owns_status(
++    instance: &Instance,
++    alias: &str,
++    status: crate::session::Status,
++) -> bool {
++    if !eligible_at(instance, status) {
++        return false;
++    }
++    let registry = super::registry();
++    match provider(&registry, &instance.tool) {
++        Ok(None) if alias == instance.tool => false,
++        Ok(None) => match provider(&registry, alias) {
++            Ok(None) => false,
++            Ok(Some(_)) => true,
++            // Two claims on a custom wrapper's alias leave nothing to read.
++            Err(_) => custom_ownership(instance, &instance.tool) != CustomOwnership::Custom,
++        },
++        // A custom wrapper under the plugin's name is a different program, so the pane decides.
++        _ => custom_ownership(instance, &instance.tool) != CustomOwnership::Custom,
++    }
++}
++
+ pub fn configured(instance: &Instance) -> bool {
+     configured_for(instance, false)
+ }
+@@ -3219,6 +3249,7 @@ oneshot_flag = "-p"
+             CustomOwnership::Custom
+         );
+         assert_eq!(owned_status(&instance, false), None);
++        assert!(!owns_status(&instance, "shadow-agent", instance.status));
+         assert!(!replies_configured(&instance));
  
+         // An ambiguity on the detection alias alone leaves a readable wrapper
+@@ -3240,6 +3271,7 @@ oneshot_flag = "-p"
+             CustomOwnership::Custom
+         );
+         assert_eq!(owned_status(&wrapper, false), None);
++        assert!(!owns_status(&wrapper, "shadow-agent", wrapper.status));
+     }
+ 
+     /// Repo config cannot select a custom command, so a malformed one must not
+@@ -3449,6 +3481,29 @@ oneshot_flag = "-p"
+         );
+     }
+ 
++    /// An own-name claim with an unreadable config is owned but unavailable, so Clients keep
++    /// seeing Unknown rather than the detector-less Running fallback.
++    #[test]
++    #[serial_test::serial(hook_base)]
++    fn unreadable_config_keeps_an_own_name_claim_unknown_for_clients() {
++        let temp = tempfile::tempdir().unwrap();
++        let _reload = super::super::ReloadRegistryOnDrop;
++        let _app = crate::session::test_support::isolate_app_dir_at(temp.path());
++        let _featured = crate::session::test_support::EnvGuard::unset(&["AOE_FEATURED_INDEX_PATH"]);
++        install_test_integration("acme.own-unreadable", "own-unreadable");
++        super::super::reload_registry();
++        std::fs::write(crate::session::config::config_path().unwrap(), "[session\n").unwrap();
++
++        let mut instance = Instance::new("unreadable-own", "/tmp");
++        instance.tool = "own-unreadable".into();
++        instance.status = crate::session::Status::Unknown;
++        assert_eq!(
++            owned_status(&instance, false),
++            Some((crate::session::Status::Unknown, false))
++        );
++        assert_eq!(instance.shown_status(), crate::session::Status::Unknown);
++    }
++
+     /// A metadata-only change (`chmod`) must invalidate a warm entry for a
+     /// non-root user: content, mtime and size are unchanged, but a fresh read
+     /// now fails, so ownership must stop granting the cached answer.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6763** (2026-12-10): feat(tui): give the add-project form the calmer #6736 layout (@klubrake)
+- **PR #6761** (2026-12-09): fix(tmux): treat the cursor on a suggestion's first letter as an empty input box (@cwrau)
+- **PR #6748** (2026-12-09): fix(web): keep another tab's newer Compose draft on a stale Send or Discard (@klubrake)
 - **PR #6727** (2026-12-08): test(session): give the tests that read project files their own dir (@klubrake)
 - **PR #6726** (2026-12-08): fix(web): retry the unreachable banner in place and track Offline live (@klubrake)
-- **PR #6710** (2026-12-08): feat(web): keep a Compose draft per Session terminal, with minimize and discard (@klubrake)
-- **PR #6709** (2026-12-08): fix(web): end a scrollbar drag and drop queued notches when the terminal goes inactive (@klubrake)
-- **PR #6695** (2026-12-07): feat(web): move the arrow joystick into the bottom row (@klubrake)
-- **PR #6689** (2026-12-07): docs: place the free_text_options bullet after the memory regex note (@klubrake)
+- **PR #6714** (2026-12-09): fix(acp): checkpoint control folds so boot stops replaying every session log (#6686) (@Seluj78)
 
 ---
 
@@ -2671,28 +2663,68 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. acp): carry prompts accepted before assignment across restart
+## X. acp): checkpoint control folds so boot stops replaying every session log
 
 **RULE**:
-When implementing operations in `docs/structured-view/troubleshooting.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/acp/control_cache.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bb8ed75b`: acp): carry prompts accepted before assignment across restart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b628d2d3`: acp): checkpoint control folds so boot stops replaying every session log. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/structured-view/troubleshooting.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/acp/control_cache.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- A new session whose agent hasn't started after 30 seconds offers **Restart** on its startup line, which replaces the start in progress. A message you sent while it was starting is delivered once after Restart. If the replacement fails to start, that message is stopped; send it again once the agent is ready.
+use super::event_store::{CheckpointWrite, EventStore, StoredCheckpoint};
+use super::state::{AcpSessionId, AcpState, AgentName, Event, FOLD_VERSION};
+/// Folded events between periodic checkpoints, and the longest tail a hydrate
+/// replays after a checkpoint without writing a new one.
+pub const CHECKPOINT_INTERVAL: u64 = 1000;
+
+    /// Seq of the last checkpoint taken, restored or written.
+    checkpointed_seq: u64,
+    checkpoint_due: bool,
+}
+
+/// A checkpoint to persist, taken under the session's lock.
+pub struct DueCheckpoint {
+    pub last_seq: u64,
+    pub sidebar_status: Status,
+    pub state_json: String,
+    /// The fold's `checkpointed_seq` before this was taken.
+    previous: u64,
+    pub gate: CheckpointGate,
+}
+
+/// Lets a fold's checkpoint be written only while its slot is live. `forget`
+/// closes it once any write in progress lands, so a fold of a log that was
+/// then cleared is never stored as a checkpoint of the log replacing it.
+#[derive(Debug, Clone)]
+pub struct CheckpointGate(Arc<Mutex<bool>>);
+
+impl Default for CheckpointGate {
+    fn default() -> Self {
+        Self(Arc::new(Mutex::new(true)))
+    }
+}
+
+impl CheckpointGate {
+    /// Run `write`, or return `None
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- A new session whose agent hasn't started after 30 seconds offers **Restart** on its startup line, which replaces the start in progress. A message you sent while it was starting is stopped; send it again once the agent is ready.
+use super::state::{AcpState, Event};
+type Slot = Arc<Mutex<Option<Cached>>>;
+        Arc::clone(
+            map.entry(session_id.to_string())
+                .or_insert_with(|| Arc::new(Mutex::new(None))),
+        )
+        let mut guard = lock(&slot);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bb8ed75b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b628d2d3` are properly handled with clean fallback behavior.
