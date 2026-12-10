@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source**: github ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
-> **Source Version**: `2dae1b01`  
+> **Source Version**: `2831437c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T03:58:45.306Z  
+> **Timestamp**: 2026-12-10T04:28:57.954Z  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T03:58:45.298Z  
+> **Harvest Timestamp**: 2026-12-10T04:28:57.949Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1174,8 +1174,11 @@ private:
 - **Issue #1916** (2026-12-03): **DQ lock actor aborts on pending SetNode responses after a leader attribute write fails**
   *Symptoms*: ### Problem  A transient RPC error while publishing DQ leader attributes can abort `ytserver-yql-agent`. The DQ lock actor changes its state on the first failed attribute write without accounting for the other outstanding replies.  The defect is still present in the current local `main` checkout at `19dbdb2aac45f869ec8c02232152be26c956bd57` (verified by code inspection).  ### Mechanism  The affected code is [`yt/yql/providers/dq/actors/yt/lock.cpp`](https://github.com/ytsaurus/ytsaurus/blob/main/yt/yql/providers/dq/actors/yt/lock.cpp):  1. `TLockRequest::SetInfoNodeAttributes()` acquires the publication state and sends multiple `TEvSetNode` requests for individual leader attributes. Several replies can be outstanding simultaneously. 2. `OnSetAttribute()` calls `Finish(result, ctx)` immediately when any write fails. Unlike the success path, this path does not wait for the remaining attribute responses. 3. `Finish()` calls `ReadInfoNode()`, which switches the actor to `ReadInfoNodeHandler` and sends a `TEvGetNode` request. 4. `ReadInfoNodeHandler` is a `STRICT_STFUNC` that accepts only `TEvGetNodeResponse` and poison events. A remaining `TEvSetNodeResponse` delivered before the actor exits therefore causes an assertion and `abort()`, regardless of whether that late response reports success or failure.  This is a failure-handling race: the initiating RPC error should lead to a retry or a clean leadership handover, not a process-wide crash.  ### Observed incident  The issue occur
 
-- **Issue #1909** (2026-12-02): **Impossible to change defaults for SQL translation setting via YQL agent's config.**
-  *Symptoms*: As example default for `PRAGMA UseBlocks;`
+- **Issue #1913** (2026-12-09): **Wait for the socket write before completing a TLS write**
+  *Symptoms*: Issue: #1912  Wait until the socket finishes writing the last chunk of ciphertext before completing a TLS write. An HTTPS client that sends `Connection: close` can otherwise receive an empty reply or a truncated HTTP 200 response.  The test sends one HTTPS GET with `Connection: close` to a real proxy and checks the status, the declared body length, and the full 4 MiB value. On unmodified main, the test received HTTP 200 and 2,080,768 of 4,194,306 bytes. It passed on this branch  * Changelog entry Type: fix Component: proxy  Fixed truncated HTTPS responses when the client disables keep-alive.
+  **Post-Mortem & Fix Analysis**:
+  > `24.11.2026, 14:45:19` PR autocheck started. Watch workflow progress [here](https://github.com/ytsaurus/ytsaurus/actions/runs/45417011395). `24.11.2026, 18:33:50` PR autocheck finished. Statuses: Strawberry controller: success CMake build+check: cancelled Ya-make build: skipped Tests: skipped 
+  > @koct9i has triggered the import of a pull request, but it hasn't started. If you are a member of YTsaurus team, you can view [the log](https://ytsaurus.tech/internal/FO6bnsVU7xHgFX).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1192,773 +1195,448 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4a608fde` (2026-12-08)
-**Commit Message**: YT-29193: Fix toggle-boggle behaviour in case of tablet unmount
+### Incident Patch 1: `dcf64dc2` (2026-12-09)
+**Commit Message**: YT-29193: Avoid overflow when sampling stores for building compression dictionary
+commit_hash:2296db8d8d35483379d475190528c185d45ed6cb
 
-Including the latest local changes, the PR addresses four related problems:
-
-1. **Use-after-free in asynchronous lock operations.** Transaction-start and commit callbacks captured raw `this` and could access a destroyed manager or tablet. We capture immutable IDs before starting asynchronous work and use a weak reference plus the tablet’s epoch invoker for completion handling.
-
-2. **Lock acquisition after the locker tablet disappears.** Late prepare previously returned successfully when the locker was missing, allowing the hunk cell to retain a lock without a local manager tracking it. Acquisition now fails if the locker no longer exists. Such leaked locks can retain hunk stores and prevent graceful hunk-storage unmount.
-
-3. **Stale operations affecting a remounted tablet.** The tablet ID can survive remounting, so checking existence alone could apply an old transaction to the new mount, triggering alerts or corrupting local lock bookkeeping. Requests now carry the locker’s mount revision: acquisition rejects mismatches, and stale unlocks skip the new mount’s local bookkeeping while allowing remote cleanup.
-
-4. **New 
-
-**File**: `yt/yt/server/node/tablet_node/hunk_lock_manager.cpp` (modified, +16/-10)
+**File**: `yt/yt/server/node/tablet_node/compression_dictionary_builder.cpp` (modified, +1/-1)
 ```diff
-@@ -475,29 +475,33 @@ class THunkLockManager
-         YT_ASSERT_THREAD_AFFINITY(AutomatonThread);
- 
-         auto term = Context_->GetAutomatonTerm();
-+        auto tabletCellId = Context_->GetCellId();
-+        auto tabletId = Tablet_->GetId();
-+        auto tabletMountRevision = Tablet_->GetMountRevision();
-+        auto epochInvoker = Tablet_->GetEpochAutomatonInvoker();
-+
-         auto transactionFuture = Context_->GetClient()->StartNativeTransaction(
-             ETransactionType::Tablet,
-             /*options*/ {});
- 
-         transactionFuture
--            .Apply(BIND([=, this] (const NNative::ITransactionPtr& transaction) {
--                auto tabletCellId = Context_->GetCellId();
--
-+            .Apply(BIND([=] (const NNative::ITransactionPtr& transaction) {
-                 NTabletClient::NProto::TReqToggleHunkTabletStoreLock hunkRequest;
-                 ToProto(hunkRequest.mutable_tablet_id(), hunkTabletId);
-                 ToProto(hunkRequest.mutable_store_id(), hunkStoreId);
--                ToProto(hunkRequest.mutable_locker_tablet_id(), Tablet_->GetId());
-+                ToProto(hunkRequest.mutable_locker_tablet_id(), tabletId);
-                 hunkRequest.set_lock(lock);
-                 hunkRequest.set_mount_revision(ToProto(hunkMountRevision));
-                 transaction->AddAction(hunkCellId, MakeTransactionActionData(hunkRequest));
- 
-                 NTabletClient::NProto::TReqBoggleHunkTabletStoreLock localRequest;
-                 ToProto(localRequest.mutable_hunk_tablet_id(), hunkTabletId);
-                 ToProto(localRequest.mutable_store_id(), hunkStoreId);
--                ToProto(localRequest.mutable_tablet_id(), Tablet_->GetId());
-+                ToProto(localRequest.mutable_tablet_id(), tabletId);
-                 ToProto(localRequest.mutable_hunk_cell_id(), hunkCellId);
-                 localRequest.set_lock(lock);
--                localRequest.set_mount_revision(ToProto(hunkMountRevision));
-+                localRequest.set_hunk_mount_revision(ToProto(hunkMountRevision));
-+                localRequest.set_mount_revision(ToProto(tabletMountRevision));
-                 localRequest.set_term(term);
-                 transaction->AddAction(tabletCellId, MakeTransactionActionData(localRequest));
- 
-@@ -508,12 +512,14 @@ class THunkLockManager
-                 };
-                 return transaction->Commit(commitOptions);
-             }))
--            .Subscribe(BIND([=, this] (const TErrorOr<NApi::TTransactionCommitResult>& resultOrError) {
--                if (!resultOrError.IsOK()) {
--                    OnBoggleLockFailed(hunkStoreId, lock, resultOrError);
-+            .Subscribe(BIND([
-+                weakThis = MakeWeak(this), hunkStoreId, lock
-+            ] (const TErrorOr<NApi::TTransactionCommitResult>& resultOrError) {
-+                if (auto this_ = weakThis.Lock(); this_ && !resultOrError.IsOK()) {
-+                    this_->OnBoggleLockFailed(hunkStoreId, lock, resultOrError);
-                 }
-             })
--                .Via(GetCurrentInvoker()));
-+                .Via(std::move(epochInvoker)));
-     }
- 
-     void UnlockStaleHunkStores()
-```
-
-**File**: `yt/yt/server/node/tablet_node/tablet_manager.cpp` (modified, +18/-4)
-```diff
-@@ -2795,15 +2795,29 @@ class TTabletManager
-         }
- 
-         auto tabletId = FromProto<TTabletId>(request->tablet_id());
--        auto* tablet = FindTablet(tabletId);
-+        auto lock = request->lock();
-+        // COMPAT(akozhikhov).
-+        auto* tablet = lock && request->has_mount_revision()
-+            ? GetTabletOrThrow(tabletId)
-+            : FindTablet(tabletId);
-         if (!tablet) {
-             return;
-         }
- 
-+        // COMPAT(akozhikhov): In newer version has_mount_revision is always true.
-+        if (request->has_mount_revision()) {
-+            auto mountRevision = FromProto<NHydra::TRevision>(request->mount_revision());
-+            if (lock) {
-+                tablet->ValidateMountRevision(mountRevision);
-+                ValidateTabletMounted(tablet);
-+            } else if (tablet->GetMountRevision() != mountRevision) {
-+                return;
-+            }
-+        }
-+
-         const auto& hunkLockManager = tablet->GetHunkLockManager();
- 
-         auto hunkStoreId = FromProto<THunkStoreId>(request->store_id());
--        auto lock = request->lock();
-         if (!lock) {
-             auto lockCount = hunkLockManager->GetPersistentLockCount(hunkStoreId);
-             if (lockCount > 0) {
-@@ -2818,7 +2832,7 @@ class TTabletManager
- 
-         auto hunkCellId = FromProto<TCellId>(request->hunk_cell_id());
-         auto hunkTabletId = FromProto<TTabletId>(request->hunk_tablet_id());
--        auto hunkMountRevision = FromProto<NHydra::TRevision>(request->mount_revision());
-+        auto hunkMountRevision = FromProto<NHydra::TRevision>(request->hunk_mount_revision());
- 
-         if (lock) {
-             hunkLockManager->RegisterHunkStore(hunkStoreId, hunkCellId, hunkTabletId, hunkMountRevision);
-@@ -2884,7 +2898,7 @@ class TTabletManager
- 
-         auto hunkCellId = FromProto<TCellId>(request->hunk_cell_id());
-         auto hunkTabletId = FromProto<TTabletId>(request->hunk_tablet_id());
--        auto hunkMountRevision = FromProto<NHydra::TRevision>(request->mount_revision());
-+        auto hunkMountRevision = FromProto<NHydra::TRevision>(request->hunk_mount_revision());
-         auto hunkStoreId = FromProto<THunkStoreId>(request->store_id());
-         auto lock = request->lock();
- 
-```
-
-**File**: `yt/yt/tests/integration/dynamic_tables/test_dynamic_tables_hunks.py` (modified, +93/-0)
-```diff
-@@ -2211,6 +2211,99 @@ def test_unlock_hunk_stores_without_periodic_scan(self, state):
-             sync_mount_table("//tmp/t")
-         assert_items_equal(select_rows("key, value from [//tmp/t]"), rows)
- 
-+    def _disable_transactions_prepare(self, target_config=None):
-+        old_config = get("//sys/cluster_nodes/@config/%true/rpc_server", default={})
-+        if target_config is None:
-+            update_nodes_dynamic_config({"concurrency_limit": 0}, path=(
-+                "rpc_server/services/TransactionParticipantService/methods/PrepareTransaction"
-+            ))
-+        else:
-+            update_nodes_dynamic_config(target_config, path="rpc_server", replace=True)
-+        return old_config
-+
-+    def _disable_store_flusher(self, target_config=None):
-+        old_config = get("//sys/cluster_nodes/@config/%true/tablet_node/store_flusher", default={})
-+        if target_config is None:
-+            update_nodes_dynamic_config({"enable": False}, path="tablet_node/store_flusher")
-+        else:
-+            update_nodes_dynamic_config(target_config, path="tablet_node/store_flusher", replace=True)
-+        return old_config
-+
-+    @authors("akozhikhov")
-+    @pytest.mark.parametrize("unmount_mode", ["force", "remount", "graceful"])
-+    def test_hunk_lock_acquisition_after_locker_unmount(self, unmount_mode):
-+        update_nodes_dynamic_config({
-+            "unlock_check_period": 600000,
-+            "hunk_store_extra_lifetime": 600000,
-+        }, path="tablet_node/hunk_lock_manager")
-+
-+        locker_cell_id, hunk_cell_id = sync_create_cells(2)
-+        self._create_table()
-+        hunk_storage_id = create("hunk_storage", "//tmp/h", attributes={
-+            "store_rotation_period": 600000,
-+        })
-+        set("//tmp/t/@hunk_storage_id", hunk_storage_id)
-+        sync_mount_table("//tmp/h", cell_id=hunk_cell_id)
-+        sync_mount_table("//tmp/t", cell_id=locker_cell_id)
-+
-+        hunk_store_id = self._write_hunks_with_retries("//tmp/h", ["warmup"])[0]["chunk_id"]
-+        tablet_id = get("//tmp/t/@tablets/0/tablet_id")
-+        tablet_path = f"#{locker_cell_id}/orchid/tablets/{tablet_id}"
-+        mount_revision = get("//tmp/t/@tablets/0/mount_revision")
-+        hunk_tablet_id = get("//tmp/h/@tablets/0/tablet_id")
-+        locks_path = f"//sys/tablets/{hunk_tablet_id}/orchid/stores/{hunk_store_id}/tablet_locks"
-+
-+        commits_path = f"#{locker_cell_id}/orchid/transaction_supervisor/persistent_commits"
-+        wait(lambda: get(commits_path) == {})
-+        term_path = f"#{locker_cell_id}/orchid/hydra/term"
-+        term = get(term_path)
-+        old_rpc_config = None
-+        old_flusher_config = None
-+        try:
-+            if unmount_mode == "graceful":
-+                old_flusher_config = self._disable_store_flusher()
-+                insert_rows("//tmp/t", [{"key": -1, "value": "inline"}])
-+
-+            old_rpc_config = self._disable_transactions_prepare()
-+            response = insert_rows("//tmp/t", [{"key": 0, "value": "x" * 100}], return_response=True)
-+            wait(lambda: len(get(commits_path)) == 1)
-+            transaction_id, = get(commits_path)
-+            commit_path = f"{commits_path}/{transaction_id}"
-+            participant_transaction_path = f"#{hunk_cell_id}/orchid/transactions/{transaction_id}"
-+
-+            if unmount_mode == "graceful":
-+                unmount_table("//tmp/t")
-+                wait(lambda: get(f"{tablet_path}/state") == "unmount_flushing")
-+            else:
-+                sync_unmount_table("//tmp/t", force=True)
-+                response.wait()
-+                if unmount_mode == "remount":
-+                    sync_mount_table("//tmp/t", cell_id=locker_cell_id)
-+                    assert get("//tmp/t/@tablets/0/tablet_id") == tablet_id
-+                    assert get("//tmp/t/@tablets/0/mount_revision") != mount_revision
-+
-+            assert get(f"{commit_path}/persistent_state") == "prepare"
-+
-+            self._disable_transactions_prepare(old_rpc_config)
-+            wait(lambda: not exists(commit_path))
-+            wait(lambda: not exists(participant_transaction_path))
-+            assert get(term_path) == term
-+            if unmount_mode == "graceful":
-+                assert get(f"{tablet_path}/state") == "unmount_flushing"
-+                assert get(f"{tablet_path}/mount_revision") == mount_revision
-+            locks = get(locks_path)
-+            assert tablet_id not in locks, locks
-+        finally:
-+            if old_rpc_config is not None:
-+                self._disable_transactions_prepare(old_rpc_config)
-+            if old_flusher_config is not None:
-+                self._disable_store_flusher(old_flusher_config)
-+
-+        if unmount_mode == "graceful":
-+            wait(lambda: get("//tmp/t/@tablet_state") == "unmounted")
-+            response.wait()
-+        assert not response.is_ok()
-+
-     @authors("akozhikhov", "aleksandra-zh")
-     @pytest.mark.parametrize("optimize_for", ["scan", "lookup"])
-    
-```
-
-**File**: `yt/yt/ytlib/tablet_client/proto/tablet_service.proto` (modified, +2/-1)
-```diff
-@@ -158,7 +158,8 @@ message TReqToggleHunkTabletStoreLock
- message TReqBoggleHunkTabletStoreLock
- {
-     required NYT.NProto.TGuid hunk_tablet_id = 1;
--    required uint64 mount_revision = 2;
-+    optional uint64 mount_revision = 8;
-+    required uint64 hunk_mount_revision = 2;
-     required NYT.NProto.TGuid store_id = 3;
-     required NYT.NProto.TGuid hunk_cell_id = 4;
-     required NYT.NProto.TGuid tablet_id = 6;
-```
-
----
-
-### Incident Patch 2: `343786fa` (2026-12-08)
-**Commit Message**: YT-29983: Fix invalid experiment exception in mutation
-commit_hash:9561575cd10d86890bbde29944ff781192186204
-
-**File**: `yt/yt/server/lib/tablet_node/table_settings.cpp` (modified, +42/-0)
-```diff
-@@ -5,6 +5,8 @@
- 
- #include <yt/yt/library/re2/re2.h>
- 
-+#include <yt/yt/core/ytree/convert.h>
-+
- namespace NYT::NTabletNode {
- 
- using namespace NYTree;
-@@ -241,6 +243,42 @@ TTableSettings TTableSettings::CreateNew()
- 
- ////////////////////////////////////////////////////////////////////////////////
- 
-+void TRawTableSettings::DeserializePatches(
-+    const NYson::TYsonString& globalPatch,
-+    const NYson::TYsonString& experiments)
-+{
-+    DeserializationErrors.clear();
-+    GlobalPatch = New<TTableConfigPatch>();
-+    Experiments.clear();
-+
-+    if (globalPatch) {
-+        try {
-+            GlobalPatch = ConvertTo<TTableConfigPatchPtr>(ConvertTo<INodePtr>(globalPatch)->AsMap());
-+        } catch (const std::exception& ex) {
-+            DeserializationErrors.push_back(TError("Error deserializing global table config patch")
-+                .With(ex));
-+        }
-+    }
-+
-+    if (experiments) {
-+        try {
-+            auto experimentNodes = ConvertTo<std::map<std::string, INodePtr>>(experiments);
-+            for (const auto& [name, node] : experimentNodes) {
-+                try {
-+                    auto experiment = ConvertTo<TTableConfigExperimentPtr>(node->AsMap());
-+                    Experiments.emplace(name, std::move(experiment));
-+                } catch (const std::exception& ex) {
-+                    DeserializationErrors.push_back(TError("Error deserializing table config experiment %Qv", name)
-+                        .With(ex));
-+                }
-+            }
-+        } catch (const std::exception& ex) {
-+            DeserializationErrors.push_back(TError("Error deserializing table config experiments")
-+                .With(ex));
-+        }
-+    }
-+}
-+
- void TRawTableSettings::CreateNewProvidedConfigs()
- {
-     Provided.StoreReaderConfig = DefaultMapNodeCtor();
-@@ -416,6 +454,10 @@ TTableSettings TRawTableSettings::BuildEffectiveSettings(
-     std::vector<TError>* errors,
-     std::vector<std::string>* unappliedExperimentNames) const
- {
-+    if (errors) {
-+        errors->insert(errors->end(), DeserializationErrors.begin(), DeserializationErrors.end());
-+    }
-+
-     TTableSettings initialSettings{
-         .StoreReaderConfig = DeserializeIOConfig<TTabletStoreReaderConfig>(
-             "store reader",
-```
-
-**File**: `yt/yt/server/lib/tablet_node/table_settings.h` (modified, +6/-0)
-```diff
-@@ -206,6 +206,12 @@ struct TRawTableSettings
-     // set difference and set intersection.
-     std::map<std::string, TTableConfigExperimentPtr> Experiments;
- 
-+    std::vector<TError> DeserializationErrors;
-+
-+    void DeserializePatches(
-+        const NYson::TYsonString& globalPatch,
-+        const NYson::TYsonString& experiments);
-+
-     void CreateNewProvidedConfigs();
- 
-     //! Removes from the |Experiments| map all experiments which do not match |descriptor|.
-```
-
-**File**: `yt/yt/server/node/tablet_node/serialize.h` (modified, +1/-0)
-```diff
-@@ -64,6 +64,7 @@ DEFINE_ENUM(ETabletReign,
-     ((ReplicationStreamFences)                     (101608)) // tea-mur
-     ((DiscardHunkChunksOnOverwrite)                (101609)) // akozhikhov
-     ((FixCommitCausalTimeRecovery)                 (101610)) // danilalexeev
-+    ((ResilientTableConfigPatches)                 (101611)) // dave11ar
- );
- 
- static_assert(TEnumTraits<ETabletReign>::IsMonotonic, "Tablet reign enum is not monotonic");
-```
-
-**File**: `yt/yt/server/node/tablet_node/tablet_manager.cpp` (modified, +38/-11)
-```diff
-@@ -162,6 +162,30 @@ using NYT::ToProto;
- 
- ////////////////////////////////////////////////////////////////////////////////
- 
-+namespace {
-+
-+void DeserializeTableConfigPatches(
-+    TRawTableSettings* settings,
-+    const TYsonString& globalPatch,
-+    const TYsonString& experiments)
-+{
-+    // COMPAT(dave11ar): Old mutations must still fail before changing tablet state.
-+    if (GetCurrentMutationEffectiveReign() < ETabletReign::ResilientTableConfigPatches) {
-+        settings->GlobalPatch = globalPatch
-+            ? ConvertTo<TTableConfigPatchPtr>(globalPatch)
-+            : New<TTableConfigPatch>();
-+        settings->Experiments = experiments
-+            ? ConvertTo<std::map<std::string, TTableConfigExperimentPtr>>(experiments)
-+            : std::map<std::string, TTableConfigExperimentPtr>();
-+    } else {
-+        settings->DeserializePatches(globalPatch, experiments);
-+    }
-+}
-+
-+} // namespace
-+
-+////////////////////////////////////////////////////////////////////////////////
-+
- class TTabletManager
-     : public TTabletAutomatonPart
-     , public virtual ITabletCellWriteManagerHost
-@@ -1859,9 +1883,10 @@ class TTabletManager
- 
-         TRawTableSettings newRawSettings(tablet->RawSettings());
- 
--        newRawSettings.Experiments = ConvertTo<std::map<std::string, TTableConfigExperimentPtr>>(
-+        DeserializeTableConfigPatches(
-+            &newRawSettings,
-+            TYsonString(request->global_patch()),
-             TYsonString(request->experiments()));
--        newRawSettings.GlobalPatch = ConvertTo<TTableConfigPatchPtr>(TYsonString(request->global_patch()));
- 
-         auto descriptor = GetTableConfigExperimentDescriptor(tablet);
-         newRawSettings.DropIrrelevantExperiments(descriptor);
-@@ -5189,17 +5214,12 @@ class TTabletManager
-                     TYsonString(tableSettings.hunk_writer_options()), tabletId),
-                 .TabletBalancerConfig = tabletBalancerConfig,
-             },
--            // COMPAT(ifsmirnov)
--            .GlobalPatch = tableSettings.has_global_patch()
--                ? ConvertTo<TTableConfigPatchPtr>(TYsonString(tableSettings.global_patch()))
--                : New<TTableConfigPatch>(),
-         };
- 
--        // COMPAT(ifsmirnov)
--        if (tableSettings.has_experiments()) {
--            settings.Experiments = ConvertTo<std::map<std::string, TTableConfigExperimentPtr>>(
--                TYsonString(tableSettings.experiments()));
--        }
-+        DeserializeTableConfigPatches(
-+            &settings,
-+            TYsonString(tableSettings.global_patch()),
-+            TYsonString(tableSettings.experiments()));
- 
-         // COMPAT(ifsmirnov)
-         if (GetCurrentMutationEffectiveReign() < ETabletReign::RawIOConfigNodes) {
-@@ -5793,6 +5813,7 @@ class TTabletManager
-         // Applying new settings is a rather expensive operation: it is a mutation to say the least.
-         // Even more, this mutation restarts replication pipelines and other background processes,
-         // so we'd like to avoid unnecessary reconfigurations. It is necessary if:
-+        //   - previous patches failed to deserialize and now obsolete error should be dropped;
-         //   - global config has changed;
-         //   - the set of matching experiments has changed;
-         //   - a patch of a matching auto-applied experiment has changed.
-@@ -5812,6 +5833,12 @@ class TTabletManager
- 
-         const auto& currentSettings = tablet->RawSettings();
- 
-+        // Background config updates have already passed deserialization and validation
-+        // in the dynamic config manager, so applying one clears stale deserialization errors.
-+        if (!currentSettings.DeserializationErrors.empty()) {
-+            return scheduleUpdate();
-+        }
-+
-         // Check for global config changes.
-         if (!static_cast<TTableConfigPatchPtr>(patch)->IsEqual(currentSettings.GlobalPatch)) {
-             return scheduleUpdate();
-```
-
-**File**: `yt/yt/server/node/tablet_node/unittests/CMakeLists.linux-aarch64.txt` (modified, +1/-0)
-```diff
-@@ -89,6 +89,7 @@ target_sources(unittester-tablet-node PRIVATE
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/sorted_store_manager_ut.cpp
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/store_context_mock.cpp
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/table_puller_helpers_ut.cpp
-+  ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/table_settings_ut.cpp
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/tablet_cell_write_manager_ut.cpp
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/tablet_context_mock.cpp
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/tablet_ut.cpp
-```
-
-**File**: `yt/yt/server/node/tablet_node/unittests/CMakeLists.linux-x86_64.txt` (modified, +1/-0)
-```diff
-@@ -90,6 +90,7 @@ target_sources(unittester-tablet-node PRIVATE
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/sorted_store_manager_ut.cpp
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/store_context_mock.cpp
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/table_puller_helpers_ut.cpp
-+  ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/table_settings_ut.cpp
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/tablet_cell_write_manager_ut.cpp
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/tablet_context_mock.cpp
-   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/tablet_ut.cpp
-```
-
-**File**: `yt/yt/server/node/tablet_node/unittests/table_settings_ut.cpp` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+#include <yt/yt/server/lib/tablet_node/config.h>
-+#include <yt/yt/server/lib/tablet_node/table_settings.h>
-+
-+#include <yt/yt/core/test_framework/framework.h>
-+
-+#include <yt/yt/core/ytree/convert.h>
-+
-+namespace NYT::NTabletNode {
-+namespace {
-+
-+using namespace NYson;
-+using namespace NYTree;
-+
-+////////////////////////////////////////////////////////////////////////////////
-+
-+TEST(TTableConfigPatchTest, InvalidExperimentDuration)
-+{
-+    // 6M is invalid format for TDuration
-+    const TYsonString experiments(TStringBuf(R"({
-+        bad = {
-+            fraction = 1.;
-+            patch = {mount_config_patch = {max_old_eden_chunk_partitioning_lag = "6M"}};
-+        };
-+        good = {
-+            fraction = 1.;
-+            patch = {mount_config_patch = {max_dynamic_store_row_count = 12345}};
-+        };
-+    })"));
-+    using TExperiments = std::map<std::string, TTableConfigExperimentPtr>;
-+    EXPECT_THROW_WITH_SUBSTRING(ConvertTo<TExperiments>(experiments), "6M");
-+
-+    TRawTableSettings rawSettings;
-+    rawSettings.CreateNewProvidedConfigs();
-+    rawSettings.Provided.MountConfigNode = GetEphemeralNodeFactory()->CreateMap();
-+    ASSERT_NO_THROW(rawSettings.DeserializePatches(TYsonString(), experiments));
-+    ASSERT_EQ(1u, rawSettings.Experiments.size());
-+    EXPECT_TRUE(rawSettings.Experiments.contains("good"));
-+
-+    std::vector<TError> errors;
-+    auto settings = rawSettings.BuildEffectiveSettings(&errors, nullptr);
-+    ASSERT_EQ(1u, errors.size());
-+    EXPECT_THAT(ToString(errors.front()), ::testing::HasSubstr("6M"));
-+    EXPECT_EQ(12345, settings.MountConfig->MaxDynamicStoreRowCount);
-+    EXPECT_FALSE(settings.MountConfig->MaxOldEdenChunkPartitioningLag.has_value());
-+}
-+
-+////////////////////////////////////////////////////////////////////////////////
-+
-+} // namespace
-+} // namespace NYT::NTabletNode
-```
-
-**File**: `yt/yt/server/node/tablet_node/unittests/ya.make` (modified, +1/-0)
-```diff
-@@ -20,6 +20,7 @@ SRCS(
-     sorted_store_manager_ut.cpp
-     store_context_mock.cpp
-     table_puller_helpers_ut.cpp
-+    table_settings_ut.cpp
-     tablet_cell_write_manager_ut.cpp
-     tablet_context_mock.cpp
-     tablet_ut.cpp
-```
-
----
-
-### Incident Patch 3: `f427327b` (2026-12-08)
-**Commit Message**: YT-28925: Support per-bundle limits in master stores update throttler
-commit_hash:5af2fe87c74ec25e75dfccd2d2217cb83d1a8eb3
-
-**File**: `yt/yt/server/master/tablet_server/config.cpp` (modified, +17/-0)
-```diff
-@@ -157,6 +157,21 @@ void TDynamicTabletManagerTestingConfig::Register(TRegistrar registrar)
- 
- ////////////////////////////////////////////////////////////////////////////////
- 
-+void TStoresUpdateBundleThrottlerConfig::Register(TRegistrar registrar)
-+{
-+    registrar.Parameter("bundle_limit", &TThis::BundleLimit)
-+        .GreaterThanOrEqual(0)
-+        .Default();
-+    registrar.Parameter("flush_relative_limit", &TThis::FlushRelativeLimit)
-+        .InRange(0.0, 1.0)
-+        .Default();
-+    registrar.Parameter("regular_relative_limit", &TThis::RegularRelativeLimit)
-+        .InRange(0.0, 1.0)
-+        .Default();
-+}
-+
-+////////////////////////////////////////////////////////////////////////////////
-+
- void TStoresUpdateThrottlerConfig::Register(TRegistrar registrar)
- {
-     registrar.Parameter("throttler", &TThis::Throttler)
-@@ -170,6 +185,8 @@ void TStoresUpdateThrottlerConfig::Register(TRegistrar registrar)
-     registrar.Parameter("regular_relative_limit", &TThis::RegularRelativeLimit)
-         .Default(0.7)
-         .InRange(0.0, 1.0);
-+    registrar.Parameter("bundles", &TThis::Bundles)
-+        .Default();
- 
-     registrar.Postprocessor([] (TThis* config) {
-         if (!config->Throttler->Limit) {
-```
-
-**File**: `yt/yt/server/master/tablet_server/config.h` (modified, +18/-0)
-```diff
-@@ -160,6 +160,22 @@ DEFINE_REFCOUNTED_TYPE(TDynamicTabletNodeTrackerConfig)
- 
- ////////////////////////////////////////////////////////////////////////////////
- 
-+struct TStoresUpdateBundleThrottlerConfig
-+    : public NYTree::TYsonStruct
-+{
-+    std::optional<int> BundleLimit;
-+    std::optional<double> FlushRelativeLimit;
-+    std::optional<double> RegularRelativeLimit;
-+
-+    REGISTER_YSON_STRUCT(TStoresUpdateBundleThrottlerConfig);
-+
-+    static void Register(TRegistrar registrar);
-+};
-+
-+DEFINE_REFCOUNTED_TYPE(TStoresUpdateBundleThrottlerConfig)
-+
-+////////////////////////////////////////////////////////////////////////////////
-+
- struct TStoresUpdateThrottlerConfig
-     : public NYTree::TYsonStruct
- {
-@@ -170,6 +186,8 @@ struct TStoresUpdateThrottlerConfig
-     //! Relative limit for all tablet store update reasons except flushes.
-     double RegularRelativeLimit;
- 
-+    THashMap<std::string, TStoresUpdateBundleThrottlerConfigPtr> Bundles;
-+
-     REGISTER_YSON_STRUCT(TStoresUpdateThrottlerConfig);
- 
-     static void Register(TRegistrar registrar);
-```
-
-**File**: `yt/yt/server/master/tablet_server/public.h` (modified, +1/-0)
-```diff
-@@ -100,6 +100,7 @@ DECLARE_REFCOUNTED_STRUCT(TDynamicTabletManagerTestingConfig)
- DECLARE_REFCOUNTED_STRUCT(TDynamicTablesMulticellGossipConfig)
- DECLARE_REFCOUNTED_STRUCT(TDynamicTabletNodeTrackerConfig)
- DECLARE_REFCOUNTED_STRUCT(TDynamicCellHydraPersistenceSynchronizerConfig)
-+DECLARE_REFCOUNTED_STRUCT(TStoresUpdateBundleThrottlerConfig)
- DECLARE_REFCOUNTED_STRUCT(TStoresUpdateThrottlerConfig)
- 
- class TTableReplica;
-```
-
-**File**: `yt/yt/server/master/tablet_server/stores_update_throttler.cpp` (modified, +42/-12)
-```diff
-@@ -61,20 +61,28 @@ class TStoresUpdateThrottler
-     {
-         Throttler_->Reconfigure(newConfig->Throttler);
- 
--        if (Config_->Throttler->Period != newConfig->Throttler->Period ||
--            Config_->BundleLimit != newConfig->BundleLimit ||
--            Config_->FlushRelativeLimit != newConfig->FlushRelativeLimit ||
--            Config_->RegularRelativeLimit != newConfig->RegularRelativeLimit)
--        {
--            for (const auto& [bundleName, bundleThrottler] : BundleThrottlers_) {
--                bundleThrottler->Reconfigure(newConfig);
-+        for (const auto& [bundleName, bundleThrottler] : BundleThrottlers_) {
-+            auto newLimits = GetBundleLimits(newConfig, bundleName);
-+            if (Config_->Throttler->Period != newConfig->Throttler->Period ||
-+                GetBundleLimits(Config_, bundleName) != newLimits)
-+            {
-+                bundleThrottler->Reconfigure(newConfig, newLimits);
+@@ -509,7 +509,7 @@ class TBuildCompressionDictionarySession
              }
          }
  
-         Config_ = newConfig;
-     }
- 
- private:
-+    struct TBundleLimits
-+    {
-+        int BundleLimit;
-+        double FlushRelativeLimit;
-+        double RegularRelativeLimit;
-+
-+        bool operator==(const TBundleLimits&) const = default;
-+    };
-+
-     struct TBundleThrottler final
-     {
-         const IReconfigurableThroughputThrottlerPtr Throttler;
-@@ -83,6 +91,7 @@ class TStoresUpdateThrottler
- 
-         TBundleThrottler(
-             const TStoresUpdateThrottlerConfigPtr& config,
-+            const TBundleLimits& limits,
-             const TProfiler& profiler,
-             const TLogger& logger)
-             : Throttler(CreateNamedReconfigurableThroughputThrottler(
-@@ -101,21 +110,21 @@ class TStoresUpdateThrottler
-                 logger,
-                 profiler.WithPrefix("/by_reason").WithTag("reason", "regular")))
-         {
--            Reconfigure(config);
-+            Reconfigure(config, limits);
-         }
- 
--        void Reconfigure(const TStoresUpdateThrottlerConfigPtr& config)
-+        void Reconfigure(const TStoresUpdateThrottlerConfigPtr& config, const TBundleLimits& limits)
-         {
-             auto reconfigure = [&] (const IReconfigurableThroughputThrottlerPtr& throttler, double throttlerLimit) {
-                 auto throttlerConfig = CloneYsonStruct(config->Throttler);
-                 throttlerConfig->Limit = throttlerLimit;
-                 throttler->Reconfigure(std::move(throttlerConfig));
-             };
- 
--            int limit = config->BundleLimit;
-+            int limit = limits.BundleLimit;
-             reconfigure(Throttler, limit);
--            reconfigure(FlushThrottler, std::ceil(config->FlushRelativeLimit * limit));
--            reconfigure(RegularThrottler, std::ceil(config->RegularRelativeLimit * limit));
-+            reconfigure(FlushThrottler, std::ceil(limits.FlushRelativeLimit * limit));
-+            reconfigure(RegularThrottler, std::ceil(limits.RegularRelativeLimit * limit));
-         }
-     };
- 
-@@ -127,6 +136,26 @@ class TStoresUpdateThrottler
-     // TODO(alexelexa): Drop throttlers of destroyed bundles.
-     THashMap<std::string, TBundleThrottlerPtr> BundleThrottlers_;
- 
-+    static TBundleLimits GetBundleLimits(
-+        const TStoresUpdateThrottlerConfigPtr& config,
-+        const std::string& bundleName)
-+    {
-+        TBundleLimits limits{
-+            .BundleLimit = config->BundleLimit,
-+            .FlushRelativeLimit = config->FlushRelativeLimit,
-+            .RegularRelativeLimit = config->RegularRelativeLimit,
-+        };
-+
-+        if (auto it = config->Bundles.find(bundleName); it != config->Bundles.end()) {
-+            const auto& bundleConfig = it->second;
-+            limits.BundleLimit = bundleConfig->BundleLimit.value_or(limits.BundleLimit);
-+            limits.FlushRelativeLimit = bundleConfig->FlushRelativeLimit.value_or(limits.FlushRelativeLimit);
-+            limits.RegularRelativeLimit = bundleConfig->RegularRelativeLimit.value_or(limits.RegularRelativeLimit);
-+        }
-+
-+        return limits;
-+    }
-+
-     std::vector<IReconfigurableThroughputThrottlerPtr> GetThrottlers(
-         const std::string& bundleName,
-         ETabletStoresUpdateReason updateReason)
-@@ -142,6 +171,7 @@ class TStoresUpdateThrottler
-                 bundleName,
-                 New<TBundleThrottler>(
-                     Config_,
-+                    GetBundleLimits(Config_, bundleName),
-                     Profiler_
-                         .WithPrefix("/bundle")
-                         .WithTag("tablet_cell_bundle", bundleName),
+-        int randomNumber = RandomNumber<ui32>(StoreWeights_.back());
++        i64 randomNumber = RandomNumber<ui64>(StoreWeights_.back());
+         auto storeIndex = std::distance(
+             StoreWeights_.begin(),
+             std::upper_bound(StoreWeights_.begin(), StoreWeights_.end(), randomNumber));
 ```
 
-**File**: `yt/yt/tests/integration/dynamic_tables/test_sorted_dynamic_tables_master.py` (modified, +12/-1)
+---
+
+### Incident Patch 2: `1a848156` (2026-12-09)
+**Commit Message**: YT-30800: fix flap WaitableLock
+commit_hash:6a2b1782d98d17d091e794c39a865b5b327c83a9
+
+**File**: `yt/cpp/mapreduce/tests/native/misc/batch_request.cpp` (modified, +17/-10)
 ```diff
-@@ -1178,6 +1178,7 @@ class TestSortedDynamicTablesCopyReshardSequoia(TestSortedDynamicTablesCopyResha
+@@ -361,22 +361,29 @@ TEST(TBatchRequestTest, WaitableLock)
+     auto res4 = batchRequest->WithTransaction(tx).Lock(workingDir + "/four", LM_EXCLUSIVE, TLockOptions().Waitable(true));
+     batchRequest->ExecuteBatch();
  
- class TestUpdateTabletStoresThrottling(TestSortedDynamicTablesBase):
-     ENABLE_MULTIDAEMON = True
-+    NUM_TEST_PARTITIONS = 4
-     NUM_NODES = 2
-     NUM_TEST_PARTITIONS = 5
+-    EXPECT_TRUE(!res1.GetValue()->GetAcquiredFuture().Wait(TDuration::MilliSeconds(500)));
+-    EXPECT_TRUE(!res2.GetValue()->GetAcquiredFuture().Wait(TDuration::MilliSeconds(500)));
+-    EXPECT_TRUE(!res3.GetValue()->GetAcquiredFuture().Wait(TDuration::MilliSeconds(500)));
+-    EXPECT_TRUE(!res4.GetValue()->GetAcquiredFuture().Wait(TDuration::MilliSeconds(500)));
++    auto expectPending = [&] (const ILockPtr& lock) {
++        const auto& acquired = lock->GetAcquiredFuture();
++        const auto state = client->Get("#" + GetGuidAsString(lock->GetId()) + "/@state");
++        EXPECT_EQ(state.AsString(), "pending");
++        EXPECT_FALSE(acquired.IsReady());
++    };
++
++    expectPending(res1.GetValue());
++    expectPending(res2.GetValue());
++    expectPending(res3.GetValue());
++    expectPending(res4.GetValue());
  
-@@ -1205,6 +1206,16 @@ def _get_throttler_config(self, bottleneck, rate=1):
-                 return {"bundle_limit": 1000, "regular_relative_limit": rate / 1000}
-             case "flush":
-                 return {"bundle_limit": 1000, "flush_relative_limit": rate / 1000}
-+            case "bundle_config_bundle":
-+                return {
-+                    "regular_relative_limit": 1.,
-+                    "bundles": {"default": {"bundle_limit": rate}},
-+                }
-+            case "bundle_config_regular":
-+                return {
-+                    "bundle_limit": 1000,
-+                    "bundles": {"default": {"regular_relative_limit": rate / 1000}},
-+                }
-             case _:
-                 assert False
+     otherTx1->Abort();
  
-@@ -1242,7 +1253,7 @@ def _check_throttling(self, tables, get_new_count, total_count, duration, store_
+-    EXPECT_NO_THROW(res1.GetValue()->GetAcquiredFuture().GetValue(TDuration::MilliSeconds(500)));
+-    EXPECT_TRUE(!res2.GetValue()->GetAcquiredFuture().Wait(TDuration::MilliSeconds(500)));
+-    EXPECT_NO_THROW(res3.GetValue()->GetAcquiredFuture().GetValue(TDuration::MilliSeconds(500)));
+-    EXPECT_TRUE(!res4.GetValue()->GetAcquiredFuture().Wait(TDuration::MilliSeconds(500)));
++    ASSERT_NO_THROW(res1.GetValue()->Wait(TDuration::Seconds(30)));
++    ASSERT_NO_THROW(res3.GetValue()->Wait(TDuration::Seconds(30)));
++    expectPending(res2.GetValue());
++    expectPending(res4.GetValue());
  
-     @authors("alexelexa")
-     @pytest.mark.parametrize("cell_count", [1, 4])
--    @pytest.mark.parametrize("bottleneck", ["total", "bundle", "regular"])
-+    @pytest.mark.parametrize("bottleneck", ["total", "bundle", "regular", "bundle_config_bundle", "bundle_config_regular"])
-     @pytest.mark.parametrize("with_hunks", [False, True])
-     def test_compaction_throttling(self, bottleneck, cell_count, with_hunks):
-         sync_create_cells(cell_count)
+     otherTx2->Abort();
+ 
+-    EXPECT_NO_THROW(res2.GetValue()->GetAcquiredFuture().GetValue(TDuration::MilliSeconds(500)));
+-    EXPECT_NO_THROW(res4.GetValue()->GetAcquiredFuture().GetValue(TDuration::MilliSeconds(500)));
++    ASSERT_NO_THROW(res2.GetValue()->Wait(TDuration::Seconds(30)));
++    ASSERT_NO_THROW(res4.GetValue()->Wait(TDuration::Seconds(30)));
+ }
+ 
+ TEST(TBatchRequestTest, Create)
+```
+
+---
+
+### Incident Patch 3: `ae4dc2a3` (2026-12-09)
+**Commit Message**: YT-30788: Add memory tracker for NBD page cache.
+
+* Changelog entry
+Type: fix
+Component: exe-node
+
+Exec nodes now report memory used by chunk-backed read-write NBD page caches, including read and writeback buffers, under the nbd_page_cache memory category.
+commit_hash:54184c408284574f91b0247219dbc9757b00c353
+
+**File**: `yt/yt/experiments/public/nbd_chunk/nbd_server/main.cpp` (modified, +1/-0)
+```diff
+@@ -101,6 +101,7 @@ class TProgram
+                 threadPool->GetInvoker(),
+                 std::move(channel),
+                 /*sessionId*/ NChunkClient::TSessionId(),
++                /*pageCacheMemoryTracker*/ nullptr,
+                 logger);
+ 
+             NConcurrency::WaitFor(device->Initialize()).ThrowOnError();
+```
+
+**File**: `yt/yt/server/lib/nbd/chunk/chunk_block_device.cpp` (modified, +6/-0)
+```diff
+@@ -37,6 +37,7 @@ class TChunkBlockDevice
+         IInvokerPtr invoker,
+         IChannelPtr channel,
+         TSessionId sessionId,
++        IMemoryUsageTrackerPtr pageCacheMemoryTracker,
+         TLogger logger)
+         : ExportId_(std::move(exportId))
+         , Config_(std::move(config))
+@@ -50,6 +51,7 @@ class TChunkBlockDevice
+             Invoker_,
+             std::move(channel),
+             sessionId,
++            std::move(pageCacheMemoryTracker),
+             Logger))
+     {
+         TNbdProfilerCounters::Get()->GetCounter(
+@@ -530,6 +532,7 @@ class TChunkBlockDevice
+         IInvokerPtr invoker,
+         IChannelPtr channel,
+         TSessionId sessionId,
++        IMemoryUsageTrackerPtr pageCacheMemoryTracker,
+         const TLogger& logger)
+     {
+         auto chunkHandler = CreateChunkHandler(
+@@ -544,6 +547,7 @@ class TChunkBlockDevice
+                 config->PageCache,
+                 std::move(chunkHandler),
+                 invoker,
++                std::move(pageCacheMemoryTracker),
+                 logger);
+         }
+         return chunkHandler;
+@@ -599,6 +603,7 @@ IBlockDevicePtr CreateChunkBlockDevice(
+     IInvokerPtr invoker,
+     IChannelPtr channel,
+     TSessionId sessionId,
++    IMemoryUsageTrackerPtr pageCacheMemoryTracker,
+     TLogger logger)
+ {
+     return New<TChunkBlockDevice>(
+@@ -609,6 +614,7 @@ IBlockDevicePtr CreateChunkBlockDevice(
+         std::move(invoker),
+         std::move(channel),
+         sessionId,
++        std::move(pageCacheMemoryTracker),
+         std::move(logger));
+ }
+ 
+```
+
+**File**: `yt/yt/server/lib/nbd/chunk/chunk_block_device.h` (modified, +3/-0)
+```diff
+@@ -12,6 +12,8 @@
+ 
+ #include <yt/yt/core/concurrency/public.h>
+ 
++#include <yt/yt/core/misc/public.h>
++
+ #include <yt/yt/core/rpc/public.h>
+ 
+ #include <library/cpp/yt/logging/public.h>
+@@ -28,6 +30,7 @@ IBlockDevicePtr CreateChunkBlockDevice(
+     IInvokerPtr invoker,
+     NRpc::IChannelPtr channel,
+     NChunkClient::TSessionId sessionId,
++    IMemoryUsageTrackerPtr pageCacheMemoryTracker,
+     NLogging::TLogger logger);
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+```
+
+**File**: `yt/yt/server/lib/nbd/chunk/page_cache.cpp` (modified, +21/-23)
+```diff
+@@ -6,6 +6,8 @@
+ 
+ #include <yt/yt/core/concurrency/serialized_invoker.h>
+ 
++#include <yt/yt/core/misc/memory_usage_tracker.h>
++
+ #include <deque>
+ #include <limits>
+ 
+@@ -25,11 +27,13 @@ TPageCache::TPageCache(
+     TPageCacheConfigPtr config,
+     IChunkHandlerPtr chunkHandler,
+     IInvokerPtr invoker,
++    IMemoryUsageTrackerPtr memoryUsageTracker,
+     TLogger logger)
+     : Config_(std::move(config))
+     , ChunkHandler_(std::move(chunkHandler))
+     , Invoker_(std::move(invoker))
+     , SerializedInvoker_(CreateSerializedInvoker(Invoker_))
++    , MemoryUsageTracker_(std::move(memoryUsageTracker))
+     , PageSize_(Config_->PageSize)
+     , MaxPages_(Config_->Capacity / PageSize_)
+     , DirtyDataSoftLimit_(static_cast<i64>(Config_->DirtyDataSoftLimitCapacityFraction * Config_->Capacity) / PageSize_ * PageSize_)
+@@ -165,9 +169,7 @@ TFuture<void> TPageCache::ScheduleDirtyDataWriteback(std::optional<i64> maxDirty
+             auto guard = Guard(Lock_);
+             for (i64 pageIndex : DirtyPagesList_) {
+                 auto& page = Pages_.at(pageIndex);
+-                auto snapshot = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
+-                    PageSize_,
+-                    {.InitializeStorage = false});
++                auto snapshot = AllocateBuffer(PageSize_);
+                 std::copy(page.Data.Begin(), page.Data.End(), snapshot.Begin());
+                 dirtyPages.push_back({
+                     pageIndex,
+@@ -237,9 +239,7 @@ TFuture<void> TPageCache::ScheduleDirtyDataWriteback(std::optional<i64> maxDirty
+                 } else {
+                     // Multiple adjacent pages — allocate a merged buffer and copy all pages into it.
+                     i64 rangeBytes = numPagesInRange * PageSize_;
+-                    auto merged = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
+-                        rangeBytes,
+-                        {.InitializeStorage = false});
++                    auto merged = AllocateBuffer(rangeBytes);
+                     for (i64 i = rangeStart; i < rangeEnd; ++i) {
+                         const auto& page = dirtyPages[i];
+                         i64 offsetInMerged = (i - rangeStart) * PageSize_;
+@@ -356,18 +356,11 @@ TFuture<TReadResponse> TPageCache::Read(i64 offset, i64 length, const TReadOptio
+         .With("Length", length)
+         .WithFormat("Cookie", "%x", options.Cookie);
+ 
++    auto result = AllocateBuffer(length);
+     if (length == 0) {
+-        auto result = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
+-            0,
+-            {.InitializeStorage = false});
+         return MakeFuture<TReadResponse>(TReadResponse(std::move(result), /*shouldStopUsingDevice*/ false));
+     }
+ 
+-    // Allocate result buffer.
+-    auto result = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
+-        length,
+-        {.InitializeStorage = false});
+-
+     const i64 firstPageIndex = offset / PageSize_;
+     const i64 lastPageIndex = (offset + length - 1) / PageSize_;
+ 
+@@ -452,9 +445,7 @@ TFuture<TReadResponse> TPageCache::Read(i64 offset, i64 length, const TReadOptio
+             // Allocate full-page buffers and fill them OUTSIDE the spinlock.
+             for (auto& info : missingPages) {
+                 i64 rpcPageOffset = info.PageIndex * PageSize_ - rangeBegin;
+-                info.Data = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
+-                    PageSize_,
+-                    {.InitializeStorage = false});
++                info.Data = AllocateBuffer(PageSize_);
+                 std::copy(
+                     rpcResponse.Data.Begin() + rpcPageOffset,
+                     rpcResponse.Data.Begin() + rpcPageOffset + PageSize_,
+@@ -581,9 +572,7 @@ TFuture<TWriteResponse> TPageCache::Write(i64 offset, const TSharedRef& data, co
+                 auto [newIt, inserted] = Pages_.try_emplace(pageIndex);
+                 YT_VERIFY(inserted);
+                 auto& page = newIt->second;
+-                page.Data = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
+-                    PageSize_,
+-                    {.InitializeStorage = false});
++                page.Data = AllocateBuffer(PageSize_);
+                 // New page starts clean — add to CleanPagesList_.
+                 CleanPagesList_.push_back(pageIndex);
+                 page.LruIter = std::prev(CleanPagesList_.end());
+@@ -637,9 +626,7 @@ TFuture<TWriteResponse> TPageCache::Write(i64 offset, const TSharedRef& data, co
+                 if (inserted) {
+                     // New page — initialize from RPC data, then overlay our bytes.
+                     YT_VERIFY(std::ssize(rpcResponse.Data) == PageSize_);
+-                    page.Data = TSharedMutableRef::Allocate<TPageCacheBufferTag>(
+-                        PageSize_,
+-                        {.InitializeStorage = false});
++                    page.Data = AllocateBuffer(PageSize_);
+                     std::copy(
+                         rpcResponse.Data.Begin(),
+                         rpcResponse.Data.Begi
+```
+
+**File**: `yt/yt/server/lib/nbd/chunk/page_cache.h` (modified, +6/-0)
+```diff
+@@ -10,6 +10,8 @@
+ #include <yt/yt/core/actions/future.h>
+ #include <yt/yt/core/concurrency/periodic_executor.h>
+ 
++#include <yt/yt/core/misc/public.h>
++
+ #include <library/cpp/yt/memory/ref.h>
+ #include <library/cpp/yt/logging/logger.h>
+ 
+@@ -40,6 +42,7 @@ class TPageCache
+         TPageCacheConfigPtr config,
+         IChunkHandlerPtr chunkHandler,
+         IInvokerPtr invoker,
++        IMemoryUsageTrackerPtr memoryUsageTracker,
+         NLogging::TLogger logger);
+ 
+     ~TPageCache();
+@@ -102,6 +105,7 @@ class TPageCache
+     //! Serialized invoker for dirty-data writeback and FUA write tasks. Preserves
+     //! order so these writes do not overlap and dirty-page snapshots are consistent.
+     const IInvokerPtr SerializedInvoker_;
++    const IMemoryUsageTrackerPtr MemoryUsageTracker_;
+     const i64 PageSize_;
+     //! Maximum number of pages in the cache.
+     const i64 MaxPages_;
+@@ -140,6 +144,8 @@ class TPageCache
+     //! duplicate work on SerializedInvoker_. Explicit Flush() is intentionally separate.
+     std::optional<TFuture<void>> InflightWriteback_;
+ 
++    TSharedMutableRef AllocateBuffer(i64 size) const;
++
+     //! Start periodic background writeback of dirty pages.
+     void Start();
+ 
+```
+
+**File**: `yt/yt/server/lib/nbd/chunk/unittests/page_cache_ut.cpp` (modified, +59/-4)
+```diff
+@@ -5,6 +5,7 @@
+ #include <yt/yt/library/nbd/chunk/config.h>
+ 
+ #include <yt/yt/core/test_framework/framework.h>
++#include <yt/yt/core/test_framework/test_memory_tracker.h>
+ 
+ #include <yt/yt/core/concurrency/action_queue.h>
+ 
+@@ -124,7 +125,13 @@ class TMockChunkHandler
+         for (const auto& sub : subrequests) {
+             RecordWrite(sub.Offset, sub.Data, options.Flush);
+         }
+-        return MakeFuture<TWriteResponse>(TWriteResponse{});
++        return WriteBatchResult_;
++    }
++
++    void SetWriteBatchResult(TFuture<TWriteResponse> result)
++    {
++        auto guard = Guard(Lock_);
++        WriteBatchResult_ = std::move(result);
+     }
+ 
+     void SetFailing(bool failing)
+@@ -189,6 +196,7 @@ class TMockChunkHandler
+ private:
+     mutable YT_DECLARE_SPIN_LOCK(TSpinLock, Lock_);
+     TSharedMutableRef Storage_;
++    TFuture<TWriteResponse> WriteBatchResult_ = MakeFuture<TWriteResponse>(TWriteResponse{});
+     bool Failing_ = false;
+     int ReadCallCount_ = 0;
+     int WriteCallCount_ = 0;
+@@ -286,9 +294,9 @@ class TPageCacheTest
+         }
+     }
+ 
+-    void CreateCache()
++    void CreateCache(IMemoryUsageTrackerPtr memoryUsageTracker = nullptr)
+     {
+-        Cache_ = New<TPageCache>(Config_, Backend_, Queue_->GetInvoker(), Logger);
++        Cache_ = New<TPageCache>(Config_, Backend_, Queue_->GetInvoker(), std::move(memoryUsageTracker), Logger);
+         WaitForSync(Cache_->Initialize());
+     }
+ 
+@@ -319,6 +327,51 @@ class TPageCacheTest
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++TEST_F(TPageCacheTest, TracksPagesAcrossDevicesAndRetainedReadBuffers)
++{
++    auto tracker = New<TTestNodeMemoryTracker>(DeviceSize);
++    CreateCache(tracker);
++    auto otherCache = New<TPageCache>(Config_, New<TMockChunkHandler>(DeviceSize), Queue_->GetInvoker(), tracker, Logger);
++    WaitForSync(otherCache->Initialize());
++    WaitForSync(otherCache->Write(/*offset*/ 1, MakeData(/*length*/ 1, /*fill*/ 0xAB), /*options*/ {}));
++    EXPECT_EQ(tracker->GetUsed(), PageSize);
++
++    // Keep an unaligned read result alive while its page is evicted.
++    constexpr i64 ReadSize = 17;
++    auto result = Read(/*offset*/ 1, ReadSize);
++    EXPECT_EQ(tracker->GetUsed(), 2 * PageSize + ReadSize);
++    Read(PageSize, Capacity);
++    EXPECT_EQ(tracker->GetUsed(), PageSize + Capacity + ReadSize);
++
++    WaitForSync(Cache_->Finalize());
++    Cache_.Reset();
++    EXPECT_TRUE(WaitUntil([&] { return tracker->GetUsed() == PageSize + ReadSize; }));
++    WaitForSync(otherCache->Finalize());
++    otherCache.Reset();
++    EXPECT_TRUE(WaitUntil([&] { return tracker->GetUsed() == ReadSize; }));
++    result.Reset();
++    EXPECT_EQ(tracker->GetUsed(), 0);
++}
++
++TEST_F(TPageCacheTest, TracksBuffersDuringAsyncWriteback)
++{
++    auto tracker = New<TTestNodeMemoryTracker>(DeviceSize);
++    CreateCache(tracker);
++    Write(/*offset*/ 0, MakeData(2 * PageSize, /*fill*/ 0xAB));
++    EXPECT_EQ(tracker->GetUsed(), 2 * PageSize);
++
++    auto writeBatch = NewPromise<TWriteResponse>();
++    Backend_->SetWriteBatchResult(writeBatch.ToFuture());
++    auto flush = Cache_->Flush(/*options*/ {});
++    EXPECT_TRUE(WaitUntil([&] { return Backend_->GetWriteBatchCallCount() > 0; }));
++
++    // Two resident pages, two snapshots, and one merged two-page write.
++    EXPECT_EQ(tracker->GetUsed(), 6 * PageSize);
++    writeBatch.Set(TWriteResponse{});
++    WaitForSync(flush);
++    EXPECT_EQ(tracker->GetUsed(), 2 * PageSize);
++}
++
+ // Write then read returns the written bytes (read-your-writes consistency).
+ TEST_F(TPageCacheTest, WriteThenReadReturnsWrittenData)
+ {
+@@ -629,13 +682,15 @@ TEST_F(TPageCacheTest, FinalizeFlushesDirtyData)
+ // A backend write failure during writeback propagates through Flush.
+ TEST_F(TPageCacheTest, BackendWriteFailurePropagatesThroughFlush)
+ {
+-    CreateCache();
++    auto tracker = New<TTestNodeMemoryTracker>(DeviceSize);
++    CreateCache(tracker);
+ 
+     Write(0, MakeData(PageSize, 0x01));
+     Backend_->SetFailing(true);
+ 
+     auto result = WaitFor(Cache_->Flush({}));
+     EXPECT_FALSE(result.IsOK());
++    EXPECT_EQ(tracker->GetUsed(), PageSize);
+ 
+     // Restore the backend so TearDown's Finalize can succeed.
+     Backend_->SetFailing(false);
+```
+
+**File**: `yt/yt/server/node/exec_node/environment/porto/volume_cache.cpp` (modified, +1/-0)
+```diff
+@@ -785,6 +785,7 @@ TFuture<IBlockDevicePtr> TNbdVolumeFactory::CreateRWChunkNbdDevice(
+         Bootstrap_->GetNbdServer()->GetInvoker(),
+         std::move(chunkOptions.DataNodeChannel),
+         std::move(chunkOptions.SessionId),
++        Bootstrap_->GetNodeMemoryUsageTracker()->WithCategory(EMemoryCategory::NbdPageCache),
+         Bootstrap_->GetNbdServer()->GetLogger());
+ 
+     YT_TLOG_DEBUG("Created NBD device");
+```
+
+**File**: `yt/yt/ytlib/misc/public.h` (modified, +1/-0)
+```diff
+@@ -57,6 +57,7 @@ DEFINE_ENUM(EMemoryCategory,
+     ((ReadDynamicStore)           (40))
+     ((NbdLayerCache)              (41))
+     ((NbdFileCache)               (42))
++    ((NbdPageCache)               (43))
+ );
+ 
+ DEFINE_ENUM_UNKNOWN_VALUE(EMemoryCategory, Unrecognized);
 ```
 
 #### Recent Merged Pull Requests:
@@ -1967,7 +1645,7 @@ commit_hash:5af2fe87c74ec25e75dfccd2d2217cb83d1a8eb3
 - **PR #1922** (closed): [go] Preserve POST request bodies on replay (@adriansmares)
 - **PR #1919** (closed): yt/go/yson: do not allocate when writing binary varints and floats (@orloffv)
 - **PR #1917** (closed): Fix DQ lock cleanup after leader attribute publication failure. (@Tony-Romanov)
-- **PR #1910** (closed): Apply configured SQL translation flags in native YQL plugin. (@Tony-Romanov)
+- **PR #1913** (closed): Wait for the socket write before completing a TLS write (@Krock21)
 
 ---
 
@@ -1987,52 +1665,28 @@ commit_hash:5af2fe87c74ec25e75dfccd2d2217cb83d1a8eb3
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. YT-29193: Fix toggle-boggle behaviour in case of tablet unmount
+## X. YT-29193: Avoid overflow when sampling stores for building compression dictionar
 
 **RULE**:
-When implementing operations in `yt/yt/server/node/tablet_node/hunk_lock_manager.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/yt/server/node/tablet_node/compression_dictionary_builder.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4a608fde`: YT-29193: Fix toggle-boggle behaviour in case of tablet unmount. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dcf64dc2`: YT-29193: Avoid overflow when sampling stores for building compression dictionary. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/server/node/tablet_node/hunk_lock_manager.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/server/node/tablet_node/compression_dictionary_builder.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        auto tabletCellId = Context_->GetCellId();
-        auto tabletId = Tablet_->GetId();
-        auto tabletMountRevision = Tablet_->GetMountRevision();
-        auto epochInvoker = Tablet_->GetEpochAutomatonInvoker();
-
-            .Apply(BIND([=] (const NNative::ITransactionPtr& transaction) {
-                ToProto(hunkRequest.mutable_locker_tablet_id(), tabletId);
-                ToProto(localRequest.mutable_tablet_id(), tabletId);
-                localRequest.set_hunk_mount_revision(ToProto(hunkMountRevision));
-                localRequest.set_mount_revision(ToProto(tabletMountRevision));
-            .Subscribe(BIND([
-                weakThis = MakeWeak(this), hunkStoreId, lock
-            ] (const TErrorOr<NApi::TTransactionCommitResult>& resultOrError) {
-                if (auto this_ = weakThis.Lock(); this_ && !resultOrError.IsOK()) {
-                    this_->OnBoggleLockFailed(hunkStoreId, lock, resultOrError);
-                .Via(std::move(epochInvoker)));
+        i64 randomNumber = RandomNumber<ui64>(StoreWeights_.back());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-            .Apply(BIND([=, this] (const NNative::ITransactionPtr& transaction) {
-                auto tabletCellId = Context_->GetCellId();
-
-                ToProto(hunkRequest.mutable_locker_tablet_id(), Tablet_->GetId());
-                ToProto(localRequest.mutable_tablet_id(), Tablet_->GetId());
-                localRequest.set_mount_revision(ToProto(hunkMountRevision));
-            .Subscribe(BIND([=, this] (const TErrorOr<NApi::TTransactionCommitResult>& resultOrError) {
-                if (!resultOrError.IsOK()) {
-                    OnBoggleLockFailed(hunkStoreId, lock, resultOrError);
-                .Via(GetCurrentInvoker()));
+        int randomNumber = RandomNumber<ui32>(StoreWeights_.back());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4a608fde` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dcf64dc2` are properly handled with clean fallback behavior.

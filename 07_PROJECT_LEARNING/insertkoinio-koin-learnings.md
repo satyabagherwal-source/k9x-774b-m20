@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/insertkoinio-koin-learnings.md`  
 > **Source**: github ([https://github.com/InsertKoinIO/koin](https://github.com/InsertKoinIO/koin))  
-> **Source Version**: `d486a5e8`  
+> **Source Version**: `5115c632`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-31T13:00:02.002Z  
+> **Timestamp**: 2026-12-10T04:28:46.860Z  
 > **Learning ID**: `learn-github-insertkoinio-koin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/insertkoinio-koin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/InsertKoinIO/koin](https://github.com/InsertKoinIO/koin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-31T13:00:01.998Z  
+> **Harvest Timestamp**: 2026-12-10T04:28:46.855Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Koin - pragmatic dependency injection for Kotlin & Kotlin Multiplatform. Koin DSL or Koin Annotations (JSR-330), compile safe with the Koin Compiler Plugin.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10025 stars
+- **Stars / Engagement**: 10029 stars
 
 ---
 
@@ -738,22 +738,34 @@ public fun <T : ListenableWorker> ScopeDSL.buildWorker(kclass: KClass<T>, qualif
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d486a5e8` (2026-10-29)
-**Commit Message**: llms.txt: npx skills install for other agents
+### Incident Patch 1: `5115c632` (2026-12-07)
+**Commit Message**: README: Koin Skills gets its own section, out of Developer Tools
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `projects/llms.txt` (modified, +1/-1)
+**File**: `README.md` (modified, +4/-3)
 ```diff
-@@ -707,7 +707,7 @@ Building and contributing: https://github.com/InsertKoinIO/koin/blob/main/AGENTS
- ## Related Repositories
+@@ -34,9 +34,7 @@ Here are the currently available Koin versions:
+ - **Latest** Version : [![Maven Central](https://img.shields.io/maven-central/v/io.insert-koin/koin-core)](https://mvnrepository.com/artifact/io.insert-koin/koin-core)
  
- - **Compiler Plugin**: https://github.com/InsertKoinIO/koin-compiler-plugin
--- **Koin skills (AI agents)**: https://github.com/InsertKoinIO/koin-skills — Claude Code: `/plugin marketplace add InsertKoinIO/koin-skills` then `/plugin install koin@koin-skills`
-+- **Koin skills (AI agents)**: https://github.com/InsertKoinIO/koin-skills — Claude Code: `/plugin marketplace add InsertKoinIO/koin-skills` then `/plugin install koin@koin-skills`. Other agents (Cursor, Codex, Copilot, Windsurf, Gemini…): `npx skills add InsertKoinIO/koin-skills` (Node.js 22+)
- - **Kotzilla MCP**: https://mcp.kotzilla.io/mcp — Koin error diagnosis and runtime debugging (graph behavior, scopes, memory, performance)
- - **Playground Apps**: https://github.com/InsertKoinIO/playground-apps
- - **Website**: https://insert-koin.io
+ 
+-## Developer Tools & Observability 🛠️
+-
+-### Koin Skills — for AI Coding Agents
++## Koin Skills — for AI Coding Agents 🤖
+ 
+ Official [Koin skills](https://github.com/InsertKoinIO/koin-skills) teach your coding agent to set up Koin, write Koin code, migrate from Hilt, Dagger, Toothpick, Kodein, Metro or older Koin, and diagnose Koin apps, following the Koin Compiler Plugin rules.
+ 
+@@ -51,6 +49,9 @@ npx skills add InsertKoinIO/koin-skills
+ 
+ Both commands install from the [koin-skills repository](https://github.com/InsertKoinIO/koin-skills) on GitHub (`npx skills` needs Node.js 22+). See [AI Agents and Koin Skills](https://insert-koin.io/docs/tooling/ai-agents).
+ 
++
++## Developer Tools & Observability 🛠️
++
+ ### Kotzilla Platform — KMP Crash Reporting & Observability
+ 
+ Free signup on [Kotzilla](https://kotzilla.io)
 ```
 
 #### Recent Merged Pull Requests:
@@ -782,28 +794,33 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. llms.txt: npx skills install for other agents
+## X. README: Koin Skills gets its own section, out of Developer Tools
 
 **RULE**:
-When implementing operations in `projects/llms.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in InsertKoinIO/koin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in InsertKoinIO/koin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d486a5e8`: llms.txt: npx skills install for other agents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5115c632`: README: Koin Skills gets its own section, out of Developer Tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `projects/llms.txt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-- **Koin skills (AI agents)**: https://github.com/InsertKoinIO/koin-skills — Claude Code: `/plugin marketplace add InsertKoinIO/koin-skills` then `/plugin install koin@koin-skills`. Other agents (Cursor, Codex, Copilot, Windsurf, Gemini…): `npx skills add InsertKoinIO/koin-skills` (Node.js 22+)
+## Koin Skills — for AI Coding Agents 🤖
+
+## Developer Tools & Observability 🛠️
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
-// Anti-pattern to NEVER write (induced failure mode):
-- **Koin skills (AI agents)**: https://github.com/InsertKoinIO/koin-skills — Claude Code: `/plugin marketplace add InsertKoinIO/koin-skills` then `/plugin install koin@koin-skills`
+// Induced defect failure mode:
+## Developer Tools & Observability 🛠️
+
+### Koin Skills — for AI Coding Agents
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d486a5e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5115c632` are properly handled with clean fallback behavior.

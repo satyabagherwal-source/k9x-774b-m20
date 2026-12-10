@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T04:17:51.168Z",
-  "total_cycles_completed": 16740,
-  "total_learnings_persisted": 16740,
-  "total_rules_promoted": 14370,
+  "last_updated": "2026-12-10T04:28:59.638Z",
+  "total_cycles_completed": 16744,
+  "total_learnings_persisted": 16744,
+  "total_rules_promoted": 14372,
   "history": [
-    {
-      "timestamp": "2026-12-09T13:33:08.381Z",
-      "repository": "SulphurAI/Sulphur-3",
-      "learningId": "learn-huggingface-sulphurai-sulphur-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T13:33:17.549Z",
-      "repository": "react-navigation/react-navigation",
-      "learningId": "learn-github-react-navigation-react-navigation",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T13:33:20.955Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T13:46:59.409Z",
-      "repository": "Lakonik/pi-H3",
-      "learningId": "learn-huggingface-lakonik-pi-h3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T13:47:01.387Z",
       "repository": "ClementTsang/bottom",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-10T04:17:51.168Z",
       "repository": "krakend/krakend-ce",
       "learningId": "learn-github-krakend-krakend-ce",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T04:28:40.201Z",
+      "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T04:28:40.349Z",
+      "repository": "react/react-native-web",
+      "learningId": "learn-github-react-react-native-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T04:28:47.805Z",
+      "repository": "InsertKoinIO/koin",
+      "learningId": "learn-github-insertkoinio-koin",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T04:28:59.638Z",
+      "repository": "ytsaurus/ytsaurus",
+      "learningId": "learn-github-ytsaurus-ytsaurus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

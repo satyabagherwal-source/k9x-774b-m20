@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T03:22:47.649Z",
+  "updated_at": "2026-12-10T04:29:43.325Z",
   "stats": {
-    "total_discovered": 16586,
-    "approved_pending_harvest": 15763,
+    "total_discovered": 16593,
+    "approved_pending_harvest": 15770,
     "harvested_count": 0,
     "rejected_count": 823,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15729,
+      "COMMUNITY_AND_EXPERT": 15736,
       "OFFICIAL_DOCUMENTATION": 503,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -359161,6 +359161,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
         "fileName": "yugabyte-yugabyte-db-learnings.md"
+      }
+    },
+    "SRC-658A35E79775": {
+      "id": "SRC-658A35E79775",
+      "url": "https://github.com/react/react-native-web",
+      "title": "https://github.com/react/react-native-web",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T04:29:39.678Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-web-learnings.md",
+        "fileName": "react-react-native-web-learnings.md"
+      }
+    },
+    "SRC-88129609623D": {
+      "id": "SRC-88129609623D",
+      "url": "https://github.com/InsertKoinIO/koin",
+      "title": "https://github.com/InsertKoinIO/koin",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T04:29:42.393Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-2B25B5400901": {
+      "id": "SRC-2B25B5400901",
+      "url": "https://github.com/InsertKoinIO/koin-skills",
+      "title": "https://github.com/InsertKoinIO/koin-skills",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T04:29:42.625Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-949DAAA80319": {
+      "id": "SRC-949DAAA80319",
+      "url": "https://insert-koin.io/docs/tooling/ai-agents",
+      "title": "https://insert-koin.io/docs/tooling/ai-agents",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T04:29:42.859Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-A38E44E7E089": {
+      "id": "SRC-A38E44E7E089",
+      "url": "https://img.shields.io/maven-central/v/io.insert-koin/koin-core",
+      "title": "https://img.shields.io/maven-central/v/io.insert-koin/koin-core",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T04:29:43.013Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-9A8C9FAAA2ED": {
+      "id": "SRC-9A8C9FAAA2ED",
+      "url": "https://mvnrepository.com/artifact/io.insert-koin/koin-core",
+      "title": "https://mvnrepository.com/artifact/io.insert-koin/koin-core",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T04:29:43.169Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
+      }
+    },
+    "SRC-174A539D824C": {
+      "id": "SRC-174A539D824C",
+      "url": "https://kotzilla.io/",
+      "title": "https://kotzilla.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T04:29:43.325Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+        "fileName": "insertkoinio-koin-learnings.md"
       }
     }
   }

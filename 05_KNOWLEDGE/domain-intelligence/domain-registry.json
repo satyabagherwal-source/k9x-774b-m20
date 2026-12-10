@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T04:17:59.470Z",
-  "total_records": 3752,
+  "last_updated": "2026-12-10T04:29:44.194Z",
+  "total_records": 3757,
   "domains": {
     "A": {
       "total": 38,
@@ -1600,7 +1600,7 @@
       ]
     },
     "G": {
-      "total": 590,
+      "total": 592,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2191,11 +2191,13 @@
         "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-core-invariants",
         "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-gardener-gardener-core-invariants",
-        "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-gardener-gardener-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants",
+        "domain_intelligence-architecture-intelligence-insertkoinio-koin-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 952,
+      "total": 955,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3148,7 +3150,10 @@
         "domain_intelligence-technical-construction-intelligence-ai-sage-gigachat4-708b-a41b-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-ai-sage-gigachat4-708b-a41b-learnings-cor",
         "domain_intelligence-technical-construction-intelligence-openziti-zrok-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-openziti-zrok-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-openziti-zrok-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-react-react-native-web-core-invariants",
+        "DOM-H-7971793D",
+        "domain_intelligence-technical-construction-intelligence-react-react-native-web-learnings-core-invari"
       ]
     },
     "I": {
@@ -11205,8 +11210,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-research-knowledge-intelligenc.md",
       "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
-      "content_hash": "88199c21fda9f07683d89816fd216d137c8266037e0c2c2bb1820a80c6a0b168",
-      "created_at": "2026-12-05T12:40:54.135Z"
+      "content_hash": "103a487f9522053726f79a375767d3e70c3064d282d0f03504918c7261e9e88f",
+      "created_at": "2026-12-10T04:28:40.592Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants",
@@ -11241,8 +11246,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings-research-knowledge-i.md",
       "repository": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings",
-      "content_hash": "b42eec013cf901ac84ce3423deeaf366d962b55ea1c653820bc53cb06da9151f",
-      "created_at": "2026-12-05T12:41:14.207Z"
+      "content_hash": "550b103dd47e7a5b6727b496e9982c6849b333f696c2de367d3d5ffb715e1d60",
+      "created_at": "2026-12-10T04:29:41.927Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants",
@@ -25011,8 +25016,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "b5effd40ab1923d82aff082384ceed229ebf6397630e99e2e9bf14f213c666c5",
-      "created_at": "2026-12-09T03:58:47.905Z"
+      "content_hash": "7b92da6017f4f9e3e23ddb4f5940b1061d94203eb530c80708e872bf194d6d0d",
+      "created_at": "2026-12-10T04:29:00.307Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -65786,6 +65791,90 @@
       "repository": "amir1376/ab-download-manager",
       "content_hash": "df5fac38f9f57378290e667c7cf00c2bc022104778fbe89382c85ce7c465ea97",
       "created_at": "2026-12-10T04:17:49.969Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-react-react-native-web-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-react-react-native-web-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: react/react-native-web Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-web-technical-construction-intelligence-react-react-native-we.md",
+      "repository": "react/react-native-web",
+      "content_hash": "2bf08ff6181c9a41efbdde594c91ec1ec9c06c6aa190581d07aef7f51d496418",
+      "created_at": "2026-12-10T04:28:41.049Z"
+    },
+    "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: InsertKoinIO/koin Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-insertkoinio-koin-architecture-intelligence-insertkoinio-koin-core-invariants.md",
+      "repository": "InsertKoinIO/koin",
+      "content_hash": "d67eebb86543b7e93e09b548cffaa98a51fa06198680eea22803913289c811c4",
+      "created_at": "2026-12-10T04:28:48.523Z"
+    },
+    "DOM-H-7971793D": {
+      "record_id": "DOM-H-7971793D",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        },
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "[fix] Dimensions: pass a new object to \"change\" listeners",
+      "content": "When implementing operations in `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native-web. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "656eb1b529af2a90c9eb24e38926bd44cba4efc7511a0292c65e0ca0be74b43b",
+      "summary": "Prevents defects observed in production commit `74648ac1`: [fix] Dimensions: pass a new object to \"change\" listeners. Unvalidated execution  -> When implementing operations in `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts`, engineers MUST enforce rigorous ",
+      "provenance": {
+        "source_uri": "project://react-react-native-web/react-react-native-web-learnings.md",
+        "source_version": "47df2c69",
+        "observed_at": "2026-12-10T04:28:39.012Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native-web)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-react-native-web"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H",
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.62,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-10T04:29:39.523Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-react-react-native-web-learnings-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-react-react-native-web-learnings-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: react-react-native-web-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-web-learnings-technical-construction-intelligence-react-react.md",
+      "repository": "react-react-native-web-learnings",
+      "content_hash": "a35be0b0226d2cb16fd9b81a9998d131ed7c9fc29a7619583de17df0f8453388",
+      "created_at": "2026-12-10T04:29:40.752Z"
+    },
+    "domain_intelligence-architecture-intelligence-insertkoinio-koin-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-insertkoinio-koin-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: insertkoinio-koin-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-insertkoinio-koin-learnings-architecture-intelligence-insertkoinio-koin-learning.md",
+      "repository": "insertkoinio-koin-learnings",
+      "content_hash": "98f28b13e8262d414e2d08eff77701c57eb7d6f0dd0fe111846d292acb18a856",
+      "created_at": "2026-12-10T04:29:44.194Z"
     }
   }
 }

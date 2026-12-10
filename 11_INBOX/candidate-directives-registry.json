@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T04:17:59.064Z",
+  "last_updated": "2026-12-10T04:29:43.808Z",
   "directives": [
     {
       "id": "CD-001",
@@ -105901,14 +105901,14 @@
       "staged_date": "2026-12-04"
     },
     {
-      "id": "CD-CQDW",
+      "id": "CD-5RI6",
       "directive_title": "[fix] Dimensions: pass a new object to \"change\" listeners",
-      "source_repo": "necolas-react-native-web-learnings",
+      "source_repo": "react-react-native-web-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-CQDW-fix-dimensions-pass-a-new-object-to-change-listeners.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-5RI6-fix-dimensions-pass-a-new-object-to-change-listeners.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-04",
+      "date_staged": "2026-12-10",
       "domain_letter": "K"
     },
     {
@@ -130052,6 +130052,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FB1272-empirical-invariant-guard-in-makefile.md",
       "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-4N8V",
+      "directive_title": "Koin Skills gets its own section, out of Developer Tools",
+      "source_repo": "InsertKoinIO/koin",
+      "source_commit": "5115c632",
+      "staged_file": "11_INBOX/candidate-directives/CD-4N8V-koin-skills-gets-its-own-section-out-of-developer-tools.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-4WDD",
+      "directive_title": "Avoid overflow when sampling stores for building compression dictionar",
+      "source_repo": "ytsaurus/ytsaurus",
+      "source_commit": "2831437c",
+      "staged_file": "11_INBOX/candidate-directives/CD-4WDD-avoid-overflow-when-sampling-stores-for-building-compression-dictionar.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-B2652C",
+      "directive_title": "Forensic Learning Record (Deep Inspection): orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B2652C-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-5U68",
+      "directive_title": "README: Koin Skills gets its own section, out of Developer Tools",
+      "source_repo": "insertkoinio-koin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5U68-readme-koin-skills-gets-its-own-section-out-of-developer-tools.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "I"
     }
   ]
 }

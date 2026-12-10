@@ -23782,5 +23782,20 @@
     "downloads": 8,
     "qualityScore": 3598,
     "discoveredAt": "2026-12-09T20:12:16.955Z"
+  },
+  {
+    "name": "react-native-web",
+    "fullName": "react/react-native-web",
+    "url": "https://github.com/react/react-native-web",
+    "type": "github",
+    "domain": "fullstack-ui",
+    "description": "Cross-platform React UI packages",
+    "stars": 22165,
+    "forks": 1829,
+    "openIssues": 38,
+    "language": "TypeScript",
+    "qualityScore": 11957,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-10T04:25:20.914Z"
   }
 ]

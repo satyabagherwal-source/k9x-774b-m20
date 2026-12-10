@@ -5848,3 +5848,7 @@ https://huggingface.co/ideogram-ai/Ideogram-4.6-dev
 # --- Automatically Discovered by AI Scout Engine [2026-12-09T20:14:25.827Z] ---
 # [HUGGINGFACE-AI-MODELS] Nanbeige/Nanbeige4.3-3B (3598 score) - Verified Hugging Face Model: Nanbeige/Nanbeige4.3-3B (359 likes, 8 downloads)
 https://huggingface.co/Nanbeige/Nanbeige4.3-3B
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-10T04:28:30.800Z] ---
+# [FULLSTACK-UI] react/react-native-web (11957 score) - Cross-platform React UI packages
+https://github.com/react/react-native-web

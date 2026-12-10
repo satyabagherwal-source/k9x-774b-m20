@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-VVL6",
-    "timestamp": "2026-12-08T16:54:28.266Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "e806a3cd1d27a2f02ce00eaf033ea227f25d85cd8f2e2a82818ee7fdaca467d5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-B27X",
-    "timestamp": "2026-12-08T17:06:16.701Z",
-    "repository": "LiquidAI/d1-2B",
-    "learningId": "learn-huggingface-liquidai-d1-2b",
-    "contentHash": "730b42fc4a301eff7779381bd7af76a0a978d90fa949166fc9a18676fea4233b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-BA1S",
-    "timestamp": "2026-12-08T17:06:26.848Z",
-    "repository": "open-policy-agent/opa",
-    "learningId": "learn-github-open-policy-agent-opa",
-    "contentHash": "25e166e6f288b35880e7dac60fac7718ad8247c17b5fbe8180e45b082b9f5a02",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-BD52",
-    "timestamp": "2026-12-08T17:06:30.854Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "0a0ac8f3bfb5e3103de9813fe911dffb8ed6787e28d0636b8f4085de79233ede",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-QU3S",
     "timestamp": "2026-12-08T17:18:32.680Z",
     "repository": "SulphurAI/Sulphur-3",
@@ -7490,6 +7430,66 @@
     "repository": "krakend/krakend-ce",
     "learningId": "learn-github-krakend-krakend-ce",
     "contentHash": "d14312fc41d9378147f9643fc864cdaae233f521fb30c261fb6eb0a8daa2ce42",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-4H23",
+    "timestamp": "2026-12-10T04:28:40.155Z",
+    "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+    "contentHash": "305fb7f50b91f3f7733ab9e21758c3b565162e7d81c7992d34ede158fc933ea5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-4H75",
+    "timestamp": "2026-12-10T04:28:40.337Z",
+    "repository": "react/react-native-web",
+    "learningId": "learn-github-react-react-native-web",
+    "contentHash": "f0d9fe88a8b315bc590e16b67d6dcfaeda7b66d5f1b34272eb7bbb72e096b8e4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-4MVR",
+    "timestamp": "2026-12-10T04:28:47.703Z",
+    "repository": "InsertKoinIO/koin",
+    "learningId": "learn-github-insertkoinio-koin",
+    "contentHash": "dba60f120f97f915fdd4d74b50a7bd164a0567e6d42ca1b37c1d5960d76c5db6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-4W2Z",
+    "timestamp": "2026-12-10T04:28:59.627Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "f4eee05ea9c1cd31c686784ba2c052a99e93e9c34066fe4f75dc033e3c4ca60f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

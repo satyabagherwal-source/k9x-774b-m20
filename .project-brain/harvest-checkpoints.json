@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T04:17:51.172Z",
+  "last_updated": "2026-12-10T04:28:59.642Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -695,14 +695,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
-      "content_hash": "cd1187a789cd37f1032b699b27332b2e5753ed4c43a5c6dafa066afad7195a89",
-      "verified_at": "2026-12-05T12:40:53.784Z",
+      "content_hash": "305fb7f50b91f3f7733ab9e21758c3b565162e7d81c7992d34ede158fc933ea5",
+      "verified_at": "2026-12-10T04:28:40.205Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T12:40:53.784Z"
+      "last_updated": "2026-12-10T04:28:40.205Z"
     },
     "Alissonerdx/BFS-Best-Face-Swap": {
       "repository": "Alissonerdx/BFS-Best-Face-Swap",
@@ -8556,14 +8556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "7959c4272af3b615d705167679716752f4f24350b64f4e04e7bf2011b3cc154f",
-      "verified_at": "2026-12-09T03:58:47.157Z",
+      "content_hash": "f4eee05ea9c1cd31c686784ba2c052a99e93e9c34066fe4f75dc033e3c4ca60f",
+      "verified_at": "2026-12-10T04:28:59.641Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T03:58:47.157Z"
+      "last_updated": "2026-12-10T04:28:59.641Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",
@@ -9966,14 +9966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-insertkoinio-koin",
-      "content_hash": "b5d269e91ed27b41a41c3bb55d88471261a5b868e214cde79aaf11ec2f358626",
-      "verified_at": "2026-10-31T13:00:02.539Z",
+      "content_hash": "dba60f120f97f915fdd4d74b50a7bd164a0567e6d42ca1b37c1d5960d76c5db6",
+      "verified_at": "2026-12-10T04:28:47.808Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-31T13:00:02.539Z"
+      "last_updated": "2026-12-10T04:28:47.808Z"
     },
     "actions/actions-runner-controller": {
       "repository": "actions/actions-runner-controller",
@@ -22079,6 +22079,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-09T20:14:32.349Z"
+    },
+    "react/react-native-web": {
+      "repository": "react/react-native-web",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-react-react-native-web",
+      "content_hash": "f0d9fe88a8b315bc590e16b67d6dcfaeda7b66d5f1b34272eb7bbb72e096b8e4",
+      "verified_at": "2026-12-10T04:28:40.353Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-10T04:28:40.353Z"
     }
   },
   "repos": {

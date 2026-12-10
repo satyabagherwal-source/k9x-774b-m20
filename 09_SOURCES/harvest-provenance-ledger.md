@@ -17758,3 +17758,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-10T04:17:41.259Z |
 | `learn-github-amir1376-ab-download-manager` | `https://github.com/amir1376/ab-download-manager` | `8aa7705a` | Multi-dimensional audit evidence | 2026-12-10T04:17:49.159Z |
 | `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `d70c763f` | Multi-dimensional audit evidence | 2026-12-10T04:17:51.161Z |
+| `learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf` | `https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-10T04:28:40.194Z |
+| `learn-github-react-react-native-web` | `https://github.com/react/react-native-web` | `47df2c69` | Multi-dimensional audit evidence | 2026-12-10T04:28:40.342Z |
+| `learn-github-insertkoinio-koin` | `https://github.com/InsertKoinIO/koin` | `5115c632` | Multi-dimensional audit evidence | 2026-12-10T04:28:47.708Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `2831437c` | Multi-dimensional audit evidence | 2026-12-10T04:28:59.632Z |
+| `learn-dom-h-7971793d` | `project://react-react-native-web` | `47df2c69` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-web-learnings.md` | 2026-12-10T04:29:39.594Z |

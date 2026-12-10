@@ -17725,3 +17725,8 @@
 | `CYCLE-20261210-QCNA` | `2026-12-10T04:17:41.254Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`f5b81ed2...`) |
 | `CYCLE-20261210-QIQQ` | `2026-12-10T04:17:49.154Z` | `amir1376/ab-download-manager` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13271` | Yes (`d51b875f...`) |
 | `CYCLE-20261210-QKAC` | `2026-12-10T04:17:51.156Z` | `krakend/krakend-ce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9295` | Yes (`d14312fc...`) |
+| `CYCLE-20261210-4H23` | `2026-12-10T04:28:40.155Z` | `orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md` | Yes (`305fb7f5...`) |
+| `CYCLE-20261210-4H75` | `2026-12-10T04:28:40.337Z` | `react/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12234` | Yes (`f0d9fe88...`) |
+| `CYCLE-20261210-4MVR` | `2026-12-10T04:28:47.703Z` | `InsertKoinIO/koin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/insertkoinio-koin-learnings.md` | Yes (`dba60f12...`) |
+| `CYCLE-20261210-4W2Z` | `2026-12-10T04:28:59.627Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13272` | Yes (`f4eee05e...`) |
+| `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T04:29:39.594Z` | `react-react-native-web` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7971793D` [Domain H] | Yes (`656eb1b5...`) |

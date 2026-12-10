@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T04:17:59.801Z",
-  "total_verified_learnings": 9274,
+  "last_updated": "2026-12-10T04:29:44.522Z",
+  "total_verified_learnings": 9276,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33380,
+  "total_items": 33394,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114891,9 +114891,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "b42eec013cf901ac84ce3423deeaf366d962b55ea1c653820bc53cb06da9151f",
+      "content_hash": "550b103dd47e7a5b6727b496e9982c6849b333f696c2de367d3d5ffb715e1d60",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T12:41:14.207Z"
+      "persisted_at": "2026-12-10T04:29:41.927Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants",
@@ -245049,8 +245049,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "2dae1b01",
-      "content_hash": "7959c4272af3b615d705167679716752f4f24350b64f4e04e7bf2011b3cc154f",
+      "source_version": "2831437c",
+      "content_hash": "f4eee05ea9c1cd31c686784ba2c052a99e93e9c34066fe4f75dc033e3c4ca60f",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -245168,6 +245168,11 @@
           "number": 13044,
           "title": "Fix toggle-boggle behaviour in case of tablet unmount",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13272,
+          "title": "Avoid overflow when sampling stores for building compression dictionar",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245175,7 +245180,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T03:58:46.708Z",
+      "verified_at": "2026-12-10T04:28:59.177Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245229,10 +245234,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "2dae1b01",
-      "content_hash": "c340edce974a812ff7a6983605882c38e04d4e716b1255d291d423c15ab284cd",
+      "source_version": "2831437c",
+      "content_hash": "5a4a29f6a1bbffc403247554bb2209b3035d2f24be4c91a10ece8834d97d6433",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:58:48.264Z"
+      "persisted_at": "2026-12-10T04:29:00.650Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -267144,10 +267149,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "2dae1b01",
-      "content_hash": "b5effd40ab1923d82aff082384ceed229ebf6397630e99e2e9bf14f213c666c5",
+      "source_version": "2831437c",
+      "content_hash": "7b92da6017f4f9e3e23ddb4f5940b1061d94203eb530c80708e872bf194d6d0d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T03:58:47.905Z"
+      "persisted_at": "2026-12-10T04:29:00.307Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -425770,26 +425775,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12234,
       "title": "[fix] Dimensions: pass a new object to \"change\" listeners",
-      "source_url": "https://github.com/necolas/react-native-web",
-      "source_version": "d91d7c08",
+      "source_url": "https://github.com/react/react-native-web",
+      "source_version": "47df2c69",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-04T15:08:49.869Z"
+      "verified_at": "2026-12-10T04:28:39.892Z"
     },
     "candidate_directive-fix-dimensions-pass-a-new-object-to-change-listeners": {
       "item_id": "candidate_directive-fix-dimensions-pass-a-new-object-to-change-listeners",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CQDW-fix-dimensions-pass-a-new-object-to-change-listeners.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5RI6-fix-dimensions-pass-a-new-object-to-change-listeners.md",
       "title": "[fix] Dimensions: pass a new object to \"change\" listeners",
-      "repository": "necolas-react-native-web-learnings",
+      "repository": "react-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "1fca8b4940cc453695cb4dbf7f18b17230bf3231da2ee191a4bc800e54b1eb70",
+      "content_hash": "07d636300172bdfacba808f72b4ce1190f78ef658ae9e0bf2a1469a161c22367",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T15:08:55.316Z"
+      "persisted_at": "2026-12-10T04:29:40.351Z"
     },
     "rule-12235": {
       "learning_id": "rule-12235",
@@ -465171,6 +465176,212 @@
       "content_hash": "df5fac38f9f57378290e667c7cf00c2bc022104778fbe89382c85ce7c465ea97",
       "domain_letter": "F",
       "persisted_at": "2026-12-10T04:17:49.969Z"
+    },
+    "learn-github-react-react-native-web": {
+      "learning_id": "learn-github-react-react-native-web",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "react/react-native-web",
+      "repository": "react/react-native-web",
+      "slug": "react-react-native-web",
+      "platform": "github",
+      "source_url": "https://github.com/react/react-native-web",
+      "source_version": "47df2c69",
+      "content_hash": "f0d9fe88a8b315bc590e16b67d6dcfaeda7b66d5f1b34272eb7bbb72e096b8e4",
+      "dossier_path": "07_PROJECT_LEARNING/react-react-native-web-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/react-react-native-web-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12234,
+          "title": "[fix] Dimensions: pass a new object to \"change\" listeners",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-10T04:28:39.892Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-technical-construction-intelligence-react-react-native-web-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-react-react-native-web-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-web-technical-construction-intelligence-react-react-native-we.md",
+      "title": "Technical Construction Intelligence: react/react-native-web Core Invariants",
+      "repository": "react/react-native-web",
+      "source_version": "47df2c69",
+      "content_hash": "2bf08ff6181c9a41efbdde594c91ec1ec9c06c6aa190581d07aef7f51d496418",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T04:28:41.049Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/react-react-native-web-verification-protocol-empirical-defect-shield-for-react-r.md",
+      "title": "Verification Protocol: Empirical Defect Shield for react/react-native-web",
+      "repository": "react/react-native-web",
+      "source_version": "47df2c69",
+      "content_hash": "8144eb282a2af3e4008b24cfdbbedc57b82daafda1f60e8b244009834c197eed",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T04:28:41.358Z"
+    },
+    "learn-github-insertkoinio-koin": {
+      "learning_id": "learn-github-insertkoinio-koin",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "InsertKoinIO/koin",
+      "repository": "InsertKoinIO/koin",
+      "slug": "insertkoinio-koin",
+      "platform": "github",
+      "source_url": "https://github.com/InsertKoinIO/koin",
+      "source_version": "5115c632",
+      "content_hash": "dba60f120f97f915fdd4d74b50a7bd164a0567e6d42ca1b37c1d5960d76c5db6",
+      "dossier_path": "07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/insertkoinio-koin-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-10T04:28:47.356Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "candidate_directive-koin-skills-gets-its-own-section-out-of-developer-tools": {
+      "item_id": "candidate_directive-koin-skills-gets-its-own-section-out-of-developer-tools",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4N8V-koin-skills-gets-its-own-section-out-of-developer-tools.md",
+      "title": "Koin Skills gets its own section, out of Developer Tools",
+      "repository": "InsertKoinIO/koin",
+      "source_version": "5115c632",
+      "content_hash": "d83e58e846043d2dcab990735b22120c3d9c1a6e506ff13d76aa969851278b1f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T04:28:48.176Z"
+    },
+    "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-insertkoinio-koin-architecture-intelligence-insertkoinio-koin-core-invariants.md",
+      "title": "Architecture Intelligence: InsertKoinIO/koin Core Invariants",
+      "repository": "InsertKoinIO/koin",
+      "source_version": "5115c632",
+      "content_hash": "d67eebb86543b7e93e09b548cffaa98a51fa06198680eea22803913289c811c4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T04:28:48.523Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-insertkoinio-koin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-insertkoinio-koin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/insertkoinio-koin-verification-protocol-empirical-defect-shield-for-insertkoinio.md",
+      "title": "Verification Protocol: Empirical Defect Shield for InsertKoinIO/koin",
+      "repository": "InsertKoinIO/koin",
+      "source_version": "5115c632",
+      "content_hash": "85951e75de4f1c28efdf6eb0cb9a4cf4fb2f4b2153b590abe83d7fd210b68fe7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T04:28:48.831Z"
+    },
+    "rule-13272": {
+      "learning_id": "rule-13272",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13272,
+      "title": "Avoid overflow when sampling stores for building compression dictionar",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "2831437c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T04:28:59.177Z"
+    },
+    "candidate_directive-avoid-overflow-when-sampling-stores-for-building-compression-dictionar": {
+      "item_id": "candidate_directive-avoid-overflow-when-sampling-stores-for-building-compression-dictionar",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4WDD-avoid-overflow-when-sampling-stores-for-building-compression-dictionar.md",
+      "title": "Avoid overflow when sampling stores for building compression dictionar",
+      "repository": "ytsaurus/ytsaurus",
+      "source_version": "2831437c",
+      "content_hash": "7203f342e981734e9b704fe8381bfccda421c865aca6718bb7b5e657dcce8cd4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T04:29:00.002Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-react-react-native-web-learnings-core-invari": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-react-react-native-web-learnings-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-web-learnings-technical-construction-intelligence-react-react.md",
+      "title": "Technical Construction Intelligence: react-react-native-web-learnings Core Invariants",
+      "repository": "react-react-native-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a35be0b0226d2cb16fd9b81a9998d131ed7c9fc29a7619583de17df0f8453388",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T04:29:40.752Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web-learnin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web-learnin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/react-react-native-web-learnings-verification-protocol-empirical-defect-shield-f.md",
+      "title": "Verification Protocol: Empirical Defect Shield for react-react-native-web-learnings",
+      "repository": "react-react-native-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e302eb313a07a339cc480569ec9a2b2a309982a772a9a78337d549adf4e11890",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T04:29:41.080Z"
+    },
+    "candidate_directive-readme-koin-skills-gets-its-own-section-out-of-developer-tools": {
+      "item_id": "candidate_directive-readme-koin-skills-gets-its-own-section-out-of-developer-tools",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5U68-readme-koin-skills-gets-its-own-section-out-of-developer-tools.md",
+      "title": "README: Koin Skills gets its own section, out of Developer Tools",
+      "repository": "insertkoinio-koin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "77c0c9fe545c0e33ec778c2a91cac6fcea1f73f2e5c15d141d6eca9cf1952a6d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-10T04:29:43.808Z"
+    },
+    "domain_intelligence-architecture-intelligence-insertkoinio-koin-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-insertkoinio-koin-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-insertkoinio-koin-learnings-architecture-intelligence-insertkoinio-koin-learning.md",
+      "title": "Architecture Intelligence: insertkoinio-koin-learnings Core Invariants",
+      "repository": "insertkoinio-koin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "98f28b13e8262d414e2d08eff77701c57eb7d6f0dd0fe111846d292acb18a856",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T04:29:44.194Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-insertkoinio-koin-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-insertkoinio-koin-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/insertkoinio-koin-learnings-verification-protocol-empirical-defect-shield-for-in.md",
+      "title": "Verification Protocol: Empirical Defect Shield for insertkoinio-koin-learnings",
+      "repository": "insertkoinio-koin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b25b490e1a34375a9e9acc78504f88836c6642310be0d190ff05a7fa3d871aa3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T04:29:44.522Z"
     }
   },
   "ai-builder-brain": {

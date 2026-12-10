@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-10T03:10:34.992Z",
+  "updated_at": "2026-12-10T04:29:39.590Z",
   "statistics": {
-    "total_nodes": 863,
-    "total_edges": 319,
+    "total_nodes": 864,
+    "total_edges": 320,
     "domain_distribution": {
       "D": 468,
       "M": 1,
-      "H": 193,
+      "H": 194,
       "J": 27,
       "K": 72,
       "L": 18,
@@ -23,7 +23,7 @@
     },
     "relation_distribution": {
       "CONSTRAINED_BY_ARCHITECTURE": 310,
-      "VERIFIED_BY_TEST": 5,
+      "VERIFIED_BY_TEST": 6,
       "STYLED_BY_DESIGN": 4
     }
   },
@@ -19251,6 +19251,29 @@
       ],
       "created_at": "2026-12-10T03:10:34.992Z",
       "updated_at": "2026-12-10T03:10:34.992Z"
+    },
+    "DOM-H-7971793D": {
+      "id": "DOM-H-7971793D",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "[fix] Dimensions: pass a new object to \"change\" listeners",
+      "summary": "Prevents defects observed in production commit `74648ac1`: [fix] Dimensions: pass a new object to \"change\" listeners. Unvalidated execution  -> When implementing operations in `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts`, engineers MUST enforce rigorous ",
+      "confidence": 0.62,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-react-native-web/react-react-native-web-learnings.md",
+        "source_version": "47df2c69",
+        "observed_at": "2026-12-10T04:28:39.012Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native-web)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "K"
+      ],
+      "created_at": "2026-12-10T04:29:39.589Z",
+      "updated_at": "2026-12-10T04:29:39.589Z"
     }
   },
   "edges": [
@@ -22443,6 +22466,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-6CE4CE3C [D] with Domain M",
       "created_at": "2026-12-09T20:15:22.406Z"
+    },
+    {
+      "id": "EDGE-8BEF0879855F",
+      "sourceId": "DOM-H-7971793D",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "VERIFIED_BY_TEST",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-7971793D [H] with Domain K",
+      "created_at": "2026-12-10T04:29:39.590Z"
     }
   ]
 }
