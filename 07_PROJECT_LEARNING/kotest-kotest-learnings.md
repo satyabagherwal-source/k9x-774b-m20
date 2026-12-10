@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source**: github ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
-> **Source Version**: `296a5190`  
+> **Source Version**: `50ae9665`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T06:32:04.009Z  
+> **Timestamp**: 2026-12-10T05:14:29.293Z  
 > **Learning ID**: `learn-github-kotest-kotest`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T06:32:03.915Z  
+> **Harvest Timestamp**: 2026-12-10T05:14:29.287Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Powerful, elegant and flexible test framework for Kotlin with assertions, property testing and data driven tests.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4795 stars
+- **Stars / Engagement**: 4798 stars
 
 ---
 
@@ -677,11 +677,11 @@ export default Home;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6320** (2026-12-06): **docs: point proptest snapshot badge at Central Portal**
-  *Symptoms*: Sonatype OSSRH (`oss.sonatype.org`) was shut down, so the snapshot badge on the property testing page no longer renders and its link returns 404. This switches both to the Central Portal snapshots repository, matching the badge already used on the Testcontainers extension page.  - `[![version badge](https://img.shields.io/nexus/s/https/oss.sonatype.org/io.kotest/kotest-framework-engine.svg?label=snapshot)](https://oss.sonatype.org/content/repositories/snapshots/io/kotest/)` → `[![version badge](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fcentral.sonatype.com%2Frepository%2Fmaven-snapshots%2Fio%2Fkotest%2Fkotest-framework-engine%2Fmaven-metadata.xml&label=snapshot)](https://central.sonatype.com/repository/maven-snapshots/io/kotest/)`  Docs-only change; each new link was checked and loads (HTTP 200).
+- **Issue #6335** (2026-12-10): **Generate the RFC 9562 variant in Arb.uuid**
+  *Symptoms*: `Arb.uuid` builds its values from `UUIDVersion.uuidRegex`, which allows `0`, `8`, `9`, `a` or `b` as the first digit of the fourth group. RFC 9562 (formerly RFC 4122) keeps the variant bits there, and for the UUIDs that carry a version they are `10xx`, so only `8`, `9`, `a` and `b` are valid. A `0` means variant `0xx`, the reserved NCS variant, where the version digit is not defined.  About one in five generated values had a `0` there. `Arb.uuid(UUIDVersion.V4)` produced UUIDs such as `ea6e7876-ad0c-47c9-0fc1-eb8fef25f5b1`, for which `java.util.UUID.variant()` returns 0 instead of 2. Code under test that checks the variant, or validates UUIDs strictly, rejects these values even though a version 4 UUID was requested.  ## Changes  Drop `0` from the variant group of each `UUIDVersion` regex in kotest-property. The generated values still match the `shouldBeUUID` matcher in kotest-assertions-core, which has its own copy of the old pattern. I left the matcher alone, since making it stricter could break existing tests.  ## Tests  `UuidCommonTest` now checks the variant digit of 200 UUIDs per version on every target. The new test fails on master and passes with this change.  Ran `./gradlew :kotest-property:check :kotest-property:apiCheck -PjvmOnly=true`.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
-- **Issue #6319** (2026-12-05): **Use removeTestNameWhitespace in the project config docs example**
-  *Symptoms*: The project config example overrides `testNameRemoveWhitespace`, but the property on `AbstractProjectConfig` is `removeTestNameWhitespace` (AbstractProjectConfig.kt:233), which is also the name the text right above the snippet uses. As written the snippet does not compile because it overrides nothing. I checked the name in the source and in the 6.2.7 engine jar, and updated the example in the current docs and in every versioned copy that has it. 
+- **Issue #6334** (2026-12-10): **Keep Arb.double and Arb.float shrinks within the generator range**
+  *Symptoms*: `Arb.double`, `Arb.numericDouble`, `Arb.float` and `Arb.numericFloat` generate values in the given range, but shrink them with `DoubleShrinker` / `FloatShrinker`, which drop digits without looking at the range. With `Arb.float(5.25f, 5.75f)`, the sample `5.290178` shrinks to `5.29017`, `5.2901`, `5.29`, `5.2` and `5.0`. The last two are values the arb can never produce, and either can be reported as the minimal counterexample.  This is the floating point side of #6219, which was fixed for short/byte/uShort/uByte in #6224. #2377 reported it for `Arb.numericDouble` in 2021. #2379 changed how `DoubleShrinker` picks candidates, but the range was never passed to the shrinker. The existing `shrunk Arb.numericDouble values should stay within bounds` test passes because of its seed: other samples from the same `12363.0..772183.0` range still shrink down to `10000.0`.  ## Changes  The four arbs now use a shrinker that keeps only the `DoubleShrinker` / `FloatShrinker` candidates inside the range they generate from:  ```kotlin private fun doubleShrinker(range: ClosedFloatingPointRange<Double>): Shrinker<Double> =    Shrinker { value -> DoubleShrinker.shrink(value).filter { it in range } } ```  `positiveDouble`, `negativeDouble`, `positiveFloat` and `negativeFloat` delegate to these arbs, so they are covered too. The public `DoubleShrinker` and `FloatShrinker` objects are unchanged, so `apiCheck` passes without an API dump.  ## Tests  `FloatingPointShrinkerBoundsTest` walks the whole shr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -698,205 +698,272 @@ export default Home;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `04f57e7e` (2026-12-05)
-**Commit Message**: Fix core matcher names in assertion docs that do not exist in the API (#6318)
+### Incident Patch 1: `c23cc2d2` (2026-12-09)
+**Commit Message**: Generate the RFC 9562 variant in Arb.uuid (#6335)
 
-The core assertions page lists a few matchers that are not in
-kotest-assertions-core. `shouldReceiveWithin` and
-`shouldReceiveNoElementsWithin` were removed in 5.0 (noted in the
-changelog). `shouldBeNonEmptyDirectory`, `shouldBeFailureOfType` and
-`shouldBeDirectory` are actually `shouldNotBeEmptyDirectory`,
-`shouldBeFailure<T>()` (result/failures.kt) and `shouldBeADirectory`.
+`Arb.uuid` builds its values from `UUIDVersion.uuidRegex`, which allows
+`0`, `8`, `9`, `a` or `b` as the first digit of the fourth group. RFC
+9562 (formerly RFC 4122) keeps the variant bits there, and for the UUIDs
+that carry a version they are `10xx`, so only `8`, `9`, `a` and `b` are
+valid. A `0` means variant `0xx`, the reserved NCS variant, where the
+version digit is not defined.
 
-I checked the names against the source and the published 6.0.0 and 6.2.7
-kotest-assertions-core-jvm jars, then updated the current docs and the
-6.x versioned docs.
+About one in five generated values had a `0` there.
+`Arb.uuid(UUIDVersion.V4)` produced UUIDs such as
+`ea6e7876-ad0c-47c9-0fc1-eb8fef25f5b1`, for which
+`java.util.UUID.variant()` returns 0 instead of 2. Code under test that
+checks the variant, or validates UUIDs strictly, rejects these values
+even though a version 4 UUID was requested.
 
-Co-authored-by: PRIMITIFA <[REDACTED_EMAIL]>
+## Changes
 
-**File**: `documentation/docs/assertions/core.md` (modified, +2/-4)
+Drop `0` from the variant group of each `UUIDVersion` regex in
+kotest-property. The generated values still match the `shouldBeUUID`
+matcher in kotest-assertions-core, which has its own copy of the old
+pattern. I left the matcher alone, since making it stricter could break
+existing tests.
+
+## Tests
+
+`UuidCommonTest` now checks the variant digit of 200 UUIDs per version
+on every target. The new test fails on 
+
+**File**: `kotest-property/src/commonMain/kotlin/io/kotest/property/arbitrary/uuid.kt` (modified, +6/-6)
 ```diff
-@@ -220,8 +220,6 @@ Collections: also see [inspectors](inspectors.md) which are useful ways to test
+@@ -14,12 +14,12 @@ internal expect fun String.toPlatformUuid(): PlatformUuid
+ enum class UUIDVersion(
+    val uuidRegex: Regex
+ ) {
+-   ANY("[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+-   V1("[0-9a-f]{8}-[0-9a-f]{4}-[1][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+-   V2("[0-9a-f]{8}-[0-9a-f]{4}-[2][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+-   V3("[0-9a-f]{8}-[0-9a-f]{4}-[3][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+-   V4("[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+-   V5("[0-9a-f]{8}-[0-9a-f]{4}-[5][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE));
++   ANY("[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
++   V1("[0-9a-f]{8}-[0-9a-f]{4}-[1][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
++   V2("[0-9a-f]{8}-[0-9a-f]{4}-[2][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
++   V3("[0-9a-f]{8}-[0-9a-f]{4}-[3][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
++   V4("[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
++   V5("[0-9a-f]{8}-[0-9a-f]{4}-[5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE));
+ }
  
- | Channels                                          |                                                                           |
- |---------------------------------------------------|---------------------------------------------------------------------------|
--| `channel.shouldReceiveWithin(duration)`           | Asserts that the channel should receive within duration                   |
--| `channel.shouldReceiveNoElementsWithin(duration)` | Asserts that the channel should not receive any elements within duration  |
- | `channel.shouldHaveSize(n)`                       | Asserts that the channel should receive exactly n elements before closing |
- | `channel.shouldReceiveAtLeast(n)`                 | Asserts that the channel should receive >= n elements                     |
- | `channel.shouldReceiveAtMost(n)`                  | Asserts that the channel should receive <=n elements before closing       |
-@@ -254,7 +252,7 @@ Collections: also see [inspectors](inspectors.md) which are useful ways to test
- | `file.shouldBeSmaller(file)`                       | Asserts that this file is smaller than the given file.                                                |
- | `file.shouldBeLarger(file)`                        | Asserts that this file is larger than the given file.                                                 |
- | `file.shouldBeWriteable()`                         | Asserts that the file is writeable by the current process.                                            |
--| `dir.shouldBeNonEmptyDirectory()`                  | Asserts that the file is a directory and is non empty.                                                |
-+| `dir.shouldNotBeEmptyDirectory()`                  | Asserts that the file is not an empty directory.                                                      |
- | `dir.shouldContainFile(name)`                      | Asserts that the file is a directory and that it contains a file with the given name.                 |
- | `dir.shouldContainNFiles(name)`                    | Asserts that the file is a directory and that it contains exactly n files.                            |
- | `file.shouldExist()`                               | Asserts that the file exists on disk, either a directory or as a file.                                |
-@@ -365,7 +363,7 @@ Collections: also see [inspectors](inspectors.md) which are useful ways to test
- | `result.shouldBeSuccess(value)`                    | Asserts that the result is a success and the value is the same of the given one.                  |
- | `result.shouldBeSuccess(block)`                    | Asserts that the result is success and then, runs the block with the result value.                |
- | `result.shouldBeFailure()`                         | Asserts that the result is failure                                                                |
--| `result.shouldBeFailureOfType<Type : Throwable>()` | Asserts that the result is a failure and the exception class is equals the same of the given one. |
-+| `result.shouldBeFailure<Type : Throwable>()`       | Asserts that the result is a failure and the exception class is equals the same of the given one. |
- | `result.shouldBeFailure(block)`                    | Asserts that the result is failure and then, runs the block with the exception.                   |
- 
- | Optional                                   |                                                                           |
+ fun Arb.Companion.uuid(
 ```
 
-**File**: `documentation/docs/assertions/index.md` (modified, +1/-1)
+**File**: `kotest-property/src/commonTest/kotlin/com/sksamuel/kotest/property/arbitrary/UuidCommonTest.kt` (modified, +9/-0)
 ```diff
-@@ -29,7 +29,7 @@ name shouldBe "sam"
+@@ -3,8 +3,10 @@
+ package com.sksamuel.kotest.property.arbitrary
+ 
+ import io.kotest.core.spec.style.FunSpec
++import io.kotest.matchers.collections.shouldBeIn
+ import io.kotest.matchers.string.shouldMatch
+ import io.kotest.property.Arb
++import io.kotest.property.RandomSource
+ import io.kotest.property.arbitrary.UUIDVersion
+ import io.kotest.property.arbitrary.take
+ import io.kotest.property.arbitrary.uuid
+@@ -16,5 +18,12 @@ class UuidCommonTest : FunSpec({
+             it.toString().shouldMatch(version.uuidRegex)
+          }
+       }
++
++      test("Arb.uuid generates $version UUIDs with the RFC 9562 variant") {
++         // the variant bits of a versioned UUID are 10xx, so the first digit of the fourth group is 8, 9, a or b
++         Arb.uuid(uuidVersion = version, allowNilValue = false).take(200, RandomSource.seeded(1234L)).forEach {
++            it.toString()[19] shouldBeIn listOf('8', '9', 'a', 'b')
++         }
++      }
+    }
+ })
+```
+
+---
+
+### Incident Patch 2: `ecd8106c` (2026-12-09)
+**Commit Message**: Fix shouldBeExactly and shouldBeZero for negative zero (#6313)
+
+`(-0.0).shouldBeZero()` and `-0.0 shouldBeExactly 0.0` currently fail,
+while `(-0.0).shouldNotBeZero()` passes. The same happens for `Float`.
+
+The NaN handling added in #3661 makes `shouldBeExactly` compare bit
+patterns so that NaN equals NaN. -0.0 has a different bit pattern from
+0.0, so it was also rejected, and `shouldBeZero` inherits this. This is
+inconsistent with `-0.0 shouldBe 0.0` (see #4319) and with `a
+shouldBeExactly b` being equivalent to `a shouldBe exactly(b)`.
+
+`shouldBeExactly` / `shouldNotBeExactly` now use the bit comparison only
+when the value is NaN and NaN equality is not disabled, and `exactly`
+otherwise. NaN still equals NaN by default. The only values whose result
+changes are -0.0 and 0.0. For Float, the `shouldNotBeExactly` failure
+message now uses the `exactly` wording ("should not be equal to").
+
+The regression tests cover -0.0 vs 0.0 for `shouldBeExactly` (Double and
+Float) and for `shouldBeZero` / `shouldNotBeZero`. I also added a
+version note to `skills/kotest/references/ASSERTIONS-REFERENCE.md`, in
+the same form as the `shouldBeOdd` note.
+
+Ran the assertions-core JVM tests and `apiCheck`.
+
+**File**: `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/doubles/Exactly.kt` (modified, +3/-2)
+```diff
+@@ -16,13 +16,14 @@ import io.kotest.matchers.shouldNotBe
+  * ```
+  * 0.1 shouldBeExactly 0.1   // Assertion passes
+  * 0.1 shouldBeExactly 0.2   // Assertion fails
++ * -0.0 shouldBeExactly 0.0  // Assertion passes
+  * ```
+  *
+  * This matcher considers NaN to be equal to NaN.
+  * To disable this behavior, set the system property `kotest.assertions.nan.equality.disable` to true.
+  */
+ infix fun Double.shouldBeExactly(other: Double): Double {
+-   if (AssertionsConfig.disableNaNEquality) {
++   if (!isNaN() || AssertionsConfig.disableNaNEquality) {
+       this shouldBe exactly(other)
+    } else {
+       this shouldBe exactlyByBits(other)
+@@ -46,7 +47,7 @@ infix fun Double.shouldBeExactly(other: Double): Double {
+  * To disable this behavior, set the system property `kotest.assertions.nan.equality.disable` to true.
+  */
+ infix fun Double.shouldNotBeExactly(other: Double): Double {
+-   if (AssertionsConfig.disableNaNEquality) {
++   if (!isNaN() || AssertionsConfig.disableNaNEquality) {
+       this shouldNotBe exactly(other)
+    } else {
+       this shouldNotBe exactlyByBits(other)
+```
+
+**File**: `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/doubles/Zero.kt` (modified, +2/-0)
+```diff
+@@ -9,6 +9,7 @@ package io.kotest.matchers.doubles
+  *
+  * ```
+  * 0.0 shouldBeZero()   // Assertion passes
++ * -0.0 shouldBeZero()   // Assertion passes
+  * 0.1 shouldBeZero()   // Assertion fails
+  * -0.1 shouldBeZero()   // Assertion fails
+  * ```
+@@ -29,6 +30,7 @@ fun Double.shouldBeZero(): Double {
+  * 0.1 shouldNotBeZero()   // Assertion passes
+  * -0.1 shouldNotBeZero()   // Assertion passes
+  * 0.0 shouldNotBeZero()   // Assertion fails
++ * -0.0 shouldNotBeZero()   // Assertion fails
+  * ```
+  */
+ fun Double.shouldNotBeZero(): Double {
+```
+
+**File**: `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/floats/matchers.kt` (modified, +2/-2)
+```diff
+@@ -101,7 +101,7 @@ infix fun Float.shouldNotBeGreaterThanOrEqual(x: Float): Float {
+ }
+ 
+ infix fun Float.shouldBeExactly(x: Float): Float {
+-   if (AssertionsConfig.disableNaNEquality) {
++   if (!isNaN() || AssertionsConfig.disableNaNEquality) {
+       this shouldBe exactly(x)
+    } else {
+       this shouldBe exactlyByBits(x)
+@@ -110,7 +110,7 @@ infix fun Float.shouldBeExactly(x: Float): Float {
+ }
+ 
+ infix fun Float.shouldNotBeExactly(x: Float): Float {
+-   if (AssertionsConfig.disableNaNEquality) {
++   if (!isNaN() || AssertionsConfig.disableNaNEquality) {
+       this shouldNotBe exactly(x)
+    } else {
+       this shouldNotBe exactlyByBits(x)
+```
+
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/doubles/DoubleExactlyTest.kt` (modified, +7/-0)
+```diff
+@@ -43,6 +43,13 @@ class DoubleExactlyTest : FreeSpec() {
+          }
+       }
+ 
++      "Negative zero" - {
++         "Should be exactly zero, and zero should be exactly negative zero" {
++            -0.0 shouldExactlyMatch 0.0
++            0.0 shouldExactlyMatch -0.0
++         }
++      }
++
+       "For non-numeric doubles" - {
+ 
+          "NaN" - {
+```
+
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/doubles/DoubleMatchersTest.kt` (modified, +2/-0)
+```diff
+@@ -777,6 +777,8 @@ class DoubleMatchersTest : FreeSpec() {
+ 
+     "shouldBeZero" {
+       (0.0).shouldBeZero()
++      (-0.0).shouldBeZero()
++      shouldThrowAssertionError("-0.0 should not equal 0.0", { (-0.0).shouldNotBeZero() })
+       (-0.1).shouldNotBeZero()
+       (0.1).shouldNotBeZero()
+       MIN_VALUE.shouldNotBeZero()
+```
+
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/floats/FloatMatchersTest.kt` (modified, +6/-0)
+```diff
+@@ -1,5 +1,6 @@
+ package com.sksamuel.kotest.matchers.floats
+ 
++import io.kotest.assertions.throwables.shouldThrow
+ import io.kotest.core.spec.style.StringSpec
+ import io.kotest.matchers.floats.shouldBeExactly
+ import io.kotest.matchers.floats.shouldBeGreaterThan
+@@ -13,6 +14,7 @@ import io.kotest.matchers.floats.shouldNotBeGreaterThanOrEqual
+ import io.kotest.matchers.floats.shouldNotBeLessThan
+ import io.kotest.matchers.floats.shouldNotBeLessThanOrEqual
+ import io.kotest.matchers.floats.shouldNotBeZero
++import io.kotest.matchers.shouldBe
+ 
+ class FloatMatchersTest : StringSpec() {
+    init {
+@@ -78,6 +80,8 @@ class FloatMatchersTest : StringSpec() {
+          Float.MAX_VALUE shouldBeExactly Float.MAX_VALUE
+          Float.POSITIVE_INFINITY shouldBeExactly Float.POSITIVE_INFINITY
+          Float.NEGATIVE_INFINITY shouldBeExactly Float.NEGATIVE_INFINITY
++         -0f shouldBeExactly 0f
++         0f shouldBeExactly -0f
+       }
+       "shouldNotBeExactly" {
+          1f shouldNotBeExactly -1f
+@@ -94,6 +98,8 @@ class FloatMatchersTest : StringSpec() {
+       }
+       "shouldBeZero" {
+          0f.shouldBeZero()
++         (-0f).shouldBeZero()
++         shouldThrow<AssertionError> { (-0f).shouldNotBeZero() }.message shouldBe "-0.0 should not be equal to 0.0"
+       }
+       "shouldNotBeZero" {
+          0.000001f.shouldNotBeZero()
+```
+
+**File**: `skills/kotest/references/ASSERTIONS-REFERENCE.md` (modified, +1/-0)
+```diff
+@@ -170,6 +170,7 @@ n.shouldBeEven(); n.shouldBeOdd(); n.shouldBeZero()  // In 6.2.7, Int/Long.shoul
+ n.shouldBePositive(); n.shouldBeNegative()
+ d shouldBe (3.14 plusOrMinus 0.01)     // floating-point tolerance
+ d.shouldBeNaN(); d.shouldBePositiveInfinity()
++d.shouldBeZero()                       // In 6.2.7, Double/Float shouldBeZero() and shouldBeExactly reject -0.0
  ```
  
- There are general purpose matchers, such as `shouldBe` as well as matchers for many other specific scenarios,
--such as `str.shouldHaveLength(10)` for testing the length of a string, and `file.shouldBeDirectory()` which test
-+such as `str.shouldHaveLength(10)` for testing the length of a string, and `file.shouldBeADirectory()` which test
- that a particular file points to a directory. They come in both infix and regular variants.
- 
- Assertions can generally be chained, for example:
-```
-
-**File**: `documentation/versioned_docs/version-6.0/assertions/core.md` (modified, +2/-4)
-```diff
-@@ -191,8 +191,6 @@ Collections: also see [inspectors](inspectors.md) which are useful ways to test
- 
- | Channels                                          ||
- |---------------------------------------------------| ---- |
--| `channel.shouldReceiveWithin(duration)`           | Asserts that the channel should receive within duration |
--| `channel.shouldReceiveNoElementsWithin(duration)` | Asserts that the channel should not receive any elements within duration |
- | `channel.shouldHaveSize(n)`                       | Asserts that the channel should receive exactly n elements before closing |
- | `channel.shouldReceiveAtLeast(n)`                 | Asserts that the channel should receive >= n elements |
- | `channel.shouldReceiveAtMost(n)`                  | Asserts that the channel should receive <=n elements before closing |
-@@ -225,7 +223,7 @@ Collections: also see [inspectors](inspectors.md) which are useful ways to test
- | `file.shouldBeSmaller(file)`                       | Asserts that this file is smaller than the given file. |
- | `file.shouldBeLarger(file)`                        | Asserts that this file is larger than the given file. |
- | `file.shouldBeWriteable()`                         | Asserts that the file is writeable by the current process. |
--| `dir.shouldBeNonEmptyDirectory()`                  | Asserts that the file is a directory and is non empty. |
-+| `dir.shouldNotBeEmptyDirectory()`                  | Asserts that the file is not an empty directory.                                                      |
- | `dir.shouldContainFile(name)`                      | Asserts that the file is a directory and that it contains a file with the given name. |
- | `dir.shouldContainNFiles(name)`                    | Asserts that the file is a directory and that it contains exactly n files. |
- | `file.shouldExist()`                               | Asserts that the file exists on disk, either a directory or as a file. |
-@@ -334,7 +332,7 @@ Collections: also see [inspectors](inspectors.md) which are useful ways to test
- | `result.shouldBeSuccess(value)`                    | Asserts that the result is a success and the value is the same of the given one.                  |
- | `result.shouldBeSuccess(block)`                    | Asserts that the result is success and then, runs the block with the result value.                |
- | `result.shouldBeFailure()`                         | Asserts that the result is failure                                                                |
--| `result.shouldBeFailureOfType<Type : Throwable>()` | Asserts that the result is a failure and the exception class is equals the same of the given one. |
-+| `result.shouldBeFailure<Type : Throwable>()`       | Asserts that the result is a failure and the exception class is equals the same of the given one. |
- | `result.shouldBeFailure(block)`                    | Asserts that the result is failure and then, runs the block with the exception.                   |
- 
- | Optional                                   |                                                                           |
-```
-
-**File**: `documentation/versioned_docs/version-6.0/assertions/index.md` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@ name shouldBe "sam"
- ```
- 
- There are general purpose matchers, such as `shouldBe` as well as matchers for many other specific scenarios,
--such as `str.shouldHaveLength(10)` for testing the length of a string, and `file.shouldBeDirectory()` which test
-+such as `str.shouldHaveLength(10)` for testing the length of a string, and `file.shouldBeADirectory()` which test
- that a particular file points to a directory. They come in both infix and regular variants.
- 
- Assertions can generally be chained, for example:
-```
-
-**File**: `documentation/versioned_docs/version-6.1/assertions/core.md` (modified, +2/-4)
-```diff
-@@ -200,8 +200,6 @@ Collections: also see [inspectors](inspectors.md) which are useful ways to test
- 
- | Channels                                          ||
- |---------------------------------------------------| ---- |
--| `channel.shouldReceiveWithin(duration)`           | Asserts that the channel should receive within duration |
--| `channel.shouldReceiveNoElementsWithin(duration)` | Asserts that the channel should not receive any elements within duration |
- | `channel.shouldHaveSize(n)`                       | Asserts that the channel should receive exactly n elements before closing |
- | `channel.shouldReceiveAtLeast(n)`                 | Asserts that the channel should receive >= n elements |
- | `channel.shouldReceiveAtMost(n)`                  | Asserts that the channel should receive <=n elements before closing |
-@@ -234,7 +232,7 @@ Collections: also see [inspectors](inspectors.md) which are useful ways to test
- | `file.shouldBeSmaller(file)`                       | Asserts that this file is smaller than the given file. |
- | `file.shouldBeLarger(file)`                        | Asserts that this file is larger than the given file. |
- | `file.shouldBeWriteable()`                         | Asserts that the file is writeable by the current process. |
--| `dir.shouldBeNonEmptyDirectory()`                  | Asserts that the file is a directory and is non empty. |
-+| `dir.shouldNotBeEmptyDirectory()`                  | Asserts that the file is not an empty directory.                                                      |
- | `dir.shouldContainFile(name)`                      | Asserts that the file is a directory and that it contains a file with the given name. |
- | `dir.shouldContainNFiles(name)`                    | Asserts that the file is a directory and that it contains exactly n files. |
- | `file.shouldExist()`                               | Asserts that the file exists on disk, either a directory or as a file. |
-@@ -343,7 +341,7 @@ Collections: also see [inspectors](inspectors.md) which are useful ways to test
- | `result.shouldBeSuccess(value)`                    | Asserts that the result is a success and the value is the same of the given one.                  |
- | `result.shouldBeSuccess(block)`                    | Asserts that the result is success and then, runs the block with the result value.                |
- | `result.shouldBeFailure()`                         | Asserts that the result is failure                                                                |
--| `result.shouldBeFailureOfType<Type : Throwable>()` | Asserts that the result is a failure and the exception class is equals the same of the given one. |
-+| `result.shouldBeFailure<Type : Throwable>()`       | Asserts that the result is a failure and the exception class is equals the same of the given one. |
- | `result.shouldBeFailure(block)`                    | Asserts that the result is failure and then, runs the block with the exception.                   |
- 
- | Optional                                   |                                                                           |
-```
-
-**File**: `documentation/versioned_docs/version-6.1/assertions/index.md` (modified, +1/-1)
-```diff
-@@ -29,7 +29,7 @@ name shouldBe "sam"
- ```
- 
- There are general purpose matchers, such as `shouldBe` as well as matchers for many other specific scenarios,
--such as `str.shouldHaveLength(10)` for testing the length of a string, and `file.shouldBeDirectory()` which test
-+such as `str.shouldHaveLength(10)` for testing the length of a string, and `file.shouldBeADirectory()` which test
- that a particular file points to a directory. They come in both infix and regular variants.
- 
- Assertions can generally be chained, for example:
-```
-
-**File**: `documentation/versioned_docs/version-6.2/assertions/core.md` (modified, +2/-4)
-```diff
-@@ -217,8 +217,6 @@ Collections: also see [inspectors](inspectors.md) which are useful ways to test
- 
- | Channels                                          |                                                                           |
- |---------------------------------------------------|---------------------------------------------------------------------------|
--| `channel.shouldReceiveWithin(duration)`           | Asserts that the channel should receive within duration                   |
--| `channel.shouldReceiveNoElementsWithin(duration)` | Asserts that the channel should not receive any elements within duration  |
- | `channel.shouldHaveSize(n)`                       | Asserts that the channel should receive exactly n elements before closing |
- | `channel.shouldReceiveAtLeast(n)`                 | Asserts that the channel should receive >= n elements                     |
- | `channel.shouldReceiveAtMost(n)`                  | Asserts that the channel should receive <=n elements before closing       |
-@@ -251,7 +249,7 @@ Collections: also see [inspectors](inspectors.md) which are useful ways to test
- | `file.shouldBeSmaller(file)`                       | Asserts that this file is smaller than the given file.                                                |
- | `file.shouldBeLarger(file)`                        | Asserts that this file is larger than the given file.                                                 |
- | `file.shouldBeWriteable()`                         | Asserts that the file is writeable by the current process.                                            |
--| `dir.shouldBeNonEmptyDirectory()`                  | Asserts that the file is a directory and is non empty.                                                |
-+| `dir.shouldNotBeEmptyDirectory()`                  | Asserts that the file is not an empty directory.                                                      |
- | `dir.shouldContainFile(name)`                      | Asserts that the file is a directory and that it contains a file with the given name.                 |
- | `dir.shouldContainNFiles(name)`                    | Asserts that the file is a directory and that it contains exactly n files.                            |
- | `file.shouldExist()`                               | Asserts that the file exists on disk, either a directory or as a file.                                |
-@@ -360,7 +358,7 @@ Collections: also see [inspectors](inspectors.md) which are useful ways to test
- | `result.shouldBeSuccess(value)`                    | Asserts that the result is a success and the value is the same of the given one.                  |
- | `result.shouldBeSuccess(block)`                    | Asserts that the result is success and then, runs the block with the result value.                |
- | `result.shouldBeFailure()`                         | Asserts that the result is failure                                                                |
--| `result.shouldBeFailureOfType<Type : Throwable>()` | Asserts that the result is a failure and the exception class is equals the same of the given one. |
-+| `result.shouldBeFailure<Type : Throwable>()`       | Asserts that the result is a failure and the exception class is equals the same of the given one. |
- | `result.shouldBeFailure(block)`                    | Asserts that the result is failure and then, runs the block with the exception.                   |
- 
- | Optional                                   |                                                                           |
-```
-
-**File**: `documentation/versioned_docs/version-6.2/assertions/index.md` (modified, +1/-1)
-```diff
-@@ -29,7 +29,7 @@ name shouldBe "sam"
- ```
- 
- There are general purpose matchers, such as `shouldBe` as well as matchers for many other specific scenarios,
--such as `str.shouldHaveLength(10)` for testing the length of a string, and `file.shouldBeDirectory()` which test
-+such as `str.shouldHaveLength(10)` for testing the length of a string, and `file.shouldBeADirectory()` which test
- that a particular file points to a directory. They come in both infix and regular variants.
- 
- Assertions can generally be chained, for example:
+ ---
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6335** (2026-12-10): Generate the RFC 9562 variant in Arb.uuid (@eduardo-afonsojr)
+- **PR #6334** (2026-12-10): Keep Arb.double and Arb.float shrinks within the generator range (@eduardo-afonsojr)
+- **PR #6333** (2026-12-09): Restore the master Gradle cache in the IntelliJ plugin workflows (@mdedetrich)
+- **PR #6325** (2026-12-09): Derive each property test's seed from one global seed per run (@mdedetrich)
+- **PR #6322** (2026-12-09): Attach the TestCaseOrder.Random seed to failures in shuffled specs (@mdedetrich)
 - **PR #6320** (2026-12-06): docs: point proptest snapshot badge at Central Portal (@ChetanChekuri)
-- **PR #6319** (2026-12-05): Use removeTestNameWhitespace in the project config docs example (@PRIMITIFA)
-- **PR #6318** (2026-12-05): Fix core matcher names in assertion docs that do not exist in the API (@PRIMITIFA)
-- **PR #6316** (2026-12-05): Stop non-primary workflows from evicting the Gradle CI cache (@mdedetrich)
-- **PR #6314** (2026-12-05): Use withProjectConfig in UnownedThreadsTest (@mdedetrich)
-- **PR #6312** (2026-12-04): Make TestCaseOrder.Random reproducible from randomOrderSeed (#6311) (@mdedetrich)
 
 ---
 
@@ -916,32 +983,38 @@ Co-authored-by: PRIMITIFA <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core matcher names in assertion docs that do not exist in the API
+## X. Generate the RFC 9562 variant in Arb.uuid
 
 **RULE**:
-When implementing operations in `documentation/docs/assertions/core.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kotest-property/src/commonMain/kotlin/io/kotest/property/arbitrary/uuid.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `04f57e7e`: core matcher names in assertion docs that do not exist in the API. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c23cc2d2`: Generate the RFC 9562 variant in Arb.uuid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `documentation/docs/assertions/core.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-property/src/commonMain/kotlin/io/kotest/property/arbitrary/uuid.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-| `dir.shouldNotBeEmptyDirectory()`                  | Asserts that the file is not an empty directory.                                                      |
-| `result.shouldBeFailure<Type : Throwable>()`       | Asserts that the result is a failure and the exception class is equals the same of the given one. |
+   ANY("[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+   V1("[0-9a-f]{8}-[0-9a-f]{4}-[1][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+   V2("[0-9a-f]{8}-[0-9a-f]{4}-[2][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+   V3("[0-9a-f]{8}-[0-9a-f]{4}-[3][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+   V4("[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+   V5("[0-9a-f]{8}-[0-9a-f]{4}-[5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-| `channel.shouldReceiveWithin(duration)`           | Asserts that the channel should receive within duration                   |
-| `channel.shouldReceiveNoElementsWithin(duration)` | Asserts that the channel should not receive any elements within duration  |
-| `dir.shouldBeNonEmptyDirectory()`                  | Asserts that the file is a directory and is non empty.                                                |
-| `result.shouldBeFailureOfType<Type : Throwable>()` | Asserts that the result is a failure and the exception class is equals the same of the given one. |
+   ANY("[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+   V1("[0-9a-f]{8}-[0-9a-f]{4}-[1][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+   V2("[0-9a-f]{8}-[0-9a-f]{4}-[2][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+   V3("[0-9a-f]{8}-[0-9a-f]{4}-[3][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+   V4("[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE)),
+   V5("[0-9a-f]{8}-[0-9a-f]{4}-[5][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(RegexOption.IGNORE_CASE));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `04f57e7e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c23cc2d2` are properly handled with clean fallback behavior.

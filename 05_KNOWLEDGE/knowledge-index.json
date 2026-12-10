@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T05:02:38.752Z",
+  "last_updated": "2026-12-10T05:14:49.460Z",
   "total_verified_learnings": 9276,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33403,
+  "total_items": 33407,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212626,7 +212626,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "ffea0a3b0935504ad3ebd6a46af8a51dcf2c5871d10e147019aaa5aa80bc75d4",
+      "content_hash": "c91b262f64f5d3ae7a430020db9264d614012d3db33e809e0b739e749d1c9a48",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "promoted_rules": [],
@@ -212635,7 +212635,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T13:36:00.523Z",
+      "verified_at": "2026-12-10T05:14:23.492Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212652,9 +212652,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "65a7b669749364a31936c242c14c6c6cf793c4e4b7e1b01fb11f36219f92109b",
+      "content_hash": "53798427f4de6bff0bb595a49756432456a9a1c363e6740708a2d942fe4213c8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T13:36:01.259Z"
+      "persisted_at": "2026-12-10T05:14:24.317Z"
     },
     "learn-github-grpc-grpc-rust": {
       "learning_id": "learn-github-grpc-grpc-rust",
@@ -213347,9 +213347,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b04287fcde8a2449f62ed638c587bf7745facb2be1e6a4fef6c9e24e807cd76",
+      "content_hash": "c92c0ff241f73a8e742725d9bc9469e112563c52622eaa8ca4c76a2d41395f75",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T13:36:16.506Z"
+      "persisted_at": "2026-12-10T05:14:44.369Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -246960,8 +246960,8 @@
       "slug": "kotest-kotest",
       "platform": "github",
       "source_url": "https://github.com/kotest/kotest",
-      "source_version": "296a5190",
-      "content_hash": "a5b82a234ed807c0c4dcf16780cec2b02e8debf71c6ab227593486953693433b",
+      "source_version": "50ae9665",
+      "content_hash": "5d68c071ccd46b5d4b7817a00cb3efa33b6001e3077f497ce0cb6e785cacf17f",
       "dossier_path": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "promoted_rules": [
@@ -247004,6 +247004,11 @@
           "number": 12706,
           "title": "core matcher names in assertion docs that do not exist in the API",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13276,
+          "title": "Generate the RFC 9562 variant in Arb.uuid",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247011,7 +247016,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T06:32:05.155Z",
+      "verified_at": "2026-12-10T05:14:30.750Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247065,10 +247070,10 @@
       "relative_path": "08_VERIFICATION/kotest-kotest-verification-protocol-empirical-defect-shield-for-kotest-kotest.md",
       "title": "Verification Protocol: Empirical Defect Shield for kotest/kotest",
       "repository": "kotest/kotest",
-      "source_version": "296a5190",
-      "content_hash": "19981279675b4c3bd3c400808b885cd3e0075f3193a280042e51772d0e0431ef",
+      "source_version": "50ae9665",
+      "content_hash": "65aaf978398e8b04d90de1d7cfbbdf7bcc59b4959c1fcd9673ec6dfe73c5ef96",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T06:32:06.320Z"
+      "persisted_at": "2026-12-10T05:14:32.285Z"
     },
     "rule-8536": {
       "learning_id": "rule-8536",
@@ -247322,9 +247327,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kotest-kotest-learnings",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d98b9adecbcb197dd0587b0b73273edec7436078b0d41ee1cfdc63d042a10c7",
+      "content_hash": "379872e83f9c7139641c666ad87e3aea52619e45c61c65f0323e623462df2c69",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T06:32:12.869Z"
+      "persisted_at": "2026-12-10T05:14:47.344Z"
     },
     "learn-huggingface-microsoft-frognano-4b-2609": {
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
@@ -267978,8 +267983,8 @@
       "slug": "mariadb-server",
       "platform": "github",
       "source_url": "https://github.com/MariaDB/server",
-      "source_version": "5b2ca26d",
-      "content_hash": "3a892490aff9327ab0aed97817475afb810c2fb505ee4884aedb0116aae332a6",
+      "source_version": "08c58268",
+      "content_hash": "e7fc49c6c9a52990bc56a2f943dec7f2965cbd7dbab0f8b6b39e3570b1728028",
       "dossier_path": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "promoted_rules": [
@@ -268037,6 +268042,11 @@
           "number": 13052,
           "title": "flag passthru for duckdb cross-compilation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13277,
+          "title": "Add AppArmor notice for Debian/Ubuntu users during server startup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268044,7 +268054,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T04:44:49.320Z",
+      "verified_at": "2026-12-10T05:14:39.194Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268086,10 +268096,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-architecture-intelligence-mariadb-server-core-invariants.md",
       "title": "Architecture Intelligence: MariaDB/server Core Invariants",
       "repository": "MariaDB/server",
-      "source_version": "5b2ca26d",
-      "content_hash": "e4b0ab97a32955ec153e2d6ee6ae6c22e659a86226aee0d4ed4a5164471f088a",
+      "source_version": "08c58268",
+      "content_hash": "20709a14831357a747f3de209e25d512cc945b1acd05da380904f0eba2a4438b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T04:44:50.590Z"
+      "persisted_at": "2026-12-10T05:14:40.447Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server",
@@ -268098,10 +268108,10 @@
       "relative_path": "08_VERIFICATION/mariadb-server-verification-protocol-empirical-defect-shield-for-mariadb-server.md",
       "title": "Verification Protocol: Empirical Defect Shield for MariaDB/server",
       "repository": "MariaDB/server",
-      "source_version": "5b2ca26d",
-      "content_hash": "0f300d1553ce8252178287fd563c17e83c9afab05ad61c1a1caa97dfc7582e40",
+      "source_version": "08c58268",
+      "content_hash": "4f4f1b59a1956e67103ecdfbe2614b6235519c06b65f27dce0a46202761f1720",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:44:50.988Z"
+      "persisted_at": "2026-12-10T05:14:40.775Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant",
@@ -268135,9 +268145,9 @@
       "title": "Architecture Intelligence: mariadb-server-learnings Core Invariants",
       "repository": "mariadb-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "029418f9d23a11395e05f8827dc1f1f691ea5f2ca0f10670762662c225ba10d3",
+      "content_hash": "6d90bd79e46be675d056f65c56b9d2744bd37f894d3f58d1479a91f7ddc2851d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T04:44:57.978Z"
+      "persisted_at": "2026-12-10T05:14:49.128Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server-learnings",
@@ -268147,9 +268157,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mariadb-server-learnings",
       "repository": "mariadb-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ef97cb9c2a0b6fcdd56ea192794f578aaaf7e22631679fffd2b6b477e828b56",
+      "content_hash": "191961779da3dc95f4a7ef0dbc0909423d988a229adea31c67bc51c180c27291",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:44:58.367Z"
+      "persisted_at": "2026-12-10T05:14:49.460Z"
     },
     "rule-8714": {
       "learning_id": "rule-8714",
@@ -299257,10 +299267,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-quality-verification-intelligence-kotest-kotest-core-invariants.md",
       "title": "Quality & Verification Intelligence: kotest/kotest Core Invariants",
       "repository": "kotest/kotest",
-      "source_version": "296a5190",
-      "content_hash": "ab5120b849ca2f772a3345ef8dbba3b1edf0abb5ccebcc1789e2a6db704980ae",
+      "source_version": "50ae9665",
+      "content_hash": "8736e84ee03904066c8850231242a97315bb92fa51642ecba00542259ab0023b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T06:32:06.077Z"
+      "persisted_at": "2026-12-10T05:14:31.948Z"
     },
     "rule-9124": {
       "learning_id": "rule-9124",
@@ -299407,9 +299417,9 @@
       "title": "Quality & Verification Intelligence: kotest-kotest-learnings Core Invariants",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ebdf2b6d5fbb90c1ceade35b0de39ed97c08348fdb61a3a83cd11b1e24e18a8",
+      "content_hash": "8eed788684ea837cf00ec1835ca858a0c9a7f5d0c4495b126a1da4c06e2fc5cb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T06:32:12.625Z"
+      "persisted_at": "2026-12-10T05:14:47.012Z"
     },
     "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b": {
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
@@ -465511,6 +465521,58 @@
       "content_hash": "532b738517538a70d1dffe939adb15689a4e611331ad1e5fcb478b7bd4f49bc6",
       "domain_letter": "H",
       "persisted_at": "2026-12-10T04:51:47.042Z"
+    },
+    "rule-13276": {
+      "learning_id": "rule-13276",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13276,
+      "title": "Generate the RFC 9562 variant in Arb.uuid",
+      "source_url": "https://github.com/kotest/kotest",
+      "source_version": "50ae9665",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T05:14:30.750Z"
+    },
+    "candidate_directive-generate-the-rfc-9562-variant-in-arb-uuid": {
+      "item_id": "candidate_directive-generate-the-rfc-9562-variant-in-arb-uuid",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RROW-generate-the-rfc-9562-variant-in-arb-uuid.md",
+      "title": "Generate the RFC 9562 variant in Arb.uuid",
+      "repository": "kotest-kotest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a97bd42464c47608bb163a4d440de642594ba454eb9625204a21ee53f9eff13b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-10T05:14:46.640Z"
+    },
+    "rule-13277": {
+      "learning_id": "rule-13277",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13277,
+      "title": "Add AppArmor notice for Debian/Ubuntu users during server startup",
+      "source_url": "https://github.com/MariaDB/server",
+      "source_version": "08c58268",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T05:14:39.194Z"
+    },
+    "candidate_directive-add-apparmor-notice-for-debian-ubuntu-users-during-server-startup": {
+      "item_id": "candidate_directive-add-apparmor-notice-for-debian-ubuntu-users-during-server-startup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RTBH-add-apparmor-notice-for-debian-ubuntu-users-during-server-startup.md",
+      "title": "Add AppArmor notice for Debian/Ubuntu users during server startup",
+      "repository": "mariadb-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bcb4d97b2b06b30b3abfdfe0bf0f3e2fa414039186ad44df417d5a3ee5f9ba61",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T05:14:48.750Z"
     }
   },
   "ai-builder-brain": {

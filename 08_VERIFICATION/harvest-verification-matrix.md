@@ -17736,3 +17736,6 @@
 | `CYCLE-20261210-XS3E` | `2026-12-10T04:51:27.482Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13274` | Yes (`d56a0276...`) |
 | `CYCLE-20261210-Y25Y` | `2026-12-10T04:51:40.534Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13275` | Yes (`acc60d5e...`) |
 | `CYCLE-20261210-BU6H` | `2026-12-10T05:02:23.369Z` | `PSRben/VisionHOPE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md` | Yes (`83fc78be...`) |
+| `CYCLE-20261210-RA4U` | `2026-12-10T05:14:23.886Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md` | Yes (`c91b262f...`) |
+| `CYCLE-20261210-RFQR` | `2026-12-10T05:14:31.155Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13276` | Yes (`5d68c071...`) |
+| `CYCLE-20261210-RM9B` | `2026-12-10T05:14:39.599Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13277` | Yes (`e7fc49c6...`) |

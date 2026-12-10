@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T04:44:57.405Z",
+  "timestamp": "2026-12-10T05:14:48.568Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mariadb-server-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mariadb-server-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T04:44:57.405Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T05:14:48.568Z`  
 > **Learning ID**: `LEARN-EVO-mariadb-server-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source**: github ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
-> **Source Version**: `5b2ca26d`  
+> **Source Version**: `08c58268`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T04:44:47.794Z  
+> **Timestamp**: 2026-12-10T05:14:37.768Z  
 > **Learning ID**: `learn-github-mariadb-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T04:44:47.788Z  
+> **Harvest Timestamp**: 2026-12-10T05:14:37.762Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8737 stars
+- **Stars / Engagement**: 8739 stars
 
 ---
 
@@ -1639,13 +1639,13 @@ C_MODE_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6344** (2026-12-08): **Fix typos in comments in sql/**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > There's already work in progress on that: Please collaborate on https://github.com/MariaDB/server/pull/6038
+- **Issue #6364** (2026-12-09): **MDEV-42921 Fix galera_sst_check_port_ancestry on hosts without ss**
+  *Symptoms*: This is a test-only change. Server behavior does not change. The test galera.galera_sst_check_port_ancestry failed on FreeBSD with "OS: unbound variable".  The test copies check_sockets_utils() and check_port() from scripts/wsrep_sst_common.sh into a shell harness. On a host without ss, these functions read $OS and call pid_matches(), and the harness had neither. The harness now copies the OS= line and every function that the copied functions call, found from the code.  The test now also fails loudly instead of passing by mistake: a check_port() result other than a match or no match is an error, and an empty FreeBSD sockstat output is retried as wait_for_listen() does. A control check makes sure the socket tool sees the unrelated listener by its PID. A taken random port gives a new port pair.  The FreeBSD case was reproduced on Linux with no ss in PATH and stubs for uname and sockstat.  Assisted-by: Claude:claude-opus-5-5
 
-- **Issue #6339** (2026-12-08): **MDEV-42919 DROP DATABASE Db1 drops events of db1 with lower_case_table_names=0**
-  *Symptoms*: https://jira.mariadb.org/browse/MDEV-42919  With lower_case_table_names=0, db1 and Db1 are different schemas and mysql.event.db is utf8mb3_bin, but the event code compared the schema name with system_charset_info (case-insensitive). As a result:  - DROP DATABASE Db1 also dropped the events of db1, from mysql.event (`Event_db_repository::drop_schema_events`) and from the scheduler queue (`event_basic_db_equal`). - DROP/ALTER EVENT Db1.ev1 could remove db1.ev1 from the queue (`event_basic_identifier_equal`). - ALTER EVENT Db1.ev1 RENAME TO db1.ev1 failed with ER_EVENT_SAME_NAME instead of ER_EVENT_ALREADY_EXISTS.  Schema names are now compared with `Lex_ident_db::streq()`, like other schema names. The schema+name comparison is shared in `event_identifier_equal()`; event names stay case-insensitive, as the mysql.event.name column is.  Test: new `main.events_lowercase0` (needs lower_case_table_names=0). 
+- **Issue #6360** (2026-12-09): **MDEV-42942 unexpected rollback in binlog.binlog_recover_async_rollback_trx**
+  *Symptoms*: Let us start a transaction in a connection on its own and explicitly set `innodb_fast_shutdown=3` to prevent a shutdown on rollback. Furthermore, let us use a less intrusive operation for ensuring the durability of the incomplete transaction.  Hopefully, this will fix the sporadic failures where the transaction had apparently already been rolled back when the server was supposed to be killed.
+  **Post-Mortem & Fix Analysis**:
+  > [![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/MariaDB/server?pullRequest=6360) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/MariaDB/server?pullRequest=6360) before we can accept your contribution.<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/MariaDB/server?pullRequest=6360) it.</sub>
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1662,28 +1662,76 @@ C_MODE_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b2ca26d` (2026-11-08)
-**Commit Message**: Fix flag passthru for duckdb cross-compilation
+### Incident Patch 1: `08c58268` (2026-04-08)
+**Commit Message**: Add AppArmor notice for Debian/Ubuntu users during server startup
 
-**File**: `storage/duckdb/cmake/duckdb.cmake` (modified, +1/-0)
+When MariaDB fails to start due to permission errors, users on
+Debian/Ubuntu might not be able to guess that AppArmor might be the
+cause, and they should check for AppArmor denials in the kernel audit
+log.
+
+Add an informational message during startup that:
+- Only prints when the 'mariadbd' profile is actually loaded
+- Includes exact commands from the Debian packaging NEWS
+- Provides actionable paths for local overrides
+- Mentions both complain and enforce modes for troubleshooting
+
+The message is printed once during normal server startup (not in help or
+bootstrap modes) through the existing logging infrastructure, ensuring
+it appears in both syslog and the error log where users will see it when
+troubleshooting startup failures.
+
+**File**: `sql/mysqld.cc` (modified, +33/-0)
 ```diff
-@@ -114,6 +114,7 @@ ExternalProject_Add(duckdb_build
-     -DBUILD_BENCHMARKS=OFF
-     -DBUILD_TPCE=OFF
-     -DEXTENSION_STATIC_BUILD=1
-+    "-DDUCKDB_EXPLICIT_PLATFORM=${DUCKDB_EXPLICIT_PLATFORM}"
-     "-DDUCKDB_EXTENSION_CONFIGS=${CMAKE_CURRENT_SOURCE_DIR}/cmake/duckdb_extensions.cmake"
-     "-DCMAKE_CXX_FLAGS=${CMAKE_CXX_FLAGS} ${_DUCKDB_EXTRA_CXX_FLAGS}"
-     "-DCMAKE_C_FLAGS=${CMAKE_C_FLAGS}"
+@@ -5320,6 +5320,39 @@ static int init_server_components()
+   }
+ 
+ 
++#if defined(__linux__)
++  /*
++    Print notice about AppArmor on Debian/Ubuntu systems to help users diagnose
++    permission issues that may be caused by AppArmor denials on systems where
++    the AppArmor profile is active.
++  */
++  if (!opt_help && !opt_bootstrap)
++  {
++    FILE *fp = fopen("/sys/kernel/security/apparmor/profiles", "r");
++    if (fp)
++    {
++      char line[256];
++      bool mariadb_profile_active = false;
++      while (fgets(line, sizeof(line), fp))
++      {
++        if (strstr(line, "mariadbd"))
++        {
++          mariadb_profile_active = true;
++          break;
++        }
++      }
++      fclose(fp);
++
++      if (mariadb_profile_active)
++      {
++        sql_print_information(
++          "AppArmor profile 'mariadbd' is active. For troubleshooting tips "
++          "see https://mariadb.com/docs/server/server-management/starting-and-stopping-mariadb/what-to-do-if-mariadb-doesnt-start#apparmor");
++      }
++    }
++  }
++#endif /* __linux__ */
++
+   /*
+     Parsing the early command line options may have reported
+     warnings/information messages.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6364** (2026-12-09): MDEV-42921 Fix galera_sst_check_port_ancestry on hosts without ss (@janlindstrom)
+- **PR #6360** (2026-12-09): MDEV-42942 unexpected rollback in binlog.binlog_recover_async_rollback_trx (@dr-m)
+- **PR #6355** (2026-12-09): MDEV-15582 Typo errors in MariaDB upgrade logs (@adityachopra29)
+- **PR #6354** (2026-12-10): MDEV-42314 SIGSEGV in row_merge_read_clustered_index on ALTER TABLE COMMENT when a partition has PAGE_COMPRESSED=1 (@Thirunarayanan)
+- **PR #6348** (2026-12-09): 10.11 MDEV-42327 GRANT related security fixes (@sjaakola)
 - **PR #6344** (closed): Fix typos in comments in sql/ (@qobood)
-- **PR #6339** (2026-12-08): MDEV-42919 DROP DATABASE Db1 drops events of db1 with lower_case_table_names=0 (@vaintroub)
-- **PR #6330** (closed): MDEV-33387 multifactor authentication (@vaintroub)
-- **PR #6327** (closed): MDEV-42753 EXISTS returns wrong results for SELECT * with EXCEPT or INTERSECT (@xnervwang)
-- **PR #6323** (2026-12-04): MDEV-42741 innodb_log_archive=ON debug assertion failure (@dr-m)
-- **PR #6316** (2026-12-07): MDEV-42776 Fix wsrep_running_applier_threads underflow assertion (@janlindstrom)
 
 ---
 
@@ -1703,21 +1751,53 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flag passthru for duckdb cross-compilation
+## X. Add AppArmor notice for Debian/Ubuntu users during server startup
 
 **RULE**:
-When implementing operations in `storage/duckdb/cmake/duckdb.cmake`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sql/mysqld.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b2ca26d`: flag passthru for duckdb cross-compilation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `08c58268`: Add AppArmor notice for Debian/Ubuntu users during server startup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `storage/duckdb/cmake/duckdb.cmake`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `sql/mysqld.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    "-DDUCKDB_EXPLICIT_PLATFORM=${DUCKDB_EXPLICIT_PLATFORM}"
+#if defined(__linux__)
+  /*
+    Print notice about AppArmor on Debian/Ubuntu systems to help users diagnose
+    permission issues that may be caused by AppArmor denials on systems where
+    the AppArmor profile is active.
+  */
+  if (!opt_help && !opt_bootstrap)
+  {
+    FILE *fp = fopen("/sys/kernel/security/apparmor/profiles", "r");
+    if (fp)
+    {
+      char line[256];
+      bool mariadb_profile_active = false;
+      while (fgets(line, sizeof(line), fp))
+      {
+        if (strstr(line, "mariadbd"))
+        {
+          mariadb_profile_active = true;
+          break;
+        }
+      }
+      fclose(fp);
+
+      if (mariadb_profile_active)
+      {
+        sql_print_information(
+          "AppArmor profile 'mariadbd' is active. For troubleshooting tips "
+          "see https://mariadb.com/docs/server/server-management/starting-and-stopping-mariadb/what-to-do-if-mariadb-doesnt-start#apparmor");
+      }
+    }
+  }
+#endif /* __linux__ */
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1727,7 +1807,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b2ca26d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `08c58268` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T04:41:03.931Z",
+  "updated_at": "2026-12-10T05:14:48.270Z",
   "stats": {
-    "total_discovered": 16595,
-    "approved_pending_harvest": 15772,
+    "total_discovered": 16599,
+    "approved_pending_harvest": 15776,
     "harvested_count": 0,
     "rejected_count": 823,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15738,
+      "COMMUNITY_AND_EXPERT": 15741,
       "OFFICIAL_DOCUMENTATION": 503,
-      "STANDARDS_AND_SPECIFICATIONS": 208,
+      "STANDARDS_AND_SPECIFICATIONS": 209,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 120,
       "LEGAL_AND_REGULATORY": 3,
@@ -359359,6 +359359,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
         "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-EFF54D5620C2": {
+      "id": "SRC-EFF54D5620C2",
+      "url": "https://www.rfc-editor.org/rfc/rfc9562",
+      "title": "IETF RFC 9562",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T05:14:46.084Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kotest-kotest-learnings.md",
+        "fileName": "kotest-kotest-learnings.md"
+      }
+    },
+    "SRC-938B18091ECA": {
+      "id": "SRC-938B18091ECA",
+      "url": "https://cla-assistant.io/MariaDB/server?pullRequest=6360",
+      "title": "https://cla-assistant.io/MariaDB/server?pullRequest=6360",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T05:14:47.933Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
+      }
+    },
+    "SRC-2ED030EC1D5A": {
+      "id": "SRC-2ED030EC1D5A",
+      "url": "https://cla-assistant.io/check/MariaDB/server?pullRequest=6360",
+      "title": "https://cla-assistant.io/check/MariaDB/server?pullRequest=6360",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T05:14:48.101Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
+      }
+    },
+    "SRC-A80A8ED71629": {
+      "id": "SRC-A80A8ED71629",
+      "url": "https://mariadb.com/docs/server/server-management/starting-and-stopping-mariadb/what-to-do-if-mariadb-doesnt-start",
+      "title": "https://mariadb.com/docs/server/server-management/starting-and-stopping-mariadb/what-to-do-if-mariadb-doesnt-start",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T05:14:48.270Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
       }
     }
   }

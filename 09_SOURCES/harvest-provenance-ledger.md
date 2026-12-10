@@ -17769,3 +17769,6 @@ Every entry in this ledger must capture:
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `2acede05` | Multi-dimensional audit evidence | 2026-12-10T04:51:27.488Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `2eca0edb` | Multi-dimensional audit evidence | 2026-12-10T04:51:40.540Z |
 | `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-10T05:02:23.374Z |
+| `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-10T05:14:23.891Z |
+| `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `50ae9665` | Multi-dimensional audit evidence | 2026-12-10T05:14:31.161Z |
+| `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `08c58268` | Multi-dimensional audit evidence | 2026-12-10T05:14:39.605Z |

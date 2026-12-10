@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T05:02:23.385Z",
+  "last_updated": "2026-12-10T05:14:39.620Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -755,14 +755,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "ffea0a3b0935504ad3ebd6a46af8a51dcf2c5871d10e147019aaa5aa80bc75d4",
-      "verified_at": "2026-12-05T13:36:00.940Z",
+      "content_hash": "c91b262f64f5d3ae7a430020db9264d614012d3db33e809e0b739e749d1c9a48",
+      "verified_at": "2026-12-10T05:14:23.902Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T13:36:00.940Z"
+      "last_updated": "2026-12-10T05:14:23.902Z"
     },
     "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -8856,14 +8856,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mariadb-server",
-      "content_hash": "3a892490aff9327ab0aed97817475afb810c2fb505ee4884aedb0116aae332a6",
-      "verified_at": "2026-12-09T04:44:49.772Z",
+      "content_hash": "e7fc49c6c9a52990bc56a2f943dec7f2965cbd7dbab0f8b6b39e3570b1728028",
+      "verified_at": "2026-12-10T05:14:39.619Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T04:44:49.772Z"
+      "last_updated": "2026-12-10T05:14:39.619Z"
     },
     "NG-ZORRO/ng-zorro-antd": {
       "repository": "NG-ZORRO/ng-zorro-antd",
@@ -10236,14 +10236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kotest-kotest",
-      "content_hash": "a5b82a234ed807c0c4dcf16780cec2b02e8debf71c6ab227593486953693433b",
-      "verified_at": "2026-12-07T06:32:05.486Z",
+      "content_hash": "5d68c071ccd46b5d4b7817a00cb3efa33b6001e3077f497ce0cb6e785cacf17f",
+      "verified_at": "2026-12-10T05:14:31.172Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T06:32:05.486Z"
+      "last_updated": "2026-12-10T05:14:31.172Z"
     },
     "projectcontour/contour": {
       "repository": "projectcontour/contour",

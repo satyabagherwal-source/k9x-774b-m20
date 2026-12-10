@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T05:02:38.090Z",
+  "last_updated": "2026-12-10T05:14:48.750Z",
   "directives": [
     {
       "id": "CD-001",
@@ -130182,6 +130182,55 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-64DD33-ai-show-the-server-output-when-opencode-.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-RROW",
+      "directive_title": "Generate the RFC 9562 variant in Arb.uuid",
+      "source_repo": "kotest-kotest-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RROW-generate-the-rfc-9562-variant-in-arb-uuid.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-RTBH",
+      "directive_title": "Add AppArmor notice for Debian/Ubuntu users during server startup",
+      "source_repo": "mariadb-server-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RTBH-add-apparmor-notice-for-debian-ubuntu-users-during-server-startup.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-3B37FF",
+      "directive_title": "Forensic Learning Record (Deep Inspection): ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3B37FF-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-880506",
+      "directive_title": "Generate the RFC 9562 variant in Arb.uuid",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kotest-kotest",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-880506-generate-the-rfc-9562-variant-in-arb-uui.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-94FFA8",
+      "directive_title": "Add AppArmor notice for Debian/Ubuntu users during server startup",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mariadb-server",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-94FFA8-add-apparmor-notice-for-debian-ubuntu-us.md",
       "staged_date": "2026-12-10"
     }
   ]
