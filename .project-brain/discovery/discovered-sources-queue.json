@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T11:57:47.522Z",
+  "updated_at": "2026-12-10T12:42:28.287Z",
   "stats": {
-    "total_discovered": 16714,
-    "approved_pending_harvest": 15884,
+    "total_discovered": 16722,
+    "approved_pending_harvest": 15892,
     "harvested_count": 0,
     "rejected_count": 830,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15846,
+      "COMMUNITY_AND_EXPERT": 15854,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
@@ -361928,6 +361928,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
         "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-F707161990FF": {
+      "id": "SRC-F707161990FF",
+      "url": "https://github.com/thaw-app/Thaw/pull/1836",
+      "title": "https://github.com/thaw-app/Thaw/pull/1836",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T12:42:26.072Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
+        "fileName": "thaw-app-thaw-learnings.md"
+      }
+    },
+    "SRC-37382E681771": {
+      "id": "SRC-37382E681771",
+      "url": "https://github.com/rook/rook/blob/4f047ce4415b5b41fd415407ed517a4b43d861ca/tests/integration/object/util/secrets/secrets.go",
+      "title": "https://github.com/rook/rook/blob/4f047ce4415b5b41fd415407ed517a4b43d861ca/tests/integration/object/util/secrets/secrets.go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T12:42:27.412Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
+        "fileName": "rook-rook-learnings.md"
+      }
+    },
+    "SRC-FB50E7C26BEE": {
+      "id": "SRC-FB50E7C26BEE",
+      "url": "https://github.com/rook/rook/blob/4f047ce4415b5b41fd415407ed517a4b43d861ca/tests/integration/object/user/keys/keys.go",
+      "title": "https://github.com/rook/rook/blob/4f047ce4415b5b41fd415407ed517a4b43d861ca/tests/integration/object/user/keys/keys.go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T12:42:27.536Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
+        "fileName": "rook-rook-learnings.md"
+      }
+    },
+    "SRC-7C069FBECF24": {
+      "id": "SRC-7C069FBECF24",
+      "url": "https://github.com/rook/rook/actions/runs/47261168553/job/145212854533",
+      "title": "https://github.com/rook/rook/actions/runs/47261168553/job/145212854533",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T12:42:27.659Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
+        "fileName": "rook-rook-learnings.md"
+      }
+    },
+    "SRC-0220D9F837A0": {
+      "id": "SRC-0220D9F837A0",
+      "url": "https://github.com/rook/rook/blob/v1.21.3/pkg/operator/ceph/reporting/reporting.go",
+      "title": "https://github.com/rook/rook/blob/v1.21.3/pkg/operator/ceph/reporting/reporting.go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T12:42:27.784Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
+        "fileName": "rook-rook-learnings.md"
+      }
+    },
+    "SRC-35DE12365D54": {
+      "id": "SRC-35DE12365D54",
+      "url": "https://rook-io.slack.com/",
+      "title": "https://rook-io.slack.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T12:42:27.934Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
+        "fileName": "rook-rook-learnings.md"
+      }
+    },
+    "SRC-9E74733D737E": {
+      "id": "SRC-9E74733D737E",
+      "url": "https://www.ibm.com/docs/en/cloud-private/3.2.0?topic=dg-creating-service-id-by-using-cloud-private-management-console",
+      "title": "https://www.ibm.com/docs/en/cloud-private/3.2.0?topic=dg-creating-service-id-by-using-cloud-private-management-console",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T12:42:28.160Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
+        "fileName": "rook-rook-learnings.md"
+      }
+    },
+    "SRC-BB1354733318": {
+      "id": "SRC-BB1354733318",
+      "url": "https://cloud.ibm.com/docs/iam?topic=iam-serviceids",
+      "title": "https://cloud.ibm.com/docs/iam?topic=iam-serviceids",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T12:42:28.287Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
+        "fileName": "rook-rook-learnings.md"
       }
     }
   }

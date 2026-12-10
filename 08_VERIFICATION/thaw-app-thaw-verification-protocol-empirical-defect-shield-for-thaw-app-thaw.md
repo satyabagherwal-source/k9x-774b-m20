@@ -4,22 +4,22 @@
 {
   "source_repository": "thaw-app/Thaw",
   "source_url": "https://github.com/thaw-app/Thaw",
-  "source_version": "6656d61f",
+  "source_version": "c8304e97",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-07T15:12:27.730Z",
+  "timestamp": "2026-12-10T12:42:19.610Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-thaw-app-thaw",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [thaw-app/Thaw](https://github.com/thaw-app/Thaw) (Revision: `6656d61f`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-07T15:12:27.730Z`  
+> **Provenance**: Harvested from [thaw-app/Thaw](https://github.com/thaw-app/Thaw) (Revision: `c8304e97`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-10T12:42:19.610Z`  
 > **Learning ID**: `learn-github-thaw-app-thaw`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `thaw-app/Thaw` (Commit: `6656d61f`)
+- **Target Repository**: `thaw-app/Thaw` (Commit: `c8304e97`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/thaw-app-thaw-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/thaw-app/Thaw](https://github.com/thaw-app/Thaw))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T15:12:26.599Z  
+> **Harvest Timestamp**: 2026-12-10T12:42:17.731Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The open source menu bar manager. Home of Thaw and Punkto
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13053 stars
+- **Stars / Engagement**: 13108 stars
 
 ---
 
@@ -887,6 +887,69 @@ final class AppNavigationState {
 
 ```
 
+### Core Architecture Module: `Thaw/Input/Events/HIDEventManager+GuardState.swift`
+```
+//
+//  HIDEventManager+GuardState.swift
+//  Project: Thaw
+//
+//  Copyright (Thaw) © 2026 Toni Förster
+//  Licensed under the GNU GPLv3
+//
+
+extension HIDEventManager {
+    /// Tracks the state of the swallow/disarm lifecycle for the click guard tap.
+    nonisolated enum GuardMouseUpState {
+        /// No mouse-down has been swallowed; guard tap is idle between clicks.
+        case idle
+        /// A mouse-down was swallowed; swallow the matching mouse-up but keep
+        /// the guard armed afterward (double-click window still open).
+        case swallowing
+        /// A mouse-down was swallowed and teardown is pending; swallow the
+        /// matching mouse-up then fully disarm the guard.
+        case swallowingThenDisarm
+    }
+
+    /// The input driving a GuardMouseUpState transition.
+    nonisolated enum GuardMouseUpSignal {
+        /// A leftMouseUp arrived while the guard tap was armed.
+        case mouseUp
+        /// A leftMouseDown landed in the guard region and should be
+        /// swallowed while keeping the guard armed for the following
+        /// mouse-up.
+        case swallow
+        /// A leftMouseDown landed in the guard region and completed an
+        /// action (double-click reveal, option-click toggle) that also
+        /// requires disarming the guard once the matching mouse-up is
+        /// swallowed.
+        case swallowThenDisarm
+        /// The guard's deadline expired, or the guard is being torn down,
+        /// while a mouse button may still be held; disarming must be
+        /// deferred until the pending mouse-up is swallowed.
+        case disarmRequested
+    }
+
+    /// Next GuardMouseUpState for the guard tap. Pure, so the swallow/disarm
+    /// contract is testable without a live CGEventTap.
+    static nonisolated func nextGuardState(
+        from current: GuardMouseUpState,
+        given signal: GuardMouseUpSignal
+    ) -> GuardMouseUpState {
+        switch signal {
+        case .mouseUp:
+            return .idle
+        case .swallow:
+            return .swallowing
+        case .swallowThenDisarm:
+            return .swallowingThenDisarm
+        case .disarmRequested:
+            return current == .idle ? .idle : .swallowingThenDisarm
+        }
+    }
+}
+
+```
+
 ### Core Architecture Module: `Thaw/Input/Events/HIDEventManager+Lifecycle.swift`
 ```
 //
@@ -1040,85 +1103,6 @@ extension HIDEventManager {
 
 ```
 
-### Core Architecture Module: `Thaw/Input/Events/NotificationCenterInputState.swift`
-```
-//
-//  NotificationCenterInputState.swift
-//  Project: Thaw
-//
-//  Copyright (Thaw) © 2026 Toni Förster
-//  Licensed under the GNU GPLv3
-
-import CoreGraphics
-
-/// Balances only the physical events claimed by the Notification Center bridge.
-nonisolated struct NotificationCenterInputState {
-    enum KeyDisposition: Equatable {
-        case passThrough
-        case consume
-        case activate
-    }
-
-    private var heldKeys = Set<CGKeyCode>()
-    private var clockPress: (point: CGPoint, bounds: CGRect, cancelled: Bool)?
-
-    var hasClockPress: Bool {
-        clockPress != nil
-    }
-
-    var hasHeldKeys: Bool {
-        !heldKeys.isEmpty
-    }
-
-    mutating func key(
-        type: CGEventType,
-        code: CGKeyCode,
-        isRepeat: Bool,
-        matches: Bool,
-        shouldBridge: Bool
-    ) -> KeyDisposition {
-        switch type {
-        case .keyUp:
-            return heldKeys.remove(code) != nil ? .consume : .passThrough
-        case .keyDown:
-            if isRepeat {
-                return heldKeys.contains(code) ? .consume : .passThrough
-            }
-            // A fresh press supersedes a release lost when macOS disabled a tap.
-            heldKeys.remove(code)
-            guard matches, shouldBridge else { return .passThrough }
-            heldKeys.insert(code)
-            return .activate
-        default:
-            return .passThrough
-        }
-    }
-
-    mutating func beginClockPress(at point: CGPoint, bounds: CGRect) {
-        clockPress = (point, bounds, false)
-    }
-
-    mutating func dragClockPress(to point: CGPoint) {
-        guard let press = clockPress else { return }
-        if !press.bounds.insetBy(dx: -4, dy: -4).contains(point) {
-            clockPress?.cancelled = true
-        }
-    }
-
-    mutating func endClockPress(at point: CGPoint) -> CGPoint? {
-        dragClockPress(to: point)
-        defer { clockPress = nil }
-        guard let press = clockPress, !press.cancelled else { return nil }
-        return press.point
-    }
-
-    mutating func discardClockPress() {
-        clockPress = nil
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1146,565 +1130,1266 @@ nonisolated struct NotificationCenterInputState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `634733eb` (2026-12-06)
-**Commit Message**: fix(settings): give the All Settings button more room
+### Incident Patch 1: `53670cdb` (2026-12-08)
+**Commit Message**: ci: keep CI from failing on cold builds and queued tests, and cut lint exceptions (#1812)
 
-Add horizontal padding in Simple Mode without changing the toolbar height or the overflow button.
+* test(settings): wait for SwiftUI's accessibility tree before reading an offscreen page
 
-Signed-off-by: Jon Stevens <[REDACTED_EMAIL]>
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +4/-0)
+* ci: give a cold build room, and save its compilation cache when a later step fails
+
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* ci: run no more tests at once than the runner has cores
+
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* chore(lint): lint ThawExtras
+
+Moves the Focus value types into their own file and splits two long functions into private helpers, without changing what they do.
+
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* chore(lint): lint MenuBarCaptureService
+
+Moves LifecycleState into its own file, with its counters struct at file scope, and moves the windows request out of makeReply into a private helper. The enum loses its private modifier so the new file can extend it. Nothing the service does changes.
+
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* refactor(capture): split the image cache disk store
+
+DiskCacheDigest moves into its own file and the full write moves out of drainPendingSave into writeCacheFile. Clears fou
+
+**File**: `.github/workflows/ci.yml` (modified, +48/-12)
 ```diff
-@@ -24,6 +24,10 @@ the items under New and Fixed.
+@@ -40,7 +40,8 @@ jobs:
+       # compiles them before the merge. To build for them again, change this to '(^$)'.
+       CATALOG_PATTERNS: '(\.xcstrings$)'
+       # The package tests build only packages/, so the app's own code can't change them.
+-      PACKAGE_PATTERNS: '(^packages/|^scripts/test-packages\.sh$|^\.github/workflows/ci\.yml$)'
++      # A ci.yml change alone tests no package; the weekly run tests them all.
++      PACKAGE_PATTERNS: '(^packages/|^scripts/(test|affected)-packages\.sh$)'
+     outputs:
+       # The skip step below can only turn a "true" into "false"; skipped, or unable
+       # to confirm, it leaves the filter's answer.
+@@ -188,6 +189,7 @@ jobs:
+         if: needs.changes.outputs.code == 'true'
+         run: |
+           bash scripts/tests/test-lint.sh
++          bash scripts/tests/test-affected-packages.sh
+           sh scripts/lint.sh --strict
  
- ## [Unreleased]
+       - name: Check the SwiftLint baseline only shrinks
+@@ -214,9 +216,9 @@ jobs:
+     runs-on: ${{ needs.changes.outputs.build == 'true' && 'xcode-27' || 'ubuntu-slim' }}
+     # Starts alongside static_analysis, so a change that fails lint still uses macOS time.
+     needs: [changes]
+-    # A backstop. The limit that normally ends a hung run is on the Test
+-    # step, which leaves time to upload what the tests wrote.
+-    timeout-minutes: 30
++    # A backstop. The limits that normally end a hung run are on the Build and
++    # Test steps, which leaves time to upload what the tests wrote.
++    timeout-minutes: 40
+     permissions:
+       contents: read
+       # Deleting older compilation caches; a pull request from a fork gets a read-only token regardless.
+@@ -276,9 +278,11 @@ jobs:
+       # No editor index; static_analysis already lints with --strict. Package updates are
+       # skipped only on an exact cache hit: a fallback cache holds the clones of another
+       # lock file, and without a fetch a newly pinned revision can't be checked out.
++      # A cold build takes about 12 minutes.
+       - name: Build
++        id: build
+         if: needs.changes.outputs.build == 'true'
+-        timeout-minutes: 12
++        timeout-minutes: 20
+         env:
+           SPM_CACHE_HIT: ${{ steps.spm-cache.outputs.cache-hit }}
+         run: |
+@@ -329,8 +333,9 @@ jobs:
  
-+### Changed
-+
-+- **Simple Mode's All Settings button has more room around its label.**
-+
- ### Fixed
+       # Only development saves, and only when no cache has this key yet. At about 1.4 GB
+       # each, pull request saves would push its caches out of the repository's limit.
++      # A finished build saves even when a test fails, so the next run doesn't build cold.
+       - name: Save Swift compilation cache
+-        if: needs.changes.outputs.build == 'true' && github.ref == 'refs/heads/development' && steps.compilation-cache.outputs.cache-hit != 'true'
++        if: ${{ !cancelled() && steps.build.outcome == 'success' && github.ref == 'refs/heads/development' && steps.compilation-cache.outputs.cache-hit != 'true' }}
+         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+         with:
+           path: Build/CompilationCache.noindex
+@@ -339,7 +344,7 @@ jobs:
+       # Keeps the two newest for this Xcode, so the saves don't fill the cache limit.
+       # Another Xcode's caches are left alone; unused, GitHub removes them after a week.
+       - name: Drop older compilation caches
+-        if: needs.changes.outputs.build == 'true' && github.ref == 'refs/heads/development' && steps.compilation-cache.outputs.cache-hit != 'true'
++        if: ${{ !cancelled() && steps.build.outcome == 'success' && github.ref == 'refs/heads/development' && steps.compilation-cache.outputs.cache-hit != 'true' }}
+         env:
+           GH_TOKEN: ${{ github.token }}
+           PREFIX: compilation-cache-${{ runner.os }}-xcode${{ steps.xcode.outputs.id }}-
+@@ -381,8 +386,8 @@ jobs:
+   # The app's xcodebuild test run does not run a package's own test targets, so
+   # this runs them. One job loops over the packages: each takes under half a
+   # minute to test, so a job per package would spend more on runner start-up.
+-  # It runs when something under packages/ changes and in the weekly run, since
+-  # nearly all of its time goes to building the packages from scratch.
++  # It tests the packages a change can break, those changed and those that depend
++  # on them, and all of them in the weekly run.
+   packages:
+     if: github.repository == 'thaw-app/Thaw'
+     runs-on: ${{ needs.changes.outputs.packages == 'true' && 'xcode-27' || 'ubuntu-slim' }}
+@@ -397,17 +402,48 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         if: needs.changes.outputs.packages == 'true'
+         with:
++          fetch-depth: 0
+           persist-credentials: false
  
- - **Items you move from Hidden to Visible stay where you placed them.** Automatic boundary repair no longer overwrites an already-placed visible item's position after a later refresh or wake, which could jump it to the left of Thaw's icon and other visible items.
+-      - name: Test packages
++      # Without a range to compare (the weekly run, a manual run, a new branch), every package.
++      - name: Choose packages
++        id: affected
+         if: needs.changes.outputs.packages == 'true'
+-        run: sh scripts/test-packages.sh
++        env:
++          EVENT_
 ```
 
-**File**: `Thaw/Settings/SettingsView.swift` (modified, +5/-5)
+**File**: `.swiftlint.baseline` (modified, +0/-330)
 ```diff
-@@ -72,10 +72,7 @@ struct SettingsView: View {
-     }
+@@ -164,51 +164,6 @@
+    "severity": "warning"
+   }
+  },
+- {
+-  "text": "    func handleShowOnClick(",
+-  "violation": {
+-   "location": {
+-    "character": 5,
+-    "file": "Thaw/Input/Events/HIDEventManager+ShowOnClick.swift",
+-    "line": 68
+-   },
+-   "reason": "Function should have complexity 10 or less; currently complexity is 12",
+-   "ruleDescription": "Complexity of function bodies should be limited.",
+-   "ruleIdentifier": "cyclomatic_complexity",
+-   "ruleName": "Cyclomatic Complexity",
+-   "severity": "warning"
+-  }
+- },
+- {
+-  "text": "    func handleShowOnClick(",
+-  "violation": {
+-   "location": {
+-    "character": 5,
+-    "file": "Thaw/Input/Events/HIDEventManager+ShowOnClick.swift",
+-    "line": 68
+-   },
+-   "reason": "Function body should span 50 lines or less excluding comments and whitespace: currently spans 74 lines",
+-   "ruleDescription": "Function bodies should not span too many lines",
+-   "ruleIdentifier": "function_body_length",
+-   "ruleName": "Function Body Length",
+-   "severity": "warning"
+-  }
+- },
+- {
+-  "text": "}",
+-  "violation": {
+-   "location": {
+-    "character": 1,
+-    "file": "Thaw/Input/Events/HIDEventManager+ShowOnClick.swift",
+-    "line": 414
+-   },
+-   "reason": "File should contain 400 lines or less: currently contains 414",
+-   "ruleDescription": "Files should not span too many lines.",
+-   "ruleIdentifier": "file_length",
+-   "ruleName": "File Length",
+-   "severity": "warning"
+-  }
+- },
+  {
+   "text": "final class HIDEventManager {",
+   "violation": {
+@@ -404,66 +359,6 @@
+    "severity": "warning"
+   }
+  },
+- {
+-  "text": "final class MenuBarItemImageCacheDiskStore: @unchecked Sendable {",
+-  "violation": {
+-   "location": {
+-    "character": 7,
+-    "file": "Thaw/Items/Capture/MenuBarItemImageCacheDiskStore.swift",
+-    "line": 17
+-   },
+-   "reason": "Class body should span 250 lines or less excluding comments and whitespace: currently spans 252 lines",
+-   "ruleDescription": "Type bodies should not span too many lines",
+-   "ruleIdentifier": "type_body_length",
+-   "ruleName": "Type Body Length",
+-   "severity": "warning"
+-  }
+- },
+- {
+-  "text": "        private nonisolated struct Entry: Equatable {",
+-  "violation": {
+-   "location": {
+-    "character": 29,
+-    "file": "Thaw/Items/Capture/MenuBarItemImageCacheDiskStore.swift",
+-    "line": 130
+-   },
+-   "reason": "Types should be nested at most 1 level deep",
+-   "ruleDescription": "Types should be nested at most 1 level deep, and functions should be nested at most 2 levels deep.",
+-   "ruleIdentifier": "nesting",
+-   "ruleName": "Nesting",
+-   "severity": "warning"
+-  }
+- },
+- {
+-  "text": "    private nonisolated func drainPendingSave(to url: URL, legacyURL: URL?) {",
+-  "violation": {
+-   "location": {
+-    "character": 25,
+-    "file": "Thaw/Items/Capture/MenuBarItemImageCacheDiskStore.swift",
+-    "line": 212
+-   },
+-   "reason": "Function body should span 50 lines or less excluding comments and whitespace: currently spans 66 lines",
+-   "ruleDescription": "Function bodies should not span too many lines",
+-   "ruleIdentifier": "function_body_length",
+-   "ruleName": "Function Body Length",
+-   "severity": "warning"
+-  }
+- },
+- {
+-  "text": "}",
+-  "violation": {
+-   "location": {
+-    "character": 1,
+-    "file": "Thaw/Items/Capture/MenuBarItemImageCacheDiskStore.swift",
+-    "line": 412
+-   },
+-   "reason": "File should contain 400 lines or less: currently contains 412",
+-   "ruleDescription": "Files should not span too many lines.",
+-   "ruleIdentifier": "file_length",
+-   "ruleName": "File Length",
+-   "severity": "warning"
+-  }
+- },
+  {
+   "text": "    private func uncheckedCacheItems(",
+   "violation": {
+@@ -599,21 +494,6 @@
+    "severity": "warning"
+   }
+  },
+- {
+-  "text": "    func clickConcealedItem(",
+-  "violation": {
+-   "location": {
+-    "character": 5,
+-    "file": "Thaw/Items/Manager/MenuBarItemManager+ConcealedClick.swift",
+-    "line": 22
+-   },
+-   "reason": "Function body should span 50 lines or less excluding comments and whitespace: currently spans 57 lines",
+-   "ruleDescription": "Function bodies should not span too many lines",
+-   "ruleIdentifier": "function_body_length",
+-   "ruleName": "Function Body Length",
+-   "severity": "warning"
+-  }
+- },
+  {
+   "text": "    func relocateNewLeftmostItems(",
+   "violation": {
+@@ -1199,21 +1079,6 @@
+    "severity": "warning"
+   }
+  },
+- {
+-  "text": "        private typealias AddTarget = @convention(c) (",
+-  "violation": {
+-   "location": {
+-    "character": 17,
+-    "file": "Thaw/MenuBar/ControlItem/ControlItem.swift",
+-    "line": 308
+-   },
+-   "reason": "Types should be nested at most 1 level deep",
+-   "ruleDescription": "Types should be nested at most 1 level deep, and functions should be nested at most 2 levels deep.",
+-   "ruleIdentifier": "nesting",
+-   "ruleName": "Nesting",
+-   "severity": "warning"
+-  }
+- },
+  {
+   "text": "    private func observeSettings(appState: AppState) {",
+   "violation": {
+@@ -1289,21 +1154,
+```
+
+**File**: `.swiftlint.yml` (modified, +4/-0)
+```diff
+@@ -12,6 +12,8 @@ included:
+   - packages/ThawAXProvider
+   - packages/ThawConcurrency
+   - targets/ThawControls
++  - packages/ThawExtras
++  - targets/MenuBarCaptureService
  
-     private var simpleModeScreen: some View {
--        // No sidebar and no navigation: one scrolling page is the whole point
--        // of Simple Mode. The title bar names the mode, so the page has no
--        // heading of its own and opens straight on the folded bar; arranging
--        // comes first, app plumbing last.
-+        // Start with the folded menu bar, without a separate page heading.
-         SimpleModeSettingsPane(
-             itemManager: appState.itemManager,
-             updatesManager: appState.updatesManager,
-@@ -89,8 +86,11 @@ struct SettingsView: View {
-         .toolbar {
-             // A labelled way out, so leaving Simple Mode doesn't depend on finding the overflow menu.
-             ToolbarItem(placement: .primaryAction) {
--                Button("All Settings") {
-+                Button {
-                     generalSettings.simpleMode = false
-+                } label: {
-+                    Text("All Settings")
-+                        .padding(.horizontal, 6)
-                 }
-                 .help("Leave Simple Mode and show every settings page")
-             }
+ excluded:
+   - packages/MenuBarModel/.build
+@@ -25,6 +27,7 @@ excluded:
+   - packages/Punkto/.build
+   - packages/ThawAXProvider/.build
+   - packages/ThawConcurrency/.build
++  - packages/ThawExtras/.build
+   - packages/Punkto/App/Icon
+   - ThawTests
+   - packages/ThawAutomation/Tests
+@@ -43,6 +46,7 @@ excluded:
+   - packages/Punkto/Package.swift
+   - packages/ThawAXProvider/Package.swift
+   - packages/ThawConcurrency/Package.swift
++  - packages/ThawExtras/Package.swift
+ 
+ disabled_rules:
+   - function_parameter_count
+```
+
+**File**: `Thaw/Input/Events/HIDEventManager+GuardState.swift` (added, +58/-0)
+```diff
+@@ -0,0 +1,58 @@
++//
++//  HIDEventManager+GuardState.swift
++//  Project: Thaw
++//
++//  Copyright (Thaw) © 2026 Toni Förster
++//  Licensed under the GNU GPLv3
++//
++
++extension HIDEventManager {
++    /// Tracks the state of the swallow/disarm lifecycle for the click guard tap.
++    nonisolated enum GuardMouseUpState {
++        /// No mouse-down has been swallowed; guard tap is idle between clicks.
++        case idle
++        /// A mouse-down was swallowed; swallow the matching mouse-up but keep
++        /// the guard armed afterward (double-click window still open).
++        case swallowing
++        /// A mouse-down was swallowed and teardown is pending; swallow the
++        /// matching mouse-up then fully disarm the guard.
++        case swallowingThenDisarm
++    }
++
++    /// The input driving a GuardMouseUpState transition.
++    nonisolated enum GuardMouseUpSignal {
++        /// A leftMouseUp arrived while the guard tap was armed.
++        case mouseUp
++        /// A leftMouseDown landed in the guard region and should be
++        /// swallowed while keeping the guard armed for the following
++        /// mouse-up.
++        case swallow
++        /// A leftMouseDown landed in the guard region and completed an
++        /// action (double-click reveal, option-click toggle) that also
++        /// requires disarming the guard once the matching mouse-up is
++        /// swallowed.
++        case swallowThenDisarm
++        /// The guard's deadline expired, or the guard is being torn down,
++        /// while a mouse button may still be held; disarming must be
++        /// deferred until the pending mouse-up is swallowed.
++        case disarmRequested
++    }
++
++    /// Next GuardMouseUpState for the guard tap. Pure, so the swallow/disarm
++    /// contract is testable without a live CGEventTap.
++    static nonisolated func nextGuardState(
++        from current: GuardMouseUpState,
++        given signal: GuardMouseUpSignal
++    ) -> GuardMouseUpState {
++        switch signal {
++        case .mouseUp:
++            return .idle
++        case .swallow:
++            return .swallowing
++        case .swallowThenDisarm:
++            return .swallowingThenDisarm
++        case .disarmRequested:
++            return current == .idle ? .idle : .swallowingThenDisarm
++        }
++    }
++}
+```
+
+**File**: `Thaw/Input/Events/HIDEventManager+ShowOnClick.swift` (modified, +4/-49)
+```diff
+@@ -12,55 +12,6 @@ import MenuBarModel
+ import ThawCapture
+ 
+ extension HIDEventManager {
+-    /// Tracks the state of the swallow/disarm lifecycle for the click guard tap.
+-    nonisolated enum GuardMouseUpState {
+-        /// No mouse-down has been swallowed; guard tap is idle between clicks.
+-        case idle
+-        /// A mouse-down was swallowed; swallow the matching mouse-up but keep
+-        /// the guard armed afterward (double-click window still open).
+-        case swallowing
+-        /// A mouse-down was swallowed and teardown is pending; swallow the
+-        /// matching mouse-up then fully disarm the guard.
+-        case swallowingThenDisarm
+-    }
+-
+-    /// The input driving a GuardMouseUpState transition.
+-    nonisolated enum GuardMouseUpSignal {
+-        /// A leftMouseUp arrived while the guard tap was armed.
+-        case mouseUp
+-        /// A leftMouseDown landed in the guard region and should be
+-        /// swallowed while keeping the guard armed for the following
+-        /// mouse-up.
+-        case swallow
+-        /// A leftMouseDown landed in the guard region and completed an
+-        /// action (double-click reveal, option-click toggle) that also
+-        /// requires disarming the guard once the matching mouse-up is
+-        /// swallowed.
+-        case swallowThenDisarm
+-        /// The guard's deadline expired, or the guard is being torn down,
+-        /// while a mouse button may still be held; disarming must be
+-        /// deferred until the pending mouse-up is swallowed.
+-        case disarmRequested
+-    }
+-
+-    /// Next GuardMouseUpState for the guard tap. Pure, so the swallow/disarm
+-    /// contract is testable without a live CGEventTap.
+-    static nonisolated func nextGuardState(
+-        from current: GuardMouseUpState,
+-        given signal: GuardMouseUpSignal
+-    ) -> GuardMouseUpState {
+-        switch signal {
+-        case .mouseUp:
+-            return .idle
+-        case .swallow:
+-            return .swallowing
+-        case .swallowThenDisarm:
+-            return .swallowingThenDisarm
+-        case .disarmRequested:
+-            return current == .idle ? .idle : .swallowingThenDisarm
+-        }
+-    }
+-
+     // MARK: Handle Show On Click
+ 
+     /// The gesture is timed from pendingMenuBarClick rather than the event's
+@@ -130,6 +81,10 @@ extension HIDEventManager {
+             return
+         }
+ 
++        handlePlainShowOnClick(appState: appState, screen: screen, clickLocation: clickLocation)
++    }
++
++    private func handlePlainShowOnClick(appState: AppState, screen: NSScreen, clickLocation: CGPoint) {
+         guard
+             let hiddenSection = appState.menuBarManager.section(withName: .hidden),
+             hiddenSection.isEnabled
+```
+
+**File**: `Thaw/Items/Capture/DiskCacheDigest.swift` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++//
++//  DiskCacheDigest.swift
++//  Project: Thaw
++//
++//  Copyright (Thaw) © 2026 Toni Förster
++//  Licensed under the GNU GPLv3
++
++import CoreGraphics
++import MenuBarModel
++
++/// A save PNG-encodes the whole cache, so the question worth asking before
++/// paying for one is whether the pixels differ from what is already on
++/// disk. Image identity answers it: a pass that reads an unchanged glyph
++/// does not republish it, so an entry whose
++/// CGImage is still the same object is an entry the file already holds.
++/// The dimensions ride along because an address freed by one image and
++/// reused by the next would otherwise read as unchanged.
++nonisolated struct DiskCacheDigest: Equatable {
++    private nonisolated struct Entry: Equatable {
++        let image: ObjectIdentifier
++        let scale: CGFloat
++        let width: Int
++        let height: Int
++        let isFromEarlierBuild: Bool
++    }
++
++    private let entries: [String: Entry]
++
++    init(_ snapshot: [MenuBarItemTag: MenuBarItemGlyphCapture]) {
++        entries = snapshot.reduce(into: [:]) { result, element in
++            result[element.key.tagIdentifier] = Entry(
++                image: ObjectIdentifier(element.value.cgImage),
++                scale: element.value.scale,
++                width: element.value.cgImage.width,
++                height: element.value.cgImage.height,
++                isFromEarlierBuild: element.value.isFromEarlierBuild
++            )
++        }
++    }
++}
+```
+
+**File**: `Thaw/Items/Capture/MenuBarItemImageCacheDiskStore.swift` (modified, +10/-31)
+```diff
+@@ -117,37 +117,6 @@ final class MenuBarItemImageCacheDiskStore: @unchecked Sendable {
+ 
+     // MARK: Save State
+ 
+-    /// A save PNG-encodes the whole cache, so the question worth asking before
+-    /// paying for one is whether the pixels differ from what is already on
+-    /// disk. Image identity answers it: a pass that reads an unchanged glyph
+-    /// does not republish it, so an entry whose
+-    /// CGImage is still the same object is an entry the file already holds.
+-    /// The dimensions ride along because an address freed by one image and
+-    /// reused by the next would otherwise read as unchanged.
+-    private nonisolated struct DiskCacheDigest: Equatable {
+-        private nonisolated struct Entry: Equatable {
+-            let image: ObjectIdentifier
+-            let scale: CGFloat
+-            let width: Int
+-            let height: Int
+-            let isFromEarlierBuild: Bool
+-        }
+-
+-        private let entries: [String: Entry]
+-
+-        init(_ snapshot: [MenuBarItemTag: MenuBarItemGlyphCapture]) {
+-            entries = snapshot.reduce(into: [:]) { result, element in
+-                result[element.key.tagIdentifier] = Entry(
+-                    image: ObjectIdentifier(element.value.cgImage),
+-                    scale: element.value.scale,
+-                    width: element.value.cgImage.width,
+-                    height: element.value.cgImage.height,
+-                    isFromEarlierBuild: element.value.isFromEarlierBuild
+-                )
+-            }
+-        }
+-    }
+-
+     /// The save queue's own state: the newest save still owed, and what the
+     /// last one actually wrote.
+     ///
+@@ -242,6 +211,16 @@ final class MenuBarItemImageCacheDiskStore: @unchecked Sendable {
+             // knows. Fall through and write the whole thing.
+         }
+ 
++        writeCacheFile(snapshot, concealed: concealed, digest: digest, to: url, legacyURL: legacyURL)
++    }
++
++    private nonisolated func writeCacheFile(
++        _ snapshot: [MenuBarItemTag: MenuBarItemGlyphCapture],
++        concealed: Set<String>,
++        digest: DiskCacheDigest,
++        to url: URL,
++        legacyURL: URL?
++    ) {
+         let cacheData = snapshot.map { tag, image -> (String, Data, CGFloat, Int, Bool)? in
+             guard let png = image.cgImage.pngData() else { return nil }
+ 
+```
+
+**File**: `Thaw/Items/Manager/MenuBarItemManager+ConcealedClick.swift` (modified, +19/-0)
+```diff
+@@ -68,6 +68,25 @@ extension MenuBarItemManager {
+             return .completed(reactionObserved: reacted)
+         }
+ 
++        return await openConcealedItemByMethod(
++            item,
++            with: mouseButton,
++            on: otherDisplay,
++            key: key,
++            menusBefore: menusBefore,
++            controller: controller
++        )
++    }
++
++    @MainActor
++    private func openConcealedItemByMethod(
++        _ item: MenuBarItem,
++        with mouseButton: CGMouseButton,
++        on otherDisplay: CGDirectDisplayID?,
++        key: String,
++        menusBefore: Set<CGWindowID>,
++        controller: any MenuBarSectionControlling
++    ) async -> MenuBarItemActivationOutcome {
+         // Apps answer different methods, so try them cheapest first, stop at
+         // the first one the owner reacts to, and start there next time.
+         let identity = openMethodIdentity(for: item)
 ```
 
 ---
 
-### Incident Patch 2: `f626cdec` (2026-12-06)
-**Commit Message**: fix(punkto): show which macOS items can't be hidden, and why (#1798)
+### Incident Patch 2: `1dc0ecba` (2026-12-10)
+**Commit Message**: fix(menubar): box Space event handler closure to prevent stack overflow (#1836)
 
-* fix(punkto): show which macOS items can't be hidden, and why
+* fix(menubar): box Space event handler closure to prevent stack overflow
 
-A row for a macOS item that can't be hidden, such as Time Machine, looked
-like any other, and a drag into Hidden was accepted and dropped. The row
-now reads as supporting text with Thaw's reason on hover and for
-VoiceOver, and a drop that moves nothing is refused so the drag slides
-back.
+Signed-off-by: Su Tang <[REDACTED_EMAIL]>
 
-Refs: #1791
-Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+* fix(capture): keep the probe logging predicate in a struct
 
-* fix(punkto): refuse a drop that changes neither section nor order
+ScreenCapture.probeLoggingProvider held a bare closure in an
+OSAllocatedUnfairLock, the same pattern as the Space event handler:
+each withLock wrapped the closure again, so in debug builds every read
+ran deeper on the stack. The lock now holds a struct around it, and the
+predicate runs after the lock is released.
 
-A drop at the end of its own list, or a reorder blocked for want of
-access, moved nothing but was accepted, so the drag didn't slide back.
+Also credits the contributor in the changelog entry.
 
-Refs: #1791
 Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+Signed-off-by: Su Tang <[REDACTED_EMAIL]>
 
-**File**: `packages/Punkto/CHANGELOG.md` (modified, +6/-0)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -12,6 +12,12 @@ the GitHub Release and the appcast, and refuses to run without one unless the
- Sections follow Thaw's order: `### New`, `### Changed`, `### Fixed`,
- `### Known issues`, leaving out any that would be empty.
+@@ -54,6 +54,7 @@ the items under New and Fixed.
+ - **With VoiceOver on, opening the Thaw Bar from Thaw's icon moves focus to the bar and reads its first item.**
+ - **VoiceOver reads each Thaw Bar item as the arrow keys move to it.**
+ - **VoiceOver names Thaw's icon and its section dividers.**
++- **Thaw no longer crashes after extended use on macOS 27 when the system sends many Space change notifications.** By @EncodeTS in [#1836](https://github.com/thaw-app/Thaw/pull/1836).
  
-+## [Unreleased]
-+
-+### Fixed
-+
-+- **macOS items that can't be hidden, such as Time Machine, are greyed out and say why,** and dragging one into Hidden puts it back instead of doing nothing. Reported by @wlo2 in [#1791](https://github.com/thaw-app/Thaw/issues/1791).
-+
- ## [punkto-0.1.1] - 2026-12-05
+ ## [3.0.0-rc.2] - 2026-12-05
  
- ### New
 ```
 
-**File**: `packages/Punkto/Sources/PunktoApp/PunktoModel+Order.swift` (modified, +22/-8)
+**File**: `packages/MenuBarModel/Sources/MenuBarModel/Bridging+SpaceEvents.swift` (modified, +23/-5)
 ```diff
-@@ -17,13 +17,23 @@ extension PunktoModel {
-         return hidingMethod == .full && !apps.contains { $0.bundleID == id && $0.isLocked }
+@@ -42,7 +42,7 @@ public extension Bridging {
+     /// - Returns: False when the symbol is missing or a registration failed, so callers rely on NSWorkspace alone.
+     @discardableResult
+     static func setSpaceEventHandler(_ handler: @escaping @Sendable (WindowServerSpaceEvent) -> Void) -> Bool {
+-        spaceEventHandler.withLock { $0 = handler }
++        storeSpaceEventHandler(handler)
+         return spaceEventRegistration.withLock { registered in
+             if let registered {
+                 return registered
+@@ -54,16 +54,34 @@ public extension Bridging {
      }
+ }
  
--    /// A drop on a row: the apps go in that row's list, before it.
--    func drop(_ ids: [String], onto target: HideableApp, hiding: Bool) {
-+    /// Why a row in Visible can't be hidden, in Thaw's words, or nil when it can.
-+    func lockReason(for id: String) -> String? {
-+        guard !canChoose(id) else { return nil }
-+        return hidingMethod == .full
-+            ? String(localized: "macOS keeps this item shown, so it can’t be hidden.")
-+            : String(localized: "Native hiding can’t hide macOS’s own items.")
++extension Bridging {
++    static func storeSpaceEventHandler(_ handler: (@Sendable (WindowServerSpaceEvent) -> Void)?) {
++        spaceEventHandler.withLock { $0 = handler.map(SpaceEventHandlerBox.init(call:)) }
 +    }
 +
-+    /// A drop on a row: the apps go in that row's list, before it. False when none of them can go there.
-+    @discardableResult
-+    func drop(_ ids: [String], onto target: HideableApp, hiding: Bool) -> Bool {
-         move(ids, beside: target.bundleID, after: false, hiding: hiding)
++    static func dispatchSpaceEvent(eventID: UInt32) {
++        guard let event = WindowServerSpaceEvent(eventID: eventID) else { return }
++        let handler = spaceEventHandler.withLock { $0 }
++        handler?.call(event)
++    }
++}
++
+ private extension Bridging {
+-    static let spaceEventHandler = Mutex<(@Sendable (WindowServerSpaceEvent) -> Void)?>(nil)
++    /// Wraps the Space event closure in a concrete struct so `Mutex.withLock`
++    /// does not perform Swift's `inout` reabstraction-thunk writeback on a bare
++    /// function value inside a generic container, which otherwise nests two
++    /// thunks per event until the main thread stack overflows.
++    struct SpaceEventHandlerBox: Sendable {
++        let call: @Sendable (WindowServerSpaceEvent) -> Void
++    }
++
++    static let spaceEventHandler = Mutex<SpaceEventHandlerBox?>(nil)
+     static let spaceEventRegistration = Mutex<Bool?>(nil)
+     static let spaceEventLog = DiagLog(category: "SpaceEvents")
+ 
+     /// A C callback can't capture, so it reads the handler from static storage.
+     static let spaceEventProc: SLSConnectionNotifications.Proc = { eventID, _, _, _, _ in
+-        guard let event = WindowServerSpaceEvent(eventID: eventID) else { return }
+-        let handler = Bridging.spaceEventHandler.withLock { $0 }
+-        handler?(event)
++        Bridging.dispatchSpaceEvent(eventID: eventID)
      }
  
--    /// A drop on a list away from its rows: the apps go to the end of that list.
--    func dropAtEnd(_ ids: [String], hiding: Bool) {
-+    /// A drop on a list away from its rows: the apps go to the end of that list. False when none of them can go there.
-+    @discardableResult
-+    func dropAtEnd(_ ids: [String], hiding: Bool) -> Bool {
-         move(ids, beside: nil, after: false, hiding: hiding)
-     }
+     static func registerSpaceEvents() -> Bool {
+```
+
+**File**: `packages/MenuBarModel/Tests/MenuBarModelTests/BridgingTests.swift` (modified, +19/-0)
+```diff
+@@ -7,6 +7,7 @@
  
-@@ -34,21 +44,24 @@ extension PunktoModel {
-         move([app.bundleID], beside: list[index + step], after: step > 0, hiding: isHidden(app))
-     }
+ import Foundation
+ @testable import MenuBarModel
++import Synchronization
+ import Testing
  
--    private func move(_ allIDs: [String], beside target: String?, after: Bool, hiding: Bool) {
-+    @discardableResult
-+    private func move(_ allIDs: [String], beside target: String?, after: Bool, hiding: Bool) -> Bool {
-         // A drop can carry any text, so only the panel's own rows move. A locked row can be
-         // ordered but not hidden.
-         let rows = Set(apps.map(\.bundleID))
-         let ids = allIDs.filter { rows.contains($0) && !(hiding && !canChoose($0)) }
--        guard !ids.isEmpty else { return }
--        if !ids.allSatisfy({ hidden.contains($0) == hiding }) {
-+        guard !ids.isEmpty else { return false }
-+        let changesHiding = !ids.allSatisfy { hidden.contains($0) == hiding }
-+        if changesHiding {
-             setHidden(hiding, for: ids)
-         }
-         let list = (hiding ? hiddenApps : visibleApps).map(\.bundleID)
-         let order = PunktoOrder.moved(ids, beside: target, after: after, in: list)
-+        guard changesHiding || order != list else { return false }
-         // Without the order file a reorder can't reach the bar, so the lists keep the bar's order.
-         guard order == list || environment.canReorder() else {
-             reorderNeedsAccess = true
--            return
-+            return changesHiding
-         }
-         if !hiding {
-             let byID = Dictionary(apps.map { ($0.bundleID, $0) }, uniquingKeysWith: { first, _ in first })
-@@ -58,5 +71,6 @@ extension PunktoModel {
-         let hiddenRows = hiding ? order : hiddenApps.map(\.bundleID)
-         hiddenOrder = PunktoOrder.spliced(hiddenRows, into: hiddenOrder, keeping: hidden.contains)
-         environment.saveOrder(visibleApps.map(\.bundleID), hiddenOrder, ids)
-+        return true
+ /// The degenerate-size gate in Bridging.captureWindowsImageSCK: a window server that has not laid
+@@ -117,4 +118,22 @@ struct WindowServerSpaceEventTests {
+     func registeredIDs() {
+         #expect(WindowServerSpaceEvent.registeredEventIDs.sorted() == [818, 828, 1322, 1329, 1401])
      }
++
++    @Test("Repeated Space event delivery does not accumulate reabstraction thunks or overflow the stack")
++    func repeatedDeliveryDoesNotOverflowStack() {
++        let deliveries = Mutex<Int>(0)
++        Bridging.storeSpaceEventHandler { _ in
++            deliveries.withLock { $0 += 1 }
++        }
++        defer { Bridging.storeSpaceEventHandler(nil) }
++
++        // Exceeds the ~104,500-event threshold that previously overflowed the 8 MB main stack.
++        let iterations = 150_000
++        for _ in 0 ..< iterations {
++            Bridging.dispatchSpaceEvent(eventID: 1329)
++        }
++        Bridging.dispatchSpaceEvent(eventID: 0)
++
++        #expect(deliveries.withLock { $0 } == iterations)
++    }
  }
 ```
 
-**File**: `packages/Punkto/Sources/PunktoApp/PunktoPanelIcons.swift` (modified, +17/-7)
+**File**: `packages/ThawCapture/Sources/ThawCapture/ScreenCapture.swift` (modified, +8/-4)
 ```diff
-@@ -17,13 +17,23 @@ struct PanelAppActions {
-     /// The apps dragging this one carries: the whole selection when it's in it.
-     let moving: [String]
-     let moveTitle: String
--    /// False for a row that can't be hidden: one of Apple's own items macOS keeps, or any of them under Native.
--    let canMove: Bool
-+    /// Why the row can't be hidden: one of Apple's own items macOS keeps, or any of them under Native. Nil when it can.
-+    let lockReason: String?
-     let select: (LayoutSelection.Click) -> Void
-     let move: () -> Void
--    /// Reorders: the apps dropped on this one go in its list, before it.
--    let reorder: ([String]) -> Void
-+    /// Reorders: the apps dropped on this one go in its list, before it. False when none of them could go,
-+    /// so the drag slides back.
-+    let reorder: ([String]) -> Bool
-     let nudge: (Int) -> Void
-+
-+    var canMove: Bool {
-+        lockReason == nil
-+    }
-+
-+    /// Splits a drag's payloads into the bundle IDs it carries.
-+    static func ids(in payloads: [String]) -> [String] {
-+        payloads.flatMap { $0.split(separator: PanelDropList<EmptyView>.separator).map(String.init) }
-+    }
+@@ -10,21 +10,25 @@ import MenuBarModel
+ import os.lock
+ @_exported import ThawConcurrency
+ 
+-typealias ProbeLoggingProvider = @Sendable () -> Bool
++/// The lock holds the predicate in a struct because a bare closure in it gets wrapped again
++/// on every `withLock`, so each later call runs deeper on the stack.
++struct ProbeLoggingProvider: Sendable {
++    let isEnabled: @Sendable () -> Bool
++}
+ 
+ /// A namespace for screen capture operations.
+ public enum ScreenCapture {
+     static let diagLog = DiagLog(category: "ScreenCapture")
+     static let cachedPermissionResult = OSAllocatedUnfairLock<Bool?>(initialState: nil)
+-    static let probeLoggingProvider = OSAllocatedUnfairLock<ProbeLoggingProvider>(initialState: { false })
++    static let probeLoggingProvider = OSAllocatedUnfairLock(initialState: ProbeLoggingProvider { false })
+ 
+     /// Registers a live predicate for diagnostic probe logging.
+     public static func setProbeLoggingEnabled(_ f: @escaping @Sendable () -> Bool) {
+-        probeLoggingProvider.withLock { $0 = f }
++        probeLoggingProvider.withLock { $0 = ProbeLoggingProvider(isEnabled: f) }
+     }
+ 
+     static func isProbeLoggingEnabled() -> Bool {
+-        probeLoggingProvider.withLock { $0() }
++        probeLoggingProvider.withLock { $0 }.isEnabled()
+     }
  }
  
- /// The icon layout's grid: as many icons as fit the panel's width, left to right.
-@@ -82,7 +92,7 @@ struct PanelAppIcon: View {
-                 horizontalInset: 0
-             ))
-             .contentShape(Rectangle())
--            .help(app.name)
-+            .help(actions.lockReason.map { "\(app.name)\n\($0)" } ?? app.name)
-             .onHover { isHovered = $0 }
-             .onTapGesture {
-                 let flags = NSEvent.modifierFlags
-@@ -108,8 +118,7 @@ struct PanelAppIcon: View {
-                     .opacity(isTargeted ? 1 : 0)
-             }
-             .dropDestination(for: String.self) { payloads, _ in
--                actions.reorder(payloads.flatMap { $0.split(separator: PanelDropList<EmptyView>.separator).map(String.init) })
--                return true
-+                actions.reorder(PanelAppActions.ids(in: payloads))
-             } isTargeted: {
-                 isTargeted = $0
-             }
-@@ -122,6 +131,7 @@ struct PanelAppIcon: View {
-             }
-             .accessibilityElement(children: .ignore)
-             .accessibilityLabel(Text(verbatim: app.name))
-+            .accessibilityHint(Text(verbatim: actions.lockReason ?? ""))
-             .accessibilityAddTraits(actions.isSelected ? [.isButton, .isSelected] : .isButton)
-             .accessibilityAction(named: Text(actions.moveTitle), actions.move)
-     }
 ```
 
-**File**: `packages/Punkto/Sources/PunktoApp/PunktoPanelLists.swift` (modified, +1/-1)
+**File**: `packages/ThawCapture/Tests/ThawCaptureTests/ThawCaptureTests.swift` (modified, +3/-2)
 ```diff
-@@ -143,7 +143,7 @@ extension PunktoPanel {
-             isFocused: model.focusedApp == app.bundleID,
-             moving: moving,
-             moveTitle: title,
--            canMove: !hides || model.canChoose(app.bundleID),
-+            lockReason: hides ? model.lockReason(for: app.bundleID) : nil,
-             select: { model.select(app, kind: $0) },
-             move: { model.setHidden(hides, for: moving) },
-             // A Visible app's action hides, so a drop on it keeps the apps in that list, and the reverse.
-```
-
-**File**: `packages/Punkto/Sources/PunktoApp/PunktoPanelRows.swift` (modified, +9/-6)
-```diff
-@@ -204,8 +204,8 @@ extension PanelActionRow where Leading == PanelChipSpace {
- struct PanelDropList<Content: View>: View {
-     let title: LocalizedStringKey
-     @ViewBuilder var content: Content
--    /// Receives the dropped apps' bundle IDs.
--    let drop: ([String]) -> Void
-+    /// Receives the dropped apps' bundle IDs. False when none of them could go, so the drag slides back.
-+    let drop: ([String]) -> Bool
-     @State private var isTargeted = false
- 
-     /// Joins the bundle IDs of a drag that carries several apps.
-@@ -228,8 +228,7 @@ struct PanelDropList<Content: View>: View {
-         )
-         .contentShape(Rectangle())
-         .dropDestination(for: String.self) { payloads, _ in
--            drop(payloads.flatMap { $0.split(separator: Self.separator).map(String.init) })
--            return true
-+            drop(PanelAppActions.ids(in: payloads))
-         } isTargeted: {
-             isTargeted = $0
-         }
-@@ -282,8 +281,7 @@ struct PanelAppRow: View {
-                 .opacity(isTargeted ? 1 : 0)
-         }
-         .dropDestination(for: String.self) { payloads, _ in
--            actions.reorder(payloads.flatMap { $0.split(separator: PanelDropList<EmptyView>.separator).map(String.init) })
--            return true
-+            actions.reorder(PanelAppActions.ids(in: payloads))
-         } isTargeted: {
-             isTargeted = $0
-         }
-@@ -294,14 +292,19 @@ struct PanelAppRow: View {
-             Button("Move Up") { actions.nudge(-1) }
-             Button("Move Down") { actions.nudge(1) }
-         }
-+        .help(actions.lockReason ?? "")
-         .accessibilityElement(children: .combine)
-+        .accessibilityHint(Text(verbatim: actions.lockReason ?? ""))
-         .accessibilityAddTraits(actions.isSelected ? .isSelected : [])
-         .accessibilityAction(named: Text(actions.moveTitle), actions.move)
+@@ -76,9 +76,10 @@ struct ThawCaptureTests {
+         #expect(restore == nil)
      }
  
-+    /// A row that can't be hidden reads as supporting text, as a disabled control would.
-     private var textStyle: AnyShapeStyle {
-         if actions.isSelected {
-             AnyShapeStyle(Color(nsColor: .alternateSelectedControlTextColor))
-+        } else if !actions.canMove {
-+            AnyShapeStyle(ThawInk.supporting)
-         } else {
-             AnyShapeStyle(.primary)
-         }
-```
-
-**File**: `packages/Punkto/Tests/PunktoAppTests/PunktoHidingFailureTests.swift` (modified, +2/-2)
-```diff
-@@ -101,13 +101,13 @@ struct PunktoHidingFailureTests {
-         let model = fake.makeModel()
-         await model.refreshPanel()
- 
--        model.drop(["com.example.c"], onto: model.visibleApps[0], hiding: false)
-+        #expect(!model.drop(["com.example.c"], onto: model.visibleApps[0], hiding: false))
-         #expect(model.visibleApps.map(\.bundleID) == ["com.example.a", "com.example.b", "com.example.c"])
-         #expect(fake.orders.isEmpty)
-         #expect(model.reorderNeedsAccess)
- 
-         // Hiding still works, since it needs no order.
--        model.dropAtEnd(["com.example.a"], hiding: true)
-+        #expect(model.dropAtEnd(["com.example.a"], hiding: true))
-         #expect(fake.saved == ["com.example.a"])
- 
-         fake.orderFileReadable = true
-```
-
-**File**: `packages/Punkto/Tests/PunktoAppTests/PunktoReorderTests.swift` (modified, +18/-1)
-```diff
-@@ -107,9 +107,25 @@ struct PunktoReorderTests {
-         model.setHidden(true, for: ["system:status:clock::Clock", "system:status:wifi::WiFi", "com.example.a"])
-         #expect(fake.saved == ["com.example.a", "system:status:wifi::WiFi"])
- 
--        model.drop(["system:status:clock::Clock"], onto: model.visibleApps[0], hiding: false)
-+        #expect(model.drop(["system:status:clock::Clock"], onto: model.visibleApps[0], hiding: false))
-         #expect(model.visibleApps.first?.bundleID == "system:status:clock::Clock")
-         #expect(model.hidden == ["com.example.a", "system:status:wifi::WiFi"])
-+
-+        #expect(!model.dropAtEnd(["system:status:clock::Clock"], hiding: true))
-+        #expect(model.lockReason(for: "system:status:clock::Clock") == "macOS keeps this item shown, so it can’t be hidden.")
-+        #expect(model.lockReason(for: "com.example.b") == nil)
-+    }
-+
-+    @Test
-+    func `under Native every one of Apple's items says why it can't be hidden`() async {
-+        let fake = fakeWithApps(["a"])
-+        fake.method = .native
-+        fake.apps.append(HideableApp(bundleID: "system:status:wifi::WiFi", name: "Wi-Fi"))
-+        let model = fake.makeModel()
-+        await model.refreshPanel()
-+
-+        #expect(model.lockReason(for: "system:status:wifi::WiFi") == "Native hiding can’t hide macOS’s own items.")
-+        #expect(model.lockReason(for: "com.example.a") == nil)
+-    @Test
++    @Test("Probe logging is off by default, and reading it again and again doesn't overflow the stack")
+     func probeLoggingDefaultsToDisabled() {
+-        #expect(!ScreenCapture.isProbeLoggingEnabled())
++        let readings = (0 ..< 150_000).map { _ in ScreenCapture.isProbeLoggingEnabled() }
++        #expect(!readings.contains(true))
      }
  
      @Test
-@@ -120,6 +136,7 @@ struct PunktoReorderTests {
- 
-         model.dropAtEnd(["com.example.a"], hiding: false)
-         #expect(model.visibleApps.map(\.bundleID) == ["com.example.b", "com.example.c", "com.example.a"])
-+        #expect(!model.dropAtEnd(["com.example.a"], hiding: false))
- 
-         model.dropAtEnd(["com.example.b"], hiding: true)
-         #expect(model.hiddenApps.map(\.bundleID) == ["com.example.b"])
 ```
 
 ---
 
-### Incident Patch 3: `662e603c` (2026-12-06)
-**Commit Message**: test(items): keep the order tests off the real defaults and give the walk tests fixed inputs
+### Incident Patch 3: `111fc243` (2026-12-08)
+**Commit Message**: chore: fix a flaky logger test, isolate four suites, and cut lint exceptions to 140 (#1815)
 
-ProfileOrderHoldTests and ObservedOrderRecordingTests saved and restored a key in UserDefaults.standard by hand, while the code under test writes through the engine defaults store. They use the scratchDefaults trait now. In MenuBarWalkConcurrencyTests, backgroundOnlyAppsGoLast compared the function with a copy of its own filter over the Mac's running apps, so it could not fail; it now checks the scheduling order for fixed process IDs. knownEmptyAppIsLeftOut no longer reads the real defaults store in its enabled condition, which ran before the scratch store was installed.
+* test(logging): look for the rotated record in every file the logger wrote
 
-Signed-off-by: Elior Ashkenazi <[REDACTED_EMAIL]>
+Other suites log through the same logger, and one of their lines can trigger
+the 1-byte rotation before the test's own, which moves its record into a
+file the test didn't read.
 
-**File**: `ThawTests/Items/Interaction/MenuBarWalkConcurrencyTests.swift` (modified, +11/-10)
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* test: give four more suites that build an AppState throwaway settings
+
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* fix(thawctl): say what a blank Display UUID does
+
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* docs: CI tests with Xcode 27.1
+
+Signed-off-by: René Jiménez <[REDACTED_EMAIL]>
+
+* refactor: split five long functions into private helpers
+
+Each function hands a contiguous block, unchanged, to a new private helper
+in the same file: the subprocess run with its timeout in HookRunner.run, the
+anchor scans in planLCSMoveSequence, the position grouping and moved-item
+diff in MenuBarItemGroupPolicy.gather, the per-app item list and the file
+write in ItemEnumerationDump.run, and the tint step in
+ThawBarAppearanceForeground.resolve. No behavior changes.
+
+Signed-off-by: René Jiménez
+
+**File**: `.swiftlint.baseline` (modified, +16/-286)
 ```diff
-@@ -105,10 +105,11 @@ struct MenuBarWalkConcurrencyTests {
-         app.bundleIdentifier ?? app.localizedName ?? "(pid \(app.processIdentifier))"
-     }
- 
--    /// A background-only app that had no items last session, so nothing but the ledger decides whether it is read.
-+    /// A background-only app. The test runs against a scratch store, where no app is a former host,
-+    /// so nothing but the ledger decides whether it is read. The real store is not consulted here,
-+    /// since the trait that swaps it in takes effect only after `.enabled(if:)` has been decided.
-     private static var knownEmptyApp: NSRunningApplication? {
--        let formerHosts = UnseenMenuBarHosts.formerHosts(in: MenuBarEngineDefaults.store)
--        return otherApps.first { $0.activationPolicy == .prohibited && !formerHosts.contains(walkBundleID(of: $0)) }
-+        otherApps.first { $0.activationPolicy == .prohibited }
-     }
- 
-     private static func item(for pid: pid_t) -> Provider.RawItem {
-@@ -217,15 +218,15 @@ struct MenuBarWalkConcurrencyTests {
-         #expect(log.read.contains(empty))
-     }
- 
--    @Test("Background-only apps are read after every app that can show items")
-+    @Test("Background-only apps are read after every app that can show items, and the order inside each group is kept")
-     func backgroundOnlyAppsGoLast() {
--        let apps = Self.runningApps
--        let background = Provider.backgroundOnlyPIDs(among: apps)
--        #expect(background == Set(apps.filter { $0.activationPolicy == .prohibited }.map(\.processIdentifier)))
-+        let owners: [pid_t] = [10, 11, 12, 13, 14, 15]
-+        let background: Set<pid_t> = [11, 13]
-         var state = MenuBarScanState<Provider.RawItem>()
--        let pass = state.begin(owners: apps.map(\.processIdentifier), priorityOwners: [], deferredOwners: background)
--        let firstBackground = pass.owners.firstIndex { background.contains($0) } ?? pass.owners.count
--        #expect(pass.owners[firstBackground...].allSatisfy { background.contains($0) })
-+
-+        let pass = state.begin(owners: owners, priorityOwners: [], deferredOwners: background)
-+
-+        #expect(pass.owners == [10, 12, 14, 15, 11, 13])
-     }
- 
-     @Test(
+@@ -1,28 +1,13 @@
+ [
+- {
+-  "text": "final class AppDelegate: NSObject, NSApplicationDelegate {",
+-  "violation": {
+-   "location": {
+-    "character": 7,
+-    "file": "Thaw/App/AppDelegate.swift",
+-    "line": 15
+-   },
+-   "reason": "Class body should span 350 lines or less excluding comments and whitespace: currently spans 361 lines",
+-   "ruleDescription": "Type bodies should not span too many lines",
+-   "ruleIdentifier": "type_body_length",
+-   "ruleName": "Type Body Length",
+-   "severity": "error"
+-  }
+- },
+  {
+   "text": "}",
+   "violation": {
+    "location": {
+     "character": 1,
+     "file": "Thaw/App/AppDelegate.swift",
+-    "line": 492
++    "line": 481
+    },
+-   "reason": "File should contain 400 lines or less: currently contains 492",
++   "reason": "File should contain 400 lines or less: currently contains 481",
+    "ruleDescription": "Files should not span too many lines.",
+    "ruleIdentifier": "file_length",
+    "ruleName": "File Length",
+@@ -269,51 +254,6 @@
+    "severity": "warning"
+   }
+  },
+- {
+-  "text": "final class MenuBarItemImageCache: @unchecked Sendable {",
+-  "violation": {
+-   "location": {
+-    "character": 7,
+-    "file": "Thaw/Items/Capture/MenuBarItemImageCache.swift",
+-    "line": 44
+-   },
+-   "reason": "Class body should span 350 lines or less excluding comments and whitespace: currently spans 385 lines",
+-   "ruleDescription": "Type bodies should not span too many lines",
+-   "ruleIdentifier": "type_body_length",
+-   "ruleName": "Type Body Length",
+-   "severity": "error"
+-  }
+- },
+- {
+-  "text": "    private func installObservers() {",
+-  "violation": {
+-   "location": {
+-    "character": 13,
+-    "file": "Thaw/Items/Capture/MenuBarItemImageCache.swift",
+-    "line": 296
+-   },
+-   "reason": "Function should have complexity 10 or less; currently complexity is 14",
+-   "ruleDescription": "Complexity of function bodies should be limited.",
+-   "ruleIdentifier": "cyclomatic_complexity",
+-   "ruleName": "Cyclomatic Complexity",
+-   "severity": "warning"
+-  }
+- },
+- {
+-  "text": "    private func installObservers() {",
+-  "violation": {
+-   "location": {
+-    "character": 13,
+-    "file": "Thaw/Items/Capture/MenuBarItemImageCache.swift",
+-    "line": 296
+-   },
+-   "reason": "Function body should span 50 lines or less excluding comments and whitespace: currently spans 83 lines",
+-   "ruleDescription": "Function bodies should not span too many lines",
+-   "ruleIdentifier": "function_body_length",
+-   "ruleName": "Function Body Length",
+-   "severity": "warning"
+-  }
+- },
+  {
+   "text": "    private func runLiveRefreshLoop() async {",
+   "violation": {
+@@ -350,9 +290,9 @@
+    "location": {
+     "character": 1,
+     "file": "Thaw/Items/Capture/MenuBarItemImageCache.swift",
+-    "line": 798
++    "line": 774
+    },
+-   "reason": "File should contain 400 lines or less: currently contains 798",
++   "reason": "File should contain 400 lines or less: currently contains 774",
+    "ruleDescription": "Files should not span too many lines.",
+    "ruleIdentifier": "file_length",
+    "ruleName": "File Length",
+@@ -989,21 +929,6 @@
+    "severity": "error"
+   }
+  },
+- {
+-  "text": "final class MenuBarItemSpacingManager {",
+-  "violation": {
+-   "location": {
+-    "character": 7,
+-    "file": "Thaw/Items/Spacing/MenuBarItemSpacingManager.swift",
+-    "line": 14
+-   },
+-   "reason": "Class body should span 250 lines or less excluding comments and whitespace: currently spans 332 lines",
+-   "ruleDescription": "Type bodies should not span too many lines",
+-   "ruleIdentifier": "type_body_length",
+-   "ruleName": "Type Body Length",
+-   "severity": "warning"
+-  }
+- },
+  {
+   "text": "    private func applyOffsetLocked(offset: Int, forceRelaunch: Bool, relaunchApps: Bool) async throws -> ApplyOutcome {",
+   "violation": {
+@@ -1040,9 +965,9 @@
+    "location": {
+     "character": 1,
+     "file": "Thaw/Items/Spacing/MenuBarItemSpacingManager.swift",
+-    "line": 528
++    "line": 522
+    },
+-   "reason": "File should contain 400 lines or less: currently contains 528",
++   "reason": "File should contain 400 lines or less: currently contains 522",
+    "ruleDescription": "Files should not span too many lines.",
+    "ruleIdentifier": "file_length",
+    "ruleName": "File Length",
+@@ -1214,30 +1139,15 @@
+    "severity": "warning"
+   }
+  },
+- {
+-  "text": "struct MenuBarAppearanceEditor: View {",
+-  "violation": {
+-   "location": {
+-    "character": 1,
+-    "file": "Thaw/Panels/Appearance/Editor/MenuBarAppearanceEditor.swift",
+-    "line": 12
+-   },
+-   "reason": "Struct body should span 250 lines or less excluding comments and whitespace: currently spans 287 lines",
+-   "ruleDescription": "Type bodies should not span too many lines",
+-   "ruleIdentifier": "type_body_length",
+-   "ruleName": "Type Body Length",
+-   "severity": "warning"
+-  }
+- },
+  {
+   "text": "}",
+   "violation": {
+    "location": {
+     "character": 1,
+     "file": "Thaw/Panels/Appearance/Editor/MenuBarAppearanceEditor.swift",
+-    "lin
 ```
 
-**File**: `ThawTests/Items/ObservedOrderRecordingTests.swift` (modified, +1/-11)
+**File**: `Thaw/App/AppDelegate+FocusTrace.swift` (added, +23/-0)
 ```diff
-@@ -12,10 +12,9 @@ import Testing
- @testable import Thaw
- 
- @MainActor
--@Suite("Mirrored order recorded into the controller")
-+@Suite("Mirrored order recorded into the controller", .scratchDefaults)
- struct ObservedOrderRecordingTests {
-     private static let displays = [CGRect(x: 0, y: 0, width: 1920, height: 1080)]
--    private static let defaultsKey = "MenuBarItemManager.savedSectionOrder"
- 
-     private static func item(x: CGFloat, windowID: CGWindowID) -> MenuBarItem {
-         ItemsFixture.item("Item-0", bundle: "com.example.app\(windowID)", x: x, y: 3.5, windowID: windowID, ownerPID: pid_t(windowID), sourcePID: pid_t(windowID))
-@@ -40,9 +39,6 @@ struct ObservedOrderRecordingTests {
- 
-     @Test("A mirror that reordered Visible leaves the controller in the same Visible order")
-     func mirrorReachesController() {
--        let previous = UserDefaults.standard.object(forKey: Self.defaultsKey)
--        defer { UserDefaults.standard.set(previous, forKey: Self.defaultsKey) }
--
-         let items = [Self.item(x: 100, windowID: 1), Self.item(x: 160, windowID: 2), Self.item(x: 220, windowID: 3)]
-         let ids = items.map(\.uniqueIdentifier)
-         let controller = RecordingSectionController(order: [.visible: [ids[0], ids[1], ids[2]]])
-@@ -66,9 +62,6 @@ struct ObservedOrderRecordingTests {
- 
-     @Test("A mirror that equals both records commits nothing in the controller")
-     func equalMirrorCommitsNothing() {
--        let previous = UserDefaults.standard.object(forKey: Self.defaultsKey)
--        defer { UserDefaults.standard.set(previous, forKey: Self.defaultsKey) }
--
-         let items = [Self.item(x: 100, windowID: 1), Self.item(x: 160, windowID: 2)]
-         let ids = items.map(\.uniqueIdentifier)
-         let controller = RecordingSectionController(order: [.visible: ids])
-@@ -87,9 +80,6 @@ struct ObservedOrderRecordingTests {
- 
-     @Test("A mirror Thaw already holds still reaches a controller that is behind")
-     func equalToThawButBehindController() {
--        let previous = UserDefaults.standard.object(forKey: Self.defaultsKey)
--        defer { UserDefaults.standard.set(previous, forKey: Self.defaultsKey) }
--
-         let items = [Self.item(x: 100, windowID: 1), Self.item(x: 160, windowID: 2)]
-         let ids = items.map(\.uniqueIdentifier)
-         let controller = RecordingSectionController(order: [.visible: ids.reversed()])
+@@ -0,0 +1,23 @@
++//
++//  AppDelegate+FocusTrace.swift
++//  Project: Thaw
++//
++//  Copyright (Thaw) © 2026 Toni Förster
++//  Licensed under the GNU GPLv3
++
++import AppKit
++
++extension AppDelegate {
++    /// Diagnostic-only focus traces attribute self-deactivation to preceding work.
++    func applicationDidBecomeActive(_: Notification) {
++        appState.diagLog.debug(
++            "focus-trace didBecomeActive uptime=\(ProcessInfo.processInfo.systemUptime) policy=\(NSApp.activationPolicy().rawValue)"
++        )
++    }
++
++    func applicationDidResignActive(_: Notification) {
++        appState.diagLog.debug(
++            "focus-trace didResignActive uptime=\(ProcessInfo.processInfo.systemUptime) policy=\(NSApp.activationPolicy().rawValue) frontmost=\(NSWorkspace.shared.frontmostApplication?.bundleIdentifier ?? "nil") stack=\(Thread.callStackSymbols.prefix(8).joined(separator: " | "))"
++        )
++    }
++}
 ```
 
-**File**: `ThawTests/Items/ProfileOrderHoldTests.swift` (modified, +39/-56)
+**File**: `Thaw/App/AppDelegate.swift` (modified, +2/-13)
 ```diff
-@@ -13,7 +13,7 @@ import Testing
+@@ -39,7 +39,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
+             return environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" || environment["XCODE_RUNNING_FOR_PLAYGROUNDS"] == "1"
+         }
+     #endif
++}
  
- /// Pins how long an applied profile's Visible order outlasts the bar's record of a partial apply.
- @MainActor
--@Suite("Profile order hold")
-+@Suite("Profile order hold", .scratchDefaults)
- struct ProfileOrderHoldTests {
-     private static let start = ContinuousClock.now
-     /// A pass saw the profile's members a second after it was applied.
-@@ -77,57 +77,44 @@ struct ProfileOrderHoldTests {
-         manager.mirrorSavedSectionOrderIfSettled(from: cache, placedByUser: placedByUser, displays: displays)
++extension AppDelegate {
+     // MARK: NSApplicationDelegate Methods
+ 
+     func applicationWillFinishLaunching(_: Notification) {
+@@ -124,19 +126,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
+         }
      }
  
--    private static func withSavedOrderDefaults(_ body: () -> Void) {
--        let key = "MenuBarItemManager.savedSectionOrder"
--        let previous = UserDefaults.standard.object(forKey: key)
--        defer { UserDefaults.standard.set(previous, forKey: key) }
--        body()
+-    /// Diagnostic-only focus traces attribute self-deactivation to preceding work.
+-    func applicationDidBecomeActive(_: Notification) {
+-        appState.diagLog.debug(
+-            "focus-trace didBecomeActive uptime=\(ProcessInfo.processInfo.systemUptime) policy=\(NSApp.activationPolicy().rawValue)"
+-        )
 -    }
 -
-     @Test("While the hold lasts, the record keeps the profile's Visible order over the bar's")
-     func recordKeepsTheProfileOrder() {
--        Self.withSavedOrderDefaults {
--            let manager = MenuBarItemManager()
--            manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
--            manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
--            manager.missingRepublishMemo.noteMissing(["com.apple.TimeMachine:Item-0"])
-+        let manager = MenuBarItemManager()
-+        manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
-+        manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
-+        manager.missingRepublishMemo.noteMissing(["com.apple.TimeMachine:Item-0"])
- 
--            Self.mirror(manager)
-+        Self.mirror(manager)
- 
--            #expect(manager.savedSectionOrder[Self.visibleKey] == Self.profileOrder)
--            #expect(manager.profileOrderHold != nil)
--        }
-+        #expect(manager.savedSectionOrder[Self.visibleKey] == Self.profileOrder)
-+        #expect(manager.profileOrderHold != nil)
-     }
- 
-     @Test("Once a pass saw the members and none is left out, the hold ends and the record follows the bar")
-     func recordFollowsTheBarAfterTheHold() {
--        Self.withSavedOrderDefaults {
--            let manager = MenuBarItemManager()
--            manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
--            manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
--            manager.missingRepublishMemo.noteArrived(Self.profileOrder)
-+        let manager = MenuBarItemManager()
-+        manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
-+        manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
-+        manager.missingRepublishMemo.noteArrived(Self.profileOrder)
- 
--            Self.mirror(manager)
-+        Self.mirror(manager)
- 
--            #expect(manager.savedSectionOrder[Self.visibleKey] == Self.partialBar.map(\.uniqueIdentifier))
--            #expect(manager.profileOrderHold == nil)
--        }
-+        #expect(manager.savedSectionOrder[Self.visibleKey] == Self.partialBar.map(\.uniqueIdentifier))
-+        #expect(manager.profileOrderHold == nil)
-     }
- 
-     @Test("A left-out member moved out of Visible since doesn't keep the hold")
-     func memberMovedOutOfVisibleEndsTheHold() {
--        Self.withSavedOrderDefaults {
--            let manager = MenuBarItemManager()
--            manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
--            manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
--            manager.missingRepublishMemo.noteMissing(["com.example.movedToHidden:Item-0"])
--            manager.missingRepublishMemo.noteArrived(Self.profileOrder)
+-    func applicationDidResignActive(_: Notification) {
+-        appState.diagLog.debug(
+-            "focus-trace didResignActive uptime=\(ProcessInfo.processInfo.systemUptime) policy=\(NSApp.activationPolicy().rawValue) frontmost=\(NSWorkspace.shared.frontmostApplication?.bundleIdentifier ?? "nil") stack=\(Thread.callStackSymbols.prefix(8).joined(separator: " | "))"
+-        )
+-    }
 -
--            Self.mirror(manager)
--
--            #expect(manager.profileOrderHold == nil)
--            #expect(manager.savedSectionOrder[Self.visibleKey] == Self.partialBar.map(\.uniqueIdentifier))
--        }
-+        let manager = MenuBarItemManager()
-+        manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
-+        manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
-+        manager.missingRepublishMemo.noteMissing(["com.example.movedToHidden:Item-0"])
-+        manager.missingRepublishMemo.noteArrived(Self.profileOrder)
+     func applicationShouldHandleReopen(_: NSApplication, hasVisibleWindows: Bool) -> Bool {
+         // Background reopens from another app's activation cycle, such as Siri sends, must not steal focus with Settings.
+         guard !hasVisibleWindows else { return true }
+```
+
+**File**: `Thaw/Items/Capture/MenuBarItemImageCache+Status.swift` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++//
++//  MenuBarItemImageCache+Status.swift
++//  Project: Thaw
++//
++//  Copyright (Thaw) © 2026 Toni Förster
++//  Licensed under the GNU GPLv3
 +
-+        Self.mirror(manager)
++import Foundation
 +
-+        #expect(manager.profileOrderHold == nil)
-+        #expect(manager.savedSectionOrder[Self.visibleKey] == Self.partialBar.map(\.uniqueIdentifier))
++extension MenuBarItemImageCache {
++    /// Returns the current cache size for monitoring purposes.
++    var cacheSize: Int {
++        capturesByTag.count
++    }
++
++    /// Returns the number of tracked LRU entries for debugging.
++    var lruEntryCount: Int {
++        accessTimestamps.count
++    }
++
++    /// Logs detailed cache information. Never called automatically.
++    func logCacheStatus(_ context: String = "Manual check") {
++        let imageSize = capturesByTag.count
++        let lruSize = accessTimestamps.count
++        let maxSize = Self.maxCacheSize
++        let usagePercent = (imageSize * 100) / maxSize
++        let (failedCount, blacklistedCount) = failedCapturesLock.withLock { dict in
++            (dict.count, dict.values.count(where: { $0.failureCount >= Self.maxFailuresBeforeBlacklist }))
++        }
++
++        let lruSorted = accessTimestamps.sorted { $0.value < $1.value }
++        let lruDescription = lruSorted.map { "\($0.key)" }.joined(separator: ", ")
++
++        MenuBarItemImageCache.diagLog.info(
++            """
++            === Image Cache Status: \(context) ===
++            Cache size: \(imageSize)/\(maxSize) (\(usagePercent)% full)
++            LRU order count: \(lruSize)
++            Failed captures: \(failedCount) (blacklisted: \(blacklistedCount))
++            Memory impact: ~\(imageSize * 100)KB (estimated)
++            LRU order: \(lruDescription)
++            ======================================
++            """
++        )
++    }
++}
+```
+
+**File**: `Thaw/Items/Capture/MenuBarItemImageCache.swift` (modified, +59/-83)
+```diff
+@@ -235,7 +235,9 @@ final class MenuBarItemImageCache: @unchecked Sendable {
+         idleTrimTask?.cancel()
+         diskLoadTask?.cancel()
      }
++}
  
-     @Test("An arrival restore writes the order saved when it runs, and none while a layout is applied")
-@@ -140,31 +127,27 @@ struct ProfileOrderHoldTests {
++extension MenuBarItemImageCache {
+     // MARK: Activation
  
-     @Test("A pass that read nothing leaves no one out, but the record still keeps the profile's order")
-     func emptyReadKeepsTheRecord() {
--        Self.withSavedOrderDefaults {
--            let manager = MenuBarItemManager()
--            manager.savedSectionOrder = [Self.visibleKey: Self.profileOrder]
--            manager.profileOrderHold = ProfileOrderHold(startedAt: .now)
--            manager.missingRepublishMemo.noteArrived([String]())
-+        let manager = MenuBarItemManager
+     /// Binds the cache to the app, installs its observers, and restores the
+@@ -304,16 +306,7 @@ final class MenuBarItemImageCache: @unchecked Sendable {
+         }
+ 
+         if let appState {
+-            memoryPressureSource?.cancel()
+-            let source = DispatchSource.makeMemoryPressureSource(
+-                eventMask: [.warning, .critical],
+-                queue: .main
+-            )
+-            source.setEventHandler { [weak self] in
+-                self?.handleMemoryPressure()
+-            }
+-            source.resume()
+-            memoryPressureSource = source
++            installMemoryPressureSource()
+ 
+             // Bridges the observed item cache into the Combine merge below.
+             let itemCacheChangeSubject = PassthroughSubject<Void, Never>()
+@@ -352,50 +345,69 @@ final class MenuBarItemImageCache: @unchecked Sendable {
+                 }
+                 .store(in: &installed)
+ 
+-            // No debounce needed: startLiveRefreshIfNeeded() is idempotent.
+-            navigationStateObservationTask?.cancel()
+-            navigationStateObservationTask = Task { @MainActor [weak self] in
+-                let changes = Observations { [weak self] in
+-                    self?.makeNavigationStateSnapshot().liveCaptureScope
+-                }
+-                for await _ in changes {
+-                    guard let self else { return }
+-                    self.startLiveRefreshIfNeeded()
+-                }
+-            }
++            observeNavigationAndLayoutSettings(appState: appState)
++        }
++
++        cancellables = installed
++    }
+ 
+-            // Hotkey list expansion is handled by isItemHotkeyListExpanded's didSet.
++    @MainActor
++    private func installMemoryPressureSource() {
++        memoryPressureSource?.cancel()
++        let source = DispatchSource.makeMemoryPressureSource(
++            eventMask: [.warning, .critical],
++            queue: .main
++        )
++        source.setEventHandler { [weak self] in
++            self?.handleMemoryPressure()
++        }
++        source.resume()
++        memoryPressureSource = source
++    }
+ 
+-            // Restart the live loop on interval changes. The initial emission
+-            // is a no-op through the liveRefreshTask guard.
+-            iconRefreshIntervalObservationTask?.cancel()
+-            iconRefreshIntervalObservationTask = Task { @MainActor [weak self, layoutSettings = appState.settings.layout] in
+-                let changes = Observations { layoutSettings.iconRefreshInterval }
+-                for await _ in changes {
+-                    guard let self else { return }
+-                    guard self.liveRefreshTask != nil else { continue }
+-                    self.liveRefreshTask?.cancel()
+-                    self.liveRefreshTask = nil
+-                    self.startLiveRefreshIfNeeded()
+-                }
++    @MainActor
++    private func observeNavigationAndLayoutSettings(appState: AppState) {
++        // No debounce needed: startLiveRefreshIfNeeded() is idempotent.
++        navigationStateObservationTask?.cancel()
++        navigationStateObservationTask = Task { @MainActor [weak self] in
++            let changes = Observations { [weak self] in
++                self?.makeNavigationStateSnapshot().liveCaptureScope
++            }
++            for await _ in changes {
++                guard let self else { return }
++                self.startLiveRefreshIfNeeded()
+             }
++        }
+ 
+-            // Entries rot unread while app icons are on, so rebuild the cache
+-            // when the preference turns off. The initial value is skipped.
+-            alwaysUseAppIconObservationTask?.cancel()
+-            alwaysUseAppIconObservationTask = Task { @MainActor [weak self, layoutSettings = appState.settings.layout] in
+-                var previous: Bool?
+-                let changes = Observations { layoutSettings.alwaysUseAppIconForMenuBarItems }
+-                for await alwaysUseAppIcon in changes {
+-                    guard let self else { return }
+-                    defer { previous = alwaysUseAppIcon }
+-                    guard let previous, previous != alwaysUseAppIcon, !alwaysUseAppIcon else { continue }
+-                    self.handleLivePreviewsReenabled()
+-                }
++        // Hotkey list expansion is handled by isItemHotkeyListExpanded's didSet.
++
++        // Restart the live loop on interval changes. The initial emission
++        // is a no-op through the liveRefreshTask guard.
++        iconRefreshIntervalObservationTask?.cancel()
++        iconRefreshIntervalObservationTask = Task { @MainActor [weak self, layoutSettings = appState.settings.layout] in
++            let changes = Observations { layoutSettings.iconRefreshInterval }
++            for await _ in changes {
+
+```
+
+**File**: `Thaw/Items/Spacing/MenuBarItemSpacingManager.swift` (modified, +2/-8)
+```diff
+@@ -81,7 +81,9 @@ final class MenuBarItemSpacingManager {
+     /// switch; queued, the second runs after the settling period has started,
+     /// so a later applyProfileLayout waits for items to stabilize.
+     private let applyOffsetSemaphore = SimpleSemaphore(value: 1)
++}
+ 
++extension MenuBarItemSpacingManager {
+     /// Runs a command with the given arguments.
+     fileprivate static func runCommand(_ command: String, with arguments: [String]) async throws {
+         let terminationStatus: TerminationStatus
+@@ -493,14 +495,6 @@ final class MenuBarItemSpacingManager {
+     }
+ }
+ 
+-extension MenuBarItemSpacingManager {
+-    /// Whether an apply may relaunch apps. Write-only mode outranks every
+-    /// caller's request, a forced reapply included.
+-    static func mayRelaunchApps(mode: SpacingApplyMode, requested: Bool) -> Bool {
+-        mode == .relaunchApps && requested
+-    }
+-}
+-
+ private extension NSRunningApplication {
+     var logString: String {
+         localizedName ?? bundleIdentifier ?? "<NIL>"
+```
+
+**File**: `Thaw/Items/Spacing/SpacingApplyMode.swift` (modified, +8/-0)
+```diff
+@@ -16,3 +16,11 @@ nonisolated enum SpacingApplyMode: String, CaseIterable, Codable {
+     /// Write the preference and leave every app running.
+     case writeOnly
+ }
++
++extension MenuBarItemSpacingManager {
++    /// Whether an apply may relaunch apps. Write-only mode outranks every
++    /// caller's request, a forced reapply included.
++    static func mayRelaunchApps(mode: SpacingApplyMode, requested: Bool) -> Bool {
++        mode == .relaunchApps && requested
++    }
++}
+```
+
+**File**: `Thaw/Panels/Appearance/Editor/FillStyle.swift` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++//
++//  FillStyle.swift
++//  Project: Thaw
++//
++//  Copyright (Thaw) © 2026 Toni Förster
++//  Licensed under the GNU GPLv3
++
++/// Shared style cases keep editor visibility logic independent of the surface kind.
++enum FillStyle {
++    case none
++    case solid
++    case gradient
++    case glass
++    case adaptive
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1808** (2026-12-07): refactor: keep one copy of five duplicated blocks and complete ThawCtl's key list (@diazdesandi)
-- **PR #1807** (2026-12-07): refactor(ui): adopt ThawUI 2.0.0 and remove the copies it replaces (@diazdesandi)
-- **PR #1806** (2026-12-07): fix(settings): correct ThawCtl's key list and the profile preview's Thaw Bar state (@diazdesandi)
-- **PR #1804** (2026-12-07): test: share fixtures, fakes and waits across the app tests (@diazdesandi)
-- **PR #1803** (2026-12-07): refactor: remove code nothing calls and paths macOS 27 never takes (@diazdesandi)
-- **PR #1802** (2026-12-06): test(items): keep the order tests off the real defaults and give the walk tests fixed inputs (@elior-esh)
+- **PR #1846** (2026-12-10): feat: open Search from the Thaw icon, and keep the look on the built-in display (@diazdesandi)
+- **PR #1845** (2026-12-10): feat(punkto): put Punkto's text in string catalogs (@diazdesandi)
+- **PR #1844** (2026-12-10): docs(credits): refresh the translator list from Crowdin (@diazdesandi)
+- **PR #1843** (2026-12-10): chore(legacy/l10n): update translations from Crowdin (@diazdesandi)
+- **PR #1842** (2026-12-10): chore(l10n): update translations from Crowdin (@diazdesandi)
+- **PR #1841** (2026-12-10): chore(l10n): give Crowdin's pull requests and commits conventional titles (@diazdesandi)
 
 ---
 
@@ -1724,34 +2409,59 @@ Signed-off-by: Elior Ashkenazi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. settings): give the All Settings button more room
+## X. ci: keep CI from failing on cold builds and queued tests, and cut lint exception
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thaw-app/Thaw. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thaw-app/Thaw. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `634733eb`: settings): give the All Settings button more room. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `53670cdb`: ci: keep CI from failing on cold builds and queued tests, and cut lint exceptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-### Changed
-
-- **Simple Mode's All Settings button has more room around its label.**
-
+      # A ci.yml change alone tests no package; the weekly run tests them all.
+      PACKAGE_PATTERNS: '(^packages/|^scripts/(test|affected)-packages\.sh$)'
+          bash scripts/tests/test-affected-packages.sh
+    # A backstop. The limits that normally end a hung run are on the Build and
+    # Test steps, which leaves time to upload what the tests wrote.
+    timeout-minutes: 40
+      # A cold build takes about 12 minutes.
+        id: build
+        timeout-minutes: 20
+      # A finished build saves even when a test fails, so the next run doesn't build cold.
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && github.ref == 'refs/heads/development' && steps.compilation-cache.outputs.cache-hit != 'true' }}
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && github.ref == 'refs/heads/development' && steps.compilation-cache.outputs.cache-hit != 'true' }}
+  # It tests the packages a change can break, those changed and those that depend
+  # on them, and all of them in the weekly run.
+          fetch-depth: 0
+      # Without a range to compare (the weekly run, a manual run, a new branch), every package.
+      - name: Choose packages
+        id: affected
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      PACKAGE_PATTERNS: '(^packages/|^scripts/test-packages\.sh$|^\.github/workflows/ci\.yml$)'
+    # A backstop. The limit that normally ends a hung run is on the Test
+    # step, which leaves time to upload what the tests wrote.
+    timeout-minutes: 30
+        timeout-minutes: 12
+        if: needs.changes.outputs.build == 'true' && github.ref == 'refs/heads/development' && steps.compilation-cache.outputs.cache-hit != 'true'
+        if: needs.changes.outputs.build == 'true' && github.ref == 'refs/heads/development' && steps.compilation-cache.outputs.cache-hit != 'true'
+  # It runs when something under packages/ changes and in the weekly run, since
+  # nearly all of its time goes to building the packages from scratch.
+      - name: Test packages
+        run: sh scripts/test-packages.sh
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `634733eb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `53670cdb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

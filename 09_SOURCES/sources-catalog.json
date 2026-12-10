@@ -965,8 +965,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
     "sourceVersion": "hf-meta-llama-llama-2-7b-chat-hf",
     "license": "Open-Source",
-    "contentHash": "cd41c11d85631f9a945203b5ac19a2a3beaa73299dc0c533fdbd9638de5dd817",
-    "lastHarvestedAt": "2026-12-05T20:10:31.491Z",
+    "contentHash": "d4a6316cd0c3dcf5e66a9011f6902edd92bfbaefdddd65301230d2f4d8e956fa",
+    "lastHarvestedAt": "2026-12-10T12:42:11.353Z",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf"
   },
   "hf-meta-llama-llama-2-7b": {
@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "70540da0",
+    "sourceVersion": "c75ea9a8",
     "license": "Apache-2.0",
-    "contentHash": "2076af28012febc3a90c3ecfb41a914eea5b24659aca8a381b5c086e744360e8",
-    "lastHarvestedAt": "2026-12-09T15:16:44.579Z",
+    "contentHash": "4680f0ed53d15a3e9333cc6784cb54cf473a8ff11827100777b0ce7ffc2046a7",
+    "lastHarvestedAt": "2026-12-10T12:42:21.179Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {
@@ -7833,10 +7833,10 @@
     "repository": "thaw-app/Thaw",
     "platform": "github",
     "sourceUrl": "https://github.com/thaw-app/Thaw",
-    "sourceVersion": "6656d61f",
+    "sourceVersion": "c8304e97",
     "license": "GPL-3.0",
-    "contentHash": "07bb43071ecd0766b71ed8a368f20486bea841e7843791afc6fb5f40a71c613c",
-    "lastHarvestedAt": "2026-12-07T15:12:27.331Z",
+    "contentHash": "b2847e6bcbd01895b229d76bcb3bdf9eb9efb7e23bf2975ed9bfde949b4b91fb",
+    "lastHarvestedAt": "2026-12-10T12:42:19.279Z",
     "learningId": "learn-github-thaw-app-thaw"
   },
   "rtk-ai-rtk": {

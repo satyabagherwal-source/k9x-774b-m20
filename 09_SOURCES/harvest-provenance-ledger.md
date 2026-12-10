@@ -17890,3 +17890,6 @@ Every entry in this ledger must capture:
 | `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `01e4ec6d` | Multi-dimensional audit evidence | 2026-12-10T12:31:32.898Z |
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `f249f157` | Multi-dimensional audit evidence | 2026-12-10T12:31:34.806Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `4d5b22be` | Multi-dimensional audit evidence | 2026-12-10T12:31:39.853Z |
+| `learn-huggingface-meta-llama-llama-2-7b-chat-hf` | `https://huggingface.co/meta-llama/Llama-2-7b-chat-hf` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-10T12:42:11.353Z |
+| `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `c8304e97` | Multi-dimensional audit evidence | 2026-12-10T12:42:19.279Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `c75ea9a8` | Multi-dimensional audit evidence | 2026-12-10T12:42:21.179Z |

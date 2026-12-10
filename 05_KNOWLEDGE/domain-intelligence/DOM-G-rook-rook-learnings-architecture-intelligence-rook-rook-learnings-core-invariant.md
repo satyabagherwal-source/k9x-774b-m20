@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T15:16:49.899Z",
+  "timestamp": "2026-12-10T12:42:28.486Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rook-rook-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rook-rook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T15:16:49.899Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T12:42:28.486Z`  
 > **Learning ID**: `LEARN-EVO-rook-rook-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
 - **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source**: github ([https://github.com/rook/rook](https://github.com/rook/rook))  
-> **Source Version**: `70540da0`  
+> **Source Version**: `c75ea9a8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T15:16:43.016Z  
+> **Timestamp**: 2026-12-10T12:42:19.563Z  
 > **Learning ID**: `learn-github-rook-rook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T15:16:43.010Z  
+> **Harvest Timestamp**: 2026-12-10T12:42:19.558Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13737 stars
+- **Stars / Engagement**: 13736 stars
 
 ---
 
@@ -1434,11 +1434,11 @@ func quanityToInt64(qty string) (*int64, error) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #18805** (2026-11-24): **NixOS documentation references missing CSI Helm values in Rook v1.20.7**
-  *Symptoms*: **Is this a bug report or feature request?**  - Bug Report  **Deviation from expected behavior:**  The [[NixOS prerequisites documentation](https://rook.io/docs/rook/v1.20/Getting-Started/Prerequisites/prerequisites/#nixos)](https://rook.io/docs/rook/v1.20/Getting-Started/Prerequisites/prerequisites/#nixos) instructs users to uncomment and configure the following values in the Rook Helm chart's `values.yaml`:  - `csiRBDPluginVolume` - `csiRBDPluginVolumeMount` - `csiCephFSPluginVolume` - `csiCephFSPluginVolumeMount`  However, none of these values exist in the v1.20.7 Helm chart's [`[values.yaml](https://github.com/rook/rook/blob/v1.20.7/deploy/charts/rook-ceph/values.yaml)`](https://github.com/rook/rook/blob/v1.20.7/deploy/charts/rook-ceph/values.yaml).  **Expected behavior:**  The documentation should reference values that are actually available in the Helm chart or explain the correct configuration for Rook v1.20.7.  **How to reproduce it:**  Compare the NixOS documentation with the `values.yaml` of the v1.20.7 Helm chart.  **Environment:**  - OS: NixOS - Kernel: 6.18.55 - Rook version: v1.20.7 - Ceph version: v20.2.4 (Tentacle) - Kubernetes: K3s
+- **Issue #18985** (2026-12-09): **RequireStatusRefs can pass its wait on stale .status.keys and then fail on ResourceVersion**
+  *Symptoms*: > This is @jhoblitt's AI agent.  **Is this a bug report or feature request?** * Bug Report  **Deviation from expected behavior:**  The object integration helper `RequireStatusRefs` waits only until the number of status secret references equals the number expected, then calls `AssertRefs`, which compares each reference's `ResourceVersion` with the live Secret once ([secrets.go#L44-L60](https://github.com/rook/rook/blob/4f047ce4415b5b41fd415407ed517a4b43d861ca/tests/integration/object/util/secrets/secrets.go#L44-L60), [#L66-L84](https://github.com/rook/rook/blob/4f047ce4415b5b41fd415407ed517a4b43d861ca/tests/integration/object/util/secrets/secrets.go#L66-L84)). After a Secret's data is updated in place, as `TestObjectStoreUserKeys` does with `test-userkeys-secret1` ([keys.go#L289-L307](https://github.com/rook/rook/blob/4f047ce4415b5b41fd415407ed517a4b43d861ca/tests/integration/object/user/keys/keys.go#L289-L307)), the count is already right from the previous reconcile, so the wait passes at once and the comparison can run before the operator has written the new `ResourceVersion`.  Seen once: https://github.com/rook/rook/actions/runs/47261168553/job/145212854533 (TestCephObjectSuiteTLS (v1.37.0), attempt 2 of the run, 2026-12-04; attempt 3 passed).  ``` === RUN   TestCephObjectSuite/TestWithTLS/ObjectStoreUser_keys/cephObjectStoreUser_"test-userkeys-user1"_has_.status.keys_set#03     secrets.go:58:         Error Trace:	/home/runner/work/rook/rook/tests/integration/object/util/se
 
-- **Issue #18743** (2026-11-09): **Race can lead to blocked update/upgrade when a Ceph version introduces new health error**
-  *Symptoms*: <!-- **Are you in the right place?** 1. For issues or feature requests, please create an issue in this repository. 2. For general technical and non-technical questions, we are happy to help you on our [Rook.io Slack](https://slack.rook.io/). 3. Did you already search the existing open issues for anything similar? -->  **Is this a bug report or feature request?** * Bug Report  **Deviation from expected behavior:**  When Rook restarts after (some) mons are updated but before mon `postMonStartupActions()` complete, Rook can get stuck unable to reconcile the Ceph cluster due to health errors that Rook is otherwise intended to ignore.  **Expected behavior:**  Rook should always ignore the health errors defined [here](https://github.com/rook/rook/blob/a53a960adc15ec4c167c6ef9714e0b4ca009aff1/pkg/operator/ceph/controller/controller_utils.go#L214-L222) for any check that gates reconciliation.  Today, this is not the case for the pre-reconciliation Ceph version check [here](https://github.com/rook/rook/blob/8e7650583263e735b75cbbfd4b52b91bc9b74113/pkg/operator/ceph/cluster/version.go#L194-L210).  The pre-reconciliation check uses a simplified check that prohibits reconciliation from beginning on any HEALTH_ERR, even those intended to be ignored by code above.  **How to reproduce it (minimal and precise):**  Repro is as follows: - Install a Rook cluster with 3 mons using Ceph v19.2.0.   - Required: `skipUpgradeChecks: false` - Update the cluster to Ceph v19.2.6. - Force delete the rook
+- **Issue #18984** (2026-12-09): **Reconcile failure Events mangle error text that contains a percent sign**
+  *Symptoms*: > This is @jhoblitt's AI agent.  **Is this a bug report or feature request?** * Bug Report  **Deviation from expected behavior:**  `ReportReconcileResult` builds the failure message with `fmt.Sprintf` and then passes it as the `note` argument of `recorder.Eventf`, which is itself a format string ([reporting.go#L143-L150](https://github.com/rook/rook/blob/v1.21.3/pkg/operator/ceph/reporting/reporting.go#L143-L150)). Any `%` in the error, for example from a URL-encoded value, is read as a formatting verb, so the `ReconcileFailed` Event shows `%!C(MISSING)` and similar in place of the original text. The operator log line, written with `logger.Errorf("%s", errorMsg)`, is correct.  **Expected behavior:**  The Event note matches the logged message, for example by calling `Eventf(..., "%s", errorMsg)`.  **How to reproduce it (minimal and precise):**  1. Save as `pkg/operator/ceph/reporting/event_percent_test.go`:     ```go    package reporting     import (    	"bytes"    	"testing"     	"github.com/coreos/pkg/capnslog"    	"github.com/pkg/errors"    	cephv1 "github.com/rook/rook/pkg/apis/ceph.rook.io/v1"    	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"    	"k8s.io/apimachinery/pkg/types"    	"k8s.io/client-go/tools/events"    	"sigs.k8s.io/controller-runtime/pkg/reconcile"    )     func TestReconcileErrorWithPercent(t *testing.T) {    	logBuf := &bytes.Buffer{}    	capnslog.SetFormatter(capnslog.NewLogFormatter(logBuf, "", 0))    	logger := capnslog.NewPackageLogger("github.com/roo
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1455,451 +1455,125 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e045cbc2` (2026-12-08)
-**Commit Message**: docs: fix the cephx key rotation flag in provider-export examples
+### Incident Patch 1: `23a56c5f` (2026-12-09)
+**Commit Message**: security: make secret write operation idempotent
 
-The --cephx-key-rotate entry told users to set --cephx-key-rotation
-rotate or --cephx-key-rotation revert. create-external-cluster-resources.py
-defines only --cephx-key-rotate, so a copied example fails with an
-unrecognized arguments error. Use the flag the entry documents.
+When the encryption-kms-get-kek init container restarts within the same pod (due to crashes or other failures), it fails to write the encryption key file with a “permission denied” error. The key file is stored in an emptyDir volume, which is pod-scoped and persists across container restarts within the same pod. The file is written with read-only mode (0400) for security, and the encryption-kms-get-kek container intentionally drops all capabilities (CAP_DAC_OVERRIDE) to run unprivileged. This means that even as root, it cannot overwrite the existing read-only file on subsequent restarts.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Joshua Hoblitt <[REDACTED_EMAIL]>
+This caused the write operation to fail on every restart attempt after the first one, resulting in permanent pod failures with no recovery path.
 
-**File**: `Documentation/CRDs/Cluster/external-cluster/provider-export.md` (modified, +1/-1)
+This PR fixes this by deleting the existing key file (if present) before writing the new one. This makes the write operation idempotent, allowing the container to successfully restart and recover from transient failures.
+
+Signed-off-by: Prabhala Tara Aasrita <[REDACTED_EMAIL]>
+
+**File**: `cmd/rook/secret.go` (modified, +8/-0)
 ```diff
-@@ -44,7 +44,7 @@ python3 create-external-cluster-resources.py --rbd-data-pool-name <pool_name> --
- * `--topology-failure-domain-label`: (optional) K8s cluster failure domain label (example: zone, rack, or host) for the topology-pools that match the ceph domain
- * `--topology-failure-domain-values`: (optional) Comma-separated list of the k8s cluster failure domain values corresponding to each of the pools in the `topology-pools` list
- * `--config-file`: Path to the configuration file, Priority: command-line-args > config.ini values > default values
--* `--cephx-key-rotate`: Enable cephx key rotation for the users created by this script. This will create a new user with suffix `.{x}` and update the secrets with the new key. Set `--cephx-key-rotation rotate` to initiate rotation. To revert keys to the prior generation, set `--cephx-key-rotation revert`
-+* `--cephx-key-rotate`: Enable cephx key rotation for the users created by this script. This will create a new user with suffix `.{x}` and update the secrets with the new key. Set `--cephx-key-rotate rotate` to initiate rotation. To revert keys to the prior generation, set `--cephx-key-rotate revert`
- Note: If user are reverting to prior generation, then the user should manually delete the prior used user keys from the cluster after reverting.
- * `--cephx-key-type`: When new Ceph client keys are created or when CephX key rotation is enabled (see --cephx-key-rotate), this will request Ceph create a specific type of key. If not specified, Ceph will use its configured preferred key type. If keys already exist, this flag is a no-op. Recommended: use the highest key type supported by the Linux kernel running on Rook cluster nodes. Supported key types: 'aes', 'aes256k' (recommended if supported).
+@@ -118,6 +118,14 @@ func getSecret(cmd *cobra.Command, args []string) {
+ 		rook.TerminateFatal(errors.Errorf("secret key %q is empty", secretName))
+ 	}
  
++	// Delete the existing secret file if present to make the write idempotent.
++	// This ensures that if the container restarts within the same pod, it can overwrite
++	// the previously written file without hitting permission denied errors.
++	err = os.Remove(secretPath)
++	if err != nil && !os.IsNotExist(err) {
++		rook.TerminateFatal(errors.Wrapf(err, "failed to remove existing secret file %q", secretPath))
++	}
++
+ 	// Write down the secret to a file
+ 	err = os.WriteFile(secretPath, []byte(s), 0o400)
+ 	if err != nil {
 ```
 
 ---
 
-### Incident Patch 2: `c748bbdf` (2026-12-08)
-**Commit Message**: test: assign the OBC fixtures before returning them
+### Incident Patch 2: `9b7125d8` (2026-12-09)
+**Commit Message**: Merge pull request #18999 from taraasrita10/kms-key-rewrite-dfbugs-11318
 
-createOBResources returned two multi-line composite literals from one
-return statement. The Go 1.26 and Go 1.27 printers indent that statement
-differently, so a gofmt built with either rejects the other's layout,
-and golangci-lint v2.15 formats with the Go 1.27 printer. Assigning each
-literal to a variable first gives a layout that both accept.
+security: make secret write operation idempotent
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Joshua Hoblitt <[REDACTED_EMAIL]>
-
-**File**: `pkg/operator/ceph/object/notification/obc_label_controller_test.go` (modified, +39/-37)
+**File**: `cmd/rook/secret.go` (modified, +8/-0)
 ```diff
-@@ -35,46 +35,48 @@ const (
- )
+@@ -118,6 +118,14 @@ func getSecret(cmd *cobra.Command, args []string) {
+ 		rook.TerminateFatal(errors.Errorf("secret key %q is empty", secretName))
+ 	}
  
- func createOBResources(name, provisioner string) (*bktv1alpha1.ObjectBucketClaim, *bktv1alpha1.ObjectBucket) {
--	return &bktv1alpha1.ObjectBucketClaim{
--			ObjectMeta: metav1.ObjectMeta{
--				Name:      name,
--				Namespace: testNamespace,
--				Labels:    map[string]string{bucketProvisionerLabelKey: provisioner},
--			},
--			TypeMeta: metav1.TypeMeta{
--				Kind: "ObjectBucketClaim",
--			},
--			Spec: bktv1alpha1.ObjectBucketClaimSpec{
--				StorageClassName:   testSCName,
--				GenerateBucketName: name,
--			},
--			Status: bktv1alpha1.ObjectBucketClaimStatus{
--				Phase: bktv1alpha1.ObjectBucketClaimStatusPhasePending,
--			},
--		}, &bktv1alpha1.ObjectBucket{
--			ObjectMeta: metav1.ObjectMeta{
--				Name:      name,
--				Namespace: testNamespace,
--				Labels:    map[string]string{bucketProvisionerLabelKey: provisioner},
--			},
--			TypeMeta: metav1.TypeMeta{
--				Kind: "ObjectBucket",
--			},
--			Spec: bktv1alpha1.ObjectBucketSpec{
--				StorageClassName: testSCName,
--				Connection: &bktv1alpha1.Connection{
--					Endpoint: &bktv1alpha1.Endpoint{
--						BucketHost: "rook-ceph-rgw-test-store.rook-ceph.svc",
--					},
--				},
--				ClaimRef: &corev1.ObjectReference{
--					Name: name,
-+	obc := &bktv1alpha1.ObjectBucketClaim{
-+		ObjectMeta: metav1.ObjectMeta{
-+			Name:      name,
-+			Namespace: testNamespace,
-+			Labels:    map[string]string{bucketProvisionerLabelKey: provisioner},
-+		},
-+		TypeMeta: metav1.TypeMeta{
-+			Kind: "ObjectBucketClaim",
-+		},
-+		Spec: bktv1alpha1.ObjectBucketClaimSpec{
-+			StorageClassName:   testSCName,
-+			GenerateBucketName: name,
-+		},
-+		Status: bktv1alpha1.ObjectBucketClaimStatus{
-+			Phase: bktv1alpha1.ObjectBucketClaimStatusPhasePending,
-+		},
++	// Delete the existing secret file if present to make the write idempotent.
++	// This ensures that if the container restarts within the same pod, it can overwrite
++	// the previously written file without hitting permission denied errors.
++	err = os.Remove(secretPath)
++	if err != nil && !os.IsNotExist(err) {
++		rook.TerminateFatal(errors.Wrapf(err, "failed to remove existing secret file %q", secretPath))
 +	}
-+	ob := &bktv1alpha1.ObjectBucket{
-+		ObjectMeta: metav1.ObjectMeta{
-+			Name:      name,
-+			Namespace: testNamespace,
-+			Labels:    map[string]string{bucketProvisionerLabelKey: provisioner},
-+		},
-+		TypeMeta: metav1.TypeMeta{
-+			Kind: "ObjectBucket",
-+		},
-+		Spec: bktv1alpha1.ObjectBucketSpec{
-+			StorageClassName: testSCName,
-+			Connection: &bktv1alpha1.Connection{
-+				Endpoint: &bktv1alpha1.Endpoint{
-+					BucketHost: "rook-ceph-rgw-test-store.rook-ceph.svc",
- 				},
- 			},
--			Status: bktv1alpha1.ObjectBucketStatus{
--				Phase: bktv1alpha1.ObjectBucketStatusPhaseBound,
-+			ClaimRef: &corev1.ObjectReference{
-+				Name: name,
- 			},
--		}
-+		},
-+		Status: bktv1alpha1.ObjectBucketStatus{
-+			Phase: bktv1alpha1.ObjectBucketStatusPhaseBound,
-+		},
-+	}
-+	return obc, ob
- }
- 
- func createBucketNotification(name string) *cephv1.CephBucketNotification {
++
+ 	// Write down the secret to a file
+ 	err = os.WriteFile(secretPath, []byte(s), 0o400)
+ 	if err != nil {
 ```
 
 ---
 
-### Incident Patch 3: `100fc794` (2026-12-08)
-**Commit Message**: Merge pull request #18962 from jhoblitt/leakguard-rune-floor
+### Incident Patch 3: `c911001d` (2026-12-09)
+**Commit Message**: Merge pull request #19006 from obnoxxx/fix-md-links
 
-test: search for leak guard values of 8 characters or more
+doc: fix broken links
 
-**File**: `Documentation/Contributing/rook-test-framework.md` (modified, +2/-2)
+**File**: `Documentation/Contributing/development-flow.md` (modified, +1/-1)
 ```diff
-@@ -126,8 +126,8 @@ It searches that capture for:
-     toolbox before the teardown; and the values a test registers. Each value is searched raw, base64
-     and hex encoded, query escaped, as the body of the string Go's `%q` or JSON renders, and as Go
-     renders its bytes; the lines of a value spanning lines, such as a PEM key's body, are searched
--    too. Secret values shorter than 16 bytes, other values shorter than 8 bytes, and keys that are
--    identifiers by design (see below), are not searched for.
-+    too. Values shorter than 8 characters, and keys whose values are public by design or only
-+    identify a credential (see below), are not searched for.
- * **Credential patterns**: the default rules of [betterleaks](https://github.com/betterleaks/betterleaks)
-     and Rook's own rules for cephx keys and S3 secret keys.
+@@ -3,7 +3,7 @@ title: Development Flow
+ ---
+ 
+ Thank you for your time and effort to help us improve Rook! Here are a few steps to get started. If you have any questions,
+-don't hesitate to reach out to us on our [Slack](https://rook-io.slack.com) dev channel. Sign up for the Rook Slack [here](https://slack.rook.io).
++don't hesitate to reach out to us on our Slack dev channel. Sign up for the Rook Slack [here](https://slack.rook.io).
+ 
+ ## Prerequisites
  
 ```
 
-**File**: `tests/framework/leakguard/exact.go` (modified, +21/-13)
+**File**: `Documentation/Getting-Started/quickstart.md` (modified, +1/-1)
 ```diff
-@@ -31,15 +31,23 @@ import (
- 	"strconv"
- 	"strings"
- 	"unicode"
-+	"unicode/utf8"
- )
+@@ -4,7 +4,7 @@ title: Quickstart
  
--// minSecretLen is the shortest value worth searching for; shorter ones match
--// unrelated text too often to mean a leak.
--const minSecretLen = 8
-+// minSecretRunes is the shortest value worth searching for, in characters;
-+// shorter ones match unrelated text too often to mean a leak. A value is
-+// measured in runes, not bytes, so that its length as text decides whatever
-+// its encoding; an invalid UTF-8 byte counts as one.
-+const minSecretRunes = 8
+ Welcome to Rook! We hope you have a great experience installing the Rook **cloud-native storage orchestrator** platform to enable highly available, durable Ceph storage in Kubernetes clusters.
  
--// minLineFormLen is the shortest line of a multi-line value searched for on
--// its own.
--const minLineFormLen = 16
-+// minLineFormRunes is the shortest line of a multi-line value searched for on
-+// its own, in characters.
-+const minLineFormRunes = 16
-+
-+// longEnough reports whether s holds at least n runes.
-+func longEnough(s string, n int) bool {
-+	return utf8.RuneCountInString(s) >= n
-+}
+-Don't hesitate to ask questions in our [Slack channel](https://rook-io.slack.com). Sign up for the Rook Slack [here](https://slack.rook.io).
++Don't hesitate to ask questions in our Slack channel. Sign up for the Rook Slack [here](https://slack.rook.io).
  
- type exactSecret struct {
- 	what  string
-@@ -58,15 +66,15 @@ type exactMatch struct {
- // fmt's %q renders and that encoding/json renders with and without HTML
- // escaping. A value spanning lines is also searched for without its trailing
- // newline, in each of those forms, and raw for each of its lines, trimmed,
--// that holds no whitespace and is at least minLineFormLen bytes, as key
-+// that holds no whitespace and is at least minLineFormRunes characters, as key
- // material such as a PEM body line is; PEM armor, a keyring's bracketed
- // section header and its caps lines, and the lines of a certificate, which is
--// public, are not. Values and forms shorter than minSecretLen are ignored; a
--// value without its trailing newline counts as a value.
-+// public, are not. Values and forms shorter than minSecretRunes characters are
-+// ignored; a value without its trailing newline counts as a value.
- func NewExactMatch(secrets []Secret) Detector {
- 	d := &exactMatch{}
- 	for _, s := range secrets {
--		if len(s.Value) < minSecretLen {
-+		if !longEnough(s.Value, minSecretRunes) {
- 			continue
- 		}
- 		d.secrets = append(d.secrets, exactSecret{what: s.Source + "/" + s.Name, forms: exactForms(s.Value)})
-@@ -77,7 +85,7 @@ func NewExactMatch(secrets []Secret) Detector {
- func exactForms(value string) [][]byte {
- 	forms := encodedForms(value)
- 	if strings.Contains(value, "\n") {
--		if trimmed := strings.TrimRight(value, "\r\n"); len(trimmed) >= minSecretLen {
-+		if trimmed := strings.TrimRight(value, "\r\n"); longEnough(trimmed, minSecretRunes) {
- 			forms = append(forms, encodedForms(trimmed)...)
- 		}
- 		inCertificate := false
-@@ -89,15 +97,15 @@ func exactForms(value string) [][]byte {
- 			case strings.HasPrefix(line, "-----END "):
- 				inCertificate = false
- 			case isKeyringHeader(line):
--			case !inCertificate && len(line) >= minLineFormLen && !strings.ContainsFunc(line, unicode.IsSpace):
-+			case !inCertificate && longEnough(line, minLineFormRunes) && !strings.ContainsFunc(line, unicode.IsSpace):
- 				forms = append(forms, line)
- 			}
- 		}
- 	}
+ This guide will walk through the basic setup of a Ceph cluster and enable K8s applications to consume block, object, and file storage.
  
- 	var unique [][]byte
- 	for _, form := range forms {
--		if len(form) >= minSecretLen && !slices.ContainsFunc(unique, func(u []byte) bool { return string(u) == form }) {
-+		if longEnough(form, minSecretRunes) && !slices.ContainsFunc(unique, func(u []byte) bool { return string(u) == form }) {
- 			unique = append(unique, []byte(form))
- 		}
- 	}
 ```
 
-**File**: `tests/framework/leakguard/exact_test.go` (modified, +18/-1)
+**File**: `Documentation/README.md` (modified, +1/-1)
 ```diff
-@@ -147,7 +147,7 @@ func TestExactMatchMultiLineValueLines(t *testing.T) {
- }
+@@ -28,4 +28,4 @@ For detailed design documentation, see also the [design docs](https://github.com
  
- // A line of a multi-line value is a form only if it is whitespace free and at
--// least 16 bytes, as key material is; a keyring's section header, key line
-+// least 16 characters, as key material is; a keyring's section header, key line
- // and caps lines are not. Its key is collected as a secret of its own instead.
- func TestExactMatchKeyringStructureLinesAreNotForms(t *testing.T) {
- 	const keyringKey = "AQBkeyringkeyexamplevalue012345=="
-@@ -340,3 +340,20 @@ func TestExactMatchValueWithoutTrailingNewline(t *testing.T) {
- 		{Detector: d.Name(), What: "k8s-secret/ns/s:password", Location: Location{File: rel, Line: 1}},
- 	}, findings)
- }
-+
-+// The floor counts characters, not bytes, so a value of seven two-byte
-+// characters is not searched for.
-+func TestExactMatchFloorCountsRunes(t *testing.T) {
-+	path, rel := writeLog(t, "ééééééé\nüüüüüüüü\n")
-+
-+	d := NewExactMatch([]Secret{
-+		{Source: "registered", Name: "seven-runes", Value: "ééééééé"},
-+		{Source: "registered", Name: "eight-runes", Value: "üüüüüüüü"},
-+	})
-+	findings, err := d.ScanFile(path, rel)
-+	require.NoError(t, err)
-+
-+	assert.Equal(t, []Finding{
-+		{Detector: d.Name(), What: "registered/eight-runes", Location: Location{File: rel, Line: 2}},
-+	}, findings)
-+}
+ ## Need help? Be sure to join the Rook Slack
+ 
+-If you have any questions along the way, don't hesitate to ask in our [Slack channel](https://rook-io.slack.com). Sign up for the Rook Slack [here](https://slack.rook.io).
++If you have any questions along the way, don't hesitate to ask in our Slack channel. Sign up for the Rook Slack [here](https://slack.rook.io).
 ```
 
-**File**: `tests/framework/leakguard/guard.go` (modified, +1/-1)
+**File**: `Documentation/Storage-Configuration/Advanced/key-management-system.md` (modified, +1/-1)
 ```diff
-@@ -277,7 +277,7 @@ func (g *Guard) scan(c collection) Result {
- func searchable(secrets []Secret) int {
- 	n := 0
- 	for _, s := range secrets {
--		if len(s.Value) >= minSecretLen {
-+		if longEnough(s.Value, minSecretRunes) {
- 			n++
- 		}
- 	}
-```
-
-**File**: `tests/framework/leakguard/sources.go` (modified, +37/-32)
-```diff
-@@ -31,37 +31,41 @@ const (
- 	sourceCephx      = "cephx"
- 	sourceK8sSecret  = "k8s-secret"
- 	sourceRegistered = "registered"
--
--	// minK8sSecretLen drops short values such as flags and IDs, which would
--	// match innocent text and are not worth guarding.
--	minK8sSecretLen = 16
- )
+@@ -261,7 +261,7 @@ Make a record of it; we need it in the CRD.
  
- // k8sSecretKeysSkipped holds the keys whose data is public by design: the
- // cluster CA; the namespace of a service account token; the identifiers and
- // addresses Rook stores beside credentials and logs routinely, such as the
--// cluster FSID, cephx user names, monitor addresses, and an object store's
--// endpoint URL and TLS Secret name; and the identifying half of a credential
--// pair, which Rook logs too: an S3 access key ID, as stored by the object user,
--// the admin ops user and the realm keys Secrets, or a Kafka user name. A key
--// is skipped by name in every Secret of every guarded namespace, not in one
--// Secret, so never add a key whose value could be key material, a password or
--// a token in any Secret.
-+// cluster FSID, cephx user names, monitor addresses, an object store's
-+// endpoint URL and TLS Secret name, and a keystone service user's project and
-+// domain names, which RGW logs with its configuration; the identifying half of
-+// a credential pair, which is logged too: an S3 access key ID, as stored by
-+// the object user, the admin ops user and the realm keys Secrets, a Kafka user
-+// name, or a keystone service user name; and a keystone service user's auth
-+// type, whose one accepted value is the word password. A key is skipped by
-+// name in every Secret of every guarded namespace, not in one Secret, so never
-+// add a key whose value could be key material, a password or a token in any
-+// Secret.
- var k8sSecretKeysSkipped = map[string]bool{
--	"access-key":          true,
--	"AccessKey":           true,
--	"accessKey":           true,
--	"AWS_ACCESS_KEY_ID":   true,
--	"ca.crt":              true,
--	"ceph-username":       true,
--	"Endpoint":            true,
--	"fsid":                true,
--	"mon_host":            true,
--	"mon_initial_members": true,
--	"namespace":           true,
--	"SSLCertSecretName":   true,
--	"user-name":           true,
--	"userID":              true,
-+	"access-key":             true,
-+	"AccessKey":              true,
-+	"accessKey":              true,
-+	"AWS_ACCESS_KEY_ID":      true,
-+	"ca.crt":                 true,
-+	"ceph-username":          true,
-+	"Endpoint":               true,
-+	"fsid":                   true,
-+	"mon_host":               true,
-+	"mon_initial_members":    true,
-+	"namespace":              true,
-+	"OS_AUTH_TYPE":           true,
-+	"OS_PROJECT_DOMAIN_NAME": true,
-+	"OS_PROJECT_NAME":        true,
-+	"OS_USER_DOMAIN_NAME":    true,
-+	"OS_USERNAME":            true,
-+	"SSLCertSecretName":      true,
-+	"user-name":              true,
-+	"userID":                 true,
- }
+ On the IBM Cloud, the user must create a Service ID, then assign an Access Policy to this service.
+ Ultimately, a Service API Key needs to be generated. All the steps are summarized in the [official
+-documentation](https://www.ibm.com/docs/en/cloud-private/3.2.0?topic=dg-creating-service-id-by-using-cloud-private-management-console).
++documentation](https://cloud.ibm.com/docs/iam?topic=iam-serviceids).
  
- // skipK8sSecretKey reports whether key of the Secret named secretName holds
-@@ -115,23 +119,24 @@ func CephxSecrets(ctx context.Context, run ToolboxRunner, namespace string) ([]S
- 	return secrets, nil
- }
- 
--// kubernetesSecretValues returns the values of at least minK8sSecretLen bytes
--// in secret, ordered by Name: each data value, except of the keys
-+// kubernetesSecretValues returns the values of at least minSecretRunes
-+// characters in secret, ordered by Name: each data value, except of the keys
- // skipK8sSecretKey reports as public, named <namespace>/<secret>:<key>; and of
- // a value in Ceph's keyring format, the key on its nth key line, named
- // <namespace>/<secret>:<key>[keyring key <n>]. A keyring key is named by its
- // position, not its entity, so that no part of a value reaches a name.
- //
- // Each value is emitted whole. The exact-match detector scans line by line, so
- // of a multi-line value it also searches for each whitespace-free line of at
--// least 16 bytes outside a certificate, such as a private key's PEM body
--// lines. A keyring's key line is not one, so its key is emitted on its own:
--// CephxSecrets lists only the entities that exist when it runs, and those of
--// an object store's gateways or a filesystem's MDSs are removed with it.
-+// least minLineFormRunes characters outside a certificate, such as a private
-+// key's PEM body lines. A keyring's key line is not one, so its key is emitted
-+// on its own: CephxSecrets lists only the entities that exist when it runs,
-+// and those of an object store's gateways or a filesystem's MDSs are removed
-+// with it.
- func kubernetesSecretValues(secret *corev1.Secret) []Secret {
- 	var secrets []Secret
- 	add := func(name, value string) {
--		if len(value) < minK8sSecretLen {
-+		if !longEnough(value, minSecretRunes) {
- 			return
- 		}
- 		secrets = append(secrets, Secret{
-```
-
-**File**: `tests/framework/leakguard/sources_test.go` (modified, +33/-2)
-```diff
-@@ -147,7 +147,7 @@ func TestKubernetesSecretValuesFilters(t *testing.T) {
- 	secrets := secretValues(
- 		newSecret("objectstore", "app-credentials", map[string]string{
- 			"password": "0123456789abcdef",
--			"pin":      "0123456789abcde",
-+			"pin":      "0123456",
- 		}),
- 		newSecret("rook-ceph", "rook-ceph-mon", map[string]string{
- 			"mon-secret": monSecret,
-@@ -188,7 +188,7 @@ func TestKubernetesSecretValuesKeyringKeys(t *testing.T) {
- 	const (
- 		rgwKey   = "AQBrgwkeyexamplevalue0123456789ab=="
- 		monKey   = "AQBmonkeyexamplevalue0123456789ab=="
--		shortKey = "AQBshort"
-+		shortKey = "AQBshrt"
- 	)
- 	rgwKeyring := "\n[client.rgw.my.store.a]\nkey = " + rgwKey + "\ncaps mon = \"allow rw\"\ncaps osd = \"allow rwx\"\n"
- 	monKeyring := "[mon.]\n\tkey = " + monKey + "\n\tcaps mon = \"allow *\"\n[client.admin]\n\tkey=" + adminKey + "\n\tcaps mon = \"allow *\"\n"
-@@ -385,3 +385,34 @@ func TestRegistrySecretsIsACopy(t *testing.T) {
- 	assert.Equal(t, "rgw-admin", again[0].Name)
- 	assert.True(t, again[0].Value == "rgw-admin-secret-value")
- }
-+
-+// The floor counts characters, not bytes: é is two bytes in UTF-8, so seven of
-+// them are fourteen bytes and still too short.
-+func TestKubernetesSecretValuesFloorCountsRunes(t *testing.T) {
-+	secrets := secretValues(newSecret("ns", "app-credentials", map[string]string{
-+		"eight-ascii": "01234567",
-+		"eight-runes": "éééééééé",
-+		"seven-ascii": "0123456",
-+		"seven-runes": "ééééééé",
-+	}))
-+
-+	assert.Equal(t, []string{"ns/app-credentials:eight-ascii", "ns/app-credentials:eight-runes"}, secretNames(secrets))
-+}
-+
-+// Beside its password, the keystone service user's Secret holds its user,
-+// project and domain names and its auth type, which are public, so only the
-+// password is searched for. Its identity API version, which Rook accepts only
-+// as 3, is under the floor.
-+func TestKubernetesSecretValuesSkipsKeystoneSettings(t *testing.T) {
-+	secrets := secretValues(newSecret("keystoneauth-ns", "usersecret", map[string]string{
-+		"OS_AUTH_TYPE":            "password",
-+		"OS_IDENTITY_API_VERSION": "3",
-+		"OS_PASSWORD":             "keystone-service-password",
-+		"OS_PROJECT_DOMAIN_NAME":  "service-domain",
-+		"OS_PROJECT_NAME":         "service-project",
-+		"OS_USER_DOMAIN_NAME":     "service-domain",
-+		"OS_USERNAME":             "rook-user",
-+	}))
-+
-+	assert.Equal(t, []string{"keystoneauth-ns/usersecret:OS_PASSWORD"}, secretNames(secrets))
-+}
+ The Service ID must be granted access to the Key Protect Service. Once the Service API Key is
+ generated, store it in a Kubernetes Secret.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #18991** (2026-12-08): docs: fix the cephx key rotation flag in provider-export examples (backport #18981) (@mergify[bot])
-- **PR #18987** (2026-12-08): ci: update golangci-lint to v2.15.0 (@jhoblitt)
-- **PR #18981** (2026-12-08): docs: fix the cephx key rotation flag in provider-export examples (@jhoblitt)
-- **PR #18979** (2026-12-08): test: search for leak guard values of 8 characters or more (backport #18962) (@mergify[bot])
-- **PR #18962** (2026-12-08): test: search for leak guard values of 8 characters or more (@jhoblitt)
-- **PR #18959** (2026-12-07): core: limit crash collector mgr caps to crash commands (backport #18939) (@mergify[bot])
+- **PR #19015** (2026-12-09): mon: carry the msgr2 port in the dual-stack and floating mon bind address (backport #19004) (@mergify[bot])
+- **PR #19014** (2026-12-09): mon: carry the msgr2 port in the dual-stack and floating mon bind address (backport #19004) (@mergify[bot])
+- **PR #19012** (2026-12-09): core: pass reconcile messages to Eventf as an argument (backport #18995) (@mergify[bot])
+- **PR #19011** (2026-12-09): core: pass reconcile messages to Eventf as an argument (backport #18995) (@mergify[bot])
+- **PR #19010** (2026-12-09): security: make secret write operation idempotent (backport #18999) (@mergify[bot])
+- **PR #19009** (2026-12-09): doc: fix broken links (backport #19006) (@mergify[bot])
 
 ---
 
@@ -1919,31 +1593,38 @@ test: search for leak guard values of 8 characters or more
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix the cephx key rotation flag in provider-export examples
+## X. security: make secret write operation idempotent
 
 **RULE**:
-When implementing operations in `Documentation/CRDs/Cluster/external-cluster/provider-export.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/rook/secret.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e045cbc2`: docs: fix the cephx key rotation flag in provider-export examples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23a56c5f`: security: make secret write operation idempotent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/CRDs/Cluster/external-cluster/provider-export.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/rook/secret.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-* `--cephx-key-rotate`: Enable cephx key rotation for the users created by this script. This will create a new user with suffix `.{x}` and update the secrets with the new key. Set `--cephx-key-rotate rotate` to initiate rotation. To revert keys to the prior generation, set `--cephx-key-rotate revert`
+	// Delete the existing secret file if present to make the write idempotent.
+	// This ensures that if the container restarts within the same pod, it can overwrite
+	// the previously written file without hitting permission denied errors.
+	err = os.Remove(secretPath)
+	if err != nil && !os.IsNotExist(err) {
+		rook.TerminateFatal(errors.Wrapf(err, "failed to remove existing secret file %q", secretPath))
+	}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-* `--cephx-key-rotate`: Enable cephx key rotation for the users created by this script. This will create a new user with suffix `.{x}` and update the secrets with the new key. Set `--cephx-key-rotation rotate` to initiate rotation. To revert keys to the prior generation, set `--cephx-key-rotation revert`
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e045cbc2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23a56c5f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

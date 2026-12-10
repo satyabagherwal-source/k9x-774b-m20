@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T12:31:47.226Z",
+  "last_updated": "2026-12-10T12:42:28.939Z",
   "total_records": 3776,
   "domains": {
     "A": {
@@ -11616,8 +11616,8 @@
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "a857cf4410829c9b45acae0672e686be39d2b41a8b36b85b3972f705621719cf",
-      "created_at": "2026-12-09T15:16:45.187Z"
+      "content_hash": "24439499a72b1af1d9fb730bcf3d437b6ed648988210c5fc603605746994093d",
+      "created_at": "2026-12-10T12:42:21.817Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants",
@@ -14813,8 +14813,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b-chat-hf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-chat-hf-research-knowledge-intelligence-meta-llama-llam.md",
       "repository": "meta-llama/Llama-2-7b-chat-hf",
-      "content_hash": "957e3da421eefd34828882d775d284253e48a43320cf57a8c94aaf264f795769",
-      "created_at": "2026-12-05T20:10:31.776Z"
+      "content_hash": "736121a8712271da7751f95f71bb1bb2c46f3dfce7c319f5bbd13e3be3eda9e2",
+      "created_at": "2026-12-10T12:42:11.664Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quan",
@@ -14879,8 +14879,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-chat-hf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-chat-hf-learnings-research-knowledge-intelligence-hf-me.md",
       "repository": "hf-meta-llama-llama-2-7b-chat-hf-learnings",
-      "content_hash": "b47c3f83417e13c81a093844800d533dc5b8ba5da6177702edeb9665ec90c047",
-      "created_at": "2026-12-05T20:10:46.003Z"
+      "content_hash": "b86d980f035c07f234a495585a974687492425a45fbb6865f4c858c386104128",
+      "created_at": "2026-12-10T12:42:25.613Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mixtral-8x7b-instruct-v0-1-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mixtral-8x7b-instruct-v0-1-core-invari",
@@ -21197,8 +21197,8 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-learnings-architecture-intelligence-rook-rook-learnings-core-invariant.md",
       "repository": "rook-rook-learnings",
-      "content_hash": "4e105db0134ba8e2c395f6a3becdc2853a29bc85cac794e96ec90e858fc3606b",
-      "created_at": "2026-12-09T15:16:50.347Z"
+      "content_hash": "19bd0f1723649c8604fc5b7c37ed0121331f5bbae3ed85bc989144f947db4389",
+      "created_at": "2026-12-10T12:42:28.939Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-",
@@ -35179,8 +35179,8 @@
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "repository": "thaw-app/Thaw",
-      "content_hash": "5805e447efe7b05f74c4c61575e7614f04a32b244494be25fbd966915e49a861",
-      "created_at": "2026-12-07T15:12:27.975Z"
+      "content_hash": "86c472591dfc7c2fbac1bb41b3ac0a66fcb75f65cc922c9ab5517ceb5838f9e8",
+      "created_at": "2026-12-10T12:42:19.898Z"
     },
     "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants",
@@ -35281,8 +35281,8 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-learnings-architecture-intelligence-thaw-app-thaw-learnings-core-i.md",
       "repository": "thaw-app-thaw-learnings",
-      "content_hash": "c53e0f11591a9a150b61bff3cc8c6b6b4e56a15bf3290e6fb68b17ca54d17c7c",
-      "created_at": "2026-12-07T15:13:44.088Z"
+      "content_hash": "a34e7c82632710b400f60fb034eec8d221da15696cc26a1de8653874a97c474d",
+      "created_at": "2026-12-10T12:42:26.732Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants",

@@ -17857,3 +17857,6 @@
 | `CYCLE-20261210-DGKD` | `2026-12-10T12:31:32.893Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13353` | Yes (`c9ab40ae...`) |
 | `CYCLE-20261210-DI1D` | `2026-12-10T12:31:34.801Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13354` | Yes (`ba366343...`) |
 | `CYCLE-20261210-DLXK` | `2026-12-10T12:31:39.848Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13355` | Yes (`9163cdac...`) |
+| `CYCLE-20261210-R577` | `2026-12-10T12:42:11.347Z` | `meta-llama/Llama-2-7b-chat-hf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md` | Yes (`d4a6316c...`) |
+| `CYCLE-20261210-RBBD` | `2026-12-10T12:42:19.273Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13356` | Yes (`b2847e6b...`) |
+| `CYCLE-20261210-RCS6` | `2026-12-10T12:42:21.174Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13357` | Yes (`4680f0ed...`) |
