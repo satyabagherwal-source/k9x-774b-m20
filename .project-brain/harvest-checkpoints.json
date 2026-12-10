@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T07:12:48.473Z",
+  "last_updated": "2026-12-10T07:23:34.051Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -920,14 +920,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-electra-base-discriminator",
-      "content_hash": "3f68435b99393be4aa13705d47b53ed8681dce49bf72aef5937ce3d59897d41e",
-      "verified_at": "2026-12-05T15:36:47.194Z",
+      "content_hash": "a5de79015f2efeec8ffe19fc7a237a27d70c8f3d97eb0012b239aed2ab28a958",
+      "verified_at": "2026-12-10T07:23:22.911Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T15:36:47.194Z"
+      "last_updated": "2026-12-10T07:23:22.911Z"
     },
     "BAAI/bge-m3": {
       "repository": "BAAI/bge-m3",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "fba141efbf2f136d9839b2f0642d628c81b9db5a340512946135e05cf5ebea24",
-      "verified_at": "2026-12-09T09:34:31.034Z",
+      "content_hash": "e99292341ffe7a772a573058b2af07e040b37e87a8c7c632985119f251f6bc76",
+      "verified_at": "2026-12-10T07:23:34.050Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T09:34:31.034Z"
+      "last_updated": "2026-12-10T07:23:34.050Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -10896,14 +10896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tencent-tds-kuiklyui",
-      "content_hash": "d3239b047c49d635af404e9475c8c9ea06bd23af612973f21bc4a75d1b2c6dd6",
-      "verified_at": "2026-12-07T09:28:23.507Z",
+      "content_hash": "3c45143eddf9fb4e89aa225be968a6a6d8c8f314d20e761c811d6f75c980db72",
+      "verified_at": "2026-12-10T07:23:30.569Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T09:28:23.507Z"
+      "last_updated": "2026-12-10T07:23:30.569Z"
     },
     "SeaQL/sea-orm": {
       "repository": "SeaQL/sea-orm",
@@ -11481,14 +11481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-ruff",
-      "content_hash": "841ee0f9d19e0d1c2b8ed0cb745e57de78102947dc3015e9d5de544520607c46",
-      "verified_at": "2026-12-09T00:28:06.567Z",
+      "content_hash": "8adecc5ada87f17a2b45a993992687181224a0ebf31b4f22a62a0ccd87628950",
+      "verified_at": "2026-12-10T07:23:26.136Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:28:06.567Z"
+      "last_updated": "2026-12-10T07:23:26.136Z"
     },
     "touchlab/KaMPKit": {
       "repository": "touchlab/KaMPKit",

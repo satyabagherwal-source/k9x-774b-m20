@@ -17811,3 +17811,7 @@ Every entry in this ledger must capture:
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `1ca4abb3` | Multi-dimensional audit evidence | 2026-12-10T07:12:38.648Z |
 | `learn-github-saltstack-salt` | `https://github.com/saltstack/salt` | `308adc9d` | Multi-dimensional audit evidence | 2026-12-10T07:12:45.713Z |
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `c80f7654` | Multi-dimensional audit evidence | 2026-12-10T07:12:48.463Z |
+| `learn-huggingface-google-electra-base-discriminator` | `https://huggingface.co/google/electra-base-discriminator` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-10T07:23:22.903Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `2caa5f2b` | Multi-dimensional audit evidence | 2026-12-10T07:23:26.128Z |
+| `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `f6e33cae` | Multi-dimensional audit evidence | 2026-12-10T07:23:30.560Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `dbf37d43` | Multi-dimensional audit evidence | 2026-12-10T07:23:34.042Z |

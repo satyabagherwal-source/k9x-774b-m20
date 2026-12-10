@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T07:12:55.336Z",
+  "last_updated": "2026-12-10T07:23:40.695Z",
   "directives": [
     {
       "id": "CD-001",
@@ -130757,6 +130757,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-60C9CA-switch-test-ssh-py-ssh-to-github-tests-f.md",
       "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-DI03",
+      "directive_title": "dropped keystrokes in the Ruff playground",
+      "source_repo": "astral-sh-ruff-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DI03-dropped-keystrokes-in-the-ruff-playground.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-DBR3",
+      "directive_title": "run render layer onDestroy after pending UIschedulertasks",
+      "source_repo": "Tencent-TDS/KuiklyUI",
+      "source_commit": "f6e33cae",
+      "staged_file": "11_INBOX/candidate-directives/CD-DBR3-run-render-layer-ondestroy-after-pending-uischedulertasks.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-DEFL",
+      "directive_title": "scope credential provider secret grants to the provider",
+      "source_repo": "aws/aws-cdk",
+      "source_commit": "dbf37d43",
+      "staged_file": "11_INBOX/candidate-directives/CD-DEFL-scope-credential-provider-secret-grants-to-the-provider.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-A09309",
+      "directive_title": "dropped keystrokes in the Ruff playground",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "astral-sh-ruff",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A09309-dropped-keystrokes-in-the-ruff-playgroun.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-DJBQ",
+      "directive_title": "android): run render layer onDestroy after pending UIschedulertasks",
+      "source_repo": "tencent-tds-kuiklyui-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DJBQ-android-run-render-layer-ondestroy-after-pending-uischedulertasks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
     }
   ]
 }

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-0O7P",
-    "timestamp": "2026-12-08T20:42:08.917Z",
-    "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
-    "contentHash": "465e94488ab9620e7a866beeea81df30528c0566474704b35cb77d0f9c331737",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-0QJ7",
-    "timestamp": "2026-12-08T20:42:11.923Z",
-    "repository": "rerun-io/rerun",
-    "learningId": "learn-github-rerun-io-rerun",
-    "contentHash": "0657909daa5eb45c94784085e780b9cdd6b2e9298b9c76f384e1d3af87b9aafd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-0XNU",
-    "timestamp": "2026-12-08T20:42:21.162Z",
-    "repository": "microsoft/agent-governance-toolkit",
-    "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "e5d72ec2001f76f27d6753bc098843c8e482c14f5e9d87cf286389ba3f16f88f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-E8ZX",
-    "timestamp": "2026-12-08T20:52:42.381Z",
-    "repository": "ricursiveAI/Ripple-65B-Preview",
-    "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
-    "contentHash": "d8ca6685ce3358108599bd648e391b2a36d44f3803df0371147872d0a691718d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-EKMZ",
     "timestamp": "2026-12-08T20:52:57.467Z",
     "repository": "pixeltable/pixeltable",
@@ -7490,6 +7430,66 @@
     "repository": "microsoft/agent-governance-toolkit",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
     "contentHash": "db5d4683e49e6c66dddca20ee1c25fc446b23b9ae6ac5cf9dd5b4bcd41092589",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-D5LE",
+    "timestamp": "2026-12-10T07:23:22.898Z",
+    "repository": "google/electra-base-discriminator",
+    "learningId": "learn-huggingface-google-electra-base-discriminator",
+    "contentHash": "a5de79015f2efeec8ffe19fc7a237a27d70c8f3d97eb0012b239aed2ab28a958",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-D82Y",
+    "timestamp": "2026-12-10T07:23:26.122Z",
+    "repository": "astral-sh/ruff",
+    "learningId": "learn-github-astral-sh-ruff",
+    "contentHash": "8adecc5ada87f17a2b45a993992687181224a0ebf31b4f22a62a0ccd87628950",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-DBI3",
+    "timestamp": "2026-12-10T07:23:30.555Z",
+    "repository": "Tencent-TDS/KuiklyUI",
+    "learningId": "learn-github-tencent-tds-kuiklyui",
+    "contentHash": "3c45143eddf9fb4e89aa225be968a6a6d8c8f314d20e761c811d6f75c980db72",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-DE6T",
+    "timestamp": "2026-12-10T07:23:34.037Z",
+    "repository": "aws/aws-cdk",
+    "learningId": "learn-github-aws-aws-cdk",
+    "contentHash": "e99292341ffe7a772a573058b2af07e040b37e87a8c7c632985119f251f6bc76",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

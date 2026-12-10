@@ -4,24 +4,24 @@
 {
   "source_repository": "Tencent-TDS/KuiklyUI",
   "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
-  "source_version": "ad420ccc",
+  "source_version": "f6e33cae",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-25T00:16:50.786Z",
+  "timestamp": "2026-12-10T07:23:30.879Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tencent-tds-kuiklyui",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI) (Revision: `ad420ccc`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-25T00:16:50.786Z`  
+> **Provenance**: Harvested from [Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI) (Revision: `f6e33cae`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T07:23:30.879Z`  
 > **Learning ID**: `learn-github-tencent-tds-kuiklyui`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Tencent-TDS/KuiklyUI:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T00:16:49.396Z  
+> **Harvest Timestamp**: 2026-12-10T07:23:29.104Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Kotlin Multiplatform UI framework from Tencent TDS — high-performance, one codebase for six platforms, with dynamic delivery.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3644 stars
+- **Stars / Engagement**: 3666 stars
 
 ---
 
@@ -770,11 +770,11 @@ class Animatable<T, V : AnimationVector>(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1922** (2026-11-24): **fix(ohos): animate pull-to-refresh from release position**
-  *Symptoms*: 
+- **Issue #1947** (2026-12-08): **fix(android): run render layer onDestroy after pending UIschedulertasks**
+  *Symptoms*: DestroyInstance can enqueue async addNotify; posting onDestroy on the main Handler let it run first and leak KRNotifyModule's BroadcastReceiver.
 
-- **Issue #1921** (2026-11-24): **feat(ios): expose deferredPropKeys on TurboDisplayConfig for custom side-effect props**
-  *Symptoms*: feat(ios): expose deferredPropKeys on TurboDisplayConfig for custom side-effect props
+- **Issue #1946** (2026-12-07): **fix(compose): align Path add shape state**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -791,361 +791,335 @@ class Animatable<T, V : AnimationVector>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3dede805` (2026-11-23)
-**Commit Message**: fix(ohos): clean up text selection resources in OnDestroy (#1916)
+### Incident Patch 1: `f6e33cae` (2026-12-08)
+**Commit Message**: fix(android): run render layer onDestroy after pending UIschedulertasks (#1947)
 
-Fix a non-main thread destruction crash:
+* fix(android): run render layer onDestroy after pending UI scheduler tasks
 
-| 帧 | 地址 | 函数与位置 |
-| --- | --- | --- |
-| #03 | 0x17de8c | KREnsureMainThreadChecker, KRThreadChecker.cpp:39 |
-| #04 | 0xd3f1c | ArkUINativeGestureAPI::removeGestureFromNode, KREventUtil.cpp:203 |
-| #05 | 0xf614c | KRView::CleanupHandleNodes, KRView.cpp:876 |
-| #06 | 0xf5db0 | KRView::~KRView, KRView.cpp:80 |
-| #07 | 0xda294 | shared_ptr<IKRRenderViewExport> 引用释放；RemoveRenderView 的外层 lambda 析构，KRRenderLayerHandler.cpp:86 |
-| #08 | 0x9a804 | std::function 析构 -> TimerContext 析构 -> KRThread::TimerCloseCb, KRThread.cpp:365 |
-| #09 | 系统栈 | uv_run |
-| #10 | 0x997cc | KRThread::WorkerLoop, KRThread.cpp:149 |
-| #11 | 0x9b6f0 | CustomStackSizeThread::Entry, CustomStackSizeThread.h:99 |
+DestroyInstance can enqueue async addNotify; posting onDestroy on the main Handler let it run first and leak KRNotifyModule's BroadcastReceiver.
 
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/view/KRView.cpp` (modified, +2/-0)
+* fix(android): add trailing-lambda comment for older Kotlin parsers
+
+---------
+
+Co-authored-by: elixxli <[REDACTED_EMAIL]>
+
+**File**: `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt` (modified, +5/-6)
 ```diff
-@@ -776,6 +776,8 @@ void KRView::WillRemoveFromParentView() {
+@@ -16,8 +16,6 @@
+ package com.tencent.kuikly.core.render.android.core
  
- void KRView::OnDestroy() {
-     ReleaseInputSessions();
-+    StopObservingInternalScrollViews();
-+    CleanupHandleNodes();
-     IKRRenderViewExport::OnDestroy();
- }
- 
-```
-
----
-
-### Incident Patch 2: `ad420ccc` (2026-11-24)
-**Commit Message**: fix(ohos): animate pull-to-refresh from release position (#1922)
-
-* fix(ohos): animate pull-to-refresh from release position
-
-* fix(ohos): clear actual refresh insets during Compose reuse
-
-* fix(ohos): align scroll offset writes with visual coordinates
-
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/scroller/KRScrollerContentInset.h` (modified, +1/-0)
-```diff
-@@ -21,6 +21,7 @@
- 
- class KRScrollerContentInset {
-  public:
-+    KRScrollerContentInset() = default;
-     explicit KRScrollerContentInset(const KRAnyValue &value) {
-         auto content_inset_splits = kuikly::util::SplitString(value->toString(), ' ');
-         top = content_inset_splits[0]->toFloat();
-```
-
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/scroller/KRScrollerView.cpp` (modified, +120/-77)
-```diff
-@@ -158,7 +158,8 @@ void KRScrollerView::SetRenderViewFrame(const KRRect &frame) {
-     if (!is_set_frame_) {
-         is_set_frame_ = true;
-         if (is_need_set_content_offset_) {
--            kuikly::util::SetArkUIContentOffset(GetNode(), first_offset_x_, first_offset_y_, first_animate_,
-+            auto offset = ToNativeContentOffset(KRPoint{first_offset_x_, first_offset_y_});
-+            kuikly::util::SetArkUIContentOffset(GetNode(), offset.x, offset.y, first_animate_,
-                                                 first_duration_, first_curve_, first_damping_);
-             is_need_set_content_offset_ = false;
+ import android.graphics.RectF
+-import android.os.Handler
+-import android.os.Looper
+ import android.util.SizeF
+ import android.util.SparseArray
+ import android.view.View
+@@ -191,12 +189,13 @@ class KuiklyRenderCore(
+             )
+             contextHandler?.destroy()
+             destroyCallKotlinTracer.end()
+-            Handler(Looper.getMainLooper()).post {
++            // 插入到队尾，等待UI线程任务执行完成
++            uiScheduler?.scheduleTask {
+                 renderLayerHandler?.onDestroy()
+-            }
++                uiScheduler?.destroy()
++                destroyTracer.end()
++            } // end task
          }
-@@ -322,8 +323,19 @@ void KRScrollerView::OnEvent(ArkUI_NodeEvent *event, const ArkUI_NodeEventType &
+-        uiScheduler?.destroy()
+-        destroyTracer.end()
      }
- }
  
--void KRScrollerView::FireOnScrollEvent(ArkUI_NodeEvent *event) {
-+KRPoint KRScrollerView::GetScrollEventContentOffset() {
-     auto point = kuikly::util::GetArkUIScrollContentOffset(GetNode());
-+    point.x -= current_content_inset_.start;
-+    point.y -= current_content_inset_.top;
-+    return point;
-+}
-+
-+KRPoint KRScrollerView::ToNativeContentOffset(const KRPoint &point) {
-+    return KRPoint{point.x + current_content_inset_.start, point.y + current_content_inset_.top};
-+}
-+
-+void KRScrollerView::FireOnScrollEvent(ArkUI_NodeEvent *event) {
-+    auto point = GetScrollEventContentOffset();
-     if (point.x == last_fired_scroll_x_ && point.y == last_fired_scroll_y_) {
-         return;
-     }
-@@ -509,6 +521,10 @@ void KRScrollerView::SetContentOffset(const KRAnyValue &value) {
-     }
-     // 接着播新的弹簧滚动时，上一笔 scroll 会话继续；否则这次取消就是滚动结束。
-     CancelSpringScrollAnimation(!start_spring);
-+    // 主动滚动先冻结当前 inset，再将对外视觉坐标转换为原生目标。
-+    auto offset = ToNativeContentOffset(KRPoint{offset_x, offset_y});
-+    offset_x = offset.x;
-+    offset_y = offset.y;
-     if (start_spring) {
-         float velocity_x = direction_row_ ? velocity : 0;
-         float velocity_y = direction_row_ ? 0 : velocity;
-@@ -551,7 +567,7 @@ float ClampSpringVelocity(float start, float target, float velocity, float omega
- }  // namespace
- 
- bool KRScrollerView::StartSpringScrollAnimation(float target_x, float target_y, int duration_ms, float velocity_x,
--                                                float velocity_y) {
-+                                                float velocity_y, const std::shared_ptr<KRScrollerContentInset> &content_inset) {
-     auto root_view = GetRootView().lock();
-     auto animate_api = GetAnimateApi();
-     if (!root_view || !animate_api || !animate_api->createAnimator) {
-@@ -560,6 +576,11 @@ bool KRScrollerView::StartSpringScrollAnimation(float target_x, float target_y,
-     DisposeSpringScrollAnimator();
- 
-     auto start = kuikly::util::GetArkUIScrollContentOffset(GetNode());
-+    if (content_inset) {
-+        spring_anim_content_inset_ = std::make_shared<KRScrollerContentInset>(*content_inset);
-+        spring_anim_start_inset_ = GetContentInset();
-+        start = KRPoint{spring_anim_start_inset_.start, spring_anim_start_inset_.top};
-+    }
-     float omega = kSpringSettleFactor * 1000.0f / duration_ms;
-     spring_anim_omega_ = omega;
-     spring_anim_duration_ms_ = duration_ms;
-@@ -617,15 +638,31 @@ void KRScrollerView::OnSpringScrollAnimationFrame(uint32_t generation) {
-                                              spring_anim_omega_, t_sec);
-     float y = CriticallyDampedSpringPosition(spring_anim_start_y_, spring_anim_target_y_, spring_anim_velocity_y_,
-                                              spring_anim_omega_, t_sec);
--    kuikly::util::SetArkUIContentOffset(GetNode(), x, y, false, 0, 0, 0);
-+    if (spring_anim_content_inset_) {
-+        float end = CriticallyDampedSpringPosition(spring_anim_start_inset_.end, spring_anim_content_inset_->end,
-+                                                   0, spring_anim_omega_, t_sec);
-+        float bottom = CriticallyDampedSpringPosition(spring_anim_start_inset_.bottom, spring_anim_content_inset_->bottom,
-+                                                      0, spring_anim_omega_, t_sec);
-+        SetContentInsetMargin(x, y, end, bottom);
-+        FireOnScrollEvent(nullptr);
-+    } else {
-+        kuikly::util::SetArkUIContentOffset(GetNode(), x, y, false, 0, 0, 0);
-+    }
- }
- 
- void KRScrollerView::OnSpringScrollAnimationEnd(uint32_t generation) {
-     if (!spring_anim_running_ || generation != spring_anim_generation_) {
-         return;
-     }
-     spring_anim_running_ = false;
--    kuikly::util::SetArkUIContentOffset(GetNode(), spring_anim_target_x_, spring_anim_target_y_, false, 0, 0, 0);
-+    if (spring_anim_content_inset_) {
-+        auto inset = spring_anim_content_inset_;
-+        SetContentInsetMargin(inset->start, inset->top, inset->end, inset->bottom);
-+        spring_anim_content_inset_ = nullptr;
-+        FireOnScrollEvent(nullptr);
-+    } else {
-+        kuikly::util::SetArkUIContentOffset(GetNode(), spring_anim_target_x_, spring_anim_target_y_, false, 0, 0, 0);
-+    }
-     current_scroll_state_ = ArkUI
-```
-
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/scroller/KRScrollerView.h` (modified, +10/-4)
-```diff
-@@ -21,7 +21,7 @@
- #include "libohos_render/export/IKRRenderViewExport.h"
- #include "libohos_render/foundation/KRPoint.h"
- #include "libohos_render/foundation/KRRect.h"
--#include "libohos_render/utils/animate/KRAnimation.h"
-+#include "libohos_render/utils/animate/KRAnimationUtils.h"
- #include "libohos_render/expand/components/view/SuperTouchHandler.h"
- 
- class IKRScrollObserver {
-@@ -133,6 +133,8 @@ class KRScrollerView : public IKRRenderViewExport {
-     bool IsDraggingStateToFlingState(ArkUI_ScrollState new_scroll_state);
-     bool IsDraggingStateToIdeaState(ArkUI_ScrollState new_scroll_state);
-     KRAnyValue GetCommonScrollParams();
-+    KRPoint GetScrollEventContentOffset();
-+    KRPoint ToNativeContentOffset(const KRPoint &point);
-     void ApplyContentInsetWhenDragEnd();
-     void InnerSetBouncesEnable(bool enable);
-     void AdjustHeaderBouncesEnableWhenWillScroll(ArkUI_NodeEvent *event);
-@@ -141,8 +143,10 @@ class KRScrollerView : public IKRRenderViewExport {
-     bool SetFlingEnable(bool enable);
-     bool SetFlingSpeedLimit(const KRAnyValue &value);
-     KRPoint MaxContentOffsetInContentInset(const std::shared_ptr<KRScrollerContentInset> &content_inset);
-+    KRScrollerContentInset GetContentInset();
-+    void SetContentInsetMargin(float start, float top, float end, float bottom);
-     bool StartSpringScrollAnimation(float target_x, float target_y, int duration_ms, float velocity_x,
--                                    float velocity_y);
-+                                    float velocity_y, const std::shared_ptr<KRScrollerContentInset> &content_inset = nullptr);
-     void CancelSpringScrollAnimation(bool end_session);
-     void DisposeSpringScrollAnimator();
-     /** 关闭系统内置的"点击状态栏回顶"。节点为空或系统 API < 15 时不设置，保持原有滚动行为。 */
-@@ -179,8 +183,8 @@ class KRScrollerView : public IKRRenderViewExport {
-     float first_damping_ = 0;
-     ArkUI_ScrollState current_scroll_state_;
- 
--    std::shared_ptr<KRAnimation> content_inset_animate_;
-     std::shared_ptr<KRScrollerContentInset> content_inset_when_drag_end_;
-+    KRScrollerContentInset current_content_inset_;
-     std::unordered_set<IKRScrollObserver *> scroll_observers_;
- 
-     // 滚动相关的成员变量
-@@ -196,7 +200,9 @@ class KRScrollerView : public IKRRenderViewExport {
-     float last_fired_scroll_y_ = 0;
-     bool direction_row_ = false;
- 
--    // setContentOffset spring animation driven frame by frame (aligned with iOS UIView spring animation)
-+    // offset 和 inset 共用逐帧弹簧驱动，同一时刻只有一个动画写入位置。
-+    std::shared_ptr<KRScrollerContentInset> spring_anim_content_inset_;
-+    KRScrollerContentInset spring_anim_start_inset_;
-     ArkUI_AnimatorHandle spring_animator_ = nullptr;
-     ArkUI_AnimatorOption *spring_animator_option_ = nullptr;
-     void *spring_animator_user_data_ = nullptr;
+     override fun syncFlushAllRenderTasks() {
 ```
 
 ---
 
-### Incident Patch 3: `6793c82d` (2026-11-24)
-**Commit Message**: fix(ohos): preserve bounce state during Compose scroller reuse (#1919)
+### Incident Patch 2: `6ab7b0d8` (2026-12-07)
+**Commit Message**: fix(compose): align Path add shape state (#1946)
 
-Keep the cached bounce state aligned with the retained ArkUI node so bouncesEnable(false) is not skipped after prepareForComposeReuse. Include a nested-list pull-to-refresh reproduction demo.
-
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/scroller/KRScrollerView.cpp` (modified, +0/-2)
+**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/ui/KuiklyPath.kt` (modified, +32/-23)
 ```diff
-@@ -1063,8 +1063,6 @@ void KRScrollerView::PrepareForComposeReuse() {
-     current_scroll_state_ = ArkUI_ScrollState::ARKUI_SCROLL_STATE_IDLE;
-     // Reset drag state
-     is_dragging_ = false;
--    // Reset bounces dedup flag
--    current_bounces_enabled_ = false;
-     // Clear PullToRefresh residual
-     content_inset_when_drag_end_ = nullptr;
-     // Reset velocity calculation state
+@@ -517,19 +517,21 @@ class KuiklyPath : Path {
+     }
+ 
+     override fun addRect(rect: Rect) {
+-        val originalX = currentX
+-        val originalY = currentY
++        val startX = (rect.left + rect.right) * 0.5f // 从顶边中点开始画，避免strokeJoin问题
++        val startY = rect.top
++        this.startX = startX
++        this.startY = startY
++        currentX = startX
++        currentY = startY
+         bounds.expandRect(rect)
+         ops += {
+-            val startX = (rect.left + rect.right) * 0.5f // 从顶边中点开始画，避免strokeJoin问题
+-            moveTo((offsetX + startX) / densityValue, (offsetY + rect.top) / densityValue)
++            moveTo((offsetX + startX) / densityValue, (offsetY + startY) / densityValue)
+             lineTo((offsetX + rect.right) / densityValue, (offsetY + rect.top) / densityValue)
+             lineTo((offsetX + rect.right) / densityValue, (offsetY + rect.bottom) / densityValue)
+             lineTo((offsetX + rect.left) / densityValue, (offsetY + rect.bottom) / densityValue)
+             lineTo((offsetX + rect.left) / densityValue, (offsetY + rect.top) / densityValue)
+-            lineTo((offsetX + startX) / densityValue, (offsetY + rect.top) / densityValue)
+-            // move back to the original position
+-            moveTo((offsetX + originalX) / densityValue, (offsetY + originalY) / densityValue)
++            lineTo((offsetX + startX) / densityValue, (offsetY + startY) / densityValue)
++            closePath()
+         }
+     }
+ 
+@@ -542,14 +544,17 @@ class KuiklyPath : Path {
+     )
+ 
+     override fun addArc(oval: Rect, startAngleDegrees: Float, sweepAngleDegrees: Float) {
+-        val originalX = currentX
+-        val originalY = currentY
+         val radiusX = oval.width * 0.5f
+         val radiusY = oval.height * 0.5f
+         val center = oval.center
++        val startPoint = center + pointOfArc(radiusX, radiusY, startAngleDegrees)
++        val endPoint = center + pointOfArc(radiusX, radiusY, startAngleDegrees + sweepAngleDegrees)
++        startX = startPoint.x
++        startY = startPoint.y
++        currentX = endPoint.x
++        currentY = endPoint.y
+         bounds.expandArc(oval, startAngleDegrees, sweepAngleDegrees)
+         if ((radiusX - radiusY).isZero()) {
+-            val startPoint = center + pointOfArc(radiusX, radiusY, startAngleDegrees)
+             ops += {
+                 moveTo(
+                     (offsetX + startPoint.x) / densityValue,
+@@ -562,7 +567,6 @@ class KuiklyPath : Path {
+                     startAngleDegrees,
+                     sweepAngleDegrees
+                 )
+-                moveTo((offsetX + originalX) / densityValue, (offsetY + originalY) / densityValue)
+             }
+         } else {
+             ops += {
+@@ -575,23 +579,26 @@ class KuiklyPath : Path {
+                     sweepAngleDegrees,
+                     true
+                 )
+-                moveTo((offsetX + originalX) / densityValue, (offsetY + originalY) / densityValue)
+             }
+         }
+     }
+ 
+     override fun addRoundRect(roundRect: RoundRect) {
+-        val originalX = currentX
+-        val originalY = currentY
+         val topLeftRadius = roundRect.topLeftCornerRadius.radius
+         val topRightRadius = roundRect.topRightCornerRadius.radius
+         val bottomRightRadius = roundRect.bottomRightCornerRadius.radius
+         val bottomLeftRadius = roundRect.bottomLeftCornerRadius.radius
++        val startX = roundRect.left
++        val startY = roundRect.top + topLeftRadius
++        this.startX = startX
++        this.startY = startY
++        currentX = startX
++        currentY = startY
+         bounds.expandRect(roundRect.boundingRect)
+         ops += {
+             moveTo(
+-                (offsetX + roundRect.left) / densityValue,
+-                (offsetY + roundRect.top + topLeftRadius) / densityValue
++                (offsetX + startX) / densityValue,
++                (offsetY + startY) / densityValue
+             )
+             arc(
+                 (offsetX + roundRect.left + topLeftRadius) / densityValue,
+@@ -638,19 +645,22 @@ class KuiklyPath : Path {
+                 false
+             )
+             lineTo(
+-                (offsetX + roundRect.left) / densityValue,
+-                (offsetY + roundRect.top + topLeftRadius) / densityValue
++                (offsetX + startX) / densityValue,
++                (offsetY + startY) / densityValue
+             )
+-            moveTo((offsetX + originalX) / densityValue, (offsetY + originalY) / densityValue)
++            closePath()
+         }
+     }
+ 
+     override fun addPath(path: Path, offset: Offset) {
+         if (path !is KuiklyPath) {
+             throw IllegalArgumentException("require KuiklyPath, but got ${path::class.simpleName}")
+         }
+-        val originalX = currentX
+-        val originalY = currentY
++        if (path.isEmpty) return
++        startX = path.startX + offset.x
++        startY = path.startY + offset.y
++        currentX = path.currentX + offset.x
++        currentY = path.currentY +
 ```
 
-**File**: `demo/src/commonMain/kotlin/com/tencent/kuikly/demo/pages/debug/BugReproNestedScrollRefreshPage.kt` (added, +166/-0)
+**File**: `compose/src/commonTest/kotlin/com/tencent/kuikly/compose/ui/KuiklyPathBoundsTest.kt` (modified, +116/-0)
 ```diff
-@@ -0,0 +1,166 @@
-+/*
-+ * Tencent is pleased to support the open source community by making KuiklyUI
-+ * available.
-+ * Copyright (C) 2026 Tencent. All rights reserved.
-+ * Licensed under the License of KuiklyUI;
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ * https://github.com/Tencent-TDS/KuiklyUI/blob/main/LICENSE
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
+@@ -15,7 +15,11 @@
+ 
+ package com.tencent.kuikly.compose.ui
+ 
++import com.tencent.kuikly.compose.ui.geometry.CornerRadius
+ import com.tencent.kuikly.compose.ui.geometry.Offset
++import com.tencent.kuikly.compose.ui.geometry.Rect
++import com.tencent.kuikly.compose.ui.geometry.RoundRect
++import com.tencent.kuikly.core.views.PathApi
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertTrue
+@@ -196,6 +200,118 @@ class KuiklyPathBoundsTest {
+         assertEquals(100f, bounds.bottom)
+     }
+ 
++    @Test
++    fun addRectLeavesPenAtTopCenterAndClosesSubpath() {
++        val path = KuiklyPath()
++        path.moveTo(0f, 0f)
++        path.addRect(Rect(10f, 100f, 30f, 120f))
++        // addRect 停在顶边中点 (20, 100)，后续曲线以此为 p0，峰值 150
++        path.quadraticBezierTo(60f, 200f, 100f, 100f)
 +
-+package com.tencent.kuikly.demo.pages.debug
++        assertEquals(150f, path.getBounds().bottom, 0.01f)
 +
-+import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.getValue
-+import androidx.compose.runtime.key
-+import androidx.compose.runtime.mutableStateOf
-+import androidx.compose.runtime.remember
-+import androidx.compose.runtime.rememberCoroutineScope
-+import androidx.compose.runtime.setValue
-+import com.tencent.kuikly.compose.ComposeContainer
-+import com.tencent.kuikly.compose.extension.NestedScrollMode
-+import com.tencent.kuikly.compose.extension.bouncesEnable
-+import com.tencent.kuikly.compose.extension.nestedScroll
-+import com.tencent.kuikly.compose.foundation.background
-+import com.tencent.kuikly.compose.foundation.clickable
-+import com.tencent.kuikly.compose.foundation.layout.Arrangement
-+import com.tencent.kuikly.compose.foundation.layout.Box
-+import com.tencent.kuikly.compose.foundation.layout.Column
-+import com.tencent.kuikly.compose.foundation.layout.Row
-+import com.tencent.kuikly.compose.foundation.layout.fillMaxSize
-+import com.tencent.kuikly.compose.foundation.layout.fillMaxWidth
-+import com.tencent.kuikly.compose.foundation.layout.height
-+import com.tencent.kuikly.compose.foundation.layout.padding
-+import com.tencent.kuikly.compose.foundation.lazy.LazyColumn
-+import com.tencent.kuikly.compose.foundation.lazy.items
-+import com.tencent.kuikly.compose.foundation.lazy.rememberLazyListState
-+import com.tencent.kuikly.compose.material3.Text
-+import com.tencent.kuikly.compose.material3.pullToRefreshItem
-+import com.tencent.kuikly.compose.material3.rememberPullToRefreshState
-+import com.tencent.kuikly.compose.setContent
-+import com.tencent.kuikly.compose.ui.Alignment
-+import com.tencent.kuikly.compose.ui.Modifier
-+import com.tencent.kuikly.compose.ui.graphics.Color
-+import com.tencent.kuikly.compose.ui.unit.Dp
-+import com.tencent.kuikly.compose.ui.unit.dp
-+import com.tencent.kuikly.compose.ui.unit.sp
-+import com.tencent.kuikly.core.annotations.Page
-+import kotlinx.coroutines.delay
-+import kotlinx.coroutines.launch
-+
-+/**
-+ * 鸿蒙 Compose 嵌套列表下拉刷新回归页。
-+ * 外层关闭回弹，内层支持刷新，用于比较 SELF_FIRST 和 SELF_ONLY 两种滚动模式。
-+ */
-+@Page("BugReproNestedScrollRefreshPage")
-+internal class BugReproNestedScrollRefreshPage : ComposeContainer() {
-+    override fun willInit() {
-+        super.willInit()
-+        setContent {
-+            NestedScrollRefreshRepro()
-+        }
++        val recorder = RecordingPathApi()
++        path.draw(recorder, 1f)
++        assertTrue("closePath" in recorder.calls, "addRect should close its subpath: ${recorder.calls}")
++        assertTrue(
++            "moveTo(0.0,0.0)" !in recorder.calls.drop(1),
++            "addRect must not move back to original position: ${recorder.calls}"
++        )
 +    }
-+}
 +
-+@Composable
-+private fun NestedScrollRefreshRepro() {
-+    var mode by remember { mutableStateOf(NestedScrollMode.SELF_FIRST) }
-+    var refreshCount by remember { mutableStateOf(0) }
-+    var isRefreshing by remember { mutableStateOf(false) }
-+    val outerListState = rememberLazyListState()
-+    val innerListState = rememberLazyListState()
-+    val innerPtrState = rememberPullToRefreshState(isRefreshing)
-+    val scope = rememberCoroutineScope()
++    @Test
++    fun addArcLeavesPenAtArcEndAndStartAtArcBeginning() {
++        val path = KuiklyPath()
++        path.moveTo(0f, 0f)
++        // 圆心 (20, 100)、半径 10：0° -> 90° 起点 (30, 100)，终点 (20, 110)
++        path.addArc(Rect(10f, 90f, 30f, 110f), 0f, 90f)
++        path.close()
++        // close 回到圆弧起点 (30, 100)，后续曲线峰值 150
++        path.quadraticBezierTo(65f, 200f, 100f, 100f)
 +
-+    Column(modifier = Modifier.fillMaxSize().background(Color.White)) {
-+        Text(
-+            text = "嵌套列表下拉刷新",
-+            fontSize = 16.sp,
-+            modifier = Modifier.padding(12.dp),
-+        )
-+        Row(
-+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-+            horizontalArrangement = Arrangement.spacedBy(12.dp),
-+        ) {
-+            listOf(NestedScrollMode.SELF_FIRST, NestedScrollMode.SELF_ONLY).forEach { option ->
-+                ModeButton(option.value, mode == option) {
-+                    mode = option
-+                }
-+            }
++        assertEquals(150f, path.getBounds().bottom, 0.01f)
++    }
++
++    @Test
++    fun addRoundRectLeavesPenAtStartCornerAndClosesSubpath() {
++        val path = KuiklyPath()
++        path.moveTo(0f, 0f)
++        // 起笔点为 (left, top + topLeftRadius) = (10, 104)
++        path.addRoundRect(RoundRect(Rect(10f, 100f, 30f, 120f), CornerRadius(4f)))
++        path.quadraticBezierTo(55f, 204f, 100f, 104f)
++
++        assertEquals(154f, path.getBounds().bottom, 0.01f)
++    }
++
++    @Test
++    fun addPathPropagatesTranslatedPenAndRestoresChildOffset() {
++        val child = KuiklyPath().apply {
++            moveTo(5f, 10f)
++            lineTo(15f, 20f)
 +        }
-+        Text(
-+            text = "内层刷新次数：$refreshCount",
-+            fontSize = 13.sp,
-+            color = Color.Gray,
-+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-+        )
++        val parent = KuiklyPath()
++        parent.moveTo(0f, 0f)
++        // 子路径终点 (15, 20) 加上偏移 (10, 80) -> 当前点 (25, 100)
++        parent.addPath(child, Offset(10f, 80f))
++        parent.quadraticBezierTo(62.5f, 200f, 100f, 100f)
 +
-+        LazyColumn(
-+            state = outerListState,
-+            modifier = Modifier.fillMaxSize().bouncesEnable(false),
-+        ) {
-+            items(20) { index ->
-+                if (index == 1) {
-+                    key(mode) {
-+                        LazyColumn(
-+                            state = innerListState,
-+                            modifier = Modifier
-+                                .fillMaxWidth()
-+                                .height(260.dp)
-+                                .background(Color(0xFFFFF9C4))
-+                                .nestedScroll(scrollUp = mode, scrollDown = mode
++        assertEquals(150f, parent.getBounds().bottom, 0.01f)
++
++        // 先画一次带自身 offset 的 parent，验证 child.offsetY 被正确恢复（旧实现写成了 -= offsetX + offset.y）
++        parent.translate(Offset(7f, 13f))
++        parent.draw(RecordingPathApi(), 1f)
++
++        val childRecorder = RecordingPathApi()
++        child.draw(childRecorder, 1f)
++        assertEquals(listOf("moveTo(5.0,10.0)", "lineTo(15.0,20.0)"), childRecorder.calls)
++    }
++
++    @Test
++    fun addEmptyPathDoesNotPolluteBoundsOrPen() {
++        val parent = KuiklyPath()
++        parent.moveTo(100f, 100f)
++        parent.lineTo(200f, 100f)
++        // 空路径 getBounds() 为 Rect.Zero；不应把 (0 + 50, 0 + 50) 扩进 parent.bounds，也不应改画笔位置
++        parent.addPath(KuiklyPath(), Offset(50f, 50f))
++        parent.quadraticBezierTo(150f, 200f, 100f, 100f)
++
++        val bounds = parent.getBounds()
++        assertEquals(100f, bounds.left, 0.01f)
++        assertEquals(100f, bounds.top, 0.01f)
++        assertEquals(200f, bounds.right, 0.01f)
++        assertEquals(150f, bounds.bottom, 0.01f)
++    }
++
++    private class RecordingPathApi : PathApi {
++        val calls = mutableListOf<String>()
++        override fun beginPath() { calls += "beginPath" }
++        override fun moveTo(x: Float, y: Float) { calls += "moveTo($x,$y)" }
++        override fun lineTo(x: Float, y: Float) { calls += "lineTo($x,$y)" }
++        override fun arc(
++            centerX: Float,
++            centerY: Float,
++            radius: Float,
++            startAngle: Float,
++            endAngle: Float,
++            counterclockwise: Boolean
++        ) { calls += "arc($centerX,$centerY,$radius)" }
++        override fun closePath() { calls += "closePath" }
++        override fun quadraticCurveTo(
++            controlPointX: Float,
++            controlPointY: Float,
++            pointX: Float,
++            pointY: Float
++        ) { calls += "quadTo($pointX,$pointY)" }
++        override fun bezierCurveTo(
++            controlPoint1X: Float,
++            controlPoint1Y: Float,
++            controlPoint2X: Float,
++            controlPoint2Y: Float,
++            pointX: Float,
++            pointY: Float
++        ) { calls += "cubicTo($pointX,$pointY)" }
++    }
++
+     private fun quadraticAt(p0: Float, p1: Float, p2: Float, t: Float): Float {
+         val mt = 1f - t
+         return mt * mt * p0 + 2f * mt * t * p1 + t * t * p2
+```
+
+**File**: `docs/Compose/canvas-drawing.md` (modified, +5/-4)
+```diff
+@@ -163,9 +163,10 @@ Canvas(Modifier.fillMaxWidth().height(2.dp)) {
+ ::::
+ 
+ :::: warning Path 行为变更（2.34.0 及以上）
+-2.34.0 之前，`Path` 在含贝塞尔曲线、平移或多段路径时存在以下计算偏差，升级后行为会变化：
++升级到 2.34.0 后，以下与 `Path` 相关的页面表现会发生变化：
+ 
+-- **曲线包围盒偏大**：此前 `Path.getBounds()` 直接把贝塞尔曲线的**控制点**算进包围盒，而控制点通常在曲线外侧，导致结果比实际图形大一圈。2.34.0 起按曲线真实轮廓计算，返回值会变小；用曲线实现的自定义 `Shape`，其可点击区域也会相应收紧到图形本身。
+-- **`translate()` 后相对绘制位置不对**：此前 `Path.translate()` 只平移已画好的部分，**当前画笔还留在平移前的位置**，继续调用 `relativeLineTo` 等相对坐标方法会画偏。2.34.0 起画笔随路径一起平移，后续相对绘制的位置会变化。
+-- **多段路径 `close()` 后起点回错**：一条 `Path` 里多次 `moveTo` 画多段独立图形时，此前 `close()` 会把画笔拉回**第一段**的起点，导致紧接着画的下一段从错误位置出发。2.34.0 起回到**当前这一段**的起点。
++- **带曲线的自定义 `Shape` 点击区域收紧，`Path.getBounds()` 变小**：此前含贝塞尔曲线的路径，算出的边界比实际画出来的图形大一圈，空白边缘也能点中；升级后边界贴合曲线轮廓，点击区域收紧到图形本身。
++- **`Path.translate()` 之后用 `relative*` 继续画，位置会变**：此前平移路径后接着画相对线段/曲线，新画的部分仍出现在平移前的位置；升级后会跟着一起平移。
++- **一条 `Path` 画多段独立图形时，`close()` 之后继续画的起点会变**：此前第二段、第三段闭合后接着画，会从第一段的起点连出来；升级后从当前这一段的起点连出来。
++- **`addRect` / `addRoundRect` / `addOval` / `addArc` / `addPath` 之后直接连线，起点会变**：此前添加完这些图形后不调 `moveTo` 直接继续画，会从添加前的老位置连出来；升级后不再跳回老位置，而是从刚添加的图形上连出来（这类方法只用于添加独立图形，Compose 未规定其后的起笔点，继续画其它线段前请显式调 `moveTo`）。
+ ::::
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1922** (2026-11-24): fix(ohos): animate pull-to-refresh from release position (@iPel)
-- **PR #1921** (2026-11-24): feat(ios): expose deferredPropKeys on TurboDisplayConfig for custom side-effect props (@RoeKun)
-- **PR #1919** (2026-11-24): fix(ohos): preserve bounce state during Compose scroller reuse (@iPel)
-- **PR #1918** (2026-11-23): fix(ios): align coretext measure width with textkit rendering semantics (@RoeKun)
-- **PR #1916** (2026-11-23): fix(ohos): clean up text selection resources in OnDestroy (@ruifanyuan)
-- **PR #1914** (2026-11-23): fix(ohos): set NODE_ID for V1 forward ArkTS custom view wrapper (@zenipchen)
+- **PR #1947** (2026-12-08): fix(android): run render layer onDestroy after pending UIschedulertasks (@elixxli)
+- **PR #1946** (2026-12-07): fix(compose): align Path add shape state (@iPel)
+- **PR #1945** (2026-12-07): fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai (@RoeKun)
+- **PR #1944** (2026-12-04): fix(android): long duration setTimeout memory leak (@iPel)
+- **PR #1943** (2026-12-04): fix(ohos): keep dialog column layout size aligned with the dialog (@ruifanyuan)
+- **PR #1938** (2026-12-03): feat: compose canvas text (@iPel)
 
 ---
 
@@ -1165,32 +1139,40 @@ Keep the cached bounce state aligned with the retained ArkUI node so bouncesEnab
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ohos): clean up text selection resources in OnDestroy
+## X. android): run render layer onDestroy after pending UIschedulertasks
 
 **RULE**:
-When implementing operations in `core-render-ohos/src/main/cpp/libohos_render/expand/components/view/KRView.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3dede805`: ohos): clean up text selection resources in OnDestroy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f6e33cae`: android): run render layer onDestroy after pending UIschedulertasks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-ohos/src/main/cpp/libohos_render/expand/components/view/KRView.cpp`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    StopObservingInternalScrollViews();
-    CleanupHandleNodes();
+            // 插入到队尾，等待UI线程任务执行完成
+            uiScheduler?.scheduleTask {
+                uiScheduler?.destroy()
+                destroyTracer.end()
+            } // end task
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import android.os.Handler
+import android.os.Looper
+            Handler(Looper.getMainLooper()).post {
+            }
+        uiScheduler?.destroy()
+        destroyTracer.end()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3dede805` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f6e33cae` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

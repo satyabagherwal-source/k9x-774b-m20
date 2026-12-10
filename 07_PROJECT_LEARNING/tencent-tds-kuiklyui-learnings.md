@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source**: github ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
-> **Source Version**: `f09e63f5`  
+> **Source Version**: `f6e33cae`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T09:28:22.041Z  
+> **Timestamp**: 2026-12-10T07:23:29.109Z  
 > **Learning ID**: `learn-github-tencent-tds-kuiklyui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T09:28:21.043Z  
+> **Harvest Timestamp**: 2026-12-10T07:23:29.104Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A Kotlin Multiplatform UI framework from Tencent TDS — high-performance, one codebase for six platforms, with dynamic delivery.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3661 stars
+- **Stars / Engagement**: 3666 stars
 
 ---
 
@@ -756,10 +756,10 @@ class Animatable<T, V : AnimationVector>(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1945** (2026-12-07): **fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai**
-  *Symptoms*: - all NSDateFormatter instances in KRCalendarModule hardcoded timeZone to Asia/Shanghai, so get(field)/timeInMillis()/formatTime()/parseFormattedTime() always returned China timezone values regardless of the device timezone, while Android and OHOS follow the system timezone  - replace the hardcoded timezone with NSTimeZone.localTimeZone, which always tracks the current system time zone on iOS 11+, including changes made while the app is running (defaultTimeZone falls back to the cached systemTimeZone snapshot and does not refresh automatically); localCalendar also sets its timeZone explicitly to the same NSTimeZone.localTimeZone so calendar-based operations (dateByAddingComponents, rangeOfUnit) stay in sync with the formatters  - localCalendar now uses NSCalendarIdentifierGregorian instead of the Chinese (lunar) calendar identifier: the add-operation month-length clamp (rangeOfUnit) was previously computed in lunar months (29/30 days), and DAY_OF_WEEK used currentCalendar which follows the user's system calendar settings; both now match the Gregorian semantics of java.util.Calendar on Android 
+- **Issue #1947** (2026-12-08): **fix(android): run render layer onDestroy after pending UIschedulertasks**
+  *Symptoms*: DestroyInstance can enqueue async addNotify; posting onDestroy on the main Handler let it run first and leak KRNotifyModule's BroadcastReceiver.
 
-- **Issue #1944** (2026-12-04): **fix(android): long duration setTimeout memory leak**
+- **Issue #1946** (2026-12-07): **fix(compose): align Path add shape state**
   *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
@@ -777,434 +777,335 @@ class Animatable<T, V : AnimationVector>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f09e63f5` (2026-12-07)
-**Commit Message**: fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai (#1945)
+### Incident Patch 1: `f6e33cae` (2026-12-08)
+**Commit Message**: fix(android): run render layer onDestroy after pending UIschedulertasks (#1947)
 
-* fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai
+* fix(android): run render layer onDestroy after pending UI scheduler tasks
 
-- all NSDateFormatter instances in KRCalendarModule hardcoded timeZone to Asia/Shanghai, so get(field)/timeInMillis()/formatTime()/parseFormattedTime() always returned China timezone values regardless of the device timezone, while Android and OHOS follow the system timezone
+DestroyInstance can enqueue async addNotify; posting onDestroy on the main Handler let it run first and leak KRNotifyModule's BroadcastReceiver.
 
-- replace the hardcoded timezone with NSTimeZone.defaultTimeZone, which updates automatically when the device timezone changes, aligning iOS with the other platforms
+* fix(android): add trailing-lambda comment for older Kotlin parsers
 
-- localCalendar now uses NSCalendarIdentifierGregorian instead of the Chinese (lunar) calendar identifier: the add-operation month-length clamp (rangeOfUnit) was previously computed in lunar months (29/30 days), and DAY_OF_WEEK used currentCalendar which follows the user's system calendar settings; both now match the Gregorian semantics of java.util.Calendar on Android
+---------
 
-* fix(ios): use localTimeZone to track device timezone changes while the app runs
+Co-authored-by: elixxli <[REDACTED_EMAIL]>
 
-- NSTimeZone.defaultTimeZone falls back to the cached systemTimeZone snapshot when no default time zone is set, so it
-
-**File**: `core-render-ios/Extension/Modules/KRCalendarModule.m` (modified, +7/-5)
+**File**: `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt` (modified, +5/-6)
 ```diff
-@@ -19,21 +19,23 @@ @implementation KRCalendarModule
+@@ -16,8 +16,6 @@
+ package com.tencent.kuikly.core.render.android.core
  
- 
- - (NSCalendar *)localCalendar {
--    return [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierChinese];
-+    NSCalendar *calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
-+    calendar.timeZone = [NSTimeZone localTimeZone];
-+    return calendar;
- }
- 
- - (NSDate *)dateFromString:(NSString *)dateString format:(NSString *)format {
-     NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
-     formatter.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
--    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
-+    formatter.timeZone = [NSTimeZone localTimeZone];
-     formatter.dateFormat = format;
-     return [formatter dateFromString:dateString];
- }
- 
- - (NSString *)stringFromDate:(NSDate *)date format:(NSString *)format {
-     NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
-     formatter.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
--    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
-+    formatter.timeZone = [NSTimeZone localTimeZone];
-     formatter.dateFormat = format;
-     return [formatter stringFromDate:date];
- }
-@@ -194,7 +196,7 @@ - (NSString *)method_get_field:(NSDictionary *)args {
-             return [self stringFromDate:date format:@"D"];
+ import android.graphics.RectF
+-import android.os.Handler
+-import android.os.Looper
+ import android.util.SizeF
+ import android.util.SparseArray
+ import android.view.View
+@@ -191,12 +189,13 @@ class KuiklyRenderCore(
+             )
+             contextHandler?.destroy()
+             destroyCallKotlinTracer.end()
+-            Handler(Looper.getMainLooper()).post {
++            // 插入到队尾，等待UI线程任务执行完成
++            uiScheduler?.scheduleTask {
+                 renderLayerHandler?.onDestroy()
+-            }
++                uiScheduler?.destroy()
++                destroyTracer.end()
++            } // end task
          }
-         case 7: { // dayOfWeek
--            NSCalendar *calendar = [NSCalendar currentCalendar];
-+            NSCalendar *calendar = self.localCalendar;
-             NSDateComponents *components = [calendar components:NSCalendarUnitWeekday fromDate:date];
-             NSInteger dayOfWeek = [components weekday];
-             return [NSString stringWithFormat:@"%ld", (long)dayOfWeek];
-@@ -230,7 +232,7 @@ - (NSString *)method_format:(NSDictionary *)args {
-     NSDictionary *params = [args[KR_PARAM_KEY] kr_stringToDictionary];
-     NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
-     formatter.locale = [[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"];
--    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
-+    formatter.timeZone = [NSTimeZone localTimeZone];
-     formatter.dateFormat = params[@"format"];
-     NSTimeInterval mills = [params[@"timeMillis"] integerValue] / 1000.0;
-     NSDate *date = mills == 0 ? [NSDate date] :  [NSDate dateWithTimeIntervalSince1970:mills];
+-        uiScheduler?.destroy()
+-        destroyTracer.end()
+     }
+ 
+     override fun syncFlushAllRenderTasks() {
 ```
 
 ---
 
-### Incident Patch 2: `8c83f652` (2026-12-07)
-**Commit Message**: fix(compose): derive Path bounds from bezier extrema instead of control points (#1825)
+### Incident Patch 2: `6ab7b0d8` (2026-12-07)
+**Commit Message**: fix(compose): align Path add shape state (#1946)
 
-* fix(compose): derive Path bounds from bezier extrema instead of control points
-
-KuiklyPath expanded its bounds with the control points of quadratic and
-cubic segments. Control points generally lie off the curve, and a bezier
-is always contained in the convex hull of its control points, so
-getBounds() reported a rect larger than the drawn shape.
-
-Resolve the analytic extrema of each segment, a root of B'(t) = 0 per
-axis, and expand with those points plus the endpoints. expandArc already
-worked this way for arcs, so this closes the same gap for curves and
-matches what the platform paths report.
-
-The two FIXMEs on those lines are removed.
-
-* fix(compose): reset subpath start on moveTo/arcTo and shift the current point on translate
-
-review 意见（iPel）：极值实现把 currentX/currentY 当作 p0，而这两个值在两种场景下本来就是错的，
-用它们算绝对坐标曲线的边界会偏小（实测 133.3 而实际峰值 150）。
-
-- moveTo 每次都更新 startX/startY：多子路径下 close() 应回到当前子路径起点，而不是第一个子路径起点。
-- arcTo 在 forceMoveTo || isEmpty 时更新为圆弧起点：forceMoveTo 同样会新起子路径。
-- translate 同步平移 currentX/currentY/startX/startY：画笔位置已被平移，后续曲线实际从平移后的点开始画。
-- cubicBezierExtrema 改用稳定求根（q = -0.5 * (b + sign(b) * root)），
-
-**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/ui/KuiklyPath.kt` (modified, +122/-8)
+**File**: `compose/src/commonMain/kotlin/com/tencent/kuikly/compose/ui/KuiklyPath.kt` (modified, +32/-23)
 ```diff
-@@ -35,6 +35,7 @@ import kotlin.math.max
- import kotlin.math.min
- import kotlin.math.sign
- import kotlin.math.sin
-+import kotlin.math.sqrt
- import kotlin.math.tan
+@@ -517,19 +517,21 @@ class KuiklyPath : Path {
+     }
  
- private typealias CanvasOp = PathApi.() -> Unit
-@@ -245,6 +246,109 @@ class KuiklyPath : Path {
-                 expandRect(rect)
+     override fun addRect(rect: Rect) {
+-        val originalX = currentX
+-        val originalY = currentY
++        val startX = (rect.left + rect.right) * 0.5f // 从顶边中点开始画，避免strokeJoin问题
++        val startY = rect.top
++        this.startX = startX
++        this.startY = startY
++        currentX = startX
++        currentY = startY
+         bounds.expandRect(rect)
+         ops += {
+-            val startX = (rect.left + rect.right) * 0.5f // 从顶边中点开始画，避免strokeJoin问题
+-            moveTo((offsetX + startX) / densityValue, (offsetY + rect.top) / densityValue)
++            moveTo((offsetX + startX) / densityValue, (offsetY + startY) / densityValue)
+             lineTo((offsetX + rect.right) / densityValue, (offsetY + rect.top) / densityValue)
+             lineTo((offsetX + rect.right) / densityValue, (offsetY + rect.bottom) / densityValue)
+             lineTo((offsetX + rect.left) / densityValue, (offsetY + rect.bottom) / densityValue)
+             lineTo((offsetX + rect.left) / densityValue, (offsetY + rect.top) / densityValue)
+-            lineTo((offsetX + startX) / densityValue, (offsetY + rect.top) / densityValue)
+-            // move back to the original position
+-            moveTo((offsetX + originalX) / densityValue, (offsetY + originalY) / densityValue)
++            lineTo((offsetX + startX) / densityValue, (offsetY + startY) / densityValue)
++            closePath()
+         }
+     }
+ 
+@@ -542,14 +544,17 @@ class KuiklyPath : Path {
+     )
+ 
+     override fun addArc(oval: Rect, startAngleDegrees: Float, sweepAngleDegrees: Float) {
+-        val originalX = currentX
+-        val originalY = currentY
+         val radiusX = oval.width * 0.5f
+         val radiusY = oval.height * 0.5f
+         val center = oval.center
++        val startPoint = center + pointOfArc(radiusX, radiusY, startAngleDegrees)
++        val endPoint = center + pointOfArc(radiusX, radiusY, startAngleDegrees + sweepAngleDegrees)
++        startX = startPoint.x
++        startY = startPoint.y
++        currentX = endPoint.x
++        currentY = endPoint.y
+         bounds.expandArc(oval, startAngleDegrees, sweepAngleDegrees)
+         if ((radiusX - radiusY).isZero()) {
+-            val startPoint = center + pointOfArc(radiusX, radiusY, startAngleDegrees)
+             ops += {
+                 moveTo(
+                     (offsetX + startPoint.x) / densityValue,
+@@ -562,7 +567,6 @@ class KuiklyPath : Path {
+                     startAngleDegrees,
+                     sweepAngleDegrees
+                 )
+-                moveTo((offsetX + originalX) / densityValue, (offsetY + originalY) / densityValue)
+             }
+         } else {
+             ops += {
+@@ -575,23 +579,26 @@ class KuiklyPath : Path {
+                     sweepAngleDegrees,
+                     true
+                 )
+-                moveTo((offsetX + originalX) / densityValue, (offsetY + originalY) / densityValue)
              }
          }
-+
-+        /**
-+         * 二次贝塞尔曲线在某一轴上的解析极值点参数，即 `B'(t) = 0` 在 (0, 1) 内的根。
-+         *
-+         * 控制点通常不在曲线上，用控制点扩展包围盒会得到偏大的结果；
-+         * 只有曲线自身的极值点（外加两个端点）才能给出紧确的包围盒。
-+         */
-+        private inline fun quadraticBezierExtrema(
-+            p0: Float,
-+            p1: Float,
-+            p2: Float,
-+            action: (Float) -> Unit
-+        ) {
-+            val denominator = p0 - 2f * p1 + p2
-+            if (denominator == 0f) return
-+            val t = (p0 - p1) / denominator
-+            if (t > 0f && t < 1f) action(t)
-+        }
-+
-+        /**
-+         * 三次贝塞尔曲线在某一轴上的解析极值点参数，即 `B'(t) = 0` 在 (0, 1) 内的根。
-+         * 导数是一元二次方程，退化为一元一次时按一次求解。
-+         */
-+        private inline fun cubicBezierExtrema(
-+            p0: Float,
-+            p1: Float,
-+            p2: Float,
-+            p3: Float,
-+            action: (Float) -> Unit
-+        ) {
-+            val a = -p0 + 3f * p1 - 3f * p2 + p3
-+            val b = 2f * (p0 - 2f * p1 + p2)
-+            val c = p1 - p0
-+            if (a == 0f) {
-+                if (b != 0f) {
-+                    val t = -c / b
-+                    if (t > 0f && t < 1f) action(t)
-+                }
-+                return
-+            }
-+            val discriminant = b * b - 4f * a * c
-+            if (discriminant < 0f) return
-+            val root = sqrt(discriminant)
-+            // 稳定写法：a 很小时 (-b ± root) 会出现相消误差，q 用同号相加避免丢精度。
-+            val q = -0.5f * (b + (if (b >= 0f) root else -root))
-+            if (q == 0f) return
-+            val t1 = q / a
-+            val t2 = c / q
-+            if (t1 > 0f && t1 < 1f) action(t1)
-+            if (t2 > 0f && t2 < 1f) action(t2)
-+        }
-+
-+        private fun quadraticBezierAt(p0: Float, p1: Float, p2: Float, t: Float): Float {
-+            val mt = 1f - t
-+            return mt * mt * p0 + 2f * mt * t * p1 + t * t * p2
-+        }
-+
-+        private fun cubicBezierAt(p0: Float, p1: Float, p2: Float, p3: Float, t: Float): Float {
-+            val mt = 1f - t
-+            return mt * mt * mt * p0 + 3f * mt * mt * t * p1 +
-+                3f * mt * t * t * p2 + t * t * t * p3
-+        }
-+
-+        /**
-+         * 按曲线极值点扩展包围盒。两个端点在调用方已扩展，这里只补曲线自身的极值点。
-+         * x、y 两个方向的极值点参数互相独立，因此分别求解。
-+         */
-+        private fun MutableRect.expandQuadraticBezier(
-+            x0: Float,
-+            y0: Float,
-+            x1: Float,
-+            y1: Float,
-+            x2: Float,
-+            y2: Float
-+        ) {
-+            fun expandAt(t: Float) {
-+                expandPoint(quadraticBezierAt(x0, x1, x2, t), quadraticBezierAt(y0, y1, y2, t))
-+            }
-+            // x、y 的极值点参数互相独立，但落到的都是同一条曲线上的点，扩展逻辑完全一致。
-+            quadraticBezierExtrema(x0, x1, x2) { expandAt(it) }
-+            quadraticBezierExtrema(y0, y1, y2) { expandAt(it) }
-+        }
-+
-+        private fun MutableRect.expandCubicBezier(
-+            x0: Float,
-+            y0: Float,
-+            x1: Float,
-+            y1: Float,
-+            x2: Float,
-+            y2: Float,
-+            x3: Float,
-+            y3: Float
-+        ) {
-+            fun expandAt(t: Float) {
-+                expandPoint(
-+                    cubicBezierAt(x0, x1, x2, x3, t),
-+                    cubicBezierAt(y0, y1, y2, y3, t)
-+                )
-+            }
-+            // 同二次曲线：两个方向的极值点落在同一条曲线上，扩展逻辑一致。
-+            cubicBezierExtrema(x0, x1, x2, x3) { expandAt(it) }
-+            cubicBezierExtrema(y0, y1, y2, y3) { expandAt(it) }
-+        }
      }
  
-     private val ops = mutableListOf<CanvasOp>()
-@@ -277,10 +381,10 @@ class KuiklyPath : Path {
-         get() = ops.isEmpty()
- 
-     override fun moveTo(x: Float, y: Float) {
--        if (isEmpty) {
--            startX = x
--            startY = y
--        }
-+        // moveTo 总是开始一个新的子路径，close() 应当回到这个子路径的起点，
-+        // 而不是第一个子路径的起点（多子路径下会算错后续曲线的起点）。
-+        startX = x
-+        startY = y
-         currentX = x
-         currentY = y
-         bounds.expandPoint(x, y)
-@@ -303,9 +407,11 @@ class KuiklyPath : Path {
-     }
- 
-     override fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float) {
-+        val x0 = currentX
-+        val y0 = currentY
-         currentX = x2
-         currentY = y2
--        bounds.expandPoint(x1, y1) // FIXME: 直接用控制点坐标是不对的，应该换算为解析式的极值点
-+        bounds.expandQuadraticBezier(x0, y0, x1, y1, x2, y2)
-         bounds.expandPoint(x2, y2)
+     override fun addRoundRect(roundRect: RoundRect) {
+-        val originalX = currentX
+-        val originalY = currentY
+         val topLeftRadius = roundRect.topLeftCornerRadius.radius
+         val topRightRadius = roundRect.topRightCornerRadius.radius
+         val bottomRightRadius = roundRect.bottomRightCornerRadius.radius
+         val bottomLeftRadius = roundRect.bottomLeftCornerRadius.radius
++        val startX = roundRect.left
++        val startY = roundRect.top + topLeftRadius
++        this.startX = startX
++        this.startY = startY
++        currentX = startX
++        currentY = startY
+         bounds.expandRect(roundRect.boundingRect)
          ops += {
-             quadraticCurveTo(
-@@ -322,10 +428,11 @@ class KuiklyPath : Path {
+             moveTo(
+-                (offsetX + roundRect.left) / densityValue,
+-                (offsetY + roundRect.top + topLeftRadius) / densityValue
++                (offsetX + startX) / densityValue,
++                (offsetY + startY) / densityValue
+             )
+             arc(
+                 (offsetX + roundRect.left + topLeftRadius) / densityValue,
+@@ -638,19 +645,22 @@ class KuiklyPath : Path {
+                 false
+             )
+             lineTo(
+-                (offsetX + roundRect.left) / densityValue,
+-                (offsetY + roundRect.top + topLeftRadius) / densityValue
++                (offsetX + startX) / densityValue,
++                (offsetY + startY) / densityValue
+             )
+-            moveTo((offsetX + originalX) / densityValue, (offsetY + originalY) / densityValue)
++            closePath()
+         }
      }
  
-     override fun cubicTo(x1: Float, y1: Float, x2: Float, y2: Float, x3: Float, y3: Float) {
-+        val x0 = currentX
-+        val y0 = currentY
-         currentX = x3
-         currentY = y3
--        bounds.expandPoint(x1, y
+     override fun addPath(path: Path, offset: Offset) {
+         if (path !is KuiklyPath) {
+             throw IllegalArgumentException("require KuiklyPath, but got ${path::class.simpleName}")
+         }
+-        val originalX = currentX
+-        val originalY = currentY
++        if (path.isEmpty) return
++        startX = path.startX + offset.x
++        startY = path.startY + offset.y
++        currentX = path.currentX + offset.x
++        currentY = path.currentY +
 ```
 
-**File**: `compose/src/commonTest/kotlin/com/tencent/kuikly/compose/ui/KuiklyPathBoundsTest.kt` (added, +208/-0)
+**File**: `compose/src/commonTest/kotlin/com/tencent/kuikly/compose/ui/KuiklyPathBoundsTest.kt` (modified, +116/-0)
 ```diff
-@@ -0,0 +1,208 @@
-+/*
-+ * Tencent is pleased to support the open source community by making KuiklyUI
-+ * available.
-+ * Copyright (C) 2026 Tencent. All rights reserved.
-+ * Licensed under the License of KuiklyUI;
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ * https://github.com/Tencent-TDS/KuiklyUI/blob/main/LICENSE
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+package com.tencent.kuikly.compose.ui
-+
-+import com.tencent.kuikly.compose.ui.geometry.Offset
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertTrue
-+
-+/**
-+ * 贝塞尔曲线的包围盒必须由曲线自身的解析极值点决定，而不是控制点：
-+ * 控制点一般不在曲线上，用它们扩展只会得到偏大的结果。
-+ */
-+class KuiklyPathBoundsTest {
-+
+@@ -15,7 +15,11 @@
+ 
+ package com.tencent.kuikly.compose.ui
+ 
++import com.tencent.kuikly.compose.ui.geometry.CornerRadius
+ import com.tencent.kuikly.compose.ui.geometry.Offset
++import com.tencent.kuikly.compose.ui.geometry.Rect
++import com.tencent.kuikly.compose.ui.geometry.RoundRect
++import com.tencent.kuikly.core.views.PathApi
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertTrue
+@@ -196,6 +200,118 @@ class KuiklyPathBoundsTest {
+         assertEquals(100f, bounds.bottom)
+     }
+ 
 +    @Test
-+    fun quadraticBezierBoundsIgnoreControlPointHeight() {
++    fun addRectLeavesPenAtTopCenterAndClosesSubpath() {
 +        val path = KuiklyPath()
 +        path.moveTo(0f, 0f)
-+        // 控制点 y = 100，曲线最高点只有 50
-+        path.quadraticBezierTo(50f, 100f, 100f, 0f)
++        path.addRect(Rect(10f, 100f, 30f, 120f))
++        // addRect 停在顶边中点 (20, 100)，后续曲线以此为 p0，峰值 150
++        path.quadraticBezierTo(60f, 200f, 100f, 100f)
 +
-+        val bounds = path.getBounds()
++        assertEquals(150f, path.getBounds().bottom, 0.01f)
 +
-+        assertEquals(0f, bounds.left)
-+        assertEquals(100f, bounds.right)
-+        assertEquals(0f, bounds.top)
-+        assertEquals(50f, bounds.bottom)
++        val recorder = RecordingPathApi()
++        path.draw(recorder, 1f)
++        assertTrue("closePath" in recorder.calls, "addRect should close its subpath: ${recorder.calls}")
++        assertTrue(
++            "moveTo(0.0,0.0)" !in recorder.calls.drop(1),
++            "addRect must not move back to original position: ${recorder.calls}"
++        )
 +    }
 +
 +    @Test
-+    fun cubicBezierBoundsUseCurveExtremum() {
++    fun addArcLeavesPenAtArcEndAndStartAtArcBeginning() {
 +        val path = KuiklyPath()
 +        path.moveTo(0f, 0f)
-+        // x 方向单调递增，y 方向在 t = 0.42265 处取到极值 57.735
-+        path.cubicTo(10f, 100f, 20f, 50f, 30f, 0f)
++        // 圆心 (20, 100)、半径 10：0° -> 90° 起点 (30, 100)，终点 (20, 110)
++        path.addArc(Rect(10f, 90f, 30f, 110f), 0f, 90f)
++        path.close()
++        // close 回到圆弧起点 (30, 100)，后续曲线峰值 150
++        path.quadraticBezierTo(65f, 200f, 100f, 100f)
 +
-+        val bounds = path.getBounds()
-+
-+        assertEquals(0f, bounds.left)
-+        assertEquals(30f, bounds.right)
-+        assertEquals(0f, bounds.top)
-+        assertEquals(57.735f, bounds.bottom, 0.01f)
++        assertEquals(150f, path.getBounds().bottom, 0.01f)
 +    }
 +
 +    @Test
-+    fun boundsContainEverySampledCubicPoint() {
++    fun addRoundRectLeavesPenAtStartCornerAndClosesSubpath() {
 +        val path = KuiklyPath()
 +        path.moveTo(0f, 0f)
-+        path.cubicTo(30f, 120f, 70f, -60f, 100f, 40f)
++        // 起笔点为 (left, top + topLeftRadius) = (10, 104)
++        path.addRoundRect(RoundRect(Rect(10f, 100f, 30f, 120f), CornerRadius(4f)))
++        path.quadraticBezierTo(55f, 204f, 100f, 104f)
 +
-+        val bounds = path.getBounds()
++        assertEquals(154f, path.getBounds().bottom, 0.01f)
++    }
 +
-+        for (step in 1 until 100) {
-+            val t = step / 100f
-+            val x = cubicAt(0f, 30f, 70f, 100f, t)
-+            val y = cubicAt(0f, 120f, -60f, 40f, t)
-+            assertTrue(
-+                x >= bounds.left - 1e-3f && x <= bounds.right + 1e-3f,
-+                "sampled x at t=$t escaped bounds: $x not in $bounds"
-+            )
-+            assertTrue(
-+                y >= bounds.top - 1e-3f && y <= bounds.bottom + 1e-3f,
-+                "sampled y at t=$t escaped bounds: $y not in $bounds"
-+            )
++    @Test
++    fun addPathPropagatesTranslatedPenAndRestoresChildOffset() {
++        val child = KuiklyPath().apply {
++            moveTo(5f, 10f)
++            lineTo(15f, 20f)
 +        }
++        val parent = KuiklyPath()
++        parent.moveTo(0f, 0f)
++        // 子路径终点 (15, 20) 加上偏移 (10, 80) -> 当前点 (25, 100)
++        parent.addPath(child, Offset(10f, 80f))
++        parent.quadraticBezierTo(62.5f, 200f, 100f, 100f)
 +
-+        // 采样只证明「没有算小」，这里补一条「确实算紧了」：控制点包围盒（y 从 -60 到 120）
-+        // 明显大于曲线自身范围。
-+        assertTrue(bounds.bottom < 120f, "control point height must not inflate bounds: $bounds")
-+        assertTrue(bounds.top > -60f, "control point dip must not inflate bounds: $bounds")
++        assertEquals(150f, parent.getBounds().bottom, 0.01f)
++
++        // 先画一次带自身 offset 的 parent，验证 child.offsetY 被正确恢复（旧实现写成了 -= offsetX + offset.y）
++        parent.translate(Offset(7f, 13f))
++        parent.draw(RecordingPathApi(), 1f)
++
++        val childRecorder = RecordingPathApi()
++        child.draw(childRecorder, 1f)
++        assertEquals(listOf("moveTo(5.0,10.0)", "lineTo(15.0,20.0)"), childRecorder.calls)
 +    }
 +
 +    @Test
-+    fun boundsContainEverySampledQuadraticPoint() {
-+        val path = KuiklyPath()
-+        path.moveTo(0f, 0f)
-+        path.quadraticBezierTo(120f, -80f, 40f, 90f)
++    fun addEmptyPathDoesNotPolluteBoundsOrPen() {
++        val parent = KuiklyPath()
++        parent.moveTo(100f, 100f)
++        parent.lineTo(200f, 100f)
++        // 空路径 getBounds() 为 Rect.Zero；不应把 (0 + 50, 0 + 50) 扩进 parent.bounds，也不应改画笔位置
++        parent.addPath(KuiklyPath(), Offset(50f, 50f))
++        parent.quadraticBezierTo(150f, 200f, 100f, 100f)
 +
-+        val bounds = path.getBounds()
-+
-+        for (step in 1 until 100) {
-+            val t = step / 100f
-+            val x = quadraticAt(0f, 120f, 40f, t)
-+            val y = quadraticAt(0f, -80f, 90f, t)
-+            assertTrue(
-+                x >= bounds.left - 1e-3f && x <= bounds.right + 1e-3f,
-+                "sampled x at t=$t escaped bounds: $x not in $bounds"
-+            )
-+            assertTrue(
-+                y >= bounds.top - 1e-3f && y <= bounds.bottom + 1e-3f,
-+                "sampled y at t=$t escaped bounds: $y not in $bounds"
-+            )
-+        }
-+
-+        // 控制点包围盒是 x∈[0, 120]、y∈[-80, 90]，曲线自身范围严格更小
-+        assertTrue(bounds.right < 120f, "control point width must not inflate bounds: $bounds")
-+        assertTrue(bounds.top > -80f, "control point dip must not inflate bounds: $bounds")
++        val bounds = parent.getBounds()
++        assertEquals(100f, bounds.left, 0.01f)
++        assertEquals(100f, bounds.top, 0.01f)
++        assertEquals(200f, bounds.right, 0.01f)
++        assertEquals(150f, bounds.bottom, 0.01f)
 +    }
 +
-+    @Test
-+    fun collinearCubicFallsBackToEndpoints() {
-+        val path = KuiklyPath()
-+        path.moveTo(0f, 0f)
-+        // 控制点共线，导数的二次项与一次项同时为零，曲线即直线
-+        path.cubicTo(1f, 1f, 2f, 2f, 3f, 3f)
-+
-+        val bounds = path.getBounds()
-+
-+        assertEquals(0f, bounds.left)
-+        assertEquals(0f, bounds.top)
-+        assertEquals(3f, bounds.right)
-+        assertEquals(3f, bounds.bottom)
++    private class RecordingPathApi : PathApi {
++        val calls = mutableListOf<String>()
++        override fun beginPath() { calls += "beginPath" }
++        override fun moveTo(x: Float, y: Float) { calls += "moveTo($x,$y)" }
++        override fun lineTo(x: Float, y: Float) { calls += "lineTo($x,$y)" }
++        override fun arc(
++            centerX: Float,
++            centerY: Float,
++            radius: Float,
++            startAngle: Float,
++            endAngle: Float,
++            counterclockwise: Boolean
++        ) { calls += "arc($centerX,$centerY,$radius)" }
++        override fun closePath() { calls += "closePath" }
++        override fun quadraticCurveTo(
++            controlPointX: Float,
++            controlPointY: Float,
++            pointX: Float,
++            pointY: Float
++        ) { calls += "quadTo($pointX,$pointY)" }
++        override fun bezierCurveTo(
++            controlPoint1X: Float,
++            controlPoint1Y: Float,
++            controlPoint2X: Float,
++            controlPoint2Y: Float,
++            pointX: Float,
++            pointY: Float
++        ) { calls += "cubicTo($pointX,$pointY)" }
 +    }
 +
-+    @Test
-+    fun relativeCubicMeasuresFromCurrentPoint() {
-+        val path = KuiklyPath()
-+        path.moveTo(10f, 10f)
-+        path.relativeCubicTo(0f, 100f, 0f, 100f, 100f, 0f)
-+
-+        val bounds = path.getBounds()
-+
-+        assertEquals(10f, bounds.left)
-+        assertEquals(10f, bounds.top)
-+        assertEquals(110f, bounds.right)
-+        // y 的极值在 t = 0.5 处取到：(10 + 3 * 110 + 3 * 110 + 10) / 8 = 85
-+        assertEquals(85f, bounds.bottom, 0.01f)
-+    }
-+
-+    @Test
-+    fun lineSegmentsStillProduceExactBounds() {
-+        val path = KuiklyPath()
-+        path.moveTo(10f, 20f)
-
+     private fun quadraticAt(p0: Float, p1: Float, p2: Float, t: Float): Float {
+         val mt = 1f - t
+         return mt * mt * p0 + 2f * mt * t * p1 + t * t * p2
 ```
 
-**File**: `docs/Compose/canvas-drawing.md` (modified, +8/-0)
+**File**: `docs/Compose/canvas-drawing.md` (modified, +5/-4)
 ```diff
-@@ -161,3 +161,11 @@ Canvas(Modifier.fillMaxWidth().height(2.dp)) {
- - `intervals` 必须是偶数个（≥ 2）非负数，且不全为 0，否则抛 `IllegalArgumentException`。
- - `colorFilter`、`blendMode` 仍未开放，依赖它们的绘制逻辑需改用其他方式实现。
+@@ -163,9 +163,10 @@ Canvas(Modifier.fillMaxWidth().height(2.dp)) {
  ::::
-+
-+:::: warning Path 行为变更（2.34.0 及以上）
-+2.34.0 之前，`Path` 在含贝塞尔曲线、平移或多段路径时存在以下计算偏差，升级后行为会变化：
-+
-+- **曲线包围盒偏大**：此前 `Path.getBounds()` 直接把贝塞尔曲线的**控制点**算进包围盒，而控制点通常在曲线外侧，导致结果比实际图形大一圈。2.34.0 起按曲线真实轮廓计算，返回值会变小；用曲线实现的自定义 `Shape`，其可点击区域也会相应收紧到图形本身。
-+- **`translate()` 后相对绘制位置不对**：此前 `Path.translate()` 只平移已画好的部分，**当前画笔还留在平移前的位置**，继续调用 `relativeLineTo` 等相对坐标方法会画偏。2.34.0 起画笔随路径一起平移，后续相对绘制的位置会变化。
-+- **多段路径 `close()` 后起点回错**：一条 `Path` 里多次 `moveTo` 画多段独立图形时，此前 `close()` 会把画笔拉回**第一段**的起点，导致紧接着画的下一段从错误位置出发。2.34.0 起回到**当前这一段**的起点。
-+::::
+ 
+ :::: warning Path 行为变更（2.34.0 及以上）
+-2.34.0 之前，`Path` 在含贝塞尔曲线、平移或多段路径时存在以下计算偏差，升级后行为会变化：
++升级到 2.34.0 后，以下与 `Path` 相关的页面表现会发生变化：
+ 
+-- **曲线包围盒偏大**：此前 `Path.getBounds()` 直接把贝塞尔曲线的**控制点**算进包围盒，而控制点通常在曲线外侧，导致结果比实际图形大一圈。2.34.0 起按曲线真实轮廓计算，返回值会变小；用曲线实现的自定义 `Shape`，其可点击区域也会相应收紧到图形本身。
+-- **`translate()` 后相对绘制位置不对**：此前 `Path.translate()` 只平移已画好的部分，**当前画笔还留在平移前的位置**，继续调用 `relativeLineTo` 等相对坐标方法会画偏。2.34.0 起画笔随路径一起平移，后续相对绘制的位置会变化。
+-- **多段路径 `close()` 后起点回错**：一条 `Path` 里多次 `moveTo` 画多段独立图形时，此前 `close()` 会把画笔拉回**第一段**的起点，导致紧接着画的下一段从错误位置出发。2.34.0 起回到**当前这一段**的起点。
++- **带曲线的自定义 `Shape` 点击区域收紧，`Path.getBounds()` 变小**：此前含贝塞尔曲线的路径，算出的边界比实际画出来的图形大一圈，空白边缘也能点中；升级后边界贴合曲线轮廓，点击区域收紧到图形本身。
++- **`Path.translate()` 之后用 `relative*` 继续画，位置会变**：此前平移路径后接着画相对线段/曲线，新画的部分仍出现在平移前的位置；升级后会跟着一起平移。
++- **一条 `Path` 画多段独立图形时，`close()` 之后继续画的起点会变**：此前第二段、第三段闭合后接着画，会从第一段的起点连出来；升级后从当前这一段的起点连出来。
++- **`addRect` / `addRoundRect` / `addOval` / `addArc` / `addPath` 之后直接连线，起点会变**：此前添加完这些图形后不调 `moveTo` 直接继续画，会从添加前的老位置连出来；升级后不再跳回老位置，而是从刚添加的图形上连出来（这类方法只用于添加独立图形，Compose 未规定其后的起笔点，继续画其它线段前请显式调 `moveTo`）。
+ ::::
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1947** (2026-12-08): fix(android): run render layer onDestroy after pending UIschedulertasks (@elixxli)
+- **PR #1946** (2026-12-07): fix(compose): align Path add shape state (@iPel)
 - **PR #1945** (2026-12-07): fix(ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai (@RoeKun)
 - **PR #1944** (2026-12-04): fix(android): long duration setTimeout memory leak (@iPel)
 - **PR #1943** (2026-12-04): fix(ohos): keep dialog column layout size aligned with the dialog (@ruifanyuan)
 - **PR #1938** (2026-12-03): feat: compose canvas text (@iPel)
-- **PR #1937** (closed): docs: clarify Modifier order affects clickable hit area (@KuiklyAI)
-- **PR #1934** (2026-12-01): fix(ohos): keep modal content in dialog wrapper layout (@ruifanyuan)
 
 ---
 
@@ -1224,38 +1125,37 @@ review 意见（iPel）：极值实现把 currentX/currentY 当作 p0，而这�
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shangha
+## X. android): run render layer onDestroy after pending UIschedulertasks
 
 **RULE**:
-When implementing operations in `core-render-ios/Extension/Modules/KRCalendarModule.m`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f09e63f5`: ios): follow system timezone in CalendarModule instead of hardcoded Asia/Shanghai. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f6e33cae`: android): run render layer onDestroy after pending UIschedulertasks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-ios/Extension/Modules/KRCalendarModule.m`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    NSCalendar *calendar = [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian];
-    calendar.timeZone = [NSTimeZone localTimeZone];
-    return calendar;
-    formatter.timeZone = [NSTimeZone localTimeZone];
-    formatter.timeZone = [NSTimeZone localTimeZone];
-            NSCalendar *calendar = self.localCalendar;
-    formatter.timeZone = [NSTimeZone localTimeZone];
+            // 插入到队尾，等待UI线程任务执行完成
+            uiScheduler?.scheduleTask {
+                uiScheduler?.destroy()
+                destroyTracer.end()
+            } // end task
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    return [[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierChinese];
-    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
-    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
-            NSCalendar *calendar = [NSCalendar currentCalendar];
-    formatter.timeZone = [NSTimeZone timeZoneWithName:@"Asia/Shanghai"];
+import android.os.Handler
+import android.os.Looper
+            Handler(Looper.getMainLooper()).post {
+            }
+        uiScheduler?.destroy()
+        destroyTracer.end()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f09e63f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f6e33cae` are properly handled with clean fallback behavior.

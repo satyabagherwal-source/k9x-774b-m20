@@ -4,24 +4,24 @@
 {
   "source_repository": "astral-sh/ruff",
   "source_url": "https://github.com/astral-sh/ruff",
-  "source_version": "ca06ff07",
+  "source_version": "2caa5f2b",
   "license": "MIT",
-  "timestamp": "2026-12-09T00:28:06.923Z",
+  "timestamp": "2026-12-10T07:23:26.439Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-astral-sh-ruff",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `ca06ff07`).  
-> **License**: MIT | **Timestamp**: `2026-12-09T00:28:06.923Z`  
+> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `2caa5f2b`).  
+> **License**: MIT | **Timestamp**: `2026-12-10T07:23:26.439Z`  
 > **Learning ID**: `learn-github-astral-sh-ruff`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh/ruff:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T00:28:04.797Z  
+> **Harvest Timestamp**: 2026-12-10T07:23:24.706Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python linter and code formatter, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 51972 stars
+- **Stars / Engagement**: 51912 stars
 
 ---
 
@@ -2201,14 +2201,14 @@ impl<'a> Diff<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31638** (2026-12-08): **[ty] Fix a panic on invalid walrus targets in unpacking assignments**
-  *Symptoms*: ## Summary  ty could panic when reading `key` after this assignment. It now reports that the target of `:=` must be an identifier and preserves the previous value of `key`.  ```python items = {} key = 0 items[[key] := 1], other = 2, 3 reveal_type(key)  # Literal[0] ```  During error recovery, the parser marks `key` inside `[key]` as a store. ty mistakenly treated it as another target of the outer assignment. Looking up its type then failed because the unpacker only has values for the subscript and `other`.  Give every walrus target its own assignment context, and only record a binding when the target is a name.  Closes https://github.com/astral-sh/ty/issues/5253. 
+- **Issue #31693** (2026-12-09): **Fix dropped keystrokes in the Ruff playground**
+  *Symptoms*: ## Summary  Typing quickly in the Ruff playground can lose characters in both Source and Settings. For example, Monaco may already contain `abc` when React finishes rendering `ab`. Passing `ab` back to Monaco overwrites the last keystroke. The shortened text can end up in local storage, too.  Initialize both editors with `defaultValue`. Monaco keeps the text as you type, and React reads changes for linting and saving. Reset replaces the contents of each open model in one undoable edit. If a shared link finishes loading after Reset, the editor keeps the new workspace.  ## Notes to reviewers  I used Playwright’s `keyboard.type` without a delay in Chromium to enter a 40-character line six times in each editor. I compared the editor contents and local storage with the text I typed.  | Editor | Trials that lost characters on main | With this change | | --- | ---: | ---: | | Source | 6 of 6 | 0 of 6 | | Settings | 6 of 6 | 0 of 6 |  I also set Source to `x = 42` and Settings to `{"line-length": 123}`, clicked Reset, and used Undo once in each editor. Both edits were restored in the editors and in local storage.  I delayed a shared link’s response, clicked Reset and typed `x = 42`. After the response arrived, the editor, the shared workspace and `main.py` in the ZIP all contained `x = 42`.
 
-- **Issue #31619** (2026-12-08): **[ty] Preserve negation in absolute exclude patterns**
-  *Symptoms*: ## Summary  From `/work/app`, this command currently excludes `pkg/test` twice. The second pattern should re-include the directory.  ```sh ty check --exclude pkg/test --exclude '!/work/app/pkg/test' ```  `PortableGlobPattern::into_absolute` strips the leading `!` before checking whether the path is absolute. The early return then passes `/work/app/pkg/test` to the matcher.  Return the original pattern for absolute paths so the matcher sees `!/work/app/pkg/test` and re-includes the directory, just as it does for `!pkg/test`.  Found while investigating https://github.com/astral-sh/ty/issues/5252.
+- **Issue #31674** (2026-12-09): **Restore the enclosing string when rewinding past an f-string or t-string opener**
+  *Symptoms*: ## Summary  When recovering from a missing `}`, Ruff can report an unterminated f-string at the newline before the string even starts.  ```python f'''{x f'abc' ''' ```  The lexer has already pushed a context for `f'` on line 2 when the parser asks it to rewind to the newline after `x`. With that context still active, the lexer treats the newline as the end of an unterminated single-line f-string. It then reads the final `'''` as the start of another string.  Pop the context for the discarded f-string or t-string opener before re-lexing the newline. The enclosing f-string now gets one `FStringMiddle` token containing `\nf'abc'\n`, and the final `'''` closes it.  Related to #21896. This is independent of #31671, which discards errors recorded before the rewind. Here the lexer creates the error while re-reading the newline.
   **Post-Mortem & Fix Analysis**:
-  > <!-- generated-comment typing-conformance --> <!-- report-run:48035813947:1 -->   ## [Typing conformance results](https://github.com/python/typing/blob/d8f3935039a3fa90e6a14fc3b40089454ffd0885/conformance/)  ### No changes detected ✅  <details> <summary>Current numbers</summary>  <br> The percentage of diagnostics emitted that were expected errors held steady at <b>98.79%</b>. The percentage of expected errors that received a diagnostic held steady at <b>98.03%</b>. The number of fully passing files held steady at <b>137/146</b>.  </details>  ---  Results for [95e0de1](https://github.com/astral-sh/ruff/commit/95e0de11f6af5d57d258cdd9cfa23aca749b13b8) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/48035813947/attempts/1) 
-  > <!-- generated-comment memory --> <!-- report-run:48035813759:1 -->  ## Memory usage report  Memory usage unchanged ✅  ---  Results for [95e0de1](https://github.com/astral-sh/ruff/commit/95e0de11f6af5d57d258cdd9cfa23aca749b13b8) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/48035813759/attempts/1) 
+  > <!-- generated-comment ty-ecosystem --> <!-- report-run:48296982443:1 -->  ## `ecosystem-analyzer` results  No diagnostic changes detected ✅  [Full report with detailed diff](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31674/ty-ecosystem/48296982443/1/diff.html) · [Timing results](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31674/ty-ecosystem/48296982443/1/timing.html)  ---  Results for [0f8f2ac](https://github.com/astral-sh/ruff/commit/0f8f2ac8d867b05efdcfcd1ba421c1e4d80cfaa9) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/48296982443/attempts/1) 
+  > <!-- generated-comment memory --> <!-- report-run:48296982430:1 -->  ## Memory usage report  Memory usage unchanged ✅  ---  Results for [0f8f2ac](https://github.com/astral-sh/ruff/commit/0f8f2ac8d867b05efdcfcd1ba421c1e4d80cfaa9) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/48296982430/attempts/1) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2225,795 +2225,394 @@ impl<'a> Diff<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2a2d684a` (2026-12-08)
-**Commit Message**: [`airflow`] Fix `AIR003` documentation example (#31624)
+### Incident Patch 1: `7858a624` (2026-12-09)
+**Commit Message**: Fix dropped keystrokes in the Ruff playground (#31693)
 
 ## Summary
 
-The "Example" block in the documentation comment for `AIR003`
-(`airflow-variable-get-outside-task`, a preview rule) is meant to show
-code that the rule reports. The rule returns early unless the file
-imports `DAG` or `dag` from Airflow (`is_dag_file`), and the example had
-no such import, so it was not reported. I imported `DAG` from
-`airflow.sdk` and put `BashOperator` in a `with DAG(dag_id="example"):`
-block so the rule flags the example. I made the same change to the "Use
-instead" block so the two examples stay parallel while still passing the
-variable through `{{ var.value.foo }}`.
+Typing quickly in the Ruff playground can lose characters in both Source
+and Settings. For example, Monaco may already contain `abc` when React
+finishes rendering `ab`. Passing `ab` back to Monaco overwrites the last
+keystroke. The shortened text can end up in local storage, too.
+
+Initialize both editors with `defaultValue`. Monaco keeps the text as
+you type, and React reads changes for linting and saving. Reset replaces
+the contents of each open model in one undoable edit. If a shared link
+finishes loading after Reset, the editor keeps the new workspace.
 
 ## Notes to reviewers
 
-When I tested it, I ran `ruff check --isolated --preview --select
-AIR003` with `ruff` 0.17.6 on the original example, which printed `All
-checks passed!`. On the updated "Example" block, the same command
-reported `` `Variable.get()` outside of a task `` on the `foo =
-Variable.get("foo")` line. On the updated "Use instead" block, it
-printed `All checks passed!`.
+I used Playwright’s `keyboard.type` without a delay in Chromium to enter
+a 40-character line six times in each editor. I compared the editor
+contents and local storage with the text I typed.
 
-**File**: `crates/ruff_linter/src/rules/airflow/rules/variable_get_outside_task.rs` (modified, +11/-7)
+| Editor | Trials that lost characters on main | With this change |
+| --- | ---: | ---: |
+| Source | 6 of 6 | 0 of 6 |
+| Settings | 6 of 6 | 0 of 6 |
+
+I also set Source to `x = 42` and Settings to `{"line-length": 123}`,
+clicked Reset, and used Undo once in each editor. Both edits were
+restored in the editors and in local storage.
+
+I delayed a shared l
+
+**File**: `playground/ruff/src/Editor/Chrome.tsx` (modified, +18/-2)
 ```diff
-@@ -35,24 +35,28 @@ use crate::rules::airflow::helpers::is_airflow_task;
- ///
- /// ## Example
- /// ```python
--/// from airflow.sdk import Variable
-+/// from airflow.sdk import DAG, Variable
- /// from airflow.operators.bash import BashOperator
- ///
- ///
- /// foo = Variable.get("foo")
--/// BashOperator(task_id="bad", bash_command="echo $FOO", env={"FOO": foo})
+@@ -1,3 +1,4 @@
++import { editor, Uri } from "monaco-editor";
+ import ruffSchema from "../../../../ruff.schema.json";
+ import { useCallback, useMemo, useRef, useState } from "react";
+ import { Header, useTheme, setupMonaco, downloadZip } from "shared";
+@@ -14,6 +15,19 @@ import { loader } from "@monaco-editor/react";
+ import { DEFAULT_PYTHON_SOURCE } from "../constants";
+ import { default as initRuff, LogLevel, Workspace } from "ruff_wasm";
+ 
++// Apply Reset as a single undoable edit to each open model.
++function resetModel(path: string, text: string) {
++  const model = editor.getModel(Uri.parse(path));
++  if (!model || model.getValue() === text) return;
++  model.pushStackElement();
++  model.pushEditOperations(
++    null,
++    [{ range: model.getFullModelRange(), text }],
++    () => null,
++  );
++  model.pushStackElement();
++}
++
+ export default function Chrome() {
+   const initPromise = useRef<null | Promise<void>>(null);
+   const [pythonSource, setPythonSource] = useState<null | string>(null);
+@@ -65,8 +79,8 @@ export default function Chrome() {
+   if (initPromise.current == null) {
+     initPromise.current = startPlayground()
+       .then(({ sourceCode, settings, ruffVersion }) => {
+-        setPythonSource(sourceCode);
+-        setSettings(settings);
++        setPythonSource((current) => current ?? sourceCode);
++        setSettings((current) => current ?? settings);
+         setRuffVersion(ruffVersion);
+         setRevision(1);
+       })
+@@ -104,6 +118,8 @@ export default function Chrome() {
+     const pythonSource = DEFAULT_PYTHON_SOURCE;
+     const settings = stringify(Workspace.defaultSettings());
+ 
++    resetModel("main.py", pythonSource);
++    resetModel("ruff.json", settings);
+     persistLocal({ pythonSource, settingsSource: settings });
+     setPythonSource(pythonSource);
+     setSettings(settings);
+```
+
+**File**: `playground/ruff/src/Editor/SettingsEditor.tsx` (modified, +1/-1)
+```diff
+@@ -116,7 +116,7 @@ export default function SettingsEditor({
+       wrapperProps={visible ? {} : { style: { display: "none" } }}
+       language="json"
+       path="ruff.json"
+-      value={source}
++      defaultValue={source}
+       theme={theme === "light" ? "Ayu-Light" : "Ayu-Dark"}
+       onChange={handleChange}
+     />
+```
+
+**File**: `playground/ruff/src/Editor/SourceEditor.tsx` (modified, +2/-1)
+```diff
+@@ -115,10 +115,11 @@ export default function SourceEditor({
+         scrollBeyondLastLine: false,
+         contextmenu: true,
+       }}
++      path="main.py"
+       language={"python"}
+       wrapperProps={visible ? {} : { style: { display: "none" } }}
+       theme={theme === "light" ? "Ayu-Light" : "Ayu-Dark"}
+-      value={source}
++      defaultValue={source}
+       onChange={handleChange}
+     />
+   );
+```
+
+---
+
+### Incident Patch 2: `95a029b4` (2026-12-09)
+**Commit Message**: [ty] Fix false positives when assigning to Django foreign key IDs (#31632)
+
+## Summary
+
+For a foreign key to an author with an automatic primary key, ty
+correctly infers `book.author_id` as `int` but rejects both of these
+assignments:
+
+```py
+book.author_id = "1"
+book.author_id = models.F("author_id")
+```
+
+Django accepts both.
+
+Here, we use the target field’s setter to determine which values a
+`ForeignKey` or `OneToOneField` ID accepts.
+
+## Notes to reviewers
+
+One limitation is that ty now displays `Book.author_id` as `property` on
+the class. Django exposes a `ForeignKeyDeferredAttribute` there, but its
+stub uses `Any` for both reads and writes.
+
+Related to astral-sh/ty#1018.
+
+**File**: `crates/ty_python_semantic/resources/mdtest/external/django.md` (modified, +28/-6)
+```diff
+@@ -258,6 +258,8 @@ def _(ebook: Ebook, review: Review):
+     reveal_type(ebook.book_id)  # revealed: UUID
+     reveal_type(ebook.pk)  # revealed: UUID
+     ebook.pk = ebook.book_id
++    ebook.pk = models.F("book_id")
++    ebook.book_id = 42  # error: [invalid-assignment]
+     ebook.pk = ebook.book  # error: [invalid-assignment]
+     ebook.id  # error: [missing-attribute]
+ 
+@@ -308,6 +310,7 @@ def _(review: EbookReview):
+     reveal_type(review.ebook)  # revealed: Ebook
+     reveal_type(review.ebook_id)  # revealed: UUID
+     reveal_type(review.pk)  # revealed: UUID
++    review.ebook_id = str(review.ebook_id)
+ ```
+ 
+ ## Foreign key IDs
+@@ -338,6 +341,20 @@ def _(book: Book):
+     book.author = None  # error: [invalid-assignment]
+ ```
+ 
++The ID accepts the target field's input types. Only a nullable relation accepts `None`, even though
++Django lets us reset an author's automatic primary key to `None`.
++
++```py
++def _(book: Book):
++    book.author_id = "1"
++    book.author_id = models.F("author_id")
++    book.author_id = book.author  # error: [invalid-assignment]
++    book.author_id = None  # error: [invalid-assignment]
++
++    book.editor_id = None
++    book.editor_id = object()  # error: [invalid-assignment]
++```
++
+ A `ForeignKey` adds a reverse accessor to the related model. By default, its name is the lowercase
+ source model name followed by `_set`. The `related_name` parameter overrides this name:
+ 
+@@ -373,25 +390,28 @@ class Book(models.Model):
+     isbn = models.CharField(max_length=13, primary_key=True)
+ 
+ class Review(models.Model):
+-    book = models.ForeignKey(Book, on_delete=models.CASCADE)
++    book = models.ForeignKey(Book, on_delete=models.SET_NULL, null=True)
+ 
+ def _(review: Review):
+-    reveal_type(review.book)  # revealed: Book
++    reveal_type(review.book)  # revealed: Book | None
+ 
+-    reveal_type(review.book_id)  # revealed: str
++    reveal_type(review.book_id)  # revealed: str | None
++    review.book_id = 123
++    review.book_id = None
+ ```
+ 
+ ### Explicit target field
+ 
+ With `to_field`, `<field>_id` contains the value of that field instead of the primary key. In the
+-following example, the foreign key refers to the `isbn` field, not to `Book`'s primary key (`id`):
++following example, the foreign key refers to the nullable `isbn` field. Every review must reference
++a book, so `review.book_id` cannot be `None`.
+ 
+ ```py
+ from django.db import models
+ 
+ class Book(models.Model):
+-    id = models.IntegerField(primary_key=True)
+-    isbn = models.CharField(max_length=13, unique=True)
++    id = models.UUIDField(primary_key=True)
++    isbn = models.CharField(max_length=13, unique=True, null=True)
+ 
+ class Review(models.Model):
+     book = models.ForeignKey(Book, to_field="isbn", on_delete=models.CASCADE)
+@@ -400,6 +420,8 @@ def _(review: Review):
+     reveal_type(review.book)  # revealed: Book
+ 
+     reveal_type(review.book_id)  # revealed: str
++    review.book_id = 123
++    review.book_id = None  # error: [invalid-assignment]
+ ```
+ 
+ ## Choices
+```
+
+**File**: `crates/ty_python_semantic/src/types/dedicated/django.rs` (modified, +64/-20)
+```diff
+@@ -365,11 +365,31 @@ fn primary_key_property<'db>(
+ ) -> Option<Type<'db>> {
+     let read_ty =
+         field.class_variable_read_type(db, env, Some(instance), instance.to_meta_type(db, env))?;
+-    let write_ty = match descriptor_setter_domain(db, env, field, instance) {
++    let write_ty = field_write_type(db, env, instance, field, read_ty);
++    Some(writable_property(db, env, instance, read_ty, write_ty))
++}
++
++fn field_write_type<'db>(
++    db: &'db dyn Db,
++    env: &ProgramEnvironment<'db>,
++    instance: Type<'db>,
++    field: Type<'db>,
++    read_ty: Type<'db>,
++) -> Type<'db> {
++    match descriptor_setter_domain(db, env, field, instance) {
+         DescriptorSetterDomain::Known(ty) => ty,
+         DescriptorSetterDomain::Missing => read_ty,
+         DescriptorSetterDomain::Deferred => Type::unknown(),
+-    };
++    }
++}
++
++fn writable_property<'db>(
++    db: &'db dyn Db,
++    env: &ProgramEnvironment<'db>,
++    instance: Type<'db>,
++    read_ty: Type<'db>,
++    write_ty: Type<'db>,
++) -> Type<'db> {
+     let receiver =
+         Parameter::positional_only(Some(Name::new_static("self"))).with_annotated_type(instance);
+     let getter = Type::single_callable(
+@@ -387,12 +407,12 @@ fn primary_key_property<'db>(
+             Type::none(db, env),
+         ),
+     );
+-    Some(Type::PropertyInstance(PropertyInstanceType::new(
++    Type::PropertyInstance(PropertyInstanceType::new(
+         db,
+         Some(getter),
+         Some(setter),
+         None,
+-    )))
++    ))
+ }
+ 
+ /// Find the field backing a synthesized `id` or `pk` attribute.
+@@ -441,7 +461,8 @@ fn primary_key_field<'db>(
+         {
+             return (name == "pk").then(|| {
+                 let field_ty = base.specialize_type(db, field.ty);
+-                foreign_key_id_type(db, env, base, field_ty, &field.metadata).unwrap_or(field_ty)
++                let model = class.apply_optional_specialization(db, specialization);
++                foreign_key_id_type(db, env, model, field_ty, &field.metadata).unwrap_or(field_ty)
+             });
+         }
+     }
+@@ -467,7 +488,10 @@ fn own_primary_key<'db>(
+         .find(|field| field.metadata.primary_key)
+ }
+ 
+-/// Return a relation field's stored ID type, used by both `<field>_id` and `pk`.
++/// Model a relation's stored ID as a writable property for both `<field>_id` and `pk`.
 +///
-+/// with DAG(dag_id="example"):
-+///     BashOperator(task_id="bad", bash_command="echo $FOO", env={"FOO": foo})
- /// ```
++/// Django installs a `ForeignKeyDeferredAttribute` for `<field>_id`. Its stub accepts and
++/// returns `Any`, so we use a property to express the target field's distinct read and write types.
  ///
- /// Use instead:
- /// ```python
-+/// from airflow.sdk import DAG
- /// from airflow.operators.bash import BashOperator
- ///
- ///
--/// BashOperator(
--///     task_id="good",
--///     bash_command="echo $FOO",
--///     env={"FOO": "{{ var.value.foo }}"},
--/// )
-+/// with DAG(dag_id="example"):
-+///     BashOperator(
-+///         task_id="good",
-+///         bash_command="echo $FOO",
-+///         env={"FOO": "{{ var.value.foo }}"},
-+///     )
- /// ```
- #[derive(ViolationMetadata)]
- #[violation_metadata(preview_since = "0.15.6", category = Category::Suspicious)]
+ /// For example, `Book().author_id` has type `int`, matching `Author`'s automatic primary key:
+ /// ```py
+@@ -499,24 +523,44 @@ fn foreign_key_id_type<'db>(
+ 
+     // When `to_field` names another relation, its `<field>_id` attribute holds the stored
+     // value. Inspect the field before descriptor binding turns it into a model instance.
+-    let to_field = metadata.to_field.as_deref();
+-    let target = if let Some(name) = to_field
+-        && related_model
++    let target_field = |name: &str| {
++        related_model
+             .class_member(db, env, name)
+             .place
+             .ignore_possibly_undefined()
+-            .is_some_and(|ty| is_field_type(db, env, ty, KnownClass::DjangoForeignKey))
+-    {
+-        related_model.member(db, env, &Name::concat(&[name, "_id"]))
+-    } else {
+-        related_model.member(db, env, to_field.unwrap_or("pk"))
+     };
+-    let id_ty = target.place.ignore_possibly_undefined()?;
+-    Some(if metadata.null {
+-        UnionType::from_elements(db, env, [id_ty, Type::none(db, env)])
+-    } else {
+-        id_ty
+-    })
++
++    let mut name = metadata
++        .to_field
++        .clone()
++        .unwrap_or_else(|| Name::new_static("pk"));
++    let mut field = target_field(&name);
++    if field.is_some_and(|ty| is_field_type(db, env, ty, KnownClass::DjangoForeignKey)) {
++        name = Name::concat(&[&name, "_id"]);
++        field = target_field(&name);
++    }
++    let read_ty = related_model
++        .member(db, env, &name)
++        .place
++        .ignore_possibly_undefined()?;
++    let write_ty = field.map_or(read_ty, |field| {
++        field_write_type(db, env, related_model, field, read_ty)
++    });
++
++    let with_nullability = |ty: Type<'db>| {
++        if metadata.null {
++            UnionType::from_elements(db, env, [ty, Type::none(db, env)])
++        } else {
++            ty.filter_union(db, env, |ty| !ty.is_none(db))
++        }
++    };
++    Some(writable_property(
++        db,
++        env,
++        instance,
++        with_nullability(read_ty),
++        with_nullability(write_ty),
++    ))
+ }
+ 
+ /// Synthesize `get_<field>_display()` for fields with `choices` defined.
 ```
 
 ---
 
-### Incident Patch 2: `3ccbf963` (2026-12-08)
-**Commit Message**: [ty] Fix a panic on invalid walrus targets in unpacking assignments (#31638)
+### Incident Patch 3: `9a98a16b` (2026-12-09)
+**Commit Message**: Update Rust crate uuid to v1.29.2 (#31657)
 
-## Summary
-
-ty could panic when reading `key` after this assignment. It now reports
-that the target of `:=` must be an identifier and preserves the previous
-value of `key`.
-
-```python
-items = {}
-key = 0
-items[[key] := 1], other = 2, 3
-reveal_type(key)  # Literal[0]
-```
-
-During error recovery, the parser marks `key` inside `[key]` as a store.
-ty mistakenly treated it as another target of the outer assignment.
-Looking up its type then failed because the unpacker only has values for
-the subscript and `other`.
-
-Give every walrus target its own assignment context, and only record a
-binding when the target is a name.
-
-Closes https://github.com/astral-sh/ty/issues/5253.
-
-**File**: `crates/ty_python_core/src/builder.rs` (modified, +10/-10)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -1518,8 +1518,11 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
-                 );
-             }
-             Some(CurrentAssignment::Named(named)) => {
--                self.mark_comprehension_named_target(place_id, named.target.range());
--                self.add_definition(place_id, named);
-+                // See https://peps.python.org/pep-0572/#differences-between-assignment-expressions-and-assignment-statements
-+                if named.target.is_name_expr() {
-+                    self.mark_comprehension_named_target(place_id, named.target.range());
-+                    self.add_definition(place_id, named);
-+                }
-             }
-             Some(CurrentAssignment::Comprehension {
-                 unpack,
-@@ -3633,14 +3636,11 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
-             ast::Expr::Named(node) => {
-                 self.visit_expr(&node.value);
+@@ -5121,9 +5121,9 @@ checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
  
--                // See https://peps.python.org/pep-0572/#differences-between-assignment-expressions-and-assignment-statements
--                if node.target.is_name_expr() {
--                    self.push_assignment(CurrentAssignment::Named(node));
--                    self.visit_expr(&node.target);
--                    self.pop_assignment();
--                } else {
--                    self.visit_expr(&node.target);
--                }
-+                // In `items[[key] := 1] = 2`, the parser marks `key` as a store. Even this
-+                // invalid target needs its own assignment context so we don't bind `key` to `2`.
-+                self.push_assignment(CurrentAssignment::Named(node));
-+                self.visit_expr(&node.target);
-+                self.pop_assignment();
-             }
-             ast::Expr::Lambda(lambda) => {
-                 self.current_statement_mut()
-```
-
-**File**: `crates/ty_python_semantic/resources/mdtest/invalid_syntax.md` (modified, +12/-0)
-```diff
-@@ -106,6 +106,18 @@ out = (obj.attr := obj).attr
- out = (obj[0] := obj).attr
- ```
- 
-+Unpacking leaves `key` unchanged because it appears only inside the invalid walrus target.
-+
-+```py
-+items = {}
-+key = 0
-+
-+# error: [invalid-syntax] "Assignment expression target must be an identifier"
-+items[[key] := 1], other = 2, 3
-+reveal_type(key)  # revealed: Literal[0]
-+reveal_type(other)  # revealed: Literal[3]
-+```
-+
- ## Multiple starred assignment targets
- 
- Even when a recovered assignment has more than one starred target, unpacking records types for its
-```
-
----
-
-### Incident Patch 3: `c72101e8` (2026-12-08)
-**Commit Message**: Migrate straightforward Ruff linter fixtures to mdtests (#31540)
-
-## Summary
-
-Today, 44 Ruff linter fixtures exercise lint behavior through Rust
-registrations and separate snapshots, keeping their examples apart from
-Markdown rule specifications.
-
-This PR migrates those fixtures into focused rule mdtests, preserving
-the original inputs, configuration, diagnostics, fixes, and fix safety.
-Fixtures that are shared by multiple tests or cannot be migrated without
-weakening their assertions remain in Rust.
-
-## Test Plan
-
-Testing: Ruff linter tests, Ruff mdtests, ty pull-type tests, snapshot
-cleanup checks, and repository hooks passed.
-
-**File**: `crates/ruff_linter/resources/mdtest/flake8-commas/unnecessary-trailing-comma.md` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+# `unnecessary-trailing-comma` (`COM819`)
-+
-+```toml
-+target-version = "py315"
-+lint.select = ["COM812", "COM818", "COM819"]
-+```
-+
-+## Invalid syntax
-+
-+Ruff reports a prohibited trailing comma even when the file also contains syntax errors. It does
-+not offer a fix for the malformed type-parameter list.
-+
-+<!-- fmt:off -->
-+
-+```py
-+# Check for `flake8-commas` violation for a file containing syntax errors.
-+(
-+    # snapshot: invalid-syntax
-+    *args
-+)
-+
-+# snapshot: invalid-syntax
-+# snapshot: unnecessary-trailing-comma
-+def foo[(param1='test', param2='test',):
-+    pass
-+
-+
-+```
-+
-+```snapshot
-+error[invalid-syntax]: Starred expression cannot be used here
-+ --> src/mdtest_snippet.py:4:5
-+  |
-+4 |     *args
-+  |     ^^^^^
-+
-+
-+error[invalid-syntax]: Type parameter list cannot be empty
-+ --> src/mdtest_snippet.py:9:9
-+  |
-+9 | def foo[(param1='test', param2='test',):
-+  |         ^
-+
-+
-+error[COM819]: Trailing comma prohibited
-+ --> src/mdtest_snippet.py:9:38
-+  |
-+9 | def foo[(param1='test', param2='test',):
-+  |                                      ^
-+help: Remove trailing comma
-+```
-+
-+<!-- fmt:on -->
-```
-
-**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/any-eq-ne-annotation.md` (modified, +96/-0)
-```diff
-@@ -103,3 +103,99 @@ help: Replace with `object`
- 24 +     def __ne__(self, other: object) -> bool: ...  # PYI032
-    |
- ```
-+
-+## Equality parameters in Python source
-+
-+The second parameter of `__eq__` or `__ne__` should use `object` rather than `Any`, including
-+qualified and quoted annotations. Ruff accepts other signatures and existing `object` annotations.
-+
-+```py
-+from typing import Any
-+import typing
-+
-+
-+class Bad:
-+    # snapshot: any-eq-ne-annotation
-+    def __eq__(self, other: Any) -> bool: ...  # PYI032
-+    # snapshot: any-eq-ne-annotation
-+    def __ne__(self, other: typing.Any) -> typing.Any: ...  # PYI032
-+
-+
-+class Good:
-+    def __eq__(self, other: object) -> bool: ...
-+
-+    def __ne__(self, obj: object) -> int: ...
-+
-+
-+class WeirdButFine:
-+    def __eq__(self, other: Any, strange_extra_arg: list[str]) -> Any: ...
-+    def __ne__(self, *, kw_only_other: Any) -> bool: ...
-+
-+
-+class Unannotated:
-+    def __eq__(self) -> Any: ...
-+    def __ne__(self) -> bool: ...
-+
-+
-+class BadStringized:
-+    # snapshot: any-eq-ne-annotation
-+    def __eq__(self, other: "Any") -> bool: ...  # PYI032
-+    # snapshot: any-eq-ne-annotation
-+    def __ne__(self, other: "Any") -> bool: ...  # PYI032
-+```
-+
-+```snapshot
-+error[PYI032]: Prefer `object` to `Any` for the second parameter to `__eq__`
-+ --> src/mdtest_snippet.py:7:29
-+  |
-+7 |     def __eq__(self, other: Any) -> bool: ...  # PYI032
-+  |                             ^^^
-+help: Replace with `object`
-+  |
-+6 |     # snapshot: any-eq-ne-annotation
-+  -     def __eq__(self, other: Any) -> bool: ...  # PYI032
-+7 +     def __eq__(self, other: object) -> bool: ...  # PYI032
-+8 |     # snapshot: any-eq-ne-annotation
-+  |
-+
-+
-+error[PYI032]: Prefer `object` to `Any` for the second parameter to `__ne__`
-+ --> src/mdtest_snippet.py:9:29
-+  |
-+9 |     def __ne__(self, other: typing.Any) -> typing.Any: ...  # PYI032
-+  |                             ^^^^^^^^^^
-+help: Replace with `object`
-+   |
-+8  |     # snapshot: any-eq-ne-annotation
-+   -     def __ne__(self, other: typing.Any) -> typing.Any: ...  # PYI032
-+9  +     def __ne__(self, other: object) -> typing.Any: ...  # PYI032
-+10 |
-+   |
-+
-+
-+error[PYI032]: Prefer `object` to `Any` for the second parameter to `__eq__`
-+  --> src/mdtest_snippet.py:30:29
-+   |
-+30 |     def __eq__(self, other: "Any") -> bool: ...  # PYI032
-+   |                             ^^^^^
-+help: Replace with `object`
-+   |
-+29 |     # snapshot: any-eq-ne-annotation
-+   -     def __eq__(self, other: "Any") -> bool: ...  # PYI032
-+30 +     def __eq__(self, other: object) -> bool: ...  # PYI032
-+31 |     # snapshot: any-eq-ne-annotation
-+   |
-+
-+
-+error[PYI032]: Prefer `object` to `Any` for the second parameter to `__ne__`
-+  --> src/mdtest_snippet.py:32:29
-+   |
-+32 |     def __ne__(self, other: "Any") -> bool: ...  # PYI032
-+   |                             ^^^^^
-+help: Replace with `object`
-+   |
-+31 |     # snapshot: any-eq-ne-annotation
-+   -     def __ne__(self, other: "Any") -> bool: ...  # PYI032
-+32 +     def __ne__(self, other: object) -> bool: ...  # PYI032
-+   |
-+```
-```
-
-**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/bad-version-info-comparison.md` (modified, +68/-0)
-```diff
-@@ -51,3 +51,71 @@ error[PYI006]: Use `<` or `>=` for `sys.version_info` comparisons
- if python_version > (3, 10): ...  # error: [bad-version-info-comparison]
- elif python_version == (3, 11): ...  # error: [bad-version-info-comparison]
- ```
-+
-+## Python version comparisons
-+
-+The same comparison restrictions apply in Python source. `<` and `>=` are accepted; other operators
-+are reported for qualified and aliased version checks, including `elif` branches.
-+
-+```py
-+import sys
-+from sys import version_info as python_version
-+
-+if sys.version_info < (3, 9):
-+    ...
-+
-+if sys.version_info >= (3, 9):
-+    ...
-+
-+# snapshot: bad-version-info-comparison
-+if sys.version_info == (3, 9):
-+    ...
-+
-+# error: 4 [bad-version-info-comparison] "Use `<` or `>=` for `sys.version_info` comparisons"
-+if sys.version_info == (3, 9):
-+    ...
-+
-+# error: 4 [bad-version-info-comparison] "Use `<` or `>=` for `sys.version_info` comparisons"
-+if sys.version_info <= (3, 10):
-+    ...
-+
-+# error: 4 [bad-version-info-comparison] "Use `<` or `>=` for `sys.version_info` comparisons"
-+if sys.version_info <= (3, 10):
-+    ...
-+
-+# error: 4 [bad-version-info-comparison] "Use `<` or `>=` for `sys.version_info` comparisons"
-+if sys.version_info > (3, 10):
-+    ...
-+# snapshot: bad-version-info-comparison
-+elif sys.version_info > (3, 11):
-+    ...
-+
-+# snapshot: bad-version-info-comparison
-+if python_version > (3, 10):
-+    ...
-+# error: 6 [bad-version-info-comparison] "Use `<` or `>=` for `sys.version_info` comparisons"
-+elif python_version == (3, 11):
-+    ...
-+```
-+
-+```snapshot
-+error[PYI006]: Use `<` or `>=` for `sys.version_info` comparisons
-+  --> src/mdtest_snippet.py:11:4
-+   |
-+11 | if sys.version_info == (3, 9):
-+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-+
-+
-+error[PYI006]: Use `<` or `>=` for `sys.version_info` comparisons
-+  --> src/mdtest_snippet.py:30:6
-+   |
-+30 | elif sys.version_info > (3, 11):
-+   |      ^^^^^^^^^^^^^^^^^^^^^^^^^^
-+
-+
-+error[PYI006]: Use `<` or `>=` for `sys.version_info` comparisons
-+  --> src/mdtest_snippet.py:34:4
-+   |
-+34 | if python_version > (3, 10):
-+   |    ^^^^^^^^^^^^^^^^^^^^^^^^
-+```
-```
-
-**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/collections-named-tuple.md` (modified, +45/-0)
-```diff
-@@ -49,3 +49,48 @@ help: Replace with `typing.NamedTuple`
- ```
- 
- <!-- fmt:on -->
-+
-+## Named tuples in Python source
-+
-+Ruff also reports references to `collections.namedtuple` in Python annotations and calls, whether
-+accessed through the module or imported directly. The diagnostic offers advice without an edit.
-+
-+```py
-+import collections
-+
-+# snapshot: collections-named-tuple
-+person: collections.namedtuple
-+
-+from collections import namedtuple
-+
-+# snapshot: collections-named-tuple
-+person: namedtuple
-+
-+# snapshot: collections-named-tuple
-+person = namedtuple("Person", ["name", "age"])
-+```
-+
-+```snapshot
-+error[PYI024]: Use `typing.NamedTuple` instead of `collections.namedtuple`
-+ --> src/mdtest_snippet.py:4:9
-+  |
-+4 | person: collections.namedtuple
-+  |         ^^^^^^^^^^^^^^^^^^^^^^
-+help: Replace with `typing.NamedTuple`
-+
-+
-+error[PYI024]: Use `typing.NamedTuple` instead of `collections.namedtuple`
-+ --> src/mdtest_snippet.py:9:9
-+  |
-+9 | person: namedtuple
-+  |         ^^^^^^^^^^
-+help: Replace with `typing.NamedTuple`
-+
-+
-+error[PYI024]: Use `typing.NamedTuple` instead of `collections.namedtuple`
-+  --> src/mdtest_snippet.py:12:10
-+   |
-+12 | person = namedtuple("Person", ["name", "age"])
-+   |          ^^^^^^^^^^
-+help: Replace with `typing.NamedTuple`
-+```
-```
-
-**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/deprecated-byte-string-type.md` (modified, +53/-0)
-```diff
-@@ -47,3 +47,56 @@ error[PYI057]: Do not use `typing.ByteString`, which has unclear semantics and i
- b: collections.abc.ByteString
- c: foo.ByteString
- ```
-+
-+## Imports and annotations in Python source
-+
-+Ruff reports `ByteString` from both `typing` and `collections.abc` in Python modules, for imports
-+and qualified annotations. An unrelated module's `ByteString` is accepted.
-+
-+```py
-+import typing
-+import collections.abc
-+import foo
-+
-+# snapshot: deprecated-byte-string-type
-+from typing import ByteString
-+
-+# snapshot: deprecated-byte-string-type
-+from collections.abc import ByteString
-+from foo import ByteString
-+
-+# snapshot: deprecated-byte-string-type
-+a: typing.ByteString
-+# snapshot: deprecated-byte-string-type
-+b: collections.abc.ByteString
-+c: foo.ByteString
-+```
-+
-+```snapshot
-+error[PYI057]: Do not use `typing.ByteString`, which has unclear semantics and is deprecated
-+ --> src/mdtest_snippet.py:6:20
-+  |
-+6 | from typing import ByteString
-+  |                    ^^^^^^^^^^
-+
-+
-+error[PYI057]: Do not use `collections.abc.ByteString`, which has unclear semantics and is deprecated
-+ --> src/mdtest_snippet.py:9:29
-+  |
-+9 | from collections.abc import ByteString
-+  |                             ^^^^^^^^^^
-+
-+
-+error[PYI057]: Do not use `typing.ByteString`, which has unclear semantics and is deprecated
-+  --> src/mdtest_snippet.py:13:4
-+   |
-+13 | a: typing.ByteString
-+   |    ^^^^^^^^^^^^^^^^^
-+
-+
-+error[PYI057]: Do not use `collections.abc.ByteString`, which has unclear semantics and is deprecated
-+  --> src/mdtest_snippet.py:15:4
-+   |
-+15 | b: collections.abc.ByteString
-+   |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-+```
-```
-
-**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/redundant-final-literal.md` (modified, +115/-0)
-```diff
-@@ -117,3 +117,118 @@ PlatformName = Literal["linux", "macos", "windows"]
- PLATFORMS: Final[set[PlatformName]] = {"linux", "macos", "windows"}  # No issue here
- foo: Final[{1, 2, 3}] = {1, 2, 3}  # No issue here
- ```
-+
-+## Final literal values in Python source
-+
-+The safe fix preserves the literal value when simplifying a redundant annotation, including a
-+multiline annotation and a declaration without an initializer. Ruff withholds the edit when the
-+initializer differs from the literal.
-+
-+```py
-+from typing import Final, Literal
-+
-+# snapshot: redundant-final-literal
-+x: Final[Literal[True]] = True  # PYI064
-+# snapshot: redundant-final-literal
-+y: Final[Literal[None]] = None  # PYI064
-+```
-+
-+```snapshot
-+error[PYI064]: `Final[Literal[True]]` can be replaced with a bare `Final`
-+ --> src/mdtest_snippet.py:4:1
-+  |
-+4 | x: Final[Literal[True]] = True  # PYI064
-+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+help: Replace with `Final`
-+  |
-+3 | # snapshot: redundant-final-literal
-+  - x: Final[Literal[True]] = True  # PYI064
-+4 + x: Final = True  # PYI064
-+5 | # snapshot: redundant-final-literal
-+  |
-+
-+
-+error[PYI064]: `Final[Literal[None]]` can be replaced with a bare `Final`
-+ --> src/mdtest_snippet.py:6:1
-+  |
-+6 | y: Final[Literal[None]] = None  # PYI064
-+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+help: Replace with `Final`
-+  |
-+5 | # snapshot: redundant-final-literal
-+  - y: Final[Literal[None]] = None  # PYI064
-+6 + y: Final = None  # PYI064
-+7 | # snapshot: redundant-final-literal
-+  |
-+```
-+
-+<!-- fmt:off -->
-+
-+```py
-+# snapshot: redundant-final-literal
-+z: Final[Literal[  # PYI064
-+    "this is a really long literal, that won't be rendered in the issue text"
-+]] = "this is a really long literal, that won't be rendered in the issue text"
-+```
-+
-+```snapshot
-+error[PYI064]: `Final[Literal[...]]` can be replaced with a bare `Final`
-+  --> src/mdtest_snippet.py:8:1
-+   |
-+ 8 | / z: Final[Literal[  # PYI064
-+ 9 | |     "this is a really long literal, that won't be rendered in the issue text"
-+10 | | ]] = "this is a really long literal, that won't be rendered in the issue text"
-+   | |______________________________________________________________________________^
-+help: Replace with `Final`
-+  |
-+7 | # snapshot: redundant-final-literal
-+  - z: Final[Literal[  # PYI064
-+  -     "this is a really long literal, that won't be rendered in the issue text"
-+  - ]] = "this is a really long literal, that won't be rendered in the issue text"
-+8 + z: Final = "this is a really long literal, that won't be rendered in the issue text"
-+9 | # This should be fixable, and marked as safe
-+  |
-+```
-+
-+<!-- fmt:on -->
-+
-+```py
-+# This should be fixable, and marked as safe
-+# snapshot: redundant-final-literal
-+w1: Final[Literal[123]]  # PYI064
-+
-+# This should not be fixable
-+# snapshot: redundant-final-literal
-+w2: Final[Literal[123]] = "random value"  # PYI064
-+
-+n1: Final[Literal[True, False]] = True  # No issue here
-+n2: Literal[True] = True  # No issue here
-+
-+PlatformName = Literal["linux", "macos", "windows"]
-+PLATFORMS: Final[set[PlatformName]] = {"linux", "macos", "windows"}  # No issue here
-+
-+foo: Final[{1, 2, 3}] = {1, 2, 3}  # No issue here
-+```
-+
-+```snapshot
-+error[PYI064]: `Final[Literal[123]]` can be replaced with a bare `Final`
-+  --> src/mdtest_snippet.py:13:1
-+   |
-+13 | w1: Final[Literal[123]]  # PYI064
-+   | ^^^^^^^^^^^^^^^^^^^^^^^
-+help: Replace with `Final`
-+   |
-+12 | # snapshot: redundant-final-literal
-+   - w1: Final[Literal[123]]  # PYI064
-+13 + w1: Final = 123  # PYI064
-+14 |
-+   |
-+
-+
-+error[PYI064]: `Final[Literal[123]]` can be replaced with a bare `Final`
-+  --> src/mdtest_snippet.py:17:1
-+   |
-+17 | w2: Final[Literal[123]] = "random value"  # PYI064
-+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+help: Replace with `Final`
-+```
-```
-
-**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/snake-case-type-alias.md` (modified, +63/-0)
-```diff
-@@ -66,3 +66,66 @@ error[PYI042]: Type alias `foo_bar` should be CamelCase
- 1 | type foo_bar = int | str  # snapshot: snake-case-type-alias
-   |      ^^^^^^^
- ```
-+
-+## Aliases in Python source
-+
-+Ruff reports annotated and PEP 695 aliases whose names begin with a lowercase letter, or with `_`
-+followed by a lowercase letter or digit. Names beginning with an uppercase letter and the placeholder
-+`_` are accepted.
-+
-+```py
-+import typing
-+from collections.abc import Mapping
-+from typing import (
-+    Annotated,
-+    TypeAlias,
-+    Union,
-+    Literal,
-+)
-+
-+# snapshot: snake-case-type-alias
-+just_literals_pipe_union: TypeAlias = (
-+    Literal[True] | Literal["idk"]
-+)  # PYI042, since not camel case
-+PublicAliasT: TypeAlias = str | int
-+PublicAliasT2: TypeAlias = Union[str, bytes]
-+_ABCDEFGHIJKLMNOPQRST: TypeAlias = typing.Any
-+_PrivateAliasS: TypeAlias = Literal["I", "guess", "this", "is", "okay"]
-+_PrivateAliasS2: TypeAlias = Annotated[str, "also okay"]
-+
-+# error: 1 [snake-case-type-alias] "Type alias `snake_case_alias1` should be CamelCase"
-+snake_case_alias1: TypeAlias = str | int  # PYI042, since not camel case
-+# snapshot: snake-case-type-alias
-+_snake_case_alias2: TypeAlias = Literal["whatever"]  # PYI042, since not camel case
-+Snake_case_alias: TypeAlias = int | float
-+
-+# check that this edge case doesn't crash
-+_: TypeAlias = str | int
-+
-+# PEP 695
-+# snapshot: snake-case-type-alias
-+type foo_bar = int | str
-+type FooBar = int | str
-+```
-+
-+```snapshot
-+error[PYI042]: Type alias `just_literals_pipe_union` should be CamelCase
-+  --> src/mdtest_snippet.py:11:1
-+   |
-+11 | just_literals_pipe_union: TypeAlias = (
-+   | ^^^^^^^^^^^^^^^^^^^^^^^^
-+
-+
-+error[PYI042]: Type alias `_snake_case_alias2` should be CamelCase
-+  --> src/mdtest_snippet.py:23:1
-+   |
-+23 | _snake_case_alias2: TypeAlias = Literal["whatever"]  # PYI042, since not camel case
-+   | ^^^^^^^^^^^^^^^^^^
-+
-+
-+error[PYI042]: Type alias `foo_bar` should be CamelCase
-+  --> src/mdtest_snippet.py:31:6
-+   |
-+31 | type foo_bar = int | str
-+   |      ^^^^^^^
-+```
-```
-
-**File**: `crates/ruff_linter/resources/mdtest/flake8-pyi/t-suffixed-type-alias.md` (modified, +54/-0)
-```diff
-@@ -76,3 +76,57 @@ error[PYI043]: Private type alias `_FooT` should not be suffixed with `T` (the `
- 1 | type _FooT = str | int  # snapshot: t-suffixed-type-alias
-   |      ^^^^^
- ```
-+
-+## Private aliases in Python source
-+
-+For private annotated and PEP 695 aliases, Ruff reports a lowercase letter followed by a `T`
-+suffix, optionally followed by a digit. Other alias names and a standalone underscore are accepted.
-+
-+```py
-+import typing
-+from collections.abc import Mapping
-+from typing import (
-+    Annotated,
-+    TypeAlias,
-+    Union,
-+    Literal,
-+)
-+
-+# snapshot: t-suffixed-type-alias
-+_PrivateAliasT: TypeAlias = str | int  # PYI043, since this ends in a T
-+# error: 1 [t-suffixed-type-alias] "Private type alias `_PrivateAliasT2` should not be suffixed with `T` (the `T` suffix implies that an object is a `TypeVar`)"
-+_PrivateAliasT2: TypeAlias = typing.Any  # PYI043, digit after T suffix
-+# error: 1 [t-suffixed-type-alias] "Private type alias `_PrivateAliasT3` should not be suffixed with `T` (the `T` suffix implies that an object is a `TypeVar`)"
-+_PrivateAliasT3: TypeAlias = Literal[
-+    "not", "a", "chance"
-+]  # PYI043, digit after T suffix
-+just_literals_pipe_union: TypeAlias = Literal[True] | Literal["idk"]
-+PublicAliasT: TypeAlias = str | int
-+PublicAliasT2: TypeAlias = Union[str, bytes]
-+_ABCDEFGHIJKLMNOPQRST: TypeAlias = typing.Any
-+_PrivateAliasS: TypeAlias = Literal["I", "guess", "this", "is", "okay"]
-+_PrivateAliasS2: TypeAlias = Annotated[str, "also okay"]
-+
-+# check that this edge case doesn't crash
-+_: TypeAlias = str | int
-+
-+# PEP 695
-+# snapshot: t-suffixed-type-alias
-+type _FooT = str | int
-+type Foo = str | int
-+```
-+
-+```snapshot
-+error[PYI043]: Private type alias `_PrivateAliasT` should not be suffixed with `T` (the `T` suffix implies that an object is a `TypeVar`)
-+  --> src/mdtest_snippet.py:11:1
-+   |
-+11 | _PrivateAliasT: TypeAlias = str | int  # PYI043, since this ends in a T
-+   | ^^^^^^^^^^^^^^
-+
-+
-+error[PYI043]: Private type alias `_FooT` should not be suffixed with `T` (the `T` suffix implies that an object is a `TypeVar`)
-+  --> src/mdtest_snippet.py:30:6
-+   |
-+30 | type _FooT = str | int
-+   |      ^^^^^
-+```
+ [[package]]
+ name = "uuid"
+-version = "1.29.0"
++version = "1.29.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4a0e2d11620c50695fe12bbbfde96b3477fe606e7284c22d505c12ce51214514"
++checksum = "bed99139f7dac9b5cfe5f17be4d66dc7079a34dee1d74bcc77217119240e267c"
+ dependencies = [
+  "js-sys",
+  "wasm-bindgen",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31640** (2026-12-08): [ty] Add NumPy, Pydantic, and Jinja to the memory report (@charliermarsh)
-- **PR #31639** (2026-12-08): [ty] Try unchanged signatures first when comparing captured overloads (@charliermarsh)
-- **PR #31638** (2026-12-08): [ty] Fix a panic on invalid walrus targets in unpacking assignments (@carljm)
-- **PR #31634** (2026-12-08): [ty] Make ecosystem summaries easier to navigate and verify (@AlexWaygood)
-- **PR #31633** (2026-12-08): Increase the `cargo fuzz build` timeout to 20 minutes (@sharkdp)
-- **PR #31629** (2026-12-08): [ty] Remove Meson from the list of flaky ecosystem projects (@AlexWaygood)
+- **PR #31706** (2026-12-09): [ty] Reuse filtered unions during type inference (@charliermarsh)
+- **PR #31693** (2026-12-09): Fix dropped keystrokes in the Ruff playground (@MichaReiser)
+- **PR #31688** (2026-12-09): [ty] Use CPU simulation for the folding ranges benchmark (@AlexWaygood)
+- **PR #31684** (2026-12-09): [ty] Record `TypedDict` options in the class header (@charliermarsh)
+- **PR #31683** (2026-12-09): [ty] Skip the `truthiness-test-of-none-union` check when the rule is disabled (@charliermarsh)
+- **PR #31682** (closed): [ty] Guard the deprecation check for dataclass transform decorators (@charliermarsh)
 
 ---
 
@@ -3033,47 +2632,49 @@ cleanup checks, and repository hooks passed.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [`airflow`] Fix `AIR003` documentation example
+## X. dropped keystrokes in the Ruff playground
 
 **RULE**:
-When implementing operations in `crates/ruff_linter/src/rules/airflow/rules/variable_get_outside_task.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `playground/ruff/src/Editor/Chrome.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2a2d684a`: [`airflow`] Fix `AIR003` documentation example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7858a624`: dropped keystrokes in the Ruff playground. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ruff_linter/src/rules/airflow/rules/variable_get_outside_task.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `playground/ruff/src/Editor/Chrome.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// from airflow.sdk import DAG, Variable
-///
-/// with DAG(dag_id="example"):
-///     BashOperator(task_id="bad", bash_command="echo $FOO", env={"FOO": foo})
-/// from airflow.sdk import DAG
-/// with DAG(dag_id="example"):
-///     BashOperator(
-///         task_id="good",
-///         bash_command="echo $FOO",
-///         env={"FOO": "{{ var.value.foo }}"},
-///     )
+import { editor, Uri } from "monaco-editor";
+// Apply Reset as a single undoable edit to each open model.
+function resetModel(path: string, text: string) {
+  const model = editor.getModel(Uri.parse(path));
+  if (!model || model.getValue() === text) return;
+  model.pushStackElement();
+  model.pushEditOperations(
+    null,
+    [{ range: model.getFullModelRange(), text }],
+    () => null,
+  );
+  model.pushStackElement();
+}
+
+        setPythonSource((current) => current ?? sourceCode);
+        setSettings((current) => current ?? settings);
+    resetModel("main.py", pythonSource);
+    resetModel("ruff.json", settings);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// from airflow.sdk import Variable
-/// BashOperator(task_id="bad", bash_command="echo $FOO", env={"FOO": foo})
-/// BashOperator(
-///     task_id="good",
-///     bash_command="echo $FOO",
-///     env={"FOO": "{{ var.value.foo }}"},
-/// )
+        setPythonSource(sourceCode);
+        setSettings(settings);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2a2d684a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7858a624` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

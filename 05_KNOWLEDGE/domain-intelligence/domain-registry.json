@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T07:12:55.620Z",
+  "last_updated": "2026-12-10T07:23:40.936Z",
   "total_records": 3763,
   "domains": {
     "A": {
@@ -12197,8 +12197,8 @@
       "title": "Research & Knowledge Intelligence: google/electra-base-discriminator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-research-knowledge-intelligence-google-elec.md",
       "repository": "google/electra-base-discriminator",
-      "content_hash": "a4dfaceb29f0f4f07de603b6450cbc1bb3f4816866d2a86f9ab540bcbdbc8267",
-      "created_at": "2026-12-05T15:36:47.471Z"
+      "content_hash": "c2a29e8903a45fcccb750957fbd5741895c949b6b1e7dc00169163aa9bdf5a2f",
+      "created_at": "2026-12-10T07:23:23.200Z"
     },
     "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants",
@@ -12275,8 +12275,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-electra-base-discriminator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-google-electra-base-discriminator-learnings",
-      "content_hash": "782c1fa9b99c635dffa81b93fec1af0179d24ce1892cd3c51c57a7b8dd9ba376",
-      "created_at": "2026-12-05T15:36:59.040Z"
+      "content_hash": "07ab517d146bbbf5be4d54ab023810fd8cff5cca2485d6a85cfc1b7151c5e4a7",
+      "created_at": "2026-12-10T07:23:39.999Z"
     },
     "DOM-H-169AAD95": {
       "record_id": "DOM-H-169AAD95",
@@ -19275,8 +19275,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "4e102f7e78f5a14763605d1e3b0d62ec953ba2670f41c9697b7ff54bc336bcb4",
-      "created_at": "2026-12-09T09:34:32.596Z"
+      "content_hash": "0560b3691cd79284ba3d4cb1cf6be04b8f0a5d4bad0cb655e739c92474247c13",
+      "created_at": "2026-12-10T07:23:34.633Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -25462,8 +25462,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "ec12bcd3fe4776998c1e1f803570880c924b13ad50f790e16a2d6701f3a64835",
-      "created_at": "2026-12-09T00:28:07.270Z"
+      "content_hash": "d862b8f50e13dd896d35cf8ed550ae8b0a18c6a30be8a3d5ca069d6d9010c8ee",
+      "created_at": "2026-12-10T07:23:26.707Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -25471,8 +25471,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "ec507c2cce9d7c9a8c52320664309dc4ab9cb4df1d2f84c98b6381b99abf8acf",
-      "created_at": "2026-12-09T00:28:23.733Z"
+      "content_hash": "dfce4239141c371dc285160c318d19263df216015e5e439219f9599ae7608f69",
+      "created_at": "2026-12-10T07:23:39.225Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",
@@ -31650,8 +31650,8 @@
       "title": "Architecture Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-architecture-intelligence-tencent-tds-kuiklyui-core-invaria.md",
       "repository": "Tencent-TDS/KuiklyUI",
-      "content_hash": "fdfbd1409572696f825593779ac4cf3851071c0a67953f4a9d5bb47b6cbd103a",
-      "created_at": "2026-11-25T00:16:50.963Z"
+      "content_hash": "a5739457e4782d8259d60bb8fea7b626c3b7341768e510cea913032101ff8ee8",
+      "created_at": "2026-12-10T07:23:31.162Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
@@ -31659,8 +31659,8 @@
       "title": "Architecture Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tencent-tds-kuiklyui-learnings-architecture-intelligence-tencent-tds-kuiklyui-le.md",
       "repository": "tencent-tds-kuiklyui-learnings",
-      "content_hash": "caf987f6b9dec8e0e8a6ba25eb3e3b8f9637065dcb60aa258834c23ca3eca75f",
-      "created_at": "2026-11-25T00:17:27.375Z"
+      "content_hash": "a084e612bd4aa7f6c32c7ed7e62a4c7217b0fda3921edfee5c3fb11e1e69f476",
+      "created_at": "2026-12-10T07:23:40.936Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-core-invariants",

@@ -725,8 +725,8 @@
     "sourceUrl": "https://huggingface.co/google/electra-base-discriminator",
     "sourceVersion": "hf-google-electra-base-discriminator",
     "license": "Open-Source",
-    "contentHash": "3f68435b99393be4aa13705d47b53ed8681dce49bf72aef5937ce3d59897d41e",
-    "lastHarvestedAt": "2026-12-05T15:36:47.186Z",
+    "contentHash": "a5de79015f2efeec8ffe19fc7a237a27d70c8f3d97eb0012b239aed2ab28a958",
+    "lastHarvestedAt": "2026-12-10T07:23:22.903Z",
     "learningId": "learn-huggingface-google-electra-base-discriminator"
   },
   "hf-baai-bge-m3": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "30fb68b8",
+    "sourceVersion": "dbf37d43",
     "license": "Apache-2.0",
-    "contentHash": "fba141efbf2f136d9839b2f0642d628c81b9db5a340512946135e05cf5ebea24",
-    "lastHarvestedAt": "2026-12-09T09:34:31.021Z",
+    "contentHash": "e99292341ffe7a772a573058b2af07e040b37e87a8c7c632985119f251f6bc76",
+    "lastHarvestedAt": "2026-12-10T07:23:34.042Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -7233,10 +7233,10 @@
     "repository": "Tencent-TDS/KuiklyUI",
     "platform": "github",
     "sourceUrl": "https://github.com/Tencent-TDS/KuiklyUI",
-    "sourceVersion": "f09e63f5",
+    "sourceVersion": "f6e33cae",
     "license": "NOASSERTION",
-    "contentHash": "d3239b047c49d635af404e9475c8c9ea06bd23af612973f21bc4a75d1b2c6dd6",
-    "lastHarvestedAt": "2026-12-07T09:28:23.497Z",
+    "contentHash": "3c45143eddf9fb4e89aa225be968a6a6d8c8f314d20e761c811d6f75c980db72",
+    "lastHarvestedAt": "2026-12-10T07:23:30.560Z",
     "learningId": "learn-github-tencent-tds-kuiklyui"
   },
   "seaql-sea-orm": {
@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "ca06ff07",
+    "sourceVersion": "2caa5f2b",
     "license": "MIT",
-    "contentHash": "841ee0f9d19e0d1c2b8ed0cb745e57de78102947dc3015e9d5de544520607c46",
-    "lastHarvestedAt": "2026-12-09T00:28:06.556Z",
+    "contentHash": "8adecc5ada87f17a2b45a993992687181224a0ebf31b4f22a62a0ccd87628950",
+    "lastHarvestedAt": "2026-12-10T07:23:26.128Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {
