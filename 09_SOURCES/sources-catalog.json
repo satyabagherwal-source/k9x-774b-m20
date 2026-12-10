@@ -485,8 +485,8 @@
     "sourceUrl": "https://huggingface.co/akhilaaa3/Jev-Omni",
     "sourceVersion": "hf-akhilaaa3-jev-omni",
     "license": "Open-Source",
-    "contentHash": "8e474b1604f5fd8f42ba0768eca5e4884ffb07b4cf319385e4f6dc1d3cdcc3d0",
-    "lastHarvestedAt": "2026-12-05T11:18:35.508Z",
+    "contentHash": "7ff769a6f0c07aa7481a6832546aa4aa448e4cdd81bf91b95e6b620f22bcd287",
+    "lastHarvestedAt": "2026-12-10T03:09:47.888Z",
     "learningId": "learn-huggingface-akhilaaa3-jev-omni"
   },
   "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b": {
@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "3f105de9",
+    "sourceVersion": "5bc08da5",
     "license": "Apache-2.0",
-    "contentHash": "80e18b2aca94db018215c854f4ab93ed3f8ae419d756700df018c919e1b5778a",
-    "lastHarvestedAt": "2026-12-09T04:32:15.650Z",
+    "contentHash": "4eed6d998d0e0987202488f74207b68956f9cc713e8c35d00d47da2a86e2448d",
+    "lastHarvestedAt": "2026-12-10T03:09:58.162Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {

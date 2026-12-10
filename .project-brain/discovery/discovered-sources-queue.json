@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T02:59:21.119Z",
+  "updated_at": "2026-12-10T03:10:35.280Z",
   "stats": {
-    "total_discovered": 16583,
+    "total_discovered": 16584,
     "approved_pending_harvest": 15761,
     "harvested_count": 0,
-    "rejected_count": 822,
+    "rejected_count": 823,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15726,
+      "COMMUNITY_AND_EXPERT": 15727,
       "OFFICIAL_DOCUMENTATION": 503,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -359102,6 +359102,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md",
         "fileName": "restatedev-restate-learnings.md"
+      }
+    },
+    "SRC-974180E4077D": {
+      "id": "SRC-974180E4077D",
+      "url": "http://127.0.0.1:8299/v1%60",
+      "title": "http://127.0.0.1:8299/v1%60",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-10T03:10:35.280Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+        "fileName": "dosco-graphjin-learnings.md"
       }
     }
   }

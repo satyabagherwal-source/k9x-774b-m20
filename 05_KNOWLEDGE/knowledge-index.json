@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T02:59:24.566Z",
+  "last_updated": "2026-12-10T03:10:38.109Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33356,
+  "total_items": 33359,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113631,9 +113631,9 @@
       "title": "Research & Knowledge Intelligence: akhilaaa3/Jev-Omni Core Invariants",
       "repository": "akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "c7288d632cc8747790b023d3265d1e9e3e9bc6eb5b50e771914f8b8c28fc206c",
+      "content_hash": "a2e7c438e73fd692a1fee016f6bc1108440421a649a00a4b1d39fadcec8df471",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T11:18:35.903Z"
+      "persisted_at": "2026-12-10T03:09:48.201Z"
     },
     "candidate_directive-batch-qdrant-upserts-under-the-32mb-request-limit-7140": {
       "item_id": "candidate_directive-batch-qdrant-upserts-under-the-32mb-request-limit-7140",
@@ -113679,9 +113679,9 @@
       "title": "Research & Knowledge Intelligence: hf-akhilaaa3-jev-omni-learnings Core Invariants",
       "repository": "hf-akhilaaa3-jev-omni-learnings",
       "source_version": "HEAD",
-      "content_hash": "64c485d8263ad7e9c7cc265b21064807fd3ecc41ef0e1b4180b67e2f567de5c0",
+      "content_hash": "8fa1a0b6606638e478e7de68d0e449d42ded3b731b50b2a9b50e09e352305f34",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T11:18:56.789Z"
+      "persisted_at": "2026-12-10T03:10:02.338Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in": {
       "item_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0c9a22560d6946082c5ed31680efbaeae244a75b01d5d8a43da05a14df897f7",
+      "content_hash": "1e408fe377ef7c901e4cb07130e2a7c0792944b1822d93643c50eabb658bb27c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T01:37:21.348Z"
+      "persisted_at": "2026-12-10T03:10:37.812Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "05087ebaccaac00f4aa0e722ee56fc0cada1c5c8afaaf0b4c75eaa5345cd22e1",
+      "content_hash": "34341781fa8c6795ded50e6af9edbbe971cc45a99822e501af9b69b2a309f704",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T01:37:21.740Z"
+      "persisted_at": "2026-12-10T03:10:38.109Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -237605,9 +237605,9 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c0316604199a910c2ba7425882b83be8251b0377c09ad04ca7164b34a2ea239",
+      "content_hash": "fd10b7271d01dcfab2f84641d21433c78abed01d5cc9a9aa827b86b6d5405a71",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T04:38:42.909Z"
+      "persisted_at": "2026-12-10T03:10:36.046Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings",
@@ -237617,9 +237617,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "a60ad37c67546088d0408c87a0122fe119ad75d6c1d2f562b38a4802cf109832",
+      "content_hash": "f25e3ae73ac4bea566d025e97164cc235145c7221373399b91853450345aec90",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:32:22.248Z"
+      "persisted_at": "2026-12-10T03:10:36.349Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -299109,7 +299109,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "8e474b1604f5fd8f42ba0768eca5e4884ffb07b4cf319385e4f6dc1d3cdcc3d0",
+      "content_hash": "7ff769a6f0c07aa7481a6832546aa4aa448e4cdd81bf91b95e6b620f22bcd287",
       "dossier_path": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "promoted_rules": [
@@ -299134,7 +299134,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T11:18:35.090Z",
+      "verified_at": "2026-12-10T03:09:47.553Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -325959,13 +325959,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "e8e7b1f8",
-      "content_hash": "ce1852aa9b2520238652e2125a4e1c7d4fb671e432addfcee1ad87af8e81ca77",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "5bc08da5",
+      "content_hash": "4eed6d998d0e0987202488f74207b68956f9cc713e8c35d00d47da2a86e2448d",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -326086,6 +326086,11 @@
           "number": 13050,
           "title": "help cards stop pointing non-admins at the configuration",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 13263,
+          "title": "a config recipe's preflight is one gj_config read",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -326093,7 +326098,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T17:55:17.399Z",
+      "verified_at": "2026-12-10T03:09:57.827Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -326118,13 +326123,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "e8e7b1f8",
-      "content_hash": "f8dac738e5afd922df9ce1f423f67b7990ce9cef051fc7df2188e0ed23b1eae7",
+      "source_version": "5bc08da5",
+      "content_hash": "2e0e0caeda23c3365744e0df24c48f1fb8962073e23931d7efd4ab0439f9fa24",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T17:55:18.766Z"
+      "persisted_at": "2026-12-10T03:09:59.025Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -334054,13 +334059,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "f6ed5718",
-      "content_hash": "2b16c6f720c6370a0c8c7885d199ca7824125dfd3b3cba3d5d1c47c11f8e1b9c",
+      "source_version": "5bc08da5",
+      "content_hash": "849cb25a8b3bf4722a1242ab9337cf6403751c6421c49a374a4e8c6dc6193d7f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T19:14:09.249Z"
+      "persisted_at": "2026-12-10T03:09:58.760Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -463985,13 +463990,13 @@
       "item_id": "candidate_directive-ai-show-the-server-output-when-opencode-never-announces-its-listener",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-05L5-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C3WA-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "title": "ai): show the server output when OpenCode never announces its listener",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3aeae1b2a188b83ce365df165e1ceb368d10a841b556090af4fa43a34ae2c54",
+      "content_hash": "c6e9d898e7d4e54fcb2e13ac07a2e4dd0a2e04b7acaa664cee0f4a451ccb7284",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T01:37:20.975Z"
+      "persisted_at": "2026-12-10T03:10:37.512Z"
     },
     "candidate_directive-datastore-register-the-expired-relationships-gc-metric": {
       "item_id": "candidate_directive-datastore-register-the-expired-relationships-gc-metric",
@@ -464820,6 +464825,44 @@
       "content_hash": "fa323b10ee20bedd171e03ca0233429b1bd3dbb2b93f71156effb2c6bd212c53",
       "domain_letter": "H",
       "persisted_at": "2026-12-10T02:59:24.022Z"
+    },
+    "rule-13263": {
+      "learning_id": "rule-13263",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13263,
+      "title": "a config recipe's preflight is one gj_config read",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "5bc08da5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T03:09:57.827Z"
+    },
+    "candidate_directive-a-config-recipe-s-preflight-is-one-gj_config-read": {
+      "item_id": "candidate_directive-a-config-recipe-s-preflight-is-one-gj_config-read",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B9SL-a-config-recipe-s-preflight-is-one-gj_config-read.md",
+      "title": "a config recipe's preflight is one gj_config read",
+      "repository": "dosco/deeporg",
+      "source_version": "5bc08da5",
+      "content_hash": "aae23dbc0d2c3236f310bc15a84ffdbe05ff31f9a4dce8da522eac62afa8a487",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T03:09:58.489Z"
+    },
+    "candidate_directive-catalog-a-config-recipe-s-preflight-is-one-gj_config-read": {
+      "item_id": "candidate_directive-catalog-a-config-recipe-s-preflight-is-one-gj_config-read",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C2J4-catalog-a-config-recipe-s-preflight-is-one-gj_config-read.md",
+      "title": "catalog): a config recipe's preflight is one gj_config read",
+      "repository": "dosco-graphjin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e87174738fec9356e256453dc8deb7870e64ed3525a2fbfcc6a76f08b218467",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T03:10:35.742Z"
     }
   },
   "ai-builder-brain": {

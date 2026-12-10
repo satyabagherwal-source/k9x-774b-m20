@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T02:59:16.567Z",
-  "total_cycles_completed": 16723,
-  "total_learnings_persisted": 16723,
-  "total_rules_promoted": 14360,
+  "last_updated": "2026-12-10T03:09:58.169Z",
+  "total_cycles_completed": 16725,
+  "total_learnings_persisted": 16725,
+  "total_rules_promoted": 14361,
   "history": [
-    {
-      "timestamp": "2026-12-09T12:38:22.192Z",
-      "repository": "Orange-OpenSource/hurl",
-      "learningId": "learn-github-orange-opensource-hurl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T12:38:27.583Z",
-      "repository": "karakeep-app/karakeep",
-      "learningId": "learn-github-karakeep-app-karakeep",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T12:38:30.824Z",
       "repository": "DNSControl/dnscontrol",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-10T02:59:16.567Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T03:09:47.894Z",
+      "repository": "akhilaaa3/Jev-Omni",
+      "learningId": "learn-huggingface-akhilaaa3-jev-omni",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T03:09:58.169Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

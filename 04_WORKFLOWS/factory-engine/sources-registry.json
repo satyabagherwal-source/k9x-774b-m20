@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T02:59:20.171Z",
-    "lastVerified": "2026-12-10T02:59:20.171Z",
+    "lastChecked": "2026-12-10T03:10:01.804Z",
+    "lastVerified": "2026-12-10T03:10:01.804Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-10T02:23:29.525Z",
+    "lastChecked": "2026-12-10T03:09:59.733Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-10T02:23:29.525Z"
+    "lastVerified": "2026-12-10T03:09:59.733Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -953,9 +953,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-09T21:57:33.037Z",
+    "lastChecked": "2026-12-10T03:09:54.427Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-09T21:57:33.037Z"
+    "lastVerified": "2026-12-10T03:09:54.427Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -2502,12 +2502,12 @@
     "officialUrl": "https://huggingface.co/akhilaaa3/Jev-Omni",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T11:18:34.503Z",
-    "lastVerified": "2026-12-05T11:18:34.503Z",
+    "lastChecked": "2026-12-10T03:09:46.965Z",
+    "lastVerified": "2026-12-10T03:09:46.965Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-akhilaaa3-jev-omni",
-    "contentHash": "8e474b1604f5fd8f42ba0768eca5e4884ffb07b4cf319385e4f6dc1d3cdcc3d0",
+    "contentHash": "7ff769a6f0c07aa7481a6832546aa4aa448e4cdd81bf91b95e6b620f22bcd287",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -3814,14 +3814,14 @@
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T04:32:14.062Z",
-    "lastVerified": "2026-12-09T04:32:14.062Z",
+    "lastChecked": "2026-12-10T03:09:56.590Z",
+    "lastVerified": "2026-12-10T03:09:56.590Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "80e18b2aca94db018215c854f4ab93ed3f8ae419d756700df018c919e1b5778a",
+    "contentHash": "4eed6d998d0e0987202488f74207b68956f9cc713e8c35d00d47da2a86e2448d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6185,9 +6185,9 @@
   "pingcap-talent-plan": {
     "name": "talent-plan",
     "officialUrl": "https://github.com/pingcap/talent-plan",
-    "lastChecked": "2026-12-09T02:33:51.042Z",
+    "lastChecked": "2026-12-10T03:09:56.953Z",
     "revisionIdentifier": "8e91311a",
-    "lastVerified": "2026-12-09T02:33:51.042Z"
+    "lastVerified": "2026-12-10T03:09:56.953Z"
   },
   "xudong-huang-may": {
     "name": "may",
@@ -6227,9 +6227,9 @@
   "gkd-kit-gkd": {
     "name": "gkd",
     "officialUrl": "https://github.com/gkd-kit/gkd",
-    "lastChecked": "2026-12-07T04:11:35.294Z",
+    "lastChecked": "2026-12-10T03:09:49.570Z",
     "revisionIdentifier": "301e7e0a",
-    "lastVerified": "2026-12-07T04:11:35.294Z"
+    "lastVerified": "2026-12-10T03:09:49.570Z"
   },
   "snyk-driftctl": {
     "name": "driftctl",
@@ -7724,9 +7724,9 @@
   "jhspetersson-fselect": {
     "name": "fselect",
     "officialUrl": "https://github.com/jhspetersson/fselect",
-    "lastChecked": "2026-12-08T20:26:41.839Z",
+    "lastChecked": "2026-12-10T03:09:44.435Z",
     "revisionIdentifier": "b6241e09",
-    "lastVerified": "2026-12-08T20:26:41.839Z"
+    "lastVerified": "2026-12-10T03:09:44.435Z"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
     "name": "unsloth/embeddinggemma-2-GGUF",

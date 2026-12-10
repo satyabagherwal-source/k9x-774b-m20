@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-10T01:24:55.789Z",
+  "updated_at": "2026-12-10T03:10:34.992Z",
   "statistics": {
-    "total_nodes": 862,
+    "total_nodes": 863,
     "total_edges": 319,
     "domain_distribution": {
       "D": 468,
       "M": 1,
       "H": 193,
       "J": 27,
-      "K": 71,
+      "K": 72,
       "L": 18,
       "G": 1,
       "F": 50,
@@ -19229,6 +19229,28 @@
       ],
       "created_at": "2026-12-10T01:24:55.789Z",
       "updated_at": "2026-12-10T01:24:55.789Z"
+    },
+    "DOM-K-7F3E7844": {
+      "id": "DOM-K-7F3E7844",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "`trl.sft` (SFT), `trl.train_grpo` / `make_rollout_func` (GRPO): Unit tests run TRLs real GRPOTrainer and SFTTrainer both also ran live on",
+      "summary": "Unit tests run TRL's real `GRPOTrainer` and `SFTTrainer`; both also ran live on a Mac with `trl-internal-testing/tiny-Qwen2ForCausalLM-2.5` -> Unit tests run TRL's real `GRPOTrainer` and `SFTTrainer`; both also ran live on a Mac with `trl-internal-testing/tiny-Qwen2ForCausalLM-2.5`",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://dosco-graphjin/dosco-graphjin-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "Hugging Face TRL",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dosco-graphjin)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-10T03:10:34.992Z",
+      "updated_at": "2026-12-10T03:10:34.992Z"
     }
   },
   "edges": [

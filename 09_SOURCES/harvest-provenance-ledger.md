@@ -17740,3 +17740,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-qwen-image-2-1` | `https://huggingface.co/Comfy-Org/Qwen-Image-2.1` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-10T02:59:00.252Z |
 | `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `bda4835b` | Multi-dimensional audit evidence | 2026-12-10T02:59:02.926Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `cb4c6cc6` | Multi-dimensional audit evidence | 2026-12-10T02:59:16.561Z |
+| `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-12-10T03:09:47.888Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `5bc08da5` | Multi-dimensional audit evidence | 2026-12-10T03:09:58.162Z |
+| `learn-dom-k-7f3e7844` | `project://dosco-graphjin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-graphjin-learnings.md` | 2026-12-10T03:10:34.997Z |

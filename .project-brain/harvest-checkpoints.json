@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T02:59:16.570Z",
+  "last_updated": "2026-12-10T03:09:58.172Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -590,14 +590,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akhilaaa3-jev-omni",
-      "content_hash": "8e474b1604f5fd8f42ba0768eca5e4884ffb07b4cf319385e4f6dc1d3cdcc3d0",
-      "verified_at": "2026-12-05T11:18:35.519Z",
+      "content_hash": "7ff769a6f0c07aa7481a6832546aa4aa448e4cdd81bf91b95e6b620f22bcd287",
+      "verified_at": "2026-12-10T03:09:47.897Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T11:18:35.519Z"
+      "last_updated": "2026-12-10T03:09:47.897Z"
     },
     "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B": {
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "ce1852aa9b2520238652e2125a4e1c7d4fb671e432addfcee1ad87af8e81ca77",
-      "verified_at": "2026-12-09T17:55:17.800Z",
+      "content_hash": "4eed6d998d0e0987202488f74207b68956f9cc713e8c35d00d47da2a86e2448d",
+      "verified_at": "2026-12-10T03:09:58.172Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T17:55:17.800Z"
+      "last_updated": "2026-12-10T03:09:58.172Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

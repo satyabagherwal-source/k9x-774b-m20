@@ -1026663,3 +1026663,92 @@ bool ThreadPoolToken::wait_for(const MonoDelta& delta) {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `b0a2175f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13263. a config recipe's preflight is one gj_config read (Harvested from dosco/deeporg)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "a config recipe's preflight is one gj_config read",
+  "source": "dosco/deeporg",
+  "source_url": "https://github.com/dosco/graphjin",
+  "source_version": "5bc08da5",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-10T03:09:57.386Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dosco-deeporg",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/graphjin) (Revision: `5bc08da5`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `core/internal/catalog/build.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `bcfb09ec`: catalog): a config recipe's preflight is one gj_config read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/internal/catalog/build.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+			"required_roots":      []string{"gj_config"},
+			Content:  "Follow this recipe as preflight, apply when supported, then verify. The preflight reads the current config and its catalog_revision; the preview validates the change and lists the high or critical findings it adds, so no security or runtime check comes first. Stop when any stop condition applies.",
+	// The preflight is one read: the current value and the catalog_revision
+	// the change is checked against. The gj_config preview validates the
+	// change and lists the high and critical findings it adds, so a separate
+	// gj_security or gj_runtime read first only repeats that check, and an
+	// agent spent its steps on it before it could send the change.
+	commonPreflight := []string{configRecipePreflightQuery()}
+		"caller cannot read gj_config",
+		"the change itself would weaken what a high or critical finding is about; a finding the server already has is not a stop, and the preview lists only the findings this change adds, for the admin to weigh",
+	return `query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+			"required_roots":      []string{"gj_config", "gj_security", "gj_runtime"},
+			Content:  "Follow this recipe as preflight, apply when supported, then verify. Stop when any stop condition applies.",
+	commonPreflight := []string{
+		`query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`,
+		`query { gj_runtime(where: { kind: { in: ["status", "event"] } }, order_by: { created_at: desc }, limit: 20) { phase status severity source summary next_action details_json } }`,
+		`query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`,
+	}
+		"caller cannot read gj_security, gj_runtime, or gj_config",
+		"the change itself would weaken what a high or critical finding is about; findings the server already has are not a stop: propose the change and mention them, and the held change's preview lists only the findings this change adds, for the admin to weigh",
+	return `query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `bcfb09ec` are properly handled with clean fallback behavior.

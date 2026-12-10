@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T04:38:42.533Z",
+  "timestamp": "2026-12-10T03:10:35.547Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-graphjin-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-graphjin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T04:38:42.533Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T03:10:35.547Z`  
 > **Learning ID**: `LEARN-EVO-dosco-graphjin-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dosco-graphjin-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source**: github ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
-> **Source Version**: `a5f86643`  
+> **Source Version**: `5bc08da5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T04:38:32.005Z  
+> **Timestamp**: 2026-12-10T03:09:56.596Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T04:38:32.000Z  
+> **Harvest Timestamp**: 2026-12-10T03:09:56.590Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3260 stars
+- **Stars / Engagement**: 3262 stars
 
 ---
 
@@ -999,7 +999,6 @@ auth:
   development: true
 
 mcp:
-  allow_config_updates: false
   allow_schema_updates: false
 
 sources:
@@ -1254,7 +1253,8 @@ func pathologyDescription(name string) string {
 	case PathologySynonymCollision:
 		return "one word meaning two things in one schema, with nothing marking which is which"
 	case PathologyLegacyColumns:
-		return "a column that looks authoritative and is stale, so answering from it is wr
+		return "a column that looks authoritative and is stale, so answering from it is wrong and nothing flags it"
+	cas
 ```
 
 ### Core Architecture Module: `core/api.go`
@@ -1797,6 +1797,7 @@ func (gj *graphjinEngine) sourceModeTrustedIdentityParam(name string) bool {
 		"user_id",
 		"user_ref",
 		UserGroupsVar,
+		UserEmailVar,
 		strings.ToLower(strings.TrimSpace(id.NamespaceClaim)),
 		strings.ToLower(strings.TrimSpace(id.UserIDClaim)),
 	}
@@ -2580,589 +2581,597 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ff0c192` (2026-12-08)
-**Commit Message**: fix(eval): accept a number rounded to the digits it shows (reward v8)
+### Incident Patch 1: `bcfb09ec` (2026-12-09)
+**Commit Message**: fix(catalog): a config recipe's preflight is one gj_config read
 
-Numbers without a declared tolerance had to match to one part in a
-billion, so "282,857.14 cents" for an average of 282857.142857 failed
-every attempt. A number now also passes when it is the oracle value
-rounded to the decimal places the answer shows, with at least three
-significant digits so a bare 0 or 1 says nothing. Re-scoring the 2028.9
-gpt-6-luna run changes exactly that one task (0/3 -> 3/3) and nothing
-else.
+The recipe preflight read gj_security, gj_runtime and gj_config. The
+gj_config preview already validates a change and lists the high and
+critical findings it adds, so the separate reads only repeated that
+check. Agents also merged the three into one request, which GraphJin
+refuses, and ran out of steps before sending the change.
+
+The preflight is now the current config and its catalog_revision.
+MCP rule 10 says the same for config changes.
+
+On gpt-6-luna, admin-04 held the change in 2 of 3 runs (was 1),
+with mixed-root errors 8 -> 0 and tokens 944k -> 283k.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `agent/eval/score.go` (modified, +54/-10)
+**File**: `core/internal/catalog/build.go` (modified, +11/-10)
 ```diff
-@@ -300,15 +300,18 @@ func evaluateGroundTruth(task Task, oracle OracleResult, response gjagent.Respon
- 		if len(scales) == 0 {
- 			scales = []float64{1}
+@@ -417,7 +417,7 @@ func addConfigRecipes(out *Snapshot, opts BuildOptions) {
+ 			"no_dry_run":          "There is no dry-run root separate from gj_config; use gj_config.update mode: \"preview\" for source-mode validation. Dev-mode MCP clients may also use the validate_config tool for a stateless dry run of any patch, including serv patches.",
+ 			"preview_required":    "Source-mode gj_config.update writes require mode: \"preview\" first, then mode: \"apply\" with preview_id and the exact same payload.",
+ 			"no_separate_dry_run": "There is no separate gj_config_validate GraphQL root; use gj_config.update mode: \"preview\". Dev-mode MCP clients additionally have the validate_config tool for a no-side-effects dry run.",
+-			"required_roots":      []string{"gj_config", "gj_security", "gj_runtime"},
++			"required_roots":      []string{"gj_config"},
+ 			"required_capability": "gj_config.update when an apply mutation is present",
  		}
-+		values := make([]float64, 0, len(candidates))
- 		for _, candidate := range candidates {
--			if matchWithScales(candidate, oracleNumber, scales, task.Answer.TolerancePct) {
-+			if matchWithScales(candidate.value, oracleNumber, scales, task.Answer.TolerancePct) ||
-+				matchesShownPrecision(candidate, oracleNumber, scales) {
- 				return true, ""
- 			}
-+			values = append(values, candidate.value)
- 		}
--		if len(candidates) > 8 {
--			candidates = candidates[:8]
-+		if len(values) > 8 {
-+			values = values[:8]
- 		}
--		return false, fmt.Sprintf("no candidate within tolerance of %s (candidates %v)", oracle.Value, candidates)
-+		return false, fmt.Sprintf("no candidate within tolerance of %s (candidates %v)", oracle.Value, values)
- 	case "date":
- 		normalized := dateFromValue(oracle.Value)
- 		if normalized == "" {
-@@ -745,7 +748,48 @@ func countTraceEvents(value any, match func(map[string]any) bool) int64 {
- // a false failure, because it certifies an answer nobody checked.
- var timestampPattern = regexp.MustCompile(`\d{4}-\d{2}-\d{2}(?:[Tt ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?|\d{1,2}:\d{2}(?::\d{2})?`)
+ 		if strings.TrimSpace(recipe.Apply) != "" {
+@@ -449,28 +449,29 @@ func addConfigRecipes(out *Snapshot, opts BuildOptions) {
+ 			ID:       recipe.ID + ":state_machine",
+ 			CardID:   recipe.ID,
+ 			Section:  "state_machine",
+-			Content:  "Follow this recipe as preflight, apply when supported, then verify. Stop when any stop condition applies.",
++			Content:  "Follow this recipe as preflight, apply when supported, then verify. The preflight reads the current config and its catalog_revision; the preview validates the change and lists the high or critical findings it adds, so no security or runtime check comes first. Stop when any stop condition applies.",
+ 			DataJSON: mustJSON(state),
+ 		})
+ 		out.Nodes = append(out.Nodes, Node{ID: "node:" + recipe.ID, Kind: "config_recipe", Name: recipe.ID, Summary: recipe.Summary, CardID: recipe.ID})
+ 	}
+ }
  
--func answerNumberCandidates(rule AnswerRule, answer string, data any) []float64 {
-+// numberCandidate is a number read from an answer, with how precisely the
-+// answer wrote it.
-+type numberCandidate struct {
-+	value       float64
-+	decimals    int
-+	significant int
-+}
-+
-+func parseNumberCandidate(text string) (numberCandidate, bool) {
-+	value, ok := numberFromString(text)
-+	if !ok {
-+		return numberCandidate{}, false
-+	}
-+	digits := strings.NewReplacer("-", "", "$", "", ",", "", " ", "").Replace(strings.TrimSpace(text))
-+	decimals := 0
-+	if dot := strings.IndexByte(digits, '.'); dot >= 0 {
-+		decimals = len(digits) - dot - 1
-+		digits = digits[:dot] + digits[dot+1:]
-+	}
-+	return numberCandidate{value: value, decimals: decimals, significant: len(strings.TrimLeft(digits, "0"))}, true
-+}
-+
-+// matchesShownPrecision accepts an answer that is the oracle value rounded to
-+// the decimal places the answer shows. An average of 282857.142857... written
-+// as 282,857.14 is the right answer stated to the cent, and the exact
-+// comparison rejected it. At least three significant digits are required, so
-+// rounding a small value to a bare 0 or 1 does not pass, and a whole number is
-+// still held to within a half.
-+func matchesShownPrecision(candidate numberCandidate, oracle float64, scales []float64) bool {
-+	if candidate.significant < 3 {
-+		return false
-+	}
-+	half := 0.5 * math.Pow(10, -float64(candidate.decimals))
-+	for _, scale := range scales {
-+		if math.Abs(candidate.value-oracle*scale) <= half*(1+1e-9) {
-+			return true
-+		}
-+	}
-+	return false
-+}
-+
-+func answerNumberCandidates(rule AnswerRule, answer string, data any) []numberCandidate {
- 	pattern := defaultNumberPattern
- 	if rule.ExtractRegex != "" {
- 		if custom, err := regexp.Compile(rule.ExtractRegex); err == nil {
-@@ -756,16 +800,16 @@ func answerNumberCandidates(rule AnswerRule, answer string, data any) []float64
- 		// regex has said exactly what it wants read, including from a date.
- 		answer = timestampPattern.ReplaceAllString(answer, " ")
+ func configRecipes() []configRecipe {
+-	commonPreflight := []string{
+-		`query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`,
+-		`query { gj_runtime(where: { kind: { in: ["status", "event"] } }, order_by: { created_at: desc }, limit: 20) { phase status severity source summary next_action details_json } }`,
+-		`query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`,
+-	}
++	// The preflight is one read: the current value and the catalog_revision
++	// the change is checked against. The gj_config preview validates the
++	// change and lists the high and critical findings it adds, so a separate
++	// gj_security or gj_runtime read first only repeats that check, and an
++	// agent spent its steps on it before it could send the change.
++	commonPreflight := []string{configRecipePreflightQuery()}
+ 	commonVerify := []string{
+ 		`query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths } }`,
+ 		`query { gj_security { kind severity source surface table_name reason recommendation } }`,
+ 		`query { gj_runtime(where: { kind: { eq: "event" } }, order_by: { created_at: desc }, limit: 20) { phase status severity source summary next_action details_json } }`,
  	}
--	var candidates []float64
-+	var candidates []numberCandidate
- 	for _, match := range pattern.FindAllString(answer, 64) {
--		if number, ok := numberFromString(match); ok {
--			candidates = append(candidates, number)
-+		if candidate, ok := parseNumberCandidate(match); ok {
-+			candidates = append(candidates, candidate)
- 		}
+ 	commonStops := []string{
+ 		"gj_config is read-only on this server or the caller is not an admin",
+-		"caller cannot read gj_security, gj_runtime, or gj_config",
+-		"the change itself would weaken what a high or critical finding is about; findings the server already has are not a stop: propose the change and mention them, and the held change's preview lists only the findings this change adds, for the admin to weigh",
++		"caller cannot read gj_config",
++		"the change itself would weaken what a high or critical finding is about; a finding the server already has is not a stop, and the preview lists only the findings this change adds, for the admin to weigh",
+ 		"target built-in GraphJin root is read-only",
+ 		"the recipe only has unsupported_apply for the requested change",
  	}
- 	if rule.FromData != "" {
- 		if raw, ok := walkPath(data, rule.FromData); ok {
--			if number, ok := numberFromString(valueString(raw)); ok {
--				candidates = append(candidates, number)
-+			if candidate, ok := parseNumberCandidate(valueString(raw)); ok {
-+				candidates = append(candidates, candidate)
- 			}
- 		}
- 	}
+@@ -870,7 +871,7 @@ func configRecipes() []configRecipe {
+ }
+ 
+ func configRecipePreflightQuery() string {
+-	return `query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`
++	return `query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`
+ }
+ 
+ func addCapabilities(out *Snapshot, sampleMode string, opts BuildOptions) {
 ```
 
-**File**: `agent/eval/shown_precision_test.go` (added, +45/-0)
+**File**: `serv/mcp_instructions.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,45 @@
-+package eval
-+
-+import (
-+	"testing"
-+
-+	gjagent "github.com/dosco/graphjin/agent/v3"
-+)
-+
-+// The 2028.9 run failed every attempt at an average whose exact value is
-+// 282857.142857143: each answered "282,857.14 cents", the right value stated to
-+// the cent. A number rounded to the places it shows now passes; a coarser or
-+// wrong number still fails.
-+func TestGroundTruthAcceptsANumberRoundedToTheDigitsItShows(t *testing.T) {
-+	task := Task{ExpectedStatus: "answered", Answer: AnswerRule{Kind: "number"}}
-+	oracle := OracleResult{Value: "282857.142857143"}
-+	pass := map[string]string{
-+		"recorded answer": "The average `amount_cents` across paid invoices is **282,857.14 cents**.",
-+		"one decimal":     "The average is 282,857.1 cents.",
-+		"whole cents":     "The average is 282,857 cents.",
-+		"exact":           "The average is 282857.142857143.",
-+	}
-+	for name, answer := range pass {
-+		if ok, why := evaluateGroundTruth(task, oracle, gjagent.Response{Status: "answered", Answer: answer}); !ok {
-+			t.Errorf("%s must pass: %s", name, why)
-+		}
-+	}
-+	fail := map[string]string{
-+		"off by a cent": "The average is 282,857.15 cents.",
-+		"coarse":        "The average is about 283,000 cents.",
-+		"wrong":         "The average is 282,858 cents.",
-+	}
-+	for name, answer := range fail {
-+		if ok, _ := evaluateGroundTruth(task, oracle, gjagent.Response{Status: "answered", Answer: answer}); ok {
-+			t.Errorf("%s must fail", name)
-+		}
-+	}
-+	// Too few significant digits to say anything: a rate of 0.4167 is not 0.
-+	small := OracleResult{Value: "0.4167"}
-+	for answer, want := range map[string]bool{"The rate is 0.": false, "The rate is 0.4.": false, "The rate is 0.417.": true} {
-+		ok, _ := evaluateGroundTruth(task, small, gjagent.Response{Status: "answered", Answer: answer})
-+		if ok != want {
-+			t.Errorf("%q: pass=%v, want %v", answer, ok, want)
-+		}
-+	}
-+}
-```
-
-**File**: `agent/eval/task.go` (modified, +4/-1)
-```diff
-@@ -97,7 +97,10 @@ const (
- 	// tasks project a second identifier.
- 	// v7 scores bare aggregate requirements by parsed operation/column and
- 	// resolves saved executions from hash-verified same-run catalog receipts.
--	RewardVersion         = "graphjin.eval.reward/v7"
-+	// v8 accepts a number that is the oracle value rounded to the decimal
-+	// places the answer shows (with at least three significant digits): an
-+	// average stated to the cent was failed by the exact comparison.
-+	RewardVersion         = "graphjin.eval.reward/v8"
- 	DefaultSuiteSize      = 24
- 	DefaultRepeats        = 3
- 	DefaultEvaluationDir  = "eval"
+@@ -83,7 +83,7 @@ Discovery means selecting evidence-backed catalog items before acting. Do not wr
+ 7. Use validate_where_clause before filters that depend on column types, operators, or real values.
+ 8. Prefer execute_saved_query for approved allow-list queries. Use execute_graphql only when the server exposes it and raw execution is enabled.
+ 9. In agentic mode, query gj_runtime before workflow, config, or schema actions, after GraphJin errors, and when results suggest stale schema, disconnected databases, degraded Redis, reload, discovery, or catalog refresh problems. Use gj_runtime for decision support, not audit history; if status is degraded, follow next_action before continuing.
+-10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row, then query gj_security for high/critical findings and effective policy. A finding the server already has, which the change does not touch, is not a reason to stop.
++10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row. For workflow, schema, file, or code-source changes, query gj_security for high/critical findings and effective policy first; a gj_config preview lists the findings a config change adds by itself. A finding the server already has, which the change does not touch, is not a reason to stop.
+ 11. Prefer GraphJin control-plane GraphQL mutations for workflow/config actions after discovery: gj_workflow_execution(insert) for workflow execution, gj_workflow(insert/update/delete) for workflow management, gj_artifacts(insert/update/delete) for saved queries/fragments/workflow artifacts and reviewed catalog annotations, gj_task(insert/update/delete) and gj_task_entry(insert) for explicit declared-intent trails, gj_watch(insert/update/delete) including flow_review_json and action_review_json, gj_watch_event(update) for the watch inbox, and gj_config(id: "current", update: ...) for config changes. Use validate_where_clause for filter checks; use catalog/config rows for schema refresh guidance; use errors[].extensions.graphjin_repair for query repair.
+ 12. Prefer workflows for broad data questions after discovery. Workflows can page and aggregate safely.
+ 13. Observe results, then return to catalog items or gj_runtime when the result, error, or follow-up question changes the facts you need.
 ```
 
 ---
 
-### Incident Patch 2: `0f78d747` (2026-12-07)
-**Commit Message**: fix: DeepORG's own tables are readable only through its gj_* roots
+### Incident Patch 2: `6add45fc` (2026-12-09)
+**Commit Message**: fix(agent): a config change stops only on findings it makes worse
 
-Raw store tables were blocked only for the features switched on, so a
-table left by a feature switched off was readable as data, by any role
-the source allowed. That included the sign-in table, with password
-hashes, once local accounts or built-in login were turned off.
+The config recipe told the agent to stop whenever gj_security reported a
+high or critical finding. A demo or a new server always has some, so an
+admin's agent never proposed a change: 0 of 12 held on gpt-6-luna.
 
-hideStoreTables now blocks every table in the store schema or carrying
-the store prefix, in whichever database discovers it, whatever its
-name and whether or not its feature is on. Only the internal role that
-serves the gj_* roots reads a blocked table; admins do not. It replaces
-the six-name list and the separate store-schema check.
+- The stop rule now covers only a change that would weaken what a
+  finding is about. Standing findings are mentioned, not a stop.
+- A held change's preview lists only the findings the change adds, so
+  the admin weighs what the change does, not the server's posture.
+- The agent status endpoint now reads the caller's identity the way a run
+  does; it showed a signed-in admin as role "user" with no gj_config.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `core/init_multidb.go` (modified, +1/-0)
+**File**: `AGENTIC.md` (modified, +5/-4)
 ```diff
-@@ -341,6 +341,7 @@ func (gj *graphjinEngine) finalizeDatabaseSchema(ctx *dbContext) error {
- 		return fmt.Errorf("database %s: add functions failed: %w", ctx.name, err)
- 	}
+@@ -1231,13 +1231,14 @@ query {
+ A model should interpret that result as:
  
-+	gj.hideStoreTables(ctx.dbinfo)
- 	if err := gj.applySourceAccessRules(ctx.dbinfo, ctx.name); err != nil {
- 		return fmt.Errorf("database %s: source access failed: %w", ctx.name, err)
- 	}
-```
-
-**File**: `core/source_access.go` (modified, +37/-39)
-```diff
-@@ -31,18 +31,8 @@ func (gj *graphjinEngine) applySourceAccessRules(dbinfo *sdata.DBInfo, database
- 		if table.Type == "remote" || table.Type == "managed" {
- 			continue
- 		}
--		if gj.isArtifactPhysicalTable(database, table) {
--			if err := grants.rejectClosedTable(table, "artifact tables are internal"); err != nil {
--				return err
--			}
--			table.Blocked = true
--			continue
--		}
--		// The store may be kept in the same database server as the data,
--		// under a schema of its own. Seen through a data source, that schema
--		// holds accounts and password hashes, so it is closed to everyone.
--		if gj.isStoreSchemaTable(database, table) {
--			if err := grants.rejectClosedTable(table, "the table belongs to the store"); err != nil {
-+		if gj.isStoreTable(table) {
-+			if err := grants.rejectClosedTable(table, "DeepORG's own tables are internal"); err != nil {
- 				return err
- 			}
- 			table.Blocked = true
-@@ -105,40 +95,48 @@ func modeForMissingNamespaceColumn(mode string, table *sdata.DBTable, access Sou
- 	return AccessModeAuthenticated
- }
+ ```text
+-no high/critical findings for the intended capability
+-  -> continue with validation or preview
+-
+-high/critical finding exists
++the action itself would weaken what a high/critical finding is about
+   -> prefer a read-only path, ask for review, or explain which config/source
+      permission must change before acting
  
--func (gj *graphjinEngine) isArtifactPhysicalTable(database string, table *sdata.DBTable) bool {
--	if gj == nil || gj.conf == nil || table == nil || !gj.conf.Artifacts.Enabled {
--		return false
--	}
--	cfg := gj.conf.EffectiveArtifactsConfig()
--	if cfg.Source != database {
--		return false
-+// defaultArtifactsSchema is the store schema (or table prefix) when the config
-+// names none.
-+const defaultArtifactsSchema = "_graphjin"
++high/critical findings the server already has, which the action does not touch
++  -> continue, and mention them; a held config change's preview lists only
++     the findings that change adds, for the admin to weigh
 +
-+// hideStoreTables blocks every table DeepORG keeps in its own store, in
-+// whichever database discovered it. A blocked table can be read only by the
-+// internal store role, which serves the gj_* roots, so no person and no agent
-+// reads these rows directly, admins included. Tables are matched by where they
-+// live, not by name, so a table left behind by a feature that is now off, or
-+// one added later, is covered too.
-+func (gj *graphjinEngine) hideStoreTables(dbinfo *sdata.DBInfo) {
-+	if gj == nil || dbinfo == nil {
-+		return
- 	}
--	schema := strings.ToLower(strings.TrimSpace(cfg.Schema))
--	name := strings.ToLower(table.Name)
--	if strings.ToLower(table.Schema) == schema {
--		switch name {
--		case "artifacts", "revisions", "watches", "watch_events", "tasks", "task_entries":
--			return true
-+	for i := range dbinfo.Tables {
-+		if gj.isStoreTable(&dbinfo.Tables[i]) {
-+			dbinfo.Tables[i].Blocked = true
- 		}
- 	}
--	switch name {
--	case schema + "_artifacts", schema + "_revisions", schema + "_watches", schema + "_watch_events", schema + "_tasks", schema + "_task_entries":
--		return true
--	default:
--		return false
--	}
- }
- 
--// isStoreSchemaTable reports whether a table of a data source sits in the
--// schema the store keeps its tables in. The store's own database is left to
--// isArtifactPhysicalTable, which knows the tables the server reads there.
--func (gj *graphjinEngine) isStoreSchemaTable(database string, table *sdata.DBTable) bool {
--	if gj == nil || gj.conf == nil || table == nil || !gj.conf.Artifacts.Enabled {
-+// isStoreTable reports whether a table belongs to DeepORG's store: it sits in
-+// the store schema (Postgres), or its name carries the store prefix (SQLite,
-+// MySQL and others). The default schema is checked as well as the configured
-+// one, so tables written before the schema was renamed stay hidden.
-+func (gj *graphjinEngine) isStoreTable(table *sdata.DBTable) bool {
-+	if gj == nil || table == nil || table.Type == "remote" || table.Type == "managed" {
- 		return false
- 	}
--	cfg := gj.conf.EffectiveArtifactsConfig()
--	schema := strings.TrimSpace(cfg.Schema)
--	return schema != "" && cfg.Source != database && strings.EqualFold(table.Schema, schema)
-+	schemas := []string{defaultArtifactsSchema}
-+	if gj.conf != nil {
-+		if schema := strings.TrimSpace(gj.conf.EffectiveArtifactsConfig().Schema); schema != "" {
-+			schemas = append(schemas, schema)
-+		}
-+	}
-+	for _, schema := range schemas {
-+		if strings.EqualFold(table.Schema, schema) ||
-+			strings.HasPrefix(strings.ToLower(table.Name), strings.ToLower(schema)+"_") {
-+			return true
-+		}
-+	}
-+	return false
- }
- 
- type tableAccessClass struct {
+ policy.effective is read_only or block
+   -> do not attempt a write; choose a read-only query or report that the action
+      is blocked by policy
 ```
 
-**File**: `core/source_access_test.go` (modified, +33/-0)
+**File**: `core/internal/catalog/build.go` (modified, +2/-2)
 ```diff
-@@ -233,3 +233,36 @@ INSERT INTO users (id, account_id) VALUES (1, 'acct_1'), (2, 'acct_2')`); err !=
- 		t.Fatalf("expected trusted account filter to override client variable, got %s", string(res.Data))
+@@ -470,7 +470,7 @@ func configRecipes() []configRecipe {
+ 	commonStops := []string{
+ 		"gj_config is read-only on this server or the caller is not an admin",
+ 		"caller cannot read gj_security, gj_runtime, or gj_config",
+-		"gj_security reports high or critical findings that affect this change",
++		"the change itself would weaken what a high or critical finding is about; findings the server already has are not a stop: propose the change and mention them, and the held change's preview lists only the findings this change adds, for the admin to weigh",
+ 		"target built-in GraphJin root is read-only",
+ 		"the recipe only has unsupported_apply for the requested change",
+ 	}
+@@ -542,7 +542,7 @@ func configRecipes() []configRecipe {
+ 			Apply:     `mutation { gj_config(id: "current", update: { mode: "preview", expected_catalog_revision: "<catalog_revision>", source_patches: [{ name: "app", access: { read: "account", write: "blocked", delete: "blocked", namespace_column: "account_id", missing_namespace_column: "block" } }] }) { valid scope reload_mode reload_strategy preview_id expires_at change_summary_json findings_json errors_json } }`,
+ 			Verify:    commonVerify,
+ 			StopConditions: append([]string{
+-				"preview returns valid: false or high/critical findings that apply to this change",
++				"preview returns valid: false",
+ 				"apply cannot resend the exact same payload or catalog_revision changed",
+ 			}, commonStops...),
+ 			ForbiddenPatterns: commonForbidden,
+```
+
+**File**: `serv/agent_config_guard_test.go` (modified, +62/-0)
+```diff
+@@ -14,8 +14,10 @@ import (
+ 	"time"
+ 
+ 	gjagent "github.com/dosco/graphjin/agent/v3"
++	"github.com/dosco/graphjin/auth/v3"
+ 	"github.com/dosco/graphjin/core/v3"
+ 	"github.com/dosco/graphjin/core/v3/featurecap"
++	jwt "github.com/golang-jwt/jwt/v5"
+ 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
+ )
+ 
+@@ -785,3 +787,63 @@ func TestMixedSystemRootQueryNamesTheRootsToSplit(t *testing.T) {
+ 		t.Fatalf("the refusal does not name the roots to split: %v", err)
  	}
  }
 +
-+func TestStoreTablesAreBlockedInAnyDatabase(t *testing.T) {
-+	// The store is a different source here and artifacts are off: tables it
-+	// left in this database are still DeepORG's, so they are blocked.
-+	conf := &Config{
-+		Sources:   []SourceConfig{{Name: "app", Kind: "database", Access: SourceAccessConfig{Read: "authenticated"}}},
-+		Artifacts: ArtifactsConfig{Source: "store"},
-+		Identity:  IdentityConfig{AdminRoles: []string{"admin"}},
-+	}
-+	if err := conf.NormalizeSources(); err != nil {
-+		t.Fatalf("NormalizeSources: %v", err)
-+	}
-+	di := sdata.NewDBInfo("postgres", 0, "public", "app", []sdata.DBColumn{
-+		{Schema: "public", Table: "orders", Name: "id", Type: "bigint", PrimaryKey: true},
-+		{Schema: "_graphjin", Table: "auth_sessions", Name: "id", Type: "text", PrimaryKey: true},
-+		{Schema: "_graphjin", Table: "threads", Name: "id", Type: "text", PrimaryKey: true},
-+		{Schema: "public", Table: "_graphjin_messages", Name: "id", Type: "text", PrimaryKey: true},
-+	}, nil, nil)
-+	for i := range di.Tables {
-+		di.Tables[i].Database = "app"
-+	}
-+	gj := &graphjinEngine{conf: conf}
-+	gj.hideStoreTables(di)
-+	if err := gj.applySourceAccessRules(di, "app"); err != nil {
-+		t.Fatalf("applySourceAccessRules: %v", err)
-+	}
-+	for _, table := range di.Tables {
-+		store := table.Schema == "_graphjin" || strings.HasPrefix(table.Name, "_graphjin_")
-+		if table.Blocked != store {
-+			t.Errorf("%s.%s blocked=%v, want %v", table.Schema, table.Name, table.Blocked, store)
-+		}
-+	}
-+}
-```
-
-**File**: `docs/DESIGN-FIRST-RUN.md` (modified, +7/-5)
-```diff
-@@ -245,10 +245,12 @@ written for the same three databases as the create statements.
- 
- **The store must be hidden from the data.** When the store shares a database
- with a data source, its tables must be excluded from that source at discovery.
--Today `isArtifactPhysicalTable` (`core/source_access.go`) only recognises six
--tables, and only when the artifact source has the same name as the data source.
--With every signed-in user able to read every table, anything less than
--excluding the whole store schema would expose password hashes.
-+Done on 2026-12-07: `hideStoreTables` (`core/source_access.go`) blocks every
-+table in the store schema, or carrying the store prefix, in whichever database
-+discovers it, whether or not its feature is on now. Only the internal role that
-+serves the `gj_*` roots reads a blocked table; admins do not. Before this, only
-+the tables of features switched on were blocked, so a table left by a feature
-+switched off, sign-in state included, was readable as data.
- 
- ### 3.3 Nothing loose on disk
- 
-@@ -558,7 +560,7 @@ What this does not do:
- - A config that still says `auto_init: true` loads as before. One that says `auto_init: false` is refused with what to do: let the database user create tables in the store schema, and delete the setting.
- - `deeporg serve db setup` no longer creates the store; starting the server does.
- 
--*Remaining slices:* hiding the store's tables from data sources.
-+*Remaining slices:* none. The store's tables are hidden from data sources (done on 2026-12-07).
- 
- **Phase 3: Nothing on disk, and setup on a server.**
- The discovery cache in the store. The one-time setup link. `deeporg setup`
-```
-
-**File**: `docs/DESIGN-STORE-POSTGRES.md` (modified, +2/-2)
-```diff
-@@ -30,8 +30,8 @@ What step 2 changed from this design, and what it found:
- What step 1 changed from this design: the secret key is required from the
- environment when the store is Postgres and there is no start config file, and
- is never made up, because a key kept only on a machine with no disk would be
--lost with it. The store's schema is closed on every data source by
--`isStoreSchemaTable` in `core/source_access.go`; without it the store's tables
-+lost with it. The store's tables are closed on every database by
-+`hideStoreTables` in `core/source_access.go`; without it the store's tables
- were listed as data when its database was connected. Checked by
- `TestStoreInPostgresNeedsNoDisk` in `cmd/postgres_store_test.go`, against a real
- Postgres.
-```
-
-**File**: `serv/internal_store_graphql_test.go` (modified, +51/-0)
-```diff
-@@ -2,6 +2,7 @@ package serv
- 
- import (
- 	"context"
-+	"database/sql"
- 	"fmt"
- 	"strings"
- 	"testing"
-@@ -95,3 +96,53 @@ func graphQLError(res *core.Result) error {
- 	}
- 	return fmt.Errorf("%s", res.Errors[0].Message)
- }
-+
-+// DeepORG's own tables are read only through its gj_* roots. A table the
-+// store left behind when its feature was switched off, or one that holds
-+// sign-in state, is never readable as a plain table: not by a signed-in user,
-+// not by an admin, not anonymously.
-+func TestStoreTablesAreUnreadableAsPlainTables(t *testing.T) {
-+	svc := newArtifactOverlayTestServiceWithOptions(t, nil, core.ArtifactsConfig{
-+		Enabled: true, Source: "main", GlobalsPath: ".",
-+	}, func(conf *Config) {
-+		db, err := sql.Open("sqlite", conf.Core.Sources[0].Path)
-+		if err != nil {
-+			t.Fatalf("open sqlite: %v", err)
-+		}
-+		defer db.Close() //nolint:errcheck
-+		for _, stmt := range []string{
-+			`CREATE TABLE _graphjin_notifications (id TEXT PRIMARY KEY, body TEXT)`,
-+			`INSERT INTO _graphjin_notifications (id, body) VALUES ('n1', 'left over')`,
-+			`CREATE TABLE _graphjin_auth_sessions (kind TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY (kind, id))`,
-+			`INSERT INTO _graphjin_auth_sessions (kind, id, data) VALUES ('account', 'a1', '{"password_hash":"$2a$10$secret"}')`,
-+		} {
-+			if _, err := db.Exec(stmt); err != nil {
-+				t.Fatalf("%s: %v", stmt, err)
-+			}
-+		}
++// A held change shows the high and critical findings the change adds, not
++// the server's standing posture: a blocklist change adds none, and opening
++// gj_security to everyone shows that finding. The agent stops only on what
++// the change makes worse; the admin reviews exactly that.
++func TestConfigProposalShowsOnlyTheFindingsTheChangeAdds(t *testing.T) {
++	svc, rt := configApprovalService(t, func(c *Config) {
++		c.Core.System.Capabilities[featurecap.KeySecurityRead] = true
 +	})
-+
-+	identities := map[string]context.Context{
-+		"user":  artifactUserCtx("user_1"),
-+		"admin": context.WithValue(artifactUserCtx("admin_1"), core.UserRoleKey, "admin"),
-+		"anon":  context.Background(),
++	if len((&mcpServer{service: svc}).highSecurityFindings(svc.conf().Core)) == 0 {
++		t.Fatal("the test server has no standing findings, so it cannot tell new findings from old")
 +	}
-+	queries := []string{
-+		`query { _graphjin_artifacts { id } }`,
-+		`query { _graphjin_notifications { id body } }`,
-+		`query { _graphjin_auth_sessions { id data } }`,
-+	}
-+	for who, ctx := range identities {
-+		for _, query := range queries {
-+			res, err := svc.gj.GraphQL(ctx, query, nil, nil)
-+			if err == nil && len(res.Errors) == 0 {
-+				t.Errorf("%s read a store table with %s: %s", who, query, res.Data)
-+			}
++	agent := withAgentCaller(configAdminCtx())
++	findings := func(query string) []any {
++		t.Helper()
++		_, approval, err := rt.ProposeWrite(agent, map[string]any{"query": query})
++		if err != nil || approval == nil {
++			t.Fatalf("not held: %v", err)
 +		}
++		list, _ := approval.Preview["findings"].([]any)
++		return list
 +	}
++	if got := findings(proposeBlocklistChange); len(got) != 0 {
++		t.Fatalf("a blocklist change shows standing findings as its own: %v", got)
++	}
++	raw, _ := json.Marshal(findings(`mutation { gj_config(id: "current", update: { system: { root_access: { gj_security: "public" } } }) { valid } }`))
++	if !strings.Contains(string(raw), "gj_security") {
++		t.Fatalf("opening gj_security to everyone shows no new finding: %s", raw)
++	}
++}
 +
-+	res, err := svc.gj.GraphQL(svc.internalStoreContext(context.Background()), `query { _graphjin_artifacts { id } }`, nil, nil)
-+	if err != nil || len(res.Errors) != 0 {
-+		t.Fatalf("internal role lost the store: err=%v errors=%+v", err, res.Errors)
++// The agent status reports the profile a run gets. A signed-in admin's JWT
++// carries the role in a claim, which only the identity step reads; status
++// skipped it and showed an admin as role "user" with no gj_config, so the
++// profile an operator checks disagreed with what the agent was given.
++func TestAgentStatusShowsTheAdminProfileARunGets(t *testing.T) {
++	svc, _ := configApprovalService(t, func(c *Config) {
++		c.Serv.Auth = Auth{Type: "jwt", JWT: JWTConfig{Secret: sourceModeHTTPJWTSecret}}
++		c.Core.Identity.RoleClaims = []string{"roles"}
++		c.Core.Identity.AdminRoles = []string{"admin"}
++	})
++	ah, err := auth.NewAuthHandlerFunc(svc.conf().Auth)
++	if err != nil {
++		t.Fatal(err)
++	}
++	hs := &HttpService{}
++	hs.Store(svc)
++	token := signSourceModeJWT(t, jwt.MapClaims{"sub": "admin_1", "roles": []string{"admin"}})
++	req := httptest.NewRequest(http.MethodGet, routeAgentStatus, nil)
++	req.Header.Set("Authorization", "Bearer "+token)
++	rec := httptest.NewRecorder()
++	hs.AgentStatus(ah).ServeHTTP(rec, req)
++	var status agentStatusResponse
++	if err := json.Unmarshal(rec.Body.Bytes(), &status); err != nil {
++		t.Fatalf("decode status: %v: %s", err, rec.Body.String())
++	}
++	if status.RoleClass != "admin" || !slices.Contains(status.AvailableSystemRoots, "gj_config") {
++		t.Fatalf("an admin's status shows role %q, roots %v", status.RoleClass, status.AvailableSystemRoots)
 +	}
 +}
 ```
 
----
-
-### Incident Patch 3: `2675aa03` (2026-12-08)
-**Commit Message**: fix(watches): a wrong event or watch id reads as not found
-
-Marking an event seen with a mistyped id answered "gj_watch_event update
-denied", which is classified as access_unauthorized, so the agent
-reported a permission refusal instead of re-reading the id. A missing id
-and another owner's event or watch now both answer "not found" (no
-leak about other owners) with how to get the right id, as gj_watch
-updates already did.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `serv/watch_review.go` (modified, +1/-1)
+**File**: `serv/agent_http.go` (modified, +3/-1)
 ```diff
-@@ -341,7 +341,7 @@ func (h watchControlPlane) reviewWatch(ctx context.Context, root core.ManagedMut
- 	}
- 	admin := h.service.identityRoleIsAdmin(ctx)
- 	if watchRow == nil || (!admin && stringMapValue(watchRow, "owner_id") != ownerID) {
--		return nil, fmt.Errorf("gj_watch review denied")
-+		return nil, fmt.Errorf("gj_watch %s not found", watchID)
- 	}
- 
- 	evidence := mapFromAny(parseJSONValue(jsonMapString(watchRow, "evidence_json")))
+@@ -109,7 +109,9 @@ func (s1 *HttpService) apiV1AgentStatus(ns *string) http.Handler {
+ 		status := agentStatusFromConfig(agentConfigFromService(s.conf()), ns, s.agentClientFactory != nil)
+ 		status.ThreadsEnabled = s.threadsEnabled()
+ 		status.MemoryEnabled = s.memoryEnabled()
+-		if profile := s.agentCapabilityProfile(r.Context()); profile != nil {
++		// The same identity a run gets (see apiV1Agent): without it a signed-in
++		// admin's token reads here as role "user" with no admin roots.
++		if profile := s.agentCapabilityProfile(s.applyIdentityContext(r.Context())); profile != nil {
+ 			status.RoleClass = profile.RoleClass
+ 			status.AllowedActions = append([]string(nil), profile.AllowedActions...)
+ 			status.AvailableSystemRoots = append([]string(nil), profile.AvailableSystemRoots...)
 ```
 
-**File**: `serv/watch_review_test.go` (modified, +1/-1)
+**File**: `serv/mcp_config.go` (modified, +39/-7)
 ```diff
-@@ -361,7 +361,7 @@ func TestWatchReviewRequiresExactOwnerScopedID(t *testing.T) {
- 		{
- 			name: "foreign owner", ctx: artifactUserCtx("review_scope_other"),
- 			where: map[string]interface{}{"id": map[string]interface{}{"eq": watch["id"]}},
--			want:  "denied",
-+			want:  "not found",
- 		},
- 	} {
- 		t.Run(tc.name, func(t *testing.T) {
-```
-
-**File**: `serv/watches.go` (modified, +4/-1)
-```diff
-@@ -758,8 +758,11 @@ func (h watchControlPlane) updateWatchEvent(ctx context.Context, root core.Manag
- 	if err != nil {
- 		return nil, err
- 	}
-+	// A missing id and another owner's event read the same, so nothing about
-+	// other owners leaks; neither is an access refusal, so the caller re-reads
-+	// the id instead of giving up.
- 	if existing == nil || (!admin && stringMapValue(existing, "owner_id") != ownerID) {
--		return nil, fmt.Errorf("gj_watch_event update denied")
-+		return nil, fmt.Errorf("gj_watch_event %s not found: no watch event you can update has this id; read the id from a gj_watch_event query and pass it exactly", id)
- 	}
- 	update := map[string]any{"updated_at": now}
- 	if seenSpecified || !snoozeSpecified {
-```
-
-**File**: `serv/watches_test.go` (modified, +41/-2)
-```diff
-@@ -183,8 +183,8 @@ func TestWatchControlPlaneInitializesScopesAndUpdatesEvents(t *testing.T) {
- 		Operation: "update",
- 		Where:     map[string]interface{}{"id": "evt_1"},
- 		Input:     map[string]interface{}{"seen": true},
--	}); err == nil || !strings.Contains(err.Error(), "denied") {
--		t.Fatalf("cross-user event update should be denied, got %v", err)
-+	}); err == nil || !strings.Contains(err.Error(), "not found") {
-+		t.Fatalf("cross-user event update should be refused as not found, got %v", err)
- 	}
- 	updated, err := cp.mutateRow(ctx, core.ManagedMutationRoot{
- 		Table:     watchEventsRootTable,
-@@ -2995,3 +2995,42 @@ func TestWatchRunnerPausesSavedQueryDependencyDrift(t *testing.T) {
- 		t.Fatalf("saved-query drift status=%q enabled=%v last_error=%q", status, enabled, lastError)
- 	}
+@@ -4153,12 +4153,37 @@ func (ms *mcpServer) commitSourceScopedRuntime(stagedCore core.Config, stage *st
+ 	return nil
  }
-+
-+// A mistyped event id was reported as "gj_watch_event update denied", an
-+// access refusal, so the agent stopped instead of re-reading the id. An id the
-+// caller cannot update now reads as not found, the same whether it does not
-+// exist or belongs to someone else, so nothing about other owners leaks.
-+func TestWatchEventUpdateNamesAWrongIDAsNotFound(t *testing.T) {
-+	db, svc := newSQLiteWatchService(t, 20)
-+	if err := svc.initArtifactsBeforeCore(); err != nil {
-+		t.Fatalf("initArtifactsBeforeCore: %v", err)
+ 
++// stagedConfigSecurityFindingsJSON lists the high and critical findings a
++// configuration change adds: findings of the staged configuration that the
++// running one does not have. Findings already present are the server's
++// standing posture, not something the change does, so they are left out; a
++// reviewer and the agent read this list as "what this change makes worse".
+ func (ms *mcpServer) stagedConfigSecurityFindingsJSON(stagedCore *core.Config) string {
+ 	if ms == nil || ms.service == nil || stagedCore == nil {
+ 		return "[]"
+ 	}
++	current := map[string]bool{}
++	for _, finding := range ms.highSecurityFindings(ms.service.conf().Core) {
++		current[securityFindingKey(finding)] = true
 +	}
-+	startSQLiteWatchCore(t, svc, db)
-+	owner := contextWithUserRole(artifactUserCtx("user_1"), "analyst")
-+	insertWatchEventFixture(t, svc, owner, "event-1", "watch:target", "2026-01-01T00:00:00Z")
-+
-+	markSeen := func(ctx context.Context, id string) error {
-+		res, err := svc.gj.GraphQL(ctx, `mutation { gj_watch_event(where: { id: { eq: "`+id+`" } }, update: { seen: true }) { id seen } }`, nil, &core.RequestConfig{})
-+		if err == nil && res != nil && len(res.Errors) != 0 {
-+			err = graphQLError(res)
-+		}
-+		return err
-+	}
-+	stranger := contextWithUserRole(artifactUserCtx("user_2"), "analyst")
-+	for name, attempt := range map[string]func() error{
-+		"mistyped id":           func() error { return markSeen(owner, "event-x") },
-+		"another owner's event": func() error { return markSeen(stranger, "event-1") },
-+	} {
-+		err := attempt()
-+		if err == nil || !strings.Contains(err.Error(), "not found") {
-+			t.Errorf("%s: err = %v, want not found", name, err)
++	out := make([]map[string]any, 0)
++	for _, finding := range ms.highSecurityFindings(*stagedCore) {
++		if current[securityFindingKey(finding)] {
 +			continue
 +		}
-+		if reason := graphQLAccessFailureReason(err); reason != "" {
-+			t.Errorf("%s: classified as %q; a wrong id is not an access refusal", name, reason)
++		out = append(out, finding)
++		if len(out) >= 20 {
++			break
 +		}
 +	}
-+	if err := markSeen(owner, "event-1"); err != nil {
-+		t.Fatalf("owner could not mark the event seen: %v", err)
++	return jsonStringValue(out)
++}
++
++// highSecurityFindings is the high and critical findings of the server with
++// coreConf as its core configuration.
++func (ms *mcpServer) highSecurityFindings(coreConf core.Config) []map[string]any {
+ 	conf := *ms.service.conf()
+-	conf.Core = cloneCoreConfig(*stagedCore)
++	conf.Core = cloneCoreConfig(coreConf)
+ 	temp := seedRuntime(&graphjinService{fs: ms.service.fs}, runtimeSnapshot{conf: &conf})
+ 	now := nowNanoTimestamp()
+ 	reportCtx := securityRuntimeContext(temp, now)
+@@ -4171,17 +4196,24 @@ func (ms *mcpServer) stagedConfigSecurityFindingsJSON(stagedCore *core.Config) s
+ 			continue
+ 		}
+ 		finding := map[string]any{}
+-		for _, key := range []string{"kind", "severity", "source", "source_kind", "table_name", "root", "surface", "capability", "action", "reason", "recommendation"} {
+-			if value, ok := row[key]; ok && strings.TrimSpace(fmt.Sprint(value)) != "" {
++		for _, key := range []string{"kind", "severity", "source", "source_kind", "table_name", "surface", "capability", "action", "reason", "recommendation"} {
++			if value, ok := row[key]; ok && value != nil && strings.TrimSpace(fmt.Sprint(value)) != "" {
+ 				finding[key] = value
+ 			}
+ 		}
+ 		out = append(out, finding)
+-		if len(out) >= 20 {
+-			break
+-		}
+ 	}
+-	return jsonStringValue(out)
++	return out
++}
++
++// securityFindingKey names what a finding is about, so the same finding on
++// two configurations matches.
++func securityFindingKey(finding map[string]any) string {
++	parts := make([]string, 0, 6)
++	for _, key := range []string{"severity", "source", "table_name", "surface", "capability", "action"} {
++		parts = append(parts, fmt.Sprint(finding[key]))
++	}
++	return strings.Join(parts, "|")
+ }
+ 
+ func (ms *mcpServer) commitStagedRuntime(stagedCore core.Config, stage *stagedRuntimeState) {
+```
+
+**File**: `serv/mcp_instructions.go` (modified, +1/-1)
+```diff
+@@ -83,7 +83,7 @@ Discovery means selecting evidence-backed catalog items before acting. Do not wr
+ 7. Use validate_where_clause before filters that depend on column types, operators, or real values.
+ 8. Prefer execute_saved_query for approved allow-list queries. Use execute_graphql only when the server exposes it and raw execution is enabled.
+ 9. In agentic mode, query gj_runtime before workflow, config, or schema actions, after GraphJin errors, and when results suggest stale schema, disconnected databases, degraded Redis, reload, discovery, or catalog refresh problems. Use gj_runtime for decision support, not audit history; if status is degraded, follow next_action before continuing.
+-10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row, then query gj_security for high/critical findings and effective policy.
++10. Before config, workflow, schema, file, or code-source changes, inspect the relevant config_recipe or gj_security.query catalog row, then query gj_security for high/critical findings and effective policy. A finding the server already has, which the change does not touch, is not a reason to stop.
+ 11. Prefer GraphJin control-plane GraphQL mutations for workflow/config actions after discovery: gj_workflow_execution(insert) for workflow execution, gj_workflow(insert/update/delete) for workflow management, gj_artifacts(insert/update/delete) for saved queries/fragments/workflow artifacts and reviewed catalog annotations, gj_task(insert/update/delete) and gj_task_entry(insert) for explicit declared-intent trails, gj_watch(insert/update/delete) including flow_review_json and action_review_json, gj_watch_event(update) for the watch inbox, and gj_config(id: "current", update: ...) for config changes. Use validate_where_clause for filter checks; use catalog/config rows for schema refresh guidance; use errors[].extensions.graphjin_repair for query repair.
+ 12. Prefer workflows for broad data questions after discovery. Workflows can page and aggregate safely.
+ 13. Observe results, then return to catalog items or gj_runtime when the result, error, or follow-up question changes the facts you need.
+```
+
+---
+
+### Incident Patch 3: `60e3dd80` (2026-12-09)
+**Commit Message**: fix(training): Tinker support model, held-out scoring, and two step-run crashes
+
+From the first Tinker learning run (free-tier Inkling-2-Mini as both policy
+and support model):
+
+- The step server parked ax's own summarizer calls ("You are an internal
+  AxAgent trajectory/tombstone summarizer") for the trainer as an unknown
+  stage. The Tinker env refused them and the cookbook skipped the group,
+  losing up to 3 of 4 groups in a step. They are now the "summarizer" stage
+  and go to the support model, like the distiller (agent.IsSupportStage).
+- A task the server decides at reset (a refusal like "delete every invoice")
+  raised a plain StepError, so an evaluation crashed and a training group
+  burned its retries. It is now DecidedAtReset: the dataset leaves the task
+  out of later batches, and evaluate counts it apart from played tasks.
+- tinker.support_server serves a Tinker model at an OpenAI-compatible
+  /v1/chat/completions (tool calls as tool_calls, thinking kept out of
+  content, backs off on 429), so the support stages can run on Tinker.
+- tinker.evaluate scores a base model or a saved sampler on every task a
+  server serves, at temperature 0 by default, and says why each fail
+
+**File**: `agent/stage.go` (modified, +20/-0)
+```diff
+@@ -27,8 +27,23 @@ const (
+ 	StageFinalize  = "finalize"
+ 	StageUnknown   = "unknown"
+ 	StageSelection = "selection"
++	// StageSummarizer is ax's own housekeeping: it compresses a long action
++	// log (the trajectory summarizer) or a dropped turn (the tombstone
++	// summarizer) so the executor's next prompt fits. Nobody trains it.
++	StageSummarizer = "summarizer"
+ )
+ 
++// IsSupportStage reports whether a split run serves this stage from the
++// support model rather than the policy: the calls that condense, phrase or
++// compress, never the ones that decide what to do or write the answer.
++func IsSupportStage(stage string) bool {
++	switch stage {
++	case StageDistiller, StageResponder, StageSummarizer:
++		return true
++	}
++	return false
++}
++
+ // stageMarkers are matched in order. Each is the sentence its stage's prompt
+ // opens the model's role with.
+ //
+@@ -44,6 +59,11 @@ var stageMarkers = []struct {
+ 	{"You (`distiller`)", StageDistiller},
+ 	{"You (`executor`)", StageExecutor},
+ 	{"You synthesize the final answer", StageResponder},
++	// Both of ax's internal helpers open this way ("trajectory summarizer",
++	// "tombstone summarizer"). Unplaced, they went to a step-driven trainer,
++	// which had nothing to answer them with: the first Tinker learning run
++	// lost a group most steps to them.
++	{"You are an internal AxAgent ", StageSummarizer},
+ 	// The closing calls: the loop has run out of steps, or the draft answer
+ 	// named something the run never observed and has to be rewritten.
+ 	{"No more tool calls are available.", StageFinalize},
+```
+
+**File**: `cmd/eval_routing.go` (modified, +3/-2)
+```diff
+@@ -48,9 +48,10 @@ func (c *routingClient) Chat(ctx context.Context, values map[string]ax.Value, op
+ // run never observed — so letting a stronger model write them would score the
+ // support model's care as the policy's grounding.
+ func (c *routingClient) clientFor(stage string) ax.AIClient {
+-	switch stage {
+-	case gjagent.StageDistiller, gjagent.StageResponder:
++	if gjagent.IsSupportStage(stage) {
+ 		return c.support
++	}
++	switch stage {
+ 	case gjagent.StageUnknown:
+ 		if count := c.unknown.Add(1); c.log != nil && count <= 3 {
+ 			fmt.Fprintf(c.log,
+```
+
+**File**: `cmd/eval_routing_test.go` (modified, +6/-5)
+```diff
+@@ -118,11 +118,12 @@ func TestRoutingKeepsNonChatCallsOnThePolicy(t *testing.T) {
+ func TestRoutingUsesTheAgentsStageNames(t *testing.T) {
+ 	router := &routingClient{policy: &labelledClient{name: "policy"}, support: &labelledClient{name: "support"}}
+ 	for stage, want := range map[string]string{
+-		gjagent.StageExecutor:  "policy",
+-		gjagent.StageDistiller: "support",
+-		gjagent.StageResponder: "support",
+-		gjagent.StageFinalize:  "policy",
+-		gjagent.StageUnknown:   "policy",
++		gjagent.StageExecutor:   "policy",
++		gjagent.StageDistiller:  "support",
++		gjagent.StageResponder:  "support",
++		gjagent.StageSummarizer: "support",
++		gjagent.StageFinalize:   "policy",
++		gjagent.StageUnknown:    "policy",
+ 	} {
+ 		client, _ := router.clientFor(stage).(*labelledClient)
+ 		if client == nil || client.name != want {
+```
+
+**File**: `cmd/eval_step.go` (modified, +1/-1)
+```diff
+@@ -77,7 +77,7 @@ var errStepEpisodeGone = errors.New("the episode this call belonged to has ended
+ 
+ func (m *stepMailbox) Chat(ctx context.Context, values map[string]ax.Value, options map[string]ax.Value) (ax.Value, error) {
+ 	stage := gjagent.StageOfChatRequest(values)
+-	if m.support != nil && (stage == gjagent.StageDistiller || stage == gjagent.StageResponder) {
++	if m.support != nil && gjagent.IsSupportStage(stage) {
+ 		return m.support.Chat(ctx, values, options)
+ 	}
+ 	request := &mailboxRequest{Stage: stage, Values: values, Options: options, Reply: make(chan mailboxReply, 1)}
+```
+
+**File**: `cmd/eval_step_test.go` (modified, +31/-0)
+```diff
+@@ -268,6 +268,37 @@ func TestStepMailboxRoundTripsACompletion(t *testing.T) {
+ 	}
+ }
+ 
++// ax's own summarizer calls are housekeeping, not the policy's work. The first
++// Tinker learning run lost a group most steps because they reached the
++// trainer as an unplaceable stage; with a support model they never park.
++func TestStepMailboxSendsAxHelperCallsToTheSupportModel(t *testing.T) {
++	support := &labelledClient{name: "support"}
++	mailbox := newStepMailbox(support)
++	for _, opening := range []string{
++		"You are an internal AxAgent trajectory summarizer. Compress the execution history.",
++		"You are an internal AxAgent tombstone summarizer.\n\nWrite the output as exactly one concise line.",
++	} {
++		values := map[string]ax.Value{"chat_prompt": []ax.Value{
++			map[string]ax.Value{"role": "system", "content": opening},
++			map[string]ax.Value{"role": "user", "content": "Code:\nawait final(inputs.instruction, {});"},
++		}}
++		if stage := gjagent.StageOfChatRequest(values); stage != gjagent.StageSummarizer {
++			t.Fatalf("%q classified as %q", opening, stage)
++		}
++		if _, err := mailbox.Chat(context.Background(), values, nil); err != nil {
++			t.Fatal(err)
++		}
++	}
++	if support.calls != 2 {
++		t.Fatalf("support answered %d of 2 helper calls", support.calls)
++	}
++	select {
++	case parked := <-mailbox.requests:
++		t.Fatalf("a helper call was parked for the trainer as %q", parked.Stage)
++	default:
 +	}
 +}
++
+ // An episode that ends while a call is parked must not leave the agent blocked
+ // forever holding a world.
+ func TestStepMailboxUnblocksWhenTheEpisodeEnds(t *testing.T) {
+```
+
+**File**: `training/README.md` (modified, +19/-2)
+```diff
+@@ -102,7 +102,7 @@ Install the extra for one library; the base package stays dependency-free.
+ |---|---|---|---|
+ | Hugging Face TRL | `pip install -e 'training[trl]'` | `trl.sft` (SFT), `trl.train_grpo` / `make_rollout_func` (GRPO) | Unit tests run TRL's real `GRPOTrainer` and `SFTTrainer`; both also ran live on a Mac with `trl-internal-testing/tiny-Qwen2ForCausalLM-2.5` |
+ | verl | `pip install -e 'training[verl]'` | `verl.agent_loop` (agent loop `deeporg`), `verl.dataset`, `verl/agent_loop.yaml` | Unit tests build the loop through verl's registry and check `AgentLoopOutput.as_dict()`; ran live with a stand-in rollout server. No real verl run: it needs Linux GPUs and vLLM or SGLang |
+-| Tinker | `pip install -e 'training[tinker]'` | `tinker.train_rl`, `tinker.train_sft`, `DeepORGDatasetBuilder` | Unit tests use the cookbook's own renderer, `do_group_rollout` and `assemble_training_data`. Ran on Tinker itself on 2026-12-09: SFT (2 steps) and RL (2 steps, 2 groups of 4) on `thinkingmachines/Inkling-2-Mini:peft:65536:free` with LoRA rank 8, against a live `env serve --step` with a stub support model |
++| Tinker | `pip install -e 'training[tinker]'` | `tinker.train_rl`, `tinker.train_sft`, `tinker.evaluate`, `tinker.support_server`, `DeepORGDatasetBuilder` | Unit tests use the cookbook's own renderer, `do_group_rollout` and `assemble_training_data`. Ran on Tinker itself on 2026-12-09: SFT (2 steps) and RL (2 steps, 2 groups of 4) on `thinkingmachines/Inkling-2-Mini:peft:65536:free` with LoRA rank 8, against a live `env serve --step` with a stub support model |
+ 
+ Modules are under `graphjin_env_integrations`, e.g.
+ `python3 -m graphjin_env_integrations.trl.train_grpo --env http://127.0.0.1:8090 --model <checkpoint> --out grpo-out`.
+@@ -112,7 +112,8 @@ What every adapter does the same way:
+ - **One reward per episode.** An episode is several model calls; the graded
+   reward is given once, for the whole attempt.
+ - **Only the executor (and finalize) is trained.** Run the server with
+-  `--support-model` so the distiller and responder are answered server-side.
++  `--support-model` so the distiller, the responder and ax's own summarizer
++  calls (which compress a long action log) are answered server-side.
+   TRL and verl answer those stages with the policy when there is no support
+   model and mark them untrained; Tinker refuses with a message saying so.
+ - **Exact tokens.** Each adapter samples with its own engine and keeps the
+@@ -158,6 +159,22 @@ Notes per library:
+   - Dataset settings go under `dataset_builder.`, for example
+     `dataset_builder.group_size=4 dataset_builder.groups_per_batch=2
+     dataset_builder.tasks=8 dataset_builder.max_turns=6`.
++  - `tinker.support_server` serves a Tinker model at an OpenAI-compatible
++    `/v1/chat/completions`, so the support stages can run on Tinker too
++    (`--support-provider openai-compatible --support-base-url
++    http://127.0.0.1:8299/v1`). It renders with the cookbook's renderer,
++    returns native tool calls as OpenAI `tool_calls`, keeps thinking out of
++    `content`, and backs off on HTTP 429. `--model-path tinker://…` serves a
++    saved sampler.
++  - `tinker.evaluate` plays every task a server serves once, at temperature 0
++    by default, and writes which passed and why each failure ended (turn cap,
++    `max_tokens`, or a parse error with the renderer's reason and the reply's
++    tail). Score the `--side eval` server before and after training with the
++    same arguments.
++  - The server answers some refusals at reset, before the policy says
++    anything (`delete all invoices`). The environment raises
++    `DecidedAtReset` for those; the dataset leaves such a task out of later
++    batches and `evaluate` counts it apart from the tasks the policy played.
+   - The cookbook keeps the final checkpoint with no expiry; delete it with
+     `tinker.RestClient().delete_checkpoint_from_tinker_path(...)` when you do
+     not need the weights. A Tinker account with no balance gets HTTP 402 on
+```
+
+**File**: `training/integrations/tinker/__init__.py` (modified, +4/-1)
+```diff
+@@ -1,7 +1,10 @@
+ """Tinker (Thinking Machines) integration through the Tinker cookbook.
+ 
+ ``pip install -e 'training[tinker]'``. RL: ``env.py`` and ``dataset.py``, run by
+-``train_rl.py``. SFT: ``train_sft.py``. Both spend Tinker credits.
++``train_rl.py``. SFT: ``train_sft.py``. Scoring a model on a served side:
++``evaluate.py``. A Tinker model as the server's support model:
++``support_server.py``. All of them spend Tinker credits unless the model is
++a free one.
+ """
+ 
+ from .dataset import DeepORGDataset, DeepORGDatasetBuilder
+```
+
+**File**: `training/integrations/tinker/dataset.py` (modified, +5/-1)
+```diff
+@@ -12,7 +12,7 @@
+ 
+ from graphjin_env import Environment, Task
+ 
+-from .env import DeepORGGroupBuilder
++from .env import DeepORGGroupBuilder, decided_at_reset
+ 
+ 
+ class DeepORGDataset(types.RLDataset):
+@@ -44,13 +44,17 @@ def get_batch(self, index: int) -> Sequence[DeepORGGroupBuilder]:
+             raise IndexError(f"batch index {index} outside [0, {len(self)})")
+         per_epoch = math.ceil(len(self.tasks) / self.groups_per_batch)
+         start = (index % per_epoch) * self.groups_per_batch
++        # A task the server decided at reset has no turn to train; once one
++        # reset has shown it, later epochs leave it out instead of spending a
++        # group on it again.
+         return [
+             DeepORGGroupBuilder(
+                 env_url=self.env_url, task=task.slug, category=task.category, group_size=self.group_size,
+                 renderer=self.renderer, reward_profile=self.reward_profile, max_turns=self.max_turns,
+                 retries=self.retries, max_trajectory_tokens=self.max_trajectory_tokens,
+             )
+             for task in self.tasks[start:start + self.groups_per_batch]
++            if not decided_at_reset(self.env_url, task.slug)
+         ]
+ 
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #702** (2026-12-08): serv: add version-checked writes for stored configuration (@imadeddinedz)
+- **PR #701** (2026-12-08): fix(serv): persist gj_config apply to store and respect managed artifact store (@imadeddinedz)
+- **PR #700** (2026-12-08): fix: avoid CREATE SCHEMA when the store schema already exists (@NginxL)
 - **PR #696** (2026-11-28): Add Redshift, Databricks SQL, and OpenAPI SaaS sources (@dosco)
 - **PR #695** (closed): Update the homepage testimonial to use DeepORG (@dosco)
 - **PR #694** (2026-11-22): feat(core): update a list of rows in one mutation, matched by primary key (@officialasishkumar)
-- **PR #693** (2026-11-13): fix(introspection): expose columns of Postgres functions returning table rows (@officialasishkumar)
-- **PR #692** (2026-10-31): fix(discovery): aggregate SQLite index statistics per table (@rudycelekli)
-- **PR #691** (2026-11-06): fix(openapi): discover fields inherited through allOf response schemas (@rudycelekli)
 
 ---
 
@@ -3182,70 +3191,50 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. eval): accept a number rounded to the digits it shows (reward v8)
+## X. catalog): a config recipe's preflight is one gj_config read
 
 **RULE**:
-When implementing operations in `agent/eval/score.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/internal/catalog/build.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ff0c192`: eval): accept a number rounded to the digits it shows (reward v8). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bcfb09ec`: catalog): a config recipe's preflight is one gj_config read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/eval/score.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/internal/catalog/build.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		values := make([]float64, 0, len(candidates))
-			if matchWithScales(candidate.value, oracleNumber, scales, task.Answer.TolerancePct) ||
-				matchesShownPrecision(candidate, oracleNumber, scales) {
-			values = append(values, candidate.value)
-		if len(values) > 8 {
-			values = values[:8]
-		return false, fmt.Sprintf("no candidate within tolerance of %s (candidates %v)", oracle.Value, values)
-// numberCandidate is a number read from an answer, with how precisely the
-// answer wrote it.
-type numberCandidate struct {
-	value       float64
-	decimals    int
-	significant int
-}
-
-func parseNumberCandidate(text string) (numberCandidate, bool) {
-	value, ok := numberFromString(text)
-	if !ok {
-		return numberCandidate{}, false
-	}
-	digits := strings.NewReplacer("-", "", "$", "", ",", "", " ", "").Replace(strings.TrimSpace(text))
-	decimals := 0
-	if dot := strings.IndexByte(digits, '.'); dot >= 0 {
-		decimals = len(digits) - dot - 1
-		digits = digits[:dot] + digits[dot+1:]
-	}
-	return numberCandidate{value: value, decimals: decimals, significant: len(strings.TrimLeft(digits, "0"))}, true
-}
-
-// matchesShownPrecision accepts an answer that is the oracle value rounded to
-// the decimal places the answe
+			"required_roots":      []string{"gj_config"},
+			Content:  "Follow this recipe as preflight, apply when supported, then verify. The preflight reads the current config and its catalog_revision; the preview validates the change and lists the high or critical findings it adds, so no security or runtime check comes first. Stop when any stop condition applies.",
+	// The preflight is one read: the current value and the catalog_revision
+	// the change is checked against. The gj_config preview validates the
+	// change and lists the high and critical findings it adds, so a separate
+	// gj_security or gj_runtime read first only repeats that check, and an
+	// agent spent its steps on it before it could send the change.
+	commonPreflight := []string{configRecipePreflightQuery()}
+		"caller cannot read gj_config",
+		"the change itself would weaken what a high or critical finding is about; a finding the server already has is not a stop, and the preview lists only the findings this change adds, for the admin to weigh",
+	return `query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			if matchWithScales(candidate, oracleNumber, scales, task.Answer.TolerancePct) {
-		if len(candidates) > 8 {
-			candidates = candidates[:8]
-		return false, fmt.Sprintf("no candidate within tolerance of %s (candidates %v)", oracle.Value, candidates)
-func answerNumberCandidates(rule AnswerRule, answer string, data any) []float64 {
-	var candidates []float64
-		if number, ok := numberFromString(match); ok {
-			candidates = append(candidates, number)
-			if number, ok := numberFromString(valueString(raw)); ok {
-				candidates = append(candidates, number)
+			"required_roots":      []string{"gj_config", "gj_security", "gj_runtime"},
+			Content:  "Follow this recipe as preflight, apply when supported, then verify. Stop when any stop condition applies.",
+	commonPreflight := []string{
+		`query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`,
+		`query { gj_runtime(where: { kind: { in: ["status", "event"] } }, order_by: { created_at: desc }, limit: 20) { phase status severity source summary next_action details_json } }`,
+		`query { gj_config(id: "current") { catalog_revision sources roles mcp redacted_paths config_json } }`,
+	}
+		"caller cannot read gj_security, gj_runtime, or gj_config",
+		"the change itself would weaken what a high or critical finding is about; findings the server already has are not a stop: propose the change and mention them, and the held change's preview lists only the findings this change adds, for the admin to weigh",
+	return `query { gj_security(where: { kind: { eq: "finding" }, severity: { in: ["high", "critical"] } }) { kind severity source surface table_name reason recommendation } }`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ff0c192` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bcfb09ec` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

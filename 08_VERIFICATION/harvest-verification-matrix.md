@@ -17707,3 +17707,6 @@
 | `CYCLE-20261210-X5W7` | `2026-12-10T02:59:00.247Z` | `Comfy-Org/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md` | Yes (`f503ee3a...`) |
 | `CYCLE-20261210-X7YG` | `2026-12-10T02:59:02.920Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13261` | Yes (`2d3106ae...`) |
 | `CYCLE-20261210-XIH7` | `2026-12-10T02:59:16.555Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13262` | Yes (`13f9c23b...`) |
+| `CYCLE-20261210-B1M2` | `2026-12-10T03:09:47.882Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md` | Yes (`7ff769a6...`) |
+| `CYCLE-20261210-B9JH` | `2026-12-10T03:09:58.157Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13263` | Yes (`4eed6d99...`) |
+| `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T03:10:34.997Z` | `dosco-graphjin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-7F3E7844` [Domain K] | Yes (`89b6137f...`) |

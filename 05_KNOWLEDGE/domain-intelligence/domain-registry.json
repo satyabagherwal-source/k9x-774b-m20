@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T02:59:24.292Z",
-  "total_records": 3750,
+  "last_updated": "2026-12-10T03:10:37.812Z",
+  "total_records": 3751,
   "domains": {
     "A": {
       "total": 38,
@@ -3456,7 +3456,7 @@
       ]
     },
     "K": {
-      "total": 292,
+      "total": 293,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3749,7 +3749,8 @@
         "domain_intelligence-quality-verification-intelligence-neuralnomadsai-codenomad-learnings-core-invari",
         "DOM-K-DE6E132B",
         "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-invari",
-        "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learning"
+        "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learning",
+        "DOM-K-7F3E7844"
       ]
     },
     "L": {
@@ -10405,8 +10406,8 @@
       "title": "Research & Knowledge Intelligence: akhilaaa3/Jev-Omni Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akhilaaa3-jev-omni-research-knowledge-intelligence-akhilaaa3-jev-omni-core-in.md",
       "repository": "akhilaaa3/Jev-Omni",
-      "content_hash": "c7288d632cc8747790b023d3265d1e9e3e9bc6eb5b50e771914f8b8c28fc206c",
-      "created_at": "2026-12-05T11:18:35.903Z"
+      "content_hash": "a2e7c438e73fd692a1fee016f6bc1108440421a649a00a4b1d39fadcec8df471",
+      "created_at": "2026-12-10T03:09:48.201Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-core-invariants",
@@ -10465,8 +10466,8 @@
       "title": "Research & Knowledge Intelligence: hf-akhilaaa3-jev-omni-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akhilaaa3-jev-omni-learnings-research-knowledge-intelligence-hf-akhilaaa3-jev.md",
       "repository": "hf-akhilaaa3-jev-omni-learnings",
-      "content_hash": "64c485d8263ad7e9c7cc265b21064807fd3ecc41ef0e1b4180b67e2f567de5c0",
-      "created_at": "2026-12-05T11:18:56.789Z"
+      "content_hash": "8fa1a0b6606638e478e7de68d0e449d42ded3b731b50b2a9b50e09e352305f34",
+      "created_at": "2026-12-10T03:10:02.338Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in",
@@ -10483,8 +10484,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a0c9a22560d6946082c5ed31680efbaeae244a75b01d5d8a43da05a14df897f7",
-      "created_at": "2026-12-10T01:37:21.348Z"
+      "content_hash": "1e408fe377ef7c901e4cb07130e2a7c0792944b1822d93643c50eabb658bb27c",
+      "created_at": "2026-12-10T03:10:37.812Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -17357,8 +17358,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "5c0316604199a910c2ba7425882b83be8251b0377c09ad04ca7164b34a2ea239",
-      "created_at": "2026-12-08T04:38:42.909Z"
+      "content_hash": "fd10b7271d01dcfab2f84641d21433c78abed01d5cc9a9aa827b86b6d5405a71",
+      "created_at": "2026-12-10T03:10:36.046Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -40452,10 +40453,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "2b16c6f720c6370a0c8c7885d199ca7824125dfd3b3cba3d5d1c47c11f8e1b9c",
-      "created_at": "2026-12-08T19:14:09.249Z"
+      "content_hash": "849cb25a8b3bf4722a1242ab9337cf6403751c6421c49a374a4e8c6dc6193d7f",
+      "created_at": "2026-12-10T03:09:58.760Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -65741,6 +65742,40 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-10T01:24:55.747Z"
+    },
+    "DOM-K-7F3E7844": {
+      "record_id": "DOM-K-7F3E7844",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "`trl.sft` (SFT), `trl.train_grpo` / `make_rollout_func` (GRPO): Unit tests run TRLs real GRPOTrainer and SFTTrainer both also ran live on",
+      "content": "Unit tests run TRL's real `GRPOTrainer` and `SFTTrainer`; both also ran live on a Mac with `trl-internal-testing/tiny-Qwen2ForCausalLM-2.5`",
+      "content_hash": "89b6137f5080c434bcdf67d03fdc52ec9979c8b56166bb2d686d03c118c2fdd7",
+      "summary": "Unit tests run TRL's real `GRPOTrainer` and `SFTTrainer`; both also ran live on a Mac with `trl-internal-testing/tiny-Qwen2ForCausalLM-2.5` -> Unit tests run TRL's real `GRPOTrainer` and `SFTTrainer`; both also ran live on a Mac with `trl-internal-testing/tiny-Qwen2ForCausalLM-2.5`",
+      "provenance": {
+        "source_uri": "project://dosco-graphjin/dosco-graphjin-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "Hugging Face TRL",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dosco-graphjin)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of dosco-graphjin"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-10T03:10:34.940Z"
     }
   }
 }
