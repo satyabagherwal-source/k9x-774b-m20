@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T00:42:33.798Z",
+  "last_updated": "2026-12-10T00:53:10.321Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -425,14 +425,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "5c1723bb4f6598584d47ba672974844debec86827ee3dcab071dee1d7a200d7f",
-      "verified_at": "2026-12-05T08:30:03.718Z",
+      "content_hash": "b8c69d1fee0bbc714b5d5e78acd2aa5358a452d266ac157e719247119fcc0a3d",
+      "verified_at": "2026-12-10T00:52:59.382Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T08:30:03.718Z"
+      "last_updated": "2026-12-10T00:52:59.382Z"
     },
     "Viggle/Qwen-Image-2.1-viggle-turbo": {
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "0353fa70df5ed1cd2d16bd21d21d046ec90da7f1195448e38c9b9fe23e4917bf",
-      "verified_at": "2026-12-09T19:35:21.501Z",
+      "content_hash": "e2d8d700b3b9113f8a0efcf603517bf74d956cd280b15e8d1d3b98b0054fd589",
+      "verified_at": "2026-12-10T00:53:10.320Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T19:35:21.501Z"
+      "last_updated": "2026-12-10T00:53:10.320Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",

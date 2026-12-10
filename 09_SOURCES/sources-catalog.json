@@ -355,8 +355,8 @@
     "sourceUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
     "sourceVersion": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "5c1723bb4f6598584d47ba672974844debec86827ee3dcab071dee1d7a200d7f",
-    "lastHarvestedAt": "2026-12-05T08:30:03.710Z",
+    "contentHash": "b8c69d1fee0bbc714b5d5e78acd2aa5358a452d266ac157e719247119fcc0a3d",
+    "lastHarvestedAt": "2026-12-10T00:52:59.373Z",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf"
   },
   "hf-viggle-qwen-image-2.1-viggle-turbo": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "c8c489fc",
+    "sourceVersion": "3e30a85a",
     "license": "BSD-3-Clause",
-    "contentHash": "0353fa70df5ed1cd2d16bd21d21d046ec90da7f1195448e38c9b9fe23e4917bf",
-    "lastHarvestedAt": "2026-12-09T19:35:21.492Z",
+    "contentHash": "e2d8d700b3b9113f8a0efcf603517bf74d956cd280b15e8d1d3b98b0054fd589",
+    "lastHarvestedAt": "2026-12-10T00:53:10.312Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {

@@ -17710,3 +17710,5 @@ Every entry in this ledger must capture:
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `6369531c` | Multi-dimensional audit evidence | 2026-12-10T00:31:48.669Z |
 | `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-10T00:42:22.589Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `f90c7909` | Multi-dimensional audit evidence | 2026-12-10T00:42:33.721Z |
+| `learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-10T00:52:59.373Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `3e30a85a` | Multi-dimensional audit evidence | 2026-12-10T00:53:10.312Z |

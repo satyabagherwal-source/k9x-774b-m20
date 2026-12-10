@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T00:42:37.328Z",
-    "lastVerified": "2026-12-10T00:42:37.328Z",
+    "lastChecked": "2026-12-10T00:53:13.931Z",
+    "lastVerified": "2026-12-10T00:53:13.931Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-10T00:10:13.771Z",
+    "lastChecked": "2026-12-10T00:53:11.287Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-10T00:10:13.772Z"
+    "lastVerified": "2026-12-10T00:53:11.287Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1590,13 +1590,13 @@
     "officialUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T08:28:02.608Z",
-    "lastVerified": "2026-12-05T08:28:02.608Z",
+    "lastChecked": "2026-12-10T00:52:58.498Z",
+    "lastVerified": "2026-12-10T00:52:58.498Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
-    "contentHash": "5c1723bb4f6598584d47ba672974844debec86827ee3dcab071dee1d7a200d7f",
-    "promotedRulesCount": 3,
+    "contentHash": "b8c69d1fee0bbc714b5d5e78acd2aa5358a452d266ac157e719247119fcc0a3d",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -2240,14 +2240,14 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T19:35:19.952Z",
-    "lastVerified": "2026-12-09T19:35:19.952Z",
+    "lastChecked": "2026-12-10T00:53:08.815Z",
+    "lastVerified": "2026-12-10T00:53:08.815Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "0353fa70df5ed1cd2d16bd21d21d046ec90da7f1195448e38c9b9fe23e4917bf",
+    "contentHash": "e2d8d700b3b9113f8a0efcf603517bf74d956cd280b15e8d1d3b98b0054fd589",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3023,9 +3023,9 @@
   "openkruise-kruise": {
     "name": "kruise",
     "officialUrl": "https://github.com/openkruise/kruise",
-    "lastChecked": "2026-12-09T02:11:56.992Z",
+    "lastChecked": "2026-12-10T00:53:03.463Z",
     "revisionIdentifier": "4a40f56a",
-    "lastVerified": "2026-12-09T02:11:56.992Z"
+    "lastVerified": "2026-12-10T00:53:03.463Z"
   },
   "pingcap-autoflow": {
     "name": "autoflow",
@@ -5353,9 +5353,9 @@
   "skytable-skytable": {
     "name": "skytable",
     "officialUrl": "https://github.com/skytable/skytable",
-    "lastChecked": "2026-12-09T00:15:21.723Z",
+    "lastChecked": "2026-12-10T00:53:08.458Z",
     "revisionIdentifier": "146d8664",
-    "lastVerified": "2026-12-09T00:15:21.723Z"
+    "lastVerified": "2026-12-10T00:53:08.458Z"
   },
   "tokio-rs-console": {
     "name": "console",
@@ -5386,8 +5386,8 @@
     "officialUrl": "https://github.com/lingodotdev/lingo.dev",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-07T01:52:55.817Z",
-    "lastVerified": "2026-12-07T01:52:55.817Z",
+    "lastChecked": "2026-12-10T00:53:01.130Z",
+    "lastVerified": "2026-12-10T00:53:01.130Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lingodotdev-lingo-dev",
@@ -6870,9 +6870,9 @@
   "silasmarvin-lsp-ai": {
     "name": "lsp-ai",
     "officialUrl": "https://github.com/SilasMarvin/lsp-ai",
-    "lastChecked": "2026-12-08T17:41:53.065Z",
+    "lastChecked": "2026-12-10T00:52:55.980Z",
     "revisionIdentifier": "1e910a8c",
-    "lastVerified": "2026-12-08T17:41:53.065Z"
+    "lastVerified": "2026-12-10T00:52:55.980Z"
   },
   "hf-google-gemma-4-31b-it": {
     "name": "google/gemma-4-31B-it",

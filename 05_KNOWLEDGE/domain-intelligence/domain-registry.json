@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T00:42:41.229Z",
+  "last_updated": "2026-12-10T00:53:16.894Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -13138,8 +13138,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "8b4ebd42e269d6e9e681b0427168f732005af264b2123092422933958539c50e",
-      "created_at": "2026-12-09T23:59:24.262Z"
+      "content_hash": "53afc117343465c678f90499764cf95dc1fd0f332eb285fc534cdf1fe0babebf",
+      "created_at": "2026-12-10T00:53:16.894Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -31231,8 +31231,8 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2-27B-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-research-knowledge-intelligence-prism-ml-t.md",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
-      "content_hash": "c2ae994074dc668fa0a2660a420f98925c08c26fae5702c08fa6d8dc60718c46",
-      "created_at": "2026-12-01T13:42:03.630Z"
+      "content_hash": "87758fee7850448c4c8df4dec5815fcfd87ec89a657f5f26364895218206d5a0",
+      "created_at": "2026-12-10T00:52:59.679Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-",
@@ -31240,8 +31240,8 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
-      "content_hash": "96edd761d8c009565fafc7852db4258013a783f89f6779405db425be78326fbf",
-      "created_at": "2026-12-01T13:42:18.051Z"
+      "content_hash": "74be188f109c460b504c32565900f4d9d7e56f8e2de919707cfa2f75d3fae18f",
+      "created_at": "2026-12-10T00:53:14.447Z"
     },
     "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants",
@@ -33389,8 +33389,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "fa2356eec6ed1bbca061fabb32322605f80dd03954fb27c4ece8f6325f3b94bb",
-      "created_at": "2026-12-09T01:08:00.324Z"
+      "content_hash": "51d49a713b9c37eb6d67855f6ffdcf95ee10d4bfe91ef36806f59c26d5975493",
+      "created_at": "2026-12-10T00:53:10.891Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -33440,8 +33440,8 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-learnings-technical-construction-intelligence-tailscale-tail.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "f45cb696d25f237dce3157003f6cea880c9be47729c6f04977be22c767b04772",
-      "created_at": "2026-12-08T05:22:51.320Z"
+      "content_hash": "cead88bf7cf1967f25f580514f619e5c8eb17d1eb0857573bc2fd4db78d996aa",
+      "created_at": "2026-12-10T00:53:15.675Z"
     },
     "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants",

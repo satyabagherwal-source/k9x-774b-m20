@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T00:42:41.715Z",
+  "last_updated": "2026-12-10T00:53:17.159Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33322,
+  "total_items": 33324,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "c8c489fc",
-      "content_hash": "7001e5cc6d5ef0cfb6b588397ec908aeeba8d959c2907d53f919135b72cdfe52",
+      "source_version": "3e30a85a",
+      "content_hash": "49dcd974c10ce8e9a43277c42fa143d8eb60d2a5b975f7e948ba75dfde5e4806",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T19:35:22.328Z"
+      "persisted_at": "2026-12-10T00:53:11.164Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -221453,9 +221453,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b4ebd42e269d6e9e681b0427168f732005af264b2123092422933958539c50e",
+      "content_hash": "53afc117343465c678f90499764cf95dc1fd0f332eb285fc534cdf1fe0babebf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T23:59:24.262Z"
+      "persisted_at": "2026-12-10T00:53:16.894Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221465,9 +221465,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c72e7b8354c1c54f5aa54feb223189ece1175ed501c7cc1b3250a09a0b656da",
+      "content_hash": "ff96f24c94a19ddba231f20b31613828e0844b66dc40b931f790d80de2f507a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T23:59:24.516Z"
+      "persisted_at": "2026-12-10T00:53:17.159Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -227506,8 +227506,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "c8c489fc",
-      "content_hash": "0353fa70df5ed1cd2d16bd21d21d046ec90da7f1195448e38c9b9fe23e4917bf",
+      "source_version": "3e30a85a",
+      "content_hash": "e2d8d700b3b9113f8a0efcf603517bf74d956cd280b15e8d1d3b98b0054fd589",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -227855,6 +227855,11 @@
           "number": 13210,
           "title": "feature/taildrop: allow symlink at the receive root",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13249,
+          "title": "safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227862,7 +227867,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T19:35:21.168Z",
+      "verified_at": "2026-12-10T00:53:09.986Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227965,9 +227970,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a6e8e35abb8fcf38ba6c502d5d08acceb92fe6aa5d0e7c4295a552b2b785d9e",
+      "content_hash": "30082e73a28535226f20a817b671569cd4a2adbe67d3b31a3f9e1bf76f221f75",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T13:34:08.201Z"
+      "persisted_at": "2026-12-10T00:53:15.920Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -297597,7 +297602,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
       "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "5c1723bb4f6598584d47ba672974844debec86827ee3dcab071dee1d7a200d7f",
+      "content_hash": "b8c69d1fee0bbc714b5d5e78acd2aa5358a452d266ac157e719247119fcc0a3d",
       "dossier_path": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
       "promoted_rules": [
@@ -297622,7 +297627,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T08:30:03.410Z",
+      "verified_at": "2026-12-10T00:52:59.061Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297639,9 +297644,9 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2-27B-gguf Core Invariants",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
       "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "c2ae994074dc668fa0a2660a420f98925c08c26fae5702c08fa6d8dc60718c46",
+      "content_hash": "87758fee7850448c4c8df4dec5815fcfd87ec89a657f5f26364895218206d5a0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T13:42:03.630Z"
+      "persisted_at": "2026-12-10T00:52:59.679Z"
     },
     "rule-9104": {
       "learning_id": "rule-9104",
@@ -297689,9 +297694,9 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "96edd761d8c009565fafc7852db4258013a783f89f6779405db425be78326fbf",
+      "content_hash": "74be188f109c460b504c32565900f4d9d7e56f8e2de919707cfa2f75d3fae18f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T13:42:18.051Z"
+      "persisted_at": "2026-12-10T00:53:14.447Z"
     },
     "agent_contract-agent-contract-skyhook-io-radar-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-skyhook-io-radar-learnings-autonomous-specialist-persona",
@@ -306622,10 +306627,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "3f13cf79",
-      "content_hash": "fa2356eec6ed1bbca061fabb32322605f80dd03954fb27c4ece8f6325f3b94bb",
+      "source_version": "3e30a85a",
+      "content_hash": "51d49a713b9c37eb6d67855f6ffdcf95ee10d4bfe91ef36806f59c26d5975493",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T01:08:00.324Z"
+      "persisted_at": "2026-12-10T00:53:10.891Z"
     },
     "rule-9268": {
       "learning_id": "rule-9268",
@@ -306661,9 +306666,9 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "f45cb696d25f237dce3157003f6cea880c9be47729c6f04977be22c767b04772",
+      "content_hash": "cead88bf7cf1967f25f580514f619e5c8eb17d1eb0857573bc2fd4db78d996aa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T05:22:51.320Z"
+      "persisted_at": "2026-12-10T00:53:15.675Z"
     },
     "rule-9269": {
       "learning_id": "rule-9269",
@@ -451572,13 +451577,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-I6VG-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FH75-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "18c6c70cb9f61787469391bd1adfc8d087001d7795a0d531299c2c4153c2f12e",
+      "content_hash": "138364fd464e0eecbc1a318f90907a1bb1d459086ac8eb8a7960c42da89e8f41",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T23:59:23.980Z"
+      "persisted_at": "2026-12-10T00:53:16.626Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -464314,6 +464319,32 @@
       "content_hash": "191d0e0b3f6ee4f0fd912931c06212ce590955fff34eca62bb01a015835dba3c",
       "domain_letter": "G",
       "persisted_at": "2026-12-10T00:42:39.420Z"
+    },
+    "rule-13249": {
+      "learning_id": "rule-13249",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13249,
+      "title": "safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "3e30a85a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T00:53:09.987Z"
+    },
+    "candidate_directive-safesocket-ipn-localapi-cmd-tailscale-fix-macsys-localapi-access-levels": {
+      "item_id": "candidate_directive-safesocket-ipn-localapi-cmd-tailscale-fix-macsys-localapi-access-levels",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FG8Y-safesocket-ipn-localapi-cmd-tailscale-fix-macsys-localapi-access-levels.md",
+      "title": "safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "31b28986ef2f57babbe61877025678a0b40dbd5b0387fea7b7a1e64ab6355604",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T00:53:15.394Z"
     }
   },
   "ai-builder-brain": {

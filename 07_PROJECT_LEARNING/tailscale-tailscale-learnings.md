@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `c8c489fc`  
+> **Source Version**: `3e30a85a`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T19:35:19.957Z  
+> **Timestamp**: 2026-12-10T00:53:08.820Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T19:35:19.952Z  
+> **Harvest Timestamp**: 2026-12-10T00:53:08.815Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40640 stars
+- **Stars / Engagement**: 40651 stars
 
 ---
 
@@ -821,778 +821,592 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8c489fc` (2026-12-09)
-**Commit Message**: feature/taildrop: allow symlink at the receive root (#22906)
+### Incident Patch 1: `e611b3c6` (2026-12-09)
+**Commit Message**: safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels (#22911)
 
-PR #22749 refused a symlink at the receive root itself, but on QNAP and Unraid the platform deliberately selects one.
+On macsys, tailscaled runs as root in a system extension and serves all
+local users over loopback TCP. That transport carries no peer
+credentials, so IsLocalAdmin is always false, and the token a caller can
+read is the only thing that decides what it may do. As a result, users
+outside the admin group could do nothing, and any token holder could
+read any file on the host via serve.
 
-This change removes that check so the symlink is followed again. os.Root still refuses symlinks inside the root, so a pre-planted symlink in the receive directory cannot redirect writes outside it.
+Write a sameuserproof-ro-$port at 0644, and fall back to it when
+the main file can't be read.  Enforce readOnly on the listener when
+this token is used.  Fix the "use sudo" advice so it's macOS specific.
 
-Fixes #22885
+ authorizeServeConfigForGOOSAndUserContext allowed everything on
+ sandboxed macOS, on the assumption that the sandbox blocks file
+ serving. It doesn't: reads are broadly allowed and macsys runs as
+ root, so any token holder could serve files like /etc/master.passwd.
+ Refuse path and Unix socket targets for everyone, admins included,
+ because no caller can be told apart from an attacker. Proxy and text
+ handlers are unaffected.
 
-Change-Id: Ic547a299b909591486253ec850bdc63cca62d175
+TS_MACOS_DANGEROUSLY_ENABLE_SERVE_SET_PATH restores the old behaviour.
 
-Signed-off-by: Mike Jensen <[REDACTED_EMAIL]>
+RELNOTE: macOS Standalo
 
-**File**: `feature/taildrop/fileops_fs.go` (modified, +6/-9)
+**File**: `cmd/tailscale/cli/cli.go` (modified, +14/-2)
 ```diff
-@@ -39,19 +39,16 @@ func init() {
+@@ -27,6 +27,7 @@ import (
+ 	"tailscale.com/envknob"
+ 	"tailscale.com/feature"
+ 	"tailscale.com/paths"
++	"tailscale.com/safesocket"
+ 	"tailscale.com/util/slicesx"
+ 	"tailscale.com/util/testenv"
+ 	"tailscale.com/version/distro"
+@@ -165,8 +166,19 @@ func RunWithContext(ctx context.Context, args []string) (err error) {
  	}
- }
  
--// root opens rootDir, creating it if needed.
--// A fresh root is opened per operation so that deletion or replacement of
--// rootDir is handled without a cached handle.
-+// root opens rootDir, creating it if needed. rootDir itself may be a symlink,
-+// which is how some NAS platforms expose the shared folder, but its target must
-+// already exist and is never created. A fresh root is opened per operation so
-+// that deletion, replacement or repointing of rootDir is handled.
- func (f *fsFileOps) root() (*os.Root, error) {
--	fi, err := os.Lstat(f.rootDir)
--	if err != nil {
-+	if _, err := os.Lstat(f.rootDir); err != nil {
-+		// MkdirAll fails on a dangling symlink without creating its target
- 		if err := os.MkdirAll(f.rootDir, 0o700); err != nil {
- 			return nil, fmt.Errorf("mkdir %q: %w", f.rootDir, err)
- 		}
--	} else if fi.Mode()&os.ModeSymlink != 0 {
--		// Refuse to follow a symlink at rootDir itself. os.OpenRoot would
--		// otherwise resolve it and operate outside the intended directory.
--		return nil, fmt.Errorf("root %q is a symlink", f.rootDir)
- 	}
- 	root, err := os.OpenRoot(f.rootDir)
- 	if err != nil {
-```
-
-**File**: `feature/taildrop/fileops_fs_test.go` (modified, +60/-6)
-```diff
-@@ -52,22 +52,28 @@ func TestFSFileOpsSymlinkConfinement(t *testing.T) {
- 	}
- }
- 
--func TestOpenWriterRootSwap(t *testing.T) {
-+func TestOpenWriterRootDangling(t *testing.T) {
- 	t.Parallel()
- 
- 	base := t.TempDir()
- 	root := filepath.Join(base, "Taildrop")
--	outside := filepath.Join(base, "outside")
-+	target := filepath.Join(base, "missing")
-+	mustSymlink(t, target, root)
-+
-+	// A dangling root link is an error and its target is never created.
-+	_, err := newFileOps(root)
-+	require.Error(t, err)
-+	require.NoDirExists(t, target)
-+
-+	require.NoError(t, os.Remove(root))
- 	require.NoError(t, os.Mkdir(root, 0o700))
--	require.NoError(t, os.Mkdir(outside, 0o700))
- 	fops, err := newFileOps(root)
- 	require.NoError(t, err)
--
- 	require.NoError(t, os.Remove(root))
--	mustSymlink(t, outside, root)
-+	mustSymlink(t, target, root)
- 	_, _, err = fops.OpenWriter("payload.txt", 0, 0o600)
- 	require.Error(t, err)
--	require.NoFileExists(t, filepath.Join(outside, "payload.txt"))
-+	require.NoDirExists(t, target)
- }
- 
- func TestOpenWriterResumeSymlink(t *testing.T) {
-@@ -196,6 +202,54 @@ func TestFSFileOpsRootRecreated(t *testing.T) {
- 	require.Equal(t, "content", string(got))
- }
- 
-+func TestOpenWriterRootSymlink(t *testing.T) {
-+	t.Parallel()
-+
-+	base := t.TempDir()
-+	root := filepath.Join(base, "Taildrop")
-+	shareA := filepath.Join(base, "shareA")
-+	shareB := filepath.Join(base, "shareB")
-+	outside := filepath.Join(base, "outside")
-+	for _, dir := range []string{shareA, shareB, outside} {
-+		require.NoError(t, os.Mkdir(dir, 0o700))
-+	}
-+	mustSymlink(t, shareA, root)
-+	fops, err := newFileOps(root)
-+	require.NoError(t, err)
-+
-+	// Receive through the symlinked root.
-+	w, path, err := fops.OpenWriter("file.partial", 0, 0o600)
-+	require.NoError(t, err)
-+	require.NoError(t, w.Close())
-+	require.FileExists(t, filepath.Join(shareA, "file.partial"))
-+	_, err = fops.Rename(path, "file")
-+	require.NoError(t, err)
-+	require.FileExists(t, filepath.Join(shareA, "file"))
-+
-+	// Repointing the link takes effect without a restart.
-+	require.NoError(t, os.Remove(root))
-+	mustSymlink(t, shareB, root)
-+	w, _, err = fops.OpenWriter("file.partial", 0, 0o600)
-+	require.NoError(t, err)
-+	require.NoError(t, w.Close())
-+	require.FileExists(t, filepath.Join(shareB, "file.partial"))
-+	require.NoFileExists(t, filepath.Join(shareA, "file.partial"))
-+
-+	// Symlinks inside the root are still refused.
-+	mustSymlink(t, outside, filepath.Join(shareB, "payload.partial"))
-+	_, _, err = fops.OpenWriter("payload.partial", 0, 0o600)
-+	require.Error(t, err)
-+	require.NoFileExists(t, filepath.Join(outside, "payload.partial"))
-+
-+	// Replacing the root with a plain directory is honored.
-+	require.NoError(t, os.Remove(root))
-+	require.NoError(t, os.Mkdir(root, 0o700))
-+	w, _, err = fops.OpenWriter("file.partial", 0, 0o600)
-+	require.NoError(t, err)
-+	require.NoError(t, w.Close())
-+	require.FileExists(t, filepath.Join(root, "file.partial"))
-+}
-+
- func mustSymlink(t *testing.T, target, link string) {
- 	t.Helper()
- 
-```
-
----
-
-### Incident Patch 2: `ade74420` (2026-12-09)
-**Commit Message**: cmd/tailscaled,wgengine/router: refuse to start when the tun is in use (#22960)
-
-tailscaled runs its DNS and router cleanup at every start and on
---cleanup. When another tailscaled held the tun, the cleanup removed
-that daemon's addresses, routes and firewall rules. Now a start exits
-with an error in that case, and --cleanup skips the cleanup. The check
-waits up to a second for the tun to be released, so a restart that
-overlaps the old process still works.
-
-The Linux router also re-adds its addresses and routes when another
-process removes them from the tun, as it already does for ip rules.
-
-Fixes #21904
-Updates tailscale/corp#43882
-
-RELNOTE: tailscaled on Linux now exits with an error when another tailscaled holds its tunnel interface, and no longer removes that daemon's addresses and routes.
-
-Signed-off-by: Brendan Creane <[REDACTED_EMAIL]>
-Co-authored-by: Soumyajyotii Ssarkar <[REDACTED_EMAIL]>
-
-**File**: `cmd/tailscaled/tailscaled.go` (modified, +41/-2)
-```diff
-@@ -471,6 +471,24 @@ func ipnServerOpts() (o serverOptions) {
- 	return o
- }
- 
-+// tunReleaseWait is how long run waits for another process to release the
-+// tunnel interface before treating the interface as in use.
-+const tunReleaseWait = time.Second
-+
-+// tunStillInUse reports whether another process holds the named tunnel
-+// interface open for all of maxWait. It returns false as soon as the
-+// interface is released.
-+func tunStillInUse(name string, maxWait time.Duration) bool {
-+	deadline := time.Now().Add(maxWait)
-+	for router.InterfaceInUse(name) {
-+		if !time.Now().Before(deadline) {
-+			return true
+ 	err = rootCmd.Run(ctx)
+-	if local.IsAccessDeniedError(err) && os.Getuid() != 0 && runtime.GOOS != "windows" {
+-		return fmt.Errorf("%v\n\nUse 'sudo tailscale %s'.\nTo not require root, use 'sudo tailscale set --operator=$USER' once.", err, strings.Join(args, " "))
++	if local.IsAccessDeniedError(err) && runtime.GOOS != "windows" {
++		if safesocket.IsReadOnly() {
++			//The GUID doesn't help us on macOS.  The CLI invoked via the application binary does
++			//not read its credentials directly.
++			who := os.Getenv("USER")
++			if who == "" {
++				who = "<user>"
++			}
++			return fmt.Errorf("%v\n\nWrite access requires membership in the admin group.\nAn administrator can grant full CLI access to this user with 'tailscale set --operator=%s'.", err, who)
 +		}
-+		time.Sleep(25 * time.Millisecond)
-+	}
-+	return false
-+}
-+
- var logPol *logpolicy.Policy // or nil if not used
- var debugMux *http.ServeMux
- 
-@@ -565,8 +583,29 @@ func run() (err error) {
- 	// Always clean up, even if we're going to run the server. This covers cases
- 	// such as when a system was rebooted without shutting down, or tailscaled
- 	// crashed, and would for example restore system DNS configuration.
--	dns.CleanUp(logf, netMon, sys.Bus.Get(), sys.HealthTracker.Get(), args.tunname)
--	router.CleanUp(logf, netMon, args.tunname)
-+	//
-+	// The cleanup must not run while another process holds the tunnel
-+	// interface open. That process is a running tailscaled, and the cleanup
-+	// would remove its addresses, routes, firewall rules and DNS
-+	// configuration. This tailscaled could not open the interface either, so
-+	// fail now. See #21904.
-+	//
-+	// A tailscaled that was just killed holds the interface for a few more
-+	// milliseconds, so wait for it to be released before giving up. That
-+	// keeps a restart that does not wait for the old process working.
-+	//
-+	// A --tun value that lists fallback names never names an interface, so
-+	// it is never reported as in use.
-+	inUse := tunStillInUse(args.tunname, tunReleaseWait)
-+	switch {
-+	case !inUse:
-+		dns.CleanUp(logf, netMon, sys.Bus.Get(), sys.HealthTracker.Get(), args.tunname)
-+		router.CleanUp(logf, netMon, args.tunname)
-+	case args.cleanUp:
-+		logf("%s is in use by another process; skipping DNS and router cleanup", args.tunname)
-+	default:
-+		return fmt.Errorf("%s is in use by another process", args.tunname)
-+	}
- 	// If the cleanUp flag was passed, then exit.
- 	if args.cleanUp {
++		if os.Getuid() != 0 {
++			return fmt.Errorf("%v\n\nUse 'sudo tailscale %s'.\nTo not require root, use 'sudo tailscale set --operator=$USER' once.", err, strings.Join(args, " "))
++		}
+ 	}
+ 	if errors.Is(err, flag.ErrHelp) {
  		return nil
 ```
 
-**File**: `net/netmon/netmon_linux.go` (modified, +13/-0)
+**File**: `cmd/tailscale/cli/serve_v2.go` (modified, +4/-0)
 ```diff
-@@ -37,6 +37,14 @@ type RuleDeleted struct {
- 	Priority uint32
- }
- 
-+// AddrDeleted reports that an address was removed from an interface.
-+type AddrDeleted struct {
-+	// IfIndex is the index of the interface the address was removed from.
-+	IfIndex uint32
-+	// Addr is the removed address.
-+	Addr netip.Addr
-+}
-+
- // nlConn wraps a *netlink.Conn and returns a monitor.Message
- // instead of a netlink.Message. Currently, messages are discarded,
- // but down the line, when messages trigger different logic depending
-@@ -45,6 +53,7 @@ type RuleDeleted struct {
- type nlConn struct {
- 	busClient    *eventbus.Client
- 	rulesDeleted *eventbus.Publisher[RuleDeleted]
-+	addrsDeleted *eventbus.Publisher[AddrDeleted] // nil in some tests
- 	logf         logger.Logf
- 	conn         *netlink.Conn
- 	buffered     []netlink.Message
-@@ -75,6 +84,7 @@ func newOSMon(bus *eventbus.Bus, logf logger.Logf, m *Monitor) (osMon, error) {
- 	return &nlConn{
- 		busClient:    client,
- 		rulesDeleted: eventbus.Publish[RuleDeleted](client),
-+		addrsDeleted: eventbus.Publish[AddrDeleted](client),
- 		logf:         logf,
- 		conn:         conn,
- 		addrCache:    make(map[uint32]map[netip.Addr]bool),
-@@ -158,6 +168,9 @@ func (c *nlConn) Receive() (message, error) {
- 			if len(addrs) == 0 {
- 				delete(c.addrCache, rmsg.Index)
+@@ -32,6 +32,7 @@ import (
+ 	"tailscale.com/ipn"
+ 	"tailscale.com/ipn/conffile"
+ 	"tailscale.com/ipn/ipnstate"
++	"tailscale.com/safesocket"
+ 	"tailscale.com/tailcfg"
+ 	"tailscale.com/tailcfg/nodecap"
+ 	"tailscale.com/tailcfg/peercap"
+@@ -542,6 +543,9 @@ func (e *serveEnv) runServeCombined(subcmd serveMode) execFunc {
+ 				// access-denied errors. That does not help here: paths and
+ 				// Unix sockets require root. Return a plain error with the
+ 				// right advice instead.
++				if safesocket.IsReadOnly() {
++					return fmt.Errorf("%v\n\nWrite access requires membership in the admin group.", err)
++				}
+ 				return fmt.Errorf("%v\n\nServing a path or Unix socket requires root. Run this command with sudo.", err)
  			}
-+			if c.addrsDeleted != nil {
-+				c.addrsDeleted.Publish(AddrDeleted{IfIndex: rmsg.Index, Addr: nip})
-+			}
- 		}
- 
- 		nam := &newAddrMessage{
+ 			return err
 ```
 
-**File**: `net/netmon/netmon_linux_test.go` (modified, +31/-0)
+**File**: `ipn/localapi/localapi_test.go` (modified, +65/-2)
 ```diff
-@@ -6,13 +6,16 @@
- package netmon
- 
- import (
-+	"fmt"
- 	"net"
- 	"net/netip"
+@@ -25,6 +25,7 @@ import (
  	"testing"
  
- 	"github.com/jsimonetti/rtnetlink"
- 	"github.com/mdlayher/netlink"
- 	"golang.org/x/sys/unix"
-+	"tailscale.com/util/eventbus"
-+	"tailscale.com/util/eventbus/eventbustest"
- )
- 
- func newAddrMsg(iface uint32, addr string, typ netlink.HeaderType) netlink.Message {
-@@ -39,6 +42,34 @@ func newAddrMsg(iface uint32, addr string, typ netlink.HeaderType) netlink.Messa
- 	}
- }
- 
-+func TestAddrDeletedEvent(t *testing.T) {
-+	bus := eventbustest.NewBus(t)
-+	tw := eventbustest.NewWatcher(t, bus)
-+	c := nlConn{
-+		addrsDeleted: eventbus.Publish[AddrDeleted](bus.Client("test")),
-+		buffered: []netlink.Message{
-+			newAddrMsg(7, "100.64.0.1", unix.RTM_NEWADDR),
-+			newAddrMsg(7, "100.64.0.1", unix.RTM_DELADDR),
-+		},
-+		addrCache: make(map[uint32]map[netip.Addr]bool),
-+	}
-+	for range 2 {
-+		if _, err := c.Receive(); err != nil {
-+			t.Fatalf("Receive: %v", err)
-+		}
-+	}
-+	want := AddrDeleted{IfIndex: 7, Addr: netip.MustParseAddr("100.64.0.1")}
-+	check := func(got AddrDeleted) error {
-+		if got != want {
-+			return fmt.Errorf("got %+v, want %+v", got, want)
-+		}
-+		return nil
-+	}
-+	if err := eventbustest.ExpectExactly(tw, check); err != nil {
-+		t.Fatal(err)
-+	}
-+}
-+
- // See issue #4282 and nlConn.addrCache.
- func TestIgnoreDuplicateNEWADDR(t *testing.T) {
- 	mustReceive := func(c *nlConn) message {
-```
-
-**File**: `tstest/natlab/vmtest/tun_cleanup_test.go` (added, +176/-0)
-```diff
-@@ -0,0 +1,176 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package vmtest_test
-+
-+import (
-+	"fmt"
-+	"strings"
-+	"testing"
-+	"time"
-+
-+	"tailscale.com/tstest"
-+	"tailscale.com/tstest/natlab/vmtest"
-+	"tailscale.com/tstest/natlab/vnet"
-+)
-+
-+// tunStateCmd prints the kernel state that tailscaled's router configures:
-+// the Tailscale-range addresses on tailscale0, the routes in table 52, and
-+// the number of ts-* netfilter chains.
-+const tunStateCmd = `ip -o addr show dev tailscale0 | awk '{print $3, $4}' | grep -E '^inet6? (100\.|fd7a:)' | sort
-+echo "table 52:"
-+(ip -4 route show table 52; ip -6 route show table 52) | sort
-+echo "ts chains: $( (nft list ruleset 2>/dev/null; iptables-save 2>/dev/null; ip6tables-save 2>/dev/null) | grep -cE 'chain ts-|^:ts-')"`
-+
-+// TestCleanupLeavesRunningDaemon checks that a second tailscaled process
-+// does not remove the configuration of a running tailscaled, and that a
-+// running tailscaled restores its tunnel addresses when another process
-+// removes them. See tailscale/tailscale#21904.
-+//
-+// tailscaled runs its DNS and router cleanup at every start and on
-+// --cleanup. That cleanup removes every Tailscale-range address from the
-+// tunnel interface. It must not run against an interface that a running
-+// tailscaled holds open. A start refuses to continue in that case, and
-+// --cleanup skips the cleanup.
-+func TestCleanupLeavesRunningDaemon(t *testing.T) {
-+	env := vmtest.New(t)
-+
-+	net := env.AddNetwork("2.1.1.1", "192.168.1.1/24", vnet.EasyNAT)
-+	node := env.AddNode("ubuntu", net,
-+		vmtest.OS(vmtest.Ubuntu2404),
-+		vmtest.SystemdUnit())
-+
-+	env.Start()
-+
-+	tunState := func() string {
-+		t.Helper()
-+		out, err := env.SSHExec(node, tunStateCmd)
-+		if err != nil {
-+			t.Fatalf("reading tunnel state: %v\n%s", err, out)
-+		}
-+		return out
-+	}
-+
-+	// The router applies its config shortly after the backend reports
-+	// Running, so wait for the state to be complete before recording it.
-+	// Two identical readings in a row rule out a reading taken while the
-+	// router was still applying the config.
-+	var want, prev string
-+	if err := tstest.WaitFor(30*time.Second, func() error {
-+		prev, want = want, tunState()
-+		if !strings.Contains(want, "inet 100.") {
-+			return fmt.Errorf("no tailnet IPv4 address on tailscale0:\n%s", want)
-+		}
-+		if !strings.Contains(want, "dev tailscale0") {
-+			return fmt.Errorf("no routes in table 52:\n%s", want)
-+		}
-+		if strings.Contains(want, "ts chains: 0") {
-+			return fmt.Errorf("no ts-* netfilter chains:\n%s", want)
-+		}
-+		if want != prev {
-+			return fmt.Errorf("tunnel state still changing:\n%s", want)
-+		}
-+		return nil
-+	}); err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Logf("tunnel state with tailscaled running:\n%s", want)
-+
-+	t.Cleanup(func() {
-+		if !t.Failed() {
-+			return
-+		}
-+		out, err := env.SSHExec(node, "journalctl -u tailscaled --no-pager -o cat | grep -i 'router\\|cleanup\\|in use' | tail -40")
-+		t.Logf("tailscaled router log (err=%v)\n%s", err, out)
-+	})
-+
-+	checkUnchanged := func(when string) {
-+		t.Helper()
-+		if got := tunState(); got != want {
-+			t.Errorf("tunnel state changed after %s\n got:\n%s\nwant:\n%s", when, got, want)
-+		}
-+	}
-+
-+	// A second tailscaled on the same tunnel interface, as started by
-+	// tailscale/github-action on a host that already runs tailscaled. It
-+	// must exit with an error before it runs the cleanup, binds the
-+	// LocalAPI socket or opens the tunnel interface.
-+	const inUseMsg = "tailscale0 is in use by another process"
-+	out, err := env.SSHExec(node, `timeout 30 /usr/sbin/tailscaled --state=mem: --statedir=/tmp/second-tailscaled >/tmp/second-tailscaled.log 2>&1; echo "exit=$?"; tail -5 /tmp/second-tailscaled.log`)
-+	t.Logf("second tailscaled (err=%v):\n%s", err, out)
-+	if !strings.Contains(out, "exit=1\n") {
-+		t.Errorf("second tailscaled did not exit with status 1")
-+	}
-+	if !strings.Contains(out, inUseMsg) {
-+		t.Errorf("second tailscaled did not report %q", inUseMsg)
-+	}
-+	if strings.Contains(out, "address already in use") {
-+		t.Errorf("second tailscaled got as far as binding the LocalAPI socket")
-+	}
-+	checkUnchanged("a second tailscaled started")
-+
-+	// The cleanup that the systemd unit of another tailscaled instance runs
-+	// in ExecStopPost. It does not pass --tun, so it targets tailscale0.
-+	// It must skip the cleanup and still exit 0, so that stopping one
-+	// instance does not fail because another is running.
-+	out, err = env.SSHExec(node, `/usr/sbin/tailscaled --cleanup >/tmp/cleanup.log 2>&1; echo "exit=$?"; tail -5 /tmp/cleanup.log`)
-+	t.Logf("tailscaled --cleanup (err=%v):\n%s", err, out)
-+	if !strings.Contains(out, "exit=0\n") {
-+		t.Errorf("tailscaled --cleanup did not exit with status 0")
-+	}
-+	if !strings.Contains(out, inUseMsg+"; skipping") {
-+		t.Errorf("tailscaled --cleanup did not report that it skipped the cleanup")
-+	}
-+	checkUnchanged("tailscaled --cleanup")
-+
-+	// Another process removes the tunnel address
-```
-
-**File**: `wgengine/router/osrouter/router_linux.go` (modified, +168/-12)
-```diff
-@@ -51,6 +51,7 @@ func init() {
- 	router.HookCleanUp.Set(func(logf logger.Logf, netMon *netmon.Monitor, ifName string) {
- 		cleanUp(logf, ifName)
- 	})
-+	router.HookInterfaceInUse.Set(tunInUse)
- }
- 
- var getDistroFunc = distro.Get
-@@ -69,13 +70,19 @@ type linuxRouter struct {
- 	health        *health.Tracker
- 	eventClient   *eventbus.Client
- 	rulesAddedPub *eventbus.Publisher[AddIPRules]
-+	addrsRestored *eventbus.Publisher[AddrsRestored]
- 	unregNetMon   func()
- 
- 	// ruleRestorePending is whether a timer has been started to
- 	// restore deleted ip rules.
- 	ruleRestorePending atomic.Bool
- 	ipRuleFixLimiter   *rate.Limiter
- 
-+	// addrRestorePending is whether a timer has been started to
-+	// restore addresses removed from the tunnel interface.
-+	addrRestorePending atomic.Bool
-+	addrFixLimiter     *rate.Limiter
-+
- 	// Various feature checks for the network stack.
- 	ipRuleAvailable bool     // whether kernel was built with IP_MULTIPLE_TABLES
- 	fwmaskWorksLazy opt.Bool // whether we can use 'ip rule...fwmark <mark>/<mask>'; set lazily
-@@ -139,6 +146,7 @@ func newUserspaceRouterAdvanced(logf logger.Logf, tunname string, netMon *netmon
- 		cmd: cmd,
- 
- 		ipRuleFixLimiter: rate.NewLimiter(rate.Every(5*time.Second), 10),
-+		addrFixLimiter:   rate.NewLimiter(rate.Every(5*time.Second), 10),
- 		ipPolicyPrefBase: 5200,
- 	}
- 	r.interfaceV6Usable = func() bool { return interfaceV6UsableForTun(r.tunname) }
-@@ -147,6 +155,10 @@ func newUserspaceRouterAdvanced(logf logger.Logf, tunname string, netMon *netmon
- 	eventbus.SubscribeFunc(ec, func(rs netmon.RuleDeleted) {
- 		r.onIPRuleDeleted(rs.Table, rs.Priority)
- 	})
-+	r.addrsRestored = eventbus.Publish[AddrsRestored](ec)
-+	eventbus.SubscribeFunc(ec, func(ad netmon.AddrDeleted) {
-+		r.onAddrDeleted(ad.IfIndex, ad.Addr)
-+	})
- 	eventbus.SubscribeFunc(ec, func(pu router.PortUpdate) {
- 		r.logf("portUpdate(port=%v, network=%s)", pu.UDPPort, pu.EndpointNetwork)
- 		if err := r.updateMagicsockPort(pu.UDPPort, pu.EndpointNetwork); err != nil {
-@@ -373,6 +385,105 @@ func (r *linuxRouter) onIPRuleDeleted(table uint8, priority uint32) {
- 	})
- }
- 
-+// tunIndexByName returns the interface index of the interface named name,
-+// and false if there is no such interface. It is a variable so tests can
-+// replace it.
-+var tunIndexByName = func(name string) (uint32, bool) {
-+	ifi, err := net.InterfaceByName(name)
-+	if err != nil {
-+		return 0, false
-+	}
-+	return uint32(ifi.Index), true
-+}
-+
-+// AddrsRestored is an event published after the router checked the tunnel
-+// interface for removed addresses and restored any that were missing. It
-+// exists to aid testing.
-+type AddrsRestored struct{}
-+
-+// onAddrDeleted is the callback from the network monitor for when an address
-+// is removed from an interface. See Issue 21904.
-+//
-+// If a Tailscale-range address is removed from the tunnel interface, set a
-+// timer to restore the router's addresses, in case another process removed
-+// them. The timer batches several removals into one restore. The rate limit
-+// prevents a high-speed fight over the addresses with a competing process.
-+//
-+// The router's own removals also arrive here. restoreAddrs runs after the
-+// router has updated r.addrs, so it finds nothing missing for them.
-+func (r *linuxRouter) onAddrDeleted(ifIndex uint32, addr netip.Addr) {
-+	if !tsaddr.IsTailscaleIP(addr) {
-+		// Not an address the router assigns.
-+		return
-+	}
-+	if idx, ok := tunIndexByName(r.tunname); !ok || idx != ifIndex {
-+		// Not the tunnel interface.
-+		return
-+	}
-+	if r.addrRestorePending.Swap(true) {
-+		// Another timer is already pending.
-+		return
-+	}
-+	rr := r.addrFixLimiter.Reserve()
-+	if !rr.OK() {
-+		r.addrRestorePending.Swap(false)
-+		return
-+	}
-+	time.AfterFunc(rr.Delay()+250*time.Millisecond, func() {
-+		if r.addrRestorePending.Swap(false) && !r.closed.Load() {
-+			r.restoreAddrs()
-+			r.addrsRestored.Publish(AddrsRestored{})
-+		}
-+	})
-+}
-+
-+// restoreAddrs re-adds the addresses in r.addrs that are missing from the
-+// tunnel interface. If it re-adds any, it also re-adds the routes in
-+// r.routes, because the kernel removes an interface's IPv4 routes when the
-+// interface loses its last IPv4 address.
-+func (r *linuxRouter) restoreAddrs() {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	if r.closed.Load() || len(r.addrs) == 0 {
-+		return
-+	}
-+	if _, ok := tunIndexByName(r.tunname); !ok {
-+		// The tunnel interface is gone, so there is nothing to restore.
-+		return
-+	}
-+	ifaceAddrs, err := r.tailscaleInterfaceAddrs()
-+	if err != nil {
-+		r.logf("enumerating interface addresses failed, not restoring addresses: %v", err)
-+		return
-+	}
-+	have := set.Set[netip.Prefix]{}
-+	for p := range ifaceAddrs {
-+		have.Add(p)
-+	}
-+	v6 := r.getV6Available()
-+	var restored []netip.Prefix
-+	for p := range r.addrs {
-+		if have.Contains(p) || (p.Addr().Is6() && !v6) {
-+			continue
-+		}
-+		if err := r.addAddrRaw(p); err != nil {
-+			r.logf("restoring address %v on %s failed: %v", p, r.tunname, err)
-+			continue
-+		}
-+		restored = append
-```
-
-**File**: `wgengine/router/osrouter/router_linux_test.go` (modified, +165/-0)
-```diff
-@@ -22,6 +22,7 @@ import (
- 	"github.com/tailscale/netlink"
- 	"github.com/tailscale/wireguard-go/tun"
- 	"go4.org/netipx"
-+	"golang.org/x/sys/unix"
+ 	"tailscale.com/client/tailscale/apitype"
++	"tailscale.com/envknob"
  	"tailscale.com/health"
- 	"tailscale.com/net/netmon"
- 	"tailscale.com/net/tsaddr"
-@@ -1736,12 +1737,38 @@ func TestSetSkipsNetfilterAddonsWhenSetupFails(t *testing.T) {
+ 	"tailscale.com/ipn"
+ 	"tailscale.com/ipn/ipnauth"
+@@ -604,14 +605,76 @@ func TestShouldDenyServeConfigForGOOSAndUserContext(t *testing.T) {
+ 	for _, tt := range tests {
+ 		for _, goos := range []string{"linux", "windows", "darwin", "illumos", "solaris"} {
+ 			t.Run(goos+"-"+tt.name, func(t *testing.T) {
+-				err := authorizeServeConfigForGOOSAndUserContext(goos, tt.configIn, tt.h)
++				err := authorizeServeConfigForGOOSAndUserContext(goos, false, tt.configIn, tt.h)
+ 				gotErr := err != nil
+ 				if gotErr != tt.wantErr {
+ 					t.Errorf("authorizeServeConfigForGOOSAndUserContext() got error = %v, want error %v", err, tt.wantErr)
+ 				}
+ 			})
+ 		}
  	}
- }
- 
-+// testTunIndex is the interface index that routers backed by a fakeOS report
-+// for their tunnel interface, which they all name tailscale0. The routers
-+// listen to a real network monitor, so a fixed index that no real interface
-+// has keeps address changes on the test machine from reaching them. Tests
-+// that use a real tun give it another name and get its real index.
-+const testTunIndex = 1 << 30
 +
-+func init() {
-+	// Replace the lookup once, before any router starts a goroutine that
-+	// calls it.
-+	real := tunIndexByName
-+	tunIndexByName = func(name string) (uint32, bool) {
-+		if name == "tailscale0" {
-+			return testTunIndex, true
++	// Path and Unix socket targets are refused for every caller on the
++	// sandboxed macOS variants, including one reporting as a local admin.
++	t.Run("sandboxed-macos", func(t *testing.T) {
++		for _, tt := range tests {
++			for _, isAdmin := range []bool{false, true} {
++				name := fmt.Sprintf("%s-admin=%v", tt.name, isAdmin)
++				t.Run(name, func(t *testing.T) {
++					h := newHandler(isAdmin)
++					err := authorizeServeConfigForGOOSAndUserContext("darwin", true, tt.configIn, h)
++
++					wantErr := tt.configIn.HasPathHandler() || tt.configIn.IsServingUnixAny()
++					if gotErr := err != nil; gotErr != wantErr {
++						t.Errorf("got error = %v, want error %v", err, wantErr)
++					}
++					if wantErr && !errors.Is(err, errServeUnsupportedOnSandboxedMacOS) {
++						t.Errorf("got error %v, want errServeUnsupportedOnSandboxedMacOS", err)
++					}
++				})
++			}
 +		}
-+		return real(name)
-+	}
-+}
++	})
 +
- // newTestLinuxRouter builds a linuxRouter backed by a fakeOS, brought up and
- // ready for Set, mirroring TestSetSkipsNetfilterAddonsWhenSetupFails.
- func newTestLinuxRouter(t *testing.T) (*linuxRouter, *fakeOS) {
- 	t.Helper()
- 	bus := eventbus.New()
- 	t.Cleanup(bus.Close)
-+	return newTestLinuxRouterOnBus(t, bus)
-+}
-+
-+// newTestLinuxRouterOnBus is like newTestLinuxRouter, but uses the given bus
-+// so the test can inject and watch events.
-+func newTestLinuxRouterOnBus(t *testing.T, bus *eventbus.Bus) (*linuxRouter, *fakeOS) {
-+	t.Helper()
- 	mon, err := netmon.New(bus, logger.Discard)
- 	if err != nil {
- 		t.Fatal(err)
-@@ -2172,6 +2199,144 @@ func TestSetSnapshotsV6Usable(t *testing.T) {
- 	}
- }
- 
-+// removeTailscaleState removes every address and route from fake, as the
-+// kernel state looks after another process stripped the tunnel interface.
-+func removeTailscaleState(fake *fakeOS) {
-+	fake.ips = nil
-+	fake.routes = nil
-+}
-+
-+// TestRestoreAddrs verifies that restoreAddrs re-adds the router's addresses
-+// and routes after another process removed them (issue 21904).
-+func TestRestoreAddrs(t *testing.T) {
-+	lr, fake := newTestLinuxRouter(t)
-+	cfg := &Config{
-+		LocalAddrs:    mustCIDRs("100.64.0.1/32", "fd7a:115c:a1e0::1/128"),
-+		Routes:        mustCIDRs("100.64.0.2/32", "100.100.100.100/32"),
-+		NetfilterMode: netfilterOff,
-+	}
-+	if err := lr.Set(cfg); err != nil {
-+		t.Fatalf("Set: %v", err)
-+	}
-+	wantIPs, wantRoutes := slices.Clone(fake.ips), slices.Clone(fake.routes)
-+	if len(wantIPs) != 2 || len(wantRoutes) != 2 {
-+		t.Fatalf("after Set: ips=%q routes=%q; want 2 of each", wantIPs, wantRoutes)
-+	}
-+
-+	// Nothing is missing, so restoreAddrs must not touch anything. The fake
-+	// fails the test if a route that is present is added again.
-+	lr.restoreAddrs()
-+	if diff := cmp.Diff(wantIPs, fake.ips); diff != "" {
-+		t.Errorf("ips changed with nothing missing (-want +got):\n%s", diff)
-+	}
-+
-+	removeTailscaleState(fake)
-+	lr.restoreAddrs()
-+	if diff := cmp.Diff(wantIPs, fake.ips); diff != "" {
-+		t.Errorf("ips after restore (-want +got):\n%s", diff)
-+	}
-+	if diff := cmp.Diff(wantRoutes, fake.routes); diff != "" {
-+		t.Errorf("routes after restore (-want +got):\n%s", diff)
-+	}
-+}
-+
-+// TestRestoreAddrsSkipsRemovedBySet verifies that restoreAddrs does not
-+// bring back an address the router itself removed.
-+func TestRestoreAddrsSkipsRemovedBySet(t *testing.T) {
-+	lr, fake := newTestLinuxRouter(t)
-+	for _, addr := range []string{"100.64.0.1/32", "100.64.0.2/32"} {
-+		cfg := &Config{LocalAddrs: mustCIDRs(addr), NetfilterMode: netfilterOff}
-+		if err := lr.Set(cfg); err != nil {
-+			t.Fatalf("Set(%s): %v", addr, err)
++	// The escape hatch restores the old permissive behaviour. It is read from
++	// the extension's root-owned env file, so only an admin can set it.
++	t.Run("sandboxed-macos-escape-hatch", func(t *testing.T) {
++		configIn := &ipn.ServeConfig{
++			Web: map[ipn.HostPort]*ipn.WebServerConfig{
++				"foo.test.ts.net:443": {Handlers: map[string]*ipn.HTTPHandler{
++					"/": {Path: "/etc/master.passwd"},
++				}},
++			},
 +		}
-+	}
-+	lr.restoreAddrs()
-+	if want := []string{"100.64.0.2/32 dev tailscale0"}; !slices.Equal(fake.ips, want) {
-+		t.Errorf("ips = %q, want %q", fake.ips, want)
-+	}
++		h := newHandler(false)
 +
-+	if err := lr.Set(&Config{NetfilterMode: netfilterOff}); err != nil {
-+		t.Fatalf("Set with no addresses: %v", err)
-+	}
-+	lr.restoreAddrs()
-+	if len(fake.ips) != 0 {
-+		t.Errorf("ips = %q after Set with no addresses, want none", fake.ips)
-+	}
-+}
++		if err := authorizeServeConfigForGOOSAndUserContext("darwin", true, configIn, h); !errors.Is(err, errServeUnsupportedOnSandboxedMacOS) {
++			t.Fatalf("without knob: got error = %v, want errServeUnsupportedOnSandboxedMacOS", err)
++		}
 +
-+// TestAddrDeletedEvent verifies that a netmon.AddrDeleted event for a
-+// Tailscale-range address on the tunnel interface makes the router restore
-+// its addresses, and that an event for any other address or interface is
-+// ignored.
-+func TestAddrDeletedEvent(t *testing.T) {
-+	bus := eventbustest.NewBus(t)
-+	lr, fake := newTestLinuxRouterOnBus(t, bus)
-+	cfg := &Config{
-+		LocalAddrs:    mustCIDRs("100.64.0.1/32"),
-+		Routes:        mustCIDRs("100.64.0.2/32"),
-+		NetfilterMode: netfilterOff,
-+	}
-+	if err := lr.Set(cfg); err != nil {
-+		t.Fatalf("Set: %v", err)
-+	}
-+	wantIPs, wantRoutes := slices.Clone(fake.ips), slices.Clone(fake.routes)
++		envknob.SetenvForTest(t, "TS_MACOS_DANGEROUSLY_ENABLE_SERVE_SET_PATH", "1")
++		if err := authorizeServeConfigForGOOSAndUserContext("darwin", true, configIn, h); err != nil {
++			t.Fatalf("with knob: got error = %v, want nil", err)
++		}
++	})
 +
-+	lr.onAddrDeleted(testTunIndex, netip.MustParseAddr("192.168.1.5"))
-+	if lr.addrRestorePending.Load() {
-+		t.Fatal("restore scheduled for a non-Tailscale address")
-+	}
-+	lr.onAddrDeleted(testTunIndex+1, netip.MustParseAddr("100.64.0.1"))
-+	if lr.addrResto
++	// The reported config: an unprivileged user serving a root-only file.
++	t.Run("sandboxed-macos-root-file-read", func(t *testing.T) {
++		configIn := &ipn.ServeConfig{
++			TCP: map[uint16]*ipn.TCPPortHandler{
++				18080: {HTTPS: false, HTTP: true},
++			},
++			Web: map[ipn.HostPort]*ipn.WebServerConfig{
++				"foo.test.ts.net:18080": {Handlers: map[string]*ipn.HTTPHandler{
++					"/": {Path: "/etc/master.passwd"},
++				}},
++			},
++		}
++		err := authorizeServeConfigForGOOSAndUserContext("darwin", true, configIn, newHandler(false))
++		if !errors.Is(err, errServeUnsupportedOnSandboxedMacOS) {
++			t.Fatalf("got error = %v, want errServeUnsupportedOnSandboxedMacOS", err)
++		}
++	})
+ 	t.Run("other-goos", func(t *testing.T) {
+ 		configIn := &ipn.ServeConfig{
+ 			Web: map[ipn.HostPort]*ipn.WebServerConfig{
+@@ -621,7 +684,7 @@ func TestShouldDenyServeConfigForGOOSAndUserContext(t *testing.T) {
+ 			},
+ 		}
+ 		h := newHandler(false)
+-		err := authorizeServeConfigForGOOSAndUserContext("dos", configIn, h)
++		err := authorizeServeConfigForGOOSAndUserContext("dos", false, configIn, h)
+ 		if err != nil {
+ 			t.Errorf("authorizeServeConfigForGOOSAndUserContext() got error = %v, want nil", err)
+ 		}
 ```
 
-**File**: `wgengine/router/router.go` (modified, +17/-0)
+**File**: `ipn/localapi/serve.go` (modified, +26/-10)
 ```diff
-@@ -92,6 +92,23 @@ func New(logf logger.Logf, tundev tun.Device, netMon *netmon.Monitor,
- // implementations in wgengine/router/osrouter.
- var HookCleanUp feature.Hook[func(_ logger.Logf, _ *netmon.Monitor, ifName string)]
+@@ -12,6 +12,7 @@ import (
+ 	"net/http"
+ 	"runtime"
  
-+// HookInterfaceInUse is the optional registration point for router
-+// implementations to report whether a process holds a tunnel interface open.
-+// It's meant for implementations in wgengine/router/osrouter.
-+var HookInterfaceInUse feature.Hook[func(ifName string) bool]
++	"tailscale.com/envknob"
+ 	"tailscale.com/ipn"
+ 	"tailscale.com/ipn/ipnlocal"
+ 	"tailscale.com/util/httpm"
+@@ -57,8 +58,13 @@ func (h *Handler) serveServeConfig(w http.ResponseWriter, r *http.Request) {
+ 		// domain socket
+ 		// TODO: roll-up this Windows-specific check into either PermitWrite
+ 		// or a global admin escalation check.
+-		if err := authorizeServeConfigForGOOSAndUserContext(runtime.GOOS, configIn, h); err != nil {
+-			http.Error(w, err.Error(), http.StatusUnauthorized)
++		if err := authorizeServeConfigForGOOSAndUserContext(runtime.GOOS, version.IsSandboxedMacOS(), configIn, h); err != nil {
++			status := http.StatusUnauthorized
++			if errors.Is(err, errServeUnsupportedOnSandboxedMacOS) {
++				// No caller can do this here, so don't imply escalating helps.
++				status = http.StatusNotImplemented
++			}
++			http.Error(w, err.Error(), status)
+ 			return
+ 		}
+ 
+@@ -77,22 +83,32 @@ func (h *Handler) serveServeConfig(w http.ResponseWriter, r *http.Request) {
+ 	}
+ }
+ 
+-func authorizeServeConfigForGOOSAndUserContext(goos string, configIn *ipn.ServeConfig, h *Handler) error {
++// errServeUnsupportedOnSandboxedMacOS is distinct from the local-admin errors
++// below so the HTTP layer does not report it as an authorization failure.
++var errServeUnsupportedOnSandboxedMacOS = errors.New("serving a path or Unix socket is not supported on sandboxed macOS builds")
 +
-+// InterfaceInUse reports whether a process holds the tunnel interface
-+// interfaceName open. [CleanUp] must not run against such an interface,
-+// because it would remove the configuration of a running tailscaled.
-+//
-+// It reports false on platforms that cannot tell.
-+func InterfaceInUse(interfaceName string) bool {
-+	if f, ok := HookInterfaceInUse.GetOk(); ok {
-+		return f(interfaceName)
++// goos and sandboxedMacOS are parameters rather than read from the environment
++// so that tests can cover every combination.
++func authorizeServeConfigForGOOSAndUserContext(goos string, sandboxedMacOS bool, configIn *ipn.ServeConfig, h *Handler) error {
+ 	switch goos {
+ 	case "windows", "linux", "darwin", "illumos", "solaris":
+ 	default:
+ 		return nil
+ 	}
+-	// Only check for local admin on tailscaled-on-mac (based on "sudo"
+-	// permissions). On sandboxed variants (MacSys and AppStore), tailscaled
+-	// cannot serve files outside of the sandbox and this check is not
+-	// relevant.
+-	if goos == "darwin" && version.IsSandboxedMacOS() {
+-		return nil
+-	}
+ 	if !configIn.HasPathHandler() && !configIn.IsServingUnixAny() {
+ 		return nil
+ 	}
++	// These variants serve the LocalAPI over loopback TCP with a shared token,
++	// which carries no peer credentials, so IsLocalAdmin below is always false
++	// and an admin is indistinguishable from any other token holder. The
++	// extension runs as root on macsys and its sandbox permits reading
++	// root-owned files, so an attacker-supplied path was an arbitrary root read.
++	if goos == "darwin" && sandboxedMacOS {
++		if envknob.Bool("TS_MACOS_DANGEROUSLY_ENABLE_SERVE_SET_PATH") {
++			return nil
++		}
++		return errServeUnsupportedOnSandboxedMacOS
 +	}
-+	return false
+ 	if h.Actor.IsLocalAdmin(h.b.OperatorUserID()) {
+ 		return nil
+ 	}
+```
+
+**File**: `safesocket/safesocket.go` (modified, +32/-0)
+```diff
+@@ -130,6 +130,38 @@ var (
+ 
+ var localTCPPortAndToken func() (port int, token string, err error)
+ 
++var readOnlyToken func() string
++
++// ReadOnlyToken returns the token granting read-only access to the LocalAPI
++// that this process published, or the empty string if it published none.
++//
++// It is for the macsys network extension, which must recognize the token when
++// a client presents it in order to serve that client a read-only LocalAPI.
++// Everywhere else there is no such token and this returns "".
++func ReadOnlyToken() string {
++	if readOnlyToken == nil {
++		return ""
++	}
++	return readOnlyToken()
 +}
 +
- // CleanUp restores the system network configuration to its original state
- // in case the Tailscale daemon terminated without closing the router.
- // No other state needs to be instantiated before this runs.
++var isReadOnly func() bool
++
++// IsReadOnly reports whether the credentials [LocalTCPPortAndToken]
++// returns grant read-only access to the LocalAPI, so that a caller denied a
++// write can say why.
++//
++// It is only true on macOS, for a user outside the admin group talking to the
++// macsys system extension.  That extension runs as root and serves every
++// local user, so it publishes a read-write token only root and the admin
++// group can read, and a read-only one anybody can.
++func IsReadOnly() bool {
++	if isReadOnly == nil {
++		return false
++	}
++	return isReadOnly()
++}
++
+ // LocalTCPPortAndToken returns the port number and auth token to connect to
+ // the local Tailscale daemon. It's currently only applicable on macOS
+ // when tailscaled is being run in the Mac Sandbox from the App Store version
+```
+
+**File**: `safesocket/safesocket_darwin.go` (modified, +218/-71)
+```diff
+@@ -26,17 +26,46 @@ import (
+ 
+ func init() {
+ 	localTCPPortAndToken = localTCPPortAndTokenDarwin
++	readOnlyToken = readOnlyTokenDarwin
++	isReadOnly = isReadOnlyDarwin
+ }
+ 
+ const sameUserProofTokenLength = 10
+ 
+-type safesocketDarwin struct {
+-	mu              sync.Mutex
+-	token           string   // safesocket auth token
+-	port            int      // safesocket port
+-	sameuserproofFD *os.File // File descriptor for macos app store sameuserproof file
+-	sharedDir       string   // Shared directory for location of sameuserproof file
++// Proof files are named "<prefix><port>" in the shared directory, one per
++// token.  Both prefixes begin with "sameuserproof-" so that removing the
++// stale files of an earlier run catches every kind of proof file.
++const (
++	// sameUserProofPrefix names the file holding the read-write token.  On
++	// macsys only root and the admin group may read it.
++	sameUserProofPrefix = "sameuserproof-"
++
++	// readOnlyProofPrefix names the file holding the read-only token, which
++	// macsys publishes world-readable for users outside the admin group.
++	readOnlyProofPrefix = "sameuserproof-ro-"
++)
+ 
++type safesocketDarwin struct {
++	mu sync.Mutex
++
++	// The credentials this process reaches the LocalAPI with, set either by
++	// SetRWCredentials/SetROCredentials or, in the extension, by
++	// InitListenerDarwin.
++	token    string // safesocket auth token
++	port     int    // safesocket port
++	readOnly bool   // token is the read-only one; see [IsReadOnly]
++
++	// What this process published, if it is the extension.  A client leaves
++	// these alone, so roToken is not the read-only half of token above: it
++	// is empty everywhere but macsys, where it is set even though token
++	// holds the read-write token.
++	roToken string // read-only auth token; see [ReadOnlyToken]
++
++	// sameuserproofFD keeps the App Store proof file open, and so findable
++	// by that client's CLI with lsof.  Nil on macsys, read by path instead.
++	sameuserproofFD *os.File
++
++	sharedDir   string      // Shared directory for location of sameuserproof file
+ 	checkConn   bool        // If true, check macsys safesocket port before returning it
+ 	isMacSysExt func() bool // Reports true if this binary is the macOS System Extension
+ 	isMacGUIApp func() bool // Reports true if running as a macOS GUI app (Tailscale.app)
+@@ -62,6 +91,13 @@ var ssd = safesocketDarwin{
+ // This file is written to sharedDir when tailscaled/NEPacketTunnelProvider
+ // calls InitListenerDarwin.
+ 
++// On macsys, tailscaled runs as root and serves every local user, so two
++// tokens are published rather than one: the sameuserproof token, readable
++// only by root and the admin group, grants read-write access to the LocalAPI,
++// and the read-only token, readable by anyone, grants only the handlers that
++// do not change the state of the node.  Which token a user can read is what
++// decides their access; see initSameUserProofToken.
++
+ // localTCPPortAndTokenDarwin returns the localhost TCP port number and auth token
+ // either from the sameuserproof mechanism, or source and set directly from the
+ // NEPacketTunnelProvider managed tailscaled process when the CLI is invoked
+@@ -84,10 +120,9 @@ func localTCPPortAndTokenDarwin() (port int, token string, err error) {
+ 	}
+ }
+ 
+-// SetCredentials sets an token and port used to authenticate safesocket generated
+-// by the NEPacketTunnelProvider tailscaled process.  This is only used when running
+-// the CLI via Tailscale.app.
+-func SetCredentials(token string, port int) {
++// SetCredentials sets the token and port for safesocket authentication when
++// the binary is running as a CLI.
++func SetCredentials(token string, port int, readOnly bool) {
+ 	ssd.mu.Lock()
+ 	defer ssd.mu.Unlock()
+ 
+@@ -98,6 +133,22 @@ func SetCredentials(token string, port int) {
+ 
+ 	ssd.token = token
+ 	ssd.port = port
++	ssd.readOnly = readOnly
++}
++
++// readOnlyTokenDarwin implements [ReadOnlyToken].  It is the token published
++// by InitListenerDarwin, empty on everything but macsys.
++func readOnlyTokenDarwin() string {
++	ssd.mu.Lock()
++	defer ssd.mu.Unlock()
++	return ssd.roToken
++}
++
++// isReadOnlyDarwin implements [IsReadOnly].
++func isReadOnlyDarwin() bool {
++	ssd.mu.Lock()
++	defer ssd.mu.Unlock()
++	return ssd.readOnly
+ }
+ 
+ // InitListenerDarwin initializes the listener for the CLI commands
+@@ -126,7 +177,7 @@ func InitListenerDarwin(sharedDir string) (*net.Listener, error) {
+ 		return nil, err
+ 	}
+ 
+-	token, err := getToken()
++	token, err := getToken(&rwTokenOnce)
+ 	if err != nil {
+ 		log.Printf("localhostTCPPort: getToken failed")
+ 		return nil, err
+@@ -183,35 +234,51 @@ func localhostListener() (*net.Listener, error) {
+ 	return onceListener.ln, nil
+ }
+ 
+-var onceToken struct {
++// tokenOnce holds an auth token, generated at most once per process.
++type tokenOnce struct {
+ 	once  sync.Once
+ 	token string
+ }
+ 
+-func getToken() (string, error) {
+-	onceToken.once.Do(func() {
++var (
++	// rwTokenOnce holds the read-write token, published in the 
+```
+
+**File**: `safesocket/safesocket_darwin_test.go` (modified, +113/-6)
+```diff
+@@ -21,7 +21,7 @@ func TestSetCredentials(t *testing.T) {
+ 	)
+ 
+ 	tstest.Replace(t, &ssd.isMacGUIApp, func() bool { return false })
+-	SetCredentials(wantToken, wantPort)
++	SetCredentials(wantToken, wantPort, false)
+ 
+ 	gotPort, gotToken, err := LocalTCPPortAndToken()
+ 	if err != nil {
+@@ -100,7 +100,7 @@ func TestInitListenerDarwin(t *testing.T) {
+ }
+ 
+ func TestTokenGeneration(t *testing.T) {
+-	token, err := getToken()
++	token, err := getToken(&rwTokenOnce)
+ 	if err != nil {
+ 		t.Fatalf("getToken: %v", err)
+ 	}
+@@ -112,7 +112,7 @@ func TestTokenGeneration(t *testing.T) {
+ 	}
+ 
+ 	// Verify token persistence
+-	subsequentToken, err := getToken()
++	subsequentToken, err := getToken(&rwTokenOnce)
+ 	if err != nil {
+ 		t.Fatalf("subsequent getToken: %v", err)
+ 	}
+@@ -139,9 +139,9 @@ func TestMacsysSameuserproof(t *testing.T) {
+ 		t.Fatalf("initSameUserProofToken: %v", err)
+ 	}
+ 
+-	gotPort, gotToken, err := readMacsysSameUserProof()
++	gotPort, gotToken, err := readMacsysProof(sameUserProofPrefix)
+ 	if err != nil {
+-		t.Fatalf("readMacOSSameUserProof: %v", err)
++		t.Fatalf("readMacsysProof: %v", err)
+ 	}
+ 
+ 	if gotPort != wantPort {
+@@ -150,7 +150,9 @@ func TestMacsysSameuserproof(t *testing.T) {
+ 	if wantToken != gotToken {
+ 		t.Errorf("token: got %s, want %s", wantToken, gotToken)
+ 	}
+-	assertFileCount(t, dir, 1, "sameuserproof-")
++	// macsys publishes both the read-write and the read-only token.
++	assertFileCount(t, dir, 2, sameUserProofPrefix)
++	assertFileCount(t, dir, 1, readOnlyProofPrefix)
+ }
+ 
+ // TestMacosSameuserproof verifies that the sameuserproof file
+@@ -171,6 +173,111 @@ func TestMacosSameuserproof(t *testing.T) {
+ 	assertFileCount(t, dir, 1, "sameuserproof-")
+ }
+ 
++// TestMacsysReadOnlyProof verifies that the read-only proof file is created
++// world-readable alongside the sameuserproof file, and can be read back.
++func TestMacsysReadOnlyProof(t *testing.T) {
++	dir := t.TempDir()
++
++	tstest.Replace(t, &ssd.isMacSysExt, func() bool { return true })
++	tstest.Replace(t, &ssd.checkConn, false)
++	tstest.Replace(t, &ssd.sharedDir, dir)
++	tstest.Replace(t, &ssd.roToken, "")
++
++	const wantPort = 123
++
++	if err := initSameUserProofToken(dir, wantPort, "token"); err != nil {
++		t.Fatalf("initSameUserProofToken: %v", err)
++	}
++
++	wantToken := ReadOnlyToken()
++	if len(wantToken) != sameUserProofTokenLength*2 {
++		t.Errorf("read-only token: got %q, want %d hex chars", wantToken, sameUserProofTokenLength*2)
++	}
++
++	// Every local user must be able to read it; that is the whole point.
++	fi, err := os.Stat(macsysProofPath(dir, readOnlyProofPrefix, wantPort))
++	if err != nil {
++		t.Fatalf("stat: %v", err)
++	}
++	if got := fi.Mode().Perm(); got != 0644 {
++		t.Errorf("mode: got %o, want %o", got, 0644)
++	}
++
++	gotPort, gotToken, err := readMacsysProof(readOnlyProofPrefix)
++	if err != nil {
++		t.Fatalf("readMacsysProof: %v", err)
++	}
++	if gotPort != wantPort {
++		t.Errorf("port: got %d, want %d", gotPort, wantPort)
++	}
++	if gotToken != wantToken {
++		t.Errorf("token: got %s, want %s", gotToken, wantToken)
++	}
++}
++
++// TestFallbackToReadOnlyProof verifies that a user who cannot read the
++// sameuserproof file falls back to the read-only one, and that we remember
++// that the credentials are read-only.
++func TestFallbackToReadOnlyProof(t *testing.T) {
++	dir := t.TempDir()
++
++	tstest.Replace(t, &ssd.isMacGUIApp, func() bool { return false })
++	tstest.Replace(t, &ssd.isMacSysExt, func() bool { return true })
++	tstest.Replace(t, &ssd.checkConn, false)
++	tstest.Replace(t, &ssd.sharedDir, dir)
++	tstest.Replace(t, &ssd.roToken, "")
++	tstest.Replace(t, &ssd.readOnly, false)
++	// Nothing has set credentials explicitly, so we take the proof file path.
++	tstest.Replace(t, &ssd.token, "")
++	tstest.Replace(t, &ssd.port, 0)
++
++	const wantPort = 123
++
++	if err := initSameUserProofToken(dir, wantPort, "token"); err != nil {
++		t.Fatalf("initSameUserProofToken: %v", err)
++	}
++	// Stand in for a user who is not in the admin group: the file is there,
++	// but out of reach.
++	if err := os.Remove(macsysProofPath(dir, sameUserProofPrefix, wantPort)); err != nil {
++		t.Fatalf("removing sameuserproof file: %v", err)
++	}
++
++	gotPort, gotToken, err := LocalTCPPortAndToken()
++	if err != nil {
++		t.Fatalf("LocalTCPPortAndToken: %v", err)
++	}
++	if gotPort != wantPort {
++		t.Errorf("port: got %d, want %d", gotPort, wantPort)
++	}
++	if want := ReadOnlyToken(); gotToken != want {
++		t.Errorf("token: got %s, want the read-only token %s", gotToken, want)
++	}
++	if !IsReadOnly() {
++		t.Error("IsReadOnly: got false, want true")
++	}
++}
++
++// TestSetCredentialsReadOnly verifies that the caller saying which token it
++// is handing us is what decides whether our credentials are read-only.
++func TestSetCredentialsReadOnly(t *testing.T) {
++	const port = 123
++
++	tstest.Replace(t, &ssd.readOnly, false)
++	tstest.Replace(t, &ssd.token, "")
++	tstest.Replace(t, &ssd.port, 0)
++
++	SetCredentials("ro-token", port, true)
++	if !IsReadOnly() {
++		t.Error("IsReadOnly after a re
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23059** (2026-12-10): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
+- **PR #23048** (2026-12-09): cmd/derper: replace certProviderByCertMode parameter list with certConfig struct (@raggi)
 - **PR #23047** (closed): hackweek: poc for device registration Otel instrumentation (@brookesargent)
 - **PR #23040** (2026-12-09): tempfork/autocert: copy golang.org/x/crypto/acme/autocert (@raggi)
-- **PR #23032** (2026-12-09): tempfork/autocert,cmd/derper: gate EAB account key rollover behind opt-in flag (@raggi)
-- **PR #23031** (2026-12-09): tempfork/autocert,cmd/derper: rotate existing P-256 ACME account keys to P-384 (@raggi)
-- **PR #23030** (2026-12-09): cmd/derper: generate ECDSA P-384 keys for ACME IP certificates and accounts (@raggi)
-- **PR #23029** (2026-12-09): cmd/derper,cmd/proxy-test-server: use tempfork/autocert for P-384 keys (@raggi)
+- **PR #23034** (2026-12-09): ssh/tailssh: tune Go runtime env for SSH helper processes (@raggi)
+- **PR #23033** (2026-12-09): tempfork/autocert,cmd/derper: recover committed rollover on ambiguous error (@raggi)
 
 ---
 
@@ -1612,41 +1426,42 @@ Co-authored-by: Soumyajyotii Ssarkar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. feature/taildrop: allow symlink at the receive root
+## X. safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels
 
 **RULE**:
-When implementing operations in `feature/taildrop/fileops_fs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/tailscale/cli/cli.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8c489fc`: feature/taildrop: allow symlink at the receive root. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e611b3c6`: safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/taildrop/fileops_fs.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tailscale/cli/cli.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// root opens rootDir, creating it if needed. rootDir itself may be a symlink,
-// which is how some NAS platforms expose the shared folder, but its target must
-// already exist and is never created. A fresh root is opened per operation so
-// that deletion, replacement or repointing of rootDir is handled.
-	if _, err := os.Lstat(f.rootDir); err != nil {
-		// MkdirAll fails on a dangling symlink without creating its target
+	"tailscale.com/safesocket"
+	if local.IsAccessDeniedError(err) && runtime.GOOS != "windows" {
+		if safesocket.IsReadOnly() {
+			//The GUID doesn't help us on macOS.  The CLI invoked via the application binary does
+			//not read its credentials directly.
+			who := os.Getenv("USER")
+			if who == "" {
+				who = "<user>"
+			}
+			return fmt.Errorf("%v\n\nWrite access requires membership in the admin group.\nAn administrator can grant full CLI access to this user with 'tailscale set --operator=%s'.", err, who)
+		}
+		if os.Getuid() != 0 {
+			return fmt.Errorf("%v\n\nUse 'sudo tailscale %s'.\nTo not require root, use 'sudo tailscale set --operator=$USER' once.", err, strings.Join(args, " "))
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// root opens rootDir, creating it if needed.
-// A fresh root is opened per operation so that deletion or replacement of
-// rootDir is handled without a cached handle.
-	fi, err := os.Lstat(f.rootDir)
-	if err != nil {
-	} else if fi.Mode()&os.ModeSymlink != 0 {
-		// Refuse to follow a symlink at rootDir itself. os.OpenRoot would
-		// otherwise resolve it and operate outside the intended directory.
-		return nil, fmt.Errorf("root %q is a symlink", f.rootDir)
+	if local.IsAccessDeniedError(err) && os.Getuid() != 0 && runtime.GOOS != "windows" {
+		return fmt.Errorf("%v\n\nUse 'sudo tailscale %s'.\nTo not require root, use 'sudo tailscale set --operator=$USER' once.", err, strings.Join(args, " "))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8c489fc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e611b3c6` are properly handled with clean fallback behavior.

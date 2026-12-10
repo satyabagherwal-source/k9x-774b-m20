@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "3f13cf79",
+  "source_version": "3e30a85a",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-09T01:08:00.033Z",
+  "timestamp": "2026-12-10T00:53:10.621Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `3f13cf79`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-09T01:08:00.033Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `3e30a85a`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-10T00:53:10.621Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:07:58.005Z  
+> **Harvest Timestamp**: 2026-12-10T00:53:08.815Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40592 stars
+- **Stars / Engagement**: 40651 stars
 
 ---
 
@@ -814,11 +814,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #22985** (2026-12-07): **k8s-operator: renaming an egress or Ingress proxy leaves the old name's AAAA record in the DNS records ConfigMap**
-  *Symptoms*: When the MagicDNS name behind a proxy changes (an egress Service's `tailscale.com/tailnet-fqdn` annotation, or an Ingress's name), the DNS records reconciler removes the old name's IPv4 record but not its IPv6 one ([dnsrecords.go#L213-L219](https://github.com/tailscale/tailscale/blob/11787c075514418ec80e9e697328b9af01bc13ee/k8s-operator/reconciler/dnsrecords/dnsrecords.go#L213-L219)). Its cleanup path removes both families ([#L299-L303](https://github.com/tailscale/tailscale/blob/11787c075514418ec80e9e697328b9af01bc13ee/k8s-operator/reconciler/dnsrecords/dnsrecords.go#L299-L303)); the rename branch was left out when IPv6 records were added in #16691.  On a dual-stack cluster, after renaming an egress Service's FQDN from `foo.bar.ts.net` to `baz.bar.ts.net`, the `dnsrecords` ConfigMap holds:  ``` "ip6":{"baz.bar.ts.net":["fd00::7"],"foo.bar.ts.net":["fd00::7"]} ```  The stale entry outlives the proxy. Once the Service is deleted, the ConfigMap is still `{"ip4":{},"ip6":{"foo.bar.ts.net":["fd00::7"]}}`. The in-cluster nameserver serves the records from this ConfigMap, so the old name keeps resolving over IPv6. 
+- **Issue #23045** (2026-12-09): **Terraform error: ACL validation failed: srcPosture cannot be an empty list**
+  *Symptoms*: ### What is the issue?  Can't remove default postures from an ACL. That is a different from what is stated in the docs.  See the highlighted docs part: [link to the docs](https://tailscale.com/docs/features/access-control/grants/grants-explained#device-posture-in-a-union:~:text=An%20empty%20srcPosture%20list%20%28%5B%5D%29%20removes%20the%20default%20posture%20from%20that%20grant) <img width="1003" height="169" alt="image" src="https://github.com/user-attachments/assets/339d9863-4287-40a4-9fc4-c121a6b59aa4" />  The solution for me, would be to drop default postures, and set them explicitly for each ACL.    ### Steps to reproduce  Create a very simple policy file: ```json   {     // Set some default postures     "defaultSrcPosture": ["posture:good-client"],      "postures": {       "posture:good-client": {         "assertions": [ "node:tsReleaseTrack == 'stable'" ],         "onFailure": {           "showAlerts": ["notify-in-client", "badge-in-console"],           "endUserMessage": "Use a stable Tailscale client at version 1.102 or newer.",         }       }     },      "grants": [       {         "src": ["autogroup:member"],         "dst": ["tag:prod", "tag:staging"],         "ip": ["*"],         "srcPosture": ["posture:good-client"]       },       {         "src": ["autogroup:member", "tag:test"],         "dst": ["tag:test"],         "ip": ["*"],         // HERE IS THE ERROR - Should explicitly remove all postures defaultSrcPosture for unrestricted testing.         // The ter
 
-- **Issue #22981** (2026-12-08): **macOS: MagicDNS name changes on the existing device during Tailscale update/restart**
-  *Symptoms*: ### What is the issue?  During a Tailscale client update/restart on macOS, an existing, connected device unexpectedly changed its MagicDNS name from `<hostname>` to `<hostname>-2` (device names redacted). The existing device entry and Tailscale IP were unchanged. I did not manually rename the device or sign in again. SSH clients configured with the previous hostname stopped connecting, while OpenSSH still answered on port 22 when checked locally on the Mac at its Tailscale IP.  **Expected:** Preserve an established MagicDNS name across a routine client update/restart, even when automatic naming is enabled. If a change is necessary, clearly notify the user and consider retaining the old name temporarily when it is safe to do so, so saved SSH configurations and automation do not silently break. I understand that [automatically derived names can follow OS hostname changes](https://tailscale.com/docs/concepts/machine-names). The issue here is that the change surfaced during the update/restart, without any intentional rename and without an advance warning that I saw.  ### Steps to reproduce  Observed once; I have not independently reproduced it.  1. Start with an existing macOS device registered in a tailnet, using its established MagicDNS name for SSH. 2. During a Tailscale update/restart, the app and network extension temporarily report different versions (see timeline below). The local macOS computer name has a `(2)` suffix by the time the extension reads it. 3. The extension r
+- **Issue #23024** (2026-12-09): **Tailscale v1.106 not backwards compatible with previous clients**
+  *Symptoms*: ### What is the issue?  Using Tailscale v1.106 or higher prevents clients on older versions from connecting to this device. Issue reproducible between both linux <--> linux clients and linux <--> mac clients. Within the Tailscale app it shows a successful connection and `tailscale ping` works between the clients. However, a normal ping or a tcp connection to either of the client's IP address does not work. Issue was only resolved by updating all clients to tailscale v1.106 or higher.  ### Steps to reproduce  _No response_  ### Are there any recent changes that introduced the issue?  Updating to v1.106.4  ### OS  Linux  ### OS version  MacOS and Linux  ### Tailscale version  1.106.4 and 1.92.3 or 1.102  ### Other software  _No response_  ### Bug report  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,599 +835,592 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f13cf79` (2026-12-08)
-**Commit Message**: go.toolchain.rev: update to Go 1.27.5
+### Incident Patch 1: `e611b3c6` (2026-12-09)
+**Commit Message**: safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels (#22911)
 
-Updates tailscale/go#197
+On macsys, tailscaled runs as root in a system extension and serves all
+local users over loopback TCP. That transport carries no peer
+credentials, so IsLocalAdmin is always false, and the token a caller can
+read is the only thing that decides what it may do. As a result, users
+outside the admin group could do nothing, and any token holder could
+read any file on the host via serve.
 
-Change-Id: If258c4cc58a9f1572c61469ebacf563135cd4e88
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+Write a sameuserproof-ro-$port at 0644, and fall back to it when
+the main file can't be read.  Enforce readOnly on the listener when
+this token is used.  Fix the "use sudo" advice so it's macOS specific.
 
-**File**: `cmd/derper/depaware.txt` (modified, +1/-0)
+ authorizeServeConfigForGOOSAndUserContext allowed everything on
+ sandboxed macOS, on the assumption that the sandbox blocks file
+ serving. It doesn't: reads are broadly allowed and macsys runs as
+ root, so any token holder could serve files like /etc/master.passwd.
+ Refuse path and Unix socket targets for everyone, admins included,
+ because no caller can be told apart from an attacker. Proxy and text
+ handlers are unaffected.
+
+TS_MACOS_DANGEROUSLY_ENABLE_SERVE_SET_PATH restores the old behaviour.
+
+RELNOTE: macOS Standalo
+
+**File**: `cmd/tailscale/cli/cli.go` (modified, +14/-2)
 ```diff
-@@ -349,6 +349,7 @@ tailscale.com/cmd/derper dependencies: (generated by github.com/tailscale/depawa
-         internal/godebugs                                            from internal/godebug+
-         internal/goexperiment                                        from internal/runtime/maps+
-         internal/goos                                                from crypto/x509+
-+        internal/mediatype                                           from mime+
-         internal/msan                                                from internal/runtime/maps+
-         internal/nettrace                                            from net+
-         internal/oserror                                             from internal/syscall/windows+
-```
-
-**File**: `cmd/k8s-operator/depaware.txt` (modified, +1/-0)
-```diff
-@@ -1156,6 +1156,7 @@ tailscale.com/cmd/k8s-operator dependencies: (generated by github.com/tailscale/
-         internal/goexperiment                                        from internal/runtime/maps+
-         internal/goos                                                from crypto/x509+
-         internal/lazyregexp                                          from go/doc
-+        internal/mediatype                                           from mime+
-         internal/msan                                                from internal/runtime/maps+
-         internal/nettrace                                            from net+
-         internal/oserror                                             from internal/syscall/windows+
-```
-
-**File**: `cmd/stund/depaware.txt` (modified, +1/-0)
-```diff
-@@ -234,6 +234,7 @@ tailscale.com/cmd/stund dependencies: (generated by github.com/tailscale/depawar
-         internal/godebugs                                            from internal/godebug+
-         internal/goexperiment                                        from internal/runtime/maps+
-         internal/goos                                                from crypto/x509+
-+        internal/mediatype                                           from mime+
-         internal/msan                                                from internal/runtime/maps+
-         internal/nettrace                                            from net+
-         internal/oserror                                             from internal/syscall/windows+
-```
-
-**File**: `cmd/tailscale/depaware.txt` (modified, +1/-0)
-```diff
-@@ -548,6 +548,7 @@ tailscale.com/cmd/tailscale dependencies: (generated by github.com/tailscale/dep
-         internal/godebugs                                            from internal/godebug+
-         internal/goexperiment                                        from internal/runtime/maps+
-         internal/goos                                                from crypto/x509+
-+        internal/mediatype                                           from mime+
-         internal/msan                                                from internal/runtime/maps+
-         internal/nettrace                                            from net+
-         internal/oserror                                             from internal/syscall/windows+
-```
-
-**File**: `cmd/tailscaled/depaware-min.txt` (modified, +2/-1)
-```diff
-@@ -367,6 +367,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
-         internal/godebugs                                            from internal/godebug+
-         internal/goexperiment                                        from runtime+
-         internal/goos                                                from crypto/x509+
-+        internal/mediatype                                           from mime+
-         internal/msan                                                from internal/runtime/maps+
-         internal/nettrace                                            from net+
-         internal/oserror                                             from io/fs+
-@@ -406,7 +407,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
-         math/bits                                                    from bytes+
-         math/rand                                                    from github.com/mdlayher/netlink+
-         math/rand/v2                                                 from crypto/ecdsa+
--        mime                                                         from mime/multipart+
-+        mime                                                         from net/http
-         mime/multipart                                               from net/http+
-         mime/quotedprintable                                         from mime/multipart
-         net                                                          from crypto/tls+
-```
-
-**File**: `cmd/tailscaled/depaware-minbox.txt` (modified, +2/-1)
-```diff
-@@ -388,6 +388,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
-         internal/godebugs                                            from internal/godebug+
-         internal/goexperiment                                        from runtime+
-         internal/goos                                                from crypto/x509+
-+        internal/mediatype                                           from mime+
-         internal/msan                                                from internal/runtime/maps+
-         internal/nettrace                                            from net+
-         internal/oserror                                             from io/fs+
-@@ -427,7 +428,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
-         math/bits                                                    from bytes+
-         math/rand                                                    from github.com/mdlayher/netlink+
-         math/rand/v2                                                 from crypto/ecdsa+
--        mime                                                         from mime/multipart+
-+        mime                                                         from net/http
-         mime/multipart                                               from net/http+
-         mime/quotedprintable                                         from mime/multipart
-         net                                                          from crypto/tls+
-```
-
-**File**: `cmd/tailscaled/depaware.txt` (modified, +1/-0)
-```diff
-@@ -736,6 +736,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
-         internal/godebugs                                            from internal/godebug+
-         internal/goexperiment                                        from internal/runtime/maps+
-         internal/goos                                                from crypto/x509+
-+        internal/mediatype                                           from mime+
-         internal/msan                                                from internal/runtime/maps+
-         internal/nettrace                                            from net+
-         internal/oserror                                             from internal/syscall/windows+
-```
-
-**File**: `cmd/tsidp/depaware.txt` (modified, +2/-1)
-```diff
-@@ -525,6 +525,7 @@ tailscale.com/cmd/tsidp dependencies: (generated by github.com/tailscale/depawar
-         internal/godebugs                                            from internal/godebug+
-         internal/goexperiment                                        from internal/runtime/maps+
-         internal/goos                                                from crypto/x509+
-+        internal/mediatype                                           from mime+
-         internal/msan                                                from internal/runtime/maps+
-         internal/nettrace                                            from net+
-         internal/oserror                                             from internal/syscall/windows+
-@@ -571,7 +572,7 @@ tailscale.com/cmd/tsidp dependencies: (generated by github.com/tailscale/depawar
-         math/bits                                                    from bytes+
-         math/rand                                                    from github.com/fxamacker/cbor/v2+
-         math/rand/v2                                                 from crypto/ecdsa+
--        mime                                                         from mime/multipart+
-+        mime                                                         from golang.org/x/oauth2+
-         mime/multipart                                               from net/http+
-         mime/quotedprintable                                         from mime/multipart
-         net                                                          from crypto/tls+
-```
-
----
-
-### Incident Patch 2: `8610e7cc` (2026-12-08)
-**Commit Message**: cmd/tailscale/cli: preserve prefs on bare "tailscale up" in NeedsLogin
-
-Commit a2e9dfacd made checkForAccidentalSettingReverts error on bare
-"tailscale up" (with no flags) whenever the node was in NeedsLogin (such
-as after key expiry) or lacked a Persist LoginName, because runUp would
-otherwise pass default prefsFromUpArgs to Start and overwrite existing
-settings like --accept-routes. Instead, preserve curPrefs with
-WantRunning=true on bare "tailscale up" so it works in NeedsLogin and
-other non-simpleUp states without reverting settings, and pass the
-command's own FlagSet into runUp so "tailscale login" flags are visible.
-
-Fixes #23025
-Updates tailscale/corp#21570
-
-Change-Id: I82a8d315cc37c5fbd9701241b6466b32dddd98cd
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-
-**File**: `cmd/tailscale/cli/cli_test.go` (modified, +154/-8)
-```diff
-@@ -202,7 +202,7 @@ func TestCheckForAccidentalSettingReverts(t *testing.T) {
- 			want:         "",
- 		},
- 		{
--			name:  "bare_up_needs_login_losing_prefs",
-+			name:  "bare_up_needs_login_preserves_prefs",
- 			flags: []string{},
- 			curPrefs: &ipn.Prefs{
- 				// defaults:
-@@ -211,10 +211,11 @@ func TestCheckForAccidentalSettingReverts(t *testing.T) {
- 				NetfilterMode:       preftype.NetfilterOn,
- 				NoStatefulFiltering: opt.NewBool(true),
- 				// non-default:
--				CorpDNS: false,
-+				CorpDNS:  false,
-+				RouteAll: true,
- 			},
- 			backendState: ipn.NeedsLogin.String(),
--			want:         accidentalUpPrefix + " --accept-dns=false",
-+			want:         "",
- 		},
- 		{
- 			name:  "losing_hostname",
-@@ -1119,21 +1120,166 @@ func TestUpdatePrefs(t *testing.T) {
- 			wantSimpleUp: false,
- 		},
- 		{
--			name:  "just_up_needs_login_losing_prefs",
-+			name:  "just_up_needs_login_preserves_prefs",
-+			flags: []string{},
-+			curPrefs: &ipn.Prefs{
-+				ControlURL:      "https://control.example.com",
-+				WantRunning:     false,
-+				LoggedOut:       true,
-+				NetfilterMode:   preftype.NetfilterOn,
-+				CorpDNS:         false,
-+				RouteAll:        true,
-+				RunSSH:          true,
-+				RunWebClient:    true,
-+				PostureChecking: true,
-+				Persist:         &persist.Persist{UserProfile: tailcfg.UserProfile{LoginName: "crawshaw.github"}},
-+			},
-+			env: upCheckEnv{
-+				backendState: "NeedsLogin",
-+			},
-+			wantSimpleUp: false,
-+			checkUpdatePrefsMutations: func(t *testing.T, newPrefs *ipn.Prefs) {
-+				if !newPrefs.WantRunning {
-+					t.Errorf("WantRunning = false; want true")
-+				}
-+				if newPrefs.LoggedOut {
-+					t.Errorf("LoggedOut = true; want false")
-+				}
-+				if newPrefs.Persist != nil {
-+					t.Errorf("Persist = %+v; want nil", newPrefs.Persist)
-+				}
-+				if newPrefs.ControlURL != "https://control.example.com" {
-+					t.Errorf("ControlURL = %q; want https://control.example.com", newPrefs.ControlURL)
-+				}
-+				if newPrefs.CorpDNS {
-+					t.Errorf("CorpDNS = true; want false")
-+				}
-+				if !newPrefs.RouteAll {
-+					t.Errorf("RouteAll = false; want true")
-+				}
-+				if !newPrefs.RunSSH {
-+					t.Errorf("RunSSH = false; want true")
-+				}
-+				if !newPrefs.RunWebClient {
-+					t.Errorf("RunWebClient = false; want true")
-+				}
-+				if !newPrefs.PostureChecking {
-+					t.Errorf("PostureChecking = false; want true")
-+				}
-+			},
-+		},
-+		{
-+			name:  "just_up_needs_login_no_persist_preserves_prefs",
- 			flags: []string{},
- 			curPrefs: &ipn.Prefs{
--				// defaults:
- 				ControlURL:    ipn.DefaultControlURL,
-+				WantRunning:   true,
-+				NetfilterMode: preftype.NetfilterOn,
-+				CorpDNS:       true,
-+				RouteAll:      true,
-+			},
-+			env: upCheckEnv{
-+				backendState: "NeedsLogin",
-+			},
-+			wantSimpleUp: false,
-+			checkUpdatePrefsMutations: func(t *testing.T, newPrefs *ipn.Prefs) {
-+				if !newPrefs.RouteAll {
-+					t.Errorf("RouteAll = false; want true")
-+				}
-+				if !newPrefs.WantRunning {
-+					t.Errorf("WantRunning = false; want true")
-+				}
-+			},
-+		},
-+		{
-+			name:  "just_up_unconfigured_preserves_set_prefs",
-+			flags: []string{},
-+			curPrefs: &ipn.Prefs{
-+				ControlURL:    "",
- 				WantRunning:   false,
-+				LoggedOut:     true,
- 				NetfilterMode: preftype.NetfilterOn,
--				// non-default:
--				CorpDNS: false,
-+				CorpDNS:       true,
-+				RouteAll:      true,
- 			},
- 			env: upCheckEnv{
- 				backendState: "NeedsLogin",
- 			},
- 			wantSimpleUp: false,
--			wantErrSubtr: "tailscale up --accept-dns=false",
-+			checkUpdatePrefsMutations: func(t *testing.T, newPrefs *ipn.Prefs) {
-+				if newPrefs.ControlURL != ipn.DefaultControlURL {
-+					t.Errorf("ControlURL = %q; want %q", newPrefs.ControlURL, ipn.DefaultControlURL)
-+				}
-+				if !newPrefs.RouteAll {
-+					t.Errorf("RouteAll = false; want true")
-+				}
-+				if !newPrefs.WantRunning {
-+					t.Errorf("WantRunning = false; want true")
-+				}
-+				if newPrefs.LoggedOut {
-+					t.Errorf("LoggedOut = true; want false")
-+				}
-+			},
-+		},
-+		{
-+			name:  "just_up_stopped_no_persist_preserves_prefs",
-+			flags: []string{},
-+			curPrefs: &ipn.Prefs{
-+				ControlURL:    ipn.DefaultControlURL,
-+				WantRunning:   false,
-+				NetfilterMode: preftype.NetfilterOn,
-+				CorpDNS:       true,
-+				RouteAll:      true,
-+			},
-+			env: upCheckEnv{
-+				backendState: "Stopped",
-+			},
-+			wantSimpleUp: false,
-+			checkUpdatePrefsMutations: func(t *testing.T, newPrefs *ipn.Prefs) {
-+				if !newPrefs.RouteAll {
-+					t.Errorf("RouteAll = false; want true")
-+				}
-+				if !newPrefs.WantRunning {
-+					t.Errorf("WantRunning = false; want true")
-+				}
-+			},
-+		},
-+		{
-+			name:  "just_up_running_custom_login_server",
-+			flags: []string{},
-+			curPrefs: &ipn.Prefs{
-+				ControlURL: "https://control.example.com",
-+				RouteAll:   true,
-+				Persist:    &persist.Persist{UserProfile: tailcfg.UserProfile{LoginName: "crawshaw.github"}},
-+			},
-+			env:            upCheckEnv{backendState: "Running"},
-+			wantSimpleUp:   true,
-+			wantJustEditMP: &ipn.Mas
-```
-
-**File**: `cmd/tailscale/cli/login.go` (modified, +6/-6)
-```diff
-@@ -5,26 +5,26 @@ package cli
+@@ -27,6 +27,7 @@ import (
+ 	"tailscale.com/envknob"
+ 	"tailscale.com/feature"
+ 	"tailscale.com/paths"
++	"tailscale.com/safesocket"
+ 	"tailscale.com/util/slicesx"
+ 	"tailscale.com/util/testenv"
+ 	"tailscale.com/version/distro"
+@@ -165,8 +166,19 @@ func RunWithContext(ctx context.Context, args []string) (err error) {
+ 	}
  
- import (
- 	"context"
--	"flag"
- 
- 	"github.com/peterbourgon/ff/v3/ffcli"
- )
- 
--var loginArgs upArgsT
-+var (
-+	loginArgs    upArgsT
-+	loginFlagSet = newUpFlagSet(effectiveGOOS(), &loginArgs, "login")
-+)
- 
- var loginCmd = &ffcli.Command{
- 	Name:       "login",
- 	ShortUsage: "tailscale login [flags]",
- 	ShortHelp:  "Log in to a Tailscale account",
- 	LongHelp: `"tailscale login" logs this machine in to your Tailscale network.
- This command is currently in alpha and may change in the future.`,
--	FlagSet: func() *flag.FlagSet {
--		return newUpFlagSet(effectiveGOOS(), &loginArgs, "login")
--	}(),
-+	FlagSet: loginFlagSet,
- 	Exec: func(ctx context.Context, args []string) error {
- 		if err := localClient.SwitchToEmptyProfile(ctx); err != nil {
+ 	err = rootCmd.Run(ctx)
+-	if local.IsAccessDeniedError(err) && os.Getuid() != 0 && runtime.GOOS != "windows" {
+-		return fmt.Errorf("%v\n\nUse 'sudo tailscale %s'.\nTo not require root, use 'sudo tailscale set --operator=$USER' once.", err, strings.Join(args, " "))
++	if local.IsAccessDeniedError(err) && runtime.GOOS != "windows" {
++		if safesocket.IsReadOnly() {
++			//The GUID doesn't help us on macOS.  The CLI invoked via the application binary does
++			//not read its credentials directly.
++			who := os.Getenv("USER")
++			if who == "" {
++				who = "<user>"
++			}
++			return fmt.Errorf("%v\n\nWrite access requires membership in the admin group.\nAn administrator can grant full CLI access to this user with 'tailscale set --operator=%s'.", err, who)
++		}
++		if os.Getuid() != 0 {
++			return fmt.Errorf("%v\n\nUse 'sudo tailscale %s'.\nTo not require root, use 'sudo tailscale set --operator=$USER' once.", err, strings.Join(args, " "))
++		}
+ 	}
+ 	if errors.Is(err, flag.ErrHelp) {
+ 		return nil
+```
+
+**File**: `cmd/tailscale/cli/serve_v2.go` (modified, +4/-0)
+```diff
+@@ -32,6 +32,7 @@ import (
+ 	"tailscale.com/ipn"
+ 	"tailscale.com/ipn/conffile"
+ 	"tailscale.com/ipn/ipnstate"
++	"tailscale.com/safesocket"
+ 	"tailscale.com/tailcfg"
+ 	"tailscale.com/tailcfg/nodecap"
+ 	"tailscale.com/tailcfg/peercap"
+@@ -542,6 +543,9 @@ func (e *serveEnv) runServeCombined(subcmd serveMode) execFunc {
+ 				// access-denied errors. That does not help here: paths and
+ 				// Unix sockets require root. Return a plain error with the
+ 				// right advice instead.
++				if safesocket.IsReadOnly() {
++					return fmt.Errorf("%v\n\nWrite access requires membership in the admin group.", err)
++				}
+ 				return fmt.Errorf("%v\n\nServing a path or Unix socket requires root. Run this command with sudo.", err)
+ 			}
  			return err
- 		}
--		return runUp(ctx, "login", args, loginArgs)
-+		return runUp(ctx, "login", args, loginArgs, loginFlagSet)
- 	},
- }
 ```
 
-**File**: `cmd/tailscale/cli/up.go` (modified, +35/-15)
+**File**: `ipn/localapi/localapi_test.go` (modified, +65/-2)
 ```diff
-@@ -66,7 +66,7 @@ settings.)
- `),
- 	FlagSet: upFlagSet,
- 	Exec: func(ctx context.Context, args []string) error {
--		return runUp(ctx, "up", args, upArgsGlobal)
-+		return runUp(ctx, "up", args, upArgsGlobal, upFlagSet)
- 	},
- }
+@@ -25,6 +25,7 @@ import (
+ 	"testing"
  
-@@ -425,12 +425,30 @@ func netfilterModeFromFlag(v string) (_ preftype.NetfilterMode, warning string,
- // without changing any settings.
- //
- // Note this can also mutate prefs to add implicit preferences for the
--// user operator.
-+// user operator, or to preserve curPrefs for a bare "tailscale up" with
-+// no flags.
- //
- // TODO(alexc): the name of this function is confusing, and perhaps a
- // sign that it's doing too much. Consider refactoring this so it's just
- // telling the caller what to do next, but not changing anything itself.
- func updatePrefs(prefs, curPrefs *ipn.Prefs, env upCheckEnv) (simpleUp bool, justEditMP *ipn.MaskedPrefs, err error) {
-+	bareUp := env.flagSet.NFlag() == 0
-+	if bareUp {
-+		// A bare "tailscale up" with no flags brings the network online
-+		// without changing any existing settings, even when Start is
-+		// needed (for example, after key expiry in [ipn.NeedsLogin] state).
-+		*prefs = *curPrefs.Clone()
-+		prefs.WantRunning = true
-+		prefs.LoggedOut = false
-+		prefs.Persist = nil
-+		if prefs.ControlURL == "" {
-+			prefs.ControlURL = ipn.DefaultControlURL
-+			if env.distro == distro.Synology {
-+				prefs.NetfilterMode = preftype.NetfilterOff
+ 	"tailscale.com/client/tailscale/apitype"
++	"tailscale.com/envknob"
+ 	"tailscale.com/health"
+ 	"tailscale.com/ipn"
+ 	"tailscale.com/ipn/ipnauth"
+@@ -604,14 +605,76 @@ func TestShouldDenyServeConfigForGOOSAndUserContext(t *testing.T) {
+ 	for _, tt := range tests {
+ 		for _, goos := range []string{"linux", "windows", "darwin", "illumos", "solaris"} {
+ 			t.Run(goos+"-"+tt.name, func(t *testing.T) {
+-				err := authorizeServeConfigForGOOSAndUserContext(goos, tt.configIn, tt.h)
++				err := authorizeServeConfigForGOOSAndUserContext(goos, false, tt.configIn, tt.h)
+ 				gotErr := err != nil
+ 				if gotErr != tt.wantErr {
+ 					t.Errorf("authorizeServeConfigForGOOSAndUserContext() got error = %v, want error %v", err, tt.wantErr)
+ 				}
+ 			})
+ 		}
+ 	}
++
++	// Path and Unix socket targets are refused for every caller on the
++	// sandboxed macOS variants, including one reporting as a local admin.
++	t.Run("sandboxed-macos", func(t *testing.T) {
++		for _, tt := range tests {
++			for _, isAdmin := range []bool{false, true} {
++				name := fmt.Sprintf("%s-admin=%v", tt.name, isAdmin)
++				t.Run(name, func(t *testing.T) {
++					h := newHandler(isAdmin)
++					err := authorizeServeConfigForGOOSAndUserContext("darwin", true, tt.configIn, h)
++
++					wantErr := tt.configIn.HasPathHandler() || tt.configIn.IsServingUnixAny()
++					if gotErr := err != nil; gotErr != wantErr {
++						t.Errorf("got error = %v, want error %v", err, wantErr)
++					}
++					if wantErr && !errors.Is(err, errServeUnsupportedOnSandboxedMacOS) {
++						t.Errorf("got error %v, want errServeUnsupportedOnSandboxedMacOS", err)
++					}
++				})
 +			}
 +		}
-+	}
++	})
 +
- 	if !env.upArgs.reset {
- 		applyImplicitPrefs(prefs, curPrefs, env)
- 
-@@ -440,15 +458,16 @@ func updatePrefs(prefs, curPrefs *ipn.Prefs, env upCheckEnv) (simpleUp bool, jus
++	// The escape hatch restores the old permissive behaviour. It is read from
++	// the extension's root-owned env file, so only an admin can set it.
++	t.Run("sandboxed-macos-escape-hatch", func(t *testing.T) {
++		configIn := &ipn.ServeConfig{
++			Web: map[ipn.HostPort]*ipn.WebServerConfig{
++				"foo.test.ts.net:443": {Handlers: map[string]*ipn.HTTPHandler{
++					"/": {Path: "/etc/master.passwd"},
++				}},
++			},
++		}
++		h := newHandler(false)
++
++		if err := authorizeServeConfigForGOOSAndUserContext("darwin", true, configIn, h); !errors.Is(err, errServeUnsupportedOnSandboxedMacOS) {
++			t.Fatalf("without knob: got error = %v, want errServeUnsupportedOnSandboxedMacOS", err)
++		}
++
++		envknob.SetenvForTest(t, "TS_MACOS_DANGEROUSLY_ENABLE_SERVE_SET_PATH", "1")
++		if err := authorizeServeConfigForGOOSAndUserContext("darwin", true, configIn, h); err != nil {
++			t.Fatalf("with knob: got error = %v, want nil", err)
++		}
++	})
++
++	// The reported config: an unprivileged user serving a root-only file.
++	t.Run("sandboxed-macos-root-file-read", func(t *testing.T) {
++		configIn := &ipn.ServeConfig{
++			TCP: map[uint16]*ipn.TCPPortHandler{
++				18080: {HTTPS: false, HTTP: true},
++			},
++			Web: map[ipn.HostPort]*ipn.WebServerConfig{
++				"foo.test.ts.net:18080": {Handlers: map[string]*ipn.HTTPHandler{
++					"/": {Path: "/etc/master.passwd"},
++				}},
++			},
++		}
++		err := authorizeServeConfigForGOOSAndUserContext("darwin", true, configIn, newHandler(false))
++		if !errors.Is(err, errServeUnsupportedOnSandboxedMacOS) {
++			t.Fatalf("got error = %v, want errServeUnsupportedOnSandboxedMacOS", err)
++		}
++	})
+ 	t.Run("other-goos", func(t *testing.T) {
+ 		configIn := &ipn.ServeConfig{
+ 			Web: map[ipn.HostPort]*ipn.WebServerConfig{
+@@ -621,7 +684,7 @@ func TestShouldDenyServeConfigForGOOSAndUserContext(t *testing.T) {
+ 			},
  		}
- 	}
- 
--	controlURLChanged := curPrefs.ControlURL != prefs.ControlURL &&
-+	controlURLChanged := !bareUp &&
-+		curPrefs.ControlURL != prefs.ControlURL &&
- 		!(ipn.IsLoginServerSynonym(curPrefs.ControlURL) && ipn.IsLoginServerSynonym(prefs.ControlURL))
- 	if controlURLChanged && env.backendState == ipn.Running.String() && !env.upArgs.forceReauth {
- 		return false, nil, fmt.Errorf("can't change --login-server without --force-reauth")
- 	}
- 
- 	// Do this after validations to avoid the 5s delay if we're going to error
- 	// out anyway.
--	wantSSH, haveSSH := env.upArgs.runSSH, curPrefs.RunSSH
-+	wantSSH, haveSSH := prefs.RunSSH, curPrefs.RunSSH
- 	if err := presentSSHToggleRisk(wantSSH, haveSSH, env.upArgs.acceptedRisks); err != nil {
- 		return false, nil, err
- 	}
-@@ -465,7 +484,7 @@ func updatePrefs(prefs, curPrefs *ipn.Prefs, env upCheckEnv) (simpleUp bool, jus
+ 		h := newHandler(false)
+-		err := authorizeServeConfigForGOOSAndUserContext("dos", configIn, h)
++		err := authorizeServeConfigForGOOSAndUserContext("dos", false, configIn, h)
+ 		if err != nil {
+ 			t.Errorf("authorizeServeConfigForGOOSAndUserContext() got error = %v, want nil", err)
  		}
- 	}
- 
--	tagsChanged := !simpleUp && !reflect.DeepEqual(curPrefs.AdvertiseTags, prefs.AdvertiseTags)
-+	tagsChanged := !reflect.DeepEqual(curPrefs.AdvertiseTags, prefs.AdvertiseTags)
- 
- 	justEdit := env.backendState == ipn.Running.String() &&
- 		!env.upArgs.forceReauth &&
-@@ -481,7 +500,7 @@ func updatePrefs(prefs, curPrefs *ipn.Prefs, env upCheckEnv) (simpleUp bool, jus
- 		if env.upArgs.reset {
- 			visitFlags = env.flagSet.VisitAll
- 		}
--		if prefs.AutoExitNode.IsSet() {
-+		if !bareUp && prefs.AutoExitNode.IsSet() {
- 			justEditMP.AutoExitNodeSet = true
- 		}
- 		visitFlags(func(f *flag.Flag) {
-@@ -502,7 +521,7 @@ func presentSSHToggleRisk(wantSSH, haveSSH bool, acceptedRisks string) error {
- 	return presentRiskToUser(riskLoseSSH, `You are connected using Tailscale SSH; this action will result in your session disconnecting.`, acceptedRisks)
- }
- 
--func runUp(ctx context.Context, cmd string, args []string, upArgs upArgsT) (retErr error) {
-+func runUp(ctx context.Context, cmd string, args []string, upArgs upArgsT, flagSet *flag.FlagSet) (retErr error) {
- 	var egg bool
- 	if len(args) > 0 {
- 		egg = fmt.Sprint(args) == "[up down down left right left right b a]"
-@@ -575,7 +594,7 @@ func runUp(ctx context.Context, cmd string, args []string, upArgs upArgsT) (retE
- 		goos:          effectiveGOOS(),
- 		distro:        distro.Get(),
- 		user:          os.Getenv("USER"),
--		flagSet:       upFlagSet,
-+		flagSet:       flagSet,
- 		upArgs:        upArgs,
- 		backendState:  st.BackendState,
- 		curExitNodeIP: exitNodeIP(curPrefs, st),
-@@ -1062,13 +1081,14 @@ func checkForAccidentalSettingReverts(newPrefs, curPrefs *ipn.Prefs, env upCheck
- 		flagIsSet[f.Name] = true
- 	})
- 
--	if len(flagIsSet) == 0 &&
--		curPrefs.Persist != nil &&
--		curPrefs.Persist.UserProfile.LoginName != "" &&
--		env.backendState != ipn.NeedsLogin.String() {
--		// A bare "tailscale up" is a special case to just
--		// mean bringing the network up without any changes.
--		return true, nil
-+	if len(flagIsSet) == 0 {
-+		// A bare "tailscale up" brings the network up without changing any
-+		// settings. It can take the simple EditPrefs-only path when we already
-+		// have a logged-in profile that does not need login.
-+		simpleUp = curPrefs.Persist != nil &&
-+			curPrefs.Persist.UserProfile.LoginName != "" &&
-+			env.backendState != ipn.NeedsLogin.String()
-+		return simpleUp, nil
- 	}
- 
- 	// flagsCur is what flags we'd need to use to keep the exact
 ```
 
-**File**: `tstest/integration/integration_test.go` (modified, +82/-0)
+**File**: `ipn/localapi/serve.go` (modified, +26/-10)
 ```diff
-@@ -880,6 +880,88 @@ func TestOneNodeUpInterruptedAuth(t *testing.T) {
- 	n.AwaitRunning()
+@@ -12,6 +12,7 @@ import (
+ 	"net/http"
+ 	"runtime"
+ 
++	"tailscale.com/envknob"
+ 	"tailscale.com/ipn"
+ 	"tailscale.com/ipn/ipnlocal"
+ 	"tailscale.com/util/httpm"
+@@ -57,8 +58,13 @@ func (h *Handler) serveServeConfig(w http.ResponseWriter, r *http.Request) {
+ 		// domain socket
+ 		// TODO: roll-up this Windows-specific check into either PermitWrite
+ 		// or a global admin escalation check.
+-		if err := authorizeServeConfigForGOOSAndUserContext(runtime.GOOS, configIn, h); err != nil {
+-			http.Error(w, err.Error(), http.StatusUnauthorized)
++		if err := authorizeServeConfigForGOOSAndUserContext(runtime.GOOS, version.IsSandboxedMacOS(), configIn, h); err != nil {
++			status := http.StatusUnauthorized
++			if errors.Is(err, errServeUnsupportedOnSandboxedMacOS) {
++				// No caller can do this here, so don't imply escalating helps.
++				status = http.StatusNotImplemented
++			}
++			http.Error(w, err.Error(), status)
+ 			return
+ 		}
+ 
+@@ -77,22 +83,32 @@ func (h *Handler) serveServeConfig(w http.ResponseWriter, r *http.Request) {
+ 	}
  }
  
-+// TestBareUpPreservesPrefsAfterKeyExpiry verifies that running bare "tailscale up"
-+// with no flags preserves existing preferences (such as --accept-routes and a
-+// non-default --login-server) both while running and when re-authenticating
-+// after key expiry in NeedsLogin state.
-+func TestBareUpPreservesPrefsAfterKeyExpiry(t *testing.T) {
-+	tstest.Parallel(t)
+-func authorizeServeConfigForGOOSAndUserContext(goos string, configIn *ipn.ServeConfig, h *Handler) error {
++// errServeUnsupportedOnSandboxedMacOS is distinct from the local-admin errors
++// below so the HTTP layer does not report it as an authorization failure.
++var errServeUnsupportedOnSandboxedMacOS = errors.New("serving a path or Unix socket is not supported on sandboxed macOS builds")
 +
-+	env := NewTestEnv(t, ConfigureControl(
-+		func(control *testcontrol.Server) {
-+			control.RequireAuth = true
-+			control.AllNodesSameUser = true
-+		},
-+	))
++// goos and sandboxedMacOS are parameters rather than read from the environment
++// so that tests can cover every combination.
++func authorizeServeConfigForGOOSAndUserContext(goos string, sandboxedMacOS bool, configIn *ipn.ServeConfig, h *Handler) error {
+ 	switch goos {
+ 	case "windows", "linux", "darwin", "illumos", "solaris":
+ 	default:
+ 		return nil
+ 	}
+-	// Only check for local admin on tailscaled-on-mac (based on "sudo"
+-	// permissions). On sandboxed variants (MacSys and AppStore), tailscaled
+-	// cannot serve files outside of the sandbox and this check is not
+-	// relevant.
+-	if goos == "darwin" && version.IsSandboxedMacOS() {
+-		return nil
+-	}
+ 	if !configIn.HasPathHandler() && !configIn.IsServingUnixAny() {
+ 		return nil
+ 	}
++	// These variants serve the LocalAPI over loopback TCP with a shared token,
++	// which carries no peer credentials, so IsLocalAdmin below is always false
++	// and an admin is indistinguishable from any other token holder. The
++	// extension runs as root on macsys and its sandbox permits reading
++	// root-owned files, so an attacker-supplied path was an arbitrary root read.
++	if goos == "darwin" && sandboxedMacOS {
++		if envknob.Bool("TS_MACOS_DANGEROUSLY_ENABLE_SERVE_SET_PATH") {
++			return nil
++		}
++		return errServeUnsupportedOnSandboxedMacOS
++	}
+ 	if h.Actor.IsLocalAdmin(h.b.OperatorUserID()) {
+ 		return nil
+ 	}
+```
+
+**File**: `safesocket/safesocket.go` (modified, +32/-0)
+```diff
+@@ -130,6 +130,38 @@ var (
+ 
+ var localTCPPortAndToken func() (port int, token string, err error)
+ 
++var readOnlyToken func() string
 +
-+	n := NewTestNode(t, env)
-+	d := n.StartDaemon()
-+	defer d.MustCleanShutdown(t)
-+	n.AwaitResponding()
++// ReadOnlyToken returns the token granting read-only access to the LocalAPI
++// that this process published, or the empty string if it published none.
++//
++// It is for the macsys network extension, which must recognize the token when
++// a client presents it in order to serve that client a read-only LocalAPI.
++// Everywhere else there is no such token and this returns "".
++func ReadOnlyToken() string {
++	if readOnlyToken == nil {
++		return ""
++	}
++	return readOnlyToken()
++}
 +
-+	// Log in initially with non-default settings.
-+	var authURLCount atomic.Int32
-+	cmd1 := n.Tailscale("up", "--login-server="+env.ControlURL(), "--accept-routes")
-+	cmd1.Stdout = &authURLParserWriter{
-+		t: t, authURLFn: completeLogin(t, env.Control, &authURLCount),
-+	}
-+	cmd1.Stderr = cmd1.Stdout
-+	if err := cmd1.Run(); err != nil {
-+		t.Fatalf("initial up: %v", err)
-+	}
-+	n.AwaitRunning()
++var isReadOnly func() bool
 +
-+	// Running bare "tailscale up" while already running should succeed and keep settings.
-+	if out, err := n.TailscaleForOutput("up").CombinedOutput(); err != nil {
-+		t.Fatalf("bare up while running: %v\n%s", err, out)
++// IsReadOnly reports whether the credentials [LocalTCPPortAndToken]
++// returns grant read-only access to the LocalAPI, so that a caller denied a
++// write can say why.
++//
++// It is only true on macOS, for a user outside the admin group talking to the
++// macsys system extension.  That extension runs as root and serves every
++// local user, so it publishes a read-write token only root and the admin
++// group can read, and a read-only one anybody can.
++func IsReadOnly() bool {
++	if isReadOnly == nil {
++		return false
++	}
++	return isReadOnly()
++}
++
+ // LocalTCPPortAndToken returns the port number and auth token to connect to
+ // the local Tailscale daemon. It's currently only applicable on macOS
+ // when tailscaled is being run in the Mac Sandbox from the App Store version
+```
+
+**File**: `safesocket/safesocket_darwin.go` (modified, +218/-71)
+```diff
+@@ -26,17 +26,46 @@ import (
+ 
+ func init() {
+ 	localTCPPortAndToken = localTCPPortAndTokenDarwin
++	readOnlyToken = readOnlyTokenDarwin
++	isReadOnly = isReadOnlyDarwin
+ }
+ 
+ const sameUserProofTokenLength = 10
+ 
+-type safesocketDarwin struct {
+-	mu              sync.Mutex
+-	token           string   // safesocket auth token
+-	port            int      // safesocket port
+-	sameuserproofFD *os.File // File descriptor for macos app store sameuserproof file
+-	sharedDir       string   // Shared directory for location of sameuserproof file
++// Proof files are named "<prefix><port>" in the shared directory, one per
++// token.  Both prefixes begin with "sameuserproof-" so that removing the
++// stale files of an earlier run catches every kind of proof file.
++const (
++	// sameUserProofPrefix names the file holding the read-write token.  On
++	// macsys only root and the admin group may read it.
++	sameUserProofPrefix = "sameuserproof-"
++
++	// readOnlyProofPrefix names the file holding the read-only token, which
++	// macsys publishes world-readable for users outside the admin group.
++	readOnlyProofPrefix = "sameuserproof-ro-"
++)
+ 
++type safesocketDarwin struct {
++	mu sync.Mutex
++
++	// The credentials this process reaches the LocalAPI with, set either by
++	// SetRWCredentials/SetROCredentials or, in the extension, by
++	// InitListenerDarwin.
++	token    string // safesocket auth token
++	port     int    // safesocket port
++	readOnly bool   // token is the read-only one; see [IsReadOnly]
++
++	// What this process published, if it is the extension.  A client leaves
++	// these alone, so roToken is not the read-only half of token above: it
++	// is empty everywhere but macsys, where it is set even though token
++	// holds the read-write token.
++	roToken string // read-only auth token; see [ReadOnlyToken]
++
++	// sameuserproofFD keeps the App Store proof file open, and so findable
++	// by that client's CLI with lsof.  Nil on macsys, read by path instead.
++	sameuserproofFD *os.File
++
++	sharedDir   string      // Shared directory for location of sameuserproof file
+ 	checkConn   bool        // If true, check macsys safesocket port before returning it
+ 	isMacSysExt func() bool // Reports true if this binary is the macOS System Extension
+ 	isMacGUIApp func() bool // Reports true if running as a macOS GUI app (Tailscale.app)
+@@ -62,6 +91,13 @@ var ssd = safesocketDarwin{
+ // This file is written to sharedDir when tailscaled/NEPacketTunnelProvider
+ // calls InitListenerDarwin.
+ 
++// On macsys, tailscaled runs as root and serves every local user, so two
++// tokens are published rather than one: the sameuserproof token, readable
++// only by root and the admin group, grants read-write access to the LocalAPI,
++// and the read-only token, readable by anyone, grants only the handlers that
++// do not change the state of the node.  Which token a user can read is what
++// decides their access; see initSameUserProofToken.
++
+ // localTCPPortAndTokenDarwin returns the localhost TCP port number and auth token
+ // either from the sameuserproof mechanism, or source and set directly from the
+ // NEPacketTunnelProvider managed tailscaled process when the CLI is invoked
+@@ -84,10 +120,9 @@ func localTCPPortAndTokenDarwin() (port int, token string, err error) {
+ 	}
+ }
+ 
+-// SetCredentials sets an token and port used to authenticate safesocket generated
+-// by the NEPacketTunnelProvider tailscaled process.  This is only used when running
+-// the CLI via Tailscale.app.
+-func SetCredentials(token string, port int) {
++// SetCredentials sets the token and port for safesocket authentication when
++// the binary is running as a CLI.
++func SetCredentials(token string, port int, readOnly bool) {
+ 	ssd.mu.Lock()
+ 	defer ssd.mu.Unlock()
+ 
+@@ -98,6 +133,22 @@ func SetCredentials(token string, port int) {
+ 
+ 	ssd.token = token
+ 	ssd.port = port
++	ssd.readOnly = readOnly
++}
++
++// readOnlyTokenDarwin implements [ReadOnlyToken].  It is the token published
++// by InitListenerDarwin, empty on everything but macsys.
++func readOnlyTokenDarwin() string {
++	ssd.mu.Lock()
++	defer ssd.mu.Unlock()
++	return ssd.roToken
++}
++
++// isReadOnlyDarwin implements [IsReadOnly].
++func isReadOnlyDarwin() bool {
++	ssd.mu.Lock()
++	defer ssd.mu.Unlock()
++	return ssd.readOnly
+ }
+ 
+ // InitListenerDarwin initializes the listener for the CLI commands
+@@ -126,7 +177,7 @@ func InitListenerDarwin(sharedDir string) (*net.Listener, error) {
+ 		return nil, err
+ 	}
+ 
+-	token, err := getToken()
++	token, err := getToken(&rwTokenOnce)
+ 	if err != nil {
+ 		log.Printf("localhostTCPPort: getToken failed")
+ 		return nil, err
+@@ -183,35 +234,51 @@ func localhostListener() (*net.Listener, error) {
+ 	return onceListener.ln, nil
+ }
+ 
+-var onceToken struct {
++// tokenOnce holds an auth token, generated at most once per process.
++type tokenOnce struct {
+ 	once  sync.Once
+ 	token string
+ }
+ 
+-func getToken() (string, error) {
+-	onceToken.once.Do(func() {
++var (
++	// rwTokenOnce holds the read-write token, published in the 
+```
+
+**File**: `safesocket/safesocket_darwin_test.go` (modified, +113/-6)
+```diff
+@@ -21,7 +21,7 @@ func TestSetCredentials(t *testing.T) {
+ 	)
+ 
+ 	tstest.Replace(t, &ssd.isMacGUIApp, func() bool { return false })
+-	SetCredentials(wantToken, wantPort)
++	SetCredentials(wantToken, wantPort, false)
+ 
+ 	gotPort, gotToken, err := LocalTCPPortAndToken()
+ 	if err != nil {
+@@ -100,7 +100,7 @@ func TestInitListenerDarwin(t *testing.T) {
+ }
+ 
+ func TestTokenGeneration(t *testing.T) {
+-	token, err := getToken()
++	token, err := getToken(&rwTokenOnce)
+ 	if err != nil {
+ 		t.Fatalf("getToken: %v", err)
+ 	}
+@@ -112,7 +112,7 @@ func TestTokenGeneration(t *testing.T) {
+ 	}
+ 
+ 	// Verify token persistence
+-	subsequentToken, err := getToken()
++	subsequentToken, err := getToken(&rwTokenOnce)
+ 	if err != nil {
+ 		t.Fatalf("subsequent getToken: %v", err)
+ 	}
+@@ -139,9 +139,9 @@ func TestMacsysSameuserproof(t *testing.T) {
+ 		t.Fatalf("initSameUserProofToken: %v", err)
+ 	}
+ 
+-	gotPort, gotToken, err := readMacsysSameUserProof()
++	gotPort, gotToken, err := readMacsysProof(sameUserProofPrefix)
+ 	if err != nil {
+-		t.Fatalf("readMacOSSameUserProof: %v", err)
++		t.Fatalf("readMacsysProof: %v", err)
+ 	}
+ 
+ 	if gotPort != wantPort {
+@@ -150,7 +150,9 @@ func TestMacsysSameuserproof(t *testing.T) {
+ 	if wantToken != gotToken {
+ 		t.Errorf("token: got %s, want %s", wantToken, gotToken)
+ 	}
+-	assertFileCount(t, dir, 1, "sameuserproof-")
++	// macsys publishes both the read-write and the read-only token.
++	assertFileCount(t, dir, 2, sameUserProofPrefix)
++	assertFileCount(t, dir, 1, readOnlyProofPrefix)
+ }
+ 
+ // TestMacosSameuserproof verifies that the sameuserproof file
+@@ -171,6 +173,111 @@ func TestMacosSameuserproof(t *testing.T) {
+ 	assertFileCount(t, dir, 1, "sameuserproof-")
+ }
+ 
++// TestMacsysReadOnlyProof verifies that the read-only proof file is created
++// world-readable alongside the sameuserproof file, and can be read back.
++func TestMacsysReadOnlyProof(t *testing.T) {
++	dir := t.TempDir()
++
++	tstest.Replace(t, &ssd.isMacSysExt, func() bool { return true })
++	tstest.Replace(t, &ssd.checkConn, false)
++	tstest.Replace(t, &ssd.sharedDir, dir)
++	tstest.Replace(t, &ssd.roToken, "")
++
++	const wantPort = 123
++
++	if err := initSameUserProofToken(dir, wantPort, "token"); err != nil {
++		t.Fatalf("initSameUserProofToken: %v", err)
 +	}
 +
-+	// Running bare "tailscale up" after "tailscale down" should bring it back up
-+	// without changing settings.
-+	n.MustDown()
-+	if out, err := n.TailscaleForOutput("up").CombinedOutput(); err != nil {
-+		t.Fatalf("bare up after down: %v\n%s", err, out)
++	wantToken := ReadOnlyToken()
++	if len(wantToken) != sameUserProofTokenLength*2 {
++		t.Errorf("read-only token: got %q, want %d hex chars", wantToken, sameUserProofTokenLength*2)
 +	}
-+	n.AwaitRunning()
 +
-+	// Expire the node's key so it transitions to NeedsLogin.
-+	nodes := env.Control.AllNodes()
-+	if len(nodes) != 1 {
-+		t.Fatalf("expected 1 node, got %d", len(nodes))
-+	}
-+	expired := nodes[0].Clone()
-+	expired.KeyExpiry = time.Now().Add(-time.Minute)
-+	env.Control.UpdateNode(expired)
-+	n.AwaitNeedsLogin()
-+
-+	// Running bare "tailscale up" should re-authenticate without erroring about
-+	// non-default flags and without resetting RouteAll or ControlURL.
-+	var reauthURLCount atomic.Int32
-+	cmd2 := n.Tailscale("up")
-+	cmd2.Stdout = &authURLParserWriter{
-+		t: t, authURLFn: completeLogin(t, env.Control, &reauthURLCount),
-+	}
-+	cmd2.Stderr = cmd2.Stdout
-+	if err := cmd2.Run(); err != nil {
-+		t.Fatalf("bare up after key expiry: %v", err)
-+	}
-+	if urls := reauthURLCount.Load(); urls != 1 {
-+		t.Errorf("reauth URLs completed = %d; want 1", urls)
-+	}
-+	n.AwaitRunning()
-+
-+	prefs, err := n.LocalClient().GetPrefs(t.Context())
++	// Every local user must be able to read it; that is the whole point.
++	fi, err := os.Stat(macsysProofPath(dir, readOnlyProofPrefix, wantPort))
 +	if err != nil {
-+		t.Fatalf("GetPrefs: %v", err)
++		t.Fatalf("stat: %v", err)
 +	}
-+	if !prefs.RouteAll {
-+		t.Errorf("RouteAll = false after bare up; want true")
++	if got := fi.Mode().Perm(); got != 0644 {
++		t.Errorf("mode: got %o, want %o", got, 0644)
 +	}
-+	if prefs.ControlURL != env.ControlURL() {
-+		t.Errorf("ControlURL = %q after bare up; want %q", prefs.ControlURL, env.ControlURL())
++
++	gotPort, gotToken, err := readMacsysProof(readOnlyProofPrefix)
++	if err != nil {
++		t.Fatalf("readMacsysProof: %v", err)
++	}
++	if gotPort != wantPort {
++		t.Errorf("port: got %d, want %d", gotPort, wantPort)
++	}
++	if gotToken != wantToken {
++		t.Errorf("token: got %s, want %s", gotToken, wantToken)
 +	}
 +}
 +
- // If we interrupt `tailscale up` and login successfully, but don't
- // complete the device approval, we should see the device approval URL
- // when we run `tailscale up` a second time.
-```
-
-**File**: `tstest/integration/testcontrol/testcontrol.go` (modified, +1/-0)
-```diff
-@@ -1097,6 +1097,7 @@ func (s *Server) serveRegister(w http.ResponseWriter, r *http.Request, mkey key.
- 		if _, newNodeKeyOk := s.nodes[req.NodeKey]; !newNodeKeyOk {
- 			cloned := s.nodes[req.OldNodeKey].Clone()
- 			cloned.Key = req.NodeKey
-+			cloned.KeyExpiry = time.Time{}
- 			s.nodes[req.NodeKey] = cloned
- 			s.users[req.NodeKey] = s.users[req.OldNodeKey]
- 			s.logins[req.NodeKey] = s.logins[req.OldNodeKey]
++// TestFallbackToReadOnlyProof verifies that a user who cannot read the
++// sameuserproof file falls back to the read-only one, and that we remember
++// that the credentials are read-only.
++func TestFallbackToReadOnlyProof(t *testing.T) {
++	dir := t.TempDir()
++
++	tstest.Replace(t, &ssd.isMacGUIApp, func() bool { return false })
++	tstest.Replace(t, &ssd.isMacSysExt, func() bool { return true })
++	tstest.Replace(t, &ssd.checkConn, false)
++	tstest.Replace(t, &ssd.sharedDir, dir)
++	tstest.Replace(t, &ssd.roToken, "")
++	tstest.Replace(t, &ssd.readOnly, false)
++	// Nothing has set credentials explicitly, so we take the proof file path.
++	tstest.Replace(t, &ssd.token, "")
++	tstest.Replace(t, &ssd.port, 0)
++
++	const wantPort = 123
++
++	if err := initSameUserProofToken(dir, wantPort, "token"); err != nil {
++		t.Fatalf("initSameUserProofToken: %v", err)
++	}
++	// Stand in for a user who is not in the admin group: the file is there,
++	// but out of reach.
++	if err := os.Remove(macsysProofPath(dir, sameUserProofPrefix, wantPort)); err != nil {
++		t.Fatalf("removing sameuserproof file: %v", err)
++	}
++
++	gotPort, gotToken, err := LocalTCPPortAndToken()
++	if err != nil {
++		t.Fatalf("LocalTCPPortAndToken: %v", err)
++	}
++	if gotPort != wantPort {
++		t.Errorf("port: got %d, want %d", gotPort, wantPort)
++	}
++	if want := ReadOnlyToken(); gotToken != want {
++		t.Errorf("token: got %s, want the read-only token %s", gotToken, want)
++	}
++	if !IsReadOnly() {
++		t.Error("IsReadOnly: got false, want true")
++	}
++}
++
++// TestSetCredentialsReadOnly verifies that the caller saying which token it
++// is handing us is what decides whether our credentials are read-only.
++func TestSetCredentialsReadOnly(t *testing.T) {
++	const port = 123
++
++	tstest.Replace(t, &ssd.readOnly, false)
++	tstest.Replace(t, &ssd.token, "")
++	tstest.Replace(t, &ssd.port, 0)
++
++	SetCredentials("ro-token", port, true)
++	if !IsReadOnly() {
++		t.Error("IsReadOnly after a re
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23027** (2026-12-08): cmd/tailscale/cli: preserve prefs on bare "tailscale up" in NeedsLogin (@bradfitz)
-- **PR #23026** (2026-12-09): go.toolchain.rev: update to Go 1.27.5 (@bradfitz)
-- **PR #23023** (2026-12-08): net/tstun: set tstun_queues in Wrap, not New (@illotum)
-- **PR #23020** (2026-12-08): wgengine/magicsock: run a netcheck when forcing a preferred DERP (@mikeodr)
-- **PR #23019** (2026-12-08): tstest/natlab/vmtest: download each cloud image once across processes (@mikeodr)
-- **PR #23018** (2026-12-08): tstest/natlab/vnet: close idle conns in both agent client transports (@mikeodr)
+- **PR #23059** (2026-12-10): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
+- **PR #23048** (2026-12-09): cmd/derper: replace certProviderByCertMode parameter list with certConfig struct (@raggi)
+- **PR #23047** (closed): hackweek: poc for device registration Otel instrumentation (@brookesargent)
+- **PR #23040** (2026-12-09): tempfork/autocert: copy golang.org/x/crypto/acme/autocert (@raggi)
+- **PR #23034** (2026-12-09): ssh/tailssh: tune Go runtime env for SSH helper processes (@raggi)
+- **PR #23033** (2026-12-09): tempfork/autocert,cmd/derper: recover committed rollover on ambiguous error (@raggi)
 
 ---
 
@@ -1447,31 +1440,45 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. go.toolchain.rev: update to Go 1.27.5
+## X. safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels
 
 **RULE**:
-When implementing operations in `cmd/derper/depaware.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/tailscale/cli/cli.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f13cf79`: go.toolchain.rev: update to Go 1.27.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e611b3c6`: safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/derper/depaware.txt`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tailscale/cli/cli.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        internal/mediatype                                           from mime+
+	"tailscale.com/safesocket"
+	if local.IsAccessDeniedError(err) && runtime.GOOS != "windows" {
+		if safesocket.IsReadOnly() {
+			//The GUID doesn't help us on macOS.  The CLI invoked via the application binary does
+			//not read its credentials directly.
+			who := os.Getenv("USER")
+			if who == "" {
+				who = "<user>"
+			}
+			return fmt.Errorf("%v\n\nWrite access requires membership in the admin group.\nAn administrator can grant full CLI access to this user with 'tailscale set --operator=%s'.", err, who)
+		}
+		if os.Getuid() != 0 {
+			return fmt.Errorf("%v\n\nUse 'sudo tailscale %s'.\nTo not require root, use 'sudo tailscale set --operator=$USER' once.", err, strings.Join(args, " "))
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	if local.IsAccessDeniedError(err) && os.Getuid() != 0 && runtime.GOOS != "windows" {
+		return fmt.Errorf("%v\n\nUse 'sudo tailscale %s'.\nTo not require root, use 'sudo tailscale set --operator=$USER' once.", err, strings.Join(args, " "))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f13cf79` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e611b3c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
