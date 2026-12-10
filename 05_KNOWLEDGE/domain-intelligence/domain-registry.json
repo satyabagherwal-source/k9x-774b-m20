@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T09:32:08.396Z",
+  "last_updated": "2026-12-10T09:43:49.950Z",
   "total_records": 3770,
   "domains": {
     "A": {
@@ -10503,8 +10503,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "363057f9b487a4a3f658e9397464f1630023cbead692d01c71d1a7630551203e",
-      "created_at": "2026-12-10T05:40:40.147Z"
+      "content_hash": "7f0aa3801104d407d86ac0576e2527dd964166d1406d27f00aab81841db3bec5",
+      "created_at": "2026-12-10T09:43:49.950Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -32014,8 +32014,8 @@
       "title": "Architecture Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-architecture-intelligence-crosspaste-crosspaste-de.md",
       "repository": "CrossPaste/crosspaste-desktop",
-      "content_hash": "2c8b3818a989e027649d3b6c518d17b685d25587f39fcee9ffdd9e7869aadc31",
-      "created_at": "2026-12-07T12:43:31.907Z"
+      "content_hash": "99747f58309ec563668bbf0b721f5402892bdd27139e565ea7f792fc9a244574",
+      "created_at": "2026-12-10T09:43:43.296Z"
     },
     "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants",
@@ -32177,8 +32177,8 @@
       "title": "Architecture Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-learnings-architecture-intelligence-crosspaste-cro.md",
       "repository": "crosspaste-crosspaste-desktop-learnings",
-      "content_hash": "081779d2f6c6a16da27155f5d6b4de75d58f16332a8ee598979fe2415adec122",
-      "created_at": "2026-12-07T12:44:12.436Z"
+      "content_hash": "a872645c0a3d39f8f071ee0e4ef19ac24496741b2c82aa3dccc15b9a377c7000",
+      "created_at": "2026-12-10T09:43:48.181Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants",
@@ -33568,8 +33568,8 @@
       "title": "Research & Knowledge Intelligence: openai/whisper-large-v3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-whisper-large-v3-research-knowledge-intelligence-openai-whisper-large-.md",
       "repository": "openai/whisper-large-v3",
-      "content_hash": "67cda6926224c24b79498f9cd70136ed610969e08724c5d151fc196310b5ee50",
-      "created_at": "2026-12-05T17:58:41.990Z"
+      "content_hash": "93fbc4df2dfa3b389a7544f68233338d79bdeb261df3ba159c57de59a36cfbd9",
+      "created_at": "2026-12-10T09:43:36.463Z"
     },
     "DOM-D-30CF6F55": {
       "record_id": "DOM-D-30CF6F55",
@@ -33619,8 +33619,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-whisper-large-v3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-whisper-large-v3-learnings-research-knowledge-intelligence-hf-openai-w.md",
       "repository": "hf-openai-whisper-large-v3-learnings",
-      "content_hash": "9e09a36970cb597ff24ad8ea50c6a45adcc704ba87f0e26ccadf1ce31981884d",
-      "created_at": "2026-12-05T17:58:54.841Z"
+      "content_hash": "c74a1890715a9af1776b0b74701cb6e74ac5ac37bbfab3959479776d54a16cf8",
+      "created_at": "2026-12-10T09:43:47.048Z"
     },
     "domain_intelligence-architecture-intelligence-trailbaseio-trailbase-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trailbaseio-trailbase-core-invariants",

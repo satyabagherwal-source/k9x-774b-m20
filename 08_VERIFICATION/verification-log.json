@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-63B7",
-    "timestamp": "2026-12-08T23:06:19.843Z",
-    "repository": "loft-sh/vcluster",
-    "learningId": "learn-github-loft-sh-vcluster",
-    "contentHash": "06b41cceda41b78fa702ef6a28e9d5a4796ac198fe8ac3d386afbfc6037f5af6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-LSM8",
-    "timestamp": "2026-12-08T23:18:32.480Z",
-    "repository": "Qwen/Qwen4-35B-A3B-FP8",
-    "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
-    "contentHash": "6a8249a4ea4de9083e661e8173b05c3d62e85dd2e7abef9d0092ca3e2718885c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-M1T0",
     "timestamp": "2026-12-08T23:18:44.388Z",
     "repository": "siderolabs/talos",
@@ -7490,6 +7460,36 @@
     "repository": "meilisearch/meilisearch",
     "learningId": "learn-github-meilisearch-meilisearch",
     "contentHash": "6aedfd33f0fb906f4c3278e585d85698bb04d04eb864ccd586e17ce3bfe72b7e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-DH8J",
+    "timestamp": "2026-12-10T09:43:36.067Z",
+    "repository": "openai/whisper-large-v3",
+    "learningId": "learn-huggingface-openai-whisper-large-v3",
+    "contentHash": "5b076f5fb1f152c33e4e1d8a14b65c56042e201d8dbf64c9fc124c7a062431da",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-DM79",
+    "timestamp": "2026-12-10T09:43:42.501Z",
+    "repository": "CrossPaste/crosspaste-desktop",
+    "learningId": "learn-github-crosspaste-crosspaste-desktop",
+    "contentHash": "9c7bcd65bbf287124c59aa908105931e18e2ffd153df8a4b832316eb9b6aeef8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

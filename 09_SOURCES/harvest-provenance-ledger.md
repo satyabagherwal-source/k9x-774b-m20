@@ -17847,3 +17847,5 @@ Every entry in this ledger must capture:
 | `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `7fceb080` | Multi-dimensional audit evidence | 2026-12-10T09:31:55.277Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `e9524dd9` | Multi-dimensional audit evidence | 2026-12-10T09:31:59.618Z |
 | `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `7269adc7` | Multi-dimensional audit evidence | 2026-12-10T09:32:01.253Z |
+| `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-10T09:43:36.073Z |
+| `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `20bdbaa9` | Multi-dimensional audit evidence | 2026-12-10T09:43:42.506Z |

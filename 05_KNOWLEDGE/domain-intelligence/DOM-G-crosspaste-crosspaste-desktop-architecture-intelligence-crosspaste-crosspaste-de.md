@@ -4,24 +4,24 @@
 {
   "source_repository": "CrossPaste/crosspaste-desktop",
   "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
-  "source_version": "56488e62",
+  "source_version": "20bdbaa9",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-07T12:43:31.638Z",
+  "timestamp": "2026-12-10T09:43:42.881Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crosspaste-crosspaste-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `56488e62`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-07T12:43:31.638Z`  
+> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `20bdbaa9`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-10T09:43:42.881Z`  
 > **Learning ID**: `learn-github-crosspaste-crosspaste-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from CrossPaste/crosspaste-desktop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:43:29.812Z  
+> **Harvest Timestamp**: 2026-12-10T09:43:40.856Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cross-device clipboard sync for macOS, Windows & Linux — end-to-end encrypted, LAN-only, no cloud. OCR, CLI and MCP server built in.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2767 stars
+- **Stars / Engagement**: 2773 stars
 
 ---
 
@@ -782,89 +782,430 @@ private val MIN_CONNECTING_VISIBLE = 1.seconds
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `56488e62` (2026-12-06)
-**Commit Message**: :memo: sync 2.3.2.2845 changelog entries and Glama Dockerfile defaults (#5378)
+### Incident Patch 1: `20bdbaa9` (2026-12-08)
+**Commit Message**: :bug: harden startup receive cleanup and orphaned DELETED reclamation (#5381)
 
-Sync the final five dependency/CI PRs (#5373-#5377) from the published 2.3.2.2845 GitHub Release into CHANGELOG.md and update glama/Dockerfile default build args to 2.3.2 (build 2845).
+Hardens startup receive cleanup, managed-file deletion safety, and orphaned DELETED row reclamation across shared PasteReleaseService / PasteDao logic:
 
-**File**: `CHANGELOG.md` (modified, +5/-0)
+- Insert placeholder LOADING rows without sender file paths in PasteReleaseService.bindFilePasteForReceive before writing locally bound paths via updateFilePath.
+- Enforce managed-storage path ownership (<appInstanceId>/<date>/<id>/... inside managed root) in PasteData.clear, PasteItem.clear, and UserDataPathProvider.deletePasteDirectories so legacy or colliding sender paths cannot delete active history files.
+- Schedule background reclamation for orphaned PasteState.DELETED rows on startup via TaskSubmitter.addDeletePasteTasks so large file backlogs do not block startup.
+- Preserve unexpired Cut delayed-delete deadlines across restarts by inspecting the latest delete task in PasteTaskEntity and rescheduling remaining delays via addDelayedDeletePasteTask.
+- Add unit and regression tests covering placeholder inserts, managed-path ownership, legacy upgrade collision, Cut deadline preservation, and async startup reclamation.
+
+**File**: `app/src/commonMain/kotlin/com/crosspaste/paste/PasteReleaseService.kt` (modified, +56/-5)
 ```diff
-@@ -100,12 +100,17 @@ All notable changes to this project will be documented in this file.
+@@ -289,13 +289,55 @@ class PasteReleaseService(
+     }
  
- # Build & CI 👷
+     /**
+-     * Discards remote file receives an earlier run left unfinished. Pull tasks and push
+-     * sessions do not survive a restart, and are deliberately not replayed (#4797), so
+-     * their LOADING rows would otherwise stay forever, along with pre-allocated files.
+-     * Must run before the sync server starts, while no receive of this run can exist.
++     * Discards remote file receives an earlier run left unfinished and schedules background
++     * reclamation for any rows left in [PasteState.DELETED] whose in-memory delete task did
++     * not finish before exit. Rows from a recent Cut whose delayed-delete deadline has not
++     * expired yet are rescheduled for the remaining delay so files referenced on the system
++     * clipboard stay readable until their deadline passes; expired or regular deleted rows
++     * are dispatched to the background delete worker so reclaiming large file histories does
++     * not block startup. Pull tasks, delete tasks, and push sessions do not survive a restart
++     * and are deliberately not replayed (#4797), so those rows and their managed files would
++     * otherwise stay forever. Must run before the sync server starts, while no receive or
++     * delete task of this run can exist.
+      */
+     suspend fun discardInterruptedReceives() {
+         runCatching {
++            val orphanedDeletedIds = pasteDao.getDeletedPasteIds()
++            if (orphanedDeletedIds.isNotEmpty()) {
++                val now = DateUtils.nowEpochMilliseconds()
++                val delayedDeadlines = pasteDao.getPendingDelayedDeleteDeadlines(orphanedDeletedIds)
++                val immediateDeleteIds = mutableListOf<Long>()
++                val deferredDeletes = mutableListOf<Pair<Long, Long>>()
++                orphanedDeletedIds.forEach { id ->
++                    val remaining = delayedDeadlines[id]?.let { it - now } ?: 0L
++                    if (remaining > 0L) {
++                        deferredDeletes += id to remaining
++                    } else {
++                        immediateDeleteIds += id
++                    }
++                }
++                logger.info {
++                    "Scheduling reclamation for ${orphanedDeletedIds.size} orphaned deleted paste(s) " +
++                        "(${immediateDeleteIds.size} immediate, ${deferredDeletes.size} delayed)"
++                }
++                if (immediateDeleteIds.isNotEmpty()) {
++                    runCatching {
++                        taskSubmitter.submit { addDeletePasteTasks(immediateDeleteIds) }
++                    }.onFailure { e ->
++                        logger.warn(e) {
++                            "Failed to schedule reclamation for ${immediateDeleteIds.size} orphaned deleted paste(s)"
++                        }
++                    }
++                }
++                deferredDeletes.forEach { (id, remaining) ->
++                    runCatching {
++                        taskSubmitter.submit { addDelayedDeletePasteTask(id, remaining) }
++                    }.onFailure { e ->
++                        logger.warn(e) { "Failed to reschedule delayed delete for paste $id" }
++                    }
++                }
++            }
++
+             val ids = pasteDao.getRemoteLoadingPasteIds()
+             if (ids.isNotEmpty()) {
+                 logger.info { "Discarding ${ids.size} receive(s) interrupted by the last shutdown" }
+@@ -445,7 +487,16 @@ class PasteReleaseService(
  
-+- :zap: Avoid duplicate cross-border OSS upload and tune ossutil concurrency (#5376)
- - :construction_worker: Make contributors workflow manual-only (workflow_dispatch) (#5368)
- - :construction_worker: Target default branch in contributors workflow (#5359)
- - :construction_worker: Use GITHUB_TOKEN for issue translation and Claude review instead of a bot account PAT (#5333)
+         userDataPathProvider.validateReceivePaths(pasteData.appInstanceId, pasteFiles)
  
- # Dependencies ⬆️
+-        val id = pasteDao.createPasteData(pasteData, PasteState.LOADING)
++        // Persist a placeholder without sender file paths first: if the process is killed
++        // before updateFilePath writes the locally bound paths, startup cleanup must never
++        // interpret the sender's relativePathList as locally owned (which could collide with
++        // an existing local history entry whose id matches the sender's remote id).
++        val placeholderPaste =
++            pasteData.copy(
++                pasteAppearItem = null,
++                pasteCollection = PasteCollection(emptyList()),
++            )
++        val id = pasteDao.createPasteData(placeholderPaste, PasteState.LOADING)
  
-+- :arrow_up: Bump com.github.ajalt.clikt:clikt from 5.1.0 to 5.2.1 (#5374)
-+- :arrow_up: Bump io.mockk:mockk from 1.14.12 to 1.14.13 (#5375)
-+- :arrow_up: Bump nucleus.tray to 3.0.2 and filekit to 0.17.1 (#5377)
-+- :arrow_up: Bump ktor from 3.6.1 to 3.6.2 (#5373)
- - :arrow_up: Migrate from ComposeNativeTray 2.1.7 to nucleus.tray 3.0.0 (#5364)
- - :arrow_up: Bump gradle-wrapper from 9.9.1 to 9.9.3 (#5365)
- - :arrow_up: Upgrade Compose Multiplatform to 1.13.0 and align sub-dependencies (#5363)
+         return try {
+             pastePullCursorManager.bindFile(pasteData.appInstanceId, pasteData.id, id)
 ```
 
-**File**: `glama/Dockerfile` (modified, +2/-2)
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/db/paste/PasteDaoTest.kt` (modified, +42/-0)
 ```diff
-@@ -9,8 +9,8 @@
+@@ -7,6 +7,9 @@ import com.crosspaste.Database
+ import com.crosspaste.app.AppInfo
+ import com.crosspaste.db.TestDriverFactory
+ import com.crosspaste.db.createDatabase
++import com.crosspaste.db.task.DelayedDeleteExtraInfo
++import com.crosspaste.db.task.SqlTaskDao
++import com.crosspaste.db.task.TaskType
+ import com.crosspaste.paste.PasteCollection
+ import com.crosspaste.paste.PasteData
+ import com.crosspaste.paste.PasteState
+@@ -666,6 +669,45 @@ class PasteDaoTest {
+             assertEquals(listOf(remoteLoading), pasteDao.getRemoteLoadingPasteIds())
+         }
  
- FROM node:22-bookworm-slim
- 
--ARG CROSSPASTE_VERSION=2.2.0
--ARG CROSSPASTE_BUILD=2544
-+ARG CROSSPASTE_VERSION=2.3.2
-+ARG CROSSPASTE_BUILD=2845
- ARG TARGETARCH
- 
- RUN apt-get update \
++    @Test
++    fun `deleted paste ids return only rows in DELETED state`() =
++        runTest {
++            stubDeleteTaskSubmission()
++            val deleted = pasteDao.createPasteData(createTestPasteData(text = "gone"))
++            pasteDao.markDeletePasteData(deleted)
++            pasteDao.createPasteData(createTestPasteData(text = "loaded"), PasteState.LOADED)
++            pasteDao.createPasteData(createTestPasteData(text = "loading"), PasteState.LOADING)
++
++            assertEquals(listOf(deleted), pasteDao.getDeletedPasteIds())
++        }
++
++    @Test
++    fun `pending delayed delete deadlines return executeAfter only when latest delete task is delayed`() =
++        runTest {
++            val taskDao = SqlTaskDao(database)
++            val cutId = pasteDao.createPasteData(createTestPasteData(text = "cut"), PasteState.DELETED)
++            val cancelledThenDeletedId =
++                pasteDao.createPasteData(createTestPasteData(text = "cancel-then-delete"), PasteState.DELETED)
++            val plainDeletedId = pasteDao.createPasteData(createTestPasteData(text = "deleted"), PasteState.DELETED)
++
++            val deadline = DateUtils.nowEpochMilliseconds() + 60_000L
++            taskDao.createTaskBlock(cutId, TaskType.DELAYED_DELETE_PASTE_TASK, DelayedDeleteExtraInfo(deadline))
++
++            taskDao.createTaskBlock(
++                cancelledThenDeletedId,
++                TaskType.DELAYED_DELETE_PASTE_TASK,
++                DelayedDeleteExtraInfo(deadline),
++            )
++            taskDao.createTaskBlock(cancelledThenDeletedId, TaskType.DELETE_PASTE_TASK)
++
++            taskDao.createTaskBlock(plainDeletedId, TaskType.DELETE_PASTE_TASK)
++
++            val deadlines =
++                pasteDao.getPendingDelayedDeleteDeadlines(listOf(cutId, cancelledThenDeletedId, plainDeletedId))
++
++            assertEquals(mapOf(cutId to deadline), deadlines)
++        }
++
+     @Test
+     fun `deletePasteData removes the paste's tag links`() =
+         runTest {
 ```
 
----
-
-### Incident Patch 2: `cefea27e` (2026-12-05)
-**Commit Message**: :arrow_up: Bump com.github.ajalt.clikt:clikt from 5.1.0 to 5.2.1 (#5374)
-
-Bumps [com.github.ajalt.clikt:clikt](https://github.com/ajalt/clikt) from 5.1.0 to 5.2.1.
-- [Release notes](https://github.com/ajalt/clikt/releases)
-- [Changelog](https://github.com/ajalt/clikt/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/ajalt/clikt/compare/5.1.0...5.2.1)
-
----
-updated-dependencies:
-- dependency-name: com.github.ajalt.clikt:clikt
-  dependency-version: 5.2.1
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/paste/PasteReleaseServiceRemoteDiscardTest.kt` (modified, +235/-3)
 ```diff
-@@ -2,7 +2,7 @@
- atomicfu = "0.33.0"
- awesome-brans = "2.2.1"
- caffeine = "3.3.1"
--clikt = "5.1.0"
-+clikt = "5.2.1"
- coil = "3.6.3"
- compose-plugin = "1.13.0"
- compose-shimmer = "1.5.0"
+@@ -1,27 +1,40 @@
+ package com.crosspaste.paste
+ 
+ import com.crosspaste.Database
++import com.crosspaste.app.AppInfo
++import com.crosspaste.config.AppConfig
+ import com.crosspaste.config.CommonConfigManager
+ import com.crosspaste.config.TestAppConfig
++import com.crosspaste.db.TestDriverFactory
++import com.crosspaste.db.createDatabase
+ import com.crosspaste.db.paste.PasteDao
++import com.crosspaste.db.paste.SqlPasteDao
+ import com.crosspaste.db.sync.SyncRuntimeInfoDao
+ import com.crosspaste.notification.NotificationManager
+ import com.crosspaste.paste.item.CreatePasteItemHelper.createFilesPasteItem
+ import com.crosspaste.paste.item.CreatePasteItemHelper.createTextPasteItem
++import com.crosspaste.paste.item.DefaultPasteItemReader
++import com.crosspaste.paste.item.PasteCoordinate
+ import com.crosspaste.paste.item.PasteItemReader
+ import com.crosspaste.paste.item.TextPasteItem
++import com.crosspaste.path.PlatformUserDataPathProvider
+ import com.crosspaste.path.UserDataPathProvider
+ import com.crosspaste.presist.SingleFileInfoTree
+ import com.crosspaste.sync.PastePullCursorManager
+ import com.crosspaste.task.TaskBuilder
+ import com.crosspaste.task.TaskSubmitter
++import com.crosspaste.utils.DateUtils
++import com.crosspaste.utils.getFileUtils
+ import com.crosspaste.utils.getJsonUtils
+ import io.mockk.coEvery
+ import io.mockk.coVerify
+ import io.mockk.every
+ import io.mockk.mockk
+ import io.mockk.verify
+ import kotlinx.coroutines.runBlocking
++import okio.Path.Companion.toOkioPath
++import org.junit.jupiter.api.io.TempDir
++import java.io.File
+ import kotlin.test.Test
+ import kotlin.test.assertEquals
+ import kotlin.test.assertNotNull
+@@ -49,6 +62,7 @@ class PasteReleaseServiceRemoteDiscardTest {
+         pastePullCursorManager: PastePullCursorManager = mockk(relaxed = true),
+         syncRuntimeInfoDao: SyncRuntimeInfoDao = mockk(relaxed = true),
+         taskSubmitter: TaskSubmitter = mockk(relaxed = true),
++        userDataPathProvider: UserDataPathProvider = mockk(relaxed = true),
+     ): PasteReleaseService =
+         PasteReleaseService(
+             commonConfigManager = commonConfigManager,
+@@ -62,7 +76,7 @@ class PasteReleaseServiceRemoteDiscardTest {
+             searchContentService = mockk(relaxed = true),
+             syncRuntimeInfoDao = syncRuntimeInfoDao,
+             taskSubmitter = taskSubmitter,
+-            userDataPathProvider = mockk<UserDataPathProvider>(relaxed = true),
++            userDataPathProvider = userDataPathProvider,
+         )
+ 
+     /** Runs the submitted block so the clipboard/release side effects actually happen. */
+@@ -381,22 +395,240 @@ class PasteReleaseServiceRemoteDiscardTest {
+         }
+ 
+     @Test
+-    fun `receives interrupted by the last shutdown are discarded`() =
++    fun `receives interrupted by the last shutdown are discarded and orphaned deleted rows queued for reclamation`() =
+         runBlocking {
+             val pasteDao = mockk<PasteDao>(relaxed = true)
++            val queuedDeletes = mutableListOf<Long>()
++            val taskSubmitter =
++                mockk<TaskSubmitter>().also { submitter ->
++                    coEvery { submitter.submit(any()) } coAnswers {
++                        val builder =
++                            mockk<TaskBuilder>(relaxed = true).also { b ->
++                                every { b.addDeletePasteTasks(any()) } answers {
++                                    queuedDeletes += firstArg<List<Long>>()
++                                    b
++                                }
++                            }
++                        firstArg<suspend TaskBuilder.() -> Unit>().invoke(builder)
++                    }
++                }
++            coEvery { pasteDao.getDeletedPasteIds() } returns listOf(1L, 2L)
+             coEvery { pasteDao.getRemoteLoadingPasteIds() } returns listOf(3L, 5L)
+             coEvery { pasteDao.markDeleteFailedReceive(any()) } returns Result.success(Unit)
+-            val service = newService(pasteDao = pasteDao)
++            val service = newService(pasteDao = pasteDao, taskSubmitter = taskSubmitter)
+ 
+             service.discardInterruptedReceives()
+ 
++            assertEquals(listOf(1L, 2L), queuedDeletes)
++            coVerify(exactly = 0) { pasteDao.deletePasteData(any()) }
+             coVerify(exactly = 1) { pasteDao.markDeleteFailedReceive(3L) }
+             coVerify(exactly = 1) { pasteDao.markDeleteFailedReceive(5L) }
+             // The pre-allocated files outside managed storage are looked up per row
+             coVerify(exactly = 1) { pasteDao.getLoadingPasteData(3L) }
+             coVerify(exactly = 1) { pasteDao.getLoadingPasteData(5L) }
+         }
+ 
++    @Test
++    fun `startup sweep reschedules unexpired cut rows and queues expired ones for background deletion`() =
++        runBlocking {
++            val pasteDao = mockk<PasteDao>(relaxed = true)
++            val now = DateUtils.nowEpochMilliseconds()
++            val queuedDeletes = mutableListOf<Long>()
++            val rescheduled =
+```
+
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/path/PasteDirectoryCleanupTest.kt` (modified, +30/-0)
+```diff
+@@ -200,4 +200,34 @@ class PasteDirectoryCleanupTest {
+ 
+         assertFalse(file.parentFile.exists())
+     }
++
++    @Test
++    fun `deleting a paste does not delete managed files belonging to another paste id`(
++        @TempDir storage: File,
++    ) {
++        val provider = provider(storage)
++        val day = 1_700_000_000_000L
++        val activePath = relativePath(1L, day, "doc.pdf")
++        val activeFile = storage.resolve("files").write(activePath)
++        val ownFile = storage.resolve("files").write(relativePath(50L, day, "temp.part"))
++
++        pasteData(50L, day, listOf(activePath)).clear(provider)
++
++        assertTrue(activeFile.exists(), "active paste's managed file must survive colliding legacy path")
++        assertFalse(ownFile.parentFile.exists(), "deleted paste's own coordinate directory should still be removed")
++    }
++
++    @Test
++    fun `deleting a paste does not delete managed files belonging to another app instance`(
++        @TempDir storage: File,
++    ) {
++        val provider = provider(storage)
++        val day = 1_700_000_000_000L
++        val otherDevicePath = fileUtils.createPasteRelativePath(PasteCoordinate(7L, "other-app", day), "doc.pdf")
++        val otherDeviceFile = storage.resolve("files").write(otherDevicePath)
++
++        pasteData(7L, day, listOf(otherDevicePath)).clear(provider)
++
++        assertTrue(otherDeviceFile.exists(), "another device's managed file must survive")
++    }
+ }
+```
+
+**File**: `shared/src/commonMain/kotlin/com/crosspaste/db/paste/PasteDao.kt` (modified, +4/-0)
+```diff
+@@ -20,6 +20,10 @@ interface PasteDao : SearchPasteData {
+ 
+     suspend fun getRemoteLoadingPasteIds(): List<Long>
+ 
++    suspend fun getDeletedPasteIds(): List<Long> = emptyList()
++
++    suspend fun getPendingDelayedDeleteDeadlines(pasteIds: List<Long>): Map<Long, Long> = emptyMap()
++
+     fun getLoadedPasteDataBlock(id: Long): PasteData?
+ 
+     suspend fun getLatestLoadedPasteData(): PasteData?
+```
+
+**File**: `shared/src/commonMain/kotlin/com/crosspaste/db/paste/SqlPasteDao.kt` (modified, +37/-0)
+```diff
+@@ -4,6 +4,9 @@ import app.cash.sqldelight.Query
+ import app.cash.sqldelight.coroutines.asFlow
+ import com.crosspaste.Database
+ import com.crosspaste.app.AppInfo
++import com.crosspaste.db.task.DelayedDeleteExtraInfo
++import com.crosspaste.db.task.PasteTaskExtraInfo
++import com.crosspaste.db.task.TaskType
+ import com.crosspaste.paste.PasteCollection
+ import com.crosspaste.paste.PasteData
+ import com.crosspaste.paste.PasteExportParam
+@@ -17,6 +20,7 @@ import com.crosspaste.path.UserDataPathProvider
+ import com.crosspaste.task.TaskSubmitter
+ import com.crosspaste.utils.DateUtils
+ import com.crosspaste.utils.LoggerExtension.logExecutionTime
++import com.crosspaste.utils.SharedJsonUtils
+ import com.crosspaste.utils.ioDispatcher
+ import io.github.oshai.kotlinlogging.KotlinLogging
+ import kotlinx.coroutines.flow.Flow
+@@ -79,6 +83,39 @@ class SqlPasteDao(
+             pasteDatabaseQueries.getRemoteLoadingPasteIds().executeAsList()
+         }
+ 
++    override suspend fun getDeletedPasteIds(): List<Long> =
++        withContext(ioDispatcher) {
++            pasteDatabaseQueries.getDeletedPasteIds().executeAsList()
++        }
++
++    override suspend fun getPendingDelayedDeleteDeadlines(pasteIds: List<Long>): Map<Long, Long> {
++        if (pasteIds.isEmpty()) return emptyMap()
++        return withContext(ioDispatcher) {
++            val deadlines = mutableMapOf<Long, Long>()
++            val seenPasteIds = HashSet<Long>()
++            pasteIds.distinct().chunked(500).forEach { chunk ->
++                database.pasteTaskDatabaseQueries
++                    .getDeleteTasksByPasteDataIds(chunk)
++                    .executeAsList()
++                    .forEach { row ->
++                        val pasteDataId = row.pasteDataId ?: return@forEach
++                        if (!seenPasteIds.add(pasteDataId)) return@forEach
++                        if (row.taskType == TaskType.DELAYED_DELETE_PASTE_TASK) {
++                            val extraInfo =
++                                runCatching {
++                                    SharedJsonUtils.JSON.decodeFromString<PasteTaskExtraInfo>(row.extraInfo)
++                                        as? DelayedDeleteExtraInfo
++                                }.getOrNull()
++                            if (extraInfo != null) {
++                                deadlines[pasteDataId] = extraInfo.executeAfter
++                            }
++                        }
++                    }
++            }
++            deadlines
++        }
++    }
++
+     override suspend fun getLoadingPasteData(id: Long): PasteData? =
+         withContext(ioDispatcher) {
+             pasteDatabaseQueries
+```
+
+**File**: `shared/src/commonMain/kotlin/com/crosspaste/paste/PasteCollectionExt.kt` (modified, +2/-1)
+```diff
+@@ -8,9 +8,10 @@ import com.crosspaste.path.UserDataPathProvider
+ fun PasteCollection.clear(
+     clearResource: Boolean = true,
+     userDataPathProvider: UserDataPathProvider,
++    ownerCoordinate: PasteCoordinate? = null,
+ ) {
+     pasteItems.forEach {
+-        it.clear(clearResource, userDataPathProvider)
++        it.clear(clearResource, userDataPathProvider, ownerCoordinate)
+     }
+ }
+ 
+```
+
+**File**: `shared/src/commonMain/kotlin/com/crosspaste/paste/PasteDataExt.kt` (modified, +4/-1)
+```diff
+@@ -6,15 +6,18 @@ import com.crosspaste.paste.item.clearRenderingFiles
+ import com.crosspaste.path.UserDataPathProvider
+ 
+ fun PasteData.clear(userDataPathProvider: UserDataPathProvider) {
++    val pasteCoordinate = getPasteCoordinate()
+     (pasteAppearItem as? UrlPasteItem)?.clearRenderingFiles(
+-        pasteCoordinate = getPasteCoordinate(),
++        pasteCoordinate = pasteCoordinate,
+         userDataPathProvider = userDataPathProvider,
+     )
+     pasteAppearItem?.clear(
+         userDataPathProvider = userDataPathProvider,
++        ownerCoordinate = pasteCoordinate,
+     )
+     pasteCollection.clear(
+         userDataPathProvider = userDataPathProvider,
++        ownerCoordinate = pasteCoordinate,
+     )
+     userDataPathProvider.deletePasteDirectories(this)
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5381** (2026-12-08): :bug: avoid persisting sender paths in LOADING rows and reclaim orphaned DELETED rows on startup (@guiyanakuang)
 - **PR #5378** (2026-12-06): :memo: sync 2.3.2.2845 changelog entries and Glama Dockerfile defaults (@guiyanakuang)
 - **PR #5377** (2026-12-04): :arrow_up: bump nucleus.tray to 3.0.2 and filekit to 0.17.1 (@guiyanakuang)
 - **PR #5376** (2026-12-04): :zap: avoid duplicate cross-border OSS upload and tune ossutil concurrency (@guiyanakuang)
 - **PR #5375** (2026-12-05): ⬆️ Bump io.mockk:mockk from 1.14.12 to 1.14.13 (@dependabot[bot])
 - **PR #5374** (2026-12-05): ⬆️ Bump com.github.ajalt.clikt:clikt from 5.1.0 to 5.2.1 (@dependabot[bot])
-- **PR #5373** (2026-12-04): ⬆️ Bump ktor from 3.6.1 to 3.6.2 (@dependabot[bot])
 
 ---
 
@@ -884,35 +1225,49 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. :memo: sync 2.3.2.2845 changelog entries and Glama Dockerfile defaults
+## X. :bug: harden startup receive cleanup and orphaned DELETED reclamation
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/src/commonMain/kotlin/com/crosspaste/paste/PasteReleaseService.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `56488e62`: :memo: sync 2.3.2.2845 changelog entries and Glama Dockerfile defaults. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `20bdbaa9`: :bug: harden startup receive cleanup and orphaned DELETED reclamation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/commonMain/kotlin/com/crosspaste/paste/PasteReleaseService.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-- :zap: Avoid duplicate cross-border OSS upload and tune ossutil concurrency (#5376)
-- :arrow_up: Bump com.github.ajalt.clikt:clikt from 5.1.0 to 5.2.1 (#5374)
-- :arrow_up: Bump io.mockk:mockk from 1.14.12 to 1.14.13 (#5375)
-- :arrow_up: Bump nucleus.tray to 3.0.2 and filekit to 0.17.1 (#5377)
-- :arrow_up: Bump ktor from 3.6.1 to 3.6.2 (#5373)
+     * Discards remote file receives an earlier run left unfinished and schedules background
+     * reclamation for any rows left in [PasteState.DELETED] whose in-memory delete task did
+     * not finish before exit. Rows from a recent Cut whose delayed-delete deadline has not
+     * expired yet are rescheduled for the remaining delay so files referenced on the system
+     * clipboard stay readable until their deadline passes; expired or regular deleted rows
+     * are dispatched to the background delete worker so reclaiming large file histories does
+     * not block startup. Pull tasks, delete tasks, and push sessions do not survive a restart
+     * and are deliberately not replayed (#4797), so those rows and their managed files would
+     * otherwise stay forever. Must run before the sync server starts, while no receive or
+     * delete task of this run can exist.
+            val orphanedDeletedIds = pasteDao.getDeletedPasteIds()
+            if (orphanedDeletedIds.isNotEmpty()) {
+                val now = DateUtils.nowEpochMilliseconds()
+                val delayedDeadlines = pasteDao.getPendingDelayedDeleteDeadlines(orphanedDeletedIds)
+                val immediateDeleteIds = mu
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+     * Discards remote file receives an earlier run left unfinished. Pull tasks and push
+     * sessions do not survive a restart, and are deliberately not replayed (#4797), so
+     * their LOADING rows would otherwise stay forever, along with pre-allocated files.
+     * Must run before the sync server starts, while no receive of this run can exist.
+        val id = pasteDao.createPasteData(pasteData, PasteState.LOADING)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `56488e62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `20bdbaa9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

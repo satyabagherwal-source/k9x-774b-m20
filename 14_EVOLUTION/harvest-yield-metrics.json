@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T09:32:01.260Z",
-  "total_cycles_completed": 16825,
-  "total_learnings_persisted": 16825,
-  "total_rules_promoted": 14432,
+  "last_updated": "2026-12-10T09:43:42.513Z",
+  "total_cycles_completed": 16827,
+  "total_learnings_persisted": 16827,
+  "total_rules_promoted": 14433,
   "history": [
-    {
-      "timestamp": "2026-12-09T19:47:26.648Z",
-      "repository": "ai-sage/GigaAM-v4",
-      "learningId": "learn-huggingface-ai-sage-gigaam-v4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T19:47:39.530Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T20:01:14.520Z",
       "repository": "grpc/grpc-rust",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-10T09:32:01.260Z",
       "repository": "meilisearch/meilisearch",
       "learningId": "learn-github-meilisearch-meilisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T09:43:36.082Z",
+      "repository": "openai/whisper-large-v3",
+      "learningId": "learn-huggingface-openai-whisper-large-v3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T09:43:42.513Z",
+      "repository": "CrossPaste/crosspaste-desktop",
+      "learningId": "learn-github-crosspaste-crosspaste-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

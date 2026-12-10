@@ -40,8 +40,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T09:32:04.919Z",
-    "lastVerified": "2026-12-10T09:32:04.919Z",
+    "lastChecked": "2026-12-10T09:43:46.418Z",
+    "lastVerified": "2026-12-10T09:43:46.418Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -326,17 +326,17 @@
   "pathwaycom-llm-app": {
     "name": "llm-app",
     "officialUrl": "https://github.com/pathwaycom/llm-app",
-    "lastChecked": "2026-12-09T09:55:19.028Z",
+    "lastChecked": "2026-12-10T09:43:43.588Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-12-09T09:55:19.028Z"
+    "lastVerified": "2026-12-10T09:43:43.588Z"
   },
   "nucleoidai-nucleoid": {
     "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-10T08:56:18.539Z",
-    "lastVerified": "2026-12-10T08:56:18.539Z",
+    "lastChecked": "2026-12-10T09:43:46.024Z",
+    "lastVerified": "2026-12-10T09:43:46.024Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1387,9 +1387,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-10T04:06:29.763Z",
+    "lastChecked": "2026-12-10T09:43:41.326Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-10T04:06:29.763Z"
+    "lastVerified": "2026-12-10T09:43:41.326Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4415,12 +4415,12 @@
     "officialUrl": "https://huggingface.co/openai/whisper-large-v3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T17:58:40.846Z",
-    "lastVerified": "2026-12-05T17:58:40.846Z",
+    "lastChecked": "2026-12-10T09:43:33.858Z",
+    "lastVerified": "2026-12-10T09:43:33.858Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openai-whisper-large-v3",
-    "contentHash": "2af37b551ac8a47cb42f1db41ad7e5fd1e6121e8033f45aff9715361dd3d5c74",
+    "contentHash": "5b076f5fb1f152c33e4e1d8a14b65c56042e201d8dbf64c9fc124c7a062431da",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5962,9 +5962,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-09T12:26:56.271Z",
+    "lastChecked": "2026-12-10T09:43:38.594Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-09T12:26:56.271Z"
+    "lastVerified": "2026-12-10T09:43:38.594Z"
   },
   "apache-zookeeper": {
     "name": "zookeeper",
@@ -8260,14 +8260,14 @@
     "officialUrl": "https://github.com/CrossPaste/crosspaste-desktop",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-07T12:43:29.812Z",
-    "lastVerified": "2026-12-07T12:43:29.812Z",
+    "lastChecked": "2026-12-10T09:43:40.856Z",
+    "lastVerified": "2026-12-10T09:43:40.856Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crosspaste-crosspaste-desktop",
-    "contentHash": "595286c5d9b331597457c87afd86719114593779f8372315dfc2746397cbde85",
+    "contentHash": "9c7bcd65bbf287124c59aa908105931e18e2ffd153df8a4b832316eb9b6aeef8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9097,9 +9097,9 @@
   "mrjackwills-oxker": {
     "name": "oxker",
     "officialUrl": "https://github.com/mrjackwills/oxker",
-    "lastChecked": "2026-12-09T02:22:34.130Z",
+    "lastChecked": "2026-12-10T09:43:31.002Z",
     "revisionIdentifier": "791342c0",
-    "lastVerified": "2026-12-09T02:22:34.130Z"
+    "lastVerified": "2026-12-10T09:43:31.002Z"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf": {
     "name": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",

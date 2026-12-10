@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T09:32:08.667Z",
+  "last_updated": "2026-12-10T09:43:50.254Z",
   "total_verified_learnings": 9278,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33543,
+  "total_items": 33545,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "363057f9b487a4a3f658e9397464f1630023cbead692d01c71d1a7630551203e",
+      "content_hash": "7f0aa3801104d407d86ac0576e2527dd964166d1406d27f00aab81841db3bec5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T05:40:40.147Z"
+      "persisted_at": "2026-12-10T09:43:49.950Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "efdaadd4cd1d1739c1efc965ab036fcee19ef5419feaea6448dc61a3a9fefdb1",
+      "content_hash": "24132928100a8cd22c4686dc4a9e0df8837032a529523a361fdc9102d4fca7b0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T05:40:40.435Z"
+      "persisted_at": "2026-12-10T09:43:50.254Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -222505,7 +222505,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/whisper-large-v3",
       "source_version": "hf-openai-whisper-large-v3",
-      "content_hash": "2af37b551ac8a47cb42f1db41ad7e5fd1e6121e8033f45aff9715361dd3d5c74",
+      "content_hash": "5b076f5fb1f152c33e4e1d8a14b65c56042e201d8dbf64c9fc124c7a062431da",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md",
       "promoted_rules": [
@@ -222525,7 +222525,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T17:58:41.394Z",
+      "verified_at": "2026-12-10T09:43:35.712Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254424,8 +254424,8 @@
       "slug": "crosspaste-crosspaste-desktop",
       "platform": "github",
       "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
-      "source_version": "56488e62",
-      "content_hash": "595286c5d9b331597457c87afd86719114593779f8372315dfc2746397cbde85",
+      "source_version": "20bdbaa9",
+      "content_hash": "9c7bcd65bbf287124c59aa908105931e18e2ffd153df8a4b832316eb9b6aeef8",
       "dossier_path": "07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
       "promoted_rules": [
@@ -254478,6 +254478,11 @@
           "number": 12752,
           "title": ":memo: sync 2.3.2.2845 changelog entries and Glama Dockerfile defaults",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13330,
+          "title": ":bug: harden startup receive cleanup and orphaned DELETED reclamation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254485,7 +254490,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T12:43:31.008Z",
+      "verified_at": "2026-12-10T09:43:42.100Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254551,10 +254556,10 @@
       "relative_path": "08_VERIFICATION/crosspaste-crosspaste-desktop-verification-protocol-empirical-defect-shield-for-.md",
       "title": "Verification Protocol: Empirical Defect Shield for CrossPaste/crosspaste-desktop",
       "repository": "CrossPaste/crosspaste-desktop",
-      "source_version": "56488e62",
-      "content_hash": "4b1cdc2160b64ff3e6d4630ccb133495a0f6a0ffe3087da144125c30f38e25c5",
+      "source_version": "20bdbaa9",
+      "content_hash": "67cb5941b28d561edc34ecc6eb686863e08cc53bc92c2f27225d73917e5624cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:43:32.163Z"
+      "persisted_at": "2026-12-10T09:43:43.631Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-base-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-base-learnings-core-",
@@ -254600,9 +254605,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crosspaste-crosspaste-desktop-learnings",
       "repository": "crosspaste-crosspaste-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e16f3668d21c794ce1dc92e04d27d2d6d2ee8e19accff8d578a7e30116c12a0",
+      "content_hash": "289a8b8021bcac1cc00d8220203fc638ecb2e432989fa43ee901a0c724fa91f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:44:12.731Z"
+      "persisted_at": "2026-12-10T09:43:48.477Z"
     },
     "learn-github-1jehuang-jcode": {
       "learning_id": "learn-github-1jehuang-jcode",
@@ -302166,10 +302171,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-architecture-intelligence-crosspaste-crosspaste-de.md",
       "title": "Architecture Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "repository": "CrossPaste/crosspaste-desktop",
-      "source_version": "56488e62",
-      "content_hash": "2c8b3818a989e027649d3b6c518d17b685d25587f39fcee9ffdd9e7869aadc31",
+      "source_version": "20bdbaa9",
+      "content_hash": "99747f58309ec563668bbf0b721f5402892bdd27139e565ea7f792fc9a244574",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T12:43:31.907Z"
+      "persisted_at": "2026-12-10T09:43:43.296Z"
     },
     "rule-9168": {
       "learning_id": "rule-9168",
@@ -302381,9 +302386,9 @@
       "title": "Architecture Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "repository": "crosspaste-crosspaste-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "081779d2f6c6a16da27155f5d6b4de75d58f16332a8ee598979fe2415adec122",
+      "content_hash": "a872645c0a3d39f8f071ee0e4ef19ac24496741b2c82aa3dccc15b9a377c7000",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T12:44:12.436Z"
+      "persisted_at": "2026-12-10T09:43:48.181Z"
     },
     "rule-9173": {
       "learning_id": "rule-9173",
@@ -307422,9 +307427,9 @@
       "title": "Research & Knowledge Intelligence: openai/whisper-large-v3 Core Invariants",
       "repository": "openai/whisper-large-v3",
       "source_version": "hf-openai-whisper-large-v3",
-      "content_hash": "67cda6926224c24b79498f9cd70136ed610969e08724c5d151fc196310b5ee50",
+      "content_hash": "93fbc4df2dfa3b389a7544f68233338d79bdeb261df3ba159c57de59a36cfbd9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T17:58:41.990Z"
+      "persisted_at": "2026-12-10T09:43:36.463Z"
     },
     "rule-9275": {
       "learning_id": "rule-9275",
@@ -307460,9 +307465,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-whisper-large-v3-learnings Core Invariants",
       "repository": "hf-openai-whisper-large-v3-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e09a36970cb597ff24ad8ea50c6a45adcc704ba87f0e26ccadf1ce31981884d",
+      "content_hash": "c74a1890715a9af1776b0b74701cb6e74ac5ac37bbfab3959479776d54a16cf8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T17:58:54.841Z"
+      "persisted_at": "2026-12-10T09:43:47.048Z"
     },
     "candidate_directive-deps-update-dependency-trufflesecurity-trufflehog-to-v3-99-9": {
       "item_id": "candidate_directive-deps-update-dependency-trufflesecurity-trufflehog-to-v3-99-9",
@@ -464305,13 +464310,13 @@
       "item_id": "candidate_directive-ai-show-the-server-output-when-opencode-never-announces-its-listener",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-P25D-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DRP2-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
       "title": "ai): show the server output when OpenCode never announces its listener",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d424efaec70e4256a618d99690977e3308aca3d3409c0503e2953398c0f7b4a3",
+      "content_hash": "70a34ccb2b4591a1e1460e9d764d7f4e6e7e7142c22e62e67a27b8c68da90a41",
       "domain_letter": "H",
-      "persisted_at": "2026-12-10T05:40:39.853Z"
+      "persisted_at": "2026-12-10T09:43:49.629Z"
     },
     "candidate_directive-datastore-register-the-expired-relationships-gc-metric": {
       "item_id": "candidate_directive-datastore-register-the-expired-relationships-gc-metric",
@@ -467605,6 +467610,32 @@
       "content_hash": "a38f500903bcf7c8565ec62121450a6a5686d79e045c3d488d30aa54a265f458",
       "domain_letter": "K",
       "persisted_at": "2026-12-10T09:32:08.086Z"
+    },
+    "rule-13330": {
+      "learning_id": "rule-13330",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13330,
+      "title": ":bug: harden startup receive cleanup and orphaned DELETED reclamation",
+      "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
+      "source_version": "20bdbaa9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T09:43:42.100Z"
+    },
+    "candidate_directive-bug-harden-startup-receive-cleanup-and-orphaned-deleted-reclamation": {
+      "item_id": "candidate_directive-bug-harden-startup-receive-cleanup-and-orphaned-deleted-reclamation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DQB5-bug-harden-startup-receive-cleanup-and-orphaned-deleted-reclamation.md",
+      "title": ":bug: harden startup receive cleanup and orphaned DELETED reclamation",
+      "repository": "crosspaste-crosspaste-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3d33ea2ce3c328da28feeeb528b601f08bb78f3741cf0234e8251a07803d1373",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T09:43:47.826Z"
     }
   },
   "ai-builder-brain": {

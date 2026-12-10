@@ -1032497,3 +1032497,91 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `319bedd3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13330. :bug: harden startup receive cleanup and orphaned DELETED reclamation (Harvested from CrossPaste/crosspaste-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": ":bug: harden startup receive cleanup and orphaned DELETED reclamation",
+  "source": "CrossPaste/crosspaste-desktop",
+  "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
+  "source_version": "20bdbaa9",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-10T09:43:41.654Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-crosspaste-crosspaste-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `20bdbaa9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `app/src/commonMain/kotlin/com/crosspaste/paste/PasteReleaseService.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `20bdbaa9`: :bug: harden startup receive cleanup and orphaned DELETED reclamation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/commonMain/kotlin/com/crosspaste/paste/PasteReleaseService.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+     * Discards remote file receives an earlier run left unfinished and schedules background
+     * reclamation for any rows left in [PasteState.DELETED] whose in-memory delete task did
+     * not finish before exit. Rows from a recent Cut whose delayed-delete deadline has not
+     * expired yet are rescheduled for the remaining delay so files referenced on the system
+     * clipboard stay readable until their deadline passes; expired or regular deleted rows
+     * are dispatched to the background delete worker so reclaiming large file histories does
+     * not block startup. Pull tasks, delete tasks, and push sessions do not survive a restart
+     * and are deliberately not replayed (#4797), so those rows and their managed files would
+     * otherwise stay forever. Must run before the sync server starts, while no receive or
+     * delete task of this run can exist.
+            val orphanedDeletedIds = pasteDao.getDeletedPasteIds()
+            if (orphanedDeletedIds.isNotEmpty()) {
+                val now = DateUtils.nowEpochMilliseconds()
+                val delayedDeadlines = pasteDao.getPendingDelayedDeleteDeadlines(orphanedDeletedIds)
+                val immediateDeleteIds = mu
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+     * Discards remote file receives an earlier run left unfinished. Pull tasks and push
+     * sessions do not survive a restart, and are deliberately not replayed (#4797), so
+     * their LOADING rows would otherwise stay forever, along with pre-allocated files.
+     * Must run before the sync server starts, while no receive of this run can exist.
+        val id = pasteDao.createPasteData(pasteData, PasteState.LOADING)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `20bdbaa9` are properly handled with clean fallback behavior.

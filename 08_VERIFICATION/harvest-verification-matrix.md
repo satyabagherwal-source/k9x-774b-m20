@@ -17814,3 +17814,5 @@
 | `CYCLE-20261210-YGHZ` | `2026-12-10T09:31:55.271Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13327` | Yes (`f4609228...`) |
 | `CYCLE-20261210-YJUK` | `2026-12-10T09:31:59.612Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13328` | Yes (`d004054b...`) |
 | `CYCLE-20261210-YL3Z` | `2026-12-10T09:32:01.247Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13329` | Yes (`6aedfd33...`) |
+| `CYCLE-20261210-DH8J` | `2026-12-10T09:43:36.067Z` | `openai/whisper-large-v3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md` | Yes (`5b076f5f...`) |
+| `CYCLE-20261210-DM79` | `2026-12-10T09:43:42.501Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13330` | Yes (`9c7bcd65...`) |
