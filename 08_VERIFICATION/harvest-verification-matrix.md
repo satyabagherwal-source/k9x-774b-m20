@@ -17755,3 +17755,7 @@
 | `CYCLE-20261210-HXSS` | `2026-12-10T06:03:07.228Z` | `DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md` | Yes (`b93b476f...`) |
 | `CYCLE-20261210-I6P4` | `2026-12-10T06:03:18.760Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13285` | Yes (`2af38ed2...`) |
 | `CYCLE-20261210-I9PC` | `2026-12-10T06:03:22.656Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13286` | Yes (`1670a78e...`) |
+| `CYCLE-20261210-WCSG` | `2026-12-10T06:14:19.840Z` | `ibm-granite/granite-docling-v2-500m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md` | Yes (`98a91ad4...`) |
+| `CYCLE-20261210-WING` | `2026-12-10T06:14:27.436Z` | `mikepenz/AboutLibraries` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13287` | Yes (`b121e1b9...`) |
+| `CYCLE-20261210-WMJ3` | `2026-12-10T06:14:32.463Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13288` | Yes (`82e194c3...`) |
+| `CYCLE-20261210-WO7D` | `2026-12-10T06:14:34.633Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13289` | Yes (`ee7aee28...`) |

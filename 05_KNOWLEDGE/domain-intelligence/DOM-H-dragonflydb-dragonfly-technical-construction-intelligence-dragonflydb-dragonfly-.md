@@ -4,24 +4,24 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "0cf24d3c",
+  "source_version": "0195533d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T05:40:42.550Z",
+  "timestamp": "2026-12-10T06:14:34.955Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `0cf24d3c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T05:40:42.550Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `0195533d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-10T06:14:34.955Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 60%
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dragonflydb/dragonfly:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T05:40:40.575Z  
+> **Harvest Timestamp**: 2026-12-10T06:14:33.042Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32076 stars
+- **Stars / Engagement**: 32079 stars
 
 ---
 
@@ -2335,283 +2335,119 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0cf24d3c` (2026-12-08)
-**Commit Message**: fix(aof): checkpoint after a replay whose logs disagree on a global command (#8898)
+### Incident Patch 1: `5fe102d7` (2026-12-09)
+**Commit Message**: fix(aof): link and unlink AOF files through io_uring (#8962)
 
 Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
 
-**File**: `src/server/journal/aof_replay.cc` (modified, +12/-9)
+**File**: `src/server/journal/aof_manifest.cc` (modified, +2/-3)
 ```diff
-@@ -93,7 +93,7 @@ error_code ReplayChain(string_view dir, ShardId sid, uint32_t source_count, AofM
- }  // namespace
- 
- error_code ReplayAof(string_view dir, const AofManifest& manifest, Service* service,
--                     const atomic_bool* cancel, vector<AofResume>* resume) {
-+                     const atomic_bool* cancel, vector<AofResume>* resume, bool* needs_checkpoint) {
-   // The log's shard count: one chain per source shard, whatever the shard count is now.
-   uint32_t source_count = manifest.cuts.size();
-   bool same_shards = source_count == shard_set->size();
-@@ -110,16 +110,16 @@ error_code ReplayAof(string_view dir, const AofManifest& manifest, Service* serv
-                               same_shards ? &(*resume)[sid] : nullptr, &max_txids[sid]);
- 
-     // A chain that ended, cleanly or torn, never reaches another barrier: stop counting it, so
--    // longer chains can run a global command it lacks.
--    // TODO: that global command then exists only in the longer chains, and resuming the logs as
--    // they are breaks a later restart. For example, with shards A and B:
-+    // longer chains can run a global command it lacks. That command then exists only in the
-+    // longer chains, and resuming the logs as they are breaks a later restart. For example, with
-+    // shards A and B:
-     //   Run 1: FLUSHALL G1 reaches B's log but not A's (A's log just ends before it). Crash.
-     //   Restart 1: A ends and leaves; B runs G1 alone. Both logs resume.
--    //   Run 2: new writes, then FLUSHALL G2 is logged on both shards. Crash.
--    //   Restart 2: A's first global command is G2, B's is G1. Their txids differ, so the round
--    //   is cancelled (kOutOfOrder) and startup fails until the files are fixed by hand. Without
--    //   G2, A would end and leave, and B would run G1 alone after run 2's writes, erasing them.
--    // Fix: checkpoint in LOADING after restart 1, see "Resuming the log" in docs/aof.md.
-+    //   Run 2: new writes. Crash.
-+    //   Restart 2: A replays run 2's writes and leaves; B runs G1 alone, erasing them. Had run 2
-+    //   logged FLUSHALL G2 on both shards, A would meet G2 and B G1: their txids differ, so the
-+    //   round is cancelled (kOutOfOrder) and startup fails.
-+    // needs_checkpoint makes restart 1 checkpoint in LOADING, so no later replay reaches G1.
-     if (!errors[sid]) {
-       mse->RemoveFlow();
-     } else {
-@@ -148,6 +148,9 @@ error_code ReplayAof(string_view dir, const AofManifest& manifest, Service* serv
-       return ec;
+@@ -158,8 +158,7 @@ bool IsCurrentBaseFile(string_view name, const AofManifest& manifest) {
+ error_code RemoveFiles(string_view dir, const vector<string>& paths) {
+   for (const string& path : paths) {
+     LOG(INFO) << "Removing AOF file " << path;
+-    if (unlink(path.c_str()) != 0)
+-      return LastErrno();
++    RETURN_ON_ERR(util::fb2::Unlink(path.c_str()));
    }
+   return paths.empty() ? error_code{} : AofSyncDir(string(dir));
+ }
+@@ -248,7 +247,7 @@ error_code WriteAofManifest(string_view dir, const AofManifest& manifest) {
+     return file.error();
  
-+  *needs_checkpoint = mse->RanWithoutAllFlows();
-+  LOG_IF(INFO, *needs_checkpoint) << "AOF logs disagree on a global command: taking a checkpoint";
-+
-   // MultiShardExecution checks that shards meet the same global command by comparing txids.
-   // Txids must not repeat across restarts, or shards that diverged at a crash pass that check: in
-   // the example above, G2 could get G1's txid, and restart 2 would run them as one command.
+   // On failure, drop the tmp file: the old manifest stays in place until the rename.
+-  absl::Cleanup remove_tmp = [&] { unlink(tmp_path.c_str()); };
++  absl::Cleanup remove_tmp = [&] { std::ignore = util::fb2::Unlink(tmp_path.c_str()); };
+   RETURN_ON_ERR((*file)->Write(io::Buffer(text), 0, 0));
+   RETURN_ON_ERR((*file)->FSync(IORING_FSYNC_DATASYNC));
+   RETURN_ON_ERR((*file)->Close());
 ```
 
-**File**: `src/server/journal/aof_replay.h` (modified, +6/-3)
+**File**: `src/server/journal/aof_segment_writer.cc` (modified, +11/-14)
 ```diff
-@@ -28,16 +28,19 @@ struct AofResume {
+@@ -13,7 +13,6 @@
+ #include <fcntl.h>
+ // For IORING_FSYNC_DATASYNC.
+ #include <linux/io_uring.h>
+-#include <unistd.h>
  
- // Replays each shard's log, starting at the manifest's cut, on top of the loaded base.
- // If the shard count is unchanged, fills resume with where each log continues; otherwise leaves it
--// empty. Returns operation_canceled if cancel is set.
-+// empty. Returns operation_canceled if cancel is set. Sets needs_checkpoint if a global command ran
-+// after a shard's log ended: the logs disagree on it, so a base must cover the data before they
-+// resume.
- std::error_code ReplayAof(std::string_view dir, const AofManifest& manifest, Service* service,
--                          const std::atomic_bool* cancel, std::vector<AofResume>* resume);
-+                          const std::atomic_bool* cancel, std::vector<AofResume>* resume,
-+                          bool* needs_checkpoint);
- 
- #else
- 
- // The chain reader needs io_uring files, so --aof is rejected before replay.
- inline std::error_code ReplayAof(std::string_view dir, const AofManifest& manifest,
-                                  Service* service, const std::atomic_bool* cancel,
--                                 std::vector<AofResume>* resume) {
-+                                 std::vector<AofResume>* resume, bool* needs_checkpoint) {
-   return std::make_error_code(std::errc::not_supported);
- }
- 
-```
-
-**File**: `src/server/journal/journal_test.cc` (modified, +6/-0)
-```diff
-@@ -634,6 +634,9 @@ TEST(MultiShardExecution, EndOfLogWakeup) {
-   exe.RemoveFlow();
-   flow0.Join();
-   EXPECT_EQ(applied, 1);
-+
-+  // flow1's log lacks the command that ran without it.
-+  EXPECT_TRUE(exe.RanWithoutAllFlows());
- }
- 
- TEST(MultiShardExecution, MoveThenFlushall) {
-@@ -664,6 +667,9 @@ TEST(MultiShardExecution, MoveThenFlushall) {
-   for (auto& fb : fibers)
-     fb.Join();
-   EXPECT_EQ(global_applies, 1);
-+
-+  // Both flows reached FLUSHALL before either left.
-+  EXPECT_FALSE(exe.RanWithoutAllFlows());
- }
- 
- TEST(MultiShardExecution, AliasCommandsAreGlobal) {
-```
-
-**File**: `src/server/journal/tx_executor.cc` (modified, +3/-1)
-```diff
-@@ -15,7 +15,8 @@ using namespace facade;
- 
+ #include "base/cycle_clock.h"
+ #include "base/logging.h"
+@@ -23,7 +22,9 @@
  namespace dfly {
  
--MultiShardExecution::MultiShardExecution(uint32_t num_flows) : flows_(num_flows) {
-+MultiShardExecution::MultiShardExecution(uint32_t num_flows)
-+    : flows_(num_flows), initial_flows_(num_flows) {
+ using namespace std;
++using util::fb2::Link;
+ using util::fb2::OpenLinux;
++using util::fb2::Unlink;
+ 
+ namespace {
+ 
+@@ -33,10 +34,6 @@ error_code IoError(int res) {
+   return res < 0 ? error_code{-res, system_category()} : make_error_code(errc::io_error);
  }
  
- #define RETURN_ON_CANCELED()  \
-@@ -62,6 +63,7 @@ MultiShardExecution::Status MultiShardExecution::Execute(TxId txid,
-   // The first flow to see the round complete runs it. Under the lock, so the others cannot pass
-   // before it finished.
-   round_result_ = apply() ? Status::kOk : Status::kFailed;
-+  ran_without_all_flows_ |= flows_ < initial_flows_;
-   arrived_ = 0;
-   ++generation_;
-   cv_.notify_all();
-```
-
-**File**: `src/server/journal/tx_executor.h` (modified, +8/-0)
-```diff
-@@ -51,6 +51,12 @@ class MultiShardExecution {
-   // Wakes every waiting flow; Execute() then fails. Used when sync or replay fails.
-   void CancelAllBlockingEntities();
+-error_code LastErrno() {
+-  return {errno, system_category()};
+-}
+-
+ }  // namespace
  
-+  // A global command ran after a flow had left: the logs that ended before it lack it. Read once
-+  // every flow finished.
-+  bool RanWithoutAllFlows() const {
-+    return ran_without_all_flows_;
-+  }
+ error_code AofSyncDir(const string& dir) {
+@@ -91,13 +88,13 @@ error_code AofSegmentWriter::Open(uint64_t seq) {
+   bool linked = false;
+   absl::Cleanup cleanup = [&] {
+     file_.reset();
+-    unlink(tmp_path.c_str());
++    std::ignore = Unlink(tmp_path.c_str());
+     if (linked)
+-      unlink(path.c_str());
++      std::ignore = Unlink(path.c_str());
+   };
+ 
+   // A stale tmp may be a second name of an existing segment: drop the name, never truncate it.
+-  unlink(tmp_path.c_str());
++  std::ignore = Unlink(tmp_path.c_str());
+   auto res = OpenLinux(tmp_path, O_CREAT | O_EXCL | O_WRONLY, 0644 /* rw-r--r-- */);
+   if (!res)
+     return res.error();
+@@ -109,12 +106,13 @@ error_code AofSegmentWriter::Open(uint64_t seq) {
+   // Header is durable now
+ 
+   // link() fails with EEXIST instead of replacing an existing segment.
+-  if (link(tmp_path.c_str(), path.c_str()) != 0)
+-    return LastErrno();
++  RETURN_ON_ERR(Link(tmp_path.c_str(), path.c_str()));
+   linked = true;
 +
-  private:
-   // Adds the flow to the current round. False if txid is not the round's: the flows got out of
-   // order, so it cancels the rendezvous rather than combining different commands in one round.
-@@ -60,6 +66,8 @@ class MultiShardExecution {
-   util::fb2::CondVar cv_;
-   // Flows still taking part; RemoveFlow lowers it.
-   uint32_t flows_;
-+  const uint32_t initial_flows_;
-+  bool ran_without_all_flows_ = false;
-   // Flows that arrived at the current round, and its txid.
-   uint32_t arrived_ = 0;
-   TxId round_txid_ = 0;
-```
-
-**File**: `src/server/server_family.cc` (modified, +11/-7)
-```diff
-@@ -1291,8 +1291,10 @@ enum class AofResumeResult : uint8_t {
- };
- 
- // Loads the manifest's base, replays the log on top and resumes it. The caller holds LOADING.
-+// Sets needs_checkpoint as ReplayAof() does.
- AofResumeResult ResumeAof(string_view dir, const AofManifest& manifest, Service* service,
--                          const AofRestoreState* restore, const AofLoadFn& load) {
-+                          const AofRestoreState* restore, const AofLoadFn& load,
-+                          bool* needs_checkpoint) {
-   // A crash during a shard count change can leave empty segments whose header has another shard
-   // count than the manifest. Set them aside, or replay refuses them.
-   if (error_code ec = DiscardMismatchedShardCountSegments(dir, manifest); ec)
-@@ -1315,7 +1317,9 @@ AofResumeResult ResumeAof(string_view dir, const AofManifest& manifest, Service*
-   if (ServerState::tlocal()->gstate() == GlobalState::SHUTTING_DOWN)
-     return AofResumeResult::kStopped;
-   vector<AofResume> resume;
--  if (error_code ec = ReplayAof(dir, manifest, service, &restore->cancel, &resume); ec) {
-+  if (error_code ec =
-+          ReplayAof(dir, manifest, service, &restore->cancel, &resume, needs_checkpoint);
-+      ec) {
-     if (ServerState::tlocal()->gstate() == GlobalState::SHUTTING_DOWN)
-       return AofResumeResult::kStopped;
-     if (ec != errc::operation_canceled)
-@@ -1355,8 +1359,9 @@ struct AofBase {
-   // A shutdown stopped the restore: nothing was appended and no streamer runs.
-   bool cancelled = false;
- 
--  // The log was written by another shard count: appending is paused and expiry is off, and a
--  // checkpoint must replace the old chains before serving.
-+  // A checkpoint must cover the replayed data before serving: the log was written by another
-+  // shard count (appending is then paused and expiry is off), or its logs disagree on a global
-+  // command.
-   bool needs_checkpoint = false;
- };
- 
-@@ -1445,7 +1450,7 @@ AofBase RunAof(const string& dir, const AofStartPlan& plan, Service* service,
-       base.rebasing = true;
-       break;
-     case AofStartPlan::Kind::kResume:
--      switch (ResumeAof(dir, plan.manifest, service, restore, load)) {
-+      switch (ResumeAof(dir, plan.manifest, service, restore, load, &base.needs_checkpoint)) {
-         case AofResumeResult::kResumed:
-           base_path = plan.manifest.base_path;
-           break;
-@@ -1886,8 +1891,7 @@ void ServerFamily::Init(util::AcceptServer* acceptor, std::vector<facade::Listen
-           if (base.needs_checkpoint) {
-             if (GenericError ec = DoAofCheckpoint(/*ignore_state=*/true);
-                 ec && ServerState::tlocal()->gstate() != GlobalState::SHUTTING_DOWN) {
--              ErrorAndExit(
--                  absl::StrCat("AOF checkpoint after a shard count change failed: ", ec.Format()));
-+              ErrorAndExit(absl::StrCat("AOF checkpoint after replay failed: ", ec.Format()));
-             }
-             AllowExpiryOnAllShards(true);
-           }
-```
-
-**File**: `tests/dragonfly/aof_test.py` (modified, +37/-2)
-```diff
-@@ -114,6 +114,40 @@ async def test_replay_global_commands(df_factory: DflyInstanceFactory, tmp_path)
-     assert await client.get("last") == "1"
- 
- 
-+@pytest.mark.exclude_epoll
-+@dfly_args({"proactor_threads": 2, "num_shards": 2})
-+async def test_replay_global_command_missing_from_a_log(df_factory: DflyInstanceFactory, tmp_path):
-+    df = df_factory.create(aof=True, dir=str(tmp_path))
-+    await start_and_wait_available_async(df)
-+    client = df.client()
-+    await client.mset({f"old{i}": i for i in range(100)})
-+    await wait_log_written(client)
-+    shard0 = tmp_path / "appendonly-0-0.aof"
-+    size_before = shard0.stat().st_size
-+    await client.flushall()
-+    await client.connection_pool.disconnect()
-+    df.stop()
+   // Fails only if the disk dies; the segment is valid, so a stray tmp is just clutter.
+-  if (unlink(tmp_path.c_str()) != 0)
+-    LOG(WARNING) << "Failed to remove " << tmp_path << ": " << LastErrno().message();
++  if (error_code ec = Unlink(tmp_path.c_str()); ec)
++    LOG(WARNING) << "Failed to remove " << tmp_path << ": " << ec.message();
 +
-+    # A crash before FLUSHALL reached shard 0's log: its log ends cleanly before the command.
-+    os.truncate(shard0, size_before)
-+
-+    # Shard 1 runs FLUSHALL alone. The logs now disagree on it, so the restart checkpoints before
-+    # it serves writes.
-+    await start_and_wait_available_async(df)
-+    client = df.client()
-+    assert await client.dbsize() == 0
-+    await wait_for_aof_base(client, "appendonly-base-1-summary.dfs")
-+    await client.mset({f"new{i}": i for i in range(100)})
-+    await client.connection_pool.disconnect()
-+    df.stop()
-+
-+    # Without the checkpoint, this replay would run shard 1's FLUSHALL again after shard 0's new
-+    # writes, erasing them.
-+    await start_and_wait_available_async(df)
-+    client = df.client()
-+    assert await client.dbsize() == 100
-+
-+
- def crc32c(data: bytes) -> int:
-     crc = 0xFFFFFFFF
-     for b in data:
-@@ -252,11 +286,12 @@ async def test_deleted_base_refuses_start(df_factory: DflyInstanceFactory, tmp_p
- 
- async def wait_log_written(client):
-     # So a kill loses nothing: every record is sealed and written. The buffered bytes, listed per
--    # shard, include the open block.
-+    # shard, include the open block. redis-py parses one shard's value as an int, several as a list.
-     async with async_timeout.timeout(10):
-         while True:
-             info = await client.info("persistence")
--            if all(int(v) == 0 for v in str(info["aof_buffered_bytes"]).split(",")):
-+            buffered = info["aof_buffered_bytes"]
-+            if all(v == 0 for v in (buffered if isinstance(buffered, list) else [buffered])):
-                 return
-             await asyncio.sleep(0.05)
+   // Only the final name remains.
+   RETURN_ON_ERR(AofSyncDir(dir_));
+   std::move(cleanup).Cancel();
+@@ -175,8 +173,7 @@ error_code AofSegmentWriter::Discard() {
+   DCHECK_EQ(tick_id_, 0u);
+   RETURN_ON_ERR(file_->Close());
+   string path = absl::StrCat(dir_, "/", SegmentName(shard_id_, seq_));
+-  if (unlink(path.c_str()) != 0)
+-    return LastErrno();
++  RETURN_ON_ERR(Unlink(path.c_str()));
+   return AofSyncDir(dir_);
+ }
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8969** (2026-12-09): chore(helm-chart): update to v2.2.0 (@github-actions[bot])
+- **PR #8967** (closed): feat(server): delete expired set members and hash fields only on the heartbeat (@kostasrim)
+- **PR #8964** (closed): feat(server): expire hash fields and set members on the heartbeat (@kostasrim)
+- **PR #8963** (closed): feat(core): sweep expired members of sets and hashes (@kostasrim)
+- **PR #8962** (2026-12-09): fix(aof): link and unlink AOF files through io_uring (@kostasrim)
 - **PR #8960** (2026-12-08): feat: add tracking_table_max_keys (@BorysTheDev)
-- **PR #8954** (2026-12-07): fix(rdb): skip empty sets on load instead of failing the load (@kostasrim)
-- **PR #8953** (2026-12-07): fix(server): disable transparent huge pages by default (@junsred)
-- **PR #8952** (2026-12-07): fix(server): improve expiry and server diagnostics (@romange)
-- **PR #8950** (2026-12-07): fix(rdb): deep-validate set and list listpacks on every load path (@vyavdoshenko)
-- **PR #8949** (2026-12-07): fix(search): index repeated numeric values once, reject non-finite ones (@vyavdoshenko)
 
 ---
 
@@ -2631,50 +2467,34 @@ Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. aof): checkpoint after a replay whose logs disagree on a global command
+## X. aof): link and unlink AOF files through io_uring
 
 **RULE**:
-When implementing operations in `src/server/journal/aof_replay.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/journal/aof_manifest.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0cf24d3c`: aof): checkpoint after a replay whose logs disagree on a global command. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5fe102d7`: aof): link and unlink AOF files through io_uring. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/journal/aof_replay.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/journal/aof_manifest.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-                     const atomic_bool* cancel, vector<AofResume>* resume, bool* needs_checkpoint) {
-    // longer chains can run a global command it lacks. That command then exists only in the
-    // longer chains, and resuming the logs as they are breaks a later restart. For example, with
-    // shards A and B:
-    //   Run 2: new writes. Crash.
-    //   Restart 2: A replays run 2's writes and leaves; B runs G1 alone, erasing them. Had run 2
-    //   logged FLUSHALL G2 on both shards, A would meet G2 and B G1: their txids differ, so the
-    //   round is cancelled (kOutOfOrder) and startup fails.
-    // needs_checkpoint makes restart 1 checkpoint in LOADING, so no later replay reaches G1.
-  *needs_checkpoint = mse->RanWithoutAllFlows();
-  LOG_IF(INFO, *needs_checkpoint) << "AOF logs disagree on a global command: taking a checkpoint";
-
+    RETURN_ON_ERR(util::fb2::Unlink(path.c_str()));
+  absl::Cleanup remove_tmp = [&] { std::ignore = util::fb2::Unlink(tmp_path.c_str()); };
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-                     const atomic_bool* cancel, vector<AofResume>* resume) {
-    // longer chains can run a global command it lacks.
-    // TODO: that global command then exists only in the longer chains, and resuming the logs as
-    // they are breaks a later restart. For example, with shards A and B:
-    //   Run 2: new writes, then FLUSHALL G2 is logged on both shards. Crash.
-    //   Restart 2: A's first global command is G2, B's is G1. Their txids differ, so the round
-    //   is cancelled (kOutOfOrder) and startup fails until the files are fixed by hand. Without
-    //   G2, A would end and leave, and B would run G1 alone after run 2's writes, erasing them.
-    // Fix: checkpoint in LOADING after restart 1, see "Resuming the log" in docs/aof.md.
+    if (unlink(path.c_str()) != 0)
+      return LastErrno();
+  absl::Cleanup remove_tmp = [&] { unlink(tmp_path.c_str()); };
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0cf24d3c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5fe102d7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

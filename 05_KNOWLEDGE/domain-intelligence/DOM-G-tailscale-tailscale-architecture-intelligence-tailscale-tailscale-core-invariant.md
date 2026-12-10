@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "c8c489fc",
+  "source_version": "5d91b0f9",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-09T19:35:21.806Z",
+  "timestamp": "2026-12-10T06:14:32.775Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `c8c489fc`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-09T19:35:21.806Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `5d91b0f9`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-10T06:14:32.775Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T19:35:19.952Z  
+> **Harvest Timestamp**: 2026-12-10T06:14:30.900Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40640 stars
+- **Stars / Engagement**: 40667 stars
 
 ---
 
@@ -817,8 +817,8 @@ export const sessionStateStorage: IPNStateStorage = {
 - **Issue #23045** (2026-12-09): **Terraform error: ACL validation failed: srcPosture cannot be an empty list**
   *Symptoms*: ### What is the issue?  Can't remove default postures from an ACL. That is a different from what is stated in the docs.  See the highlighted docs part: [link to the docs](https://tailscale.com/docs/features/access-control/grants/grants-explained#device-posture-in-a-union:~:text=An%20empty%20srcPosture%20list%20%28%5B%5D%29%20removes%20the%20default%20posture%20from%20that%20grant) <img width="1003" height="169" alt="image" src="https://github.com/user-attachments/assets/339d9863-4287-40a4-9fc4-c121a6b59aa4" />  The solution for me, would be to drop default postures, and set them explicitly for each ACL.    ### Steps to reproduce  Create a very simple policy file: ```json   {     // Set some default postures     "defaultSrcPosture": ["posture:good-client"],      "postures": {       "posture:good-client": {         "assertions": [ "node:tsReleaseTrack == 'stable'" ],         "onFailure": {           "showAlerts": ["notify-in-client", "badge-in-console"],           "endUserMessage": "Use a stable Tailscale client at version 1.102 or newer.",         }       }     },      "grants": [       {         "src": ["autogroup:member"],         "dst": ["tag:prod", "tag:staging"],         "ip": ["*"],         "srcPosture": ["posture:good-client"]       },       {         "src": ["autogroup:member", "tag:test"],         "dst": ["tag:test"],         "ip": ["*"],         // HERE IS THE ERROR - Should explicitly remove all postures defaultSrcPosture for unrestricted testing.         // The ter
 
-- **Issue #23024** (2026-12-09): **Tailscale v1.106 not backwards compatible with previous clients**
-  *Symptoms*: ### What is the issue?  Using Tailscale v1.106 or higher prevents clients on older versions from connecting to this device. Issue reproducible between both linux <--> linux clients and linux <--> mac clients. Within the Tailscale app it shows a successful connection and `tailscale ping` works between the clients. However, a normal ping or a tcp connection to either of the client's IP address does not work. Issue was only resolved by updating all clients to tailscale v1.106 or higher.  ### Steps to reproduce  _No response_  ### Are there any recent changes that introduced the issue?  Updating to v1.106.4  ### OS  Linux  ### OS version  MacOS and Linux  ### Tailscale version  1.106.4 and 1.92.3 or 1.102  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #23041** (2026-12-10): **tailscaled 1.106.4 (official static `mips64` build from pkgs.tailscale.com) fails to start on a big-endian MIPS64 router**
+  *Symptoms*: ### What is the issue?  tailscaled 1.106.4 (official static `mips64` build from pkgs.tailscale.com) fails to start on a big-endian MIPS64 router. TUN creation fails with an implausible virtio net header size:      wgengine.NewUserspaceEngine(tun "tailscale0") error: tstun.New("tailscale0"):     CreateTUN("tailscale0"): incompatible virtio net header size 42949672960, want 10  42949672960 == 0xA_0000_0000 == 10 << 32. The kernel appears to return the correct value (10) as a 32-bit int, which ends up in the upper half of a 64-bit value on a big-endian host. This looks like an int32/int64 size mismatch in the TUNGETVNETHDRSZ handling that is invisible on little-endian platforms.  Happy to test a patched build.  ### Steps to reproduce  1. On a big-endian mips64 Linux host, install the official 1.106.4 `mips64` tarball. 2. Start tailscaled. 3. tailscaled exits immediately with the error above (crash loop under procd).  The OpenWrt-packaged 1.104.6 (`1.104.6-1 (OpenWrt)`, Go 1.27.4) runs fine on the same hardware with the same state file, so this is either a regression in 1.106.x or specific to the official build.   ### Are there any recent changes that introduced the issue?  - Hardware: Ubiquiti EdgeRouter 6P (Cavium Octeon III, mips64 big-endian) - OS: OpenWrt 25.12.6 (target octeon/generic), kernel 6.12.112 - Tailscale: 1.106.4-t88274021a-g0d21e28df, Go 1.27.4 (tailscale/go ee69129234) - Firewall mode: nftables - Role: subnet router + exit node  ### OS  Linux  ### OS version  Op
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,778 +835,359 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8c489fc` (2026-12-09)
-**Commit Message**: feature/taildrop: allow symlink at the receive root (#22906)
+### Incident Patch 1: `ba4cfe9d` (2026-11-22)
+**Commit Message**: tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes
 
-PR #22749 refused a symlink at the receive root itself, but on QNAP and Unraid the platform deliberately selects one.
+TestSSHRevokeMidSessionClosesConn occasionally hit the 10m package
+timeout on Linux -race CI. The only test goroutine left was stuck in
+mux.openChannel (mux.go:328), called from sessionFails, and no client
+mux or server goroutines remained in the dump.
 
-This change removes that check so the symlink is followed again. os.Root still refuses symlinks inside the root, so a pre-planted symlink in the receive directory cannot redirect writes outside it.
+The test client is a fork of golang.org/x/crypto/ssh that predates an
+upstream fix (present in x/crypto v0.59.0). When the transport hits a
+read error, the handshake read loop closes its incoming channel before
+recording the write error. The mux loop then calls chanList.dropAll,
+which closes every channel, including the running session's, so the
+test's sess.Wait returns and it immediately calls NewSession. That
+lands in the window before the write error is recorded: newChannel
+registers the channel in the already-dropped list, the open message
+write succeeds, and nothing ever closes ch.msg, so openChannel blocks
+forever.
 
-Fixes #22885
+Backport the upstream fix: dropAll marks the list closed, add refuses
+new channels after that (and newChannel closes them itself), and
+openChannel returns io.EOF on a closed list or a closed ch.msg.
 
-Change-Id: Ic547a299b909591486253ec850bdc63cca62d175
+The production server uses the real x/crypto v
 
-Signed-off-by: Mike Jensen <[REDACTED_EMAIL]>
-
-**File**: `feature/taildrop/fileops_fs.go` (modified, +6/-9)
+**File**: `tempfork/sshtest/ssh/channel.go` (modified, +4/-1)
 ```diff
-@@ -39,19 +39,16 @@ func init() {
+@@ -480,7 +480,10 @@ func (m *mux) newChannel(chanType string, direction channelDirection, extraData
+ 		mux:              m,
+ 		packetPool:       make(map[uint32][]byte),
  	}
+-	ch.localId = m.chanList.add(ch)
++	if !m.chanList.add(ch) {
++		// The mux has shut down and will not close the channel.
++		ch.close()
++	}
+ 	return ch
  }
  
--// root opens rootDir, creating it if needed.
--// A fresh root is opened per operation so that deletion or replacement of
--// rootDir is handled without a cached handle.
-+// root opens rootDir, creating it if needed. rootDir itself may be a symlink,
-+// which is how some NAS platforms expose the shared folder, but its target must
-+// already exist and is never created. A fresh root is opened per operation so
-+// that deletion, replacement or repointing of rootDir is handled.
- func (f *fsFileOps) root() (*os.Root, error) {
--	fi, err := os.Lstat(f.rootDir)
--	if err != nil {
-+	if _, err := os.Lstat(f.rootDir); err != nil {
-+		// MkdirAll fails on a dangling symlink without creating its target
- 		if err := os.MkdirAll(f.rootDir, 0o700); err != nil {
- 			return nil, fmt.Errorf("mkdir %q: %w", f.rootDir, err)
- 		}
--	} else if fi.Mode()&os.ModeSymlink != 0 {
--		// Refuse to follow a symlink at rootDir itself. os.OpenRoot would
--		// otherwise resolve it and operate outside the intended directory.
--		return nil, fmt.Errorf("root %q is a symlink", f.rootDir)
- 	}
- 	root, err := os.OpenRoot(f.rootDir)
- 	if err != nil {
 ```
 
-**File**: `feature/taildrop/fileops_fs_test.go` (modified, +60/-6)
+**File**: `tempfork/sshtest/ssh/mux.go` (modified, +32/-6)
 ```diff
-@@ -52,22 +52,28 @@ func TestFSFileOpsSymlinkConfinement(t *testing.T) {
- 	}
+@@ -30,20 +30,30 @@ type chanList struct {
+ 	// amount. This helps distinguish otherwise identical
+ 	// server/client muxes
+ 	offset uint32
++
++	// closed is set by dropAll.
++	closed bool
  }
  
--func TestOpenWriterRootSwap(t *testing.T) {
-+func TestOpenWriterRootDangling(t *testing.T) {
- 	t.Parallel()
- 
- 	base := t.TempDir()
- 	root := filepath.Join(base, "Taildrop")
--	outside := filepath.Join(base, "outside")
-+	target := filepath.Join(base, "missing")
-+	mustSymlink(t, target, root)
-+
-+	// A dangling root link is an error and its target is never created.
-+	_, err := newFileOps(root)
-+	require.Error(t, err)
-+	require.NoDirExists(t, target)
-+
-+	require.NoError(t, os.Remove(root))
- 	require.NoError(t, os.Mkdir(root, 0o700))
--	require.NoError(t, os.Mkdir(outside, 0o700))
- 	fops, err := newFileOps(root)
- 	require.NoError(t, err)
--
- 	require.NoError(t, os.Remove(root))
--	mustSymlink(t, outside, root)
-+	mustSymlink(t, target, root)
- 	_, _, err = fops.OpenWriter("payload.txt", 0, 0o600)
- 	require.Error(t, err)
--	require.NoFileExists(t, filepath.Join(outside, "payload.txt"))
-+	require.NoDirExists(t, target)
- }
- 
- func TestOpenWriterResumeSymlink(t *testing.T) {
-@@ -196,6 +202,54 @@ func TestFSFileOpsRootRecreated(t *testing.T) {
- 	require.Equal(t, "content", string(got))
- }
- 
-+func TestOpenWriterRootSymlink(t *testing.T) {
-+	t.Parallel()
-+
-+	base := t.TempDir()
-+	root := filepath.Join(base, "Taildrop")
-+	shareA := filepath.Join(base, "shareA")
-+	shareB := filepath.Join(base, "shareB")
-+	outside := filepath.Join(base, "outside")
-+	for _, dir := range []string{shareA, shareB, outside} {
-+		require.NoError(t, os.Mkdir(dir, 0o700))
+-// Assigns a channel ID to the given channel.
+-func (c *chanList) add(ch *channel) uint32 {
++// add stores the given channel and assigns its localId while holding the
++// lock. Once dropAll has been called, add leaves the channel unregistered
++// and returns false.
++func (c *chanList) add(ch *channel) bool {
+ 	c.Lock()
+ 	defer c.Unlock()
++	if c.closed {
++		return false
 +	}
-+	mustSymlink(t, shareA, root)
-+	fops, err := newFileOps(root)
-+	require.NoError(t, err)
-+
-+	// Receive through the symlinked root.
-+	w, path, err := fops.OpenWriter("file.partial", 0, 0o600)
-+	require.NoError(t, err)
-+	require.NoError(t, w.Close())
-+	require.FileExists(t, filepath.Join(shareA, "file.partial"))
-+	_, err = fops.Rename(path, "file")
-+	require.NoError(t, err)
-+	require.FileExists(t, filepath.Join(shareA, "file"))
-+
-+	// Repointing the link takes effect without a restart.
-+	require.NoError(t, os.Remove(root))
-+	mustSymlink(t, shareB, root)
-+	w, _, err = fops.OpenWriter("file.partial", 0, 0o600)
-+	require.NoError(t, err)
-+	require.NoError(t, w.Close())
-+	require.FileExists(t, filepath.Join(shareB, "file.partial"))
-+	require.NoFileExists(t, filepath.Join(shareA, "file.partial"))
-+
-+	// Symlinks inside the root are still refused.
-+	mustSymlink(t, outside, filepath.Join(shareB, "payload.partial"))
-+	_, _, err = fops.OpenWriter("payload.partial", 0, 0o600)
-+	require.Error(t, err)
-+	require.NoFileExists(t, filepath.Join(outside, "payload.partial"))
-+
-+	// Replacing the root with a plain directory is honored.
-+	require.NoError(t, os.Remove(root))
-+	require.NoError(t, os.Mkdir(root, 0o700))
-+	w, _, err = fops.OpenWriter("file.partial", 0, 0o600)
-+	require.NoError(t, err)
-+	require.NoError(t, w.Close())
-+	require.FileExists(t, filepath.Join(root, "file.partial"))
+ 	for i := range c.chans {
+ 		if c.chans[i] == nil {
+ 			c.chans[i] = ch
+-			return uint32(i) + c.offset
++			ch.localId = uint32(i) + c.offset
++			return true
+ 		}
+ 	}
+ 	c.chans = append(c.chans, ch)
+-	return uint32(len(c.chans)-1) + c.offset
++	ch.localId = uint32(len(c.chans)-1) + c.offset
++	return true
+ }
+ 
+ // getChan returns the channel for the given ID.
+@@ -67,7 +77,8 @@ func (c *chanList) remove(id uint32) {
+ 	c.Unlock()
+ }
+ 
+-// dropAll forgets all channels it knows, returning them in a slice.
++// dropAll forgets all channels it knows, returning them in a slice. No
++// channel can be added afterwards.
+ func (c *chanList) dropAll() []*channel {
+ 	c.Lock()
+ 	defer c.Unlock()
+@@ -80,9 +91,17 @@ func (c *chanList) dropAll() []*channel {
+ 		r = append(r, ch)
+ 	}
+ 	c.chans = nil
++	c.closed = true
+ 	return r
+ }
+ 
++// isClosed reports whether dropAll has been called.
++func (c *chanList) isClosed() bool {
++	c.Lock()
++	defer c.Unlock()
++	return c.closed
 +}
 +
- func mustSymlink(t *testing.T, target, link string) {
- 	t.Helper()
+ // mux represents the state for the SSH connection protocol, which
+ // multiplexes many channels onto a single packet transport.
+ type mux struct {
+@@ -311,6 +330,9 @@ func (m *mux) OpenChannel(chanType string, extra []byte) (Channel, <-chan *Reque
  
+ func (m *mux) openChannel(chanType string, extra []byte) (*channel, error) {
+ 	ch := m.newChannel(chanType, channelOutbound, extra)
++	if m.chanList.isClosed() {
++		return nil, io.EOF
++	}
+ 
+ 	ch.maxIncomingPayload = channelMaxPacket
+ 
+@@ -325,7 +347,11 @@ func (m *mux) openChannel(chanType string, extra []byte) (*channel, error) {
+ 		return nil, err
+ 	}
+ 
+-	switch msg := (<-ch.msg).(type) {
++	msg, ok := <-ch.msg
++	if !ok {
++		return nil, io.EOF
++	}
++	switch msg := msg.(type) {
+ 	case *channelOpenConfirmMsg:
+ 		return ch, nil
+ 	case *channelOpenFailureMsg:
 ```
 
 ---
 
-### Incident Patch 2: `ade74420` (2026-12-09)
-**Commit Message**: cmd/tailscaled,wgengine/router: refuse to start when the tun is in use (#22960)
+### Incident Patch 2: `8f6ae7e7` (2026-12-10)
+**Commit Message**: cmd/tailscale/cli: use unix.IoctlGetUint64 for BLKGETSIZE64 on Linux
 
-tailscaled runs its DNS and router cleanup at every start and on
---cleanup. When another tailscaled held the tun, the cleanup removed
-that daemon's addresses, routes and firewall rules. Now a start exits
-with an error in that case, and --cleanup skips the cleanup. The check
-waits up to a second for the tun to be released, so a restart that
-overlaps the old process still works.
+BLKGETSIZE64 writes an 8-byte uint64. Passing a Go int via
+unix.IoctlGetInt overflows the 4-byte variable on 32-bit Linux. Use
+unix.IoctlGetUint64 instead and add TestBlockDeviceSize.
 
-The Linux router also re-adds its addresses and routes when another
-process removes them from the tun, as it already does for ip rules.
+Updates tailscale/corp#38937
 
-Fixes #21904
-Updates tailscale/corp#43882
+Change-Id: I6f60d677210d11d960f429cbd33fd8dfa521a1f1
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
-RELNOTE: tailscaled on Linux now exits with an error when another tailscaled holds its tunnel interface, and no longer removes that daemon's addresses and routes.
-
-Signed-off-by: Brendan Creane <[REDACTED_EMAIL]>
-Co-authored-by: Soumyajyotii Ssarkar <[REDACTED_EMAIL]>
-
-**File**: `cmd/tailscaled/tailscaled.go` (modified, +41/-2)
+**File**: `cmd/tailscale/cli/configure-flash-appliance_linux.go` (modified, +1/-3)
 ```diff
-@@ -471,6 +471,24 @@ func ipnServerOpts() (o serverOptions) {
- 	return o
- }
+@@ -139,10 +139,8 @@ func syncBlockDevice(f *os.File) error { return f.Sync() }
+ func ejectDisk(_ context.Context, _ string) (bool, error) { return false, nil }
  
-+// tunReleaseWait is how long run waits for another process to release the
-+// tunnel interface before treating the interface as in use.
-+const tunReleaseWait = time.Second
-+
-+// tunStillInUse reports whether another process holds the named tunnel
-+// interface open for all of maxWait. It returns false as soon as the
-+// interface is released.
-+func tunStillInUse(name string, maxWait time.Duration) bool {
-+	deadline := time.Now().Add(maxWait)
-+	for router.InterfaceInUse(name) {
-+		if !time.Now().Before(deadline) {
-+			return true
-+		}
-+		time.Sleep(25 * time.Millisecond)
-+	}
-+	return false
-+}
-+
- var logPol *logpolicy.Policy // or nil if not used
- var debugMux *http.ServeMux
- 
-@@ -565,8 +583,29 @@ func run() (err error) {
- 	// Always clean up, even if we're going to run the server. This covers cases
- 	// such as when a system was rebooted without shutting down, or tailscaled
- 	// crashed, and would for example restore system DNS configuration.
--	dns.CleanUp(logf, netMon, sys.Bus.Get(), sys.HealthTracker.Get(), args.tunname)
--	router.CleanUp(logf, netMon, args.tunname)
-+	//
-+	// The cleanup must not run while another process holds the tunnel
-+	// interface open. That process is a running tailscaled, and the cleanup
-+	// would remove its addresses, routes, firewall rules and DNS
-+	// configuration. This tailscaled could not open the interface either, so
-+	// fail now. See #21904.
-+	//
-+	// A tailscaled that was just killed holds the interface for a few more
-+	// milliseconds, so wait for it to be released before giving up. That
-+	// keeps a restart that does not wait for the old process working.
-+	//
-+	// A --tun value that lists fallback names never names an interface, so
-+	// it is never reported as in use.
-+	inUse := tunStillInUse(args.tunname, tunReleaseWait)
-+	switch {
-+	case !inUse:
-+		dns.CleanUp(logf, netMon, sys.Bus.Get(), sys.HealthTracker.Get(), args.tunname)
-+		router.CleanUp(logf, netMon, args.tunname)
-+	case args.cleanUp:
-+		logf("%s is in use by another process; skipping DNS and router cleanup", args.tunname)
-+	default:
-+		return fmt.Errorf("%s is in use by another process", args.tunname)
-+	}
- 	// If the cleanUp flag was passed, then exit.
- 	if args.cleanUp {
- 		return nil
-```
-
-**File**: `net/netmon/netmon_linux.go` (modified, +13/-0)
-```diff
-@@ -37,6 +37,14 @@ type RuleDeleted struct {
- 	Priority uint32
- }
- 
-+// AddrDeleted reports that an address was removed from an interface.
-+type AddrDeleted struct {
-+	// IfIndex is the index of the interface the address was removed from.
-+	IfIndex uint32
-+	// Addr is the removed address.
-+	Addr netip.Addr
-+}
-+
- // nlConn wraps a *netlink.Conn and returns a monitor.Message
- // instead of a netlink.Message. Currently, messages are discarded,
- // but down the line, when messages trigger different logic depending
-@@ -45,6 +53,7 @@ type RuleDeleted struct {
- type nlConn struct {
- 	busClient    *eventbus.Client
- 	rulesDeleted *eventbus.Publisher[RuleDeleted]
-+	addrsDeleted *eventbus.Publisher[AddrDeleted] // nil in some tests
- 	logf         logger.Logf
- 	conn         *netlink.Conn
- 	buffered     []netlink.Message
-@@ -75,6 +84,7 @@ func newOSMon(bus *eventbus.Bus, logf logger.Logf, m *Monitor) (osMon, error) {
- 	return &nlConn{
- 		busClient:    client,
- 		rulesDeleted: eventbus.Publish[RuleDeleted](client),
-+		addrsDeleted: eventbus.Publish[AddrDeleted](client),
- 		logf:         logf,
- 		conn:         conn,
- 		addrCache:    make(map[uint32]map[netip.Addr]bool),
-@@ -158,6 +168,9 @@ func (c *nlConn) Receive() (message, error) {
- 			if len(addrs) == 0 {
- 				delete(c.addrCache, rmsg.Index)
- 			}
-+			if c.addrsDeleted != nil {
-+				c.addrsDeleted.Publish(AddrDeleted{IfIndex: rmsg.Index, Addr: nip})
-+			}
- 		}
- 
- 		nam := &newAddrMessage{
-```
-
-**File**: `net/netmon/netmon_linux_test.go` (modified, +31/-0)
-```diff
-@@ -6,13 +6,16 @@
- package netmon
- 
- import (
-+	"fmt"
- 	"net"
- 	"net/netip"
- 	"testing"
- 
- 	"github.com/jsimonetti/rtnetlink"
- 	"github.com/mdlayher/netlink"
- 	"golang.org/x/sys/unix"
-+	"tailscale.com/util/eventbus"
-+	"tailscale.com/util/eventbus/eventbustest"
- )
- 
- func newAddrMsg(iface uint32, addr string, typ netlink.HeaderType) netlink.Message {
-@@ -39,6 +42,34 @@ func newAddrMsg(iface uint32, addr string, typ netlink.HeaderType) netlink.Messa
+ // blockDeviceSize returns the size in bytes of the open block device f.
+-// BLKGETSIZE64 returns a uint64; on 64-bit linux IoctlGetInt's int is wide
+-// enough to receive it without needing an unsafe.Pointer.
+ func blockDeviceSize(f *os.File) (int64, error) {
+-	size, err := unix.IoctlGetInt(int(f.Fd()), unix.BLKGETSIZE64)
++	size, err := unix.IoctlGetUint64(int(f.Fd()), unix.BLKGETSIZE64)
+ 	if err != nil {
+ 		return 0, fmt.Errorf("BLKGETSIZE64: %w", err)
  	}
- }
- 
-+func TestAddrDeletedEvent(t *testing.T) {
-+	bus := eventbustest.NewBus(t)
-+	tw := eventbustest.NewWatcher(t, bus)
-+	c := nlConn{
-+		addrsDeleted: eventbus.Publish[AddrDeleted](bus.Client("test")),
-+		buffered: []netlink.Message{
-+			newAddrMsg(7, "100.64.0.1", unix.RTM_NEWADDR),
-+			newAddrMsg(7, "100.64.0.1", unix.RTM_DELADDR),
-+		},
-+		addrCache: make(map[uint32]map[netip.Addr]bool),
-+	}
-+	for range 2 {
-+		if _, err := c.Receive(); err != nil {
-+			t.Fatalf("Receive: %v", err)
-+		}
-+	}
-+	want := AddrDeleted{IfIndex: 7, Addr: netip.MustParseAddr("100.64.0.1")}
-+	check := func(got AddrDeleted) error {
-+		if got != want {
-+			return fmt.Errorf("got %+v, want %+v", got, want)
-+		}
-+		return nil
-+	}
-+	if err := eventbustest.ExpectExactly(tw, check); err != nil {
-+		t.Fatal(err)
-+	}
-+}
-+
- // See issue #4282 and nlConn.addrCache.
- func TestIgnoreDuplicateNEWADDR(t *testing.T) {
- 	mustReceive := func(c *nlConn) message {
 ```
 
-**File**: `tstest/natlab/vmtest/tun_cleanup_test.go` (added, +176/-0)
+**File**: `cmd/tailscale/cli/configure-flash-appliance_linux_test.go` (modified, +61/-1)
 ```diff
-@@ -0,0 +1,176 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package vmtest_test
-+
+@@ -5,7 +5,13 @@
+ 
+ package cli
+ 
+-import "testing"
 +import (
-+	"fmt"
++	"os"
++	"os/exec"
++	"path/filepath"
 +	"strings"
 +	"testing"
-+	"time"
-+
-+	"tailscale.com/tstest"
-+	"tailscale.com/tstest/natlab/vmtest"
-+	"tailscale.com/tstest/natlab/vnet"
 +)
+ 
+ func TestIsPartitionPath(t *testing.T) {
+ 	tests := []struct {
+@@ -33,3 +39,57 @@ func TestIsPartitionPath(t *testing.T) {
+ 		}
+ 	}
+ }
 +
-+// tunStateCmd prints the kernel state that tailscaled's router configures:
-+// the Tailscale-range addresses on tailscale0, the routes in table 52, and
-+// the number of ts-* netfilter chains.
-+const tunStateCmd = `ip -o addr show dev tailscale0 | awk '{print $3, $4}' | grep -E '^inet6? (100\.|fd7a:)' | sort
-+echo "table 52:"
-+(ip -4 route show table 52; ip -6 route show table 52) | sort
-+echo "ts chains: $( (nft list ruleset 2>/dev/null; iptables-save 2>/dev/null; ip6tables-save 2>/dev/null) | grep -cE 'chain ts-|^:ts-')"`
-+
-+// TestCleanupLeavesRunningDaemon checks that a second tailscaled process
-+// does not remove the configuration of a running tailscaled, and that a
-+// running tailscaled restores its tunnel addresses when another process
-+// removes them. See tailscale/tailscale#21904.
-+//
-+// tailscaled runs its DNS and router cleanup at every start and on
-+// --cleanup. That cleanup removes every Tailscale-range address from the
-+// tunnel interface. It must not run against an interface that a running
-+// tailscaled holds open. A start refuses to continue in that case, and
-+// --cleanup skips the cleanup.
-+func TestCleanupLeavesRunningDaemon(t *testing.T) {
-+	env := vmtest.New(t)
-+
-+	net := env.AddNetwork("2.1.1.1", "192.168.1.1/24", vnet.EasyNAT)
-+	node := env.AddNode("ubuntu", net,
-+		vmtest.OS(vmtest.Ubuntu2404),
-+		vmtest.SystemdUnit())
-+
-+	env.Start()
-+
-+	tunState := func() string {
-+		t.Helper()
-+		out, err := env.SSHExec(node, tunStateCmd)
++func TestBlockDeviceSize(t *testing.T) {
++	t.Run("non-block-file", func(t *testing.T) {
++		f, err := os.Create(filepath.Join(t.TempDir(), "regular"))
 +		if err != nil {
-+			t.Fatalf("reading tunnel state: %v\n%s", err, out)
++			t.Fatal(err)
 +		}
-+		return out
-+	}
++		defer f.Close()
++		if _, err := blockDeviceSize(f); err == nil {
++			t.Fatal("blockDeviceSize on regular file succeeded; want error")
++		}
++	})
 +
-+	// The router applies its config shortly after the backend reports
-+	// Running, so wait for the state to be complete before recording it.
-+	// Two identical readings in a row rule out a reading taken while the
-+	// router was still applying the config.
-+	var want, prev string
-+	if err := tstest.WaitFor(30*time.Second, func() error {
-+		prev, want = want, tunState()
-+		if !strings.Contains(want, "inet 100.") {
-+			return fmt.Errorf("no tailnet IPv4 address on tailscale0:\n%s", want)
++	t.Run("loop-device", func(t *testing.T) {
++		if os.Geteuid() != 0 {
++			t.Skip("requires root")
 +		}
-+		if !strings.Contains(want, "dev tailscale0") {
-+			return fmt.Errorf("no routes in table 52:\n%s", want)
++		const wantSize = 1 << 20
++		imgPath := filepath.Join(t.TempDir(), "disk.img")
++		imgFile, err := os.Create(imgPath)
++		if err != nil {
++			t.Fatal(err)
 +		}
-+		if strings.Contains(want, "ts chains: 0") {
-+			return fmt.Errorf("no ts-* netfilter chains:\n%s", want)
++		if err := imgFile.Truncate(wantSize); err != nil {
++			imgFile.Close()
++			t.Fatal(err)
 +		}
-+		if want != prev {
-+			return fmt.Errorf("tunnel state still changing:\n%s", want)
++		if err := imgFile.Close(); err != nil {
++			t.Fatal(err)
 +		}
-+		return nil
-+	}); err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Logf("tunnel state with tailscaled running:\n%s", want)
++		out, err := exec.Command("losetup", "--find", "--show", imgPath).CombinedOutput()
++		if err != nil {
++			t.Skipf("losetup unavailable: %v (%s)", err, strings.TrimSpace(string(out)))
++		}
++		dev := strings.TrimSpace(string(out))
++		t.Cleanup(func() {
++			if out, err := exec.Command("losetup", "-d", dev).CombinedOutput(); err != nil {
++				t.Errorf("losetup -d %s: %v (%s)", dev, err, strings.TrimSpace(string(out)))
++			}
++		})
++		f, err := os.Open(dev)
++		if err != nil {
++			t.Fatal(err)
++		}
++		defer f.Close()
++		got, err := blockDeviceSize(f)
++		if err != nil {
++			t.Fatalf("blockDeviceSize(%s): %v", dev, err)
++		}
++		if got != wantSize {
++			t.Fatalf("blockDeviceSize(%s) = %d; want %d", dev, got, wantSize)
++		}
++	})
++}
+```
+
+---
+
+### Incident Patch 3: `fc6c07a3` (2026-12-09)
+**Commit Message**: util/linuxfw: make nftables netlink byte fixture tests endian-aware
+
+The newTestConn unit tests compared netlink.Message.MarshalBinary output
+against hardcoded little-endian raw netlink byte dumps, failing on
+big-endian hosts where nlattr headers and host-endian register values
+(meta mark, ct mark, ct state) are encoded in big-endian. Additionally,
+TestDelMatchSubnetRouteMarkMasqRule's hardcoded reply still contained
+stale big-endian mark bytes from before PR #19725, so findRule was
+returning nil on little-endian and never exercising rule deletion.
+
+Convert nlattr headers in expected messages from little-endian to native
+byte order on big-endian, encode the host-endian mark and ct-state
+register values with binary.NativeEndian, build
+TestDelMatchSubnetRouteMarkMasqRule's reply with expr.Marshal and
+netlink.MarshalAttributes, and verify in t.Cleanup that all expected
+messages were consumed.
+
+Updates #23054
+
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
+Change-Id: I6423a799f5af03acc28a56fc0efcbe204e012012
+
+**File**: `util/linuxfw/nftables_runner_test.go` (modified, +90/-10)
+```diff
+@@ -7,6 +7,7 @@ package linuxfw
+ 
+ import (
+ 	"bytes"
++	"encoding/binary"
+ 	"errors"
+ 	"fmt"
+ 	"net/netip"
+@@ -19,6 +20,7 @@ import (
+ 	"github.com/google/nftables/expr"
+ 	"github.com/mdlayher/netlink"
+ 	"github.com/vishvananda/netns"
++	"golang.org/x/sys/cpu"
+ 	"golang.org/x/sys/unix"
+ 	"tailscale.com/net/tsaddr"
+ 	"tailscale.com/tstest"
+@@ -76,7 +78,47 @@ func linediff(a, b string) string {
+ 	return buf.String()
+ }
+ 
++// hostU32 encodes v in host byte order as a 4-byte string for use in expected
++// nftables netlink message literals containing host-endian register values
++// (such as meta mark, ct mark, and ct state).
++func hostU32(v uint32) string {
++	return string(binary.NativeEndian.AppendUint32(nil, v))
++}
 +
-+	t.Cleanup(func() {
-+		if !t.Failed() {
++// nftNetlinkAttrsToNative converts the nlattr (len, type) headers in a
++// little-endian nftables message payload (after the 16-byte nlmsghdr) into
++// host byte order, recursing into NLA_F_NESTED attributes.
++func nftNetlinkAttrsToNative(b []byte) []byte {
++	if !cpu.IsBigEndian || len(b) <= 4 {
++		return b
++	}
++	out := slices.Clone(b)
++	swapNLAttrHeadersLEToNative(out[4:])
++	return out
++}
++
++func swapNLAttrHeadersLEToNative(b []byte) {
++	for off := 0; off+4 <= len(b); {
++		nlaLen := binary.LittleEndian.Uint16(b[off : off+2])
++		nlaType := binary.LittleEndian.Uint16(b[off+2 : off+4])
++		if nlaLen < 4 || off+int(nlaLen) > len(b) {
 +			return
 +		}
-+		out, err := env.SSHExec(node, "journalctl -u tailscaled --no-pager -o cat | grep -i 'router\\|cleanup\\|in use' | tail -40")
-+		t.Logf("tailscaled router log (err=%v)\n%s", err, out)
-+	})
-+
-+	checkUnchanged := func(when string) {
-+		t.Helper()
-+		if got := tunState(); got != want {
-+			t.Errorf("tunnel state changed after %s\n got:\n%s\nwant:\n%s", when, got, want)
++		binary.NativeEndian.PutUint16(b[off:off+2], nlaLen)
++		binary.NativeEndian.PutUint16(b[off+2:off+4], nlaType)
++		if nlaType&unix.NLA_F_NESTED != 0 {
++			swapNLAttrHeadersLEToNative(b[off+4 : off+int(nlaLen)])
 +		}
++		off += (int(nlaLen) + 3) &^ 3
 +	}
-+
-+	// A second tailscaled on the same tunnel interface, as started by
-+	// tailscale/github-action on a host that already runs tailscaled. It
-+	// must exit with an error before it runs the cleanup, binds the
-+	// LocalAPI socket or opens the tunnel interface.
-+	const inUseMsg = "tailscale0 is in use by another process"
-+	out, err := env.SSHExec(node, `timeout 30 /usr/sbin/tailscaled --state=mem: --statedir=/tmp/second-tailscaled >/tmp/second-tailscaled.log 2>&1; echo "exit=$?"; tail -5 /tmp/second-tailscaled.log`)
-+	t.Logf("second tailscaled (err=%v):\n%s", err, out)
-+	if !strings.Contains(out, "exit=1\n") {
-+		t.Errorf("second tailscaled did not exit with status 1")
-+	}
-+	if !strings.Contains(out, inUseMsg) {
-+		t.Errorf("second tailscaled did not report %q", inUseMsg)
-+	}
-+	if strings.Contains(out, "address already in use") {
-+		t.Errorf("second tailscaled got as far as binding the LocalAPI socket")
-+	}
-+	checkUnchanged("a second tailscaled started")
-+
-+	// The cleanup that the systemd unit of another tailscaled instance runs
-+	// in ExecStopPost. It does not pass --tun, so it targets tailscale0.
-+	// It must skip the cleanup and still exit 0, so that stopping one
-+	// instance does not fail because another is running.
-+	out, err = env.SSHExec(node, `/usr/sbin/tailscaled --cleanup >/tmp/cleanup.log 2>&1; echo "exit=$?"; tail -5 /tmp/cleanup.log`)
-+	t.Logf("tailscaled --cleanup (err=%v):\n%s", err, out)
-+	if !strings.Contains(out, "exit=0\n") {
-+		t.Errorf("tailscaled --cleanup did not exit with status 0")
-+	}
-+	if !strings.Contains(out, inUseMsg+"; skipping") {
-+		t.Errorf("tailscaled --cleanup did not report that it skipped the cleanup")
-+	}
-+	checkUnchanged("tailscaled --cleanup")
-+
-+	// Another process removes the tunnel address
-```
-
-**File**: `wgengine/router/osrouter/router_linux.go` (modified, +168/-12)
-```diff
-@@ -51,6 +51,7 @@ func init() {
- 	router.HookCleanUp.Set(func(logf logger.Logf, netMon *netmon.Monitor, ifName string) {
- 		cleanUp(logf, ifName)
- 	})
-+	router.HookInterfaceInUse.Set(tunInUse)
- }
- 
- var getDistroFunc = distro.Get
-@@ -69,13 +70,19 @@ type linuxRouter struct {
- 	health        *health.Tracker
- 	eventClient   *eventbus.Client
- 	rulesAddedPub *eventbus.Publisher[AddIPRules]
-+	addrsRestored *eventbus.Publisher[AddrsRestored]
- 	unregNetMon   func()
- 
- 	// ruleRestorePending is whether a timer has been started to
- 	// restore deleted ip rules.
- 	ruleRestorePending atomic.Bool
- 	ipRuleFixLimiter   *rate.Limiter
- 
-+	// addrRestorePending is whether a timer has been started to
-+	// restore addresses removed from the tunnel interface.
-+	addrRestorePending atomic.Bool
-+	addrFixLimiter     *rate.Limiter
-+
- 	// Various feature checks for the network stack.
- 	ipRuleAvailable bool     // whether kernel was built with IP_MULTIPLE_TABLES
- 	fwmaskWorksLazy opt.Bool // whether we can use 'ip rule...fwmark <mark>/<mask>'; set lazily
-@@ -139,6 +146,7 @@ func newUserspaceRouterAdvanced(logf logger.Logf, tunname string, netMon *netmon
- 		cmd: cmd,
- 
- 		ipRuleFixLimiter: rate.NewLimiter(rate.Every(5*time.Second), 10),
-+		addrFixLimiter:   rate.NewLimiter(rate.Every(5*time.Second), 10),
- 		ipPolicyPrefBase: 5200,
- 	}
- 	r.interfaceV6Usable = func() bool { return interfaceV6UsableForTun(r.tunname) }
-@@ -147,6 +155,10 @@ func newUserspaceRouterAdvanced(logf logger.Logf, tunname string, netMon *netmon
- 	eventbus.SubscribeFunc(ec, func(rs netmon.RuleDeleted) {
- 		r.onIPRuleDeleted(rs.Table, rs.Priority)
- 	})
-+	r.addrsRestored = eventbus.Publish[AddrsRestored](ec)
-+	eventbus.SubscribeFunc(ec, func(ad netmon.AddrDeleted) {
-+		r.onAddrDeleted(ad.IfIndex, ad.Addr)
-+	})
- 	eventbus.SubscribeFunc(ec, func(pu router.PortUpdate) {
- 		r.logf("portUpdate(port=%v, network=%s)", pu.UDPPort, pu.EndpointNetwork)
- 		if err := r.updateMagicsockPort(pu.UDPPort, pu.EndpointNetwork); err != nil {
-@@ -373,6 +385,105 @@ func (r *linuxRouter) onIPRuleDeleted(table uint8, priority uint32) {
- 	})
- }
- 
-+// tunIndexByName returns the interface index of the interface named name,
-+// and false if there is no such interface. It is a variable so tests can
-+// replace it.
-+var tunIndexByName = func(name string) (uint32, bool) {
-+	ifi, err := net.InterfaceByName(name)
-+	if err != nil {
-+		return 0, false
-+	}
-+	return uint32(ifi.Index), true
 +}
 +
-+// AddrsRestored is an event published after the router checked the tunnel
-+// interface for removed addresses and restored any that were missing. It
-+// exists to aid testing.
-+type AddrsRestored struct{}
-+
-+// onAddrDeleted is the callback from the network monitor for when an address
-+// is removed from an interface. See Issue 21904.
-+//
-+// If a Tailscale-range address is removed from the tunnel interface, set a
-+// timer to restore the router's addresses, in case another process removed
-+// them. The timer batches several removals into one restore. The rate limit
-+// prevents a high-speed fight over the addresses with a competing process.
-+//
-+// The router's own removals also arrive here. restoreAddrs runs after the
-+// router has updated r.addrs, so it finds nothing missing for them.
-+func (r *linuxRouter) onAddrDeleted(ifIndex uint32, addr netip.Addr) {
-+	if !tsaddr.IsTailscaleIP(addr) {
-+		// Not an address the router assigns.
-+		return
-+	}
-+	if idx, ok := tunIndexByName(r.tunname); !ok || idx != ifIndex {
-+		// Not the tunnel interface.
-+		return
-+	}
-+	if r.addrRestorePending.Swap(true) {
-+		// Another timer is already pending.
-+		return
-+	}
-+	rr := r.addrFixLimiter.Reserve()
-+	if !rr.OK() {
-+		r.addrRestorePending.Swap(false)
-+		return
-+	}
-+	time.AfterFunc(rr.Delay()+250*time.Millisecond, func() {
-+		if r.addrRestorePending.Swap(false) && !r.closed.Load() {
-+			r.restoreAddrs()
-+			r.addrsRestored.Publish(AddrsRestored{})
+ func newTestConn(t *testing.T, want [][]byte, reply [][]netlink.Message) *nftables.Conn {
++	t.Cleanup(func() {
++		if len(want) != 0 {
++			t.Errorf("unconsumed want messages: %d remaining", len(want))
 +		}
 +	})
-+}
-+
-+// restoreAddrs re-adds the addresses in r.addrs that are missing from the
-+// tunnel interface. If it re-adds any, it also re-adds the routes in
-+// r.routes, because the kernel removes an interface's IPv4 routes when the
-+// interface loses its last IPv4 address.
-+func (r *linuxRouter) restoreAddrs() {
-+	r.mu.Lock()
-+	defer r.mu.Unlock()
-+	if r.closed.Load() || len(r.addrs) == 0 {
-+		return
-+	}
-+	if _, ok := tunIndexByName(r.tunname); !ok {
-+		// The tunnel interface is gone, so there is nothing to restore.
-+		return
-+	}
-+	ifaceAddrs, err := r.tailscaleInterfaceAddrs()
-+	if err != nil {
-+		r.logf("enumerating interface addresses failed, not restoring addresses: %v", err)
-+		return
-+	}
-+	have := set.Set[netip.Prefix]{}
-+	for p := range ifaceAddrs {
-+		have.Add(p)
-+	}
-+	v6 := r.getV6Available()
-+	var restored []netip.Prefix
-+	for p := range r.addrs {
-+		if have.Contains(p) || (p.Addr().Is6() && !v6) {
-+			continue
-+		}
-+		if err := r.addAddrRaw(p); err != nil {
-+			r.logf("restoring address %v on %s failed: %v", p, r.tunname, err)
-+			continue
-+		}
-+		restored = append
-```
-
-**File**: `wgengine/router/osrouter/router_linux_test.go` (modified, +165/-0)
-```diff
-@@ -22,6 +22,7 @@ import (
- 	"github.com/tailscale/netlink"
- 	"github.com/tailscale/wireguard-go/tun"
- 	"go4.org/netipx"
-+	"golang.org/x/sys/unix"
- 	"tailscale.com/health"
- 	"tailscale.com/net/netmon"
- 	"tailscale.com/net/tsaddr"
-@@ -1736,12 +1737,38 @@ func TestSetSkipsNetfilterAddonsWhenSetupFails(t *testing.T) {
- 	}
- }
- 
-+// testTunIndex is the interface index that routers backed by a fakeOS report
-+// for their tunnel interface, which they all name tailscale0. The routers
-+// listen to a real network monitor, so a fixed index that no real interface
-+// has keeps address changes on the test machine from reaching them. Tests
-+// that use a real tun give it another name and get its real index.
-+const testTunIndex = 1 << 30
-+
-+func init() {
-+	// Replace the lookup once, before any router starts a goroutine that
-+	// calls it.
-+	real := tunIndexByName
-+	tunIndexByName = func(name string) (uint32, bool) {
-+		if name == "tailscale0" {
-+			return testTunIndex, true
-+		}
-+		return real(name)
-+	}
-+}
-+
- // newTestLinuxRouter builds a linuxRouter backed by a fakeOS, brought up and
- // ready for Set, mirroring TestSetSkipsNetfilterAddonsWhenSetupFails.
- func newTestLinuxRouter(t *testing.T) (*linuxRouter, *fakeOS) {
- 	t.Helper()
- 	bus := eventbus.New()
- 	t.Cleanup(bus.Close)
-+	return newTestLinuxRouterOnBus(t, bus)
-+}
-+
-+// newTestLinuxRouterOnBus is like newTestLinuxRouter, but uses the given bus
-+// so the test can inject and watch events.
-+func newTestLinuxRouterOnBus(t *testing.T, bus *eventbus.Bus) (*linuxRouter, *fakeOS) {
-+	t.Helper()
- 	mon, err := netmon.New(bus, logger.Discard)
- 	if err != nil {
- 		t.Fatal(err)
-@@ -2172,6 +2199,144 @@ func TestSetSnapshotsV6Usable(t *testing.T) {
- 	}
- }
- 
-+// removeTailscaleState removes every address and route from fake, as the
-+// kernel state looks after another process stripped the tunnel interface.
-+func removeTailscaleState(fake *fakeOS) {
-+	fake.ips = nil
-+	fake.routes = nil
-+}
-+
-+// TestRestoreAddrs verifies that restoreAddrs re-adds the router's addresses
-+// and routes after another process removed them (issue 21904).
-+func TestRestoreAddrs(t *testing.T) {
-+	lr, fake := newTestLinuxRouter(t)
-+	cfg := &Config{
-+		LocalAddrs:    mustCIDRs("100.64.0.1/32", "fd7a:115c:a1e0::1/128"),
-+		Routes:        mustCIDRs("100.64.0.2/32", "100.100.100.100/32"),
-+		NetfilterMode: netfilterOff,
-+	}
-+	if err := lr.Set(cfg); err != nil {
-+		t.Fatalf("Set: %v", err)
-+	}
-+	wantIPs, wantRoutes := slices.Clone(fake.ips), slices.Clone(fake.routes)
-+	if len(wantIPs) != 2 || len(wantRoutes) != 2 {
-+		t.Fatalf("after Set: ips=%q routes=%q; want 2 of each", wantIPs, wantRoutes)
-+	}
-+
-+	// Nothing is missing, so restoreAddrs must not touch anything. The fake
-+	// fails the test if a route that is present is added again.
-+	lr.restoreAddrs()
-+	if diff := cmp.Diff(wantIPs, fake.ips); diff != "" {
-+		t.Errorf("ips changed with nothing missing (-want +got):\n%s", diff)
-+	}
-+
-+	removeTailscaleState(fake)
-+	lr.restoreAddrs()
-+	if diff := cmp.Diff(wantIPs, fake.ips); diff != "" {
-+		t.Errorf("ips after restore (-want +got):\n%s", diff)
-+	}
-+	if diff := cmp.Diff(wantRoutes, fake.routes); diff != "" {
-+		t.Errorf("routes after restore (-want +got):\n%s", diff)
-+	}
-+}
-+
-+// TestRestoreAddrsSkipsRemovedBySet verifies that restoreAddrs does not
-+// bring back an address the router itself removed.
-+func TestRestoreAddrsSkipsRemovedBySet(t *testing.T) {
-+	lr, fake := newTestLinuxRouter(t)
-+	for _, addr := range []string{"100.64.0.1/32", "100.64.0.2/32"} {
-+		cfg := &Config{LocalAddrs: mustCIDRs(addr), NetfilterMode: netfilterOff}
-+		if err := lr.Set(cfg); err != nil {
-+			t.Fatalf("Set(%s): %v", addr, err)
-+		}
-+	}
-+	lr.restoreAddrs()
-+	if want := []string{"100.64.0.2/32 dev tailscale0"}; !slices.Equal(fake.ips, want) {
-+		t.Errorf("ips = %q, want %q", fake.ips, want)
-+	}
-+
-+	if err := lr.Set(&Config{NetfilterMode: netfilterOff}); err != nil {
-+		t.Fatalf("Set with no addresses: %v", err)
-+	}
-+	lr.restoreAddrs()
-+	if len(fake.ips) != 0 {
-+		t.Errorf("ips = %q after Set with no addresses, want none", fake.ips)
-+	}
-+}
-+
-+// TestAddrDeletedEvent verifies that a netmon.AddrDeleted event for a
-+// Tailscale-range address on the tunnel interface makes the router restore
-+// its addresses, and that an event for any other address or interface is
-+// ignored.
-+func TestAddrDeletedEvent(t *testing.T) {
-+	bus := eventbustest.NewBus(t)
-+	lr, fake := newTestLinuxRouterOnBus(t, bus)
-+	cfg := &Config{
-+		LocalAddrs:    mustCIDRs("100.64.0.1/32"),
-+		Routes:        mustCIDRs("100.64.0.2/32"),
-+		NetfilterMode: netfilterOff,
-+	}
-+	if err := lr.Set(cfg); err != nil {
-+		t.Fatalf("Set: %v", err)
-+	}
-+	wantIPs, wantRoutes := slices.Clone(fake.ips), slices.Clone(fake.routes)
-+
-+	lr.onAddrDeleted(testTunIndex, netip.MustParseAddr("192.168.1.5"))
-+	if lr.addrRestorePending.Load() {
-+		t.Fatal("restore scheduled for a non-Tailscale address")
-+	}
-+	lr.onAddrDeleted(testTunIndex+1, netip.MustParseAddr("100.64.0.1"))
-+	if lr.addrResto
-```
-
-**File**: `wgengine/router/router.go` (modified, +17/-0)
-```diff
-@@ -92,6 +92,23 @@ func New(logf logger.Logf, tundev tun.Device, netMon *netmon.Monitor,
- // implementations in wgengine/router/osrouter.
- var HookCleanUp feature.Hook[func(_ logger.Logf, _ *netmon.Monitor, ifName string)]
- 
-+// HookInterfaceInUse is the optional registration point for router
-+// implementations to report whether a process holds a tunnel interface open.
-+// It's meant for implementations in wgengine/router/osrouter.
-+var HookInterfaceInUse feature.Hook[func(ifName string) bool]
-+
-+// InterfaceInUse reports whether a process holds the tunnel interface
-+// interfaceName open. [CleanUp] must not run against such an interface,
-+// because it would remove the configuration of a running tailscaled.
-+//
-+// It reports false on platforms that cannot tell.
-+func InterfaceInUse(interfaceName string) bool {
-+	if f, ok := HookInterfaceInUse.GetOk(); ok {
-+		return f(interfaceName)
-+	}
-+	return false
-+}
-+
- // CleanUp restores the system network configuration to its original state
- // in case the Tailscale daemon terminated without closing the router.
- // No other state needs to be instantiated before this runs.
+ 	conn, err := nftables.New(nftables.WithTestDial(
+ 		func(req []netlink.Message) ([]netlink.Message, error) {
+ 			for idx, msg := range req {
+@@ -92,7 +134,7 @@ func newTestConn(t *testing.T, want [][]byte, reply [][]netlink.Message) *nftabl
+ 					t.Errorf("no want entry for message %d: %x", idx, b)
+ 					continue
+ 				}
+-				if got, want := b, want[0]; !bytes.Equal(got, want) {
++				if got, want := b, nftNetlinkAttrsToNative(want[0]); !bytes.Equal(got, want) {
+ 					t.Errorf("message %d: %s", idx, linediff(nfdump(got), nfdump(want)))
+ 				}
+ 				want = want[1:]
+@@ -299,7 +341,7 @@ func TestAddSetSubnetRouteMarkRule(t *testing.T) {
+ 		// nft add chain ip ts-filter-test ts-forward-test { type filter hook forward priority 0\; }
+ 		[]byte("\x02\x00\x00\x00\x13\x00\x01\x00\x74\x73\x2d\x66\x69\x6c\x74\x65\x72\x2d\x74\x65\x73\x74\x00\x00\x14\x00\x03\x00\x74\x73\x2d\x66\x6f\x72\x77\x61\x72\x64\x2d\x74\x65\x73\x74\x00\x14\x00\x04\x80\x08\x00\x01\x00\x00\x00\x00\x02\x08\x00\x02\x00\x00\x00\x00\x00\x0b\x00\x07\x00\x66\x69\x6c\x74\x65\x72\x00\x00"),
+ 		// nft add rule ip ts-filter-test ts-forward-test iifname "testTunn" counter meta mark set mark and 0xff00ffff xor 0x40000
+-		[]byte("\x02\x00\x00\x00\x13\x00\x01\x00\x74\x73\x2d\x66\x69\x6c\x74\x65\x72\x2d\x74\x65\x73\x74\x00\x00\x14\x00\x02\x00\x74\x73\x2d\x66\x6f\x72\x77\x61\x72\x64\x2d\x74\x65\x73\x74\x00\x10\x01\x04\x80\x24\x00\x01\x80\x09\x00\x01\x00\x6d\x65\x74\x61\x00\x00\x00\x00\x14\x00\x02\x80\x08\x00\x02\x00\x00\x00\x00\x06\x08\x00\x01\x00\x00\x00\x00\x01\x30\x00\x01\x80\x08\x00\x01\x00\x63\x6d\x70\x00\x24\x00\x02\x80\x08\x00\x01\x00\x00\x00\x00\x01\x08\x00\x02\x00\x00\x00\x00\x00\x10\x00\x03\x80\x0c\x00\x01\x00\x74\x65\x73\x74\x54\x75\x6e\x6e\x2c\x00\x01\x80\x0c\x00\x01\x00\x63\x6f\x75\x6e\x74\x65\x72\x00\x1c\x00\x02\x80\x0c\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0c\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x24\x00\x01\x80\x09\x00\x01\x00\x6d\x65\x74\x61\x00\x00\x00\x00\x14\x00\x02\x80\x08\x00\x02\x00\x00\x00\x00\x03\x08\x00\x01\x00\x00\x00\x00\x01\x44\x00\x01\x80\x0c\x00\x01\x00\x62\x69\x74\x77\x69\x73\x65\x00\x34\x00\x02\x80\x08\x00\x01\x00\x00\x00\x00\x01\x08\x00\x02\x00\x00\x00\x00\x01\x08\x00\x03\x00\x00\x00\x00\x04\x0c\x00\x04\x80\x08\x00\x01\x00\xff\xff\x00\xff\x0c\x00\x05\x80\x08\x00\x01\x00\x00\x00\x04\x00\x24\x00\x01\x80\x09\x00\x01\x00\x6d\x65\x74\x61\x00\x00\x00\x00\x14\x00\x02\x80\x08\x00\x02\x00\x00\x00\x00\x03\x08\x00\x03\x00\x00\x00\x00\x01"),
++		[]byte("\x02\x00\x00\x00\x13\x00\x01\x00\x74\x73\x2d\x66\x69\x6c\x74\x65\x72\x2d\x74\x65\x73\x74\x00\x00\x14\x00\x02\x00\x74\x73\x2d\x66\x6f\x72\x77\x61\x72\x64\x2d\x74\x65\x73\x74\x00\x10\x01\x04\x80\x24\x00\x01\x80\x09\x00\x01\x00\x6d\x65\x74\x61\x00\x00\x00\x00\x14\x00\x02\x80\x08\x00\x02\x00\x00\x00\x00\x06\x08\x00\x01\x00\x00\x00\x00\x01\x30\x00\x01\x80\x08\x00\x01\x00\x63\x6d\x70\x00\x24\x00\x02\x80\x08\x00\x01\x00\x00\x00\x00\x01\x08\x00\x02\x00\x00\x00\x00\x00\x10\x00\x03\x80\x0c\x00\x01\x00\x74\x65\x73\x74\x54\x75\x6e\x6e\x2c\x00\x01\x80\x0c\x00\x01\x00\x63\x6f\x75\x6e\x74\x65\x72\x00\x1c\x00\x02\x80\x0c\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0c\x00\x02\x00\x00\x0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23047** (closed): hackweek: poc for device registration Otel instrumentation (@brookesargent)
-- **PR #23040** (2026-12-09): tempfork/autocert: copy golang.org/x/crypto/acme/autocert (@raggi)
-- **PR #23032** (2026-12-09): tempfork/autocert,cmd/derper: gate EAB account key rollover behind opt-in flag (@raggi)
-- **PR #23031** (2026-12-09): tempfork/autocert,cmd/derper: rotate existing P-256 ACME account keys to P-384 (@raggi)
-- **PR #23030** (2026-12-09): cmd/derper: generate ECDSA P-384 keys for ACME IP certificates and accounts (@raggi)
-- **PR #23029** (2026-12-09): cmd/derper,cmd/proxy-test-server: use tempfork/autocert for P-384 keys (@raggi)
+- **PR #23080** (2026-12-10): tstest/integration: wait for daemon startup before shutdown in TestCollectPanic (@bradfitz)
+- **PR #23077** (2026-12-10): Two s390x big-endian fixes (@bradfitz)
+- **PR #23074** (2026-12-10): tempfork/sshtest/ssh: resync to upstream golang.org/x/crypto/ssh (@raggi)
+- **PR #23073** (2026-12-10): wgengine/magicsock: harden local endpoint port selection and add tests (@raggi)
+- **PR #23059** (2026-12-10): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
+- **PR #23057** (2026-12-10): derp/xdp: fix big-endian IP header parsing and checksum folding (@raggi)
 
 ---
 
@@ -1626,44 +1207,34 @@ Co-authored-by: Soumyajyotii Ssarkar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. feature/taildrop: allow symlink at the receive root
+## X. tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes
 
 **RULE**:
-When implementing operations in `feature/taildrop/fileops_fs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tempfork/sshtest/ssh/channel.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8c489fc`: feature/taildrop: allow symlink at the receive root. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ba4cfe9d`: tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/taildrop/fileops_fs.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tempfork/sshtest/ssh/channel.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// root opens rootDir, creating it if needed. rootDir itself may be a symlink,
-// which is how some NAS platforms expose the shared folder, but its target must
-// already exist and is never created. A fresh root is opened per operation so
-// that deletion, replacement or repointing of rootDir is handled.
-	if _, err := os.Lstat(f.rootDir); err != nil {
-		// MkdirAll fails on a dangling symlink without creating its target
+	if !m.chanList.add(ch) {
+		// The mux has shut down and will not close the channel.
+		ch.close()
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// root opens rootDir, creating it if needed.
-// A fresh root is opened per operation so that deletion or replacement of
-// rootDir is handled without a cached handle.
-	fi, err := os.Lstat(f.rootDir)
-	if err != nil {
-	} else if fi.Mode()&os.ModeSymlink != 0 {
-		// Refuse to follow a symlink at rootDir itself. os.OpenRoot would
-		// otherwise resolve it and operate outside the intended directory.
-		return nil, fmt.Errorf("root %q is a symlink", f.rootDir)
+	ch.localId = m.chanList.add(ch)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8c489fc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ba4cfe9d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

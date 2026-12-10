@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T06:03:30.041Z",
+  "last_updated": "2026-12-10T06:14:45.362Z",
   "total_verified_learnings": 9277,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33435,
+  "total_items": 33441,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112250,10 +112250,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "0cf24d3c",
-      "content_hash": "d0db9325250f1f2e19eab70c1d90b51b7e08c67dfc40825bdc0c63658ec1fbaf",
+      "source_version": "0195533d",
+      "content_hash": "dc4a1ef46b67a6e431d193609ef3b8720b4b07760a00729f9833f32fe159b37b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T05:40:42.885Z"
+      "persisted_at": "2026-12-10T06:14:35.230Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly",
@@ -112262,10 +112262,10 @@
       "relative_path": "08_VERIFICATION/dragonflydb-dragonfly-verification-protocol-empirical-defect-shield-for-dragonfl.md",
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb/dragonfly",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "0cf24d3c",
-      "content_hash": "b567a87e28081f90c5f2b01528238923b60bee0fe28411dadafdb0c9e6692b36",
+      "source_version": "0195533d",
+      "content_hash": "84d979bd744dc66e454d891565f8b129233f30f0e93036e8ca0c1b726bbd8d2f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T05:40:43.238Z"
+      "persisted_at": "2026-12-10T06:14:35.492Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -112418,10 +112418,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "c8c489fc",
-      "content_hash": "546e560adf90e9c5a3801041e0f6a68d81faa215737dd73851bbc7ba9538c192",
+      "source_version": "5d91b0f9",
+      "content_hash": "1fa636b9a3a857bc057a1b6db9a8053e9105dab925348bcd178ae32eaca6729a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T19:35:22.076Z"
+      "persisted_at": "2026-12-10T06:14:33.089Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "3e30a85a",
-      "content_hash": "49dcd974c10ce8e9a43277c42fa143d8eb60d2a5b975f7e948ba75dfde5e4806",
+      "source_version": "5d91b0f9",
+      "content_hash": "4b6e6e45cb5efa9802323fc877729e6d601748f774216cece38e7a40c92babbf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:53:11.164Z"
+      "persisted_at": "2026-12-10T06:14:33.376Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -227536,8 +227536,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "3e30a85a",
-      "content_hash": "e2d8d700b3b9113f8a0efcf603517bf74d956cd280b15e8d1d3b98b0054fd589",
+      "source_version": "5d91b0f9",
+      "content_hash": "82e194c3ed3312e3b5b891286e0e25bead6432a93077be461247a420131a0c3a",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -227890,6 +227890,11 @@
           "number": 13249,
           "title": "safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13288,
+          "title": "tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227897,7 +227902,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T00:53:09.986Z",
+      "verified_at": "2026-12-10T06:14:32.121Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227988,9 +227993,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c1fa0585b783a5e78826d1052adf25d54c5088648df4f34e28f4bb8f3724e79",
+      "content_hash": "5c4ffca7807332b8bc5c630287687f0d64e05cd4477ba6140e7c00e8612543dc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T13:34:07.828Z"
+      "persisted_at": "2026-12-10T06:14:45.089Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -228000,9 +228005,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "30082e73a28535226f20a817b671569cd4a2adbe67d3b31a3f9e1bf76f221f75",
+      "content_hash": "97d94f1acd93c90006ce218f12aef6ad088a90fbe184857054834231ade32b8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T00:53:15.920Z"
+      "persisted_at": "2026-12-10T06:14:45.362Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -247867,8 +247872,8 @@
       "slug": "dragonflydb-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflydb/dragonfly",
-      "source_version": "0cf24d3c",
-      "content_hash": "6d5cfd999e55eddce7a24a04541fa2af95cf8f6509a95cf0178c5332f660dab0",
+      "source_version": "0195533d",
+      "content_hash": "ee7aee282dbb7259d6803b902ee11e63c70af0208d7d832784c3bd51ad101d0a",
       "dossier_path": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "promoted_rules": [
@@ -247971,6 +247976,11 @@
           "number": 13060,
           "title": "checkpoint after a replay whose logs disagree on a global command",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13289,
+          "title": "link and unlink AOF files through io_uring",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247978,7 +247988,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T05:40:41.810Z",
+      "verified_at": "2026-12-10T06:14:34.309Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248840,8 +248850,8 @@
       "slug": "mikepenz-aboutlibraries",
       "platform": "github",
       "source_url": "https://github.com/mikepenz/AboutLibraries",
-      "source_version": "8d99412b",
-      "content_hash": "7d4a57f2c00bc7c85e63571558a8224a6c160f148f1ae00bb80a3ae0826879ff",
+      "source_version": "08b25785",
+      "content_hash": "b121e1b912515f43483d224687dd1dd8a815abab2af1a5077e18939425b2fda7",
       "dossier_path": "07_PROJECT_LEARNING/mikepenz-aboutlibraries-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mikepenz-aboutlibraries-learnings.md",
       "promoted_rules": [
@@ -248864,6 +248874,11 @@
           "number": 12719,
           "title": "suppress Compose 1.13 deprecations that fail the build under -Werror",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13287,
+          "title": "Empirical Invariant Guard in build.gradle.kts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248871,7 +248886,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T07:27:22.872Z",
+      "verified_at": "2026-12-10T06:14:27.104Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248913,10 +248928,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikepenz-aboutlibraries-architecture-intelligence-mikepenz-aboutlibraries-core-i.md",
       "title": "Architecture Intelligence: mikepenz/AboutLibraries Core Invariants",
       "repository": "mikepenz/AboutLibraries",
-      "source_version": "7a0ee93f",
-      "content_hash": "e43a5e4015cc40eecf78b5c5b176462ba23930f3d8aaf71a7452ceed54f64083",
+      "source_version": "08b25785",
+      "content_hash": "99b689a5a12b20bf1226196479d55a4ae62ec0a0ffb64e39fe65aec3f4199f16",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T19:05:55.160Z"
+      "persisted_at": "2026-12-10T06:14:28.035Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-aboutlibraries": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-aboutlibraries",
@@ -248925,10 +248940,10 @@
       "relative_path": "08_VERIFICATION/mikepenz-aboutlibraries-verification-protocol-empirical-defect-shield-for-mikepe.md",
       "title": "Verification Protocol: Empirical Defect Shield for mikepenz/AboutLibraries",
       "repository": "mikepenz/AboutLibraries",
-      "source_version": "8d99412b",
-      "content_hash": "f7ab251111871b76a269eabac133c6a80771e16029579aa9af8f23c661e8d098",
+      "source_version": "08b25785",
+      "content_hash": "4157776826fc9fe4601ca74f358c7e4abf5305967cd558f9217cbd2abdad2a92",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T07:27:24.380Z"
+      "persisted_at": "2026-12-10T06:14:28.302Z"
     },
     "rule-8547": {
       "learning_id": "rule-8547",
@@ -249024,9 +249039,9 @@
       "title": "Architecture Intelligence: mikepenz-aboutlibraries-learnings Core Invariants",
       "repository": "mikepenz-aboutlibraries-learnings",
       "source_version": "HEAD",
-      "content_hash": "2cd38b6b0e688833a13d9f7208d1e9aa18ae451553a63e752b2b44ea9035cba0",
+      "content_hash": "60e1362ef4cce7119fad3c6ebc2820d1f7dd43fc2988ce5d78db8ed314946234",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T19:06:13.666Z"
+      "persisted_at": "2026-12-10T06:14:43.747Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-aboutlibraries-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mikepenz-aboutlibraries-learni",
@@ -249036,9 +249051,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mikepenz-aboutlibraries-learnings",
       "repository": "mikepenz-aboutlibraries-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c9d638d93b097e8242a745904105622f3af486a0d4a3e079a3ed3deefc6b0a5",
+      "content_hash": "bc4b82d4c22627c238ea8db1650222dc6b374df8335a5062ac76e483db5645ec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T07:27:34.289Z"
+      "persisted_at": "2026-12-10T06:14:44.018Z"
     },
     "learn-huggingface-speridlabs-iris-3b": {
       "learning_id": "learn-huggingface-speridlabs-iris-3b",
@@ -402811,7 +402826,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
       "source_version": "hf-ibm-granite-granite-docling-v2-500m",
-      "content_hash": "f45e9133b8d5d4b7a0034979cada14054c6aff4d3b0a4ed180c1b10e97830c60",
+      "content_hash": "98a91ad42a33336aae0a9b258b261c71c300fe5e3266134643536cc9b75e2cfd",
       "dossier_path": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md",
       "promoted_rules": [],
@@ -402820,7 +402835,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T14:37:05.864Z",
+      "verified_at": "2026-12-10T06:14:19.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -402837,9 +402852,9 @@
       "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-500m Core Invariants",
       "repository": "ibm-granite/granite-docling-v2-500m",
       "source_version": "hf-ibm-granite-granite-docling-v2-500m",
-      "content_hash": "dc2cf90cd9706a7166744adef65c7ab7ff82f2623af6bb73807d0bb11ef0a27c",
+      "content_hash": "25ca13f27b4a52d1bd73eb8128d75a6c48dd0426b8abe2974312cc6583e95ad0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T14:37:06.474Z"
+      "persisted_at": "2026-12-10T06:14:20.161Z"
     },
     "candidate_directive-update-vulnerable-dependencies": {
       "item_id": "candidate_directive-update-vulnerable-dependencies",
@@ -402887,9 +402902,9 @@
       "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-500m-learnings Core Invariants",
       "repository": "hf-ibm-granite-granite-docling-v2-500m-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5c060099db51e8b00b67a1633c49805b2bd8e378c8fd650b2fc2b3b2e4f8053",
+      "content_hash": "b0f86992b6c970177c6ba204e81e54af0cf94da9ae06ff56a5a4a0d5d7721e44",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T14:37:19.883Z"
+      "persisted_at": "2026-12-10T06:14:38.845Z"
     },
     "rule-11620": {
       "learning_id": "rule-11620",
@@ -465992,6 +466007,84 @@
       "content_hash": "bf32645be3278162161ce8abc1acfb17ea300a3e5640e78835207bb9208879cd",
       "domain_letter": "D",
       "persisted_at": "2026-12-10T06:03:29.563Z"
+    },
+    "rule-13287": {
+      "learning_id": "rule-13287",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13287,
+      "title": "Empirical Invariant Guard in build.gradle.kts",
+      "source_url": "https://github.com/mikepenz/AboutLibraries",
+      "source_version": "08b25785",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T06:14:27.104Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-build-gradle-kts": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-build-gradle-kts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WV0X-empirical-invariant-guard-in-build-gradle-kts.md",
+      "title": "Empirical Invariant Guard in build.gradle.kts",
+      "repository": "mikepenz-aboutlibraries-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2775fa9814a1b1e7bfae89d51f764cc438d1b3a2bc0265fd76811bf0b004cf70",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T06:14:43.474Z"
+    },
+    "rule-13288": {
+      "learning_id": "rule-13288",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13288,
+      "title": "tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "5d91b0f9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T06:14:32.121Z"
+    },
+    "candidate_directive-tempfork-sshtest-ssh-don-t-hang-in-openchannel-after-the-mux-closes": {
+      "item_id": "candidate_directive-tempfork-sshtest-ssh-don-t-hang-in-openchannel-after-the-mux-closes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WW25-tempfork-sshtest-ssh-don-t-hang-in-openchannel-after-the-mux-closes.md",
+      "title": "tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb077721e310d012c38399b1b944fda8f4852fcc730abc61c8d266cef86d1843",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-10T06:14:44.814Z"
+    },
+    "rule-13289": {
+      "learning_id": "rule-13289",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13289,
+      "title": "link and unlink AOF files through io_uring",
+      "source_url": "https://github.com/dragonflydb/dragonfly",
+      "source_version": "0195533d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T06:14:34.309Z"
+    },
+    "candidate_directive-link-and-unlink-aof-files-through-io_uring": {
+      "item_id": "candidate_directive-link-and-unlink-aof-files-through-io_uring",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WOGA-link-and-unlink-aof-files-through-io_uring.md",
+      "title": "link and unlink AOF files through io_uring",
+      "repository": "dragonflydb/dragonfly",
+      "source_version": "0195533d",
+      "content_hash": "ef5324d890a7e37638d37382f7a34930e92217e52ff4b16d0bd84250fde35a0e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-10T06:14:34.958Z"
     }
   },
   "ai-builder-brain": {

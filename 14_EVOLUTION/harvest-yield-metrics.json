@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T06:03:22.665Z",
-  "total_cycles_completed": 16767,
-  "total_learnings_persisted": 16767,
-  "total_rules_promoted": 14387,
+  "last_updated": "2026-12-10T06:14:34.645Z",
+  "total_cycles_completed": 16771,
+  "total_learnings_persisted": 16771,
+  "total_rules_promoted": 14390,
   "history": [
-    {
-      "timestamp": "2026-12-09T15:16:44.585Z",
-      "repository": "rook/rook",
-      "learningId": "learn-github-rook-rook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T15:29:14.834Z",
-      "repository": "Aleph-Alpha/Bienenelfe-1.1",
-      "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T15:29:31.328Z",
-      "repository": "databendlabs/databend",
-      "learningId": "learn-github-databendlabs-databend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T15:45:50.253Z",
-      "repository": "baidu/ERNIE-5.5-Flash-Preview",
-      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T15:46:00.934Z",
       "repository": "open-policy-agent/opa",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-10T06:03:22.665Z",
       "repository": "RediSearch/RediSearch",
       "learningId": "learn-github-redisearch-redisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T06:14:19.853Z",
+      "repository": "ibm-granite/granite-docling-v2-500m",
+      "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T06:14:27.447Z",
+      "repository": "mikepenz/AboutLibraries",
+      "learningId": "learn-github-mikepenz-aboutlibraries",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T06:14:32.475Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-10T06:14:34.645Z",
+      "repository": "dragonflydb/dragonfly",
+      "learningId": "learn-github-dragonflydb-dragonfly",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

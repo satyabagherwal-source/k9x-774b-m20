@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T06:03:29.563Z",
+  "last_updated": "2026-12-10T06:14:44.814Z",
   "directives": [
     {
       "id": "CD-001",
@@ -130458,6 +130458,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-10",
       "domain_letter": "D"
+    },
+    {
+      "id": "CD-WV0X",
+      "directive_title": "Empirical Invariant Guard in build.gradle.kts",
+      "source_repo": "mikepenz-aboutlibraries-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WV0X-empirical-invariant-guard-in-build-gradle-kts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-WW25",
+      "directive_title": "tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WW25-tempfork-sshtest-ssh-don-t-hang-in-openchannel-after-the-mux-closes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-WOGA",
+      "directive_title": "link and unlink AOF files through io_uring",
+      "source_repo": "dragonflydb/dragonfly",
+      "source_commit": "0195533d",
+      "staged_file": "11_INBOX/candidate-directives/CD-WOGA-link-and-unlink-aof-files-through-io_uring.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-10",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-61A010",
+      "directive_title": "Empirical Invariant Guard in build.gradle.kts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mikepenz-aboutlibraries",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-61A010-empirical-invariant-guard-in-build-gradl.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-REV-E0339C",
+      "directive_title": "tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E0339C-tempfork-sshtest-ssh-don-t-hang-in-openc.md",
+      "staged_date": "2026-12-10"
     }
   ]
 }

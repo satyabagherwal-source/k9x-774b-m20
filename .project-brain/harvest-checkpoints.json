@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T06:03:22.668Z",
+  "last_updated": "2026-12-10T06:14:34.649Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "e2d8d700b3b9113f8a0efcf603517bf74d956cd280b15e8d1d3b98b0054fd589",
-      "verified_at": "2026-12-10T00:53:10.320Z",
+      "content_hash": "82e194c3ed3312e3b5b891286e0e25bead6432a93077be461247a420131a0c3a",
+      "verified_at": "2026-12-10T06:14:32.477Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T00:53:10.320Z"
+      "last_updated": "2026-12-10T06:14:32.477Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "6d5cfd999e55eddce7a24a04541fa2af95cf8f6509a95cf0178c5332f660dab0",
-      "verified_at": "2026-12-09T05:40:42.204Z",
+      "content_hash": "ee7aee282dbb7259d6803b902ee11e63c70af0208d7d832784c3bd51ad101d0a",
+      "verified_at": "2026-12-10T06:14:34.648Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T05:40:42.204Z"
+      "last_updated": "2026-12-10T06:14:34.648Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -10596,14 +10596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikepenz-aboutlibraries",
-      "content_hash": "7d4a57f2c00bc7c85e63571558a8224a6c160f148f1ae00bb80a3ae0826879ff",
-      "verified_at": "2026-12-07T07:27:23.286Z",
+      "content_hash": "b121e1b912515f43483d224687dd1dd8a815abab2af1a5077e18939425b2fda7",
+      "verified_at": "2026-12-10T06:14:27.450Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T07:27:23.286Z"
+      "last_updated": "2026-12-10T06:14:27.450Z"
     },
     "flux-iac/tofu-controller": {
       "repository": "flux-iac/tofu-controller",
@@ -20931,14 +20931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
-      "content_hash": "f45e9133b8d5d4b7a0034979cada14054c6aff4d3b0a4ed180c1b10e97830c60",
-      "verified_at": "2026-12-05T14:37:06.205Z",
+      "content_hash": "98a91ad42a33336aae0a9b258b261c71c300fe5e3266134643536cc9b75e2cfd",
+      "verified_at": "2026-12-10T06:14:19.856Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T14:37:06.205Z"
+      "last_updated": "2026-12-10T06:14:19.856Z"
     },
     "Amazon-FMR/Ergo": {
       "repository": "Amazon-FMR/Ergo",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T06:03:29.816Z",
+  "last_updated": "2026-12-10T06:14:45.089Z",
   "total_records": 3763,
   "domains": {
     "A": {
@@ -9596,8 +9596,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "d0db9325250f1f2e19eab70c1d90b51b7e08c67dfc40825bdc0c63658ec1fbaf",
-      "created_at": "2026-12-09T05:40:42.885Z"
+      "content_hash": "dc4a1ef46b67a6e431d193609ef3b8720b4b07760a00729f9833f32fe159b37b",
+      "created_at": "2026-12-10T06:14:35.230Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -9650,8 +9650,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "546e560adf90e9c5a3801041e0f6a68d81faa215737dd73851bbc7ba9538c192",
-      "created_at": "2026-12-09T19:35:22.076Z"
+      "content_hash": "1fa636b9a3a857bc057a1b6db9a8053e9105dab925348bcd178ae32eaca6729a",
+      "created_at": "2026-12-10T06:14:33.089Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -14677,8 +14677,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "5c1fa0585b783a5e78826d1052adf25d54c5088648df4f34e28f4bb8f3724e79",
-      "created_at": "2026-12-09T13:34:07.828Z"
+      "content_hash": "5c4ffca7807332b8bc5c630287687f0d64e05cd4477ba6140e7c00e8612543dc",
+      "created_at": "2026-12-10T06:14:45.089Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -20032,8 +20032,8 @@
       "title": "Architecture Intelligence: mikepenz/AboutLibraries Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikepenz-aboutlibraries-architecture-intelligence-mikepenz-aboutlibraries-core-i.md",
       "repository": "mikepenz/AboutLibraries",
-      "content_hash": "e43a5e4015cc40eecf78b5c5b176462ba23930f3d8aaf71a7452ceed54f64083",
-      "created_at": "2026-11-30T19:05:55.160Z"
+      "content_hash": "99b689a5a12b20bf1226196479d55a4ae62ec0a0ffb64e39fe65aec3f4199f16",
+      "created_at": "2026-12-10T06:14:28.035Z"
     },
     "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-core-invariants",
@@ -20068,8 +20068,8 @@
       "title": "Architecture Intelligence: mikepenz-aboutlibraries-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikepenz-aboutlibraries-learnings-architecture-intelligence-mikepenz-aboutlibrar.md",
       "repository": "mikepenz-aboutlibraries-learnings",
-      "content_hash": "2cd38b6b0e688833a13d9f7208d1e9aa18ae451553a63e752b2b44ea9035cba0",
-      "created_at": "2026-11-30T19:06:13.666Z"
+      "content_hash": "60e1362ef4cce7119fad3c6ebc2820d1f7dd43fc2988ce5d78db8ed314946234",
+      "created_at": "2026-12-10T06:14:43.747Z"
     },
     "domain_intelligence-research-knowledge-intelligence-speridlabs-iris-3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-speridlabs-iris-3b-core-invariants",
@@ -53919,8 +53919,8 @@
       "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-500m Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-500m-research-knowledge-intelligence-ibm-grani.md",
       "repository": "ibm-granite/granite-docling-v2-500m",
-      "content_hash": "dc2cf90cd9706a7166744adef65c7ab7ff82f2623af6bb73807d0bb11ef0a27c",
-      "created_at": "2026-12-05T14:37:06.474Z"
+      "content_hash": "25ca13f27b4a52d1bd73eb8128d75a6c48dd0426b8abe2974312cc6583e95ad0",
+      "created_at": "2026-12-10T06:14:20.161Z"
     },
     "DOM-D-9EC401BC": {
       "record_id": "DOM-D-9EC401BC",
@@ -53970,8 +53970,8 @@
       "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-500m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-500m-learnings-research-knowledge-intelligence.md",
       "repository": "hf-ibm-granite-granite-docling-v2-500m-learnings",
-      "content_hash": "f5c060099db51e8b00b67a1633c49805b2bd8e378c8fd650b2fc2b3b2e4f8053",
-      "created_at": "2026-12-05T14:37:19.883Z"
+      "content_hash": "b0f86992b6c970177c6ba204e81e54af0cf94da9ae06ff56a5a4a0d5d7721e44",
+      "created_at": "2026-12-10T06:14:38.845Z"
     },
     "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants",

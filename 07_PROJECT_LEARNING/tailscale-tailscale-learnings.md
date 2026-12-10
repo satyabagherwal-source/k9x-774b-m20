@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `3e30a85a`  
+> **Source Version**: `5d91b0f9`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T00:53:08.820Z  
+> **Timestamp**: 2026-12-10T06:14:30.904Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T00:53:08.815Z  
+> **Harvest Timestamp**: 2026-12-10T06:14:30.900Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40651 stars
+- **Stars / Engagement**: 40667 stars
 
 ---
 
@@ -803,8 +803,8 @@ export const sessionStateStorage: IPNStateStorage = {
 - **Issue #23045** (2026-12-09): **Terraform error: ACL validation failed: srcPosture cannot be an empty list**
   *Symptoms*: ### What is the issue?  Can't remove default postures from an ACL. That is a different from what is stated in the docs.  See the highlighted docs part: [link to the docs](https://tailscale.com/docs/features/access-control/grants/grants-explained#device-posture-in-a-union:~:text=An%20empty%20srcPosture%20list%20%28%5B%5D%29%20removes%20the%20default%20posture%20from%20that%20grant) <img width="1003" height="169" alt="image" src="https://github.com/user-attachments/assets/339d9863-4287-40a4-9fc4-c121a6b59aa4" />  The solution for me, would be to drop default postures, and set them explicitly for each ACL.    ### Steps to reproduce  Create a very simple policy file: ```json   {     // Set some default postures     "defaultSrcPosture": ["posture:good-client"],      "postures": {       "posture:good-client": {         "assertions": [ "node:tsReleaseTrack == 'stable'" ],         "onFailure": {           "showAlerts": ["notify-in-client", "badge-in-console"],           "endUserMessage": "Use a stable Tailscale client at version 1.102 or newer.",         }       }     },      "grants": [       {         "src": ["autogroup:member"],         "dst": ["tag:prod", "tag:staging"],         "ip": ["*"],         "srcPosture": ["posture:good-client"]       },       {         "src": ["autogroup:member", "tag:test"],         "dst": ["tag:test"],         "ip": ["*"],         // HERE IS THE ERROR - Should explicitly remove all postures defaultSrcPosture for unrestricted testing.         // The ter
 
-- **Issue #23024** (2026-12-09): **Tailscale v1.106 not backwards compatible with previous clients**
-  *Symptoms*: ### What is the issue?  Using Tailscale v1.106 or higher prevents clients on older versions from connecting to this device. Issue reproducible between both linux <--> linux clients and linux <--> mac clients. Within the Tailscale app it shows a successful connection and `tailscale ping` works between the clients. However, a normal ping or a tcp connection to either of the client's IP address does not work. Issue was only resolved by updating all clients to tailscale v1.106 or higher.  ### Steps to reproduce  _No response_  ### Are there any recent changes that introduced the issue?  Updating to v1.106.4  ### OS  Linux  ### OS version  MacOS and Linux  ### Tailscale version  1.106.4 and 1.92.3 or 1.102  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #23041** (2026-12-10): **tailscaled 1.106.4 (official static `mips64` build from pkgs.tailscale.com) fails to start on a big-endian MIPS64 router**
+  *Symptoms*: ### What is the issue?  tailscaled 1.106.4 (official static `mips64` build from pkgs.tailscale.com) fails to start on a big-endian MIPS64 router. TUN creation fails with an implausible virtio net header size:      wgengine.NewUserspaceEngine(tun "tailscale0") error: tstun.New("tailscale0"):     CreateTUN("tailscale0"): incompatible virtio net header size 42949672960, want 10  42949672960 == 0xA_0000_0000 == 10 << 32. The kernel appears to return the correct value (10) as a 32-bit int, which ends up in the upper half of a 64-bit value on a big-endian host. This looks like an int32/int64 size mismatch in the TUNGETVNETHDRSZ handling that is invisible on little-endian platforms.  Happy to test a patched build.  ### Steps to reproduce  1. On a big-endian mips64 Linux host, install the official 1.106.4 `mips64` tarball. 2. Start tailscaled. 3. tailscaled exits immediately with the error above (crash loop under procd).  The OpenWrt-packaged 1.104.6 (`1.104.6-1 (OpenWrt)`, Go 1.27.4) runs fine on the same hardware with the same state file, so this is either a regression in 1.106.x or specific to the official build.   ### Are there any recent changes that introduced the issue?  - Hardware: Ubiquiti EdgeRouter 6P (Cavium Octeon III, mips64 big-endian) - OS: OpenWrt 25.12.6 (target octeon/generic), kernel 6.12.112 - Tailscale: 1.106.4-t88274021a-g0d21e28df, Go 1.27.4 (tailscale/go ee69129234) - Firewall mode: nftables - Role: subnet router + exit node  ### OS  Linux  ### OS version  Op
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -821,592 +821,359 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e611b3c6` (2026-12-09)
-**Commit Message**: safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels (#22911)
+### Incident Patch 1: `ba4cfe9d` (2026-11-22)
+**Commit Message**: tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes
 
-On macsys, tailscaled runs as root in a system extension and serves all
-local users over loopback TCP. That transport carries no peer
-credentials, so IsLocalAdmin is always false, and the token a caller can
-read is the only thing that decides what it may do. As a result, users
-outside the admin group could do nothing, and any token holder could
-read any file on the host via serve.
+TestSSHRevokeMidSessionClosesConn occasionally hit the 10m package
+timeout on Linux -race CI. The only test goroutine left was stuck in
+mux.openChannel (mux.go:328), called from sessionFails, and no client
+mux or server goroutines remained in the dump.
 
-Write a sameuserproof-ro-$port at 0644, and fall back to it when
-the main file can't be read.  Enforce readOnly on the listener when
-this token is used.  Fix the "use sudo" advice so it's macOS specific.
+The test client is a fork of golang.org/x/crypto/ssh that predates an
+upstream fix (present in x/crypto v0.59.0). When the transport hits a
+read error, the handshake read loop closes its incoming channel before
+recording the write error. The mux loop then calls chanList.dropAll,
+which closes every channel, including the running session's, so the
+test's sess.Wait returns and it immediately calls NewSession. That
+lands in the window before the write error is recorded: newChannel
+registers the channel in the already-dropped list, the open message
+write succeeds, and nothing ever closes ch.msg, so openChannel blocks
+forever.
 
- authorizeServeConfigForGOOSAndUserContext allowed everything on
- sandboxed macOS, on the assumption that the sandbox blocks file
- serving. It doesn't: reads are broadly allowed and macsys runs as
- root, so any token holder could serve files like /etc/master.passwd.
- Refuse path and Unix socket targets for everyone, admins included,
- because no caller can be told apart from an attacker. Proxy and text
- handlers are unaffected.
+Backport the upstream fix: dropAll marks the list closed, add refuses
+new channels after that (and newChannel closes them itself), and
+openChannel returns io.EOF on a closed list or a closed ch.msg.
 
-TS_MACOS_DANGEROUSLY_ENABLE_SERVE_SET_PATH restores the old behaviour.
+The production server uses the real x/crypto v
 
-RELNOTE: macOS Standalo
-
-**File**: `cmd/tailscale/cli/cli.go` (modified, +14/-2)
+**File**: `tempfork/sshtest/ssh/channel.go` (modified, +4/-1)
 ```diff
-@@ -27,6 +27,7 @@ import (
- 	"tailscale.com/envknob"
- 	"tailscale.com/feature"
- 	"tailscale.com/paths"
-+	"tailscale.com/safesocket"
- 	"tailscale.com/util/slicesx"
- 	"tailscale.com/util/testenv"
- 	"tailscale.com/version/distro"
-@@ -165,8 +166,19 @@ func RunWithContext(ctx context.Context, args []string) (err error) {
+@@ -480,7 +480,10 @@ func (m *mux) newChannel(chanType string, direction channelDirection, extraData
+ 		mux:              m,
+ 		packetPool:       make(map[uint32][]byte),
  	}
- 
- 	err = rootCmd.Run(ctx)
--	if local.IsAccessDeniedError(err) && os.Getuid() != 0 && runtime.GOOS != "windows" {
--		return fmt.Errorf("%v\n\nUse 'sudo tailscale %s'.\nTo not require root, use 'sudo tailscale set --operator=$USER' once.", err, strings.Join(args, " "))
-+	if local.IsAccessDeniedError(err) && runtime.GOOS != "windows" {
-+		if safesocket.IsReadOnly() {
-+			//The GUID doesn't help us on macOS.  The CLI invoked via the application binary does
-+			//not read its credentials directly.
-+			who := os.Getenv("USER")
-+			if who == "" {
-+				who = "<user>"
-+			}
-+			return fmt.Errorf("%v\n\nWrite access requires membership in the admin group.\nAn administrator can grant full CLI access to this user with 'tailscale set --operator=%s'.", err, who)
-+		}
-+		if os.Getuid() != 0 {
-+			return fmt.Errorf("%v\n\nUse 'sudo tailscale %s'.\nTo not require root, use 'sudo tailscale set --operator=$USER' once.", err, strings.Join(args, " "))
-+		}
- 	}
- 	if errors.Is(err, flag.ErrHelp) {
- 		return nil
-```
-
-**File**: `cmd/tailscale/cli/serve_v2.go` (modified, +4/-0)
-```diff
-@@ -32,6 +32,7 @@ import (
- 	"tailscale.com/ipn"
- 	"tailscale.com/ipn/conffile"
- 	"tailscale.com/ipn/ipnstate"
-+	"tailscale.com/safesocket"
- 	"tailscale.com/tailcfg"
- 	"tailscale.com/tailcfg/nodecap"
- 	"tailscale.com/tailcfg/peercap"
-@@ -542,6 +543,9 @@ func (e *serveEnv) runServeCombined(subcmd serveMode) execFunc {
- 				// access-denied errors. That does not help here: paths and
- 				// Unix sockets require root. Return a plain error with the
- 				// right advice instead.
-+				if safesocket.IsReadOnly() {
-+					return fmt.Errorf("%v\n\nWrite access requires membership in the admin group.", err)
-+				}
- 				return fmt.Errorf("%v\n\nServing a path or Unix socket requires root. Run this command with sudo.", err)
- 			}
- 			return err
-```
-
-**File**: `ipn/localapi/localapi_test.go` (modified, +65/-2)
-```diff
-@@ -25,6 +25,7 @@ import (
- 	"testing"
- 
- 	"tailscale.com/client/tailscale/apitype"
-+	"tailscale.com/envknob"
- 	"tailscale.com/health"
- 	"tailscale.com/ipn"
- 	"tailscale.com/ipn/ipnauth"
-@@ -604,14 +605,76 @@ func TestShouldDenyServeConfigForGOOSAndUserContext(t *testing.T) {
- 	for _, tt := range tests {
- 		for _, goos := range []string{"linux", "windows", "darwin", "illumos", "solaris"} {
- 			t.Run(goos+"-"+tt.name, func(t *testing.T) {
--				err := authorizeServeConfigForGOOSAndUserContext(goos, tt.configIn, tt.h)
-+				err := authorizeServeConfigForGOOSAndUserContext(goos, false, tt.configIn, tt.h)
- 				gotErr := err != nil
- 				if gotErr != tt.wantErr {
- 					t.Errorf("authorizeServeConfigForGOOSAndUserContext() got error = %v, want error %v", err, tt.wantErr)
- 				}
- 			})
- 		}
- 	}
-+
-+	// Path and Unix socket targets are refused for every caller on the
-+	// sandboxed macOS variants, including one reporting as a local admin.
-+	t.Run("sandboxed-macos", func(t *testing.T) {
-+		for _, tt := range tests {
-+			for _, isAdmin := range []bool{false, true} {
-+				name := fmt.Sprintf("%s-admin=%v", tt.name, isAdmin)
-+				t.Run(name, func(t *testing.T) {
-+					h := newHandler(isAdmin)
-+					err := authorizeServeConfigForGOOSAndUserContext("darwin", true, tt.configIn, h)
-+
-+					wantErr := tt.configIn.HasPathHandler() || tt.configIn.IsServingUnixAny()
-+					if gotErr := err != nil; gotErr != wantErr {
-+						t.Errorf("got error = %v, want error %v", err, wantErr)
-+					}
-+					if wantErr && !errors.Is(err, errServeUnsupportedOnSandboxedMacOS) {
-+						t.Errorf("got error %v, want errServeUnsupportedOnSandboxedMacOS", err)
-+					}
-+				})
-+			}
-+		}
-+	})
-+
-+	// The escape hatch restores the old permissive behaviour. It is read from
-+	// the extension's root-owned env file, so only an admin can set it.
-+	t.Run("sandboxed-macos-escape-hatch", func(t *testing.T) {
-+		configIn := &ipn.ServeConfig{
-+			Web: map[ipn.HostPort]*ipn.WebServerConfig{
-+				"foo.test.ts.net:443": {Handlers: map[string]*ipn.HTTPHandler{
-+					"/": {Path: "/etc/master.passwd"},
-+				}},
-+			},
-+		}
-+		h := newHandler(false)
-+
-+		if err := authorizeServeConfigForGOOSAndUserContext("darwin", true, configIn, h); !errors.Is(err, errServeUnsupportedOnSandboxedMacOS) {
-+			t.Fatalf("without knob: got error = %v, want errServeUnsupportedOnSandboxedMacOS", err)
-+		}
-+
-+		envknob.SetenvForTest(t, "TS_MACOS_DANGEROUSLY_ENABLE_SERVE_SET_PATH", "1")
-+		if err := authorizeServeConfigForGOOSAndUserContext("darwin", true, configIn, h); err != nil {
-+			t.Fatalf("with knob: got error = %v, want nil", err)
-+		}
-+	})
-+
-+	// The reported config: an unprivileged user serving a root-only file.
-+	t.Run("sandboxed-macos-root-file-read", func(t *testing.T) {
-+		configIn := &ipn.ServeConfig{
-+			TCP: map[uint16]*ipn.TCPPortHandler{
-+				18080: {HTTPS: false, HTTP: true},
-+			},
-+			Web: map[ipn.HostPort]*ipn.WebServerConfig{
-+				"foo.test.ts.net:18080": {Handlers: map[string]*ipn.HTTPHandler{
-+					"/": {Path: "/etc/master.passwd"},
-+				}},
-+			},
-+		}
-+		err := authorizeServeConfigForGOOSAndUserContext("darwin", true, configIn, newHandler(false))
-+		if !errors.Is(err, errServeUnsupportedOnSandboxedMacOS) {
-+			t.Fatalf("got error = %v, want errServeUnsupportedOnSandboxedMacOS", err)
-+		}
-+	})
- 	t.Run("other-goos", func(t *testing.T) {
- 		configIn := &ipn.ServeConfig{
- 			Web: map[ipn.HostPort]*ipn.WebServerConfig{
-@@ -621,7 +684,7 @@ func TestShouldDenyServeConfigForGOOSAndUserContext(t *testing.T) {
- 			},
- 		}
- 		h := newHandler(false)
--		err := authorizeServeConfigForGOOSAndUserContext("dos", configIn, h)
-+		err := authorizeServeConfigForGOOSAndUserContext("dos", false, configIn, h)
- 		if err != nil {
- 			t.Errorf("authorizeServeConfigForGOOSAndUserContext() got error = %v, want nil", err)
- 		}
-```
-
-**File**: `ipn/localapi/serve.go` (modified, +26/-10)
-```diff
-@@ -12,6 +12,7 @@ import (
- 	"net/http"
- 	"runtime"
- 
-+	"tailscale.com/envknob"
- 	"tailscale.com/ipn"
- 	"tailscale.com/ipn/ipnlocal"
- 	"tailscale.com/util/httpm"
-@@ -57,8 +58,13 @@ func (h *Handler) serveServeConfig(w http.ResponseWriter, r *http.Request) {
- 		// domain socket
- 		// TODO: roll-up this Windows-specific check into either PermitWrite
- 		// or a global admin escalation check.
--		if err := authorizeServeConfigForGOOSAndUserContext(runtime.GOOS, configIn, h); err != nil {
--			http.Error(w, err.Error(), http.StatusUnauthorized)
-+		if err := authorizeServeConfigForGOOSAndUserContext(runtime.GOOS, version.IsSandboxedMacOS(), configIn, h); err != nil {
-+			status := http.StatusUnauthorized
-+			if errors.Is(err, errServeUnsupportedOnSandboxedMacOS) {
-+				// No caller can do this here, so don't imply escalating helps.
-+				status = http.StatusNotImplemented
-+			}
-+			http.Error(w, err.Error(), status)
- 			return
- 		}
- 
-@@ -77,22 +83,32 @@ func (h *Handler) serveServeConfig(w http.ResponseWriter, r *http.Request) {
- 	}
+-	ch.localId = m.chanList.add(ch)
++	if !m.chanList.add(ch) {
++		// The mux has shut down and will not close the channel.
++		ch.close()
++	}
+ 	return ch
  }
  
--func authorizeServeConfigForGOOSAndUserContext(goos string, configIn *ipn.ServeConfig, h *Handler) error {
-+// errServeUnsupportedOnSandboxedMacOS is distinct from the local-admin errors
-+// below so the HTTP layer does not report it as an authorization failure.
-+var errServeUnsupportedOnSandboxedMacOS = errors.New("serving a path or Unix socket is not supported on sandboxed macOS builds")
-+
-+// goos and sandboxedMacOS are parameters rather than read from the environment
-+// so that tests can cover every combination.
-+func authorizeServeConfigForGOOSAndUserContext(goos string, sandboxedMacOS bool, configIn *ipn.ServeConfig, h *Handler) error {
- 	switch goos {
- 	case "windows", "linux", "darwin", "illumos", "solaris":
- 	default:
- 		return nil
- 	}
--	// Only check for local admin on tailscaled-on-mac (based on "sudo"
--	// permissions). On sandboxed variants (MacSys and AppStore), tailscaled
--	// cannot serve files outside of the sandbox and this check is not
--	// relevant.
--	if goos == "darwin" && version.IsSandboxedMacOS() {
--		return nil
--	}
- 	if !configIn.HasPathHandler() && !configIn.IsServingUnixAny() {
- 		return nil
- 	}
-+	// These variants serve the LocalAPI over loopback TCP with a shared token,
-+	// which carries no peer credentials, so IsLocalAdmin below is always false
-+	// and an admin is indistinguishable from any other token holder. The
-+	// extension runs as root on macsys and its sandbox permits reading
-+	// root-owned files, so an attacker-supplied path was an arbitrary root read.
-+	if goos == "darwin" && sandboxedMacOS {
-+		if envknob.Bool("TS_MACOS_DANGEROUSLY_ENABLE_SERVE_SET_PATH") {
-+			return nil
-+		}
-+		return errServeUnsupportedOnSandboxedMacOS
-+	}
- 	if h.Actor.IsLocalAdmin(h.b.OperatorUserID()) {
- 		return nil
- 	}
 ```
 
-**File**: `safesocket/safesocket.go` (modified, +32/-0)
+**File**: `tempfork/sshtest/ssh/mux.go` (modified, +32/-6)
 ```diff
-@@ -130,6 +130,38 @@ var (
+@@ -30,20 +30,30 @@ type chanList struct {
+ 	// amount. This helps distinguish otherwise identical
+ 	// server/client muxes
+ 	offset uint32
++
++	// closed is set by dropAll.
++	closed bool
+ }
  
- var localTCPPortAndToken func() (port int, token string, err error)
- 
-+var readOnlyToken func() string
-+
-+// ReadOnlyToken returns the token granting read-only access to the LocalAPI
-+// that this process published, or the empty string if it published none.
-+//
-+// It is for the macsys network extension, which must recognize the token when
-+// a client presents it in order to serve that client a read-only LocalAPI.
-+// Everywhere else there is no such token and this returns "".
-+func ReadOnlyToken() string {
-+	if readOnlyToken == nil {
-+		return ""
-+	}
-+	return readOnlyToken()
-+}
-+
-+var isReadOnly func() bool
-+
-+// IsReadOnly reports whether the credentials [LocalTCPPortAndToken]
-+// returns grant read-only access to the LocalAPI, so that a caller denied a
-+// write can say why.
-+//
-+// It is only true on macOS, for a user outside the admin group talking to the
-+// macsys system extension.  That extension runs as root and serves every
-+// local user, so it publishes a read-write token only root and the admin
-+// group can read, and a read-only one anybody can.
-+func IsReadOnly() bool {
-+	if isReadOnly == nil {
+-// Assigns a channel ID to the given channel.
+-func (c *chanList) add(ch *channel) uint32 {
++// add stores the given channel and assigns its localId while holding the
++// lock. Once dropAll has been called, add leaves the channel unregistered
++// and returns false.
++func (c *chanList) add(ch *channel) bool {
+ 	c.Lock()
+ 	defer c.Unlock()
++	if c.closed {
 +		return false
 +	}
-+	return isReadOnly()
-+}
-+
- // LocalTCPPortAndToken returns the port number and auth token to connect to
- // the local Tailscale daemon. It's currently only applicable on macOS
- // when tailscaled is being run in the Mac Sandbox from the App Store version
-```
-
-**File**: `safesocket/safesocket_darwin.go` (modified, +218/-71)
-```diff
-@@ -26,17 +26,46 @@ import (
- 
- func init() {
- 	localTCPPortAndToken = localTCPPortAndTokenDarwin
-+	readOnlyToken = readOnlyTokenDarwin
-+	isReadOnly = isReadOnlyDarwin
+ 	for i := range c.chans {
+ 		if c.chans[i] == nil {
+ 			c.chans[i] = ch
+-			return uint32(i) + c.offset
++			ch.localId = uint32(i) + c.offset
++			return true
+ 		}
+ 	}
+ 	c.chans = append(c.chans, ch)
+-	return uint32(len(c.chans)-1) + c.offset
++	ch.localId = uint32(len(c.chans)-1) + c.offset
++	return true
  }
  
- const sameUserProofTokenLength = 10
+ // getChan returns the channel for the given ID.
+@@ -67,7 +77,8 @@ func (c *chanList) remove(id uint32) {
+ 	c.Unlock()
+ }
  
--type safesocketDarwin struct {
--	mu              sync.Mutex
--	token           string   // safesocket auth token
--	port            int      // safesocket port
--	sameuserproofFD *os.File // File descriptor for macos app store sameuserproof file
--	sharedDir       string   // Shared directory for location of sameuserproof file
-+// Proof files are named "<prefix><port>" in the shared directory, one per
-+// token.  Both prefixes begin with "sameuserproof-" so that removing the
-+// stale files of an earlier run catches every kind of proof file.
-+const (
-+	// sameUserProofPrefix names the file holding the read-write token.  On
-+	// macsys only root and the admin group may read it.
-+	sameUserProofPrefix = "sameuserproof-"
+-// dropAll forgets all channels it knows, returning them in a slice.
++// dropAll forgets all channels it knows, returning them in a slice. No
++// channel can be added afterwards.
+ func (c *chanList) dropAll() []*channel {
+ 	c.Lock()
+ 	defer c.Unlock()
+@@ -80,9 +91,17 @@ func (c *chanList) dropAll() []*channel {
+ 		r = append(r, ch)
+ 	}
+ 	c.chans = nil
++	c.closed = true
+ 	return r
+ }
+ 
++// isClosed reports whether dropAll has been called.
++func (c *chanList) isClosed() bool {
++	c.Lock()
++	defer c.Unlock()
++	return c.closed
++}
 +
-+	// readOnlyProofPrefix names the file holding the read-only token, which
-+	// macsys publishes world-readable for users outside the admin group.
-+	readOnlyProofPrefix = "sameuserproof-ro-"
+ // mux represents the state for the SSH connection protocol, which
+ // multiplexes many channels onto a single packet transport.
+ type mux struct {
+@@ -311,6 +330,9 @@ func (m *mux) OpenChannel(chanType string, extra []byte) (Channel, <-chan *Reque
+ 
+ func (m *mux) openChannel(chanType string, extra []byte) (*channel, error) {
+ 	ch := m.newChannel(chanType, channelOutbound, extra)
++	if m.chanList.isClosed() {
++		return nil, io.EOF
++	}
+ 
+ 	ch.maxIncomingPayload = channelMaxPacket
+ 
+@@ -325,7 +347,11 @@ func (m *mux) openChannel(chanType string, extra []byte) (*channel, error) {
+ 		return nil, err
+ 	}
+ 
+-	switch msg := (<-ch.msg).(type) {
++	msg, ok := <-ch.msg
++	if !ok {
++		return nil, io.EOF
++	}
++	switch msg := msg.(type) {
+ 	case *channelOpenConfirmMsg:
+ 		return ch, nil
+ 	case *channelOpenFailureMsg:
+```
+
+---
+
+### Incident Patch 2: `8f6ae7e7` (2026-12-10)
+**Commit Message**: cmd/tailscale/cli: use unix.IoctlGetUint64 for BLKGETSIZE64 on Linux
+
+BLKGETSIZE64 writes an 8-byte uint64. Passing a Go int via
+unix.IoctlGetInt overflows the 4-byte variable on 32-bit Linux. Use
+unix.IoctlGetUint64 instead and add TestBlockDeviceSize.
+
+Updates tailscale/corp#38937
+
+Change-Id: I6f60d677210d11d960f429cbd33fd8dfa521a1f1
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+
+**File**: `cmd/tailscale/cli/configure-flash-appliance_linux.go` (modified, +1/-3)
+```diff
+@@ -139,10 +139,8 @@ func syncBlockDevice(f *os.File) error { return f.Sync() }
+ func ejectDisk(_ context.Context, _ string) (bool, error) { return false, nil }
+ 
+ // blockDeviceSize returns the size in bytes of the open block device f.
+-// BLKGETSIZE64 returns a uint64; on 64-bit linux IoctlGetInt's int is wide
+-// enough to receive it without needing an unsafe.Pointer.
+ func blockDeviceSize(f *os.File) (int64, error) {
+-	size, err := unix.IoctlGetInt(int(f.Fd()), unix.BLKGETSIZE64)
++	size, err := unix.IoctlGetUint64(int(f.Fd()), unix.BLKGETSIZE64)
+ 	if err != nil {
+ 		return 0, fmt.Errorf("BLKGETSIZE64: %w", err)
+ 	}
+```
+
+**File**: `cmd/tailscale/cli/configure-flash-appliance_linux_test.go` (modified, +61/-1)
+```diff
+@@ -5,7 +5,13 @@
+ 
+ package cli
+ 
+-import "testing"
++import (
++	"os"
++	"os/exec"
++	"path/filepath"
++	"strings"
++	"testing"
 +)
  
-+type safesocketDarwin struct {
-+	mu sync.Mutex
-+
-+	// The credentials this process reaches the LocalAPI with, set either by
-+	// SetRWCredentials/SetROCredentials or, in the extension, by
-+	// InitListenerDarwin.
-+	token    string // safesocket auth token
-+	port     int    // safesocket port
-+	readOnly bool   // token is the read-only one; see [IsReadOnly]
-+
-+	// What this process published, if it is the extension.  A client leaves
-+	// these alone, so roToken is not the read-only half of token above: it
-+	// is empty everywhere but macsys, where it is set even though token
-+	// holds the read-write token.
-+	roToken string // read-only auth token; see [ReadOnlyToken]
-+
-+	// sameuserproofFD keeps the App Store proof file open, and so findable
-+	// by that client's CLI with lsof.  Nil on macsys, read by path instead.
-+	sameuserproofFD *os.File
-+
-+	sharedDir   string      // Shared directory for location of sameuserproof file
- 	checkConn   bool        // If true, check macsys safesocket port before returning it
- 	isMacSysExt func() bool // Reports true if this binary is the macOS System Extension
- 	isMacGUIApp func() bool // Reports true if running as a macOS GUI app (Tailscale.app)
-@@ -62,6 +91,13 @@ var ssd = safesocketDarwin{
- // This file is written to sharedDir when tailscaled/NEPacketTunnelProvider
- // calls InitListenerDarwin.
- 
-+// On macsys, tailscaled runs as root and serves every local user, so two
-+// tokens are published rather than one: the sameuserproof token, readable
-+// only by root and the admin group, grants read-write access to the LocalAPI,
-+// and the read-only token, readable by anyone, grants only the handlers that
-+// do not change the state of the node.  Which token a user can read is what
-+// decides their access; see initSameUserProofToken.
-+
- // localTCPPortAndTokenDarwin returns the localhost TCP port number and auth token
- // either from the sameuserproof mechanism, or source and set directly from the
- // NEPacketTunnelProvider managed tailscaled process when the CLI is invoked
-@@ -84,10 +120,9 @@ func localTCPPortAndTokenDarwin() (port int, token string, err error) {
+ func TestIsPartitionPath(t *testing.T) {
+ 	tests := []struct {
+@@ -33,3 +39,57 @@ func TestIsPartitionPath(t *testing.T) {
+ 		}
  	}
  }
- 
--// SetCredentials sets an token and port used to authenticate safesocket generated
--// by the NEPacketTunnelProvider tailscaled process.  This is only used when running
--// the CLI via Tailscale.app.
--func SetCredentials(token string, port int) {
-+// SetCredentials sets the token and port for safesocket authentication when
-+// the binary is running as a CLI.
-+func SetCredentials(token string, port int, readOnly bool) {
- 	ssd.mu.Lock()
- 	defer ssd.mu.Unlock()
- 
-@@ -98,6 +133,22 @@ func SetCredentials(token string, port int) {
- 
- 	ssd.token = token
- 	ssd.port = port
-+	ssd.readOnly = readOnly
-+}
 +
-+// readOnlyTokenDarwin implements [ReadOnlyToken].  It is the token published
-+// by InitListenerDarwin, empty on everything but macsys.
-+func readOnlyTokenDarwin() string {
-+	ssd.mu.Lock()
-+	defer ssd.mu.Unlock()
-+	return ssd.roToken
-+}
++func TestBlockDeviceSize(t *testing.T) {
++	t.Run("non-block-file", func(t *testing.T) {
++		f, err := os.Create(filepath.Join(t.TempDir(), "regular"))
++		if err != nil {
++			t.Fatal(err)
++		}
++		defer f.Close()
++		if _, err := blockDeviceSize(f); err == nil {
++			t.Fatal("blockDeviceSize on regular file succeeded; want error")
++		}
++	})
 +
-+// isReadOnlyDarwin implements [IsReadOnly].
-+func isReadOnlyDarwin() bool {
-+	ssd.mu.Lock()
-+	defer ssd.mu.Unlock()
-+	return ssd.readOnly
- }
- 
- // InitListenerDarwin initializes the listener for the CLI commands
-@@ -126,7 +177,7 @@ func InitListenerDarwin(sharedDir string) (*net.Listener, error) {
- 		return nil, err
- 	}
- 
--	token, err := getToken()
-+	token, err := getToken(&rwTokenOnce)
- 	if err != nil {
- 		log.Printf("localhostTCPPort: getToken failed")
- 		return nil, err
-@@ -183,35 +234,51 @@ func localhostListener() (*net.Listener, error) {
- 	return onceListener.ln, nil
- }
- 
--var onceToken struct {
-+// tokenOnce holds an auth token, generated at most once per process.
-+type tokenOnce struct {
- 	once  sync.Once
- 	token string
- }
- 
--func getToken() (string, error) {
--	onceToken.once.Do(func() {
-+var (
-+	// rwTokenOnce holds the read-write token, published in the 
++	t.Run("loop-device", func(t *testing.T) {
++		if os.Geteuid() != 0 {
++			t.Skip("requires root")
++		}
++		const wantSize = 1 << 20
++		imgPath := filepath.Join(t.TempDir(), "disk.img")
++		imgFile, err := os.Create(imgPath)
++		if err != nil {
++			t.Fatal(err)
++		}
++		if err := imgFile.Truncate(wantSize); err != nil {
++			imgFile.Close()
++			t.Fatal(err)
++		}
++		if err := imgFile.Close(); err != nil {
++			t.Fatal(err)
++		}
++		out, err := exec.Command("losetup", "--find", "--show", imgPath).CombinedOutput()
++		if err != nil {
++			t.Skipf("losetup unavailable: %v (%s)", err, strings.TrimSpace(string(out)))
++		}
++		dev := strings.TrimSpace(string(out))
++		t.Cleanup(func() {
++			if out, err := exec.Command("losetup", "-d", dev).CombinedOutput(); err != nil {
++				t.Errorf("losetup -d %s: %v (%s)", dev, err, strings.TrimSpace(string(out)))
++			}
++		})
++		f, err := os.Open(dev)
++		if err != nil {
++			t.Fatal(err)
++		}
++		defer f.Close()
++		got, err := blockDeviceSize(f)
++		if err != nil {
++			t.Fatalf("blockDeviceSize(%s): %v", dev, err)
++		}
++		if got != wantSize {
++			t.Fatalf("blockDeviceSize(%s) = %d; want %d", dev, got, wantSize)
++		}
++	})
++}
 ```
 
-**File**: `safesocket/safesocket_darwin_test.go` (modified, +113/-6)
+---
+
+### Incident Patch 3: `fc6c07a3` (2026-12-09)
+**Commit Message**: util/linuxfw: make nftables netlink byte fixture tests endian-aware
+
+The newTestConn unit tests compared netlink.Message.MarshalBinary output
+against hardcoded little-endian raw netlink byte dumps, failing on
+big-endian hosts where nlattr headers and host-endian register values
+(meta mark, ct mark, ct state) are encoded in big-endian. Additionally,
+TestDelMatchSubnetRouteMarkMasqRule's hardcoded reply still contained
+stale big-endian mark bytes from before PR #19725, so findRule was
+returning nil on little-endian and never exercising rule deletion.
+
+Convert nlattr headers in expected messages from little-endian to native
+byte order on big-endian, encode the host-endian mark and ct-state
+register values with binary.NativeEndian, build
+TestDelMatchSubnetRouteMarkMasqRule's reply with expr.Marshal and
+netlink.MarshalAttributes, and verify in t.Cleanup that all expected
+messages were consumed.
+
+Updates #23054
+
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
+Change-Id: I6423a799f5af03acc28a56fc0efcbe204e012012
+
+**File**: `util/linuxfw/nftables_runner_test.go` (modified, +90/-10)
 ```diff
-@@ -21,7 +21,7 @@ func TestSetCredentials(t *testing.T) {
- 	)
+@@ -7,6 +7,7 @@ package linuxfw
  
- 	tstest.Replace(t, &ssd.isMacGUIApp, func() bool { return false })
--	SetCredentials(wantToken, wantPort)
-+	SetCredentials(wantToken, wantPort, false)
- 
- 	gotPort, gotToken, err := LocalTCPPortAndToken()
- 	if err != nil {
-@@ -100,7 +100,7 @@ func TestInitListenerDarwin(t *testing.T) {
+ import (
+ 	"bytes"
++	"encoding/binary"
+ 	"errors"
+ 	"fmt"
+ 	"net/netip"
+@@ -19,6 +20,7 @@ import (
+ 	"github.com/google/nftables/expr"
+ 	"github.com/mdlayher/netlink"
+ 	"github.com/vishvananda/netns"
++	"golang.org/x/sys/cpu"
+ 	"golang.org/x/sys/unix"
+ 	"tailscale.com/net/tsaddr"
+ 	"tailscale.com/tstest"
+@@ -76,7 +78,47 @@ func linediff(a, b string) string {
+ 	return buf.String()
  }
  
- func TestTokenGeneration(t *testing.T) {
--	token, err := getToken()
-+	token, err := getToken(&rwTokenOnce)
- 	if err != nil {
- 		t.Fatalf("getToken: %v", err)
- 	}
-@@ -112,7 +112,7 @@ func TestTokenGeneration(t *testing.T) {
- 	}
- 
- 	// Verify token persistence
--	subsequentToken, err := getToken()
-+	subsequentToken, err := getToken(&rwTokenOnce)
- 	if err != nil {
- 		t.Fatalf("subsequent getToken: %v", err)
- 	}
-@@ -139,9 +139,9 @@ func TestMacsysSameuserproof(t *testing.T) {
- 		t.Fatalf("initSameUserProofToken: %v", err)
- 	}
- 
--	gotPort, gotToken, err := readMacsysSameUserProof()
-+	gotPort, gotToken, err := readMacsysProof(sameUserProofPrefix)
- 	if err != nil {
--		t.Fatalf("readMacOSSameUserProof: %v", err)
-+		t.Fatalf("readMacsysProof: %v", err)
- 	}
- 
- 	if gotPort != wantPort {
-@@ -150,7 +150,9 @@ func TestMacsysSameuserproof(t *testing.T) {
- 	if wantToken != gotToken {
- 		t.Errorf("token: got %s, want %s", wantToken, gotToken)
- 	}
--	assertFileCount(t, dir, 1, "sameuserproof-")
-+	// macsys publishes both the read-write and the read-only token.
-+	assertFileCount(t, dir, 2, sameUserProofPrefix)
-+	assertFileCount(t, dir, 1, readOnlyProofPrefix)
- }
- 
- // TestMacosSameuserproof verifies that the sameuserproof file
-@@ -171,6 +173,111 @@ func TestMacosSameuserproof(t *testing.T) {
- 	assertFileCount(t, dir, 1, "sameuserproof-")
- }
- 
-+// TestMacsysReadOnlyProof verifies that the read-only proof file is created
-+// world-readable alongside the sameuserproof file, and can be read back.
-+func TestMacsysReadOnlyProof(t *testing.T) {
-+	dir := t.TempDir()
++// hostU32 encodes v in host byte order as a 4-byte string for use in expected
++// nftables netlink message literals containing host-endian register values
++// (such as meta mark, ct mark, and ct state).
++func hostU32(v uint32) string {
++	return string(binary.NativeEndian.AppendUint32(nil, v))
++}
 +
-+	tstest.Replace(t, &ssd.isMacSysExt, func() bool { return true })
-+	tstest.Replace(t, &ssd.checkConn, false)
-+	tstest.Replace(t, &ssd.sharedDir, dir)
-+	tstest.Replace(t, &ssd.roToken, "")
++// nftNetlinkAttrsToNative converts the nlattr (len, type) headers in a
++// little-endian nftables message payload (after the 16-byte nlmsghdr) into
++// host byte order, recursing into NLA_F_NESTED attributes.
++func nftNetlinkAttrsToNative(b []byte) []byte {
++	if !cpu.IsBigEndian || len(b) <= 4 {
++		return b
++	}
++	out := slices.Clone(b)
++	swapNLAttrHeadersLEToNative(out[4:])
++	return out
++}
 +
-+	const wantPort = 123
-+
-+	if err := initSameUserProofToken(dir, wantPort, "token"); err != nil {
-+		t.Fatalf("initSameUserProofToken: %v", err)
-+	}
-+
-+	wantToken := ReadOnlyToken()
-+	if len(wantToken) != sameUserProofTokenLength*2 {
-+		t.Errorf("read-only token: got %q, want %d hex chars", wantToken, sameUserProofTokenLength*2)
-+	}
-+
-+	// Every local user must be able to read it; that is the whole point.
-+	fi, err := os.Stat(macsysProofPath(dir, readOnlyProofPrefix, wantPort))
-+	if err != nil {
-+		t.Fatalf("stat: %v", err)
-+	}
-+	if got := fi.Mode().Perm(); got != 0644 {
-+		t.Errorf("mode: got %o, want %o", got, 0644)
-+	}
-+
-+	gotPort, gotToken, err := readMacsysProof(readOnlyProofPrefix)
-+	if err != nil {
-+		t.Fatalf("readMacsysProof: %v", err)
-+	}
-+	if gotPort != wantPort {
-+		t.Errorf("port: got %d, want %d", gotPort, wantPort)
-+	}
-+	if gotToken != wantToken {
-+		t.Errorf("token: got %s, want %s", gotToken, wantToken)
++func swapNLAttrHeadersLEToNative(b []byte) {
++	for off := 0; off+4 <= len(b); {
++		nlaLen := binary.LittleEndian.Uint16(b[off : off+2])
++		nlaType := binary.LittleEndian.Uint16(b[off+2 : off+4])
++		if nlaLen < 4 || off+int(nlaLen) > len(b) {
++			return
++		}
++		binary.NativeEndian.PutUint16(b[off:off+2], nlaLen)
++		binary.NativeEndian.PutUint16(b[off+2:off+4], nlaType)
++		if nlaType&unix.NLA_F_NESTED != 0 {
++			swapNLAttrHeadersLEToNative(b[off+4 : off+int(nlaLen)])
++		}
++		off += (int(nlaLen) + 3) &^ 3
 +	}
 +}
 +
-+// TestFallbackToReadOnlyProof verifies that a user who cannot read the
-+// sameuserproof file falls back to the read-only one, and that we remember
-+// that the credentials are read-only.
-+func TestFallbackToReadOnlyProof(t *testing.T) {
-+	dir := t.TempDir()
-+
-+	tstest.Replace(t, &ssd.isMacGUIApp, func() bool { return false })
-+	tstest.Replace(t, &ssd.isMacSysExt, func() bool { return true })
-+	tstest.Replace(t, &ssd.checkConn, false)
-+	tstest.Replace(t, &ssd.sharedDir, dir)
-+	tstest.Replace(t, &ssd.roToken, "")
-+	tstest.Replace(t, &ssd.readOnly, false)
-+	// Nothing has set credentials explicitly, so we take the proof file path.
-+	tstest.Replace(t, &ssd.token, "")
-+	tstest.Replace(t, &ssd.port, 0)
-+
-+	const wantPort = 123
-+
-+	if err := initSameUserProofToken(dir, wantPort, "token"); err != nil {
-+		t.Fatalf("initSameUserProofToken: %v", err)
-+	}
-+	// Stand in for a user who is not in the admin group: the file is there,
-+	// but out of reach.
-+	if err := os.Remove(macsysProofPath(dir, sameUserProofPrefix, wantPort)); err != nil {
-+		t.Fatalf("removing sameuserproof file: %v", err)
-+	}
-+
-+	gotPort, gotToken, err := LocalTCPPortAndToken()
-+	if err != nil {
-+		t.Fatalf("LocalTCPPortAndToken: %v", err)
-+	}
-+	if gotPort != wantPort {
-+		t.Errorf("port: got %d, want %d", gotPort, wantPort)
-+	}
-+	if want := ReadOnlyToken(); gotToken != want {
-+		t.Errorf("token: got %s, want the read-only token %s", gotToken, want)
-+	}
-+	if !IsReadOnly() {
-+		t.Error("IsReadOnly: got false, want true")
-+	}
-+}
-+
-+// TestSetCredentialsReadOnly verifies that the caller saying which token it
-+// is handing us is what decides whether our credentials are read-only.
-+func TestSetCredentialsReadOnly(t *testing.T) {
-+	const port = 123
-+
-+	tstest.Replace(t, &ssd.readOnly, false)
-+	tstest.Replace(t, &ssd.token, "")
-+	tstest.Replace(t, &ssd.port, 0)
-+
-+	SetCredentials("ro-token", port, true)
-+	if !IsReadOnly() {
-+		t.Error("IsReadOnly after a re
+ func newTestConn(t *testing.T, want [][]byte, reply [][]netlink.Message) *nftables.Conn {
++	t.Cleanup(func() {
++		if len(want) != 0 {
++			t.Errorf("unconsumed want messages: %d remaining", len(want))
++		}
++	})
+ 	conn, err := nftables.New(nftables.WithTestDial(
+ 		func(req []netlink.Message) ([]netlink.Message, error) {
+ 			for idx, msg := range req {
+@@ -92,7 +134,7 @@ func newTestConn(t *testing.T, want [][]byte, reply [][]netlink.Message) *nftabl
+ 					t.Errorf("no want entry for message %d: %x", idx, b)
+ 					continue
+ 				}
+-				if got, want := b, want[0]; !bytes.Equal(got, want) {
++				if got, want := b, nftNetlinkAttrsToNative(want[0]); !bytes.Equal(got, want) {
+ 					t.Errorf("message %d: %s", idx, linediff(nfdump(got), nfdump(want)))
+ 				}
+ 				want = want[1:]
+@@ -299,7 +341,7 @@ func TestAddSetSubnetRouteMarkRule(t *testing.T) {
+ 		// nft add chain ip ts-filter-test ts-forward-test { type filter hook forward priority 0\; }
+ 		[]byte("\x02\x00\x00\x00\x13\x00\x01\x00\x74\x73\x2d\x66\x69\x6c\x74\x65\x72\x2d\x74\x65\x73\x74\x00\x00\x14\x00\x03\x00\x74\x73\x2d\x66\x6f\x72\x77\x61\x72\x64\x2d\x74\x65\x73\x74\x00\x14\x00\x04\x80\x08\x00\x01\x00\x00\x00\x00\x02\x08\x00\x02\x00\x00\x00\x00\x00\x0b\x00\x07\x00\x66\x69\x6c\x74\x65\x72\x00\x00"),
+ 		// nft add rule ip ts-filter-test ts-forward-test iifname "testTunn" counter meta mark set mark and 0xff00ffff xor 0x40000
+-		[]byte("\x02\x00\x00\x00\x13\x00\x01\x00\x74\x73\x2d\x66\x69\x6c\x74\x65\x72\x2d\x74\x65\x73\x74\x00\x00\x14\x00\x02\x00\x74\x73\x2d\x66\x6f\x72\x77\x61\x72\x64\x2d\x74\x65\x73\x74\x00\x10\x01\x04\x80\x24\x00\x01\x80\x09\x00\x01\x00\x6d\x65\x74\x61\x00\x00\x00\x00\x14\x00\x02\x80\x08\x00\x02\x00\x00\x00\x00\x06\x08\x00\x01\x00\x00\x00\x00\x01\x30\x00\x01\x80\x08\x00\x01\x00\x63\x6d\x70\x00\x24\x00\x02\x80\x08\x00\x01\x00\x00\x00\x00\x01\x08\x00\x02\x00\x00\x00\x00\x00\x10\x00\x03\x80\x0c\x00\x01\x00\x74\x65\x73\x74\x54\x75\x6e\x6e\x2c\x00\x01\x80\x0c\x00\x01\x00\x63\x6f\x75\x6e\x74\x65\x72\x00\x1c\x00\x02\x80\x0c\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0c\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x24\x00\x01\x80\x09\x00\x01\x00\x6d\x65\x74\x61\x00\x00\x00\x00\x14\x00\x02\x80\x08\x00\x02\x00\x00\x00\x00\x03\x08\x00\x01\x00\x00\x00\x00\x01\x44\x00\x01\x80\x0c\x00\x01\x00\x62\x69\x74\x77\x69\x73\x65\x00\x34\x00\x02\x80\x08\x00\x01\x00\x00\x00\x00\x01\x08\x00\x02\x00\x00\x00\x00\x01\x08\x00\x03\x00\x00\x00\x00\x04\x0c\x00\x04\x80\x08\x00\x01\x00\xff\xff\x00\xff\x0c\x00\x05\x80\x08\x00\x01\x00\x00\x00\x04\x00\x24\x00\x01\x80\x09\x00\x01\x00\x6d\x65\x74\x61\x00\x00\x00\x00\x14\x00\x02\x80\x08\x00\x02\x00\x00\x00\x00\x03\x08\x00\x03\x00\x00\x00\x00\x01"),
++		[]byte("\x02\x00\x00\x00\x13\x00\x01\x00\x74\x73\x2d\x66\x69\x6c\x74\x65\x72\x2d\x74\x65\x73\x74\x00\x00\x14\x00\x02\x00\x74\x73\x2d\x66\x6f\x72\x77\x61\x72\x64\x2d\x74\x65\x73\x74\x00\x10\x01\x04\x80\x24\x00\x01\x80\x09\x00\x01\x00\x6d\x65\x74\x61\x00\x00\x00\x00\x14\x00\x02\x80\x08\x00\x02\x00\x00\x00\x00\x06\x08\x00\x01\x00\x00\x00\x00\x01\x30\x00\x01\x80\x08\x00\x01\x00\x63\x6d\x70\x00\x24\x00\x02\x80\x08\x00\x01\x00\x00\x00\x00\x01\x08\x00\x02\x00\x00\x00\x00\x00\x10\x00\x03\x80\x0c\x00\x01\x00\x74\x65\x73\x74\x54\x75\x6e\x6e\x2c\x00\x01\x80\x0c\x00\x01\x00\x63\x6f\x75\x6e\x74\x65\x72\x00\x1c\x00\x02\x80\x0c\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0c\x00\x02\x00\x00\x0
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23080** (2026-12-10): tstest/integration: wait for daemon startup before shutdown in TestCollectPanic (@bradfitz)
+- **PR #23077** (2026-12-10): Two s390x big-endian fixes (@bradfitz)
+- **PR #23074** (2026-12-10): tempfork/sshtest/ssh: resync to upstream golang.org/x/crypto/ssh (@raggi)
+- **PR #23073** (2026-12-10): wgengine/magicsock: harden local endpoint port selection and add tests (@raggi)
 - **PR #23059** (2026-12-10): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
-- **PR #23048** (2026-12-09): cmd/derper: replace certProviderByCertMode parameter list with certConfig struct (@raggi)
-- **PR #23047** (closed): hackweek: poc for device registration Otel instrumentation (@brookesargent)
-- **PR #23040** (2026-12-09): tempfork/autocert: copy golang.org/x/crypto/acme/autocert (@raggi)
-- **PR #23034** (2026-12-09): ssh/tailssh: tune Go runtime env for SSH helper processes (@raggi)
-- **PR #23033** (2026-12-09): tempfork/autocert,cmd/derper: recover committed rollover on ambiguous error (@raggi)
+- **PR #23057** (2026-12-10): derp/xdp: fix big-endian IP header parsing and checksum folding (@raggi)
 
 ---
 
@@ -1426,42 +1193,31 @@ RELNOTE: macOS Standalo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels
+## X. tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes
 
 **RULE**:
-When implementing operations in `cmd/tailscale/cli/cli.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tempfork/sshtest/ssh/channel.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e611b3c6`: safesocket,ipn/localapi,cmd/tailscale: fix macsys LocalAPI access levels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ba4cfe9d`: tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tailscale/cli/cli.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tempfork/sshtest/ssh/channel.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"tailscale.com/safesocket"
-	if local.IsAccessDeniedError(err) && runtime.GOOS != "windows" {
-		if safesocket.IsReadOnly() {
-			//The GUID doesn't help us on macOS.  The CLI invoked via the application binary does
-			//not read its credentials directly.
-			who := os.Getenv("USER")
-			if who == "" {
-				who = "<user>"
-			}
-			return fmt.Errorf("%v\n\nWrite access requires membership in the admin group.\nAn administrator can grant full CLI access to this user with 'tailscale set --operator=%s'.", err, who)
-		}
-		if os.Getuid() != 0 {
-			return fmt.Errorf("%v\n\nUse 'sudo tailscale %s'.\nTo not require root, use 'sudo tailscale set --operator=$USER' once.", err, strings.Join(args, " "))
-		}
+	if !m.chanList.add(ch) {
+		// The mux has shut down and will not close the channel.
+		ch.close()
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if local.IsAccessDeniedError(err) && os.Getuid() != 0 && runtime.GOOS != "windows" {
-		return fmt.Errorf("%v\n\nUse 'sudo tailscale %s'.\nTo not require root, use 'sudo tailscale set --operator=$USER' once.", err, strings.Join(args, " "))
+	ch.localId = m.chanList.add(ch)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e611b3c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ba4cfe9d` are properly handled with clean fallback behavior.

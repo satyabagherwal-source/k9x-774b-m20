@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "3e30a85a",
+    "sourceVersion": "5d91b0f9",
     "license": "BSD-3-Clause",
-    "contentHash": "e2d8d700b3b9113f8a0efcf603517bf74d956cd280b15e8d1d3b98b0054fd589",
-    "lastHarvestedAt": "2026-12-10T00:53:10.312Z",
+    "contentHash": "82e194c3ed3312e3b5b891286e0e25bead6432a93077be461247a420131a0c3a",
+    "lastHarvestedAt": "2026-12-10T06:14:32.469Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "0cf24d3c",
+    "sourceVersion": "0195533d",
     "license": "NOASSERTION",
-    "contentHash": "6d5cfd999e55eddce7a24a04541fa2af95cf8f6509a95cf0178c5332f660dab0",
-    "lastHarvestedAt": "2026-12-09T05:40:42.194Z",
+    "contentHash": "ee7aee282dbb7259d6803b902ee11e63c70af0208d7d832784c3bd51ad101d0a",
+    "lastHarvestedAt": "2026-12-10T06:14:34.639Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -7023,10 +7023,10 @@
     "repository": "mikepenz/AboutLibraries",
     "platform": "github",
     "sourceUrl": "https://github.com/mikepenz/AboutLibraries",
-    "sourceVersion": "8d99412b",
+    "sourceVersion": "08b25785",
     "license": "Apache-2.0",
-    "contentHash": "7d4a57f2c00bc7c85e63571558a8224a6c160f148f1ae00bb80a3ae0826879ff",
-    "lastHarvestedAt": "2026-12-07T07:27:23.272Z",
+    "contentHash": "b121e1b912515f43483d224687dd1dd8a815abab2af1a5077e18939425b2fda7",
+    "lastHarvestedAt": "2026-12-10T06:14:27.441Z",
     "learningId": "learn-github-mikepenz-aboutlibraries"
   },
   "tursodatabase-turso": {
@@ -13845,8 +13845,8 @@
     "sourceUrl": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
     "sourceVersion": "hf-ibm-granite-granite-docling-v2-500m",
     "license": "Open-Source",
-    "contentHash": "f45e9133b8d5d4b7a0034979cada14054c6aff4d3b0a4ed180c1b10e97830c60",
-    "lastHarvestedAt": "2026-12-05T14:37:06.196Z",
+    "contentHash": "98a91ad42a33336aae0a9b258b261c71c300fe5e3266134643536cc9b75e2cfd",
+    "lastHarvestedAt": "2026-12-10T06:14:19.846Z",
     "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m"
   },
   "hf-amazon-fmr-ergo": {

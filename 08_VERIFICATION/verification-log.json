@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-HTCH",
-    "timestamp": "2026-12-08T19:03:30.257Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "8fb44ec3175fce9b06ce20156d26837969c89a3925f99262595ab5c972705138",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-HUKL",
-    "timestamp": "2026-12-08T19:03:31.845Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "1d73728f59c9873fe02b6af72b4f67dd733e24bf2f0e6e2d0a192dfff747d821",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-V9US",
-    "timestamp": "2026-12-08T19:13:58.180Z",
-    "repository": "unsloth/Qwen4-35B-A3B-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
-    "contentHash": "6c76863b70fd5870b331e4ee159cdf8bdbf66322690fd645ad97c0ad24029a35",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-VHXH",
-    "timestamp": "2026-12-08T19:14:08.645Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "9832de5e9ea6712609bbb9575a2214d5de2dffe005ebd3d240081ccb64037889",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-VJX3",
     "timestamp": "2026-12-08T19:14:11.223Z",
     "repository": "projectdiscovery/nuclei",
@@ -7490,6 +7430,66 @@
     "repository": "RediSearch/RediSearch",
     "learningId": "learn-github-redisearch-redisearch",
     "contentHash": "1670a78e05219e538cade906dd7599487b169d708e13cb802bab910bbb5679fc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-WCSG",
+    "timestamp": "2026-12-10T06:14:19.840Z",
+    "repository": "ibm-granite/granite-docling-v2-500m",
+    "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
+    "contentHash": "98a91ad42a33336aae0a9b258b261c71c300fe5e3266134643536cc9b75e2cfd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-WING",
+    "timestamp": "2026-12-10T06:14:27.436Z",
+    "repository": "mikepenz/AboutLibraries",
+    "learningId": "learn-github-mikepenz-aboutlibraries",
+    "contentHash": "b121e1b912515f43483d224687dd1dd8a815abab2af1a5077e18939425b2fda7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-WMJ3",
+    "timestamp": "2026-12-10T06:14:32.463Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "82e194c3ed3312e3b5b891286e0e25bead6432a93077be461247a420131a0c3a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-WO7D",
+    "timestamp": "2026-12-10T06:14:34.633Z",
+    "repository": "dragonflydb/dragonfly",
+    "learningId": "learn-github-dragonflydb-dragonfly",
+    "contentHash": "ee7aee282dbb7259d6803b902ee11e63c70af0208d7d832784c3bd51ad101d0a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

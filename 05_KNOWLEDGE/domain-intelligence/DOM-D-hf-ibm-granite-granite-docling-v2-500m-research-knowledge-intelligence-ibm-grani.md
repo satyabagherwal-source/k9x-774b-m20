@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
   "source_version": "hf-ibm-granite-granite-docling-v2-500m",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T14:37:06.473Z",
+  "timestamp": "2026-12-10T06:14:20.160Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ibm-granite/granite-docling-v2-500m](https://huggingface.co/ibm-granite/granite-docling-v2-500m) (Revision: `hf-ibm-gra`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T14:37:06.473Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T06:14:20.160Z`  
 > **Learning ID**: `learn-huggingface-ibm-granite-granite-docling-v2-500m`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ibm-granite/granite-docling-v2-500m](https://huggingface.co/ibm-granite/granite-docling-v2-500m))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T14:37:05.299Z  
+> **Harvest Timestamp**: 2026-12-10T06:14:18.958Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 8165 downloads | 206 likes
+- **Stars / Engagement**: 13952 downloads | 259 likes
 
 ---
 

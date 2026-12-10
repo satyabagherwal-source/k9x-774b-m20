@@ -17788,3 +17788,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-10T06:03:07.232Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `e6840542` | Multi-dimensional audit evidence | 2026-12-10T06:03:18.764Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `c9b6c9ea` | Multi-dimensional audit evidence | 2026-12-10T06:03:22.660Z |
+| `learn-huggingface-ibm-granite-granite-docling-v2-500m` | `https://huggingface.co/ibm-granite/granite-docling-v2-500m` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2026-12-10T06:14:19.846Z |
+| `learn-github-mikepenz-aboutlibraries` | `https://github.com/mikepenz/AboutLibraries` | `08b25785` | Multi-dimensional audit evidence | 2026-12-10T06:14:27.441Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `5d91b0f9` | Multi-dimensional audit evidence | 2026-12-10T06:14:32.469Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `0195533d` | Multi-dimensional audit evidence | 2026-12-10T06:14:34.639Z |

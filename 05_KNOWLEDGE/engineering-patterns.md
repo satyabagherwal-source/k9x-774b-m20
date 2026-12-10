@@ -1028816,3 +1028816,251 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `b35a6dc4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13287. Empirical Invariant Guard in build.gradle.kts (Harvested from mikepenz/AboutLibraries)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in build.gradle.kts",
+  "source": "mikepenz/AboutLibraries",
+  "source_url": "https://github.com/mikepenz/AboutLibraries",
+  "source_version": "08b25785",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-10T06:14:26.660Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mikepenz-aboutlibraries",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [mikepenz/AboutLibraries](https://github.com/mikepenz/AboutLibraries) (Revision: `08b25785`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mikepenz/AboutLibraries. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `da359821`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `build.gradle.kts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+        resolution("cross-spawn", "7.1.1")
+        resolution("follow-redirects", "1.16.2")
+        resolution("http-proxy-middleware", "2.0.12")
+        resolution("js-yaml", "4.3.2")
+        resolution("launch-editor", "2.14.2")
+        resolution("node-forge", "1.4.4")
+        resolution("qs", "6.16.1")
+        resolution("shell-quote", "1.11.0")
+        resolution("websocket-driver", "0.8.3")
+        resolution("brace-expansion", "2.1.7")
+        resolution("fast-uri", "3.1.9")
+        resolution("proxy-addr", "2.0.8")
+        resolution("terser", "5.51.3")
+        resolution("body-parser", "1.20.9")
+        resolution("serialize-javascript", "7.1.3")
+        resolution("ws", "8.23.0")
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+        resolution("cross-spawn", "7.0.5")
+        resolution("engine.io", "6.6.7")
+        resolution("flatted", "3.4.2")
+        resolution("follow-redirects", "1.16.0")
+        resolution("http-proxy-middleware", "2.0.10")
+        resolution("js-yaml", "4.3.1")
+        resolution("launch-editor", "2.14.1")
+        resolution("lodash", "4.18.0")
+        resolution("node-forge", "1.4.0")
+        resolution("on-headers", "1.1.0")
+        resolution("qs", "6.15.3")
+        resolution("shell-quote", "1.9.0")
+        resolution("socket.io-parser", "4.2.7")
+        resolution("tmp", "0.2.7")
+        resolution("websocket-driver", "0.7.5")
+        resolution("body-parser", "1.20.6")
+        resolution("serialize-javascript", "7.0.5")
+        resolution("ws", "8.21.0")
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `da359821` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13288. tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes (Harvested from tailscale/tailscale)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes",
+  "source": "tailscale/tailscale",
+  "source_url": "https://github.com/tailscale/tailscale",
+  "source_version": "5d91b0f9",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-10T06:14:31.677Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tailscale-tailscale",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `5d91b0f9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tempfork/sshtest/ssh/channel.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ba4cfe9d`: tempfork/sshtest/ssh: don't hang in OpenChannel after the mux closes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tempfork/sshtest/ssh/channel.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	if !m.chanList.add(ch) {
+		// The mux has shut down and will not close the channel.
+		ch.close()
+	}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	ch.localId = m.chanList.add(ch)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ba4cfe9d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13289. link and unlink AOF files through io_uring (Harvested from dragonflydb/dragonfly)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "link and unlink AOF files through io_uring",
+  "source": "dragonflydb/dragonfly",
+  "source_url": "https://github.com/dragonflydb/dragonfly",
+  "source_version": "0195533d",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-10T06:14:33.867Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dragonflydb-dragonfly",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `0195533d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/server/journal/aof_manifest.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5fe102d7`: aof): link and unlink AOF files through io_uring. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/journal/aof_manifest.cc`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+    RETURN_ON_ERR(util::fb2::Unlink(path.c_str()));
+  absl::Cleanup remove_tmp = [&] { std::ignore = util::fb2::Unlink(tmp_path.c_str()); };
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+    if (unlink(path.c_str()) != 0)
+      return LastErrno();
+  absl::Cleanup remove_tmp = [&] { unlink(tmp_path.c_str()); };
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5fe102d7` are properly handled with clean fallback behavior.
