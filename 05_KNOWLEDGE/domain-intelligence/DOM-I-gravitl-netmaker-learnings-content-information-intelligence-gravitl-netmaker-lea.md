@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T21:02:01.362Z",
+  "timestamp": "2026-12-10T01:24:56.123Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gravitl-netmaker-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gravitl-netmaker-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T21:02:01.362Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T01:24:56.123Z`  
 > **Learning ID**: `LEARN-EVO-gravitl-netmaker-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gravitl-netmaker-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source**: github ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
-> **Source Version**: `537f03ee`  
+> **Source Version**: `15167e84`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T21:01:50.777Z  
+> **Timestamp**: 2026-12-10T01:24:12.232Z  
 > **Learning ID**: `learn-github-gravitl-netmaker`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:01:50.770Z  
+> **Harvest Timestamp**: 2026-12-10T01:24:12.227Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11892 stars
+- **Stars / Engagement**: 11899 stars
 
 ---
 
@@ -1045,431 +1045,166 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7edb2056` (2026-12-03)
-**Commit Message**: Merge pull request #4267 from gravitl/v1.8.0-egress-acl-fix
+### Incident Patch 1: `6c596a1d` (2026-12-09)
+**Commit Message**: fix static checks
 
-v1.8.0: fix(go): skip same-gateway site-to-site ACL pairs, including …
-
-**File**: `logic/acls.go` (modified, +447/-84)
+**File**: `logic/acls.go` (modified, +0/-10)
 ```diff
-@@ -438,12 +438,11 @@ func getEgressesFromPolicyTags(tags []models.AclPolicyTag, network string) []sch
+@@ -847,16 +847,6 @@ func getEgressAclRulesForTargetNode(ctx context.Context, targetnode models.Node)
+ 	return rules
  }
  
- func targetNodeRoutesAnyEgress(targetnode models.Node, egresses []schema.Egress) bool {
--	targetID := targetnode.ID.String()
+-func getEgressCIDRs(egresses []schema.Egress) (ip4 []net.IPNet, ip6 []net.IPNet) {
 -	for _, e := range egresses {
--		if !e.Status || len(e.Nodes) == 0 {
-+	for i := range egresses {
-+		if !egresses[i].Status {
- 			continue
- 		}
--		if _, ok := e.Nodes[targetID]; ok {
-+		if nodeRoutesEgress(&targetnode, &egresses[i]) {
- 			return true
+-		if !e.Status {
+-			continue
+-		}
+-		AppendEgressPolicyRange(e, e.Range, &ip4, &ip6)
+-	}
+-	return
+-}
+-
+ // AppendEgressPolicyRange appends CIDRs for ACL/firewall from an egress.
+ // Internet egress stores Range as "*" which is not a CIDR; expand to 0.0.0.0/0
+ // and ::/0 so internet policies actually install destinations on the exit node.
+```
+
+**File**: `logic/acls_same_gw_egress_scale_test.go` (modified, +50/-50)
+```diff
+@@ -98,24 +98,24 @@ func TestGetEgressAclRules_200SameGateway_AllNodesDisabled_NoSiteToSite(t *testi
+ 				Name:             "All Nodes",
+ 				Default:          true,
+ 				Enabled:          false,
+-				RuleType:         models.DevicePolicy,
+-				AllowedDirection: models.TrafficDirectionBi,
+-				Proto:            models.ALL,
+-				Src:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
+-				Dst:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
++				RuleType:         schema.DevicePolicy,
++				AllowedDirection: schema.TrafficDirectionBi,
++				Proto:            schema.ALL,
++				Src:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
++				Dst:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
+ 			},
+ 			{
+ 				ID:               "net.all-gateways",
+ 				Name:             "All Gateways",
+ 				Default:          true,
+ 				Enabled:          false,
+-				RuleType:         models.DevicePolicy,
+-				AllowedDirection: models.TrafficDirectionBi,
+-				Proto:            models.ALL,
++				RuleType:         schema.DevicePolicy,
++				AllowedDirection: schema.TrafficDirectionBi,
++				Proto:            schema.ALL,
+ 				Src: []models.AclPolicyTag{{
+-					ID: models.NodeTagID, Value: "net.gateways",
++					ID: schema.NodeTagID, Value: "net.gateways",
+ 				}},
+-				Dst: []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
++				Dst: []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
+ 			},
  		}
  	}
-@@ -608,88 +607,241 @@ func appendEgressSiteToSiteRules(
+@@ -166,11 +166,11 @@ func TestGetEgressAclRules_200SameGateway_AllNodesEnabled_SkipsSameGatewayPairs(
+ 			Name:             "All Nodes",
+ 			Default:          true,
+ 			Enabled:          true,
+-			RuleType:         models.DevicePolicy,
+-			AllowedDirection: models.TrafficDirectionBi,
+-			Proto:            models.ALL,
+-			Src:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
+-			Dst:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
++			RuleType:         schema.DevicePolicy,
++			AllowedDirection: schema.TrafficDirectionBi,
++			Proto:            schema.ALL,
++			Src:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
++			Dst:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
+ 		}}
+ 	}
+ 	getEgressByNetwork = func(network string) ([]schema.Egress, error) { return egresses, nil }
+@@ -225,11 +225,11 @@ func TestGetEgressAclRules_CrossGateway_KeepsOnlyRemotePairs(t *testing.T) {
+ 			Name:             "All Nodes",
+ 			Default:          true,
+ 			Enabled:          true,
+-			RuleType:         models.DevicePolicy,
+-			AllowedDirection: models.TrafficDirectionBi,
+-			Proto:            models.ALL,
+-			Src:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
+-			Dst:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
++			RuleType:         schema.DevicePolicy,
++			AllowedDirection: schema.TrafficDirectionBi,
++			Proto:            schema.ALL,
++			Src:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
++			Dst:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
+ 		}}
+ 	}
+ 	getEgressByNetwork = func(network string) ([]schema.Egress, error) { return egresses, nil }
+@@ -295,11 +295,11 @@ func TestGetEgressAclRules_TagRoutedSameGateway_SkipsPairs(t *testing.T) {
+ 			ID:               "net.all-nodes",
+ 			Enabled:          true,
+ 			Default:          true,
+-			RuleType:         models.DevicePolicy,
+-			AllowedDirection: models.TrafficDirectionBi,
+-			Proto:            models.ALL,
+-			Src:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
+-			Dst:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
++			RuleType:         schema.DevicePolicy,
++			AllowedDirection: schema.TrafficDirectionBi,
++			Proto:            schema.ALL,
++			Src:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
++			Dst:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
+ 		}}
+ 	}
+ 	getEgressByNetwork = func(network string) ([]schema.Egress, error) { return egresses, nil }
+@@ -366,11 +366,11 @@ func TestGetEgressAclRules_TagRoutedCrossGateway_KeepsRemotePairs(t *testing.T)
+ 			ID:               "net.all-nodes",
+ 			Enabled:          true,
+ 			Default:          true,
+-			RuleType:         models.DevicePolicy,
+-			AllowedDirection: models.TrafficDirectionBi,
+-			Proto:            models.ALL,
+-			Src:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
+-			Dst:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
++			RuleType:         schema.DevicePolicy,
++			AllowedDirection: schema.TrafficDirectionBi,
++			Proto:            schema.ALL,
++			Src:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
++			Dst:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
+ 		}}
+ 	}
+ 	getEgressByNetwork = func(network string) ([]schema.Egress, error) { return egresses, nil }
+@@ -425,9 +425
+```
+
+**File**: `logic/acls_selected_ips_test.go` (modified, +10/-0)
+```diff
+@@ -752,6 +752,16 @@ func TestGetEgressAclRulesForTargetNode_UniSkipsUninvolvedNodes(t *testing.T) {
  	}
  }
  
-+// egressRouterIDs is every node that routes e: explicit e.Nodes plus nodes
-+// whose tags match e.Tags. target is included when it matches, even if it is
-+// absent from networkNodes.
-+func egressRouterIDs(e schema.Egress, networkNodes []models.Node, target models.Node) map[string]struct{} {
-+	routers := make(map[string]struct{})
-+	if !e.Status {
-+		return routers
-+	}
-+	for id := range e.Nodes {
-+		if id != "" {
-+			routers[id] = struct{}{}
-+		}
-+	}
-+	if len(e.Tags) == 0 {
-+		if nodeRoutesEgress(&target, &e) {
-+			if id := target.ID.String(); id != "" {
-+				routers[id] = struct{}{}
-+			}
-+		}
-+		return routers
-+	}
-+	for i := range networkNodes {
-+		if !nodeRoutesEgress(&networkNodes[i], &e) {
-+			continue
-+		}
-+		if id := networkNodes[i].ID.String(); id != "" {
-+			routers[id] = struct{}{}
-+		}
-+	}
-+	if nodeRoutesEgress(&target, &e) {
-+		if id := target.ID.String(); id != "" {
-+			routers[id] = struct{}{}
-+		}
-+	}
-+	return routers
-+}
-+
-+// egressPairLeavesNode is true when targetID forwards this src→dst pair off-box.
-+// Pairs whose ranges both resolve only to targetID never leave the host.
-+// Routers come from e.Nodes and from e.Tags.
-+func egressPairLeavesNode(src, dst schema.Egress, srcRouters, dstRouters map[string]struct{}, targetID string) bool {
-+	if !src.Status || !dst.Status {
-+		return false
-+	}
-+	if src.ID != "" && src.ID == dst.ID {
-+		return false
-+	}
-+	_, srcHere := srcRouters[targetID]
-+	_, dstHere := dstRouters[targetID]
-+	if !srcHere && !dstHere {
-+		return false
-+	}
-+	if len(srcRouters) == 1 && len(dstRouters) == 1 && srcHere && dstHere {
-+		return false
-+	}
-+	return true
-+}
-+
-+func meshNetsForRouterIDs(routers map[string]struct{}, excludeNodeID string) (ip4 []net.IPNet, ip6 []net.IPNet) {
-+	if len(routers) == 0 {
-+		return
-+	}
-+	fake := schema.Egress{Nodes: datatypes.JSONMap{}}
-+	for id := range routers {
-+		if id == "" || id == excludeNodeID {
-+			continue
-+		}
-+		fake.Nodes[id] = true
-+	}
-+	if len(fake.Nodes) == 0 {
-+		return
-+	}
-+	return meshNetsForEgressRouters([]schema.Egress{fake}, excludeNodeID)
-+}
-+
-+// egressCIDRs is a parsed v4/v6 range list cached once per egress.
-+type egressCIDRs struct {
-+	v4, v6 []net.IPNet
-+}
-+
-+// egressSideCIDRs returns the CIDRs of a pre-parsed egress range that this policy allows.
-+// Selected IPs replace the egress range, and only those that fall inside it.
-+func egressSideCIDRs(ranges egressCIDRs, selected4, selected6 []net.IPNet) (v4, v6 []net.IPNet) {
-+	if len(selected4) == 0 && len(selected6) == 0 {
-+		return ranges.v4, ranges.v6
-+	}
-+	for _, s := range selected4 {
-+		sel := s
-+		for _, r := range ranges.v4 {
-+			rng := r
-+			if cidrContainsCIDR(&rng, &sel) {
-+				v4 = append(v4, sel)
-+				break
-+			}
-+		}
-+	}
-+	for _, s := range selected6 {
-+		sel := s
-+		for _, r := range ranges.v6 {
-+			rng := r
-+			if cidrContainsCIDR(&rng, &sel) {
-+				v6 = append(v6, sel)
-+				break
-+			}
-+		}
-+	}
-+	return v4, v6
-+}
-+
-+func appendUniqueIPNetPairs(dst []struct{ Src, Dst net.IPNet }, src []struct{ Src, Dst net.IPNet }, seen map[string]struct{}) []struct{ Src, Dst net.IPNet } {
-+	for _, p := range src {
-+		k := p.Src.String() + ">" + p.Dst.String()
-+		if _, ok := seen[k]; ok {
-+			continue
-+		}
-+		seen[k] = struct{}{}
-+		dst = append(dst, p)
-+	}
-+	return dst
-+}
-+
- func getEgressAclRulesForTargetNode(ctx context.Context, targetnode models.Node) map[string]models.AclRule {
- 	rules := make(map[string]models.AclRule)
- 	policies := getEgressToEgressPoliciesForNode(ctx, targetnode)
- 	targetID := targetnode.ID.String()
-+	networkNodes, _ := listNetworkNodes(ctx, targetnode.Network)
-+	routerCache := make(map[string]map[string]struct{})
-+	// meshCache and rangeCache are filled on the first routersOf call for an
-+	// egress so the n² pair loop does not repeat GetNodeByID or CIDR parses.
-+	meshCache := make(map[string]egressCIDRs)
-+	rangeCache := make(map[string]egressCIDRs)
-+	routersOf := func(e schema.Egress) map[string]struct{} {
-+		if e.ID != "" {
-+			if s, ok := routerCache[e.ID]; ok {
-+				return s
-+			}
-+		}
-+		s := egressRouterIDs(e, networkNodes, targetnode)
-+		if e.ID != "" {
-+			routerCache[e.ID] = s
-+			var v4, v6 []net.IPNet
-+			AppendEgressPolicyRange(e, e.Range, &v4, &v6)
-+			rangeCache[e.ID] = egressCIDRs{v4: v4, v6: v6}
-+			m4, m6 := meshNetsForRouterIDs(s, targetID)
-+			meshCache[e.ID] = egressCIDRs{v4: m4, v6: m6}
-+		}
-+		return s
-+	}
-+	rangesOf := func(e schema.Egress) egressCIDRs {
-+		if e.ID != "" 
-```
-
-**File**: `logic/acls_same_gw_egress_scale_test.go` (added, +672/-0)
-```diff
-@@ -0,0 +1,672 @@
-+package logic
-+
-+import (
-+	"context"
-+	"fmt"
-+	"net"
-+	"strings"
-+	"testing"
-+
-+	"github.com/google/uuid"
-+	"github.com/gravitl/netmaker/db"
-+	"github.com/gravitl/netmaker/models"
-+	"github.com/gravitl/netmaker/schema"
-+	"gorm.io/datatypes"
-+)
-+
-+const scaleEgressCount = 200
-+
-+// buildSameGatewaySiteEgresses returns n active SITE egresses all routed by the same node.
-+func buildSameGatewaySiteEgresses(nodeID string, n int) []schema.Egress {
-+	out := make([]schema.Egress, 0, n)
-+	for i := 0; i < n; i++ {
-+		// Distinct /24s: 10.<octet1>.<octet2>.0/24
-+		o1 := (i / 256) % 256
-+		o2 := i % 256
-+		id := fmt.Sprintf("eg-%d", i)
-+		out = append(out, schema.Egress{
-+			ID:     id,
-+			Status: true,
-+			Nat:    true,
-+			Range:  fmt.Sprintf("10.%d.%d.0/24", o1, o2),
-+			Nodes:  datatypes.JSONMap{nodeID: true},
-+		})
-+	}
-+	return out
-+}
-+
-+func countXSRules(rules map[string]models.AclRule) int {
-+	n := 0
-+	for id := range rules {
-+		if strings.Contains(id, "#xs") {
-+			n++
-+		}
-+	}
-+	return n
-+}
-+
-+// lanToLanRule reports whether a rule looks like SITE/LAN → SITE/LAN (no mesh 100.x source).
-+func lanToLanRule(r models.AclRule) bool {
-+	if len(r.IPList) == 0 || len(r.Dst) == 0 {
-+		return false
-+	}
-+	for _, s := range r.IPList {
-+		v4 := s.IP.To4()
-+		if v4 == nil {
-+			continue
-+		}
-+		// Mesh overlay commonly 100.64/10 or similar; treat 100.x as user/mesh source.
-+		if v4[0] == 100 {
-+			return false
-+		}
-+	}
-+	return true
-+}
-+
-+func countLanToLanRules(rules map[string]models.AclRule) int {
-+	n := 0
-+	for _, r := range rules {
-+		if lanToLanRule(r) {
-+			n++
-+		}
-+	}
-+	return n
-+}
-+
-+func TestGetEgressAclRules_200SameGateway_AllNodesDisabled_NoSiteToSite(t *testing.T) {
-+	origPolicies := getNetworkAccessDevicePolicies
-+	origByNet := getEgressByNetwork
-+	origByID := getEgressByID
-+	t.Cleanup(func() {
-+		getNetworkAccessDevicePolicies = origPolicies
-+		getEgressByNetwork = origByNet
-+		getEgressByID = origByID
-+	})
-+
-+	nodeID := uuid.New()
-+	egresses := buildSameGatewaySiteEgresses(nodeID.String(), scaleEgressCount)
-+	byID := make(map[string]schema.Egress, len(egresses))
++func getEgressCIDRs(egresses []schema.Egress) (ip4 []net.IPNet, ip6 []net.IPNet) {
 +	for _, e := range egresses {
-+		byID[e.ID] = e
-+	}
-+
-+	// Customer posture: All Nodes / All Gateways disabled; no other device policies.
-+	getNetworkAccessDevicePolicies = func(ctx context.Context, netID schema.NetworkID) []models.Acl {
-+		return []models.Acl{
-+			{
-+				ID:               "net.all-nodes",
-+				Name:             "All Nodes",
-+				Default:          true,
-+				Enabled:          false,
-+				RuleType:         models.DevicePolicy,
-+				AllowedDirection: models.TrafficDirectionBi,
-+				Proto:            models.ALL,
-+				Src:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+				Dst:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+			},
-+			{
-+				ID:               "net.all-gateways",
-+				Name:             "All Gateways",
-+				Default:          true,
-+				Enabled:          false,
-+				RuleType:         models.DevicePolicy,
-+				AllowedDirection: models.TrafficDirectionBi,
-+				Proto:            models.ALL,
-+				Src: []models.AclPolicyTag{{
-+					ID: models.NodeTagID, Value: "net.gateways",
-+				}},
-+				Dst: []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+			},
++		if !e.Status {
++			continue
 +		}
++		AppendEgressPolicyRange(e, e.Range, &ip4, &ip6)
 +	}
-+	getEgressByNetwork = func(network string) ([]schema.Egress, error) { return egresses, nil }
-+	getEgressByID = func(id string) (schema.Egress, error) {
-+		e, ok := byID[id]
-+		if !ok {
-+			return schema.Egress{}, fmt.Errorf("not found")
-+		}
-+		return e, nil
-+	}
-+
-+	target := models.Node{CommonNode: models.CommonNode{ID: nodeID, Network: "net"}}
-+	rules := getEgressAclRulesForTargetNode(db.WithContext(context.Background()), target)
-+	xs := countXSRules(rules)
-+
-+	t.Logf("assessment: %d SITE egresses on one node; All Nodes DISABLED", scaleEgressCount)
-+	t.Logf("assessment: getEgressAclRulesForTargetNode → total=%d #xs=%d", len(rules), xs)
-+
-+	if xs != 0 {
-+		t.Fatalf("BUG: expected 0 #xs site-to-site rules with All Nodes disabled, got %d (total rules %d)", xs, len(rules))
-+	}
-+	if len(rules) != 0 {
-+		t.Fatalf("expected no site-to-site rules at all, got %d: %+v", len(rules), rules)
-+	}
++	return
 +}
 +
-+func TestGetEgressAclRules_200SameGateway_AllNodesEnabled_SkipsSameGatewayPairs(t *testing.T) {
-+	origPolicies := getNetworkAccessDevicePolicies
-+	origByNet := getEgressByNetwork
-+	origByID := getEgressByID
-+	t.Cleanup(func() {
-+		getNetworkAccessDevicePolicies = origPolicies
-+		getEgressByNetwork = origByNet
-+		getEgressByID = origByID
-+	})
-+
-+	nodeID := uuid.New()
-+	egresses := buildSameGatewaySiteEgresses(nodeID.String(), scaleEgressCount)
-+	byID := make(map[string]schema.Egress, len(egresses))
-+	for _, e := range egresses {
-+		byID[e.ID] = e
-+	}
-+
-+	getNetworkAccessDevicePolicies = func(ctx context.Context, netID schema.NetworkID) []models.Acl {
-+		return []models.Acl{{
-+			ID:               "net.all-nodes",
-+			Name:             "All Nodes",
-+			Default:          true,
-+			Enabled:          true,
-+			
-```
-
-**File**: `logic/egress.go` (modified, +1/-1)
-```diff
-@@ -1168,7 +1168,7 @@ func doesNodeHaveAccessToEgressByRoutingPolicy(node, targetNode *models.Node, e
- 	if node == nil || targetNode == nil || e == nil {
- 		return false
- 	}
--	if _, ok := e.Nodes[targetNode.ID.String()]; !ok {
-+	if !nodeRoutesEgress(targetNode, e) {
- 		return false
- 	}
- 	for _, acl := range acls {
-```
-
-**File**: `logic/user_policy_acls.go` (modified, +3/-6)
-```diff
-@@ -496,7 +496,7 @@ func getEgressUserRulesForNode(ctx context.Context, targetnode *models.Node,
- 		if !egI.Status {
- 			continue
- 		}
--		if _, ok := egI.Nodes[targetnode.ID.String()]; ok {
-+		if nodeRoutesEgress(targetnode, &egI) {
- 			if egI.Range != "" {
- 				targetNodeTags[models.TagID(egI.Range)] = struct{}{}
- 			} else if HasEgressDomainAns(egI) {
-@@ -624,10 +624,7 @@ func getEgressUserRulesForNode(ctx context.Context, targetnode *models.Node,
- 						if err != nil {
- 							continue
- 						}
--						nodeOwnsEgress := false
--						if _, ok := e.Nodes[targetnode.ID.String()]; ok {
--							nodeOwnsEgress = true
--						}
-+						nodeOwnsEgress := nodeRoutesEgress(targetnode, &e)
- 						// Use virtual range if target node doesn't own the egress, otherwise use regular range
- 						egressRange := e.Range
- 						if !nodeOwnsEgress && e.VirtualRange != "" {
-@@ -712,7 +709,7 @@ func appendUserExtClientRemoteEgressFwdRules(
- 		if !egI.Status {
- 			continue
- 		}
--		if _, ok := egI.Nodes[targetnode.ID.String()]; ok {
-+		if nodeRoutesEgress(targetnode, &egI) {
- 			continue
- 		}
- 		remoteEgresses[egI.ID] = egI
-```
-
----
-
-### Incident Patch 2: `c1754531` (2026-12-01)
-**Commit Message**: feat(go): match what ui stores;
-
-**File**: `migrate/migrate_v1_8_0.go` (modified, +1/-1)
-```diff
-@@ -472,7 +472,7 @@ func resetHostOwnerUsernames(ctx context.Context) error {
- func migrateNameserverToAllowAllUsers(ctx context.Context) error {
- 	return db.FromContext(ctx).Model(&schema.Nameserver{}).
- 		Where("1 = 1").
--		Update("users", datatypes.JSONMap{"*": struct{}{}}).Error
-+		Update("users", datatypes.JSONMap{"*": ""}).Error
- }
- 
- // migrateIPAllocations backfills the address pools and allocations of the
+ func TestGetEgressCIDRs_ReturnsV4AndV6Ranges(t *testing.T) {
+ 	egresses := []schema.Egress{
+ 		{Status: true, Range: "10.10.0.0/24"},
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4284** (2026-12-07): Master (@abhishek9686)
+- **PR #4283** (2026-12-07): Release v1.8.0 (@abhishek9686)
+- **PR #4282** (2026-12-07): Secfixes v1.8.0 (@VishalDalwadi)
 - **PR #4280** (2026-12-03): Master (@abhishek9686)
 - **PR #4279** (2026-12-03): Release v1.8.0 (@abhishek9686)
 - **PR #4278** (2026-12-01): Release v1.8.0: Migrate nameservers to allow all users (@VishalDalwadi)
-- **PR #4272** (2026-11-27): Master (@abhishek9686)
-- **PR #4271** (2026-11-27): v1.8.0: clears HostPass on a response copy before encoding (same patt… (@abhishek9686)
-- **PR #4270** (2026-11-27): build(deps): bump github.com/go-jose/go-jose/v4 from 4.1.4 to 4.1.6 (@dependabot[bot])
 
 ---
 
@@ -1483,82 +1218,6 @@ v1.8.0: fix(go): skip same-gateway site-to-site ACL pairs, including …
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Empirical Invariant Guard in acls.go
-
-**RULE**:
-When implementing operations in `logic/acls.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `7edb2056`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `logic/acls.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-	for i := range egresses {
-		if !egresses[i].Status {
-		if nodeRoutesEgress(&targetnode, &egresses[i]) {
-// egressRouterIDs is every node that routes e: explicit e.Nodes plus nodes
-// whose tags match e.Tags. target is included when it matches, even if it is
-// absent from networkNodes.
-func egressRouterIDs(e schema.Egress, networkNodes []models.Node, target models.Node) map[string]struct{} {
-	routers := make(map[string]struct{})
-	if !e.Status {
-		return routers
-	}
-	for id := range e.Nodes {
-		if id != "" {
-			routers[id] = struct{}{}
-		}
-	}
-	if len(e.Tags) == 0 {
-		if nodeRoutesEgress(&target, &e) {
-			if id := target.ID.String(); id != "" {
-				routers[id] = struct{}{}
-			}
-		}
-		return routers
-	}
-	for i := range networkNodes {
-		if !nodeRoutesEgress(&networkNodes[i], &e) {
-			continue
-		}
-		if id := networkNodes[i].ID.String(); id != "" {
-			routers[id] = struct{}{}
-		}
-	}
-	if nodeRoutesEgress(&target, &e) {
-		if id := target.ID.String(); id != "" {
-			routers[id] = struct{}{}
-		}
-	}
-	return routers
-}
-
-// egressPairLeavesNode is true when targetID forwards this src→dst pair off-box.
-// Pairs whose ranges both resolve only to targetID never leave the host.
-// Routers come from e.
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-	targetID := targetnode.ID.String()
-	for _, e := range egresses {
-		if !e.Status || len(e.Nodes) == 0 {
-		if _, ok := e.Nodes[targetID]; ok {
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7edb2056` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

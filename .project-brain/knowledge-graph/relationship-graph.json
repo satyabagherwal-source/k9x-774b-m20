@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T21:24:55.519Z",
+  "updated_at": "2026-12-10T01:24:55.789Z",
   "statistics": {
-    "total_nodes": 861,
+    "total_nodes": 862,
     "total_edges": 319,
     "domain_distribution": {
-      "D": 467,
+      "D": 468,
       "M": 1,
       "H": 193,
       "J": 27,
@@ -19207,6 +19207,28 @@
       ],
       "created_at": "2026-12-09T21:24:55.519Z",
       "updated_at": "2026-12-09T21:24:55.519Z"
+    },
+    "DOM-D-EBF770A4": {
+      "id": "DOM-D-EBF770A4",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): gravitl/netmaker",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/n -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/n",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://gravitl-netmaker/gravitl-netmaker-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-10T01:24:21.407Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (gravitl-netmaker)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-10T01:24:55.789Z",
+      "updated_at": "2026-12-10T01:24:55.789Z"
     }
   },
   "edges": [

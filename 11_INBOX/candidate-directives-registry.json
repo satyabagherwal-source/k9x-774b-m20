@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-10T01:13:36.241Z",
+  "last_updated": "2026-12-10T01:24:58.554Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129523,6 +129523,26 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B75A1B-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-10"
+    },
+    {
+      "id": "CD-K8QI",
+      "directive_title": "Empirical Invariant Guard in alerts.libsonnet",
+      "source_repo": "etcd-io-etcd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-K8QI-empirical-invariant-guard-in-alerts-libsonnet.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-10",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-475490",
+      "directive_title": "Empirical Invariant Guard in alerts.libsonnet",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "etcd-io-etcd",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-475490-empirical-invariant-guard-in-alerts-libs.md",
       "staged_date": "2026-12-10"
     }
   ]

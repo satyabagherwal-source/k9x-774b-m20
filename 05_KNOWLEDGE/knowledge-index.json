@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-10T01:13:36.789Z",
+  "last_updated": "2026-12-10T01:24:59.178Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33328,
+  "total_items": 33330,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112227,9 +112227,9 @@
       "title": "Research & Knowledge Intelligence: SupersonicLabs/Julia-1 Core Invariants",
       "repository": "SupersonicLabs/Julia-1",
       "source_version": "hf-supersoniclabs-julia-1",
-      "content_hash": "3c754f8aa50c6b49636dd4e21babaae30d65acaa49c01c0f9e073e3531d42ab2",
+      "content_hash": "b81d2612d96f62bdc98750f007526d057eba0b3587fd83da0a5baa2a651673c1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T14:14:10.765Z"
+      "persisted_at": "2026-12-10T01:24:01.559Z"
     },
     "candidate_directive-search-drain-pending-vector-updates-safely-across-suspensions-8810": {
       "item_id": "candidate_directive-search-drain-pending-vector-updates-safely-across-suspensions-8810",
@@ -112275,9 +112275,9 @@
       "title": "Research & Knowledge Intelligence: hf-supersoniclabs-julia-1-learnings Core Invariants",
       "repository": "hf-supersoniclabs-julia-1-learnings",
       "source_version": "HEAD",
-      "content_hash": "aabc7d1d0486d4d2a2253670780bd086bc3c2c89dded1608d5bfd92692ae9841",
+      "content_hash": "d90d69c5ce618dca98de42b3203d8e682fd42ea719accc572a5b87ed713a975c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T14:14:32.072Z"
+      "persisted_at": "2026-12-10T01:24:21.135Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria",
@@ -255645,8 +255645,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "7b84257f",
-      "content_hash": "81fc3c0f11a40e98756a0784f573e996dd5a7833a827f83a0fc42a36a736f79d",
+      "source_version": "15167e84",
+      "content_hash": "9c77d9ee7780eb68e25b03441cb111ad1fc2db35a1fd0f12295775368355567b",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -255706,7 +255706,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T14:09:45.050Z",
+      "verified_at": "2026-12-10T01:24:12.671Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255821,9 +255821,9 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "594f224ec3d88e6d2c82c139e7b86ff781333eef980600204086e8d4c030ccd4",
+      "content_hash": "0edc82ecdb9a1731291c050f5ed49bb95f895bae142b9dc8ad475842de536d06",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T21:02:01.911Z"
+      "persisted_at": "2026-12-10T01:24:56.293Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings",
@@ -263900,8 +263900,8 @@
       "slug": "etcd-io-etcd",
       "platform": "github",
       "source_url": "https://github.com/etcd-io/etcd",
-      "source_version": "948fbeb5",
-      "content_hash": "d05b4cbe33c5fc06000c616e67807f506c4a2725a17e2b6c0b835f7ff6fc9275",
+      "source_version": "9bcfbb49",
+      "content_hash": "037a60c2b835dac786d147c00db3358bca328229badde9f9b3dff0f8d79c3768",
       "dossier_path": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "promoted_rules": [
@@ -263974,6 +263974,11 @@
           "number": 13013,
           "title": "Empirical Invariant Guard in timeout_dialer.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13251,
+          "title": "Empirical Invariant Guard in alerts.libsonnet",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263981,7 +263986,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T00:56:40.233Z",
+      "verified_at": "2026-12-10T01:24:16.587Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264009,10 +264014,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "repository": "etcd-io/etcd",
-      "source_version": "37e76316",
-      "content_hash": "2e706d322fecffccff2597656e1288ffb724dd6b7d09f4d3aac9cf0ed2fffbf3",
+      "source_version": "9bcfbb49",
+      "content_hash": "3a39158dc27b65ded1a63bdac1755f323d791af38bda00f457f849898c79a8b9",
       "domain_letter": "I",
-      "persisted_at": "2026-12-07T19:14:55.515Z"
+      "persisted_at": "2026-12-10T01:24:17.526Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd",
@@ -264021,10 +264026,10 @@
       "relative_path": "08_VERIFICATION/etcd-io-etcd-verification-protocol-empirical-defect-shield-for-etcd-io-etcd.md",
       "title": "Verification Protocol: Empirical Defect Shield for etcd-io/etcd",
       "repository": "etcd-io/etcd",
-      "source_version": "948fbeb5",
-      "content_hash": "5d54a80be4b3ba90f67727d2eefebd9e68f5a6d033855d8fa80b779d1bb8484e",
+      "source_version": "9bcfbb49",
+      "content_hash": "ef7a229a9f5b2873daa7fb256cbb91a4186abd8c59c2a93a1d2dce4029ae19e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T00:56:41.730Z"
+      "persisted_at": "2026-12-10T01:24:17.794Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-webai-official-twil-8b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-webai-official-twil-8b-learnings-core-invaria",
@@ -264058,9 +264063,9 @@
       "title": "Content & Information Intelligence: etcd-io-etcd-learnings Core Invariants",
       "repository": "etcd-io-etcd-learnings",
       "source_version": "HEAD",
-      "content_hash": "691f8e61e7396528b0a3e094f6de73aaf0c2811a3f7bd454b0e556ff91415ec6",
+      "content_hash": "e67cd62e309de13167d50a70681d01288d119d0eb40039274ef654c9a6a9121a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T23:35:24.465Z"
+      "persisted_at": "2026-12-10T01:24:58.875Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd-learnings",
@@ -264070,9 +264075,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for etcd-io-etcd-learnings",
       "repository": "etcd-io-etcd-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e136bc1d25119fe35b78a493c79c56544d12e98cb2a48bcd63680942d76e3a2",
+      "content_hash": "e0ed7abfb06d599d3f2ff1252dd136b483c43e4a329feafe951d1ef200ab12a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T23:35:24.702Z"
+      "persisted_at": "2026-12-10T01:24:59.178Z"
     },
     "learn-github-metrolistgroup-metrolist": {
       "learning_id": "learn-github-metrolistgroup-metrolist",
@@ -288772,10 +288777,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "b706ecb3",
-      "content_hash": "781e4dad5c56410c51af8433fb8e5c869d19ff9547a496e1e7c110d72f0f178e",
+      "source_version": "15167e84",
+      "content_hash": "0f9bf2badfee065f22a0923cf281276472ec29876d995cd290ce5221b5521e84",
       "domain_letter": "I",
-      "persisted_at": "2026-12-07T15:12:34.508Z"
+      "persisted_at": "2026-12-10T01:24:13.379Z"
     },
     "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes": {
       "item_id": "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes",
@@ -298081,7 +298086,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/SupersonicLabs/Julia-1",
       "source_version": "hf-supersoniclabs-julia-1",
-      "content_hash": "9048fae6dc458de022651fca2e068e0ed5614d075f64d565c8d832dae5569a1e",
+      "content_hash": "8cd1134d6142d00a71ea59db1ea4fef944beda7d45a5f07fcd6f6f7d680fcba2",
       "dossier_path": "07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md",
       "promoted_rules": [
@@ -298101,7 +298106,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T09:13:23.721Z",
+      "verified_at": "2026-12-10T01:24:00.902Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -464400,6 +464405,32 @@
       "content_hash": "57341b732e1aa90eba5b029be78a274c23a5b6d8ad8608c710afdfda936a5a31",
       "domain_letter": "I",
       "persisted_at": "2026-12-10T01:03:53.370Z"
+    },
+    "rule-13251": {
+      "learning_id": "rule-13251",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13251,
+      "title": "Empirical Invariant Guard in alerts.libsonnet",
+      "source_url": "https://github.com/etcd-io/etcd",
+      "source_version": "9bcfbb49",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-10T01:24:16.587Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-alerts-libsonnet": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-alerts-libsonnet",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K8QI-empirical-invariant-guard-in-alerts-libsonnet.md",
+      "title": "Empirical Invariant Guard in alerts.libsonnet",
+      "repository": "etcd-io-etcd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d3109f2f94f84d0ce1c5cf160c7c66e1161b9a83cb5fb5807fd53558a422b044",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-10T01:24:58.554Z"
     }
   },
   "ai-builder-brain": {

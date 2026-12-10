@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-4VBE",
-    "timestamp": "2026-12-08T13:45:30.506Z",
-    "repository": "mistralai/Mistral-Large-4-1T-A52B",
-    "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
-    "contentHash": "0f143a066efb1db0a6acd2c242a229bbef2308ea87b436d0f97e5759a6c403fb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-4XBP",
-    "timestamp": "2026-12-08T13:45:33.109Z",
-    "repository": "salvo-rs/salvo",
-    "learningId": "learn-github-salvo-rs-salvo",
-    "contentHash": "eb36fc98146047744f23e5a9cb0f384aa8325d56da5feb45c542774c73b03642",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-56V3",
-    "timestamp": "2026-12-08T13:45:45.471Z",
-    "repository": "alibaba/zvec",
-    "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "b2bcbfdc3105d69ef9eee6c9d693857b60f77fb1b2e7854d8958d855b55a21c6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-IUWG",
     "timestamp": "2026-12-08T13:56:23.152Z",
     "repository": "Diffuspace/Clover-35B-A3B-Preview",
@@ -7492,6 +7447,51 @@
     "contentHash": "b2178da1a129709ea01715efcdd326d245bc14ec63d2fa8193e74831ff5bea52",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-J0IA",
+    "timestamp": "2026-12-10T01:24:01.234Z",
+    "repository": "SupersonicLabs/Julia-1",
+    "learningId": "learn-huggingface-supersoniclabs-julia-1",
+    "contentHash": "8cd1134d6142d00a71ea59db1ea4fef944beda7d45a5f07fcd6f6f7d680fcba2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-J9MC",
+    "timestamp": "2026-12-10T01:24:13.044Z",
+    "repository": "gravitl/netmaker",
+    "learningId": "learn-github-gravitl-netmaker",
+    "contentHash": "9c77d9ee7780eb68e25b03441cb111ad1fc2db35a1fd0f12295775368355567b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261210-JCM1",
+    "timestamp": "2026-12-10T01:24:16.921Z",
+    "repository": "etcd-io/etcd",
+    "learningId": "learn-github-etcd-io-etcd",
+    "contentHash": "037a60c2b835dac786d147c00db3358bca328229badde9f9b3dff0f8d79c3768",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

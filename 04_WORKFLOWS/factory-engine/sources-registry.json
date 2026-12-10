@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-10T01:13:33.731Z",
-    "lastVerified": "2026-12-10T01:13:33.731Z",
+    "lastChecked": "2026-12-10T01:24:20.574Z",
+    "lastVerified": "2026-12-10T01:24:20.574Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -116,22 +116,21 @@
     "revisionIdentifier": "627abc28"
   },
   "gravitl-netmaker": {
-    "name": "netmaker",
+    "name": "gravitl/netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T20:14:41.404Z",
-    "lastVerified": "2026-12-09T20:14:41.404Z",
+    "lastChecked": "2026-12-10T01:24:12.227Z",
+    "lastVerified": "2026-12-10T01:24:12.227Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
-    "contentHash": "81fc3c0f11a40e98756a0784f573e996dd5a7833a827f83a0fc42a36a736f79d",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "9c77d9ee7780eb68e25b03441cb111ad1fc2db35a1fd0f12295775368355567b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "7b84257f"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -155,8 +154,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-10T00:42:34.052Z",
-    "lastVerified": "2026-12-10T00:42:34.052Z",
+    "lastChecked": "2026-12-10T01:24:12.499Z",
+    "lastVerified": "2026-12-10T01:24:12.499Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1848,13 +1847,13 @@
     "officialUrl": "https://huggingface.co/SupersonicLabs/Julia-1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T09:11:44.626Z",
-    "lastVerified": "2026-12-05T09:11:44.626Z",
+    "lastChecked": "2026-12-10T01:24:00.342Z",
+    "lastVerified": "2026-12-10T01:24:00.342Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-supersoniclabs-julia-1",
-    "contentHash": "9048fae6dc458de022651fca2e068e0ed5614d075f64d565c8d832dae5569a1e",
-    "promotedRulesCount": 2,
+    "contentHash": "8cd1134d6142d00a71ea59db1ea4fef944beda7d45a5f07fcd6f6f7d680fcba2",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -3211,9 +3210,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-12-09T02:44:38.802Z",
+    "lastChecked": "2026-12-10T01:24:04.991Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-12-09T02:44:38.802Z"
+    "lastVerified": "2026-12-10T01:24:04.991Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -5576,12 +5575,12 @@
     "officialUrl": "https://github.com/etcd-io/etcd",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T00:56:38.759Z",
-    "lastVerified": "2026-12-09T00:56:38.759Z",
+    "lastChecked": "2026-12-10T01:24:15.302Z",
+    "lastVerified": "2026-12-10T01:24:15.302Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "d05b4cbe33c5fc06000c616e67807f506c4a2725a17e2b6c0b835f7ff6fc9275",
+    "contentHash": "037a60c2b835dac786d147c00db3358bca328229badde9f9b3dff0f8d79c3768",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -5615,9 +5614,9 @@
   "learnapollo-learnapollo": {
     "name": "learnapollo",
     "officialUrl": "https://github.com/learnapollo/learnapollo",
-    "lastChecked": "2026-12-07T02:29:10.225Z",
+    "lastChecked": "2026-12-10T01:24:02.598Z",
     "revisionIdentifier": "dea1677e",
-    "lastVerified": "2026-12-07T02:29:10.225Z"
+    "lastVerified": "2026-12-10T01:24:02.598Z"
   },
   "orange-cyberdefense-goad": {
     "name": "GOAD",
@@ -7058,9 +7057,9 @@
   "alexpasmantier-television": {
     "name": "television",
     "officialUrl": "https://github.com/alexpasmantier/television",
-    "lastChecked": "2026-12-08T18:15:47.333Z",
+    "lastChecked": "2026-12-10T01:23:57.427Z",
     "revisionIdentifier": "d91ab5b6",
-    "lastVerified": "2026-12-08T18:15:47.333Z"
+    "lastVerified": "2026-12-10T01:23:57.427Z"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
     "name": "lilylilith/QI_2.1_AnyAngle",

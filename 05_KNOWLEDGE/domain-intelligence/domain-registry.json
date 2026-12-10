@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T01:13:36.560Z",
-  "total_records": 3749,
+  "last_updated": "2026-12-10T01:24:58.875Z",
+  "total_records": 3750,
   "domains": {
     "A": {
       "total": 38,
@@ -111,7 +111,7 @@
       ]
     },
     "D": {
-      "total": 1304,
+      "total": 1305,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1416,7 +1416,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-3b-learnings-core-invari",
         "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants",
-        "DOM-D-72F2DA95"
+        "DOM-D-72F2DA95",
+        "DOM-D-EBF770A4"
       ]
     },
     "E": {
@@ -9573,8 +9574,8 @@
       "title": "Research & Knowledge Intelligence: SupersonicLabs/Julia-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-research-knowledge-intelligence-supersoniclabs-julia-1.md",
       "repository": "SupersonicLabs/Julia-1",
-      "content_hash": "3c754f8aa50c6b49636dd4e21babaae30d65acaa49c01c0f9e073e3531d42ab2",
-      "created_at": "2026-12-01T14:14:10.765Z"
+      "content_hash": "b81d2612d96f62bdc98750f007526d057eba0b3587fd83da0a5baa2a651673c1",
+      "created_at": "2026-12-10T01:24:01.559Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -9591,8 +9592,8 @@
       "title": "Research & Knowledge Intelligence: hf-supersoniclabs-julia-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-learnings-research-knowledge-intelligence-hf-supersoni.md",
       "repository": "hf-supersoniclabs-julia-1-learnings",
-      "content_hash": "aabc7d1d0486d4d2a2253670780bd086bc3c2c89dded1608d5bfd92692ae9841",
-      "created_at": "2026-12-01T14:14:32.072Z"
+      "content_hash": "d90d69c5ce618dca98de42b3203d8e682fd42ea719accc572a5b87ed713a975c",
+      "created_at": "2026-12-10T01:24:21.135Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria",
@@ -22076,8 +22077,8 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-learnings-content-information-intelligence-gravitl-netmaker-lea.md",
       "repository": "gravitl-netmaker-learnings",
-      "content_hash": "594f224ec3d88e6d2c82c139e7b86ff781333eef980600204086e8d4c030ccd4",
-      "created_at": "2026-12-03T21:02:01.911Z"
+      "content_hash": "0edc82ecdb9a1731291c050f5ed49bb95f895bae142b9dc8ad475842de536d06",
+      "created_at": "2026-12-10T01:24:56.293Z"
     },
     "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants",
@@ -24383,8 +24384,8 @@
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "repository": "etcd-io/etcd",
-      "content_hash": "2e706d322fecffccff2597656e1288ffb724dd6b7d09f4d3aac9cf0ed2fffbf3",
-      "created_at": "2026-12-07T19:14:55.515Z"
+      "content_hash": "3a39158dc27b65ded1a63bdac1755f323d791af38bda00f457f849898c79a8b9",
+      "created_at": "2026-12-10T01:24:17.526Z"
     },
     "DOM-D-CB5F7DEE": {
       "record_id": "DOM-D-CB5F7DEE",
@@ -24485,8 +24486,8 @@
       "title": "Content & Information Intelligence: etcd-io-etcd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-learnings-content-information-intelligence-etcd-io-etcd-learnings-c.md",
       "repository": "etcd-io-etcd-learnings",
-      "content_hash": "691f8e61e7396528b0a3e094f6de73aaf0c2811a3f7bd454b0e556ff91415ec6",
-      "created_at": "2026-12-01T23:35:24.465Z"
+      "content_hash": "e67cd62e309de13167d50a70681d01288d119d0eb40039274ef654c9a6a9121a",
+      "created_at": "2026-12-10T01:24:58.875Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-core-invariants",
@@ -29204,8 +29205,8 @@
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "781e4dad5c56410c51af8433fb8e5c869d19ff9547a496e1e7c110d72f0f178e",
-      "created_at": "2026-12-07T15:12:34.508Z"
+      "content_hash": "0f9bf2badfee065f22a0923cf281276472ec29876d995cd290ce5221b5521e84",
+      "created_at": "2026-12-10T01:24:13.379Z"
     },
     "DOM-D-8E8B1BED": {
       "record_id": "DOM-D-8E8B1BED",
@@ -65698,6 +65699,48 @@
       "repository": "beclab-olares-learnings",
       "content_hash": "57341b732e1aa90eba5b029be78a274c23a5b6d8ad8608c710afdfda936a5a31",
       "created_at": "2026-12-10T01:03:53.370Z"
+    },
+    "DOM-D-EBF770A4": {
+      "record_id": "DOM-D-EBF770A4",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): gravitl/netmaker",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  \n> **Source Version**: `15167e84`  \n> **License**: NOASSERTION  \n> **Synthesized By**: zero-clone-structural-syn",
+      "content_hash": "d6c67d74636339a6854a4f0b9cd732bf14853fec74b73053f6239e6baea669fe",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/n -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  \n> **Source**: github ([https://github.com/gravitl/n",
+      "provenance": {
+        "source_uri": "project://gravitl-netmaker/gravitl-netmaker-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-10T01:24:21.407Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (gravitl-netmaker)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of gravitl-netmaker"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-10T01:24:55.747Z"
     }
   }
 }

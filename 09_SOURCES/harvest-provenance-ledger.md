@@ -17715,3 +17715,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-10T01:03:37.256Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `9547cf8b` | Multi-dimensional audit evidence | 2026-12-10T01:03:47.637Z |
 | `learn-huggingface-xingchen-agi-xing4-0-29b-a4b` | `https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-10T01:13:22.343Z |
+| `learn-huggingface-supersoniclabs-julia-1` | `https://huggingface.co/SupersonicLabs/Julia-1` | `hf-superso` | Multi-dimensional audit evidence | 2026-12-10T01:24:01.240Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `15167e84` | Multi-dimensional audit evidence | 2026-12-10T01:24:13.050Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `9bcfbb49` | Multi-dimensional audit evidence | 2026-12-10T01:24:16.927Z |
+| `learn-dom-d-ebf770a4` | `project://gravitl-netmaker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | 2026-12-10T01:24:55.793Z |

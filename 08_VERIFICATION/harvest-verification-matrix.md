@@ -17682,3 +17682,7 @@
 | `CYCLE-20261210-SS2Q` | `2026-12-10T01:03:37.250Z` | `Viggle/Qwen-Image-2.1-viggle-turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md` | Yes (`5077c647...`) |
 | `CYCLE-20261210-T033` | `2026-12-10T01:03:47.631Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13250` | Yes (`217ec6b7...`) |
 | `CYCLE-20261210-5BJ7` | `2026-12-10T01:13:22.339Z` | `XingChen-AGI/Xing4.0-29B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md` | Yes (`b2178da1...`) |
+| `CYCLE-20261210-J0IA` | `2026-12-10T01:24:01.234Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md` | Yes (`8cd1134d...`) |
+| `CYCLE-20261210-J9MC` | `2026-12-10T01:24:13.044Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | Yes (`9c77d9ee...`) |
+| `CYCLE-20261210-JCM1` | `2026-12-10T01:24:16.921Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13251` | Yes (`037a60c2...`) |
+| `CYCLE-2026-12-10-PROJ-EVOLVE` | `2026-12-10T01:24:55.793Z` | `gravitl-netmaker` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EBF770A4` [Domain D] | Yes (`d6c67d74...`) |

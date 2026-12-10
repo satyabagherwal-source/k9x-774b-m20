@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T01:13:22.352Z",
+  "last_updated": "2026-12-10T01:24:16.937Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -470,14 +470,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-supersoniclabs-julia-1",
-      "content_hash": "9048fae6dc458de022651fca2e068e0ed5614d075f64d565c8d832dae5569a1e",
-      "verified_at": "2026-12-05T09:13:24.111Z",
+      "content_hash": "8cd1134d6142d00a71ea59db1ea4fef944beda7d45a5f07fcd6f6f7d680fcba2",
+      "verified_at": "2026-12-10T01:24:01.249Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T09:13:24.111Z"
+      "last_updated": "2026-12-10T01:24:01.249Z"
     },
     "apple/LensVLM-9B": {
       "repository": "apple/LensVLM-9B",
@@ -5676,14 +5676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gravitl-netmaker",
-      "content_hash": "81fc3c0f11a40e98756a0784f573e996dd5a7833a827f83a0fc42a36a736f79d",
-      "verified_at": "2026-12-09T14:09:45.357Z",
+      "content_hash": "9c77d9ee7780eb68e25b03441cb111ad1fc2db35a1fd0f12295775368355567b",
+      "verified_at": "2026-12-10T01:24:13.059Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T14:09:45.357Z"
+      "last_updated": "2026-12-10T01:24:13.059Z"
     },
     "pixeltable/pixeltable": {
       "repository": "pixeltable/pixeltable",
@@ -7281,14 +7281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-etcd-io-etcd",
-      "content_hash": "d05b4cbe33c5fc06000c616e67807f506c4a2725a17e2b6c0b835f7ff6fc9275",
-      "verified_at": "2026-12-09T00:56:40.639Z",
+      "content_hash": "037a60c2b835dac786d147c00db3358bca328229badde9f9b3dff0f8d79c3768",
+      "verified_at": "2026-12-10T01:24:16.936Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:56:40.639Z"
+      "last_updated": "2026-12-10T01:24:16.936Z"
     },
     "wasm-bindgen/wasm-pack": {
       "repository": "wasm-bindgen/wasm-pack",
