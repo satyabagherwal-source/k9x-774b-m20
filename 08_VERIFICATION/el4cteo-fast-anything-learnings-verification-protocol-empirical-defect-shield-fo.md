@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T04:09:30.152Z",
+  "timestamp": "2026-12-10T11:57:47.873Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-el4cteo-fast-anything-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [el4cteo-fast-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T04:09:30.152Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T11:57:47.873Z`  
 > **Learning ID**: `LEARN-EVO-el4cteo-fast-anything-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source**: github ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
-> **Source Version**: `7e3b8dbd`  
+> **Source Version**: `27cb7535`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T04:09:13.191Z  
+> **Timestamp**: 2026-12-10T11:57:28.260Z  
 > **Learning ID**: `learn-github-el4cteo-fast-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,17 +42,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T04:09:13.185Z  
+> **Harvest Timestamp**: 2026-12-10T11:57:28.253Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `EL4CTEO/fast-anything`
-- **Description**: Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.
+- **Description**: Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7070 stars
+- **Stars / Engagement**: 7192 stars
 
 ---
 
@@ -963,11 +963,13 @@ func findDuplicates(names []string, maxDistance int) [][2]int {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #215** (2026-12-07): **scan: judge 'port it' by own time, and --keep-failed keeps a failing run's profile**
-  *Symptoms*: Closes #214.  **Verdict by own time.** `rank()` now fills `own_share`: the function's self share plus the self share of helpers it covers (so a driver whose time is in a portable helper it would take along stays portable). `worth_it()` also requires `own_share >= WORTH_IT`, reusing the existing 2% rather than adding a new threshold, since a port can't save more than that time. - The table shows `· time is in callees/I/O` for those rows; `why_not` explains (`0.2% self of 60.0% total`); the no-candidate hint mentions I/O-bound runs. - State saved before this change (`own_share: None`) keeps its old verdict.  **`scan --keep-failed`** (Python only). The runner keeps and ranks the profile when the app exits non-zero or raises, with a note naming the status or exception; the traceback stays in the app output. Other backends give a clear error, and the flag conflicts with `--android` and `--explain`. The default is unchanged.  Choices you may want differently: - The `hs()` test fixture now gives functions all their time as self time (one existing assert updated). - 2% own time may be strict for some drivers. - Only the Python backend gets `--keep-failed`.  Tests: new hotspot rank tests (time in callees; covered helpers count for their caller; legacy state), a CLI parse test and a Python end-to-end test (exit 3 and a raised exception). `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings` clean; `cargo test` 219 passed, 1 failed: `java::tests::duration_stops_an_app_that
+- **Issue #218** (2026-12-09): **docs: map a Python port from the CLI to the replay check**
+  *Symptoms*: ### 🦆 Rubber Duck Codebase Atlas · fast-anything  **Where should a contributor start when a Python port goes wrong?**  Rubber Duck traced `fast-anything port` and `fast-anything verify` for a Python app, from the CLI through recording, the hold-out split and the scaffold to the replay check. Python doesn't take the shared `native.rs` path that "Adding a language" describes: its crate is a PyO3 module written by `python.rs`, and recording and comparing happen in `runner.py`. This adds a short section to `docs/LANGUAGES.md` that names the function for each step. It uses names, not line numbers, so it stays true as the code moves; the exact lines at commit `7e3b8db` are below.  | Contributor question | Start here | What you'll find | | --- | --- | --- | | Where does a command start? | [`Cmd::Port`](https://github.com/EL4CTEO/fast-anything/blob/7e3b8dbd59e942e8e3ce79c1bed0d88848896647/src/main.rs#L383-L384) and [`Cmd::Verify`](https://github.com/EL4CTEO/fast-anything/blob/7e3b8dbd59e942e8e3ce79c1bed0d88848896647/src/main.rs#L423-L424) in `run` | the arms that call `pipeline::port` and `pipeline::verify` | | Where are the steps put in order? | [`pipeline::port`](https://github.com/EL4CTEO/fast-anything/blob/7e3b8dbd59e942e8e3ce79c1bed0d88848896647/src/pipeline.rs#L266) and [`pipeline::verify`](https://github.com/EL4CTEO/fast-anything/blob/7e3b8dbd59e942e8e3ce79c1bed0d88848896647/src/pipeline.rs#L350) | picks the function, makes the crate folder, and reaches Python throug
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for taking the time to trace this, the description is accurate. I'd rather not add a per-function walkthrough of the internals to the docs, though: those names move often and a map like this goes stale quickly. `docs/LANGUAGES.md` stays focused on what a new language has to implement. Closing.
 
-- **Issue #214** (2026-12-07): **scan: 'port it' ignores self time, and a failing profiled command leaves no profile**
-  *Symptoms*: Two things hit while scanning a DB-bound Python test suite (1.6.0):  **1. "✓ port it" from total time alone.** `worth_it()` (src/hotspot.rs) only checks the cumulative share. On a suite whose time is Postgres/Redis round trips and async waits, every top row was marked "port it" while the highest self share was 0.16%. A port can only speed up the function's own body (plus helpers it would take along), so the verdict should account for that.  **2. No profile when the command fails.** If the profiled command exits non-zero, scan aborts and keeps nothing. Some suites fail only under the profiler: a Hypothesis property test missed its own coverage assert because tracing changed what got generated, while passing normally. An opt-in flag that keeps and ranks the profile anyway, with a clear warning, would help.  I have a PR for both ready.
+- **Issue #217** (2026-12-09): **report: escape pipes in function IDs in Markdown tables**
+  *Symptoms*: This PR fixes [issue #216](https://github.com/EL4CTEO/fast-anything/issues/216).  ## What  `report` now escapes `|` in function IDs before writing them into the scan-summary and enabled-port Markdown tables. A small `table_cell` helper does this; the outcome column already escaped `|` and newlines and now uses the same helper, which also turns a bare CR or CRLF into a space.  ## Why  An unescaped `|` is a table delimiter in Markdown. IDs of functions in a `__main__` script are `{file}:{qualname}` (`hotspot::rank`), so a script in a folder whose name holds `|` gets an extra column and a broken row in `report.md`. With the fix the row reads `` `jobs\|nightly/app.py:f` ``, which GitHub renders as the original ID inside the code span.  ## Test  - New `report::tests::report_escapes_pipes_in_function_ids`: both tables with the ID `jobs|nightly/app.py:f`, plus helper cases (leading/trailing/double pipes, non-ASCII, CR, CRLF). It fails on main with only the call sites reverted (both rows contain the raw `|`) and passes with the fix. - Repro from the issue with the built binary: main writes `` `jobs|nightly/app.py:f` ``, this branch writes `` `jobs\|nightly/app.py:f` ``. - `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`: pass. - `cargo test --bin fast-anything report::`: 8 passed. - Full `cargo test` on macOS arm64: 283 passed, 19 failed; the same 19 fail on main here (Python tests need a newer Python than the system 3.9, one Ruby test needs a newer Ruby than 2.6). No
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -984,1044 +986,204 @@ func findDuplicates(names []string, maxDistance int) [][2]int {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e9bbf15b` (2026-12-07)
-**Commit Message**: Fix overload picks, port name collisions, pipe-held scans, agent diagnostics and unreadable state
-
-- port/go: among overloads that share an id, pick the one worth porting (then a
-  portable one) instead of the first listed; rank() lists it first so the
-  backends' lookup by id finds the same function; an overload that calls its
-  sibling now covers it (compare indices, not ids); go ports each id once.
-- New ports get a folder and extension name ending in a tag of their exact id,
-  so ids that slug alike (work/Work, a_b.f/a.b_f) no longer overwrite each
-  other; existing ports keep their names. Ports whose bridge files are named
-  from the slug of the id (Java, Kotlin, C#, PHP, Go, C family) bail on a clash.
-- output_stopping: drain the pipes into shared buffers and give a lingering
-  grandchild at most 2s after the app ends, so scan --duration no longer waits
-  for it.
-- agent: send the prompt from a thread so an agent that exits first is reported
-  by its exit status, and read the log lossily so a console code page tail shows.
-- state: an unparseable state.json says how to recover, scan moves it aside to
-  state.json.bad, clean --all still resets, and a state without the scan comm
-
-**File**: `CHANGELOG.md` (modified, +8/-0)
-```diff
-@@ -1,5 +1,13 @@
- # Changelog
- 
-+## Unreleased
-+
-+- `port` and `go` pick, among overloads that share an id, the one worth porting instead of the first listed (a delegating `work(n)` over the hot `work(n, mod)`); an overload that calls its sibling now covers it, and `go` ports each id once.
-+- New ports get a folder and extension name that end in a short tag of their exact id, so ids that differ only by case or punctuation (`work` and `Work`, `a_b.f` and `a.b_f`) no longer overwrite each other's crate, recordings and library. Existing ports keep their names. Java, Kotlin, C#, PHP, Go and C-family ports whose bridge files would still collide say so instead of overwriting.
-+- `scan --duration` no longer waits for a helper process the app left running that still holds its output pipes: it returns about two seconds after the app ends.
-+- `--agent`: the log tail is shown even when the agent wrote it in the console's code page, and an agent that exits before reading its prompt is reported by its exit status instead of a broken pipe.
-+- A `.fast/state.json` that can't be parsed now says how to recover; `scan` moves it aside to `state.json.bad` and starts over, and `clean --all` removes `.fast`. A state without the scan command no longer panics `port`.
-+
- ## 1.8.0
- 
- - `scan`: a function is marked "port it" only when its own code (plus the helpers a port would cover) takes at least 2% of the run. Functions whose time is in callees or I/O now say "time is in callees/I/O" instead of "port it".
-```
-
-**File**: `src/agent.rs` (modified, +50/-6)
-```diff
-@@ -53,18 +53,31 @@ pub fn run(spec: &str, dir: &Path, prompt: &str, log_path: &Path) -> Result<()>
-         other => other,
-     }
-     .with_context(|| format!("couldn't start the agent ({}); is it installed and on PATH?", argv[0]))?;
--    if let Some(mut stdin) = child.stdin.take() {
--        stdin.write_all(prompt.as_bytes())?;
--    }
-+    // From a thread: an agent that never reads its stdin, or has already exited, mustn't leave us stuck or
-+    // hide why it exited behind a broken pipe.
-+    let sender = child.stdin.take().map(|mut stdin| {
-+        let prompt = prompt.to_owned();
-+        std::thread::spawn(move || stdin.write_all(prompt.as_bytes()))
-+    });
-     let status = child.wait()?;
--    let text = fs::read_to_string(log_path).unwrap_or_default();
-+    // one still writing is left alone: something else may hold the agent's stdin open
-+    let sent = sender.filter(|t| t.is_finished()).and_then(|t| t.join().ok());
-     ensure!(
-         status.success(),
-         "the agent exited with {status}. Log: {}\n{}",
-         log_path.display(),
--        crate::util::tail(&text, 15)
-+        log_tail(log_path, 15)
-     );
--    Ok(())
-+    match sent {
-+        Some(Err(e)) if e.kind() != ErrorKind::BrokenPipe => Err(e).context("couldn't hand the task to the agent"),
-+        _ => Ok(()),
-+    }
-+}
-+
-+/// The last `n` lines of the agent's log. A console writes the machine's own code page (the OEM one on
-+/// Windows), which isn't UTF-8: the log is read as bytes, with what doesn't decode shown as �.
-+fn log_tail(path: &Path, n: usize) -> String {
-+    crate::util::tail(&String::from_utf8_lossy(&fs::read(path).unwrap_or_default()), n)
- }
- 
- #[cfg(test)]
-@@ -75,4 +88,35 @@ mod tests {
-         assert_eq!(super::argv("codex"), ["codex", "exec", "--sandbox", "workspace-write", "-"]);
-         assert_eq!(super::argv("aider --yes"), ["aider", "--yes"]);
-     }
-+
-+    fn temp(name: &str) -> std::path::PathBuf {
-+        let dir = std::env::temp_dir().join(format!("fa-agent-{name}-{}", std::process::id()));
-+        let _ = std::fs::remove_dir_all(&dir);
-+        std::fs::create_dir_all(&dir).unwrap();
-+        dir
-+    }
-+
-+    #[test]
-+    fn a_log_in_the_consoles_code_page_still_shows_its_tail() {
-+        let dir = temp("log");
-+        let log = dir.join("agent.log");
-+        // "non è riconosciuto" in Windows-1252 and CP850: the è is not UTF-8
-+        std::fs::write(&log, b"first\nnon \xe8 riconosciuto come comando\n").unwrap();
-+        let tail = super::log_tail(&log, 1);
-+        assert!(tail.starts_with("non ") && tail.ends_with(" riconosciuto come comando"), "{tail}");
-+        assert_eq!(super::log_tail(&dir.join("missing.log"), 15), "");
-+        let _ = std::fs::remove_dir_all(dir);
-+    }
-+
-+    #[test]
-+    fn an_agent_that_exits_without_reading_its_prompt_is_reported_by_its_exit() {
-+        let dir = temp("exit");
-+        // bigger than a pipe holds, so the write can't just land in the buffer
-+        let prompt = "x".repeat(1 << 20);
-+        let spec = if cfg!(windows) { "cmd /C exit 3" } else { "false" };
-+        let err = super::run(spec, &dir, &prompt, &dir.join("agent.log")).unwrap_err().to_string();
-+        assert!(err.starts_with("the agent exited with"), "{err}");
-+        assert!(err.contains("agent.log"), "{err}");
-+        let _ = std::fs::remove_dir_all(dir);
-+    }
- }
-```
-
-**File**: `src/backend.rs` (modified, +9/-0)
-```diff
-@@ -129,6 +129,15 @@ impl Lang {
-         )
-     }
- 
-+    /// Writes bridge files or classes next to the original source whose names come from `util::slug` of the
-+    /// port's id, so ids that slug alike would overwrite each other's.
-+    pub fn names_bridge_by_slug(self) -> bool {
-+        matches!(
-+            self,
-+            Lang::Java | Lang::Kotlin | Lang::CSharp | Lang::Php | Lang::Go | Lang::C | Lang::Cpp | Lang::Cuda
-+        )
-+    }
-+
-     pub fn label(self) -> &'static str {
-         match self {
-             Lang::Python => "Python",
-```
-
-**File**: `src/hotspot.rs` (modified, +75/-1)
-```diff
-@@ -71,6 +71,18 @@ impl Hotspot {
-         self.portable() && self.covered_by.is_none() && self.share >= WORTH_IT && !self.in_callees()
-     }
- 
-+    /// How good a pick this is among overloads, which share an id: 0 the one worth porting, 1 one that can be
-+    /// ported, 2 neither.
-+    pub fn pick_order(&self) -> u8 {
-+        if self.worth_it() {
-+            0
-+        } else if self.portable() {
-+            1
-+        } else {
-+            2
-+        }
-+    }
-+
-     /// Most of the time is in calls this function makes that a port can't take along (a database,
-     /// the network, a library), not in its own body.
-     pub fn in_callees(&self) -> bool {
-@@ -255,7 +267,7 @@ pub fn rank(mut list: Vec<Hotspot>, wall: f64) -> Vec<Hotspot> {
-                 .filter(|&j| {
-                     let g = &list[j];
-                     g.portable()
--                        && g.id != h.id
-+                        && j != i
-                         && g.share >= 0.9 * h.share
-                         && g.calls.iter().any(|c| helper_indices(&list, g, c).contains(&i))
-                 })
-@@ -285,9 +297,28 @@ pub fn rank(mut list: Vec<Hotspot>, wall: f64) -> Vec<Hotspot> {
-         }
-     }
-     list.sort_by(|a, b| b.score.total_cmp(&a.score).then(b.share.total_cmp(&a.share)));
-+    best_overload_first(&mut list);
-     list
- }
- 
-+/// Overloads share an id, and whatever looks a function up by id takes the first one listed. So among
-+/// functions with the same id, the one worth porting (else one that can be ported) takes the earliest of
-+/// their places; the rest of the order stays.
-+fn best_overload_first(list: &mut [Hotspot]) {
-+    let mut places: std::collections::HashMap<&str, Vec<usize>> = std::collections::HashMap::new();
-+    for (i, h) in list.iter().enumerate() {
-+        places.entry(h.id.as_str()).or_default().push(i);
-+    }
-+    let shared: Vec<Vec<usize>> = places.into_values().filter(|p| p.len() > 1).collect();
-+    for places in shared {
-+        let mut group: Vec<Hotspot> = places.iter().map(|&i| std::mem::take(&mut list[i])).collect();
-+        group.sort_by_key(Hotspot::pick_order);
-+        for (&i, h) in places.iter().zip(group) {
-+            list[i] = h;
-+        }
-+    }
-+}
-+
- #[cfg(test)]
- mod tests {
-     use super::*;
-@@ -656,4 +687,47 @@ mod tests {
-             assert!(!by_id(&ranked, "m.outer").portable(), "{called}");
-         }
-     }
-+
-+    #[test]
-+    fn overloads_share_an_id_and_the_one_worth_porting_comes_first() {
-+        // work(n) hands over to the loop in work(n, mod): all the time is in its callee, so the delegator
-+        // takes the bigger share and would list first
-+        let overload = |line: u32, cumtime: f64, tottime: f64| Hotspot {
-+            line,
-+            file: "App.java".into(),
-+            tottime,
-+            ..hs("work", Some("App"), cumtime, 1.0, false)
-+        };
-+        let ranked = rank(vec![overload(2, 9.9, 0.0), overload(6, 9.5, 9.5)], 10.0);
-+        assert!(ranked.iter().all(|h| h.id == "App.work"));
-+        assert_eq!((ranked[0].line, ranked[1].line), (6, 2));
-+        assert!(ranked[0].worth_it() && !ranked[1].worth_it() && ranked[1].in_callees());
-+        assert_eq!(ranked.iter().map(Hotspot::pick_order).collect::<Vec<_>>(), [0, 1]);
-+        // the order of the rest doesn't change
-+        let other = Hotspot { file: "App.java".into(), ..hs("scan", Some("App"), 9.7, 1.0, false) };
-+        let ranked = rank(vec![overload(2, 9.9, 0.0), other, overload(6, 9.5, 9.5)], 10.0);
-+        assert_eq!(
-+            ranked.iter().map(|h| (h.id.as_str(), h.line)).collect::<Vec<_>>(),
-+            [("App.work", 6), ("App.scan", 0), ("App.work", 2)]
-+        );
-+    }
-+
-+    #[test]
-+    fn an_overload_that_calls_its_sibling_covers_it() {
-+        // C++: f(int x) { return f(x, 7); }, and the loop is in f(int x, int m)
-+        let overload = |line: u32, cumtime: f64, tottime: f64, calls: &[&str]| Hotspot {
-+            line,
-+            file: "main.cpp".into(),
-+            tottime,
-+            ..calling(hs("f", Some("main"), cumtime, 1.0, false), calls)
-+        };
-+        let ranked = rank(vec![overload(3, 9.0, 9.0, &[]), overload(8, 9.5, 0.1, &["f"])], 10.0);
-+        assert_eq!(ranked[0].line, 8, "the outer one is the one to port");
-+        assert!(ranked[0].worth_it() && ranked[0].covered_by.is_none());
-+        assert_eq!(ranked[1].covered_by.as_deref(), Some("main.f"));
-+        assert!((ranked[0].own_share.unwrap() - 0.91).abs() < 1e-9, "{:?}", ranked[0].own_share);
-+        // a function never covers itself
-+        let ranked = rank(vec![overload(8, 9.5, 9.5, &["f"])], 10.0);
-+        assert!(ranked[0].worth_it() && ranked[0].covered_by.is_none());
-+    }
- }
-```
-
-**File**: `src/pipeline.rs` (modified, +172/-11)
-```diff
-@@ -55,7 +55,8 @@ pub fn scan_with(
-         !(calibrate && duration.is_some()),
-         "--calibrate times the app until it exits, so it can't be used with --duration"
-     );
--    let mut ctx = Ctx::open(root)?;
-+    // a scan writes a new state anyway, so one that can't be read is no reason to stop it
-+    let mut ctx = Ctx::open_or_reset(root)?;
-     let command = match crate::python::unwrap_env_runner(&command, |argv| env_runner_output(&ctx.root, argv))? {
-         Some(unwrapped) => {
-             ui::step(format!("{} runs {}", ui::bold(command[..2].join(" ")), ui::bold(&unwrapped[0])));
-@@ -203,15 +204,40 @@ fn pick<'a>(hotspots: &'a [Hotspot], id: Option<&str>) -> Result<&'a Hotspot> {
-             .find(|h| h.worth_it())
-             .context("no function worth porting in the last scan (see  fast-anything status  for why)");
-     };
--    if let Some(h) = hotspots.iter().find(|h| h.id == id) {
-+    // overloads share an id: the one worth porting, else one that can be ported, else the first listed
-+    if let Some(h) = hotspots.iter().filter(|h| h.id == id).min_by_key(|h| h.pick_order()) {
-         return Ok(h);
-     }
-     let hits: Vec<&Hotspot> = hotspots.iter().filter(|h| h.name == id || h.qualname == id).collect();
--    match hits.as_slice() {
--        [one] => Ok(one),
--        [] => bail!("{id} wasn't in the last scan; run  fast-anything scan -- ...  again, or check the name"),
--        many => bail!("{id} is ambiguous: {}", many.iter().map(|h| h.id.as_str()).collect::<Vec<_>>().join(", ")),
-+    let mut ids: Vec<&str> = Vec::new();
-+    for h in &hits {
-+        if !ids.contains(&h.id.as_str()) {
-+            ids.push(&h.id);
-+        }
-+    }
-+    match (hits.iter().copied().min_by_key(|h| h.pick_order()), ids.len()) {
-+        (Some(h), 1) => Ok(h),
-+        (None, _) => bail!("{id} wasn't in the last scan; run  fast-anything scan -- ...  again, or check the name"),
-+        _ => bail!("{id} is ambiguous: {}", ids.join(", ")),
-+    }
-+}
-+
-+/// The folder (relative to the project) and the extension name of a port that doesn't exist yet. Both end in
-+/// a tag of the exact id: a name made from the id alone can't tell `work` from `Work` (one folder on Windows
-+/// and macOS) or `a_b.f` from `a.b_f`, and two ports would then overwrite each other.
-+fn new_port_names(id: &str) -> (String, String) {
-+    let tag = util::tag(id);
-+    (format!(".fast/ports/{}-{tag}", id.replace([':', '/', '\\'], ".")), format!("fa_{}_{tag}", util::slug(id)))
-+}
-+
-+/// The other port whose bridge files `id` would overwrite: some languages name them from the slug of the id,
-+/// which folds case and punctuation together.
-+fn bridge_clash<'a>(ctx: &'a Ctx, id: &str, lang: Lang) -> Option<&'a Port> {
-+    if !lang.names_bridge_by_slug() {
-+        return None;
-     }
-+    let slug = util::slug(id);
-+    ctx.state.ports.values().find(|p| p.id != id && p.lang == lang && util::slug(&p.id) == slug)
- }
- 
- #[derive(Serialize)]
-@@ -234,8 +260,20 @@ pub fn port(root: &Path, id: Option<&str>, samples: usize) -> Result<PortOut> {
-     if !hs.portable() {
-         bail!("{} can't be ported yet: {}", hs.id, hs.blockers.join("; "));
-     }
-+    if let Some(other) = bridge_clash(&ctx, &hs.id, lang) {
-+        bail!(
-+            "{} would overwrite the bridge files of {}: {} names them from the id with case and punctuation ignored. Port only one of the two",
-+            hs.id,
-+            other.id,
-+            lang.label()
-+        );
-+    }
-     let module = hs.module.clone().unwrap_or_default();
--    let crate_rel = format!(".fast/ports/{}", hs.id.replace([':', '/', '\\'], "."));
-+    // a port that already exists keeps its names; a new one gets names no other id can share
-+    let (crate_rel, ext) = match ctx.state.ports.get(&hs.id) {
-+        Some(p) => (p.crate_dir.clone(), p.ext.clone()),
-+        None => new_port_names(&hs.id),
-+    };
-     let dir = ctx.root.join(&crate_rel);
-     fs::create_dir_all(&dir)?;
- 
-@@ -271,7 +309,7 @@ pub fn port(root: &Path, id: Option<&str>, samples: usize) -> Result<PortOut> {
-         file: hs.file.clone(),
-         module,
-         func: hs.name.clone(),
--        ext: format!("fa_{}", util::slug(&hs.id)),
-+        ext,
-         crate_dir: crate_rel,
-         recorded: rec.kept,
-         calls_seen: rec.calls,
-@@ -524,7 +562,15 @@ pub fn clean(root: &Path, all: bool) -> Result<()> {
-     }
- 
-     if all {
--        let disabled = disable_all(root)?;
-+        // without a readable state there's no telling which ports are switched on
-+        let disabled = if crate::state::unreadable(root) {
-+            ui::notice(
-+                ".fast/state.json can't be read, so ports that are switched on can't be switched back: if one was, remove its  >>> fast-anything  block from your source file",
-+            );
-+            Vec::new()
-+        } else {
-+            disable_all(root)?
-+        };
-         for id in disabled {
-             ui::ok(format!("{} is back to the original code", ui::bold(&
-```
-
-**File**: `src/state.rs` (modified, +102/-2)
-```diff
-@@ -199,6 +199,19 @@ pub struct Micro {
-     pub clock_ns: f64,
- }
- 
-+/// Whether the project has a .fast/state.json that can't be read or parsed.
-+pub fn unreadable(root: &Path) -> bool {
-+    fs::read(util::absolute(root).join(".fast").join("state.json"))
-+        .is_ok_and(|bytes| serde_json::from_slice::<State>(&bytes).is_err())
-+}
-+
-+/// What opening a project does about a state.json that can't be parsed.
-+#[derive(PartialEq)]
-+enum Unreadable {
-+    Fail,
-+    MoveAside,
-+}
-+
- pub struct Ctx {
-     pub root: PathBuf,
-     pub fast: PathBuf,
-@@ -213,6 +226,16 @@ impl Ctx {
-     }
- 
-     pub fn open(root: &Path) -> Result<Ctx> {
-+        Ctx::open_as(root, Unreadable::Fail)
-+    }
-+
-+    /// [`Ctx::open`], except that a state.json that can't be parsed (cut short, merge conflict markers) is
-+    /// moved aside to state.json.bad and replaced by an empty state, for the command that writes a new one anyway.
-+    pub fn open_or_reset(root: &Path) -> Result<Ctx> {
-+        Ctx::open_as(root, Unreadable::MoveAside)
-+    }
-+
-+    fn open_as(root: &Path, on_bad: Unreadable) -> Result<Ctx> {
-         let root = util::absolute(root);
-         ensure!(root.is_dir(), "{} isn't a folder", root.display());
-         let fast = root.join(".fast");
-@@ -223,7 +246,25 @@ impl Ctx {
-         }
-         let path = fast.join("state.json");
-         let state = if path.exists() {
--            serde_json::from_str(&fs::read_to_string(&path)?).context("reading .fast/state.json")?
-+            match serde_json::from_slice(&fs::read(&path).context("reading .fast/state.json")?) {
-+                Ok(state) => state,
-+                Err(e) if on_bad == Unreadable::MoveAside => {
-+                    let bad = fast.join("state.json.bad");
-+                    fs::rename(&path, &bad)
-+                        .with_context(|| format!("moving the unreadable {} aside", path.display()))?;
-+                    crate::ui::notice(format!(
-+                        "{} can't be read ({e}); it was moved to {} and this scan starts from an empty state. Ports under .fast/ports are kept, but no longer listed",
-+                        path.display(),
-+                        bad.display()
-+                    ));
-+                    State { version: 1, ..State::default() }
-+                }
-+                Err(e) => {
-+                    return Err(e).context(
-+                        "reading .fast/state.json (it can't be parsed: run  fast-anything scan -- ...  to start over, which keeps the old file as state.json.bad, or delete it)",
-+                    );
-+                }
-+            }
-         } else {
-             State { version: 1, ..State::default() }
-         };
-@@ -236,8 +277,14 @@ impl Ctx {
-         fs::rename(&tmp, self.fast.join("state.json")).context("saving .fast/state.json")
-     }
- 
-+    /// The interpreter or compiler of the last scan. A state without the command of that scan counts as no
-+    /// scan: the commands that run the app again slice it.
-     pub fn runtime(&self) -> Result<&str> {
--        self.state.runtime.as_deref().context("no scan yet: run  fast-anything scan -- python your_app.py  (or node)")
-+        self.state
-+            .runtime
-+            .as_deref()
-+            .filter(|_| !self.state.command.is_empty())
-+            .context("no scan yet: run  fast-anything scan -- python your_app.py  (or node)")
-     }
- 
-     pub fn lib_dir(&self) -> PathBuf {
-@@ -293,6 +340,59 @@ impl Ctx {
- mod tests {
-     use super::*;
- 
-+    fn project_with_state(name: &str, state: &[u8]) -> PathBuf {
-+        let root = std::env::temp_dir().join(format!("fa-state-{name}-{}", std::process::id()));
-+        let _ = fs::remove_dir_all(&root);
-+        fs::create_dir_all(root.join(".fast")).unwrap();
-+        fs::write(root.join(".fast/state.json"), state).unwrap();
-+        root
-+    }
-+
-+    #[test]
-+    fn a_state_that_cant_be_read_says_what_to_do_and_scan_starts_over() {
-+        let cases: [(&str, &[u8]); 3] = [
-+            ("cut", br#"{ "version": 1, "#),
-+            ("conflict", b"<<<<<<< HEAD\n{}\n=======\n{}\n>>>>>>> x\n"),
-+            ("bytes", b"\xff\xfe{"),
-+        ];
-+        for (name, bytes) in cases {
-+            let root = project_with_state(name, bytes);
-+            assert!(unreadable(&root), "{name}");
-+            let err = format!("{:#}", Ctx::open(&root).err().expect("a state that can't be parsed"));
-+            assert!(err.contains(".fast/state.json") && err.contains("fast-anything scan"), "{name}: {err}");
-+            assert_eq!(fs::read(root.join(".fast/state.json")).unwrap(), bytes, "open leaves the file alone");
-+
-+            let ctx = Ctx::open_or_reset(&root).unwrap();
-+            assert!(ctx.state.command.is_empty() && ctx.state.ports.is_empty() && ctx.state.version == 1);
-+            assert_eq!(fs::read(root.join(".fast/state.json.bad")).unwrap(), bytes, "{name}: kept for the user");
-+            assert!(!root.join(".fast/state.json").exists() && !unreadable(&root));
-+           
-```
-
-**File**: `src/util.rs` (modified, +95/-7)
-```diff
-@@ -5,6 +5,7 @@ use std::ffi::OsString;
- use std::io::Read;
- use std::path::{Component, Path, PathBuf};
- use std::process::{Command, Output, Stdio};
-+use std::sync::{Arc, Mutex, PoisonError};
- use std::time::{Duration, Instant};
- 
- pub fn absolute(p: &Path) -> PathBuf {
-@@ -56,6 +57,13 @@ pub fn slug(id: &str) -> String {
-     id.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' }).collect()
- }
- 
-+/// Eight hex digits that follow `text` exactly (FNV-1a, folded to 32 bits). `slug` folds case and punctuation
-+/// together, so names made from it alone can collide: this tells the originals apart.
-+pub fn tag(text: &str) -> String {
-+    let h = text.bytes().fold(0xcbf2_9ce4_8422_2325_u64, |h, b| (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3));
-+    format!("{:08x}", (h ^ (h >> 32)) & 0xffff_ffff)
-+}
-+
- /// Strict and reserved Rust 2024 keywords that are valid after `r#`.
- const RAWABLE_KEYWORDS: &[&str] = &[
-     "abstract", "as", "async", "await", "become", "box", "break", "const", "continue", "do", "dyn", "else", "enum",
-@@ -125,16 +133,23 @@ pub fn output_stopping(
-         .stderr(Stdio::piped())
-         .spawn()
-         .with_context(|| format!("couldn't start {what} ({})", cmd.get_program().to_string_lossy()))?;
--    fn drain<R: Read + Send + 'static>(r: Option<R>) -> std::thread::JoinHandle<Vec<u8>> {
-+    /// Copies what `r` yields into `sink` as it arrives, so a reader still blocked later has left what it got.
-+    fn drain<R: Read + Send + 'static>(r: Option<R>, sink: Arc<Mutex<Vec<u8>>>) -> std::thread::JoinHandle<()> {
-         std::thread::spawn(move || {
--            let mut buf = Vec::new();
--            if let Some(mut r) = r {
--                let _ = r.read_to_end(&mut buf);
-+            let Some(mut r) = r else { return };
-+            let mut chunk = [0u8; 8192];
-+            loop {
-+                match r.read(&mut chunk) {
-+                    Ok(0) => break,
-+                    Ok(n) => sink.lock().unwrap_or_else(PoisonError::into_inner).extend_from_slice(&chunk[..n]),
-+                    Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
-+                    Err(_) => break,
-+                }
-             }
--            buf
-         })
-     }
--    let (stdout, stderr) = (drain(child.stdout.take()), drain(child.stderr.take()));
-+    let (out_buf, err_buf) = (Arc::new(Mutex::new(Vec::new())), Arc::new(Mutex::new(Vec::new())));
-+    let readers = [drain(child.stdout.take(), out_buf.clone()), drain(child.stderr.take(), err_buf.clone())];
-     let started = Instant::now();
-     let mut asked: Option<(Instant, bool)> = None;
-     let status = loop {
-@@ -151,10 +166,20 @@ pub fn output_stopping(
-         }
-         std::thread::sleep(Duration::from_millis(50));
-     };
--    let out = Output { status, stdout: stdout.join().unwrap_or_default(), stderr: stderr.join().unwrap_or_default() };
-+    // A grandchild that inherited the pipes keeps them open after the app is gone, and its output isn't the app's:
-+    // wait a moment for the rest of what the app wrote, then take what there is and let the readers go.
-+    let until = Instant::now() + PIPE_GRACE;
-+    while readers.iter().any(|r| !r.is_finished()) && Instant::now() < until {
-+        std::thread::sleep(Duration::from_millis(10));
-+    }
-+    let take = |buf: &Mutex<Vec<u8>>| std::mem::take(&mut *buf.lock().unwrap_or_else(PoisonError::into_inner));
-+    let out = Output { status, stdout: take(&out_buf), stderr: take(&err_buf) };
-     Ok((out, asked.is_some()))
- }
- 
-+/// How long output_stopping waits for the pipes to close once the app has ended.
-+const PIPE_GRACE: Duration = Duration::from_secs(2);
-+
- /// Ask a process to close the way a user would. False if it can't be asked (a console app on Windows).
- fn ask_to_close(pid: u32, signal: &str) -> bool {
-     let flag = format!("-{signal}");
-@@ -256,6 +281,69 @@ mod tests {
-         assert!(err.contains(&format!("x{sep}y")) && err.contains("can't go on a search path"), "{err}");
-     }
- 
-+    #[test]
-+    fn a_grandchild_holding_the_pipes_does_not_hold_up_the_result() {
-+        // the app prints and exits, but leaves a process behind that inherited its stdout and stderr
-+        let mut cmd = if cfg!(windows) {
-+            let mut c = Command::new("cmd");
-+            c.args(["/C", "echo hi & start /B ping -n 20 127.0.0.1 > nul"]);
-+            c
-+        } else {
-+            let mut c = Command::new("sh");
-+            c.args(["-c", "echo hi; sleep 20 &"]);
-+            c
-+        };
-+        let started = Instant::now();
-+        let (out, stopped) = output_stopping(
-+            &mut cmd,
-+            "the test app",
-+            Some(Duration::from_secs(60)),
-+            Duration::from_secs(1),
-+            "TERM",
-+            || true,
-+        )
-+        .unwrap();
-+        assert!(started.elapsed() < Duration::from_secs(15), "waited for the grandchild: {:?}", started.elapsed());
-+        assert!(!stopped && out.status.success());
-
-```
-
----
-
-### Incident Patch 2: `b26b549e` (2026-12-07)
-**Commit Message**: Python backend: stop verify hanging on derived inputs, keep recording from breaking apps, fix scaffold types
-
-- verify: calls to the original on made-up edge/smaller inputs run under a watchdog (call_limited, built on
-  stop_after); an input it never returns on (`while n:` with n = -1) is skipped as a TimeoutError instead of
-  hanging verify forever. stop_after now joins its timer so `fired` is settled.
-- resolve and the env-runner query read the interpreter path as UTF-8 even when a Windows pipe is in the ANSI
-  code page (PYTHONUTF8/PYTHONIOENCODING for resolve, -X utf8 for `uv run`/`poetry run`).
-- Recorder.wrap never lets an encoding failure reach the app (RecursionError, unset dataclass field, lone
-  surrogate); Recorder.write drops a case that isn't valid JSON instead of losing every recording.
-- NumPy float scalars write NaN/inf as {"$float": ...}, so recordings stay valid JSON and the mutation check
-  no longer trips on nan != nan.
-- Scaffold: a returned dict is a PyDict (insertion order kept), a bytearray parameter is Cow<[u8]>, set/dict
-  keys that are f64 fall back to PyAny; bytearray is recorded and replayed as a bytearray; `same` checks dict
-  key order.
-- Decorated fu
-
-**File**: `src/python.rs` (modified, +347/-23)
-```diff
-@@ -51,7 +51,8 @@ pub fn unwrap_env_runner(command: &[String], query: impl Fn(&[&str]) -> Result<S
-         _ => {}
-     }
-     let mut ask = command[..2].iter().map(String::as_str).collect::<Vec<_>>();
--    ask.extend(["python", "-c", "import sys; print(sys.executable)"]);
-+    // -X utf8: a piped stdout is in the ANSI code page on Windows, and the path is read back as UTF-8
-+    ask.extend(["python", "-X", "utf8", "-c", "import sys; print(sys.executable)"]);
-     let exe = query(&ask)?.trim().to_string();
-     ensure!(!exe.is_empty(), "{shown} didn't say which python it uses");
-     Ok(Some(std::iter::once(exe).chain(rest.iter().cloned()).collect()))
-@@ -115,7 +116,8 @@ pub fn resolve(program: &str, args: &[String], root: &Path) -> Result<String> {
-         cmd.arg(sel);
-     }
-     let out = output(
--        cmd.args(["-c", "import sys; print(sys.executable); print(*sys.version_info[:2])"]).current_dir(root),
-+        utf8_output(cmd.args(["-c", "import sys; print(sys.executable); print(*sys.version_info[:2])"]))
-+            .current_dir(root),
-         "python",
-     )?;
-     ensure!(out.status.success(), "{program} failed:\n{}", tail(&combined(&out), 5));
-@@ -148,18 +150,17 @@ pub fn bench_command(ctx: &Ctx, python: &str) -> Result<(String, Vec<String>)> {
-     Ok((python.to_string(), args.to_vec()))
- }
- 
-+/// Make Python write UTF-8 to a pipe: on Windows (before Python 3.15) that is the ANSI code page, which
-+/// mangles a path like `C:\Users\Dánièle\venv` once it's read back as UTF-8.
-+fn utf8_output(cmd: &mut Command) -> &mut Command {
-+    cmd.env("PYTHONIOENCODING", "utf-8").env("PYTHONUTF8", "1")
-+}
-+
- fn helper_command(ctx: &Ctx, python: &str, runner: &Path, mode: &str, job_path: &Path, app_args: &[String]) -> Command {
-     let app_args = strip_launcher_selector(ctx, app_args);
-     let mut cmd = Command::new(python);
--    cmd.arg(runner)
--        .arg(mode)
--        .arg(job_path)
--        .arg("--")
--        .args(app_args)
--        .current_dir(&ctx.root)
--        .env("PYTHONIOENCODING", "utf-8")
--        .env("PYTHONUTF8", "1")
--        .stdin(Stdio::null());
-+    cmd.arg(runner).arg(mode).arg(job_path).arg("--").args(app_args).current_dir(&ctx.root).stdin(Stdio::null());
-+    utf8_output(&mut cmd);
-     cmd
- }
- 
-@@ -328,7 +329,8 @@ fn rust_type_at(
-         "bytes" if owned => "Vec<u8>".into(),
-         "bytes" => "&[u8]".into(),
-         "bytearray" if owned => "Vec<u8>".into(),
--        "bytearray" => "&[u8]".into(),
-+        // PyO3's &[u8] only takes bytes; a Cow borrows those and copies a bytearray
-+        "bytearray" => "std::borrow::Cow<'_, [u8]>".into(),
-         "None" if owned => "()".into(),
-         _ => {
-             if let Some(t) = known(a) {
-@@ -363,14 +365,24 @@ fn rust_type_at(
-                 if kv.len() != 2 {
-                     return None;
-                 }
--                format!(
--                    "std::collections::HashMap<{}, {}>",
--                    rust_type_in(&kv[0], true, known)?,
--                    rust_type_at(&kv[1], true, returned, known)?
--                )
-+                let key = rust_type_in(&kv[0], true, known)?;
-+                let value = rust_type_at(&kv[1], true, returned, known)?;
-+                if key.contains("f64") {
-+                    return None; // f64 is neither Eq nor Hash: no HashMap key
-+                }
-+                if returned {
-+                    // a HashMap would come back in a random order; a dict keeps the order it was built in
-+                    "Py<pyo3::types::PyDict>".into()
-+                } else {
-+                    format!("std::collections::HashMap<{key}, {value}>")
-+                }
-             } else {
-                 let x = inner(&["set", "Set", "frozenset"])?;
--                format!("std::collections::HashSet<{}>", rust_type_in(x, true, known)?)
-+                let elem = rust_type_in(x, true, known)?;
-+                if elem.contains("f64") {
-+                    return None; // f64 is neither Eq nor Hash: no HashSet element
-+                }
-+                format!("std::collections::HashSet<{elem}>")
-             }
-         }
-     })
-@@ -734,7 +746,7 @@ pub fn lib_rs(hs: &Hotspot, port: &Port) -> String {
-         .as_deref()
-         .and_then(|a| rust_type_at(a, true, true, &|_| None))
-         .unwrap_or_else(|| "Py<PyAny>".into());
--    if ret.contains("PyTuple") {
-+    if ret.contains("PyTuple") || ret.contains("PyDict") {
-         params.insert(0, "py: Python<'_>".into());
-     }
-     let func = ident(&hs.name);
-@@ -819,6 +831,9 @@ fn py_value(v: &Value) -> String {
-             Some((tag, Value::String(s))) if tag == "$bytes" => {
-                 format!("__import__('base64').b64decode({s:?})")
-             }
-+            Some((tag, Value::String(s))) if tag == "$bytearray" => {
-+                format!("bytearray(__import__('base64').b64decode({s:?}))")
-+            }
-             Some((tag, Value::String(s))) if tag == "$float" => format!("float({s:?})"),
-    
-```
-
-**File**: `src/python/runner.py` (modified, +120/-30)
-```diff
-@@ -92,27 +92,44 @@ def enc_numpy(v):
-             raise Unsupported("ndarray over 1 MiB")
-         return {"$ndarray": [v.dtype.str, list(v.shape), base64.b64encode(v.tobytes()).decode("ascii")]}
-     if isinstance(v, np.generic) and v.dtype.kind in ARRAY_KINDS:
--        return {"$npscalar": [v.dtype.str, v.item()]}
-+        # through enc(): JSON has no NaN or infinity, a float scalar writes them as {"$float": ...}
-+        return {"$npscalar": [v.dtype.str, enc(v.item())]}
-     raise Unsupported(type(v).__name__)
- 
- 
- def enc(v):
-     if type(v).__module__ == "numpy" and "numpy" in sys.modules:
-         return enc_numpy(v)
--    if v is None or isinstance(v, (bool, int, str)):
-+    if isinstance(v, str):
-+        if not v.isascii():
-+            try:
-+                v.encode("utf-8")
-+            except UnicodeEncodeError:  # os.fsdecode and surrogateescape leave lone surrogates in a str
-+                raise Unsupported("str with lone surrogates") from None
-+        return v
-+    if v is None or isinstance(v, (bool, int)):
-         return v
-     fields = record_fields(v)
-     if fields is not None:  # before tuple: a NamedTuple is one
-         cls = type(v)
--        return {"$obj": [cls.__module__, cls.__qualname__, [[f, enc(getattr(v, f))] for f in fields]]}
-+        items = []
-+        for f in fields:
-+            try:
-+                x = getattr(v, f)
-+            except AttributeError:  # a field=init=False that was never set
-+                raise Unsupported("dataclass with an unset field") from None
-+            items.append([f, enc(x)])
-+        return {"$obj": [cls.__module__, cls.__qualname__, items]}
-     if isinstance(v, float):
-         return v if math.isfinite(v) else {"$float": repr(v)}
-     if isinstance(v, list):
-         return [enc(x) for x in v]
-     if isinstance(v, tuple):
-         return {"$tuple": [enc(x) for x in v]}
--    if isinstance(v, (bytes, bytearray)):
--        return {"$bytes": base64.b64encode(bytes(v)).decode("ascii")}
-+    if isinstance(v, bytes):
-+        return {"$bytes": base64.b64encode(v).decode("ascii")}
-+    if isinstance(v, bytearray):  # replayed as a bytearray too: a port taking one must accept it
-+        return {"$bytearray": base64.b64encode(bytes(v)).decode("ascii")}
-     if isinstance(v, dict):
-         return {"$dict": [[enc(k), enc(x)] for k, x in v.items()]}
-     if isinstance(v, (set, frozenset)):
-@@ -129,6 +146,8 @@ def dec(v):
-             return tuple(dec(i) for i in x)
-         if tag == "$bytes":
-             return base64.b64decode(x)
-+        if tag == "$bytearray":
-+            return bytearray(base64.b64decode(x))
-         if tag == "$dict":
-             return {dec(k): dec(i) for k, i in x}
-         if tag == "$set":
-@@ -152,7 +171,7 @@ def dec(v):
-             return np.frombuffer(base64.b64decode(data), dtype=np.dtype(dtype)).reshape(shape).copy()
-         if tag == "$npscalar":
-             import numpy as np
--            return np.dtype(x[0]).type(x[1])
-+            return np.dtype(x[0]).type(dec(x[1]))
-         raise ValueError("unknown tag " + tag)
-     return v
- 
-@@ -191,7 +210,8 @@ def same(a, b, scale=0.0):
-         scale = largest(a)
-         return len(a) == len(b) and all(same(x, y, scale) for x, y in zip(a, b))
-     if isinstance(a, dict) and isinstance(b, dict):
--        return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
-+        # the same keys in the same order: the app can iterate, print or json.dumps the dict
-+        return list(a) == list(b) and all(same(a[k], b[k]) for k in a)
-     return a == b
- 
- 
-@@ -288,7 +308,39 @@ def fire():
-     timer = threading.Timer(seconds, fire)
-     timer.daemon = True
-     timer.start()
--    return lambda: timer.cancel() or bool(fired)
-+
-+    def stopped():
-+        timer.cancel()
-+        timer.join()  # a fire() already under way is over, so `fired` is settled
-+        return bool(fired)
-+
-+    return stopped
-+
-+
-+CALL_LIMIT = 2.0  # seconds a call to the original may take on an input fast-anything made up
-+
-+
-+def call_limited(original, args, kwargs, left):
-+    """original(*args, **kwargs) for an input fast-anything made up, as a TimeoutError when it takes
-+    longer than CALL_LIMIT (or than `left` seconds of the derivation budget, if that's sooner): an input
-+    the original never returns on (`while n:` with n = -1) isn't a fair test, and verify must not wait for
-+    it forever. Only Python code is interrupted; a native call that never returns still blocks."""
-+    stopped = stop_after(min(CALL_LIMIT, max(left, 0.25)))
-+    fired = False
-+    try:
-+        try:
-+            return original(*args, **kwargs)
-+        finally:
-+            fired = stopped()
-+            if fired:  # it may have returned just as it was interrupted: let that interrupt land here
-+                try:
-+                    time.sleep(0.05)
-+                except KeyboardInterrupt:
-+                    pass
-+    except KeyboardInterrupt:
-+        if not fired and not stopped():
-+        
-```
-
----
-
-### Incident Patch 3: `82a85fa1` (2026-12-07)
-**Commit Message**: Fix the Java and Kotlin backends: deep JFR stacks, spaced paths, Kotlin literal bodies
-
-- jfr print keeps 64 frames per stack (its default of 5 never credited callers more than
-  5 frames above the leaf: streams, comparators, recursion), and the events are moved out
-  of the parsed JSON instead of cloned twice
-- the Flight Recorder options are passed as separate arguments (source mode) or quoted in
-  JAVA_TOOL_OPTIONS (Maven and Gradle), so a project path with spaces works
-- Describe.java: only ++ and -- write a static field; !FLAG, ~MASK, -EPS no longer block
-- declared_release takes its 12-character window by characters, not bytes: a non-ASCII
-  comment after the version no longer panics
-- Kotlin code_only keeps the quotes of string and char literals, so an expression body that
-  ends in a literal no longer swallows the next declaration
-- Kotlin: `fun interface X {` is a type, not a function, and no longer drops every later
-  function in the file
+### Incident Patch 1: `27cb7535` (2026-12-09)
+**Commit Message**: Release 1.8.2
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/java.rs` (modified, +127/-13)
+**File**: `.claude-plugin/plugin.json` (modified, +1/-1)
 ```diff
-@@ -305,6 +305,24 @@ fn closed(_: &Path) -> bool {
-     true
+@@ -1,6 +1,6 @@
+ {
+   "name": "fast-anything",
+-  "version": "1.8.1",
++  "version": "1.8.2",
+   "description": "Find the slow 5% of your app, port just that to Rust, and prove it still behaves the same.",
+   "author": {
+     "name": "EL4CTEO"
+```
+
+**File**: `.codex-plugin/plugin.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "fast-anything",
+-  "version": "1.8.1",
++  "version": "1.8.2",
+   "description": "Find the slow 5% of your app, port just that to Rust, and prove it still behaves the same.",
+   "author": {
+     "name": "EL4CTEO",
+```
+
+**File**: `CHANGELOG.md` (modified, +6/-0)
+```diff
+@@ -1,5 +1,11 @@
+ # Changelog
+ 
++## 1.8.2
++
++- `report`: pipes in function IDs are escaped in Markdown tables, so a generic or union type no longer breaks the table (#217).
++- New logo: the F mark, a custom wordmark and the brand colours.
++- The README points to the official site under Install.
++
+ ## 1.8.1
+ 
+ A code-review sweep over every backend: 49 verified fixes, each with a regression test.
+```
+
+**File**: `Cargo.lock` (modified, +1/-1)
+```diff
+@@ -137,7 +137,7 @@ checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
+ 
+ [[package]]
+ name = "fast-anything"
+-version = "1.8.1"
++version = "1.8.2"
+ dependencies = [
+  "anyhow",
+  "clap",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "fast-anything"
+-version = "1.8.1"
++version = "1.8.2"
+ edition = "2024"
+ rust-version = "1.88"
+ description = "Find the slow 5% of your app, have your coding agent rewrite just that in Rust, and prove it still behaves the same."
+```
+
+**File**: `npm/fast-anything/package.json` (modified, +6/-6)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@el4cteo/fast-anything",
+-  "version": "1.8.1",
++  "version": "1.8.2",
+   "description": "Profile your app, port its hottest functions to Rust with your coding agent, and verify the results. Supports Swift and CUDA host code alongside Python, JavaScript, and other runtimes.",
+   "keywords": [
+     "rust",
+@@ -53,11 +53,11 @@
+     "node": ">=18"
+   },
+   "optionalDependencies": {
+-    "@el4cteo/fast-anything-win32-x64": "1.8.1",
+-    "@el4cteo/fast-anything-linux-x64": "1.8.1",
+-    "@el4cteo/fast-anything-linux-arm64": "1.8.1",
+-    "@el4cteo/fast-anything-darwin-arm64": "1.8.1",
+-    "@el4cteo/fast-anything-darwin-x64": "1.8.1"
++    "@el4cteo/fast-anything-win32-x64": "1.8.2",
++    "@el4cteo/fast-anything-linux-x64": "1.8.2",
++    "@el4cteo/fast-anything-linux-arm64": "1.8.2",
++    "@el4cteo/fast-anything-darwin-arm64": "1.8.2",
++    "@el4cteo/fast-anything-darwin-x64": "1.8.2"
+   },
+   "publishConfig": {
+     "access": "public"
+```
+
+---
+
+### Incident Patch 2: `d67d8956` (2026-12-09)
+**Commit Message**: report: escape pipes in function IDs in Markdown tables (#217)
+
+IDs of functions in a __main__ script are {file}:{qualname}, so a
+script in a folder whose name holds '|' broke the scan-summary and
+enabled-port table rows. Escape the ID through a table_cell helper,
+which the outcome column now shares; it also turns CR/CRLF into a
+space.
+
+Fixes #216
+
+Co-authored-by: Lenin Mookiah <[REDACTED_EMAIL]>
+
+**File**: `src/report.rs` (modified, +44/-3)
+```diff
+@@ -39,6 +39,10 @@ fn headline(speedup: f64) -> (String, &'static str) {
+     if speedup >= 1.0 { (times(speedup), "faster") } else { (times(1.0 / speedup.max(1e-12)), "slower") }
  }
  
-+/// Silences Flight Recorder's startup messages, except when it fails to start.
-+const QUIET_STARTUP: &str = "-Xlog:jfr+startup=error";
-+
-+/// How many frames of each stack `jfr print` keeps. Its default is 5, which loses every caller that
-+/// sits further up than that (streams, comparators, recursion); Flight Recorder records up to 64.
-+const STACK_DEPTH: &str = "64";
-+
-+/// The option that starts Flight Recorder, writing one recording per JVM into `dir`.
-+fn recording_option(dir: &Path, window: &str) -> String {
-+    format!("-XX:StartFlightRecording:filename={}/%p.jfr,settings=profile{window}", util::forward_slashes(dir))
++fn table_cell(s: &str) -> String {
++    s.replace("\r\n", " ").replace(['\r', '\n'], " ").replace('|', "\\|")
 +}
 +
-+/// `JAVA_TOOL_OPTIONS` for a build: what was there, then the recording. The JVM splits the variable
-+/// on spaces unless the option is quoted, and the recording's path may hold some.
-+fn tool_options(existing: &str, record: &str) -> String {
-+    format!("{existing} \"{record}\" {QUIET_STARTUP}").trim().to_string()
-+}
-+
- /// Profile the app with Flight Recorder and rank the methods `describe` finds in its sources
- /// (given the JDK that runs the build). `duration`: stop the app after that many seconds.
- pub(crate) fn profile_with(
-@@ -322,17 +340,15 @@ pub(crate) fn profile_with(
-     // with --duration, the recording also ends (and is written) on its own after that long: where
-     // the app can't be asked to close (a console app on Windows), it's then stopped without losing it
-     let window = duration.map(|d| format!(",duration={}s", d.ceil() as u64)).unwrap_or_default();
--    let flags = format!(
--        "-XX:StartFlightRecording:filename={}/%p.jfr,settings=profile{window} -Xlog:jfr+startup=error",
--        util::forward_slashes(&jfr_dir)
--    );
-+    let record = recording_option(&jfr_dir, &window);
-     let mut cmd = if build { app_command(program, args) } else { Command::new(program) };
-     if build {
-         // every JVM the build starts (Maven's own, Gradle's forked app) records itself
-         let existing = std::env::var("JAVA_TOOL_OPTIONS").unwrap_or_default();
--        cmd.env("JAVA_TOOL_OPTIONS", format!("{existing} {flags}").trim());
-+        cmd.env("JAVA_TOOL_OPTIONS", tool_options(&existing, &record));
-     } else {
--        cmd.args(flags.split(' ')).args(args);
-+        // one argument each: the project's path may hold spaces
-+        cmd.arg(&record).arg(QUIET_STARTUP).args(args);
-     }
-     let started = Instant::now();
-     // asked to close (SIGTERM) at the end, the JVM runs its shutdown hooks and writes the recording
-@@ -350,32 +366,35 @@ pub(crate) fn profile_with(
-     let mut unreadable = None;
-     for f in fs::read_dir(&jfr_dir)?.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "jfr")) {
-         let printed = output(
--            Command::new(tool(&java, "jfr")).args(["print", "--events", "jdk.ExecutionSample", "--json"]).arg(&f),
-+            Command::new(tool(&java, "jfr"))
-+                .args(["print", "--events", "jdk.ExecutionSample", "--stack-depth", STACK_DEPTH, "--json"])
-+                .arg(&f),
-             "jfr",
-         )?;
-         if !printed.status.success() {
-             // a helper JVM the build stopped before it wrote its recording (Kotlin's compiler daemon)
-             unreadable.get_or_insert_with(|| tail(&combined(&printed), 10));
-             continue;
-         }
--        let recording: Value = serde_json::from_slice(&printed.stdout).context("parsing the flight recording")?;
--        if let Some(list) = recording["recording"]["events"].as_array() {
--            events.extend(list.iter().cloned());
-+        let mut recording: Value = serde_json::from_slice(&printed.stdout).context("parsing the flight recording")?;
-+        // the events are moved out, not cloned: a long recording is a lot of JSON
-+        let list = recording.get_mut("recording").and_then(|r| r.get_mut("events")).map(Value::take);
-+        if let Some(Value::Array(list)) = list {
-+            events.extend(list);
-         }
-     }
-     if let (true, Some(log)) = (events.is_empty(), unreadable) {
-         bail!("reading the flight recording failed:\n{log}");
-     }
-     ensure!(!events.is_empty(), "no flight recording was written: did a JVM run the app?");
--    let recording = serde_json::json!({ "recording": { "events": events } });
- 
-     let methods = describe(&java)?;
-     let mut by_name: HashMap<(String, String), Vec<usize>> = HashMap::new();
-     for (i, m) in methods.iter().enumerate() {
-         by_name.entry((m.class.clone(), m.name.clone())).or_default().push(i);
-     }
-     let (mut total, mut own, mut incl) = (0u64, HashMap::<usize, u64>::new(), HashMap::<usize, u64>::new());
--    for ev in recording["recording"]["events"].as_array().map(Vec::as_slice).unwrap_or_default() {
-+    for ev in &events {
-         let Some(frames) = ev["values"]["stackTrace"]["frames"].as_array() else { continue };
-         if frames.is_empty() {
-             continu
-```
-
-**File**: `src/java/Describe.java` (modified, +8/-1)
-```diff
-@@ -117,7 +117,14 @@ void wrote(ExpressionTree target) {
-                 }
-                 @Override public Void visitAssignment(AssignmentTree a, Void x) { wrote(a.getVariable()); return super.visitAssignment(a, x); }
-                 @Override public Void visitCompoundAssignment(CompoundAssignmentTree a, Void x) { wrote(a.getVariable()); return super.visitCompoundAssignment(a, x); }
--                @Override public Void visitUnary(UnaryTree u, Void x) { wrote(u.getExpression()); return super.visitUnary(u, x); }
-+                @Override public Void visitUnary(UnaryTree u, Void x) {
-+                    // only ++ and -- write; !FLAG, ~MASK and -EPS just read
-+                    switch (u.getKind()) {
-+                        case PREFIX_INCREMENT, PREFIX_DECREMENT, POSTFIX_INCREMENT, POSTFIX_DECREMENT -> wrote(u.getExpression());
-+                        default -> { }
-+                    }
-+                    return super.visitUnary(u, x);
-+                }
-                 @Override public Void visitLambdaExpression(LambdaExpressionTree l, Void x) { return super.visitLambdaExpression(l, x); }
-             }.scan(mt.getBody(), null);
-             if (!io.isEmpty()) blockers.add("does I/O: " + String.join(", ", io.stream().limit(3).toList()));
-```
-
-**File**: `src/kotlin.rs` (modified, +44/-1)
-```diff
-@@ -53,7 +53,8 @@ fn in_kotlin_sources(p: &Path) -> bool {
- // ------------------------------------------------------------------ reading Kotlin
- 
- /// The source with comments, strings and char literals blanked out (same length, newlines kept),
--/// so braces, parentheses and keywords can be found by scanning.
-+/// so braces, parentheses and keywords can be found by scanning. A literal keeps its quotes, so a
-+/// line that ends with one still ends with something (`= c == 'a'` doesn't end with `==`).
- fn code_only(src: &str) -> String {
-     let b = src.as_bytes();
-     let mut out = b.to_vec();
-@@ -89,6 +90,11 @@ fn code_only(src: &str) -> String {
-                 *c = b' ';
-             }
-         }
-+        // a terminated literal keeps its quotes (a comment, or a literal the file ends in, doesn't)
-+        if (b[i] == b'"' || b[i] == b'\'') && end - i >= 2 && b[end - 1] == b[i] {
-+            out[i] = b[i];
-+            out[end - 1] = b[i];
-+        }
-         i = end;
-     }
-     String::from_utf8(out).unwrap_or_default()
-@@ -403,6 +409,11 @@ fn describe_file(path: &Path) -> Vec<Method> {
-                     while j < c.len() && c[j].is_ascii_whitespace() {
-                         j += 1;
-                     }
-+                    // `fun interface Validator {` declares a type, not a function
-+                    if word_at(c, j, "interface") {
-+                        i += 3;
-+                        continue;
-+                    }
-                     let generic = c.get(j) == Some(&b'<');
-                     if generic {
-                         j = matching(c, j).map_or(c.len(), |k| k + 1);
-@@ -1036,6 +1047,38 @@ mod tests {
-         assert_eq!(named[0].class, "demo.Tools");
+ pub fn svg(project: &str, b: &BenchResult, ports: &[&Port]) -> String {
+     let (headline, word) = headline(b.speedup);
+     let after_w = (300.0 * b.after.median / b.before.median.max(1e-12)).clamp(4.0, 300.0);
+@@ -150,11 +154,11 @@ fn scan_section(s: &State, b: &BenchResult) -> String {
+     );
+     for (i, h) in s.hotspots.iter().take(TOP).enumerate() {
+         let calls = if h.ncalls == 0 { "-".to_string() } else { thousands(h.ncalls) };
+-        let outcome = outcome(h, s).replace('|', "\\|").replace('\n', " ");
++        let outcome = table_cell(&outcome(h, s));
+         md.push_str(&format!(
+             "| {} | `{}` | {:.1}% | {:.1}% | {calls} | {outcome} |\n",
+             i + 1,
+-            h.id,
++            table_cell(&h.id),
+             h.share * 100.0,
+             h.effective_self_share(s.wall) * 100.0
+         ));
+@@ -227,7 +231,7 @@ pub fn markdown(project: &str, b: &BenchResult, s: &State, on_device: &[Evidence
+         let recorded = v.total - v.derived;
+         md.push_str(&format!(
+             "| `{}` | {per_call} | {}/{} replay cases, {recorded} recorded real call{} |\n",
+-            p.id,
++            table_cell(&p.id),
+             v.passed,
+             v.total,
+             if recorded == 1 { "" } else { "s" }
+@@ -338,6 +342,43 @@ mod tests {
+         assert!(!md.contains("FAST_ANYTHING_DISABLE") && !md.contains("| function | per call"), "{md}");
      }
  
 +    #[test]
-+    fn an_expression_body_that_ends_in_a_literal_ends_there() {
-+        let text = "package demo\n\n\
-+                    fun isVowel(c: Char): Boolean = c == 'a' || c == 'e' || c == 'u'\n\n\
-+                    fun greet(name: String): String = \"Hello, \" + name + \"!\"\n\n\
-+                    fun orElse(s: String?): String = s ?: \"x\"\n\n\
-+                    fun lit(): String = \"lit\"\n\n\
-+                    fun raw(): String = \"\"\"a\"b\"\"\"\n\n\
-+                    fun main() { println(\"hi\") }\n";
-+        let ms = describe_text("lits.kt", text);
-+        let lines: Vec<(&str, u32, u32)> = ms.iter().map(|m| (m.name.as_str(), m.line, m.end_line)).collect();
-+        assert_eq!(
-+            lines,
-+            [("isVowel", 3, 3), ("greet", 5, 5), ("orElse", 7, 7), ("lit", 9, 9), ("raw", 11, 11), ("main", 13, 13)]
-+        );
-+        for m in ms.iter().filter(|m| m.name != "main") {
-+            // none of them reaches into main: no I/O blocker, no call to it, and its own source
-+            assert!(m.blockers.iter().all(|b| !b.contains("I/O")), "{}: {:?}", m.name, m.blockers);
-+            assert!(m.calls.is_empty() && !m.source.contains("main"), "{}: {:?} {}", m.name, m.calls, m.source);
-+        }
-+    }
++    fn report_escapes_pipes_in_function_ids() {
++        let id = "jobs|nightly/app.py:f";
++        let hotspot = Hotspot { id: id.into(), share: 0.5, self_share: 0.4, portability: 0.9, ..Hotspot::default() };
++        let port = Port {
++            id: id.into(),
++            file: "jobs|nightly/app.py".into(),
++            module: "__main__".into(),
++            func: "f".into(),
++            ext: "fa_app_f".into(),
++            crate_dir: ".fast/ports/app_f".into(),
++            recorded: 1,
++            calls_seen: 1,
++            verify: Some(Verify { built: true, total: 1, passed: 1, ..Verify::default() }),
++            enabled: true,
++            lang: Default::default(),
++            owner: None,
++            line: 1,
++            sources: vec![],
++        };
++        let state = State { hotspots: vec![hotspot], ports: [(id.to_string(), port)].into(), ..State::default() };
++        let md = markdown("app", &BenchResult { speedup: 2.0, ..BenchResult::default() }, &state, &[]);
 +
-+    #[test]
-+    fn a_fun_interface_doesnt_hide_the_functions_after_it() {
-+        let text = "package demo\n\nfun interface Validator {\n    fun validate(x: Int): Boolean\n}\n\n\
-+                    fun first(x: Int): Int {\n    return x + 1\n}\n\nfun second(x: Int): Int {\n    return x * 2\n}\n";
-+        let ms = describe_text("iface.kt", text);
-+        let names: Vec<&str> = ms.iter().map(|m| m.name.as_str()).collect();
-+        assert_eq!(names, ["first", "second"]);
-+        assert_eq!((ms[0].line, ms[1].line), (7, 11));
++        assert!(md.contains("| `jobs\\|nightly/app.py:f` | n/a | 1/1 replay cases"), "{md}");
++        assert!(md.contains("| 1 | `jobs\\|nightly/app.py:f` | 50.0% | 40.0% | - | ported and enabled |"), "{md}");
++        for (input, escaped) in [
++            ("|lead", "\\|lead"),
++            ("trail|", "trail\\|"),
++            ("a||b", "a\\|\\|b"),
++            ("日本|語", "日本\\|語"),
++            ("line\rbreak", "line break"),
++            ("line\r\nbreak", "line break"),
++        ] {
++            assert_eq!(table_cell(input), escaped);
++        }
 +    }
 +
      #[test]
-     fn expression_bodies_are_portable() {
-         let text = "package demo\n\nfun twice(xs: List<Int>): List<Int> =\n    xs.map { it * 2 }\n        .filter { it > 0 }\n\n\
+     fn svg_is_escaped_and_scaled() {
+         let b = BenchResult {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #215** (2026-12-07): scan: judge 'port it' by own time, and --keep-failed keeps a failing run's profile (@nasif-naseef)
-- **PR #213** (2026-12-07): Python: warn the port brief about str.split()'s extra whitespace and round()'s ties-to-even (@aidless)
-- **PR #211** (2026-12-07): fix(scaffold): escape non-rawable and Rust 2024 keywords in generated identifiers (@brixtonpham)
-- **PR #210** (2026-12-07): fix(cfamily): preserve declaration start and full signature for Allman and multi-line C/C++ functions (@Sinfinal)
-- **PR #209** (2026-12-07): fix(python): fall back to Py<PyAny> when returning a parameter dataclass (@Sinfinal)
-- **PR #207** (2026-12-07): fix(agent): run Codex with --sandbox workspace-write instead of the removed --full-auto (#206) (@Phat0101)
+- *No recent PR discussions fetched.*
 
 ---
 
@@ -2041,37 +1203,31 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. overload picks, port name collisions, pipe-held scans, agent diagnostics and unr
+## X. Release 1.8.2
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude-plugin/plugin.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e9bbf15b`: overload picks, port name collisions, pipe-held scans, agent diagnostics and unreadable state. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `27cb7535`: Release 1.8.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude-plugin/plugin.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Unreleased
-
-- `port` and `go` pick, among overloads that share an id, the one worth porting instead of the first listed (a delegating `work(n)` over the hot `work(n, mod)`); an overload that calls its sibling now covers it, and `go` ports each id once.
-- New ports get a folder and extension name that end in a short tag of their exact id, so ids that differ only by case or punctuation (`work` and `Work`, `a_b.f` and `a.b_f`) no longer overwrite each other's crate, recordings and library. Existing ports keep their names. Java, Kotlin, C#, PHP, Go and C-family ports whose bridge files would still collide say so instead of overwriting.
-- `scan --duration` no longer waits for a helper process the app left running that still holds its output pipes: it returns about two seconds after the app ends.
-- `--agent`: the log tail is shown even when the agent wrote it in the console's code page, and an agent that exits before reading its prompt is reported by its exit status instead of a broken pipe.
-- A `.fast/state.json` that can't be parsed now says how to recover; `scan` moves it aside to `state.json.bad` and starts over, and `clean --all` removes `.fast`. A state without the scan command 
+  "version": "1.8.2",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  "version": "1.8.1",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e9bbf15b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `27cb7535` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

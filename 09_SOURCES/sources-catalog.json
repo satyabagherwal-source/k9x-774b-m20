@@ -925,8 +925,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.2",
     "sourceVersion": "hf-zai-org-glm-5.2",
     "license": "Open-Source",
-    "contentHash": "e139472fe9c1bfa31911fbffb44e443a5df94214d069da91cff3d05ac85f5402",
-    "lastHarvestedAt": "2026-12-05T19:30:35.347Z",
+    "contentHash": "422cde96c2bced801079289f43c0561d0ad2486f272f3e05783d872d752e1e16",
+    "lastHarvestedAt": "2026-12-10T11:57:22.631Z",
     "learningId": "learn-huggingface-zai-org-glm-5-2"
   },
   "hf-stabilityai-stable-diffusion-3-medium": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "6369531c",
+    "sourceVersion": "dd61d5f8",
     "license": "MIT",
-    "contentHash": "2acc4d4225dee3245a196db720424838c204ef1fa86578ed5b18aad6a41bbd13",
-    "lastHarvestedAt": "2026-12-10T00:31:48.669Z",
+    "contentHash": "9650c27123faa2f56aaed13821fb650a91e7b79159f526f580d93dc0f855691a",
+    "lastHarvestedAt": "2026-12-10T11:57:42.650Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -13233,10 +13233,10 @@
     "repository": "EL4CTEO/fast-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/EL4CTEO/fast-anything",
-    "sourceVersion": "7e3b8dbd",
+    "sourceVersion": "27cb7535",
     "license": "Apache-2.0",
-    "contentHash": "aa1926f864511a1a5a63f7554397fdb7671b39fb08603dcb63897a948902f089",
-    "lastHarvestedAt": "2026-12-09T04:09:14.042Z",
+    "contentHash": "d177d6802d2c80e4058974345d67ed3f009c6d209d850b4b358ca7aebe9e7968",
+    "lastHarvestedAt": "2026-12-10T11:57:30.233Z",
     "learningId": "learn-github-el4cteo-fast-anything"
   },
   "daveebbelaar-bama": {

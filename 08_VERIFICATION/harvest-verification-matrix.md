@@ -17839,3 +17839,6 @@
 | `CYCLE-20261210-PGZC` | `2026-12-10T11:44:54.072Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13342` | Yes (`3a998484...`) |
 | `CYCLE-20261210-PQNZ` | `2026-12-10T11:45:06.623Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13343` | Yes (`f7885479...`) |
 | `CYCLE-20261210-PSGY` | `2026-12-10T11:45:08.962Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`23fb5530...`) |
+| `CYCLE-20261210-5IKH` | `2026-12-10T11:57:22.625Z` | `zai-org/GLM-5.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md` | Yes (`422cde96...`) |
+| `CYCLE-20261210-5OFO` | `2026-12-10T11:57:30.228Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13344` | Yes (`d177d680...`) |
+| `CYCLE-20261210-5Y0K` | `2026-12-10T11:57:42.644Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13345` | Yes (`9650c271...`) |

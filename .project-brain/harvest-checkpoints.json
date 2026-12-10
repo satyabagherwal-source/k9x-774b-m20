@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-10T11:45:08.976Z",
+  "last_updated": "2026-12-10T11:57:42.662Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1205,14 +1205,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zai-org-glm-5-2",
-      "content_hash": "e139472fe9c1bfa31911fbffb44e443a5df94214d069da91cff3d05ac85f5402",
-      "verified_at": "2026-12-05T19:30:35.355Z",
+      "content_hash": "422cde96c2bced801079289f43c0561d0ad2486f272f3e05783d872d752e1e16",
+      "verified_at": "2026-12-10T11:57:22.642Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T19:30:35.355Z"
+      "last_updated": "2026-12-10T11:57:22.642Z"
     },
     "stabilityai/stable-diffusion-3-medium": {
       "repository": "stabilityai/stable-diffusion-3-medium",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "2acc4d4225dee3245a196db720424838c204ef1fa86578ed5b18aad6a41bbd13",
-      "verified_at": "2026-12-10T00:31:48.678Z",
+      "content_hash": "9650c27123faa2f56aaed13821fb650a91e7b79159f526f580d93dc0f855691a",
+      "verified_at": "2026-12-10T11:57:42.661Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T00:31:48.678Z"
+      "last_updated": "2026-12-10T11:57:42.661Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -19971,14 +19971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-el4cteo-fast-anything",
-      "content_hash": "aa1926f864511a1a5a63f7554397fdb7671b39fb08603dcb63897a948902f089",
-      "verified_at": "2026-12-09T04:09:14.124Z",
+      "content_hash": "d177d6802d2c80e4058974345d67ed3f009c6d209d850b4b358ca7aebe9e7968",
+      "verified_at": "2026-12-10T11:57:30.245Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T04:09:14.125Z"
+      "last_updated": "2026-12-10T11:57:30.245Z"
     },
     "daveebbelaar/bama": {
       "repository": "daveebbelaar/bama",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-10T11:45:15.804Z",
+  "last_updated": "2026-12-10T11:57:50.945Z",
   "total_records": 3771,
   "domains": {
     "A": {
@@ -14371,8 +14371,8 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-2-research-knowledge-intelligence-zai-org-glm-5-2-core-invarian.md",
       "repository": "zai-org/GLM-5.2",
-      "content_hash": "285f72b531bae3d4782446ca59ac918d4306972a80d895b4e7b2e9f9894afe96",
-      "created_at": "2026-12-05T19:30:35.627Z"
+      "content_hash": "dc1244214e69036b1e1f60f8afbce674c3bfe893e4ac7dd72c7d18c3f36c9bf4",
+      "created_at": "2026-12-10T11:57:23.051Z"
     },
     "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-core-invariants",
@@ -14440,8 +14440,8 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-2-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-2-.md",
       "repository": "hf-zai-org-glm-5.2-learnings",
-      "content_hash": "2076a599c17a6fa79b741498312a3a5693be18617e1aae42e890c9cd55fdbe2a",
-      "created_at": "2026-12-05T19:30:47.530Z"
+      "content_hash": "7f58f61e5ebcecb7dc29ed7b4c4d8bd5734c181723dbbaaa6fcc1ff6a519617c",
+      "created_at": "2026-12-10T11:57:49.555Z"
     },
     "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-learnings-core-invariants",
@@ -17120,8 +17120,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "50387de9642f65b29110db032678b971fb026e5bdfe4e3fa7495dca4f5d9be1e",
-      "created_at": "2026-12-10T00:31:49.227Z"
+      "content_hash": "9425a20139cda8a295f2c581fd1e41702d34ffe2db7a7b1a014f44f7f0d0aef3",
+      "created_at": "2026-12-10T11:57:43.490Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -21669,8 +21669,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "ae58949219d47f2315b30275a2db1a9dcd0ae9fae1393b1b45d36351def2af0f",
-      "created_at": "2026-12-10T00:31:55.142Z"
+      "content_hash": "c0ef8a03f45cafea188867232d498063a095f1d6e26db933117fc332965d7744",
+      "created_at": "2026-12-10T11:57:50.945Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -41844,8 +41844,8 @@
       "title": "Architecture Intelligence: EL4CTEO/fast-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-architecture-intelligence-el4cteo-fast-anything-core-invar.md",
       "repository": "EL4CTEO/fast-anything",
-      "content_hash": "6d5490360431c632d6fab8a3e1ddbf9cb4bced904cacf8aefe55e46178efcb51",
-      "created_at": "2026-12-09T04:09:14.764Z"
+      "content_hash": "c2d1d67a90a516fb1049398d90e8f2ef0d99ccea62461a06177f7df5ea1f3f3d",
+      "created_at": "2026-12-10T11:57:31.043Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants",
@@ -41862,8 +41862,8 @@
       "title": "Architecture Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-learnings-architecture-intelligence-el4cteo-fast-anything-.md",
       "repository": "el4cteo-fast-anything-learnings",
-      "content_hash": "c6408f0626e44899ac7611aee5d16abfeca729c5fa43973467cfc84632727950",
-      "created_at": "2026-12-09T04:09:30.627Z"
+      "content_hash": "72352a3412c4de79c165801b4e6ead889dce0ae65c0638cd4020ff7c87e65470",
+      "created_at": "2026-12-10T11:57:48.424Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants",

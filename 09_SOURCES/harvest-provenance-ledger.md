@@ -17872,3 +17872,6 @@ Every entry in this ledger must capture:
 | `learn-github-apache-maka` | `https://github.com/apache/maka` | `3806c843` | Multi-dimensional audit evidence | 2026-12-10T11:44:54.077Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `494e485b` | Multi-dimensional audit evidence | 2026-12-10T11:45:06.628Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `e1796995` | Multi-dimensional audit evidence | 2026-12-10T11:45:08.967Z |
+| `learn-huggingface-zai-org-glm-5-2` | `https://huggingface.co/zai-org/GLM-5.2` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-10T11:57:22.631Z |
+| `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `27cb7535` | Multi-dimensional audit evidence | 2026-12-10T11:57:30.233Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `dd61d5f8` | Multi-dimensional audit evidence | 2026-12-10T11:57:42.650Z |

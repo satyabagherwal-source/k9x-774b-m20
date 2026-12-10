@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-10T11:45:15.189Z",
+  "updated_at": "2026-12-10T11:57:47.522Z",
   "stats": {
-    "total_discovered": 16711,
-    "approved_pending_harvest": 15881,
+    "total_discovered": 16714,
+    "approved_pending_harvest": 15884,
     "harvested_count": 0,
     "rejected_count": 830,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15843,
+      "COMMUNITY_AND_EXPERT": 15846,
       "OFFICIAL_DOCUMENTATION": 509,
       "STANDARDS_AND_SPECIFICATIONS": 211,
       "ENGINEERING_BLOGS": 8,
@@ -361862,6 +361862,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-BC4C669850E6": {
+      "id": "SRC-BC4C669850E6",
+      "url": "https://github.com/EL4CTEO/fast-anything/blob/7e3b8dbd59e942e8e3ce79c1bed0d88848896647/src/main.rs",
+      "title": "https://github.com/EL4CTEO/fast-anything/blob/7e3b8dbd59e942e8e3ce79c1bed0d88848896647/src/main.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T11:57:47.149Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-A876AD3DD058": {
+      "id": "SRC-A876AD3DD058",
+      "url": "https://github.com/EL4CTEO/fast-anything/blob/7e3b8dbd59e942e8e3ce79c1bed0d88848896647/src/pipeline.rs",
+      "title": "https://github.com/EL4CTEO/fast-anything/blob/7e3b8dbd59e942e8e3ce79c1bed0d88848896647/src/pipeline.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T11:57:47.339Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
+      }
+    },
+    "SRC-0F1D3B407480": {
+      "id": "SRC-0F1D3B407480",
+      "url": "https://github.com/EL4CTEO/fast-anything/issues/216",
+      "title": "https://github.com/EL4CTEO/fast-anything/issues/216",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-10T11:57:47.522Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md",
+        "fileName": "el4cteo-fast-anything-learnings.md"
       }
     }
   }

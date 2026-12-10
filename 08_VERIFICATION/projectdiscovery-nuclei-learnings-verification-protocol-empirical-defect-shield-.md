@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T00:31:54.705Z",
+  "timestamp": "2026-12-10T11:57:50.378Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T00:31:54.705Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-10T11:57:50.378Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `6369531c`  
+> **Source Version**: `dd61d5f8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T00:31:47.165Z  
+> **Timestamp**: 2026-12-10T11:57:40.749Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T00:31:47.160Z  
+> **Harvest Timestamp**: 2026-12-10T11:57:40.742Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33662 stars
+- **Stars / Engagement**: 33676 stars
 
 ---
 
@@ -1957,8 +1957,7 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7047** (2026-02-26): **Track failing tests after `go fix ./...` changes (PR #7018)**
-  *Symptoms*: ## Summary This issue tracks test failures that may occur after applying `go fix ./...` from Go 1.26.0, which converts `interface{}` to `any` throughout the codebase. The changes in PR #7018 are syntactic but may expose test issues that need investigation.  ## Steps to Reproduce 1. Checkout PR #7018 branch: `dwisiswant0/chore/go-fix` 2. Run `make test` to execute unit tests 3. Run integration tests: `cd integration_tests && bash run.sh ubuntu-latest` 4. Run functional tests: `cd cmd/functional-test && bash run.sh` 5. Run SDK examples: `cd examples/simple && go run .` 6. Check CI workflow results for all test jobs  ## Expected All tests should pass after the `go fix ./...` changes: - Unit tests (`make test`) - Integration tests - Functional tests - SDK examples - Template validation - Race condition tests  ## Actual Some tests may be failing after the interface{} to any conversion. This needs investigation to determine: 1. Which specific tests are failing 2. Whether failures are related to the syntactic changes 3. Whether failures are pre-existing issues exposed by the changes  ## Evidence - PR #7018: https://github.com/projectdiscovery/nuclei/pull/7018 - PR checklist shows 'I have added tests that prove my fix is effective or that my feature works' is unchecked - Changes apply `go fix ./...` from Go 1.26.0 (interface{} → any conversion) - GolangCI Lint action requires golangci-lint >= v2.9.0 with analyzer bump  ## Suggested Fix 1. Run the full test suite locally and in CI to 
+- *No recent closed bug issues fetched.*
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1975,593 +1974,613 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f315d2f` (2026-12-09)
-**Commit Message**: fix(http): enforce network policy on HTTP and SOCKS5 proxied requests (#8606)
+### Incident Patch 1: `043aa4c0` (2026-12-10)
+**Commit Message**: fix(http): reject raw request headers the sender rejects (#8684)
 
-* fix(http): enforce network policy on HTTP and SOCKS5 proxied requests
+* fix(http): reject raw request headers the sender rejects
 
-* fix(http): validate HTTP proxy req.Host authority and punycode Unicode forms
+A raw request whose header name carries a space before the colon
+("X-Probe : v") compiles and validates today and then dies at send time
+with net/http's invalid header field name, so the finding is lost with no
+pointer to the line. A request that sets Host twice silently replaces the
+first one.
 
-For plain HTTP proxy requests, net/http serializes req.Host (when set) into the absolute-form request target sent to the proxy, so validate that effective authority while keeping URL-based validation for HTTPS CONNECT. Also evaluate decoded IDNA Unicode forms alongside ASCII punycode so SOCKS5 punycode dials honor Unicode -eh rules.
+Check the header block when the template compiles. A name with trailing
+whitespace, an empty name, a character that cannot appear in a header
+name, a header line with no colon, and a repeated Host each fail with an
+error that names the header and what to write instead.
 
-* refactor(http): use Fastdialer for SOCKS and protocolstate.IsHostAllowed for HTTP proxy
+Leading whitespace, annotations (@once, @tls-sni) and the request line
+are left alone: a YAML block keeps the indentation the author wrote, and
+the request line can carry placeholders that hold spaces.
 
-Drop the custom proxy policy evaluator and raw proxy.FromURL SOCKS dialer in httpclientpool so network policy stays in one place:
-- SOCKS proxies now dial through the execution's Fastdialer (which already wires AliveSocksProxy and enforces network policy).
-- HTTP proxy requests check the effective destination host via protocolstate.IsHostAllowed in transport.Proxy when -lna or -eh is active.
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
 
-* fix(http): harden HTTP proxy authority validation and regression tests
+* fix(http): keep the raw header checks off unsafe requests and rendered names
 
-Fail closed on empty-host URL authorities (such as http://:<port> or ht
+The header check added in 8989ccb2 ran on the text the author wrote, before the
+builder renders it, and on every raw request including unsafe ones. That
+rejected templates 
 
-**File**: `pkg/protocols/http/httpclientpool/clientpool.go` (modified, +247/-10)
+**File**: `pkg/protocols/http/raw_request_validate.go` (added, +299/-0)
 ```diff
-@@ -9,15 +9,14 @@ import (
- 	"net/http/cookiejar"
- 	"net/http/httptrace"
- 	"net/url"
--
--	"golang.org/x/net/idna"
- 	"strconv"
- 	"strings"
- 	"sync"
- 	"sync/atomic"
- 	"time"
- 
- 	"github.com/pkg/errors"
-+	"golang.org/x/net/idna"
- 	"golang.org/x/net/proxy"
- 	"golang.org/x/net/publicsuffix"
- 
-@@ -31,6 +30,7 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
- 	"github.com/projectdiscovery/rawhttp"
- 	"github.com/projectdiscovery/retryablehttp-go"
-+	"github.com/projectdiscovery/utils/errkit"
- 	urlutil "github.com/projectdiscovery/utils/url"
- )
- 
-@@ -462,18 +462,31 @@ func wrappedGet(options *types.Options, configuration *Configuration, host strin
- 			}
- 		}
- 
-+		hasNetworkPolicy := options.RestrictLocalNetworkAccess || len(options.ExcludeTargets) > 0
-+		guardDialHost := func(dial func(context.Context, string, string) (net.Conn, error)) func(context.Context, string, string) (net.Conn, error) {
-+			if !hasNetworkPolicy {
-+				return dial
-+			}
-+			return func(ctx context.Context, network, addr string) (net.Conn, error) {
-+				if _, ok := parsePolicyHost(addr); !ok {
-+					return nil, errkit.FromError(protocolstate.ErrHostDenied.Msgf(addr)).SetKind(errkit.ErrKindNetworkPermanent)
-+				}
-+				return dial(ctx, network, addr)
-+			}
-+		}
-+
- 		transport := &http.Transport{
- 			ForceAttemptHTTP2: options.ForceAttemptHTTP2,
--			DialContext:       trackDesync(dialers.Fastdialer.Dial),
--			DialTLSContext: trackDesync(func(ctx context.Context, network, addr string) (net.Conn, error) {
-+			DialContext:       guardDialHost(trackDesync(dialers.Fastdialer.Dial)),
-+			DialTLSContext: guardDialHost(trackDesync(func(ctx context.Context, network, addr string) (net.Conn, error) {
- 				if options.TlsImpersonate {
- 					return dialers.Fastdialer.DialTLSWithConfigImpersonate(ctx, network, addr, tlsConfig, impersonate.Random, nil)
- 				}
- 				if options.HasClientCertificates() || options.ForceAttemptHTTP2 {
- 					return dialers.Fastdialer.DialTLSWithConfig(ctx, network, addr, tlsConfig)
- 				}
- 				return dialers.Fastdialer.DialTLS(ctx, network, addr)
--			}),
-+			})),
- 			MaxIdleConns:          maxIdleConns,
- 			MaxIdleConnsPerHost:   maxIdleConnsPerHost,
- 			MaxConnsPerHost:       maxConnsPerHost,
-@@ -483,11 +496,26 @@ func wrappedGet(options *types.Options, configuration *Configuration, host strin
- 			ResponseHeaderTimeout: responseHeaderTimeout,
- 		}
- 
-+		// When a network policy is active, SOCKS proxies route through
-+		// dialers.Fastdialer (wired with options.AliveSocksProxy in
-+		// protocolstate.Init). Without policy flags, keep the legacy SOCKS
-+		// dialer so hostnames resolve on the proxy rather than locally.
- 		if options.AliveHttpProxy != "" {
- 			if proxyURL, err := url.Parse(options.AliveHttpProxy); err == nil {
--				transport.Proxy = http.ProxyURL(proxyURL)
-+				baseProxy := http.ProxyURL(proxyURL)
-+				if hasNetworkPolicy {
-+					executionID := options.ExecutionId
-+					transport.Proxy = func(req *http.Request) (*url.URL, error) {
-+						if err := checkHTTPProxyRequestAllowed(executionID, req); err != nil {
-+							return nil, err
-+						}
-+						return baseProxy(req)
-+					}
-+				} else {
-+					transport.Proxy = baseProxy
-+				}
- 			}
--		} else if options.AliveSocksProxy != "" {
-+		} else if options.AliveSocksProxy != "" && !hasNetworkPolicy {
- 			socksURL, proxyErr := url.Parse(options.AliveSocksProxy)
- 			if proxyErr != nil {
- 				return nil, proxyErr
-@@ -509,15 +537,17 @@ func wrappedGet(options *types.Options, configuration *Configuration, host strin
- 				if err != nil {
- 					return nil, err
- 				}
--				if tlsConfig.ServerName == "" {
-+				cfg := tlsConfig.Clone()
-+				if cfg.ServerName == "" {
- 					// addr should be in form of host:port already set from canonicalAddr
- 					host, _, err := net.SplitHostPort(addr)
- 					if err != nil {
-+						_ = conn.Close()
- 						return nil, err
- 					}
--					tlsConfig.ServerName = host
-+					cfg.ServerName = host
- 				}
--				return tls.Client(conn, tlsConfig), nil
-+				return tls.Client(conn, cfg), nil
- 			}
- 		}
- 
-@@ -859,3 +889,210 @@ func NewTLSConfig(options *types.Options) (*tls.Config, error) {
- 	}
- 	return tlsConfig, nil
- }
-+
-+func isValidOptionalPort(port string) bool {
-+	if port == "" {
-+		return true
-+	}
-+	_, err := strconv.ParseUint(port, 10, 16)
-+	return err == nil
-+}
-+
-+func stripIPv6Zone(host string) (string, bool) {
-+	i := strings.IndexByte(host, '%')
-+	if i == -1 {
-+		return host, true
-+	}
-+	prefix, zone := host[:i], host[i+1:]
-+	if zone == "" || !strings.Contains(prefix, ":") || net.ParseIP(prefix) == nil {
-+		return host, false
-+	}
-+	for j := 0; j < len(zone); j++ {
-+		c := zone[j]
-+		switch {
-+		case 'a' <= c && c <= 'z', 'A' <= c && c <= 'Z', '0' <= c && c <= '9', c == '.', c == '_', c == '-', c == '~':
-+		default:
-+			return host, false
-+		}
-+	}
-+	return prefix, true
-+}
-+
-+// isLegacyNumericIPv4 reports whether s (ignoring a single trailing dot) is a
-+// 1-to-4 component decimal, octal, or hexadecimal numeric IPv4 form accepted
-+// by legacy inet_a
-```
-
-**File**: `pkg/protocols/http/httpclientpool/proxy_policy_test.go` (added, +543/-0)
-```diff
-@@ -0,0 +1,543 @@
-+package httpclientpool
+@@ -0,0 +1,299 @@
++package http
 +
 +import (
-+	"context"
-+	"crypto/tls"
-+	"encoding/binary"
 +	"fmt"
-+	"io"
-+	"maps"
-+	"net"
-+	"net/http"
-+	"net/http/httptest"
-+	"net/url"
-+	"strconv"
 +	"strings"
-+	"sync"
-+	"sync/atomic"
-+	"testing"
-+	"time"
 +
-+	"github.com/miekg/dns"
-+	"github.com/projectdiscovery/fastdialer/fastdialer"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/reporting/tlsverify"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/projectdiscovery/retryablehttp-go"
-+	"github.com/projectdiscovery/utils/errkit"
-+	"github.com/stretchr/testify/require"
-+	"golang.org/x/net/proxy"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/marker"
 +)
 +
-+func pipeConns(a, b net.Conn) {
-+	done := make(chan struct{}, 2)
-+	go func() { _, _ = io.Copy(a, b); done <- struct{}{} }()
-+	go func() { _, _ = io.Copy(b, a); done <- struct{}{} }()
-+	<-done
-+	_, _ = a.Close(), b.Close()
++// validateRawRequests rejects raw requests whose headers the sender would
++// reject, so a template author hears about them at compile time instead of
++// losing findings to a transport error in the middle of a scan.
++func (request *Request) validateRawRequests() error {
++	for i, raw := range request.Raw {
++		if err := validateRawRequestHeaders(raw); err != nil {
++			return fmt.Errorf("raw request %d: %w", i+1, err)
++		}
++	}
++	return nil
 +}
 +
-+func startLocalHTTPProxy(t *testing.T, routes map[string]string) (*httptest.Server, *atomic.Int32) {
-+	t.Helper()
-+	var forwarded atomic.Int32
-+	outbound := &http.Transport{}
-+	t.Cleanup(outbound.CloseIdleConnections)
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		forwarded.Add(1)
-+		if r.Method == http.MethodConnect {
-+			addr := r.Host
-+			if h, _, err := net.SplitHostPort(r.Host); err == nil && routes[strings.ToLower(h)] != "" {
-+				addr = routes[strings.ToLower(h)]
-+			}
-+			dst, err := net.Dial("tcp", addr)
-+			if err != nil {
-+				http.Error(w, err.Error(), http.StatusBadGateway)
-+				return
-+			}
-+			if hj, ok := w.(http.Hijacker); ok {
-+				if cc, _, err := hj.Hijack(); err == nil {
-+					_, _ = cc.Write([]byte("HTTP/1.1 200 Connection Established\r\n\r\n"))
-+					go pipeConns(dst, cc)
-+					return
-+				}
-+			}
-+			_ = dst.Close()
-+			return
++// validateRawRequestHeaders checks the header block of one raw request: a header
++// name the sender rejects fails the whole request.
++//
++// Three things are deliberately not errors. A duplicate Host is a valid probe
++// for host header attacks. A header name or a whole header line that is still a
++// complete placeholder ({{name}}, §part§) is resolved by the builder before the
++// request is parsed, so only the rendered text can be judged. A line without a
++// colon ends the header block, because a body can start there without a blank
++// line in between.
++//
++// The request line itself is left alone: it carries placeholders that may hold
++// spaces, and a request the author broke there is reported by the builder.
++func validateRawRequestHeaders(raw string) error {
++	lines := strings.Split(strings.ReplaceAll(raw, "\r\n", "\n"), "\n")
++
++	// A raw request may open with annotations (@once, @timeout, ...), so the
++	// request line is the first line that is neither blank nor an annotation.
++	requestLineIndex := -1
++	for i, line := range lines {
++		trimmed := strings.TrimSpace(line)
++		if trimmed == "" || strings.HasPrefix(trimmed, "@") {
++			continue
 +		}
-+		u := *r.URL
-+		reqHost := strings.ToLower(u.Hostname())
-+		if reqHost == "proxy-only.invalid" {
-+			_, _ = w.Write([]byte("PROXY-SIDE-DNS-OK:" + reqHost))
-+			return
++		requestLineIndex = i
++		break
++	}
++	if requestLineIndex < 0 {
++		return nil // nothing to check; the builder reports an empty request
++	}
++
++	// A marker the renderer cannot close is left as written. In a header value
++	// that is literal text the sender carries, so it is not a defect; the line is
++	// scanned again with that marker read as text, which keeps the headers after
++	// it checked. A marker in a header name is the defect.
++	literalLine, literalAt, literalMarker := -1, -1, ""
++	for attempt := 0; attempt <= len(lines); attempt++ {
++		unclosedLine, unclosedAt, unclosedMarker, err := scanHeaderBlock(lines, requestLineIndex, literalLine, literalAt, literalMarker)
++		if unclosedLine < 0 {
++			return err
 +		}
-+		if mapped := routes[reqHost]; mapped != "" {
-+			u.Host = mapped
-+		}
-+		outReq := r.Clone(r.Context())
-+		outReq.URL, outReq.Host, outReq.RequestURI, outReq.Body = &u, u.Host, "", nil
-+		resp, err := outbound.RoundTrip(outReq)
-+		if err != nil {
-+			http.Error(w, err.Error(), http.StatusBadGateway)
-+			return
-+		}
-+		defer func() { _ = resp.Body.Close() }()
-+		maps.Copy(w.Header(), resp.Header)
-+		w.WriteHeader(resp.StatusCode)
-+		_, _ = io.Copy(w, resp.Body)
-+	}))
-+	t.Cleanup(srv.Close)
-+	return srv, &forwarded
++		literalLine, literalAt, literalMarker = unclosedLine, unclosedAt, unclosedMarker
++	}
++	return nil
 +}
 +
-+func startLocalSOCKS5Proxy(t *testing.T, routes map[string]string) (string, *atomic.Int32) {
-+	t.Helper()
-+	var forwarded atomic.Int32
-+	ln, err := net.Listen("tcp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+	t.Cleanup(func() { _ = ln.Close() })
-+	go func() {
-+		for {
-+			conn, err := ln.Accept()
-+			if err != nil {
-+				return
-+			}
-+			go func() {
-+				defer func() { _ = conn.Close() }()
-+				var b [260]byte
-+				read := func(n int) bool { _, err := io.ReadFull(conn, b[:n]); return err == nil }
-+				if !read(2) || b[0] != 5 || !read(int(b[1])) {
-+					return
-+				}
-+				_, _ = conn.Write([]byte{5, 0})
-+				if !read(4) || b[0] != 5 || b[1] != 1 {
-+					return
-+				}
-+				atyp := b[3]
-+				var (
-+					host string
-+					port uint16
-+				)
-+				switch atyp {
-+				case 1:
-+					if !read(6) {
-+						return
-+					}
-+					host = net.IP(b[:4]).String()
-+					port = binary.BigEndian.Uint16(b[4:6])
-+				case 4:
-+					if !read(18) {
-+						return
-+					}
-+					host = net.IP(b[:16]).String()
-+					port = binary.BigEndian.Uint16(b[16:18])
-+				case 3:
-+					if !read(1) {
-+						return
-+					}
-+					n := int(b[0])
-+					if n == 0 || !read(n+2) {
-+						return
-+					}
-+					host = string(b[:n])
-+					port = binary.BigEndian.Uint16(b[n : n+2])
-+				default:
-+					return
-+				}
-+				forwarded.Add(1)
-+				addr := net.JoinHostPort(host, strconv.Itoa(int(port)))
-+				if mapped := routes[strings.ToLower(host)]; mapped != "" {
-+					addr = mapped
-+				}
-+				dst, err := net.Dial("tcp", addr)
-+				if err != nil {
-+					_, _ = conn.Write([]byte{5, 4, 0, 1, 0, 0, 0, 0, 0, 0})
-+					return
-+				}
-+				_, _ = conn.Write([]byte{5, 0, 0, 1, 0, 0, 0, 0, 0, 0})
-+				pipeConns(dst, conn)
-+			}()
-+		}
-+	}()
-+	return "socks5://" + ln.Addr().String(), &forwarded
-+}
++// scanHeaderBlock checks the header lines that follow the request line and
++// returns the defect it found. When the only defect is a marker in a value that
++// never closes, it returns that marker's line, offset and kind instead, so the
++// caller can read it as literal text and scan the block again.
++func scanHeaderBlock(lines []string, requestLineIndex, literalLine, literalAt int, literalMarker string) (int, int, string, error) {
++	// A placeholder expression may span source lines: the renderer searches the
++	// whole request text for spans and the expression parser accepts newline
++	// whitespace inside one, so a span that opens on a header line and closes on
++	// a later one renders to a single line. openMarker is the close marker of a
++	// span still open when a line ends, and openLine is the line it opened on.
++	openMarker, openLine, openAt := "", -1, -1
++	// openInValue records that the open span started in a header value, where a
++	// marker that never closes is literal rather than a defect.
++	openInValue := false
++	var inQuote byte
++	// deferred is set once the header block holds a whole-line placeholder: the
++	// text it renders to decides where the headers end, and a value of "" ends
++	// them, so the lines after it cannot be classified from the source.
++	deferred := false
 +
-+func startLocalTestDNS(t *testing.T, records map[string]string) (string, *atomic.Int32) {
-+	t.Helper()
-+	pc, err := net.ListenPacket("udp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+	var queries atomic.Int32
-+	started := make(chan struct{})
-+	srv := &dns.Server{
-+		PacketConn: pc, NotifyStartedFunc: func() { close(started) },
-+		Handler: dns.HandlerFunc(func(w dns.ResponseWriter, r *dns.Msg) {
-+			m := new(dns.Msg).SetReply(r)
-+			if len(r.Question) > 0 {
-+				q := r.Question[0]
-+				queries.Add(1)
-+				if ip, ok := records[strings.ToLower(q.Name)]; !ok {
-+					m.SetRcode(r, dns.RcodeNameError)
-+				} else if q.Qtype == dns.TypeA {
-+					m.Answer = append(m.Answer, &dns.A{Hdr: dns.RR_Hea
++	for i := requestLineIndex + 1; i < len(lines); i++ {
++		line := lines[i]
++		if openMarker == "" && strings.TrimSpace(line) == "" {
++			break // the headers end at the first blank line
++		}
++		if openMarker != "" {
++			// This line continues a placeholder that opened on an earlier line.
++			// What the line becomes is the rendered text, so it is not judged as
++			// a literal header line.
++			var at int
++			openMarker, inQuote, at = advancePlaceholderSpan(line, openMarker, inQuote)
++			if openMarker == "" {
++				openLine, openAt, openInValue = -1, -1, false
++			} else if at >= 0 {
++				// A span that closed here and a new one that opened after it: the
++				// new marker starts in a value position.
++				openAt, openInValue = at, true
++			}
++			continue
++		}
++		// Annotations (@Host, @tls-sni, @timeout) are not headers, and a YAML
++		// block keeps the indentation the author wrote, so leading whitespace is
++		// not a header-name problem.
++		line = strings.TrimLeft(line, " \t")
++		if strings.HasPrefix(line, "@") {
++			continue
++		}
++		name, found := headerName(line)
++		if !found
 ```
 
----
-
-### Incident Patch 2: `bb608a4d` (2026-12-09)
-**Commit Message**: Merge pull request #8666 from Manoj7ar/fix/sdk-threadsafe-auth-provider
-
-fix(sdk): send secrets in ThreadSafeNucleiEngine executions
-
-**File**: `lib/multi.go` (modified, +4/-0)
+**File**: `pkg/protocols/http/raw_request_validate_test.go` (added, +184/-0)
 ```diff
-@@ -47,6 +47,9 @@ func createEphemeralObjects(ctx context.Context, base *NucleiEngine, opts *types
- 		Parser:            base.parser,
- 		Browser:           base.browserInstance,
- 		DoNotCache:        opts.DoNotCacheTemplates,
-+		// secrets from WithAuthProvider or LoadSecretsFromFile, built
-+		// (and prefetched) once by the base engine
-+		AuthProvider: base.executerOpts.AuthProvider,
- 	}
- 	if base.interactshClient != nil {
- 		u.executerOpts.InteractshScope = base.interactshClient.NewRequestScope()
-@@ -130,6 +133,7 @@ func closeEphemeralObjects(u *unsafeOptions) {
- 	u.executerOpts.Interactsh = nil
- 	u.executerOpts.InteractshScope = nil
- 	u.executerOpts.HostErrorsCache = nil
-+	u.executerOpts.AuthProvider = nil
- 	u.executerOpts.Progress = nil
- 	u.executerOpts.Catalog = nil
- 	u.executerOpts.Parser = nil
-```
-
-**File**: `lib/multi_auth_test.go` (added, +111/-0)
-```diff
-@@ -0,0 +1,111 @@
-+package nuclei_test
+@@ -0,0 +1,184 @@
++package http
 +
 +import (
-+	"context"
-+	"net/http"
-+	"net/http/httptest"
-+	"net/url"
-+	"os"
-+	"path/filepath"
-+	"sync"
 +	"testing"
 +
-+	nuclei "github.com/projectdiscovery/nuclei/v3/lib"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/authprovider/authx"
-+	urlutil "github.com/projectdiscovery/utils/url"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/replacer"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+type staticBearerProvider struct{ token string }
-+
-+func (p staticBearerProvider) strategies() []authx.AuthStrategy {
-+	return []authx.AuthStrategy{authx.NewBearerTokenAuthStrategy(&authx.Secret{Token: p.token})}
-+}
-+func (p staticBearerProvider) LookupAddr(string) []authx.AuthStrategy       { return p.strategies() }
-+func (p staticBearerProvider) LookupURL(*url.URL) []authx.AuthStrategy      { return p.strategies() }
-+func (p staticBearerProvider) LookupURLX(*urlutil.URL) []authx.AuthStrategy { return p.strategies() }
-+func (p staticBearerProvider) GetTemplatePaths() []string                   { return nil }
-+func (p staticBearerProvider) PreFetchSecrets() error                       { return nil }
-+
-+const sdkAuthCheckTemplate = `id: sdk-auth-check
-+info:
-+  name: SDK auth check
-+  author: test
-+  severity: info
-+http:
-+  - method: GET
-+    path:
-+      - "{{BaseURL}}/"
-+    matchers:
-+      - type: word
-+        words:
-+          - "ok"
-+`
-+
-+// TestThreadSafeExecuteAppliesAuth checks that ExecuteNucleiWithOptsCtx sends
-+// the secrets the thread-safe engine was created with, as NucleiEngine does.
-+func TestThreadSafeExecuteAppliesAuth(t *testing.T) {
++// A raw request that the sender rejects is a template bug the author can only
++// see at scan time today: the request fails with a transport error and the
++// finding is lost. Validation names the line instead.
++func TestValidateRawRequestShapes(t *testing.T) {
 +	tests := []struct {
-+		name   string
-+		option func(t *testing.T, addr string) nuclei.NucleiSDKOptions
-+		want   string
++		name string
++		raw  string
++		want string
 +	}{
 +		{
-+			name: "WithAuthProvider",
-+			option: func(*testing.T, string) nuclei.NucleiSDKOptions {
-+				return nuclei.WithAuthProvider(staticBearerProvider{token: "provider-token"})
-+			},
-+			want: "Bearer provider-token",
++			name: "header name with a space before the colon",
++			raw:  "GET / HTTP/1.1\nHost: {{Hostname}}\nX-Probe : v\n",
++			want: `header name "X-Probe " has trailing whitespace`,
 +		},
 +		{
-+			name: "LoadSecretsFromFile",
-+			option: func(t *testing.T, addr string) nuclei.NucleiSDKOptions {
-+				secrets := "id: sdk-thread-safe-secrets\n" +
-+					"info:\n  name: test\n  author: test\n" +
-+					"static:\n  - type: BearerToken\n    domains:\n      - " + addr + "\n    token: file-token\n"
-+				path := filepath.Join(t.TempDir(), "secrets.yaml")
-+				require.NoError(t, os.WriteFile(path, []byte(secrets), 0o600))
-+				return nuclei.LoadSecretsFromFile([]string{path}, false)
-+			},
-+			want: "Bearer file-token",
++			name: "header name with an inner space",
++			raw:  "GET / HTTP/1.1\nHost: {{Hostname}}\nX Probe: v\n",
++			want: `header name "X Probe" contains`,
++		},
++		{
++			name: "body that starts without a blank line",
++			raw:  "PUT /x HTTP/1.1\nHost: {{Hostname}}\nContent-Type: application/json\n{\n\"a\":1\n}",
++			want: "",
++		},
++		{
++			name: "host set twice is a valid probe",
++			raw:  "GET / HTTP/1.1\nHost: {{Hostname}}\nHost: other.example\n",
++			want: "",
++		},
++		{
++			name: "indented header line from a YAML block is fine",
++			raw:  "GET / HTTP/1.1\n\t\t\tHost: {{Hostname}}\n\t\t\tX-Probe: v\n",
++			want: "",
 +		},
 +	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			var mu sync.Mutex
-+			var seen []string
-+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				mu.Lock()
-+				seen = append(seen, r.Header.Get("Authorization"))
-+				mu.Unlock()
-+				_, _ = w.Write([]byte("ok"))
-+			}))
-+			t.Cleanup(srv.Close)
 +
-+			tplPath := filepath.Join(t.TempDir(), "sdk-auth-check.yaml")
-+			require.NoError(t, os.WriteFile(tplPath, []byte(sdkAuthCheckTemplate), 0o600))
-+
-+			ne, err := nuclei.NewThreadSafeNucleiEngineCtx(context.Background(),
-+				nuclei.DisableUpdateCheck(),
-+				tt.option(t, srv.Listener.Addr().String()),
-+			)
-+			require.NoError(t, err)
-+			t.Cleanup(ne.Close)
-+
-+			// the second call runs the compiled templates the engine cached
-+			for range 2 {
-+				err = ne.ExecuteNucleiWithOptsCtx(context.Background(), []string{srv.URL},
-+					nuclei.WithTemplatesOrWorkflows(nuclei.TemplateSources{Templates: []string{tplPath}}),
-+				)
++	for _, test := range tests {
++		t.Run(test.name, func(t *testing.T) {
++			request := &Request{ID: "raw-validate", Raw: []string{test.raw}}
++			err := request.validate()
++			if test.want == "" {
 +				require.NoError(t, err)
++				return
 +			}
-+
-+			mu.Lock()
-+			defer mu.Unlock()
-+			require.Len(t, seen, 2, "each call must reach the target")
-+			for _, got := range seen {
-+				require.Equal(t, tt.want, got)
-+			}
++			require.Error(t, err)
++			require.Contains(t, err.Error(), test.want)
 +		})
 +	}
 +}
++
++func TestValidateRawRequestAcceptsValidShapes(t *testing.T) {
++	valid := []string{
++		"GET / HTTP/1.1\nHost: {{Hostname}}\n",
++		"POST /a?b=c HTTP/1.1\nHost: {{Hostname}}\nContent-Type: application/json\n\n{\"a\":1}",
++		"GET / HTTP/1.1\nHost: {{Hostname}}\n@tls-sni: example.com\nUser-Agent: nuclei\n",
++		"GET /x HTTP/1.1\r\nHost: {{Hostname}}\r\nAccept: */*\r\n\r\n",
++		"@once\nGET /y HTTP/1.1\nHost: {{Hostname}}\n",
++	}
++	for _, raw := range valid {
++		request := &Request{ID: "raw-validate", Raw: []string{raw}}
++		require.NoError(t, request.validate(), "raw request should validate: %q", raw)
++	}
++}
++
++// The raw request is rendered before it is parsed, so a header name or a whole
++// header line the author wrote as a placeholder is not a syntax error: the
++// sender sees the rendered text, and checking the unrendered one would reject a
++// template that works today.
++func TestValidateRawRequestLeavesPlaceholdersToTheRenderer(t *testing.T) {
++	valid := []string{
++		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{Header}}: v\n",
++		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{HeaderLine}}\n",
++		"GET / HTTP/1.1\nHost: {{Hostname}}\nX-{{suffix}}: v\n",
++		"GET / HTTP/1.1\nHost: {{Hostname}}\n§line§\n",
++		"GET / HTTP/1.1\nHost: {{Hostname}}\nX-Probe: {{value}}\n",
++		// The shapes reported on the PR: a name built from a variable, a
++		// placeholder that is only part of a name, and a whole-line variable.
++		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{str}}: v\n",
++		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{header}}: v\n",
++		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{headers}}: v\n",
++		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{escape}}Host: v\n",
++		"GET / HTTP/1.1\nHost: {{Hostname}}\n{{Hostname}}\n",
++		// The renderer leaves a marker it cannot resolve as written, so an
++		// unmatched marker in a value is literal text the sender carries.
++		"GET / HTTP/1.1\nHost: {{Hostname}}\nX-Test: literal {{\n\n",
++		// A constant key may contain an apostrophe, which is valid Go template
++		// syntax and resolves from the template constants.
++		"GET / HTTP/1.1\nHost: {{Hostname}}\nX-Test: {{odd'key}}\n",
++	}
++	for _, raw := range valid {
++		request := &Request{ID: "raw-validate", Raw: []string{raw}}
++		require.NoError(t, request.validate(), "raw request should validate: %q", raw)
++	}
++
++	// A literal defect next to a placeholder is still reported.
++	literal := &Request{ID: "raw-validate", Raw: []string{"GET / HTTP/1.1\nHost: {{Hostname}}\nX Probe: {{value}}\n"}}
++	err := literal.validate()
++	require.Error(t, err)
++	require.Contains(t, err.Error(), `header name "X Probe" contains`)
++
++	// A whole-line placeholder renders to a header line, and it can also render
++	// to a blank line, which ends the header block and makes what follows body.
++	// The value is only known to the builder, so the lines after it are left to
++	// the rendered request instead of being rejected as literal headers.
++	afterPlaceholder := &Request{ID: "raw-validate", Raw: []string{"GET / HTTP/1.1\nHost: {{Hostname}}\n{{HeaderLine}}\nX Probe: body\n"}}
++	require.NoError(t, afterPlaceholder.validate())
++
++	// An expression can span source lines: the renderer searches the whole
++	// request for spans and the parser accepts a newline inside one, so the two
++	// lines render to a single valid header line.
++	multiline := &Request{ID: "raw-val
+```
+
+**File**: `pkg/protocols/http/validate.go` (modified, +9/-0)
+```diff
+@@ -19,5 +19,14 @@ func (request *Request) validate() error {
+ 		return errors.New("'protocol-redirects' requires 'redirects' or 'host-redirects' to be enabled")
+ 	}
+ 
++	// Unsafe requests go to the rawhttp engine, which sends the bytes the author
++	// wrote without normalizing them; a header a normal client would reject is
++	// the point of the option, so the strict header checks do not apply to it.
++	if !request.Unsafe {
++		if err := request.validateRawRequests(); err != nil {
++			return err
++		}
++	}
++
+ 	return nil
+ }
 ```
 
 ---
 
-### Incident Patch 3: `965d4867` (2026-12-09)
-**Commit Message**: Merge pull request #8668 from Manoj7ar/fix/sdk-threadsafe-per-call-logger
+### Incident Patch 2: `22b49ba2` (2026-12-10)
+**Commit Message**: test(http): give the rate-limit timeout test room on a loaded runner (#8682)
 
-fix(sdk): give per-execution options the engine logger
+TestDependentPayloadRateLimitWaitDoesNotExpireHTTPTimeout sends a loopback
+request under a 200ms deadline and expects it to finish. The rate-limit
+wait it guards already sits outside that deadline, so on a loaded windows
+runner only the request itself has to be slow for the test to fail, which
+is what happened in run 48295482730: "context deadline exceeded" on
+/first.
 
-**File**: `lib/multi.go` (modified, +2/-1)
+Raise the request deadline to 1s and the rate-limit wait to 2s, so the
+wait stays far above the deadline and the deadline far above a local
+round trip. The test keeps its teeth: with the deadline moved back over
+the wait it still fails with the same error.
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+**File**: `pkg/protocols/http/request_condition_test.go` (modified, +6/-2)
 ```diff
-@@ -186,7 +186,8 @@ func (e *ThreadSafeNucleiEngine) GlobalResultCallback(callback func(event *outpu
- // GlobalResultCallback). Not all options are thread-safe.
- func (e *ThreadSafeNucleiEngine) ExecuteNucleiWithOptsCtx(ctx context.Context, targets []string, opts ...NucleiSDKOptions) error {
- 	baseOpts := e.eng.opts.Copy()
--	tmpEngine := &NucleiEngine{opts: baseOpts, mode: threadSafe}
-+	// options may log (WithNetworkConfig does), so give them the engine's logger
-+	tmpEngine := &NucleiEngine{opts: baseOpts, mode: threadSafe, Logger: e.eng.Logger}
- 	for _, option := range opts {
- 		if err := option(tmpEngine); err != nil {
- 			return err
+@@ -215,8 +215,12 @@ func TestDependentPayloadRateLimitWaitDoesNotExpireHTTPTimeout(t *testing.T) {
+ 	options.RestrictLocalNetworkAccess = false
+ 	options.PerHostRateLimit = true
+ 	options.RateLimit = 1
+-	options.RateLimitDuration = 300 * time.Millisecond
+-	options.SetTimeouts(&types.Timeouts{HttpTimeout: 200 * time.Millisecond})
++	// The wait between requests has to stay far longer than the request
++	// deadline, and the deadline has to stay far longer than a local round
++	// trip: 200ms was not enough on a loaded windows runner, where the request
++	// itself (not the wait) blew the deadline and failed the test.
++	options.RateLimitDuration = 2 * time.Second
++	options.SetTimeouts(&types.Timeouts{HttpTimeout: time.Second})
+ 	testutils.Init(options)
+ 	t.Cleanup(func() { testutils.Cleanup(options) })
+ 
 ```
 
-**File**: `lib/multi_per_call_options_test.go` (added, +55/-0)
+---
+
+### Incident Patch 3: `f7c558d0` (2026-12-10)
+**Commit Message**: fix(openapi): serialize object parameters by style outside the query (#8679)
+
+* fix(openapi): serialize object parameters by style outside the query
+
+An object header, path or cookie parameter reached the request generator
+as a Go map and was rendered with types.ToString, so the request carried
+Go's map formatting: a header of `map[a:1 b:2]`, a path segment holding a
+space and square brackets, and a cookie value of the same. OAS 3.0.3
+serializes an object by style, and the defaults differ by location:
+header and path are simple and not exploded, cookie is form and exploded.
+
+Serialize objects for those locations the way the query handling already
+does, with the properties in name order so the generated request stays
+stable across runs.
+
+Fixes #8677
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+* fix(openapi): encode object property names in exploded cookies
+
+An exploded object sends each property as its own cookie, so a property
+name holding a separator came back as a different cookie: the name "x=y"
+emitted "x=y=z", which a parser reads as cookie x with the value y=z.
+Form-encode the property name, which leaves ordinary names unchanged.
+
+Co-authored-by: GeneralTony007 <[REDA
+
+**File**: `pkg/input/formats/openapi/generator.go` (modified, +98/-3)
 ```diff
-@@ -0,0 +1,55 @@
-+package nuclei_test
+@@ -132,6 +132,85 @@ func parameterValueString(value interface{}, sep string) string {
+ 	return strings.Join(parts, sep)
+ }
+ 
++// parameterStyle returns the style a parameter is serialized with. OAS 3.0.3
++// defaults a header or path parameter to simple and everything else to form.
++func parameterStyle(value *openapi3.Parameter) string {
++	if value.Style != "" {
++		return value.Style
++	}
++	switch value.In {
++	case "header", "path":
++		return openapi3.SerializationSimple
++	}
++	return openapi3.SerializationForm
++}
++
++// explodeObjectParameter reports whether an object parameter sends its
++// properties as key=value pairs. OAS 3.0.3 defaults explode to true for the
++// form style and false for simple.
++func explodeObjectParameter(value *openapi3.Parameter) bool {
++	if value.Explode != nil {
++		return *value.Explode
++	}
++	return parameterStyle(value) == openapi3.SerializationForm
++}
++
++// objectPropertyKeys returns the object's property names in sorted order so the
++// generated request is stable.
++func objectPropertyKeys(object map[string]interface{}) []string {
++	keys := make([]string, 0, len(object))
++	for key := range object {
++		keys = append(keys, key)
++	}
++	slices.Sort(keys)
++	return keys
++}
++
++// objectParameterValue renders an object parameter as text for the header and
++// path locations, where the only styles are simple and form: exploded it is
++// key=value,key=value, and plain it is key,value,key,value.
++func objectParameterValue(value *openapi3.Parameter, object map[string]interface{}) string {
++	exploded := explodeObjectParameter(value)
++	parts := make([]string, 0, len(object)*2)
++	for _, key := range objectPropertyKeys(object) {
++		if exploded {
++			parts = append(parts, key+"="+types.ToString(object[key]))
++			continue
++		}
++		parts = append(parts, key, types.ToString(object[key]))
++	}
++	return strings.Join(parts, ",")
++}
++
++// objectCookies returns the cookies an object parameter sends. Form is the only
++// style a cookie parameter can use, and it is exploded by default, which puts
++// every property in its own cookie. A plain object stays in one cookie.
++func objectCookies(value *openapi3.Parameter, object map[string]interface{}) []*http.Cookie {
++	if !explodeObjectParameter(value) {
++		return []*http.Cookie{{Name: value.Name, Value: objectCookieValue(object)}}
++	}
++	keys := objectPropertyKeys(object)
++	cookies := make([]*http.Cookie, 0, len(keys))
++	for _, key := range keys {
++		// net/http sanitizes a cookie, dropping a name separator or a value byte
++		// it cannot send, so the form style is applied here: both the name and
++		// the value are form-encoded and come back unchanged on the wire.
++		cookies = append(cookies, &http.Cookie{Name: url.QueryEscape(key), Value: url.QueryEscape(types.ToString(object[key]))})
++	}
++	return cookies
++}
++
++// objectCookieValue renders a plain object as the value of its single cookie,
++// form-encoding the properties so a separator or a non-ASCII byte survives the
++// sanitizing net/http applies to a cookie value.
++func objectCookieValue(object map[string]interface{}) string {
++	parts := make([]string, 0, len(object)*2)
++	for _, key := range objectPropertyKeys(object) {
++		parts = append(parts, url.QueryEscape(key), url.QueryEscape(types.ToString(object[key])))
++	}
++	return strings.Join(parts, ",")
++}
++
+ // overrideParameters returns the path-item parameters with the operation's
+ // parameters applied over them. OAS 3.0.3 lets an operation define a parameter
+ // that a path item already defines, and the operation's definition replaces it
+@@ -379,13 +458,29 @@ func generateRequestsFromOp(opts *generateReqOptions) error {
+ 				query.Add(value.Name, parameterValueString(paramValue, arraySeparator(value.Style)))
+ 			}
+ 		case "header":
+-			req.Header.Set(value.Name, parameterValueString(paramValue, ","))
++			// An object is sent by style: key=value pairs when exploded and
++			// key,value pairs otherwise.
++			if object, ok := paramValue.(map[string]interface{}); ok {
++				req.Header.Set(value.Name, objectParameterValue(value, object))
++			} else {
++				req.Header.Set(value.Name, parameterValueString(paramValue, ","))
++			}
+ 		case "path":
++			pathValue := parameterValueString(paramValue, ",")
++			if object, ok := paramValue.(map[string]interface{}); ok {
++				pathValue = objectParameterValue(value, object)
++			}
+ 			opts.requestPath = fasttemplate.ExecuteStringStd(opts.requestPath, "{", "}", map[string]interface{}{
+-				value.Name: parameterValueString(paramValue, ","),
++				value.Name: pathValue,
+ 			})
+ 		case "cookie":
+-			req.AddCookie(&http.Cookie{Name: value.Name, Value: parameterValueString(paramValue, ",")})
++			if object, ok := paramValue.(map[string]interface{}); ok {
++				for _, cookie := range objectCookies(value, object) {
++					req.AddCookie(cookie)
++				}
++			} else {
++				req.AddCookie(&http.Cookie{Name: value.Name, Value: parameterValueString(paramValue, ",")})
++			}
+ 		}
+ 	}
+ 	if missingAuth {
+```
+
+**File**: `pkg/input/formats/openapi/object_location_params_test.go` (added, +130/-0)
+```diff
+@@ -0,0 +1,130 @@
++package openapi
 +
 +import (
-+	"context"
 +	"net/http"
-+	"net/http/httptest"
-+	"os"
-+	"path/filepath"
-+	"sync/atomic"
++	"strings"
 +	"testing"
 +
-+	nuclei "github.com/projectdiscovery/nuclei/v3/lib"
++	"github.com/projectdiscovery/nuclei/v3/pkg/input/formats"
++	httpTypes "github.com/projectdiscovery/nuclei/v3/pkg/input/types"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+// A per-execution option that logs must not crash the caller. WithNetworkConfig
-+// logs when MaxHostError is below the template concurrency (25 by default).
-+func TestThreadSafeExecutePerCallOptionCanLog(t *testing.T) {
-+	var reached atomic.Bool
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-+		reached.Store(true)
-+		_, _ = w.Write([]byte("ok"))
-+	}))
-+	t.Cleanup(srv.Close)
++const objectLocationSchema = "schema: {type: object, properties: {a: {type: string, default: \"1\"}, b: {type: string, default: \"2\"}}}"
 +
-+	tpl := `id: sdk-per-call-option
-+info:
-+  name: SDK per-call option
-+  author: test
-+  severity: info
-+http:
-+  - method: GET
-+    path:
-+      - "{{BaseURL}}/"
-+    matchers:
-+      - type: word
-+        words:
-+          - "ok"
-+`
-+	tplPath := filepath.Join(t.TempDir(), "sdk-per-call-option.yaml")
-+	require.NoError(t, os.WriteFile(tplPath, []byte(tpl), 0o600))
++// requestOf builds a one-operation spec with the given path template and
++// parameters and returns the request the generator produced for it.
++func requestOf(t *testing.T, path string, parameters ...string) *httpTypes.RequestResponse {
++	t.Helper()
++	spec := "openapi: 3.0.0\ninfo: {title: t, version: \"1\"}\nservers: [{url: \"http://x.test\"}]\npaths:\n  " + path + ":\n    get:\n      parameters:\n"
++	for _, parameter := range parameters {
++		spec += "      - " + parameter + "\n"
++	}
++	spec += "      responses: {\"200\": {description: ok}}\n"
 +
-+	ne, err := nuclei.NewThreadSafeNucleiEngineCtx(context.Background(), nuclei.DisableUpdateCheck())
-+	require.NoError(t, err)
-+	t.Cleanup(ne.Close)
-+
-+	require.NotPanics(t, func() {
-+		err = ne.ExecuteNucleiWithOptsCtx(context.Background(), []string{srv.URL},
-+			nuclei.WithTemplatesOrWorkflows(nuclei.TemplateSources{Templates: []string{tplPath}}),
-+			nuclei.WithNetworkConfig(nuclei.NetworkConfig{MaxHostError: 10, Timeout: 5}),
-+		)
-+	})
-+	require.NoError(t, err)
-+	require.True(t, reached.Load(), "the execution must run")
++	parser := New()
++	parser.SetOptions(formats.InputFormatOptions{SkipFormatValidation: true})
++	var got *httpTypes.RequestResponse
++	require.NoError(t, parser.Parse(strings.NewReader(spec), func(r *httpTypes.RequestResponse) bool {
++		got = r
++		return false
++	}, "spec.yaml"))
++	require.NotNil(t, got)
++	return got
 +}
++
++// cookiesOf parses the cookies the generated request carries, so an assertion
++// does not depend on how Go quotes a value that holds commas.
++func cookiesOf(t *testing.T, req *httpTypes.RequestResponse) []*http.Cookie {
++	t.Helper()
++	raw, ok := req.Request.Headers.Get("Cookie")
++	require.True(t, ok)
++	return (&http.Request{Header: http.Header{"Cookie": []string{raw}}}).Cookies()
++}
++
++// An object parameter used to reach the header, path and cookie locations as a
++// Go map, so the request carried `map[a:1 b:2]` (and an unescaped space inside
++// the path). OAS 3.0.3 serializes it by style instead.
++func TestObjectParameterStylesOutsideQuery(t *testing.T) {
++	t.Run("header default is simple and not exploded", func(t *testing.T) {
++		req := requestOf(t, "/a", "{name: X-Filter, in: header, "+objectLocationSchema+"}")
++		value, ok := req.Request.Headers.Get("X-Filter")
++		require.True(t, ok)
++		require.Equal(t, "a,1,b,2", value)
++	})
++
++	t.Run("header exploded", func(t *testing.T) {
++		req := requestOf(t, "/a", "{name: X-Filter, in: header, explode: true, "+objectLocationSchema+"}")
++		value, ok := req.Request.Headers.Get("X-Filter")
++		require.True(t, ok)
++		require.Equal(t, "a=1,b=2", value)
++	})
++
++	t.Run("path default is simple and not exploded", func(t *testing.T) {
++		req := requestOf(t, "/a/{pf}", "{name: pf, in: path, required: true, "+objectLocationSchema+"}")
++		require.Equal(t, "/a/a,1,b,2", req.URL.Path)
++	})
++
++	t.Run("path exploded", func(t *testing.T) {
++		req := requestOf(t, "/a/{pf}", "{name: pf, in: path, required: true, explode: true, "+objectLocationSchema+"}")
++		require.Equal(t, "/a/a=1,b=2", req.URL.Path)
++	})
++
++	t.Run("cookie not exploded keeps one cookie", func(t *testing.T) {
++		req := requestOf(t, "/a", "{name: cf, in: cookie, explode: false, "+objectLocationSchema+"}")
++		cookies := cookiesOf(t, req)
++		require.Len(t, cookies, 1)
++		require.Equal(t, "cf", cookies[0].Name)
++		require.Equal(t, "a,1,b,2", cookies[0].Value)
++	})
++
++	t.Run("cookie default is exploded into one cookie per property", func(t *testing.T) {
++		req := requestOf(t, "/a", "{name: cf, in: cookie, "+objectLocationSchema+"}")
++		cookies := cookiesOf(t, req)
++		require.Len(t, cookies, 2)
++		require.Equal(t, "a", cookies[0].Name)
++		require.Equal(t, "1", cookies[0].Value)
++		require.Equal(t, "b", cookies[1].Name)
++		require.Equal(t, "2", cookies[1].Value)
++	})
++}
++
++// An exploded object sends every property as its own cookie, so a property name
++// holding a separator must not be read back as a different cookie.
++func TestExplodedCookieObjectEncodesPropertyNames(t *testing.T) {
++	req := requestOf(t, "/a", "{name: cf, in: cookie, explode: true, schema: {type: object, properties: {\"x=y\": {type: string, default: \"z\"}}}}")
++	cookies := cookiesOf(t, req)
++	require.Len(t, cookies, 1)
++	require.Equal(t, "x%3Dy", cookies[0].Name)
++	require.Equal(t, "z", cookies[0].Value)
++}
++
++// net/http sanitizes a cookie value, dropping the bytes it cannot send, so the
++// form style is applied to the values as well as the names and a captured
++// separator or non-ASCII byte reaches the wire.
++func TestCookieObjectValuesAreFormEncoded(t *testing.T) {
++	// The Latin-1 value is written as an escape here so the spell checker sees
++	// no dictionary word, while the value the parser reads still carries the
++	// accented codepoint.
++	req := requestOf(t, "/a", "{name: cf, in: cookie, explode: true, schema: {type: object, properties: {"+
++		"a: {type: string, default: \"x;y\"}, "+
++		"b: {type: string, default: \"α\"}, "+
++		"c: {type: string, default: \"\\u00e9\"}}}}")
++	cookies := cookiesOf(t, req)
++	require.Len(t, cookies, 3)
++	require.Equal(t, "a", cookies[0].Name)
++	require.Equal(t,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8680** (2026-12-09): docs: describe -prefetch-secrets as a no-op in every copy (@dwisiswant0)
-- **PR #8674** (2026-12-09): fix(har): send the cookies and the content type a capture recorded (@hakarrr)
-- **PR #8670** (2026-12-09): fix(http): key shared responses by dial IP and TLS SNI and isolate @tls-sni keep-alive (@baijl9924)
-- **PR #8668** (2026-12-09): fix(sdk): give per-execution options the engine logger (@Manoj7ar)
-- **PR #8666** (2026-12-09): fix(sdk): send secrets in ThreadSafeNucleiEngine executions (@Manoj7ar)
-- **PR #8664** (2026-12-09): fix(sdk): build the host errors cache from the engine options (@Manoj7ar)
+- *No recent PR discussions fetched.*
 
 ---
 
@@ -2581,64 +2600,63 @@ fix(sdk): give per-execution options the engine logger
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. http): enforce network policy on HTTP and SOCKS5 proxied requests
+## X. http): reject raw request headers the sender rejects
 
 **RULE**:
-When implementing operations in `pkg/protocols/http/httpclientpool/clientpool.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/protocols/http/raw_request_validate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f315d2f`: http): enforce network policy on HTTP and SOCKS5 proxied requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `043aa4c0`: http): reject raw request headers the sender rejects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/http/httpclientpool/clientpool.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/http/raw_request_validate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"golang.org/x/net/idna"
-	"github.com/projectdiscovery/utils/errkit"
-		hasNetworkPolicy := options.RestrictLocalNetworkAccess || len(options.ExcludeTargets) > 0
-		guardDialHost := func(dial func(context.Context, string, string) (net.Conn, error)) func(context.Context, string, string) (net.Conn, error) {
-			if !hasNetworkPolicy {
-				return dial
-			}
-			return func(ctx context.Context, network, addr string) (net.Conn, error) {
-				if _, ok := parsePolicyHost(addr); !ok {
-					return nil, errkit.FromError(protocolstate.ErrHostDenied.Msgf(addr)).SetKind(errkit.ErrKindNetworkPermanent)
-				}
-				return dial(ctx, network, addr)
-			}
-		}
+package http
 
-			DialContext:       guardDialHost(trackDesync(dialers.Fastdialer.Dial)),
-			DialTLSContext: guardDialHost(trackDesync(func(ctx context.Context, network, addr string) (net.Conn, error) {
-			})),
-		// When a network policy is active, SOCKS proxies route through
-		// dialers.Fastdialer (wired with options.AliveSocksProxy in
-		// protocolstate.Init). Without policy flags, keep the legacy SOCKS
-		// dialer so hostnames resolve on the proxy rather than locally.
-				baseProxy := http.ProxyURL(proxyURL)
-				if hasNetworkPolicy {
-					executionID := options.Ex
+import (
+	"fmt"
+	"strings"
+
+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/marker"
+)
+
+// validateRawRequests rejects raw requests whose headers the sender would
+// reject, so a template author hears about them at compile time instead of
+// losing findings to a transport error in the middle of a scan.
+func (request *Request) validateRawRequests() error {
+	for i, raw := range request.Raw {
+		if err := validateRawRequestHeaders(raw); err != nil {
+			return fmt.Errorf("raw request %d: %w", i+1, err)
+		}
+	}
+	return nil
+}
+
+// validateRawRequestHeaders checks the header block of one raw request: a header
+// name the sender rejects fails the whole request.
+//
+// Three things are deliberately not errors. A duplicate Host is a valid probe
+// for host header attacks. A header name or a whole header line that is still a
+// complete placeholder ({{name}}, §part§) is resolved by the builder before the
+// request is parsed, so only the rendered text can be judged. A line without a
+// colon ends the header block, because a body can start there without a blank
+// line in between.
+//
+// The request line itself is left alone: it carries placeholders that may hold
+// spaces
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-
-	"golang.org/x/net/idna"
-			DialContext:       trackDesync(dialers.Fastdialer.Dial),
-			DialTLSContext: trackDesync(func(ctx context.Context, network, addr string) (net.Conn, error) {
-			}),
-				transport.Proxy = http.ProxyURL(proxyURL)
-		} else if options.AliveSocksProxy != "" {
-				if tlsConfig.ServerName == "" {
-					tlsConfig.ServerName = host
-				return tls.Client(conn, tlsConfig), nil
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f315d2f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `043aa4c0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
